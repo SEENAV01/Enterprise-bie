@@ -1,0 +1,916 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-2c",
+ "heading": "2.2",
+ "duniya": [
+  {
+   "naam": "Seedhi sadak",
+   "scale": "roz",
+   "jagahen": [
+    "sadak",
+    "khamba (O)",
+    "−20 m",
+    "+20 m",
+    "+30 m",
+    "+50 m",
+    "baayein (−)",
+    "daayein (+)",
+    "aage",
+    "upar sutra ki jagah"
+   ],
+   "cheezon_ki_jagah": "Sadak bagal se, baayein se daayein; beech mein bijli ka khamba (O); sadak par x-axis ki safed number line, har 10 m par nishaan, daayein +, baayein −; laal gaadi sadak par; upar baayein ghadi, upar beech mein sutra ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Camera wali sadak",
+   "scale": "roz",
+   "jagahen": [
+    "sadak",
+    "kinare ka camera",
+    "photo ki patti (upar)",
+    "samay patti (neeche)",
+    "3 s",
+    "3.5 s",
+    "3.9 s",
+    "4 s",
+    "4.1 s",
+    "4.5 s",
+    "5 s",
+    "average ka number (neeche)"
+   ],
+   "cheezon_ki_jagah": "Sadak bagal se, laal gaadi baayein se daayein; kinare tripod par camera; upar photo ki patti; neeche samay patti 2 s se 6 s, 4 s par nishaan aur click ke do nishaan; sabse neeche average ka number.",
+   "misaal_ka_mel": "camera ki do click = t₁ aur t₂; click ke beech ka gap = Δt; do photo mein gaadi ka khiskaav = Δx; click ka 4 s ki or paas aana = Δt → 0; tika hua number = 4 s ki velocity",
+   "peeche_chalti": "laal gaadi sadak par baayein se daayein chalti rahe, dheere-dheere tez hoti"
+  },
+  {
+   "naam": "Sutra ka board",
+   "scale": "abstract",
+   "jagahen": [
+    "beech mein sutra",
+    "lim ke neeche",
+    "daayein ratio",
+    "neeche padhne ki patti"
+   ],
+   "cheezon_ki_jagah": "Gehra saaf board, beech mein bada sutra; uske neeche padhne ki patti; kone mein chhota tikona jab dt, dx ki baat ho.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Do raaste",
+   "scale": "abstract",
+   "jagahen": [
+    "shuruaat",
+    "graph wala raasta",
+    "table wala raasta",
+    "calculus wala raasta",
+    "padaav 1",
+    "padaav 2",
+    "padaav 3",
+    "padaav 4",
+    "manzil: v"
+   ],
+   "cheezon_ki_jagah": "Upar shuruaat mein 'v = ?' ka card; neeche se raaste nikalte: baayein graph wala, daayein table wala (h2-2f mein ek aur: calculus wala); raaston par chaar padaav; sabse neeche manzil 'v'.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Sadak aur graph",
+   "scale": "abstract",
+   "jagahen": [
+    "neeche seedhi sadak",
+    "O",
+    "aage",
+    "khadi lakeer",
+    "upar graph"
+   ],
+   "cheezon_ki_jagah": "Neeche seedhi sadak par laal gaadi (aur khamba O); upar position-time graph; gaadi ki jagah se upar graph tak khadi lakeer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Pahaadi sadak",
+   "scale": "roz",
+   "jagahen": [
+    "dhalaan ke neeche",
+    "dhalaan ke upar (100 m aage, 10 m upar)"
+   ],
+   "cheezon_ki_jagah": "Pahaadi sadak bagal se: baayein neeche shuruaat, daayein upar; neeche leti naap, daayein khadi naap.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Position-time graph",
+   "scale": "abstract",
+   "jagahen": [
+    "khadi axis x(m)",
+    "leti axis t(s)",
+    "upar",
+    "daayein",
+    "curve",
+    "2 s",
+    "3 s",
+    "4 s",
+    "5 s",
+    "6 s",
+    "P (4 s)",
+    "P₁ (3 s)",
+    "P₂ (5 s)",
+    "Q₁ (3.5 s)",
+    "Q₂ (4.5 s)",
+    "T₁",
+    "T₂"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Seedhi sadak par gaadi: har pal uski position",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Gaadi",
+   "asli_shakal": "chhoti hatchback car, bagal se; chaar pahiye",
+   "rang": "laal",
+   "hilte_hisse": "pahiye ghoomte hain (bagal se); gaadi sadak par aage-peeche chalti, tez-dheemi hoti",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 4 m lambi",
+   "id": "roz.gaadi"
+  },
+  {
+   "naam": "Seedhi sadak",
+   "asli_shakal": "seedhi samtal sadak, beech mein safed patti",
+   "rang": "dhoosar asphalt",
+   "hilte_hisse": "nahi",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "kuch sau metre dikhe",
+   "id": "roz.seedhi-sadak"
+  },
+  {
+   "naam": "Displacement teer",
+   "asli_shakal": "pehli jagah se aakhri jagah tak seedha teer, upar Δx aur uska sign",
+   "rang": "narangi",
+   "hilte_hisse": "lambaai badalti, sir disha dikhata aur palat sakta, zero par mit jaata",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "jitna Δx (jaise 30 m)",
+   "id": "abstract.displacement-teer"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "stopwatch: gol dial, ank second mein",
+   "rang": "safed dial, hari sui",
+   "hilte_hisse": "sui ghoomti hai (saamne se), ruk sakti hai",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Velocity teer",
+   "asli_shakal": "chalti cheez se juda teer: lambaai = tezi, sir = disha",
+   "rang": "cyan",
+   "hilte_hisse": "lambaai badalti, sir palatta, zero par sirf bindu bachta",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "lambaai tezi ke anupaat mein",
+   "id": "abstract.velocity-teer"
+  },
+  {
+   "naam": "Sutra",
+   "asli_shakal": "formula ki likhawat (TeX), hissa-hissa banti",
+   "rang": "safed akshar; Δx narangi, Δt hara, v cyan",
+   "hilte_hisse": "hisse chamakte, ude, judte, sikudte, mitte",
+   "duniya": "Sutra ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.sutra"
+  },
+  {
+   "naam": "Camera",
+   "asli_shakal": "tripod par camera, sadak kinare",
+   "rang": "kaala, flash safed",
+   "hilte_hisse": "click par flash chamakta",
+   "duniya": "Camera wali sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.camera"
+  },
+  {
+   "naam": "Δt patti",
+   "asli_shakal": "samay ki rekha par do nishaanon ke beech ki patti",
+   "rang": "hari",
+   "hilte_hisse": "sikudti aur badhti; 0 ki or jaati par 0 ko nahi chhooti",
+   "duniya": "Limit ki patti",
+   "scale": "abstract",
+   "asli_naap": "jitna Δt (2 s se 0.001 s)",
+   "id": "abstract.δt-patti"
+  },
+  {
+   "naam": "Limit ka sawaal",
+   "asli_shakal": "chhota card 'v = ?'",
+   "rang": "safed card, cyan kinara",
+   "hilte_hisse": "raaste par chalta, do mein bant sakta",
+   "duniya": "Do raaste",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.limit-ka-sawaal"
+  },
+  {
+   "naam": "Position-time graph",
+   "asli_shakal": "do axes: khadi x(m) 0–20 m (har 2 m par nishaan), leti t(s) 2–6 s (har 0.5 s par nishaan), sire par teer",
+   "rang": "kaale axes, halki grid",
+   "hilte_hisse": "axes khud khinchte",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "x 0–20 m, t 2–6 s",
+   "id": "abstract.position-time-graph"
+  },
+  {
+   "naam": "Curve",
+   "asli_shakal": "x = 0.08 t³ ka curve, aage tez chadhta",
+   "rang": "neela",
+   "hilte_hisse": "khud banta hai",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "2 s par 0.64 m se 6 s par 17.28 m",
+   "id": "abstract.curve"
+  },
+  {
+   "naam": "P",
+   "asli_shakal": "curve par bindu (4 s, 5.12 m)",
+   "rang": "kaala bindu, label P",
+   "hilte_hisse": "nahi",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.p"
+  },
+  {
+   "naam": "P₁ aur P₂",
+   "asli_shakal": "curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m)",
+   "rang": "amber bindu",
+   "hilte_hisse": "curve par P ki or khiskte",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.p1-aur-p2"
+  },
+  {
+   "naam": "Chord",
+   "asli_shakal": "curve ke do bindu jodti seedhi rekha (secant)",
+   "rang": "amber",
+   "hilte_hisse": "sire curve par khiskte, rekha P ke gird ghoomti",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chord"
+  },
+  {
+   "naam": "Slope ka tikona",
+   "asli_shakal": "rekha ke saath tikona: khadi bhuja Δx, leti bhuja Δt",
+   "rang": "khadi bhuja narangi, leti hari",
+   "hilte_hisse": "rekha ke saath badalta",
+   "duniya": "Position-time graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.slope-ka-tikona"
+  },
+  {
+   "naam": "Chaanda",
+   "asli_shakal": "paardarshi protractor",
+   "rang": "paardarshi, kaale nishaan",
+   "hilte_hisse": "rekha par rakh kar kona naapta",
+   "duniya": "Position-time graph",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.chaanda"
+  },
+  {
+   "naam": "Pahaadi sadak",
+   "asli_shakal": "pahaad par chadhti seedhi sadak, bagal se",
+   "rang": "dhoosar sadak, hari pahaadi",
+   "hilte_hisse": "nahi",
+   "duniya": "Pahaadi sadak",
+   "scale": "roz",
+   "asli_naap": "100 m aage par 10 m oonchi",
+   "id": "roz.pahaadi-sadak"
+  },
+  {
+   "naam": "Paidal yatri",
+   "asli_shakal": "chalta hua insaan",
+   "rang": "neeli kameez",
+   "hilte_hisse": "pair chalte, mud sakta, pal bhar rukta",
+   "duniya": "Ghar aur dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.7 m",
+   "id": "roz.paidal-yatri"
+  },
+  {
+   "naam": "Table 2.1",
+   "asli_shakal": "BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row",
+   "rang": "safed khaane, kaale ank; aakhri column tikne par sunehra",
+   "hilte_hisse": "khaane bharte, rows judti, column chamakte",
+   "duniya": "Table 2.1",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.table-2-1"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "exam",
+    "ishaara"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "dikhna",
+   "shabd": "likhna",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khaali board par sutra likhne ki jagah ubhre; saath mein chhota exam-nishaan"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "dikhna",
+   "shabd": "v = lim",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sutra bade akshar mein hissa-hissa likha jaaye: v = lim(Δt→0) Δx/Δt"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "chamakna",
+   "shabd": "padhte hain",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "har hissa bolte hi chamke: v, barabar, limit, Δt tends to zero, Δx by Δt"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra",
+    "Δt patti"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Δt→0",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lim ke neeche Δt→0 chamke; uske paas chhoti hari Δt patti 0 ki or sikude"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "chamakna",
+   "shabd": "ratio",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lim ke daayein Δx/Δt chamke; lim se uski or chhota teer"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "dx/dt",
+   "raasta": "",
+   "badlaav": "lim(Δt→0) Δx/Δt ab dx/dt",
+   "dekhna": "lim(Δt→0) Δx/Δt sikud kar dx/dt ban jaaye; neeche padhne ki patti 'dee x by dee t'"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "wahi limit",
+   "raasta": "",
+   "badlaav": "dx/dt khul kar phir lim(Δt→0) Δx/Δt, phir wapas dx/dt",
+   "dekhna": "dx/dt khul kar phir lim(Δt→0) Δx/Δt dikhe aur wapas sikude; dono ke beech '=' chamke"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "naya shabd",
+    "exam"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "dikhna",
+   "shabd": "differential coefficient",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dx/dt ke neeche bade shabd 'DIFFERENTIAL COEFFICIENT'; phir chhota exam-nishaan aur 'derivative'"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra",
+    "Slope ka tikona"
+   ],
+   "kriya": "naapna",
+   "shabd": "(dx/dt) × dt",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "kone mein bahut chhota tikona: leti hari bhuja dt, khadi narangi bhuja dx; saath mein dx ≈ (dx/dt) × dt bane"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "chamakna",
+   "shabd": "coefficient",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "(dx/dt) × dt mein dt ke saath laga dx/dt chamke; label 'coefficient = gunak'"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Velocity teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "rate of change",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi ek pal par, uska cyan teer; bade shabd 'RATE OF CHANGE OF POSITION WITH RESPECT TO TIME'; 'dar' ude teer par"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Velocity teer",
+    "Ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "har second",
+   "raasta": "+20 m → aage",
+   "badlaav": "",
+   "dekhna": "gaadi ki halki parchhaai usi raftaar se 1 second aage jaaye; gaadi aur parchhaai ke beech 'dx/dt × 1 s'"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "sutra",
+   "duniya": "Sutra ka board",
+   "cheezein": [
+    "Sutra"
+   ],
+   "kriya": "chamakna",
+   "shabd": "kaise",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sutra ke saamne '= ?' ki khaali jagah chamke; sawaal chaal se"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "jawab",
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Do raaste",
+   "cheezein": [
+    "Limit ka sawaal",
+    "Position-time graph",
+    "Table 2.1"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "do raaston",
+   "raasta": "shuruaat → graph wala raasta; shuruaat → table wala raasta",
+   "badlaav": "",
+   "dekhna": "'v = ?' ka card do mein bante: ek baayein graph wale raaste par chale, ek daayein table wale par; 'graphically' graph par, 'numerically' table par"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Do raaste",
+   "cheezein": [
+    "Limit ka sawaal"
+   ],
+   "kriya": "dikhna",
+   "shabd": "chaar kadam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dono raaston par ek saath chaar padaav 1, 2, 3, 4 ubhrein, dono taraf ek jaise"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Do raaste",
+   "cheezein": [
+    "Limit ka sawaal",
+    "Δt patti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "pal chuno",
+   "raasta": "padaav 1 → padaav 2",
+   "badlaav": "",
+   "dekhna": "card padaav 1 par: samay patti par 4 s ka pin; padaav 2 par: pin ke dono taraf barabar hari patti aur average ka number"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Do raaste",
+   "cheezein": [
+    "Limit ka sawaal",
+    "Δt patti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chhota karte jao",
+   "raasta": "padaav 3 → padaav 4 → manzil: v",
+   "badlaav": "",
+   "dekhna": "padaav 3: hari patti sikude; padaav 4: number ek maan par tike aur card manzil 'v' par pahunche"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "yaad",
+    "misaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Camera wali sadak",
+   "cheezein": [
+    "Camera",
+    "Position-time graph",
+    "Table 2.1"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "click paas",
+   "raasta": "3 s → 4 s; 5 s → 4 s",
+   "badlaav": "",
+   "dekhna": "camera ke click 4 s ki or paas aayein; phir wahi chaal do chhote khaanon mein: graph par do bindu paas aayein, table mein Δt chhota hota"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Seedhi sadak par gaadi: har pal uski position",
+   "cheezein": [
+    "Gaadi",
+    "Seedhi sadak",
+    "Position-time graph"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chal rahi",
+   "raasta": "O → aage",
+   "badlaav": "",
+   "dekhna": "neeche laal gaadi seedhi sadak par chale; upar khaali graph aaye: leti axis time, khadi axis position",
+   "dekha_se": "Sadak aur graph"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Seedhi sadak par gaadi: har pal uski position",
+   "cheezein": [
+    "Gaadi",
+    "Position-time graph"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ek point",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "har tik par gaadi ki jagah se khadi lakeer upar jaaye aur graph par ek bindu lage",
+   "dekha_se": "Sadak aur graph"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Manch: Seedhi sadak par gaadi: har pal uski position",
+   "cheezein": [
+    "Position-time graph"
+   ],
+   "kriya": "dikhna",
+   "shabd": "leti axis",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "leti axis par 't' aur khadi axis par 'x' ke label, har ek apne shabd par chamke",
+   "dekha_se": "Sadak aur graph"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Seedhi sadak par gaadi: har pal uski position",
+   "cheezein": [
+    "Position-time graph",
+    "Curve"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "curve banta",
+   "raasta": "",
+   "badlaav": "alag-alag bindu ab ek neela curve",
+   "dekhna": "bindu ek ke baad ek jud kar neela curve ban jaaye",
+   "dekha_se": "Sadak aur graph"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "graph",
+   "duniya": "Pahaadi sadak",
+   "cheezein": [
+    "Pahaadi sadak",
+    "Slope ka tikona"
+   ],
+   "kriya": "naapna",
+   "shabd": "kitna upar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chadhti seedhi sadak ke neeche tikona: leti bhuja 'aage', khadi bhuja 'upar'"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "graph",
+   "duniya": "Pahaadi sadak",
+   "cheezein": [
+    "Paidal yatri",
+    "Pahaadi sadak",
+    "Slope ka tikona"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "100 m aage",
+   "raasta": "dhalaan ke neeche → dhalaan ke upar (100 m aage, 10 m upar)",
+   "badlaav": "",
+   "dekhna": "yatri pahaadi sadak par chale; leti naap '100 m aage', khadi naap '10 m upar'; 'slope = 10 ÷ 100'"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "matlab",
+    "kyun"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Position-time graph",
+    "Slope ka tikona"
+   ],
+   "kriya": "naapna",
+   "shabd": "slope Δx/Δt",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "graph ki ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Slope ka tikona",
+    "Sutra"
+   ],
+   "kriya": "naapna",
+   "shabd": "units se",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "tikone ki narangi bhuja par 'm', hari par 's'; dono ud kar 'm s⁻¹' banein"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Slope ka tikona",
+    "Chaanda"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "scale badlo",
+   "raasta": "",
+   "badlaav": "scale khinchne se rekha ka kona badla, Δx/Δt wahi raha",
+   "dekhna": "ek hi rekha do graph par alag scale se: chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Sadak aur graph",
+   "cheezein": [
+    "Gaadi",
+    "Displacement teer",
+    "Position-time graph"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ulti disha",
+   "raasta": "aage → O",
+   "badlaav": "",
+   "dekhna": "graph par rekha neeche gire, Δx ki narangi bhuja neeche ki or (minus); neeche gaadi O ki or ulti chale"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "P",
+    "Curve"
+   ],
+   "kriya": "dikhna",
+   "shabd": "point P",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "t = 4 s se khadi patli lakeer curve tak jaaye; wahan bindu 'P' lage"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Δt patti",
+    "P"
+   ],
+   "kriya": "naapna",
+   "shabd": "3 s se 5 s",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "t axis par 3 s se 5 s tak hari patti, theek beech mein 4 s ka nishaan; label 'Δt = 2 s'"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Δt patti",
+    "P"
+   ],
+   "kriya": "dikhna",
+   "shabd": "centred",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd 'CENTRED AT t = 4 s'; 'centred' ude patti ke beech wale 4 s par"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "P₁ aur P₂",
+    "Chord",
+    "Curve"
+   ],
+   "kriya": "dikhna",
+   "shabd": "P₁P₂",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "3 s par P₁ aur 5 s par P₂ ke bindu curve par lagein; phir amber seedhi rekha P₁ se P₂ tak khinche"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Chord",
+    "Curve"
+   ],
+   "kriya": "dikhna",
+   "shabd": "chord",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd 'CHORD' aur 'SECANT' ude amber rekha par"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "graph",
+   "duniya": "Position-time graph",
+   "cheezein": [
+    "Chord",
+    "Slope ka tikona",
+    "P"
+   ],
+   "kriya": "naapna",
+   "shabd": "slope",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chord par tikona: Δx = 7.84 m, Δt = 2 s; '3.92 m s⁻¹ = average (3–5 s)'; P par '4 s ki velocity' ke saath ✕"
+  }
+ ]
+}

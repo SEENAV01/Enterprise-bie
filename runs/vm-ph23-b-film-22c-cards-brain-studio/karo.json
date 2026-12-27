@@ -1,0 +1,294 @@
+{
+ "schema": "bie.karo/1",
+ "duniya": {
+  "Sutra ka board": {
+   "tasveer": "slate",
+   "cheezein": [
+    {"naam": "Sutra", "card": "naap.board", "x": 42, "y": 37,
+     "maan": {"chaudai": 60, "unchai": 7.5, "aks": 4.4, "panktiyan": 3, "rang": "gold", "dikhe": 0}},
+    {"naam": "Δt rekha", "card": "naap.rekha", "x": 42, "y": 73,
+     "maan": {"se": 0, "tak": 2, "kadam": 0.5, "chaudai": 40, "ank": 1, "naam": "Δt (s)", "dikhe": 0}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "Δt rekha",
+     "maan": {"shuru": 0, "lambai": 2, "mota": 2, "naam": "Δt", "ikai": "s", "rang": "green", "dikhe": 0}},
+    {"naam": "chhota graph", "card": "naap.graph", "x": 86, "y": 40,
+     "maan": {"x_se": 0, "x_tak": 1, "x_kadam": 10, "y_se": 0, "y_tak": 1, "y_kadam": 10, "chaudai": 14, "unchai": 12,
+              "x_naam": "t", "y_naam": "x", "jaali": 0, "dikhe": 0}},
+    {"naam": "chhoti rekha", "card": "naap.vakra", "par": "chhota graph",
+     "maan": {"a": 0, "b": 0.8, "c": 0, "d": 0, "se": 0.05, "tak": 0.95, "rang": "cyan", "dikhe": 0}},
+    {"naam": "Slope ka tikona", "card": "naap.tikona", "par": "chhota graph",
+     "maan": {"x1": 0.2, "y1": 0.16, "x2": 0.8, "y2": 0.64, "aage_naam": "dt", "upar_naam": "dx", "ank": 0,
+              "rang": "#ff8c1a", "dikhe": 0}}
+   ]
+  },
+  "Seedhi sadak": {
+   "tasveer": "",
+   "chhupao": ["Ghadi"],
+   "cheezein": [
+    {"naam": "Ghadi", "card": "naap.ghadi", "x": 14, "y": 25,
+     "maan": {"pal": 0, "chakkar": 60, "naam": "t", "rang": "green", "size": 0.65}},
+    {"naam": "Velocity teer", "card": "naap.teer", "x": 68.6, "y": 70,
+     "maan": {"maan": 0, "per": 1.5, "disha": 0, "naam": "dar", "ank": 0, "mota": 0.9, "rang": "cyan", "dikhe": 0}}
+   ]
+  },
+  "Do raaste": {
+   "tasveer": "",
+   "chhupao": ["Δt patti"],
+   "cheezein": [
+    {"naam": "samay patti", "card": "naap.rekha", "x": 79, "y": 63.8,
+     "maan": {"se": 2, "tak": 6, "kadam": 1, "chaudai": 14, "ank": 1, "naam": "", "rang": "ink"}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "samay patti",
+     "maan": {"shuru": 3, "lambai": 2, "mota": 1.4, "naam": "Δt", "ikai": "s", "rang": "green", "dikhe": 0}},
+    {"naam": "pal", "card": "naap.bindu", "par": "samay patti",
+     "maan": {"maan": 4, "ank": 0, "naam": "", "bada": 0.8, "rang": "gold", "dikhe": 0}},
+    {"naam": "average", "card": "naap.bhaag", "x": 79, "y": 47,
+     "maan": {"upar_naam": "Δx", "neeche_naam": "Δt", "upar_ikai": "m", "neeche_ikai": "s", "ikai": "m/s", "jawab": 1,
+              "rang": "gold", "size": 0.5, "dikhe": 0},
+     "jod": {"upar": "3.84 * {Δt patti.lambai} + 0.02 * pow({Δt patti.lambai}, 3)", "neeche": "{Δt patti.lambai}"}}
+   ]
+  },
+  "Camera wali sadak": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "samay patti", "card": "naap.rekha", "x": 50, "y": 78.5,
+     "maan": {"se": 2, "tak": 6, "kadam": 0.5, "chaudai": 77.2, "ank": 0, "naam": "", "rang": "ink"}},
+    {"naam": "4 s", "card": "naap.nishan", "par": "samay patti",
+     "maan": {"maan": 4, "naam": "4 s", "ank": 0, "lamba": 4, "rang": "gold"}},
+    {"naam": "pehli click", "card": "naap.bindu", "par": "samay patti",
+     "maan": {"maan": 3, "ank": 1, "naam": "", "bada": 0.9, "rang": "red"}},
+    {"naam": "doosri click", "card": "naap.bindu", "par": "samay patti",
+     "maan": {"maan": 5, "ank": 1, "naam": "", "bada": 0.9, "rang": "red"}}
+   ]
+  },
+  "Pahaadi sadak": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "Slope ka tikona", "card": "naap.rekha", "x": 49, "y": 74.5,
+     "maan": {"se": 0, "tak": 100, "kadam": 100, "chaudai": 78, "ank": 0, "naam": "", "dikhe": 0}}
+   ]
+  },
+  "Position-time graph": {
+   "tasveer": "neela",
+   "cheezein": [
+    {"naam": "Position-time graph", "card": "naap.graph", "x": 40, "y": 50,
+     "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 0.5, "y_se": 0, "y_tak": 20, "y_kadam": 4, "chaudai": 60, "unchai": 28,
+              "x_naam": "t (s)", "y_naam": "x (m)", "jaali": 1}},
+    {"naam": "t axis", "card": "naap.rekha", "x": 40, "y": 74.89,
+     "maan": {"se": 2, "kadam": 0.5, "chaudai": 60, "ank": 0, "naam": "", "dikhe": 0},
+     "jod": {"tak": "{Position-time graph.x_tak}"}},
+    {"naam": "Curve", "card": "naap.vakra", "par": "Position-time graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "se": 2, "tak": 6, "naam": "", "rang": "cyan"}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "t axis",
+     "maan": {"shuru": 3, "lambai": 2, "mota": 0.8, "naam": "Δt", "ikai": "s", "ank": 1, "rang": "green", "dikhe": 0}},
+    {"naam": "P", "card": "naap.bindu", "par": "Position-time graph",
+     "maan": {"maan": 4, "uncha": 5.12, "naam": "P", "ank": 0, "rang": "white", "dikhe": 0}},
+    {"naam": "P₁", "card": "naap.bindu", "par": "Position-time graph",
+     "maan": {"maan": 3, "uncha": 2.16, "naam": "P₁", "ank": 0, "rang": "gold", "dikhe": 0}},
+    {"naam": "P₂", "card": "naap.bindu", "par": "Position-time graph",
+     "maan": {"maan": 5, "uncha": 10, "naam": "P₂", "ank": 0, "rang": "gold", "dikhe": 0}},
+    {"naam": "Chord", "card": "naap.jeeva", "par": "Position-time graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "beech": 4, "gap": 2, "lamba": 0.5, "ank": 0, "ikai": "m s⁻¹",
+              "rang": "gold", "dikhe": 0}},
+    {"naam": "Slope ka tikona", "card": "naap.tikona", "par": "Position-time graph",
+     "maan": {"x1": 3, "y1": 2.16, "x2": 5, "y2": 10, "aage_naam": "Δt", "upar_naam": "Δx", "aage_ikai": "s",
+              "upar_ikai": "m", "ank": 0, "rang": "#ff8c1a", "dikhe": 0}},
+    {"naam": "4 s ki velocity", "card": "naap.dabba", "x": 26, "y": 52,
+     "maan": {"naam": "4 s ki velocity", "chaudai": 20, "unchai": 5, "rang": "red", "dikhe": 0}}
+   ]
+  },
+  "Sadak aur graph": {
+   "tasveer": "",
+   "chhupao": ["Displacement teer"],
+   "cheezein": [
+    {"naam": "t axis", "card": "naap.rekha", "x": 49.25, "y": 44.4,
+     "maan": {"se": 0, "tak": 1, "kadam": 1, "chaudai": 49.5, "ank": 0, "naam": "", "dikhe": 0}},
+    {"naam": "rekha ka shuru", "card": "naap.rekha", "x": 49.25, "y": 17.2,
+     "maan": {"se": 0, "tak": 1, "kadam": 1, "chaudai": 49.5, "ank": 0, "naam": "", "dikhe": 0}},
+    {"naam": "Displacement teer", "card": "naap.teer", "x": 77, "y": 79.5,
+     "maan": {"maan": 0, "per": 1, "disha": 0, "naam": "Δx", "ank": 0, "mota": 0.9, "rang": "#ff8c1a", "dikhe": 0}}
+   ]
+  }
+ },
+ "lines": {
+  "1": [
+   {"badlo": "Sutra", "maan": {"dikhe": 1}, "shabd": "likhna"},
+   {"likho": "exam ki likhawat", "par": "Sutra: upar", "shabd": "exam"}
+  ],
+  "2": [
+   {"badlo": "Sutra", "maan": {"p1": "v | = | lim | Δt→0 | Δx/Δt"}, "shabd": "likhte"}
+  ],
+  "3": [
+   {"badlo": "Sutra", "maan": {"roshan_p": 1, "roshan_t": 1}, "shabd": "v"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 2}, "shabd": "barabar"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 3}, "shabd": "limit"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 4}, "shabd": "tends"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 5}, "shabd": "by"}
+  ],
+  "4": [
+   {"badlo": "Sutra", "maan": {"roshan_p": 1, "roshan_t": 4}, "shabd": "neeche"},
+   {"badlo": "Δt rekha", "maan": {"dikhe": 1}, "shabd": "Δt"},
+   {"badlo": "Δt patti", "maan": {"dikhe": 1}, "shabd": "Δt"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.01}, "shabd": "zero"}
+  ],
+  "5": [
+   {"badlo": "Δt rekha", "maan": {"dikhe": 0}, "shabd": "Aur"},
+   {"badlo": "Δt patti", "maan": {"dikhe": 0}, "shabd": "Aur"},
+   {"badlo": "Sutra", "maan": {"roshan_p": 1, "roshan_t": 5}, "shabd": "ratio"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 3}, "shabd": "limit"}
+  ],
+  "6": [
+   {"badlo": "Sutra", "maan": {"roshan_p": 1, "roshan_t": 0}, "shabd": "limit"},
+   {"badlo": "Sutra", "maan": {"p2": "v | = | dx/dt", "roshan_p": 2, "roshan_t": 3}, "shabd": "dx"},
+   {"likho": "dee x by dee t", "par": "Sutra: neeche", "shabd": "padhte"}
+  ],
+  "7": [
+   {"badlo": "Sutra", "maan": {"roshan_p": 1, "roshan_t": 0}, "shabd": "wahi"},
+   {"badlo": "Sutra", "maan": {"roshan_p": 2, "roshan_t": 3}, "shabd": "chhote"}
+  ],
+  "8": [
+   {"bada": "DIFFERENTIAL COEFFICIENT", "shabd": "differential"},
+   {"likho": "exam: derivative", "par": "Sutra: neeche", "shabd": "derivative"}
+  ],
+  "9": [
+   {"badlo": "chhota graph", "maan": {"dikhe": 1}, "shabd": "samay"},
+   {"badlo": "chhoti rekha", "maan": {"dikhe": 1}, "shabd": "samay"},
+   {"badlo": "Slope ka tikona", "maan": {"dikhe": 1}, "shabd": "dt"},
+   {"badlo": "Sutra", "maan": {"p3": "dx | ≈ | (dx/dt) | × | dt", "roshan_p": 3, "roshan_t": 0}, "shabd": "lagbhag"}
+  ],
+  "10": [
+   {"badlo": "Sutra", "maan": {"roshan_p": 3, "roshan_t": 5}, "shabd": "dt"},
+   {"badlo": "Sutra", "maan": {"roshan_t": 3}, "shabd": "gunak"},
+   {"likho": "coefficient = gunak", "par": "Sutra: neeche", "shabd": "coefficient"}
+  ],
+  "11": [
+   {"badlo": "Velocity teer", "maan": {"dikhe": 1, "maan": 10}, "shabd": "pal"},
+   {"bada": "RATE OF CHANGE", "shabd": "rate"},
+   {"bada": "OF POSITION W.R.T. TIME", "shabd": "time"}
+  ],
+  "12": [
+   {"badlo": "Velocity teer", "maan": {"dikhe": 0}, "shabd": "Rate"},
+   {"chale": "Gaadi", "tak": "aage", "shabd": "chalti"},
+   {"badlo": "Ghadi", "maan": {"pal": 1}, "shabd": "gaadi"},
+   {"naap": ["+20 m", "aage"], "shabd": "chalti"},
+   {"likho": "dx/dt × 1 s", "par": "teer", "shabd": "chalti"}
+  ],
+  "13": [
+   {"badlo": "chhota graph", "maan": {"dikhe": 0}, "shabd": "Ab"},
+   {"badlo": "chhoti rekha", "maan": {"dikhe": 0}, "shabd": "Ab"},
+   {"badlo": "Slope ka tikona", "maan": {"dikhe": 0}, "shabd": "Ab"},
+   {"badlo": "Sutra", "maan": {"p2": "", "p3": "", "roshan_p": 0, "roshan_t": 0}, "shabd": "Ab"},
+   {"badlo": "Sutra", "maan": {"roshan_p": 1}, "shabd": "limit"}
+  ],
+  "14": [
+   {"likho": "v = ?", "par": "Limit ka sawaal", "shabd": "Limit"},
+   {"teer": ["shuruaat", "graph wala raasta"], "shabd": "graphically"},
+   {"likho": "graphically", "par": "graphically", "shabd": "graphically"},
+   {"teer": ["shuruaat", "table wala raasta"], "shabd": "numerically"},
+   {"likho": "numerically", "par": "numerically", "shabd": "numerically"}
+  ],
+  "15": [
+   {"chamke": "padaav 1", "shabd": "chaar"},
+   {"chamke": "padaav 2", "shabd": "kadam"},
+   {"chamke": "padaav 3", "shabd": "ek"},
+   {"chamke": "padaav 4", "shabd": "jaise"}
+  ],
+  "16": [
+   {"chamke": "padaav 1", "shabd": "Pehla"},
+   {"badlo": "pal", "maan": {"dikhe": 1}, "shabd": "pal"},
+   {"chamke": "padaav 2", "shabd": "doosra"},
+   {"badlo": "Δt patti", "maan": {"dikhe": 1}, "shabd": "barabar"},
+   {"badlo": "average", "maan": {"dikhe": 1}, "shabd": "average"}
+  ],
+  "17": [
+   {"chamke": "padaav 3", "shabd": "Teesra"},
+   {"badlo": "Δt patti", "maan": {"shuru": 3.9, "lambai": 0.2}, "shabd": "chhota"},
+   {"badlo": "Δt patti", "maan": {"shuru": 3.99, "lambai": 0.02}, "shabd": "jao"},
+   {"chamke": "padaav 4", "shabd": "chautha"},
+   {"chamke": "average: jawab", "shabd": "tikti"},
+   {"likho": "v = 3.84 m/s", "par": "manzil: v", "shabd": "maan"}
+  ],
+  "18": [
+   {"chamke": "Camera", "shabd": "camera"},
+   {"badlo": "pehli click", "maan": {"maan": 3.75}, "shabd": "click"},
+   {"badlo": "doosri click", "maan": {"maan": 4.25}, "shabd": "click"},
+   {"chamke": "Position-time graph", "shabd": "graph"},
+   {"chamke": "Table 2.1", "shabd": "numbers"}
+  ],
+  "23": [
+   {"teer": ["dhalaan ke neeche", "dhalaan ke upar (100 m aage, 10 m upar)"], "shabd": "rekha"},
+   {"naap": ["Slope ka tikona: 0", "Slope ka tikona: 100"], "shabd": "aage"},
+   {"likho": "aage", "par": "100 m aage", "shabd": "aage"},
+   {"naap": ["Slope ka tikona: 100", "dhalaan ke upar (100 m aage, 10 m upar)"], "shabd": "upar"},
+   {"likho": "upar", "par": "Slope ka tikona: 109.5", "shabd": "upar"}
+  ],
+  "24": [
+   {"teer": ["dhalaan ke neeche", "dhalaan ke upar (100 m aage, 10 m upar)"], "shabd": "chalo"},
+   {"naap": ["Slope ka tikona: 0", "Slope ka tikona: 100"], "shabd": "100"},
+   {"likho": "100 m aage", "par": "100 m aage", "shabd": "100"},
+   {"naap": ["Slope ka tikona: 100", "dhalaan ke upar (100 m aage, 10 m upar)"], "shabd": "10"},
+   {"likho": "10 m upar", "par": "Slope ka tikona: 109.5", "shabd": "10"},
+   {"formula": "\\text{slope} = \\dfrac{10}{100}", "par": "Pahaadi sadak", "shabd": "slope"}
+  ],
+  "25": [
+   {"badlo": "Slope ka tikona", "maan": {"dikhe": 1}, "shabd": "upar"},
+   {"badlo": "Chord", "maan": {"dikhe": 1}, "shabd": "rekha"},
+   {"formula": "\\text{slope} = \\dfrac{\\Delta x}{\\Delta t} = \\text{average velocity}", "par": "Position-time graph: upar", "shabd": "slope"}
+  ],
+  "26": [
+   {"badlo": "Slope ka tikona", "maan": {"upar_naam": "Δx (m)"}, "shabd": "metre"},
+   {"badlo": "Slope ka tikona", "maan": {"aage_naam": "Δt (s)"}, "shabd": "second"},
+   {"formula": "\\text{slope} = \\dfrac{\\text{m}}{\\text{s}} = \\text{m s}^{-1}", "par": "Position-time graph: upar", "shabd": "aata"}
+  ],
+  "27": [
+   {"badlo": "Slope ka tikona", "maan": {"ank": 1, "aage_naam": "Δt", "upar_naam": "Δx"}, "shabd": "Kaagaz"},
+   {"badlo": "Chord", "maan": {"ank": 1}, "shabd": "Kaagaz"},
+   {"badlo": "Position-time graph", "maan": {"x_tak": 10, "x_kadam": 1}, "shabd": "scale"},
+   {"chamke": "Chord: pehla", "shabd": "badal"},
+   {"likho": "kona ✕, Δx/Δt ✓", "par": "Position-time graph: upar", "shabd": "velocity"}
+  ],
+  "28": [
+   {"naap": ["rekha ka shuru: 0", "rekha ka shuru: 1"], "shabd": "neeche"},
+   {"naap": ["rekha ka shuru: 1", "t axis: 1"], "shabd": "Δx"},
+   {"likho": "Δx −", "par": "t axis: 1.08", "shabd": "Δx"},
+   {"likho": "slope −, velocity −", "par": "t axis: 0.3", "shabd": "slope"},
+   {"chale": "Gaadi", "tak": "O", "shabd": "gaadi"},
+   {"badlo": "Displacement teer", "maan": {"dikhe": 1, "maan": -57.5}, "shabd": "ulti"}
+  ],
+  "29": [
+   {"badlo": "Position-time graph", "maan": {"x_tak": 6, "x_kadam": 0.5}, "shabd": "Ab"},
+   {"badlo": "Slope ka tikona", "maan": {"dikhe": 0}, "shabd": "Ab"},
+   {"badlo": "Chord", "maan": {"dikhe": 0}, "shabd": "Ab"},
+   {"teer": ["t axis: 4", "P"], "shabd": "4"},
+   {"badlo": "P", "maan": {"dikhe": 1}, "shabd": "P"}
+  ],
+  "30": [
+   {"badlo": "Δt patti", "maan": {"dikhe": 1}, "shabd": "interval"},
+   {"chamke": "t axis: 4", "shabd": "beech"},
+   {"chamke": "t axis: 3", "shabd": "3"},
+   {"chamke": "t axis: 5", "shabd": "5"}
+  ],
+  "31": [
+   {"bada": "CENTRED AT t = 4 s", "shabd": "centred"},
+   {"chamke": "t axis: 4", "shabd": "4"}
+  ],
+  "32": [
+   {"badlo": "P₁", "maan": {"dikhe": 1}, "shabd": "P₁"},
+   {"teer": ["t axis: 3", "P₁"], "shabd": "3"},
+   {"badlo": "P₂", "maan": {"dikhe": 1}, "shabd": "P₂"},
+   {"teer": ["t axis: 5", "P₂"], "shabd": "5"},
+   {"badlo": "Chord", "maan": {"dikhe": 1, "ank": 0}, "shabd": "rekha"}
+  ],
+  "33": [
+   {"chamke": "P₁", "shabd": "points"},
+   {"chamke": "P₂", "shabd": "points"},
+   {"bada": "CHORD / SECANT", "shabd": "chord"}
+  ],
+  "34": [
+   {"badlo": "Δt patti", "maan": {"ank": 0}, "shabd": "Toh"},
+   {"badlo": "Slope ka tikona", "maan": {"dikhe": 1}, "shabd": "slope"},
+   {"badlo": "Chord", "maan": {"ank": 1}, "shabd": "slope"},
+   {"formula": "\\bar{v}_{\\,3\\,\\text{s}\\,\\to\\,5\\,\\text{s}} = \\dfrac{7.84\\ \\text{m}}{2\\ \\text{s}} = 3.92\\ \\text{m s}^{-1}", "par": "Position-time graph: upar", "shabd": "average"},
+   {"badlo": "4 s ki velocity", "maan": {"dikhe": 1}, "shabd": "4"},
+   {"kaato": "4 s ki velocity: daayan sira", "shabd": "nahi"}
+  ]
+ }
+}

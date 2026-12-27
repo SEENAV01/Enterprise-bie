@@ -1,0 +1,78 @@
+{
+ "gaps": [],
+ "shots": 10,
+ "lines": 34,
+ "jagah": [],
+ "karo": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34
+ ],
+ "manch": [
+  "S6"
+ ],
+ "raftaar": {
+  "drishya_second": 23.0,
+  "sabse_lamba": 63.1
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S4 sentence 1: the line says a part 'nikalte' but nothing moves; show it on the part (acts)",
+   "S4 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S5: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ]
+ },
+ "fixes": [
+  "line 12 dekhna: \"gaadi ki halki parchhaai usi raftaar se 1 second aage jaaye; gaadi aur parchhaai ke beech 'dx/dt × 1 s'\" -> \"gaadi khud isi raftaar se 1 second aage chale aur ghadi ki hari sui 1 s ghoome; +20 m se aage tak naap 'dx/dt × 1 s'\"",
+  "line 25 dekhna: \"graph ki ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'\" -> \"curve ke do bindu jodti ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'\"",
+  "line 27 badlaav: 'scale khinchne se rekha ka kona badla, Δx/Δt wahi raha' -> 't ka scale badalne se rekha ka kona badla, Δx/Δt wahi raha'",
+  "line 27 dekhna: \"ek hi rekha do graph par alag scale se: chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'\" -> \"usi graph par usi tikone ki nakal, t ka scale badal kar: leti hari bhuja aadhi lambi (wahi Δt ab aadhe kaagaz par), khadi narangi bhuja wahi Δx; chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'\""
+ ],
+ "sawaal": {
+  "asked": 32,
+  "passed": 20,
+  "failed": [
+   "L1: an exam line carries the exam mark — no star",
+   "L8: an exam line carries the exam mark — no star",
+   "L11: 'dar' is on the screen — 'dar' not shown",
+   "L18: the camera comes close — camera at 1.00",
+   "L21: 'aur khadi axis par' is on the screen — 'aur khadi axis par' not shown",
+   "L25: 'Δx' is on the screen — 'Δx' not shown",
+   "L25: 'Δt' is on the screen — 'Δt' not shown",
+   "L26: ', hari par' is on the screen — ', hari par' not shown",
+   "L26: '; dono ud kar' is on the screen — '; dono ud kar' not shown",
+   "L30: 'Δt = 2 s' is on the screen — 'Δt = 2 s' not shown",
+   "L34: '3.92 m s⁻¹ = average (3–5 s)' is on the screen — '3.92 m s⁻¹ = average (3–5 s)' not shown",
+   "L34: '4 s ki velocity' is on the screen — '4 s ki velocity' not shown"
+  ],
+  "unchecked": 41
+ }
+}

@@ -1,0 +1,808 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Sutra ka board": {
+   "picture": "sutra-board",
+   "type": "photo",
+   "at": {
+    "Sutra": [
+     50,
+     38
+    ],
+    "Δt patti": [
+     28,
+     52
+    ],
+    "dee x by dee t": [
+     50,
+     60
+    ],
+    "coefficient = gunak": [
+     30,
+     70
+    ],
+    "derivative": [
+     70,
+     70
+    ],
+    "Slope ka tikona": [
+     82,
+     21
+    ]
+   },
+   "clear": [
+    [
+     50,
+     20
+    ],
+    [
+     80,
+     48
+    ],
+    [
+     20,
+     30
+    ]
+   ]
+  },
+  "Seedhi sadak": {
+   "picture": "seedhi-sadak",
+   "type": "photo",
+   "at": {
+    "Gaadi": [
+     59,
+     71
+    ],
+    "+20 m": [
+     61.8,
+     79
+    ],
+    "aage": [
+     86.7,
+     79
+    ],
+    "Velocity teer": [
+     72.5,
+     71
+    ],
+    "teer": [
+     74,
+     68.5
+    ],
+    "Ghadi": [
+     14,
+     25
+    ]
+   },
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "laal hatchback car, bagal se, daayein ki or mukh",
+     "box": [
+      50.3,
+      63.5,
+      68.3,
+      78.5
+     ],
+     "inside": [
+      [
+       55,
+       70
+      ],
+      [
+       62,
+       68
+      ],
+      [
+       66.5,
+       73
+      ],
+      [
+       53.5,
+       75
+      ]
+     ],
+     "outside": [
+      [
+       59,
+       61
+      ],
+      [
+       46,
+       73
+      ],
+      [
+       71,
+       74
+      ],
+      [
+       59,
+       80.5
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "stopwatch ka gol dial, saamne se, hari sui 12 par",
+     "box": [
+      8.6,
+      14.8,
+      19.3,
+      35.2
+     ],
+     "inside": [
+      [
+       14,
+       25
+      ],
+      [
+       14,
+       18
+      ],
+      [
+       11,
+       29
+      ],
+      [
+       17,
+       22
+      ]
+     ],
+     "outside": [
+      [
+       14,
+       12
+      ],
+      [
+       6.5,
+       25
+      ],
+      [
+       21.5,
+       25
+      ],
+      [
+       14,
+       37.5
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     50,
+     20
+    ],
+    [
+     75,
+     38
+    ],
+    [
+     40,
+     45
+    ]
+   ]
+  },
+  "Do raaste": {
+   "picture": "do-raaste",
+   "type": "cutaway",
+   "at": {
+    "shuruaat": [
+     50,
+     13.5
+    ],
+    "Limit ka sawaal": [
+     50,
+     14.2
+    ],
+    "graph wala raasta": [
+     41.3,
+     44
+    ],
+    "table wala raasta": [
+     58.7,
+     44
+    ],
+    "padaav 1": [
+     50,
+     30.5
+    ],
+    "padaav 2": [
+     50,
+     39.5
+    ],
+    "padaav 3": [
+     50,
+     48.5
+    ],
+    "padaav 4": [
+     50,
+     57.5
+    ],
+    "manzil: v": [
+     50,
+     76.5
+    ],
+    "Position-time graph": [
+     22,
+     31.5
+    ],
+    "Table 2.1": [
+     78,
+     31.5
+    ],
+    "Δt patti": [
+     79,
+     63.8
+    ],
+    "graphically": [
+     22,
+     50
+    ],
+    "numerically": [
+     78,
+     50
+    ]
+   },
+   "parts": [
+    {
+     "id": "sawaal-card",
+     "name": "Limit ka sawaal",
+     "seen": "",
+     "looks": "chhota safed card, cyan kinara, plaza par",
+     "box": [
+      47,
+      10.6,
+      53,
+      17.7
+     ],
+     "inside": [
+      [
+       49,
+       14.2
+      ],
+      [
+       51.5,
+       14.2
+      ],
+      [
+       50,
+       12.2
+      ],
+      [
+       50,
+       16.2
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       7.5
+      ],
+      [
+       50,
+       20.5
+      ],
+      [
+       45.8,
+       14.2
+      ],
+      [
+       54.2,
+       14.2
+      ]
+     ]
+    },
+    {
+     "id": "dt-patti",
+     "name": "Δt patti",
+     "seen": "",
+     "looks": "safed ruler par chhoti hari patti",
+     "box": [
+      78.1,
+      62.4,
+      79.8,
+      65.2
+     ],
+     "inside": [
+      [
+       79,
+       63.8
+      ]
+     ],
+     "outside": [
+      [
+       76.5,
+       63.8
+      ],
+      [
+       81.5,
+       63.8
+      ],
+      [
+       79,
+       60.5
+      ],
+      [
+       79,
+       67.5
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     20,
+     64
+    ],
+    [
+     30,
+     12
+    ],
+    [
+     70,
+     12
+    ]
+   ]
+  },
+  "Camera wali sadak": {
+   "picture": "camera-sadak",
+   "type": "photo",
+   "at": {
+    "Camera": [
+     88,
+     43
+    ],
+    "3 s": [
+     30.7,
+     79
+    ],
+    "4 s": [
+     50,
+     79
+    ],
+    "5 s": [
+     69.3,
+     79
+    ],
+    "camera ki do click": [
+     [
+      30.7,
+      79
+     ],
+     [
+      69.3,
+      79
+     ]
+    ],
+    "click ka 4 s ki or paas aana": [
+     45,
+     79
+    ],
+    "click ke beech ka gap": [
+     60,
+     75.5
+    ],
+    "click ka beech ka gap": [
+     40,
+     75.5
+    ],
+    "do photo mein gaadi ka khiskaav": [
+     50,
+     30
+    ],
+    "gaadi ka khiskaav": [
+     31,
+     58
+    ],
+    "Position-time graph": [
+     17.5,
+     18
+    ],
+    "Table 2.1": [
+     86,
+     18
+    ],
+    "tika hua number": [
+     50,
+     40
+    ]
+   },
+   "flow": {
+    "what": "gaadi",
+    "points": [
+     [
+      28,
+      67
+     ],
+     [
+      50,
+      67
+     ],
+     [
+      72,
+      67
+     ],
+     [
+      94,
+      67
+     ]
+    ]
+   },
+   "clear": [
+    [
+     30,
+     40
+    ],
+    [
+     70,
+     38
+    ]
+   ]
+  },
+  "Pahaadi sadak": {
+   "picture": "pahaadi-sadak",
+   "type": "photo",
+   "at": {
+    "dhalaan ke neeche": [
+     10,
+     74.5
+    ],
+    "dhalaan ke upar (100 m aage, 10 m upar)": [
+     88,
+     56
+    ],
+    "Paidal yatri": [
+     15,
+     63
+    ],
+    "Pahaadi sadak": [
+     50,
+     65
+    ],
+    "Slope ka tikona": [
+     62,
+     68.5
+    ],
+    "aage": [
+     30,
+     78
+    ],
+    "100 m aage": [
+     60,
+     78
+    ],
+    "upar": [
+     91,
+     62
+    ],
+    "10 m upar": [
+     91,
+     69
+    ],
+    "slope = 10 ÷ 100": [
+     50,
+     22
+    ]
+   },
+   "levels": {
+    "dhalaan ke neeche": 74.5,
+    "dhalaan ke upar": 56
+   },
+   "parts": [
+    {
+     "id": "yatri",
+     "name": "Paidal yatri",
+     "seen": "side",
+     "looks": "neeli kameez wala aadmi, bagal se, daayein ki or chalta",
+     "box": [
+      10.8,
+      51.8,
+      18.6,
+      74.2
+     ],
+     "inside": [
+      [
+       15.2,
+       55
+      ],
+      [
+       14.6,
+       61
+      ],
+      [
+       13.4,
+       69
+      ],
+      [
+       16.8,
+       70
+      ]
+     ],
+     "outside": [
+      [
+       9.5,
+       58
+      ],
+      [
+       20.5,
+       58
+      ],
+      [
+       15,
+       49.5
+      ],
+      [
+       21,
+       72
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     30,
+     15
+    ],
+    [
+     72,
+     45
+    ]
+   ]
+  },
+  "Position-time graph": {
+   "picture": "xt-graph",
+   "type": "cutaway",
+   "at": {
+    "P": [
+     50.3,
+     54.5
+    ],
+    "P₁ aur P₂": [
+     [
+      33.3,
+      63.6
+     ],
+     [
+      67.4,
+      41
+     ]
+    ],
+    "Curve": [
+     76,
+     31
+    ],
+    "Chord": [
+     62,
+     44.6
+    ],
+    "amber rekha": [
+     56,
+     48.6
+    ],
+    "Slope ka tikona": [
+     56,
+     56.1
+    ],
+    "Δt": [
+     43,
+     66.8
+    ],
+    "s": [
+     57,
+     66.8
+    ],
+    "Δx": [
+     70.5,
+     51
+    ],
+    "m": [
+     70.5,
+     57.5
+    ],
+    "m s⁻¹": [
+     79,
+     57.5
+    ],
+    "Chaanda": [
+     38,
+     62
+    ],
+    "Δt patti": [
+     [
+      33.3,
+      70
+     ],
+     [
+      67.4,
+      70
+     ]
+    ],
+    "patti ka beech wale 4 s": [
+     50.3,
+     70
+    ],
+    "Δt = 2 s": [
+     50.3,
+     74.5
+    ],
+    "4 s ki velocity": [
+     41,
+     47
+    ],
+    "Sutra": [
+     26,
+     45
+    ],
+    "Position-time graph": [
+     50,
+     38
+    ],
+    "slope = Δx/Δt = average velocity": [
+     50,
+     14
+    ],
+    "3.92 m s⁻¹ = average (3–5 s)": [
+     50,
+     21
+    ],
+    "kona ✕, Δx/Δt ✓": [
+     50,
+     28
+    ]
+   },
+   "levels": {
+    "P₁": 63.6,
+    "P₂": 41
+   },
+   "clear": [
+    [
+     28,
+     25
+    ],
+    [
+     80,
+     62
+    ]
+   ]
+  },
+  "Sadak aur graph": {
+   "picture": "sadak-graph",
+   "type": "photo",
+   "at": {
+    "Position-time graph": [
+     50,
+     26
+    ],
+    "Gaadi": [
+     76.5,
+     67.5
+    ],
+    "aage": [
+     83.7,
+     76.5
+    ],
+    "O": [
+     19,
+     67.5
+    ],
+    "Displacement teer": [
+     48,
+     79.5
+    ]
+   },
+   "parts": [
+    {
+     "id": "gaadi2",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "laal hatchback car, bagal se, baayein ki or mukh",
+     "box": [
+      67,
+      60.5,
+      86,
+      74.5
+     ],
+     "inside": [
+      [
+       72,
+       66
+      ],
+      [
+       79.5,
+       65
+      ],
+      [
+       82.5,
+       71
+      ],
+      [
+       70.5,
+       71
+      ]
+     ],
+     "outside": [
+      [
+       76,
+       58.5
+      ],
+      [
+       64.5,
+       71
+      ],
+      [
+       88.5,
+       71
+      ],
+      [
+       76,
+       76
+      ]
+     ]
+    },
+    {
+     "id": "dx-teer",
+     "name": "Displacement teer",
+     "seen": "",
+     "looks": "narangi teer zameen par, sir baayein khambe ki or",
+     "box": [
+      19,
+      77.8,
+      77.5,
+      81.2
+     ],
+     "inside": [
+      [
+       22,
+       79.5
+      ],
+      [
+       35,
+       79.5
+      ],
+      [
+       55,
+       79.5
+      ],
+      [
+       74,
+       79.5
+      ]
+     ],
+     "outside": [
+      [
+       48,
+       76.6
+      ],
+      [
+       48,
+       83
+      ],
+      [
+       17,
+       79.5
+      ],
+      [
+       80.5,
+       79.5
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     45,
+     58
+    ],
+    [
+     92,
+     38
+    ]
+   ]
+  }
+ }
+}

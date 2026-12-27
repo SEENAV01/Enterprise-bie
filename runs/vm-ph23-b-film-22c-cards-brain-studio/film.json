@@ -1,0 +1,5661 @@
+{
+ "title": "Instantaneous velocity and speed",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Sutra ka board",
+   "key": "Ab is limit ko likhna seekhte hain, kyunki exam mein yahi likhawat aati hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Sutra ka board",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Sutra ka board. Gehra saaf board, beech mein bada sutra; uske neeche padhne ki patti; kone mein chhota tikona jab dt, dx ki baat ho. Sutra: formula ki likhawat (TeX), hissa-hissa banti, safed akshar; Δx narangi, Δt hara, v cyan. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab is limit ko likhna seekhte hain, kyunki exam mein yahi likhawat aati hai.",
+     "voice": "अब इस लिमिट को लिखना सीखते हैं, क्योंकि एग्ज़ाम में यही लिखावट आती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo1-1",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         6.9
+        ]
+       ],
+       "text": "exam ki likhawat",
+       "style": "ink",
+       "on": "exam"
+      },
+      {
+       "id": "exam1",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "likhna",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Hum likhte hain: v = lim Δt→0 Δx/Δt.",
+     "voice": "हम लिखते हैं: वी बराबर लिम, डेल्टा टी ऐरो ज़ीरो, डेल्टा एक्स बाय डेल्टा टी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo1-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "v | = | lim | Δt→0 | Δx/Δt"
+       },
+       "on": "likhte",
+       "ms": 1753
+      }
+     ]
+    },
+    {
+     "roman": "Aur padhte hain: v barabar limit, Δt tends to zero, Δx by Δt.",
+     "voice": "और पढ़ते हैं: वी बराबर लिमिट, डेल्टा टी टेंड्स टू ज़ीरो, डेल्टा एक्स बाय डेल्टा टी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 1
+       },
+       "on": "padhte",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 2
+       },
+       "on": "barabar",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 3
+       },
+       "on": "limit",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 4
+       },
+       "on": "tends",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 5
+       },
+       "on": "zero",
+       "ms": 2444
+      }
+     ]
+    },
+    {
+     "roman": "lim ke neeche ka Δt→0 batata hai ki Δt zero ki taraf ja raha hai.",
+     "voice": "लिम के नीचे का डेल्टा टी टेंड्स टू ज़ीरो बताता है कि डेल्टा टी ज़ीरो की तरफ़ जा रहा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 4
+       },
+       "on": "neeche",
+       "ms": 2600
+      },
+      {
+       "thing": "Δt rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "Δt",
+       "ms": 500
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "Δt",
+       "ms": 500
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.01
+       },
+       "on": "zero",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Aur jo ratio uske daayein hai, hum usi ki limit le rahe hain.",
+     "voice": "और जो रेशियो उसके दाएँ है, हम उसी की लिमिट ले रहे हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt rekha",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Aur",
+       "ms": 500
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Aur",
+       "ms": 500
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 5
+       },
+       "on": "ratio",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 3
+       },
+       "on": "limit",
+       "ms": 2444
+      }
+     ],
+     "names": [
+      {
+       "on": "daayein",
+       "x": 72.0,
+       "y": 37.0
+      }
+     ]
+    },
+    {
+     "roman": "Calculus ki bhasha mein isi limit ko chhote mein dx/dt likhte hain, aur padhte hain 'dee x by dee t'.",
+     "voice": "कैलकुलस की भाषा में इसी लिमिट को छोटे में डी एक्स बाय डी टी लिखते हैं, और पढ़ते हैं, डी एक्स बाय डी टी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo6-2",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         70.1
+        ]
+       ],
+       "text": "dee x by dee t",
+       "style": "ink",
+       "on": "padhte"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 0
+       },
+       "on": "limit",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "v | = | dx/dt",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "dx",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Toh dx/dt koi naya hisaab nahi hai; yeh wahi limit hai, bas chhote naam se.",
+     "voice": "तो डी एक्स बाय डी टी कोई नया हिसाब नहीं है; यह वही लिमिट है, बस छोटे नाम से।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo6-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 0
+       },
+       "on": "wahi",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "chhote",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Hum dx/dt ko x ka t ke saath differential coefficient kehte hain, aur exam mein iska aam naam derivative hai.",
+     "voice": "हम डी एक्स बाय डी टी को एक्स का टी के साथ डिफ़रेंशियल कोएफ़िशिएंट कहते हैं, और एग्ज़ाम में इसका आम नाम डेरिवेटिव है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "DIFFERENTIAL COEFFICIENT",
+       "do": "show",
+       "on": "differential",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo8-1",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         70.1
+        ]
+       ],
+       "text": "exam: derivative",
+       "style": "ink",
+       "on": "derivative"
+      },
+      {
+       "id": "exam8",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Naam ka raaz yeh hai: bahut chhote samay dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai.",
+     "voice": "नाम का राज़ यह है: बहुत छोटे समय डी टी में एक्स का छोटा बदलाव डी एक्स, लगभग डी एक्स बाय डी टी, गुणा डी टी होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "DIFFERENTIAL COEFFICIENT",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo8-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "chhota graph",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "samay",
+       "ms": 500
+      },
+      {
+       "thing": "chhoti rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "samay",
+       "ms": 500
+      },
+      {
+       "thing": "Slope ka tikona",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "dt",
+       "ms": 500
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "dx | ≈ | (dx/dt) | × | dt",
+        "roshan_p": 3,
+        "roshan_t": 0
+       },
+       "on": "lagbhag",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "dt ke saath laga yeh gunak, yaani coefficient, hi differential coefficient hai.",
+     "voice": "डी टी के साथ लगा यह गुणक, यानी कोएफ़िशिएंट, ही डिफ़रेंशियल कोएफ़िशिएंट है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo10-2",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         70.1
+        ]
+       ],
+       "text": "coefficient = gunak",
+       "style": "ink",
+       "on": "coefficient"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 3,
+        "roshan_t": 5
+       },
+       "on": "dt",
+       "ms": 2306
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 3
+       },
+       "on": "gunak",
+       "ms": 2306
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 42.0,
+     "y": 20.8125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 60,
+      "unchai": 7.5,
+      "aks": 4.4,
+      "panktiyan": 3,
+      "naam": "",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_t": 0,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Δt rekha",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 42.0,
+     "y": 41.0625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 0,
+      "tak": 2,
+      "kadam": 0.5,
+      "chaudai": 40,
+      "ank": 1,
+      "naam": "Δt (s)",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "Δt rekha",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "shuru": 0,
+      "lambai": 2,
+      "mota": 2,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 86.0,
+     "y": 22.5,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 1,
+      "x_kadam": 10,
+      "y_se": 0,
+      "y_tak": 1,
+      "y_kadam": 10,
+      "chaudai": 14,
+      "unchai": 12,
+      "x_naam": "t",
+      "y_naam": "x",
+      "jaali": 0
+     }
+    },
+    {
+     "naam": "chhoti rekha",
+     "card": "naap.vakra",
+     "par": "chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0.8,
+      "c": 0,
+      "d": 0,
+      "se": 0.05,
+      "tak": 0.95,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Slope ka tikona",
+     "card": "naap.tikona",
+     "par": "chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "x1": 0.2,
+      "y1": 0.16,
+      "x2": 0.8,
+      "y2": 0.64,
+      "aage_naam": "dt",
+      "upar_naam": "dx",
+      "aage_ikai": "s",
+      "upar_ikai": "m",
+      "ank": 0,
+      "rang": "#ff8c1a"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S2",
+   "title": "Seedhi sadak",
+   "key": "Iska arth hai us pal position ke badalne ki dar; ise rate of change of position with respect to time kehte hain.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 58 to y 70, with a dashed white centre stripe; flat green grass on both sides, a soft distant tree line low on the horizon at y 40 to 46, and clear pale blue sky above. Along the road's near edge, small white painted tick marks evenly spaced every 11.5 % of the width (at x 12, 23.5, 35, 46.5, 58, 69.5, 81), every second one a little longer (x 12, 35, 58, 81): a number line on the road, its zero at x 12. On the far grass verge at x 12 a single slim grey electric pole standing from its base at y 58 up to y 40, behind the road (the origin); nothing else stands on the verges. A small red hatchback car seen exactly from the side, facing RIGHT, its two visible wheels on the road at y 68, its body from x 53 to x 63 and from y 60 to y 68 (centre x 58 y 64, right over the tick at x 58); the car whole and sharp, nothing in front of it and nothing on the road ahead of it. The road ahead from x 64 to x 88 is open and empty. In the sky at the upper left, as a clean graphic element, a chrome stopwatch shown exactly face-on, round, its centre at x 14 y 20 and about 10 % of the picture wide (x 9 to 19, y 11 to 29): a plain white dial with small black tick marks only, one long green hand pointing straight up to 12, a small crown button on top. The sky at the upper middle (x 28 to 86, y 6 to 34) is empty. The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing drawn or written there): Gaadi at x 58 y 64; +20 m at the tick x 58 y 70; aage at the tick x 81 y 70; the Velocity teer (the teer) in the clear air just ahead of the car's front, x 64 to 72, y 62 to 66, its point at x 68 y 64; Ghadi at x 14 y 20. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Gaadi",
+      "looks": "laal hatchback car, bagal se, daayein ki or mukh",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "ghadi",
+      "name": "Ghadi",
+      "looks": "stopwatch ka gol dial, saamne se, hari sui 12 par",
+      "seen": "front",
+      "state": 0,
+      "hide": true
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Iska arth hai us pal position ke badalne ki dar; ise rate of change of position with respect to time kehte hain.",
+     "voice": "इसका अर्थ है उस पल पोज़ीशन के बदलने की दर; इसे रेट ऑफ़ चेंज ऑफ़ पोज़ीशन विद रिस्पेक्ट टू टाइम कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RATE OF CHANGE",
+       "do": "show",
+       "on": "rate",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "OF POSITION W.R.T. TIME",
+       "do": "show",
+       "on": "time",
+       "x": 50.0,
+       "y": 50.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Velocity teer",
+       "maan": {
+        "dikhe": 1,
+        "maan": 10
+       },
+       "on": "pal",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi raftaar se chalti rahe.",
+     "voice": "रेट इसलिए, क्योंकि यह बताता है कि हर सेकंड में पोज़ीशन कितनी बदलेगी, अगर गाड़ी इसी रफ़्तार से चलती रहे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "go",
+       "toward": [
+        86.7,
+        71.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RATE OF CHANGE",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "OF POSITION W.R.T. TIME",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 50.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo12-3",
+       "kind": "measure",
+       "points": [
+        [
+         61.8,
+         79.0
+        ],
+        [
+         86.7,
+         79.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chalti",
+       "hand": true
+      },
+      {
+       "id": "karo12-4",
+       "kind": "text",
+       "points": [
+        [
+         74.0,
+         60.5
+        ]
+       ],
+       "text": "dx/dt × 1 s",
+       "style": "ink",
+       "on": "chalti"
+      },
+      {
+       "id": "ghadi12",
+       "kind": "ring",
+       "points": [
+        [
+         14.0,
+         25.0
+        ],
+        [
+         18.0,
+         25.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "second"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Velocity teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "gaadi",
+       "ms": 500
+      },
+      {
+       "thing": "Ghadi",
+       "maan": {
+        "pal": 1
+       },
+       "on": "gaadi",
+       "ms": 2600,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "gaadi",
+       "x": 59.0,
+       "y": 71.0,
+       "poly": [
+        [
+         58.1,
+         66.1
+        ],
+        [
+         58.8,
+         66.1
+        ],
+        [
+         60.0,
+         66.7
+        ],
+        [
+         61.1,
+         67.5
+        ],
+        [
+         62.0,
+         68.6
+        ],
+        [
+         63.0,
+         70.3
+        ],
+        [
+         63.1,
+         71.1
+        ],
+        [
+         63.0,
+         76.1
+        ],
+        [
+         62.8,
+         76.4
+        ],
+        [
+         58.6,
+         76.1
+        ],
+        [
+         58.1,
+         75.6
+        ],
+        [
+         58.0,
+         70.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "ghadi ka takhta",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 14.0,
+     "y": 21.8,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "naam": "",
+      "neeche": "",
+      "chaudai": 10,
+      "unchai": 5,
+      "roshan": 0,
+      "rang": "grey"
+     }
+    },
+    {
+     "naam": "Ghadi",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 14.0,
+     "y": 14.0625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 0.65,
+      "pal": 0,
+      "chakkar": 60,
+      "naam": "t",
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Velocity teer",
+     "card": "naap.teer",
+     "par": "",
+     "x": 68.6,
+     "y": 39.375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 0,
+      "per": 1.5,
+      "disha": 0,
+      "naam": "dar",
+      "ikai": "m/s",
+      "ank": 0,
+      "mota": 0.9,
+      "rang": "cyan"
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      58.0,
+      66.1,
+      63.1,
+      76.4
+     ],
+     [
+      50.3,
+      63.5,
+      68.3,
+      78.5
+     ]
+    ],
+    "subject": [
+     58.0,
+     66.1,
+     63.1,
+     76.4
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Sutra ka board",
+   "key": "Ab asli sawaal: yeh limit nikalte kaise hain?",
+   "covers": [],
+   "place": "Sutra ka board",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Sutra ka board. Gehra saaf board, beech mein bada sutra; uske neeche padhne ki patti; kone mein chhota tikona jab dt, dx ki baat ho. Sutra: formula ki likhawat (TeX), hissa-hissa banti, safed akshar; Δx narangi, Δt hara, v cyan. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab asli sawaal: yeh limit nikalte kaise hain?",
+     "voice": "अब असली सवाल: यह लिमिट निकालते कैसे हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "chhota graph",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Ab",
+       "ms": 500
+      },
+      {
+       "thing": "chhoti rekha",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Ab",
+       "ms": 500
+      },
+      {
+       "thing": "Slope ka tikona",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Ab",
+       "ms": 500
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "",
+        "p3": "",
+        "roshan_p": 0,
+        "roshan_t": 0
+       },
+       "on": "Ab",
+       "ms": 1753
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1
+       },
+       "on": "limit",
+       "ms": 1753
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 42.0,
+     "y": 20.8125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "chaudai": 60,
+      "unchai": 7.5,
+      "aks": 4.4,
+      "panktiyan": 3,
+      "naam": "",
+      "p1": "v | = | lim | Δt→0 | Δx/Δt",
+      "p2": "v | = | dx/dt",
+      "p3": "dx | ≈ | (dx/dt) | × | dt",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 3,
+      "roshan_t": 3,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Δt rekha",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 42.0,
+     "y": 41.0625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 0,
+      "tak": 2,
+      "kadam": 0.5,
+      "chaudai": 40,
+      "ank": 1,
+      "naam": "Δt (s)",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "Δt rekha",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "shuru": 0,
+      "lambai": 0.01,
+      "mota": 2,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 86.0,
+     "y": 22.5,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 1,
+      "x_kadam": 10,
+      "y_se": 0,
+      "y_tak": 1,
+      "y_kadam": 10,
+      "chaudai": 14,
+      "unchai": 12,
+      "x_naam": "t",
+      "y_naam": "x",
+      "jaali": 0
+     }
+    },
+    {
+     "naam": "chhoti rekha",
+     "card": "naap.vakra",
+     "par": "chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0.8,
+      "c": 0,
+      "d": 0,
+      "se": 0.05,
+      "tak": 0.95,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Slope ka tikona",
+     "card": "naap.tikona",
+     "par": "chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x1": 0.2,
+      "y1": 0.16,
+      "x2": 0.8,
+      "y2": 0.64,
+      "aage_naam": "dt",
+      "upar_naam": "dx",
+      "aage_ikai": "s",
+      "upar_ikai": "m",
+      "ank": 0,
+      "rang": "#ff8c1a"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S4",
+   "title": "Do raaste",
+   "key": "Limit nikalte hain do raaston se: graphically, yaani graph se, aur numerically, yaani numbers ki table se.",
+   "covers": [],
+   "place": "Do raaste",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum diorama model of a small road map, seen straight from above (top-down), on a plain soft light-grey studio background, matte, simple clear shapes, even soft light, everything sharp. At the top centre a small round paved plaza, centre x 50 y 14, about 7 % of the picture wide; on it lies flat one small blank white card with a thin cyan border, about 5 % wide, nothing on it, at x 50 y 14. From the plaza one short grey road goes down and splits into two straight parallel grey roads with thin white edge lines: the left road runs straight down at x 33 from y 24 to y 62, the right road at x 67 from y 24 to y 62; between them a plain strip of short light-green grass. At the bottom the two roads curve in and join at a second small round paved plaza, centre x 50 y 70, about 7 % wide, empty. Four stops: at y 30, y 39, y 48 and y 57 each road is crossed by one identical thin white gate bar, the left and the right gate of each stop at the same height, so both roads have the same four stops. Left of the left road, a small signboard on a short post, its face at x 15 y 30, showing only a pictogram of a graph (two black axes and one rising blue curve). Right of the right road, a matching signboard, its face at x 85 y 30, showing only an empty table grid (thin black lines, empty cells). Right of the right road lower down, a slim white ruler lying flat from x 79 to x 91 at y 62 with small evenly spaced black tick marks and one short bright green band on it centred on its middle tick. Plain light-grey ground left of the left road (x 8 to 26, y 38 to 60) and right of the right road (x 74 to 92, y 38 to 54). Nothing below y 80 but plain light-grey ground. No people, no cars. Places only (nothing written there): shuruaat, the start plaza, x 50 y 14; Limit ka sawaal, the blank card, x 50 y 14; graph wala raasta, the left road, x 33 y 44; table wala raasta, the right road, x 67 y 44; padaav 1, 2, 3, 4 on the grass between the roads at x 50 y 30, x 50 y 39, x 50 y 48, x 50 y 57; manzil: v, the lower plaza, x 50 y 70; Position-time graph, the left signboard, x 15 y 30; Table 2.1, the right signboard, x 85 y 30; Δt patti, the green band on the ruler, x 85 y 62; graphically on the open ground at x 20 y 44; numerically on the open ground at x 80 y 44. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "dt_patti",
+      "name": "Δt patti",
+      "looks": "safed ruler par chhoti hari patti",
+      "seen": "",
+      "state": 0,
+      "hide": true
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Limit nikalte hain do raaston se: graphically, yaani graph se, aur numerically, yaani numbers ki table se.",
+     "voice": "लिमिट निकालते हैं दो रास्तों से: ग्राफ़िकली, यानी ग्राफ़ से, और न्यूमेरिकली, यानी नंबरों की टेबल से।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "graph",
+       "points": [
+        [
+         47.5,
+         17.0
+        ],
+        [
+         41.5,
+         24.0
+        ],
+        [
+         41.5,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      },
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "table",
+       "points": [
+        [
+         52.5,
+         17.0
+        ],
+        [
+         58.5,
+         24.0
+        ],
+        [
+         58.5,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo14-0",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         6.2
+        ]
+       ],
+       "text": "v = ?",
+       "style": "ink",
+       "on": "Limit"
+      },
+      {
+       "id": "karo14-2",
+       "kind": "text",
+       "points": [
+        [
+         22.0,
+         42.0
+        ]
+       ],
+       "text": "graphically",
+       "style": "ink",
+       "on": "graphically"
+      },
+      {
+       "id": "karo14-4",
+       "kind": "text",
+       "points": [
+        [
+         78.0,
+         42.0
+        ]
+       ],
+       "text": "numerically",
+       "style": "ink",
+       "on": "numerically"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Limit",
+       "x": 50.0,
+       "y": 14.2
+      },
+      {
+       "on": "graphically",
+       "x": 22.0,
+       "y": 50.0
+      },
+      {
+       "on": "graph",
+       "x": 41.3,
+       "y": 44.0
+      },
+      {
+       "on": "numerically",
+       "x": 78.0,
+       "y": 50.0
+      },
+      {
+       "on": "table",
+       "x": 58.7,
+       "y": 44.0
+      },
+      {
+       "on": "table",
+       "x": 78.0,
+       "y": 31.5
+      }
+     ]
+    },
+    {
+     "roman": "Dono raaston mein chaar kadam ek jaise hain.",
+     "voice": "दोनों रास्तों में चार कदम एक जैसे हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo15-0",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         30.5
+        ],
+        [
+         52.2,
+         30.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chaar"
+      },
+      {
+       "id": "karo15-1",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         39.5
+        ],
+        [
+         52.2,
+         39.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kadam"
+      },
+      {
+       "id": "karo15-2",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         48.5
+        ],
+        [
+         52.2,
+         48.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "jaise"
+      },
+      {
+       "id": "karo15-3",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         57.5
+        ],
+        [
+         52.2,
+         57.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hain"
+      },
+      {
+       "id": "padaav-1",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         30.5
+        ]
+       ],
+       "text": "1",
+       "style": "ink",
+       "on": "chaar"
+      },
+      {
+       "id": "padaav-2",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         39.5
+        ]
+       ],
+       "text": "2",
+       "style": "ink",
+       "on": "kadam"
+      },
+      {
+       "id": "padaav-3",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         48.5
+        ]
+       ],
+       "text": "3",
+       "style": "ink",
+       "on": "jaise"
+      },
+      {
+       "id": "padaav-4",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         57.5
+        ]
+       ],
+       "text": "4",
+       "style": "ink",
+       "on": "hain"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo14-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo14-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo14-4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Pehla, woh pal chuno jiski velocity chahiye; doosra, us pal ke dono taraf barabar interval lekar average velocity nikalo.",
+     "voice": "पहला, वह पल चुनो जिसकी वेलोसिटी चाहिए; दूसरा, उस पल के दोनों तरफ़ बराबर इंटरवल लेकर एवरेज वेलोसिटी निकालो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo16-0",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         30.5
+        ],
+        [
+         52.2,
+         30.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Pehla"
+      },
+      {
+       "id": "karo16-2",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         39.5
+        ],
+        [
+         52.2,
+         39.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "doosra"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo15-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo15-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo15-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo15-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "pal",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "pal",
+       "ms": 500
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "barabar",
+       "ms": 500
+      },
+      {
+       "thing": "average",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "average",
+       "ms": 500
+      }
+     ],
+     "names": [
+      {
+       "on": "pal",
+       "x": 79.0,
+       "y": 63.8
+      },
+      {
+       "on": "average",
+       "x": 79.0,
+       "y": 47.0
+      }
+     ]
+    },
+    {
+     "roman": "Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis maan par tikti hai.",
+     "voice": "तीसरा, इंटरवल को छोटा करते जाओ; चौथा, देखो कि एवरेज वेलोसिटी किस मान पर टिकती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo17-0",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         48.5
+        ],
+        [
+         52.2,
+         48.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Teesra"
+      },
+      {
+       "id": "karo17-3",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         57.5
+        ],
+        [
+         52.2,
+         57.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chautha"
+      },
+      {
+       "id": "karo17-4",
+       "kind": "ring",
+       "points": [
+        [
+         86.0,
+         47.0
+        ],
+        [
+         88.8,
+         47.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tikti",
+       "wait": [
+        "average",
+        "Δt patti",
+        "samay patti"
+       ]
+      },
+      {
+       "id": "karo17-5",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         68.5
+        ]
+       ],
+       "text": "v = 3.84 m/s",
+       "style": "ink",
+       "on": "maan"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo16-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo16-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "shuru": 3.9,
+        "lambai": 0.2
+       },
+       "on": "chhota",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "shuru": 3.99,
+        "lambai": 0.02
+       },
+       "on": "jao",
+       "ms": 2600,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "average",
+       "x": 79.0,
+       "y": 47.0
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "samay patti",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 79.0,
+     "y": 35.8875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 2,
+      "tak": 6,
+      "kadam": 1,
+      "chaudai": 14,
+      "ank": 1,
+      "naam": "",
+      "rang": "ink"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "shuru": 3,
+      "lambai": 2,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "pal",
+     "card": "naap.bindu",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "average",
+     "card": "naap.bhaag",
+     "par": "",
+     "x": 79.0,
+     "y": 26.4375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 0.5,
+      "upar_naam": "Δx",
+      "neeche_naam": "Δt",
+      "upar": 7.84,
+      "neeche": 2.0,
+      "upar_ikai": "m",
+      "neeche_ikai": "s",
+      "ikai": "m/s",
+      "jawab": 1,
+      "rang": "gold"
+     },
+     "jod": {
+      "upar": {
+       "e": "3.84 *  r0  + 0.02 * pow( r1 , 3)",
+       "refs": [
+        [
+         "Δt patti",
+         "lambai"
+        ],
+        [
+         "Δt patti",
+         "lambai"
+        ]
+       ]
+      },
+      "neeche": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Δt patti",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      47.3,
+      11.1,
+      52.7,
+      17.2
+     ],
+     [
+      47.3,
+      11.1,
+      52.7,
+      17.2
+     ],
+     [
+      39.8,
+      40.0,
+      42.7,
+      47.5
+     ],
+     [
+      57.2,
+      40.0,
+      59.8,
+      46.9
+     ],
+     [
+      43.4,
+      20.8,
+      56.4,
+      69.4
+     ],
+     [
+      43.4,
+      21.1,
+      56.4,
+      69.4
+     ],
+     [
+      43.4,
+      20.8,
+      56.4,
+      69.4
+     ],
+     [
+      43.4,
+      20.6,
+      56.4,
+      69.4
+     ],
+     [
+      44.4,
+      66.1,
+      55.8,
+      85.8
+     ],
+     [
+      17.2,
+      26.1,
+      26.9,
+      37.5
+     ],
+     [
+      72.8,
+      25.8,
+      83.0,
+      37.5
+     ],
+     [
+      47.0,
+      10.6,
+      53.0,
+      17.7
+     ]
+    ],
+    "subject": [
+     17.2,
+     11.1,
+     83.0,
+     85.8
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Camera wali sadak",
+   "key": "Yeh wahi camera ke click paas laana hai, bas ek baar graph par aur ek baar numbers mein.",
+   "covers": [],
+   "place": "Camera wali sadak",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 48 to y 62, with a dashed white centre stripe, green grass verges and a clear pale sky. A small red hatchback car seen exactly from the side, facing RIGHT, at the left part of the road, its body from x 18 to x 28 and y 51 to y 60 (centre x 23 y 56), whole and sharp; the road ahead of it to the right is open and empty. On the far grass verge, behind the road at the right, a black camera on a tall tripod, the camera body at x 84 y 38, its lens turned towards the road, the tripod's feet on the far verge at y 47; nothing else stands on the verges and nothing stands in front of the road. On the near grass verge just below the road, a long straight white measuring tape lying flat from x 15 to x 85 at y 68 to y 70, with nine evenly spaced short black tick marks (at x 15, 23.75, 32.5, 41.25, 50, 58.75, 67.5, 76.25, 85; the ones at x 32.5, 50 and 67.5 a little longer). Below the tape, open grass to y 82. In the sky along the top, three small flat clean graphic panels, clearly apart: at the upper left (x 10 to 28, y 8 to 26) a small white card with a pictogram of a graph (two black axes and one rising blue curve); at the upper middle two small photo prints side by side (x 35 to 48 and x 52 to 65, y 9 to 24), each showing the same red car on the same road from the side, in the right print the car a little further right; at the upper right (x 72 to 90, y 8 to 26) a small white card with an empty table grid (thin black lines, empty cells). The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing written there): Camera at x 84 y 38; 3 s, 4 s, 5 s on the tape at x 32.5 y 69, x 50 y 69, x 67.5 y 69; camera ki do click at x 32.5 y 69 and x 67.5 y 69; click ke beech ka gap above the tape at x 58 y 65.5, click ka beech ka gap at x 42 y 65.5; click ka 4 s ki or paas aana below the tape at x 44 y 73; tika hua number on the open grass at x 50 y 77; do photo mein gaadi ka khiskaav just below the two prints at x 50 y 27; gaadi ka khiskaav on the road just ahead of the car at x 33 y 52; Position-time graph, the left card, x 19 y 17; Table 2.1, the right card, x 81 y 17. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh wahi camera ke click paas laana hai, bas ek baar graph par aur ek baar numbers mein.",
+     "voice": "यह वही कैमरे के क्लिक पास लाना है, बस एक बार ग्राफ़ पर और एक बार नंबरों में।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo18-0",
+       "kind": "ring",
+       "points": [
+        [
+         88.0,
+         43.0
+        ],
+        [
+         92.0,
+         43.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "camera"
+      },
+      {
+       "id": "karo18-3",
+       "kind": "ring",
+       "points": [
+        [
+         17.5,
+         18.0
+        ],
+        [
+         21.5,
+         18.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "graph"
+      },
+      {
+       "id": "karo18-4",
+       "kind": "ring",
+       "points": [
+        [
+         86.0,
+         18.0
+        ],
+        [
+         90.0,
+         18.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "numbers"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "pehli click",
+       "maan": {
+        "maan": 3.75
+       },
+       "on": "click",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "doosri click",
+       "maan": {
+        "maan": 4.25
+       },
+       "on": "click",
+       "ms": 2600,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "camera",
+       "x": 88.0,
+       "y": 43.0
+      },
+      {
+       "on": "graph",
+       "x": 17.5,
+       "y": 18.0
+      },
+      {
+       "on": "numbers",
+       "x": 50.0,
+       "y": 40.0
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "samay patti",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 44.15625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 2,
+      "tak": 6,
+      "kadam": 0.5,
+      "chaudai": 77.2,
+      "ank": 0,
+      "naam": "",
+      "rang": "ink"
+     }
+    },
+    {
+     "naam": "4 s",
+     "card": "naap.nishan",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "naam": "4 s",
+      "ank": 0,
+      "lamba": 4,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "pehli click",
+     "card": "naap.bindu",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "red",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "doosri click",
+     "card": "naap.bindu",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 5,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "red",
+      "ank_neeche": 0
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      40.5,
+      77.5,
+      49.8,
+      79.4
+     ],
+     [
+      8.9,
+      7.8,
+      26.2,
+      28.6
+     ],
+     [
+      75.9,
+      9.2,
+      95.9,
+      26.1
+     ]
+    ],
+    "subject": [
+     8.9,
+     7.8,
+     95.9,
+     79.4
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Seedhi sadak",
+   "key": "Pehle graph wala raasta lete hain: ek gaadi seedhi sadak par chal rahi hai, aur hum uska position-time graph banate hain",
+   "covers": [
+    2
+   ],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 58 to y 70, with a dashed white centre stripe; flat green grass on both sides, a soft distant tree line low on the horizon at y 40 to 46, and clear pale blue sky above. Along the road's near edge, small white painted tick marks evenly spaced every 11.5 % of the width (at x 12, 23.5, 35, 46.5, 58, 69.5, 81), every second one a little longer (x 12, 35, 58, 81): a number line on the road, its zero at x 12. On the far grass verge at x 12 a single slim grey electric pole standing from its base at y 58 up to y 40, behind the road (the origin); nothing else stands on the verges. A small red hatchback car seen exactly from the side, facing RIGHT, its two visible wheels on the road at y 68, its body from x 53 to x 63 and from y 60 to y 68 (centre x 58 y 64, right over the tick at x 58); the car whole and sharp, nothing in front of it and nothing on the road ahead of it. The road ahead from x 64 to x 88 is open and empty. In the sky at the upper left, as a clean graphic element, a chrome stopwatch shown exactly face-on, round, its centre at x 14 y 20 and about 10 % of the picture wide (x 9 to 19, y 11 to 29): a plain white dial with small black tick marks only, one long green hand pointing straight up to 12, a small crown button on top. The sky at the upper middle (x 28 to 86, y 6 to 34) is empty. The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing drawn or written there): Gaadi at x 58 y 64; +20 m at the tick x 58 y 70; aage at the tick x 81 y 70; the Velocity teer (the teer) in the clear air just ahead of the car's front, x 64 to 72, y 62 to 66, its point at x 68 y 64; Ghadi at x 14 y 20. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Gaadi",
+      "looks": "laal hatchback car, bagal se, daayein ki or mukh",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "ghadi",
+      "name": "Ghadi",
+      "looks": "stopwatch ka gol dial, saamne se, hari sui 12 par",
+      "seen": "front",
+      "state": 0,
+      "hide": true
+     }
+    ]
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pehle graph wala raasta lete hain: ek gaadi seedhi sadak par chal rahi hai, aur hum uska position-time graph banate hain.",
+     "voice": "पहले ग्राफ़ वाला रास्ता लेते हैं: एक गाड़ी सीधी सड़क पर चल रही है, और हम उसका पोज़ीशन-टाइम ग्राफ़ बनाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "go",
+       "toward": [
+        86.7,
+        71.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Ghadi",
+       "maan": {
+        "pal": 6
+       },
+       "on": "chal",
+       "ms": 4000,
+       "dheere": true
+      },
+      {
+       "thing": "Position-time graph",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "banate",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain.",
+     "voice": "हम हर पल गाड़ी की पोज़ीशन नापते हैं, और ग्राफ़ पर एक पॉइंट लगाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "glow",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "bindu 1",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "har",
+       "ms": 500
+      },
+      {
+       "thing": "bindu 2",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "position",
+       "ms": 500
+      },
+      {
+       "thing": "bindu 3",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "naapte",
+       "ms": 500
+      },
+      {
+       "thing": "bindu 4",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "graph",
+       "ms": 500
+      },
+      {
+       "thing": "bindu 5",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "point",
+       "ms": 500
+      },
+      {
+       "thing": "bindu 6",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "lagate",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Time leti axis par, position khadi par.",
+     "voice": "टाइम लेटी एक्सिस पर, पोज़ीशन खड़ी पर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "axis-t",
+       "kind": "arrow",
+       "points": [
+        [
+         44.0,
+         44.8
+        ],
+        [
+         88.0,
+         44.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "leti"
+      },
+      {
+       "id": "axis-x",
+       "kind": "arrow",
+       "points": [
+        [
+         44.0,
+         44.8
+        ],
+        [
+         44.0,
+         9.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "khadi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "In points ko jodo, toh ek curve banta hai.",
+     "voice": "इन पॉइंट्स को जोड़ो, तो एक कर्व बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "axis-t",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "axis-x",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Curve",
+       "maan": {
+        "dikhe": 1,
+        "tak": 6
+       },
+       "on": "jodo",
+       "ms": 2600
+      }
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "vastu": [
+    {
+     "naam": "takhta",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 58.0,
+     "y": 15.75,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "naam": "",
+      "neeche": "",
+      "chaudai": 76,
+      "unchai": 28,
+      "roshan": 0,
+      "rang": "grey"
+     }
+    },
+    {
+     "naam": "Ghadi",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 30.0,
+     "y": 15.19,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 0.5,
+      "pal": 0,
+      "chakkar": 60,
+      "naam": "t",
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Position-time graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 66.0,
+     "y": 15.19,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 44,
+      "unchai": 20,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 0,
+      "tak": 0.01,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "bindu 1",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 1,
+      "uncha": 0.08,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "bindu 2",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 2,
+      "uncha": 0.64,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "bindu 3",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3,
+      "uncha": 2.16,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "bindu 4",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "bindu 5",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 5,
+      "uncha": 10,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "bindu 6",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 6,
+      "uncha": 17.28,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.7,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      58.0,
+      66.1,
+      63.1,
+      76.4
+     ],
+     [
+      50.3,
+      63.5,
+      68.3,
+      78.5
+     ]
+    ],
+    "subject": [
+     58.0,
+     66.1,
+     63.1,
+     76.4
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Pahaadi sadak",
+   "key": "Ab slope yaad karo: koi seedhi rekha aage badhne ke mukable kitna upar chadhti hai.",
+   "covers": [
+    2
+   ],
+   "place": "Pahaadi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, exact side view, of a straight paved grey road climbing a smooth green grassy hill at a gentle, constant slope of exactly 1 in 10, true to scale: the road's top surface is one straight line from x 12 y 70 at the bottom of the slope (left) to x 84 y 57 at the top of the slope (right); left of x 12 the ground is flat at y 70, right of x 84 the road levels off on the flat hilltop. Below the road the hillside is smooth open short grass with nothing on it, from the road down to y 82, and the grassy bank under the hilltop at the right is smooth and open. A man in a plain blue shirt and dark trousers (a generic person, not any real person), seen exactly from the side, facing right, walking up the road at the bottom of the slope: his feet on the road at x 15 y 69.5, his head at about y 58, his whole body sharp and in view, only sky and road around him. Nothing stands on or beside the road along its whole length: no poles, signs, trees, rocks, fences or other people in front of the road or the man. Clear blue sky with a few soft clouds; the sky at the upper middle (x 25 to 75, y 8 to 40) open. The bottom 15 % is plain grass. Natural daylight, everything sharp. Places only (nothing drawn or written there): dhalaan ke neeche at x 12 y 70; dhalaan ke upar (100 m aage, 10 m upar) at x 84 y 57; Paidal yatri, the man, at x 15 y 64; Pahaadi sadak, the road's middle, at x 48 y 63.5; Slope ka tikona, the triangle under the road with corners x 12 y 70, x 84 y 70 and x 84 y 57, its middle at x 60 y 66; aage at x 30 y 74 and 100 m aage at x 60 y 74, under its flat side; upar at x 89 y 60 and 10 m upar at x 89 y 67, beside its upright side; slope = 10 ÷ 100 in the open sky at x 50 y 24. These names only say where things are: none of them is written or drawn in the picture. No text, no letters, no numbers, no arrows, no lines, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab slope yaad karo: koi seedhi rekha aage badhne ke mukable kitna upar chadhti hai.",
+     "voice": "अब स्लोप याद करो: कोई सीधी रेखा आगे बढ़ने के मुकाबले कितना ऊपर चढ़ती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo23-0",
+       "kind": "arrow",
+       "points": [
+        [
+         10.0,
+         74.5
+        ],
+        [
+         88.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "rekha"
+      },
+      {
+       "id": "karo23-1",
+       "kind": "measure",
+       "points": [
+        [
+         10.0,
+         74.5
+        ],
+        [
+         88.0,
+         74.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aage",
+       "hand": true
+      },
+      {
+       "id": "karo23-2",
+       "kind": "text",
+       "points": [
+        [
+         60.0,
+         70.0
+        ]
+       ],
+       "text": "aage",
+       "style": "ink",
+       "on": "aage"
+      },
+      {
+       "id": "karo23-3",
+       "kind": "measure",
+       "points": [
+        [
+         88.0,
+         74.5
+        ],
+        [
+         88.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "upar",
+       "hand": true
+      },
+      {
+       "id": "karo23-4",
+       "kind": "text",
+       "points": [
+        [
+         84.5,
+         67.0
+        ]
+       ],
+       "text": "upar",
+       "style": "ink",
+       "on": "upar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "slope",
+       "x": 50.0,
+       "y": 22.0
+      }
+     ]
+    },
+    {
+     "roman": "Jaise pahaadi sadak par aap 100 m aage chalo aur 10 m upar chadho, toh uska slope 10 ÷ 100 hai.",
+     "voice": "जैसे पहाड़ी सड़क पर आप सौ मीटर आगे चलो और दस मीटर ऊपर चढ़ो, तो उसका स्लोप दस बटा सौ है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo24-0",
+       "kind": "arrow",
+       "points": [
+        [
+         10.0,
+         74.5
+        ],
+        [
+         88.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chalo"
+      },
+      {
+       "id": "karo24-1",
+       "kind": "measure",
+       "points": [
+        [
+         10.0,
+         74.5
+        ],
+        [
+         88.0,
+         74.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "100",
+       "hand": true
+      },
+      {
+       "id": "karo24-2",
+       "kind": "text",
+       "points": [
+        [
+         60.0,
+         70.0
+        ]
+       ],
+       "text": "100 m aage",
+       "style": "ink",
+       "on": "100"
+      },
+      {
+       "id": "karo24-3",
+       "kind": "measure",
+       "points": [
+        [
+         88.0,
+         74.5
+        ],
+        [
+         88.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "upar",
+       "hand": true
+      },
+      {
+       "id": "karo24-4",
+       "kind": "text",
+       "points": [
+        [
+         82.0,
+         67.0
+        ]
+       ],
+       "text": "10 m upar",
+       "style": "ink",
+       "on": "upar"
+      },
+      {
+       "id": "karo24-5",
+       "kind": "formula",
+       "points": [
+        [
+         50.0,
+         30.0
+        ]
+       ],
+       "text": "\\text{slope} = \\dfrac{10}{100}",
+       "style": "ink",
+       "on": "slope"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo23-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo23-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo23-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo23-3",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo23-4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "pahaadi",
+       "x": 50.0,
+       "y": 65.0,
+       "poly": [
+        [
+         98.3,
+         56.1
+        ],
+        [
+         82.0,
+         56.7
+        ],
+        [
+         13.1,
+         73.6
+        ],
+        [
+         19.4,
+         73.6
+        ],
+        [
+         85.8,
+         57.2
+        ]
+       ]
+      },
+      {
+       "on": "slope",
+       "x": 50.0,
+       "y": 22.0
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Slope ka tikona",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 49.0,
+     "y": 41.90625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 0,
+      "tak": 100,
+      "kadam": 100,
+      "chaudai": 78,
+      "ank": 0,
+      "naam": "",
+      "rang": "white"
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      13.3,
+      55.8,
+      15.5,
+      63.9
+     ],
+     [
+      10.8,
+      51.8,
+      18.6,
+      74.2
+     ]
+    ],
+    "subject": [
+     13.1,
+     55.8,
+     98.4,
+     74.4
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Position-time graph",
+   "key": "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi rekha ka slope Δx/Δt hai, yaani average velo",
+   "covers": [
+    2
+   ],
+   "place": "Position-time graph",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Position-time graph. BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho. Position-time graph: do axes: khadi x(m) 0–20 m (har 2 m par nishaan), leti t(s) 2–6 s (har 0.5 s par nishaan), sire par teer, kaale axes, halki grid; Curve: x = 0.08 t³ ka curve, aage tez chadhta, neela; P: curve par bindu (4 s, 5.12 m), kaala bindu, label P; P₁ aur P₂: curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m), amber bindu; Chord: curve ke do bindu jodti seedhi rekha (secant), amber; Slope ka tikona: rekha ke saath tikona: khadi bhuja Δx, leti bhuja Δt, khadi bhuja narangi, leti hari; Chaanda: paardarshi protractor, paardarshi, kaale nishaan. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi rekha ka slope Δx/Δt hai, yaani average velocity.",
+     "voice": "पोज़ीशन-टाइम ग्राफ़ पर ऊपर चढ़ना डेल्टा एक्स है और आगे बढ़ना डेल्टा टी; इसलिए किसी रेखा का स्लोप डेल्टा एक्स बाय डेल्टा टी है, यानी एवरेज वेलोसिटी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo25-2",
+       "kind": "formula",
+       "points": [
+        [
+         40.0,
+         13.6
+        ]
+       ],
+       "text": "\\text{slope} = \\dfrac{\\Delta x}{\\Delta t} = \\text{average velocity}",
+       "style": "ink",
+       "on": "slope"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Slope ka tikona",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "upar",
+       "ms": 500
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "rekha",
+       "ms": 500
+      }
+     ],
+     "names": [
+      {
+       "on": "Position-time",
+       "x": 40.0,
+       "y": 50.0
+      },
+      {
+       "on": "Position-time",
+       "x": 40.0,
+       "y": 21.6
+      },
+      {
+       "on": "velocity",
+       "x": 26.0,
+       "y": 52.0
+      }
+     ]
+    },
+    {
+     "roman": "Slope ko axes ki units se naapo: Δx metre mein, Δt second mein, toh slope m s⁻¹ mein aata hai.",
+     "voice": "स्लोप को एक्सिस की यूनिट्स से नापो: डेल्टा एक्स मीटर में, डेल्टा टी सेकंड में, तो स्लोप मीटर पर सेकंड में आता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo26-2",
+       "kind": "formula",
+       "points": [
+        [
+         40.0,
+         13.6
+        ]
+       ],
+       "text": "\\text{slope} = \\dfrac{\\text{m}}{\\text{s}} = \\text{m s}^{-1}",
+       "style": "ink",
+       "on": "aata"
+      },
+      {
+       "id": "ikai-m",
+       "kind": "ring",
+       "points": [
+        [
+         67.7,
+         59.7
+        ],
+        [
+         69.4,
+         59.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "metre"
+      },
+      {
+       "id": "ikai-s",
+       "kind": "ring",
+       "points": [
+        [
+         43.9,
+         72.7
+        ],
+        [
+         45.6,
+         72.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "second"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo25-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": []
+    },
+    {
+     "roman": "Kaagaz par rekha ka kona mat naapo: graph ka scale badlo toh kona badal jaata hai, par velocity wahi rehti hai.",
+     "voice": "कागज़ पर रेखा का कोना मत नापो: ग्राफ़ का स्केल बदलो तो कोना बदल जाता है, पर वेलोसिटी वही रहती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo27-3",
+       "kind": "ring",
+       "points": [
+        [
+         17.5,
+         69.5
+        ],
+        [
+         20.3,
+         69.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "badal",
+       "wait": [
+        "Chord",
+        "Position-time graph"
+       ]
+      },
+      {
+       "id": "karo27-4",
+       "kind": "text",
+       "points": [
+        [
+         40.0,
+         13.6
+        ]
+       ],
+       "text": "kona ✕, Δx/Δt ✓",
+       "style": "ink",
+       "on": "velocity"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo26-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Chord",
+       "maan": {
+        "ank": 1
+       },
+       "on": "Kaagaz",
+       "ms": 2600
+      },
+      {
+       "thing": "Position-time graph",
+       "maan": {
+        "x_tak": 10,
+        "x_kadam": 1
+       },
+       "on": "scale",
+       "ms": 2600
+      }
+     ],
+     "names": [
+      {
+       "on": "velocity",
+       "x": 26.0,
+       "y": 52.0
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Position-time graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 40.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 0.5,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 4,
+      "chaudai": 60,
+      "unchai": 28,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "t axis",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 40.0,
+     "y": 42.125625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 2,
+      "tak": 6.0,
+      "kadam": 0.5,
+      "chaudai": 60,
+      "ank": 0,
+      "naam": "",
+      "rang": "white"
+     },
+     "jod": {
+      "tak": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Position-time graph",
+         "x_tak"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "t axis",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "shuru": 3,
+      "lambai": 2,
+      "mota": 0.8,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3,
+      "uncha": 2.16,
+      "naam": "P₁",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 5,
+      "uncha": 10,
+      "naam": "P₂",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 2,
+      "lamba": 0.5,
+      "ank": 0,
+      "ikai": "m s⁻¹",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Slope ka tikona",
+     "card": "naap.tikona",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "x1": 3,
+      "y1": 2.16,
+      "x2": 5,
+      "y2": 10,
+      "aage_naam": "Δt",
+      "upar_naam": "Δx",
+      "aage_ikai": "s",
+      "upar_ikai": "m",
+      "ank": 1,
+      "rang": "#ff8c1a"
+     }
+    },
+    {
+     "naam": "4 s ki velocity",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 26.0,
+     "y": 29.25,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "naam": "4 s ki velocity",
+      "neeche": "",
+      "chaudai": 20,
+      "unchai": 5,
+      "roshan": 0,
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S9",
+   "title": "Sadak aur graph",
+   "key": "Aur rekha neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti disha mein chal rahi hai.",
+   "covers": [
+    2
+   ],
+   "place": "Sadak aur graph",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 picture in two parts. TOP (y 4 to 42): a clean flat 2D graph on a white rounded card from x 12 to x 88, floating in the sky: black axes with small arrowheads, the vertical axis at x 18 from y 39 up to y 8, the horizontal axis at y 39 from x 18 to x 84, a very light grey grid, and one straight thin blue line that falls steadily from x 22 y 12 down to the horizontal axis at x 80 y 39. Nothing else on the card. BELOW (y 44 to 100): a real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 58 to y 70, with a dashed white centre stripe and green grass verges; along the road's near edge small white painted tick marks every 10 % (x 12, 22, 32, 42, 52, 62, 72, 82, 92). On the far verge at x 24 a short slim white marker pole with one red band, from its base at y 58 up to y 45; nothing else on the verges. A small red hatchback car seen exactly from the side, facing LEFT (its front towards the pole), its two visible wheels on the road at y 68, its body from x 70 to x 80 and y 60 to y 68 (centre x 75 y 64). On the near grass verge just below the road (y 72 to 75), a flat bright orange arrow lying along the ground from x 75 (below the car) to x 25 (below the pole), its head at the left end pointing at the pole, clearly below the car's wheels, never overlapping the car. The road between the car and the pole is open and empty. The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing written there): Position-time graph, the card's middle, x 50 y 24; Gaadi at x 75 y 64; aage, the road right of the pole where the car stands, at x 82 y 70; O at the pole's base, x 24 y 58; Displacement teer, the orange arrow, its middle at x 50 y 73.5. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi2",
+      "name": "Gaadi",
+      "looks": "laal hatchback car, bagal se, baayein ki or mukh",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "dx_teer",
+      "name": "Displacement teer",
+      "looks": "narangi teer zameen par, sir baayein khambe ki or",
+      "seen": "",
+      "state": 0,
+      "hide": true
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur rekha neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti disha mein chal rahi hai.",
+     "voice": "और रेखा नीचे गिरे, तो डेल्टा एक्स माइनस, स्लोप माइनस, यानी वेलोसिटी माइनस: गाड़ी उल्टी दिशा में चल रही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi2",
+       "do": "go",
+       "toward": [
+        19.0,
+        67.5
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo28-0",
+       "kind": "measure",
+       "points": [
+        [
+         24.5,
+         17.2
+        ],
+        [
+         74.0,
+         17.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "neeche",
+       "hand": true
+      },
+      {
+       "id": "karo28-1",
+       "kind": "measure",
+       "points": [
+        [
+         74.0,
+         17.2
+        ],
+        [
+         74.0,
+         44.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "minus",
+       "hand": true
+      },
+      {
+       "id": "karo28-2",
+       "kind": "text",
+       "points": [
+        [
+         78.0,
+         36.4
+        ]
+       ],
+       "text": "Δx −",
+       "style": "thought",
+       "on": "minus"
+      },
+      {
+       "id": "karo28-3",
+       "kind": "text",
+       "points": [
+        [
+         39.4,
+         36.4
+        ]
+       ],
+       "text": "slope −, velocity −",
+       "style": "thought",
+       "on": "slope"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Displacement teer",
+       "maan": {
+        "dikhe": 1,
+        "maan": -57.5
+       },
+       "on": "ulti",
+       "ms": 2600,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "gaadi",
+       "x": 76.5,
+       "y": 67.5,
+       "poly": [
+        [
+         77.7,
+         61.7
+        ],
+        [
+         77.8,
+         61.9
+        ],
+        [
+         77.8,
+         71.4
+        ],
+        [
+         76.6,
+         71.9
+        ],
+        [
+         73.1,
+         71.9
+        ],
+        [
+         72.8,
+         66.1
+        ],
+        [
+         74.7,
+         63.1
+        ],
+        [
+         75.8,
+         62.2
+        ],
+        [
+         77.0,
+         61.7
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "t axis",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 49.25,
+     "y": 24.975,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 0,
+      "tak": 1,
+      "kadam": 1,
+      "chaudai": 49.5,
+      "ank": 0,
+      "naam": "",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "rekha ka shuru",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 49.25,
+     "y": 9.675,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 0,
+      "tak": 1,
+      "kadam": 1,
+      "chaudai": 49.5,
+      "ank": 0,
+      "naam": "",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Displacement teer",
+     "card": "naap.teer",
+     "par": "",
+     "x": 77.0,
+     "y": 41.906,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 0,
+      "per": 1,
+      "disha": 0,
+      "naam": "Δx",
+      "ikai": "m/s",
+      "ank": 0,
+      "mota": 0.9,
+      "rang": "#ff8c1a"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      72.8,
+      61.7,
+      77.8,
+      71.9
+     ],
+     [
+      67.0,
+      60.5,
+      86.0,
+      74.5
+     ]
+    ],
+    "subject": [
+     12.8,
+     4.4,
+     85.5,
+     80.8
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Position-time graph",
+   "key": "Ab hamein t = 4 s par velocity chahiye, aur graph par us pal ka point P hai.",
+   "covers": [
+    2
+   ],
+   "place": "Position-time graph",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Position-time graph. BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho. Position-time graph: do axes: khadi x(m) 0–20 m (har 2 m par nishaan), leti t(s) 2–6 s (har 0.5 s par nishaan), sire par teer, kaale axes, halki grid; Curve: x = 0.08 t³ ka curve, aage tez chadhta, neela; P: curve par bindu (4 s, 5.12 m), kaala bindu, label P; P₁ aur P₂: curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m), amber bindu; Chord: curve ke do bindu jodti seedhi rekha (secant), amber; Slope ka tikona: rekha ke saath tikona: khadi bhuja Δx, leti bhuja Δt, khadi bhuja narangi, leti hari; Chaanda: paardarshi protractor, paardarshi, kaale nishaan. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S8",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab hamein t = 4 s par velocity chahiye, aur graph par us pal ka point P hai.",
+     "voice": "अब हमें टी बराबर चार सेकंड पर वेलोसिटी चाहिए, और ग्राफ़ पर उस पल का पॉइंट पी है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo29-3",
+       "kind": "arrow",
+       "points": [
+        [
+         40.0,
+         74.9
+        ],
+        [
+         40.0,
+         62.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "velocity"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "P",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "point",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Δt = 2 s ka aisa interval lo, jiske theek beech mein 4 s ho, yaani 3 s se 5 s tak.",
+     "voice": "डेल्टा टी बराबर दो सेकंड का ऐसा इंटरवल लो, जिसके ठीक बीच में चार सेकंड हो, यानी तीन सेकंड से पाँच सेकंड तक।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo30-1",
+       "kind": "ring",
+       "points": [
+        [
+         40.0,
+         74.9
+        ],
+        [
+         42.8,
+         74.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "beech",
+       "wait": [
+        "t axis",
+        "Position-time graph"
+       ]
+      },
+      {
+       "id": "karo30-2",
+       "kind": "ring",
+       "points": [
+        [
+         25.0,
+         74.9
+        ],
+        [
+         27.8,
+         74.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "yaani",
+       "wait": [
+        "t axis",
+        "Position-time graph"
+       ]
+      },
+      {
+       "id": "karo30-3",
+       "kind": "ring",
+       "points": [
+        [
+         55.0,
+         74.9
+        ],
+        [
+         57.8,
+         74.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tak",
+       "wait": [
+        "t axis",
+        "Position-time graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo29-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "interval",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Ise kehte hain interval centred at t = 4 s.",
+     "voice": "इसे कहते हैं इंटरवल सेंटर्ड ऐट टी बराबर चार सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CENTRED AT t = 4 s",
+       "do": "show",
+       "on": "centred",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo31-1",
+       "kind": "ring",
+       "points": [
+        [
+         40.0,
+         74.9
+        ],
+        [
+         42.8,
+         74.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "interval",
+       "wait": [
+        "t axis",
+        "Position-time graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo30-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo30-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo30-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi rekha P₁P₂ hai.",
+     "voice": "तीन सेकंड पर कर्व का पॉइंट पी वन है और पाँच सेकंड पर पी टू, और इन दोनों को जोड़ने वाली सीधी रेखा पी वन पी टू है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CENTRED AT t = 4 s",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo32-1",
+       "kind": "arrow",
+       "points": [
+        [
+         25.0,
+         74.9
+        ],
+        [
+         25.0,
+         69.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "3"
+      },
+      {
+       "id": "karo32-3",
+       "kind": "arrow",
+       "points": [
+        [
+         55.0,
+         74.9
+        ],
+        [
+         55.0,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "P₂"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo31-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "P₁",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "P₁",
+       "ms": 500
+      },
+      {
+       "thing": "P₂",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "P₂",
+       "ms": 500
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1,
+        "ank": 0
+       },
+       "on": "rekha",
+       "ms": 2600
+      }
+     ],
+     "names": [
+      {
+       "on": "curve",
+       "x": 40.0,
+       "y": 62.1
+      },
+      {
+       "on": "P₁",
+       "x": 25.0,
+       "y": 69.5
+      },
+      {
+       "on": "P₂",
+       "x": 55.0,
+       "y": 50.0
+      }
+     ]
+    },
+    {
+     "roman": "Curve ke do points ko jodne wali aisi rekha ko chord, ya secant, kehte hain.",
+     "voice": "कर्व के दो पॉइंट्स को जोड़ने वाली ऐसी रेखा को कॉर्ड, या सीकेंट, कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHORD / SECANT",
+       "do": "show",
+       "on": "chord",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo33-0",
+       "kind": "ring",
+       "points": [
+        [
+         25.0,
+         69.5
+        ],
+        [
+         27.8,
+         69.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "points",
+       "wait": [
+        "P₁",
+        "Position-time graph"
+       ]
+      },
+      {
+       "id": "karo33-1",
+       "kind": "ring",
+       "points": [
+        [
+         55.0,
+         50.0
+        ],
+        [
+         57.8,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "points",
+       "wait": [
+        "P₂",
+        "Position-time graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo32-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo32-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Curve",
+       "x": 40.0,
+       "y": 62.1
+      },
+      {
+       "on": "chord",
+       "x": 40.0,
+       "y": 59.8
+      },
+      {
+       "on": "chord",
+       "x": 25.0,
+       "y": 69.5
+      },
+      {
+       "on": "chord",
+       "x": 55.0,
+       "y": 50.0
+      }
+     ]
+    },
+    {
+     "roman": "Toh P₁P₂ ka slope 3 s se 5 s ki average velocity hai, 4 s ki velocity nahi.",
+     "voice": "तो पी वन पी टू का स्लोप तीन सेकंड से पाँच सेकंड की एवरेज वेलोसिटी है, चार सेकंड की वेलोसिटी नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHORD / SECANT",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo34-3",
+       "kind": "formula",
+       "points": [
+        [
+         40.0,
+         13.6
+        ]
+       ],
+       "text": "\\bar{v}_{\\,3\\,\\text{s}\\,\\to\\,5\\,\\text{s}} = \\dfrac{7.84\\ \\text{m}}{2\\ \\text{s}} = 3.92\\ \\text{m s}^{-1}",
+       "style": "ink",
+       "on": "average"
+      },
+      {
+       "id": "karo34-5",
+       "kind": "icon",
+       "points": [
+        [
+         36.0,
+         50.0
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "wait": [
+        "4 s ki velocity"
+       ],
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo33-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo33-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Toh",
+       "ms": 2600
+      },
+      {
+       "thing": "Slope ka tikona",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "slope",
+       "ms": 500
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "ank": 1
+       },
+       "on": "slope",
+       "ms": 2600
+      },
+      {
+       "thing": "4 s ki velocity",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "velocity",
+       "ms": 500
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Position-time graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 40.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 0.5,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 4,
+      "chaudai": 60,
+      "unchai": 28,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "t axis",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 40.0,
+     "y": 42.125625,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "se": 2,
+      "tak": 6.0,
+      "kadam": 0.5,
+      "chaudai": 60,
+      "ank": 0,
+      "naam": "",
+      "rang": "white"
+     },
+     "jod": {
+      "tak": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Position-time graph",
+         "x_tak"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "t axis",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "shuru": 3,
+      "lambai": 2,
+      "mota": 0.8,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3,
+      "uncha": 2.16,
+      "naam": "P₁",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 5,
+      "uncha": 10,
+      "naam": "P₂",
+      "ank": 0,
+      "bada": 1.1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 2,
+      "lamba": 0.5,
+      "ank": 0,
+      "ikai": "m s⁻¹",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Slope ka tikona",
+     "card": "naap.tikona",
+     "par": "Position-time graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "x1": 3,
+      "y1": 2.16,
+      "x2": 5,
+      "y2": 10,
+      "aage_naam": "Δt",
+      "upar_naam": "Δx",
+      "aage_ikai": "s",
+      "upar_ikai": "m",
+      "ank": 1,
+      "rang": "#ff8c1a"
+     }
+    },
+    {
+     "naam": "4 s ki velocity",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 26.0,
+     "y": 29.25,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "naam": "4 s ki velocity",
+      "neeche": "",
+      "chaudai": 20,
+      "unchai": 5,
+      "roshan": 0,
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  }
+ ],
+ "cheezein": {
+  "abstract.sutra": {
+   "names": [
+    "Sutra"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    26
+   ]
+  },
+  "abstract.δt-patti": {
+   "names": [
+    "Δt patti"
+   ],
+   "lines": [
+    4,
+    16,
+    17,
+    30,
+    31
+   ]
+  },
+  "abstract.slope-ka-tikona": {
+   "names": [
+    "Slope ka tikona"
+   ],
+   "lines": [
+    9,
+    23,
+    24,
+    25,
+    26,
+    27,
+    34
+   ]
+  },
+  "roz.gaadi": {
+   "names": [
+    "Gaadi"
+   ],
+   "lines": [
+    11,
+    12,
+    19,
+    20,
+    28
+   ]
+  },
+  "abstract.velocity-teer": {
+   "names": [
+    "Velocity teer"
+   ],
+   "lines": [
+    11,
+    12
+   ]
+  },
+  "roz.ghadi": {
+   "names": [
+    "Ghadi"
+   ],
+   "lines": [
+    12
+   ]
+  },
+  "abstract.limit-ka-sawaal": {
+   "names": [
+    "Limit ka sawaal"
+   ],
+   "lines": [
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  "abstract.position-time-graph": {
+   "names": [
+    "Position-time graph"
+   ],
+   "lines": [
+    14,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    28
+   ]
+  },
+  "abstract.table-2-1": {
+   "names": [
+    "Table 2.1"
+   ],
+   "lines": [
+    14,
+    18
+   ]
+  },
+  "roz.camera": {
+   "names": [
+    "Camera"
+   ],
+   "lines": [
+    18
+   ]
+  },
+  "roz.seedhi-sadak": {
+   "names": [
+    "Seedhi sadak"
+   ],
+   "lines": [
+    19
+   ]
+  },
+  "abstract.curve": {
+   "names": [
+    "Curve"
+   ],
+   "lines": [
+    22,
+    29,
+    32,
+    33
+   ]
+  },
+  "roz.pahaadi-sadak": {
+   "names": [
+    "Pahaadi sadak"
+   ],
+   "lines": [
+    23,
+    24
+   ]
+  },
+  "roz.paidal-yatri": {
+   "names": [
+    "Paidal yatri"
+   ],
+   "lines": [
+    24
+   ]
+  },
+  "roz.chaanda": {
+   "names": [
+    "Chaanda"
+   ],
+   "lines": [
+    27
+   ]
+  },
+  "abstract.displacement-teer": {
+   "names": [
+    "Displacement teer"
+   ],
+   "lines": [
+    28
+   ]
+  },
+  "abstract.p": {
+   "names": [
+    "P"
+   ],
+   "lines": [
+    29,
+    30,
+    31,
+    34
+   ]
+  },
+  "abstract.p1-aur-p2": {
+   "names": [
+    "P₁ aur P₂"
+   ],
+   "lines": [
+    32
+   ]
+  },
+  "abstract.chord": {
+   "names": [
+    "Chord"
+   ],
+   "lines": [
+    32,
+    33,
+    34
+   ]
+  }
+ }
+}

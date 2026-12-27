@@ -1,0 +1,17 @@
+{
+ "lines": {
+  "12": {
+   "dekhna": "gaadi khud isi raftaar se 1 second aage chale aur ghadi ki hari sui 1 s ghoome; +20 m se aage tak naap 'dx/dt × 1 s'",
+   "why": "no ghost car is a thing of this world: the car is the part code moves, and the 1 s at the same speed is what the line's rate means"
+  },
+  "25": {
+   "dekhna": "curve ke do bindu jodti ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'",
+   "why": "a straight line anywhere on the x-t graph is no velocity; its slope is the car's average velocity only when it joins two points of the car's own curve"
+  },
+  "27": {
+   "badlaav": "t ka scale badalne se rekha ka kona badla, Δx/Δt wahi raha",
+   "dekhna": "usi graph par usi tikone ki nakal, t ka scale badal kar: leti hari bhuja aadhi lambi (wahi Δt ab aadhe kaagaz par), khadi narangi bhuja wahi Δx; chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'",
+   "why": "the world is one graph in one picture (shown again for 29-34), so a second graph cannot be drawn; the same triangle with its t-side squeezed is the other scale"
+  }
+ }
+}
