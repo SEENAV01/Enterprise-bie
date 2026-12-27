@@ -65,6 +65,35 @@ def _plain(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w⁺⁻₀-₉²³+\-]+", " ", str(text or "").lower())).strip()
 
 
+_ANK = r"\d+(?:[.,]\d+)*"
+HISAAB = re.compile(rf"{_ANK}[^\d=.?!]{{0,24}}?(?:[×÷*/]|\b(?:bata|guna|minus|into|bhaag|ghata|jod\w*)\b|\s[+−-]\s)[^\d=.?!]{{0,14}}?{_ANK}", re.I)
+AARAMBH = re.compile(r"(?i)\b(?:plus|positive|zero)\s+(?:lo|lekar|maano|maan kar|rakho)\b|\bko\s+(?:plus|positive)\s+(?:lo|lekar|maano|rakho)\b|\bt\s*=\s*0\b(?!\s+se)")
+MIN_ROWS = 12
+
+
+def kaam_problems(given: list, lines: list) -> list:
+    """A line's job named too vaguely. Code cannot name every job (it tells 7 of 18 sums, 27 December 2026), so it speaks
+    only where the line itself leaves no doubt: a sum with its figures, a zero or a plus being set, and a film most of whose
+    lines are called samjhaana."""
+    out, vague = [], []
+    for row in given:
+        n, k = row.get("n"), row.get("kaam")
+        k = [k] if isinstance(k, str) else list(k or [])
+        if not isinstance(n, int) or not 1 <= n <= len(lines):
+            continue
+        text = str(lines[n - 1] or "")
+        if k == ["samjhaana"]:
+            vague.append(n)
+            if HISAAB.search(text) and len(re.findall(_ANK, text)) >= 3:
+                out.append(f"line {n}: kaam: the line works a number out: hisaab, not samjhaana")
+        if AARAMBH.search(text) and "sthiti" not in k:
+            out.append(f"line {n}: kaam: the line sets where zero is or which way is plus: sthiti")
+    if len(given) >= MIN_ROWS and 2 * len(vague) > len(given):
+        out.append(f"kaam: {len(vague)} of {len(given)} lines are only samjhaana ({vague}): read the list again (hisaab, tulna, sthiti, kyun, daava, matlab) "
+                   "and name what each line does")
+    return out
+
+
 def _words(text: str) -> int:
     return len(str(text or "").split())
 
@@ -120,6 +149,7 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
     dup = sorted({n for n in numbers if numbers.count(n) > 1 and n in want})
     if dup:
         problems.append(f"lines twice: {dup}")
+    problems += kaam_problems(given, lines)
     for row in given:
         n = row.get("n")
         if n not in want:
