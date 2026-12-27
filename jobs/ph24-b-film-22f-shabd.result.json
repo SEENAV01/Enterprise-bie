@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "TypeError: Object of type Fraction is not JSON serializable",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1798358927.2518995,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ph24-b-film-22f-shabd",
+ "map_status": null,
+ "minutes": 29.6,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-ph24-b-film-22f-shabd-brain-studio",
+ "started_at": 1798357149.36872,
+ "status": "failed",
+ "stop_reason": null
+}
