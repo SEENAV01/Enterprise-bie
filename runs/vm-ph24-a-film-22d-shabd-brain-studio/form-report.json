@@ -1,0 +1,85 @@
+{
+ "gaps": [],
+ "shots": 8,
+ "lines": 34,
+ "jagah": [],
+ "karo": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34
+ ],
+ "manch": [
+  "S3"
+ ],
+ "raftaar": {
+  "drishya_second": 27.8,
+  "sabse_lamba": 103.2
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1 sentence 4: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S2 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S8 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)"
+  ],
+  "pictures": [
+   "states S6: one picture for each of its 0 visual.steps",
+   "states S7: one picture for each of its 0 visual.steps"
+  ]
+ },
+ "fixes": [
+  "line 2 shabd: 'Khadi axis' -> 'Vertical axis'",
+  "line 3 shabd: 'Leti axis' -> 'Horizontal axis'",
+  "line 6 dekhna: \"neeche gaadi har second pehle se lamba kadam le; upar curve aage jaakar zyada kada chadhe; beech mein teer 'gaadi tez → curve kada'\" -> \"baayein khadi sadak par (x axis ke saath, O se upar ki or) gaadi har second pehle se lamba kadam le; daayein curve aage jaakar zyada kada chadhe; beech mein teer 'gaadi tez → curve kada'\"",
+  "line 8 dekhna: \"gaadi neeche seedhi sadak par hi chale; har pal uski jagah se khadi lakeer upar curve ke bindu tak; curve par 'kab, kahan'\" -> \"gaadi neeche seedhi sadak par hi chale; graph par usi pal ka bindu curve par chale, aur us bindu ki oonchai (x) utni jitni gaadi O se door hai; curve par 'kab, kahan'\"",
+  "line 13 shabd: 'seedhi rekha' -> 'seedhi line'",
+  "line 21 raasta: 'P₁ (3 s) → Q₁ (3.5 s) → P (4 s); P₂ (5 s) → Q₂ (4.5 s) → P (4 s)' -> 'P₁ (3 s) → Q₁ (3.5 s); P₂ (5 s) → Q₂ (4.5 s)'",
+  "line 21 dekhna: 'kone mein chhota camera; har baar click paas aane ke saath chord ke dono sire curve par P ki or khiskein' -> 'kone mein chhota camera; do click paas aayein, saath mein chord ke dono sire curve par P₁ se Q₁ aur P₂ se Q₂ tak P ki or khiskein; P tak nahi'",
+  "line 21 cheezein: ['Camera', 'Chord', 'P'] -> ['Camera', 'Chord', 'P₁ aur P₂', 'P']",
+  "line 23 cheezein: ['Chord', 'P', 'Curve'] -> ['Chord', 'Q₁ aur Q₂', 'P', 'Curve']",
+  "line 24 dekhna: 'Δt → 0 par amber chord P ke gird ghoom kar baingani tangent T₁T₂ ban jaaye' -> 'Δt → 0 par amber chord ke dono sire P par aa milein; chord thoda neeche khisak kar P se guzre aur thodi kam kadi ho kar baingani tangent T₁T₂ par baith jaaye, baingani ho jaaye'",
+  "line 26 badlaav: 'gol Dharti ka kinara paas se seedhi zameen' -> 'tasveer agli haalat mein: antariksh se gol Dharti → insaan ke pairon ke paas seedhi lagti zameen'",
+  "line 28 badlaav: 'P ke paas ka curve bada hota, mod halka hota' -> 'tasveer agli haalat mein: P ke paas ka curve bada hota, mod halka hota'",
+  "line 29 shabd: 'seedhi rekha jaisa' -> 'seedhi line jaisa'"
+ ],
+ "sawaal": {
+  "asked": 12,
+  "passed": 8,
+  "failed": [
+   "L2: 'x(m)' is on the screen — 'x(m)' not shown",
+   "L3: 't(s)' is on the screen — 't(s)' not shown",
+   "L8: 'kab, kahan' is on the screen — 'kab, kahan' not shown",
+   "L17: '3.92 m s⁻¹ = average (3–5 s)' is on the screen — '3.92 m s⁻¹ = average (3–5 s)' not shown"
+  ],
+  "unchecked": 56
+ }
+}
