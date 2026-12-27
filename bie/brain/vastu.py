@@ -343,7 +343,7 @@ def picture(name: str) -> Path | None:
 
 
 # ---- drawing ------------------------------------------------------------------------------------------------------------
-STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9}   # a plain scale, to
+STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9, "YL": lambda v: 1e9, "YH": lambda v: -1e9}   # a plain scale, to
 #                                                                        check a card that stands on another
 
 
@@ -444,7 +444,7 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
 
 # ---- a world made of things: no picture is asked for, and every place is known exactly -----------------------------------
 PLATES = {"neela": ((9, 24, 40), (24, 58, 84)), "slate": ((22, 27, 31), (52, 63, 70)), "saanjh": ((30, 22, 40), (74, 52, 84))}
-MOST = 14                          # the most things in one world
+MOST = 20                          # the most things in one world (14 until code wrote the form too, 28 December 2026)
 
 
 LINK = re.compile(r"\{([^{}]+?)\.([a-z][a-z0-9_]*)\}")

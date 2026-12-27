@@ -11,12 +11,12 @@ THINGS = [
     {"naam": G, "card": "naap.graph", "maan": {"x_se": 2, "x_tak": 6, "y_se": 0, "y_tak": 20, "x_naam": "t (s)", "y_naam": "x (m)", "dikhe": 1}},
     {"naam": "Curve", "card": "naap.vakra", "par": G, "gati": "gaadi", "maan": {"dikhe": 1}},
     {"naam": "Chord", "card": "naap.jeeva", "par": G, "maan": {"beech": 4, "gap": 2, "lamba": 0.5, "ank": 0, "dikhe": 1}},
-    {"naam": "Baayan", "card": "naap.bindu", "par": G, "kiska": "Chord", "kahan": "pehla", "maan": {"naam": "P₁", "dikhe": 1}},
-    {"naam": "Daayan", "card": "naap.bindu", "par": G, "kiska": "Chord", "kahan": "doosra", "maan": {"naam": "P₂", "dikhe": 1}},
-    {"naam": "Tikona", "card": "naap.tikona", "par": G, "kiska": "Chord", "maan": {}},
-    {"naam": "Δt patti", "card": "naap.patti", "par": G, "kiska": "Chord", "maan": {"naam": "Δt", "ikai": "s", "dikhe": 1}},
+    {"naam": "Baayan", "card": "naap.bindu", "par": G, "saath": "Chord", "kahan": "pehla", "maan": {"naam": "P₁", "dikhe": 1}},
+    {"naam": "Daayan", "card": "naap.bindu", "par": G, "saath": "Chord", "kahan": "doosra", "maan": {"naam": "P₂", "dikhe": 1}},
+    {"naam": "Tikona", "card": "naap.tikona", "par": G, "saath": "Chord", "maan": {}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": G, "saath": "Chord", "maan": {"naam": "Δt", "ikai": "s", "dikhe": 1}},
     {"naam": "Naap", "card": "naap.rekha", "maan": {"naam": "average (m/s)", "dikhe": 1}},
-    {"naam": "Average", "card": "naap.bindu", "par": "Naap", "kiska": "Chord", "kahan": "slope", "maan": {"dikhe": 1}},
+    {"naam": "Average", "card": "naap.bindu", "par": "Naap", "saath": "Chord", "kahan": "slope", "maan": {"dikhe": 1}},
 ]
 
 
