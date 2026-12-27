@@ -8680,3 +8680,11 @@ the last thing went on. The ball's line stood over the car's graph, every number
 - **Seen in BIE's own meter:** with a step that is not a round one (1.44, 0.05) its numbers touch the marks, and `vastu.crowded` does not say so. A round step avoids it; noted, not mended.
 - **Maturity:** IMPLEMENTED (joined to the prototype `soch_film.banao`, to no stage).
 
+## 28 December 2026, 00:30: the form says whose each thing is
+
+- **Why:** "Graph", "Velocity teer" and "Speedometer" name nobody. 58 of 71 lines of 2.2f and 2.2g could not be joined to a motion, and where the join guessed, it kept the last thing.
+- **What:** in a heading with a motion model each film's form has `kiska`, {"Curve": "gaadi", "Velocity teer": "cheez", "Newton": ""}, and a moment carries its own where it
+  differs (NIYAM TG-13). Missing names, unknown things, and a line that asks about one thing while it shows another's are sent back (`soch.malik_problems`).
+- **What it costs the writer:** all of 2.2 has 125 names in seven films, one short answer each, not one per line.
+- **Not measured yet:** BIE's writer has not filled it. The next job (2.2's form mended) asks for it.
+
