@@ -1,0 +1,379 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "failed",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "TypeError: Object of type Fraction is not JSON serializable",
+ "steps": [
+  {
+   "step": "new words",
+   "reply": "I added the 7 reworded lines to voices.json and english.json, and gave four new words in fixes.json (35 \"shuruaat ki position badalne\", 38 \"seedhi line\", 39 \"ek hi line\", 42 \"barabar nahi\"); film_check still fails because film.json is unchanged and has the old wordings: 42 sentences against the script's 43, and lines 16 and 42 not matching (along with its other complaints about the earlier plan, such as 15 shots and some labels the lines don't say).",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 824682,
+    "output_tokens": 7879
+   },
+   "turn_log": {
+    "calls": 11,
+    "tools": {
+     "Read": 7,
+     "Grep": 4,
+     "Bash": 3,
+     "Edit": 3
+    },
+    "reads": {
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/voices.json": 1,
+     "work/english.json": 1,
+     "work/fixes.json": 1,
+     "work/lines.md": 1,
+     "work/chhaya.json": 1,
+     "work/plan.md": 1
+    },
+    "writes": {
+     "Edit work/voices.json": 1,
+     "Edit work/english.json": 1,
+     "Edit work/fixes.json": 1
+    },
+    "checks": 1,
+    "searches": {
+     "Kisi pal woh|alag nikalte|vistaar se|detail se|shuruaat ki|s @ /var/lib/bie/runs/ph24-b-film-22f-shabd/work": 1,
+     "reword|voices\\.json|Devanagari @ .claude/skills/bie-scene-planner/references": 1,
+     "reworded|\"shabd\" @ bie/brain/chhaya_film.py": 1,
+     "^def on_word @ bie/brain": 1
+    },
+    "read_in_pieces": {},
+    "context": {
+     "first": 34078,
+     "last": 94980,
+     "max": 94980,
+     "per_call": [
+      34078,
+      48610,
+      60233,
+      60881,
+      79595,
+      84831,
+      87002,
+      89677,
+      90839,
+      93956,
+      94980
+     ]
+    }
+   },
+   "notional_usd": 0.9429652,
+   "split": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 745126,
+    "cache_creation_input_tokens": 79534,
+    "output_tokens": 7879
+   }
+  },
+  {
+   "step": "karo",
+   "reply": "I wrote karo.json for all 37 lines outside the manch. Four worlds are built from BIE's cards: Sadak aur graph, Example ki x-axis (number line, working board and arrows over the drawn chalkboard), and the v-t graph and Uniform gaadi ka graph on a neela ground. BIE's karo check has not run on it yet (film_check doesn't read karo.json). Two cards are missing: a thing that travels along a drawn road stop by stop (line 4 uses a straight move plus an arrow), and a formula whose power drops down to the front, tⁿ → n tⁿ⁻¹ (line 9 just writes the rule).",
+   "turns": 44,
+   "usage": {
+    "input_tokens": 5632777,
+    "output_tokens": 103176
+   },
+   "turn_log": {
+    "calls": 28,
+    "tools": {
+     "Read": 32,
+     "Grep": 7,
+     "Glob": 3,
+     "Write": 1
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/vastu.py": 2,
+     "bie/brain/vastu_card/naap.vakra.json": 2,
+     "bie/brain/vastu_card/naap.bindu.json": 2,
+     "work/maps.json": 1,
+     "tests/test_vastu.py": 1,
+     "bie/brain/vastu_card/naap.graph.json": 1,
+     "bie/brain/vastu_card/naap.jeeva.json": 1,
+     "work/shots.json": 1,
+     "work/flips.json": 1,
+     "work/pictures/x-axis.png": 1,
+     "work/pictures/vt-graph.png": 1,
+     "work/pictures/tulna-graph.png": 1,
+     "bie/brain/vastu_card/naap.board.json": 1,
+     "bie/brain/vastu_card/naap.teer.json": 1,
+     "bie/brain/vastu_card/naap.rekha.json": 1,
+     "work/pictures/table.png": 1,
+     "work/pictures/niyam-board.png": 1,
+     "work/pictures/do-raaste.png": 1,
+     "work/pictures/graf-kaagaz.png": 1,
+     "work/pictures/sadak-graph.png": 1,
+     "work/pictures/seedhi-sadak.png": 1,
+     "bie/brain/vastu_card/naap.leti.json": 1
+    },
+    "writes": {
+     "Write work/karo.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "karo_problems|measuring\\(|karo\\.json @ /var/lib/bie/repo": 1,
+     "karo|argparse|add_argument @ tools/film_check.py": 1,
+     "^def |^ASK_FOOT|^[A-Z_]+ =  @ bie/brain/vastu.py": 1,
+     "KARO = |\"duniya\": \\{ @ tests/test_vastu.py": 1,
+     "def things_change @ bie/brain/chhaya_film.py": 1,
+     "ink:\\s*['\"]#|\"ink\"\\s*:|ink: *' @ bie/brain/studio_player.html": 1,
+     ",\\s*[\\]\\}] @ work/karo.json": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/vastu.py": 2,
+     "bie/brain/vastu_card/naap.vakra.json": 2,
+     "bie/brain/vastu_card/naap.bindu.json": 2,
+     "tests/test_vastu.py": 1,
+     "bie/brain/vastu_card/naap.leti.json": 1
+    },
+    "context": {
+     "first": 105814,
+     "last": 314519,
+     "max": 314519,
+     "per_call": [
+      105814,
+      129781,
+      137966,
+      140062,
+      144120,
+      150240,
+      151074,
+      153881,
+      163342,
+      172964,
+      174934,
+      175142,
+      176645,
+      182944,
+      187660,
+      194165,
+      205958,
+      213184,
+      222337,
+      231883,
+      232856,
+      240068,
+      274548,
+      275287,
+      277273,
+      293542,
+      310588,
+      314519
+     ]
+    }
+   },
+   "notional_usd": 5.8456576,
+   "split": {
+    "input_tokens": 56,
+    "cache_read_input_tokens": 5413182,
+    "cache_creation_input_tokens": 219539,
+    "output_tokens": 103176
+   }
+  },
+  {
+   "step": "karo again",
+   "reply": "aro.json, but BIE's code hasn't re-checked it yet. Most of the 74 problems came from one mistake: the working board's line height was 3.6, below the card's minimum of 4, so BIE refused the whole Example ki x-axis world and every name in lines 17–35 failed with it. It's now 4, with the board moved slightly up (y 36.62) so it still clears the question card. The other problem was line 20's measure: BIE's checker counts the \"likho\" written beside \"naap\" as a second verb, even though the verb list says naap takes one. The measure now has no words, and \"a = 8.5 m\" is a separate likho at x-axis 4.25.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 640805,
+    "output_tokens": 3199
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Edit": 2
+    },
+    "reads": {},
+    "writes": {
+     "Edit work/karo.json": 2
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 317455,
+     "last": 323350,
+     "max": 323350,
+     "per_call": [
+      317455,
+      323350
+     ]
+    }
+   },
+   "notional_usd": 6.1066956,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 631970,
+    "cache_creation_input_tokens": 8831,
+    "output_tokens": 3199
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph10-chhaya-22-brain-studio",
+  "lines": 43,
+  "worlds": 11,
+  "things": 22,
+  "carried": [
+   16,
+   35,
+   37,
+   38,
+   39,
+   42,
+   43
+  ]
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Har second theek 10 m: uniform motion",
+    "lines": 6
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 15,
+  "worlds": 10
+ },
+ "times": {
+  "waited for the machine": 0.06,
+  "claude: new words": 1.38,
+  "claude: karo": 15.22,
+  "claude: karo again": 0.52,
+  "eyes": 0.34,
+  "code: form": 0.0
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph19f-film-22f-manch-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "redo": [
+   "karo",
+   "review"
+  ]
+ },
+ "held": [],
+ "own_english": 0,
+ "reworded": {
+  "lines": [
+   16,
+   35,
+   37,
+   38,
+   39,
+   42,
+   43
+  ]
+ },
+ "notional_usd": 12.8954,
+ "pictures": {
+  "wanted": 12,
+  "made": 12,
+  "failed": [],
+  "taken_back": true
+ },
+ "karo": {
+  "problems": 74,
+  "problems_after": 0
+ },
+ "almaari": {
+  "from_almaari": 10,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "things": {
+  "worlds": {
+   "Sadak aur graph": 2,
+   "Example ki x-axis": 7,
+   "Example ka v-t graph": 6,
+   "Uniform gaadi ka graph": 8
+  }
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "car-red",
+   "do-raaste",
+   "graf-kaagaz",
+   "niyam-board",
+   "plate-sadak",
+   "sadak-graph",
+   "seedhi-sadak",
+   "table",
+   "tulna-graph",
+   "varg-1",
+   "varg-2",
+   "varg-3",
+   "varg-4",
+   "vastu-example-ka-v-t-graph",
+   "vastu-uniform-gaadi-ka-graph",
+   "vt-graph",
+   "x-axis"
+  ],
+  "ids": {
+   "car-red": "ca58d8b8b87e1dfb446f63cb9ca7b68b56a5d5fa",
+   "do-raaste": "76b3e83594341dabc584cb4a258fc082a1823fe4",
+   "graf-kaagaz": "970a581f9051dcc39b1481385f10c692a08df588",
+   "niyam-board": "eee0b38184f7d5e65ad98ceb9ce2518c13292592",
+   "plate-sadak": "12d75129ca88bf85038e21546b706dc94663db37",
+   "sadak-graph": "3e1f1da3b7bda27df6cbddb488d6433874295850",
+   "seedhi-sadak": "050318b5eec5c3ffa5d96ed36a8fa86efd1f4125",
+   "table": "1a4f5bca59edd6f2f42e7603d17c037bb4c23fd1",
+   "tulna-graph": "413868c1d64ce4e4ba17bf4d4f8146a6889aa419",
+   "varg-1": "8da3b04c7381ec215b9176a1f02ac0d440dd9283",
+   "varg-2": "570fefb508e3969752737d508efc05899f9c5253",
+   "varg-3": "fb285de73b839022280efd53cc7bb190092afeae",
+   "varg-4": "87739c4f886284ed027c57f9e4bfae4f277bb111",
+   "vastu-example-ka-v-t-graph": "3755753eec2c4f4d9d57f9dd235b0b87b067583a",
+   "vastu-uniform-gaadi-ka-graph": "3755753eec2c4f4d9d57f9dd235b0b87b067583a",
+   "vt-graph": "171c304d847c15f0b27444484cf239c5e3d1226f",
+   "x-axis": "015e7bbcaab37f8a0bacfefce1475710fa2be39a"
+  }
+ },
+ "usage": {
+  "input_tokens": 7098264,
+  "output_tokens": 114254
+ },
+ "minutes": 18.1
+}
