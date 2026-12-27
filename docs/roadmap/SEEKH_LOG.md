@@ -8656,3 +8656,27 @@ cell in salt water, and why air does not rush upwards. The eight models stay out
 - **How far it reaches:** 11 of 42 lines on light and photosynthesis get something from it (a slope, a plateau). Most lines need words and pictures, not a curve.
 - **Not joined yet:** no stage writes such a model, and the form (`soch`) does not ask it. Maturity: IMPLEMENTED.
 
+## 28 December 2026, 00:35: the right thing first, then the right number
+
+Another AI's sixth task (GPT-6.3 Astra) joined one motion to a graph, a road, arrows, a meter and a table for 151 real lines of 2.2's form, with a second program that reads the
+screen. Its own words: "42 lines mein screen ki jaanch pass hui, lekin script ke hisaab se galat cheez dikh rahi thi." It scored itself 22 whole, 61 half, 68 not.
+
+**Checked by Claude:** its reader run again on 213 requests at six screen sizes: no difference. The 42 come from one habit: a name the join did not know was passed over and
+the last thing went on. The ball's line stood over the car's graph, every number on it true.
+
+**BIE had the same hole.** `chhaya_film.off_the_model` asks whether a curve is a motion of *some* thing of the heading.
+
+| Scenes and faults made by code (motion models of 2.1, 2.2, 2.4) | old check | `naap_aankh` (PR #634) |
+| --- | --- | --- |
+| another thing of the same heading on the graph (214) | 0 stopped | 209; the other 5 are the same curve |
+| the moment moved by 13 % of the graph (726) | not looked at | 726 |
+| the gap changed so that an eye sees it (132) | not looked at | 132 |
+| right scenes (726) | | 0 false alarms |
+
+- **How it looks:** from the drawn marks alone (the scale from its printed numbers, a slope from the line's ends, a meter from its needle), never from the values the card was
+  given. It names whose motion a curve is from its shape, then answers the form's question in order: the thing, the moment, the number, the side.
+- **Not taken, compared name by name:** a table that opens box by box, going nearer on a graph, the triangle tied to its chord, the drawing of the cards. BIE has them.
+- **What the form lacks:** 58 of 71 lines of 2.2f and 2.2g could not be joined, because "Graph" or "Velocity teer" does not say whose it is. That is the form's gap, not the join's.
+- **Seen in BIE's own meter:** with a step that is not a round one (1.44, 0.05) its numbers touch the marks, and `vastu.crowded` does not say so. A round step avoids it; noted, not mended.
+- **Maturity:** IMPLEMENTED (joined to the prototype `soch_film.banao`, to no stage).
+
