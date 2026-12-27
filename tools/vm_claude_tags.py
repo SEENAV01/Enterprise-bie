@@ -162,7 +162,7 @@ BIE'S CODE DRAWS THE MEASURING WORLDS ITSELF from this form (a world of scale "a
 arrow); no maker comes between. So each soch file also has "saamaan": for every such world of the film, the things that stand there:
 {{"<the world's name>": [{{"naam": a vastu-kosh name (or a helper's own: a road, a triangle), "card": a card below, "par": the graph or number line it stands on, "saath": the
 chord it belongs to, "kahan": "pehla", "beech", "doosra", "slope" or a number, "maan": {{how it stands at the start}}}}]}}. Every name the
-world's pal use is in it. A graph and a number line come before what stands on them. A curve needs no numbers (its motion is its kiska's);
+world's pal use that a card can show is in it. A graph and a number line come before what stands on them. A curve needs no numbers (its motion is its kiska's);
 a chord needs "beech" and "gap" (a tangent is a chord with gap 0); its two ends are dots with "saath" and "kahan"; its interval a
 naap.patti and its triangle a naap.tikona with "saath". A table is given whole: "naam" is its columns' headings and "ikai" their units,
 parted alike ("naam": "Δt | t₁ | t₂", "ikai": "s | s | s"), and every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when the voice says its
