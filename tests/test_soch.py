@@ -54,9 +54,9 @@ class Soch(unittest.TestCase):
         self.assertEqual(soch.ginti(right())["chhupe"], 1)
 
     def test_a_condition_the_line_states_is_in_the_shart(self):
-        lines = {7: "Yaad rakho: yeh equations sirf constant acceleration par chalti hain."}
-        self.assertEqual(soch.gum_shart("acceleration poore interval mein constant ho", lines), [])
-        self.assertEqual(soch.gum_shart("positive direction ek baar chun li ho", lines), [(7, "constant acceleration")])
+        lines = {7: "Yeh formula sirf patle lens par sach hai."}
+        self.assertEqual(soch.gum_shart("lens patla ho; doori lens ke beech se", {7: "Yeh formula sirf patla lens par sach hai."}), [])
+        self.assertEqual(soch.gum_shart("roshni axis ke paas chale", lines), [(7, "patle lens")])
         self.assertEqual(soch.gum_shart("roshni ho", {1: "Starch sirf hare hisson mein bana.", 2: "Enzyme sirf apne substrate par hi kaam karta hai."}),
                          [(2, "apne substrate")])
         self.assertEqual(soch.gum_shart("", {1: "Meter sirf speed batata hai, direction nahi."}), [])

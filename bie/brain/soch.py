@@ -49,8 +49,8 @@ _ATOM = "|".join(re.escape(u) for u in sorted(IKAI, key=len, reverse=True))
 _UNIT = rf"(?:{_ATOM})(?:[²³]|\^[23])?(?:\s?/\s?(?:{_ATOM})(?:[²³]|\^?[23])?(?!\w)|[ ·](?:{_ATOM})(?:⁻[¹²³]|\^?[-−][123])| per (?:{_ATOM})(?!\w))*"
 NUMBER = re.compile(rf"(?<![\w.₀-₉])([−-]?\d+(?:,\d{{2,3}})*(?:\.\d+)?)(?:\s*({_UNIT})(?![\w⁻]))?")
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow}
-# a line that states its own condition: "sirf constant acceleration par chalti hain". Two readers passed a shart that had lost
-# it (the galti bank of 27 December 2026, case PA11): each filled the gap from the line and called the form right
+# a line that states its own condition ("... sirf X par sach hai"). A reader passes a shart that has lost it: he fills the gap
+# from the line and calls the form right (seen in a blind trial, 27 December 2026)
 HADD = re.compile(r"\bsirf\s+((?:[^\s,;:.?!]+\s+){1,4}?)par\s+(?:hi\s+)?(?:sach|sahi|chal|laagu|lag|kaam|theek)", re.I)
 SAME_PICTURE = 3                   # one sentence of what is seen standing on this many lines is a form filled, not a line thought out
 
