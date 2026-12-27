@@ -45,6 +45,31 @@ class Words(unittest.TestCase):
         self.assertEqual([w for line in lines for w in shabd.words(line)], [])
 
 
+class OneGender(unittest.TestCase):
+    """2.1 said "chala hua distance" and 2.4 "giri hui distance", rate and slope both ways (27 December 2026)."""
+
+    def test_a_word_keeps_one_gender_in_every_heading(self):
+        self.assertEqual([g["say"] for g in shabd.genders("Pehle tukde mein jitni distance, phir gaadi ki distance.")],
+                         ["jitna distance", "ka distance"])
+        self.assertEqual([g["say"] for g in shabd.genders("Seedhi line ka motion hai.")], ["ki motion"])
+        for line in ("Is line ka slope velocity hai.", "Position ke badalne ka rate.", "Us pal ki velocity.",
+                     "Ab dekhte hain ki acceleration kaisa dikhta hai.", "Aksar hum sochte hain ki point object chhota hota hai.",
+                     "Velocity ka change kitna hai.", "Us line ka slope ki tarah.", "Speed ka graph banao."):
+            self.assertEqual(shabd.genders(line), [], line)
+        ling = shabd.bank()["ling"]
+        self.assertFalse(set(ling["m"]) & set(ling["f"]))
+
+    def test_the_facts_and_the_screen_are_read_too(self):
+        part = {"facts": [{"id": "f56", "fact": "Average acceleration usi maan ke barabar hai."}],
+                "points": [{"id": "k1", "says": ["Ek line."], "screen": "x-t curve, ek bindu par tangent",
+                            "terms": [{"term": "slope", "meaning": "rekha ki dhalaan"}]}]}
+        self.assertEqual([w for w, _, _ in shabd.beside(part)], ["fact f56", "k1 screen", "k1 term slope"])
+
+    def test_to_take_a_value_is_not_to_suppose(self):
+        self.assertEqual([w["say"] for w in shabd.words("Exam mein g ka wahi maan lo jo sawaal de.")], ["value"])
+        self.assertEqual(shabd.words("Maan lo g ka asar har jagah ek jaisa hai."), [])
+
+
 class EnglishFirst(unittest.TestCase):
     def test_one_english_line_for_each_line_with_the_same_sentences(self):
         p = {"id": "k1", "says": ["Ball upar jaati hai. Phir wapas aati hai.", "Uski velocity zero hai."],

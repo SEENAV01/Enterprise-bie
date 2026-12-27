@@ -71,6 +71,28 @@ def missing(english: str, hinglish: str, more=()) -> list:
     return out
 
 
+HAS = {"m": "ka uska iska apna jiska hamara tumhara bada chhota poora naya pehla doosra teesra kitna jitna itna utna wala".split(),
+       "f": "ki uski iski apni jiski hamari tumhari badi chhoti poori nayi pehli doosri teesri kitni jitni itni utni wali".split()}
+
+
+@lru_cache(maxsize=1)
+def _genders() -> list:
+    out = []
+    for own, other in (("m", "f"), ("f", "m")):
+        # "dekhte hain ki acceleration ..." is that, not "of": a verb before it
+        said = rf"(?i)(?<!hain )(?<!hai )(?<!thi )(?<!tha )(?<!lo )(?<!karo )(?<!rakho )(?<!socho )(?<![a-z])({'|'.join(HAS[other])})\s+({'|'.join(bank()['ling'][own])})(?![a-z–-])(?!\s+(?:ka|ki|ke|wal[aie])\b)"
+        out.append((re.compile(said), own))
+    return out
+
+
+def genders(line: str) -> list:
+    """English words said in the other gender than BIE's one for them ("giri hui distance" in one heading, "chala hua
+    distance" in another): [{"word", "say"}]. Only a word that agrees with it right before is read ("kitni distance")."""
+    swap = {**dict(zip(HAS["m"], HAS["f"])), **dict(zip(HAS["f"], HAS["m"]))}
+    return [{"word": m.group(0), "say": f"{swap[m.group(1).lower()]} {m.group(2)}"}
+            for pattern, _ in _genders() for m in pattern.finditer(line or "")]
+
+
 def pairs(point: dict) -> list:
     """[(sentence, its English)] of a point; the English is "" where the point has none or it does not split alike."""
     says, english = point.get("says") or [], point.get("english") or []
@@ -112,9 +134,21 @@ def look(points: list, terms=()) -> list:
         english = p.get("english") or []
         for n, line in enumerate(p.get("says") or [], 1):
             why = [f"{w['word']!r}: say {w['say']} ({w['why']})" for w in words(line) if w["kind"] != "number"]
+            why += [f"{g['word']!r}: say {g['say']!r} (one gender for a word in every heading)" for g in genders(line)]
             lost = missing(english[n - 1], line, terms) if len(english) >= n else []
             if lost:
                 why.append(f"its English says {', '.join(lost)}, the Hinglish does not")
             if why:
                 out.append((p.get("id"), n, line, "; ".join(why)))
     return out
+
+
+def beside(part: dict) -> list:
+    """The same words outside the spoken lines, where the notes and the screen take them from (job ph25-e: "maan" stood on in
+    a fact after its line was changed): [(where, text, why)] of the heading's facts, its points' screen and terms."""
+    rows = [(f"fact {f.get('id')}", str(f.get("fact") or "")) for f in part.get("facts") or [] if isinstance(f, dict)]
+    for p in part.get("points") or []:
+        rows += [(f"{p.get('id')} screen", str(p.get("screen") or ""))]
+        rows += [(f"{p.get('id')} term {t.get('term')}", str(t.get("meaning") or "")) for t in p.get("terms") or [] if isinstance(t, dict)]
+    return [(where, text, "; ".join(f"{w['word']!r}: say {w['say']}" for w in found))
+            for where, text in rows for found in [words(text)] if found]

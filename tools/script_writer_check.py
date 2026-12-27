@@ -108,6 +108,10 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     words = shabd.look(part.get("points") or [], terms)
     if words:
         out["look_again"]["shabd"] = [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in words]
+    beside = shabd.beside(part)
+    if beside:
+        out["look_again"]["shabd beside the lines"] = [{"point": where, "line": 0, "says": text[:140], "why": why}
+                                                       for where, text, why in beside]
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
                       + sach.bare_charges(line)]
     # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said
