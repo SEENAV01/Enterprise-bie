@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph25-c-script-23-shabd-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph2b-motion-naksha-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "ph25-e-script-23-maan",
+ "videos": "h2-3",
+ "fresh": true,
+ "fixes": {
+  "h2-3": {
+   "finding": "Navin's word rule S-21: this line still says 'maan' for a number's value (Claude's list of job ph25-c missed it). Say 'value' (feminine: 'usi constant value ke barabar'); change nothing else in it.",
+   "lines": [
+    "Aisi motion mein kisi bhi interval ka average acceleration usi constant maan ke barabar hota hai, kyunki har second ka badlav ek hi hai."
+   ]
+  }
+ },
+ "note": "The one line of 2.3 that Claude's list for job ph25-c left out."
+}
