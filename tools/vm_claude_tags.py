@@ -104,6 +104,10 @@ after you will think about the line again). One file per film:
 - pal: 1 to 4 moments, in the order spoken: {{"shabd": the line's own word or words, "cheez": a vastu-kosh name, "kriya": a
   KRIYA name, "dikhe": what is seen then, at most 18 words}}. A thing happens on the word that says it, never before. One of
   them is on the word of the line's own kriya. A long line with one moment leaves the screen still: look for the next one.
+  A thing that moves or changes ({amount}) also says how far: "tak": where it ends or how much it becomes (a named place or
+  thing, or a number with its unit: "Δt = 0.1 s", "10 guna, axis 3.8 s se 4.2 s", "stroma", "₹80"), and "se": where it starts
+  when the line does not say. "Smaller", "nearer", "some steps" leave the maker to guess. A number that is your own choice
+  carries "chuna": why that much, in a few words.
 - maan: every number the picture needs that the line does not say: {{"kya": what it is of, "puch": an ask of the heading's
   model, or "hisaab": a sum with its units ("0.1 mol/L * 10 mL", "200 km / 4 h"), "likho": as it is written, with its
   unit, "screen": true, or false when it must stay hidden (the learner is asked for it later)}}. BIE works each one out,
@@ -124,6 +128,10 @@ filled and not thought out, and is sent back.
   that is only a link, a recall or a story gets {{"nahi": "why no game here"}}; never invent a game to fill the box.
 - notes: [{{"khaana": a KHAANA name, "kya": what goes in it, at most 30 words}}]: the same idea for a reader who has not seen
   the film, said another way: eight words of the script in a row are sent back.
+kyun, galat, khel and notes are read by a learner: a science word is said in English (slope, point, line, speed, rate, ratio,
+decimal, axis), only the joining words are Hindi. bindu, rekha, jhukaav, raftaar, dar, anupaat and their like are sent back.
+A picture never shows what is not so: if two lines would come apart under a magnifier, do not put a magnifier on them and
+say they stay one; a difference the eye cannot see on the graph (well under a degree) needs another way to be seen.
 
 {lists}
 
@@ -180,6 +188,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
         data = json.loads(path.read_text(encoding="utf-8"))
         example = json.dumps({k: data[k] for k in ("lines", "baatein")}, ensure_ascii=False, separators=(",", ":"))
     return SOCH.format(lists=f"CHAAL (only these names):\n{rows['chaal']}\n\nKHAANA (only these names):\n{rows['khaana']}",
+                       amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "")
 

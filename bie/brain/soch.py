@@ -9,7 +9,8 @@ he does with it in a game, or where it goes in the notes. Each maker had to gues
 
 * ``lines``: per teacher line ``n``: ``ankahi`` (what the line itself does not say and the picture must have right),
   ``kise`` (what "dono", "wahi", "usi" point at), ``pal`` (each thing that happens, on the word it happens on, in the
-  order spoken) and ``maan`` (every number used that the line does not say, with how it is worked out);
+  order spoken, and where or how far it goes: ``se``, ``tak``) and ``maan`` (every number used that the line does not say,
+  with how it is worked out);
 * ``baatein``: per teaching point of the script: ``shart`` (when it is true, measured from where, which way is plus),
   ``kyun`` (why it is true), ``galat`` (the wrong thought and what breaks it), ``khel`` (what the learner does, each
   wrong try with its own reason, the same idea asked again; or why no game) and ``notes`` (which kinds of box it becomes).
@@ -27,7 +28,7 @@ import operator
 import re
 from fractions import Fraction
 
-from . import sawaal
+from . import sawaal, shabd
 
 SCHEMA = "bie.chhaya-soch/1"
 MAX_PAL = 4
@@ -49,6 +50,14 @@ _ATOM = "|".join(re.escape(u) for u in sorted(IKAI, key=len, reverse=True))
 _UNIT = rf"(?:{_ATOM})(?:[²³]|\^[23])?(?:\s?/\s?(?:{_ATOM})(?:[²³]|\^?[23])?(?!\w)|[ ·](?:{_ATOM})(?:⁻[¹²³]|\^?[-−][123])| per (?:{_ATOM})(?!\w))*"
 NUMBER = re.compile(rf"(?<![\w.₀-₉])([−-]?\d+(?:,\d{{2,3}})*(?:\.\d+)?)(?:\s*({_UNIT})(?![\w⁻]))?")
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow}
+# a line that states its own condition ("... sirf X par sach hai"). A reader passes a shart that has lost it: he fills the gap
+# from the line and calls the form right (seen in a blind trial, 27 December 2026)
+HADD = re.compile(r"\bsirf\s+((?:[^\s,;:.?!]+\s+){1,4}?)par\s+(?:hi\s+)?(?:sach|sahi|chal|laagu|lag|kaam|theek)", re.I)
+# words that tell no maker how far a thing goes (BIE's first filling, 27 December 2026: "patti kai kadamon mein sikude", "kadam-
+# dar-kadam zoom": on 4 of 18 lines the maker still had to guess how much)
+ANDAZA = set("""kai kuchh thoda thodi thode zara zyada kam aur bahut lagbhag bilkul chhota chhoti chhote bada badi bade paas door
+    dheere tez kadam kadamon dar mein tak se ho jaaye aise waise neeche upar andar bahar""".split())
+CHUNA_WORDS = 15
 SAME_PICTURE = 3                   # one sentence of what is seen standing on this many lines is a form filled, not a line thought out
 
 
@@ -268,6 +277,25 @@ def _short(where: str, field: str, text, most: int) -> list:
     return [f"{where}: {field} is {len(text.split())} words, at most {most}"] if len(text.split()) > most else []
 
 
+def kitna_problems(moment: dict, amount: set, known: list) -> list:
+    """What a moment leaves to a guess: where a thing that moves or changes ends (``tak``: a named place or thing, or a number with
+    its unit; ``se`` where it starts, when the line does not say). A number nobody worked out is the writer's own choice, and
+    says why it is that much (``chuna``)."""
+    out, ends = [], [str(moment.get(k) or "").strip() for k in ("tak", "se")]
+    if moment.get("kriya") in amount:
+        words = _run(ends[0])
+        if not words:
+            out.append(f"{moment['kriya']} needs tak: where it ends or how much it becomes (a named place or thing, or a number with its unit)")
+        elif not set(words) - ANDAZA:
+            out.append(f"tak {ends[0]!r} leaves the maker to guess: name the place, or give the number")
+    lost = [x for t in ends for x in anjaan(t, known)]
+    if lost and not str(moment.get("chuna") or "").strip():
+        out.append(f"{', '.join(lost)} in tak is worked out nowhere: put it in maan, or, when it is your own choice, say in chuna why that much")
+    if str(moment.get("chuna") or "").strip():
+        out += _short("a moment", "chuna", moment["chuna"], CHUNA_WORDS)
+    return out
+
+
 def line_problems(row: dict, tag: dict, text: str, kosh: set, kriya: set, model: dict | None = None) -> list:
     """What is wrong with one line's thinking."""
     out, unsaid = [], row.get("ankahi")
@@ -317,14 +345,28 @@ def line_problems(row: dict, tag: dict, text: str, kosh: set, kriya: set, model:
     return out
 
 
+def gum_shart(shart: str, lines: dict) -> list:
+    """[(n, condition)] a line of the point states ("sirf X par sach hai") and the shart does not hold: no word of X is there."""
+    out = []
+    for n, text in lines.items():
+        for found in HADD.findall(str(text)):
+            words = [w for w in re.findall(r"\w+", found.lower()) if len(w) > 3]
+            if words and not any(w in str(shart).lower() for w in words):
+                out.append((n, found.strip()))
+    return out
+
+
 def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list) -> list:
     """What is wrong with one teaching point's thinking: ``lines`` is {n: text} of the point, ``hidden`` the numbers its
     lines hold back, [((value, unit), as written)]."""
-    out = []
+    out = [f"{field}: {w['word']!r}: say {w['say']} (a learner reads this; NIYAM S-21)" for field in ("kyun", "galat", "khel", "notes")
+           for t in _texts(baat.get(field)) for w in shabd.words(t)]
     if not isinstance(baat.get("shart"), str) or len(baat["shart"].split()) > BAAT_WORDS:
         out.append(f'shart is one sentence of at most {BAAT_WORDS} words ("" for a point that is only a story, a recall or a link)')
     elif not baat["shart"].strip() and (baat.get("kyun") or (isinstance(baat.get("khel"), dict) and baat["khel"].get("chaal"))):
         out.append("shart is empty: say when this is true, what it is measured from, and which way is plus")
+    elif baat["shart"].strip():
+        out += [f"shart: line {n} says it holds only with {what!r}, and the shart does not say so" for n, what in gum_shart(baat["shart"], lines)]
     for one in baat.get("kyun") or []:
         if not isinstance(one, dict) or one.get("n") not in lines:
             out.append("kyun: each is {n, baat}, n a line of this point")
@@ -408,6 +450,7 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
     teaching point of each line ("2.2-k10"), ``model`` the heading's motion model when it has one."""
     lists = lists or sawaal.load()
     kriya, chaal, khaana = (set(sawaal.names(lists, k)) for k in ("kriya", "chaal", "khaana"))
+    amount = {k["naam"] for k in lists.get("kriya") or [] if isinstance(k, dict) and k.get("kitna")}
     kosh = {str(v.get("naam")) for v in tags.get("vastu_kosh") or []}
     rows = {r.get("n"): r for r in tags.get("lines") or []}
     out = [] if soch.get("schema") == SCHEMA else [f"schema: {SCHEMA}"]
@@ -427,6 +470,10 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
             lost = anjaan(text, known)
             if lost:
                 own.append(f"{', '.join(lost)} is worked out nowhere: put it in maan with its working")
+        for i, one in enumerate(row.get("pal") or [], 1):
+            if isinstance(one, dict):
+                own += [f"pal {i}: {p}" for p in kitna_problems(one, amount, known)]
+                known += [v for k in ("tak", "se") for v, _ in numbers(f"{one.get(k) or ''} ")]      # once chosen, it is known
         for q in numbers(texts[n - 1]):               # the voice says it: from here on it is no secret
             opened.append(q)
             for hidden in [c for c in closed if _same(c, q)]:
