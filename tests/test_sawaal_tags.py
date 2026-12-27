@@ -39,7 +39,7 @@ def tiny_tags(lines):
 class Lists(unittest.TestCase):
     def test_the_lists_are_closed_named_and_hold_no_golden_answer(self):
         lists = sawaal.load()
-        self.assertEqual([len(sawaal.names(lists, k)) for k in ("kaam", "shape", "scale", "kriya")], [16, 15, 10, 17])
+        self.assertEqual([len(sawaal.names(lists, k)) for k in ("kaam", "shape", "scale", "kriya")], [19, 15, 10, 17])
         for name in ("exam", "dhoondhna"):              # Claude's decisions of 5 December, 16:43, Navin delegated
             self.assertIn(name, sawaal.names(lists, "kaam") + sawaal.names(lists, "kriya"))
         self.assertTrue(any("asli naap" in f for f in lists["vastu_kosh"]))
@@ -49,6 +49,24 @@ class Lists(unittest.TestCase):
         # (Navin's card); hisaab from 21 December: what a line breaks or joins, which the film code draws for any chapter
         self.assertTrue(any(f.startswith("smiles") for f in lists["vastu_kosh"]))
         self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
+
+    def test_a_line_is_not_called_samjhaana_when_its_job_has_a_name(self):
+        # 27 December 2026: on a Physics film 25 of 42 lines could only be called samjhaana; three jobs were missing
+        def said(text, *kaam):
+            return " ".join(sawaal.kaam_problems([{"n": 1, "kaam": list(kaam)}], [text]))
+        self.assertIn("hisaab", said("Toh y = 3 × 4 = 12 metre.", "samjhaana"))
+        self.assertIn("hisaab", said("30 bata 6, yaani 5 metre har second.", "samjhaana"))
+        self.assertEqual(said("Toh y = 3 × 4 = 12 metre.", "hisaab"), "")
+        self.assertEqual(said("Patti mein 3 parat hain.", "samjhaana"), "")
+        self.assertEqual(said("Chaar mein se ek gaya, teen bache.", "samjhaana"), "")       # code cannot tell this one; the writer names it
+        self.assertIn("sthiti", said("Upar ki direction ko plus lo.", "samjhaana"))
+        self.assertIn("sthiti", said("Jis pal gend chali, wahi t = 0 hai.", "matlab"))
+        self.assertEqual(said("Upar ki direction ko plus lo.", "sthiti"), "")
+        rows = [{"n": n, "kaam": ["samjhaana"]} for n in range(1, 13)]
+        self.assertIn("12 of 12 lines are only samjhaana", " ".join(sawaal.kaam_problems(rows, ["Patti hari hai."] * 12)))
+        for row in rows[:6]:
+            row["kaam"] = ["kyun"]
+        self.assertEqual(sawaal.kaam_problems(rows, ["Patti hari hai."] * 12), [])
 
     def test_what_the_first_blind_test_taught_the_lists(self):
         # job tg1, 5 December 2026: the golden asked its questions by an action (Pᵢ tries and falls back, the ball tries
