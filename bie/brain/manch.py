@@ -616,8 +616,8 @@ ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on
 NOTE = re.compile(r"(?i)script kehti|gati se\b|galat andaaz|aam galti|\bgalat\b.*\bsoch")       # a fact that is a note
 OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
-BINDU = re.compile(r"(?i)\bbindu\b|point object")
-NOT_BINDU = re.compile(r"(?i)bindu\s+nahi|bindu\s+nahin|nahi\s+maan|nahin\s+maan|bindu\s+toot|approximation\s+nahi|achha\s+nahi")
+BINDU = re.compile(r"(?i)\bbindu\b|point object|\bpoint\s+(?:maan|jais[aei]|ban|samajh)")   # both wordings: S-21
+NOT_BINDU = re.compile(r"(?i)(?:bindu|point)\s+nahin?|nahi\s+maan|nahin\s+maan|bindu\s+toot|approximation\s+nahi|achha\s+nahi")
 SUPPOSE = re.compile(r"(?i)\bmaan(?:o|\s+kar|\s+lo|\s+lein|\s+lijiye|te\s+hue)\b|\bagar\b|\bsocho\b|\bsuppose\b")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 # "dibba" alone is not a ride: "aakhri dibba pul se utre" is watched from the ground (2.1e, 26 December 2026)
@@ -631,7 +631,7 @@ GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|
 # aapse 20 km aur peeche ho jaati hai"): the number line's + and − arrows, and a measure between the two fronts (2.1d's
 # review, job ph13d: lines 5 and 6 showed neither)
 PLUS = re.compile(r"(?i)\b(?:plus|positive|dhanaatmak|dhanatmak)\b")
-MINUS = re.compile(r"(?i)\bminus\b.{0,30}\bpeeche\b|\bminus\s+(?:yaani|matlab|ka matlab)\b|\bulti disha|\bdisha ulti")
+MINUS = re.compile(r"(?i)\bminus\b.{0,30}\bpeeche\b|\bminus\s+(?:yaani|matlab|ka matlab)\b|\bulti (?:disha|direction)|\b(?:disha|direction) ulti")
 GAP = re.compile(r"(?i)peeche ho (?:jaat|gay|rah)|aage nikal|peeche reh|\bdoori\b|\bfaasl|\bfasl|\bgap\b")
 
 
@@ -666,7 +666,8 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
     at = {}
     for i, line in enumerate(question.get("teacher_lines") or []):
         mine, here = _norm(line.get("roman")), said_in.get(str(line.get("point") or ""), [])
-        n = next((k for k, s in enumerate(here, 1) if mine and mine == s), None) or \
+        # a script reworded after its models were made may count one sentence more ("was": naye_shabd.was)
+        n = line.get("was") or next((k for k, s in enumerate(here, 1) if mine and mine == s), None) or \
             next((k for k, s in enumerate(here, 1) if mine and (mine in s or s in mine)), None)
         if n:
             at[i] = (str(line.get("point")), n)
@@ -739,7 +740,7 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
 
 
 SAID_TIMES = re.compile(r"(?i)((?:\d+(?:\.\d+)?\s*(?:aur|or|,|se|-|–|tak)\s*)*\d+(?:\.\d+)?)\s*(?:second|sec\b|s\b)")
-PAL_V = re.compile(r"(?i)pal\s+ki\s+(?:asli\s+)?(?:velocity|tezi|raftaar)|instantaneous|tangent")
+PAL_V = re.compile(r"(?i)pal\s+ki\s+(?:asli\s+)?(?:velocity|tezi|raftaar|speed)|instantaneous|tangent")
 
 
 AVERAGE = re.compile(r"(?i)average|ausat|÷|Δx\s*/\s*Δt|\bratio\b")
@@ -1201,7 +1202,7 @@ def apply(film: dict, the_plan: dict) -> dict:
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
                                                 "label": "0"}, "clock": True,
-                                "graph": {"title": "x–t graph (gati model se)"}}}
+                                "graph": {"title": "x–t graph"}}}
         # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
         # fact's own geometry on its line (a secant, a tangent, a point)
         shapes = the_plan.get("shape") or {}
@@ -1251,7 +1252,7 @@ def apply(film: dict, the_plan: dict) -> dict:
         dx = [k for k, s in enumerate(sentences) if re.search(r"Δ\s*x|\bkhisk\w*", str(s.get("roman") or ""))]
         scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks, **({"dx_from": dx[0]} if dx else {}))
         plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
-                re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
+                re.search(r"(?i)disha|direction|taraf", str(s.get("roman") or ""))]
         minus = [k for k, s in enumerate(sentences) if MINUS.search(str(s.get("roman") or ""))]
         if plus or minus:
             scene_form["marks"]["number_line"].update(plus=plus, minus=minus)

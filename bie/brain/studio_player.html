@@ -1550,7 +1550,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
   const C=vt?null:msChord(G);
   const gx=big?40:MSW-410,gy=big?18:20,gw=big?760:390,gh=big?314:220,fs=big?1.4:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
-  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph (gati model se)':(G.title||'x–t graph'),gx+14,gy+24*fs);
+  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph':(G.title||'x–t graph'),gx+14,gy+24*fs);
   const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
   X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':'x (m)',gx+8,gy+50*fs);
   const span=MS.span,looped=!!MS.st.loop,t0=looped?span[0]:(MS.starts[0]||0),t1=looped?span[1]:MS.end,T=Math.max(1e-6,t1-t0),f=vt?msV:msX,key=vt?'_v':'_x';

@@ -1,0 +1,31 @@
+{
+ "schema": "bie.do-matlab/1",
+ "what": "Hinglish words that give way to the English a student knows the thing by (NIYAM S-21, Navin, 27 December 2026). kind: number = Navin's own word, always changed; do_matlab = the Hindi word means something else as well; kitaabi = too bookish for speech. The writer weighs a do_matlab or kitaabi finding: the word can be right in another place (moti mud kar, a folded chain).",
+ "namuna": {
+  "english": "When the ball reverses direction, its velocity is zero.",
+  "hinglish": "Jab ball apni direction reverse karti hai, uski velocity zero hoti hai.",
+  "navin": "mujhe exact wahi chahiye aise hi Hinglish se mera matlb YHI tha"
+ },
+ "words": [
+  {"word": "maan(?! (?:lo|li|le|sak|kar|na|te|ti|ta|raha|rahe|rahi|chuk)\\w*)", "say": "value", "kind": "number", "why": "also \"maan lo\" (suppose)"},
+  {"word": "mud(?:na|ne|ti|ta|te|kar|kare)|bina mude", "say": "direction reverse karna, or wapas aana", "kind": "do_matlab", "why": "Navin read it as \"change\"; also to bend or to fold"},
+  {"word": "mod", "say": "turn (of a road), or where the direction reverses", "kind": "do_matlab", "why": "a bend in a road, or a change"},
+  {"word": "(?<!-)dar(?!-)", "say": "rate", "kind": "do_matlab", "why": "also read as darr (fear)"},
+  {"word": "chaal", "say": "motion, or speed", "kind": "do_matlab", "why": "speed in Hindi books, motion here, a trick in talk"},
+  {"word": "(?:khadi|leti)(?= (?:axis|line|rekha|lakeer|disha|direction))", "say": "vertical, horizontal", "kind": "do_matlab", "why": "khadi is also standing still"},
+  {"word": "sthitiy?\\w*", "say": "case, or position", "kind": "do_matlab", "why": "position in Hindi books, a case in talk"},
+  {"word": "kona", "say": "angle, or corner", "kind": "do_matlab", "why": "both an angle and a corner"},
+  {"word": "rekha\\w*", "say": "line", "kind": "kitaabi"},
+  {"word": "bindu\\w*", "say": "point", "kind": "kitaabi"},
+  {"word": "anupaat", "say": "ratio", "kind": "kitaabi"},
+  {"word": "aayat\\w*", "say": "rectangle", "kind": "kitaabi"},
+  {"word": "gunak", "say": "coefficient", "kind": "kitaabi"},
+  {"word": "prakriya\\w*", "say": "process", "kind": "kitaabi"},
+  {"word": "raftaar", "say": "speed, or velocity where it has a direction", "kind": "kitaabi"}
+ ],
+ "science": ["acceleration", "angle", "area", "average", "axis", "chord", "coefficient", "constant", "corner", "curve", "density", "derivative",
+  "direction", "displacement", "distance", "energy", "force", "formula", "graph", "gravity", "height", "horizontal", "instantaneous", "interval", "length",
+  "limit", "line", "magnitude", "mass", "maximum", "minimum", "minus", "motion", "origin", "plus", "point", "position", "positive",
+  "pressure", "process", "rate", "ratio", "rectangle", "reverse", "scale", "sign", "slope", "speed", "square", "tangent", "temperature", "time",
+  "triangle", "uniform", "unit", "value", "velocity", "vertical", "volume", "weight", "zero"]
+}
