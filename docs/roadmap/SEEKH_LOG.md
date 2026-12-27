@@ -8426,3 +8426,28 @@ frames of each other line, against today's, on the same film.
 - **Found on the way:** a heading is cut into films by its number of sentences. Three sentences more in 2.2 moved four of its seven
   films, so a planned film would have met another film's lines. The films now stay where they were planned (`naye_shabd.py`); on all
   seven films the parts and the road scenes come out the same.
+
+## 27 December 2026, 14:45: jobs ph24-a and ph24-b, the last two test films, and what goes into step 3's list
+
+| | 2.2d (ph24-a) | 2.2f (ph24-b) |
+| --- | --- | --- |
+| lines, bar at the first look | 34, at most 6 | 43, at most 8 |
+| problems at the first look | 28: 17 words on words, 8 still lines, 2 outside or weak, 1 phone size | 12: 8 still lines, 3 words on lines, 1 phone size |
+| after the AI review | 11 | no review: the VM run stopped |
+| minutes, tokens read | 37, 29 M (the review 23.7 M) | built again in the workspace from the run's files, no AI; 7 lines' voice length estimated |
+
+- **What holds:** 80 and 39 timed changes, every word found in its line. 13 and 7 reworded lines were voiced again with no new picture.
+- **2.2f stopped on BIE's own fault:** the last road scene's replay began at an exact fraction, which JSON cannot hold. A test now saves
+  every road scene of every model (PR #615).
+- **The look raised two false alarms:** it compared the page's parts, and a car on the road moves on a canvas. It now compares the picture.
+- **Causes, each a general fault for step 3's list:**
+  1. Free place for words: a curve counts as the box around it, so the whole graph is "taken" and words go onto the axis numbers. 17 of
+     2.2d's 28 come from this one cause.
+  2. No rule that something happens at least about every 3 seconds of a line. It can be checked on the plan alone, before pictures, voice or AI.
+  3. A question line has no showing of its own, so it stands still.
+  4. The graph card drops the vertical axis's name when it equals the thing's own name.
+  5. The road scene draws no chord or tangent where the line speaks of one.
+  6. Missing cards: a thing going along a drawn road stop by stop; a power coming down in a formula (tⁿ to n tⁿ⁻¹).
+  7. A run that stops after the fixed form pays for the form again.
+- **The next measure is not a film.** A plan is run by code with no picture, voice or AI, and its still lines, overlaps and wrong numbers
+  are counted there. The count on these two films' plans is the baseline.
