@@ -19,7 +19,7 @@ M, I, B = "koshika.matrix", "koshika.intermembrane-space", "koshika.inner-mitoch
 WATER = {"schema": saancha.SCHEMA, "id": "paani", "heading": ["1.2"],
          "jagahen": {"samudra": {}, "hawa": {}, "zameen": {}},
          "cheezein": {"paani": {"naam": "Paani", "sutra": "H2O", "aaya": "samudra mein bhara hua"}, "bhaap": {"naam": "Bhaap", "sutra": "H2O"}, "suraj": {"naam": "Suraj", "machine": True}},
-         "shuru": {"paani@samudra": 3},
+         "shuru": {"paani@samudra": 3}, "nateeja": ["paani@zameen"],
          "kadam": [{"id": "udna", "kaun": "suraj", "leta": {"paani@samudra": 1}, "deta": {"bhaap@hawa": 1}},
                    {"id": "barasna", "leta": {"bhaap@hawa": 1}, "deta": {"paani@zameen": 1}}]}
 
@@ -276,6 +276,35 @@ class LinesAgainstTheModel(unittest.TestCase):
 
 
 class AnySubject(unittest.TestCase):
+    def wrong(self, change, model=WATER):
+        m = copy.deepcopy(model)
+        change(m)
+        return "\n".join(saancha.jaanch(m))
+
+    def test_who_does_a_step_and_where_it_ends(self):
+        # atoms and charge are kept in every one of these (GPT-6.3 Astra's third task, 27 December 2026)
+        self.assertIn("Badal: in the model, and no step is done by it", self.wrong(lambda m: m["cheezein"].update(badal={"naam": "Badal", "machine": True})))
+        self.assertIn("Paani does it, and is not in it", self.wrong(lambda m: m["kadam"][1].update(kaun="paani", deta={"bhaap@zameen": 1})))
+        self.assertIn("nateeja: Paani at zameen is not made", self.wrong(lambda m: m["kadam"][1].update(deta={"paani@hawa": 1})))
+        self.assertIn("nateeja is missing", self.wrong(lambda m: m.pop("nateeja")))
+        ets = saancha.lao("shwasan_ets")
+        self.assertIn("in the model, and no step is done by it", self.wrong(lambda m: m["kadam"][0].update(kaun="koshika.complex-iv"), ets))
+        self.assertIn("ATP is left at koshika.intermembrane-space", self.wrong(
+            lambda m: m["kadam"][-1].update(deta={k.replace("anu.atp@koshika.matrix", "anu.atp@koshika.intermembrane-space"): n for k, n in m["kadam"][-1]["deta"].items()}), ets))
+
+    def test_a_thing_with_no_formula_keeps_its_number_and_a_solution_its_charge(self):
+        bill = {"schema": saancha.SCHEMA, "id": "bill", "jagahen": {"sadan": {}, "act": {}}, "shuru": {"bill@sadan": 1}, "nateeja": ["bill@act"],
+                "cheezein": {"bill": {"naam": "Bill", "aaya": "ek member laaya"}, "president": {"naam": "President", "machine": True}},
+                "kadam": [{"id": "assent", "kaun": "president", "leta": {"bill@sadan": 1}, "deta": {"bill@act": 1}}]}
+        self.assertEqual(saancha.jaanch(bill), [])
+        self.assertIn("Bill: 1 go in and 2 come out", self.wrong(lambda m: m["kadam"][0].update(deta={"bill@act": 2}), bill))
+        cell = {"schema": saancha.SCHEMA, "id": "cell", "jagahen": {"ghol": {"naam": "Ghol", "neutral": True}, "pul": {}},
+                "cheezein": {"zn": {"naam": "Zn²⁺", "sutra": "Zn", "charge": 2, "aaya": "electrode se"}, "no3": {"naam": "NO₃⁻", "sutra": "NO3", "charge": -1, "aaya": "pul mein bhara"}},
+                "shuru": {"zn@pul": 1, "no3@pul": 2}, "nateeja": ["zn@ghol", "no3@ghol"],
+                "kadam": [{"id": "ghulna", "leta": {"zn@pul": 1}, "deta": {"zn@ghol": 1}}, {"id": "bharpai", "leta": {"no3@pul": 2}, "deta": {"no3@ghol": 2}}]}
+        self.assertEqual(saancha.jaanch(cell), [])
+        self.assertIn("Ghol: a solution stays neutral, and its charge changes by +2", self.wrong(lambda m: m["kadam"].pop(1), cell))
+
     def test_the_water_cycle_runs_on_the_same_engine(self):
         self.assertEqual(saancha.jaanch(WATER), [])
         self.assertEqual(saancha.chalao(WATER)["hai"], {"paani@zameen": 3})

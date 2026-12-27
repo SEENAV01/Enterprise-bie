@@ -8,7 +8,9 @@ holds the process once, as data:
 - ``cheezein``: the things, by the ids every output uses (``pehchaan``), with a formula and a charge where they have one;
 - ``jagahen``: the places, and what stands between them;
 - ``kadam``: the steps. Each is done by a machine (or by itself) and says what it takes and gives, how many and where:
-  ``{"anu.nadh@koshika.matrix": 1}``. A thing on both sides at another place is carried across.
+  ``{"anu.nadh@koshika.matrix": 1}``. A thing on both sides at another place is carried across;
+- ``nateeja``: what the process has made when it ends, and where (``["anu.atp@koshika.matrix", ...]``), written from the book and
+  not from the steps: a product sent to the wrong side keeps every atom, and only this sees it.
 
 From that data code answers what each output asks, and nobody has to write it twice:
 
@@ -68,6 +70,50 @@ def _sum(model: dict, side: dict) -> tuple:
     return +atoms, charge
 
 
+def bana(model: dict, run: dict | None = None) -> set:
+    """What a run leaves more of than it began with, as thing@place."""
+    start, run = model.get("shuru") or {}, run or chalao(model)
+    return {k for k, n in run["hai"].items() if n > start.get(k, 0)}
+
+
+def kaun_problems(model: dict) -> list:
+    """Is each step done by the one that does it? Atoms and charge cannot say (GPT-6.3 Astra's third task, 27 December 2026: 6 of
+    8 wrong actors passed). Three things can: a thing the model counts acts only in a step it is in; a machine the model names
+    works somewhere (give its step to another and it stands idle); what has no formula keeps its number through a step."""
+    out, things = [], model.get("cheezein") or {}
+    steps = model.get("kadam") or []
+    counted = {_at(k)[0] for k in model.get("shuru") or {}} | {_at(k)[0] for s in steps for side in ("leta", "deta") for k in s.get(side) or {}}
+    for step in steps:
+        a, b = _totals(step.get("leta") or {}), _totals(step.get("deta") or {})
+        who = step.get("kaun")
+        if who in counted and who not in a and who not in b:
+            out.append(f"{step.get('id')}: {naam(model, who)} does it, and is not in it")
+        out += [f"{step.get('id')}: {naam(model, t)}: {a[t]} go in and {b[t]} come out" for t in a if t in b and a[t] != b[t]
+                and t in things and not things[t].get("sutra") and not things[t].get("charge")]
+    busy = counted | {s.get("kaun") for s in steps}
+    idle = [naam(model, t) for t in things if t not in busy]
+    if idle:
+        out.append(f"{', '.join(idle)}: in the model, and no step is done by it or has it")
+    return out
+
+
+def nateeja_problems(model: dict) -> list:
+    """Does the run end where the book says, and is each solution as neutral as it began (``neutral`` on a place)?"""
+    out, run, said = [], chalao(model), set(model.get("nateeja") or [])
+    if not said:
+        return ["nateeja is missing: what the process has made when it ends, and where, from the book"]
+    made = bana(model, run)
+    out += [f"nateeja: {naam(model, k)} at {_at(k)[1]} is not made" for k in sorted(said - made)]
+    out += [f"nateeja: {naam(model, k)} is left at {_at(k)[1]}, and the book does not say so" for k in sorted(made - said)]
+    for place, one in (model.get("jagahen") or {}).items():
+        if one.get("neutral"):
+            net = sum((n - (model.get("shuru") or {}).get(k, 0)) * int((model["cheezein"].get(_at(k)[0]) or {}).get("charge") or 0)
+                      for k, n in {**{k: 0 for k in model.get("shuru") or {}}, **run["hai"]}.items() if _at(k)[1] == place)
+            if net:
+                out.append(f"{one.get('naam') or place}: a solution stays neutral, and its charge changes by {net:+d}")
+    return out
+
+
 def jaanch(model: dict) -> list:
     """What is wrong with a model, [] when it holds."""
     out, things, places = [], model.get("cheezein") or {}, model.get("jagahen") or {}
@@ -113,6 +159,8 @@ def jaanch(model: dict) -> list:
     dead = sorted(k for k, n in Counter(s.get("id") for s in model.get("kadam") or []).items() if n > 1)
     if dead:
         out.append(f"two steps are called {', '.join(dead)}")
+    if not any("is not a thing at a place" in x for x in out):
+        out += kaun_problems(model) + nateeja_problems(model)
     for q in model.get("agar") or []:
         odd = [x for x in [*(q.get("band") or []), *(q.get("bina") or [])] if x not in things]
         if odd or not q.get("sawaal"):

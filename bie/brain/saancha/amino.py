@@ -43,7 +43,7 @@ def bano(amino: dict, raasta: dict, heading: str = "12.6") -> dict:
     things = {k: dict(v) for k, v in CARRIERS.items()}
     nh3 = _id("ammonia", "N")
     things[nh3] = dict(AMMONIA)
-    steps, start = [], {f"anu.water@{PLACE}": 1, f"anu.nad-plus@{PLACE}": 1}
+    steps, start = [], {f"anu.water@{PLACE}": 0, f"anu.nad-plus@{PLACE}": 0}
     stations = {_id(n, s): (n, s) for n, s in raasta.items()}
     for sid, (name, smiles) in stations.items():
         things[sid] = {"naam": name, "sutra": CalcMolFormula(Chem.MolFromSmiles(smiles)), "charge": 0, "smiles": smiles,
@@ -57,6 +57,8 @@ def bano(amino: dict, raasta: dict, heading: str = "12.6") -> dict:
         if not station:
             continue
         start[f"{aid}@{PLACE}"] = 1
+        for k in ("anu.water", "anu.nad-plus"):          # one for each amino acid: with one in all, only the first ever ran
+            start[f"{k}@{PLACE}"] += 1
         steps.append({"id": f"pravesh-{aid.split('.', 1)[1]}", "naam": f"{name} se NH₂ hata",
                       "leta": {f"{aid}@{PLACE}": 1, f"anu.water@{PLACE}": 1, f"anu.nad-plus@{PLACE}": 1},
                       "deta": {f"{station}@{PLACE}": 1, f"{nh3}@{PLACE}": 1, f"anu.nadh@{PLACE}": 1,
@@ -72,6 +74,8 @@ def bano(amino: dict, raasta: dict, heading: str = "12.6") -> dict:
             "had": "Net badlaav likha hai: sharir mein zyaadatar amino group pehle α-ketoglutarate ko diya jaata hai "
                    "(transamination), phir glutamate se NH₃ nikalta hai. Bacha dhaancha wahi rehta hai.",
             "jagahen": {PLACE: {"naam": "Koshika"}}, "cheezein": things, "shuru": start, "kadam": steps,
+            # what the book says comes out: each amino acid's own station, its NH₃, and the NADH of the oxidation
+            "nateeja": sorted({k for s in steps for k in s["deta"]}),
             "agar": [], "kitab": []}
 
 
