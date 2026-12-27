@@ -122,8 +122,12 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     const body = k === 'bubble' ? g.querySelector('rect') : g;      // a bubble's body, not its tail to the speaker
     const r = (body || g).getBoundingClientRect(); if (r.width && r.height) marks.push([g.dataset.id || '', k].concat(R(r))); });
   const st = document.getElementById('stage');
-  // a thing of a card is changing now (bie/brain/vastu.py): a dot on its way along a number line, a bar that shrinks
-  const badal = typeof TH !== 'undefined' && TH && TH.order.some(it => (it.now.dikhe == null || it.now.dikhe > 0) && (Object.keys(it.tw).length || it.pop)) ? 1 : 0;
+  // a thing of a card is changing now (bie/brain/vastu.py): a dot on its way along a number line, a bar that shrinks. Read
+  // from what is drawn: a bar tied to a hidden chord moved for ten seconds and was called still (job ph23-a, 2.2e line 5)
+  let badal = 0;
+  if (typeof TH !== 'undefined' && TH) TH.order.forEach(it => { if (!it.g || (it.now.dikhe != null && it.now.dikhe <= 0)) return;
+    const d = it.g.innerHTML; if (it._seen !== undefined && it._seen !== d) badal = 1; it._seen = d;
+    if (it.pop || (Object.keys(it.tw).length && it.g.querySelector('foreignObject'))) badal = 1; });        // a wall moved in a picture is not in the drawing's text
   return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
@@ -208,6 +212,11 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     # a small thing on its way (a dot along a number line, its number counting) is movement a learner follows, though it
     # changes too little of the whole frame for MOVE_DIFF (Claude's preview of 2.2b's limit lines, 26 December 2026)
     changing = [r["film_t"] for r in rows if (r.get("see") or {}).get("badal")]
+    # a mark, a word or a stroke that comes or goes is something to see too: a line whose rings, arrows and names came one
+    # after another was called still for 7 of its 7.5 s (job ph23-b, 2.2c, line 14)
+    shown = [(r["film_t"], tuple(json.dumps([[str(x[0]) for x in (r.get("see") or {}).get(k) or [] if isinstance(x, list) and x]
+                                             for k in ("words", "strokes", "marks")]))) for r in rows]
+    changing += [b[0] for a, b in zip(shown, shown[1:]) if a[1] != b[1]]
     moving = {n: [0, 0] for n in order}
     for t, _, _, im, _ in kept:
         n = next((k for k, (a, b) in order.items() if a <= t < b), None)

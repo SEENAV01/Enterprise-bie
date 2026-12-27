@@ -28,7 +28,7 @@ import copy
 import math
 import re
 
-from . import bole_ginti, bole_naam, film_frame, kriya_kosh, studio_film, vastu
+from . import bole_ginti, bole_naam, film_frame, kriya_kosh, samay, studio_film, vastu
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -331,8 +331,15 @@ def molecule_count(count) -> int:
     return molecule_hisaab.number(count)
 
 
+UNIT_WORD = re.compile(r"(?:[a-z]{1,2}|km|cm)(?:[ /](?:s|h|m|kg)[⁻¹²³]*)?")       # "s", "m s⁻¹", "km/h": a unit points at nothing
+
+
 def on_word(line_text: str, shabd: str) -> str:
     """The line's own word an action happens on: the chhaya's shabd if it is in the line, else its first word that is."""
+    said = re.findall(r"(?<![\d.])\d+\.\d+", line_text or "")          # a whole number first: "0.1" is not the 0 of "4.0"
+    for w in re.findall(r"\d+\.\d+", shabd or ""):
+        if w in said:
+            return w
     words = re.findall(r"[\w⁺₁₀ᵢ'-]+", line_text or "")
     lower = [w.lower() for w in words]
     for w in re.findall(r"[\w⁺₁₀ᵢ'-]+", shabd or ""):
@@ -1209,6 +1216,27 @@ class Writer:
         return (a[0], b[0], m.group(1), m.group(2)) if a and b else None
 
     # -- shots ------------------------------------------------------------------------------------------------------
+    OPENERS = {"ab", "aur", "toh", "to", "par", "phir", "chalo", "jaise", "is", "isi", "yeh", "ye", "yahan", "haan", "lekin", "isliye"}
+
+    def as_it_opens(self, shot: dict, text: str) -> None:
+        """A world that comes back opens as this line needs it: what the maker set right on a word that says nothing yet
+        ("Ab hamein t = 4 s par ...") is so when the shot opens, not undone before the learner (job ph23-b, 2.2c, line
+        29: the scale, the chord and the triangle of an earlier shot went back one by one under the new line)."""
+        opening = re.match(r"\W*([\w'-]+)", text or "")
+        if not opening or opening[1].lower() not in self.OPENERS:
+            return
+        sentence, kept = shot["sentences"][0], []
+        by_name = {t["naam"]: t for t in shot["vastu"]}
+        for b in sentence.get("badlo") or []:
+            if str(b.get("on") or "").lower() == opening[1].lower() and b.get("thing") in by_name:
+                by_name[b["thing"]]["maan"].update(b.get("maan") or {})
+            else:
+                kept.append(b)
+        if sentence.get("badlo"):
+            sentence["badlo"] = kept
+            if not kept:
+                sentence.pop("badlo")
+
     def shots(self) -> list:
         runs, seen = [], {}
         for row in self.rows:
@@ -1307,6 +1335,8 @@ class Writer:
             for row in run["rows"]:
                 self.cur_shot = shot
                 shot["sentences"].append(self.sentence(row, w, d))
+                if first and len(shot["sentences"]) == 1 and shot.get("vastu"):
+                    self.as_it_opens(shot, str(self.text(row)))
             self.flow_where_said(shot)
             self.remember_crowds(shot, run["world"], bool(first))
             if aside:
@@ -1714,6 +1744,32 @@ class Writer:
             s["zoom"] = {"x": 50, "y": 50, "scale": 1.0}     # the whole molecule stays in sight while it changes
         return s
 
+    @staticmethod
+    def pointed(world: dict, standing: set, s: dict, text: str) -> list:
+        """The teacher's finger: a word or a number that stands on the screen and that the line says lights for a moment
+        as it is said ("upar chadhna Δx hai aur aage badhna Δt": the triangle's Δx, then its Δt). Navin, 23 November 2026:
+        "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai". Only what stands there once (a 5 on two axes
+        points nowhere), and not where the maker already does something on that word; three in a line at most."""
+        here = [(b[0], b[1]) for b in vastu.boxes(world) if b[1]]
+        plain = studio_film._plain(text)
+        busy = [p for x in (s.get("badlo") or []) + s["sketch"] + s["words"] if x.get("on")
+                for p in [samay.place_of(studio_film._plain(str(x["on"])), plain)] if p is not None]
+        found = []
+        for thing, words in here:
+            number = re.fullmatch(r"[−-]?\d+(?:\.\d+)?", words)
+            if len(words) > 24 or UNIT_WORD.fullmatch(words) or number and world[thing]["card"].get("naksha"):
+                continue                                 # a scale's own numbers: "Δt = 2 s" is not the 2 of the time axis
+            if number:                                   # the whole number, never the 3 of "3.84" or of "t³"
+                whole = re.search(r"(?<![\w.])" + re.escape(words) + r"(?![\w.]*\d)", plain)
+                at = whole.start() if whole else None
+            else:
+                at = samay.place_of(studio_film._plain(words), plain)
+            if at is None or plain[at - 1:at] == "(" or (thing, words) not in standing or sum(1 for w in here if w[1] == words) > 1:
+                continue                                 # nor the t₂ inside "x(t₂)"
+            if all(abs(at - p) > 5 for p in busy) and all(abs(at - f[0]) > 5 for f in found):
+                found.append((at, {"thing": thing, "bola": words, "on": words}))
+        return [f[1] for f in sorted(found, key=lambda f: f[0])[:3]]
+
     def by_karo(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> dict:
         """A line the maker wrote in the fixed form (``KARO``): code does exactly what it says, nothing guessed from the
         dekhna. Its marks fade on the next line unless one says ``rahe``."""
@@ -1724,6 +1780,7 @@ class Writer:
         s["words"] += [{"text": t, "do": "gone", "on": "", "x": x, "y": y, "parts": [], "to": [], "colour": ""}
                        for t, x, y in self.big_here]
         self.big_here = []
+        standing = {(b[0], b[1]) for b in vastu.boxes({k: dict(v, maan=dict(v["maan"], dikhe=1)) for k, v in now.items()}) if b[1]}
         changed, put = set(), []                        # put: the words this line writes, so the next ones keep off them
         for k, e in enumerate(row.get("karo") or []):   # the world's own things change first: marks go where they go
             got = things_change(now, e) if isinstance(e, dict) else None
@@ -1847,6 +1904,18 @@ class Writer:
                     {"x": _clip(at[0], 20, 80), "y": _clip(at[1], 20, 80), "scale": 1.4}
             if e.get("rahe"):
                 keep.append(sid)
+        if now:
+            pointed = self.pointed(now, standing, s, text)
+            if pointed:
+                s["ungli"] = pointed
+        rings = [x for x in s["sketch"] if x.get("kind") == "ring" and x["id"].startswith("karo") and len(x["points"]) == 2]
+        for x in rings:                        # four rings down a road lay on each other like a chain (job ph23-b, line 15)
+            a = x["points"][0]
+            near = min((math.hypot(y["points"][0][0] - a[0], (y["points"][0][1] - a[1]) * vastu.HIGH / 100) for y in rings
+                        if y["points"][0] != a), default=99.0)
+            wide = abs(x["points"][1][0] - a[0])
+            if near < 2.1 * wide:
+                x["points"][1] = [_clip(a[0] + max(1.6, 0.46 * near)), a[1]]
         self.fading = sorted({x["id"] for x in s["sketch"] if not x.get("keep")} - set(keep))   # a scale's numbers stay
         self.fade_next = set()
         marks(s)
