@@ -589,7 +589,8 @@ class FromChhaya(ChhayaRuns, unittest.TestCase):
         out = codex_vm.validate(job(chhaya="https://example.org/tags-run"))
         cmd = codex_vm.argv(out, Path("/tmp/out"), python="py")
         self.assertEqual(cmd[cmd.index("--chhaya") + 1], "https://example.org/tags-run")
-        for bad in (job(chhaya="file:///etc/passwd"), job(stage="tags", chhaya="https://example.org/tags-run")):
+        # a tags job may name an earlier filling since 27 December 2026 (Navin's yes, 23:05; tests/test_vm_purana_form.py)
+        for bad in (job(chhaya="file:///etc/passwd"), job(stage="script", chhaya="https://example.org/tags-run")):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
