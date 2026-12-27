@@ -7,6 +7,35 @@ Task numbers from 037 onward follow this roadmap. ChatGPT's earlier proposal for
 its mapping onto these phases is kept in the Vision Spec. Durations are estimates and are re-estimated at every
 gate.
 
+
+## Locked on 27 December 2026 (Navin, 12:32): capabilities before production
+
+His words: "I approve the new chapter-wise pre-production approach and both of your conditions (one subject/chapter at a time + 1–2 small
+test slices only for validation). However, modify the sequence by REMOVING full-chapter production (Step 4) from the main plan."
+
+**Core goal.** "Before producing full-length Films, Revision Games, or Interactive Living Book Notes, our primary objective is to build BIE's
+core capabilities, built-in system intelligence, and reusable code libraries. Execution must become deterministic and precise first, so that
+scaling BIE across all subjects becomes fast and first-time-right."
+
+1. **Close current open work.** Wording fixes for all four scripts (2.1 to 2.4); the two remaining test films (2.2d, 2.2f), verifying the open
+   fixes (word-level audio sync, script-patch film reuse, deterministic visual spec pass/fail). "Hard Stop: Immediately pause all further full
+   film generation after 2.2d and 2.2f."
+2. **Complete pre-production prep, Physics Chapter 2,** across all three outputs, films, revision games and Living Book notes: science
+   verification, motion and concept models, line-by-line visual and interaction specs, structured blueprints.
+3. **Capability gap audit and reusable system building (primary focus).** From step 2 a complete capability and gap list (automating science
+   checks and eliminating guesswork included), split into (a) what Claude builds and (b) what goes to Astra; every fix a reusable code
+   library, a deterministic template or rule, or system-level intelligence, "not one-off manual patches".
+4. **Conditional validation gate.** "Do NOT produce continuous/full Chapter 2 films, games, or notes." Only 1–2 targeted test slices, to verify
+   that what step 3 built works on the first attempt.
+5. **Multi-subject capability loop.** Once Physics Chapter 2 passes step 3 and the gate: steps 2, 3 and the gate on one pilot chapter per
+   next subject, until the system is standardized and ready for all subjects.
+
+**Guardrails.** No bulk or full-chapter rendering or production without his explicit approval. Every bug or gap discovered becomes a reusable
+code module, rule or library upgrade. The scope stays Physics Chapter 2 until step 3 and the gate are signed off.
+
+This replaces the order of 24 December (each heading taken end to end, films included) where they differ; the vision and the features do not
+change.
+
 ## How every task runs
 
 1. **Task card** — a short Hinglish card for Navin: what will be built, what he will see, how we know it is done.
