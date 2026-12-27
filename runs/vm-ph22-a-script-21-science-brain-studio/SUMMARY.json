@@ -1,0 +1,196 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 1770433,
+  "output_tokens": 14584
+ },
+ "turns": 35,
+ "writer_reply": "**2.1** — 216 sentences, 0 problems left. `script_writer_check` also listed three \"lines to look at again\" (k4, k9, k11), but they aren't in the finding's list, so I left them as they were.\n\nSirf ek line badli hai (2.1-k10, line 2); woh ek hi line rahi, ab teen sentence mein:\n> \"Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; do stationon ki jagah aur samay se bas unke beech ki average velocity nikalti hai, yaani us poore tukde ka ausat. Har pal ki velocity aur acceleration isse pata nahi chalte, kyunki beech mein train ek-si chale ya tez-dheemi hoti rahe, dono stationon par woh unhi samayon par pahunch sakti hai.\"\n\n- Finding sahi tha: kuch stationon ki jagah aur samay se sirf average velocity milti hai. Isliye maine line theek ki.\n- Isi point ke fact f68 aur `screen` ko nayi line ke saath milaya. `screen` mein average velocity ka teer aur ek hi samay par pahunchti do trainein hain.\n- Ek baat alag se: `outside_book` field bhi badla hai, jo aapki di hui list (facts, uses, screen) mein nahi tha. Usme bhi wahi aadha-sach likha tha. Yeh sirf record hai, bola nahi jaata, aur BIE ka line-by-line guard sirf boli jaane wali lines dekhta hai, isliye heading wapas nahi palategi.\n- Roles, line ki ginti, baaki saari lines aur baaki points bilkul waise hi hain.\n- Jo seekha, woh `YAADEIN_NEW.md` mein likh diya hai.",
+ "notional_usd": 1.1674249999999997,
+ "turn_log": {
+  "calls": 28,
+  "tools": {
+   "Grep": 17,
+   "Read": 9,
+   "Edit": 4,
+   "Bash": 2,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 2,
+   "tools/vm_claude.py": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "work/jaanch.json": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 4,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "Velocity aur acceleration usme likhe nahi @ /var/lib/bie/runs/ph22-a-script-21-science/work": 1,
+   "\"(f68|f52|f53|f54|f55|f56|f57)\"\\s*:|\"id\":\\s*\"(f68|f52|f53|f5 @ work/script.json": 1,
+   "outside_book @ tools/vm_claude.py": 1,
+   "put back|unfixed|lines_outside|only the lines|changed_unlist @ tools": 1,
+   "put back|unfixed|only the lines|line by line @ tools/vm_claude.py": 1,
+   "\"f68\"|time table|Time table @ work/script.json": 1,
+   "p001-i10|p001-i11 @ work/chapter_map.json": 1,
+   ".{0,40}\"id\": ?\"p001-i1[01]\".{0,700} @ work/chapter_map.json": 1,
+   ".{0,200}p001-i10.{0,600} @ work/chapter_map.json": 1,
+   "p001-i10.{0,250} @ work/chapter_map.json": 1,
+   "\"section\": ?\"2\\.1\".{0,600} @ work/jaanch.json": 1,
+   "\"2\\.1\".{0,400} @ work/jaanch.json": 1,
+   "2\\.1|time table|average velocity @ .claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "average|ek pal|har pal @ work/script.json": 1,
+   "Velocity (yaani|ka matlab|kehte)|velocity kehte|isi ko veloc @ work/script.json": 1,
+   "\"section\": @ work/script.json": 1,
+   ".{0,80}(average|ausat|ek pal|har pal).{0,80} @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 2,
+   "tools/vm_claude.py": 2,
+   "work/jaanch.json": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1
+  },
+  "context": {
+   "first": 34160,
+   "last": 82298,
+   "max": 82298,
+   "per_call": [
+    34160,
+    41493,
+    41961,
+    42494,
+    54257,
+    56463,
+    56799,
+    57072,
+    57888,
+    61517,
+    62846,
+    63090,
+    63310,
+    63971,
+    64247,
+    64437,
+    65716,
+    66203,
+    69275,
+    70563,
+    71101,
+    72135,
+    72575,
+    73482,
+    78967,
+    80651,
+    81462,
+    82298
+   ]
+  }
+ },
+ "guard": {
+  "2.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; do stationon ki jagah aur samay se bas unke beech ki average velocity nikalti hai, yaani us poore tukde ka ausat. Har pal ki velocity aur acceleration isse pata nahi chalte, kyunki beech mein train ek-si chale ya tez-dheemi hoti rahe, dono stationon par woh unhi samayon par pahunch sakti hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 142
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 2,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 143,
+  "words": 3352,
+  "minutes": 26,
+  "covered": 8,
+  "coverable": 108,
+  "analogies": 0,
+  "examples": 2,
+  "real_world": 0,
+  "outside_book": 11,
+  "questions": 13,
+  "question_share": 0.06,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 68,
+  "english_heavy": 0,
+  "english_share": 0.069,
+  "goals": 1,
+  "baatein": {
+   "book": 21,
+   "word": 18,
+   "base": 10,
+   "label": 0,
+   "extra": 19
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.1": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.1-k10 line 2: a time table gives places and times; from them only the AVERAGE velocity between two stations comes, not the velocity or acceleration of each moment (two different motions can pass the same stations at the same times). Say that of the line's second sentence."
+ },
+ "verdict_changes": {
+  "2.1": {
+   "points_changed": [
+    {
+     "id": "2.1-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; unhe inhi jagahon aur samayon se nikaala jaata hai."
+     ],
+     "lines_added": [
+      "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; do stationon ki jagah aur samay se bas unke beech ki average velocity nikalti hai, yaani us poore tukde ka ausat. Har pal ki velocity aur acceleration isse pata nahi chalte, kyunki beech mein train ek-si chale ya tez-dheemi hoti rahe, dono stationon par woh unhi samayon par pahunch sakti hai."
+     ],
+     "fields": [
+      "outside_book",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 0,
+ "minutes": 2.7
+}
