@@ -8361,7 +8361,7 @@ old count). One run of each part.
 
 - **Jobs ph22-a (2.1), ph22-b (2.2), ph22-c (2.4):** 11 lines named, 11 changed, 0 others; 3.6 million tokens read in all, Rs 0.
   The line guard put nothing back. The writer followed each changed line into its fact and its screen.
-- **Two of the six wrong sentences were lessons already in the writer's memory** (25 December: one instant is not a stretch;
+- **Two of the eleven sentences were lessons already in the writer's memory** (25 December: one instant is not a stretch;
   an average and an instant). A note in the memory lowers a slip, it does not stop it: a check that reads the finished
   heading once more for these few kinds of slip is the next thing to try, on an isolated copy (S-18). Its test: do the
   eleven lines come out, blind?
@@ -8372,3 +8372,34 @@ old count). One run of each part.
   for the substrate stays, and below the floor not one pixel changes.
 - **Not done:** cleaning the ground's colour from cut edges (Lab 04's third idea). The ball does not need it, since the player
   draws its edge; it waits for a cut picture that shows the fault.
+
+## 27 December 2026, 10:10: jobs ph23-a and ph23-b, and things that come when the voice says them (PR #608)
+
+| | 2.2e (ph23-a) | 2.2c (ph23-b) |
+| --- | --- | --- |
+| used for making the cards or PR #602? | yes, its last run | no |
+| bar, written before the run | 12 or fewer | 9 or fewer |
+| problems at the first look | **17: not met** (63 in job ph21-b) | **32: not met** (job ph19c kept 41 after its review) |
+| after the review | 16 | 30 |
+| lines the review changed | 3 of 40 | 20 of 34 |
+| minutes, tokens | 64, 30.5 M (review 23.5 M) | 87, 48.8 M (review 40.3 M) |
+
+**What the frames taught.** The teaching on the screen is right: every number of Table 2.1, the chords and the limit. Most
+problems left are "the screen stays still", and its causes were BIE's, not the maker's:
+
+| Fault | Now |
+| --- | --- |
+| A word's moment was read from its letters in the Roman line: "0.01" is four letters there, four words in the voice | `bie/brain/samay.py` reads it from the voice's own words. On the pauses in the sound files: 0.51 s off on average, now 0.21 s (50 pauses, the clock was set on these); on 2.2b, which it was not set on, 0.18 s, now 0.08 s (20 pauses) |
+| "x", "3", "P", "Δt" were never looked for: 50 of the 302 marks and changes of the two films came as their line began | found exactly; the "10" of "100" is not |
+| What the line names stood there unlit | the teacher's finger: it lights as it is said (Navin, 23 November: "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai") |
+| The drawn road was refused: four lines on a black screen | a road that leans is found; else its usual place |
+| A returning graph undid the earlier shot's changes under the new line; rings in a chain; white words on a white card; a label over its own other form; the place's name over the axis's first number | each in code, with a test |
+
+**The measure changed too, so both counts are written.** The look called a line still while a bar tied to a hidden chord
+moved, and while rings and names came one by one. It now reads what is drawn. The makers' own forms rebuilt here with their own
+voice, no AI, before any review: 2.2e 12 by the old count and 8 by the new; 2.2c 21 and 12. These are the films the faults were found
+on. The bars of the next runs are set on the new count, and tighter: a problem on every fifth or sixth line at most.
+
+**The review is most of the cost and little of the gain here:** 77 and 83 % of the tokens for 1 and 2 problems fewer. It did find
+what the count does not see (the black shot, the undone graph). Next experiment: a review that opens only the flagged lines and two
+frames of each other line, against today's, on the same film.
