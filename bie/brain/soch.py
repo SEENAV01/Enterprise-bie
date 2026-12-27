@@ -432,6 +432,10 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
             lost = anjaan(text, known)
             if lost:
                 own.append(f"{', '.join(lost)} is worked out nowhere: put it in maan with its working")
+        for q in numbers(texts[n - 1]):               # the voice says it: from here on it is no secret
+            opened.append(q)
+            for hidden in [c for c in closed if _same(c, q)]:
+                closed.pop(hidden)
         entries = [e for e in row.get("maan") or [] if isinstance(e, dict)]
         for entry in entries:                          # one quantity, one value, in the whole film
             key, value = sawaal._plain(entry.get("kya")), str(entry.get("likho") or "").strip()
@@ -440,7 +444,8 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
             for q in numbers(value + " "):
                 if entry.get("screen") is True:           # shown from here on; a number once shown is not hidden again
                     opened.append(q)
-                    closed.pop(q, None)
+                    for hidden in [c for c in closed if _same(c, q)]:
+                        closed.pop(hidden)
                 elif not any(_same(q, o) for o in opened):
                     closed.setdefault(q, (n, value))
         for q, (since, value) in closed.items():

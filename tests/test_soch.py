@@ -107,6 +107,13 @@ class Soch(unittest.TestCase):
             form["lines"][2]["maan"].append({"kya": "bada average", "hisaab": "3.92 m/s", "likho": "3.92 m/s", "screen": False})
             form["lines"][2]["pal"][0]["dikhe"] = "3.92 m/s halka dikhe"
         self.assertEqual(self.wrong(shown), "")
+
+        # a number the learner was asked for is free once the voice says it (2.2's table: held on line 6, said on line 39)
+        texts = [*TEXTS, "Velocity 3.84 m/s nikli."]
+        tags = dict(TAGS, lines=[*TAGS["lines"], {"n": 4, "shabd": "nikli", "dekhna": "3.84 m/s"}])
+        form = right()
+        form["lines"].append({"n": 4, "ankahi": [], "kise": {}, "maan": [], "pal": [moment("nikli", "Gaadi", "naapna", "meter khule: 3.84 m/s")]})
+        self.assertEqual(soch.check(form, tags, texts, [*POINTS, "2.2-k2"], self.model), [])
         self.assertIn("before he has found it", self.wrong(lambda f: f["baatein"][1]["khel"].update(lakshya="3.84 m/s speed pakdo.")))
 
     def test_a_game_has_one_aim_and_a_world_that_answers(self):
