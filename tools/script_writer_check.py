@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, rasayan, sach, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -102,6 +102,12 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # lines to look at again (20 December 2026, from the outside reviews of Chapters 11 and 12): not problems
     out["look_again"] = {kind: [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in rows]
                          for kind, rows in studio_script.look_again(part.get("points") or []).items() if rows}
+    # Hinglish in the words a student knows (bie.brain.shabd; rule S-21, Navin, 27 December 2026): a word with a second
+    # meaning or too bookish, and a science word of the line's own English that its Hinglish does not say
+    terms = [t.get("term") or "" for p in part.get("points") or [] for t in p.get("terms") or [] if isinstance(t, dict)]
+    words = shabd.look(part.get("points") or [], terms)
+    if words:
+        out["look_again"]["shabd"] = [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in words]
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
                       + sach.bare_charges(line)]
     # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said

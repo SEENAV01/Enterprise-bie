@@ -1201,7 +1201,7 @@ def apply(film: dict, the_plan: dict) -> dict:
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
                                                 "label": "0"}, "clock": True,
-                                "graph": {"title": "x–t graph (gati model se)"}}}
+                                "graph": {"title": "x–t graph"}}}
         # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
         # fact's own geometry on its line (a secant, a tangent, a point)
         shapes = the_plan.get("shape") or {}

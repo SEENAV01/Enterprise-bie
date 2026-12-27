@@ -122,7 +122,7 @@ each entry says what it replaced. Sources: this repository's `docs/roadmap/STATU
 ## Decided last (29 November 2026)
 
 - **N3 shabdon ka niyam (card, "Haan, pakka"):** everyday words in Hindi; the book's terms stay as they are and are
-  opened, as the gold standard does.
+  opened, as the gold standard does. (Made exact on 27 December 2026, below.)
 - **N4 exam se jod and N7 prayog ki kahani:** as the gold standard and the benchmarks do (S-8; k2's 11.2 tells the
   experiments as a detective's file). Navin: "yeh to script ke niyamo mein taya ho chuke the".
 
@@ -200,6 +200,17 @@ bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only t
   and not another, what if a condition changes, with the common misconception asked first and then cleared; a scientist's
   story (Galileo, Newton) only where it helps, history kept apart from what is imagined. "Physics mein hum bachche ko
   duniya ke peeche kaam kar rahe niyam dekhne ki aankh dena chahte hain."
+
+## Hinglish, exactly (27 December 2026)
+
+- On three changed lines of Physics Chapter 2: "jagah maan bola gaya hai waha value Bolo ... mud aur mod use hua hai uska
+  matlb change hai ya kuchh aur ... masla yeh hai ki Hinglish mein ya to bahut hi jyada shudh hindi use ho rahi hai ya
+  Hinglish mein hindi ke aise word use ho rahe hai jinka kitab ke context mein script ke context mein meaning kuchh aur hai,
+  English mein uske liye kayi words hain".
+- He asked for a guideline "ki Hinglish mein jo baat huyi aur pure english mein jo baat ho wo same nikle". Of the sample
+  "Jab ball apni direction reverse karti hai, uski velocity zero hoti hai" (from "When the ball reverses direction, its
+  velocity is zero"): "mujhe exact wahi chahiye aise hi Hinglish se mera matlb YHI tha". So: the line in plain English
+  first, then the same line in Hinglish, the science words in English and only the joining words in Hindi (S-21).
 
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.

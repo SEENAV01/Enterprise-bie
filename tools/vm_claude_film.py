@@ -149,7 +149,8 @@ PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": ".
    picture was drawn again for its two pillars). At most {max_pictures} pictures. "states" and "depth" as the skill
    says, when a shot needs them.{no3d}
 3. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
-   subtitle under the film, rule F-1).
+   subtitle under the film, rule F-1). When it is already there, the script's writer wrote it with the line: keep it, add
+   only a line it lacks, and read it beside lines.md before anything else: it says plainly what each line means.
 4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.
 Reply in one line: the pictures and the lines you noted.
 """
@@ -299,7 +300,8 @@ Rules:
    no live number, no mark, no box that gives the answer away.
 6. A world comes back as it last stood: what an earlier line wrote and this one does not speak of (a working, a dot's
    name) is hidden first ("dikhe": 0). In a table the lit box shows where a number lands; no arrow from the working to it.
-7. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
+7. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form. english.json says in plain
+   English what each line means: where a line's Hindi can be read two ways, its English decides.
 8. Things drawn by code. A world that only measures or counts (a number line, a bar, a graph, a meter, a worked fraction:
    the chhaya's scale "abstract") is made of BIE's own cards, not of its drawn picture: a painted bar cannot shrink, a
    card's bar can. Give it in "duniya", under the world's own name:
@@ -327,6 +329,60 @@ Rules:
    A thing none of these cards can show stays on the drawn picture; say in your reply which card is missing.
 {{"schema": "bie.karo/1", "duniya": {{}}, "lines": {{"<line n>": [{{"chale": "...", "tak": "...", "shabd": "..."}}, ...]}}}}
 Reply in one line.""")
+
+
+# The script's words changed after the film was planned (Navin's word rule of 27 December 2026, NIYAM S-21: heading 2.2 had
+# 60 of its 201 lines reworded while seven of its film's parts were planned and drawn): the plan, the pictures and the
+# maps stand, for a reworded line says the same thing; only what is kept by the line's own words is written again.
+NEW_WORDS = """The script's writer reworded lines of this film after it was planned: each says the same thing as before, in the same
+place, in other words. The plan, the pictures and the maps stay. The new wordings:
+{listed}
+For each of them, inside {work}:
+1. voices.json: add "<the new line, word for word>": "<the same line in Devanagari, as the narrator says it>", as the lines
+   already there are written.
+2. english.json: add its English in the same way, where the line has none yet.
+3. The chhaya's "shabd" is the word its happening comes on. Where it is given below as no longer said, give the word of the
+   new line in fixes.json, under "lines": {{"<line number>": {{"shabd": "<a word the new line says>", "why": "reworded"}}}}, beside
+   what is there already.
+Change nothing else. Reply in one line."""
+
+
+def own_english(question: dict, work: Path) -> int:
+    """The script writer's own English of the film's lines (rule S-21) put into english.json; how many lines have it."""
+    own = {str(x.get("roman") or ""): str(x["english"]) for x in question.get("teacher_lines") or [] if x.get("english")}
+    if own:
+        path = work / "english.json"
+        have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        path.write_text(json.dumps({**(have if isinstance(have, dict) else {}), **own}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return len(own)
+
+
+def reworded(work: Path, question: dict) -> list:
+    """The lines a taken-back plan does not know: [{"n", "line", "english", "shabd"}], ``shabd`` the chhaya's word when the
+    line no longer says it."""
+    from bie.brain.chhaya_film import norm
+
+    def read(name: str):
+        path = work / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    voices, english = read("voices.json"), read("english.json")
+    rows = {int(r.get("n") or 0): r for r in read("chhaya.json").get("lines") or []}
+    fixed = (read("fixes.json") or {}).get("lines") or {}
+    out = []
+    for n, x in enumerate(question.get("teacher_lines") or [], 1):
+        line = str(x.get("roman") or "")
+        if not line or voices.get(line):
+            continue
+        shabd = str((fixed.get(str(n)) or {}).get("shabd") or (rows.get(n) or {}).get("shabd") or "")
+        out.append({"n": n, "line": line, "english": str(english.get(line) or ""),
+                    "shabd": shabd if shabd and norm(shabd) not in norm(line) else ""})
+    return out
+
+
+def new_words_task(work: Path, lines: list) -> str:
+    listed = "\n".join(f"- line {x['n']}: {x['line']}" + (f"\n  its English: {x['english']}" if x["english"] else "")
+                       + (f"\n  its shabd {x['shabd']!r} is no longer said" if x["shabd"] else "") for x in lines)
+    return NEW_WORDS.format(work=work, listed=listed)
 
 
 KARO_FIX = """BIE's code checked {work}/karo.json and found {found} problems:
@@ -1363,11 +1419,21 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                      "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 
+        summary["own_english"] = own_english(question, work)
+        if "plan" in done and form == "code" and brain == "claude" and not again:
+            new = reworded(work, question)               # the script's words changed after the plan (rule S-21)
+            if new:
+                summary["reworded"] = {"lines": [x["n"] for x in new]}
+                step("new words", new_words_task(work, new))
+                left = [x["n"] for x in reworded(work, question)]
+                if left:
+                    raise SystemExit(f"new words: lines {', '.join(map(str, left))} have no voice in voices.json")
         if "plan" not in done:
             golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
                                                    for p in film_brain.golden_pictures(hold)]
             step("plan", plan_task(fill, bool(chhaya_from), form), golden)
             done.append("plan")
+            own_english(question, work)                  # the writer's own English stands, whatever the plan wrote
         if form == "code":
             if not (work / "pictures.json").exists():
                 raise SystemExit("the plan step wrote no pictures.json")

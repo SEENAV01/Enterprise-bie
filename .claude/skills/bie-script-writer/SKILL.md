@@ -87,17 +87,38 @@ Work in this order. Think the heading through before the first line.
    - end on the bridge: the next heading's puzzle, joined to this one.
 6. **Voice.** Hinglish in Roman script. Talk to the child ("aap", "hum", "socho", "dekho", "yaad karo"); the gold
    standard does so in about a quarter of its sentences. Open sentences the way a teacher goes on ("Ab ...", "Toh ...", "Yeh ...", "Isliye ..."),
-   varied. Commands like "dekho", "socho", "yaad rakho" are fine (rule B7). Everyday words in Hindi; the book's terms
-   kept and opened. No office words ("ledger", "contribution", "handover", "supply"). No caution lines ("maan
+   varied. Commands like "dekho", "socho", "yaad rakho" are fine (rule B7). The words of a line are chosen as step 7
+   says. No office words ("ledger", "contribution", "handover", "supply"). No caution lines ("maan
    lijiye", "illustrative", "the source does not say"): they live in records, never in what the learner hears.
-7. **Fill BIE's format without changing a word.** BIE's script JSON (facts with kinds book, word, base, label, extra;
-   points with `says`, `roles`, `uses`, `teaches`, `kind`, `terms`, `screen`, `recalls`, `prepares`, `answer`,
+7. **Say it in plain English first, then in Hinglish** (rule S-21, Navin, 27 December 2026). For every line of `says`
+   write in `english`, before it, what the line says as one plain English line a good teacher would say; the same
+   sentences in the same order. Then say that line in Hinglish: every word that carries the science stays in that English,
+   only the joining words and the simple everyday verbs are Hindi. His sample, of which he said "mujhe exact wahi chahiye
+   aise hi Hinglish se mera matlb YHI tha":
+   - English: When the ball reverses direction, its velocity is zero.
+   - Hinglish: Jab ball apni direction reverse karti hai, uski velocity zero hoti hai.
+
+   What it means for a line:
+   - Science words in English: the thing measured, what happens to it, the shape, the relation (value, rate, line, point,
+     direction, distance, time, speed, angle, ratio, vertical, slope). In the story, where nothing is measured, the everyday
+     word stays ("ek pal mein na samay beetta hai").
+   - Never a Hindi word that also means something else, or a bookish one. He read "mudti hai" (turns back) as "changes";
+     "maan" is also suppose, "dar" is also fear, "khadi" is also standing still. `bie/brain/do_matlab.json` is the list; a
+     word that stops him joins it.
+   - Simple Hindi stays Hindi: "lautna", "jama hona", "barabar", "chhota". No textbook English with Hindi endings
+     ("accumulation hota hai").
+   - An English word the learner may not know is opened once, in the line where it first comes, in a few easy words, and
+     never again.
+   - The test of a line: someone who reads only the Hinglish can write your English line back.
+8. **Fill BIE's format without changing a word.** BIE's script JSON (facts with kinds book, word, base, label, extra;
+   points with `english`, `says`, `roles`, `uses`, `teaches`, `kind`, `terms`, `screen`, `recalls`, `prepares`, `answer`,
    `watch_out`, `outside_book`). Every point gets its `screen` line: what the screen shows while it is said, in the
    order the lines say it. The film says the script's lines exactly (rule B8), so a line you would not want spoken word
    for word does not belong in the script.
 
 ## Self-check before handing a heading over
 
+0. Read each line's English and Hinglish side by side (step 7): the same meaning, the same science words.
 1. Run BIE's checks: `python3 tools/script_writer_check.py --script <script.json> --chapter <chapter_map.json>
    --heading <number>` (BIE's own `studio_script.problems`, the voice measures, sentences per fact, and the lines that
    send the learner to the book's figure, rule S-10). It also lists the words the book prints in bold in the heading,

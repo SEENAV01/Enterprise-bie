@@ -83,7 +83,7 @@ import math
 import re
 from pathlib import Path
 
-from . import chapter_file, naam, studio_naksha
+from . import chapter_file, naam, shabd, studio_naksha
 from .studio import parse
 from .studio_book import CAUTION
 from .studio_film import SENTENCE_END as SENTENCE, TEACHER_OPENERS, _content_words, _spoken_words, opener_habit
@@ -416,6 +416,7 @@ POINT = _obj({
     "kind": {"type": "string", "enum": list(KINDS)},
     "teaches": _arr(S),
     "recalls": _arr(S),
+    "english": _arr(S),
     "says": _arr(S),
     "screen": S,
     "terms": _arr(_obj({"term": S, "meaning": S})),
@@ -559,10 +560,19 @@ Rules:
   step, as it is followed: each point adds only its own step and the earlier steps stay quiet, never a finished
   crowded picture first (Navin, 22 November 2026: the Calvin cycle drawn as it is followed, on the photorealistic
   picture, not a flat 2D diagram, so the last screen is never a khichdi of molecules). Never a caution line ("assume", "illustrative", "the source does not say") in says or screen.
+- THE LINE IN PLAIN ENGLISH FIRST (Navin, 27 December 2026, rule S-21): before each line of says, write what it says in one
+  plain English line a good teacher would say: "english" holds one for each line of says, with the same sentences in the
+  same order. Then say it in {language}: every word that carries the science stays in that English (the thing measured,
+  what happens to it, the shape, the relation), only the joining words and simple everyday verbs are Hindi. "When the ball
+  reverses direction, its velocity is zero." -> "Jab ball apni direction reverse karti hai, uski velocity zero hoti hai."
+  (Navin: "mujhe exact wahi chahiye"). Never a Hindi word that means something else as well, or a bookish one: value (not
+  "maan"), direction reverse karna (not "mudna"), rate (not "dar"), vertical axis (not "khadi axis"), line, point, ratio,
+  speed (not "rekha", "bindu", "anupaat", "raftaar"). Someone who reads only the {language} line must be able to write your
+  English line back.
 - Voice: everyday spoken {language} in Roman script, as a teacher speaks to children: the book's English terms are said
-  (the exam asks them), but ordinary words are said in Hindi ("lautna", not "return"; "jama hona", not "accumulation";
-  "ke hisaab se", not "according to"; "chalaata hai", not "support karta hai"); a sentence made mostly of English words is a
-  textbook read aloud. A book word is never dropped or swapped for a Hindi word to keep English low: say the term, the
+  (the exam asks them), but words that carry no science are said in simple Hindi ("lautna", not "return"; "jama hona", not
+  "accumulation"; "ke hisaab se", not "according to"; "chalaata hai", not "support karta hai"); a sentence of textbook English
+  with Hindi endings is a textbook read aloud. A book word is never dropped or swapped for a Hindi word to keep English low: say the term, the
   name, the label, and explain it in plain words around it; only everyday words go into Hindi. Never an accountant's or
   an office's words ({bolchaal}): a teacher counts and tells ("pehla kaam", "utha leta hai", "aage de deta hai"). A warm
   spoken teacher (questions, "socho", "dekho"); every sentence under {max_words} words.
@@ -935,7 +945,9 @@ def english_words(sentence: str, chapter: dict, keep=frozenset()) -> tuple:
     chapter's term list missed it; Navin, 25 November 2026: terms are taught, never cut)."""
     english, terms = vocabulary(chapter)
     words = [w for w in _tokens(sentence) if len(w) > 2]
-    return [w for w in words if w in english and w not in terms and w not in keep and w not in CLASH and w not in NOTATION], words
+    science = shabd.science()                            # "value", "line", "direction": said in English by rule S-21
+    return [w for w in words if w in english and w not in terms and w not in keep and w not in CLASH and w not in NOTATION
+            and w not in science], words
 
 
 def english_share(sentence: str, chapter: dict, keep=frozenset()) -> float:
@@ -1205,7 +1217,9 @@ def explain_problems(answer: dict, heading: dict, chapter: dict, points: list, o
     """The teacher's way (Navin, 25 November 2026, rule B1): the facts first and every one taught; each line of says has a
     job; a new term is named only after the idea is told in plain words; a cause is explained; the book's line is not
     said again; ordinary words are said in Hindi, the book's words never cut (padhai pehle)."""
-    out = []
+    # rule S-21: the English lines, one for each line of says, and a number's "value" (Navin's own word); the rest of the
+    # word list is the writer's to weigh (script_writer_check's look_again)
+    out = shabd.form(points) + shabd.numbers(points)
     items = chapter.get("items") or {}
     number = heading["number"]
     facts = [f for f in answer.get("facts") or [] if isinstance(f, dict)]
@@ -1277,7 +1291,7 @@ def explain_problems(answer: dict, heading: dict, chapter: dict, points: list, o
             found, words = english_words(line, chapter, keep)
             if len(words) >= ENGLISH_FROM and len(found) >= ENGLISH_SHARE * len(words):
                 out.append(f"{pid} line {k + 1}: {len(found)} of its {len(words)} words are English ({', '.join(found[:6])}); "
-                           "say ordinary words in Hindi as a teacher speaks to children, keep the book's terms")
+                           "say words that carry no science in simple Hindi as a teacher speaks to children, keep the book's terms")
     return out
 
 
@@ -1857,9 +1871,13 @@ def film_questions(script: dict, chapter: dict, naksha: dict | None = None, want
             lines = []
             for point in chunk:
                 kind, screen = point.get("kind") or "explain", (point.get("screen") or "").strip()
+                english = dict(shabd.pairs(point)) if point.get("english") else {}
                 for n, said in enumerate(sentences(point)):
                     lines.append({"roman": said, "note": f"{kind} · screen: {screen}" if n == 0 and screen else kind,
-                                  "kind": kind, "point": point.get("id") or ""})
+                                  "kind": kind, "point": point.get("id") or "",
+                                  # what the line means, in the writer's own plain English (rule S-21): the subtitle, and
+                                  # what the film's maker reads beside it
+                                  **({"english": english[said]} if english.get(said) else {})})
             taught = list(dict.fromkeys(i for point in chunk for i in point.get("teaches") or [] if i in items))
             # the plan's film that teaches most of this film's items (shape B when the heading is one film)
             planned = sorted(shape_a.get(section) or [], key=lambda f: -len(set(f.get("teaches") or []) & set(taught)))
