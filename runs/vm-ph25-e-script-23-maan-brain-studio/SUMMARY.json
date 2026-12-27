@@ -1,0 +1,152 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 552515,
+  "output_tokens": 3985
+ },
+ "turns": 16,
+ "writer_reply": "2.3: 372 sentences, 0 problems left. In point k10, \"usi constant maan ke barabar\" now reads \"usi constant value ke barabar\", and nothing else in that line changed. Fact f56, used only by k10, had the same \"maan\", so it got the same one-word fix. The check's look-again list (k3, k18, k12, k13, k19) is not on the checker's list, so those lines stay word for word. k10's `outside_book` note still says \"dar\", another S-21 word. The learner never hears it, so it is left for a later sweep, and that is in `YAADEIN_NEW.md`.",
+ "notional_usd": 0.5177852000000001,
+ "turn_log": {
+  "calls": 11,
+  "tools": {
+   "Read": 5,
+   "Bash": 4,
+   "Grep": 3,
+   "Edit": 2,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 4,
+   ".claude/skills/bie-script-writer/SKILL.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 2,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "maan @ work/script.json": 1,
+   "\"(heading|number|id)\": \"2\\.\\d\" @ work/script.json": 1,
+   "\"f56\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 4
+  },
+  "context": {
+   "first": 34198,
+   "last": 57433,
+   "max": 57433,
+   "per_call": [
+    34198,
+    41895,
+    48103,
+    48574,
+    49508,
+    51809,
+    53889,
+    54806,
+    55608,
+    56692,
+    57433
+   ]
+  }
+ },
+ "guard": {
+  "2.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aisi motion mein kisi bhi interval ka average acceleration usi constant value ke barabar hota hai, kyunki har second ka badlav ek hi hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 228
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.3"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 19,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 8,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 229,
+  "words": 5750,
+  "minutes": 44,
+  "covered": 23,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 1,
+  "outside_book": 19,
+  "questions": 19,
+  "question_share": 0.051,
+  "fragments": 0,
+  "retells": 0,
+  "facts": 126,
+  "english_heavy": 0,
+  "english_share": 0.047,
+  "goals": 1,
+  "baatein": {
+   "book": 37,
+   "word": 33,
+   "base": 11,
+   "label": 16,
+   "extra": 29
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.3": "Navin's word rule S-21: this line still says 'maan' for a number's value (Claude's list of job ph25-c missed it). Say 'value' (feminine: 'usi constant value ke barabar'); change nothing else in it."
+ },
+ "verdict_changes": {
+  "2.3": {
+   "points_changed": [
+    {
+     "id": "2.3-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aisi motion mein kisi bhi interval ka average acceleration usi constant maan ke barabar hota hai, kyunki har second ka badlav ek hi hai."
+     ],
+     "lines_added": [
+      "Aisi motion mein kisi bhi interval ka average acceleration usi constant value ke barabar hota hai, kyunki har second ka badlav ek hi hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 1.1
+}
