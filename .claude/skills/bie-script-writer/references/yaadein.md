@@ -454,3 +454,20 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
 - Missing in all three: an unfamiliar graph for the learner to read alone. End a graph heading with one fresh prediction
   (in the manner of the book's exercise 2.18).
 - BIE's own checks caught none of these. The science is still checked by two AI readers and Navin.
+
+## 2026-12-27 · Physics Chapter 2: the science check of the four passed scripts (Astra; each point checked by Claude; jobs ph22-a to c)
+
+- Of about 1,140 claims, eleven sentences were changed, one line for one line. Every number check had passed: the faults
+  were in words. So after a heading is written, read each of its lines once for these:
+  - A size or a signed value: once up is plus, a falling ball's velocity is −20 m/s and goes down to −49; 20 m/s and
+    "badhti hai" are its speed. A line can contradict an earlier line of the same script (k19 said it right, k20 not).
+  - What the picture really holds: a time table has places at a few times, so only averages between them come from it.
+  - An average and an instant: a changing velocity is not "never" its average; at some moment it equals it.
+  - "Near a moment it cannot turn" holds only where the thing is moving; round the turn itself every interval has the turn.
+  - A rule of thumb with its exception: three of the five quantities can give two answers; the question picks one.
+  - One instant is not a stretch (again, though 25 December's note says it): "zero ho aur zero hi rahe".
+  - A hidden condition: 10 m in the first second needs "barabar badhte hue".
+  - A unit is not its base: g is in m/s², never "metre mein".
+  - The learner's own sum must agree: 2.3 squared is 5.3; say 2.27 when the square is to be 5.2.
+- Not every point of a reviewer is taken: of nine lines called wrong one was right in its place (24 hours, with 23 h 56 min
+  explained two lines before), and most of 117 "imprecise" lines asked for a caution a class does not need.
