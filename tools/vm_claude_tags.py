@@ -164,8 +164,14 @@ arrow); no maker comes between. So each soch file also has "saamaan": for every 
 chord it belongs to, "kahan": "pehla", "beech", "doosra", "slope" or a number, "maan": {{how it stands at the start}}}}]}}. Every name the
 world's pal use is in it. A graph and a number line come before what stands on them. A curve needs no numbers (its motion is its kiska's);
 a chord needs "beech" and "gap" (a tangent is a chord with gap 0); its two ends are dots with "saath" and "kahan"; its interval a
-naap.patti and its triangle a naap.tikona with "saath". A table is given whole, every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when
-the voice says its number. An everyday example beside a graph is a naap.gaadi on its own naap.rekha. Example:
+naap.patti and its triangle a naap.tikona with "saath". A table is given whole: "naam" is its columns' headings and "ikai" their units,
+parted alike ("naam": "Δt | t₁ | t₂", "ikai": "s | s | s"), and every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when the voice says its
+number. A board is given its lines ("p1", "p2"), one formula in each, as the voice comes to them; BIE writes each when it is said. An arrow
+has a value (below zero it points left) and is never zero long unless the line says zero; "do teer" are two things. A mark (naap.nishan)
+stands on a number line; several points on a graph are several naap.bindu, each with its own "kahan". A second graph has its own axes, and
+its lines name those. An everyday example beside a graph is a naap.gaadi on its own naap.rekha. Never say where a thing stands on the
+picture or how wide it is (no x, y, chaudai, size): BIE sets the picture for what is spoken of together. A thing no card shows (a hand, a
+camera, a person) is not listed, and its line goes to a maker. Example:
 {{"Position-time graph": [{{"naam": "Graph ke axes", "card": "naap.graph", "maan": {{"x_se": 0, "x_tak": 4, "y_se": 0, "y_tak": 40, "x_naam": "t (s)",
 "y_naam": "x (m)"}}}}, {{"naam": "Curve", "card": "naap.vakra", "par": "Graph ke axes"}}, {{"naam": "Chord AB", "card": "naap.jeeva", "par":
 "Graph ke axes", "maan": {{"beech": 2, "gap": 1}}}}, {{"naam": "A", "card": "naap.bindu", "par": "Graph ke axes", "saath": "Chord AB", "kahan": "pehla"}}]}}
@@ -173,7 +179,7 @@ In these worlds code reads your words exactly: "tak" of a chord or its bar is a 
 another chord's name; of a dot, a car or an arrow a value, a moment ("t = 4 s wali jagah") or a mark's name; of a board the very line
 that is written there; of a table the box, row or column; "100 guna zoom, P" goes nearer to P. In dikhe, "bade shabd X" (at most 24
 letters), "label: X", ✕ and ✓ are written as they are. What dikhe says and tak does not (a line that falls instead of rising) is not
-drawn: give it as a thing of its own.
+drawn: give it as a thing of its own. "2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
 CARDS:
 {cards}
 """
@@ -362,10 +368,15 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
     """An earlier filling put back as the files its writer wrote (kosh.json, lines-, soch-), so that only what a newer check
     finds is written again. Returns the films it held. A chapter's form is hours of writing; a better check must not cost
     them twice (27 December 2026)."""
-    bundle, soch = read(base, "chhaya.json"), read(base, "soch.json")
+    def maybe(name):
+        try:
+            return read(base, name)
+        except SystemExit:
+            return {}
+    bundle, soch = maybe("chhaya.json"), read(base, "soch.json")
     held, kosh = [], {}
     for film in films:
-        tags, thought = ((bundle.get("films") or {}).get(film) or {}).get("tags"), (soch.get("films") or {}).get(film)
+        tags, thought = ((bundle.get("films") or {}).get(film) or {}).get("tags") or maybe(f"tags-{film}.json"), (soch.get("films") or {}).get(film)      # a run that stopped before its bundle was written still left each film's tags (ph28, 28 December 2026)
         if not tags or not thought:
             continue
         held.append(film)
@@ -466,8 +477,14 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             joined = chhaya.films(kosh, parts) if motion and kosh is not None else {}
             for f, t in thought.items():
                 if f in joined:
-                    drawn[f] = soch_karo.likho(dict(t, rang=soch_karo.rango(list(thought.values()))), joined[f], texts[f], motion, points[f])
-            return [f"soch-{f}.json line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why]
+                    try:
+                        drawn[f] = soch_karo.likho(dict(t, rang=soch_karo.rango(list(thought.values()))), joined[f], texts[f], motion, points[f])
+                    except Exception as exc:         # code's own fault never costs the writer's work: it is reported, and the film's lines go to a maker
+                        summary.setdefault("karo_error", {})[f] = f"{type(exc).__name__}: {str(exc)[:200]}"
+                        continue
+                    for w in {w for why in drawn[f]["baaki"].values() for w in why if w.startswith(soch_karo.RUKA)}:
+                        summary.setdefault("karo_error", {})[f] = w
+            return [f"soch-{f}.json line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why if not w.startswith(soch_karo.RUKA)]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again
             back = pichhla(args.chhaya, work, films, vm_studio.read_json)
@@ -528,12 +545,12 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                                                         "motion": summary["motion"], "films": thought}, ensure_ascii=False,
                                                        indent=1), encoding="utf-8")
             summary["soch"] = {f: soch.ginti(t) for f, t in thought.items()}
+            (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             if motion:
                 left = banao()
                 summary["karo"] = {f: {"naapne": d["naapne"], "bane": len(d["bane"]), "baaki": d["baaki"]} for f, d in drawn.items()}
                 (work / "soch-karo.json").write_text(json.dumps({"schema": "bie.soch-karo/1", "heading": fill["heading"], "films": drawn},
                                                                ensure_ascii=False, indent=1), encoding="utf-8")
-            (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
                        lines=n_all, films=films)

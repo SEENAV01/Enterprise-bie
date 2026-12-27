@@ -1,1 +1,153 @@
-{"schema": "bie.vastu-card/1", "id": "naap.patti", "naam": "Lambai wali patti", "kya": "a bar that starts at a value of the number line it stands on and is as long as its lambai; it can shrink towards zero and stay seen", "shabd": ["patti", "bar", "Δt patti", "gap"], "chahiye_par": true, "maan": {"shuru": {"type": "number", "default": 0, "min": -1000000.0, "max": 1000000.0, "kya": "the value where it starts"}, "lambai": {"type": "number", "default": 1, "min": 0, "max": 1000000.0, "kya": "how long it is, in the line's own unit", "badle": "log", "dheere": true}, "mota": {"type": "number", "default": 2.6, "min": 0.6, "max": 8, "kya": "how thick it is"}, "naam": {"type": "text", "default": "", "max": 24, "kya": "its name before the number (Δt)"}, "ikai": {"type": "text", "default": "", "max": 12, "kya": "its unit"}, "ank": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "its length written over it (1) or not (0)"}, "rang": {"type": "color", "default": "green", "kya": "its colour"}, "sirf_naam": {"type": "number", "default": 0, "min": 0, "max": 1, "kya": "only its name (1), for a line that speaks of any interval, or its number too (0)"}}, "hisaab": {"x0": "clamp(X(shuru), XL(0), XH(0))", "x1": "clamp(X(shuru + lambai), XL(0), XH(0) + 1.4)", "w": "max(0.18, x1 - x0)", "ym": "-mota / 2 - 1.1", "xt": "max(x0 + 0.1, (x0 + x1) / 2)", "chhota": "w < 12"}, "banao": [{"rect": ["x0", "ym - mota / 2", "w", "mota"], "gol": "min(w, mota) / 2", "bhara": 1, "chamak": 1, "rang": "rang"}, {"kab": "(ank * (1 - chhota)) * (sirf_naam < 0.5)", "text": "{naam} = {lambai|~4} {ikai}", "at": ["xt", "ym - mota / 2 - 1.2"], "size": 2.5, "rang": "white"}, {"kab": "(ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam < 0.5)", "text": "{naam} = {lambai|~4} {ikai}", "at": ["x1 + 1.4", "ym + 0.85"], "size": 2.5, "anchor": "start", "rang": "white"}, {"kab": "(ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam < 0.5)", "text": "{naam} = {lambai|~4} {ikai}", "at": ["x0 - 1.4", "ym + 0.85"], "size": 2.5, "anchor": "end", "rang": "white"}, {"kab": "sirf_naam > 0.5", "text": "{naam}", "at": ["xt", "ym - mota / 2 - 1.2"], "size": 2.5, "rang": "white"}], "jagah": {"beech": ["(x0 + x1) / 2", "ym"], "shuru": ["x0", "ym"], "sira": ["x1", "ym"]}, "avastha": {"khatam": {"lambai": 0, "ank": 0}}}
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.patti",
+ "naam": "Lambai wali patti",
+ "kya": "a bar that starts at a value of the number line it stands on and is as long as its lambai; it can shrink towards zero and stay seen",
+ "shabd": [
+  "patti",
+  "bar",
+  "Δt patti",
+  "gap"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "shuru": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value where it starts"
+  },
+  "lambai": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "how long it is, in the line's own unit",
+   "badle": "log",
+   "dheere": true
+  },
+  "mota": {
+   "type": "number",
+   "default": 2.6,
+   "min": 0.6,
+   "max": 8,
+   "kya": "how thick it is"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name before the number (Δt)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "its unit"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its length written over it (1) or not (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "green",
+   "kya": "its colour"
+  },
+  "sirf_naam": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "only its name (1), for a line that speaks of any interval, or its number too (0)"
+  }
+ },
+ "hisaab": {
+  "x0": "clamp(X(shuru), XL(0), XH(0))",
+  "x1": "clamp(X(shuru + lambai), XL(0), XH(0) + 1.4)",
+  "w": "max(0.18, x1 - x0)",
+  "ym": "-mota / 2 - 1.1",
+  "xt": "max(x0 + 0.1, (x0 + x1) / 2)",
+  "chhota": "w < 12"
+ },
+ "banao": [
+  {
+   "rect": [
+    "x0",
+    "ym - mota / 2",
+    "w",
+    "mota"
+   ],
+   "gol": "min(w, mota) / 2",
+   "bhara": 1,
+   "chamak": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(ank * (1 - chhota)) * (sirf_naam + badal < 0.5)",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "xt",
+    "ym - mota / 2 - 1.2"
+   ],
+   "size": 2.5,
+   "rang": "white"
+  },
+  {
+   "kab": "(ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "x1 + 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "(ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "x0 - 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "end",
+   "rang": "white"
+  },
+  {
+   "kab": "sirf_naam + badal > 0.5",
+   "text": "{naam}",
+   "at": [
+    "xt",
+    "ym - mota / 2 - 1.2"
+   ],
+   "size": 2.5,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "(x0 + x1) / 2",
+   "ym"
+  ],
+  "shuru": [
+   "x0",
+   "ym"
+  ],
+  "sira": [
+   "x1",
+   "ym"
+  ]
+ },
+ "avastha": {
+  "khatam": {
+   "lambai": 0,
+   "ank": 0
+  }
+ }
+}

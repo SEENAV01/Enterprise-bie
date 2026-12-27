@@ -90,8 +90,18 @@
    "kab": "andar"
   },
   {
-   "kab": "andar * (ank)",
+   "kab": "andar * ank * (1 - badal)",
    "text": "{maan|~4}",
+   "at": [
+    "x",
+    "ya"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "kab": "andar * ank * badal",
+   "text": "{maan|~2}",
    "at": [
     "x",
     "ya"

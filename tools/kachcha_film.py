@@ -143,7 +143,7 @@ function clearMarks(){if(marks)marks.remove();marks=sv('g',{class:'marks'},wsvg)
 function mark(m){const g=sv('g',m.tak==null?{class:'mark',opacity:0}:{class:'mark',opacity:0,'data-tak':m.tak},marks);
   if(m.kind==='bada'||m.kind==='likho'){const t=sv('text',{x:m.x,y:m.y,'text-anchor':'middle','font-size':m.kind==='bada'?4:2.4,fill:m.kind==='bada'?'#f2c75c':'#ffe9a8',stroke:'rgba(6,14,24,.75)',class:'vtx'},g);t.textContent=m.words;}
   else if(m.kind==='kaato')sv('path',{d:`M${m.x-3} ${m.y-3}L${m.x+3} ${m.y+3}M${m.x+3} ${m.y-3}L${m.x-3} ${m.y+3}`,stroke:'#ff6a55','stroke-width':.9,'stroke-linecap':'round',fill:'none'},g);
-  else sv('circle',{cx:m.x,cy:m.y,r:3.1,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);
+  else{sv('circle',{cx:m.x,cy:m.y,r:3.6,fill:'#f2c75c','fill-opacity':.16},g);sv('circle',{cx:m.x,cy:m.y,r:2.2,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);}      // small enough to leave a point's name over it to be read
   requestAnimationFrame(()=>g.setAttribute('opacity',1));}
 function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove());world=line().duniya;thingsBuild({vastu:film().duniya[world]});
   for(const l of film().lines.slice(0,li))if(l.duniya===world)for(const b of l.badlo)thingsSet(b,performance.now(),true);thingsStep(performance.now());}

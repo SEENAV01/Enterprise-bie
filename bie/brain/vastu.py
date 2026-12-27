@@ -43,7 +43,9 @@ CARDS = Path(__file__).resolve().parent / "vastu_card"
 TYPES = ("number", "text", "color", "choice")
 HIGH = 56.25                       # the world's height in its own unit
 COMMON = {"dikhe": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "seen (1) or not (0)"},
-          "size": {"type": "number", "default": 1, "min": 0.2, "max": 4, "kya": "how many times its drawn size"}}
+          "size": {"type": "number", "default": 1, "min": 0.2, "max": 4, "kya": "how many times its drawn size"},
+          "hat_x": {"type": "number", "default": 0, "min": -100, "max": 100, "kya": "how far across it has moved from its place (code sets it)"},
+          "hat_y": {"type": "number", "default": 0, "min": -60, "max": 60, "kya": "how far down it has moved from its place (code sets it)"}}
 SHAPES = ("line", "rect", "circle", "poly", "curve", "text", "tasveer", "khulna")
 PICTURES = CARDS / "tasveer"       # a card's own pictures (BIE's, by Codex), cut to a clear ground, each with where it came from
 COLOURS = ("white", "ink", "gold", "green", "blue", "red", "purple", "cyan", "grey")
@@ -454,7 +456,8 @@ def linked(naam: str, card: dict, given: dict, world: dict) -> dict:
     """The properties that follow other things' (``jod``): {"maan": "0.24 * pow({vakra.tak}, 2)"} makes the meter's value
     the speed at the moment the curve has reached, at every frame. Two numbers moved side by side by their own clocks are
     each right only at their ends (Claude's preview, 26 December 2026: the meter read 5.6 m/s where x = 0.08 t³ gives
-    3.84); a link says the same thing once. Only things before it, only numbers."""
+    3.84); a link says the same thing once. Only things before it, or another number of its own (a point's height over its
+    moment: it stays on the curve while it moves), only numbers."""
     out = {}
     for prop, said in (given or {}).items():
         spec = properties(card).get(prop)
@@ -464,7 +467,7 @@ def linked(naam: str, card: dict, given: dict, world: dict) -> dict:
 
         def ref(m):
             thing, of = m.group(1).strip(), m.group(2)
-            if thing not in world or (properties(world[thing]["card"]).get(of) or {}).get("type") != "number":
+            if thing not in world or (thing, of) == (naam, prop) or (properties(world[thing]["card"]).get(of) or {}).get("type") != "number":
                 raise VastuError(f"{naam}: jod {prop}: {m.group(0)} is not a number of a thing before it")
             refs.append([thing, of])
             return f" r{len(refs) - 1} "
@@ -514,7 +517,7 @@ def things(spec: dict) -> dict:
         props.update(checked(card, x.get("maan") or {}, naam))
         out[naam] = {"naam": naam, "card": card, "par": par, "x": float(x.get("x", 50)), "y": float(x.get("y", 50)) * HIGH / 100,
                      "dx": float(x.get("dx") or 0), "dy": float(x.get("dy") or 0), "maan": props,
-                     "jod": linked(naam, card, x.get("jod") or {}, out)}
+                     "jod": linked(naam, card, x.get("jod") or {}, dict(out, **{naam: {"card": card}}))}
     follow(out)
     return out
 
@@ -551,10 +554,11 @@ def named(world: dict, name: str) -> tuple:
 def _chain(world: dict, thing: dict) -> tuple:
     """A thing's origin and size in the world's unit, and what it stands on."""
     if not thing["par"]:
-        return thing["x"] + thing["dx"], thing["y"] + thing["dy"], float(thing["maan"].get("size", 1)), {}
+        return thing["x"] + thing["dx"] + float(thing["maan"].get("hat_x", 0)), thing["y"] + thing["dy"] + float(thing["maan"].get("hat_y", 0)), \
+            float(thing["maan"].get("size", 1)), {}
     up = world[thing["par"]]
     x, y, size, on = _chain(world, up)
-    return x + thing["dx"] * size, y + thing["dy"] * size, size * float(thing["maan"].get("size", 1)), \
+    return x + (thing["dx"] + float(thing["maan"].get("hat_x", 0))) * size, y + (thing["dy"] + float(thing["maan"].get("hat_y", 0))) * size, size * float(thing["maan"].get("size", 1)), \
         naksha(up["card"], up["maan"], on)
 
 
