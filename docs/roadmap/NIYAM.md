@@ -41,7 +41,7 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | N1 | Galat-fahmi: a small wrong idea inside a concept, tied to its NCERT line, 0–2 a film; one big one may open the film when its own NCERT lines answer it | TAY | rules form |
 | D1-06 | Caution and fact-check lines ("maan lijiye", "illustrative", "the source does not say") never reach the learner's screen or voice; only the records and review pages | TAY | 30 Oct |
 | S-8 | Exam ki baareek baatein: where the book's words hide an exam trap, open it in a line or two at that moment | TAY | 27 Nov |
-| N3 | Shabdon ka niyam: everyday words in Hindi; the book's terms stay as they are and are opened | TAY | Navin, 29 Nov (card) |
+| N3 | Shabdon ka niyam: everyday words in Hindi; the book's terms stay as they are and are opened (made exact by S-21, 27 Dec) | TAY | Navin, 29 Nov (card) |
 | N4 | Exam se jod: as the gold and the benchmarks do (S-8) | TAY, gold se | Navin, 29 Nov ("script ke niyamo mein taya ho chuke the") |
 | N7 | Prayog ki kahani: as the gold teacher does (k2's 11.2 tells the experiments as a detective's file) | TAY, gold se | Navin, 29 Nov |
 | S-9 | One NCERT heading = one film, made in pieces and shown as one; no pause markers inside the film for now; the 48-line cut dropped | TAY | Navin, 27 Nov |

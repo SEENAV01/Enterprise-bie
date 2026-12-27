@@ -102,6 +102,10 @@ Book → LLM → Remotion shortcut.
   with the baseline, then integration where proven; promising ideas not yet ready are kept. Novelty, complexity or
   advanced technology is never evidence of improvement: educational effect, scientific correctness, reliability and
   measured gain are.
+- **Capabilities before production (locked by Navin, 27 Dec 2026).** The order of work is ROADMAP's "Locked on 27 December 2026": close the
+  open work, pre-production of one chapter for films, games and notes, the capability gap list and its reusable building, one or two small
+  test slices, then the next subject's pilot chapter. No full film after 2.2d and 2.2f and no bulk or full-chapter production without his
+  explicit approval; every fault found becomes a reusable module, rule or library upgrade.
 - **Caution lines stay off the screen (Navin, 30 Oct 2026).** Caution and fact-check lines ("मान लीजिए", "illustrative",
   "the source does not say") are background checks: they live in the records and the review pages, never on the learner's
   screen (rule D1-06 in `bie/brain/rulebook/visual_verbs.json`).
