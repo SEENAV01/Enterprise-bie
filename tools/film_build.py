@@ -87,6 +87,28 @@ def measured(made: Path, base: Path, trust: tuple, python: str = "") -> tuple:
     return done["kept"], done["report"]
 
 
+def dark_ink(film: dict, paths: dict) -> int:
+    """A written word (white ink) whose place on the picture is light gets dark ink: "slope −, velocity −" stood white on
+    the drawn graph's white card, 1.3 to 1 (job ph23-b, 2.2c, line 28). How many were changed."""
+    import numpy as np
+    from PIL import Image
+    changed, seen = 0, {}
+    for shot in film["shots"]:
+        words = [k for x in shot.get("sentences") or [] for k in x.get("sketch") or []
+                 if k.get("kind") == "text" and k.get("style") == "ink" and k.get("text") and k.get("points")]
+        if not words or shot["id"] not in paths:
+            continue
+        path = str(paths[shot["id"]])
+        if path not in seen:
+            seen[path] = np.asarray(Image.open(path).convert("L").resize((320, 180)))
+        for k in words:
+            (x, y), half = k["points"][0], 0.62 * len(k["text"])           # a sketch word is 2.1 of the frame's 100 high
+            a = seen[path][max(0, int((y - 2) * 1.8)):int((y + 3) * 1.8) + 1, max(0, int((x - half) * 3.2)):int((x + half) * 3.2) + 1]
+            if a.size and np.median(a) > 190 and np.percentile(a, 20) > 150:
+                k["style"], changed = "syahi", changed + 1
+    return changed
+
+
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
@@ -117,6 +139,7 @@ def build(spec_path: Path) -> dict:
             continue                                   # a missing picture: studio_film.missing_pictures names it
         images[sid] = vm_studio.image_uri(paths[sid])
     stepped = {sid: [vm_studio.image_uri(p) for p in ps] for sid, ps in states.items()}
+    dark_ink(film, paths)
     # the photo-look manch's shots (bie/brain/manch.py): the plate with its tracks, the movers cut and put together to
     # their true length, their motion from the gati model; the player draws them live
     stages, stage_problems = {}, []

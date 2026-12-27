@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame, goli, kriya_kosh
+from . import bole_naam, film_frame, goli, kriya_kosh, samay
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -111,7 +111,8 @@ SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "te
                 "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
 CHARACTERS = ("electron", "proton", "wall")       # a thing's own voice for its feeling (part 6, step 3)
 VOICE_WHO = ("man", "man2", "woman", "woman2") + CHARACTERS   # people's side voices: Kokoro's Hindi voices
-SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road")   # road: a journey's route, drawn faintly
+SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road", "syahi")   # road: a journey's route, drawn faintly; syahi: dark ink,
+                                                                              # which BIE's code gives a word on a light ground
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
 ENTERS = ("", "from_line", "zoom_out", "turn")
@@ -2944,7 +2945,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         part_states = {p.get("id"): int(p.get("state") or 0) for p in visual.get("parts") or [] if isinstance(p, dict)}
         for k, sentence in enumerate(shot.get("sentences") or []):
             clip = audio.get((shot.get("id"), k)) or {}
-            text = sentence.get("roman", "")
+            text = samay.Bola.of(sentence.get("roman", ""), sentence.get("voice") or "")      # it knows when its voice says a word
             said = word_times(sentence, text, clip.get("dur") or max(2.5, 0.075 * len(text)))
             sentences.append({"text": text, "audio": clip.get("uri", ""),
                               "dur": clip.get("dur") or max(2.5, 0.075 * len(text)),
@@ -2981,7 +2982,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo"):   # badlo: a thing's card changes
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli"):   # badlo: a thing's card changes;
+                #                                                                       ungli: what stands there lights as it is said
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
             if sentences[-1].get("badlo"):
@@ -3803,7 +3805,7 @@ def on_times(items: list, roman: str, seconds: float) -> list:
     for item in items or []:
         item = dict(item)
         on = str(item.get("on") or "").strip()
-        at = said_at([on], roman, seconds) if on else None
+        at = said_on(on, roman, seconds) if on else None
         item["at"] = at if at is not None else 0.3
         out.append(item)
     return out
@@ -3825,7 +3827,8 @@ def in_the_line(changes: list, seconds: float, text: str = "") -> list:
         ms = float(b.get("ms") or 1200) / 1000
         if b.pop("dheere", None):
             goes = [v for v in b["maan"].values() if isinstance(v, (int, float))]
-            said = [m.end() / max(1, len(text)) * seconds for m in re.finditer(r"\d+(?:\.\d+)?", text)
+            ends = text.when if isinstance(text, samay.Bola) else (lambda place, secs: place / max(1, len(text)) * secs)
+            said = [ends(m.end(), seconds) for m in re.finditer(r"\d+(?:\.\d+)?", text)
                     if any(abs(float(m[0]) - abs(v)) < 1e-9 for v in goes)]
             ms = max(ms, min(10.0, said[-1] - float(b["at"]))) if said else ms
         room = max(0.7, min(ms, end - float(b["at"])))
@@ -4162,7 +4165,22 @@ def said_at(names: list, roman: str, seconds: float) -> float | None:
             found += [m.start() for m in re.finditer(pattern, low)]
     if not found:
         return None
-    return round(max(0.3, min(min(found) / len(low) * seconds - 0.2, seconds - 1.5)), 2)
+    return _heard(min(found), roman, seconds)
+
+
+def _heard(place: int, roman: str, seconds: float) -> float:
+    """A little before the voice comes to the letter at ``place`` (``samay``: from the voice's own words when the line
+    carries them, else from where the letter stands)."""
+    when = roman.when(place, seconds) if isinstance(roman, samay.Bola) else place / max(1, len(roman)) * seconds
+    return round(max(0.3, min(when - 0.2, seconds - 1.5)), 2)
+
+
+def said_on(on: str, roman: str, seconds: float) -> float | None:
+    """The second at which the voice says exactly this word of its line, a letter or a digit too: "x", "3", "P" and "Δt"
+    were passed over as too short to look for, so 35 of the 183 marks and changes of 2.2e, and 15 of the 119 of 2.2c, all
+    came as their line began and the screen then stood still (jobs ph23-a and ph23-b, 27 December 2026)."""
+    place = samay.place_of(_plain(str(on or "")).strip(), _plain(roman or ""))
+    return _heard(place, roman, seconds) if place is not None and seconds > 0 else said_at([on], roman, seconds)
 
 
 # the words a line uses for a thing that moves (rule F-4, 29 November 2026: a move without its word started with its line;

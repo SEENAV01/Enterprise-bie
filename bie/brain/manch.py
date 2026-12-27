@@ -304,21 +304,29 @@ def road_lanes(plate, lanes: int = 2) -> dict:
     sat, val = np.median(a[:, :, 1], axis=1), np.median(a[:, :, 2], axis=1)
     # and even across the width: a hazy tree line is grey too, but trees and gaps make its row uneven (job ph18a's
     # plate: the road was found in the trees, and the bus ran on the field behind them)
-    even = np.std(a[:, :, 2], axis=1) < 18
-    grey = (sat < 40) & (val > 60) & (val < 210) & even
-    h = len(grey)
-    for y in range(1, h - 2):                      # a lane marking's row breaks the band for a row or two
-        if not grey[y] and grey[y - 1] and (grey[y + 1] or grey[y + 2]):
-            grey[y] = True
-    best, start = (0, 0), None
-    for y in range(int(0.3 * h), h):
-        if grey[y] and start is None:
-            start = y
-        if (not grey[y] or y == h - 1) and start is not None:
-            if y - start > best[1] - best[0]:
-                best = (start, y)
-            start = None
-    if best[1] - best[0] < 0.02 * h:
+    h = len(sat)
+    # a road that leans a little, or has its white lines and dust on it, is not even row by row: then the rows that are
+    # grey in each third of the width, whatever stands on them (job ph23-b, 2.2c: the drawn road was refused, and four
+    # lines played on a black screen)
+    third = a.shape[1] // 3
+    grey_all = np.max([np.median(a[:, k * third:(k + 1) * third, 1], axis=1) for k in range(3)], axis=0) < 40
+    rough = np.median(np.abs(a[:, :, 2] - val[:, None]), axis=1) < 25
+    best = (0, 0)
+    for even in (np.std(a[:, :, 2], axis=1) < 18, grey_all & rough):
+        grey, best, start = (sat < 40) & (val > 60) & (val < 210) & even, (0, 0), None
+        for y in range(1, h - 2):                  # a lane marking's row breaks the band for a row or two
+            if not grey[y] and grey[y - 1] and (grey[y + 1] or grey[y + 2]):
+                grey[y] = True
+        for y in range(int(0.3 * h), h):
+            if grey[y] and start is None:
+                start = y
+            if (not grey[y] or y == h - 1) and start is not None:
+                if y - start > best[1] - best[0]:
+                    best = (start, y)
+                start = None
+        if best[1] - best[0] >= 0.02 * h:
+            break
+    else:
         raise ValueError("no road found on the plate")
     top, bottom = best[0] / h, best[1] / h
     lines = {"near": round(top + 0.75 * (bottom - top), 4)}
@@ -486,7 +494,10 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         up = {"roof": roof_row(plate), "roof_m": tall[0] if tall and tall[0] > 0 else 25.0}
     elif scene.get("jagah") == "sadak":                   # a road has lanes, not rails
         plate = Image.open(pictures[scene["plate"]]).convert("RGB")
-        lines, laid = road_lanes(plate, lanes), {"road": True}
+        try:
+            lines, laid = road_lanes(plate, lanes), {"road": True}
+        except ValueError:                                # where a field plate's road usually lies, never a black shot
+            lines, laid = {"near": 0.71, **({"far": 0.69} if lanes > 1 else {})}, {"road": True, "guessed": True}
     else:
         try:
             plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)

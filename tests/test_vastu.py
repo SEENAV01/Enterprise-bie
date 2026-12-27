@@ -536,6 +536,49 @@ class InTheFixedForm(unittest.TestCase):
         self.assertNotIn("when", data["shots"][0]["sentences"][0])         # a graph has its own seconds
         self.assertEqual(set(data["vastu"]), {"naap.rekha", "naap.nishan", "naap.bindu", "naap.patti"})
 
+    def world_of(self, things: list, lines: list) -> list:
+        """The sentences of a film whose lines are in a world of these things, as code writes them."""
+        from bie.brain import chhaya_film
+        chhaya = dict(self.CHHAYA, duniya=[{"naam": n, "scale": "roz"} for n in ("Graph", "Sadak")],
+                      lines=[dict({"n": k, "duniya": "Graph", "shape": "graph", "kriya": "", "cheezein": [], "dekhna": ""}, **x)
+                             for k, (x, _) in enumerate(lines, 1)])
+        flat = lambda: {"type": "photo", "picture": "p", "at": {"ped": [30, 40]}, "areas": {}, "parts": [], "people": []}
+        maps = {"worlds": {"Graph": dict(flat(), vastu={"cheezein": things}), "Sadak": flat()}}
+        film, report = chhaya_film.write(chhaya, maps, [{"roman": r, "voice": "यह लाइन है।"} for _, r in lines])
+        return film["shots"]
+
+    TIKONA = [{"naam": "graph", "card": "naap.graph", "x": 50, "y": 45, "maan": {"x_se": 0, "x_tak": 6, "x_kadam": 1, "y_se": 0, "y_tak": 20,
+                                                                                  "y_kadam": 5}},
+              {"naam": "tikona", "card": "naap.tikona", "par": "graph", "maan": {"ank": 0}}]
+
+    def test_the_teachers_finger_lights_what_the_line_says(self):
+        """Job ph23-b (2.2c, line 25): "upar chadhna Δx hai aur aage badhna Δt" was said over a triangle that stood still."""
+        lines = [({"karo": [{"badlo": "tikona", "maan": {"dikhe": 1}, "shabd": "graph"}]}, "Is graph par upar chadhna Δx hai aur aage badhna Δt."),
+                 ({"karo": [{"badlo": "tikona", "maan": {"dikhe": 1}, "shabd": "interval"}]}, "Ab interval Δt = 2 s lo, jaise x(Δt) mein.")]
+        one, two = [x for s in self.world_of(self.TIKONA, lines) for x in s["sentences"]]
+        self.assertEqual([u["bola"] for u in one.get("ungli") or []], ["Δx", "Δt"])
+        self.assertNotIn("2", [u["bola"] for u in two.get("ungli") or []])            # not the time axis's own 2
+
+    def test_a_world_that_comes_back_opens_as_its_line_needs_it(self):
+        """Job ph23-b (2.2c, line 29): the scale and the chord of an earlier shot were undone one by one under the new line."""
+        back = {"karo": [{"badlo": "tikona", "maan": {"dikhe": 0}, "shabd": "Ab"}, {"badlo": "graph", "maan": {"x_tak": 8}, "shabd": "time"}]}
+        shots = self.world_of(self.TIKONA, [({"karo": [{"chamke": "graph", "shabd": "graph"}]}, "Is graph ko dekho."),
+                                            ({"duniya": "Sadak", "shape": "photo", "karo": [{"chamke": "ped", "shabd": "ped"}]}, "Yeh ped dekho."),
+                                            (back, "Ab hamein is time par velocity chahiye.")])
+        self.assertEqual(len(shots), 3)
+        self.assertEqual({t["naam"]: t["maan"].get("dikhe") for t in shots[2]["vastu"]}["tikona"], 0)
+        self.assertEqual([b["maan"] for b in shots[2]["sentences"][0]["badlo"]], [{"x_tak": 8}])      # what the line does, it does
+
+    def test_rings_down_a_road_do_not_lie_on_each_other(self):
+        karo = [{"chamke": f"{k} m", "shabd": w} for k, w in ((1, "ek"), (2, "do"), (3, "teen"))]
+        rekha = [{"naam": "sadak", "card": "naap.rekha", "x": 50, "y": 50, "maan": {"se": 0, "tak": 30, "kadam": 5}}]
+        for k, e in enumerate(karo, 1):
+            e["chamke"] = f"sadak: {k}"
+        shots = self.world_of(rekha, [({"karo": karo}, "Kadam ek, do aur teen hain.")])
+        rings = [x["points"] for x in shots[0]["sentences"][0]["sketch"] if x["kind"] == "ring"]
+        self.assertEqual(len(rings), 3)
+        self.assertLess(2 * abs(rings[0][1][0] - rings[0][0][0]), abs(rings[1][0][0] - rings[0][0][0]) + 1.7)
+
     def test_no_ring_goes_over_a_face(self):
         """Job ph21-a: "Zeno chamke" put a gold ring on his face; now his name comes there, and other things keep their ring."""
         from bie.brain import chhaya_film
