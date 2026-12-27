@@ -8752,3 +8752,13 @@ reason (t₁ and t₂ written nowhere), and still showed the wrong number.
   a full board drops the line the voice says nothing of, not the formula it is explaining.
 - **A fault of this very change, found by looking at every line again:** the fifth column was spoken of and the third one lit, and the line was called done. The lit column is now held to the one the voice names.
 - **The count:** 102 of 161 (97 before).
+
+## 28 December 2026, 02:45: the film stage takes the lines code wrote
+
+**The gap:** `soch_karo` wrote a film's measuring lines, and the film stage still asked an AI for all of them. Now a film made from a tags run that holds `soch-karo.json` begins its fixed form with
+code's lines. Its measuring worlds are drawn by BIE's cards, so no picture is asked for them; the maker is given only the lines code could not do, each with the reason; what he writes over a line of code
+is put back as code wrote it, and a thing he adds to a world stands beside code's. With nothing left over, no AI is asked at all.
+
+- **Measured on 2.2 (Claude's sample lists):** the film stage's own check (`karo_problems`) finds nothing wrong in code's 102 lines, and `chhaya_film.write` turns all 102 into the film's form with no gap.
+  The check's limit of six things a line was made for a hand; code's lines are free of it. Worlds with a question in them now leave the picture's head to BIE's question card (four lines had words under it).
+- **Not changed:** `FRESH_CARDS` stays off for films without such a form. **Limits:** no film has been built this way; the 59 lines left over still need a maker. Maturity: IMPLEMENTED.

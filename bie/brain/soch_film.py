@@ -210,7 +210,7 @@ def jamao(spec: dict, upar: float = 1.5) -> dict:
     """The things that stand by themselves put one under another by their real height, everything that will stand on them
     counted: measured on the drawing, not guessed. A column too tall for the picture is made smaller, all of it alike."""
     alone = [x for x in spec["cheezein"] if not x.get("par")]
-    if len(alone) < 2:
+    if len(alone) < 2 and upar <= 1.5:
         return spec
     def tall():
         world = vastu.things(dict(spec, cheezein=[dict(x, maan=dict(x["maan"], dikhe=1)) for x in spec["cheezein"]]))

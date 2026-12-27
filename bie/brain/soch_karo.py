@@ -532,7 +532,9 @@ def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict,
             narrow = any(y.get("card") == "naap.graph" for y in cheezein)      # beside a graph it has a narrow column, and five lines there cannot be read
             x["maan"]["panktiyan"] = max(int(x["maan"].get("panktiyan") or 3), min(3 if narrow else 5, most))
     big = any(BIG.search(str(p.get("dikhe") or "")) for r in rows for p in r.get("pal") or [])
-    spec = soch_film.duniya(cheezein, model, [], upar=7 if big else 1.5)      # big words have the picture's head
+    asks = any("?" in texts[int(r["n"]) - 1] for r in rows)
+    head = vastu.ASK_FOOT * vastu.HIGH / 100 + 0.4 if asks else 7 if big else 1.5      # BIE's question card, or big words, have the picture's head
+    spec = soch_film.duniya(cheezein, model, [], upar=head)
     world = vastu.things(spec)                          # it goes along with the lines only to read names and the last values
     owner = {x["naam"]: x.get("gati") or "" for x in cheezein}
     first_maan = {k: dict(x["maan"]) for k, x in world.items()}
@@ -1110,3 +1112,31 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
             elif n not in got["baaki"]:
                 baaki[n] = ["nothing happens on the screen"]
     return {"karo": karo, "bane": sorted(bane), "baaki": dict(sorted(baaki.items())), "naapne": total}
+
+
+def film_ka(source: dict, film: str) -> dict:
+    """One film's lines as code wrote them, out of a tags run's ``soch-karo.json``: {"karo", "bane": {line numbers}, "baaki":
+    {line: [why]}}, or {} when that run has none for it."""
+    got = ((source or {}).get("films") or {}).get(film) if isinstance(source, dict) else None
+    if not isinstance(got, dict) or (got.get("karo") or {}).get("schema") != SCHEMA or not (got["karo"].get("duniya") or {}):
+        return {}
+    return {"karo": {"schema": SCHEMA, "duniya": got["karo"]["duniya"], "lines": {str(k): v for k, v in (got["karo"].get("lines") or {}).items()}},
+            "bane": {int(n) for n in got.get("bane") or []}, "baaki": {int(n): list(w) for n, w in (got.get("baaki") or {}).items()}}
+
+
+def milao(code: dict, given: dict) -> dict:
+    """Code's form with a maker's lines in it: his are the lines code could not do, and the things he adds to a world for them.
+    What code wrote stays as it wrote it, whatever came back."""
+    given = given if isinstance(given, dict) else {}
+    karo = {"schema": SCHEMA, "duniya": {}, "lines": dict(code["karo"]["lines"])}
+    for name, spec in code["karo"]["duniya"].items():
+        his = (given.get("duniya") or {}).get(name)
+        have = {x["naam"] for x in spec["cheezein"]}
+        more = [x for x in (his.get("cheezein") if isinstance(his, dict) else None) or [] if isinstance(x, dict) and x.get("naam") and x["naam"] not in have]
+        karo["duniya"][name] = dict(spec, cheezein=spec["cheezein"] + more)
+    for name, spec in (given.get("duniya") or {}).items():
+        karo["duniya"].setdefault(name, spec)
+    for n, entries in (given.get("lines") or {}).items():
+        if str(n).strip().isdigit() and int(n) not in code["bane"]:
+            karo["lines"][str(int(n))] = entries
+    return karo

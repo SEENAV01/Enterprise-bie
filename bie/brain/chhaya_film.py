@@ -598,11 +598,13 @@ def measuring(chhaya: dict) -> list:
             if str(d.get("scale")) == "abstract" and norm(d.get("naam")) in used and not str(d.get("naam")).startswith("Manch: ")]
 
 
-def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list | None = None) -> list:
+def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list | None = None, by_code: set | None = None) -> list:
     """What is wrong in a karo form before anything is built: a verb outside the list, a name the line's picture does not
     have, a measuring thing that goes or pushes, words too long, a word to wait for that the line does not say, and a line
     of a drawn world with no karo at all. ``only``: the worlds the form is asked for (the measuring ones, each with its
-    things in "duniya"); the other worlds' lines are BIE's own to show."""
+    things in "duniya"); the other worlds' lines are BIE's own to show. ``by_code``: the lines code wrote from the soch
+    (bie/brain/soch_karo.py): six things a line is a limit for a hand, not for them."""
+    by_code = by_code or set()
     worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     given = (karo or {}).get("lines") or {}
     out = []
@@ -637,7 +639,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
         if not entries:
             out.append(f"line {n}: no karo")
             continue
-        if not isinstance(entries, list) or len(entries) > 6:
+        if not isinstance(entries, list) or len(entries) > 6 and n not in by_code:
             out.append(f"line {n}: karo is a list of at most 6 things to do")
             continue
         text = str((lines[n - 1] if 0 < n <= len(lines) else {}).get("roman") or "")
@@ -656,7 +658,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             for e in entries:                          # job ph24-a, line 20: the slope's triangle got its numbers while hidden
                 got = things_change(standing, e) if isinstance(e, dict) else None
                 name = vastu.named(standing, got[0])[0] if got else ""
-                if name and set(got[1]) - {"dikhe"} and not standing[name]["maan"].get("dikhe", 1) and "dikhe" not in got[1]:
+                if name and n not in by_code and set(got[1]) - {"dikhe"} and not standing[name]["maan"].get("dikhe", 1) and "dikhe" not in got[1]:
                     out.append(f"line {n}: {name!r} changes while it is hidden, so nothing is seen (give it dikhe 1 on this line, "
                                "or change it on the line that shows it)")
             out += [f"line {n}: {a} and {b} stand on each other (move one, or its ank_neeche or ank)"
