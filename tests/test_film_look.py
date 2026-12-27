@@ -35,6 +35,27 @@ class TheTool(unittest.TestCase):
         self.assertEqual(film_look.EVERY, 0.5)
 
 
+class ARoadScene(unittest.TestCase):
+    """Jobs ph24-a and ph24-b (27 December 2026): lines 36 to 41 of 2.2f, a car driving 10 m every second beside its graph,
+    were all called still: the car is painted on a canvas and is 12 pixels of the frame."""
+
+    def test_a_small_car_that_drives_is_seen_and_a_standing_one_is_not(self):
+        from PIL import Image, ImageDraw
+
+        def frame(x):
+            im = Image.new("RGB", (1280, 720), (120, 160, 210))
+            ImageDraw.Draw(im).rectangle((x, 460, x + 36, 474), fill=(200, 30, 30))
+            return im
+        self.assertTrue(film_look.drives(frame(300), frame(330)))
+        self.assertFalse(film_look.drives(frame(300), frame(300)))
+
+    def test_the_page_tells_which_shots_are_road_scenes(self):
+        source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
+        self.assertIn("manch: s.type === 'manch' && !!s.stage", source)
+        self.assertIn("if(s.type==='manch'&&s.stage)stageBuild(s)",
+                      (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8"))
+
+
 class TheStage(unittest.TestCase):
     def test_the_film_stage_looks_instead_of_playing_and_makes_no_mp4_unasked(self):
         with tempfile.TemporaryDirectory() as tmp:
