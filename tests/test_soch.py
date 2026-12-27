@@ -110,6 +110,9 @@ class Soch(unittest.TestCase):
     def test_what_a_word_points_at_is_named(self):
         self.assertIn('the line says "dono"', self.wrong(lambda f: f["lines"][0].update(kise={})))
         self.assertIn("names fewer", self.wrong(lambda f: f["lines"][0].update(kise={"dono": "photo"})))
+        ghera = {"ankahi": [], "kise": {}, "pal": [], "maan": []}
+        self.assertNotIn("chaaron", " ".join(soch.line_problems(ghera, {}, "Uske chaaron taraf ek ghera hai.", set(), set())))
+        self.assertIn('says "chaaron"', " ".join(soch.line_problems(ghera, {}, "Chaaron gende upar gayi.", set(), set())))
 
     def test_a_moment_is_on_a_word_of_the_line_in_the_order_spoken(self):
         self.assertIn("is not in the line", self.wrong(lambda f: f["lines"][1]["pal"].append(moment("tangent"))))

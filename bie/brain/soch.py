@@ -343,7 +343,8 @@ def line_problems(row: dict, tag: dict, text: str, kosh: set, kriya: set, model:
         for one in unsaid:
             out += _short("ankahi", "a sentence", one, ANKAHI_WORDS)
     points_at = row.get("kise") if isinstance(row.get("kise"), dict) else {}
-    for word in dict.fromkeys(w for w in _run(text) if w in KISE):
+    around = re.sub(r"(?i)\bchaaro(?:n)?\s+(?:taraf|or|ore)\b", " ", text)          # "all around" is not four things
+    for word in dict.fromkeys(w for w in _run(around) if w in KISE):
         named = str(points_at.get(word) or "").strip()
         if not named:
             out.append(f'kise: the line says "{word}"; name what it points at')
