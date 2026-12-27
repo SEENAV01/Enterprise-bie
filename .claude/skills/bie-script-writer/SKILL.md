@@ -109,6 +109,10 @@ Work in this order. Think the heading through before the first line.
      ("accumulation hota hai").
    - An English word the learner may not know is opened once, in the line where it first comes, in a few easy words, and
      never again.
+   - An English word keeps one gender in every heading: "kitna distance", "badalne ka rate", "line ka slope", "ki value",
+     "ki velocity" (the list is `ling` in `bie/brain/do_matlab.json`).
+   - The facts, the `screen` lines and the meanings of terms follow the same words; the notes and the film's labels are
+     made from them.
    - The test of a line: someone who reads only the Hinglish can write your English line back.
 8. **Fill BIE's format without changing a word.** BIE's script JSON (facts with kinds book, word, base, label, extra;
    points with `english`, `says`, `roles`, `uses`, `teaches`, `kind`, `terms`, `screen`, `recalls`, `prepares`, `answer`,

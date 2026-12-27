@@ -6,7 +6,11 @@
   "hinglish": "Jab ball apni direction reverse karti hai, uski velocity zero hoti hai.",
   "navin": "mujhe exact wahi chahiye aise hi Hinglish se mera matlb YHI tha"
  },
+ "ling_kyon": "An English word keeps one gender in every heading. The four scripts of Physics Chapter 2 (27 December 2026) said distance, rate and slope both ways (6 and 9, 3 and 4, 10 and 12 times); the way a class says them is taken: kitna distance, badalne ka rate, line ka slope. The rest stand as all four scripts already say them.",
+ "ling": {"m": ["distance", "rate", "slope", "time", "area", "graph", "curve", "displacement", "acceleration", "change", "formula", "magnitude", "ratio", "point"],
+          "f": ["value", "velocity", "speed", "direction", "length", "height", "line", "motion", "position", "axis", "unit", "equation"]},
  "words": [
+  {"word": "(?:(?:ka|ke|ki|iska|uska|jiska|g ka)\\s+)(?:wahi|yahi|koi|kaunsa|sahi|ek)?\\s*maan(?= (?:lo|li|le|lete)\\b)", "say": "value", "kind": "number", "why": "\"g ka wahi maan lo\" is to take a value, not to suppose"},
   {"word": "maan(?! (?:lo|li|le|sak|kar|na|te|ti|ta|raha|rahe|rahi|chuk)\\w*)", "say": "value", "kind": "number", "why": "also \"maan lo\" (suppose)"},
   {"word": "mud(?:na|ne|ti|ta|te|kar|kare)|bina mude", "say": "direction reverse karna, or wapas aana", "kind": "do_matlab", "why": "Navin read it as \"change\"; also to bend or to fold"},
   {"word": "mod", "say": "turn (of a road), or where the direction reverses", "kind": "do_matlab", "why": "a bend in a road, or a change"},

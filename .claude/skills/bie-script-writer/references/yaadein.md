@@ -471,3 +471,22 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   - The learner's own sum must agree: 2.3 squared is 5.3; say 2.27 when the square is to be 5.2.
 - Not every point of a reviewer is taken: of nine lines called wrong one was right in its place (24 hours, with 23 h 56 min
   explained two lines before), and most of 117 "imprecise" lines asked for a caution a class does not need.
+
+## 2026-12-27 · Physics Chapter 2: the four scripts in Navin's Hinglish (NIYAM S-21; jobs ph25-a to e, 305 lines, words only)
+
+- Saying a line in plain English first found faults no check had: one Hindi word had two senses inside one heading.
+  - "ghoomna" was turning on an axis and also going round the Sun, so the test for a point object ("sawaal ghoomne ka toh
+    nahi") denied its own answer two lines later: "rotation ka".
+  - "palatna" was a direction reversing and also a body tumbling: "direction reverse karna", and "ulat jaana".
+  - "khadi" was a stopped train and also a vertical line: "ruki", and "vertical".
+- A word swap can change the claim: "doori" is not always "distance". Where the signed area is meant, say displacement; "distance is
+  the area" holds only while the thing does not turn back. Check each swapped word against the heading's own distance and
+  displacement lines.
+- More words that mislead: "do-munha teer" (two-faced) -> "dono taraf nok wala teer"; "par tikti hai" (depends) beside "par tiki
+  rehti" (stays) -> "par depend karti hai"; "chaal" (a trick, a motion) -> "trick" or "motion"; "aaram se girti" -> "chhodi
+  gayi"; "tedhi" for a steeper curve -> "steep"; "chotti" is heard as "chhoti" -> "highest point".
+- "maan" hides in three places a sweep of the lines misses: "constant maan ke barabar", "g ka wahi maan lo", and the facts.
+- "X ki jagah Y" (instead of) is not a position; "jagah" stays before "position" is taught, and in the story.
+- Open an English word once, where it first comes ("vertical axis par, yaani neeche se upar jaane wali line par"); time, line, point,
+  speed, rate, ratio and direction are known to this learner and are not opened.
+- A listed line stays partly Hindi when the next line, which may not change, leans on its words.
