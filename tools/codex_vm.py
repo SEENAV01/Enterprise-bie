@@ -338,8 +338,9 @@ def validate(job: dict) -> dict:
             raise JobError("studio film: from_run (the script run) and one film in videos")
     elif out["section"] == "studio" and out.get("resume_from"):
         raise JobError("resume_from: in the studio only for stage film (a failed film run, its finished steps kept)")
-    if out.get("chhaya") and not (out["section"] == "studio" and out.get("stage") == "film"):
-        raise JobError("chhaya: only for studio film, a stage tags run whose chhaya the film is made from")
+    if out.get("chhaya") and not (out["section"] == "studio" and out.get("stage") in ("film", "tags")):
+        raise JobError("chhaya: only for studio film (a stage tags run whose chhaya the film is made from) or tags (an earlier "
+                       "filling, mended where today's checks find a fault)")
     if out.get("form") and not (out.get("form") == "code" and out.get("chhaya") and out.get("maker", "claude") == "claude"):
         raise JobError("form: \"code\", only with chhaya and maker claude (BIE's code writes the film form from it)")
     if out.get("review") is False and out["section"] == "studio" and out.get("stage") == "film" and out.get("form") != "code":
