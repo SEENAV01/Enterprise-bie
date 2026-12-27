@@ -8511,3 +8511,42 @@ checks run on a copy (they pass), and its filling counted by code.
   thing on two lines, everything on the first word.
 - **Claude's own fault:** the prompt asked for eight things at once. The second task is small and deep: 40 pairs where one field's meaning is
   wrong and everything else is right, which our code cannot catch today.
+
+## 27 December 2026, 19:15: the film form by code, a bank of wrong meanings, and a blind reader
+
+**The film form written by code (prototype; Claude's hand-filled sample, 15 of 18 lines of one part; not BIE output).** The same voice and pictures
+of an old run, two film forms, no AI.
+
+| Same graph, same lines | The AI's form | The code's form |
+| --- | ---: | ---: |
+| Numbers typed for the things and the lines | 155 | 35 |
+| First-look problems (all 18 lines) | 2 | 2 |
+| The triangle that stood in the wrong place on line 20 | wrong | right by construction |
+
+- **Why it works:** every point, bar, triangle and number is tied to one chord; a line says only "gap 1 s". What is not typed cannot be typed wrong.
+- **A count alone misled:** the first version had as few problems as the AI's and still looked wrong. The eye found the subtitle over the number
+  line, rings through the points' names and a ring at the middle of a chord pointing at another point. All three are now rules in code.
+- **A fault of the comparison:** the AI's film was started in its middle and stood empty; its first count (3) was unfair to it. Started from its
+  own state it has 2.
+
+**A bank of 100 forms with 40 wrong meanings (GPT-6.3 Astra; private, not in this repository).** All 100 read by Claude; its tests run again.
+
+| Its claim | What was found |
+| --- | --- |
+| 40 pairs, one field wrong in each, our structural checks pass all | true: 40 of 40 wrong, 60 of 60 right, one field each, 33 of 33 script lines word for word |
+| code catches 12 of 40 | not accepted: for each of the 12 the right answer had been written by hand for that very line, and the rules read only "→" and " = " inside a sentence, which 3 of 54 moments of our two filled forms have |
+| a fresh AI catches 37 of 40 with no false alarm on 20 | a good sign, not an accuracy: with 20 right forms the true rate of false alarms may be as high as 14 % |
+
+**A blind reader of our own (a fresh Claude, two papers, no reader saw both versions of a line).** 38 of 40 caught, each with the right field; no
+false alarm on 60 (the true rate may still be near 5 %). Both misses are one kind: a condition the form had lost, which the reader filled in
+from the line. The faults were planted by hand; it has not read a form BIE filled.
+
+- **Taken into code at once:** `soch.gum_shart`: a line that says "sirf X par ..." states its condition, and the teaching point's shart must hold
+  X. No answer is written for it. It finds one of the two misses and nothing false in the 100 forms; such lines are rare (3 in 4,344).
+- **The larger lesson:** do not let the AI write direction, count, actor and place line by line. A process is written once and checked
+  (`bie.saancha/1`, 23 December, so far filled for respiration only), and a line only names its step. Astra's third task fills eight more, as an
+  answer key for BIE's own model stage.
+- **An AI reader on every line does not fit a whole book** (one Biology chapter alone has about 3,500 lines): first make the fault impossible, then let
+  code catch it, and let the AI read only what is left.
+- **A slip of Claude's:** one sentence of the private bank stood in a test on a public branch for about ten minutes. It was taken out; the branch's
+  history still holds it, and that one form counts as open from now on. Tests for a rule are written with sentences of our own.
