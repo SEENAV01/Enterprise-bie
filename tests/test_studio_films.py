@@ -2052,11 +2052,18 @@ class LivingWorldAndQuestions(unittest.TestCase):
         made["shots"].append({"id": "s3", "title": "Baandh", "key": "Baandh jaisa", "covers": [0], "place": "Baandh",
                               "visual": {"type": "photo", "image_prompt": "A real dam", "svg": "", "library": "", "parts": []},
                               "dive": {"x": -1, "y": -1}, "aside": True, "sentences": made["shots"][1]["sentences"]})
-        data = studio_film.player_data(made, images={}, audio={}, chapter="Photosynthesis", question=QUESTION)
+        biology = dict(QUESTION, course="NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants")
+        data = studio_film.player_data(made, images={}, audio={}, chapter="Photosynthesis", question=biology)
         self.assertEqual([s["path"] for s in data["shots"]], [["Thylakoid membrane"], ["Thylakoid membrane", "CF₀"], None])
         self.assertEqual([s["alive"] for s in data["shots"]], [True, True, False])
         physics = studio_film.player_data(made, images={}, audio={}, chapter="Motion", question=dict(QUESTION, course="Class 11 Physics"))
         self.assertEqual([s["alive"] for s in physics["shots"]], [False, False, False])   # a graph does not wave (job ph19c)
+        for course in ("", "Class 11 Chemistry", "Class 11 Geography, Climate", "Rajniti Vigyaan"):       # nothing says it lives
+            still = studio_film.player_data(made, images={}, audio={}, chapter="", question=dict(QUESTION, course=course))
+            self.assertFalse(any(s["alive"] for s in still["shots"]), course)
+        made["shots"][0]["abstract"] = True                                                  # a pH strip in a Biology film
+        strip = studio_film.player_data(made, images={}, audio={}, chapter="Photosynthesis", question=biology)
+        self.assertEqual([s["alive"] for s in strip["shots"]], [False, True, False])
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for needed in ("function aliveStep(", "function carry(", "function askStep(", "function setPath(",
                        "camTo(s.dive.x,s.dive.y,2,750)", "canvas.alive"):
