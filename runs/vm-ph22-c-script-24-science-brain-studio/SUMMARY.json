@@ -1,0 +1,248 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 967857,
+  "output_tokens": 12808
+ },
+ "turns": 37,
+ "writer_reply": "ruki rehti\". This job only lets the listed lines and their point's facts and screen change, so I left it. The spoken line and its fact (f53) now both say \"zero hi rehta\".\n  - The check flagged five \"hamesha\" lines, which weren't listed. Four of them are true. One is slightly too sure: k19 line 8 says \"v² hamesha plus hi rehta hai\", but v² is zero at the moment the ball is let go. \"Kabhi minus nahi hota\" would be exact.\n  - In point k26, the new line says 0.210 m but the next line still works the sum with 0.21. The value is the same.\n\nEach fix:\n- **k5:** the second car now rises from 0 to 20 m/s \"barabar badhte hue\". The screen now shows that first second as a straight line.\n- **k7:** the line now adds that sometimes two answers come (a thrown ball passes the same height going up and coming down), and the question tells you which one fits. Fact f34 and the screen say the same.\n- **k13:** the line now says \"aur zero hi rehta\", and so does fact f53.\n- **k16:** \"velocity 20 m/s\" became \"speed 20 m/s\". The next sentence still gives the direction.\n- **k20:** \"velocity har second badhti hai\" became \"speed har second badhti hai\".\n- **k24:** the ratio is now 2.27, and 2.27² ≈ 5.2, so the learner's own sum agrees. Fact f125 and the screen show the same numbers.\n- **k26:** the line now says g's unit m/s² has metre in it, so the length goes in metre: 21.0 cm = 0.210 m. The screen shows the same.\n\nWhat this job taught is in `/var/lib/bie/runs/ph22-c-script-24-science/work/YAADEIN_NEW.md`.",
+ "notional_usd": 0.9448407999999999,
+ "turn_log": {
+  "calls": 16,
+  "tools": {
+   "Edit": 14,
+   "Read": 11,
+   "Grep": 5,
+   "Bash": 2,
+   "Skill": 1,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 10,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 14,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "pehle second mein 0 se 20|Paanch mein se koi teen|ball wahin @ work/script.json": 1,
+   "2\\.3 |5\\.2|ruki reh|ruki rehti|metre mein hai|20 m/s pakad|t @ work/script.json": 1,
+   "\"id\": \"f(31|32|33|34|35|170|142|70|100|99|124|125|126|166|16 @ work/script.json": 1,
+   "\"f(34|53|125)\" @ work/script.json": 1,
+   "science|Astra @ .claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 10,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "context": {
+   "first": 37665,
+   "last": 78905,
+   "max": 78905,
+   "per_call": [
+    37665,
+    41796,
+    42296,
+    43261,
+    48024,
+    54750,
+    61559,
+    63897,
+    66019,
+    67533,
+    68199,
+    69379,
+    70503,
+    76402,
+    77669,
+    78905
+   ]
+  }
+ },
+ "guard": {
+  "2.4": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ek doosri gaadi socho: woh pehle second mein barabar badhte hue 0 se 20 m/s pakad leti hai. Phir teen second 20 par hi chalti hai.",
+    "Paanch mein se koi teen cheezein pata hon, toh baaki do nikal aati hain. Bas kabhi do jawab aate hain: upar phenki ball ek hi unchai se do baar guzarti hai, jaate hue aur aate hue. Tab sawaal hi batata hai ki kaunsa jawab theek baithta hai.",
+    "Par us pal bhi a zero nahi hota; woh tab bhi −10 m/s² hai. Agar a bhi zero ho jaata aur zero hi rehta, toh ball wahin hawa mein ruki reh jaati.",
+    "Us waqt uski speed 20 m/s hai, theek utni jitni se woh phenki gayi thi. Bas disha ab neeche ki hai.",
+    "Phir woh tedhi kyon hoti jaati hai? Woh isliye tedhi hoti jaati hai, kyunki speed har second badhti hai, toh har agle second zyada doori tay hoti hai.",
+    "Haan, yeh square wale niyam se lagbhag mel khata hai. 11 se 25 m/s par velocity lagbhag 2.27 guna hui, aur 2.27 ka square lagbhag 5.2 hai.",
+    "Pehle units milao: g ki unit m/s² hai, jisme metre hai, toh lambai bhi metre mein lo: 21.0 cm = 0.210 m."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 276
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.4"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 27,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 4,
+  "exercises": 61,
+  "checkpoints": 2,
+  "sentences": 283,
+  "words": 6508,
+  "minutes": 50,
+  "covered": 58,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 4,
+  "real_world": 1,
+  "outside_book": 24,
+  "questions": 31,
+  "question_share": 0.067,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 180,
+  "english_heavy": 0,
+  "english_share": 0.053,
+  "goals": 1,
+  "baatein": {
+   "book": 62,
+   "word": 48,
+   "base": 15,
+   "label": 32,
+   "extra": 23
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.4": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.4-k5 line 10: the 10 m of the first second in line 11 needs its velocity to rise evenly from 0 to 20; say 'barabar badhte hue' (or the like). 2.4-k7 line 12: any three of the five do not always give ONE answer: with v₀, a and x there can be two times (a ball passes 15 m going up and coming down). Keep the useful rule and add in a few words that sometimes two answers come and the question tells which one fits. 2.4-k13 line 12: a zero for one moment would not hold the ball there; it would stay only if a became zero AND stayed zero. A word or two is enough ('zero hi rehta'). 2.4-k16 line 2: up is plus here, so the velocity at that moment is −20 m/s; 20 m/s is its speed. Say speed (the next sentence gives the direction). 2.4-k20 line 12: up is plus and the graph goes to −49 m/s, so the velocity goes down (more and more minus) while the SPEED grows; the graph bends because the speed grows. Say speed, not velocity (this script's own k19 line 8 says it right). 2.4-k24 line 3: 2.3 squared is 5.3 (5.29), not 5.2; the 5.2 is (25/11) squared. Say 2.27 guna and its square, or keep the unrounded ratio, so that the learner's own sum agrees. 2.4-k26 line 4: 'g metre mein hai' is wrong: g is in m/s². Say that g's unit m/s² has metre in it, so the length too goes in metre: 21.0 cm = 0.210 m."
+ },
+ "verdict_changes": {
+  "2.4": {
+   "points_changed": [
+    {
+     "id": "2.4-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ek doosri gaadi socho: woh pehle second mein 0 se 20 m/s pakad leti hai. Phir teen second 20 par hi chalti hai."
+     ],
+     "lines_added": [
+      "Ek doosri gaadi socho: woh pehle second mein barabar badhte hue 0 se 20 m/s pakad leti hai. Phir teen second 20 par hi chalti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.4-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Paanch mein se koi teen cheezein pata hon, toh baaki do nikal aati hain."
+     ],
+     "lines_added": [
+      "Paanch mein se koi teen cheezein pata hon, toh baaki do nikal aati hain. Bas kabhi do jawab aate hain: upar phenki ball ek hi unchai se do baar guzarti hai, jaate hue aur aate hue. Tab sawaal hi batata hai ki kaunsa jawab theek baithta hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.4-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Par us pal bhi a zero nahi hota; woh tab bhi −10 m/s² hai. Agar a bhi zero ho jaata, toh ball wahin hawa mein ruki reh jaati."
+     ],
+     "lines_added": [
+      "Par us pal bhi a zero nahi hota; woh tab bhi −10 m/s² hai. Agar a bhi zero ho jaata aur zero hi rehta, toh ball wahin hawa mein ruki reh jaati."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.4-k16",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Us waqt uski velocity 20 m/s hai, theek utni jitni se woh phenki gayi thi. Bas disha ab neeche ki hai."
+     ],
+     "lines_added": [
+      "Us waqt uski speed 20 m/s hai, theek utni jitni se woh phenki gayi thi. Bas disha ab neeche ki hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.4-k20",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Phir woh tedhi kyon hoti jaati hai? Woh isliye tedhi hoti jaati hai, kyunki velocity har second badhti hai, toh har agle second zyada doori tay hoti hai."
+     ],
+     "lines_added": [
+      "Phir woh tedhi kyon hoti jaati hai? Woh isliye tedhi hoti jaati hai, kyunki speed har second badhti hai, toh har agle second zyada doori tay hoti hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.4-k24",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Haan, yeh square wale niyam se lagbhag mel khata hai. 11 se 25 m/s par velocity lagbhag 2.3 guna hui, aur 2.3 ka square lagbhag 5.2 hai."
+     ],
+     "lines_added": [
+      "Haan, yeh square wale niyam se lagbhag mel khata hai. 11 se 25 m/s par velocity lagbhag 2.27 guna hui, aur 2.27 ka square lagbhag 5.2 hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.4-k26",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pehle units milao: g metre mein hai, toh 21.0 cm ko 0.21 m likho."
+     ],
+     "lines_added": [
+      "Pehle units milao: g ki unit m/s² hai, jisme metre hai, toh lambai bhi metre mein lo: 21.0 cm = 0.210 m."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 20,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 2.2
+}
