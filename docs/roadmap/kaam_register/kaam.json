@@ -6543,11 +6543,11 @@
   "k": "Card = data ki file (properties hadd ke saath, banao, naksha, jagah, avastha, HOLD); cheez doosri ke number par khadi hoti hai (bindu number line par, jeeva graph par), 'jod' se number ek hi sach se; film ke tay form mein duniya (cheezein) aur badlo; banne se pehle jaanch: frame se bahar, shabd par shabd, hadd, heading ke model se bahar ki rekha. Manch: ek photo ki jagah par gati model se chalti cheezein.",
   "u": "20 card (number line, patti, bindu, nishaan, meter, teer, bhaag, ghadi, graph, vakra, jeeva, tukde, area, tikona, leti, dabba, table; aur asli roop wale stoma, carrier protein, beaker). BIE ke apne run mein pehli baar (2.2b, job ph20-a): pehli nazar mein 18 galti se 11; card wale hisse mein 5 se 1. Ginti: Ch 2 ki 1313 lines mein 712 (54%) naap wali duniya mein. 2.2b ki limit wali 9 lines ki Claude ki jhalak: pehli nazar mein 15 galti, code sudharne ke baad 2 (BIE run nahi).",
   "s": "2 INTEGRATED (2.2b, jobs ph20-a aur ph21-a; baaki card abhi sirf bane hain); manch 2 INTEGRATED.",
-  "h": "PR #596, main par (27 Dec): card, engine, tay form mein; asli roop (dial, stoma) PR #597; table, beaker, carrier, chord ka band hona PR #599; board PR #601; teer shabdon se door, number bolte hi badlav PR #602.",
+  "h": "PR #596, main par (27 Dec): card, engine, tay form mein; asli roop (dial, stoma) PR #597; table, beaker, carrier, chord ka band hona PR #599; board PR #601; teer shabdon se door, number bolte hi badlav PR #602; atom asli ball jaisa PR #605; aawaz ki ghadi (cheez usi shabd par) PR #608; sadak drishya ka form hamesha likha jaaye, chalti car ruki na gini jaaye PR #615.",
   "as": "→ 7.1, 2.9",
   "b": "bie/brain/vastu.py; bie/brain/vastu_card/; bie/brain/manch.py; studio_player.html (things, stage); tools/vm_claude_film.py (karo_task, lay_things); tools/film_manch.py",
   "d": "Film ki naap wali duniya, bina Codex ki tasveer aur bina jagah wale AI kadam ke.",
-  "ag": "2.2b aur 2.2e VM par (jobs ph21-a, ph21-b), phir nayi filmon mein naap wali duniya bina tasveer (7.1).",
+  "ag": "Aakhri do test filmein (ph24-a 2.2d: 28 galti, had 6; ph24-b 2.2f: 12, had 8) had par nahi aayin. Pehle capability: shabd ki khaali jagah, ruki line ki jaanch plan par, form ko padhkar cards chalane wala code (Step 3).",
   "r": [
    "PH-3",
    "PH-8"
@@ -6556,12 +6556,44 @@
   "ran": false,
   "first": null,
   "last": null,
-  "nf": 4,
+  "nf": 6,
   "files": [
    "bie/brain/vastu.py",
    "bie/brain/manch.py",
+   "bie/brain/samay.py",
+   "bie/brain/goli.py",
    "tools/film_manch.py",
    "tools/vastu_tasveer.py"
+  ]
+ },
+ {
+  "id": "K169",
+  "a": "05 Script",
+  "m": [
+   "L2",
+   "L7"
+  ],
+  "n": "Navin ki Hinglish (S-21): pehle English, phir wahi baat Hinglish mein; bani film naye shabd leti hai",
+  "ky": "Navin (27 Dec 10:30): Hinglish ki shikayat; 11:30: 'mujhe exact wahi chahiye aise hi Hinglish se mera matlb YHI tha'.",
+  "k": "Writer har line pehle saadi English mein, phir Hinglish mein wahi science ke shabd rakhkar. Code dekhta hai: do matlab wale shabd (maan, mudna, dar, khadi), English ka science word Hinglish mein chhoota, ek English word ka ek hi ling, facts aur screen par bhi. Bani hui film sirf badli lines ki aawaz banati hai; hisse, chhaya aur line number wahi rehte hain.",
+  "u": "Physics 2.1, 2.2, 2.3, 2.4 ki 305 lines badli (jobs ph25-a se ph25-e); 2.2d aur 2.2f par 20 badli lines, nayi tasveer 0, ek film par ~1.4 minute.",
+  "s": "2 INTEGRATED (chaar asli scripts aur do filmein). Nayi heading par writer ka kaam abhi naapa nahi.",
+  "h": "PR #611 aur #614, main par (27 Dec).",
+  "as": "→ 7.1, 8.1",
+  "b": "bie/brain/shabd.py, bie/brain/do_matlab.json, bie/brain/naye_shabd.py; tools/vm_claude_film.py (planned_cuts, reworded)",
+  "d": "Galat shabd ki suchi writer ko; film ke liye badli lines.",
+  "ag": "Baaki 856 lines ki English, ling ek karna, 2.4 ka ek 'maan' (Step 2); doosra reader jo sirf Hinglish se English likhe (7.1).",
+  "r": [
+   "S-21"
+  ],
+  "lv": "2",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 2,
+  "files": [
+   "bie/brain/shabd.py",
+   "bie/brain/naye_shabd.py"
   ]
  }
 ]
