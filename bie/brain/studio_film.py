@@ -2987,7 +2987,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
             if sentences[-1].get("badlo"):
-                sentences[-1]["badlo"] = in_the_line(sentences[-1]["badlo"], seconds, text)
+                sentences[-1]["badlo"] = in_the_line(sentences[-1]["badlo"], seconds, text, [
+                    x["at"] for field in ("words", "sketch", "ungli") for x in sentences[-1].get(field) or []])
                 sentences[-1]["sketch"] = after_the_change(sentences[-1].get("sketch") or [], sentences[-1]["badlo"], seconds)
             for field in ("badle", "milao", "socho"):   # a change atom by atom, two molecules side by side, the
                 if sentence.get(field):                 # learner's turn (chhaya_film.atom_by_atom, socho_lagao)
@@ -3811,11 +3812,16 @@ def on_times(items: list, roman: str, seconds: float) -> list:
     return out
 
 
-def in_the_line(changes: list, seconds: float, text: str = "") -> list:
+QUIET = 2.5                        # so long with nothing new on the screen begins to look stopped, seconds
+
+
+def in_the_line(changes: list, seconds: float, text: str = "", others: list = ()) -> list:
     """Each change of a thing ends inside its line, and before the same thing's next change begins (job ph20-a: a bar
     on its way to 0.01 s was at 0.03 s when the next line came): it goes faster, and when its word comes too late, a
     little before its word. An amount (``dheere``) that the line says its way to arrives as its last number is said: "Δt =
-    2.0, 1.0, 0.5, 0.1 aur 0.01 second" took 8 s and the bar was there in 3 (job ph21-b, 2.2e, line 5)."""
+    2.0, 1.0, 0.5, 0.1 aur 0.01 second" took 8 s and the bar was there in 3 (job ph21-b, 2.2e, line 5). An amount whose
+    end is not said goes on while nothing else happens, so the screen does not stop under the voice (job ph24-a, 2.2d,
+    line 9: the dot was along the curve in 2.6 s of a line of 7). ``others``: when the line's marks come."""
     out = [dict(b) for b in changes]
     for i, b in enumerate(out):
         if set(b.get("maan") or {}) <= {"dikhe"}:
@@ -3831,6 +3837,10 @@ def in_the_line(changes: list, seconds: float, text: str = "") -> list:
             said = [ends(m.end(), seconds) for m in re.finditer(r"\d+(?:\.\d+)?", text)
                     if any(abs(float(m[0]) - abs(v)) < 1e-9 for v in goes)]
             ms = max(ms, min(10.0, said[-1] - float(b["at"]))) if said else ms
+            after = [float(t) for t in [*others, *(c["at"] for c in out if c is not b)] if float(t) > float(b["at"]) + 0.4]
+            quiet = min(after or [seconds]) - float(b["at"])
+            if not said and quiet - ms > QUIET:
+                ms = min(6.0, 0.85 * quiet)
         room = max(0.7, min(ms, end - float(b["at"])))
         b["at"], b["ms"] = round(max(0.1, min(float(b["at"]), end - room)), 2), round(room * 1000)
     return out

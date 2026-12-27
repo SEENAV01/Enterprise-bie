@@ -504,6 +504,10 @@ KARO_VERBS = {
 KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha"}
 
 
+# a unit as a line says it in full
+HAR_UNIT = {"m": "metre", "s": "second", "km": "kilometre", "cm": "centimetre", "h": "ghante", "min": "minute", "g": "gram", "kg": "kilogram"}
+
+
 def karo_point(world: dict, name) -> list:
     """Where a karo name is in its world's picture: a cut part's middle (its mask's centre when known), else the map's
     point; [] when the picture has neither."""
@@ -649,6 +653,12 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             out += [f"line {n}: {x}" for x in off_the_model(standing, motions(chhaya)) if f": {x}" not in " ".join(out)]
         if standing:
             out += [f"line {n}: {x} leaves the picture" for x in vastu.outside(standing)]
+            for e in entries:                          # job ph24-a, line 20: the slope's triangle got its numbers while hidden
+                got = things_change(standing, e) if isinstance(e, dict) else None
+                name = vastu.named(standing, got[0])[0] if got else ""
+                if name and set(got[1]) - {"dikhe"} and not standing[name]["maan"].get("dikhe", 1) and "dikhe" not in got[1]:
+                    out.append(f"line {n}: {name!r} changes while it is hidden, so nothing is seen (give it dikhe 1 on this line, "
+                               "or change it on the line that shows it)")
             out += [f"line {n}: {a} and {b} stand on each other (move one, or its ank_neeche or ank)"
                     for a, b in vastu.crowded(standing)]
             if "?" in text:
@@ -1764,11 +1774,51 @@ class Writer:
                 at = whole.start() if whole else None
             else:
                 at = samay.place_of(studio_film._plain(words), plain)
+                if at is None and " " in words:          # an axis's own name: the line writes "x(m)", the graph "x (m)"
+                    close = studio_film._plain(words).replace(" ", "")
+                    at, words = (samay.place_of(close, plain), words) if len(close) > 2 else (None, words)
             if at is None or plain[at - 1:at] == "(" or (thing, words) not in standing or sum(1 for w in here if w[1] == words) > 1:
                 continue                                 # nor the t₂ inside "x(t₂)"
             if all(abs(at - p) > 5 for p in busy) and all(abs(at - f[0]) > 5 for f in found):
-                found.append((at, {"thing": thing, "bola": words, "on": words}))
+                close = studio_film._plain(words).replace(" ", "")
+                found.append((at, {"thing": thing, "bola": words, "on": words if samay.place_of(studio_film._plain(words), plain) is not None or number else close}))
         return [f[1] for f in sorted(found, key=lambda f: f[0])[:3]]
+
+    @staticmethod
+    def on_the_scale(world: dict, s: dict, text: str) -> list:
+        """The teacher's finger on an axis: a value the line gives by its quantity's own name ("t = 3 s par") is ringed on
+        the axis of that name (job ph24-a, 2.2d, lines 11 and 12: "yeh P₁ hai, t = 3 s par" was said over a graph that
+        stood still, and the learner had to find the 3). Never a bare "2 s", which is as often a length of time. "Har 2 m
+        par ek nishaan" rings the axis's first two marks, one step apart (line 2)."""
+        plain, out = studio_film._plain(text), []
+        for naam, thing in world.items():
+            maan = thing["maan"]
+            if not maan.get("dikhe", 1) or not (thing["card"].get("naksha") or {}).get("X"):
+                continue
+            here = [b for b in vastu.boxes({k: v for k, v in world.items() if k == naam or k == thing["par"]}) if b[0] == naam and b[1]]
+            for key, anchor in (("x_naam", "middle"), ("naam", "middle"), ("y_naam", "end")):
+                axis = re.fullmatch(r"\s*([^\s()]{1,4})\s*\(([^()]{1,8})\)\s*", str(maan.get(key) or ""))
+                if not axis:
+                    continue
+                ticks = {g["text"] for g in vastu.draw(thing["card"], maan, vastu._chain(world, thing)[3])
+                         if g["kind"] == "text" and g["anchor"] == anchor and re.fullmatch(r"[−-]?[\d.]+", g["text"])}
+                step = re.search(r"(?i)\bhar\s+(\d+(?:\.\d+)?|aadhe|ek)\s+(%s|%s)\b" % (re.escape(axis[2]), HAR_UNIT.get(axis[2], axis[2])), plain)
+                want = {"aadhe": 0.5, "ek": 1.0}.get(step[1].lower(), None) if step and not step[1][0].isdigit() else float(step[1]) if step else 0
+                if step and abs(want - float(maan.get(key[0] + "_kadam", maan.get("kadam", 0)) or 0)) < 1e-9:
+                    first = [b for b in here if b[1] in ticks]
+                    first = sorted((b for b in first if (abs(b[5] - max(x[5] for x in first)) < 0.2) == (anchor == "middle")),
+                                   key=lambda b: b[2] if anchor == "middle" else -b[3])
+                    out += [(step.start(1), [round((b[2] + b[4]) / 2, 2), round((b[3] + b[5]) / 2 * 100 / vastu.HIGH, 2)],
+                             max(1.7, (b[4] - b[2]) / 2 + 0.7), step[1]) for b in first[1:3]]
+                for m in re.finditer(r"(?<![\w.])%s\s*=\s*([−-]?\d+(?:\.\d+)?)\s*%s(?![\w²⁻/])" % (re.escape(axis[1]), re.escape(axis[2])), plain):
+                    said = vastu.words("{v|~4}", {"v": float(m[1].replace("−", "-"))})
+                    box = [b for b in here if b[1] == said and said in ticks]
+                    box = sorted(box, key=lambda b: b[3], reverse=anchor == "middle")[:1] if len(box) > 1 else box
+                    for b in box:
+                        at = [round((b[2] + b[4]) / 2, 2), round((b[3] + b[5]) / 2 * 100 / vastu.HIGH, 2)]
+                        if all(math.hypot(x["points"][0][0] - at[0], x["points"][0][1] - at[1]) > 3 for x in s["sketch"] if x.get("points")):
+                            out.append((m.start(1), at, max(1.7, (b[4] - b[2]) / 2 + 0.7), m[1]))
+        return sorted(out)[:3]
 
     def by_karo(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> dict:
         """A line the maker wrote in the fixed form (``KARO``): code does exactly what it says, nothing guessed from the
@@ -1900,6 +1950,11 @@ class Writer:
                                       str(what)))
             elif verb == "sawaal":
                 s["board"]["add"].append(str(what))
+            elif verb == "camera" and now and at and norm(what) != "poora" and any(
+                    (t["card"].get("naksha") or {}).get("X") and t["maan"].get("dikhe", 1) for t in now.values()):
+                # a closer look cut a graph's own numbers off (job ph24-a, line 33); an axis is looked at whole, and to go
+                # nearer is to change its range (badlo x_se, x_tak). What the maker looks at is ringed instead
+                s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + 2.8), at[1]]], "gold", on), **waits(what)))
             elif verb == "camera":
                 zoom = {"x": 50, "y": 50, "scale": 1.0} if norm(what) == "poora" or not at else \
                     {"x": _clip(at[0], 20, 80), "y": _clip(at[1], 20, 80), "scale": 1.4}
@@ -1909,6 +1964,8 @@ class Writer:
             pointed = self.pointed(now, standing, s, text)
             if pointed:
                 s["ungli"] = pointed
+            for k, (_, at, wide, said) in enumerate(self.on_the_scale(now, s, text)):
+                s["sketch"].append(sk(f"ank{n}-{k}", "ring", [at, [at[0] + wide, at[1]]], "gold", said))
         rings = [x for x in s["sketch"] if x.get("kind") == "ring" and x["id"].startswith("karo") and len(x["points"]) == 2]
         for x in rings:                        # four rings down a road lay on each other like a chain (job ph23-b, line 15)
             a = x["points"][0]
