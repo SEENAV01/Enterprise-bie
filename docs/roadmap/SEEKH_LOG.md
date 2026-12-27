@@ -8356,3 +8356,19 @@ old count). One run of each part.
 - **Astra's Lab 03 and Lab 04** (bonds; an enzyme that closes): checked; the ways worth having are one real ball tinted by
   code for every element, an enzyme closing with BIE's own `khulna`, and cut edges cleaned of the ground's colour. BIE's
   own two pictures are drawn (job vastu-goli-a, ok); the bond as a pipe and the broken faces are not taken.
+
+## 27 December 2026, 08:25: the eleven science lines, and what BIE took from Astra's two labs (PR #605)
+
+- **Jobs ph22-a (2.1), ph22-b (2.2), ph22-c (2.4):** 11 lines named, 11 changed, 0 others; 3.6 million tokens read in all, Rs 0.
+  The line guard put nothing back. The writer followed each changed line into its fact and its screen.
+- **Two of the six wrong sentences were lessons already in the writer's memory** (25 December: one instant is not a stretch;
+  an average and an instant). A note in the memory lowers a slip, it does not stop it: a check that reads the finished
+  heading once more for these few kinds of slip is the next thing to try, on an isolated copy (S-18). Its test: do the
+  eleven lines come out, blind?
+- **An atom as a real ball (`bie/brain/goli.py`):** the gain is honest but small. At a film's size the grey picture's grain is
+  not seen; what makes the molecule look solid is the shade where two atoms meet, which is code. About 2 kB for each element.
+- **An enzyme that closes (`jeev.enzyme`):** the first two tries showed a cut line across the protein and a mouth that stayed
+  open. The walls now turn on a hinge at the pocket's floor and are taken just off their bumps: the mouth shuts, the room
+  for the substrate stays, and below the floor not one pixel changes.
+- **Not done:** cleaning the ground's colour from cut edges (Lab 04's third idea). The ball does not need it, since the player
+  draws its edge; it waits for a cut picture that shows the fault.
