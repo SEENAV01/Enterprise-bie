@@ -491,28 +491,37 @@ class Repo:
         return self.git("show", f"origin/{branch}:{path}").stdout
 
     def commit_files(self, branch: str, files: dict, message: str, attempts: int = 4):
-        """Add or replace files on a branch and push, retrying when someone else pushed first."""
+        """Add or replace files on a branch and push, retrying when someone else pushed first. Only the branch's list of
+        files comes down, never the files: the results branch holds 6.2 GB of old runs, and fetching them all to add one
+        folder took every job 10 to 14 minutes (measured 27 December 2026; the same commit is made in a second this way)."""
         for attempt in range(attempts):
             with tempfile.TemporaryDirectory(prefix="bie-push-") as work:
                 work = Path(work)
                 self.git("init", "-q", cwd=work)
                 self.git("remote", "add", "origin", self.url, cwd=work)
-                exists = self.git("fetch", "-q", "--depth=1", "origin", branch, cwd=work, check=False).returncode == 0
-                self.git("checkout", "-q", "FETCH_HEAD" if exists else "--orphan", *([] if exists else [branch]), cwd=work)
+                self.git("config", "remote.origin.promisor", "true", cwd=work)
+                self.git("config", "remote.origin.partialclonefilter", "blob:none", cwd=work)
+                exists = self.git("fetch", "-q", "--depth=1", "--filter=blob:none", "origin", branch, cwd=work, check=False).returncode == 0
                 if exists:
-                    self.git("checkout", "-q", "-B", branch, cwd=work)
+                    self.git("read-tree", "FETCH_HEAD", cwd=work)
                 for relative, source in files.items():
-                    target = work / relative
-                    if isinstance(source, Path) and source.is_dir():
-                        shutil.rmtree(target, ignore_errors=True)
-                        shutil.copytree(source, target)
+                    if isinstance(source, Path) and source.is_dir():        # a run's folder replaces the one before it
+                        self.git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", relative, cwd=work)
+                        rows = [(f"{relative}/{f.relative_to(source).as_posix()}", f) for f in sorted(source.rglob("*")) if f.is_file()]
+                    elif isinstance(source, Path):
+                        rows = [(relative, source)]
                     else:
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_text(source if isinstance(source, str) else source.read_text(encoding="utf-8"),
-                                          encoding="utf-8")
-                self.git("add", "-A", ".", cwd=work)
-                self.git("commit", "-q", "-m", message, cwd=work)
-                if self.git("push", "-q", "origin", f"HEAD:refs/heads/{branch}", cwd=work, check=False).returncode == 0:
+                        text = work / ".git" / "bie-text"
+                        text.write_text(source, encoding="utf-8")
+                        rows = [(relative, text)]
+                    for name, path in rows:
+                        blob = self.git("hash-object", "-w", "--no-filters", "--", str(path.resolve()), cwd=work).stdout.strip()
+                        mode = "100755" if os.access(path, os.X_OK) else "100644"
+                        self.git("update-index", "--add", "--cacheinfo", f"{mode},{blob},{name}", cwd=work)
+                tree = self.git("write-tree", "--missing-ok", cwd=work).stdout.strip()
+                parent = ["-p", "FETCH_HEAD"] if exists else []
+                commit = self.git("commit-tree", tree, *parent, "-m", message, cwd=work).stdout.strip()
+                if self.git("push", "-q", "origin", f"{commit}:refs/heads/{branch}", cwd=work, check=False).returncode == 0:
                     return
             time.sleep(2 ** attempt)
         raise RuntimeError(f"could not push to {branch}")
