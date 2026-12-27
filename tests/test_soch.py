@@ -9,7 +9,7 @@ from bie.brain import sawaal, soch
 from bie.brain.saancha import gati
 
 COURSE = "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line"
-TEXTS = ["Dono photo ke beech gaadi ka slope hi average velocity hai.", "Ab gap ko 1 s karo.", "Toh theek 4 s par velocity kitni hogi?"]
+TEXTS = ["Dono photo ke beech gaadi ka slope hi average velocity hai.", "Ab gap ko chhota karo.", "Toh theek 4 s par velocity kitni hogi?"]
 POINTS = ["2.2-k1", "2.2-k1", "2.2-k2"]
 TAGS = {"vastu_kosh": [{"naam": "Gaadi"}, {"naam": "Chord"}], "duniya": [],
         "lines": [{"n": 1, "shabd": "slope", "dekhna": "chord chamke"}, {"n": 2, "shabd": "gap", "dekhna": "sire paas aayein"},
@@ -112,6 +112,9 @@ class Soch(unittest.TestCase):
     def test_what_a_word_points_at_is_named(self):
         self.assertIn('the line says "dono"', self.wrong(lambda f: f["lines"][0].update(kise={})))
         self.assertIn("names fewer", self.wrong(lambda f: f["lines"][0].update(kise={"dono": "photo"})))
+        ghera = {"ankahi": [], "kise": {}, "pal": [], "maan": []}
+        self.assertNotIn("chaaron", " ".join(soch.line_problems(ghera, {}, "Uske chaaron taraf ek ghera hai.", set(), set())))
+        self.assertIn('says "chaaron"', " ".join(soch.line_problems(ghera, {}, "Chaaron gende upar gayi.", set(), set())))
 
     def test_a_moment_is_on_a_word_of_the_line_in_the_order_spoken(self):
         self.assertIn("is not in the line", self.wrong(lambda f: f["lines"][1]["pal"].append(moment("tangent"))))
@@ -139,6 +142,26 @@ class Soch(unittest.TestCase):
         form["lines"].append({"n": 4, "ankahi": [], "kise": {}, "maan": [], "pal": [moment("nikli", "Gaadi", "naapna", "meter khule: 3.84 m/s")]})
         self.assertEqual(soch.check(form, tags, texts, [*POINTS, "2.2-k2"], self.model), [])
         self.assertIn("before he has found it", self.wrong(lambda f: f["baatein"][1]["khel"].update(lakshya="3.84 m/s speed pakdo.")))
+
+    def test_a_number_the_voice_says_is_seen(self):
+        def lost(line, *moments, maan=(), dekhna=""):
+            return soch.bola_nahi_dikha({"pal": list(moments), "maan": list(maan)}, {"dekhna": dekhna}, line)
+        line = "Zameen se gend 25 + 20 = 45 m ki height par hai."
+        rise = {"kya": "launch se rise", "hisaab": "20 m", "likho": "20 m", "screen": True}
+        self.assertEqual(lost(line, moment("45 m", seen="patti 25 m par 20 m jod kar 45 m tak")), [])
+        self.assertEqual(lost(line, moment("45 m", seen="hisaab 20 m par khule"), maan=[rise]), ["45 m", "25"])     # a right sum of the wrong height
+        self.assertEqual(lost("Ab 18 bulbule nikle.", moment("18", seen="ginti ka khaana badle")), [])              # the word itself is the number
+        self.assertEqual(lost("Ab 18 bulbule nikle.", moment("bulbule", seen="bulbule upar jaayein")), ["18"])
+        self.assertEqual(lost("Ab 18 bulbule nikle.", moment("bulbule", seen="bulbule upar jaayein"), dekhna="ginti 18 par"), [])
+        self.assertEqual(lost("Gaadi 3 s par thi.", moment("Gaadi", seen="gaadi ruke"), maan=[{"puch": {"x": "gaadi", "t": 3}, "likho": "2.16 m", "screen": True}]), [])
+        self.assertEqual(lost("Uska jawab 12 m hai.", moment("jawab", seen="? hate"), maan=[{"hisaab": "12 m", "likho": "12 m", "screen": False}]), ["12 m"])
+        self.assertEqual(lost("20 ka square 400 hua.", moment("square", seen="20 × 20, phir 400 m²/s²")), [])
+        # not numbers of the story: a name, a power, a formula's letters, a bare 0
+        self.assertEqual(lost("Table 2.1 mein x = 0.08 t³ aur Δt/2 hai, v₀² bhi; CO₂ aur C₄ 0 se chalte hain.", moment("mein")), [])
+        texts = ["3 s aur 5 s ki photo ke beech gaadi ka slope hi average velocity hai.", *TEXTS[1:]]
+        self.assertEqual(soch.check(right(), TAGS, texts, POINTS, self.model), [])                                  # the model was asked at 3 s and 5 s
+        texts[0] = "3 s aur 6 s ki photo ke beech gaadi ka slope hi average velocity hai."
+        self.assertIn("the voice says 6 s and nothing shows it", " ".join(soch.check(right(), TAGS, texts, POINTS, self.model)))
 
     def test_a_game_has_one_aim_and_a_world_that_answers(self):
         self.assertIn("lakshya is one sentence", self.wrong(lambda f: f["baatein"][1]["khel"].update(lakshya="Photo lo. Speed pakdo.")))

@@ -111,7 +111,7 @@ after you will think about the line again). One file per film:
 - maan: every number the picture needs that the line does not say: {{"kya": what it is of, "puch": an ask of the heading's
   model, or "hisaab": a sum with its units ("0.1 mol/L * 10 mL", "200 km / 4 h"), "likho": as it is written, with its
   unit, "screen": true, or false when it must stay hidden (the learner is asked for it later)}}. BIE works each one out,
-  number and unit; a number in ankahi, dikhe, dekhna, kyun, galat, khel or notes that neither a line nor maan accounts
+  number and unit; a number the line says is seen on its word (in dikhe, se, tak or maan); a number in ankahi, dikhe, dekhna, kyun, galat, khel or notes that neither a line nor maan accounts
   for is sent back.
 Think of every line by itself. One picture written on many lines, or every line changing only at its first word, is a form
 filled and not thought out, and is sent back.
