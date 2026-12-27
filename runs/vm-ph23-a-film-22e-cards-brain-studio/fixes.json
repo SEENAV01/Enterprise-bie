@@ -1,0 +1,50 @@
+{
+ "lines": {
+  "16": {
+   "raasta": "hisaab ki jagah → doosri row ka Δx khaana → doosri row ka Δx/Δt khaana",
+   "why": "Line 16 is row 2; 'Δx khaana' and 'Δx/Δt khaana' are row 1's cells (lines 12-14), so 3.86 would land on 7.84 and 3.92"
+  },
+  "18": {
+   "raasta": "hisaab ki jagah → teesri row ka x(t₁) khaana; hisaab ki jagah → teesri row ka x(t₂) khaana",
+   "cheezein": ["Sutra", "Table 2.1"],
+   "why": "The table picture has no car (needs asked a cut car in the table); the numbers come from the working as in lines 12-13, into row 3's own cells"
+  },
+  "19": {
+   "raasta": "hisaab ki jagah → teesri row ka Δx khaana → teesri row ka Δx/Δt khaana",
+   "why": "Line 19 is row 3; the generic cells are row 1's"
+  },
+  "21": {
+   "raasta": "hisaab ki jagah → chauthi row ka Δx khaana → chauthi row ka Δx/Δt khaana",
+   "why": "Line 21 is row 4; the generic cells are row 1's"
+  },
+  "23": {
+   "raasta": "hisaab ki jagah → aakhri row ka Δx khaana → aakhri row ka Δx/Δt khaana",
+   "why": "Line 23 is row 5 (Δt = 0.01 s); the generic cells are row 1's"
+  },
+  "26": {
+   "raasta": "Ratio ka bindu → khaali jagah (aage)",
+   "why": "A road that starts with a number ('3.92 →') on a world with numbered places is read by code as a scale's needle (chhaya_film.needles) and nothing travels it; the dot starts at 3.92, where Ratio ka bindu is mapped"
+  },
+  "28": {
+   "raasta": "Ratio ka bindu → khaali jagah (aage)",
+   "dekhna": "3.84 ke nishaan par sunehra '3.84' ubhre; bindu uski or khiske aur uske theek upar ruk jaaye; ✓",
+   "why": "Average = 3.84 + 0.02 Δt², above 3.84 for every real Δt; a dot ending on the 3.84 mark shows it equal (lines 29-30 deny it)"
+  },
+  "29": {
+   "raasta": "Ratio ka bindu → khaali jagah (aage)",
+   "why": "3.84000002 is 'phir bhi theek 3.84 nahi': the dot stops just above the mark with a thin gap, not on it (and a road starting '3.92 →' is read as a needle, nothing travels it)"
+  },
+  "30": {
+   "raasta": "upar ki taraf → khaali jagah (aage)",
+   "why": "'har asli Δt par average thoda sa upar hi rehta hai': the dots come from above and stay above 3.84"
+  },
+  "33": {
+   "cheezein": ["Average ka number", "Camera"],
+   "why": "The camera stands still on its tripod; its clicks close in on 4 s. With the camera first, code would send the tripod itself along 3 s → 4 s"
+  },
+  "40": {
+   "raasta": "P (4 s) → 5 s → 4 s → 3 s → 2 s",
+   "why": "P is a point of the curve x = 0.08 t³; a straight 5 s → 2 s road cuts across the inside of the curve"
+  }
+ }
+}

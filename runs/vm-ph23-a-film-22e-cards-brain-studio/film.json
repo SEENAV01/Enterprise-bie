@@ -1,0 +1,7284 @@
+{
+ "title": "Instantaneous velocity and speed",
+ "look": "Abstract worlds are clean flat textbook figures on matte off-white paper with charcoal lines: the x = 0.08 t³ curve deep blue, P a black dot, P₁ P₂ Q₁ Q₂ amber dots, the tangent violet, Δt bands green, the limit mark gold. The car is a small red hatchback; the speedometer has a black face and a red needle; the signal's green lamp is lit.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Position-time graph",
+   "key": "Is gaadi ki position ka formula hai x = 0.08 t³, jahan x metre mein aur t second mein hai.",
+   "covers": [
+    0,
+    1,
+    2
+   ],
+   "place": "Position-time graph",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Position-time graph. BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho. Curve: x = 0.08 t³ ka curve, aage tez chadhta, neela; P: curve par bindu (4 s, 5.12 m), kaala bindu, label P; P₁ aur P₂: curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m), amber bindu; Q₁ aur Q₂: curve par do bindu: Q₁ (3.5 s, 3.43 m), Q₂ (4.5 s, 7.29 m), amber bindu; Chord: curve ke do bindu jodti seedhi rekha (secant), amber; Tangent: P par curve ko bas chhooti seedhi rekha, sire T₁ (neeche-baayein) aur T₂ (upar-daayein), baingani. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is gaadi ki position ka formula hai x = 0.08 t³, jahan x metre mein aur t second mein hai.",
+     "voice": "इस गाड़ी की पोज़िशन का फ़ॉर्मूला है एक्स बराबर ज़ीरो पॉइंट ज़ीरो एट टी क्यूब, जहाँ एक्स मीटर में और टी सेकंड में है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "x | = | 0.08 | t³",
+        "roshan_p": 1,
+        "roshan_t": 0
+       },
+       "on": "formula",
+       "ms": 2600
+      },
+      {
+       "thing": "Curve",
+       "maan": {
+        "tak": 6
+       },
+       "on": "0",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 1
+       },
+       "on": "metre",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 4
+       },
+       "on": "second",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Yahan t³ yaani t × t × t, t ka cube.",
+     "voice": "यहाँ टी क्यूब यानी टी इनटू टी इनटू टी, टी का क्यूब।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "t³ | = | t × t × t",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "yaani",
+       "ms": 2168
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "t³ | = | t × t × t | (cube)",
+        "roshan_t": 4
+       },
+       "on": "cube",
+       "ms": 2168
+      }
+     ]
+    },
+    {
+     "roman": "Jaise t = 2 s par x = 0.08 × 8 = 0.64 m.",
+     "voice": "जैसे टी बराबर टू सेकंड पर एक्स बराबर ज़ीरो पॉइंट ज़ीरो एट इनटू एट, बराबर ज़ीरो पॉइंट सिक्स फ़ोर मीटर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo3-4",
+       "kind": "ring",
+       "points": [
+        [
+         52.7,
+         71.2
+        ],
+        [
+         55.5,
+         71.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "64",
+       "wait": [
+        "2 s ka bindu",
+        "graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "2³ | = | 2 × 2 × 2 | = | 8",
+        "roshan_p": 3,
+        "roshan_t": 5
+       },
+       "on": "2",
+       "ms": 2582
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p4": "x | = | 0.08 × 8 | = | 0.64 m",
+        "roshan_p": 4,
+        "roshan_t": 3
+       },
+       "on": "x",
+       "ms": 2582
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 5
+       },
+       "on": "64",
+       "ms": 2582
+      },
+      {
+       "thing": "2 s ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "64",
+       "ms": 500
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 60.0,
+     "y": 25.9875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 44,
+      "unchai": 30,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 0,
+      "tak": 0,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Tangent",
+     "card": "naap.jeeva",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0,
+      "lamba": 1.2,
+      "ank": 1,
+      "ikai": "m/s",
+      "rang": "purple"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4.0,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 1,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0 , 3)",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "2 s ka bindu",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 2,
+      "uncha": 0.64,
+      "naam": "(2 s, 0.64 m)",
+      "ank": 0,
+      "bada": 1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 32,
+      "unchai": 5,
+      "aks": 3.4,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_t": 0,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "chhoti table",
+     "card": "naap.talika",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "khaane": 4,
+      "panktiyan": 3,
+      "chaudai": 32,
+      "unchai": 4.6,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | Δx/Δt",
+      "ikai": "s | s | s | m s⁻¹",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 0,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S2",
+   "title": "Table 2.1",
+   "key": "Ek ke baad ek chhote interval lekar numbers se nateeja dekhne ke is tareeke ko numerical method kehte hain.",
+   "covers": [
+    0,
+    1,
+    2
+   ],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Table 2.1. Beech mein BIE ki table, upar column ke naam; table ke upar hisaab ki jagah; daayein chhota position-time graph jisme har row ki chord P ki or khiskti; upar samay patti 4.0 s par. Table 2.1: BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row, safed khaane, kaale ank; aakhri column tikne par sunehra; Ruko ka nishaan: laal ashtkon 'Ruko' aur chhoti ghadi, laal-safed. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ek ke baad ek chhote interval lekar numbers se nateeja dekhne ke is tareeke ko numerical method kehte hain.",
+     "voice": "एक के बाद एक छोटे इंटरवल लेकर नंबर्स से नतीजा देखने के इस तरीक़े को न्यूमेरिकल मेथड कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NUMERICAL METHOD",
+       "do": "show",
+       "on": "numerical",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Ab t = 4.0 s ke dono taraf barabar interval lo: Δt = 2.0 s, 1.0 s, 0.5 s, 0.1 s aur 0.01 s.",
+     "voice": "अब टी बराबर फ़ोर पॉइंट ज़ीरो सेकंड के दोनों तरफ़ बराबर इंटरवल लो: डेल्टा टी बराबर टू पॉइंट ज़ीरो सेकंड, वन पॉइंट ज़ीरो सेकंड, ज़ीरो पॉइंट फ़ाइव सेकंड, ज़ीरो पॉइंट वन सेकंड और ज़ीरो पॉइंट ज़ीरो वन सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NUMERICAL METHOD",
+       "do": "gone",
+       "on": "",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo5-0",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         53.1
+        ],
+        [
+         54.0,
+         53.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "4",
+       "wait": [
+        "P",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "2",
+       "ms": 500
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 1
+       },
+       "on": "1",
+       "ms": 700,
+       "dheere": true
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.5
+       },
+       "on": "5",
+       "ms": 700,
+       "dheere": true
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.1
+       },
+       "on": "aur",
+       "ms": 700,
+       "dheere": true
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.01
+       },
+       "on": "01",
+       "ms": 700,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Har interval t₁ = t − Δt/2 par shuru hota hai, aur t₂ = t + Δt/2 par khatam hota hai.",
+     "voice": "हर इंटरवल टी वन बराबर टी माइनस डेल्टा टी बाय टू पर शुरू होता है, और टी टू बराबर टी प्लस डेल्टा टी बाय टू पर ख़त्म होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo6-1",
+       "kind": "text",
+       "points": [
+        [
+         24.0,
+         76.1
+        ]
+       ],
+       "text": "t₁ = t − Δt/2",
+       "style": "ink",
+       "on": "shuru"
+      },
+      {
+       "id": "karo6-2",
+       "kind": "text",
+       "points": [
+        [
+         76.0,
+         76.1
+        ]
+       ],
+       "text": "t₂ = t + Δt/2",
+       "style": "ink",
+       "on": "khatam"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo5-0",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 2
+       },
+       "on": "Har",
+       "ms": 2600,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "shuru",
+       "x": 37.0,
+       "y": 76.1
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {"naam": "daayein chhota graph", "card": "naap.graph", "par": "", "x": 50.0, "y": 25.0, "dx": 0.0, "dy": 0.0,
+     "maan": {"dikhe": 1, "size": 2, "x_se": 2, "x_tak": 6, "x_kadam": 1, "y_se": 0, "y_tak": 20, "y_kadam": 5, "chaudai": 26,
+              "unchai": 10, "x_naam": "t (s)", "y_naam": "x (m)", "jaali": 1}},
+    {"naam": "Curve", "card": "naap.vakra", "par": "daayein chhota graph", "x": 50.0, "y": 28.125, "dx": 0.0, "dy": 0.0,
+     "maan": {"dikhe": 1, "size": 1, "a": 0, "b": 0, "c": 0, "d": 0.08, "se": 2, "tak": 6, "naam": "", "bharo": 0, "rang": "cyan"}},
+    {"naam": "Chord", "card": "naap.jeeva", "par": "daayein chhota graph", "x": 50.0, "y": 28.125, "dx": 0.0, "dy": 0.0,
+     "maan": {"dikhe": 0, "size": 1, "a": 0, "b": 0, "c": 0, "d": 0.08, "beech": 4, "gap": 2, "lamba": 1, "ank": 0, "ikai": "m/s",
+              "rang": "gold"}},
+    {"naam": "P", "card": "naap.bindu", "par": "daayein chhota graph", "x": 50.0, "y": 28.125, "dx": 0.0, "dy": 0.0,
+     "maan": {"dikhe": 1, "size": 1, "maan": 4, "uncha": 5.12, "naam": "P", "ank": 0, "bada": 0.9, "rang": "white", "ank_neeche": 0}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "daayein chhota graph", "x": 50.0, "y": 28.125, "dx": 0.0, "dy": 10.7,
+     "maan": {"dikhe": 0, "size": 1, "shuru": 3.0, "lambai": 2.0, "mota": 1.4, "naam": "Δt", "ikai": "s", "ank": 0, "rang": "green"},
+     "jod": {"shuru": {"e": " r0  -  r1  / 2", "refs": [["Chord", "beech"], ["Chord", "gap"]]},
+             "lambai": {"e": " r0 ", "refs": [["Chord", "gap"]]}}}
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S2b",
+   "title": "Table 2.1",
+   "key": "Chalo, ab is table ko column-dar-column bharte hain.",
+   "covers": [
+    0,
+    1,
+    2
+   ],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Table 2.1 drawn by BIE's own cards on a quiet blue ground: the table of seven columns on the left, the small position-time graph of x = 0.08 t³ with P at 4 s on the right, the board of working under it. Same picture as S2.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalo, ab is table ko column-dar-column bharte hain.",
+     "voice": "चलो, अब इस टेबल को कॉलम-दर-कॉलम भरते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "table",
+       "ms": 500
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 1
+       },
+       "on": "column-dar-column",
+       "ms": 1753
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 7
+       },
+       "on": "bharte",
+       "ms": 1753
+      }
+     ],
+     "names": [
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 49.8
+      },
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 22.5
+      },
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 77.1
+      }
+     ]
+    },
+    {
+     "roman": "Pehle column ka naam Δt (s) hai, yaani second mein Δt; doosre aur teesre mein t₁ aur t₂ hain.",
+     "voice": "पहले कॉलम का नाम डेल्टा टी, सेकंड है, यानी सेकंड में डेल्टा टी; दूसरे और तीसरे में टी वन और टी टू हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | | | | | | ",
+        "ikai": "s | | | | | | ",
+        "roshan_p": 0,
+        "roshan_k": 1
+       },
+       "on": "Δt",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | | | | | | ",
+        "p2": "1.0 | | | | | | ",
+        "p3": "0.5 | | | | | | ",
+        "p4": "0.1 | | | | | | ",
+        "p5": "0.01 | | | | | | "
+       },
+       "on": "second",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | t₁ | t₂ | | | | ",
+        "ikai": "s | s | s | | | | ",
+        "roshan_k": 2
+       },
+       "on": "doosre",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 3
+       },
+       "on": "teesre",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Chauthe aur paanchve column mein unki positions hain: x(t₁) = 0.08 t₁³ aur x(t₂) = 0.08 t₂³.",
+     "voice": "चौथे और पाँचवें कॉलम में उनकी पोज़िशन्स हैं: एक्स ऑफ़ टी वन बराबर ज़ीरो पॉइंट ज़ीरो एट टी वन क्यूब, और एक्स ऑफ़ टी टू बराबर ज़ीरो पॉइंट ज़ीरो एट टी टू क्यूब।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | t₁ | t₂ | x(t₁) | | | ",
+        "ikai": "s | s | s | m | | | ",
+        "roshan_k": 4
+       },
+       "on": "Chauthe",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | | ",
+        "ikai": "s | s | s | m | m | | ",
+        "roshan_k": 5
+       },
+       "on": "paanchve",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "x(t₁) | = | 0.08 t₁³",
+        "roshan_p": 1,
+        "roshan_t": 3
+       },
+       "on": "x",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "x(t₂) | = | 0.08 t₂³",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "t₂³",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Chhathe mein Δx = x(t₂) − x(t₁) hai, aur saatve mein Δx/Δt, yaani us interval ki average velocity.",
+     "voice": "छठे में डेल्टा एक्स बराबर एक्स ऑफ़ टी टू माइनस एक्स ऑफ़ टी वन है, और सातवें में डेल्टा एक्स बाय डेल्टा टी, यानी उस इंटरवल की एवरेज वेलोसिटी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | ",
+        "ikai": "s | s | s | m | m | m | ",
+        "roshan_k": 6
+       },
+       "on": "Chhathe",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "Δx | = | x(t₂) − x(t₁)",
+        "roshan_p": 3,
+        "roshan_t": 3
+       },
+       "on": "Δx",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | Δx/Δt",
+        "ikai": "s | s | s | m | m | m | m s⁻¹",
+        "roshan_k": 7
+       },
+       "on": "saatve",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p4": "Δx/Δt | = | average velocity",
+        "roshan_p": 4,
+        "roshan_t": 3
+       },
+       "on": "average",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Pehli row dekho: Δt = 2.0 s, toh t₁ = 3.0 s aur t₂ = 5.0 s.",
+     "voice": "पहली रो देखो: डेल्टा टी बराबर टू पॉइंट ज़ीरो सेकंड, तो टी वन बराबर थ्री पॉइंट ज़ीरो सेकंड और टी टू बराबर फ़ाइव पॉइंट ज़ीरो सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo11-1",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         47.8
+        ],
+        [
+         83.8,
+         47.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "2",
+       "wait": [
+        "Δt patti",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_k": 1
+       },
+       "on": "Pehli",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | | | | | ",
+        "roshan_k": 2
+       },
+       "on": "3",
+       "ms": 2600
+      },
+      {
+       "thing": "P₁",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "3",
+       "ms": 500
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | 5.0 | | | | ",
+        "roshan_k": 3
+       },
+       "on": "5",
+       "ms": 2600
+      },
+      {
+       "thing": "P₂",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "5",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Ab x(t₁) = 0.08 × 27 = 2.16 m.",
+     "voice": "अब एक्स ऑफ़ टी वन बराबर ज़ीरो पॉइंट ज़ीरो एट इनटू ट्वेंटी सेवन, बराबर टू पॉइंट वन सिक्स मीटर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo12-1",
+       "kind": "ring",
+       "points": [
+        [
+         74.5,
+         39.0
+        ],
+        [
+         77.3,
+         39.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "x",
+       "wait": [
+        "P₁",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo11-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "x(t₁) | = | 0.08 × 27 | = | 2.16 m",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 1,
+        "roshan_t": 3
+       },
+       "on": "x",
+       "ms": 1891
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 5
+       },
+       "on": "16",
+       "ms": 1891
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | 5.0 | 2.16 | | | ",
+        "roshan_p": 1,
+        "roshan_k": 4
+       },
+       "on": "16",
+       "ms": 1891
+      }
+     ]
+    },
+    {
+     "roman": "Aur x(t₂) = 0.08 × 125 = 10.0 m.",
+     "voice": "और एक्स ऑफ़ टी टू बराबर ज़ीरो पॉइंट ज़ीरो एट इनटू वन हंड्रेड ट्वेंटी फ़ाइव, बराबर टेन पॉइंट ज़ीरो मीटर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo13-1",
+       "kind": "ring",
+       "points": [
+        [
+         87.5,
+         32.0
+        ],
+        [
+         90.3,
+         32.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "x",
+       "wait": [
+        "P₂",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo12-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "x(t₂) | = | 0.08 × 125 | = | 10.0 m",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "x",
+       "ms": 1891
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 5
+       },
+       "on": "10",
+       "ms": 1891
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | | ",
+        "roshan_k": 5
+       },
+       "on": "10",
+       "ms": 1891
+      }
+     ]
+    },
+    {
+     "roman": "Toh Δx = 10.0 − 2.16 = 7.84 m, aur Δx/Δt = 7.84 ÷ 2.0 = 3.92 m s⁻¹.",
+     "voice": "तो डेल्टा एक्स बराबर टेन पॉइंट ज़ीरो माइनस टू पॉइंट वन सिक्स, बराबर सेवन पॉइंट एट फ़ोर मीटर, और डेल्टा एक्स बाय डेल्टा टी बराबर सेवन पॉइंट एट फ़ोर डिवाइडेड बाय टू पॉइंट ज़ीरो, बराबर थ्री पॉइंट नाइन टू मीटर पर सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo13-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "Δx | = | 10.0 − 2.16 | = | 7.84 m",
+        "roshan_p": 3,
+        "roshan_t": 3
+       },
+       "on": "Δx",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | ",
+        "roshan_k": 6
+       },
+       "on": "84",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p4": "Δx/Δt | = | 7.84 ÷ 2.0 | = | 3.92 m s⁻¹",
+        "roshan_p": 4,
+        "roshan_t": 3
+       },
+       "on": "aur",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 5
+       },
+       "on": "92",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | 3.92",
+        "roshan_k": 7
+       },
+       "on": "92",
+       "ms": 2600
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "92",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Doosri row mein Δt = 1.0 s hai, toh t₁ = 3.5 s aur t₂ = 4.5 s.",
+     "voice": "दूसरी रो में डेल्टा टी बराबर वन पॉइंट ज़ीरो सेकंड है, तो टी वन बराबर थ्री पॉइंट फ़ाइव सेकंड और टी टू बराबर फ़ोर पॉइंट फ़ाइव सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 2,
+        "roshan_k": 1
+       },
+       "on": "Doosri",
+       "ms": 2600
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 1,
+        "dikhe": 0
+       },
+       "on": "1",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "P₁",
+       "maan": {
+        "naam": "Q₁"
+       },
+       "on": "3",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | | | | | ",
+        "roshan_k": 2
+       },
+       "on": "3",
+       "ms": 2600
+      },
+      {
+       "thing": "P₂",
+       "maan": {
+        "naam": "Q₂"
+       },
+       "on": "4",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | 4.5 | | | | ",
+        "roshan_k": 3
+       },
+       "on": "4",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Positions 3.43 m aur 7.29 m hain, Δx = 3.86 m, aur Δt = 1 hone se average velocity bhi 3.86 m s⁻¹.",
+     "voice": "पोज़िशन्स थ्री पॉइंट फ़ोर थ्री मीटर और सेवन पॉइंट टू नाइन मीटर हैं, डेल्टा एक्स बराबर थ्री पॉइंट एट सिक्स मीटर, और डेल्टा टी बराबर वन होने से एवरेज वेलोसिटी भी थ्री पॉइंट एट सिक्स मीटर पर सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | 4.5 | 3.43 | | | ",
+        "roshan_k": 4
+       },
+       "on": "43",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | | ",
+        "roshan_k": 5
+       },
+       "on": "29",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "Δx | = | 7.29 − 3.43 | = | 3.86 m",
+        "p2": "Δx/Δt | = | 3.86 ÷ 1.0 | = | 3.86 m s⁻¹",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 1,
+        "roshan_t": 5
+       },
+       "on": "Δx",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | ",
+        "roshan_k": 6
+       },
+       "on": "86",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | 3.86",
+        "roshan_k": 7
+       },
+       "on": "velocity",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 2,
+        "roshan_t": 5
+       },
+       "on": "velocity",
+       "ms": 900
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "velocity",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Ab teesri row dekho: Δt = 0.5 s.",
+     "voice": "अब तीसरी रो देखो: डेल्टा टी बराबर ज़ीरो पॉइंट फ़ाइव सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo17-5",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         47.8
+        ],
+        [
+         83.8,
+         47.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "5",
+       "wait": [
+        "Δt patti",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "",
+        "p2": "",
+        "roshan_p": 0,
+        "dikhe": 0
+       },
+       "on": "Ab",
+       "ms": 1753
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 3,
+        "roshan_k": 1
+       },
+       "on": "teesri",
+       "ms": 1753
+      },
+      {
+       "thing": "P₁",
+       "maan": {
+        "naam": ""
+       },
+       "on": "teesri",
+       "ms": 1753
+      },
+      {
+       "thing": "P₂",
+       "maan": {
+        "naam": ""
+       },
+       "on": "teesri",
+       "ms": 1753
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.5,
+        "dikhe": 0
+       },
+       "on": "5",
+       "ms": 1753,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "3.75 s par gaadi 4.21875 m par hai, aur 4.25 s par 6.14125 m par.",
+     "voice": "थ्री पॉइंट सेवन फ़ाइव सेकंड पर गाड़ी फ़ोर पॉइंट टू वन एट सेवन फ़ाइव मीटर पर है, और फ़ोर पॉइंट टू फ़ाइव सेकंड पर सिक्स पॉइंट वन फ़ोर वन टू फ़ाइव मीटर पर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo17-5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | | | | | ",
+        "roshan_k": 2
+       },
+       "on": "75",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "x(t₁) | = | 0.08 × 3.75³ | = | 4.21875",
+        "roshan_p": 1,
+        "roshan_t": 5
+       },
+       "on": "21875",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | | 4.21875 | | | ",
+        "roshan_k": 4
+       },
+       "on": "21875",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | 4.25 | 4.21875 | | | ",
+        "roshan_k": 3
+       },
+       "on": "25",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "x(t₂) | = | 0.08 × 4.25³ | = | 6.14125",
+        "roshan_p": 2,
+        "roshan_t": 5
+       },
+       "on": "14125",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | | ",
+        "roshan_k": 5
+       },
+       "on": "14125",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Δx = 1.9225 m, aur 0.5 se bhaag dene par 3.845 m s⁻¹.",
+     "voice": "डेल्टा एक्स बराबर वन पॉइंट नाइन टू टू फ़ाइव मीटर, और ज़ीरो पॉइंट फ़ाइव से भाग देने पर थ्री पॉइंट एट फ़ोर फ़ाइव मीटर पर सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "Δx | = | 6.14125 − 4.21875 | = | 1.9225",
+        "roshan_p": 3,
+        "roshan_t": 5
+       },
+       "on": "Δx",
+       "ms": 2444
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | ",
+        "roshan_k": 6
+       },
+       "on": "9225",
+       "ms": 2444
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p4": "Δx/Δt | = | 1.9225 ÷ 0.5 | = | 3.845",
+        "roshan_p": 4,
+        "roshan_t": 5
+       },
+       "on": "bhaag",
+       "ms": 2444
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | 3.845",
+        "roshan_k": 7
+       },
+       "on": "845",
+       "ms": 2444
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "845",
+       "ms": 500
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "daayein chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 81.0,
+     "y": 18.0,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 26,
+      "unchai": 10,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 2,
+      "lamba": 1,
+      "ank": 0,
+      "ikai": "m/s",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3.0,
+      "uncha": 2.16,
+      "naam": "P₁",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  -  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 5.0,
+      "uncha": 10.0,
+      "naam": "P₂",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  +  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 10.7,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3.0,
+      "lambai": 2.0,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 0,
+      "rang": "green"
+     },
+     "jod": {
+      "shuru": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "lambai": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Table 2.1",
+     "card": "naap.talika",
+     "par": "",
+     "x": 32.0,
+     "y": 28.0125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "khaane": 7,
+      "panktiyan": 5,
+      "chaudai": 60,
+      "unchai": 5,
+      "aks": 2.1,
+      "naam": "",
+      "ikai": "",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 0,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 36,
+      "unchai": 4,
+      "aks": 2.2,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_t": 0,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Ruko ka nishaan",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 0.45,
+      "pal": 0,
+      "chakkar": 60,
+      "naam": "socho",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S3",
+   "title": "Table 2.1",
+   "key": "Chauthi row mein hamara Δt = 0.1 s hai.",
+   "covers": [
+    0,
+    1,
+    2
+   ],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Table 2.1. Beech mein BIE ki table, upar column ke naam; table ke upar hisaab ki jagah; daayein chhota position-time graph jisme har row ki chord P ki or khiskti; upar samay patti 4.0 s par. Table 2.1: BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row, safed khaane, kaale ank; aakhri column tikne par sunehra; Ruko ka nishaan: laal ashtkon 'Ruko' aur chhoti ghadi, laal-safed. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chauthi row mein hamara Δt = 0.1 s hai.",
+     "voice": "चौथी रो में हमारा डेल्टा टी बराबर ज़ीरो पॉइंट वन सेकंड है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo20-2",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         47.8
+        ],
+        [
+         83.8,
+         47.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Δt",
+       "wait": [
+        "Δt patti",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 0,
+        "dikhe": 0
+       },
+       "on": "Chauthi",
+       "ms": 1891
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 4,
+        "roshan_k": 1
+       },
+       "on": "Chauthi",
+       "ms": 1891
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.1,
+        "dikhe": 0
+       },
+       "on": "0",
+       "ms": 1891,
+       "dheere": true
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p4": "0.1 | 3.95 | 4.05 | | | | ",
+        "roshan_k": 3
+       },
+       "on": "hai",
+       "ms": 1891
+      }
+     ]
+    },
+    {
+     "roman": "Positions 4.93039 m aur 5.31441 m hain, farq 0.38402 m, aur average velocity 3.8402 m s⁻¹.",
+     "voice": "पोज़िशन्स फ़ोर पॉइंट नाइन थ्री ज़ीरो थ्री नाइन मीटर और फ़ाइव पॉइंट थ्री वन फ़ोर फ़ोर वन मीटर हैं, फ़र्क़ ज़ीरो पॉइंट थ्री एट फ़ोर ज़ीरो टू मीटर, और एवरेज वेलोसिटी थ्री पॉइंट एट फ़ोर ज़ीरो टू मीटर पर सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo20-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p4": "0.1 | 3.95 | 4.05 | 4.93039 | | | ",
+        "roshan_k": 4
+       },
+       "on": "93039",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | | ",
+        "roshan_k": 5
+       },
+       "on": "31441",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "Δx | = | 5.31441 − 4.93039 | = | 0.38402",
+        "p2": "Δx/Δt | = | 0.38402 ÷ 0.1 | = | 3.8402",
+        "roshan_p": 1,
+        "roshan_t": 5
+       },
+       "on": "farq",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | 0.38402 | ",
+        "roshan_k": 6
+       },
+       "on": "38402",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | 0.38402 | 3.8402",
+        "roshan_k": 7
+       },
+       "on": "8402",
+       "ms": 2600
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "8402",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Aakhri row mein Δt sirf 0.01 s hai, yaani 3.995 s se 4.005 s.",
+     "voice": "आख़िरी रो में डेल्टा टी सिर्फ़ ज़ीरो पॉइंट ज़ीरो वन सेकंड है, यानी थ्री पॉइंट नाइन नाइन फ़ाइव सेकंड से फ़ोर पॉइंट ज़ीरो ज़ीरो फ़ाइव सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo22-2",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         47.8
+        ],
+        [
+         83.8,
+         47.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sirf",
+       "wait": [
+        "Δt patti",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "",
+        "p2": "",
+        "roshan_p": 0,
+        "dikhe": 0
+       },
+       "on": "Aakhri",
+       "ms": 2582
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 5,
+        "roshan_k": 1
+       },
+       "on": "Aakhri",
+       "ms": 2582
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.01,
+        "dikhe": 0
+       },
+       "on": "01",
+       "ms": 2582,
+       "dheere": true
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | | | | | ",
+        "roshan_k": 2
+       },
+       "on": "995",
+       "ms": 2582
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | | | | ",
+        "roshan_k": 3
+       },
+       "on": "005",
+       "ms": 2582
+      }
+     ]
+    },
+    {
+     "roman": "Gaadi 5.100824 m se 5.139224 m tak khiski, toh Δx = 0.0384 m, aur ratio aaya 3.8400 m s⁻¹.",
+     "voice": "गाड़ी फ़ाइव पॉइंट वन ज़ीरो ज़ीरो एट टू फ़ोर मीटर से फ़ाइव पॉइंट वन थ्री नाइन टू टू फ़ोर मीटर तक खिसकी, तो डेल्टा एक्स बराबर ज़ीरो पॉइंट ज़ीरो थ्री एट फ़ोर मीटर, और रेशियो आया थ्री पॉइंट एट फ़ोर ज़ीरो ज़ीरो मीटर पर सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo22-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | | | ",
+        "roshan_k": 4
+       },
+       "on": "100824",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | | ",
+        "roshan_k": 5
+       },
+       "on": "139224",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "Δx | = | 5.139224 − 5.100824 | = | 0.0384",
+        "p2": "Δx/Δt | = | 0.0384 ÷ 0.01 | = | 3.8400",
+        "roshan_p": 1,
+        "roshan_t": 5
+       },
+       "on": "Δx",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | ",
+        "roshan_k": 6
+       },
+       "on": "0384",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.8400",
+        "roshan_k": 7
+       },
+       "on": "8400",
+       "ms": 2600
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "8400",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Har row mein hum wahi do kaam karte hain: subtraction se Δx, phir Δt se division; bas Δt har baar chhota hota gaya.",
+     "voice": "हर रो में हम वही दो काम करते हैं: सबट्रैक्शन से डेल्टा एक्स, फिर डेल्टा टी से डिवीज़न; बस डेल्टा टी हर बार छोटा होता गया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo24-5",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         47.8
+        ],
+        [
+         83.8,
+         47.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chhota",
+       "wait": [
+        "Δt patti",
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "Δx | = | x(t₂) | − | x(t₁)",
+        "p2": "Δx/Δt | = | Δx | ÷ | Δt",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 1,
+        "roshan_t": 4
+       },
+       "on": "subtraction",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 0,
+        "roshan_k": 6
+       },
+       "on": "subtraction",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 2,
+        "roshan_t": 4
+       },
+       "on": "division",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 7
+       },
+       "on": "division",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 0
+       },
+       "on": "bas",
+       "ms": 500
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 1
+       },
+       "on": "bas",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Ruko, pehle khud socho.",
+     "voice": "रुको, पहले ख़ुद सोचो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RUKO",
+       "do": "show",
+       "on": "Ruko",
+       "x": 50.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo24-5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Ruko",
+       "ms": 500
+      },
+      {
+       "thing": "Ruko ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "Ruko",
+       "ms": 500
+      },
+      {
+       "thing": "Ruko ka nishaan",
+       "maan": {
+        "pal": 3
+       },
+       "on": "pehle",
+       "ms": 1201,
+       "dheere": true
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 0,
+        "roshan_k": 7
+       },
+       "on": "socho",
+       "ms": 1201
+      }
+     ],
+     "names": [
+      {
+       "on": "Ruko",
+       "x": 81.0,
+       "y": 66.2
+      },
+      {
+       "on": "Ruko",
+       "x": 81.0,
+       "y": 75.5
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "daayein chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 81.0,
+     "y": 18.0,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 26,
+      "unchai": 10,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0.5,
+      "lamba": 1,
+      "ank": 0,
+      "ikai": "m/s",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.75,
+      "uncha": 4.21875,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  -  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4.25,
+      "uncha": 6.14125,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  +  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 10.7,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3.75,
+      "lambai": 0.5,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 0,
+      "rang": "green"
+     },
+     "jod": {
+      "shuru": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "lambai": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Table 2.1",
+     "card": "naap.talika",
+     "par": "",
+     "x": 32.0,
+     "y": 28.0125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "khaane": 7,
+      "panktiyan": 5,
+      "chaudai": 60,
+      "unchai": 5,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | Δx/Δt",
+      "ikai": "s | s | s | m | m | m | m s⁻¹",
+      "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | 3.92",
+      "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | 3.86",
+      "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | 3.845",
+      "p4": "0.1 | | | | | | ",
+      "p5": "0.01 | | | | | | ",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 3,
+      "roshan_k": 7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "chaudai": 36,
+      "unchai": 4,
+      "aks": 2.2,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "x(t₁) | = | 0.08 × 3.75³ | = | 4.21875",
+      "p2": "x(t₂) | = | 0.08 × 4.25³ | = | 6.14125",
+      "p3": "Δx | = | 6.14125 − 4.21875 | = | 1.9225",
+      "p4": "Δx/Δt | = | 1.9225 ÷ 0.5 | = | 3.845",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 4,
+      "roshan_t": 5,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Ruko ka nishaan",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 0.45,
+      "pal": 0,
+      "chakkar": 60,
+      "naam": "socho",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S4",
+   "title": "Limit ki patti",
+   "key": "Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis maan ki taraf ja rahe hain?",
+   "covers": [],
+   "place": "Limit ki patti",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Limit ki patti. Upar number line 3.80 se 3.95, ratio ka bindu us par; jab line kahe tab 3.84 par sunehra nishaan; neeche Δt ki hari patti jo 0 ke nishaan ki or sikudti. Δt patti: samay ki rekha par do nishaanon ke beech ki patti, hari; Ratio ka bindu: number line par chalta chhota gola, upar uska number (Δx/Δt), safed; Limit ka nishaan: number line par khada nishaan, upar 3.84, sunehra. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis maan ki taraf ja rahe hain?",
+     "voice": "आख़िरी कॉलम के नंबर थ्री पॉइंट नाइन टू, थ्री पॉइंट एट सिक्स, थ्री पॉइंट एट फ़ोर फ़ाइव, थ्री पॉइंट एट फ़ोर ज़ीरो टू, थ्री पॉइंट एट फ़ोर ज़ीरो ज़ीरो किस मान की तरफ़ जा रहे हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 1
+       },
+       "on": "86",
+       "ms": 600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.5
+       },
+       "on": "845",
+       "ms": 600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.1
+       },
+       "on": "8402",
+       "ms": 600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.01
+       },
+       "on": "8400",
+       "ms": 600,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "number line",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 16.875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 3.8,
+      "tak": 3.95,
+      "kadam": 0.01,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "m s⁻¹",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt ki rekha",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 37.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 0,
+      "tak": 2,
+      "kadam": 0.5,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "Δt (s)",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "Δt ki rekha",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 0,
+      "lambai": 2,
+      "mota": 2.6,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Ratio ka bindu",
+     "card": "naap.bindu",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.92,
+      "uncha": 0,
+      "naam": "Δx/Δt",
+      "ank": 0,
+      "bada": 1.2,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": "3.84 + 0.02 * pow( r0 , 2)",
+       "refs": [
+        [
+         "Δt patti",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Limit ka nishaan",
+     "card": "naap.nishan",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3.84,
+      "naam": "",
+      "ank": 1,
+      "lamba": 5,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S5",
+   "title": "Table 2.1",
+   "key": "Aur Δt = 0.001 s ki agli row mein, kya theek wahi maan aayega?",
+   "covers": [],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Table 2.1. Beech mein BIE ki table, upar column ke naam; table ke upar hisaab ki jagah; daayein chhota position-time graph jisme har row ki chord P ki or khiskti; upar samay patti 4.0 s par. Table 2.1: BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row, safed khaane, kaale ank; aakhri column tikne par sunehra; Ruko ka nishaan: laal ashtkon 'Ruko' aur chhoti ghadi, laal-safed. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur Δt = 0.001 s ki agli row mein, kya theek wahi maan aayega?",
+     "voice": "और डेल्टा टी बराबर ज़ीरो पॉइंट ज़ीरो ज़ीरो वन सेकंड की अगली रो में, क्या ठीक वही मान आएगा?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Ruko ka nishaan",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Aur",
+       "ms": 500
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "panktiyan": 6,
+        "p6": "0.001 | 3.9995 | 4.0005 | | | | ",
+        "roshan_p": 6,
+        "roshan_k": 1
+       },
+       "on": "001",
+       "ms": 2582
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.001
+       },
+       "on": "001",
+       "ms": 2582,
+       "dheere": true
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_k": 7
+       },
+       "on": "maan",
+       "ms": 2582
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "daayein chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 81.0,
+     "y": 18.0,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 26,
+      "unchai": 10,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0.01,
+      "lamba": 1,
+      "ank": 0,
+      "ikai": "m/s",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.995,
+      "uncha": 5.100823990000001,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  -  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4.005,
+      "uncha": 5.1392240099999995,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  +  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 10.7,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3.995,
+      "lambai": 0.01,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 0,
+      "rang": "green"
+     },
+     "jod": {
+      "shuru": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "lambai": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Table 2.1",
+     "card": "naap.talika",
+     "par": "",
+     "x": 32.0,
+     "y": 28.0125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "khaane": 7,
+      "panktiyan": 5,
+      "chaudai": 60,
+      "unchai": 5,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | Δx/Δt",
+      "ikai": "s | s | s | m | m | m | m s⁻¹",
+      "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | 3.92",
+      "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | 3.86",
+      "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | 3.845",
+      "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | 0.38402 | 3.8402",
+      "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.8400",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 36,
+      "unchai": 4,
+      "aks": 2.2,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "Δx | = | x(t₂) | − | x(t₁)",
+      "p2": "Δx/Δt | = | Δx | ÷ | Δt",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 2,
+      "roshan_t": 4,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Ruko ka nishaan",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 0.45,
+      "pal": 3,
+      "chakkar": 60,
+      "naam": "socho",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S6",
+   "title": "Limit ki patti",
+   "key": "Aapne socha hoga ki yeh number 3.84 ki taraf ja rahe hain, aur yeh bilkul sahi hai.",
+   "covers": [],
+   "place": "Limit ki patti",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Limit ki patti. Upar number line 3.80 se 3.95, ratio ka bindu us par; jab line kahe tab 3.84 par sunehra nishaan; neeche Δt ki hari patti jo 0 ke nishaan ki or sikudti. Δt patti: samay ki rekha par do nishaanon ke beech ki patti, hari; Ratio ka bindu: number line par chalta chhota gola, upar uska number (Δx/Δt), safed; Limit ka nishaan: number line par khada nishaan, upar 3.84, sunehra. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aapne socha hoga ki yeh number 3.84 ki taraf ja rahe hain, aur yeh bilkul sahi hai.",
+     "voice": "आपने सोचा होगा कि ये नंबर थ्री पॉइंट एट फ़ोर की तरफ़ जा रहे हैं, और ये बिल्कुल सही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo28-0",
+       "kind": "ring",
+       "points": [
+        [
+         31.3,
+         30.0
+        ],
+        [
+         34.1,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "number",
+       "wait": [
+        "Ratio ka bindu",
+        "Δt patti",
+        "Δt ki rekha",
+        "number line"
+       ]
+      },
+      {
+       "id": "karo28-2",
+       "kind": "icon",
+       "points": [
+        [
+         31.3,
+         36.6
+        ]
+       ],
+       "style": "gold",
+       "on": "sahi",
+       "icon": "check",
+       "size": 5,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Limit ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "84",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "roman": "Par Δt = 0.001 s par average velocity 3.84000002 m s⁻¹ aati hai: 3.84 ke aur paas, phir bhi theek 3.84 nahi.",
+     "voice": "पर डेल्टा टी बराबर ज़ीरो पॉइंट ज़ीरो ज़ीरो वन सेकंड पर एवरेज वेलोसिटी थ्री पॉइंट एट फ़ोर ज़ीरो ज़ीरो ज़ीरो ज़ीरो ज़ीरो टू मीटर पर सेकंड आती है: थ्री पॉइंट एट फ़ोर के और पास, फिर भी ठीक थ्री पॉइंट एट फ़ोर नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo29-2",
+       "kind": "text",
+       "points": [
+        [
+         58.0,
+         41.0
+        ]
+       ],
+       "text": "3.84000002",
+       "style": "ink",
+       "on": "paas"
+      },
+      {
+       "id": "karo29-3",
+       "kind": "measure",
+       "points": [
+        [
+         50.0,
+         30.0
+        ],
+        [
+         58.0,
+         30.0
+        ]
+       ],
+       "text": "0.00000002",
+       "style": "gold",
+       "on": "nahi",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo28-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo28-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.001
+       },
+       "on": "001",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "number line",
+       "maan": {
+        "se": 3.8399999,
+        "tak": 3.8400001,
+        "ank": 0
+       },
+       "on": "average",
+       "ms": 2600
+      }
+     ]
+    },
+    {
+     "roman": "Is gaadi ke liye har asli Δt par average thoda sa upar hi rehta hai; theek 3.84 sirf limit mein milta hai.",
+     "voice": "इस गाड़ी के लिए हर असली डेल्टा टी पर एवरेज थोड़ा सा ऊपर ही रहता है; ठीक थ्री पॉइंट एट फ़ोर सिर्फ़ लिमिट में मिलता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo30-3",
+       "kind": "text",
+       "points": [
+        [
+         31.3,
+         41.0
+        ]
+       ],
+       "text": "thoda sa upar",
+       "style": "ink",
+       "on": "rehta"
+      },
+      {
+       "id": "karo30-5",
+       "kind": "ring",
+       "points": [
+        [
+         31.3,
+         25.6
+        ],
+        [
+         34.1,
+         25.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "limit",
+       "wait": [
+        "Limit ka nishaan",
+        "number line"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo29-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo29-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "number line",
+       "maan": {
+        "se": 3.8,
+        "tak": 3.95,
+        "ank": 1
+       },
+       "on": "Is",
+       "ms": 2600
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 2
+       },
+       "on": "Is",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.01
+       },
+       "on": "upar",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "Limit ka nishaan",
+       "maan": {
+        "naam": "limit"
+       },
+       "on": "limit",
+       "ms": 2600
+      }
+     ],
+     "names": [
+      {
+       "on": "limit",
+       "x": 31.3,
+       "y": 25.6
+      },
+      {
+       "on": "limit",
+       "x": 31.3,
+       "y": 15.8
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "number line",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 16.875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 3.8,
+      "tak": 3.95,
+      "kadam": 0.01,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "m s⁻¹",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt ki rekha",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 37.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 0,
+      "tak": 2,
+      "kadam": 0.5,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "Δt (s)",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "Δt ki rekha",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 0,
+      "lambai": 0.01,
+      "mota": 2.6,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Ratio ka bindu",
+     "card": "naap.bindu",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.8400019999999997,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 1.2,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": "3.84 + 0.02 * pow( r0 , 2)",
+       "refs": [
+        [
+         "Δt patti",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Limit ka nishaan",
+     "card": "naap.nishan",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 3.84,
+      "naam": "",
+      "ank": 1,
+      "lamba": 5,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S7",
+   "title": "Table 2.1",
+   "key": "Table ne dikhaya ki Δt 2.0 s se ghatkar 0.010 s tak aaya.",
+   "covers": [
+    3
+   ],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Table 2.1. Beech mein BIE ki table, upar column ke naam; table ke upar hisaab ki jagah; daayein chhota position-time graph jisme har row ki chord P ki or khiskti; upar samay patti 4.0 s par. Table 2.1: BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row, safed khaane, kaale ank; aakhri column tikne par sunehra; Ruko ka nishaan: laal ashtkon 'Ruko' aur chhoti ghadi, laal-safed. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Table ne dikhaya ki Δt 2.0 s se ghatkar 0.010 s tak aaya.",
+     "voice": "टेबल ने दिखाया कि डेल्टा टी टू पॉइंट ज़ीरो सेकंड से घटकर ज़ीरो पॉइंट ज़ीरो वन ज़ीरो सेकंड तक आया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo31-4",
+       "kind": "text",
+       "points": [
+        [
+         81.0,
+         58.8
+        ]
+       ],
+       "text": "2.0 s → 0.010 s",
+       "style": "ink",
+       "on": "010"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "panktiyan": 5,
+        "p6": "",
+        "roshan_p": 1,
+        "roshan_k": 1
+       },
+       "on": "Table",
+       "ms": 2444
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 2
+       },
+       "on": "Table",
+       "ms": 2444,
+       "dheere": true
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 5
+       },
+       "on": "ghatkar",
+       "ms": 2444
+      },
+      {
+       "thing": "Chord",
+       "maan": {
+        "gap": 0.01
+       },
+       "on": "ghatkar",
+       "ms": 2444,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "Table",
+       "x": 32.0,
+       "y": 49.8
+      },
+      {
+       "on": "Table",
+       "x": 32.0,
+       "y": 22.5
+      },
+      {
+       "on": "Table",
+       "x": 32.0,
+       "y": 77.1
+      }
+     ]
+    },
+    {
+     "roman": "Saath hi average velocity 3.84 m s⁻¹ ke paas pahunchti gayi.",
+     "voice": "साथ ही एवरेज वेलोसिटी थ्री पॉइंट एट फ़ोर मीटर पर सेकंड के पास पहुँचती गई।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo32-2",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         36.3
+        ],
+        [
+         83.8,
+         36.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paas",
+       "wait": [
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo31-4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 0,
+        "roshan_k": 7
+       },
+       "on": "average",
+       "ms": 2168
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 1,
+        "p1": "Δx/Δt | → | 3.84 m s⁻¹",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 1,
+        "roshan_t": 3
+       },
+       "on": "84",
+       "ms": 2168
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "daayein chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 81.0,
+     "y": 18.0,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 26,
+      "unchai": 10,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0.001,
+      "lamba": 1,
+      "ank": 0,
+      "ikai": "m/s",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.9995,
+      "uncha": 5.118080239989999,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  -  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4.0005,
+      "uncha": 5.12192024001,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  +  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 10.7,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3.9995,
+      "lambai": 0.001,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 0,
+      "rang": "green"
+     },
+     "jod": {
+      "shuru": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "lambai": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Table 2.1",
+     "card": "naap.talika",
+     "par": "",
+     "x": 32.0,
+     "y": 28.0125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "khaane": 7,
+      "panktiyan": 6,
+      "chaudai": 60,
+      "unchai": 5,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | Δx/Δt",
+      "ikai": "s | s | s | m | m | m | m s⁻¹",
+      "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | 3.92",
+      "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | 3.86",
+      "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | 3.845",
+      "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | 0.38402 | 3.8402",
+      "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.8400",
+      "p6": "0.001 | 3.9995 | 4.0005 | | | | ",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 6,
+      "roshan_k": 7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 36,
+      "unchai": 4,
+      "aks": 2.2,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "Δx | = | x(t₂) | − | x(t₁)",
+      "p2": "Δx/Δt | = | Δx | ÷ | Δt",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 2,
+      "roshan_t": 4,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Ruko ka nishaan",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 0.45,
+      "pal": 3,
+      "chakkar": 60,
+      "naam": "socho",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S8",
+   "title": "Camera wali sadak",
+   "key": "Camera ke click jitne paas aaye, number utna hi 3.84 par jamta gaya.",
+   "covers": [
+    3
+   ],
+   "place": "Camera wali sadak",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph in natural daylight of a quiet straight two-lane road in a clean Indian suburb, seen exactly from the side at road level from a short distance, everything sharp, natural colour. The road runs straight from the left edge to the right edge across the middle of the picture (grey asphalt from y 44 % to y 62 %), with a thin white edge line. A small red hatchback car (about 4 m long), seen exactly from the side and facing right, stands on the near lane, its body from x 20 % to x 38 % and its wheels on the road at y 60 %: whole, fully in view, with nothing in front of it; the road ahead of it, up to the right edge, is open and empty. On the far side of the road, on a grass verge, one black camera on a black tripod stands at x 80 % (camera head at y 34 %, feet at y 43 %), pointing across the road. Behind the far verge are low trees and a low wall, with open pale sky above (y 0 to 24 %), plain and empty. The near side, from the road's edge at y 62 % down to the bottom of the picture, is a plain smooth grey concrete footpath, completely empty. Where each name of this picture sits (BIE draws every mark later, keep these places plain): Camera at the camera head x 80 % y 34 %; do photo mein gaadi ka khiskaav and gaadi ka khiskaav in the empty sky at x 50 % y 12 %; on the empty footpath a time strip at y 70 % with 3 s at x 31 %, 4 s at x 50 % and 5 s at x 69 % (camera ki do click at x 31 % and x 69 %, click ka 4 s ki or paas aana at x 44 %, click ke beech ka gap and click ka beech ka gap at x 50 % y 66 %); Average ka number and tika hua number at x 50 % y 79 %. No people, no other vehicles, no poles, signs or trees in front of the road or the car. No text, no letters, no numbers, no number-plate characters, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Camera ke click jitne paas aaye, number utna hi 3.84 par jamta gaya.",
+     "voice": "कैमरे के क्लिक जितने पास आए, नंबर उतना ही थ्री पॉइंट एट फ़ोर पर जमता गया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo33-0",
+       "kind": "ring",
+       "points": [
+        [
+         80.1,
+         36.7
+        ],
+        [
+         84.1,
+         36.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Camera"
+      },
+      {
+       "id": "karo33-4",
+       "kind": "ring",
+       "points": [
+        [
+         60.5,
+         15.0
+        ],
+        [
+         63.3,
+         15.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "jamta",
+       "wait": [
+        "Average ka number",
+        "click ke beech ka gap",
+        "samay patti"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "click ke beech ka gap",
+       "maan": {
+        "shuru": 3.5,
+        "lambai": 1
+       },
+       "on": "click",
+       "ms": 2444,
+       "dheere": true
+      },
+      {
+       "thing": "click ke beech ka gap",
+       "maan": {
+        "shuru": 3.95,
+        "lambai": 0.1
+       },
+       "on": "paas",
+       "ms": 2444,
+       "dheere": true
+      },
+      {
+       "thing": "click ke beech ka gap",
+       "maan": {
+        "shuru": 3.995,
+        "lambai": 0.01
+       },
+       "on": "aaye",
+       "ms": 2444,
+       "dheere": true
+      }
+     ],
+     "names": [
+      {
+       "on": "Camera",
+       "x": 80.1,
+       "y": 36.7
+      },
+      {
+       "on": "click",
+       "x": 32.5,
+       "y": 72.0
+      },
+      {
+       "on": "click",
+       "x": 67.5,
+       "y": 72.0
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "samay patti",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 40.5,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 2,
+      "tak": 6,
+      "kadam": 1,
+      "chaudai": 70,
+      "ank": 1,
+      "naam": "t (s)",
+      "rang": "ink"
+     }
+    },
+    {
+     "naam": "click ke beech ka gap",
+     "card": "naap.patti",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3,
+      "lambai": 2,
+      "mota": 2.2,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "pehla click",
+     "card": "naap.bindu",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.0,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 1.3,
+      "rang": "red",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "click ke beech ka gap",
+         "shuru"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "doosra click",
+     "card": "naap.bindu",
+     "par": "samay patti",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 5.0,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 1.3,
+      "rang": "red",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1 ",
+       "refs": [
+        [
+         "click ke beech ka gap",
+         "shuru"
+        ],
+        [
+         "click ke beech ka gap",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Average ka number",
+     "card": "naap.bhaag",
+     "par": "",
+     "x": 50.0,
+     "y": 8.4375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 0.75,
+      "upar_naam": "Δx",
+      "neeche_naam": "Δt",
+      "upar": 7.84,
+      "neeche": 2.0,
+      "upar_ikai": "m",
+      "neeche_ikai": "s",
+      "ikai": "m s⁻¹",
+      "jawab": 1,
+      "rang": "gold"
+     },
+     "jod": {
+      "upar": {
+       "e": "3.84 *  r0  + 0.02 * pow( r1 , 3)",
+       "refs": [
+        [
+         "click ke beech ka gap",
+         "lambai"
+        ],
+        [
+         "click ke beech ka gap",
+         "lambai"
+        ]
+       ]
+      },
+      "neeche": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "click ke beech ka gap",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      25.6,
+      46.9,
+      33.4,
+      56.9
+     ]
+    ],
+    "subject": [
+     25.6,
+     46.9,
+     33.4,
+     56.9
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Limit ki patti",
+   "key": "Is tike hue maan ko limiting value kehte hain: woh maan jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+   "covers": [
+    3
+   ],
+   "place": "Limit ki patti",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Limit ki patti. Upar number line 3.80 se 3.95, ratio ka bindu us par; jab line kahe tab 3.84 par sunehra nishaan; neeche Δt ki hari patti jo 0 ke nishaan ki or sikudti. Δt patti: samay ki rekha par do nishaanon ke beech ki patti, hari; Ratio ka bindu: number line par chalta chhota gola, upar uska number (Δx/Δt), safed; Limit ka nishaan: number line par khada nishaan, upar 3.84, sunehra. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is tike hue maan ko limiting value kehte hain: woh maan jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+     "voice": "इस टिके हुए मान को लिमिटिंग वैल्यू कहते हैं: वो मान जिसके पास रेशियो पहुँचता है, जब डेल्टा टी ज़ीरो की तरफ़ जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "LIMITING VALUE",
+       "do": "show",
+       "on": "limiting",
+       "x": 62.0,
+       "y": 9.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo34-1",
+       "kind": "ring",
+       "points": [
+        [
+         31.3,
+         25.6
+        ],
+        [
+         34.1,
+         25.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "limiting",
+       "wait": [
+        "Limit ka nishaan",
+        "number line"
+       ]
+      },
+      {
+       "id": "karo34-3",
+       "kind": "ring",
+       "points": [
+        [
+         31.3,
+         30.0
+        ],
+        [
+         34.1,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ratio",
+       "wait": [
+        "Ratio ka bindu",
+        "Δt patti",
+        "Δt ki rekha",
+        "number line"
+       ]
+      },
+      {
+       "id": "karo34-5",
+       "kind": "text",
+       "points": [
+        [
+         4.8,
+         53.7
+        ]
+       ],
+       "text": "Δt → 0",
+       "style": "ink",
+       "on": "zero"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 2
+       },
+       "on": "woh",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "Δt patti",
+       "maan": {
+        "lambai": 0.001
+       },
+       "on": "zero",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "number line",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 16.875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 3.8,
+      "tak": 3.95,
+      "kadam": 0.01,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "m s⁻¹",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt ki rekha",
+     "card": "naap.rekha",
+     "par": "",
+     "x": 50.0,
+     "y": 37.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "se": 0,
+      "tak": 2,
+      "kadam": 0.5,
+      "chaudai": 80,
+      "ank": 1,
+      "naam": "Δt (s)",
+      "rang": "white"
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "Δt ki rekha",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 0,
+      "lambai": 0.01,
+      "mota": 2.6,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 1,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Ratio ka bindu",
+     "card": "naap.bindu",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.8400019999999997,
+      "uncha": 0,
+      "naam": "",
+      "ank": 0,
+      "bada": 1.2,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": "3.84 + 0.02 * pow( r0 , 2)",
+       "refs": [
+        [
+         "Δt patti",
+         "lambai"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Limit ka nishaan",
+     "card": "naap.nishan",
+     "par": "number line",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.84,
+      "naam": "limit",
+      "ank": 1,
+      "lamba": 5,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S10",
+   "title": "Position-time graph",
+   "key": "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ka maan hai.",
+   "covers": [
+    3
+   ],
+   "place": "Position-time graph",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Position-time graph. BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho. Curve: x = 0.08 t³ ka curve, aage tez chadhta, neela; P: curve par bindu (4 s, 5.12 m), kaala bindu, label P; P₁ aur P₂: curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m), amber bindu; Q₁ aur Q₂: curve par do bindu: Q₁ (3.5 s, 3.43 m), Q₂ (4.5 s, 7.29 m), amber bindu; Chord: curve ke do bindu jodti seedhi rekha (secant), amber; Tangent: P par curve ko bas chhooti seedhi rekha, sire T₁ (neeche-baayein) aur T₂ (upar-daayein), baingani. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ka maan hai.",
+     "voice": "तो टी बराबर फ़ोर पॉइंट ज़ीरो सेकंड पर गाड़ी की वेलोसिटी थ्री पॉइंट एट फ़ोर मीटर पर सेकंड है, और यही उस पल डी एक्स बाय डी टी का मान है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo35-4",
+       "kind": "ring",
+       "points": [
+        [
+         67.3,
+         59.2
+        ],
+        [
+         70.1,
+         59.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "84",
+       "wait": [
+        "Tangent",
+        "graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "2 s ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Toh",
+       "ms": 500
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "t | = | 4.0 s",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "roshan_p": 1,
+        "roshan_t": 3
+       },
+       "on": "Toh",
+       "ms": 2600
+      },
+      {
+       "thing": "P",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "4",
+       "ms": 500
+      },
+      {
+       "thing": "Tangent",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "velocity",
+       "ms": 500
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p2": "v | = | 3.84 m s⁻¹",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "84",
+       "ms": 900
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p3": "v | = | dx/dt",
+        "roshan_p": 3,
+        "roshan_t": 3
+       },
+       "on": "dx",
+       "ms": 900
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 60.0,
+     "y": 25.9875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 44,
+      "unchai": 30,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 0,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Tangent",
+     "card": "naap.jeeva",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0,
+      "lamba": 1.2,
+      "ank": 1,
+      "ikai": "m/s",
+      "rang": "purple"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 4.0,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 1,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0 , 3)",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "2 s ka bindu",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 2,
+      "uncha": 0.64,
+      "naam": "(2 s, 0.64 m)",
+      "ank": 0,
+      "bada": 1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "chaudai": 32,
+      "unchai": 5,
+      "aks": 3.4,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "x | = | 0.08 | t³",
+      "p2": "t³ | = | t × t × t | (cube)",
+      "p3": "2³ | = | 2 × 2 × 2 | = | 8",
+      "p4": "x | = | 0.08 × 8 | = | 0.64 m",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 4,
+      "roshan_t": 5,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "chhoti table",
+     "card": "naap.talika",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "khaane": 4,
+      "panktiyan": 3,
+      "chaudai": 32,
+      "unchai": 4.6,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | Δx/Δt",
+      "ikai": "s | s | s | m s⁻¹",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 0,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S11",
+   "title": "Table 2.1",
+   "key": "Dhyan do, aakhri row ka 3.8400 bhi 0.01 s ka ek average hi hai.",
+   "covers": [
+    3
+   ],
+   "place": "Table 2.1",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Table 2.1. Beech mein BIE ki table, upar column ke naam; table ke upar hisaab ki jagah; daayein chhota position-time graph jisme har row ki chord P ki or khiskti; upar samay patti 4.0 s par. Table 2.1: BIE ki apni table: saat column Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); paanch row aur ek agli row, safed khaane, kaale ank; aakhri column tikne par sunehra; Ruko ka nishaan: laal ashtkon 'Ruko' aur chhoti ghadi, laal-safed. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dhyan do, aakhri row ka 3.8400 bhi 0.01 s ka ek average hi hai.",
+     "voice": "ध्यान दो, आख़िरी रो का थ्री पॉइंट एट फ़ोर ज़ीरो ज़ीरो भी ज़ीरो पॉइंट ज़ीरो वन सेकंड का एक एवरेज ही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo36-5",
+       "kind": "ring",
+       "points": [
+        [
+         81.0,
+         36.3
+        ],
+        [
+         83.8,
+         36.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "average",
+       "wait": [
+        "Chord",
+        "daayein chhota graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "",
+        "roshan_p": 0
+       },
+       "on": "Dhyan",
+       "ms": 2582
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "roshan_p": 5,
+        "roshan_k": 0
+       },
+       "on": "aakhri",
+       "ms": 2582
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "Δt | = | 0.01 s",
+        "p2": "Δx/Δt | = | 3.8400 | (average)",
+        "roshan_p": 2,
+        "roshan_t": 3
+       },
+       "on": "8400",
+       "ms": 2582
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 1,
+        "roshan_t": 3
+       },
+       "on": "01",
+       "ms": 2582
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_p": 2,
+        "roshan_t": 4
+       },
+       "on": "average",
+       "ms": 2582
+      }
+     ]
+    },
+    {
+     "roman": "Poore ankon tak nikaalo toh yeh 3.840002 aata hai; table mein ise round karke chhota kar diya gaya hai.",
+     "voice": "पूरे अंकों तक निकालो तो ये थ्री पॉइंट एट फ़ोर ज़ीरो ज़ीरो ज़ीरो टू आता है; टेबल में इसे राउंड करके छोटा कर दिया गया है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo36-5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.840002",
+        "roshan_p": 5,
+        "roshan_k": 7
+       },
+       "on": "840002",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "p1": "3.840002 | → | 3.8400",
+        "p2": "",
+        "roshan_p": 1,
+        "roshan_t": 1
+       },
+       "on": "840002",
+       "ms": 2600
+      },
+      {
+       "thing": "Sutra",
+       "maan": {
+        "roshan_t": 3
+       },
+       "on": "round",
+       "ms": 2600
+      },
+      {
+       "thing": "Table 2.1",
+       "maan": {
+        "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.8400"
+       },
+       "on": "round",
+       "ms": 2600
+      }
+     ],
+     "names": [
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 49.8
+      },
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 22.5
+      },
+      {
+       "on": "table",
+       "x": 32.0,
+       "y": 77.1
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "daayein chhota graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 81.0,
+     "y": 18.0,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 2,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 26,
+      "unchai": 10,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 2,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Chord",
+     "card": "naap.jeeva",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0.01,
+      "lamba": 1,
+      "ank": 0,
+      "ikai": "m/s",
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 0.9,
+      "rang": "white",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "P₁",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 3.995,
+      "uncha": 5.100823990000001,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  -  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "P₂",
+     "card": "naap.bindu",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4.005,
+      "uncha": 5.1392240099999995,
+      "naam": "",
+      "ank": 0,
+      "bada": 0.8,
+      "rang": "gold",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0  +  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0  +  r1  / 2, 3)",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Δt patti",
+     "card": "naap.patti",
+     "par": "daayein chhota graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 10.7,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "shuru": 3.995,
+      "lambai": 0.01,
+      "mota": 1.4,
+      "naam": "Δt",
+      "ikai": "s",
+      "ank": 0,
+      "rang": "green"
+     },
+     "jod": {
+      "shuru": {
+       "e": " r0  -  r1  / 2",
+       "refs": [
+        [
+         "Chord",
+         "beech"
+        ],
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      },
+      "lambai": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Chord",
+         "gap"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "Table 2.1",
+     "card": "naap.talika",
+     "par": "",
+     "x": 32.0,
+     "y": 28.0125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "khaane": 7,
+      "panktiyan": 5,
+      "chaudai": 60,
+      "unchai": 5,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂) | Δx | Δx/Δt",
+      "ikai": "s | s | s | m | m | m | m s⁻¹",
+      "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0 | 7.84 | 3.92",
+      "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29 | 3.86 | 3.86",
+      "p3": "0.5 | 3.75 | 4.25 | 4.21875 | 6.14125 | 1.9225 | 3.845",
+      "p4": "0.1 | 3.95 | 4.05 | 4.93039 | 5.31441 | 0.38402 | 3.8402",
+      "p5": "0.01 | 3.995 | 4.005 | 5.100824 | 5.139224 | 0.0384 | 3.8400",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "chaudai": 36,
+      "unchai": 4,
+      "aks": 2.2,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "Δx/Δt | → | 3.84 m s⁻¹",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 1,
+      "roshan_t": 3,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Ruko ka nishaan",
+     "card": "naap.ghadi",
+     "par": "",
+     "x": 81.0,
+     "y": 37.2375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 0.45,
+      "pal": 3,
+      "chakkar": 60,
+      "naam": "socho",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S12",
+   "title": "Gaadi ka dashboard",
+   "key": "Kya 3.84 m s⁻¹ ka jawab theek lagta hai?",
+   "covers": [
+    3
+   ],
+   "place": "Gaadi ka dashboard",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph from inside a small red hatchback car, taken from between the two front seats, looking straight ahead at the dashboard and out through the windscreen, natural daylight, everything sharp, natural colour. Through the windscreen (the upper part, y 4 % to y 44 %): a straight clean city road going ahead into the distance with dashed white lane marks, its lanes empty, and close on the left roadside one traffic signal on a black pole: a black signal box from x 14 % to x 22 % and y 8 % to y 36 % with three round lamps one above the other, the top red lamp dark, the middle amber lamp dark and the bottom green lamp lit; nothing in front of the signal. The short red bonnet of the car shows at the bottom of the windscreen (y 38 % to y 44 %). The dashboard below is matte dark grey. In its middle, exactly face-on to the camera, one single large round analog speedometer dial, a perfect circle centred at x 50 % y 64 % and about 26 % of the picture tall (from y 51 % to y 77 %): a black face, a ring of white tick marks along a 240-degree arc from the lower left over the top to the lower right, no numerals, a small round hub at the centre and one thin red needle from the hub pointing at the first tick at the lower left (zero). Nothing in front of the dial; no steering wheel in front of it (the steering wheel is out of view). Where each name of this picture sits: Speedometer at the dial's centre x 50 % y 64 %; Traffic signal at its green lamp, x 18 % y 30 %. The bottom 18 % of the picture is plain dark dashboard. No people, no hands. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "traffic_signal",
+      "name": "Traffic signal",
+      "looks": "black signal box with three round lamps, red and amber dark, the bottom green lamp lit",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "speedometer",
+      "name": "Speedometer",
+      "looks": "the thin red needle of the speedometer with its round hub, from the dial's centre down-left to the zero tick (the box is centred on the hub, the needle's pivot)",
+      "seen": "front",
+      "state": 0,
+      "hide": true
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kya 3.84 m s⁻¹ ka jawab theek lagta hai?",
+     "voice": "क्या थ्री पॉइंट एट फ़ोर मीटर पर सेकंड का जवाब ठीक लगता है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo38-0",
+       "kind": "ring",
+       "points": [
+        [
+         45.7,
+         71.6
+        ],
+        [
+         48.5,
+         71.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "theek",
+       "wait": [
+        "Speedometer"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki raftaar.",
+     "voice": "हाँ, थ्री पॉइंट एट फ़ोर मीटर पर सेकंड ठीक लगता है: ये लगभग थर्टीन पॉइंट एट किलोमीटर पर घंटा है, जैसे अभी-अभी चल पड़ी गाड़ी की रफ़्तार।",
+     "pins": [
+      {
+       "label": "3.84 m s⁻¹ ≈ 13.8 km/h",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "traffic_signal",
+       "do": "glow",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo39-3",
+       "kind": "ring",
+       "points": [
+        [
+         45.1,
+         68.8
+        ],
+        [
+         47.9,
+         68.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "raftaar",
+       "wait": [
+        "Speedometer"
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo38-0",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Speedometer",
+       "maan": {
+        "maan": 13.8
+       },
+       "on": "13",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Speedometer",
+     "card": "naap.meter",
+     "par": "",
+     "x": 49.8,
+     "y": 37.9125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 0.85,
+      "maan": 0,
+      "se": 0,
+      "tak": 160,
+      "kadam": 20,
+      "ikai": "km/h",
+      "naam": "",
+      "rang": "red"
+     }
+    }
+   ],
+   "whole": true,
+   "frame": {
+    "things": [
+     [
+      40.8,
+      51.1,
+      58.8,
+      83.6
+     ],
+     [
+      17.7,
+      13.9,
+      21.1,
+      19.7
+     ],
+     [
+      15.6,
+      3.0,
+      23.0,
+      30.0
+     ]
+    ],
+    "subject": [
+     17.7,
+     13.9,
+     58.8,
+     83.6
+    ]
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Position-time graph",
+   "key": "Isi tarah aap kisi bhi pal ke liye aisi table banakar gaadi ki us pal ki velocity nikaal sakte ho.",
+   "covers": [
+    3
+   ],
+   "place": "Position-time graph",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Position-time graph. BIE ka apna graph (kitaab ki Fig. 2.1 jaisa): baayein khadi axis x(m) 0–20 m, neeche leti axis t(s) 2–6 s; beech mein neela curve; curve par P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P se baingani tangent, sire T₁ aur T₂; kone mein chhota camera jab click ki baat ho. Curve: x = 0.08 t³ ka curve, aage tez chadhta, neela; P: curve par bindu (4 s, 5.12 m), kaala bindu, label P; P₁ aur P₂: curve par do bindu: P₁ (3 s, 2.16 m), P₂ (5 s, 10.0 m), amber bindu; Q₁ aur Q₂: curve par do bindu: Q₁ (3.5 s, 3.43 m), Q₂ (4.5 s, 7.29 m), amber bindu; Chord: curve ke do bindu jodti seedhi rekha (secant), amber; Tangent: P par curve ko bas chhooti seedhi rekha, sire T₁ (neeche-baayein) aur T₂ (upar-daayein), baingani. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Isi tarah aap kisi bhi pal ke liye aisi table banakar gaadi ki us pal ki velocity nikaal sakte ho.",
+     "voice": "इसी तरह आप किसी भी पल के लिए ऐसी टेबल बनाकर गाड़ी की उस पल की वेलोसिटी निकाल सकते हो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo40-4",
+       "kind": "ring",
+       "points": [
+        [
+         74.7,
+         46.2
+        ],
+        [
+         77.5,
+         46.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "velocity",
+       "wait": [
+        "Tangent",
+        "graph"
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Sutra",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "Isi",
+       "ms": 500
+      },
+      {
+       "thing": "Tangent",
+       "maan": {
+        "beech": 5
+       },
+       "on": "kisi",
+       "ms": 2600,
+       "dheere": true
+      },
+      {
+       "thing": "chhoti table",
+       "maan": {
+        "dikhe": 1,
+        "p1": "1.0 | 4.5 | 5.5 | 6.02",
+        "p2": "0.1 | 4.95 | 5.05 | 6.0002",
+        "p3": "0.01 | 4.995 | 5.005 | 6.000002"
+       },
+       "on": "table",
+       "ms": 2600
+      },
+      {
+       "thing": "chhoti table",
+       "maan": {
+        "roshan_k": 4
+       },
+       "on": "velocity",
+       "ms": 2600
+      }
+     ],
+     "names": [
+      {
+       "on": "table",
+       "x": 19.0,
+       "y": 35.9
+      },
+      {
+       "on": "table",
+       "x": 19.0,
+       "y": 18.5
+      },
+      {
+       "on": "table",
+       "x": 19.0,
+       "y": 53.3
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "graph",
+     "card": "naap.graph",
+     "par": "",
+     "x": 60.0,
+     "y": 25.9875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "x_se": 0,
+      "x_tak": 6,
+      "x_kadam": 1,
+      "y_se": 0,
+      "y_tak": 20,
+      "y_kadam": 5,
+      "chaudai": 44,
+      "unchai": 30,
+      "x_naam": "t (s)",
+      "y_naam": "x (m)",
+      "jaali": 1
+     }
+    },
+    {
+     "naam": "Curve",
+     "card": "naap.vakra",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "se": 0,
+      "tak": 6,
+      "naam": "",
+      "bharo": 0,
+      "rang": "cyan"
+     }
+    },
+    {
+     "naam": "Tangent",
+     "card": "naap.jeeva",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0.08,
+      "beech": 4,
+      "gap": 0,
+      "lamba": 1.2,
+      "ank": 1,
+      "ikai": "m/s",
+      "rang": "purple"
+     }
+    },
+    {
+     "naam": "P",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "maan": 4.0,
+      "uncha": 5.12,
+      "naam": "P",
+      "ank": 0,
+      "bada": 1,
+      "rang": "white",
+      "ank_neeche": 0
+     },
+     "jod": {
+      "maan": {
+       "e": " r0 ",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      },
+      "uncha": {
+       "e": "0.08 * pow( r0 , 3)",
+       "refs": [
+        [
+         "Tangent",
+         "beech"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "naam": "2 s ka bindu",
+     "card": "naap.bindu",
+     "par": "graph",
+     "x": 50.0,
+     "y": 28.125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "maan": 2,
+      "uncha": 0.64,
+      "naam": "(2 s, 0.64 m)",
+      "ank": 0,
+      "bada": 1,
+      "rang": "gold",
+      "ank_neeche": 0
+     }
+    },
+    {
+     "naam": "Sutra",
+     "card": "naap.board",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "chaudai": 32,
+      "unchai": 5,
+      "aks": 3.4,
+      "panktiyan": 4,
+      "naam": "",
+      "p1": "v | = | dx/dt | = | 3.84 m s⁻¹",
+      "p2": "t | = | 4.0 s",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 1,
+      "roshan_t": 3,
+      "kata": 0,
+      "takhta": 1,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "chhoti table",
+     "card": "naap.talika",
+     "par": "",
+     "x": 19.0,
+     "y": 20.19375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "khaane": 4,
+      "panktiyan": 3,
+      "chaudai": 32,
+      "unchai": 4.6,
+      "aks": 2.1,
+      "naam": "Δt | t₁ | t₂ | Δx/Δt",
+      "ikai": "s | s | s | m s⁻¹",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "p8": "",
+      "roshan_p": 0,
+      "roshan_k": 0,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  }
+ ],
+ "cheezein": {
+  "abstract.sutra": {
+   "names": [
+    "Sutra"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    12,
+    13,
+    14,
+    18,
+    35
+   ]
+  },
+  "abstract.curve": {
+   "names": [
+    "Curve"
+   ],
+   "lines": [
+    1,
+    3,
+    40
+   ]
+  },
+  "abstract.table-2-1": {
+   "names": [
+    "Table 2.1"
+   ],
+   "lines": [
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    31,
+    32,
+    36,
+    37,
+    40
+   ]
+  },
+  "abstract.δt-patti": {
+   "names": [
+    "Δt patti"
+   ],
+   "lines": [
+    5,
+    6,
+    22,
+    31,
+    34,
+    36
+   ]
+  },
+  "abstract.p1-aur-p2": {
+   "names": [
+    "P₁ aur P₂"
+   ],
+   "lines": [
+    11
+   ]
+  },
+  "abstract.chord": {
+   "names": [
+    "Chord"
+   ],
+   "lines": [
+    14,
+    16,
+    19,
+    21,
+    23
+   ]
+  },
+  "abstract.q1-aur-q2": {
+   "names": [
+    "Q₁ aur Q₂"
+   ],
+   "lines": [
+    15
+   ]
+  },
+  "abstract.ruko-ka-nishaan": {
+   "names": [
+    "Ruko ka nishaan"
+   ],
+   "lines": [
+    25
+   ]
+  },
+  "abstract.ratio-ka-bindu": {
+   "names": [
+    "Ratio ka bindu"
+   ],
+   "lines": [
+    26,
+    28,
+    29,
+    30,
+    34
+   ]
+  },
+  "abstract.limit-ka-nishaan": {
+   "names": [
+    "Limit ka nishaan"
+   ],
+   "lines": [
+    28,
+    29,
+    30,
+    32,
+    34
+   ]
+  },
+  "abstract.average-ka-number": {
+   "names": [
+    "Average ka number"
+   ],
+   "lines": [
+    33
+   ]
+  },
+  "roz.camera": {
+   "names": [
+    "Camera"
+   ],
+   "lines": [
+    33
+   ]
+  },
+  "abstract.tangent": {
+   "names": [
+    "Tangent"
+   ],
+   "lines": [
+    35
+   ]
+  },
+  "abstract.p": {
+   "names": [
+    "P"
+   ],
+   "lines": [
+    35,
+    40
+   ]
+  },
+  "roz.speedometer": {
+   "names": [
+    "Speedometer"
+   ],
+   "lines": [
+    38,
+    39
+   ]
+  },
+  "roz.traffic-signal": {
+   "names": [
+    "Traffic signal"
+   ],
+   "lines": [
+    39
+   ]
+  }
+ }
+}

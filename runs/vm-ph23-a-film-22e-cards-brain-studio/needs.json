@@ -1,0 +1,124 @@
+{
+ "Position-time graph": {
+  "names": [
+   "2 s",
+   "5 s",
+   "cube",
+   "Curve",
+   "P",
+   "P (4 s)",
+   "Sutra",
+   "Table 2.1",
+   "Tangent",
+   "v = dx/dt = 3.84 m s⁻¹ (t = 4.0 s)"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Table 2.1": {
+  "names": [
+   "average",
+   "average velocity",
+   "Chord",
+   "Gaadi",
+   "hisaab ki jagah",
+   "Limit ka nishaan",
+   "P₁ aur P₂",
+   "Q₁ aur Q₂",
+   "Ruko ka nishaan",
+   "saatve",
+   "Sutra",
+   "Table 2.1",
+   "t₁ (s)",
+   "t₁ = t − Δt/2",
+   "t₂ (s)",
+   "t₂ = t + Δt/2",
+   "x(t₁) (m)",
+   "x(t₁) khaana",
+   "x(t₂) (m)",
+   "x(t₂) khaana",
+   "Δt patti",
+   "Δx (m)",
+   "Δx khaana",
+   "Δx/Δt (m s⁻¹)",
+   "Δx/Δt khaana"
+  ],
+  "people": false,
+  "parts": [
+   "Sutra",
+   "Chord",
+   "Gaadi"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Limit ki patti": {
+  "names": [
+   "3.84 ka nishaan",
+   "3.92",
+   "84",
+   "khaali jagah (aage)",
+   "limit",
+   "Limit ka nishaan",
+   "Ratio ka bindu",
+   "sunehre 3.84",
+   "Table 2.1",
+   "upar ki taraf",
+   "Δt patti"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Camera wali sadak"
+ },
+ "Camera wali sadak": {
+  "names": [
+   "3 s",
+   "4 s",
+   "5 s",
+   "Average ka number",
+   "Camera",
+   "camera ki do click",
+   "click ka 4 s ki or paas aana",
+   "click ka beech ka gap",
+   "click ke beech ka gap",
+   "do photo mein gaadi ka khiskaav",
+   "gaadi ka khiskaav",
+   "tika hua number"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "laal gaadi sadak par baayein se daayein chalti rahe, dheere-dheere tez hoti",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Gaadi ka dashboard": {
+  "names": [
+   "Speedometer",
+   "Traffic signal"
+  ],
+  "people": false,
+  "parts": [
+   "Speedometer",
+   "Traffic signal"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "jab gaadi chale, khidki ke bahar raasta peeche bhaagta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
