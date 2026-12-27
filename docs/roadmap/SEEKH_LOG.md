@@ -8471,3 +8471,43 @@ frames of each other line, against today's, on the same film.
 - **A list checked by number is not checked.** The first prompts for Astra carried all 314 task numbers, and about 70 of the tasks were
   not described in any prompt. Navin asked about live 3D and R1 to R8, and he was right. The second version is checked task by task for its
   words.
+
+## 27 December 2026, 17:40: the sample's verdict, the form as code, and Astra's first task read
+
+**The sample page (Claude's sample, not BIE output).** Version 1 was refused in use at 16:02, version 2 got Navin's yes at 16:29.
+
+- **Taught by version 1:** a page is tested by touch and with the browser's own rule for sound, not only by looking (each line made a new sound
+  object, and a tablet lets only the first one speak); a thing dragged must not be drawn anew under the finger; a game's aim is one plain
+  sentence; a wrong try must move the world, not only change the words; Navin is asked one plain question for each part of a page.
+
+**Still screens and words on words (PR #618).** Two old films built again from their own run files, no AI:
+
+| | First look before | After |
+| --- | ---: | ---: |
+| 2.2d (34 lines) | 23 | 2 |
+| 2.2f (43 lines) | 12 | 11 |
+
+- A curve is now its line, not the box round it, and a word looks for a clear place in the whole picture: words on words in 2.2d 15 → 0.
+- When nothing happens for 2.5 seconds, a slow change of an amount is stretched to the end of the line.
+- **A failed idea, kept:** still lines foreseen from the plan's word times alone. At 2.5 seconds it found 11 of 14 still lines and raised 15
+  false ones. Code that fills the quiet is better than a warning.
+- 2.2f hardly moved: its still lines stand on a working on the board. **The next cause:** light each piece of a formula as it is said.
+
+**GPT-6.3 Astra's first task: a form for every subject and a map of 62 chapters (a study, not BIE output).** Its package was read whole, its own
+checks run on a copy (they pass), and its filling counted by code.
+
+| Its claim | What was found |
+| --- | --- |
+| 494 lines filled, open guesses 5.39 → 0.08 a line | "What happens" is one sentence for the whole teaching point on 200 of Physics' 201 lines and 252 of Biology's 253. The one line that differs is the example given to it. 109 of the 201 changes fall on the first word. The number is not accepted |
+| 28 of 32 planted faults caught | the same 8 kinds four times: 7 kinds caught, the fluent wrong reason missed every time |
+| 201 of 499 headings green (the main act found in code; it says itself this is no release) | 173 of them rest on the table card or the board card: BIE can write there, not show the thing |
+| 20 rows for a blind audit | 20 rows drawn at random and read against their sources by Claude alone: 12 right, 17 were needed. The kind of question is right nearly everywhere; the model, the learner's move, 3D and "ready" are where it fails |
+| six doubts about our scripts | each line read: no script changes |
+
+- **Taken into BIE's form:** the condition of a teaching point; a reason for each wrong try and the same idea asked again; the unit worked out
+  with the number.
+- **Kept for the process kit:** its glass scene (touched, missed, caught), where every state has a cause and a touch has a distance.
+- **Built from its failure:** `soch.khokhla`, which names a form that is filled and not thought out: one picture on many lines, one unsaid
+  thing on two lines, everything on the first word.
+- **Claude's own fault:** the prompt asked for eight things at once. The second task is small and deep: 40 pairs where one field's meaning is
+  wrong and everything else is right, which our code cannot catch today.
