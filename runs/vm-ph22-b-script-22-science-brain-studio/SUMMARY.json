@@ -1,0 +1,183 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 897175,
+  "output_tokens": 10866
+ },
+ "turns": 21,
+ "writer_reply": "2.2: 269 sentences, 0 problems left. BIE ka check `script_writer_check.py --heading 2.2` dono findings theek karne ke baad saaf aaya.\n\nDono findings sahi thi aur maine dono theek kar di. Teeno lines apni jagah par hain, koi line na judi na hati, aur heading ki baaki lines aur baaki headings waise hi hain:\n\n- **2.2-k16, line 6:** Line ab kehti hai ki velocity badalne par har pal ki velocity average ke barabar nahi rehti. Kisi pal woh kam hoti hai, kisi pal zyada, aur beech mein kisi ek pal barabar bhi. Iska screen bhi isi baat par laya: tangent zyaadatar palon par chord se alag hai, aur ek pal par chord ke samaantar.\n- **2.2-k18, line 11:** Ab yeh baat sirf us pal ke liye kahi hai jab cheez chal rahi ho, yaani velocity zero na ho. Tab us pal ke aaspaas kaafi chhote samay mein woh mud nahi paati.\n- **2.2-k18, line 12:** Ab line kehti hai ki aise pal ke paas interval itna chhota lo ki usmein koi mod na aaye. Tab path length aur displacement ka magnitude barabar hote hain. Mudne wala pal line 13 pehle ki tarah alag se sambhalti hai.\n\nLine 11 aur 12 ke saath k18 ka screen aur fact f82 bhi nayi baat ke hisaab se badle hain. Jo seekha woh `YAADEIN_NEW.md` mein likh diya hai.",
+ "notional_usd": 0.9239931999999998,
+ "turn_log": {
+  "calls": 14,
+  "tools": {
+   "Read": 7,
+   "Edit": 5,
+   "Grep": 4,
+   "Bash": 3,
+   "Write": 1
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   "work/script.json": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 5,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "\"says\" @ bie/brain/namuna/script_11.6.3.json": 1,
+   "\"2.2-k1[5-9]\"|alag nikalte hain|mud hi nahi paati|Itne chhot @ work/script.json": 1,
+   "\"id\": \"f(7[2-9]|8[0-3])\" @ work/script.json": 1,
+   "Why so\\?|uniform motion, velocity is the same @ work/chapter_map.json": 1
+  },
+  "read_in_pieces": {
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   "work/script.json": 1
+  },
+  "context": {
+   "first": 34439,
+   "last": 83027,
+   "max": 83027,
+   "per_call": [
+    34439,
+    41772,
+    42995,
+    58690,
+    59258,
+    61769,
+    63356,
+    63876,
+    69944,
+    75406,
+    78314,
+    81886,
+    82443,
+    83027
+   ]
+  }
+ },
+ "guard": {
+  "2.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab har pal ki velocity average ke barabar nahi rehti. Kisi pal woh kam hoti hai, kisi pal zyada, aur beech mein kisi ek pal barabar bhi.",
+    "Aapne socha hoga ki jis pal cheez chal rahi ho, yaani velocity zero na ho, us pal ke aaspaas kaafi chhote samay mein woh mud hi nahi paati. Yahi asli wajah hai.",
+    "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Aise pal ke paas interval itna chhota lo ki usmein koi mod na aaye. Tab path length aur displacement ka magnitude barabar hote hain, isliye unki limit bhi barabar hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 198
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.2"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 19,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 9,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 201,
+  "words": 4174,
+  "minutes": 32,
+  "covered": 19,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 2,
+  "real_world": 0,
+  "outside_book": 17,
+  "questions": 16,
+  "question_share": 0.059,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 87,
+  "english_heavy": 0,
+  "english_share": 0.044,
+  "goals": 1,
+  "baatein": {
+   "book": 23,
+   "word": 23,
+   "base": 15,
+   "label": 13,
+   "extra": 13
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.2": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.2-k16 line 6: 'tab yeh dono alag nikalte hain' is too wide: even when velocity changes, at some moment it does equal the average (this script's 2.4 uses exactly that for constant acceleration). Say that then the velocity of EVERY moment is no longer equal to the average. 2.2-k18 lines 11 and 12: 'itne chhote samay mein cheez mud hi nahi paati' is not true at the turning moment itself, which line 13 rightly treats apart: round the turn every interval, however small, holds the turn. Say it of a moment when the thing is moving (velocity not zero): near it a small enough interval holds no turn, so path length and the magnitude of displacement are equal there; line 13 then completes the turning moment, as it already does."
+ },
+ "verdict_changes": {
+  "2.2": {
+   "points_changed": [
+    {
+     "id": "2.2-k16",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab yeh dono alag nikalte hain."
+     ],
+     "lines_added": [
+      "Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab har pal ki velocity average ke barabar nahi rehti. Kisi pal woh kam hoti hai, kisi pal zyada, aur beech mein kisi ek pal barabar bhi."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.2-k18",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aapne socha hoga ki ek pal ke aaspaas itne chhote samay mein cheez mud hi nahi paati, aur yahi asli wajah hai.",
+      "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Itne chhote interval mein path length aur displacement ka magnitude barabar ho jaate hain, isliye unki limit bhi barabar hai."
+     ],
+     "lines_added": [
+      "Aapne socha hoga ki jis pal cheez chal rahi ho, yaani velocity zero na ho, us pal ke aaspaas kaafi chhote samay mein woh mud hi nahi paati. Yahi asli wajah hai.",
+      "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Aise pal ke paas interval itna chhota lo ki usmein koi mod na aaye. Tab path length aur displacement ka magnitude barabar hote hain, isliye unki limit bhi barabar hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 17,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 38,
+ "minutes": 1.9
+}
