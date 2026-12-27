@@ -49,6 +49,9 @@ _ATOM = "|".join(re.escape(u) for u in sorted(IKAI, key=len, reverse=True))
 _UNIT = rf"(?:{_ATOM})(?:[²³]|\^[23])?(?:\s?/\s?(?:{_ATOM})(?:[²³]|\^?[23])?(?!\w)|[ ·](?:{_ATOM})(?:⁻[¹²³]|\^?[-−][123])| per (?:{_ATOM})(?!\w))*"
 NUMBER = re.compile(rf"(?<![\w.₀-₉])([−-]?\d+(?:,\d{{2,3}})*(?:\.\d+)?)(?:\s*({_UNIT})(?![\w⁻]))?")
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow}
+# a line that states its own condition ("... sirf X par sach hai"). A reader passes a shart that has lost it: he fills the gap
+# from the line and calls the form right (seen in a blind trial, 27 December 2026)
+HADD = re.compile(r"\bsirf\s+((?:[^\s,;:.?!]+\s+){1,4}?)par\s+(?:hi\s+)?(?:sach|sahi|chal|laagu|lag|kaam|theek)", re.I)
 SAME_PICTURE = 3                   # one sentence of what is seen standing on this many lines is a form filled, not a line thought out
 
 
@@ -317,6 +320,17 @@ def line_problems(row: dict, tag: dict, text: str, kosh: set, kriya: set, model:
     return out
 
 
+def gum_shart(shart: str, lines: dict) -> list:
+    """[(n, condition)] a line of the point states ("sirf X par sach hai") and the shart does not hold: no word of X is there."""
+    out = []
+    for n, text in lines.items():
+        for found in HADD.findall(str(text)):
+            words = [w for w in re.findall(r"\w+", found.lower()) if len(w) > 3]
+            if words and not any(w in str(shart).lower() for w in words):
+                out.append((n, found.strip()))
+    return out
+
+
 def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list) -> list:
     """What is wrong with one teaching point's thinking: ``lines`` is {n: text} of the point, ``hidden`` the numbers its
     lines hold back, [((value, unit), as written)]."""
@@ -325,6 +339,8 @@ def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list
         out.append(f'shart is one sentence of at most {BAAT_WORDS} words ("" for a point that is only a story, a recall or a link)')
     elif not baat["shart"].strip() and (baat.get("kyun") or (isinstance(baat.get("khel"), dict) and baat["khel"].get("chaal"))):
         out.append("shart is empty: say when this is true, what it is measured from, and which way is plus")
+    elif baat["shart"].strip():
+        out += [f"shart: line {n} says it holds only with {what!r}, and the shart does not say so" for n, what in gum_shart(baat["shart"], lines)]
     for one in baat.get("kyun") or []:
         if not isinstance(one, dict) or one.get("n") not in lines:
             out.append("kyun: each is {n, baat}, n a line of this point")
