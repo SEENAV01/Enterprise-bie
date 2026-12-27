@@ -35,6 +35,7 @@ EXAMPLE = {
     "cheezein": {"Limestone": {"sutra": "CaCO3", "charge": 0, "aaya": "khadaan ke patthar se"}, "Quicklime": {"sutra": "CaO", "charge": 0}, "CO₂": {"sutra": "CO2", "charge": 0},
                  "Paani": {"sutra": "H2O", "charge": 0, "aaya": "nal se bhara hua"}, "Bujha chuna": {"sutra": "CaH2O2", "charge": 0}, "Bhatte ki aag": {"machine": True}},
     "shuru": {"Limestone@Bhatta": 3, "Paani@Paani ki tanki": 5},
+    "nateeja": ["CO₂@Hawa", "Bujha chuna@Paani ki tanki"],
     "kadam": [{"naam": "Limestone tootna", "kaun": "Bhatte ki aag", "kitab": "p006-i4", "leta": {"Limestone@Bhatta": 1},
                "deta": {"Quicklime@Bhatta": 1, "CO₂@Hawa": 1}, "kehna": "Aag ki garmi se limestone do hisson mein toot-ta hai: quicklime bhatte mein rehta hai, CO₂ hawa mein chali jaati hai."},
               {"naam": "Chuna bujhna", "kitab": "p006-i7", "leta": {"Quicklime@Bhatta": 1, "Paani@Paani ki tanki": 1}, "deta": {"Bujha chuna@Paani ki tanki": 1},
@@ -65,6 +66,11 @@ Rules:
   one or two sentences in simple Hinglish (Roman script) that say what happens and why.
 - shuru: enough at the start for every step to happen at least twice. Each thing of shuru that a step uses gets "aaya" in
   cheezein: in a few Hinglish words, where it came from (an earlier process, the air, the cell itself). A child asks that.
+- nateeja: what the process has made when it ends, and where: ["<thing>@<place>", ...], everything that is more than at the
+  start. Write it from the book and Figure, before the steps, and never from them: a product sent to the wrong side keeps
+  every atom, and only this shows it. A solution that must stay neutral (a beaker, a half-cell) gets "neutral": true in jagahen.
+- kaun is the one that does the step: a thing that is counted acts only in a step it is in, and a machine named in cheezein
+  works in at least one step.
 - kitab: every number the book states about the process. Either of one step ({{"kya", "kadam": "<its naam>", "cheez":
   "<thing>@<place>", "kitna", "kahan"}}) or of a whole run ({{"kya", "cheez", "har": n, "kitna", "shuru": {{...}}, "kahan"}}: how many
   of cheez the run makes for each of the n it started with). Never bend a step to reach a number: if the book's own steps
