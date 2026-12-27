@@ -1,0 +1,575 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 4084447,
+  "output_tokens": 65443
+ },
+ "turns": 122,
+ "writer_reply": "- kona → angle\n- dar → rate\n- gunak → coefficient\n- prakriya → process\n- raftaar → speed\n- khadi/leti axis → vertical/horizontal axis\n- mudna/mod → direction reverse karna, ya wapas lautna\n- definition, formula aur graph wali lines mein samay/disha/doori/jagah/lambaai → time/direction/distance/position/length\n\nHar naya English shabd pehli baar aane par ek baar khola gaya hai: vertical aur horizontal axis, direction, angle, value, ratio, coefficient, rate, process.\n\n**Do lines jaan-boojh kar waisi hi rakhi:**\n- \"Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain…\": yahan \"maan\" ka matlab \"suppose\" hai, aur aapke note ne yeh line rakhne ko kaha tha.\n- \"Socho, ek pal mein na samay beetta hai…\": yeh kahani wali puzzle line hai, jahan \"samay beetna\" natural lagta hai. Yahi line heading ka goal bhi hai, word for word.\n\n**Teen jagah maine list se alag shabd chuna:**\n- **nateeja → \"jawab\", \"result\" nahi:** \"result\" ka aam matlab exam ka result hota hai.\n- **raftaar → \"velocity\", \"speed\" nahi:** sirf us line mein jahan rate ka matlab samjhaya gaya hai, kyunki wahan velocity hi kehna sahi hai.\n- **\"Yunani vichaarak\" → \"Greek philosopher\":** \"philosopher\" ko maine khola nahi.\n\nJin points ki lines badli, unke facts, terms aur screen bhi naye shabdon se mila diye. Goal, outside_book, watch_out aur answer fields waise ke waise rakhe.\n\nIs job ki seekh `YAADEIN_NEW.md` mein likh di hai.\n\nFiles are in `/var/lib/bie/runs/ph25-a-script-22-shabd/work`:\n- script.json\n- YAADEIN_NEW.md",
+ "notional_usd": 3.5041979999999997,
+ "turn_log": {
+  "calls": 32,
+  "tools": {
+   "Edit": 99,
+   "Read": 9,
+   "Bash": 5,
+   "Grep": 5,
+   "Glob": 2,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 5,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 99,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "\"(section|number|heading)\": \"2\\.\\d\" @ work/script.json": 1,
+   "\"says\" @ work/script.json": 1,
+   "\"(points|says|id\": \"k\\d+|bridge|recap)\" @ work/script.json": 1,
+   "ratio|value|direction|rate|angle|process|horizontal|vertical @ work/script.json": 1,
+   "\\b(maan|rekha|rekhaayein|bindu|kona|dar|raftaar|gunak|prakri @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 5,
+   "bie/brain/namuna/script_11.6.3.json": 1
+  },
+  "context": {
+   "first": 40992,
+   "last": 190099,
+   "max": 190099,
+   "per_call": [
+    40992,
+    45282,
+    45642,
+    53838,
+    74522,
+    76545,
+    77089,
+    77648,
+    77845,
+    78026,
+    78887,
+    79323,
+    90028,
+    102543,
+    116110,
+    149435,
+    157773,
+    159767,
+    162808,
+    165684,
+    168970,
+    171587,
+    174059,
+    176438,
+    179121,
+    181671,
+    183786,
+    184324,
+    187055,
+    188610,
+    188940,
+    190099
+   ]
+  }
+ },
+ "guard": {
+  "2.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Pichhli film mein humne dekha ki motion kya hai: time ke saath position ka badalna.",
+    "Yaad rakhein: is chapter mein hum motion ko bas describe karenge. Yaani cheez kab kahan thi, aur kitni tezi se position badal rahi thi.",
+    "Sign isliye zaroori hai, kyunki seedhi line par do hi direction hain, yaani do hi taraf, aur plus-minus unhe alag pehchaante hain.",
+    "Yeh Δ Greek letter delta hai, jiska matlab hai 'kitna badla'. Isi tarah Δt = t₂ − t₁ batata hai ki kitna time beeta, jise time interval kehte hain.",
+    "Par poore safar ka displacement sirf pehli aur aakhri position dekhta hai: 30 − 20 = +10 m.",
+    "Length hum metre mein naapte hain aur time second mein; yahi inki SI unit hai.",
+    "Pichhli classes mein aapne speed ko distance ÷ time ki tarah padha hai.",
+    "Velocity mein hum distance ki jagah displacement lete hain, taaki tezi ke saath direction bhi pata chale.",
+    "Toh displacement ko lage hue time se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.",
+    "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis direction mein chal rahi hai. Is velocity ko instantaneous velocity kehte hain; instant yaani pal.",
+    "Pehli click 3 second par hoti hai aur doosri 5 second par; dono photo mein gaadi alag position par dikhti hai.",
+    "Gap jitna chhota, gaadi ko beech mein speed badalne ka mauka utna kam. Isliye average us pal ki asli tezi ke utna paas aata hai.",
+    "Yahi paheli lagbhag dhai hazaar saal pehle Greek philosopher Zeno ne poochi thi. Udta teer har pal ek hi jagah tika hota hai, toh woh chalta kab hai?",
+    "Calculus kehta hai: Δt ko zero mat banao, bas zero ki taraf le jao. Phir dekho ki Δx/Δt kis value ke paas pahunchta hai, yaani kis number ke paas.",
+    "Jis value ke paas yeh ratio, yaani Δx ÷ Δt, pahunchta jaata hai, use limit kehte hain. Limit yaani woh value, jiske hum lagaataar paas jaate hain.",
+    "Naam ka raaz yeh hai: bahut chhote time dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai. dt se guna hone wale is number ko coefficient kehte hain, isliye dx/dt differential coefficient hai.",
+    "Iska matlab hai us pal position ke badalne ki rate, yaani tezi; ise rate of change of position with respect to time kehte hain.",
+    "Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi velocity se chalti rahe.",
+    "Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis value par tikti hai.",
+    "Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain. Time horizontal axis par, yaani baayein se daayein jaane wali line par; position vertical axis par, yaani neeche se upar jaane wali line par.",
+    "Ab slope yaad karo: koi seedhi line aage badhne ke mukable kitna upar chadhti hai.",
+    "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi line ka slope Δx/Δt hai, yaani average velocity.",
+    "Kaagaz par line ka angle, yaani woh kitni jhuki dikhti hai, mat naapo: graph ka scale badlo toh angle badal jaata hai, par velocity wahi rehti hai.",
+    "Aur line neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti direction mein chal rahi hai.",
+    "3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi line P₁P₂ hai.",
+    "Curve ke do points ko jodne wali aisi line ko chord, ya secant, kehte hain.",
+    "Vertical axis x(m) hai: position x, metre mein, 0 se 20 m tak, har 2 m par ek nishaan.",
+    "Horizontal axis t(s) hai: time t, second mein, 2 s se 6 s tak, har aadhe second par nishaan.",
+    "Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi position par ho sakti hai.",
+    "Aur P se ek seedhi line guzarti hai, jo curve ko P par bas chhooti hai. T₁ uska neeche-baayein hissa hai, aur T₂ upar-daayein.",
+    "Aisi line, jo curve ko ek point par bas chhooti hai aur wahan curve ki hi direction mein hoti hai, tangent kehlati hai.",
+    "Ab Δt ko 2 s se ghataakar 1 s karo: hamara interval ban jaata hai 3.5 s se 4.5 s. Ab P₁P₂ ki jagah line Q₁Q₂ aa jaati hai.",
+    "Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai, aur yeh line P₁P₂ se thodi kam jhuki hai.",
+    "Yeh camera ke click paas laane jaisa hai: click paas aaye, toh line ke dono sire bhi P ki taraf khisak aaye.",
+    "Δt ko aur chhota karte jao. Dono sire P se chipakte jaate hain, aur line curve ko P par bas chhoone lagti hai.",
+    "Limit mein, jab Δt → 0, line P₁P₂ point P par curve ka tangent ban jaati hai. Aur t = 4 s par velocity usi tangent ka slope hai.",
+    "Waise hi curve ko P ke paas zoom karte jao. Ek had ke baad woh seedhi line jaisa dikhne lagta hai, aur wahi line tangent hai.",
+    "Par graph par limit ka yeh process, yaani Δt ko ghataate jaana, dikhana mushkil hai. Lines itni paas aa jaati hain ki aankh farq nahi pakad paati.",
+    "Ek ke baad ek chhote interval lekar numbers se jawab dekhne ke is tareeke ko numerical method kehte hain.",
+    "Ruko, pehle khud socho. Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis value ki taraf ja rahe hain? Aur Δt = 0.001 s ki agli row mein, kya theek wahi value aayegi?",
+    "Is tiki hui value ko limiting value kehte hain: woh value jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+    "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ki value hai.",
+    "Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki speed.",
+    "Yeh niyam aap aage maths mein detail se padhoge; abhi ke liye bas itna jaan lo.",
+    "Aur dhyan do, a ka is hisaab mein koi kaam nahi pada: shuruaat ki position badalne se velocity nahi badalti.",
+    "Seedhi line par barabar time mein barabar displacement wale motion ko uniform motion kehte hain.",
+    "Iska position-time graph ek seedhi line hota hai, kyunki har second x utna hi badhta hai.",
+    "Dekho, seedhi line par chord aur tangent ek hi line hain. Isliye kisi bhi interval ka slope wahi hai, jo kisi bhi pal ka.",
+    "Velocity mein do baatein hoti hain: kitni tezi, aur kis direction mein.",
+    "Seedhi line par direction sign se aati hai: plus yaani positive x ki taraf, aur minus yaani ulti taraf.",
+    "Socho do gaadiyan ek-doosre ki ulti direction mein 24.0 m s⁻¹ se ja rahi hain; dono ke speedometer lagbhag 86 km/h dikhayenge.",
+    "Isiliye reverse gear mein bhi speedometer minus nahi dikhata; woh speed batata hai, direction nahi.",
+    "Kul path length ko kul time se bhaag do, toh hamein average speed milti hai.",
+    "Dono barabar tabhi hote hain, jab cheez us interval mein bina wapas laute ek hi direction mein chale.",
+    "Aapne socha hoga ki jis pal cheez chal rahi ho, yaani velocity zero na ho, us pal ke aaspaas kaafi chhote time mein woh apni direction reverse hi nahi kar paati. Yahi asli wajah hai.",
+    "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Aise pal ke paas interval itna chhota lo ki usmein direction kahin reverse na ho. Tab path length aur displacement ka magnitude barabar hote hain, isliye unki limit bhi barabar hai.",
+    "Aur jis pal cheez apni direction reverse karti hai, us pal speed aur velocity dono zero hoti hain. Toh wahan bhi dono barabar hain.",
+    "Phir interval ko chhota karte jao. Chord ghoomkar tangent ban jaati hai, aur table ke number ek value par tik jaate hain.",
+    "Wahi tiki hui value, yaani limit, us pal ki velocity v = dx/dt hai, aur uska magnitude us pal ki speed.",
+    "Us pal ki velocity aise nikalti hai: Δt ko zero rakhte nahi, zero ki taraf le jaate hain. Phir Δx/Δt jis value par tikta hai, wahi velocity hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [
+    "Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain. Shart itni hai ki uska size uske chale raaste ke saamne bahut chhota ho.",
+    "Socho, ek pal mein na samay beetta hai, na gaadi aage khisakti hai; toh us ek pal ki velocity kaise nikle?"
+   ],
+   "lines_same": 139
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.2"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 19,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 9,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 201,
+  "words": 4234,
+  "minutes": 33,
+  "covered": 19,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 2,
+  "real_world": 0,
+  "outside_book": 17,
+  "questions": 16,
+  "question_share": 0.059,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 87,
+  "english_heavy": 1,
+  "english_share": 0.053,
+  "goals": 1,
+  "baatein": {
+   "book": 23,
+   "word": 23,
+   "base": 15,
+   "label": 13,
+   "extra": 13
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.2": "Navin, 27 December 2026, 10:30, after reading three changed lines of this script: \"jagah maan bola gaya hai waha value Bolo ... mud aur mod use hua hai uska matlb change hai ya kuchh aur ... Hinglish mein ya to bahut hi jyada shudh hindi use ho rahi hai ya Hinglish mein hindi ke aise word use ho rahe hai jinka kitab ke context mein script ke context mein meaning kuchh aur hai, English mein uske liye kayi words hain\". So these lines change their WORDS only; the science, the story, the misaal, the questions, the order and the way of talking stay. Every other line stays word for word. (1) A Hindi word that has another meaning here gives way to the English word a Class 11 student uses: maan (the number something has) -> value (\"ki value\", \"kis value par\"); mudna, mod (of a moving thing) -> direction reverse karna, or wapas lautna; a bend in a road -> turn; dar -> rate; chaal -> motion, or speed where speed is meant; khadi axis, leti axis -> vertical axis, horizontal axis; sthiti -> case; kona -> angle, or corner. \"maan lo\" and \"point maan sakte hain\" (to suppose, to take as) are another word: they stay. (2) A bookish Hindi word gives way to the everyday or the English one: rekha -> line; bindu -> point; anupaat -> ratio; gunak -> coefficient; prakriya -> process; nateeja -> result; raftaar -> speed. (3) samay, disha, doori, jagah, unchai: in a line that defines, measures, writes a formula or reads a graph say time, direction, distance, position, height; in the story and in everyday talk keep the everyday word where it sounds natural. The learner starts from nothing: the first time one of these English words comes in the heading, open it once in the same line in a few easy words (\"vertical axis, yaani neeche se upar jaane wali line\"), and never again. Do not trade one hard word for another, do not make the line longer than it needs, keep the grammar natural (\"ki value\", not \"ka value\"), one line for one line. A listed line that already reads well under this may stay as it is. The fact, the screen and the terms of a changed line follow its new words."
+ },
+ "verdict_changes": {
+  "2.2": {
+   "points_changed": [
+    {
+     "id": "2.2-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pichhli film mein humne dekha ki motion kya hai: samay ke saath position ka badalna.",
+      "Yaad rakhein: is chapter mein hum motion ko bas describe karenge. Yaani cheez kab kahan thi, aur kitni tezi se jagah badal rahi thi."
+     ],
+     "lines_added": [
+      "Pichhli film mein humne dekha ki motion kya hai: time ke saath position ka badalna.",
+      "Yaad rakhein: is chapter mein hum motion ko bas describe karenge. Yaani cheez kab kahan thi, aur kitni tezi se position badal rahi thi."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.2-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Sign isliye zaroori hai, kyunki seedhi line par do hi dishaayein hain, aur plus-minus unhe alag pehchaante hain.",
+      "Yeh Δ Greek akshar delta hai, jiska matlab hai 'kitna badla'. Isi tarah Δt = t₂ − t₁ batata hai ki kitna samay beeta, jise time interval kehte hain.",
+      "Par poore safar ka displacement sirf pehli aur aakhri jagah dekhta hai: 30 − 20 = +10 m.",
+      "Lambaai hum metre mein naapte hain aur samay second mein; yahi inki SI unit hai."
+     ],
+     "lines_added": [
+      "Sign isliye zaroori hai, kyunki seedhi line par do hi direction hain, yaani do hi taraf, aur plus-minus unhe alag pehchaante hain.",
+      "Yeh Δ Greek letter delta hai, jiska matlab hai 'kitna badla'. Isi tarah Δt = t₂ − t₁ batata hai ki kitna time beeta, jise time interval kehte hain.",
+      "Par poore safar ka displacement sirf pehli aur aakhri position dekhta hai: 30 − 20 = +10 m.",
+      "Length hum metre mein naapte hain aur time second mein; yahi inki SI unit hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.2-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pichhli classes mein aapne speed ko doori ÷ samay ki tarah padha hai.",
+      "Velocity mein hum doori ki jagah displacement lete hain, taaki tezi ke saath disha bhi pata chale.",
+      "Toh displacement ko lage hue samay se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.",
+      "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis disha mein chal rahi hai. Is velocity ko instantaneous velocity kehte hain; instant yaani pal."
+     ],
+     "lines_added": [
+      "Pichhli classes mein aapne speed ko distance ÷ time ki tarah padha hai.",
+      "Velocity mein hum distance ki jagah displacement lete hain, taaki tezi ke saath direction bhi pata chale.",
+      "Toh displacement ko lage hue time se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.",
+      "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis direction mein chal rahi hai. Is velocity ko instantaneous velocity kehte hain; instant yaani pal."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pehli click 3 second par hoti hai aur doosri 5 second par; dono photo mein gaadi alag jagah dikhti hai.",
+      "Gap jitna chhota, gaadi ko beech mein raftaar badalne ka mauka utna kam. Isliye average us pal ki asli tezi ke utna paas aata hai."
+     ],
+     "lines_added": [
+      "Pehli click 3 second par hoti hai aur doosri 5 second par; dono photo mein gaadi alag position par dikhti hai.",
+      "Gap jitna chhota, gaadi ko beech mein speed badalne ka mauka utna kam. Isliye average us pal ki asli tezi ke utna paas aata hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.2-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yahi paheli lagbhag dhai hazaar saal pehle Yunani vichaarak Zeno ne poochi thi. Udta teer har pal ek hi jagah tika hota hai, toh woh chalta kab hai?",
+      "Calculus kehta hai: Δt ko zero mat banao, bas zero ki taraf le jao. Phir dekho ki Δx/Δt kis maan ke paas pahunchta hai.",
+      "Jis maan ke paas yeh ratio pahunchta jaata hai, use limit kehte hain. Limit yaani woh maan, jiske hum lagaataar paas jaate hain."
+     ],
+     "lines_added": [
+      "Yahi paheli lagbhag dhai hazaar saal pehle Greek philosopher Zeno ne poochi thi. Udta teer har pal ek hi jagah tika hota hai, toh woh chalta kab hai?",
+      "Calculus kehta hai: Δt ko zero mat banao, bas zero ki taraf le jao. Phir dekho ki Δx/Δt kis value ke paas pahunchta hai, yaani kis number ke paas.",
+      "Jis value ke paas yeh ratio, yaani Δx ÷ Δt, pahunchta jaata hai, use limit kehte hain. Limit yaani woh value, jiske hum lagaataar paas jaate hain."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Naam ka raaz yeh hai: bahut chhote samay dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai. dt ke saath laga yeh gunak, yaani coefficient, hi differential coefficient hai.",
+      "Iska arth hai us pal position ke badalne ki dar; ise rate of change of position with respect to time kehte hain.",
+      "Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi raftaar se chalti rahe."
+     ],
+     "lines_added": [
+      "Naam ka raaz yeh hai: bahut chhote time dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai. dt se guna hone wale is number ko coefficient kehte hain, isliye dx/dt differential coefficient hai.",
+      "Iska matlab hai us pal position ke badalne ki rate, yaani tezi; ise rate of change of position with respect to time kehte hain.",
+      "Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi velocity se chalti rahe."
+     ],
+     "fields": [
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis maan par tikti hai."
+     ],
+     "lines_added": [
+      "Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis value par tikti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.2-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain. Time leti axis par, position khadi par.",
+      "Ab slope yaad karo: koi seedhi rekha aage badhne ke mukable kitna upar chadhti hai.",
+      "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi rekha ka slope Δx/Δt hai, yaani average velocity.",
+      "Kaagaz par rekha ka kona mat naapo: graph ka scale badlo toh kona badal jaata hai, par velocity wahi rehti hai.",
+      "Aur rekha neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti disha mein chal rahi hai.",
+      "3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi rekha P₁P₂ hai.",
+      "Curve ke do points ko jodne wali aisi rekha ko chord, ya secant, kehte hain."
+     ],
+     "lines_added": [
+      "Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain. Time horizontal axis par, yaani baayein se daayein jaane wali line par; position vertical axis par, yaani neeche se upar jaane wali line par.",
+      "Ab slope yaad karo: koi seedhi line aage badhne ke mukable kitna upar chadhti hai.",
+      "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi line ka slope Δx/Δt hai, yaani average velocity.",
+      "Kaagaz par line ka angle, yaani woh kitni jhuki dikhti hai, mat naapo: graph ka scale badlo toh angle badal jaata hai, par velocity wahi rehti hai.",
+      "Aur line neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti direction mein chal rahi hai.",
+      "3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi line P₁P₂ hai.",
+      "Curve ke do points ko jodne wali aisi line ko chord, ya secant, kehte hain."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Khadi axis x(m) hai: position x, metre mein, 0 se 20 m tak, har 2 m par ek nishaan.",
+      "Leti axis t(s) hai: time t, second mein, 2 s se 6 s tak, har aadhe second par nishaan.",
+      "Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi jagah ho sakti hai.",
+      "Aur P se ek seedhi rekha guzarti hai, jo curve ko P par bas chhooti hai. T₁ uska neeche-baayein hissa hai, aur T₂ upar-daayein.",
+      "Aisi rekha, jo curve ko ek point par bas chhooti hai aur wahan curve ki hi disha mein hoti hai, tangent kehlati hai."
+     ],
+     "lines_added": [
+      "Vertical axis x(m) hai: position x, metre mein, 0 se 20 m tak, har 2 m par ek nishaan.",
+      "Horizontal axis t(s) hai: time t, second mein, 2 s se 6 s tak, har aadhe second par nishaan.",
+      "Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi position par ho sakti hai.",
+      "Aur P se ek seedhi line guzarti hai, jo curve ko P par bas chhooti hai. T₁ uska neeche-baayein hissa hai, aur T₂ upar-daayein.",
+      "Aisi line, jo curve ko ek point par bas chhooti hai aur wahan curve ki hi direction mein hoti hai, tangent kehlati hai."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab Δt ko 2 s se ghataakar 1 s karo: hamara interval ban jaata hai 3.5 s se 4.5 s. Ab P₁P₂ ki jagah rekha Q₁Q₂ aa jaati hai.",
+      "Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai, aur yeh rekha P₁P₂ se thodi kam jhuki hai.",
+      "Yeh camera ke click paas laane jaisa hai: click paas aaye, toh rekha ke dono sire bhi P ki taraf khisak aaye.",
+      "Δt ko aur chhota karte jao. Dono sire P se chipakte jaate hain, aur rekha curve ko P par bas chhoone lagti hai.",
+      "Limit mein, jab Δt → 0, rekha P₁P₂ point P par curve ka tangent ban jaati hai. Aur t = 4 s par velocity usi tangent ka slope hai.",
+      "Waise hi curve ko P ke paas zoom karte jao. Ek had ke baad woh seedhi rekha jaisa dikhne lagta hai, aur wahi rekha tangent hai.",
+      "Par graph par limit ki yeh prakriya dikhana mushkil hai. Rekhaayein itni paas aa jaati hain ki aankh farq nahi pakad paati."
+     ],
+     "lines_added": [
+      "Ab Δt ko 2 s se ghataakar 1 s karo: hamara interval ban jaata hai 3.5 s se 4.5 s. Ab P₁P₂ ki jagah line Q₁Q₂ aa jaati hai.",
+      "Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai, aur yeh line P₁P₂ se thodi kam jhuki hai.",
+      "Yeh camera ke click paas laane jaisa hai: click paas aaye, toh line ke dono sire bhi P ki taraf khisak aaye.",
+      "Δt ko aur chhota karte jao. Dono sire P se chipakte jaate hain, aur line curve ko P par bas chhoone lagti hai.",
+      "Limit mein, jab Δt → 0, line P₁P₂ point P par curve ka tangent ban jaati hai. Aur t = 4 s par velocity usi tangent ka slope hai.",
+      "Waise hi curve ko P ke paas zoom karte jao. Ek had ke baad woh seedhi line jaisa dikhne lagta hai, aur wahi line tangent hai.",
+      "Par graph par limit ka yeh process, yaani Δt ko ghataate jaana, dikhana mushkil hai. Lines itni paas aa jaati hain ki aankh farq nahi pakad paati."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.2-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ek ke baad ek chhote interval lekar numbers se nateeja dekhne ke is tareeke ko numerical method kehte hain."
+     ],
+     "lines_added": [
+      "Ek ke baad ek chhote interval lekar numbers se jawab dekhne ke is tareeke ko numerical method kehte hain."
+     ],
+     "fields": [
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ruko, pehle khud socho. Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis maan ki taraf ja rahe hain? Aur Δt = 0.001 s ki agli row mein, kya theek wahi maan aayega?"
+     ],
+     "lines_added": [
+      "Ruko, pehle khud socho. Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis value ki taraf ja rahe hain? Aur Δt = 0.001 s ki agli row mein, kya theek wahi value aayegi?"
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.2-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Is tike hue maan ko limiting value kehte hain: woh maan jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+      "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ka maan hai.",
+      "Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki raftaar."
+     ],
+     "lines_added": [
+      "Is tiki hui value ko limiting value kehte hain: woh value jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+      "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ki value hai.",
+      "Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki speed."
+     ],
+     "fields": [
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k14",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yeh niyam aap aage maths mein vistaar se padhoge; abhi ke liye bas itna jaan lo."
+     ],
+     "lines_added": [
+      "Yeh niyam aap aage maths mein detail se padhoge; abhi ke liye bas itna jaan lo."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.2-k15",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur dhyan do, a ka is hisaab mein koi kaam nahi pada: shuruaat ki jagah badalne se velocity nahi badalti."
+     ],
+     "lines_added": [
+      "Aur dhyan do, a ka is hisaab mein koi kaam nahi pada: shuruaat ki position badalne se velocity nahi badalti."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.2-k16",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Seedhi line par barabar samay mein barabar displacement wale motion ko uniform motion kehte hain.",
+      "Iska position-time graph ek seedhi rekha hota hai, kyunki har second x utna hi badhta hai.",
+      "Dekho, seedhi rekha par chord aur tangent ek hi rekha hain. Isliye kisi bhi interval ka slope wahi hai, jo kisi bhi pal ka."
+     ],
+     "lines_added": [
+      "Seedhi line par barabar time mein barabar displacement wale motion ko uniform motion kehte hain.",
+      "Iska position-time graph ek seedhi line hota hai, kyunki har second x utna hi badhta hai.",
+      "Dekho, seedhi line par chord aur tangent ek hi line hain. Isliye kisi bhi interval ka slope wahi hai, jo kisi bhi pal ka."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k17",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Velocity mein do baatein hoti hain: kitni tezi, aur kis disha.",
+      "Seedhi line par disha sign se aati hai: plus yaani positive x ki taraf, aur minus yaani ulti taraf.",
+      "Socho do gaadiyan ulti dishaon mein 24.0 m s⁻¹ se ja rahi hain; dono ke speedometer lagbhag 86 km/h dikhayenge.",
+      "Isiliye reverse gear mein bhi speedometer minus nahi dikhata; woh speed batata hai, disha nahi."
+     ],
+     "lines_added": [
+      "Velocity mein do baatein hoti hain: kitni tezi, aur kis direction mein.",
+      "Seedhi line par direction sign se aati hai: plus yaani positive x ki taraf, aur minus yaani ulti taraf.",
+      "Socho do gaadiyan ek-doosre ki ulti direction mein 24.0 m s⁻¹ se ja rahi hain; dono ke speedometer lagbhag 86 km/h dikhayenge.",
+      "Isiliye reverse gear mein bhi speedometer minus nahi dikhata; woh speed batata hai, direction nahi."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k18",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Kul path length ko kul samay se bhaag do, toh hamein average speed milti hai.",
+      "Dono barabar tabhi hote hain, jab cheez us interval mein bina mude ek hi disha mein chale.",
+      "Aapne socha hoga ki jis pal cheez chal rahi ho, yaani velocity zero na ho, us pal ke aaspaas kaafi chhote samay mein woh mud hi nahi paati. Yahi asli wajah hai.",
+      "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Aise pal ke paas interval itna chhota lo ki usmein koi mod na aaye. Tab path length aur displacement ka magnitude barabar hote hain, isliye unki limit bhi barabar hai.",
+      "Aur jis pal cheez mudti hai, us pal speed aur velocity dono zero hoti hain. Toh wahan bhi dono barabar hain."
+     ],
+     "lines_added": [
+      "Kul path length ko kul time se bhaag do, toh hamein average speed milti hai.",
+      "Dono barabar tabhi hote hain, jab cheez us interval mein bina wapas laute ek hi direction mein chale.",
+      "Aapne socha hoga ki jis pal cheez chal rahi ho, yaani velocity zero na ho, us pal ke aaspaas kaafi chhote time mein woh apni direction reverse hi nahi kar paati. Yahi asli wajah hai.",
+      "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Aise pal ke paas interval itna chhota lo ki usmein direction kahin reverse na ho. Tab path length aur displacement ka magnitude barabar hote hain, isliye unki limit bhi barabar hai.",
+      "Aur jis pal cheez apni direction reverse karti hai, us pal speed aur velocity dono zero hoti hain. Toh wahan bhi dono barabar hain."
+     ],
+     "fields": [
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.2-k19",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Phir interval ko chhota karte jao. Chord ghoomkar tangent ban jaati hai, aur table ke number ek maan par tik jaate hain.",
+      "Wahi tika hua maan, yaani limit, us pal ki velocity v = dx/dt hai, aur uska magnitude us pal ki speed.",
+      "Us pal ki velocity aise nikalti hai: Δt ko zero rakhte nahi, zero ki taraf le jaate hain. Phir Δx/Δt jis maan par tikta hai, wahi velocity hai."
+     ],
+     "lines_added": [
+      "Phir interval ko chhota karte jao. Chord ghoomkar tangent ban jaati hai, aur table ke number ek value par tik jaate hain.",
+      "Wahi tiki hui value, yaani limit, us pal ki velocity v = dx/dt hai, aur uska magnitude us pal ki speed.",
+      "Us pal ki velocity aise nikalti hai: Δt ko zero rakhte nahi, zero ki taraf le jaate hain. Phir Δx/Δt jis value par tikta hai, wahi velocity hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 0,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 3,
+ "minutes": 9.9
+}
