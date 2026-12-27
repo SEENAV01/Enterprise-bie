@@ -354,6 +354,7 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
         if spec.get("type") == "text":
             env[name + "_l"] = float(len(" ".join(tukde(env.get(name)))))
+            env[name + "_m"] = float(max([len(x) for x in tukde(env.get(name))] or [0]))     # its longest piece
     for name, expr in (card.get("hisaab") or {}).items():       # its own worked-out numbers, in order
         env[name] = value(expr, env)
     return env
@@ -656,6 +657,35 @@ def free_place(world: dict, wide: float, high: float, tries: list, taken: list =
         if over <= 0:
             break
     return best
+
+
+def crossed(world: dict, a: list, b: list) -> list:
+    """The words a straight stroke from a to b (percent) would run through, leaving out what it starts or ends in."""
+    (ax, ay), (bx, by) = ((p[0], p[1] * HIGH / 100) for p in (a, b))
+    out = []
+    for _, words_, x0, y0, x1, y1 in boxes(world):
+        if not words_ or any(x0 - 0.4 <= x <= x1 + 0.4 and y0 - 0.4 <= y <= y1 + 0.4 for x, y in ((ax, ay), (bx, by))):
+            continue
+        lo, hi = 0.0, 1.0                                       # the part of the stroke inside the box (Liang and Barsky)
+        for p, q0, q1 in ((bx - ax, x0 - ax, x1 - ax), (by - ay, y0 - ay, y1 - ay)):
+            if abs(p) < 1e-9:
+                if q0 > 0 or q1 < 0:
+                    lo, hi = 1.0, 0.0
+                continue
+            s, e = sorted((q0 / p, q1 / p))
+            lo, hi = max(lo, s), min(hi, e)
+        if hi - lo > 0:
+            out.append(words_)
+    return out
+
+
+# BIE's own question card stands at the top of the picture on a line that asks (percent of its height)
+ASK_FOOT = 16.0
+
+
+def under_the_question(world: dict) -> list:
+    """The words that stand where a question line's card comes: [(thing, words)]."""
+    return [(b[0], b[1]) for b in boxes(world) if b[1] and b[3] < ASK_FOOT * HIGH / 100 and b[4] > 8 and b[2] < 92]
 
 
 def crowded(world: dict) -> list:

@@ -13,7 +13,7 @@
   "naam": {
    "type": "text",
    "default": "",
-   "max": 24,
+   "max": 36,
    "kya": "its word"
   },
   "neeche": {
@@ -80,7 +80,7 @@
     "0",
     "agar(unchai > 9, -0.4, 0.9)"
    ],
-   "size": 2.8,
+   "size": "min(2.8, (chaudai - 2.4) / (0.6 * max(1, naam_l)))",
    "rang": "white"
   },
   {
@@ -89,7 +89,7 @@
     "0",
     "3.1"
    ],
-   "size": 1.8,
+   "size": "min(1.8, (chaudai - 2.4) / (0.6 * max(1, neeche_l)))",
    "rang": "grey"
   }
  ],

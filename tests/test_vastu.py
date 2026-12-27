@@ -256,6 +256,19 @@ class OnTheScreen(unittest.TestCase):
         self.assertEqual(len({x[1] for x in got}), 1)                          # the leaf at the side: not one pixel moved
         self.assertEqual(self.errors, [])
 
+    def test_a_written_number_arrives_visibly_and_a_light_does_not_sweep(self):
+        """2.2e, line 24: the lit row ran up through the table on its way to none; a number that was only there was not seen."""
+        card = vastu.cards_of(["naap.talika"])["naap.talika"]
+        got = self.tab.evaluate("""C=>{const keep=TH;const base={};for(const k in C.maan)base[k]=C.maan[k].default;Object.assign(base,{khaane:3,panktiyan:2,p1:'2.0',roshan_p:5,dikhe:1,size:1});
+            const g=document.createElementNS(NS,'g');wsvg.appendChild(g);const it={naam:'T',C,g,x:0,y:0,dx:0,dy:0,now:base,tw:{},jod:{},dirty:true};TH={t0:0,items:{T:it},order:[it]};
+            thingsStep(1000);thingsSet({thing:'T',maan:{p1:'2.0|3.0|5.0',roshan_p:0},ms:900},1000);const lit=it.now.roshan_p;
+            const size=t=>{thingsStep(t);const e=[...g.querySelectorAll('text')].find(x=>x.textContent==='3.0');return e?+e.getAttribute('font-size'):0;};
+            const a=size(1016),old=+[...g.querySelectorAll('text')].find(x=>x.textContent==='2.0').getAttribute('font-size'),b=size(1700),c=size(2000);g.remove();TH=keep;return {lit,a,b,c,old,pop:!!it.pop};}""", card)
+        self.assertEqual((got["lit"], got["pop"]), (0, False))
+        self.assertGreater(got["a"], 1.2 * got["c"])                                             # the new number comes in larger
+        self.assertAlmostEqual(got["old"], got["c"], delta=0.01)                                 # the one that stood there does not
+        self.assertEqual(self.errors, [])
+
     def test_a_carriers_mouths_close_by_turns_and_the_membrane_stays_still(self):
         """BIE's own picture (job vastu-roop-b) of a carrier open at both ends: one picture for its three states."""
         card = vastu.cards_of(["jeev.carrier"])["jeev.carrier"]
@@ -298,6 +311,13 @@ class OnTheScreen(unittest.TestCase):
         said = self.tab.evaluate("()=>[...document.querySelectorAll('text.vtx')].map(e=>e.textContent)")
         self.assertIn("Δt = 0.1 s", said)
         self.assertEqual(self.errors, [])
+
+    def test_an_average_is_never_read_as_the_velocity_it_nears(self):
+        """Job ph21-a (2.2b): at Δt = 0.2 s the road's box read 3.84 m/s, the limit itself, where the script says 3.8408."""
+        got = self.tab.evaluate("[3.92, 3.86, 3.8408, 3.8402, 3.840008].map(s => +s.toFixed(msPlaces({s, at: 3.84})))")
+        self.assertEqual(got, [3.92, 3.86, 3.8408, 3.8402, 3.84])
+        self.assertEqual(self.tab.evaluate("msPlaces({s: 7.123456, same: true})"), 2)
+        self.assertTrue(self.tab.evaluate("document.fonts.load('700 20px BIEChinh', '≠').then(f => f.length > 0)"))
 
     def test_a_jump_into_the_shot_keeps_what_changed_before(self):
         self.tab.evaluate("()=>show(0,2)")
@@ -407,6 +427,33 @@ class InTheFixedForm(unittest.TestCase):
         self.assertIn("Δt is", chhaya_film.secant_row(head, "1.0|3.5|5.5", model))
         self.assertEqual(chhaya_film.secant_row("Cheez | Kitna", "Sui | 40", model), "")                 # another kind of table
 
+    def test_an_arrow_keeps_off_the_worlds_words_and_a_question_card_too(self):
+        """Job ph21-b (2.2e): 31 of the first look's 63 problems were arrows from the working to a table's box, through the
+        graph's numbers; and the question card stood on the bar's own number."""
+        from bie.brain import chhaya_film
+        w = vastu.things({"cheezein": [
+            {"naam": "T", "card": "naap.talika", "x": 36, "y": 60, "maan": {"khaane": 3, "panktiyan": 2, "chaudai": 60, "naam": "Δt | t₁ | t₂", "p1": "2.0|3.0|5.0"}},
+            {"naam": "B", "card": "naap.dabba", "x": 85, "y": 12, "maan": {"naam": "t₁ = 3.0 s, t₂ = 5.0 s", "chaudai": 26}}]})
+        self.assertEqual(set(vastu.crossed(w, [90, 60], [8, 61])), {"2.0", "3.0", "5.0"})       # along the table's first row
+        self.assertEqual(vastu.crossed(w, [4, 95], [96, 95]), [])
+        self.assertEqual([x[0] for x in vastu.under_the_question(w)], ["B"])
+        row = {"n": 1, "karo": [{"teer": ["B", "T"]}, {"teer": ["T: neeche", "T: daayein"]}]}
+        chhaya = {"heading": "2.2", "duniya": [{"naam": "Table", "jagahen": ["T"]}],
+                  "lines": [{"n": 1, "duniya": "Table", "kriya": "", "dekhna": "x"}]}
+        maps = {"worlds": {"Table": chhaya_film.things_world({}, {"tasveer": "neela", "cheezein": [
+            {"naam": k, "card": v["card"]["id"], "x": v["x"], "y": v["y"] * 100 / vastu.HIGH, "maan": v["maan"]} for k, v in w.items()]}, w)}}
+        said = [{"roman": "Kya yeh number sahi hai?"}]
+        bad = chhaya_film.karo_problems({"schema": "bie.karo/1", "lines": {"1": row["karo"]}}, maps, chhaya, said)
+        self.assertTrue(any("question card" in x for x in bad), bad)
+
+    def test_an_amount_arrives_as_its_number_is_said(self):
+        from bie.brain import studio_film
+        line = "Ab dono taraf barabar interval lo: 2.0 second, 1.0, 0.5, 0.1 aur 0.01 second."
+        got = studio_film.in_the_line([{"thing": "patti", "maan": {"lambai": 0.01}, "at": 2.0, "ms": 1800, "dheere": True}], 10.0, line)[0]
+        self.assertGreater(got["at"] + got["ms"] / 1000, 8.0)                                   # 0.01 is the line's last number
+        got = studio_film.in_the_line([{"thing": "patti", "maan": {"lambai": 2.0}, "at": 2.0, "ms": 1200, "dheere": True}], 10.0, line)[0]
+        self.assertLess(got["at"] + got["ms"] / 1000, 5.0)
+
     def test_a_board_lights_the_piece_the_voice_says(self):
         """120 of 2.4's 301 measuring lines are working on a board: "v = v₀ + at likha jaaye, har hissa apne shabd par"."""
         w = vastu.things({"cheezein": [{"naam": "Board", "card": "naap.board", "x": 50, "y": 40,
@@ -473,6 +520,21 @@ class InTheFixedForm(unittest.TestCase):
         data = studio_film.player_data(film, images={}, audio={}, chapter="", question={})
         self.assertNotIn("when", data["shots"][0]["sentences"][0])         # a graph has its own seconds
         self.assertEqual(set(data["vastu"]), {"naap.rekha", "naap.nishan", "naap.bindu", "naap.patti"})
+
+    def test_no_ring_goes_over_a_face(self):
+        """Job ph21-a: "Zeno chamke" put a gold ring on his face; now his name comes there, and other things keep their ring."""
+        from bie.brain import chhaya_film
+        maps = {"worlds": {"Yunan": {"type": "photo", "picture": "yunan", "at": {"Zeno": [60, 40], "sikka": [20, 70]}, "areas": {}, "parts": [],
+                                     "people": [{"face": [60, 34]}]}}}
+        chhaya = dict(self.CHHAYA, duniya=[{"naam": "Yunan", "scale": "roz"}], lines=[
+            {"n": 1, "duniya": "Yunan", "shape": "photo", "kriya": "", "cheezein": [], "dekhna": "Zeno", "karo": [{"chamke": "Zeno", "shabd": "Zeno"}]},
+            {"n": 2, "duniya": "Yunan", "shape": "photo", "kriya": "", "cheezein": [], "dekhna": "sikka", "karo": [{"chamke": "sikka", "shabd": "sikka"}]}])
+        film, _ = chhaya_film.write(chhaya, maps, [{"roman": "Yeh sawaal Zeno ne poocha.", "voice": "यह लाइन है।"},
+                                                   {"roman": "Uske paas ek sikka tha.", "voice": "यह लाइन है।"}])
+        one, two = [x for s in film["shots"] for x in s["sentences"]]
+        self.assertFalse([k for k in one.get("sketch") or [] if k.get("kind", k.get("type")) == "ring"], one.get("sketch"))
+        self.assertIn("Zeno", [p["label"] for p in one["pins"]])
+        self.assertTrue(two["sketch"])
 
     def test_a_big_word_stands_clear_and_goes_with_its_line(self):
         """The same preview, L23 to L30: LIMIT stayed for seven lines and INFINITESIMALLY SMALL came down on the mark."""

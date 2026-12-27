@@ -123,7 +123,7 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     const r = (body || g).getBoundingClientRect(); if (r.width && r.height) marks.push([g.dataset.id || '', k].concat(R(r))); });
   const st = document.getElementById('stage');
   // a thing of a card is changing now (bie/brain/vastu.py): a dot on its way along a number line, a bar that shrinks
-  const badal = typeof TH !== 'undefined' && TH && TH.order.some(it => (it.now.dikhe == null || it.now.dikhe > 0) && Object.keys(it.tw).length) ? 1 : 0;
+  const badal = typeof TH !== 'undefined' && TH && TH.order.some(it => (it.now.dikhe == null || it.now.dikhe > 0) && (Object.keys(it.tw).length || it.pop)) ? 1 : 0;
   return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks

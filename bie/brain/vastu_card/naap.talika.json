@@ -51,7 +51,13 @@
    "type": "text",
    "default": "",
    "max": 160,
-   "kya": "the head row, its columns between bars: \"Δt (s) | t₁ (s) | t₂ (s)\"; a column not named yet is left empty"
+   "kya": "the head row, only the columns' names between bars: \"Δt | t₁ | t₂\"; a column not named yet is left empty"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 60,
+   "kya": "the columns' units between bars, written small under their names: \"s | s | m | m/s\"; then the names stand larger"
   },
   "p1": {
    "type": "text",
@@ -106,14 +112,16 @@
    "default": 0,
    "min": 0,
    "max": 8,
-   "kya": "the row that is lit (0 none); it glides to the next one"
+   "kya": "the row that is lit (0 none); it glides to the next one",
+   "badle": "jalna"
   },
   "roshan_k": {
    "type": "number",
    "default": 0,
    "min": 0,
    "max": 8,
-   "kya": "the column that is lit (0 none); it glides to the next one"
+   "kya": "the column that is lit (0 none); it glides to the next one",
+   "badle": "jalna"
   },
   "rang": {
    "type": "color",
@@ -123,7 +131,7 @@
  },
  "hisaab": {
   "kw": "chaudai / khaane",
-  "hh": "unchai * 1.15",
+  "hh": "agar(ikai_l > 0, 5.8, unchai * 1.15)",
   "high": "hh + panktiyan * unchai",
   "x0": "-chaudai / 2",
   "y0": "-high / 2",
@@ -231,10 +239,24 @@
    "text": "{naam#k}",
    "at": [
     "x0 + (k + 0.5) * kw",
-    "y0 + hh / 2 + aks * 0.33"
+    "y0 + agar(ikai_l > 0, 2.7, hh / 2 + aks * 0.33)"
    ],
-   "size": "min(aks, kw / 7)",
+   "size": "min(agar(ikai_l > 0, 2.6, aks), kw * 0.94 / (0.6 * max(1, naam_m)))",
    "rang": "gold"
+  },
+  {
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{ikai#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + 4.9"
+   ],
+   "size": "min(1.5, kw / 4)",
+   "rang": "white",
+   "op": 0.85
   },
   {
    "kab": "panktiyan >= 1",
@@ -247,7 +269,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 0.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p1_m)))",
    "rang": "white"
   },
   {
@@ -261,7 +283,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 1.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p2_m)))",
    "rang": "white"
   },
   {
@@ -275,7 +297,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 2.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p3_m)))",
    "rang": "white"
   },
   {
@@ -289,7 +311,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 3.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p4_m)))",
    "rang": "white"
   },
   {
@@ -303,7 +325,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 4.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p5_m)))",
    "rang": "white"
   },
   {
@@ -317,7 +339,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 5.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p6_m)))",
    "rang": "white"
   },
   {
@@ -331,7 +353,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 6.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p7_m)))",
    "rang": "white"
   },
   {
@@ -345,7 +367,7 @@
     "x0 + (k + 0.5) * kw",
     "y0 + hh + 7.5 * unchai + aks * 0.35"
    ],
-   "size": "min(aks, kw / 4.9)",
+   "size": "min(aks, kw * 0.94 / (0.6 * max(1, p8_m)))",
    "rang": "white"
   },
   {

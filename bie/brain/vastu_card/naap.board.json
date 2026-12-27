@@ -101,14 +101,16 @@
    "default": 0,
    "min": 0,
    "max": 8,
-   "kya": "the line that is lit (0 none); it glides to the next one"
+   "kya": "the line that is lit (0 none); it glides to the next one",
+   "badle": "jalna"
   },
   "roshan_t": {
    "type": "number",
    "default": 0,
    "min": 0,
    "max": 24,
-   "kya": "the piece lit in that line (from 1; 0 none)"
+   "kya": "the piece lit in that line (from 1; 0 none)",
+   "badle": "jalna"
   },
   "kata": {
    "type": "number",
