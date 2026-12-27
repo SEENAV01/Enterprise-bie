@@ -295,8 +295,12 @@ Rules:
    par) only for words the line says.
 5. Every line shows something on its word: when nothing moves, a chamke or a likho on the thing it speaks of. A line that
    asks a question is put on the screen by BIE itself, with a "?" on what it asks about: never write the question again.
-6. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
-7. Things drawn by code. A world that only measures or counts (a number line, a bar, a graph, a meter, a worked fraction:
+   Its card stands over the top 16 percent of the picture, and what it asks is not shown before the line that answers it:
+   no live number, no mark, no box that gives the answer away.
+6. A world comes back as it last stood: what an earlier line wrote and this one does not speak of (a working, a dot's
+   name) is hidden first ("dikhe": 0). In a table the lit box shows where a number lands; no arrow from the working to it.
+7. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
+8. Things drawn by code. A world that only measures or counts (a number line, a bar, a graph, a meter, a worked fraction:
    the chhaya's scale "abstract") is made of BIE's own cards, not of its drawn picture: a painted bar cannot shrink, a
    card's bar can. Give it in "duniya", under the world's own name:
    {{"Limit ki patti": {{"tasveer": "neela", "cheezein": [

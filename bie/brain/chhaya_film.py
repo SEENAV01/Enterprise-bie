@@ -644,6 +644,10 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             out += [f"line {n}: {x} leaves the picture" for x in vastu.outside(standing)]
             out += [f"line {n}: {a} and {b} stand on each other (move one, or its ank_neeche or ank)"
                     for a, b in vastu.crowded(standing)]
+            if "?" in text:
+                out += [f"line {n} asks: BIE's question card stands over the top {vastu.ASK_FOOT:g} percent of the picture; "
+                        f"{a} ({b!r}) is under it: hide it on this line (dikhe 0) or set the world lower"
+                        for a, b in vastu.under_the_question(standing)[:2]]
         for k, e in enumerate(entries):
             verbs = [v for v in e if v in KARO_VERBS] if isinstance(e, dict) else []
             if len(verbs) != 1 or set(e) - set(KARO_VERBS) - KARO_EXTRA:
@@ -1258,7 +1262,7 @@ class Writer:
             if w.get("vastu"):                    # the things code draws on this picture, as they stand when it opens
                 w["vastu_now"] = self.things_now.setdefault(norm(run["world"]), w.get("vastu_now") or vastu.things(w["vastu"]))
                 shot["vastu"] = vastu.for_player(w["vastu_now"])
-                shot["whole"] = bool((w.get("vastu") or {}).get("tasveer"))
+                shot["whole"] = bool(w.get("vastu_now"))      # a lean put code's scale under the subtitle (job ph21-a, L14)
             if abstract:
                 # a scale or a graph is a picture of a quantity, not a place: the film cuts to it and back, as to an
                 # analogy (job b1: the pH strip's two visits counted as two cuts of the one world)
@@ -1732,8 +1736,11 @@ class Writer:
                 continue
             changed.add(k)
             quick = set(new["maan"]) <= {"dikhe"}
+            amount = any((new.get("maan") or {}).keys() & {p for p, x in (now[new["thing"]]["card"].get("maan") or {}).items()
+                                                           if x.get("dheere")})
             s.setdefault("badlo", []).append(dict(new, on=on_word(text, e.get("shabd") or "") or word,
-                                                  ms=500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text))))))
+                                                  ms=500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
+                                                  **({"dheere": True} if amount and not quick else {})))
         # a mark on a thing this line moves is drawn where the thing goes, not where it leaves (job ph19-k1b, 2.1d line
         # 21: the arrows stayed on the rail car's old place as it went, and the labels ran into each other)
         goes = {}
@@ -1786,7 +1793,15 @@ class Writer:
                                   "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": False})
             elif verb == "chamke" and at:
                 at = here(what)
-                s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + 4), at[1]]], "gold", on), **waits(what)))
+                face = next((p["face"] for p in world.get("people") or [] if len(p.get("face") or []) == 2
+                             and math.hypot(p["face"][0] - at[0], (p["face"][1] - at[1]) * 0.56) < 7), None)
+                if face:                        # no gold ring over a face (job ph21-a: on Zeno, Newton and Leibniz): his name
+                    if spoken(text, str(what)):
+                        s["pins"].append({"label": str(what)[:24], "x": _clip(face[0]), "y": _clip(face[1] + 20, 4, BAND_TOP),
+                                          "card": False, "bubble": False})
+                    continue
+                wide = 2.8 if now and vastu.named(now, str(what))[0] else 4          # a ring of 4 took in the mark beside the dot
+                s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
                 if where and now:
@@ -1809,7 +1824,11 @@ class Writer:
                     self.big_here.append((str(what), x, y))
             elif verb in ("teer", "naap") and isinstance(what, list) and len(what) == 2:
                 a, b = here(what[0]), here(what[1])
-                if a and b:
+                if a and b and verb == "teer" and now and vastu.crossed(now, a, b):
+                    # an arrow through the world's own words hides them (job ph21-b, 2.2e: 31 of the first look's 63
+                    # problems were arrows from the working to a table's box): a ring where it would have ended
+                    s["sketch"].append(dict(sk(sid, "ring", [[b[0], b[1]], [_clip(b[0] + 4), b[1]]], "gold", on), **waits(what[1])))
+                elif a and b:
                     s["sketch"].append(sk(sid, "arrow" if verb == "teer" else "measure",
                                           [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
                                           "gold", on, str(e.get("likho") or ""), hand=verb == "naap"))

@@ -47,7 +47,8 @@
    "default": 4,
    "min": -1000000.0,
    "max": 1000000.0,
-   "kya": "the moment in the middle"
+   "kya": "the moment in the middle",
+   "dheere": true
   },
   "gap": {
    "type": "number",
@@ -55,7 +56,8 @@
    "min": 0,
    "max": 1000000.0,
    "kya": "how far apart the two points are",
-   "badle": "log"
+   "badle": "log",
+   "dheere": true
   },
   "lamba": {
    "type": "number",
