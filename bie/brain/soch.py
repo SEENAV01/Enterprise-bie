@@ -52,11 +52,6 @@ OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast
 SAME_PICTURE = 3                   # one sentence of what is seen standing on this many lines is a form filled, not a line thought out
 
 
-def khaali() -> dict:
-    """An empty soch, for a heading whose chhaya was written before there was one."""
-    return {"schema": SCHEMA, "film": "", "lines": [], "baatein": []}
-
-
 def numbers(text: str) -> list:
     """The quantities a sentence states: [(value, unit)], a number with a decimal point or a unit. "Table 2.1", "Fig. 2.1"
     and a heading's number are names, not quantities."""
