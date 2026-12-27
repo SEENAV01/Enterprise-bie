@@ -8403,3 +8403,26 @@ on. The bars of the next runs are set on the new count, and tighter: a problem o
 **The review is most of the cost and little of the gain here:** 77 and 83 % of the tokens for 1 and 2 problems fewer. It did find
 what the count does not see (the black shot, the undone graph). Next experiment: a review that opens only the flagged lines and two
 frames of each other line, against today's, on the same film.
+
+## 27 December 2026, 12:10: the words of the scripts (jobs ph25-a and ph25-b, PR #611)
+
+| | 2.2 (ph25-a) | 2.1 (ph25-b) |
+| --- | --- | --- |
+| lines that might change, lines of the script | 62 of 201 | 54 of 143 |
+| changed | 60 | 54 |
+| changed outside the list | 0 | 0 |
+| minutes, tokens read | 9.9, 4.1 M | 11.6, 4.9 M |
+
+- **Where the bad words came from:** BIE's own guideline told the writer "Everyday words in Hindi", and rule N3 of 29 November said the
+  same. In a Biology line that is right; in a Physics line "everyday" words (value, line, direction, time) carry the science. The check
+  on English words was not the cause: it would have sent back one or two lines of the four scripts.
+- **A word with two senses hid faults in the teaching, not only in the sound.** In 2.1 "ghoomna" meant both turning on an axis and going
+  round the Sun, so the test for a point object ("sawaal ghoomne ka toh nahi") said the opposite of its own answer two lines later.
+  "Palatna" meant a direction reversing and a body tumbling. The writer found both only because it had to say the line in English.
+- **An AI reading does not find what misleads a person:** the film's maker had put "mudti hai" into English rightly ("turns"), while
+  Navin read "changes". So the word list grows by the words that stop him.
+- **Measured, on the heading the list was made on:** the two checks name 52 of the 60 lines of 2.2 the writer changed, and 5 that were
+  right. A new heading is the real test.
+- **Found on the way:** a heading is cut into films by its number of sentences. Three sentences more in 2.2 moved four of its seven
+  films, so a planned film would have met another film's lines. The films now stay where they were planned (`naye_shabd.py`); on all
+  seven films the parts and the road scenes come out the same.
