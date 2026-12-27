@@ -8590,3 +8590,25 @@ whole results branch (6.2 GB, 18,459 files). PR #623 fetches the list of files o
 **A rule written as "all but these" fails on what nobody listed.** The swell of a living picture was allowed for everything except a list of lifeless things, so a road and a
 board waved. It is now allowed only for a living thing in a course about the living (#625).
 
+## 27 December 2026, 22:50: all of heading 2.2 through the form (269 lines, one sitting)
+
+VM job `ph27-a-soch-22`, effort medium, the seven film parts of 2.2 together. Read line by line by Claude.
+
+| Measured | |
+| --- | --- |
+| The writer's time | 29.5 min (6.6 s a line; 42 lines alone took 7.1 min, 10 s a line) |
+| Output tokens | 206,000 |
+| Problems at the first check, after the rounds | 80, then 4, 3, 1 |
+| A chapter of 3,500 lines at this speed, one part after another | about 6.4 hours (30 at xhigh, 10 at medium one part at a time) |
+
+- **Good:** each moment sits on its own word with one clear picture; one name per thing across the seven parts (the patti, the chord, the number line); questions wait; the
+  answer 3.84 stays hidden until the table finds it; the graph is never drawn as a hill the car climbs, except as the wrong thought. No wrong physics was found.
+- **Thinner towards the end:** what the line leaves unsaid falls from 0.98 a line in part a to 0.50 in part g; part d has 0.62 here, 1.48 when it was filled alone and 1.93 at
+  xhigh. Many of the missing ones are not missed (a table's cell needs none), so this is a warning, not yet a fault. If the film shows it, two sittings of four parts.
+- **The one problem left was BIE's own:** the calculator refused a square root (when is the tangent parallel to the chord: 4.04 s). It takes roots now, of units too (branch
+  `soch-sudhaar`).
+- **Today's newer checks on this filling:** 8 of its 82 lines with a figure do not show it; 18 lines are sums called "samjhaana" or parts of a vague film; 17 games have no
+  second step yet. Two false alarms of the new checks were found by it and taken out ("t = 0 par kahan tha?" sets no zero; a film's problem did not name its film).
+- **A better check must not cost the writing twice.** The stage can now take an earlier filling and give the writer only what today's checks name (`soch-sudhaar`; the job form's
+  one-line change, PR #630, waits for Navin's yes).
+
