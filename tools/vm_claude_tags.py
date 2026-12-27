@@ -123,7 +123,10 @@ filled and not thought out, and is sent back.
 - khel: the learner's own move: {{"chaal": a CHAAL name, "lakshya": the aim, one plain sentence of at most 16 words, "badle":
   what he changes with his hand, "sahi": what the world then does when he is right, "galtiyan": at least two wrong tries a
   learner really makes, each {{"kare": what he does, "dikhe": what the WORLD then does (it runs, spills, misses, stops:
-  never only a message), "wajah": why it was wrong}}, "phir": the same idea asked again with one thing changed}}. The aim
+  never only a message), "wajah": why it was wrong}}, "phir": the same idea asked again with one thing changed, "ganit": the
+  second step}}. The game is played first in an example the learner knows (a car and two photos, a dam, a shop), so lakshya
+  names that world, never a chord, a slope or a formula. Then ganit shows the same idea once with the eye of mathematics, on
+  its graph, formula or drawing: {{"lakshya", "badle", "sahi"}}; {{"nahi": "why"}} where the idea has none. The aim
   never gives away a number he has to find. A point
   that is only a link, a recall or a story gets {{"nahi": "why no game here"}}; never invent a game to fill the box.
 - notes: [{{"khaana": a KHAANA name, "kya": what goes in it, at most 30 words}}]: the same idea for a reader who has not seen
