@@ -351,9 +351,17 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
     env = dict(defaults(card), **props)
     env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
     env.update(parent or {})
+    for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
+        if spec.get("type") == "text":
+            env[name + "_l"] = float(len(" ".join(tukde(env.get(name)))))
     for name, expr in (card.get("hisaab") or {}).items():       # its own worked-out numbers, in order
         env[name] = value(expr, env)
     return env
+
+
+def tukde(text) -> list:
+    """The pieces of a text whose pieces stand between bars ("v | = | v₀ | + | at"); an empty one is left out."""
+    return [x.strip() for x in str(text or "").split("|") if x.strip()]
 
 
 def naksha(card: dict, props: dict, parent: dict | None = None) -> dict:
@@ -411,6 +419,9 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
             else:
                 got["at"] = [value(x, e) for x in piece["at"]]
                 got["text"] = words(piece["text"], e)
+                if "tukde" in piece:                     # one line of pieces, the lit one (from 1; 0 none) in its own colour
+                    got["tukde"], got["roshan"] = tukde(got["text"]), int(value(piece["tukde"], e) + 0.5)
+                    got["text"], got["roshan_rang"] = " ".join(got["tukde"]), colour(piece.get("roshan_rang", "gold"), e)
                 got["size"] = value(piece.get("size", 2.2), e)
                 got["anchor"] = piece.get("anchor", "middle")
                 if not got["text"]:

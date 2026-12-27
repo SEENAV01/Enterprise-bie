@@ -1681,7 +1681,8 @@ function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(
   if(z&&s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return(g<0&&+s?'\u2212':'')+s;});}
 const THC={white:'#f5f2ea',ink:'#17181c',gold:'#f2c75c',green:'#5fd35a',blue:'#5fb8e6',red:'#ff6a55',purple:'#b48be6',cyan:'#4fd6d2',grey:'#aab6bf'},THS=['line','rect','circle','poly','curve','text','tasveer','khulna'];
 function thColour(n,e){return typeof e[n]==='string'?e[n]:n;}
-function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0},up||{});for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
+function thTukde(s){return String(s==null?'':s).split('|').map(x=>x.trim()).filter(x=>x);}
+function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0},up||{});for(const k in C.maan||{})if(C.maan[k].type==='text')e[k+'_l']=[...thTukde(e[k]).join(' ')].length;for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
 function thScale(C,e){const out={};for(const a in C.naksha||{})out[a]=v=>thNum(C.naksha[a],Object.assign({},e,{v}));return out;}
 // the pieces with every number worked out (vastu.draw)
 function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?Math.max(0,Math.min(400,Math.trunc(thNum(D.n,e0)))):1;
@@ -1691,7 +1692,7 @@ function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?
     else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind];if(kind==='khulna')g.khula=[].concat(p.kitna).map(x=>Math.max(0,Math.min(1,thNum(x,e))));}
     else if(kind==='curve'){const c=p.curve,lo=thNum(c.se,e),hi=thNum(c.tak,e),m=Math.max(2,Math.min(200,Math.trunc(thNum(c.n==null?40:c.n,e))));g.at=[];
       for(let j=0;j<=m;j++){const s=Object.assign({},e,{[c.i||'u']:lo+(hi-lo)*j/m});g.at.push(thNum(c.x,s),thNum(c.y,s));}}
-    else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if(!g.text)continue;}
+    else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if('tukde' in p){g.tukde=thTukde(g.text);g.roshan=Math.trunc(thNum(p.tukde,e)+.5);g.text=g.tukde.join(' ');g.roshan_rang=thColour(p.roshan_rang||'gold',e);}if(!g.text)continue;}
     else g.at=p[kind].map(x=>thNum(x,e));
     for(const k of ['mota','gol','chamak','bhara','ghoom','dhundh'])if(k in p)g[k]=thNum(p[k],e);if(p.dhuri)g.dhuri=p.dhuri.map(x=>thNum(x,e));if(p.milao==='multiply'||p.milao==='screen')g.milao=p.milao;if(p.tapka)g.tapka=p.tapka;out.push(g);}}
   return out;}
@@ -1704,7 +1705,8 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
     else if(tag==='image'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.href=(it.C.tasveer||{})[q.src]||'';A.preserveAspectRatio='none';}
     else if(tag==='circle'){A.cx=f(a[0]);A.cy=f(a[1]);A.r=f(Math.max(0,a[2]));}
     else if(tag==='path'){let d='';for(let i=0;i<a.length;i+=2)d+=(i?'L':'M')+f(a[i])+' '+f(a[i+1]);A.d=d+(q.kind==='poly'?'Z':'');}
-    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(e.textContent!==q.text)e.textContent=q.text;}
+    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const w=q.tukde.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';q.tukde.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);s.textContent=x;});}}
+      else if(e._w||e.textContent!==q.text){e._w=null;e.textContent=q.text;}}
     if(tag==='foreignObject')thWalls(e,it,q);
     if(tag==='image'||tag==='foreignObject');else if(tag==='text'){A.fill=c;A.stroke='rgba(6,14,24,.75)';}
     else if(q.bhara){A.fill=tag==='rect'&&q.bhara?thShade(c):c;A.stroke='none';}else{A.fill='none';A.stroke=c;A['stroke-width']=f(q.mota||.3);A['stroke-linecap']='round';A['stroke-linejoin']='round';}
