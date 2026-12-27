@@ -8451,3 +8451,23 @@ frames of each other line, against today's, on the same film.
   7. A run that stops after the fixed form pays for the form again.
 - **The next measure is not a film.** A plan is run by code with no picture, voice or AI, and its still lines, overlaps and wrong numbers
   are counted there. The count on these two films' plans is the baseline.
+
+## 27 December 2026, 16:00: one part of 2.2 written as a form for film, game and notes (Claude's sample)
+
+- **A wrong number that everyone passed.** In job ph24-a, on "Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai", the slope triangle was
+  drawn from 3.2 m to 7.04 m. Those are the tangent's points at 3.5 s and 4.5 s. The chord's are 3.43 m and 7.29 m. BIE's checks, the AI
+  review and Claude's own reading all missed it. The AI had typed the four coordinates by hand.
+- **How many numbers are typed by hand:** 53 on these 18 lines in BIE's form of 2.2d; 12 in the sample's form (Δt, the zoom), with every
+  point, slope and triangle worked out from the model. A number that can be worked out must not be typed. This joins step 3's list as the
+  first rule of the line's form.
+- **What the form had to say that the line does not** (examples): 4 s stays in the middle when Δt shrinks; 3.92 and 3.86 differ by too little
+  to see, so a number strip is needed; 3.84 is not shown here, because the learner is asked for it after the table; on "the eye cannot
+  tell the lines apart" the picture must not zoom, since at 10 times the three lines do come apart.
+- **Checked on the form, before any picture:** still time per line (one line had 3.8 s, mended before drawing), words on words at the end of
+  each line at three screen sizes (0), a trigger word that its line never says (0). The same faults cost a full film run in ph24-a. This is
+  the first trial of the rough film, by hand; it is not in BIE.
+- **Three texts from one truth:** the notes and the game repeat no eight words of the script in a row; facts, numbers, names and the main
+  example are the same. The one thing that differs is when the answer opens: the film holds 3.84 back, the notes give it at once.
+- **A list checked by number is not checked.** The first prompts for Astra carried all 314 task numbers, and about 70 of the tasks were
+  not described in any prompt. Navin asked about live 3D and R1 to R8, and he was right. The second version is checked task by task for its
+  words.
