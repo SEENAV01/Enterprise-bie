@@ -8787,5 +8787,6 @@ the end of a list. The writer's work was saved; the bundle was not written.
   a scale that vanished while it glowed, a bar that grew where it was to shrink.
 - **A fault of code can no longer cost the writer's run:** it is caught for each world and each film, reported in the summary, and never sent to the writer as his mistake; the bundle is written first. A place the writer
   gives by hand (which made two of ph28's four rounds) is not taken and not an error. He is told what a table's `naam` is, that a mark stands on a number line, and to leave out what no card shows.
+- **Every form run now leaves its raw film** (`kachcha.html` in the run's folder), so the first look comes before any picture, voice or film.
 - **The lesson:** a count made by the code that did the work is a guess. It is worth telling only after somebody has looked.
 - **Limits:** one heading. The headings of six tables were put in by Claude for this measurement; the next run asks the writer for them. The other 35 lines wait for the writer's second look or a maker. Maturity: IMPLEMENTED.

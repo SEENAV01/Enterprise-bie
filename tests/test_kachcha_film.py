@@ -48,7 +48,9 @@ class KachchaFilm(unittest.TestCase):
             Path(tmp, "soch-karo.json").write_text(json.dumps({"films": {"h2-2x": got}}), encoding="utf-8")      # keys come back as strings
             out = Path(tmp, "k.html")
             self.assertEqual(kachcha_film.main(["--run", tmp, "--out", str(out)]), 0)
-            self.assertIn("Chord", out.read_text(encoding="utf-8"))
+            page = out.read_text(encoding="utf-8")
+            self.assertIn('"title": "2.2x"', page)       # each part by its number: a heading's parts share one title
+            self.assertEqual(kachcha_film.films_of({"h2-2x": {"lines": LINES, "tags": tags}}, {"h2-2x": got, "h2-2y": {}})[0]["film"], "h2-2x")
 
 
 if __name__ == "__main__":

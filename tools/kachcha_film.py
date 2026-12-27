@@ -176,16 +176,19 @@ def read(base: str, name: str) -> dict:
     return json.loads((Path(base) / name).read_text(encoding="utf-8"))
 
 
+def films_of(chhaya: dict, drawn: dict, wanted: list = ()) -> list:
+    """The films of a run that have measuring lines, each under its part's number ("2.2d"): a heading's parts share one title."""
+    made = [scenes(f, re.sub(r"^h", "", f).replace("-", "."), chhaya[f]["lines"], chhaya[f]["tags"], drawn[f]) for f in wanted or drawn if drawn.get(f) and f in chhaya]
+    return [f for f in made if f["lines"]]
+
+
 def main(argv=None) -> int:
     ask = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ask.add_argument("--run", required=True)
     ask.add_argument("--out", required=True)
     ask.add_argument("--films", default="")
     args = ask.parse_args(argv)
-    chhaya, drawn = read(args.run, "chhaya.json")["films"], read(args.run, "soch-karo.json")["films"]
-    wanted = [f.strip() for f in args.films.split(",") if f.strip()] or list(drawn)
-    films = [scenes(f, chhaya[f].get("title") or f, chhaya[f]["lines"], chhaya[f]["tags"], drawn[f]) for f in wanted if drawn.get(f)]
-    films = [f for f in films if f["lines"]]
+    films = films_of(read(args.run, "chhaya.json")["films"], read(args.run, "soch-karo.json")["films"], [f.strip() for f in args.films.split(",") if f.strip()])
     if not films:
         raise SystemExit("this run holds no measuring lines written by code")
     Path(args.out).write_text(page(films), encoding="utf-8")

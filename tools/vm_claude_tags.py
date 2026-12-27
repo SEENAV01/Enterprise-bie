@@ -41,7 +41,7 @@ if str(ROOT / "tools") not in sys.path:
 
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
-PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json")
+PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html")
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -566,6 +566,17 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             (work / "board.html").write_text(chhaya_board.page(bundle, summary), encoding="utf-8")
     except Exception as exc:                        # the storyboard is a view; its failure is reported, not fatal
         summary["board_error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    try:
+        if (work / "soch-karo.json").exists():       # the raw film, at once: what code drew, before anybody makes a film of it (promised to Navin, 27 December 2026)
+            import kachcha_film
+            films = kachcha_film.films_of(json.loads((work / "chhaya.json").read_text(encoding="utf-8"))["films"],
+                                          json.loads((work / "soch-karo.json").read_text(encoding="utf-8"))["films"])
+            if films:
+                heading = re.sub(r"[a-z]$", "", films[0]["title"])
+                (work / "kachcha.html").write_text("<meta charset=utf-8>" + kachcha_film.page(films, f"Kachcha film {heading}", "Jaanch ka namuna, film nahi. Form aur cheezon ki list BIE ke writer ki, chitra code ka. Awaaz nahi hai. Laal dhaari wali lines code nahi bana paya."), encoding="utf-8")
+                summary["kachcha"] = {f["film"]: [len(f["lines"]), sum(not x["why"] for x in f["lines"])] for f in films}
+    except Exception as exc:                        # a view too: reported, not fatal
+        summary["kachcha_error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
     for name in PUBLISH:
         if (work / name).exists():
             shutil.copy(work / name, out / name)
