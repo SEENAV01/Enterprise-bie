@@ -399,6 +399,14 @@ class Stage(unittest.TestCase):
         self.assertIn("soch-h11-6.json line 2: 'gap': say in tak", calls[0])
         self.assertEqual(summary["karo"], {"h11-6": {"naapne": 2, "bane": 1, "baaki": {2: got["baaki"][2]}}})
 
+    def test_the_run_says_which_lines_no_motion_stands_behind(self):
+        from unittest import mock
+        import vm_claude_saancha
+        with mock.patch.object(vm_claude_saancha, "is_motion", return_value=True), \
+                mock.patch.object(vm_claude_saancha, "script_points", return_value={"11.6-k1": ["Patta 40 m door gira.", "Patta hara hai."]}):
+            _, summary, _, _ = self._again(lambda film: None)
+        self.assertEqual((summary["status"], summary["bina_gati"]), ("ok", {"lines": 1, "chhoote": {"11.6-k1 line 1": ["40 m"]}}))
+
     def test_codes_own_fault_never_costs_the_writers_run(self):
         # ph28, 28 December 2026: "IndexError" in code's drawing, after 18 minutes of writing, and the bundle was never written
         from unittest import mock

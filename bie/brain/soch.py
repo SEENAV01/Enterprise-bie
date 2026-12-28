@@ -53,7 +53,7 @@ IKAI = {"m": (1, "L"), "km": (1000, "L"), "cm": ("0.01", "L"), "mm": ("0.001", "
         "bar": (100000, "M L- T- T-"), "Hz": (1, "T-"), "L": ("0.001", "L L L"), "litre": ("0.001", "L L L"), "mL": ("0.000001", "L L L"),
         "ml": ("0.000001", "L L L"), "%": ("0.01", ""), "₹": (1, "₹")}
 _ATOM = "|".join(re.escape(u) for u in sorted(IKAI, key=len, reverse=True))
-_UNIT = rf"(?:{_ATOM})(?:[²³]|\^[23])?(?:\s?/\s?(?:{_ATOM})(?:[²³]|\^?[23])?(?!\w)|[ ·](?:{_ATOM})(?:⁻[¹²³]|\^?[-−][123])| per (?:{_ATOM})(?!\w))*"
+_UNIT = rf"(?:{_ATOM})(?:[²³]|\^[23])?(?:\s?/\s?(?:{_ATOM})(?:[²³]|\^?[23])?(?!\w)|[ ·](?:{_ATOM})(?:⁻[¹²³]|\^?[-−][123])| per (?:{_ATOM})(?: squared?)?(?!\w))*"
 NUMBER = re.compile(rf"(?<![\w.₀-₉])([−-]?\d+(?:,\d{{2,3}})*(?:\.\d+)?)(?:\s*({_UNIT})(?![\w⁻]))?")
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow}
 # a line that states its own condition ("... sirf X par sach hai"). A reader passes a shart that has lost it: he fills the gap
@@ -121,7 +121,7 @@ def bola_nahi_dikha(row: dict, tag: dict, line: str) -> list:
 def ikai(text: str) -> tuple | None:
     """A unit as (how many base units, {base: power}): "km/h" is (5/18, {"L": 1, "T": -1}). None for one it does not know."""
     size, bases = Fraction(1), {}
-    said = str(text or "").strip().replace(" per ", "/").replace("·", " ").replace("−", "-")
+    said = re.sub(r" per (\w+) squared?\b", r"/\1²", str(text or "").strip()).replace(" per ", "/").replace("·", " ").replace("−", "-")      # "metre per second square" is an acceleration
     said = re.sub(r"\s*/\s*", " /", said)
     for part in said.split():
         found = re.fullmatch(rf"(/?)({_ATOM})(?:\^?(⁻?[¹²³]|-?[123]))?", part)

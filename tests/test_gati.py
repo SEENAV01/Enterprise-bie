@@ -47,6 +47,21 @@ class AModelWrittenAgain(unittest.TestCase):
         self.assertNotIn("dharti", new["gati"])                                               # and it is not changed itself
 
 
+class WhatTheScriptSays(unittest.TestCase):
+    """2.4's model knew the book's ball and ruler and was whole and true; the script's own braking car was nowhere in it (28 December 2026)."""
+    lines = {"9.9-k1": ["Bus 12 m lambi hai aur 5 m/s se chali.", "10 second mein woh 50 metre gayi.", "Yeh table 2.1 mein hai."],
+             "9.9-k2": ["Ab wahi bus 36 km/h se chale, toh 100 m jaayegi.", "Suraj ki roshni 8 minute mein aati hai.", "Isme 3 log baithe hain."]}
+
+    def test_the_numbers_no_motion_gives_are_named_by_line(self):
+        m = model(bus=[{"t": [0, 10], "x0": "0", "v0": "5", "a": "0"}])
+        m["cheezein"]["bus"]["lambai"] = "12"
+        m["likha"] = [{"kya": "10 second mein", "kitna": "50", "ikai": "m", "kahan": "9.9-k1 line 2", "nikalo": {"doori": "bus", "t": [0, 10]}}]
+        self.assertEqual(gati.chhoote(m, self.lines), {"9.9-k2 line 2": ["8 minute"], "9.9-k2 line 1": ["100 m"]})      # 36 km/h is 10, a number of this model
+
+    def test_with_no_model_every_such_line_is_named_and_a_count_of_people_is_not(self):
+        self.assertEqual(sorted(gati.chhoote(None, self.lines)), ["9.9-k1 line 1", "9.9-k1 line 2", "9.9-k2 line 1", "9.9-k2 line 2"])
+
+
 class OneMotion(unittest.TestCase):
     def test_the_books_limit_table_comes_back_exactly(self):
         m = model(kan=[{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}])
@@ -139,6 +154,13 @@ class TheCheck(unittest.TestCase):
         self.assertTrue(fact("0.04"))                      # what 0.0384 rounds to
         self.assertFalse(fact("0.045"))
         self.assertTrue(fact("0.045", chhoot="0.01"))      # the fact's own word still counts
+
+    def test_an_average_acceleration_is_asked_for_by_name(self):
+        import json
+        m = json.loads((gati.HERE / "keph102_2_3.json").read_text(encoding="utf-8"))         # BIE's own: a car, 0 to 100 km per ghanta in 10 s
+        ask = {"ausat_a": "car", "t": [0, 10]}
+        self.assertEqual((gati.nikalo(m, ask), gati.ikai_of(m, ask)), (F(25, 9), "m/s²"))
+        self.assertNotEqual(gati.a(m, "car", 0), F(25, 9))                                    # its pull is stronger at the start
 
     def test_an_idealised_kink_is_allowed_only_when_marked(self):
         m = model(kan=[{"t": [0, 1], "x0": 0, "v0": 2}, {"t": [1, 2], "v0": -1, "jhatka": True}])

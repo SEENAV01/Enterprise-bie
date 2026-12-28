@@ -114,7 +114,7 @@ def _asked(text: str, model: dict | None, whose: str):
         if len(times) == 1 and re.search(r"(?i)\bwali\s+jagah\b", text):
             return float(gati.x(model, whose, times[0]))
         if len(times) == 2 and re.search(r"(?i)\baverage\b", text):
-            return float(gati.nikalo(model, {"ausat_v": whose, "t": times}))
+            return float(gati.nikalo(model, {"ausat_a" if re.search(r"(?i)\bacceleration\b", text) else "ausat_v": whose, "t": times}))
         if len(times) == 1 and re.search(r"(?i)\b(?:velocity|speed)\b", text):
             return float(gati.v(model, whose, times[0]))
     except (KeyError, ValueError, ZeroDivisionError):
