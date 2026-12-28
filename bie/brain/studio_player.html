@@ -1691,6 +1691,7 @@ function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(
   if(z&&s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return(g<0&&+s?'\u2212':'')+s;});}
 const THC={white:'#f5f2ea',ink:'#17181c',gold:'#f2c75c',green:'#5fd35a',blue:'#5fb8e6',red:'#ff6a55',purple:'#b48be6',cyan:'#4fd6d2',grey:'#aab6bf'},THS=['line','rect','circle','poly','curve','text','tasveer','khulna'];
 function thColour(n,e){return typeof e[n]==='string'?e[n]:n;}
+const thBina=s=>String(s==null?'':s).replace(/[⟦⟧⟬⟭]/g,'');   // a line as it is read, without the marks round a sign that is lit or fades (vastu.bina_chinh)
 function thTukde(s){return String(s==null?'':s).split('|').map(x=>x.trim()).filter(x=>x);}
 // a thread: a model's own answer at any moment, [[t,value,slope],...], the cubic between two knots (vastu.taar, 28 December 2026)
 function thTaar(K){return t=>{let lo=0,hi=K.length;while(hi-lo>1){const m=(lo+hi)>>1;if(K[m][0]<=t+1e-12)lo=m;else hi=m;}const a=K[lo],b=K[lo+1];if(!b||t<=a[0])return a[1];const h=b[0]-a[0],u=(t-a[0])/h;
@@ -1703,7 +1704,7 @@ function thRaah(K,a,b,now){const E=thKab(K,b),S=now!=null&&Math.abs(thTaar(K)(no
   for(const p of S)for(const q of E){const d=Math.abs(q-p);if(d<=1e-9)continue;const c=[q<p?1:0,d,p,q];if(!best||c[0]<best[0]||(c[0]===best[0]&&c[1]<best[1]))best=c;}return best?[best[2],best[3]]:null;}
 function thFns(T){const o={};for(const k in T||{})o[k]=thTaar(T[k]);return o;}
 const thSame=v=>v;
-function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0});for(const k of C.taar||[])e[k]=thSame;Object.assign(e,up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(e[k]);e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
+function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0});for(const k of C.taar||[])e[k]=thSame;Object.assign(e,up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(thBina(e[k]));e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
 function thScale(C,e){const out={};for(const a in C.naksha||{})out[a]=v=>thNum(C.naksha[a],Object.assign({},e,{v}));return out;}
 // the pieces with every number worked out (vastu.draw)
 function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?Math.max(0,Math.min(400,Math.trunc(thNum(D.n,e0)))):1;
@@ -1713,7 +1714,7 @@ function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?
     else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind];if(kind==='khulna')g.khula=[].concat(p.kitna).map(x=>Math.max(0,Math.min(1,thNum(x,e))));}
     else if(kind==='curve'){const c=p.curve,lo=thNum(c.se,e),hi=thNum(c.tak,e),m=Math.max(2,Math.min(200,Math.trunc(thNum(c.n==null?40:c.n,e))));g.at=[];
       for(let j=0;j<=m;j++){const s=Object.assign({},e,{[c.i||'u']:lo+(hi-lo)*j/m});g.at.push(thNum(c.x,s),thNum(c.y,s));}}
-    else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if('tukde' in p){g.tukde=thTukde(g.text);g.roshan=Math.trunc(thNum(p.tukde,e)+.5);g.text=g.tukde.join(' ');g.roshan_rang=thColour(p.roshan_rang||'gold',e);}if(!g.text)continue;}
+    else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if('tukde' in p){if(/[⟦⟬]/.test(g.text)){g.chinh=thTukde(g.text);g.text=thBina(g.text);}g.tukde=thTukde(g.text);g.roshan=Math.trunc(thNum(p.tukde,e)+.5);g.text=g.tukde.join(' ');g.roshan_rang=thColour(p.roshan_rang||'gold',e);}if(!g.text)continue;}
     else g.at=p[kind].map(x=>thNum(x,e));
     for(const k of ['mota','gol','chamak','bhara','ghoom','dhundh'])if(k in p)g[k]=thNum(p[k],e);if(p.dhuri)g.dhuri=p.dhuri.map(x=>thNum(x,e));if(p.milao==='multiply'||p.milao==='screen')g.milao=p.milao;if(p.tapka)g.tapka=p.tapka;out.push(g);}}
   return out;}
@@ -1730,7 +1731,8 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
     else if(tag==='image'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.href=(it.C.tasveer||{})[q.src]||'';A.preserveAspectRatio='none';}
     else if(tag==='circle'){A.cx=f(a[0]);A.cy=f(a[1]);A.r=f(Math.max(0,a[2]));}
     else if(tag==='path'){let d='';for(let i=0;i<a.length;i+=2)d+=(i?'L':'M')+f(a[i])+' '+f(a[i+1]);A.d=d+(q.kind==='poly'?'Z':'');}
-    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const w=q.tukde.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';q.tukde.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);s.textContent=x;});}}
+    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const P=q.chinh||q.tukde,w=P.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';P.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);if(!q.chinh){s.textContent=x;return;}
+          for(const y of x.split(/(⟦[^⟧]*⟧|⟬[^⟭]*⟭)/))if(y){const m=y[0],z=m==='⟦'||m==='⟬'?sv('tspan',m==='⟦'?{fill:THC.gold||'gold','font-size':'1.16em'}:{'fill-opacity':'.22'},s):0;if(z)z.textContent=thBina(y);else s.appendChild(document.createTextNode(y));}});}}
       else if(e._w||e.textContent!==q.text){e._w=null;e.textContent=q.text;}}
     if(tag==='foreignObject')thWalls(e,it,q);
     if(tag==='image'||tag==='foreignObject');else if(tag==='text'){A.fill=c;A.stroke='rgba(6,14,24,.75)';}

@@ -61,7 +61,17 @@ def _pal(body: str) -> tuple:
             one["kiska"], last = "", "kiska"
         else:                                               # a table's row has bars of its own: "2.0 | 3.0 | 5.0"
             one[last] = f"{one[last]} | {cell}"
-    return one, ""
+    return sirf_tak(one), ""
+
+
+SIRF_TAK = re.compile(r"tak(?:\s*:\s*|\s+)(\S.*)", re.S)
+
+
+def sirf_tak(one: dict) -> dict:
+    """A moment whose sight was left out and its ``tak`` written in that place ("Board | dikhna | tak v = v₀ + at", 22 of 2.4's moments): the
+    line that comes is what is seen."""
+    m = SIRF_TAK.fullmatch(str(one.get("dikhe") or "").strip()) if isinstance(one, dict) and "tak" not in one else None
+    return dict(one, dikhe=m.group(1), tak=re.sub(r"\s*[✓✕]\s*$", "", m.group(1))) if m else one
 
 
 def _maan(body: str) -> tuple:

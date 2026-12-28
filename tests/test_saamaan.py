@@ -1,0 +1,180 @@
+"""The writer's list of a measuring world is taken as it was plainly meant, and a number line can stand up. Each test is something heading
+2.4's form (29 December 2026, the first written on the plain sheet) said and code could not draw; the sentences here are our own."""
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from bie.brain import patra, saamaan, soch_karo, vastu  # noqa: E402
+from bie.brain.saancha import gati  # noqa: E402
+
+MODEL = gati.for_heading("2.4", "Class 11 Physics (NCERT), Chapter 2")      # ball: y = 25 + 20t - 5t² for 5 s; girti: falls from rest
+W = "Naap ki duniya"
+
+
+def pal(word, thing, act="dikhna", seen="", tak="", se=""):
+    return dict({"shabd": word, "cheez": thing, "kriya": act, "dikhe": seen}, **{k: v for k, v in (("tak", tak), ("se", se)) if v})
+
+
+def film(rows, things, **kiska):
+    """({line: entries}, {line: why}, the world as each line leaves it)."""
+    form = {"kiska": kiska, "saamaan": {W: copy.deepcopy(things)}, "lines": [{"n": i, "pal": list(r[1:]), "maan": []} for i, r in enumerate(rows, 1)]}
+    tags = {"duniya": [{"naam": W, "scale": "abstract"}], "lines": [{"n": i, "duniya": W} for i in range(1, len(rows) + 1)]}
+    got = soch_karo.likho(form, tags, [r[0] for r in rows], MODEL, ["k1"] * len(rows))
+    world, stands = vastu.things(got["karo"]["duniya"][W]), {}
+    for n, entries in got["karo"]["lines"].items():
+        for e in entries:
+            if e.get("badlo"):
+                vastu.change(world, e["badlo"], e["maan"])
+        stands[int(n)] = copy.deepcopy(world)
+    return got["karo"]["lines"], got["baaki"], stands
+
+
+def there(world, naam):
+    return bool(world[naam]["maan"].get("dikhe"))
+
+
+FIELD = {"naam": "Ghar ka maidan", "card": "naap.maidan", "maan": {"x_se": -10, "x_tak": 10, "y_se": 0, "y_tak": 50}}
+LINE = {"naam": "y ki lambi line", "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "kadam": 5, "naam": "y (m)"}}
+BALL = {"naam": "Gend", "card": "naap.gola", "maan": {"y": 25, "r": 0.6, "roop": "gend"}}
+MARK = {"naam": "A (chhat)", "card": "naap.nishan", "par": "y ki lambi line", "maan": {"maan": 25, "naam": "A"}}
+
+
+class TheList(unittest.TestCase):
+    def test_a_board_with_more_lines_than_it_has_room_for(self):
+        lines = [f"x = {i} + 1" for i in range(1, 13)]
+        board = {"naam": "Board", "card": "naap.board", "maan": {"panktiyan": 8, **{f"p{i}": t for i, t in enumerate(lines, 1)}}}
+        got, left, stands = film([(f"Yeh hai {t}", pal("yeh", "Board", tak=t)) for t in lines], [board])
+        self.assertEqual(left, {})
+        last = [stands[12]["Board"]["maan"][f"p{i}"] for i in range(1, 9)]
+        self.assertIn(lines[-1], last)
+        self.assertNotIn(lines[0], last)                                    # the oldest went
+
+    def test_a_colour_in_hindi_and_an_arrow_told_whose_it_is(self):
+        things, _ = saamaan.seedha([dict(FIELD), dict(LINE), dict(BALL), {"naam": "Teer", "card": "naap.teer", "maan": {"naam": "v", "ikai": "m/s", "sire_par": "Gend", "rang": "hara"}}], {"Gend": "ball", "Teer": "ball"}, MODEL, soch_karo.RANG)
+        arrow = next(x for x in things if x["naam"] == "Teer")
+        self.assertEqual((arrow["maan"]["rang"], arrow["par"]), ("green", "y ki lambi line"))
+        self.assertNotIn("sire_par", arrow["maan"])
+
+    def test_the_sheet_with_tak_in_the_place_of_what_is_seen(self):
+        tags, soch, bad = patra.padho("1 | HISAAB | EK | D\n* v = 2t | Board | dikhna | tak v = 2t ✓\n", "f")
+        self.assertEqual(bad, [])
+        self.assertEqual((soch["lines"][0]["pal"][0]["tak"], soch["lines"][0]["pal"][0]["dikhe"]), ("v = 2t", "v = 2t ✓"))
+
+
+class ALineThatStandsUp(unittest.TestCase):
+    def test_a_field_with_an_upright_scale_is_one_line_with_the_ball_on_it(self):
+        got, left, stands = film([("Gend chhat se upar jaati hai", pal("gend", "Gend", "aana-jaana", "gend upar jaaye", tak="t = 2 s wali jagah", se="A ki oonchai"))],
+                                 [FIELD, LINE, MARK, BALL], Gend="ball")
+        self.assertEqual(left, {})
+        world = stands[1]
+        self.assertNotIn("Ghar ka maidan", world)
+        self.assertEqual(world["y ki lambi line"]["maan"]["khadi"], 1)
+        self.assertAlmostEqual(world["Gend"]["maan"]["maan"], 45)
+        ball, forty_five, five = (vastu.spot(world, k) for k in ("Gend", "y ki lambi line: 45", "y ki lambi line: 5"))
+        self.assertEqual(ball, forty_five)
+        self.assertLess(ball[1], five[1])                                   # higher on the picture
+        self.assertEqual(ball[0], five[0])
+
+    def test_a_displacement_goes_from_place_to_place_and_keeps_to_its_scale(self):
+        arrow = {"naam": "Uthaan", "card": "naap.teer", "maan": {"maan": 1, "disha": 90, "naam": "y − y₀", "ikai": "m"}}
+        top = {"naam": "B (upar)", "card": "naap.nishan", "par": "y ki lambi line", "maan": {"maan": 45, "naam": "B"}}
+        _, left, stands = film([("Chhat se upar tak ki oonchai", pal("oonchai", "Uthaan", seen="A se B tak khada teer", tak="B (upar)", se="A (chhat)"))], [FIELD, LINE, MARK, top, BALL, arrow], Gend="ball", Uthaan="ball")
+        world = stands[1]
+        self.assertEqual((left, world["Uthaan"]["maan"]["maan"], world["Uthaan"]["maan"]["se_par"]), ({}, 20, 25))
+        for window in ({}, {"se": 20, "tak": 50}):                          # when the scale comes nearer, the arrow does too
+            vastu.change(world, "y ki lambi line", window or {"se": 0, "tak": 50})
+            self.assertAlmostEqual(vastu.spot(world, "Uthaan: sira")[1], vastu.spot(world, "y ki lambi line: 45")[1], delta=0.05)
+            self.assertAlmostEqual(vastu.spot(world, "Uthaan: shuru")[1], vastu.spot(world, "y ki lambi line: 25")[1], delta=0.05)
+
+    def test_a_height_passed_twice_is_two_points_of_the_way(self):
+        way = {"naam": "Raasta", "card": "naap.raasta", "maan": {"se": 0, "tak": 5}}
+        up, down = ({"naam": k, "card": "naap.nishan", "par": "y ki lambi line", "maan": {"maan": 25, "naam": k}} for k in ("jaate hue", "aate hue"))
+        _, left, stands = film([("Chhat ki oonchai par gend do baar hoti hai", pal("chhat", "Raasta", "chamakna", "raasta chamke"), pal("do baar", "jaate hue", seen="jaate hue ka point"), pal("do baar", "aate hue", seen="aate hue ka point")),
+                                ("Phir gend zameen par", pal("gend", "Gend", "aana-jaana", "gend gire", tak="t = 5 s wali jagah", se="A ki oonchai"))],
+                               [FIELD, LINE, MARK, BALL, way, up, down], Gend="ball", Raasta="ball")
+        self.assertEqual(left, {})
+        a, b = vastu.spot(stands[2], "jaate hue"), vastu.spot(stands[2], "aate hue")
+        self.assertAlmostEqual(a[1], b[1])
+        self.assertLess(a[0], b[0])
+        self.assertAlmostEqual(vastu.spot(stands[2], "Gend")[1], vastu.spot(stands[2], "y ki lambi line: 0")[1])      # it went on; they stayed
+
+    def test_the_gaps_of_a_strobe_are_measured_bars(self):
+        field = {"naam": "Maidan", "card": "naap.maidan", "maan": {"x_se": -10, "x_tak": 10, "y_se": -80, "y_tak": 5, "ikai": "m"}}
+        ball = {"naam": "Gend", "card": "naap.gola", "par": "Maidan", "maan": {"x": 0, "y": 0, "r": 1}}
+        way = {"naam": "Chhaap", "card": "naap.raasta", "par": "Maidan", "maan": {"se": 0, "tak": 3, "chhaap": 1}}
+        _, left, stands = film([("Har second ki doori naapo", pal("doori", "Chhaap", "naapna", "teeno gaps par naap, label: 1, 3, 5", tak="t = 3 s wali jagah"))], [field, ball, way], Gend="girti", Chhaap="girti")
+        self.assertEqual(left, {})
+        bars = [stands[1][f"Chhaap gap {i}"]["maan"] for i in (1, 2, 3)]
+        self.assertEqual([b["naam"] for b in bars], ["1", "3", "5"])
+        self.assertEqual([round(b["lambai"] / bars[0]["lambai"], 6) for b in bars], [1, 3, 5])      # the law comes out of the motion, not out of the label
+
+
+class TheBoard(unittest.TestCase):
+    BOARD = {"naam": "Board", "card": "naap.board", "maan": {"p1": "v = v₀ + at", "p2": "x = v₀t + ½at²", "p3": "v² = v₀² + 2ax"}}
+
+    def lines(self, *last):
+        rows = [("Pehli", pal("pehli", "Board", tak="v = v₀ + at")), ("Doosri", pal("doosri", "Board", tak="x = v₀t + ½at²")), ("Teesri", pal("teesri", "Board", tak="v² = v₀² + 2ax")), *last]
+        got, left, stands = film(rows, [self.BOARD])
+        return left, [stands[len(rows)]["Board"]["maan"][f"p{i}"] for i in (1, 2, 3)], stands[len(rows)]["Board"]["maan"]
+
+    def test_one_sign_is_lit_in_every_line_it_stands_in(self):
+        left, now, _ = self.lines(("Ismein t dekho", pal("t", "Board", "chamakna", "dono equations ka t chamke")))
+        self.assertEqual((left, now), ({}, ["v = v₀ + a⟦t⟧", "x = v₀⟦t⟧ + ½a⟦t⟧²", "v² = v₀² + 2ax"]))
+        self.assertEqual(vastu.bina_chinh(now[1]), "x = v₀t + ½at²")
+        for line, sign in (("a = dv/dt", "t"), ("max t", "x"), ("v = v₀ + at", "v₀")):
+            self.assertEqual(vastu.bina_chinh(soch_karo.chinh_lagao(line, sign, "roshan")), line)
+        self.assertEqual(soch_karo.chinh_lagao("a = dv/dt", "t", "roshan"), "a = dv/dt")      # dt is one sign
+
+    def test_what_was_lit_goes_out_and_several_lines_are_lit_together(self):
+        left, now, maan = self.lines(("Ismein t dekho", pal("t", "Board", "chamakna", "dono equations ka t chamke")), ("Teeno yaad rakho", pal("teeno", "Board", "chamakna", "teeno equations chamkein")))
+        self.assertEqual((left, now[0], maan["roshan_kai"]), ({}, "v = v₀ + at", 7))
+
+    def test_a_piece_is_lit_where_it_stands(self):
+        left, now, maan = self.lines(("Ab ½at² dekho", pal("½at²", "Board", "chamakna", "½at² chamke")))
+        self.assertEqual((left, now[1], maan["roshan_p"]), ({}, "x = v₀t + ⟦½at²⟧", 2))
+
+
+class TheGraph(unittest.TestCase):
+    def test_its_numbers_are_whole_steps(self):
+        graph = {"naam": "G", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 2, "x_kadam": 1, "y_se": -12, "y_tak": 3, "y_kadam": 5, "x_naam": "t (s)", "y_naam": "a (m/s²)"}}
+        x = vastu.things({"cheezein": [dict(graph, maan=dict(graph["maan"], dikhe=1))]})["G"]
+        texts = {g["text"] for g in vastu.draw(x["card"], x["maan"]) if g["kind"] == "text"}
+        self.assertTrue({"−10", "−5", "0"} <= texts, texts)
+        self.assertNotIn("−12", texts)
+
+    def test_a_figure_of_signs_has_a_true_rectangle_and_writes_no_number(self):
+        axes = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 5, "y_se": 0, "y_tak": 25, "x_naam": "t (s)", "y_naam": "v"}}
+        line = {"naam": "Line AB", "card": "naap.tukde", "par": "Axes", "maan": {"x1": 0, "y1": 5, "x2": 4, "y2": 15, "kone": 2}}
+        box = {"naam": "Dabba", "card": "naap.kshetra", "par": "Axes", "maan": {"y0": 5, "m": 0, "se": 0, "tak": 4, "naam": "neeche ka hissa"}}
+        _, left, stands = film([("Line ke neeche ek dabba hai", pal("line", "Line AB"), pal("dabba", "Dabba", "bharna-khaali", "neeche ka rectangle bhare", tak="poora"))], [axes, line, box])
+        self.assertEqual((left, stands[1]["Dabba"]["maan"]["m"], stands[1]["Dabba"]["maan"]["ank"]), ({}, 0, 0))
+
+
+class ATableByItsNames(unittest.TestCase):
+    TABLE = {"naam": "Table", "card": "naap.talika", "maan": {"naam": "t | y | har τ ki distance", "khaane": 3, "panktiyan": 3, "p1": "τ | y₀ | y₀", "p2": "2τ | 4y₀ | 3y₀", "p3": "3τ | 9y₀ | 5y₀"}}
+
+    def test_a_box_and_a_column_are_found_by_what_stands_on_the_table(self):
+        _, left, stands = film([("Pehla column time ka hai", pal("time", "Table", seen="t ka column bhare: τ, 2τ, 3τ", tak="t ka column, 3τ wali row")),
+                                ("Doosre τ mein teen guna", pal("teen guna", "Table", seen="3y₀", tak="distance column, 2τ wali row"))], [self.TABLE])
+        self.assertEqual(left, {})
+        self.assertEqual([stands[1]["Table"]["maan"][f"p{i}"].split("|")[0].strip() for i in (1, 2, 3)], ["τ", "2τ", "3τ"])
+        maan = stands[2]["Table"]["maan"]
+        self.assertEqual((maan["p2"].replace(" ", ""), maan["roshan_p"], maan["roshan_k"]), ("2τ||3y₀", 2, 3))
+
+
+class TheTokens(unittest.TestCase):
+    def test_a_sitting_in_two_parts_is_counted_whole(self):
+        import vm_claude
+        parts = [{"type": "result", "result": "a", "num_turns": 27, "usage": {"input_tokens": 5, "cache_read_input_tokens": 100, "output_tokens": 90000}},
+                 {"type": "result", "result": "b", "num_turns": 1, "usage": {"input_tokens": 1, "cache_read_input_tokens": 200, "output_tokens": 668}}]
+        got = vm_claude.read_result("\n".join(map(json.dumps, parts)))
+        self.assertEqual((got["result"], got["num_turns"], vm_claude.usage_of(got)), ("b", 28, {"input_tokens": 306, "output_tokens": 90668}))
+
+
+if __name__ == "__main__":
+    unittest.main()

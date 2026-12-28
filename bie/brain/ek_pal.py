@@ -10,6 +10,7 @@ was known: then the others are left as they are. On a line that asks, what nobod
 answer while the learner thinks."""
 from __future__ import annotations
 
+import math
 import re
 
 from . import soch_film
@@ -43,6 +44,8 @@ def kab(model: dict | None, whose: str, kya: str, value: float, pehle: float | N
                 return pehle if pehle is not None and a <= pehle <= b else None      # it has it all the time
             continue
         last, small = None, 1e-7 * max(1.0, abs(value))
+        turn = [-p[1] / (2 * p[2])] if len(p) == 3 and p[2] else [(-2 * p[2] + s * math.sqrt(max(0.0, 4 * p[2] ** 2 - 12 * p[3] * p[1]))) / (6 * p[3]) for s in (1, -1)] if len(p) == 4 and p[3] else []
+        found += [t for t in turn if a <= t <= b and abs(at(t)) <= small]      # it only touches it: the top of a throw lies between two looks (2.4h line 2: the clock stood still)
         for i in range(65):
             t = a + (b - a) * i / 64
             v = at(t)
@@ -67,11 +70,15 @@ def kya_padhta(world: dict, naam: str) -> tuple:
     card, maan, on = x["card"]["id"], x["maan"], world.get(x["par"] or "")
     if card == "naap.ghadi":
         return "t", "pal"
+    if card == "naap.raasta" and on and on["card"]["id"] in ("naap.graph", "naap.rekha"):      # the way gone is drawn up to that moment
+        return "t", "tak"
     if on and on["card"]["id"] == "naap.graph":
         return ("t", "maan") if card == "naap.khadi" and re.match(r"\s*t\b", str(on["maan"].get("x_naam") or "")) else ("", "")
     if card in ("naap.bindu", "naap.gaadi") and on and on["card"]["id"] == "naap.rekha":
         name = str(on["maan"].get("naam") or "")
         return ("", "") if re.search(r"(?i)[Δā]|average|ausat|dx/dt|dv/dt", name) else (soch_film.kya_hai(name), "maan")
+    if card == "naap.teer" and on and on["card"]["id"] == "naap.rekha" and re.search(rf"\({re.escape(str(maan.get('ikai') or '~'))}\)", str(on["maan"].get("naam") or "")):
+        return "", ""                                    # a change of place on its own scale: from where to where is said by the form
     if card in ("naap.ank", "naap.teer") and maan.get("ikai"):
         own = str(maan.get("naam") or "")
         kya = soch_film.kya_hai(f"q ({maan['ikai']})")

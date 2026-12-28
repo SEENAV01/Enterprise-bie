@@ -88,11 +88,17 @@
   "xt": "max(x0 + 0.1, (x0 + x1) / 2)",
   "chhota": "w < 12",
   "tn": "round(tukde)",
-  "ek": "lambai / tn"
+  "ek": "lambai / tn",
+  "kh": "KH(0) > 0.5",
+  "y0": "clamp(V(max(shuru, shuru + lambai)), YH(0), YL(0))",
+  "y1": "clamp(V(min(shuru, shuru + lambai)), YH(0), YL(0))",
+  "u": "max(0.18, y1 - y0)",
+  "xm": "mota / 2 + 1.1",
+  "yt": "(y0 + y1) / 2"
  },
  "banao": [
   {
-   "kab": "roshan",
+   "kab": "(roshan) * (1 - kh)",
    "op": 0.35,
    "rect": [
     "x0 - 0.9",
@@ -114,12 +120,13 @@
    "gol": "min(w, mota) / 2",
    "bhara": 1,
    "chamak": 1,
-   "rang": "rang"
+   "rang": "rang",
+   "kab": "1 - kh"
   },
   {
    "dohrao": {
     "i": "i",
-    "n": "tn - 1"
+    "n": "(tn - 1) * (1 - kh)"
    },
    "mano": {
     "xc": "x0 + w * (i + 1) / tn"
@@ -134,7 +141,7 @@
    "rang": "#08111b"
   },
   {
-   "kab": "(((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
+   "kab": "((((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)) * (1 - kh)",
    "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "xt",
@@ -144,7 +151,7 @@
    "rang": "white"
   },
   {
-   "kab": "(((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "kab": "((((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)) * (1 - kh)",
    "text": "{ek|~4} {ikai}",
    "at": [
     "xt",
@@ -154,7 +161,7 @@
    "rang": "white"
   },
   {
-   "kab": "((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "kab": "(((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn > 1)) * (1 - kh)",
    "text": "{tn} × {ek|~4} {ikai}",
    "at": [
     "xt",
@@ -164,7 +171,7 @@
    "rang": "white"
   },
   {
-   "kab": "(((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
+   "kab": "((((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)) * (1 - kh)",
    "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
@@ -175,7 +182,7 @@
    "rang": "white"
   },
   {
-   "kab": "(((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "kab": "((((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)) * (1 - kh)",
    "text": "{ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
@@ -186,7 +193,7 @@
    "rang": "white"
   },
   {
-   "kab": "((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)) * (1 - kh)",
    "text": "{tn} × {ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
@@ -197,7 +204,7 @@
    "rang": "white"
   },
   {
-   "kab": "(((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
+   "kab": "((((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)) * (1 - kh)",
    "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
@@ -208,7 +215,7 @@
    "rang": "white"
   },
   {
-   "kab": "(((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "kab": "((((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)) * (1 - kh)",
    "text": "{ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
@@ -219,7 +226,7 @@
    "rang": "white"
   },
   {
-   "kab": "((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)) * (1 - kh)",
    "text": "{tn} × {ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
@@ -230,7 +237,7 @@
    "rang": "white"
   },
   {
-   "kab": "sirf_naam + badal > 0.5",
+   "kab": "(sirf_naam + badal > 0.5) * (1 - kh)",
    "text": "{naam}",
    "at": [
     "xt",
@@ -238,20 +245,107 @@
    ],
    "size": 2.5,
    "rang": "white"
+  },
+  {
+   "kab": "roshan * kh",
+   "op": 0.35,
+   "rect": [
+    "xm - mota / 2 - 0.9",
+    "y0 - 0.9",
+    "mota + 1.8",
+    "u + 1.8"
+   ],
+   "gol": "(min(u, mota) + 1.8) / 2",
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "kh",
+   "rect": [
+    "xm - mota / 2",
+    "y0",
+    "mota",
+    "u"
+   ],
+   "gol": "min(u, mota) / 2",
+   "bhara": 1,
+   "chamak": 1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "(tn - 1) * kh"
+   },
+   "mano": {
+    "yc": "y0 + u * (i + 1) / tn"
+   },
+   "line": [
+    "xm - mota / 2 - 0.4",
+    "yc",
+    "xm + mota / 2 + 0.4",
+    "yc"
+   ],
+   "mota": 0.5,
+   "rang": "#08111b"
+  },
+  {
+   "kab": "kh * ank * (sirf_naam + badal < 0.5) * (tn < 2) * (naam_l > 0)",
+   "text": "{naam} = {ek|~4} {ikai}",
+   "at": [
+    "xm + mota / 2 + 1.2",
+    "yt + 0.85"
+   ],
+   "size": 2.4,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "kh * ank * (sirf_naam + badal < 0.5) * (tn < 2) * (naam_l < 1)",
+   "text": "{ek|~4} {ikai}",
+   "at": [
+    "xm + mota / 2 + 1.2",
+    "yt + 0.85"
+   ],
+   "size": 2.4,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "kh * ank * (sirf_naam + badal < 0.5) * (tn > 1)",
+   "text": "{tn} × {ek|~4} {ikai}",
+   "at": [
+    "xm + mota / 2 + 1.2",
+    "yt + 0.85"
+   ],
+   "size": 2.4,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "kh * (sirf_naam + badal > 0.5)",
+   "text": "{naam}",
+   "at": [
+    "xm + mota / 2 + 1.2",
+    "yt + 0.85"
+   ],
+   "size": 2.4,
+   "anchor": "start",
+   "rang": "white"
   }
  ],
  "jagah": {
   "beech": [
-   "(x0 + x1) / 2",
-   "ym"
+   "agar(kh, xm, (x0 + x1) / 2)",
+   "agar(kh, yt, ym)"
   ],
   "shuru": [
-   "x0",
-   "ym"
+   "agar(kh, xm, x0)",
+   "agar(kh, V(shuru), ym)"
   ],
   "sira": [
-   "x1",
-   "ym"
+   "agar(kh, xm, x1)",
+   "agar(kh, V(shuru + lambai), ym)"
   ]
  },
  "avastha": {
