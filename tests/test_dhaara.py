@@ -133,6 +133,19 @@ class Dhaara(unittest.TestCase):
         self.assertGreater(total, 90)
         self.assertEqual(missed, [])
 
+    def test_a_wrong_speed_needs_a_witness(self):
+        said = {name: dhaara.bina_gawaah(make()) for name, make in self.sab.items()}
+        self.assertEqual({name: len(rows) for name, rows in said.items()}, {"chai": 1, "tanki": 0, "ulat_palat": 0, "pump": 0, "godown": 1})      # three rest on chosen rates
+        for make, seen in ((chai, {"kya": "chai", "t": 600, "kitna": 60, "srot": "jaanch: das minute par"}),
+                           (godown, {"kya": "maal", "t": 5 * 86400, "kitna": 37, "srot": "jaanch: paanch din par"})):
+            model = make()
+            model["gawaah"] = [seen]
+            self.assertEqual((dhaara.jaanch(model), dhaara.bina_gawaah(model)), ([], []))
+            model["gawaah"] = [dict(seen, kitna=seen["kitna"] * 1.2)]
+            self.assertIn("this model comes to", dhaara.jaanch(model)[0])
+            model["gawaah"] = [dict(seen, t=-5)]
+            self.assertIn("gawaah 1", dhaara.jaanch(model)[0])
+
     def test_a_flow_tied_to_the_wrong_vessel(self):
         bad = tanki()
         bad["dhaara"]["behna"]["tak"] = {"teesri": 1}                                        # nothing is lost, every unit is right

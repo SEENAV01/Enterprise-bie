@@ -425,6 +425,7 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
 def run_tags(args, *, run=None, binary: str = "") -> dict:
     import subprocess
     import vm_claude
+    import vm_claude_saancha
     import vm_studio
     import chhaya_board
     from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, soch_karo, studio_script
@@ -472,6 +473,9 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         known = saancha.for_heading(heading.get("section") or "")     # the heading's one checked model, where it has one
         motion = gati.for_heading(heading.get("section") or "", args.course)  # and its one motion, where it has one
         summary["motion"] = (motion or {}).get("id") or ""
+        if vm_claude_saancha.is_motion(args.course, heading.get("title") or ""):       # its lines that no motion stands behind: stage saancha writes them first
+            said = vm_claude_saancha.script_points(script, heading.get("section") or "")
+            summary["bina_gati"] = {"lines": len(gati.chhoote(None, said)), "chhoote": gati.chhoote(motion, said)}
         fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name), banavat=banavat_task(),
                     soch_files=", ".join(f"soch-{f}.json" for f in films), title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,

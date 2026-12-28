@@ -185,6 +185,34 @@ class MotionModel(unittest.TestCase):
             self.assertEqual(gati.jaanch(json.loads((out / "gati.json").read_text(encoding="utf-8"))), [])
             self.assertFalse((out / "work").exists())
 
+    def test_a_true_model_that_leaves_out_the_scripts_own_car_is_asked_about_once(self):
+        likha = lambda kya, kitna, unit, line, **ask: {"kya": kya, "kitna": kitna, "ikai": unit, "kahan": f"2.4-k1 line {line}", "nikalo": ask}
+        draft = {"schema": "bie.gati/1", "heading": ["2.4"], "ikai": {"x": "m", "t": "s", "v": "m/s", "a": "m/s²"}, "cheezein": {"gend": {"naam": "Gend"}},
+                 "gati": {"gend": [{"t": [0, 5], "x0": "25", "v0": "20", "a": "-10"}]}, "kitab": [],
+                 "likha": [likha("zameen tak", "5", "s", 1, kab="gend", x=0)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir, out = Path(tmp) / "run", Path(tmp) / "out"
+            run_dir.mkdir()
+            (run_dir / "chapter_map.json").write_text(json.dumps({"items": {"p1": {"content": "A ball is thrown.", "ncert_section": "2.4"}}}), encoding="utf-8")
+            says = ["Gend 5 s mein zameen par.", "Gaadi brake ke baad 40 m chali.", "Earth ki radius 6400 km hai."]
+            (run_dir / "script.json").write_text(json.dumps({"parts": [{"section": "2.4", "points": [{"id": "2.4-k1", "says": says}]}]}), encoding="utf-8")
+            tasks = []
+
+            def writer(cmd, **kw):
+                tasks.append(cmd[2])
+                if len(tasks) == 2:
+                    draft["cheezein"]["gaadi"] = {"naam": "Gaadi"}
+                    draft["gati"]["gaadi"] = [{"t": [0, 4], "x0": "0", "v0": "20", "a": "-5"}]
+                    draft["likha"].append(likha("rukne tak", "40", "m", 2, ucchtam="gaadi"))
+                (out / "work" / "gati.json").write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+                return argparse.Namespace(returncode=0, stderr="", stdout=json.dumps({"result": "DONE", "session_id": "s", "num_turns": 2}))
+            got = vs.run_saancha(argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h2-4", course=self.COURSE), run=writer, binary="claude")
+        self.assertEqual((got["status"], got["rounds"], got["problems"], got["error"]), ("ok", 2, [], None))
+        self.assertIn("- 2.4-k1 line 2: 40 m", tasks[1])
+        self.assertIn("Leave the ones that are nobody's motion", tasks[1])
+        self.assertEqual([s["chhoote"] for s in got["steps"]], [2, 1])
+        self.assertEqual(got["chhoote"], {"2.4-k1 line 3": ["6400 km"]})                     # told once; nobody's motion is left as it is
+
     def test_only_a_physics_motion_heading_takes_this_way(self):
         self.assertTrue(vs.is_motion(self.COURSE, "Introduction"))
         self.assertFalse(vs.is_motion("NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants", "ETS"))

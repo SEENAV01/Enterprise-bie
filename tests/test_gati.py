@@ -47,6 +47,21 @@ class AModelWrittenAgain(unittest.TestCase):
         self.assertNotIn("dharti", new["gati"])                                               # and it is not changed itself
 
 
+class WhatTheScriptSays(unittest.TestCase):
+    """2.4's model knew the book's ball and ruler and was whole and true; the script's own braking car was nowhere in it (28 December 2026)."""
+    lines = {"9.9-k1": ["Bus 12 m lambi hai aur 5 m/s se chali.", "10 second mein woh 50 metre gayi.", "Yeh table 2.1 mein hai."],
+             "9.9-k2": ["Ab wahi bus 36 km/h se chale, toh 100 m jaayegi.", "Suraj ki roshni 8 minute mein aati hai.", "Isme 3 log baithe hain."]}
+
+    def test_the_numbers_no_motion_gives_are_named_by_line(self):
+        m = model(bus=[{"t": [0, 10], "x0": "0", "v0": "5", "a": "0"}])
+        m["cheezein"]["bus"]["lambai"] = "12"
+        m["likha"] = [{"kya": "10 second mein", "kitna": "50", "ikai": "m", "kahan": "9.9-k1 line 2", "nikalo": {"doori": "bus", "t": [0, 10]}}]
+        self.assertEqual(gati.chhoote(m, self.lines), {"9.9-k2 line 2": ["8 minute"], "9.9-k2 line 1": ["100 m"]})      # 36 km/h is 10, a number of this model
+
+    def test_with_no_model_every_such_line_is_named_and_a_count_of_people_is_not(self):
+        self.assertEqual(sorted(gati.chhoote(None, self.lines)), ["9.9-k1 line 1", "9.9-k1 line 2", "9.9-k2 line 1", "9.9-k2 line 2"])
+
+
 class OneMotion(unittest.TestCase):
     def test_the_books_limit_table_comes_back_exactly(self):
         m = model(kan=[{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}])

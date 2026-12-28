@@ -9,7 +9,8 @@ below is greater, or which valve of the heart is open now. A dhaara holds that k
   (``naap``) and FROM WHERE it is measured (``kahan_se``), and whether its number is the book's, set or chosen (``srot``);
 - ``dhaara``: every flow, from some stocks to others, by one of five laws: ``sthir`` k, ``maatra`` k A, ``antar`` k (A - B),
   ``guna`` k A B, ``sangat`` k A / (A + H); and the condition that opens it (``darwaza``), so a valve obeys pressure, not a clock;
-- ``bachat``: what is never lost; ``nateeja``: what must be true at the start, the end or all along; ``agar``: what if.
+- ``bachat``: what is never lost; ``nateeja``: what must be true at the start, the end or all along; ``agar``: what if;
+- ``gawaah``: a reading the source itself gives, {"kya": "pan", "t": 120, "kitna": 86, "srot": "Example 10.8"}: the witness of a rate.
 
 From that data code answers what a film, a graph, a game and the notes ask (``nikalo``): how much at a moment, how fast it
 changes, when it reaches a value, when two are equal, how much flowed between two moments, when a gate opened. ``jaanch``
@@ -239,6 +240,12 @@ def _dhancha(model: dict) -> tuple:
                 raise Galat("[start, end, all or some; a; ~ > < >= <=; b; how near], a and b of one unit")
         except (Galat, TypeError, ValueError) as exc:
             out.append(f"nateeja {i}: {exc}")
+    for i, row in enumerate(model.get("gawaah") or [], 1):
+        try:
+            if row.get("kya") not in khaane or not 0 <= float(row["t"]) <= model["dt"] * model["steps"] or not isfinite(float(row["kitna"])) or not str(row.get("srot") or "").strip():
+                raise Galat("{\"kya\": a quantity, \"t\": a moment of the run in s, \"kitna\": what the source reads there, \"srot\": where, \"paas\": how near, a share (0.05)}")
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            out.append(f"gawaah {i}: {exc}")
     if not model.get("nateeja"):
         out.append("nateeja: what must be true when it has run (a model that promises nothing cannot be caught)")
     return out, units
@@ -299,6 +306,10 @@ def jaanch(model: dict) -> list:
     except (Galat, ZeroDivisionError, OverflowError) as exc:
         return out + [f"it does not run: {exc}"]
     out += [f"nateeja {i + 1} is not so: {model['nateeja'][i]}" for i in run.toota]
+    for row in model.get("gawaah") or []:
+        got, want = run.par(row["kya"], row["t"]), float(row["kitna"])
+        if abs(got - want) > float(row.get("paas") or 0.05) * abs(want) + 1e-9:
+            out.append(f"{row['srot']}: {row['kya']} is {want:g} at t = {float(row['t']):g} s, this model comes to {got:.4g}")
     never = [n for n, log_ in run.palat.items() if not any(state for _, state in log_)]
     if never:
         out.append(f"never open in the whole run: {', '.join(never)}")
@@ -308,6 +319,25 @@ def jaanch(model: dict) -> list:
             gap = max(abs(run.pal[i][0][k] - half.pal[2 * i][0][k]) for i in range(len(run.pal)))
             if gap > 0.005 * top:
                 out.append(f"dt is too coarse: {k} moves {100 * gap / top:.1f} % when the step is halved")
+    return out
+
+
+def bina_gawaah(model: dict) -> list:
+    """The rates nobody would miss: were they ten times what is written, or a tenth of it, every check here would still pass. A
+    wrong law shows itself, a wrong speed does not (12 of 16 passed, 28 December 2026; in another AI's nine worlds a cup cooled
+    four times as fast as the book's own pan, and nothing spoke). A rate BIE chose is left out: its numbers are never written
+    (``likh_sakte``). The cure is a ``gawaah``."""
+    out = []
+    for name, flow in model["dhaara"].items():
+        row = model["khaane"][flow["k"]]
+        if not likh_sakte(model, {"kitna": flow["k"], "t": 0}):
+            continue
+        for many, said in ((10, "ten times"), (0.1, "a tenth of")):
+            bad = deepcopy(model)
+            bad["khaane"][flow["k"]]["fix" if "fix" in row else "expr"] = row["fix"] * many if "fix" in row else ["*", many, row["expr"]]
+            if not jaanch(bad):
+                out.append(f"dhaara {name}: were its rate {said} this, nothing here would say so; give a gawaah: a reading of the source, away from the start")
+                break
     return out
 
 

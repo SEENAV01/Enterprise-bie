@@ -495,6 +495,56 @@ def milao(new: dict, old: dict) -> dict:
 
 
 # ---- scenes: which things move together where, and on which lines of the script (the photo-look manch) -------------
+# what a motion's number is measured in: a length, a time, a speed, an acceleration
+CHAAL_NAAP = ({"L": 1}, {"T": 1}, {"L": 1, "T": -1}, {"L": 1, "T": -2})
+
+
+def _jaane(model: dict) -> list:
+    """Every number of this model, by size: what the book and the script say of its motions, the moments they were asked at,
+    and what the motions are made of."""
+    out = []
+
+    def rakho(value):
+        try:
+            out.append(abs(float(num(value))))
+        except (ValueError, TypeError, ZeroDivisionError):
+            pass
+    for f in (model.get("kitab") or []) + (model.get("likha") or []):
+        rakho(f.get("kitna"))
+        ask = f.get("nikalo") or {}
+        for value in (ask.get(k) for k in ("t", "dt", "x")):
+            for one in value if isinstance(value, list) else [value]:
+                rakho(one)
+            if isinstance(value, list) and len(value) == 2:
+                rakho(num(value[1]) - num(value[0]))
+    for cheez, parts in (model.get("gati") or {}).items():
+        rakho(((model.get("cheezein") or {}).get(cheez) or {}).get("lambai"))
+        for p in parts:
+            for value in (p.get("x0"), p.get("v0"), p.get("a"), *(p.get("t") or []), *(p.get("x") or [])):
+                rakho(value)
+    return out
+
+
+def chhoote(model: dict | None, points: dict) -> dict:
+    """The script's lines that say a length, a time or a speed no motion of this model gives: {"2.4-k4 line 7": ["40 m"]}.
+    ``points``: point id → its lines. A model can be whole, true and still know nothing of the car the script itself brings:
+    2.4's knew the book's ball and ruler, and 38 of the 81 lines that say such a number had nothing behind them; the models
+    BIE's writer made of 2.1 and 2.2 from their scripts leave 4 of 36 and 1 of 72, none of them a motion's (a day of 24
+    hours, a hill road). So this counts what is missing; it cannot say that a line it names must be a motion."""
+    from .. import soch
+    known, out = _jaane(model or {}), {}
+    for pid, lines in points.items():
+        for n, text in enumerate(lines, 1):
+            for value, unit in soch.numbers(f"{text} "):
+                size = soch.ikai(unit) if unit else None
+                if not value or not size or {k: v for k, v in size[1].items() if v} not in CHAAL_NAAP:
+                    continue
+                said = abs(float(value * size[0]))
+                if not any(abs(said - k) <= 0.02 * k for k in known):            # "lagbhag 28 m" is 27.8
+                    out.setdefault(f"{pid} line {n}", []).append(f"{float(abs(value)):g} {unit}")
+    return out
+
+
 def kahan_lines(text: str) -> list:
     """("2.1-k6", n) for each script line a place names: "2.1-k6 line 5", "2.1-k6 lines 2-6"."""
     import re

@@ -183,6 +183,12 @@ GATI_AGAIN = """BIE's code read {work}/gati.json and found these problems:
 Mend them in the file. Mend the motion, never a number alone: if a number the script says does not come out of the
 motion, the motion or the fact's nikalo is wrong. Then reply DONE."""
 
+GATI_CHHOOTE = """{work}/gati.json holds and is true. These lines of the script say a length, a time or a speed that nothing in it gives:
+{left}
+Where the number is one of a motion the script tells (its own car, a second run at another speed, a stop later in the story), add that
+motion or that fact. Leave the ones that are nobody's motion: a planet's radius, a day of 24 hours, a hill, a wrong guess the script
+goes on to break. Change nothing else, and reply DONE."""
+
 
 def is_motion(course: str, title: str) -> bool:
     """A Physics heading about motion gets a gati model, every other heading the process model."""
@@ -242,13 +248,14 @@ def _run_gati(args, summary, out, work, items, title, heading, started, usage, r
         summary["held"] = [str(p.relative_to(ROOT)) for p in hold]
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
-        session, problems, draft = "", [], None
+        session, problems, draft, left, told = "", [], None, {}, False
         said = "\n".join(f"{pid}\n" + "\n".join(f"  line {n}: {s}" for n, s in enumerate(lines, 1)) for pid, lines in points.items())
         for round_no in range(MAX_ROUNDS + 1):
             task = GATI_TASK.format(heading=heading, title=title, work=work,
                                     example=json.dumps(GATI_EXAMPLE, ensure_ascii=False, separators=(",", ":")),
                                     book="\n\n".join(f"[{i}] {x['content']}" for i, x in items.items()), script=said) \
-                if round_no == 0 else GATI_AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in problems[:60]))
+                if round_no == 0 else GATI_AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in problems[:60])) if problems else \
+                GATI_CHHOOTE.format(work=work, left="\n".join(f"- {where}: {', '.join(what)}" for where, what in list(left.items())[:80]))
             cmd = vm_claude_tags.command(task, work, binary=binary, env=env, session=session, hold=hold, model=model_name, effort=effort)
             step_started = time.time()
             try:
@@ -262,11 +269,15 @@ def _run_gati(args, summary, out, work, items, title, heading, started, usage, r
             draft, problems = vm_claude_tags.read_json(work / "gati.json", "gati.json")
             if draft is not None:
                 problems = gati_problems(draft, heading, points, items)
+                left = {} if problems else gati.chhoote(draft, points)
             summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got, "problems": len(problems),
-                                     "minutes": round((time.time() - step_started) / 60, 1)})
+                                     "minutes": round((time.time() - step_started) / 60, 1), "chhoote": len(left)})
             if not problems:
-                break
+                if told or not left:                    # a true model that knows nothing of the script's own car is asked about once
+                    break
+                told = True
         if draft:
+            summary["chhoote"] = left
             summary.update(cheezein=len(draft.get("cheezein") or {}), likha=len(draft.get("likha") or []),
                            kitab=len(draft.get("kitab") or []))
             if hold:
