@@ -501,7 +501,7 @@ KARO_VERBS = {
     "badlo": "a thing of the world's own cards (\"duniya\") changes, over its word: {\"badlo\": thing, \"maan\": {property: value}} "
              "or {\"badlo\": thing, \"avastha\": state}; it stays so for the next lines",
 }
-KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha"}
+KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate"}      # "hate": the later word of the same line on which these words go
 
 
 # a unit as a line says it in full
@@ -1834,7 +1834,8 @@ class Writer:
         self.big_here = []
         standing = {(b[0], b[1]) for b in vastu.boxes({k: dict(v, maan=dict(v["maan"], dikhe=1)) for k, v in now.items()}) if b[1]}
         stood = [tuple(b[2:]) for b in vastu.boxes(now) if b[1]]           # the words here as the line begins: they go only as it is said
-        changed, put = set(), []                        # put: the words this line writes, so the next ones keep off them
+        changed, put, gaye = set(), [], []              # put: the words this line writes, so the next ones keep off them
+        shuru_me = {k: dict(v["maan"]) for k, v in now.items()}
         for k, e in enumerate(row.get("karo") or []):   # the world's own things change first: marks go where they go
             got = things_change(now, e) if isinstance(e, dict) else None
             if not got:
@@ -1857,6 +1858,15 @@ class Writer:
         for e in row.get("karo") or []:
             if isinstance(e, dict) and e.get("chale") and karo_point(world, e.get("tak")):
                 goes[norm(e["chale"])] = karo_point(world, e["tak"])
+
+        def tab(name, word_):
+            """Where a name was on an earlier word of the line, before what moves on a later one."""
+            moved, till = {k: dict(v, maan=dict(shuru_me[k])) for k, v in now.items()}, text.lower().find(str(word_ or "").lower())
+            for x in row.get("karo") or []:
+                got = things_change(moved, x) if isinstance(x, dict) else None
+                if got and vastu.named(moved, got[0])[0] and text.lower().find(str(x.get("shabd") or "").lower()) <= till:
+                    moved[vastu.named(moved, got[0])[0]]["maan"].update(got[1])
+            return vastu.spot(moved, name)
 
         def here(name):
             return goes.get(norm(name)) or karo_point(world, name)
@@ -1916,11 +1926,19 @@ class Writer:
                 s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
+                if e.get("hate") and now:                # these words go on a later word of the line, and stand where their thing is now
+                    where, going = tab(e.get("par"), e.get("shabd")) or where, on_word(text, e["hate"])
+                    if going:
+                        s["unsketch"].append({"id": sid, "how": "fade", "on": going})
+                gone_by = lambda w: text.lower().find(str(w or "").lower()) <= text.lower().find(str(e.get("shabd") or "").lower())
+                put[:] = [q for q in put if not any(q == box and gone_by(w) for w, box in gaye)]      # where words stood that have gone by now, there is room
                 if where and now:
                     x, y = where
                     s["sketch"].append(sk(sid, "text", [clear(str(what), [[x, y - 8], [x, y + 11], [x + 12, y - 8], [x - 12, y - 8],
                                                                           [x, y - 15], [x + 14, y + 11], [x, y + 17]], 2.1)],
                                           "ink", on, str(what)))
+                    if e.get("hate"):
+                        gaye.append((e["hate"], put[-1]))
                 elif where:
                     s["sketch"].append(sk(sid, "text", [[_clip(where[0]), _clip(where[1] - 7, 4, BAND_TOP)]], "ink", on,
                                           str(what)))
@@ -1978,7 +1996,8 @@ class Writer:
             wide = abs(x["points"][1][0] - a[0])
             if near < 2.1 * wide:
                 x["points"][1] = [_clip(a[0] + max(1.6, 0.46 * near)), a[1]]
-        self.fading = sorted({x["id"] for x in s["sketch"] if not x.get("keep")} - set(keep))   # a scale's numbers stay
+        gone_ids = {u["id"] for u in s["unsketch"] if u.get("on")}      # a note that went on its own word is not taken away twice
+        self.fading = sorted({x["id"] for x in s["sketch"] if not x.get("keep")} - set(keep) - gone_ids)   # a scale's numbers stay
         self.fade_next = set()
         marks(s)
         self.shot_pins += s["pins"]

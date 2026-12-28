@@ -69,7 +69,7 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
             named = str(e.get("chamke") or e.get("kaato") or e.get("par") or "")
             naam, _ = vastu.named(world, named)
             later = [when(text, m.get("shabd")) for m in moving if not m.get("_done") and touches(m, naam)]
-            if later and not e.get("chamke"):              # a sign that stays waits for the last move of what it stands on
+            if later and not e.get("chamke") and not e.get("hate"):              # a sign that stays waits for the last move of what it stands on
                 at = max(later)
                 for m in [m for m in moving if when(text, m.get("shabd")) <= at and not m.get("_done")]:
                     m["_done"] = True
@@ -82,9 +82,9 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
                 wide, high = vastu.LETTER * 2.4 * len(e["likho"]) + 0.6, 2.7
                 side = -1 if re.search(r":\s*(?:shuru|pehla)$", named) else 1 if re.search(r":\s*(?:sira|doosra)$", named) else 0
                 place = [min(max(place[0] + side * (wide / 2 - 1), wide / 2 + 1), 99 - wide / 2), place[1]]      # an end's words run outward from it
-                x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], put)
-                put.append((x - wide / 2, y * vastu.HIGH / 100 - high / 2, x + wide / 2, y * vastu.HIGH / 100 + high / 2))
-                marks.append({"kind": "likho", "words": e["likho"], "x": x, "y": round(y * vastu.HIGH / 100 + 0.8, 2), "at": at})
+                x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], [q[:4] for q in put if q[4] > at])
+                put.append((x - wide / 2, y * vastu.HIGH / 100 - high / 2, x + wide / 2, y * vastu.HIGH / 100 + high / 2, when(text, e["hate"]) if e.get("hate") else 9))
+                marks.append(dict({"kind": "likho", "words": e["likho"], "x": x, "y": round(y * vastu.HIGH / 100 + 0.8, 2), "at": at}, **({"tak": max(when(text, e["hate"]), at + 0.05)} if e.get("hate") else {})))      # it goes on that word
             else:                                          # a ring is a flash: it goes when what it is on begins to move
                 marks.append(dict({"kind": "kaato" if e.get("kaato") else "chamke", "x": place[0], "y": round(place[1] * vastu.HIGH / 100, 2), "at": at}, **({"tak": min(later)} if later else {})))
         for m in moving:

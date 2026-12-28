@@ -679,10 +679,15 @@ def spot(world: dict, name: str) -> list:
     x, y, size, on = _chain(world, thing)
     try:
         if tail and re.fullmatch(r"[-\u2212]?\d+(?:\.\d+)?", tail):
+            p = float(tail.replace("\u2212", "-"))
             maps = naksha(thing["card"], thing["maan"], on)
-            if "X" not in maps:
+            if thing["card"].get("jagah_par"):           # a curve at that moment, a graph's own axis at that value
+                env = dict(env_of(thing["card"], thing["maan"], on), p=p)
+                at = [value(e, env) for e in thing["card"]["jagah_par"]]
+            elif "X" not in maps:
                 return []
-            at = [maps["X"](float(tail.replace("\u2212", "-"))), 0.0]
+            else:
+                at = [maps["X"](p), 0.0]
         else:
             at = where(thing["card"], thing["maan"], tail, on)
     except VastuError:

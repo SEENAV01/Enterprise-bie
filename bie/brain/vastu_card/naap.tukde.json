@@ -119,6 +119,20 @@
    "min": 0,
    "max": 1,
    "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "r_se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the part of it that glows, from here"
+  },
+  "r_tak": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "and up to here; not over r_se: the whole of it glows"
   }
  },
  "hisaab": {
@@ -141,13 +155,15 @@
     "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
     "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
     "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
-    "e": "min(xb, max(xa, tak))",
-    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)"
+    "s0": "agar(r_tak > r_se, max(xa, r_se), xa)",
+    "e": "min(agar(r_tak > r_se, min(xb, r_tak), xb), max(xa, tak))",
+    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)",
+    "ys": "ya + (yb - ya) * (s0 - xa) / (xb - xa)"
    },
-   "kab": "roshan * (tak > xa)",
+   "kab": "roshan * (tak > xa) * (e > s0)",
    "line": [
-    "X(xa)",
-    "Y(ya)",
+    "X(s0)",
+    "Y(ys)",
     "X(e)",
     "Y(ye)"
    ],
@@ -215,5 +231,9 @@
    "X(et)",
    "Y(yt)"
   ]
- }
+ },
+ "jagah_par": [
+  "X(p)",
+  "Y(agar((p <= x2) + (n == 2) > 0, y1 + (y2 - y1) * (p - x1) / (x2 - x1), agar((p <= x3) + (n == 3) > 0, y2 + (y3 - y2) * (p - x2) / (x3 - x2), agar((p <= x4) + (n == 4) > 0, y3 + (y4 - y3) * (p - x3) / (x4 - x3), y4 + (y5 - y4) * (p - x4) / (x5 - x4)))))"
+ ]
 }

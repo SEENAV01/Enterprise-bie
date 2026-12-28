@@ -443,6 +443,9 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
                            per=f"{{{par}.unchai}} / {span('y')}")
                 maan.setdefault("ank", 0 if maan.get("naam") else 1)
+        if one["card"] == "naap.leti" and "ikai" not in maan:      # a level on a v–t graph is written in that axis's unit, not in the card's
+            own = next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), {})
+            maan["ikai"] = (re.findall(r"\(([^)]{1,8})\)", str(own.get("y_naam") or "")) or [""])[-1] if own else maan.get("ikai", "")
         if one["card"] == "naap.tikona":                 # its sides are its own graph's quantities: on a v–t graph the way up is Δv in m s⁻¹, never the card's Δx in m (2.3j line 11)
             axes = next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), {})
             for side, k in (("aage", "x_naam"), ("upar", "y_naam")):
@@ -562,6 +565,16 @@ def jamao(spec: dict, upar: float = 1.5, sirf=None, wide: dict | None = None) ->
     for x in alone:
         columns.setdefault(x["x"], []).append(x)
     high = vastu.HIGH * FOOT
+    many = [x for x in alone if x["card"] == "naap.graph"]
+    foot = [x for x in alone if x["card"] != "naap.graph"] if len(many) in (3, 4) else []
+    if foot:                                              # a word under a figure of four graphs has a strip of its own at the foot, and the graphs the rest (2.3g line 27)
+        box = tall()
+        need = max(box[x["naam"]][1] - box[x["naam"]][0] for x in foot)
+        for x in foot:
+            x["y"] = max(0.0, min(100.0, round((high - box[x["naam"]][1]) / vastu.HIGH * 100, 2)))
+        high -= need + 0.8
+        columns = {k: [x for x in v if x not in foot] for k, v in columns.items()}
+        columns = {k: v for k, v in columns.items() if v}
     for things_ in columns.values():
         for _ in range(8):
             box = tall()
@@ -728,7 +741,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 put(naam, {"ank": 1}, word)
             rekha = "roshan" in world[naam]["maan"] and not one.get("dhuri")
             if rekha and (verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna")):
-                put(naam, {"roshan": 1}, word)         # a line glows whole; a ring at its middle points at another point (28 December 2026)
+                put(naam, {"roshan": 1, **({"r_se": 0, "r_tak": 0} if "r_se" in world[naam]["maan"] and "r_se" not in (one.get("tak") or {}) else {})}, word)         # a line glows whole; a ring at its middle points at another point (28 December 2026)
                 lit.append(naam)
             elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and (one.get("tak") or verb == "dikhna" and re.search(r"(?i)\bkhaali\b", str(one.get("dekha") or one.get("dikhe") or ""))):
                 if len(entries) == before and "roshan_p" in (one.get("tak") or {}):      # the line that is lit already is the one that is read now: it stays lit
@@ -762,6 +775,11 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam"):
                 only = 1 if unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it
                 put(naam, {"sirf_naam": only}, first_word if only else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
+        for naam, x in world.items():                  # "do point jodne wali line ki slope average velocity hoti hai" over "slope = 16.1481 m s⁻¹": a chord writes no number that nobody has given (2.3c line 37)
+            if x["card"]["id"] == "naap.jeeva" and _shown(world, naam) and first[naam].get("ank"):
+                b, c, d, t, g = (float(x["maan"][k]) for k in ("b", "c", "d", "beech", "gap"))
+                own = next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word)
+                put(naam, {"ank": 0 if unsaid(round(b + 2 * c * t + d * (3 * t * t + g * g / 4), 4)) else 1}, own)
         for naam, x in world.items():                  # a triangle's two sides give its slope away: they carry only their names then
             if x["card"]["id"] == "naap.tikona" and _shown(world, naam):
                 aage, upar = (float(x["maan"][f"{k}2"]) - float(x["maan"][f"{k}1"]) for k in "xy")
