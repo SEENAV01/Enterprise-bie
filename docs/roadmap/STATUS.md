@@ -7,6 +7,7 @@ Updated: 28 December 2026, 15:20 (a writer's short slip becomes a whole game in 
 - **The gap, counted on 2.2's form:** film: 155 of 269 lines by code, 96 in real places, 18 measuring lines left. Game: 17 points thought out, no way from the words to a game. Notes: the page's design is open, with Navin.
 - **This change (IMPLEMENTED):** the writer writes a slip a third as long as the form was; code makes the scene, the graph, the places, the new situations and tries every kind of player. The slip must carry a number from outside (`gawaah`) that its world gives back. Asked for in stage `tags` by the word `khel` among `videos`.
 - **Not yet:** no real slip by BIE's writer; sorting, joining and drawing a way have no engine of this kind; Navin's verdict on the game's sample is not in.
+- **#645 merged**; main's gates for #644 are green.
 - **Claude's next:** the thinking form of 2.3 and 2.4 (form only), then the slips of one heading. No film, no whole chapter's games or notes.
 
 ## Earlier (28 December 2026, 14:45): the script's own motions stand behind its numbers
