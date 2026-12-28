@@ -8880,3 +8880,29 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 - **Limits:** not joined to BIE's game form (`bie.khel/1`) or to any writer; the three worlds are Claude's samples, not BIE output. The drawn things (a wall, a cup, a shop's people) are for games only and are not offered to a film. No child, no real phone.
   A slip of the finger and a wrong idea are told apart by distance alone. Maturity: IMPLEMENTED.
 - **Next:** Navin plays the sample; then the line form's `khel` row gives this form's data by name, on one test slice; pictures for the things that open the most headings.
+
+## 28 December 2026, 11:00 · a page of notes whose picture goes with the reading; what a thing is made of, laid on BIE's own pictures
+
+- **Run:** none. Astra's ninth and tenth tasks read, opened and run again; Navin's rejected notes of 11.6.3a (3 December) and the
+  golden film's fifteen pictures; the line form of 2.2d and 2.2e; 22 true maps of the thylakoid and the mitochondrion from ten film runs.
+- **Taught (Astra 9):** the same facts in the old rejected page and in a new one gave a fresh reader five of five both times. The
+  words were not what failed; the picture and the page were. BIE's page had used one of its film's fifteen pictures.
+- **Taught (Astra 10):** eight structures as data, each drawn by hand; 39 more hands would be needed for 92 headings. Its checks
+  caught 336 of 368 spoiled fields, 136 of them edits on one side only. Claude wrote the same mistakes on both sides, as a writer who
+  believes them does: a wrong neighbour 0 of 562, a neighbour left out 0 of 68, two parts' work changed over 0 of 630, two parts'
+  places changed over 124 of 426. **Data cannot prove itself: the structure must come from the book and the place from the picture.**
+- **Changed in BIE (IMPLEMENTED):** `bie/brain/kitab_panna.py`: each sentence of BIE's notes is set by code beside the film's own
+  moment that says the same, or the picture that holds the part it names; the picture fills the screen, goes near the part, lights
+  and names it; a film's things drawn by code (`vastu`) serve as well as its pictures. No AI, no new picture. The reader can go inside a
+  lit part and come back to the same sentence. `bie/brain/saancha/banavat.py`, BIE's fifth model: what lies in what, a wall and its two
+  sides, an order along a way, the thing's own right and left; laid on a picture's map (`bie.world-map/1`) it says which name stands in the
+  wrong place. Joined to no stage yet; a writer's form cannot ask for a structure yet.
+- **Measured:** 11.6.3a: 40 sentences, 36 with the right picture; 2.2d and 2.2e: 55, 45 right (Claude's eye; more than half seen on the
+  screen, the rest judged from the film's line). Weak or wrong 14: some have no picture in the film at all. Structure on real maps:
+  22 true maps, 2 doubted wrongly (a balloon in a bucket, closed round); in 18 of them two names on different sides changed over: 141 of
+  234 caught, the two sides of the membrane changed over always; two names on one side: 23 of 70 (their order, not their side). A structure
+  wrong in itself (36 ways): the pictures spoke against 23; silent when "across the membrane" became "beside it".
+- **Guard:** 23 new tests, among them every sentence of two small pages at three screen sizes: the named part is always seen, nothing is
+  asked of the network. The sample's part boxes for 11.6.3a were placed by Claude's eye; BIE's own step for it is the film stage's map.
+- **Claude's own mistake, told:** task 10 asked for the heart turned over ("the camera turned"). A heart turned over is a wrong heart, and
+  a child would learn right for left. A thing with its own right and left is never mirrored; the camera goes round it or nearer.
