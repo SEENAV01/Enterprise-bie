@@ -1,0 +1,699 @@
+{
+ "schema": "bie.duniya/1",
+ "id": "chai",
+ "kisne": "Claude ka namuna, BIE ka output nahi",
+ "naam": {
+  "en": "When is the tea ready?",
+  "hi": "Chai kab peene layak?"
+ },
+ "maan": {
+  "garam0": {
+   "kya": {
+    "en": "tea now",
+    "hi": "chai abhi"
+   },
+   "ikai": "°C",
+   "shuru": 90,
+   "badle": [
+    80,
+    95,
+    5
+   ]
+  },
+  "kamra": {
+   "kya": {
+    "en": "room",
+    "hi": "kamra"
+   },
+   "ikai": "°C",
+   "shuru": 20,
+   "badle": [
+    10,
+    30,
+    5
+   ]
+  },
+  "gira": {
+   "kya": {
+    "en": "fall in the first 2 minutes",
+    "hi": "pehle 2 minute mein giravat"
+   },
+   "ikai": "°C",
+   "shuru": 10,
+   "badle": [
+    8,
+    16,
+    2
+   ]
+  },
+  "chahiye": {
+   "kya": {
+    "en": "wanted",
+    "hi": "chahiye"
+   },
+   "ikai": "°C",
+   "shuru": 60,
+   "badle": [
+    45,
+    65,
+    5
+   ]
+  },
+  "alarm": {
+   "kya": {
+    "en": "alarm",
+    "hi": "alarm"
+   },
+   "ikai": "min",
+   "shuru": 2
+  },
+  "kab": {
+   "kya": {
+    "en": "moment asked",
+    "hi": "kis pal"
+   },
+   "ikai": "min",
+   "shuru": 8
+  },
+  "andaza": {
+   "kya": {
+    "en": "your mark",
+    "hi": "tumhara nishaan"
+   },
+   "ikai": "°C",
+   "shuru": 90
+  },
+  "barabar": {
+   "kya": {
+    "en": "same fall every minute (1) or not",
+    "hi": "har minute barabar giravat (1) ya nahi"
+   },
+   "ikai": "",
+   "shuru": 0
+  },
+  "tez": {
+   "kya": {
+    "en": "how many times as fast",
+    "hi": "kitne guna tez"
+   },
+   "ikai": "",
+   "shuru": 1
+  }
+ },
+ "hisaab": {
+  "k": "tez * log10((garam0 - kamra) / (garam0 - gira - kamra)) / log10(2.718281828) / 2"
+ },
+ "halat": {
+  "T": "garam0"
+ },
+ "chaal": [
+  {
+   "id": "thandi hoti hai",
+   "dar": {
+    "T": "agar(barabar, -gira / 2, -k * (T - kamra))"
+   }
+  }
+ ],
+ "had": "max(0.01, alarm)",
+ "kadam": [
+  {
+   "id": "alarm",
+   "maan": {
+    "kab": "8",
+    "andaza": "90"
+   },
+   "theek": [
+    "chahiye > kamra + 12",
+    "garam0 - gira > chahiye + 6"
+   ],
+   "haath": {
+    "naam": "alarm",
+    "se": 0,
+    "tak": 24,
+    "kadam": 0.25,
+    "shuru": 1,
+    "par": "Samay",
+    "taraf": "X",
+    "cheez": "Alarm",
+    "pakad": [
+     0,
+     6.2
+    ]
+   },
+   "lakshya": {
+    "kami": "chahiye - T",
+    "chhoot": 2.5
+   },
+   "kahe": {
+    "en": "Set the alarm for the moment the tea is at {chahiye} °C.",
+    "hi": "Alarm us pal par rakho jab chai {chahiye} °C ki ho."
+   },
+   "jaankari": [
+    {
+     "en": "Now {garam0} °C",
+     "hi": "Abhi {garam0} °C"
+    },
+    {
+     "en": "Room {kamra} °C",
+     "hi": "Kamra {kamra} °C"
+    },
+    {
+     "en": "After 2 min: {garam0 - gira} °C",
+     "hi": "2 min baad: {garam0 - gira} °C"
+    }
+   ],
+   "khidki": {
+    "duniya": [
+     2,
+     8.5,
+     96,
+     47
+    ]
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       140
+      ],
+      "bhara": 1,
+      "rang": "#f3e3cf"
+     },
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       78
+      ],
+      "bhara": 1,
+      "rang": "#d8e6ea"
+     },
+     {
+      "rect": [
+       8,
+       10,
+       20,
+       16
+      ],
+      "bhara": 1,
+      "gol": 0.8,
+      "rang": "#ffffff"
+     },
+     {
+      "rect": [
+       9.2,
+       11.2,
+       17.6,
+       13.6
+      ],
+      "bhara": 1,
+      "gol": 0.4,
+      "rang": "#9fd0e6"
+     },
+     {
+      "line": [
+       18,
+       11.2,
+       18,
+       24.8
+      ],
+      "mota": 0.9,
+      "rang": "white"
+     },
+     {
+      "line": [
+       9.2,
+       18,
+       26.8,
+       18
+      ],
+      "mota": 0.9,
+      "rang": "white"
+     },
+     {
+      "rect": [
+       -80,
+       38.5,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#a8744a"
+     },
+     {
+      "rect": [
+       -80,
+       38.5,
+       260,
+       1.4
+      ],
+      "bhara": 1,
+      "rang": "#c08b5c"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Pyaala",
+     "card": "roz.pyaala",
+     "panel": "duniya",
+     "x": 44,
+     "y": 52.5,
+     "maan": {
+      "garam": "clamp((T - kamra) / 75, 0, 1)",
+      "bada": 1.05
+     }
+    },
+    {
+     "naam": "Garmi",
+     "card": "naap.khambe",
+     "panel": "duniya",
+     "x": 74,
+     "y": 43,
+     "maan": {
+      "a": "T",
+      "b": 0,
+      "naam1": "tea",
+      "naam2": "",
+      "kul": 0,
+      "se": 0,
+      "tak": 100,
+      "size": 1.35,
+      "unchai": 15,
+      "mota": 5,
+      "ank": "chala",
+      "ikai": "°C",
+      "rang1": "red"
+     }
+    },
+    {
+     "naam": "Samay",
+     "card": "naap.rekha",
+     "panel": "duniya",
+     "x": 50,
+     "y": 80.5,
+     "maan": {
+      "se": 0,
+      "tak": 24,
+      "kadam": 2,
+      "chaudai": 88,
+      "naam": "minute"
+     }
+    },
+    {
+     "naam": "Beeta",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Samay",
+     "maan": {
+      "shuru": 0,
+      "lambai": "t",
+      "mota": 1.6,
+      "ank": 0,
+      "rang": "gold",
+      "dikhe": "chala"
+     }
+    },
+    {
+     "naam": "Alarm",
+     "card": "naap.nishan",
+     "panel": "duniya",
+     "par": "Samay",
+     "maan": {
+      "maan": "alarm",
+      "naam": "alarm",
+      "ank": 0,
+      "lamba": 4,
+      "rang": "red"
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "barabar",
+     "badlo": {
+      "barabar": 1
+     },
+     "kahe": {
+      "en": "You took the same fall every minute. But as the tea nears the room, each minute takes less from it.",
+      "hi": "Tumne socha chai har minute barabar girti hai. Par chai jaise-jaise kamre ke paas aati hai, har minute kam girti hai."
+     }
+    }
+   ],
+   "kam": {
+    "en": "Still {T|~1} °C: too early.",
+    "hi": "Abhi {T|~1} °C hai: jaldi baj gaya."
+   },
+   "zyada": {
+    "en": "Already {T|~1} °C: too late.",
+    "hi": "{T|~1} °C ho chuki: der ho gayi."
+   },
+   "jeet": {
+    "en": "{T|~1} °C at {t|~1} minutes!",
+    "hi": "{t|~1} minute par {T|~1} °C!"
+   },
+   "madad": [
+    {
+     "en": "Look at the gap between tea and room, not at the tea alone.",
+     "hi": "Sirf chai nahi, chai aur kamre ka farq dekho."
+    },
+    {
+     "en": "The gap shrinks by the same share every 2 minutes, not by the same degrees.",
+     "hi": "Har 2 minute mein farq ka ek hi hissa ghatta hai, barabar degree nahi."
+    },
+    {
+     "en": "First gap {garam0 - kamra} °C; after 2 minutes {garam0 - gira - kamra} °C. Carry on with the same share.",
+     "hi": "Pehla farq {garam0 - kamra} °C; 2 minute baad {garam0 - gira - kamra} °C. Isi hisse se aage badho."
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "maan": {
+    "chahiye": "kamra + 13",
+    "alarm": "kab",
+    "kab": {
+     "shuru": 10,
+     "badle": [
+      8,
+      20,
+      2
+     ]
+    }
+   },
+   "haath": {
+    "naam": "andaza",
+    "se": 0,
+    "tak": 100,
+    "kadam": 1,
+    "shuru": 8,
+    "par": "Graph",
+    "taraf": "Y",
+    "saath": "kab",
+    "cheez": "Nishaan",
+    "pakad": [
+     8,
+     0
+    ]
+   },
+   "lakshya": {
+    "kami": "andaza - T",
+    "chhoot": 4
+   },
+   "kahe": {
+    "en": "The tea after {kab} minutes: mark it on the graph.",
+    "hi": "{kab} minute baad chai kitni garam? Graph par nishaan lagao."
+   },
+   "jaankari": [
+    {
+     "en": "Now {garam0} °C",
+     "hi": "Abhi {garam0} °C"
+    },
+    {
+     "en": "Room {kamra} °C",
+     "hi": "Kamra {kamra} °C"
+    },
+    {
+     "en": "After 2 min: {garam0 - gira} °C",
+     "hi": "2 min baad: {garam0 - gira} °C"
+    }
+   ],
+   "khidki": {
+    "duniya": [
+     20,
+     5,
+     60,
+     50
+    ],
+    "graph": [
+     19.5,
+     6,
+     57,
+     39.5
+    ]
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       140
+      ],
+      "bhara": 1,
+      "rang": "#f3e3cf"
+     },
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       78
+      ],
+      "bhara": 1,
+      "rang": "#d8e6ea"
+     },
+     {
+      "rect": [
+       8,
+       10,
+       20,
+       16
+      ],
+      "bhara": 1,
+      "gol": 0.8,
+      "rang": "#ffffff"
+     },
+     {
+      "rect": [
+       9.2,
+       11.2,
+       17.6,
+       13.6
+      ],
+      "bhara": 1,
+      "gol": 0.4,
+      "rang": "#9fd0e6"
+     },
+     {
+      "line": [
+       18,
+       11.2,
+       18,
+       24.8
+      ],
+      "mota": 0.9,
+      "rang": "white"
+     },
+     {
+      "line": [
+       9.2,
+       18,
+       26.8,
+       18
+      ],
+      "mota": 0.9,
+      "rang": "white"
+     },
+     {
+      "rect": [
+       -80,
+       38.5,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#a8744a"
+     },
+     {
+      "rect": [
+       -80,
+       38.5,
+       260,
+       1.4
+      ],
+      "bhara": 1,
+      "rang": "#c08b5c"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Pyaala",
+     "card": "roz.pyaala",
+     "panel": "duniya",
+     "x": 50,
+     "y": 56,
+     "maan": {
+      "garam": "clamp((T - kamra) / 75, 0, 1)",
+      "bada": 1.5
+     }
+    },
+    {
+     "naam": "Graph",
+     "card": "naap.graph",
+     "panel": "graph",
+     "x": 48,
+     "y": 46,
+     "maan": {
+      "x_se": 0,
+      "x_tak": "kab + 2",
+      "x_kadam": 2,
+      "y_se": 0,
+      "y_tak": 100,
+      "y_kadam": 20,
+      "chaudai": 40,
+      "unchai": 28,
+      "x_naam": "time (min)",
+      "y_naam": "temperature (°C)"
+     }
+    },
+    {
+     "naam": "Kamra",
+     "card": "naap.leti",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "kamra",
+      "naam": "room",
+      "ikai": "°C",
+      "rang": "grey"
+     }
+    },
+    {
+     "naam": "Rekha",
+     "card": "naap.raasta",
+     "panel": "graph",
+     "par": "Graph",
+     "soch_mein": true,
+     "taar": {
+      "ty": "T"
+     },
+     "maan": {
+      "se": 0,
+      "tak": "t",
+      "dikhe": "chala",
+      "rang": "cyan",
+      "thos": 1
+     }
+    },
+    {
+     "naam": "Shuru",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": 0,
+      "uncha": "garam0",
+      "ank": 0,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Do minute",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": 2,
+      "uncha": "garam0 - gira",
+      "naam": "2 min: {garam0 - gira} °C",
+      "ank": 0,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Khadi",
+     "card": "naap.khadi",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "kab",
+      "naam": "{kab} min"
+     }
+    },
+    {
+     "naam": "Asli",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "kab",
+      "uncha": "T",
+      "naam": "{T|~1} °C",
+      "ank": 0,
+      "rang": "green",
+      "dikhe": "pakka",
+      "bada": 1.4
+     }
+    },
+    {
+     "naam": "Nishaan",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "kab",
+      "uncha": "andaza",
+      "ank": 0,
+      "rang": "white",
+      "bada": 1.6
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "barabar",
+     "badlo": {
+      "barabar": 1
+     },
+     "kahe": {
+      "en": "A straight line: the same fall every minute. If that went on, the tea would become colder than the room.",
+      "hi": "Straight line: har minute barabar girna. Aise chalta raha to chai kamre se bhi thandi ho jaati."
+     }
+    },
+    {
+     "id": "jaldi",
+     "badlo": {
+      "tez": 8
+     },
+     "kahe": {
+      "en": "You took it down to the room at once. It comes near {kamra} °C slowly: now it is {T|~1} °C.",
+      "hi": "Tumne use seedha kamre tak pahuncha diya. {kamra} °C ke paas woh dheere aati hai: abhi {T|~1} °C hai."
+     }
+    }
+   ],
+   "kam": {
+    "en": "Too low: it is {T|~1} °C.",
+    "hi": "Kam: chai {T|~1} °C hai."
+   },
+   "zyada": {
+    "en": "Too high: it is {T|~1} °C.",
+    "hi": "Zyada: chai {T|~1} °C hai."
+   },
+   "jeet": {
+    "en": "Yes, {T|~1} °C. The curve falls fast, then slowly.",
+    "hi": "Haan, {T|~1} °C. Curve pehle tez girti hai, phir dheere."
+   },
+   "madad": [
+    {
+     "en": "The room is the lowest it can go. See the grey line.",
+     "hi": "Kamre se neeche nahi ja sakti. Grey line dekho."
+    },
+    {
+     "en": "Every 2 minutes the gap to the room keeps the same share.",
+     "hi": "Har 2 minute mein room se farq ka ek hi hissa bachta hai."
+    },
+    {
+     "en": "The gap: {garam0 - kamra} → {garam0 - gira - kamra} in 2 minutes. Do it again for each 2 minutes.",
+     "hi": "Farq: 2 minute mein {garam0 - kamra} → {garam0 - gira - kamra}. Har 2 minute par yahi dohrao."
+    }
+   ]
+  }
+ ]
+}

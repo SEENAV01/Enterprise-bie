@@ -1,0 +1,178 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "roz.pyaala",
+ "naam": "Chai ka pyaala",
+ "kya": "a cup of tea on a table; the hotter it is above its room, the more steam goes up from it",
+ "ghar": "khel",
+ "shabd": [
+  "pyaala",
+  "cup",
+  "chai",
+  "tea"
+ ],
+ "maan": {
+  "garam": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "how hot it is: 1 as it was poured, 0 as cold as the room"
+  },
+  "bhara": {
+   "type": "number",
+   "default": 0.85,
+   "min": 0.1,
+   "max": 1,
+   "kya": "how full"
+  },
+  "bada": {
+   "type": "number",
+   "default": 1,
+   "min": 0.4,
+   "max": 2.4,
+   "kya": "its size"
+  }
+ },
+ "hisaab": {
+  "b": "bada",
+  "ys": "(-4.6 + (1 - bhara) * 8) * b"
+ },
+ "banao": [
+  {
+   "kab": "garam > 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "3"
+   },
+   "mano": {
+    "x0": "(i - 1) * 3.4 * b",
+    "h": "(4 + 9 * garam) * b"
+   },
+   "curve": {
+    "i": "u",
+    "se": "0",
+    "tak": "1",
+    "n": "24",
+    "x": "x0 + sin(u * 7 + t * 2.2 + i) * 0.9 * b * (0.3 + u)",
+    "y": "-6.4 * b - u * h"
+   },
+   "mota": 0.75,
+   "rang": "white",
+   "op": "0.12 + 0.5 * garam"
+  },
+  {
+   "poly": [
+    [
+     "-14 * b",
+     "9.4 * b"
+    ],
+    [
+     "14 * b",
+     "9.4 * b"
+    ],
+    [
+     "11 * b",
+     "11 * b"
+    ],
+    [
+     "-11 * b",
+     "11 * b"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#d9dee2"
+  },
+  {
+   "curve": {
+    "i": "u",
+    "se": "-1.35",
+    "tak": "1.35",
+    "n": "24",
+    "x": "7.6 * b + 4.6 * b * cos(u)",
+    "y": "0.6 * b + 3.6 * b * sin(u)"
+   },
+   "mota": 1.5,
+   "rang": "#f1ede4"
+  },
+  {
+   "poly": [
+    [
+     "-8.6 * b",
+     "-5.4 * b"
+    ],
+    [
+     "8.6 * b",
+     "-5.4 * b"
+    ],
+    [
+     "7.4 * b",
+     "5 * b"
+    ],
+    [
+     "5 * b",
+     "8.8 * b"
+    ],
+    [
+     "-5 * b",
+     "8.8 * b"
+    ],
+    [
+     "-7.4 * b",
+     "5 * b"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#f7f4ec"
+  },
+  {
+   "mano": {
+    "w": "8.1 * b - (ys + 5.4 * b) * 0.115"
+   },
+   "poly": [
+    [
+     "-w",
+     "ys"
+    ],
+    [
+     "w",
+     "ys"
+    ],
+    [
+     "w - 0.45 * b",
+     "ys + 1.5 * b"
+    ],
+    [
+     "-w + 0.45 * b",
+     "ys + 1.5 * b"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#b5672c"
+  },
+  {
+   "line": [
+    "-5.6 * b",
+    "-3 * b",
+    "-4.6 * b",
+    "5 * b"
+   ],
+   "mota": 0.7,
+   "rang": "white",
+   "op": 0.65
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "1.5 * b"
+  ],
+  "upar": [
+   "0",
+   "-7 * b"
+  ],
+  "neeche": [
+   "0",
+   "11 * b"
+  ]
+ }
+}

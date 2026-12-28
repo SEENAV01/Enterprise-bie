@@ -204,7 +204,7 @@ def bolta(dikhe: str) -> list:
 def card_suchi() -> str:
     """BIE's measuring cards in short, for the writer who lists a world's things: what each is and the names it is set by."""
     out = []
-    for card in vastu.cards().values():
+    for card in vastu.film_cards().values():
         if card["id"].startswith("naap."):
             names = [k for k in card.get("maan") or {} if k not in ("rang", "bada", "mota", "size", "dikhe", "jaali", "aks", "unchai", "chaudai", "lamba")
                      and not re.fullmatch(r"p[2-8]|[abcd]|roshan_\w|kata|takhta", k)]
