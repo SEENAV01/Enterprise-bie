@@ -281,7 +281,7 @@ class LikhneWale(unittest.TestCase):
             return held[name]
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(vm_claude_tags.pichhla("run", Path(folder), ["h2-2x"], read), ["h2-2x"])
-            self.assertEqual(json.loads((Path(folder) / "lines-h2-2x.json").read_text(encoding="utf-8"))["lines"], [{"n": 1}])
+            self.assertTrue((Path(folder) / "film-h2-2x.txt").read_text(encoding="utf-8").startswith("1 |"))
 
 
 if __name__ == "__main__":
