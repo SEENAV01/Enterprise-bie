@@ -1502,6 +1502,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         both = " ".join(str(p.get("dikhe") or "") for p in row.get("pal") or [] if p.get("cheez") in teer)
         kept = {teer_kaise(world, p["cheez"], p, "", {}, model, soch.malik(soch_form, p) or owner.get(p["cheez"], ""))[0] for p in row.get("pal") or [] if p.get("cheez") in teer} | set(teer)
         kept |= {k for k, x in world.items() if x["card"]["id"] == "naap.teer" and x["maan"].get("naam") and re.search(rf"(?<![\w₀-₉]){re.escape(str(x['maan']['naam']))}\s*(?:aur|,|ke\s+teer|teer)", both)}      # "a aur v ke teer ek taraf": both
+        kept |= {k for k, x in world.items() if x["card"]["id"] == "naap.teer" and re.search(r"(?i)\bdono\b", texts[n - 1])}      # "Dono ek direction mein hon": the two that stand there
         gone += [k for k, x in world.items() if teer and x["card"]["id"] == "naap.teer" and x["maan"].get("dikhe") and k not in kept and k not in gone and not re.search(r"(?i)\bdono?\b", both)]      # one arrow of two is spoken of: the other goes
         gone = [k for k in dict.fromkeys(gone) if not (world[k]["card"]["id"] == "naap.bindu" and _bola_naam(world, k, texts[n - 1]))]
         rahe_ = _jawab_wale(world, row, model, owner)
@@ -1899,7 +1900,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 continue
             for c, x in world.items():                   # a chord, a tangent or a point of a curve is nothing without the curve
                 if (x["card"]["id"] == "naap.vakra" or _akela(world, c)) and not x["maan"].get("dikhe") and x["par"] == world[p["cheez"]]["par"] and \
-                        (not owner.get(c) or not owner.get(p["cheez"]) or owner[c] == owner[p["cheez"]]) and \
+                        (owner.get(c) == owner.get(p["cheez"]) or c not in naye and (not owner.get(c) or not owner.get(p["cheez"]))) and \
                         (world[p["cheez"]]["card"]["id"] in CHORDS or world[p["cheez"]]["card"]["id"] == "naap.bindu" and (c in dekhe or laaye.get(c, 0) <= n or re.search(r"(?i)\bcurve\s+par\b", str(p.get("dekha") or "")))) and p["cheez"] != c:      # points put on a graph before the curve is drawn through them bring no curve (2.2c line 8)
                     moments.insert(0, {"shabd": p["shabd"], "cheez": c, "kriya": "dikhna"})
                     vastu.change(world, c, {"dikhe": 1})
@@ -2055,7 +2056,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                     note = {"likho": "✓" if k == "theek" else w[:40], "par": p["cheez"] + place, "shabd": p["shabd"]}
                     key = VALUE.get(after[p["cheez"]]["card"]["id"])
                     later = next((e for e in moves if key and e["badlo"] == p["cheez"] and key in e["maan"] and soch_film.soch_place(texts[n - 1], e.get("shabd")) > soch_film.soch_place(texts[n - 1], p["shabd"])), None)
-                    if later:                            # true of the value it has now, and it goes on to another one on this line: "+" goes when the dot leaves for minus
+                    if later and not ("=" in w and re.search(r"\d\s*[a-zA-Z⁻¹² ]*\)?\s*[×÷+−]\s*\(?\d", w)):      # (a sum is true wherever the thing goes) true of the value it has now, and it goes on to another one on this line: "+" goes when the dot leaves for minus
                         note["hate"] = later["shabd"]
                     on_ = after[p["cheez"]]
                     then = us_pal(p["shabd"])[p["cheez"]]["maan"].get("beech") if on_["card"]["id"] in CHORDS else None

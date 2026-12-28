@@ -887,6 +887,15 @@ def crowded(world: dict, paas: float = 0.0) -> list:
     return out
 
 
+def _andar(poly: list, p: tuple) -> bool:
+    """Whether a point is inside a polygon."""
+    x, y, hit = p[0], p[1], False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
 def dhake(world: dict) -> list:
     """The words another thing's stroke or shape runs over as the world stands now: [(the thing, its words, what lies on them)]. A word is
     lost when a line goes along it or a bar covers a part of it; a line that only cuts a corner of its box is not counted. ``crowded``
@@ -903,6 +912,8 @@ def dhake(world: dict) -> list:
                     w, h = lambai(g["text"]) * g["size"] * size, g["size"] * 0.72 * size
                     left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
                     words_.append((naam, g["text"], (left, a[1] - h, left + w, a[1])))
+            elif g["kind"] == "poly" and g.get("bhara") and g["op"] >= 0.4:
+                marks.append((naam, "poly", list(zip(a[0::2], a[1::2]))))
             elif g["op"] <= 0.45 and not (g["kind"] == "line" and g["op"] > 0.36):
                 continue                                 # a glow, a grid, a light fill
             elif g["kind"] in ("rect", "tasveer", "khulna") and g.get("bhara", 1) and "mota" not in g:
@@ -915,17 +926,25 @@ def dhake(world: dict) -> list:
                 marks += [(naam, "line", (p[0], p[1], q[0], q[1], pad)) for p, q in zip(dots, dots[1:])]
     out: dict = {}
     for naam, text, b in words_:
-        wide, high, lost = b[2] - b[0], b[3] - b[1], {}
+        wide, high, lost, andar = b[2] - b[0], b[3] - b[1], {}, {}
         for other, kind, m in marks:
             if other == naam:
                 continue
-            if kind == "box":
+            if kind == "poly":                           # an area that takes in a part of a word: "t (s)" with its t under the strips (2.3h line 16)
+                spots = [(b[0] + wide * (i + 0.5) / 12, b[1] + high * (j + 0.5) / 3) for i in range(12) for j in range(3)]
+                share = sum(_andar(m, p) for p in spots) / len(spots)
+                if 0 < share:
+                    andar[other] = andar.get(other, 0) + share
+            elif kind == "box":
                 w, h = min(b[2], m[2]) - max(b[0], m[0]), min(b[3], m[3]) - max(b[1], m[1])
                 inside = m[0] <= b[0] and m[1] <= b[1] and m[2] >= b[2] and m[3] >= b[3]
                 if w > 0.25 * high and h > 0.35 * high and not inside:
                     lost[other] = lost.get(other, 0) + w / max(wide, 1e-9)
             else:
                 lost[other] = lost.get(other, 0) + _inside(m, (b[0], b[1] + 0.12 * high, b[2], b[3] - 0.12 * high)) / max(min(wide, 4 * high), 1e-9)
+        for other, share in andar.items():
+            if 0.08 < share < 0.92:
+                lost[other] = lost.get(other, 0) + 1
         for other, much in lost.items():
             if much > 0.3:
                 out[(naam, text, other)] = much
