@@ -27,7 +27,7 @@ KISM = {"graph": ("naap.graph",), "graphs": ("naap.graph",), "tangent": ("naap.j
         "bhaag": ("naap.bhaag",), "rectangle": ("naap.kshetra",)}
 KITNE = re.compile(rf"(?i)\b({'|'.join(GINTI)})\s+((?:[a-z-]+\s+){{0,3}}?)({'|'.join(KISM)})\b")
 SAB_KA = re.compile(r"(?i)\b(?:teenon?|chaaron?|donon?)\b")
-AKELA = re.compile(rf"(?i)\b({'|'.join(k for k in KISM if k not in ('nishaan', 'point', 'points', 'gola', 'graph', 'graphs', 'card', 'triangle', 'chord'))})\b")
+AKELA = re.compile(rf"(?i)\b({'|'.join(k for k in KISM if k not in ('nishaan', 'point', 'points', 'gola', 'graph', 'graphs', 'card', 'triangle', 'chord', 'bhaag'))})\b(?!\s+(?:ka|ki|ke)\b)")
 NAHI = re.compile(r"(?i)\b(?:nahi|na|bina|bagair|mit\w*|hat\w*|gayab|gaya|jaisa|jaisi|jaise|khaali|taiyaar)\b")
 JHALAK = re.compile(r"(?i)\bkone\s+m(?:ein|e)\b|\bjhalak\b|\bchhaap\w*\b|\bcamera\b|\binset\b")
 RUKE = re.compile(r"(?i)(?:,|;|\baur\b)?\s*(?:chhoti\s+)?(?:ghadi\s*[;,]\s*)?\d+(?:\.\d+)?\s*s\s+(?:ka\s+)?ruk\w*")      # "chhoti ghadi; 3 s ruk": the learner's time to think
@@ -46,8 +46,8 @@ def ank(seen: str) -> list:
     """The quantities a phrase wants seen: [(value, unit)]. A count ("10 tukde", "4 tik") is not one."""
     out = []
     for v, u in soch.ank(f"{seen} "):
-        said = re.search(rf"(?<![\d.]){re.escape(f'{float(abs(v)):g}')}(?![\d.])(.*)$", seen)
-        if not u and said and GINNE_KE.search(said.group(1)):
+        said = re.search(rf"(.*?)(?<![\d.]){re.escape(f'{float(abs(v)):g}')}(?![\d.])(.*)$", seen)
+        if not u and said and (GINNE_KE.search(said.group(2)) or re.search(r"(?i)\b(?:kadam|row|step|graph|fig\.?|card|line)\s*$", said.group(1))):
             continue
         out.append((float(v), u))
     return out
@@ -91,23 +91,27 @@ def kami(p: dict, states: list, written: list) -> list:
         ends = max((sum(1 for k in stands(w, ("naap.jeeva",)) for _ in "ab") for w in states), default=0) if "naap.bindu" in cards else 0      # a chord has its two dots
         if max(have, ends) < many and not NAHI.search(seen):
             out.append(f"{many} {word} are asked for and {have or 'none'} {'stand' if have != 1 else 'stands'} there: list each as a thing of its own")
+    mine = states[-1].get(p.get("cheez")) or {"card": {}, "par": ""}
     for m in AKELA.finditer(seen):
         word = m.group(1).lower()
+        if word == "teer" and ("→" in seen or mine["card"].get("id") == "naap.graph" and re.search(r"(?i)\bax[ei]s\b", seen)):      # the sign itself, or the head an axis has
+            continue
         if not any(stands(w, KISM[word]) for w in states) and not NAHI.search(seen) and not any(word in w for _, w, _ in ginti(seen)):
             out.append(f"a {word} is asked for and none stands there: list it, with its card")
     texts = [t for w in states for t in _likha(w)] + written
     there = [abs(float(v)) for w in states for v, _, _ in naap_aankh.khade(w)] + [abs(float(q.replace("−", "-").replace("+", ""))) for t in texts for q in NUM.findall(t)]
     ends = [q for w in states for k in stands(w, ("naap.vakra",)) for q in (w[k]["maan"]["se"], w[k]["maan"]["tak"])]
     there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another
-    mine = states[-1].get(p.get("cheez")) or {"card": {}}
     if re.search(r"(?i)\b(?:axis|corner|nishaan)\b", seen) or mine["card"].get("id") in ("naap.rekha", "naap.graph"):
         there += [abs(float(q.replace("−", "-"))) for w in states for t in _likha(w, True) for q in NUM.findall(t)]
-    lost = [f"{v:g}{' ' + u if u else ''}" for v, u in ank(seen) if not any(abs(abs(v) - q) <= 1e-6 + 0.004 * abs(v) for q in there)]
+    on = states[-1].get(mine["par"] or "") or {"card": {}}
+    asked = re.sub(r"(?i)\bt\s*=\s*\d+(?:\.\d+)?\s*s\s+par\b", " ", seen) if on["card"].get("id") == "naap.rekha" else seen      # "t = 2.0 s par" of a thing on its road: it stands where it is then
+    lost = [f"{v:g}{' ' + u if u else ''}" for v, u in ank(asked) if not any(abs(abs(v) - q) <= 1e-6 + 0.004 * abs(v) for q in there)]
     if lost:
         out.append(f"{', '.join(lost)} is asked for and nothing stands there or is written: say it in tak")
     want = likhe(seen)
     if want and not lost:
-        have = " ".join(texts).lower()
+        have = " ".join(texts).lower().replace("∣", "|")
         gone = [b for b in _bits(want) if b not in have]
         if len(gone) > 0.4 * len(_bits(want)):
             out.append(f"{want!r} is asked for and is written nowhere: say label: and the words")

@@ -310,6 +310,8 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
         now += [dict(r) for r in theirs if r["kya"] == "x" and r["kitna"] is not None and r["t"] is None and same(r, want)]
     if key == "chaal":
         now = [dict(r, kitna=abs(r["kitna"])) for r in now]
+    if clock and any(isinstance(r["t"], float) and abs(r["t"] - want) <= max(r["pas"], 1e-6) and r["kitna"] is not None for r in theirs):      # a dot on its curve at that very moment, over the axis's own number
+        return ""
     if any(same(r, want) for r in now) or any(same(r, want) for r in written):
         arrow = next((r for r in theirs if r["kya"] == "disha"), None)
         if arrow and key in ("v", "ausat_v", "ausat_a", "visthapan", "secant") and want and arrow["kitna"] != math.copysign(1, want):

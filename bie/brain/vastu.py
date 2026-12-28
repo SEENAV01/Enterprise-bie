@@ -163,7 +163,36 @@ def value(expr, env: dict) -> float:
         return float(expr)
     if isinstance(expr, (int, float)):
         return float(expr)
-    return float(_value(parse(str(expr)), env))
+    try:
+        return float(_tez(str(expr))(env))
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return float(_value(parse(str(expr)), env))      # the slow way says what is wrong
+
+
+def _bhaag(a: float, b: float) -> float:
+    return a / b if b else 0.0
+
+
+def _code(node) -> str:
+    """An expression as Python's own, for ``_tez``: what ``_value`` works out node by node. A word where a number belongs is a TypeError."""
+    kind = node[0]
+    if kind == "n":
+        return repr(float(node[1]))
+    if kind == "v":
+        return repr(math.pi) if node[1] == "pi" else f"(E[{node[1]!r}] + 0.0)"
+    if kind == "f":
+        fn = f"F[{node[1]!r}]" if node[1] in FUNCS else f"E[{node[1]!r}]"
+        return f"float({fn}({', '.join(_code(a) for a in node[2])}))"
+    a, b, sign = _code(node[2]), _code(node[3]), node[1]
+    return f"D({a}, {b})" if sign == "/" else f"({a} {sign} {b})" if sign in "+-*" else \
+        {"<": f"float({a} < {b} - 1e-12)", ">": f"float({a} > {b} + 1e-12)", "<=": f"float({a} <= {b} + 1e-12)", ">=": f"float({a} >= {b} - 1e-12)", "==": f"float(abs({a} - {b}) < 1e-9)"}[sign]
+
+
+@lru_cache(maxsize=8192)
+def _tez(text: str):
+    """An expression made ready once and worked out many times: a film's lines ask the same few hundred of them millions of times (a
+    heading took 95 s, 28 December 2026). The same answers as ``_value``, which the tests hold it to."""
+    return eval(f"lambda E: {_code(parse(text))}", {"__builtins__": {}, "float": float, "abs": abs, "F": FUNCS, "D": _bhaag})      # only what ``parse`` let through, written out by ``_code``: numbers, known names, five signs
 
 
 def _value(node, env):
@@ -848,6 +877,61 @@ def crowded(world: dict) -> list:
         for b in said[i + 1:]:
             if a[0] != b[0] and min(a[4], b[4]) - max(a[2], b[2]) > 0.3 and min(a[5], b[5]) - max(a[3], b[3]) > 0.3:
                 out.append((f"{a[0]}: {a[1]!r}", f"{b[0]}: {b[1]!r}"))
+    return out
+
+
+def dhake(world: dict) -> list:
+    """The words another thing's stroke or shape runs over as the world stands now: [(the thing, its words, what lies on them)]. A word is
+    lost when a line goes along it or a bar covers a part of it; a line that only cuts a corner of its box is not counted. ``crowded``
+    knows words on words alone: "doori (m)" stood under a green bar, and "slope = 4.1" across its own triangle (28 December 2026)."""
+    words_, marks = [], []
+    for naam, thing in world.items():
+        if not float(thing["maan"].get("dikhe", 1) or 0):
+            continue
+        x, y, size, on = _chain(world, thing)
+        for g in draw(thing["card"], thing["maan"], on):
+            a, pad = [(x if i % 2 == 0 else y) + v * size for i, v in enumerate(g["at"])], g.get("mota", 0.0) / 2 * size
+            if g["kind"] == "text":
+                if g["op"] >= FAINT:
+                    w, h = lambai(g["text"]) * g["size"] * size, g["size"] * 0.72 * size
+                    left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
+                    words_.append((naam, g["text"], (left, a[1] - h, left + w, a[1])))
+            elif g["op"] <= 0.45 and not (g["kind"] == "line" and g["op"] > 0.36):
+                continue                                 # a glow, a grid, a light fill
+            elif g["kind"] in ("rect", "tasveer", "khulna") and g.get("bhara", 1) and "mota" not in g:
+                marks.append((naam, "box", (a[0], a[1], a[0] + g["at"][2] * size, a[1] + g["at"][3] * size)))
+            elif g["kind"] == "circle" and g.get("bhara"):
+                r = g["at"][2] * size
+                marks.append((naam, "box", (a[0] - r, a[1] - r, a[0] + r, a[1] + r)))
+            elif g["kind"] in ("line", "curve"):
+                dots = list(zip(a[0::2], a[1::2]))
+                marks += [(naam, "line", (p[0], p[1], q[0], q[1], pad)) for p, q in zip(dots, dots[1:])]
+    out: dict = {}
+    for naam, text, b in words_:
+        wide, high, lost = b[2] - b[0], b[3] - b[1], {}
+        for other, kind, m in marks:
+            if other == naam:
+                continue
+            if kind == "box":
+                w, h = min(b[2], m[2]) - max(b[0], m[0]), min(b[3], m[3]) - max(b[1], m[1])
+                inside = m[0] <= b[0] and m[1] <= b[1] and m[2] >= b[2] and m[3] >= b[3]
+                if w > 0.25 * high and h > 0.35 * high and not inside:
+                    lost[other] = lost.get(other, 0) + w / max(wide, 1e-9)
+            else:
+                lost[other] = lost.get(other, 0) + _inside(m, (b[0], b[1] + 0.12 * high, b[2], b[3] - 0.12 * high)) / max(min(wide, 4 * high), 1e-9)
+        for other, much in lost.items():
+            if much > 0.3:
+                out[(naam, text, other)] = much
+    return list(out)
+
+
+def chhote(world: dict, least: float = 1.0) -> list:
+    """The words too small to read on a tablet as the world stands now: [(the thing, its words, how big)], in the world's unit (of 100 across)."""
+    out = []
+    for naam, thing in world.items():
+        if float(thing["maan"].get("dikhe", 1) or 0):
+            _, _, size, on = _chain(world, thing)
+            out += [(naam, g["text"], round(g["size"] * size, 2)) for g in draw(thing["card"], thing["maan"], on) if g["kind"] == "text" and g["op"] >= FAINT and g["size"] * size < least - 1e-6 and g["text"].strip()]
     return out
 
 

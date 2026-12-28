@@ -251,6 +251,10 @@ def khaane_do(alone: list) -> dict:
         return {graphs[0]["naam"]: (27, 36, 38), graphs[1]["naam"]: (77, 36, 38), **{x["naam"]: ((27, 77)[i % 2], 76, 38) for i, x in enumerate(rest)}}
     main = next(iter(graphs), None)
     table = next((x for x in alone if x["card"] == "naap.talika" and _khaane_kitne(x) > 3), None)      # two or three columns stand in the narrow column like anything else
+    if not graphs and len(alone) == 2 and {x["card"] for x in alone} == {"naap.board", "naap.talika"}:      # a working and its table stand side by side: one over the other both were too small to read (2.3f line 7)
+        board, table_ = sorted(alone, key=lambda x: x["card"])
+        if _khaane_kitne(table_) <= 3 and _lambi(board) <= 34:
+            return {board["naam"]: (30, 48, 56), table_["naam"]: (80, 48, 36)}
     if main and table:                                # a table beside its graph: the graph shows one row at a time
         rest = sorted((x for x in alone if x is not main and x is not table), key=lambda x: x["card"] == "naap.board")
         under = lambda x, i: (30, 74, 57) if x["card"] == "naap.board" or i else (82, 74, 28)      # under one of the two, never across both
@@ -381,6 +385,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
             if not curve and kone.get(par) and "uncha" not in maan and "uncha" not in jod and "maan" in maan and place not in ("slope", "pehla", "doosra", "beech"):
                 jod["uncha"] = height_kone(f"{{{one['naam']}.maan}}", kone[par])
             maan.setdefault("ank", 1 if place == "slope" else 0)
+            if any(x["naam"] == par and x["card"] == "naap.graph" for x in out):
+                maan["ank"] = 0                       # on a graph a dot has two numbers, and one alone over it is read as its height (2.3c line 44)
         if one["card"] == "naap.patti" and follows:
             thing["dy"] = 25
             maan.setdefault("mota", 2)
@@ -426,7 +432,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 elif "per" not in maan:               # another quantity than the scale's: its longest is a third of the line, so that it is seen (an arrow of 1 m s⁻² was a dot, 2.3g)
                     longest = max([abs(float(v)) for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par and str((x.get("maan") or {}).get("ikai") or "") == str(maan.get("ikai") or "")
                                    for v in [(x.get("maan") or {}).get("maan", 10), *(x.get("lambaiyan") or [])]] + [1e-9])
-                    maan["per"] = round(min(float(on["maan"]["chaudai"]) / 3 / longest, 9), 6)
+                    maan["per"] = round(min(float(on["maan"]["chaudai"]) / (5 if its else 3) / longest, 9), 6)      # one that goes along with its thing needs room at both ends
             axes = next((x for x in out if x["naam"] == par and x["card"] == "naap.graph"), None)
             if axes:                                  # on a graph it stands up from the axis to the height it says, at the moment its line is there
                 line_ = poly.get(par) or None

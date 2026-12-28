@@ -95,7 +95,7 @@ def saath(world: dict, moments: list, owner: dict, model: dict | None, abhi: dic
     said = {p["cheez"] for p in moments if p.get("tak")}
     for p in moments:
         c = p["cheez"]
-        if c not in world or p["kriya"] == "mitna":
+        if c not in world or p["kriya"] == "mitna" or p.get("andaz"):      # "a little above the lower end" is no moment of its motion
             continue
         kya, prop = kya_padhta(world, c)
         whose = p.get("kis") or owner.get(c) or ""
