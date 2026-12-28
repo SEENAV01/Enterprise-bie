@@ -69,6 +69,13 @@
    "type": "color",
    "default": "gold",
    "kya": "the answer's colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -90,6 +97,19 @@
    "bhara": 1,
    "rang": "#0b1622",
    "op": 0.62
+  },
+  {
+   "kab": "roshan",
+   "rect": [
+    "-27 - b",
+    "-6.4",
+    "54 + b",
+    "12.8"
+   ],
+   "gol": 2,
+   "mota": 0.45,
+   "rang": "rang",
+   "chamak": 1
   },
   {
    "text": "{upar_naam}",

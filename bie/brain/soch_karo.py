@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 
-from . import naap_aankh, sawaal, soch, soch_film, vastu
+from . import ek_pal, kiski, maang, naap_aankh, sawaal, soch, soch_film, vastu
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -31,7 +31,7 @@ VALUE = {"naap.bindu": "maan", "naap.khadi": "maan", "naap.gaadi": "maan", "naap
 KHINCHE = {"naap.vakra": "se", "naap.tukde": "x1", "naap.kshetra": "se", "naap.raasta": "se"}      # what is drawn up to a moment ("tak"), and where it begins
 SE_TAK = re.compile(r"(?<![\d.])([+−-]?\s?\d+(?:\.\d+)?)\s*(\D{0,9}?)\s+se\s+([+−-]?\s?\d+(?:\.\d+)?)\s*([^\d,;:]*)")      # "+3 se 0 m s⁻¹", "2 s se 3 s"
 TUKDE = re.compile(r"(?i)(\d+)\s*(?:[a-z]+\s+)?(?:tukd|patti|strip|rectangle|hiss)")
-BIG = re.compile(r"(?i)\bbade\s+shabd\s+(?:mein\s+)?([^,;.]{2,80})")
+BIG = re.compile(r"(?i)\bbade\s+shabd\s*:?\s+(?:mein\s*:?\s+)?([^,;.]{2,80})")
 BADA = 24                          # the longest big word the film form takes
 LABEL = re.compile(r"(?i)\b(?:label|likha)\s*:?\s*(?!\s*(?:aaye|hai|ho\b|jaaye|jaata|jaati|rahe))['‘“\"]?([^,;'’”\"]{1,40})")
 PAAS_LIKHA = re.compile(r"(?i)\b(?:paas|par|upar|neeche|saath)\s+([^,;]*?)\s+likh(?:a|i|e|en)\b")
@@ -137,6 +137,40 @@ def _asked(text: str, model: dict | None, whose: str, kya: str = "x"):
     return None
 
 
+def _pehla(world: dict, naam: str) -> bool:
+    """Whether an end of a chord is its first one: its place is the middle less half the gap."""
+    return bool(re.search(r"-\s*r\d", world[naam]["jod"]["maan"]["e"]))
+
+
+def sira(world: dict, naam: str, chord: str, text: str, qs: list, other: str) -> dict | None:
+    """One end of a chord goes ("Q 3 s par") and the other stays where it is: the chord is as wide as they are apart then. Until 28
+    December 2026 "4 second, phir 3, phir 2.5" was read as three widths, and both ends moved (2.3d line 18)."""
+    maan = world[chord]["maan"]
+    mid, half, first = float(maan["beech"]), float(maan["gap"]) / 2, _pehla(world, naam)
+    fixed = mid + half if first else mid - half
+    if other and _refs(world, other) == chord and world[other]["card"]["id"] == "naap.bindu":      # to the other end itself, or near it
+        if not re.search(r"(?i)\b(?:paas|kareeb|nazdeek)\b", text):
+            return {"gap": 0, "beech": fixed}
+        on = world[world[chord]["par"]]["maan"]
+        near = min(half * 2, 0.04 * (float(on["x_tak"]) - float(on["x_se"])))
+        return {"gap": round(near, 10), "beech": round(fixed - near / 2 if first else fixed + near / 2, 10)}
+    if len(qs) != 1 or WIDE.search(text) or BOTH.search(text) or "Δ" in text:
+        return None
+    v = float(qs[0][0])
+    gap = fixed - v if first else v - fixed
+    return {"gap": round(gap, 10), "beech": round((v + fixed) / 2, 10)} if gap >= 0 else None
+
+
+BATA = re.compile(r"([−-]?\d+(?:\.\d+)?)\s*([^\d÷=]*?)\s*(?:÷|\bbata\b|\s/\s)\s*([−-]?\d+(?:\.\d+)?)")
+
+
+def bhaag_ke(text: str) -> dict:
+    """The two numbers of a fraction a moment shows: "bhaag: 1 m s⁻¹ ÷ 1.5 m" is 1 over 1.5; {} when it shows none."""
+    m = BATA.search(str(text or ""))
+    up, down = (float(m.group(i).replace("−", "-")) for i in (1, 3)) if m else (0.0, 0.0)
+    return {"upar": up, "neeche": down} if m and down else {}
+
+
 def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: str = "") -> dict | None:
     """What a moment's ``tak`` changes, in the card's own words: {"gap": 1, "beech": 4}, {"zoom": 100}, {"maan": 5}, or
     {"ban": "Tangent"} when the thing becomes another one. None when code cannot read it."""
@@ -144,6 +178,8 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
     if not text:
         return {}
     card, chord = world[naam]["card"]["id"], _refs(world, naam)
+    if card == "naap.rekha" and re.search(r"(?i)\bnumber\s+line\b", text) and not soch.numbers(text + " "):      # "ramp ki number line": it is that
+        return {}
     qs = soch.numbers(text + " ")
     if ZOOM.search(text) and card not in ("naap.patti",):
         near = [k for k, x in world.items() if x["par"] == (world[naam]["par"] or naam) and k != naam]
@@ -154,6 +190,12 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
     other = _named(world, text, but=naam)
     if not other and card in CHORDS and _named(world, text) == naam:       # "Tangent" up to "Tangent": another chord turns into it
         return {"aaya": naam}
+    if card == "naap.bhaag" and bhaag_ke(text) and not world[naam]["jod"]:
+        return bhaag_ke(text)
+    if chord and card == "naap.bindu" and _end(world, naam):
+        moved = sira(world, naam, chord, text, qs, other)
+        if moved is not None:
+            return moved
     if chord:
         if card in CHORDS and not float(world[naam]["maan"]["gap"]) and qs and not WIDE.search(text):      # a tangent touches at one moment: "t = 3 s se 4 s" is where it goes, never how wide it is (2.2f line 27)
             return {"beech": float(qs[0][0])} if len(qs) == 1 else None
@@ -163,7 +205,8 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
             a, b = sorted(float(v) for v, _ in qs)
             return {"gap": round(b - a, 10), "beech": round((a + b) / 2, 10)}
         if len(qs) == 1:
-            return {"gap": round(float(qs[0][0]) * (2 if BOTH.search(text) else 1), 10)}
+            gap, kept = round(float(qs[0][0]) * (2 if BOTH.search(text) else 1), 10), world[chord].get("tika")
+            return dict({"gap": gap}, **({"beech": round(kept[1] + (gap if kept[0] else -gap) / 2, 10)} if kept and not BOTH.search(text) else {}))      # one end was held while the other came: it is held still
         to = other and _refs(world, other)
         if to and to != chord:
             return {"ban": to} if card in CHORDS else {k: world[to]["maan"][k] for k in ("gap", "beech")}
@@ -181,6 +224,12 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
         prop = VALUE[card]
         scale = world.get(world[naam]["par"] or "", {}).get("maan") or {}
         side = HISSA.search(text)
+        low = re.search(r"(?i)\b(nichl\w+|upri|uparwal\w+)\s+(?:sir|hiss)\w*", text)
+        if low and not qs and "se" in scale and "tak" in scale:      # "ramp ka nichla sira": its lower end, on a line that counts upward
+            lo, hi = float(scale["se"]), float(scale["tak"])
+            up_ = not re.search(r"(?i)neeche\s*(?:\+|plus)", str(scale.get("naam") or ""))
+            at = lo if (low.group(1).lower().startswith("nich")) == up_ else hi
+            return {prop: round(at + (0.1 * (hi - lo) * (1 if at == lo else -1) if re.search(r"(?i)\bthoda\b", text) else 0), 10)}
         if side and not qs and "se" in scale and "tak" in scale:      # "sadak ka baayan hissa": a tenth of the way in from that end
             lo, hi = float(scale["se"]), float(scale["tak"])
             return {prop: round({"b": lo + 0.1 * (hi - lo), "d": hi - 0.1 * (hi - lo), "m": (lo + hi) / 2}[{"baa": "b", "daa": "d"}.get((side.group(1) or "beech").lower()[:3], "m")], 10)}
@@ -192,6 +241,13 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
         if len(bare) > 1 and own:                       # "+3 m s⁻¹, t = 3 s": the one in the unit of the scale it goes along
             mine = [q for q in qs if q[1] == own]
             bare = mine if len(mine) == 1 else bare
+        if card == "naap.leti":                         # it stands at a height; "4 s tak", "T" is how far along it is drawn
+            up = (re.findall(r"\(([^)]*)\)", str(scale.get("y_naam") or "")) or [""])[-1]
+            along = (re.findall(r"\(([^)]*)\)", str(scale.get("x_naam") or "")) or [""])[-1]
+            if len(qs) == 1 and qs[0][1] and qs[0][1] == along and along != up:
+                return {"tak": float(qs[0][0])}
+            if other and world[other]["card"]["id"] == "naap.khadi":
+                return {"tak": float(world[other]["maan"]["maan"])}
         if len(bare) == 1:
             return {prop: float(bare[0][0])}
         if other and VALUE.get(world[other]["card"]["id"]):
@@ -201,7 +257,9 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
     if card in KHINCHE:
         axis = (re.findall(r"\(([^)]*)\)", str((world.get(world[naam]["par"]) or {"maan": {}})["maan"].get("x_naam") or "")) or [""])[-1]
         times = [float(v) for v, u in qs if not axis or u == axis]
-        if len(times) == 1 and len(qs) == 1:            # "v–t line, 5 s tak": it is drawn up to there
+        if other and world[other]["card"]["id"] == "naap.khadi":      # "T": as far as the upright line of that name
+            return {"tak": float(world[other]["maan"]["maan"])}
+        if len(times) == 1 and (len(qs) == 1 or axis):  # "v–t line, 5 s tak", "t = 1 s, speed 1 m s⁻¹": it is drawn up to there
             return {"tak": times[0]}
         if not qs and card == "naap.vakra" or len(qs) == 2 or re.fullmatch(r"[A-Za-z][₀-₉]?|aakhir|ant|sira", text):      # "curve, 2 s se 6 s", "T": it is drawn, whole
             return {}
@@ -275,7 +333,7 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
                 on = next((y.get("card") for y in things if y.get("naam") == x.get("par")), "")
                 if x.get("card") == "naap.nishan" and on != "naap.rekha":
                     out.append(f"saamaan: {w}: {x.get('naam')}: a mark (naap.nishan) stands on a number line, not on {x.get('par')!r}. For a point on a graph use naap.bindu; a thing no card shows (a hand, a lens, a person) is not listed: a maker draws that line")
-            mine = _things(soch_form, things)
+            mine = _things(soch_form, kiski.malik([x for x in things if isinstance(x, dict)], [r for r in soch_form.get("lines") or [] if where.get(r.get("n")) == w], soch_form, model))
             world = vastu.things(soch_film.duniya(mine, model))
             for x in mine:                               # each thing against its own owner's motion, not against anybody's
                 whose = x.get("gati")
@@ -318,13 +376,40 @@ def _maan(x: dict) -> dict:
         out[k] = v
     if x.get("card") in CHORDS and "gap" not in out and re.search(r"(?i)\b(?:tangent|sparsh)", str(x.get("naam"))):
         out["gap"] = 0                                   # a tangent touches; the card's own chord is 2 wide
+    own, name = VALUE.get(str(x.get("card"))), str(out.get("naam") or "")
+    m = re.fullmatch(r"(.*?)\s*=\s*([+−-]?\d+(?:\.\d+)?)\s*(\D*)", name) if own and x.get("card") in ("naap.leti", "naap.teer", "naap.ank", "naap.patti") else None
+    if m and abs(float(m.group(2).replace("−", "-")) - float(out.get(own, 0) or 0)) < 1e-9:      # "v = 0" with its number written after it: "v = 0 = 0 m/s"
+        out["naam"] = m.group(1)
+        out.setdefault("ikai", m.group(3).strip())
     given = [int(k[1]) for k, v in out.items() if re.fullmatch(r"p[1-8]", k) and str(v)]
     if given and x.get("card") == "naap.talika":        # four rows given and no number of rows: it has four, not the card's own three
         out["panktiyan"] = max(int(out.get("panktiyan") or 0), max(given))
     return out
 
 
-def durust(name: str, said: dict, rows: list) -> tuple:
+SAB = re.compile(r"(?i)\b(?:chaaron?|teenon?|teen|donon?|sab|sabhi)\b")
+
+
+def yahan_ka(p: dict, here: list, all_: dict, have: set, kiska: dict) -> list:
+    """A moment that names a thing by another world's name, given to the things of this world it means: "v–t line ... (a) ke neeche: tez" where
+    four lines (a) to (d) stand is Line (a); "chaaron graph" is all four. Borrowing the other world's line drew graph (d) while the voice
+    spoke of (a) (2.3g lines 24 to 27). Its own thing, or one nothing here is like, is left as it is."""
+    name = str(p.get("cheez"))
+    if name in have or name not in all_:
+        return [p]
+    card, text = all_[name][1].get("card"), f"{p.get('shabd') or ''} {p.get('dikhe') or ''}"
+    kin = [x for x in here if x.get("card") == card or {x.get("card"), card} <= {"naap.vakra", "naap.tukde"}]
+    if len(kin) < 2:                                     # one of its kind stands here under a name of its own: that is another thing
+        return [p]
+    label = lambda x: [w for w in (str((x.get("maan") or {}).get("naam") or ""), *re.findall(r"\([a-z0-9]\)", str(x.get("naam"))), re.sub(r"(?i)\s*\b(?:ke\s+)?(?:axes|graph|line|curve)\b", "", str(x.get("naam"))).strip()) if w]
+    meant = [x for x in kin if any(re.search(rf"(?<![\w₀-₉]){re.escape(w)}(?![\w₀-₉])", text) for w in label(x))] or (kin if SAB.search(text) else []) or \
+        [x for x in kin if p.get("kiska") and (x.get("kiska") or kiska.get(x.get("naam"))) == p["kiska"]]
+    if not meant and (BIG.search(text) or maang.likhe(text) or "✕" in text):      # only words are to be written: they stand by one of them
+        return [dict(p, cheez=kin[0]["naam"], kriya="bas dikhana" if p.get("kriya") == "mitna" else p.get("kriya"))]
+    return [dict(p, cheez=x["naam"]) for x in meant] or [dict(p, yahan_nahi=1)]
+
+
+def durust(name: str, said: dict, rows: list, kiska: dict | None = None) -> tuple:
     """(the things of one world, its lines) with what a list by hand gets wrong put right where nothing has to be guessed:
     three marks with one name are three things, spoken of together or by the number that is said; a thing this world's lines speak
     of, or one stands on, that is listed only in another world of the film is here too."""
@@ -341,7 +426,8 @@ def durust(name: str, said: dict, rows: list) -> tuple:
         same.append(naam if not same else f"{naam} {len(same) + 1}")
         out.append(dict(x, naam=same[-1], **({"kaha": naam} if len(same) > 1 else {})))
     have = {x["naam"] for x in out}
-    asked = [str(p.get("cheez")) for r in rows for p in r.get("pal") or []]
+    rows = [dict(r, pal=[q for p in r.get("pal") or [] for q in yahan_ka(p, out, all_, have, kiska or {})]) for r in rows]
+    asked = [str(p.get("cheez")) for r in rows for p in r.get("pal") or [] if not p.get("yahan_nahi")]
     while True:                                          # what is spoken of here, and what it or another thing stands on
         need = next((c for c in [*asked, *[str(x.get(k)) for x in out for k in ("par", "saath") if x.get(k)]] if c not in have and c in all_), "")
         if not need:
@@ -357,7 +443,7 @@ def durust(name: str, said: dict, rows: list) -> tuple:
         if not its:
             return [p]
         qs = {abs(float(v)) for v, _ in soch.ank(f"{p.get('shabd') or ''} {p.get('dikhe') or ''} {p.get('tak') or ''} ")}
-        return [dict(p, cheez=k) for k in ([k for k in its if values[k] & qs] or its)]
+        return [dict(p, cheez=k) for k in ([k for k in its if values[k] & qs] if len(qs) == 1 or sum(bool(values[k] & qs) for k in its) > 1 or p.get("tak") else its) or its]
     return out, [dict(r, pal=[q for p in r.get("pal") or [] for q in each(p)]) for r in rows]
 
 
@@ -397,11 +483,11 @@ def _things(soch_form: dict, things: list) -> list:
     owner = soch_form.get("kiska") or {}
     out = []
     for x in things:
-        one = {k: v for k, v in x.items() if k not in ("kiska", "x", "y", "dx", "dy", "kaha")}      # where it stands and how big is code's: a place given by hand is not taken, and never an error sent back
+        one = {k: v for k, v in x.items() if k not in ("kiska", "x", "y", "dx", "dy", "kaha", "gati_yahan")}      # where it stands and how big is code's: a place given by hand is not taken, and never an error sent back
         one["maan"] = _maan(x)
         if x.get("card") == "naap.patti" and x.get("saath"):
             one["alag"] = True
-        whose = x.get("kiska") or owner.get(x.get("naam")) or owner.get(x.get("kaha")) or ""
+        whose = x["gati_yahan"] if "gati_yahan" in x else x.get("kiska") or owner.get(x.get("naam")) or owner.get(x.get("kaha")) or ""      # in this world (kiski.malik), before the whole film's word for the name
         if whose:
             one["gati"] = whose
         out.append(one)
@@ -615,8 +701,17 @@ def khol_do(world: dict, pal: list, text: str) -> list:
             if len(steps) > 2 and values[-1] == float(want[0][0]) and (values == sorted(values) or values == sorted(values, reverse=True)):
                 out += [dict(p, shabd=p["shabd"] if i == 0 else w, tak=f"Δt = {w}", dikhe=p.get("dikhe") if i == 0 else "") for i, (w, _) in enumerate(steps)]
                 continue
+        steps = [(a, b) for a, b in JODE.findall(str(p.get("dikhe") or ""))] if card == "naap.ank" and not p.get("tak") else []
+        if len(steps) == 2 and not re.search(r"(?i)\bsaath", str(p.get("dikhe"))) and all(w in str(p.get("shabd")) for w, _ in steps):      # "v₁ = +2, 2 s par v₂ = +1": one, and at its own word the other
+            out += [dict(p, shabd=w, tak={"naam": w, "maan": float(v.replace("−", "-").replace("+", ""))}, dikhe="", kriya="dikhna" if i == 0 else "ginna") for i, (w, v) in enumerate(steps)]
+            continue
+        both = [f"{float(v):.10g} {u}" for v, u in soch.numbers(f"{p.get('dikhe') or ''} ") if u == "s"] if card == "naap.ghadi" and not p.get("tak") else []
+        parts = re.split(r"\s+aur\s+", str(p.get("shabd") or ""))
+        if len(both) == 2 and len(parts) == 2:           # "t₁ aur t₂" of a clock: 1 s, and then 2 s
+            out += [dict(p, shabd=w, tak=t, dikhe="", kriya=p.get("kriya") if i == 0 else "ginna") for i, (w, t) in enumerate(zip(parts, both))]
+            continue
         if card == "naap.talika" and p.get("kriya") == "chamakna":
-            heads = [h.strip() for h in str(world[p["cheez"]]["maan"]["naam"]).split("|")]
+            heads = _heads(world[p["cheez"]]["maan"])
             alone = lambda h, t: re.search(rf"(?<![\w(/]){re.escape(h)}(?![\w/)])", str(t or ""))      # t₁, and not the one in x(t₁)
             named = [h for h in heads if alone(h, p.get("dikhe")) and alone(h, p.get("shabd"))]
             if len(named) > 1:
@@ -626,6 +721,7 @@ def khol_do(world: dict, pal: list, text: str) -> list:
     return out
 
 
+JODE = re.compile(r"([a-zA-Z][₀-₉]+)\s*=\s*([+−-]?\d+(?:\.\d+)?)")      # "v₁ = +2"
 NAHI = re.compile(r"(?i)\b(?:nahi|na|bina|bagair|mit\w*|hat\w*|gayab|jaisa|jaisi|alag|pichhl\w+|jagah)\b")
 
 
@@ -641,12 +737,44 @@ def saath_laao(world: dict, pal: list) -> list:
         for part in re.split(r"[,;]|\s+aur\s+", str(p.get("dikhe") or "")):
             plain = f" {sawaal._plain(part)} "
             for k in sorted(world, key=len, reverse=True):
-                x = world[k]
-                if k in said or x["maan"].get("dikhe") or len(k) < 3 or f" {sawaal._plain(k)} " not in plain or NAHI.search(part) or x["card"]["id"] in ("naap.board", "naap.talika"):
+                x, qs = world[k], soch.numbers(f"{part} ")
+                goes = len(qs) == 1 and qs[0][1] and x["card"]["id"] in VALUE and k != p.get("cheez")      # "ghadi 2 s, speed 2 m s⁻¹" of the speed: the clock goes to 2 s, though it stands there already
+                if (k in said or x["maan"].get("dikhe")) and not (goes and k not in {q.get("cheez") for q in pal}) or len(k) < 3 or f" {sawaal._plain(k)} " not in plain or NAHI.search(part) or x["card"]["id"] in ("naap.board", "naap.talika"):
                     continue
                 said.add(k)
-                out.append({"shabd": p["shabd"], "cheez": k, "kriya": "dikhna", "dikhe": part.strip()})
+                out.append({"shabd": p["shabd"], "cheez": k, "kriya": "dikhna", "dikhe": part.strip(), **({"tak": f"{float(qs[0][0]):.10g} {qs[0][1]}"} if goes else {})})
+                span = SE_TAK.search(part) if x["card"]["id"] in VALUE and not goes else None
+                if span and len(qs) == 2:                # "ghadi 1 s se 2 s"
+                    out[-1].update(kriya="aana-jaana", se=f"{float(qs[0][0]):.10g} {qs[0][1]}", tak=f"{float(qs[1][0]):.10g} {qs[1][1]}", dikhe="")
+        clocks = [k for k, x in world.items() if x["card"]["id"] == "naap.ghadi"]
+        when = {v for v, u in soch.numbers(f"{p.get('dikhe') or ''} ") if u == "s"}
+        if len(clocks) == 1 and clocks[0] not in said | {q.get("cheez") for q in pal} and len(when) == 1 and re.search(r"(?i)\bs\s+mein\b", str(p.get("dikhe") or "")) and world[p["cheez"]]["card"]["id"] == "naap.ank":      # "1 s mein v −3 se −2": the clock beside it goes that second
+            said.add(clocks[0])
+            out.append({"shabd": p["shabd"], "cheez": clocks[0], "kriya": "aana-jaana", "se": "0 s", "tak": f"{float(next(iter(when))):.10g} s", "dikhe": ""})
     return out
+
+
+DOOSRA = re.compile(r"(?i)^(?:doosr[aie]|dusr[aie])\s+")
+
+
+def saathi(world: dict, name: str, one: dict) -> tuple:
+    """(the thing that is meant, the others that come with it) when one name stands for two things of a kind on one scale: "zero se −v₀ aur −v
+    tak ke teer" is the arrow named −v₀ and the one named −v; "doosri taraf ... daayein tangent" is the second tangent."""
+    text = f"{one.get('shabd') or ''} {one.get('dikhe') or ''}"
+    kin = [k for k, x in world.items() if k != name and x["par"] == world[name]["par"] and not x["maan"].get("dikhe") and
+           (DOOSRA.sub("", k).lower() == name.lower() or k.lower().startswith(f"{name.lower()} "))]
+    two = next((k for k in kin if DOOSRA.search(k)), "")
+    base = lambda k: re.sub(r"\s+\(?(?:[A-Z]|[a-d]|\d)\)?$", "", k)
+    if base(name) != name and SAB.search(text):          # "dono ghadiyaan": Ghadi A and Ghadi B
+        return name, [k for k, x in world.items() if k != name and x["par"] == world[name]["par"] and x["card"] is world[name]["card"] and base(k) == base(name)]
+    if world[name]["card"]["id"] == "naap.kshetra":      # "+12 aur −6 chamkein": the area that comes to 6 too
+        kul = lambda k: abs(vastu.env_of(world[k]["card"], world[k]["maan"], vastu._chain(world, world[k])[3])["kul"])
+        qs = {abs(float(v)) for v, _ in soch.ank(f"{one.get('dikhe') or ''} ")}
+        return name, [k for k, x in world.items() if k != name and x["card"]["id"] == "naap.kshetra" and x["par"] == world[name]["par"] and any(q and abs(kul(k) - q) < 1e-6 for q in qs)] if one.get("kriya") in ("chamakna", "bas dikhana") else []
+    if two and world[name]["maan"].get("dikhe") and re.search(r"(?i)\b(?:doosr\w+|daayein|agl[aie])\b", text) and not re.search(r"(?i)\bdono\b", text):
+        return two, []
+    said = lambda k: (lambda w: w and re.search(rf"(?<![\w₀-₉|]){re.escape(w)}(?![\w₀-₉])", text))(str(world[k]["maan"].get("naam") or ""))
+    return name, [k for k in kin if said(k) or k == two and re.search(r"(?i)\b(?:do|dono)\b", text)] if one.get("kriya") != "mitna" else []
 
 
 LENS = re.compile(r"(?i)\b(?:lens|magnif\w*|aavardhak)\b")
@@ -690,9 +818,8 @@ def jhuka(maan: dict, dikhe: str, listed: dict) -> dict:
     return {}
 
 
-GIRE, CHADHE, LETE = r"(?i)\bneeche\s+(?:gir|jaat|utar|jhuk)", r"(?i)\bupar\s+(?:chadh|jaat|uth)", r"(?i)\bhorizontal\b|\bleti\b"
-
-
+PAL_PAR = re.compile(r"(?i)\bt\s*=\s*(\d+(?:\.\d+)?)(?:\s*s)?\s+(?:par|ka|ke|ki)\b|(?<![\d.])(\d+(?:\.\d+)?)\s*s\s+(?:par|ka|ke|ki)\b")      # "t = 0 par", "5 s par"
+CHINH_PAR = re.compile(r"(?<![\w₀-₉])(t\s*=\s*\d+(?:\.\d+)?\s*(?:s\s+)?par|t\s+par|aakhri\s+(?:point|sire)\s+par|ant\s+par)\s+([−-]?[a-zA-Z][₀-₉]*)(?![\w₀-₉])")
 POINT_KA = re.compile(r"(?i)(?<![\d.])(\d+(?:\.\d+)?)\s*([a-zA-Z][^\s,]*(?:\s[a-zA-Z]⁻[¹²])?)?\s+(?:par\s+|wala\s+|ka\s+)(?:ka\s+|ek\s+)?(?:[a-z]+\s+)?(?:point|nishaan|gola|bindu)\b")
 
 
@@ -713,19 +840,7 @@ def _us_par(line: dict, v: float, unit: str, cheezein: list) -> tuple | None:
     return (x1 + (x2 - x1) * (v - y1) / (y2 - y1), v) if y1 != y2 and unit != ikai and min(y1, y2) <= v <= max(y1, y2) else None
 
 
-def ulta_jhuka(maan: dict, dikhe: str) -> list:
-    """A curve the form wants falling, rising or level while its motion does another thing: it cannot be bent to it, so it is said
-    (2.2c line 16 asked for a line going down over a car whose motion goes up)."""
-    a, b, c, d = (float(maan[k]) for k in "abcd")
-    at = lambda t: a + t * (b + t * (c + t * d))
-    goes = at(float(maan["tak"])) - at(float(maan["se"]))
-    out = []
-    for how, want, ok in ((GIRE, "going down", goes < 0), (CHADHE, "going up", goes > 0), (LETE, "level", abs(goes) < 1e-9)):
-        if re.search(how, dikhe) and not ok:
-            out.append(f"a line {want} is asked for and the motion it draws is not: give the thing whose motion goes so (kiska), or another line")
-    return out
-
-
+SIRE_CHINH = re.compile(r"(?i)\b(daayein|baayein)\s+(?:sire\s+par\s+)?[‘'“\"]([^’'”\"]{1,12})[’'”\"]")
 BAAYEIN, DAAYEIN = re.compile(r"(?i)\b(?:baayein|baayen|palat\s*kar|ult[aei])\b"), re.compile(r"(?i)\b(?:daayein|daayen|seedha)\b")
 TEER_GAYAB = re.compile(r"(?i)\b(?:teer|sab|poora|bhi|lambaai)\b[^,;]*\b(?:gayab|mit|hat|chala)|\bkuch\s+na\s+bach")
 SIGN = re.compile(r"(?i)\bsign\b|[‘'“\"][−+-][’'”\"]")
@@ -779,6 +894,45 @@ def dono_teer(world: dict, name: str, one: dict) -> list:
     return [k for k, x in world.items() if many and k != name and x["card"]["id"] == "naap.teer" and x["par"] == world[name]["par"] and not x["maan"].get("dikhe")][:GINTI[many.group(1).lower()[:4]] - 1] if many else []
 
 
+def _ikai_guna(a: str, b: str) -> str:
+    """The unit of an area on a graph: "m s⁻¹" up and "s" along are metres."""
+    for power, less in (("⁻¹", ""), ("⁻²", "⁻¹")):
+        if b and re.search(rf"\s*{re.escape(b)}{power}$", a):
+            return re.sub(rf"\s*{re.escape(b)}{power}$", f" {b}{less}" if less else "", a).strip()
+    return f"{a} {b}".strip()
+
+
+def _khand(cheezein: list, rows: list) -> dict:
+    """{an area's name: (from, to)}: the stretch in which the line over it is one straight piece, or one curve on one side of the axis. An area
+    that the form fills past its stretch gets another one for the rest, unless one is listed; a number that was typed as its name
+    ("+12 m") is worked out instead, so that it is never said over a part of it, or over more."""
+    out: dict = {}
+    for x in [x for x in cheezein if x.get("card") == "naap.kshetra"]:
+        x["maan"] = maan = dict(x.get("maan") or {})
+        axes = next((y.get("maan") or {} for y in cheezein if y["naam"] == x.get("par")), {})
+        line = next((y for y in cheezein if y.get("par") == x.get("par") and y.get("card") in kiski.VAKRA), None)
+        hi, lo = float(axes.get("x_tak", 1e6)), float(maan.get("se") or 0)
+        ends = [hi]
+        if line and line["card"] == "naap.tukde":
+            points = soch_film._kone(line.get("maan") or {})
+            ends += [p[0] for p in points if p[0] > lo + 1e-9] + [a[0] - a[1] * (b[0] - a[0]) / (b[1] - a[1]) for a, b in zip(points, points[1:]) if a[1] * b[1] < 0]
+        out[x["naam"]] = (lo, min(e for e in ends if e > lo + 1e-9) if any(e > lo + 1e-9 for e in ends) else hi)
+        m = re.fullmatch(r"\s*([+−-]?)\s*(\d+(?:\.\d+)?)\s*([^\d?]*)", str(maan.get("naam") or ""))
+        if m and m.group(3).strip():
+            maan.update(naam="", ank=1, ikai=m.group(3).strip(), plus=int(m.group(1) == "+"))
+        else:
+            unit = lambda k: (re.findall(r"\(([^)]*)\)", str(axes.get(k) or "")) or [""])[-1]
+            maan["ikai"] = maan.get("ikai") or _ikai_guna(unit("y_naam"), unit("x_naam"))
+        most = max([float(v) for r in rows for p in r.get("pal") or [] if p.get("cheez") == x["naam"] for v, _ in soch.numbers(f"{p.get('tak') or ''} ")] + [0.0])
+        rest = [y for y in cheezein if y.get("card") == "naap.kshetra" and y is not x and y.get("par") == x.get("par") and float((y.get("maan") or {}).get("se") or 0) >= out[x["naam"]][1] - 1e-9]
+        if line and most > out[x["naam"]][1] + 1e-9 and most <= hi and not rest:
+            more = {**x, "naam": f"{x['naam']} aage", "maan": dict(maan, se=out[x["naam"]][1], tak=out[x["naam"]][1], rang="red")}
+            cheezein.append(more)
+            later = [e for e in ends if e > out[x["naam"]][1] + 1e-9]
+            out[more["naam"]] = (out[x["naam"]][1], min(later) if later else hi)
+    return out
+
+
 def bekaar(world: dict, row: dict, text: str) -> list:
     """A slope's triangle on a line that no longer measures: neither it nor its chord nor a slope is spoken of."""
     said = {p.get("cheez") for p in row.get("pal") or []}
@@ -808,25 +962,71 @@ def saath_rakho(world: dict, row: dict, moments: list) -> tuple:
     return along, leave
 
 
-def ghadi_saath(world: dict, moments: list, owner: dict, model: dict | None) -> list:
-    """The car on its road is where it is at the moment the upright line on its graph stands at: the two say one time ("curve
-    sirf batata hai ki kis pal gaadi kahan thi" stood over a line at 4 s and a car at 17.28 m, which is 6 s; 2.2c line 30)."""
-    out = []
-    goes = {c: owner.get(c) for c, x in world.items() if x["maan"].get("dikhe") and owner.get(c) and (x["card"]["id"] == "naap.gaadi" or x["card"]["id"] == "naap.bindu" and x["par"] and world[x["par"]]["card"]["id"] == "naap.rekha")}
-    for p in moments:
-        card = world[p["cheez"]]["card"]["id"] if p["cheez"] in world else ""
-        if card not in ("naap.khadi", "naap.ghadi") or p["kriya"] == "mitna":
-            continue
-        its = {"naap.khadi": "maan", "naap.ghadi": "pal"}[card]
-        t, whose = float((p.get("tak") or {}).get(its, world[p["cheez"]]["maan"][its])), owner.get(p["cheez"]) or ""
-        whose = whose or (next(iter(goes.values())) if card == "naap.ghadi" and len(set(goes.values())) == 1 else "")      # a stopwatch beside one thing that moves is that thing's (2.2f line 3: 0 s over a ball where it is at 4 s)
-        for c, x in world.items():
-            if c in goes and whose and owner.get(c) == whose:
-                at = _asked(f"t = {t:.10g} s wali jagah", model, whose, _paimana(world, c))
-                if at is not None and abs(at - float(x["maan"]["maan"])) > 1e-9:
-                    out.append({"shabd": p["shabd"], "cheez": c, "kriya": "aana-jaana", "tak": {"maan": round(at, 10)}})
-                    vastu.change(world, c, {"maan": round(at, 10)})
-    return out
+def one_tak(world: dict, name: str, one: dict, model: dict | None) -> dict:
+    """How far a line is drawn on the moment that names a point of it: {"tak": 2.0}."""
+    got = hilao(world, name, one.get("tak"), model) if one.get("tak") else {}
+    return {"tak": got["tak"]} if got and "tak" in got and got["tak"] != world[name]["maan"].get("tak") else {}
+
+
+def _sutra(seen: str) -> list:
+    """The formulas a moment shows as they are: "area = u × T", "= 3 × 4", "(+3 m s⁻¹) × 4 s = +12 m"; none where something happens."""
+    out = [x.strip(" .") for x in re.split(r"[;,]", seen)]
+    return [x for x in out if "=" in x and 3 <= len(x) <= 40 and not maang.CHALE.search(x) and not re.search(r"(?i)\b(?:par|ka|ki|ke|mein|se|wala|wali|paas)\b", x) and ":" not in x]
+
+
+def _apna_tukda(text: str, pal: list, word: str) -> str:
+    """The part of a line that is said from a moment's word to the next moment's."""
+    at = sorted({soch_film.soch_place(text, p.get("shabd")) for p in pal})
+    mine = soch_film.soch_place(text, word)
+    later = [a for a in at if a > mine]
+    plain = sawaal._plain(text)
+    start = 0 if at and mine == at[0] else mine
+    cut = plain[start: later[0] if later else None]
+    return re.sub(r"\s+", " ", cut)
+
+
+def _heads(maan: dict) -> list:
+    """A table's headings, each whole, though it stands in two lines."""
+    one, two = (str(maan.get(k) or "").split("|") for k in ("naam", "naam2"))
+    return [f"{h.strip()} {two[i].strip() if i < len(two) else ''}".strip() for i, h in enumerate(one)]
+
+
+def _kuchh(text) -> str:
+    return re.sub(r"[\s+]", "", str(text or "")).lower()
+
+
+def _padha(world: dict, name: str, words: str) -> bool:
+    """Whether these words are written on a thing already, or say no more than the number at its mark ("0.5 m" at the mark that reads 0.5)."""
+    x = world[name]
+    if not x["maan"].get("dikhe") or not _kuchh(words):
+        return False
+    seen = [_kuchh(g["text"]) for g in naap_aankh._marks(world, name) if g["kind"] == "text"]
+    qs = soch.numbers(f"{words} ")
+    bare = _kuchh(f"{float(qs[0][0]):.10g}") if len(qs) == 1 and re.fullmatch(r"\s*[+−-]?\d+(?:\.\d+)?\s*\D*", words) and x["card"]["id"] in ("naap.nishan", "naap.bindu") else ""
+    return _kuchh(words) in seen or bool(bare) and bare in seen
+
+
+def _naya_dabba(thing: dict, said: str) -> dict:
+    """What a box says from now on: "distance = poora raasta" is the word and its meaning. {} when it says so already."""
+    word, _, under = said.partition("=")
+    word, under = word.strip(), under.strip()
+    have = " ".join(str(thing["maan"].get(k) or "") for k in ("naam", "neeche", "neeche2"))
+    bits = maang._bits(said)
+    if not under or len(word) > 40 or bits and sum(b in have.lower() for b in bits) >= 0.6 * len(bits):
+        return {}
+    new = {"naam": word, "neeche": under, "neeche2": "", "naam_w": 0}
+    return {**new, **soch_film.dabba_me({**thing["maan"], **new}, max(28.0, float(thing["maan"]["chaudai"])))}
+
+
+def _kahan_likhe(world: dict, p: dict) -> str:
+    """The other thing a label is to stand by: "t₁ ke neeche label: 3 s" of the line is at the dot t₁. "" when the moment's own thing is meant."""
+    before = re.split(r"(?i)\blabel\b|:", str(p.get("dekha") or ""))[0]
+    for k, x in world.items():
+        own = str(x["maan"].get("naam") or "")
+        if k != p["cheez"] and x["maan"].get("dikhe") and x["card"]["id"] in ("naap.bindu", "naap.khadi", "naap.nishan") and re.fullmatch(r"[A-Z][₀-₉'′]?|[A-Za-z][₀-₉]+", own) \
+                and re.search(rf"(?<![\w₀-₉]){re.escape(own)}(?![\w₀-₉])\s+(?:ke|par|ki)\b", before):
+            return k
+    return ""
 
 
 def ek_hi(world: dict, row: dict, gaye: set) -> list:
@@ -842,7 +1042,7 @@ def ek_hi(world: dict, row: dict, gaye: set) -> list:
     return out + [k for k in world if k not in out and world[k]["maan"].get("dikhe") and _refs(world, k) in out and world[k]["card"]["id"] != "naap.patti"]
 
 
-AXIS = (("x axis", r"horizontal|baayein se daayein|time ka axis|time axis|daayein jaane"), ("y axis", r"vertical|neeche se upar|position ka axis|upar jaane"))
+AXIS = (("mool", r"\bcorner\b|\borigin\b|\bmool\s+bindu"), ("x axis", r"horizontal|baayein se daayein|time ka axis|time axis|daayein jaane"), ("y axis", r"vertical|neeche se upar|position ka axis|upar jaane"))
 
 
 def saath_saath(spec: dict, got: dict, rows: list) -> list:
@@ -867,7 +1067,8 @@ def saath_saath(spec: dict, got: dict, rows: list) -> list:
 def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = ()) -> dict:
     """One measuring world: {"vastu", "n": {line: entries}, "baaki": {line: [why]}}. It is walked twice: once to know which
     things ever stand together, and then with the picture set for those alone."""
-    things, rows = durust(naam, dict(soch_form.get("saamaan") or {}, **{naam: things}), rows)
+    things, rows = durust(naam, dict(soch_form.get("saamaan") or {}, **{naam: things}), rows, soch_form.get("kiska"))
+    things = kiski.malik(things, rows, soch_form, model)
     chhoda = kharab(soch_form, things, model)
     things = [x for x in things if x["naam"] not in chhoda]
     if not things:
@@ -935,10 +1136,30 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             graphs = {y["naam"] for y in cheezein if y.get("card") == "naap.graph"}
             narrow = bool(graphs) if needs is None else any(x["naam"] in a and a & graphs for a in needs)      # beside a graph it has a narrow column, and five lines there cannot be read
             x["maan"]["panktiyan"] = max(int(x["maan"].get("panktiyan") or 3), min(3 if narrow else 5, most))
+    khand = _khand(cheezein, rows)                       # how far each area goes under one straight piece, or on one side of the axis
+    for x in cheezein:
+        if x.get("card") == "naap.teer":                 # every length it will have, so that the longest one has room
+            x["lambaiyan"] = [float(q) for r in rows for p in r.get("pal") or [] if p.get("cheez") == x["naam"] for k in ("tak", "se") for q, u in soch.numbers(f"{p.get(k) or ''} ") if u == (x.get("maan") or {}).get("ikai")]
+    likhe_: dict = {}
+    for r in rows:                                       # "t = 0 par zero ke upar point, label: v₀": a dot of that line there, with that name
+        for p in r.get("pal") or []:
+            on = next((x for x in cheezein if x["naam"] == p.get("cheez") and x.get("card") in ("naap.vakra", "naap.tukde")), None)
+            seen = str(p.get("dikhe") or "")
+            word = next((w for k, w in bolta(seen) if k == "likho"), "") or maang.likhe(seen) if on and p.get("kriya") != "mitna" else ""
+            sign = CHINH_PAR.search(seen) if on and not word and p.get("kriya") != "mitna" else None      # "t = 0 par v₀", "t par −v"
+            word = sign.group(2) if sign else word
+            m = PAL_PAR.search(seen.split(word)[0]) if word and len(word) <= 16 else None
+            last_ = [float(v) for v, u in soch.numbers(f"{p.get('tak') or ''} ") if u == "s"] if sign and not m else []
+            at = _us_par(on, float(m.group(1) or m.group(2)) if m else last_[0], "", cheezein) if m or last_ else None
+            if at and not any(x.get("card") == "naap.bindu" and x.get("par") == on["par"] and re.search(rf"(?<![\w₀-₉]){re.escape(str((x.get('maan') or {}).get('naam') or '~'))}(?![\w₀-₉])", seen.split(word)[0]) for x in cheezein):
+                name = f"{on['naam']} {word}".replace(":", " ")
+                if not any(x["naam"] == name for x in cheezein):
+                    cheezein.append({"naam": name, "card": "naap.bindu", "par": on["par"], "maan": {"maan": at[0], **({"uncha": at[1]} if at[1] is not None else {}), "naam": word}})
+                points_ka[id(p)], likhe_[id(p)] = name, word
     for r in rows:                                       # "graph par 2 s ka point chamke": a dot of that curve there, listed or not
         for p in r.get("pal") or []:
             on = next((x for x in cheezein if x["naam"] == p.get("cheez") and x.get("card") in ("naap.vakra", "naap.tukde")), None)
-            m = POINT_KA.search(str(p.get("dikhe") or "")) if on and p.get("kriya") != "mitna" else None
+            m = POINT_KA.search(str(p.get("dikhe") or "")) if on and p.get("kriya") != "mitna" and id(p) not in points_ka else None
             at = _us_par(on, float(m.group(1)), m.group(2) or "", cheezein) if m else None
             if at:
                 name = f"{on['naam']} ka {m.group(1)}"
@@ -960,7 +1181,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         spec, seats = soch_film.duniya(cheezein, model, [], upar=head(rows)), {}
     else:
         point = [points[int(r["n"]) - 1] if 0 < int(r["n"]) <= len(points) else "" for r in rows]
-        cuts = [c for c in soch_film.mandal(needs, [i for i in range(1, len(rows)) if point[i] != point[i - 1]]) if c[2]]
+        cuts = [c for c in soch_film.mandal(needs, [i for i in range(1, len(rows)) if point[i] != point[i - 1]], {x["naam"]: x["card"] for x in cheezein}) if c[2]]
         spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts])
         seats = {next((int(r["n"]) for r in rows[c[0]:c[1]] if r.get("pal")), 0): s for c, s in zip(cuts, set_)}
     world = vastu.things(spec)                          # it goes along with the lines only to read names and the last values
@@ -971,7 +1192,12 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
     for k, v in {**whole_table, **lines_of}.items():
         world[k]["poora"] = v
     baaki: dict = {}
-    ready, hatao, gaye, soye, dekhe = [], {}, set(), {}, set()
+    ready, hatao, gaye, soye, dekhe, abhi = [], {}, set(), {}, set(), {}
+    poora_tak = {}                                       # how far each curve can be drawn: as far as its thing's motion goes
+    for x in cheezein:
+        if x.get("card") in kiski.VAKRA and x["naam"] in world:
+            pieces = kiski._of(model, x.get("gati") or "", "x")
+            poora_tak[x["naam"]] = soch_film._kone(world[x["naam"]]["maan"])[-1][0] if x["card"] == "naap.tukde" else pieces[-1][1] if pieces else 1e6
     laaye = {}                                           # the line on which the form itself brings each curve
     for r in rows:
         for p in r.get("pal") or []:
@@ -1011,10 +1237,12 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         for one in table_ke_number(world, khol_do(world, saath_laao(world, badhte_jao(world, paas_jao(world, rows, at_row))), texts[n - 1]), texts[n - 1]):
             name, word, act = one.get("cheez"), one.get("shabd"), one.get("kriya")
             if id(one) in points_ka and points_ka[id(one)] in world:      # its own dot is there, and it is what lights
-                one = dict(one, cheez=points_ka[id(one)], tak=None, se=None, kriya="chamakna", kiska=None)
-                if name in world and not world[name]["maan"].get("dikhe"):
-                    moments.append({"shabd": word, "cheez": name, "kriya": "dikhna"})
-                    vastu.change(world, name, {"dikhe": 1})
+                one_ = one
+                one = dict(one, cheez=points_ka[id(one)], tak=None, se=None, kriya="chamakna", kiska=None, **({"dikhe": ""} if id(one) in likhe_ else {}))
+                if name in world and not world[name]["maan"].get("dikhe") or name in world and one_tak(world, name, one_, model):
+                    far_ = one_tak(world, name, one_, model)
+                    moments.append({"shabd": word, "cheez": name, "kriya": "dikhna", **({"tak": far_} if far_ else {})})
+                    vastu.change(world, name, dict(far_, dikhe=1))
                 name, act = one["cheez"], "chamakna"
                 moments.append({"shabd": word, "cheez": name, "kriya": "dikhna"})
                 vastu.change(world, name, {"dikhe": 1})
@@ -1027,13 +1255,33 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             if name not in world:
                 why.append(f"{word!r}: {name} is not among this world's things")
                 continue
-            whose = soch.malik(soch_form, one) or owner.get(name, "")
+            if act == "mitna" and world[name]["card"]["id"] not in ("naap.board", "naap.talika", "naap.teer") and "✕" in str(one.get("dikhe") or "") and QUOTED.search(str(one.get("dikhe") or "")):
+                act, one = "bas dikhana", dict(one, kriya="bas dikhana")      # "'deceleration = minus' par ✕, woh mit jaaye": the words go, not the line they stand by
+            name, more = saathi(world, name, one)
+            for k in more:
+                moments.append({"shabd": word, "cheez": k, "kriya": "dikhna"})
+                vastu.change(world, k, {"dikhe": 1})
+            whose = one.get("kiska") or owner.get(name) or soch.malik(soch_form, one) or ""
             words = bolta(one.get("dikhe"))
+            said_ = maang.likhe(str(one.get("dikhe") or "")) if world[name]["card"]["id"] not in ("naap.board", "naap.talika", "naap.bhaag") and act != "mitna" and not any(k in ("likho", "card", "bada", "lamba") for k, _ in words) else ""
+            if said_ and world[name]["card"]["id"] == "naap.dabba":      # "dabba: distance = poora raasta": the box says that now
+                new = _naya_dabba(world[name], said_)
+                if new:
+                    moments.append({"shabd": word, "cheez": name, "kriya": "dikhna", "tak": new})
+                    vastu.change(world, name, dict(new, dikhe=1))
+                    continue
+            elif said_ and not _padha(world, name, said_):
+                words.append(("likho", said_[:40]) if len(said_) <= 40 else ("lamba", said_))
+            if world[name]["card"]["id"] == "naap.dabba":  # what its box says already is not a big word, or a card, beside it
+                have_ = " ".join(str(world[name]["maan"].get(k) or "") for k in ("naam", "neeche", "neeche2")).lower()
+                words = [(k, w) for k, w in words if not (maang._bits(w) and sum(b in have_ for b in maang._bits(w)) >= 0.8 * len(maang._bits(w)))]
+            if world[name]["card"]["id"] not in ("naap.board", "naap.talika") and act != "mitna" and not words:
+                words += [("likho", f) for f in _sutra(str(one.get("dikhe") or "")) if not _padha(world, name, f)]
             for k, w in words:
                 if k == "lamba" and world[name]["card"]["id"] == "naap.board" and _pool(world[name], one, words, [], texts[n - 1]):
                     continue                             # its board has it in full
                 if k == "lamba":
-                    why.append(f"{word!r}: {w!r} is too long for a big word ({len(w)} letters, at most {BADA}): put it on a board, or give its short form")
+                    why.append(f"{word!r}: {w!r} is too long for {'a big word' if BIG.search(str(one.get('dikhe') or '')) else 'a label'} ({len(w)} letters, at most {BADA if BIG.search(str(one.get('dikhe') or '')) else 40}): put it on a board, or give its short form")
             if world[name]["card"]["id"] != "naap.board":
                 words = [w for w in words if w[0] != "lamba"]
             card = world[name]["card"]["id"]
@@ -1083,6 +1331,13 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 continue
             tak = one.get("tak") if isinstance(one.get("tak"), dict) else hilao(world, name, one.get("tak"), model, whose)
             free = not _refs(world, name) and card in ("naap.bindu", "naap.gaadi", "naap.khadi")
+            if tak == {} and card == "naap.bhaag" and act != "mitna" and not world[name]["jod"]:
+                tak = bhaag_ke(f"{one.get('dikhe') or ''}")
+            if tak == {} and card == "naap.kshetra" and act in ("ginna", "naapna"):      # its area is counted: the number is worked out and written
+                tak = {"ank": 1, "naam": ""}
+            if tak == {} and card in CHORDS and act in ("chamakna", "bas dikhana") and not float(world[name]["maan"]["gap"]):      # "9 s ki chapti tangent": it is the one at 9 s
+                at = {v for v, u in soch.numbers(f"{one.get('dikhe') or ''} ") if u == "s"}
+                tak = {"beech": float(next(iter(at)))} if len(at) == 1 and float(next(iter(at))) != float(world[name]["maan"]["beech"]) else tak
             if tak == {} and free and act != "mitna" and len(set(_palon(one.get("dikhe")))) > 1:
                 why.append(f"{word!r}: {name} is asked for at two moments at once ({one.get('dikhe')!r})")
                 continue
@@ -1106,10 +1361,23 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             if act == "naapna" and name in tikone:
                 moments.append({"shabd": word, "cheez": tikone[name], "kriya": "dikhna"})
                 vastu.change(world, tikone[name], {"dikhe": 1})
-            if card == "naap.vakra":
-                why += [f"{word!r}: {q}" for q in ulta_jhuka(world[name]["maan"], str(one.get("dikhe") or ""))]
+            if card in kiski.VAKRA and act != "mitna" and world[name]["par"]:
+                now, on_ = {**world[name]["maan"], **tak}, world[world[name]["par"]]["maan"]
+                most = min(float(on_["x_tak"]), float(now["tak"]) if float(now["tak"]) > float(now[KHINCHE[card]]) else float(on_["x_tak"]))
+                since = float(world[name]["maan"]["tak"]) if world[name]["maan"].get("dikhe") and "tak" in tak and float(world[name]["maan"]["tak"]) < most else float(now[KHINCHE[card]])
+                alone_ = sum(x["card"]["id"] in kiski.VAKRA and x["maan"].get("dikhe", 0) and k != name for k, x in world.items()) == 0 and len({p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world and world[p["cheez"]]["card"]["id"] in kiski.VAKRA}) < 2
+                bad = kiski.ulta(card, now, max(since, float(on_["x_se"])), most, soch_film.kya_hai(on_.get("y_naam")), f"{one.get('dikhe') or ''}, {now.get('naam') or ''}", "" if not alone_ or re.search(r"(?i)\bhiss|\btak\b", str(one.get("dikhe") or "")) and "tak" not in tak else _apna_tukda(texts[n - 1], row.get("pal") or [], word))
+                why += [f"{word!r}: {q}: {name} here is {owner.get(name) or 'the curve that was typed'}{chr(39) + 's motion' if owner.get(name) else ''}: say whose it is (kiska) on it in saamaan, or list another line" for q in bad]
+                if one.get("kiska") and owner.get(name) != one["kiska"]:
+                    why.append(f"{word!r}: {one['kiska']}'s line is meant and {name} here is {owner.get(name) or 'nobody'}'s: list that line too")
             if card == "naap.teer" and act == "mitna" and re.search(r"(?i)\bzero\b", texts[n - 1]):      # "velocity bhi zero hai": the arrow is gone and "v = 0" stands there (2.2f line 36)
                 act, tak = "roop badalna", {"maan": 0.0}
+            chinh_ = SIRE_CHINH.findall(str(one.get("dikhe") or "")) if world[name]["par"] or card == "naap.rekha" else []
+            road_ = name if card == "naap.rekha" else world[name]["par"]
+            if len(chinh_) == 2 and world.get(road_, {"card": {}})["card"].get("id") == "naap.rekha":      # "daayein sire par '+', baayein '−'": the two signs stand at the two ends of the line
+                moments.append({"shabd": word, "cheez": road_, "kriya": "dikhna", "sire": [(("daayan sira" if a.lower().startswith("daa") else "baayan sira"), w) for a, w in chinh_]})
+                vastu.change(world, road_, {"dikhe": 1})
+                continue
             if card == "naap.teer":
                 name, more, wrong = teer_kaise(world, name, one, act, tak, model, whose)
                 asks = act != "mitna" and "?" in texts[n - 1] and re.search(r"(?i)\bkhaali\b", str(one.get("dikhe") or "")) and not tak
@@ -1155,7 +1423,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 if 0 < far < 0.04 * wide:                # "gaadi chal rahi hai" over a car that goes 0.64 m of 20: it stood still for the eye (2.2c line 7)
                     why.append(f"{word!r}: {name} goes {far:.3g} on a scale {wide:g} long: it is not seen to move; let it go farther, or give it a nearer scale")
             its = name if card in CHORDS else _refs(world, name) if card == "naap.bindu" and _end(world, name) else ""
-            if its and not tak and act != "mitna" and not world[its]["maan"].get("dikhe") and \
+            if its and not tak and act != "mitna" and not world[its]["maan"].get("dikhe") and not any(_refs(world, k) == its and _end(world, k) and x["maan"].get("dikhe") and k != name for k, x in world.items()) and \
                     any(abs(float(world[its]["maan"][k]) - v) > 1e-9 for k, v in chords[its].items()):
                 tak = dict(chords[its])                  # a chord that comes back by its name is that chord again, not what it had shrunk to
             if world[name]["card"]["id"] == "naap.patti" and "gap" in tak and "lambai" not in world[name]["jod"] and world[world[name]["par"]]["card"]["id"] == "naap.graph":
@@ -1172,6 +1440,25 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 now = world[name]["maan"]
                 tak["shuru"] = round(float(now["shuru"]) + float(now["lambai"]) / 2 - float(tak["lambai"]) / 2, 10)
             becomes, came = tak.pop("ban", ""), tak.pop("aaya", "")
+            if card == "naap.kshetra" and "tak" in tak and khand.get(name) and float(tak["tak"]) > khand[name][1] + 1e-9:      # past its own piece the area is another one: below the axis, or after a jump
+                far, tak = float(tak["tak"]), dict(tak, tak=khand[name][1])
+                if world[name]["maan"].get("dikhe") and abs(float(world[name]["maan"]["tak"]) - khand[name][1]) < 1e-9:
+                    tak.pop("tak")
+                for k, (a, b) in khand.items():
+                    if k != name and world[k]["par"] == world[name]["par"] and a >= khand[name][1] - 1e-9 and a < far:
+                        if not world[k]["maan"].get("dikhe"):
+                            moments.append({"shabd": texts[n - 1].split()[0], "cheez": k, "kriya": "roop badalna", "tak": {"tak": a}, "chhupa": 1})
+                        aage_ = {"shabd": word, "cheez": k, "kriya": "bharna-khaali", "tak": {"tak": min(b, far)}, "dekha": one.get("dikhe")}
+                        moments.append(aage_)
+                        vastu.change(world, k, {"tak": min(b, far), "dikhe": 1})
+                        if not tak:                      # only the other one fills now: what is written is written by it
+                            name, tak = k, {}
+            if its_chord := _refs(world, name):
+                if card == "naap.bindu" and _end(world, name) and "beech" in tak and one.get("tak"):
+                    first_ = _pehla(world, name)
+                    world[its_chord]["tika"] = (not first_, round(tak["beech"] + (tak["gap"] / 2 if first_ else -tak["gap"] / 2), 10))
+                elif card in CHORDS and len(soch.numbers(f"{one.get('tak') or ''} ")) == 2:
+                    world[its_chord].pop("tika", None)
             if came:
                 name = next((k for k, x in world.items() if k != came and x["card"]["id"] in CHORDS and x["maan"].get("dikhe")), "")
                 becomes = came if name else ""
@@ -1218,7 +1505,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 if goes_to and world[goes_to]["card"]["id"] == "naap.nishan" and not world[goes_to]["maan"].get("dikhe"):
                     moments.append({"shabd": word, "cheez": goes_to, "kriya": "dikhna"})
                     vastu.change(world, goes_to, {"dikhe": 1})
-                moments.append(dict({"shabd": word, "cheez": looks or name, "kriya": act, "dekha": one.get("dikhe")}, **({"tak": tak} if tak else {})))
+                when = next(iter(_palon(f"{one.get('tak') or ''} ")), None) if re.search(r"(?i)\bt\s*=|\bwali\s+jagah", str(one.get("tak") or "")) else None
+                moments.append(dict({"shabd": word, "cheez": looks or name, "kriya": act, "dekha": one.get("dikhe")}, **({"tak": tak} if tak else {}), **({"kis": one["kiska"]} if one.get("kiska") else {}), **({"t": float(when)} if when is not None and tak else {})))
             for k, w in words:
                 if k == "card" and len(w) <= 40:
                     moments[-1].setdefault("likhna", []).append(("likho", w))      # no board stands here: a label by the thing
@@ -1269,7 +1557,21 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                     moments.insert(0, {"shabd": p["shabd"], "cheez": c, "kriya": "dikhna"})
                     vastu.change(world, c, {"dikhe": 1})
         dekhe |= {c for c, x in world.items() if x["maan"].get("dikhe")}
-        moments += ghadi_saath(world, moments, owner, model)
+        kahe = kahe_number(soch_form, texts, n)
+        aage = [abs(float(v)) for i in range(n, min(n + 2, len(texts))) for v, _ in soch.ank(texts[i] + " ")] if "?" in texts[n - 1] else []
+        moments += ek_pal.saath(world, moments, owner, model, abhi, lambda k, m: vastu.change(world, k, m), lambda v: any(abs(abs(v) - q) < 1e-9 for q in aage) and not any(abs(abs(v) - q) < 1e-9 for q in kahe))
+        for p in list(moments):                          # a tangent or a point stands on what is drawn of its curve: the curve is drawn as far as it goes
+            c = p["cheez"]
+            if p["kriya"] == "mitna" or c not in world or world[c]["card"]["id"] not in ("naap.bindu", *CHORDS) or not world[c]["par"] or world[world[c]["par"]]["card"]["id"] != "naap.graph":
+                continue
+            m = world[c]["maan"]
+            far = float(m["beech"]) + float(m["gap"]) / 2 if world[c]["card"]["id"] in CHORDS else float(m["maan"])
+            for k, x in world.items():
+                if x["card"]["id"] in kiski.VAKRA and x["par"] == world[c]["par"] and owner.get(k) == owner.get(c) and x["maan"].get("dikhe") and float(x["maan"]["tak"]) < far - 1e-9 and not any(q["cheez"] == k and "tak" in (q.get("tak") or {}) for q in moments):
+                    full = min(float(world[x["par"]]["maan"]["x_tak"]), poora_tak.get(k, 1e6))
+                    if full >= far - 1e-9:
+                        moments.append({"shabd": p["shabd"], "cheez": k, "kriya": "roop badalna", "tak": {"tak": full}})
+                        vastu.change(world, k, {"tak": full})
         spoken = {p.get("cheez") for p in row.get("pal") or []}
         for p in [p for p in moments if p["cheez"] in world and world[p["cheez"]]["card"]["id"] in ("naap.bindu", "naap.gaadi") and "maan" in (p.get("tak") or {})]:
             for c, x in world.items():                   # the velocity it had goes when it goes on to another moment, unless the line speaks of it (2.2f line 12: 10 m/s went along to 4 s)
@@ -1283,7 +1585,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             hatao[n][1].append(c)
             vastu.change(world, c, {"dikhe": 0})
         moments.sort(key=lambda p: soch_film.soch_place(texts[n - 1], p.get("shabd")))      # as the words are said: a curve that comes on a later word brings its graph then, and the point before it brought its own
-        ready.append({"n": n, "hatao": hatao[n], "pal": moments, "maan": row.get("maan") or [], "aam": aam, "kahe": kahe_number(soch_form, texts, n), "jagah": seats.get(n) or {}})
+        ready.append({"n": n, "hatao": hatao[n], "pal": moments, "maan": row.get("maan") or [], "aam": aam, "kahe": kahe, "jagah": seats.get(n) or {}})
     def axis(p):
         """The axis of a graph a moment means, as a place; "" for any other thing."""
         if world[p.get("cheez")]["card"]["id"] != "naap.graph":
@@ -1291,9 +1593,10 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         said, maan = f"{p.get('shabd')} {p.get('dekha') or ''}", world[p["cheez"]]["maan"]
         found = next((a for a, how in AXIS if re.search(how, said, re.I)), "")
         close = lambda t: re.sub(r"\s+", "", str(t or "")).lower()
+        alone_ = lambda t: bool(re.search(rf"(?<![\w₀-₉]){re.escape(str(t))}(?![\w₀-₉])", said)) if len(str(t)) < 3 else close(t) in close(said)      # "t" is not in "taiyaar"
         unit = lambda k: (re.findall(r"\(([^)]*)\)", str(maan.get(k) or "")) or [""])[-1]
         names = (("x axis", "x_naam"), ("y axis", "y_naam"))
-        found = found or next((a for a, k in names if maan.get(k) and close(maan[k]) in close(said)), "")      # by its own name, "x(m)"
+        found = found or next((a for a, k in names if maan.get(k) and alone_(maan[k])), "")      # by its own name, "x(m)"
         qs = {u for _, u in soch.numbers(f"{p.get('shabd')} ")}
         found = found or next((a for a, k in names if unit(k) and qs == {unit(k)} and unit("x_naam") != unit("y_naam")), "")      # by its unit, "2 s se 6 s"
         return f": {found}" if found else ""
@@ -1318,21 +1621,35 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             side = next((k for t, k in (("Δx", "upar"), ("Δt", "aage")) if re.match(rf"\s*{t}\s+ke\s+saath", str(p.get("dekha") or ""))), "")
             tri = next((k for k, x in after.items() if side and x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") and _kiska(world, k) == p["cheez"]), "")
             ends = SIRE_PAR.search(str(p.get("dekha") or "")) if card == "naap.patti" else None
+            if card == "naap.kshetra":                   # "khadi bhuja par: 3"
+                side_ = re.search(r"(?i)\b(khadi|leti|oonchai|chaudai)\b", str(p.get("dekha") or ""))
+                return {"khadi": ": khadi", "oonchai": ": khadi", "leti": ": leti", "chaudai": ": leti"}[side_.group(1).lower()] if side_ else ""
+            if card in ("naap.vakra", "naap.tukde") and re.search(r"(?i)\bshuru\b|\bt\s*=\s*0\b", str(p.get("dekha") or "")) and "shuru" in (after[p["cheez"]]["card"].get("jagah") or {}):
+                return ": shuru"
             if ends:                                     # "patti ke baayein sire par t₁"
                 return ": shuru" if ends.group(1).lower() in ("baayein", "pehle") else ": sira"
             if tri:                                      # "Δx ke saath 'm'": at that side of its triangle
                 p["cheez"] = tri
                 return f": {side}"
-            return ": sira" if card in CHORDS or card == "naap.vakra" else ""
+            return ": sira" if card in CHORDS or card in kiski.VAKRA else ""
         for e in mine:                                   # a ring round the middle of a graph says nothing: the axis that is meant
             if e.get("chamke") and world[e["chamke"].split(":")[0]]["card"]["id"] == "naap.graph":
                 p = next((p for p in row["pal"] if p["shabd"] == e.get("shabd") and p["cheez"] == e["chamke"]), {})
                 e["chamke"] += p.get("dhuri") or ""
+        for p in row["pal"]:                             # "v aur t dono axes ke naam chamkein"
+            if p["cheez"] in after and after[p["cheez"]]["card"]["id"] == "naap.graph" and re.search(r"(?i)\bdono\s+axes\b", str(p.get("dekha") or "")):
+                mine += [{"chamke": f"{p['cheez']}: {a}", "shabd": p["shabd"]} for a in ("y axis", "x axis") if not any(e.get("chamke") == f"{p['cheez']}: {a}" for e in mine)]
         for p in row["pal"]:
+            for spot, w in p.get("sire") or []:
+                mine.append({"likho": w, "par": f"{p['cheez']}: {spot}", "shabd": p["shabd"]})
             likhna = p.get("likhna") or []
             sign = next((s for s, k in (("✕ ", "kaato"), ("✓ ", "theek")) if any(q == k for q, _ in likhna)), "")
             if sign and any(k == "likho" for k, _ in likhna):      # "'4 s ki velocity' par ✕": the words are crossed, not the point they stand at
                 likhna = [(k, sign + w if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
+            kahan_ = _kahan_likhe(after, p)
+            if kahan_ and likhna:
+                p["cheez"] = kahan_
+            likhna = [(k, w) for k, w in likhna if not (k == "likho" and _padha(after, p["cheez"], w))]      # it says so already: "a = −1 m s⁻²" over an arrow that reads a = −1 m s⁻²
             own = str(after[p["cheez"]]["maan"].get("naam") or "")
             there = {str(x["maan"].get(q)) for x in after.values() if x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") for q in ("aage_naam", "upar_naam")}
             place = (axis(p) or jagah(p)) if any(k != "bada" for k, _ in likhna) else ""
@@ -1357,6 +1674,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             m = re.match(r"line (\d+): (.*)", said)
             baaki.setdefault(int(m.group(1)), []).append(m.group(2))
     for n, why in _bola(spec, got, ready, texts).items():
+        baaki.setdefault(n, []).extend(why)
+    for n, why in maang.jaanch(spec, got, rows).items():
         baaki.setdefault(n, []).extend(why)
     for n, why in _bheed(spec, got, ready).items():
         baaki.setdefault(n, []).extend(why)
@@ -1542,7 +1861,7 @@ def _board(thing: dict, one: dict, words: list, voice: str = "") -> dict | None:
         whole = lambda h: re.search(rf"(?<![\w]){re.escape(str(t).strip())}(?![\w])", h)
         return next((i for i, h in enumerate(have) if str(t or "").strip() and whole(h)),
                     next((i for i, h in enumerate(have) if plain(t) and plain(t) in plain(h) and not str(t).strip().isalpha()), -1))
-    given = str(one.get("tak") or "").strip() or (NEECHE.search(seen).group(1).strip() if act == "bas dikhana" and NEECHE.search(seen) else "")
+    given = str(one.get("tak") or "").strip() or (NEECHE.search(seen).group(1).strip() if act == "bas dikhana" and NEECHE.search(seen) else maang.likhe(seen) if act == "bas dikhana" and re.search(r"(?i)\baage\s*:", seen) else "")
     if act in ("chamakna", "bas dikhana", "naapna") and not (given and SUTR.search(given) is None and where(given) < 0 or given and act == "bas dikhana" and where(given) < 0):
         head = re.match(r"\s*(\S{1,12}?)\s+(?:ki|ke|ka|par|chamk\w+)\b", seen)      # "ā ki lakeer chamke": the line with ā in it
         for t in quoted + [one.get("shabd")] + ([head.group(1)] if head and not head.group(1).isascii() else []):
@@ -1597,7 +1916,7 @@ def _board(thing: dict, one: dict, words: list, voice: str = "") -> dict | None:
             if said_so >= 0:                            # "dx/dt" once "... = dx/dt" stands there: that line is lit
                 at = said_so
                 continue
-            if have and len(plain(line)) > len(plain(have[-1])) and plain(line).startswith(plain(have[-1])) and ("=" in have[-1] or tight(line)[len(tight(have[-1])):][:1] == "="):      # "v = lim" grows into "v = lim(Δt→0) Δx/Δt" where it stands
+            if have and len(plain(line)) > len(plain(have[-1])) and plain(line).startswith(plain(have[-1])) and ("=" in have[-1] or tight(line)[len(tight(have[-1])):][:1] in ("=", "≈")):      # "v = lim" grows into "v = lim(Δt→0) Δx/Δt" where it stands
                 have = have[:-1] + [line]
                 at = len(have) - 1
                 continue
@@ -1723,7 +2042,7 @@ def ek_par_ek(world: dict) -> list:
             if min(room[a][2], room[b][2]) - max(room[a][0], room[b][0]) > 1.5 and min(room[a][3], room[b][3]) - max(room[a][1], room[b][1]) > 1.5]
 
 
-NAAM_JAGAH = {"naap.vakra": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)), "naap.tukde": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)),
+NAAM_JAGAH = {"naap.leti": ("naam_neeche", (0, 1)), "naap.vakra": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)), "naap.tukde": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)),
               "naap.jeeva": ("naam_kahan", (1, 2, 3))}      # the other places a line's own words can stand
 
 
@@ -1732,11 +2051,12 @@ def _bheed(spec: dict, got: dict, ready: list) -> dict:
     speaks of goes until there is room again (P₁'s when Q₁ comes beside it); two things the line itself names are said."""
     world, out, names, away = vastu.things(spec), {}, {}, set()
     spoken = {str(r["n"]): {p["cheez"] for p in r["pal"]} for r in ready}
+    pehla = {str(r["n"]): next((p["shabd"] for p in r["pal"] if p.get("shabd")), "") for r in ready}
     for n in sorted(got, key=int):
         for e in got[n]:
             if e.get("badlo") and e.get("maan"):
                 vastu.change(world, e["badlo"], e["maan"])
-        first = next((e["shabd"] for e in got[n] if e.get("shabd")), "")
+        first = next((e["shabd"] for e in got[n] if e.get("shabd")), "") or pehla.get(n, "")
         def name(k, words):
             vastu.change(world, k, {"naam": words})
             mine = next((e for e in got[n] if e.get("badlo") == k), None)

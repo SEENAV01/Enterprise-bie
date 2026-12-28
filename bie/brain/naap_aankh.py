@@ -121,7 +121,7 @@ def padho(world: dict) -> dict:
             at = next((g["at"] for g in marks if g["kind"] == "poly"), [])
             got["kone"] = [(fx(a), fy(b)) for a, b in zip(at[::2], at[1::2])]
         elif card == "naap.patti" and fx:
-            at = next((g["at"] for g in marks if g["kind"] == "rect"), None)
+            at = next((g["at"] for g in marks if g["kind"] == "rect" and g["op"] > 0.5), None)      # the bar, not its glow
             if at:
                 got["patti"] = (fx(at[0]), fx(at[0] + at[2]))
         elif card == "naap.leti" and fy and lines:
@@ -193,6 +193,15 @@ def _on(model: dict, cheez: str, kya: str, t: float, y: float, tx: float, ty: fl
     return bool(have) and min(have) - 2 * ty <= y <= max(have) + 2 * ty
 
 
+def _rekha_ka(world: dict, par: str) -> str | None:
+    """What a number line measures, "x", "v" or "a"; None when it is a ratio, an average, or no number line."""
+    from . import soch_film
+    line = world.get(par or "")
+    if not line or line["card"]["id"] != "naap.rekha" or re.search(r"(?i)[Δā]|average|ausat|dx/dt|dv/dt", str(line["maan"].get("naam") or "")):
+        return None
+    return soch_film.kya_hai(line["maan"].get("naam"))
+
+
 def readings(world: dict, model: dict, kiski: dict | None = None) -> list:
     """What the screen tells of the model's things: [{"kis": {things}, "kya", "t", "kitna", "tol", "kahan"}]. ``kis`` is
     empty when nothing on the screen says whose it is. ``kiski`` names the owner of a thing that stands on no curve (a
@@ -225,8 +234,8 @@ def readings(world: dict, model: dict, kiski: dict | None = None) -> list:
             return got or ({None: set(mine)} if mine else {None: set()})
         if "bindu" in one:
             t, y = one["bindu"]
-            if y is None:
-                add(mine, None, None, t, tx, naam)
+            if y is None:                                       # a dot on a number line is at a place, or at a velocity: what that line measures
+                add(mine, _rekha_ka(world, one["par"]), None, t, tx, naam)
             else:
                 for kya, who in owners([(t, y)]).items():
                     add(who, kya, t, y, ty, naam)
@@ -238,6 +247,9 @@ def readings(world: dict, model: dict, kiski: dict | None = None) -> list:
                 up = {"x": "v", "v": "a"}.get(kya)
                 add(who, f"antar {kya}" if kya else None, (t1, t2), y2 - y1, 2 * ty, naam)
                 add(who, up, (t1, t2), slope, slack, naam)
+        if "patti" in one and _rekha_ka(world, one["par"]):      # a bar from +3 to 0 on a velocity's line has the two of them at its ends
+            for end in one["patti"]:
+                add(mine, _rekha_ka(world, one["par"]), None, end, tx, naam)
         if "leti" in one:
             add(mine, None, None, one["leti"], ty, naam)
         if one.get("sui") is not None:
@@ -292,7 +304,10 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
     kinds = {"x": ("x",), "v": ("v",), "a": ("a",), "chaal": ("chaal", "v"), "secant": ("v",), "ausat_v": ("v",), "ausat_a": ("a",),
              "visthapan": ("antar x",)}.get(key, ())
     there = [r for r in theirs if r["kya"] in kinds and r["kitna"] is not None]
-    now = [r for r in there if moment(r)]
+    steady = kinds and isinstance(t, float) and kinds[0] in ("v", "a") and any(p0 - 1e-9 <= t <= p1 + 1e-9 and not any(poly[kinds[0]][1:]) for w in who for p0, p1, poly in _pieces(model, w))
+    now = [r for r in there if moment(r) or steady and same(r, want)]      # it is that all the time: any moment of it shows it
+    if key in ("doori", "visthapan") and isinstance(t, tuple) and any(abs(_poly(model, w, "x", t[0]) or 0) < 1e-9 for w in who):      # from the zero of its line, how far it came is where it stands
+        now += [dict(r) for r in theirs if r["kya"] == "x" and r["kitna"] is not None and r["t"] is None and same(r, want)]
     if key == "chaal":
         now = [dict(r, kitna=abs(r["kitna"])) for r in now]
     if any(same(r, want) for r in now) or any(same(r, want) for r in written):

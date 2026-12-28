@@ -1,0 +1,133 @@
+"""Everything on the screen that belongs to one moving thing stands at one moment of its motion.
+
+A clock at 1 s beside "speed = 3 m s⁻¹" of a ball that gains 1 m s⁻¹ in each second, a ball at the top of its way under "v = 3 m s⁻¹", a
+marker at 1 beside a clock at 0.5 s: each number is somewhere right, and together they are false (2.3, 28 December 2026). The heading's
+model says where a thing is, how fast and when; so when a line moves one of them (the clock, the upright line on the graph, the dot on
+its road, its speed), the moment is worked out from that one, and the others go there on the same word.
+
+A value the motion has twice (a ball at 4 m going up and coming down) gives the moment after the one before it, or none when nothing
+was known: then the others are left as they are. On a line that asks, what nobody has said yet does not move: the ball does not run to the
+answer while the learner thinks."""
+from __future__ import annotations
+
+import re
+
+from . import soch_film
+
+SPEED = re.compile(r"(?i)\bspeed\b|\bchaal\b|^\|")
+
+
+def _pieces(model: dict | None, whose: str, kya: str) -> list:
+    try:
+        return [(float(a), float(b), [float(c) for c in p]) for a, b, p in soch_film.motions(model, whose, kya)] if whose else []
+    except (KeyError, TypeError, ValueError):
+        return []
+
+
+def par(model: dict | None, whose: str, kya: str, t: float) -> float | None:
+    """Its place, velocity or acceleration at a moment; None when the motion does not go there."""
+    if kya == "t":
+        return t
+    return next((sum(c * t ** k for k, c in enumerate(p)) for a, b, p in _pieces(model, whose, kya) if a - 1e-9 <= t <= b + 1e-9), None)
+
+
+def kab(model: dict | None, whose: str, kya: str, value: float, pehle: float | None = None) -> float | None:
+    """The moment it has this value: the only one, or the first not before ``pehle``; None when there is none, or nothing chooses."""
+    if kya == "t":
+        return value
+    found: list = []
+    for a, b, p in _pieces(model, whose, kya):
+        at = lambda t: sum(c * t ** k for k, c in enumerate(p)) - value
+        if not any(p[1:]):
+            if abs(at(a)) < 1e-9:
+                return pehle if pehle is not None and a <= pehle <= b else None      # it has it all the time
+            continue
+        last, small = None, 1e-7 * max(1.0, abs(value))
+        for i in range(65):
+            t = a + (b - a) * i / 64
+            v = at(t)
+            if abs(v) <= small:
+                found.append(t)
+            elif last and last[1] * v < 0 and abs(last[1]) > small:
+                lo, hi = last[0], t
+                for _ in range(50):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if at(mid) * last[1] > 0 else (lo, mid)
+                found.append((lo + hi) / 2)
+            last = (t, v)
+    found = sorted({round(t, 9) for t in found})
+    if len(found) > 1:
+        found = [t for t in found if pehle is not None and t >= pehle - 1e-9][:1]
+    return found[0] if found else None
+
+
+def kya_padhta(world: dict, naam: str) -> tuple:
+    """(what of its motion a thing on the screen reads: "t", "x", "v", "a" or "chaal"; the property that holds it), ("", "") when none."""
+    x = world[naam]
+    card, maan, on = x["card"]["id"], x["maan"], world.get(x["par"] or "")
+    if card == "naap.ghadi":
+        return "t", "pal"
+    if on and on["card"]["id"] == "naap.graph":
+        return ("t", "maan") if card == "naap.khadi" and re.match(r"\s*t\b", str(on["maan"].get("x_naam") or "")) else ("", "")
+    if card in ("naap.bindu", "naap.gaadi") and on and on["card"]["id"] == "naap.rekha":
+        name = str(on["maan"].get("naam") or "")
+        return ("", "") if re.search(r"(?i)[Δā]|average|ausat|dx/dt|dv/dt", name) else (soch_film.kya_hai(name), "maan")
+    if card in ("naap.ank", "naap.teer") and maan.get("ikai"):
+        own = str(maan.get("naam") or "")
+        kya = soch_film.kya_hai(f"q ({maan['ikai']})")
+        if re.search(r"(?i)[Δā]|average|ausat|\?|₀|neeche", own):
+            return "", ""
+        return ("chaal", "maan") if kya == "v" and (SPEED.search(own) or maan.get("bina_sign")) else (kya, "maan")
+    return "", ""
+
+
+def _value(model, whose, kya, t):
+    got = par(model, whose, "v" if kya == "chaal" else kya, t)
+    return None if got is None else abs(got) if kya == "chaal" else got
+
+
+def saath(world: dict, moments: list, owner: dict, model: dict | None, abhi: dict, change, ruko=lambda v: False) -> list:
+    """The moments that take the other things of a moving thing along, on the word that moves the first of them. ``abhi``: the moment
+    each moving thing was last known at (kept from line to line); ``change``: how the reading world is changed; ``ruko``: a value that
+    may not be shown yet."""
+    out: list = []
+    own = {(p["shabd"], p["cheez"]) for p in moments if p.get("tak")}
+    said = {p["cheez"] for p in moments if p.get("tak")}
+    for p in moments:
+        c = p["cheez"]
+        if c not in world or p["kriya"] == "mitna":
+            continue
+        kya, prop = kya_padhta(world, c)
+        whose = p.get("kis") or owner.get(c) or ""
+        if not kya:
+            continue
+        if kya == "t" and not whose:                     # a stopwatch beside one thing that moves is that thing's
+            others = {owner.get(k) for k, x in world.items() if k != c and x["maan"].get("dikhe") and owner.get(k) and kya_padhta(world, k)[0]}
+            whose = others.pop() if len(others) == 1 else ""
+        if not whose or not _pieces(model, whose, "x"):
+            continue
+        v = (p.get("tak") or {}).get(prop)
+        if v is None and kya == "t":
+            v = float(world[c]["maan"][prop])
+        if v is None:                                    # it comes without a value of its own: at the moment that stands
+            t = abhi.get(whose)
+            now = None if t is None or not any(k != c and x["maan"].get("dikhe") and owner.get(k) == whose and kya_padhta(world, k)[0] for k, x in world.items()) else _value(model, whose, kya, t)
+            if now is not None and abs(now - float(world[c]["maan"][prop])) > 1e-9 and not ruko(now) and p["kriya"] == "dikhna":
+                p["tak"] = dict(p.get("tak") or {}, **{prop: round(now, 10)})
+                change(c, {prop: round(now, 10)})
+            continue
+        t = p.get("t") if p.get("t") is not None else kab(model, whose, "v" if kya == "chaal" else kya, float(v), abhi.get(whose))
+        abhi[whose] = t
+        if t is None:
+            continue
+        for k, x in world.items():
+            other, its = kya_padhta(world, k) if k != c and x["maan"].get("dikhe") else ("", "")
+            mine = owner.get(k) or (whose if other == "t" and x["card"]["id"] == "naap.ghadi" else "")
+            if not other or mine != whose or (p["shabd"], k) in own or k in said and other != "t":
+                continue
+            to = _value(model, whose, other, t)
+            if to is None or abs(to - float(x["maan"][its])) <= 1e-9 or ruko(to):
+                continue
+            out.append({"shabd": p["shabd"], "cheez": k, "kriya": "aana-jaana", "tak": {its: round(to, 10)}})
+            change(k, {its: round(to, 10)})
+    return out

@@ -700,6 +700,12 @@ def outside(world: dict) -> list:
 
 
 LETTER = 0.56                      # a letter's width as a share of its size (Figtree bold, measured over the cards' words)
+CAPITAL = 0.1                      # and how much more a capital takes: "INSTANTANEOUS ACCELERATION" ran over the two walls of its box (28 December 2026)
+
+
+def lambai(text: str) -> float:
+    """How wide a text is at size 1."""
+    return LETTER * len(str(text)) + CAPITAL * sum(c.isupper() for c in str(text))
 
 
 def boxes(world: dict) -> list:
@@ -712,7 +718,7 @@ def boxes(world: dict) -> list:
         for g in draw(thing["card"], thing["maan"], on):
             a, pad = g["at"], g.get("mota", 0.0) / 2
             if g["kind"] == "text":
-                w, h = LETTER * g["size"] * len(g["text"]), g["size"] * 0.8
+                w, h = lambai(g["text"]) * g["size"], g["size"] * 0.8
                 left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
                 b = (left, a[1] - h, left + w, a[1])
             elif g["kind"] in ("rect", "tasveer", "khulna"):
@@ -744,7 +750,7 @@ def standing_on(world: dict) -> tuple:
                 continue
             a, pad = [(x if i % 2 == 0 else y) + v * size for i, v in enumerate(g["at"])], g.get("mota", 0.0) / 2 * size
             if g["kind"] == "text":
-                w, h = LETTER * g["size"] * len(g["text"]) * size, g["size"] * 0.8 * size
+                w, h = lambai(g["text"]) * g["size"] * size, g["size"] * 0.8 * size
                 left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
                 solid.append((left, a[1] - h, left + w, a[1]))
             elif g["kind"] in ("rect", "tasveer", "khulna"):

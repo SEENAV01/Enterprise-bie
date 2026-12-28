@@ -43,14 +43,48 @@
    "type": "color",
    "default": "gold",
    "kya": "its colour"
+  },
+  "tak": {
+   "type": "number",
+   "default": 1000000.0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far along it is drawn (as far as the graph goes unless given)",
+   "dheere": true
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "naam_neeche": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its word under the line (1) or over it (0)"
   }
  },
  "banao": [
   {
+   "kab": "roshan",
+   "op": 0.3,
    "line": [
     "XL(0)",
     "Y(maan)",
-    "XH(0)",
+    "xe",
+    "Y(maan)"
+   ],
+   "mota": 2.2,
+   "rang": "rang"
+  },
+  {
+   "line": [
+    "XL(0)",
+    "Y(maan)",
+    "xe",
     "Y(maan)"
    ],
    "mota": 0.36,
@@ -64,8 +98,8 @@
    "kab": "ank",
    "text": "{naam} = {maan|~2} {ikai}",
    "at": [
-    "XH(0) - 0.4",
-    "Y(maan) - 0.9"
+    "max(xe - 0.4, XL(0) + 14)",
+    "Y(maan) + agar(naam_neeche, 2.4, 0 - 0.9)"
    ],
    "size": 2,
    "anchor": "end",
@@ -75,8 +109,8 @@
    "kab": "1 - ank",
    "text": "{naam}",
    "at": [
-    "XH(0) - 0.4",
-    "Y(maan) - 0.9"
+    "max(xe - 0.4, XL(0) + 14)",
+    "Y(maan) + agar(naam_neeche, 2.4, 0 - 0.9)"
    ],
    "size": 2,
    "anchor": "end",
@@ -85,12 +119,19 @@
  ],
  "jagah": {
   "beech": [
-   "0",
+   "(XL(0) + xe) / 2",
    "Y(maan)"
   ],
   "daayan sira": [
-   "XH(0)",
+   "xe",
+   "Y(maan)"
+  ],
+  "shuru": [
+   "XL(0)",
    "Y(maan)"
   ]
+ },
+ "hisaab": {
+  "xe": "max(XL(0), min(XH(0), X(tak)))"
  }
 }

@@ -112,6 +112,13 @@
    "min": 0,
    "max": 1,
    "kya": "where along the line its name stands, up to 1 at its end; 0 is at its second corner (code moves it when there is no room)"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -119,9 +126,35 @@
   "xn": "agar(n == 2, x2, agar(n == 3, x3, agar(n == 4, x4, x5)))",
   "nu": "agar(naam_hissa > 0, x1 + (xn - x1) * naam_hissa, x2)",
   "ny": "agar(naam_hissa > 0, agar(nu <= x2, y1 + (y2 - y1) * (nu - x1) / (x2 - x1), agar(nu <= x3, y2 + (y3 - y2) * (nu - x2) / (x3 - x2), agar(nu <= x4, y3 + (y4 - y3) * (nu - x3) / (x4 - x3), y4 + (y5 - y4) * (nu - x4) / (x5 - x4)))), y2)",
-  "ulta": "agar(naam_hissa > 0, agar(nu <= x2, y2 > y1, agar(nu <= x3, y3 > y2, agar(nu <= x4, y4 > y3, y5 > y4))), 0)"
+  "ulta": "agar(naam_hissa > 0, agar(nu <= x2, y2 > y1, agar(nu <= x3, y3 > y2, agar(nu <= x4, y4 > y3, y5 > y4))), 0)",
+  "et": "max(x1, min(xn, tak))",
+  "yt": "agar((et <= x2) + (n == 2) > 0, y1 + (y2 - y1) * (et - x1) / (x2 - x1), agar((et <= x3) + (n == 3) > 0, y2 + (y3 - y2) * (et - x2) / (x3 - x2), agar((et <= x4) + (n == 4) > 0, y3 + (y4 - y3) * (et - x3) / (x4 - x3), y4 + (y5 - y4) * (et - x4) / (x5 - x4))))"
  },
  "banao": [
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n - 1"
+   },
+   "mano": {
+    "xa": "agar(i == 0, x1, agar(i == 1, x2, agar(i == 2, x3, x4)))",
+    "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
+    "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
+    "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
+    "e": "min(xb, max(xa, tak))",
+    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)"
+   },
+   "kab": "roshan * (tak > xa)",
+   "line": [
+    "X(xa)",
+    "Y(ya)",
+    "X(e)",
+    "Y(ye)"
+   ],
+   "mota": 2.2,
+   "rang": "rang",
+   "op": 0.3
+  },
   {
    "dohrao": {
     "i": "i",
@@ -177,6 +210,10 @@
   "shuru": [
    "X(x1)",
    "Y(y1)"
+  ],
+  "sira": [
+   "X(et)",
+   "Y(yt)"
   ]
  }
 }

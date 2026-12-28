@@ -71,6 +71,13 @@
    "min": 0,
    "max": 1,
    "kya": "only its name (1), for a line that speaks of any interval, or its number too (0)"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -84,6 +91,19 @@
   "ek": "lambai / tn"
  },
  "banao": [
+  {
+   "kab": "roshan",
+   "op": 0.35,
+   "rect": [
+    "x0 - 0.9",
+    "ym - mota / 2 - 0.9",
+    "w + 1.8",
+    "mota + 1.8"
+   ],
+   "gol": "(min(w, mota) + 1.8) / 2",
+   "bhara": 1,
+   "rang": "rang"
+  },
   {
    "rect": [
     "x0",
@@ -114,7 +134,7 @@
    "rang": "#08111b"
   },
   {
-   "kab": "(ank * (1 - chhota)) * (sirf_naam + badal < 0.5)",
+   "kab": "((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
    "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "xt",
@@ -124,7 +144,17 @@
    "rang": "white"
   },
   {
-   "kab": "(ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)",
+   "kab": "((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "text": "{tn} × {ek|~4} {ikai}",
+   "at": [
+    "xt",
+    "ym - mota / 2 - 1.2"
+   ],
+   "size": 2.5,
+   "rang": "white"
+  },
+  {
+   "kab": "((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
    "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
@@ -135,8 +165,30 @@
    "rang": "white"
   },
   {
-   "kab": "(ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)",
+   "kab": "((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "text": "{tn} × {ek|~4} {ikai}",
+   "at": [
+    "x1 + 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
    "text": "{naam} = {ek|~4} {ikai}",
+   "at": [
+    "x0 - 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "end",
+   "rang": "white"
+  },
+  {
+   "kab": "((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn > 1)",
+   "text": "{tn} × {ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
     "ym + 0.85"

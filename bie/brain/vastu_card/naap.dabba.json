@@ -53,6 +53,13 @@
    "type": "color",
    "default": "cyan",
    "kya": "its colour"
+  },
+  "naam_w": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 200,
+   "kya": "how wide its word is at size 1 (0: as many letters as it has)"
   }
  },
  "banao": [
@@ -86,7 +93,7 @@
     "0",
     "agar(neeche2_l > 0, -2.2, agar(unchai > 9, -0.4, 0.9))"
    ],
-   "size": "min(2.8, (chaudai - 2.4) / (0.6 * max(1, naam_l)))",
+   "size": "min(2.8, (chaudai - 2.4) / max(1, agar(naam_w > 0, naam_w, 0.6 * naam_l)))",
    "rang": "white"
   },
   {

@@ -127,11 +127,18 @@
    "type": "color",
    "default": "gold",
    "kya": "the light's colour"
+  },
+  "naam2": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "the second line of the headings that need one, parted alike"
   }
  },
  "hisaab": {
   "kw": "chaudai / khaane",
-  "hh": "agar(ikai_l > 0, 5.8, unchai * 1.15)",
+  "hh": "agar(ikai_l > 0, 5.8, unchai * 1.15) + agar(naam2_l > 0, 2.2, 0)",
+  "ns": "min(agar(ikai_l > 0, 2.6, aks), kw * 0.94 / (0.6 * max(1, max(naam_m, naam2_m))))",
   "high": "hh + panktiyan * unchai",
   "x0": "-chaudai / 2",
   "y0": "-high / 2",
@@ -239,9 +246,23 @@
    "text": "{naam#k}",
    "at": [
     "x0 + (k + 0.5) * kw",
-    "y0 + agar(ikai_l > 0, 2.7, hh / 2 + aks * 0.33)"
+    "y0 + agar(ikai_l > 0, 2.7, (hh - agar(naam2_l > 0, 2.2, 0)) / 2 + aks * 0.33)"
    ],
-   "size": "min(agar(ikai_l > 0, 2.6, aks), kw * 0.94 / (0.6 * max(1, naam_m)))",
+   "size": "ns",
+   "rang": "gold"
+  },
+  {
+   "kab": "naam2_l > 0",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{naam2#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + agar(ikai_l > 0, 2.7, (hh - agar(naam2_l > 0, 2.2, 0)) / 2 + aks * 0.33) + 2.2"
+   ],
+   "size": "ns",
    "rang": "gold"
   },
   {
@@ -252,7 +273,7 @@
    "text": "{ikai#k}",
    "at": [
     "x0 + (k + 0.5) * kw",
-    "y0 + 4.9"
+    "y0 + 4.9 + agar(naam2_l > 0, 2.2, 0)"
    ],
    "size": "min(1.5, kw / 4)",
    "rang": "white",

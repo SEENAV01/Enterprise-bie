@@ -55,6 +55,13 @@
    "type": "color",
    "default": "red",
    "kya": "the needle's colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -70,6 +77,18 @@
     "21.686",
     "21.686"
    ]
+  },
+  {
+   "kab": "roshan",
+   "op": 0.75,
+   "circle": [
+    "0",
+    "0",
+    "10.4"
+   ],
+   "mota": 0.8,
+   "rang": "gold",
+   "chamak": 1
   },
   {
    "curve": {

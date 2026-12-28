@@ -42,6 +42,13 @@
    "min": 1,
    "max": 8,
    "kya": "the size of its words (larger when the watch is drawn small)"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -56,6 +63,18 @@
     "29.523",
     "29.523"
    ]
+  },
+  {
+   "kab": "roshan",
+   "op": 0.75,
+   "circle": [
+    "0",
+    "0",
+    "8.9"
+   ],
+   "mota": 0.8,
+   "rang": "gold",
+   "chamak": 1
   },
   {
    "dohrao": {
