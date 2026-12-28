@@ -154,6 +154,12 @@ PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": ".
 4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.
 Reply in one line: the pictures and the lines you noted.
 """
+MADE_OF = """
+WHAT THE THINGS OF THIS FILM ARE MADE OF (from the book, checked by BIE; also in {work}/banavat.json). Every picture that shows them keeps
+this: each part on its own side, in this order, inside what holds it, and the prompt says so with the part's place. When the picture is
+drawn, BIE's code holds it to this:
+{parts}
+"""
 PLACE_CODE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid split into <id>-1.png .. <id>-4.png).
 {work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
 jump (clean below 25); a far pair plays as a cut unless you look at it closely and trust it. Pictures that could not be
@@ -450,7 +456,7 @@ sit), shots.json, needs.json, the chhaya in chhaya.json, the script's lines in l
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
-           "sawaal.json", "fixes.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
+           "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
            "watch-1.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
@@ -1168,6 +1174,12 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     from bie.brain import sach
     checked["science"] = list(checked.get("science") or []) + sach.picture(film, maps)
     checked["science"] += saancha.film_jaanch(shadow)             # each line's hisaab against the heading's one model
+    from bie.brain.saancha import banavat            # each picture against what its things are made of (28 December 2026)
+    if (work / "banavat.json").exists():
+        held_to = banavat.film(maps, json.loads((work / "banavat.json").read_text(encoding="utf-8")).get("banavat") or [],
+                               [w.get("naam") for w in shadow.get("duniya") or [] if str(w.get("misaal_ka_mel") or "").strip()])
+        checked["banavat"] = [banavat.kahiye(x) for x in held_to["shak"]]
+        report["banavat"] = held_to
     from bie.brain import bola_dikha                 # a side, a colour or a word to read the voice and the picture disagree on
     checked["bola"] = bola_dikha.faults(film, maps, shadow)
     report["raftaar"] = bola_dikha.raftaar(film)
@@ -1377,6 +1389,16 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")
             (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
             summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
+        made_of: list = []
+        if chhaya_from:                                  # what the film's things are made of: its heading's writer's, and BIE's own
+            from bie.brain.saancha import banavat
+            named = outline["worlds"] if form == "code" else {}      # a world whose places its writer did not list: the names it must hold
+            made_of = banavat.mere(vm_studio.maybe_json(chhaya_from, "banavat.json"),
+                                   [dict(w, jagahen=w.get("jagahen") or (named.get(w.get("naam")) or {}).get("names") or []) for w in shadow["duniya"]])
+            if made_of:
+                (work / "banavat.json").write_text(json.dumps({"schema": banavat.HEADING, "banavat": made_of}, ensure_ascii=False, indent=1),
+                                                   encoding="utf-8")
+                summary["banavat"] = {"cheezein": [b["cheez"] for b in made_of]}
         python = python if python is not None else (vm_studio.parts_python() or "")
         with machine(summary):            # two films at once never install the same tool at the same time
             summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
@@ -1507,6 +1529,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
                                                    for p in film_brain.golden_pictures(hold)]
             task = plan_task(fill, bool(chhaya_from), form)
+            if made_of:                                  # told before a picture is asked for; the step that reads the places is not told
+                task += MADE_OF.format(work=fill["work"], parts="\n".join(banavat.bolo(b) for b in made_of))
             lost = [x for x in reworded(work, question) if x["shabd"]] if carried and form == "code" else []
             if lost:                                     # the chhaya's word went with the old wording
                 task += ("\nThe script's lines were reworded after the chhaya was made. These no longer say their shabd; give the "
@@ -1617,6 +1641,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # (21 December 2026, Navin: "jo kaabiliyat bani hai ... phir bhi wo use nhi hoti aisa kyu"; 21 gaps of
             # "nothing BIE can split" went unread in 12.6's runs)
             summary["form"]["unshown"] = list(written["gaps"])[:60]
+            if made_of and written.get("banavat"):                   # relations of the things' structure looked at on the pictures, and the doubts
+                summary["banavat"].update(dekha=written["banavat"]["dekha"], shak=written["banavat"]["shak"])
             if written.get("kept"):                     # which shots of the passed film stayed, which were formed again
                 summary["form"]["kept"] = written["kept"]
             if written.get("sawaal"):                   # the chhaya's own exam: asked, passed and what failed
