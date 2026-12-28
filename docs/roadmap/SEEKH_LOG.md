@@ -8830,7 +8830,7 @@ checks in two rounds and left its raw film.
 | "v = lim" standing under "v = lim(Δt→0) Δx/Δt" for four lines | a piece was written as a new line | it is that line's beginning, and lights it |
 | "average thoda sa upar hi rehta hai": 3.84000002 on 3.84; "gaadi chal rahi hai": 0.64 m on a road of 20 m | nothing asked whether the eye can see it | said as not done, with the reason |
 
-- **The count now: 151 of 173** by the same rule that gave 138 on the last run. By Claude's eye three of the 151 are weak (2.2c 10, 13 and 14, as before). Four of the 22 left over look right on the screen (2.2b 24 and 30, 2.2g 11 and 20) and are kept as not done.
+- **18 of the 155 were wrong: 14 are mended, 4 are now said as not done. The count: 151 of 173**, by the same way of looking that gave 138 on the last run. By Claude's eye three of the 151 are weak (2.2c 10, 13 and 14, as before). Four of the 22 left over look right on the screen (2.2b 24 and 30, 2.2g 11 and 20) and are kept as not done.
   The film stage's own check finds nothing wrong in the 151 and all of them become the film's form with no gap.
 
 **The larger fault, found on the way: nothing on BIE's screen moved as its motion says.** Every number in the player started slowly, was fastest in the middle and stopped slowly. A car of constant velocity had a slow start and a slow end; the car

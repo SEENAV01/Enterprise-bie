@@ -6,7 +6,7 @@ Updated: 28 December 2026, 08:15 (code writes 151 of 2.2's 173 measuring lines, 
 
 - **PR #639 merged** (it carries #638): code writes the measuring lines of a film's form from the writer's own lists: 138 of 173 on 2.2, every line looked at in the film's player beside the
   script. The headings of six tables were put in by Claude. The film stage takes these lines and asks an AI only for the rest; every form run leaves its raw film. No full film was made.
-- **`ph29-a-soch-22-suchi` is done** (9.2 minutes): the form of all of 2.2 and its lists are BIE's writer's alone. Code called 155 of 173 lines done; looked at one by one, nine of those were wrong and are mended at their cause: now 151, three of them weak.
+- **`ph29-a-soch-22-suchi` is done** (9.2 minutes): the form of all of 2.2 and its lists are BIE's writer's alone. Code called 155 of 173 lines done; looked at one by one, 18 of those were wrong: 14 are mended at their cause, 4 are now said as not done. So 151, three of them weak.
 - **A fault in every moving picture until now:** a car, a dot, a clock started slowly and stopped slowly whatever their motion was. They now run on their own motion (`bie/brain/saancha/taar.py`).
 - **BIE's fourth model** (`bie/brain/saancha/bal.py`): who pushes whom and what touches what, and code finds the motion, the hits and the arrows. After steps, motion and flow. Agrees with Astra's engine on its 97 forms,
   and does what that one could not: many touches at once, pulleys, hinges, ladders, wound, slack and cut cords. `bal_drishya` lays a run out as a moving picture with energy and momentum bars. A writer's form cannot ask for either yet.
