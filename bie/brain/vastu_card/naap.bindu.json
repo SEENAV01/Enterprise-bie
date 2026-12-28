@@ -69,10 +69,10 @@
  },
  "hisaab": {
   "x": "X(maan)",
-  "y": "Y(uncha)",
+  "y": "agar(KH(0) > 0.5, V(maan), Y(uncha))",
   "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)",
-  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)",
-  "nk": "round(naam_kahan)",
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5) * agar(KH(0) > 0.5, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)",
+  "nk": "agar((KH(0) > 0.5) * (naam_kahan < 0.5) > 0, 1, round(naam_kahan))",
   "dono": "ank * (naam_l > 0)"
  },
  "banao": [

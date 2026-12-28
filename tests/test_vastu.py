@@ -272,19 +272,22 @@ class OnTheScreen(unittest.TestCase):
             base = vastu.defaults(card)
             for name, spec in [("", {})] + list(card.get("maan", {}).items()):
                 for v in ([None] if not name else [spec.get("min"), spec.get("max"), spec.get("default")] if spec["type"] == "number"
-                          else ["Δt"] if spec["type"] == "text" else []):
+                          else ["Δt", "x = ⟦v₀⟧t + ½a⟬t²⟭"[: int(spec.get("max") or 40)]] if spec["type"] == "text" else []):
                     props = dict(base, **({name: v} if v is not None and name else {}))
                     cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha", "maan", "taar")}, "props": props, "id": card["id"], "of": name})
-        got = self.tab.evaluate("""cs=>cs.map(c=>{const up={X:v=>v*2-7,Y:v=>-v,XL:v=>-40,XH:v=>40,YL:v=>15,YH:v=>-15};const e=thEnv(c.card,c.props,up,1.25,0);return thDraw(c.card,e);})""", cases)
-        up = {"X": lambda v: v * 2 - 7, "Y": lambda v: -v, "XL": lambda v: -40.0, "XH": lambda v: 40.0, "YL": lambda v: 15.0, "YH": lambda v: -15.0}
+        lying = {"X": "v=>v*2-7", "Y": "v=>-v", "XL": "v=>-40", "XH": "v=>40", "YL": "v=>15", "YH": "v=>-15", "V": "v=>0", "KH": "v=>0"}
+        standing = {"X": "v=>0", "Y": "v=>0", "XL": "v=>0", "XH": "v=>0", "YL": "v=>15", "YH": "v=>-15", "V": "v=>3-v*2", "KH": "v=>1"}      # a scale that stands up (29 December 2026)
         self.assertGreater(len(cases), 30)
-        for case, theirs in zip(cases, got):
-            ours = vastu.draw(vastu.cards()[case["id"]], case["props"], up, t=1.25)
-            self.assertEqual(len(ours), len(theirs), case["id"] + " " + case["of"])
-            for a, b in zip(ours, theirs):
-                self.assertEqual((a["kind"], a["rang"], a.get("text")), (b["kind"], b["rang"], b.get("text")))
-                for x, y in zip(a["at"], b["at"]):
-                    self.assertAlmostEqual(x, y, delta=1e-6 * max(1, abs(x)), msg=case["id"] + " " + case["of"])
+        for scale in (lying, standing):
+            got = self.tab.evaluate("cs=>cs.map(c=>{const up={" + ",".join(f"{k}:{v}" for k, v in scale.items()) + "};const e=thEnv(c.card,c.props,up,1.25,0);return thDraw(c.card,e);})", cases)
+            up = {k: eval(v.replace("v=>", "lambda v: 0.0 + ")) for k, v in scale.items()}      # noqa: S307 (our own words, above)
+            for case, theirs in zip(cases, got):
+                ours = vastu.draw(vastu.cards()[case["id"]], case["props"], up, t=1.25)
+                self.assertEqual(len(ours), len(theirs), case["id"] + " " + case["of"])
+                for a, b in zip(ours, theirs):
+                    self.assertEqual((a["kind"], a["rang"], a.get("text")), (b["kind"], b["rang"], b.get("text")))
+                    for x, y in zip(a["at"], b["at"]):
+                        self.assertAlmostEqual(x, y, delta=1e-6 * max(1, abs(x)), msg=case["id"] + " " + case["of"])
         self.assertEqual(self.errors, [])
 
     def test_one_picture_of_an_open_stoma_closes_by_code_and_the_leaf_stays_still(self):

@@ -64,7 +64,7 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
             if e in moving:
                 continue
             if e.get("bada"):
-                marks.append({"kind": "bada", "words": e["bada"], "x": 50, "y": 4.6, "at": at})
+                marks.append({"kind": "bada", "words": e["bada"], "x": 50, "y": 4.6 + 5 * sum(m.get("kind") == "bada" for m in marks), "at": at})      # a second one stands under the first
                 continue
             named = str(e.get("chamke") or e.get("kaato") or e.get("par") or "")
             naam, _ = vastu.named(world, named)

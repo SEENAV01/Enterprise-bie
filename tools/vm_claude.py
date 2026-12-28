@@ -618,10 +618,17 @@ def read_result(stdout: str) -> dict:
             continue
         if isinstance(event, dict):
             events.append(event)
-    result = next((e for e in reversed(events) if e.get("type") == "result"), None)
-    if result is None:
+    results = [e for e in events if e.get("type") == "result"]
+    if not results:
         return {"result": text[-2000:]}
-    result = dict(result)
+    result = dict(results[-1])
+    if len(results) > 1:                                 # a call that went on after a first end (something it had left running came back) says each part's tokens apart: the last alone said 668 of a sitting of 15 minutes (ph32-a, 28 December 2026)
+        usage: dict = {}
+        for one in results:
+            for key, value in (one.get("usage") or {}).items():
+                if isinstance(value, int) and not isinstance(value, bool):
+                    usage[key] = usage.get(key, 0) + value
+        result.update(usage={**(result.get("usage") or {}), **usage}, num_turns=sum(int(e.get("num_turns") or 0) for e in results), sittings=len(results))
     result["turn_log"] = turn_log(events)
     return result
 

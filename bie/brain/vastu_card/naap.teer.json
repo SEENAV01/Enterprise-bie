@@ -84,6 +84,13 @@
    "min": 0,
    "max": 1,
    "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "se_par": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000,
+   "max": 1000000,
+   "kya": "on a number line, the value its tail stands at (a change of place: from there to there)"
   }
  },
  "hisaab": {

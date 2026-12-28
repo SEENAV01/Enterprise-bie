@@ -449,8 +449,8 @@ def picture(name: str) -> Path | None:
 
 
 # ---- drawing ------------------------------------------------------------------------------------------------------------
-STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9, "YL": lambda v: 1e9, "YH": lambda v: -1e9}   # a plain scale, to
-#                                                                        check a card that stands on another
+STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9, "YL": lambda v: 1e9, "YH": lambda v: -1e9, "V": lambda v: 0.0, "KH": lambda v: 0.0}   # a plain scale, to check a
+#                                                                        card that stands on another
 
 
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
@@ -460,11 +460,20 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
     env.update(parent or {})
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
         if spec.get("type") == "text":
-            env[name + "_l"] = float(len(" ".join(tukde(env.get(name)))))
-            env[name + "_m"] = float(max([len(x) for x in tukde(env.get(name))] or [0]))     # its longest piece
+            env[name + "_l"] = float(len(" ".join(tukde(bina_chinh(env.get(name))))))
+            env[name + "_m"] = float(max([len(x) for x in tukde(bina_chinh(env.get(name)))] or [0]))     # its longest piece
     for name, expr in (card.get("hisaab") or {}).items():       # its own worked-out numbers, in order
         env[name] = value(expr, env)
     return env
+
+
+CHINH = {"roshan": "⟦⟧", "halka": "⟬⟭"}      # round one sign of a written line: that sign is lit ("dono equations ka t chamke"), or fades
+CHINH_BINA = re.compile(r"[⟦⟧⟬⟭]")
+
+
+def bina_chinh(text) -> str:
+    """A written line as it is read, without what says which sign of it is lit."""
+    return CHINH_BINA.sub("", str(text or ""))
 
 
 def tukde(text) -> list:
@@ -528,7 +537,9 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
                 got["at"] = [value(x, e) for x in piece["at"]]
                 got["text"] = words(piece["text"], e)
                 if "tukde" in piece:                     # one line of pieces, the lit one (from 1; 0 none) in its own colour
-                    got["tukde"], got["roshan"] = tukde(got["text"]), int(value(piece["tukde"], e) + 0.5)
+                    if CHINH_BINA.search(got["text"]):
+                        got["chinh"] = [[how, sign] for how, (a, b) in CHINH.items() for sign in re.findall(f"{a}([^{b}]*){b}", got["text"])]
+                    got["tukde"], got["roshan"] = tukde(bina_chinh(got["text"])), int(value(piece["tukde"], e) + 0.5)
                     got["text"], got["roshan_rang"] = " ".join(got["tukde"]), colour(piece.get("roshan_rang", "gold"), e)
                 got["size"] = value(piece.get("size", 2.2), e)
                 got["anchor"] = piece.get("anchor", "middle")
@@ -687,7 +698,7 @@ def spot(world: dict, name: str) -> list:
             elif "X" not in maps:
                 return []
             else:
-                at = [maps["X"](p), 0.0]
+                at = [maps["X"](p), maps["V"](p) if "V" in maps else 0.0]
         else:
             at = where(thing["card"], thing["maan"], tail, on)
     except VastuError:

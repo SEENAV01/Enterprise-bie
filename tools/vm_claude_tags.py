@@ -203,9 +203,13 @@ world's pal use that a card can show is in it. A graph and a number line come be
 a chord needs "beech" and "gap" (a tangent is a chord with gap 0); its two ends are dots with "saath" and "kahan"; its interval a
 naap.patti and its triangle a naap.tikona with "saath". A table is given whole: "naam" is its columns' headings and "ikai" their units,
 parted alike ("naam": "Δt | t₁ | t₂", "ikai": "s | s | s"), and every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when the voice says its
-number. A board is given its lines ("p1", "p2"), one formula in each, as the voice comes to them; BIE writes each when it is said. An arrow
+number; a box or a column can be said by the names on the table ("t column, 3τ wali row"). A board is given its lines ("p1", "p2", as many as there are),
+one formula in each, as the voice comes to them; BIE writes each when it is said. A sign or a piece of a written line is lit or fades where it stands ("dono
+equations ka t chamke", "½at² chamke", "v₀t mit jaaye"), and "teeno equations chamkein" lights them together. An arrow
 has a value (below zero it points left) and is never zero long unless the line says zero; "do teer" are two things. A mark (naap.nishan)
-stands on a number line; several points on a graph are several naap.bindu, each with its own "kahan". A second graph has its own axes, and
+stands on a number line. What goes up or down (a ball thrown, a fall, a depth, a level) goes along a naap.rekha with "khadi": 1: the ball is a naap.bindu on
+it, its marks, arrows and bars stand on it too, and no field (naap.maidan) is listed for it; the way it goes is a naap.raasta on that line ("chhaap": 1
+marks its place after every second, and "teeno gaps ke paas label: 1, 3, 5" measures between the marks). Several points on a graph are several naap.bindu, each with its own "kahan". A second graph has its own axes, and
 its lines name those. An everyday example beside a graph is a naap.gaadi on its own naap.rekha. Never say where a thing stands on the
 picture or how wide it is (no x, y, chaudai, size): BIE sets the picture for what is spoken of together. A thing no card shows (a hand, a
 camera, a person) is not listed, and its line goes to a maker. Example:
@@ -349,7 +353,7 @@ def command(task: str, work: Path, *, binary: str, env: dict, session: str = "",
     for path in hold:
         refused += [f"Read(/{path}/**)", f"Read(/{path})"]
     cmd = [binary, "-p", task, "--model", model or vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT,
-           "--output-format", "json",
+           "--output-format", "stream-json", "--verbose",
            "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{work}/**)", f"Write(/{work}/**)", f"Edit(/{work}/**)",
            "--disallowedTools", *refused]

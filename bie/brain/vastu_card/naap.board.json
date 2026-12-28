@@ -112,12 +112,27 @@
    "kya": "the piece lit in that line (from 1; 0 none)",
    "badle": "jalna"
   },
+  "roshan_kai": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 255,
+   "kya": "several lines lit at once: 1 for the first, 2 for the second, 4 for the third ... added up (0 none)",
+   "badle": "jalna"
+  },
   "kata": {
    "type": "number",
    "default": 0,
    "min": 0,
    "max": 8,
    "kya": "the line that is struck out (0 none)"
+  },
+  "kata_kai": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 255,
+   "kya": "several lines struck out at once, counted as roshan_kai"
   },
   "takhta": {
    "type": "number",
@@ -204,6 +219,40 @@
    "op": "on_p"
   },
   {
+   "dohrao": {
+    "i": "i",
+    "n": "panktiyan"
+   },
+   "kab": "mod(floor(roshan_kai / pow(2, i)), 2) >= 1",
+   "rect": [
+    "x0 + 1",
+    "y0 + hh + i * unchai + 0.25",
+    "chaudai - 2",
+    "unchai - 0.5"
+   ],
+   "gol": 0.8,
+   "bhara": 1,
+   "rang": "rang",
+   "op": 0.16
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "panktiyan"
+   },
+   "kab": "mod(floor(roshan_kai / pow(2, i)), 2) >= 1",
+   "rect": [
+    "x0 + 1",
+    "y0 + hh + i * unchai + 0.25",
+    "0.7",
+    "unchai - 0.5"
+   ],
+   "gol": 0.3,
+   "bhara": 1,
+   "rang": "rang",
+   "op": 1
+  },
+  {
    "kab": "panktiyan >= 1",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p1_l)))"
@@ -220,7 +269,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 1",
+   "kab": "((kata == 1) + (mod(floor(kata_kai / 1), 2) >= 1)) * (panktiyan >= 1)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p1_l)))"
    },
@@ -250,7 +299,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 2",
+   "kab": "((kata == 2) + (mod(floor(kata_kai / 2), 2) >= 1)) * (panktiyan >= 2)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p2_l)))"
    },
@@ -280,7 +329,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 3",
+   "kab": "((kata == 3) + (mod(floor(kata_kai / 4), 2) >= 1)) * (panktiyan >= 3)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p3_l)))"
    },
@@ -310,7 +359,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 4",
+   "kab": "((kata == 4) + (mod(floor(kata_kai / 8), 2) >= 1)) * (panktiyan >= 4)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p4_l)))"
    },
@@ -340,7 +389,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 5",
+   "kab": "((kata == 5) + (mod(floor(kata_kai / 16), 2) >= 1)) * (panktiyan >= 5)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p5_l)))"
    },
@@ -370,7 +419,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 6",
+   "kab": "((kata == 6) + (mod(floor(kata_kai / 32), 2) >= 1)) * (panktiyan >= 6)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p6_l)))"
    },
@@ -400,7 +449,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 7",
+   "kab": "((kata == 7) + (mod(floor(kata_kai / 64), 2) >= 1)) * (panktiyan >= 7)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p7_l)))"
    },
@@ -430,7 +479,7 @@
    "rang": "white"
   },
   {
-   "kab": "kata == 8",
+   "kab": "((kata == 8) + (mod(floor(kata_kai / 128), 2) >= 1)) * (panktiyan >= 8)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p8_l)))"
    },

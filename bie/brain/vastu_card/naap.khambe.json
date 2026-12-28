@@ -46,26 +46,50 @@
   "naam1": {
    "type": "text",
    "default": "KE",
-   "max": 10,
+   "max": 12,
    "kya": "the name of quantity 1 (empty: there is none)"
   },
   "naam2": {
    "type": "text",
    "default": "PE",
-   "max": 10,
+   "max": 12,
    "kya": "the name of quantity 2 (empty: there is none)"
   },
   "naam3": {
    "type": "text",
    "default": "",
-   "max": 10,
+   "max": 12,
    "kya": "the name of quantity 3 (empty: there is none)"
   },
   "naam4": {
    "type": "text",
    "default": "",
-   "max": 10,
+   "max": 12,
    "kya": "the name of quantity 4 (empty: there is none)"
+  },
+  "naam1b": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "the second line of the name of quantity 1"
+  },
+  "naam2b": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "the second line of the name of quantity 2"
+  },
+  "naam3b": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "the second line of the name of quantity 3"
+  },
+  "naam4b": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "the second line of the name of quantity 4"
   },
   "rang1": {
    "type": "color",
@@ -145,7 +169,7 @@
  "hisaab": {
   "per": "unchai / max(tak - se, 0.000001)",
   "z": "unchai / 2 + se * per",
-  "g": "mota * 1.55",
+  "g": "max(mota * 1.55, 1.25 * max(max(max(naam1_l, naam2_l), max(naam3_l, naam4_l)), max(max(naam1b_l, naam2b_l), max(naam3b_l, naam4b_l))) + 1)",
   "n": "(naam1_l > 0) + (naam2_l > 0) + (naam3_l > 0) + (naam4_l > 0)",
   "nk": "n + (kul > 0)",
   "L": "0 - (nk - 1) * g / 2",
@@ -190,6 +214,16 @@
    "rang": "rang1"
   },
   {
+   "kab": "(naam1b_l > 0)",
+   "text": "{naam1b}",
+   "at": [
+    "x1",
+    "agar(a < 0, z - 3.6, z + 5.1)"
+   ],
+   "size": 2.1,
+   "rang": "rang1"
+  },
+  {
    "kab": "ank * (naam1_l > 0)",
    "text": "{a|~1}",
    "at": [
@@ -217,6 +251,16 @@
    "at": [
     "x2",
     "agar(b < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang2"
+  },
+  {
+   "kab": "(naam2b_l > 0)",
+   "text": "{naam2b}",
+   "at": [
+    "x2",
+    "agar(b < 0, z - 3.6, z + 5.1)"
    ],
    "size": 2.1,
    "rang": "rang2"
@@ -254,6 +298,16 @@
    "rang": "rang3"
   },
   {
+   "kab": "(naam3b_l > 0)",
+   "text": "{naam3b}",
+   "at": [
+    "x3",
+    "agar(c < 0, z - 3.6, z + 5.1)"
+   ],
+   "size": 2.1,
+   "rang": "rang3"
+  },
+  {
    "kab": "ank * (naam3_l > 0)",
    "text": "{c|~1}",
    "at": [
@@ -281,6 +335,16 @@
    "at": [
     "x4",
     "agar(d < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang4"
+  },
+  {
+   "kab": "(naam4b_l > 0)",
+   "text": "{naam4b}",
+   "at": [
+    "x4",
+    "agar(d < 0, z - 3.6, z + 5.1)"
    ],
    "size": 2.1,
    "rang": "rang4"

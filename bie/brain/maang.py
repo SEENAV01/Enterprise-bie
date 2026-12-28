@@ -23,7 +23,7 @@ GINTI = {"ek": 1, "do": 2, "dono": 2, "donon": 2, "teen": 3, "teeno": 3, "teenon
 KISM = {"graph": ("naap.graph",), "graphs": ("naap.graph",), "tangent": ("naap.jeeva",), "tangents": ("naap.jeeva",), "chord": ("naap.jeeva",), "teer": ("naap.teer",),
         "nishaan": ("naap.nishan", "naap.bindu", "naap.khadi"), "point": ("naap.bindu",), "points": ("naap.bindu",), "gola": ("naap.bindu",), "tikona": ("naap.tikona",),
         "triangle": ("naap.tikona", "naap.kshetra"), "ghadi": ("naap.ghadi", "naap.meter"), "ghadiyan": ("naap.ghadi",), "table": ("naap.talika",), "board": ("naap.board",),
-        "dabba": ("naap.dabba",), "dabbe": ("naap.dabba",), "card": ("naap.board", "naap.dabba", "naap.talika"), "gaadi": ("naap.gaadi",), "gaadiyan": ("naap.gaadi",),
+        "dabba": ("naap.dabba", "naap.gola"), "dabbe": ("naap.dabba", "naap.gola"), "card": ("naap.board", "naap.dabba", "naap.talika"), "gaadi": ("naap.gaadi",), "gaadiyan": ("naap.gaadi",),
         "bhaag": ("naap.bhaag",), "rectangle": ("naap.kshetra",)}
 KITNE = re.compile(rf"(?i)\b({'|'.join(GINTI)})\s+((?:[a-z-]+\s+){{0,3}}?)({'|'.join(KISM)})\b")
 SAB_KA = re.compile(r"(?i)\b(?:teenon?|chaaron?|donon?)\b")
@@ -33,7 +33,7 @@ JHALAK = re.compile(r"(?i)\bkone\s+m(?:ein|e)\b|\bjhalak\b|\bchhaap\w*\b|\bcamer
 RUKE = re.compile(r"(?i)(?:,|;|\baur\b)?\s*(?:chhoti\s+)?(?:ghadi\s*[;,]\s*)?\d+(?:\.\d+)?\s*s\s+(?:ka\s+)?ruk\w*")      # "chhoti ghadi; 3 s ruk": the learner's time to think
 GINNE_KE = re.compile(r"(?i)^\s*(?:tukd|tik\b|baar\b|guna\b|jagah|row|column|pankti|khaan|card|graph|point|hiss|patti|line|nishaan|strip)")
 LIKHO = re.compile(r"(?i)\b(?:label|point|patti|naam-?patti|naam|nishaan|shabd|neeche|upar|paas|par|mein|aage|khadi|leti|board|dabba|card|bhaag|table|lambaai|=)\s*:\s*([^;]+?)(?:\s*;.*)?$")
-CHALE = re.compile(r"(?i)\b(?:chal\w*|hot[aie]|ho|badh\w*|ghat\w*|chamk\w*|ban\w*|aa\w+|jaa\w*|khisk\w*|ruk\w*|dikh\w*|bach\w*)\b")
+CHALE = re.compile(r"(?i)\b(?:chal\w*|hot[aie]|ho|badh\w*|ghat\w*|chamk\w*|ban\w*|aa\w+|jaa\w*|khisk\w*|ruk\w*|dikh\w*|bach\w*|hil(?:e|ein|ta|ti|te|kar)?)\b")
 NUM = re.compile(r"(?<![\w.])[-−+]?\d+(?:\.\d+)?")
 
 
@@ -77,12 +77,18 @@ def _likha(world: dict, scales: bool = False) -> list:
     return out
 
 
+def stands_(world: dict, cards: tuple) -> bool:
+    return any(float(x["maan"].get("dikhe", 1) or 0) and x["card"]["id"] in cards for x in world.values())
+
+
 def kami(p: dict, states: list, written: list) -> list:
     """What one moment asks for and the line never shows. ``states``: the world after each of the line's words."""
     seen, out = RUKE.sub(" ", str(p.get("dikhe") or "")), []
     if not seen or p.get("kriya") == "mitna":
         return out
-    if JHALAK.search(seen):
+    strobe = any(float(x["maan"].get("chhaap") or 0) and float(x["maan"].get("dikhe", 1) or 0) for w in states for x in w.values())      # "har second ek chhaap": its way with a mark after every equal time stands there
+    corner = re.search(r"(?i)\bkone\s+(?:mein|me|ki|ka)\s+(?:\w+\s+)?(gaadi|ghadi|patti)\b", seen)
+    if JHALAK.search(seen) and not (strobe and "chhaap" in JHALAK.search(seen).group(0).lower()) and not (corner and any(stands_(w, KISM.get(corner.group(1).lower(), ())) for w in states)):
         out.append(f"{JHALAK.search(seen).group(0)!r}: a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker")
         return out
     stands = lambda w, cards: [k for k, x in w.items() if float(x["maan"].get("dikhe", 1) or 0) and x["card"]["id"] in cards]
@@ -94,11 +100,14 @@ def kami(p: dict, states: list, written: list) -> list:
     mine = states[-1].get(p.get("cheez")) or {"card": {}, "par": ""}
     for m in AKELA.finditer(seen):
         word = m.group(1).lower()
+        if word in ("dabba", "dabbe", "card") and mine["card"].get("id") == "naap.board" and re.search(r"(?i)\b(?:dabba|dabbe)\b", seen):      # "dabba bane" of an equation: it is boxed by its light
+            continue
         if word == "teer" and ("→" in seen or mine["card"].get("id") == "naap.graph" and re.search(r"(?i)\bax[ei]s\b", seen)):      # the sign itself, or the head an axis has
             continue
         if not any(stands(w, KISM[word]) for w in states) and not NAHI.search(seen) and not any(word in w for _, w, _ in ginti(seen)):
             out.append(f"a {word} is asked for and none stands there: list it, with its card")
     texts = [t for w in states for t in _likha(w)] + written
+    texts += [" ".join(str("⁰¹²³⁴⁵⁶⁷⁸⁹".index(c)) for c in t if c in "⁰¹²³⁴⁵⁶⁷⁸⁹") for t in texts]      # "t² ka chhota 2"
     there = [abs(float(v)) for w in states for v, _, _ in naap_aankh.khade(w)] + [abs(float(q.replace("−", "-").replace("+", ""))) for t in texts for q in NUM.findall(t)]
     ends = [q for w in states for k in stands(w, ("naap.vakra",)) for q in (w[k]["maan"]["se"], w[k]["maan"]["tak"])]
     there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another
