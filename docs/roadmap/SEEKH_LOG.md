@@ -8790,3 +8790,26 @@ the end of a list. The writer's work was saved; the bundle was not written.
 - **Every form run now leaves its raw film** (`kachcha.html` in the run's folder), so the first look comes before any picture, voice or film.
 - **The lesson:** a count made by the code that did the work is a guess. It is worth telling only after somebody has looked.
 - **Limits:** one heading. The headings of six tables were put in by Claude for this measurement; the next run asks the writer for them. The other 35 lines wait for the writer's second look or a maker. Maturity: IMPLEMENTED.
+
+## 28 December 2026, 07:00: BIE's fourth model: what pushes and pulls gives how things move
+
+**From:** the seventh task of another AI (GPT-6.3 Astra), 97 forms and an engine, read, run again and checked by Claude. Its idea is taken, not its code: a teacher says who pushes whom and what touches what, and code finds
+the motion, the moment of every hit and the length of every arrow. BIE had this nowhere: `gati` holds a motion that somebody wrote.
+
+**What is new:** `bie/brain/saancha/bal.py` (`bie.bal/1`). Every touch and hold is a row of one small set of equations, solved together at each step, with "a surface only pushes, a cord only pulls".
+
+| | Astra's engine | BIE's |
+| --- | --- | --- |
+| Touches at one moment | one | any number: boxes pushed in a row, a row of balls, a box on a moving floor |
+| Holds | a straight cord, a straight guide | also a cord over a pulley, wound on a wheel, slack or cut; a rod; a hinge; a ladder's foot and head |
+| A missing field | `KeyError` in 835 of 9,267 spoiled forms | a sentence: which field, of which thing, what is wanted |
+
+- **Measured:** its 97 forms were turned into BIE's by a small program and both engines asked where each thing is at some 60 moments: the largest difference is 0.0003 % of the path. In the three forms where it shows (a spring), the
+  formula agrees with BIE's. No true form was doubted. 4,000 fields spoiled at random: 1 crash, mended.
+- **The answers in the tests are formulas**, none taken from the other engine: thrown ball, bounce, slope, rolling, pulley, trolley, loop and slack cord, hinge, ladder, flywheel, bumper, firework, falling drop.
+- **Two faults found by this comparison in BIE's first draft:** friction turned a wheel the wrong way (a rolling disc was 1.8 m off), and a thing that broke vanished from the moments before it broke.
+- **It refuses what cannot be known:** a ladder with friction at both ends, or a box on three feet: how much each carries is not decided by the laws; the model says so in place of giving a number.
+- **The finding that saves the most work:** of 177 ideas in the four books that need such a model, 65 were "half". By Claude's reading about 40 of those have their physics already; what is missing is its companion on the screen: energy bars, momentum bars, a
+  race of two. Cards for these open more than another engine would.
+- **Limits:** joined to no stage yet: no film, game or note asks it. No spin about a changing shape (a skater pulling in the arms), no three axes, no bending. The other engine's forms are kept out of this repository: they are the answer key for BIE's own
+  writer. Maturity: IMPLEMENTED.
