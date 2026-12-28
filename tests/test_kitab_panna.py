@@ -1,0 +1,174 @@
+"""A page of the Living Book whose picture goes with the reading (28 December 2026). BIE's notes of 11.6.3a were sent back on
+3 December; Astra's task 9 found that the words were read equally well in both pages, so what changed here is the page."""
+import base64
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import kachcha_film  # noqa: E402
+
+from bie.brain import kitab_panna as kp  # noqa: E402
+
+FILM = {"shots": [
+    {"id": "s1", "title": "Dil", "sentences": [{"roman": "Dil ke daayein atrium mein sharir ka khoon aata hai."}, {"roman": "Ventricle use dabaakar aage bhejta hai."}]},
+    {"id": "s2", "title": "Phephda", "sentences": [{"roman": "Phephdon ki alveoli mein khoon oxygen leta hai."}]},
+    {"id": "s3", "title": "Harvey", "sentences": [{"roman": "William Harvey ne 1628 mein khoon ka chakkar likha."}]},
+    {"id": "s4", "title": "Dil phir se", "visual": {"same_as": "s1"}, "sentences": [{"roman": "Valve khoon ko ulta nahi jaane deta."}]},
+    {"id": "s5", "title": "Bina chitra", "sentences": [{"roman": "Yeh line kisi chitra par nahi hai."}]}]}
+PICTURES = {"s1": "dil", "s2": "phephda", "s3": "harvey"}
+HISSE = {"dil": [{"naam": "Daayan atrium", "box": [10, 10, 40, 40], "aur": ["atrium"]}, {"naam": "Ventricle", "at": [60, 70], "aur": []}, {"naam": "Dil", "box": [5, 5, 95, 95], "aur": []}],
+         "harvey": [{"naam": "William Harvey", "box": [30, 5, 60, 60], "aur": ["Harvey"], "insaan": True}]}
+NOTES = {"cards": [{"label": "Khoon ka raasta", "text": "Sharir se lauta khoon atrium mein jama hota hai; phir ventricle use zor se dabaata hai."},
+                   {"label": "Oxygen", "text": "Khoon alveoli se oxygen leta hai. Bas."},
+                   {"label": "Khoj", "text": "Yeh chakkar 1628 mein William Harvey ne samjhaya."}],
+         "scene": [{"who": "Dev", "line": "Khoon ulta kyon nahi jaata?"}, {"who": "Teacher", "line": "Valve use ulta nahi jaane deta."}],
+         "remember": "Atrium → Ventricle → Alveoli; yahi kram",
+         "check": {"question": "Khoon oxygen kahan leta hai?", "choices": ["Atrium mein", "Alveoli mein"], "correct": 1, "explanation": "Alveoli ki patli deewar se."}}
+
+
+def made(**more):
+    return kp.panna(copy.deepcopy(NOTES), kp.drishya_film(FILM, PICTURES, HISSE), heading="18.4", sawaal="Khoon ek hi chakkar mein kyon ghoomta hai?", **more)
+
+
+def pair(p):
+    return {q["text"]: (q["drishya"], q["hisse"], q["kyun"]) for r in p["rows"] for q in r["lines"]}
+
+
+class TheMatch(unittest.TestCase):
+    def test_a_sentence_is_read_with_the_films_own_moment_and_the_part_it_names(self):
+        got = pair(made())
+        self.assertEqual(got["Sharir se lauta khoon atrium mein jama hota hai;"][:2], ("dil", ["Daayan atrium"]))
+        self.assertEqual(got["phir ventricle use zor se dabaata hai."][:2], ("dil", ["Ventricle"]))
+        self.assertEqual(got["Khoon alveoli se oxygen leta hai."][0], "phephda")
+        self.assertEqual(got["Yeh chakkar 1628 mein William Harvey ne samjhaya."][:2], ("harvey", ["William Harvey"]))
+        self.assertEqual(got["Valve use ulta nahi jaane deta."][0], "dil")        # said over the same picture in a later shot
+
+    def test_a_word_or_two_keeps_the_picture_but_a_step_to_remember_has_its_own(self):
+        got = pair(made())
+        self.assertEqual(got["Bas."], ("phephda", [], "chhota"))
+        self.assertEqual([got[k][0] for k in ("Atrium", "Ventricle", "Alveoli")], ["dil", "dil", "phephda"])
+
+    def test_a_sentence_about_nothing_in_the_film_is_told_and_changes_nothing(self):
+        notes = copy.deepcopy(NOTES)
+        notes["cards"][1]["text"] = "Khoon alveoli se oxygen leta hai. Kidney peshaab chhaanti hai, yeh alag kahani hai."
+        p = kp.panna(notes, kp.drishya_film(FILM, PICTURES, HISSE))
+        self.assertEqual(pair(p)["Kidney peshaab chhaanti hai, yeh alag kahani hai."], ("phephda", [], "pichhla"))
+        self.assertIn("Kidney", " ".join(kp.problems(p)))
+
+    def test_a_number_is_whole_and_known_by_its_value(self):
+        # 2.2's note "Row 1: t₁ = 3.0 s" went to the film's second row: 3.5 had been read as a 3 and a 5
+        self.assertEqual(kp.tokens("t₁ = 3.5 s, Δt = 5.0 s"), ["t1", "3.5", "δt", "5"])
+        self.assertNotEqual(kp.tokens("3.84000002"), kp.tokens("3.84"))
+        rows = [{"id": n, "kind": "card", "lines": [t], "hisse": []} for n, t in (("ek", "Pehli row dekho: Δt = 2.0 s, toh t₁ = 3.0 s aur t₂ = 5.0 s."), ("do", "Doosri row mein Δt = 1.0 s hai, toh t₁ = 3.5 s aur t₂ = 4.5 s."))]
+        self.assertEqual(kp.chuno(["Row: t₁ = 3.0 s, t₂ = 5.0 s."], rows)[0]["drishya"], "ek")
+
+    def test_the_smaller_of_two_parts_is_lit(self):
+        hisse = kp.drishya_film(FILM, PICTURES, HISSE)[0]["hisse"]
+        self.assertEqual(kp.alag(["Dil", "Daayan atrium"], hisse), ["Daayan atrium"])
+        self.assertEqual(kp.alag(["Daayan atrium", "Ventricle"], hisse), ["Daayan atrium", "Ventricle"])
+
+    def test_the_opening_question_never_stands_over_a_chance_picture(self):
+        first = made()["rows"][0]["lines"][0]
+        self.assertTrue(first["kitna"] >= kp.SAAF or (first["kyun"], first["drishya"]) == ("jawab ki shuruaat", "dil"), first)
+        far = kp.panna(NOTES, kp.drishya_film(FILM, PICTURES, HISSE), sawaal="Machhli paani mein saans kaise le?")["rows"][0]["lines"][0]
+        self.assertEqual((far["kyun"], far["drishya"]), ("jawab ki shuruaat", "dil"))
+
+    def test_a_map_of_the_film_stage_gives_the_parts(self):
+        self.assertEqual(kp.hisse_of_map({"at": {"A": [5, 6], "B": [7, 8]}, "areas": {"B": {"box": [1, 2, 3, 4]}}}), [{"naam": "A", "at": [5, 6]}, {"naam": "B", "at": [7, 8], "box": [1, 2, 3, 4]}])
+
+    def test_problems_names_what_a_reader_would_miss(self):
+        film = copy.deepcopy(FILM)
+        film["shots"].append({"id": "s9", "title": "Darwaza", "sentences": [{"roman": "Darwaza band hai."}]})
+        p = kp.panna(NOTES, kp.drishya_film(film, {**PICTURES, "s9": "darwaza"}, HISSE))
+        self.assertIn("pictures of the film that no sentence is read with: darwaza", kp.problems(p))
+        script = ["Sharir se lauta khoon atrium mein jama hota hai, phir ventricle ki baari aati hai aur woh dabta hai."]
+        self.assertTrue(any("script's words" in x for x in kp.problems(p, script)))
+
+    def test_no_picture_is_refused(self):
+        for f in (lambda: kp.panna(NOTES, []), lambda: kp.panna_soch([], []), lambda: kp.page(made(), tasveeren={"dil": "x"})):
+            with self.assertRaises(kp.PannaError):
+                f()
+
+
+class FromTheLineForm(unittest.TestCase):
+    BAATEIN = [{"point": "k1", "shart": "Sirf seedhi sadak par.", "kyun": [{"n": 1, "baat": "Chord do pal ke beech ka slope hai."}], "galat": [{"soch": "Camera hi sadak hai.", "sach": "Camera sirf dekhta hai."}],
+                "notes": [{"khaana": "seedhi baat", "kya": "Chord AB do pal jodti hai."}, {"khaana": "table", "kya": "Δt | x | v: 2.0 → 3.92; 1.0 → 3.86."}]}]
+
+    def made(self):
+        from tests.test_kachcha_film import LINES, run
+        tags, got = run()
+        films = [kachcha_film.scenes("h2-2x", "2.2x", LINES, tags, got)]
+        return films, kp.panna_soch(self.BAATEIN, kp.drishya_soch(films, {"h2-2x": ["k1"] * len(LINES)}), heading="2.2", sawaal="Chord kya batati hai?")
+
+    def test_the_forms_own_words_make_the_page_and_a_line_code_could_not_write_is_no_picture(self):
+        films, p = self.made()
+        self.assertEqual([d["id"] for d in p["drishya"]], ["h2-2x:1"])
+        self.assertEqual([r["kism"] for r in p["rows"]], ["shuru", "card", "table", "kyun", "galat"])
+        self.assertEqual((p["rows"][1]["shart"], p["rows"][2]["lines"][0]["text"]), ("Sirf seedhi sadak par.", self.BAATEIN[0]["notes"][1]["kya"]))
+        with self.assertRaises(kp.PannaError):
+            kp.page(p)
+        self.assertEqual(kp.jawab_of(self.BAATEIN[0]["notes"][1]["kya"]), "3.92, 3.86.")        # 2.2's own table first stood over an empty one
+
+    def test_the_page_draws_with_the_film_players_own_code(self):
+        films, p = self.made()
+        page = kp.page(p, films=films, code=kachcha_film.player_code())
+        self.assertIn(kachcha_film.player_code(), page)
+        self.assertNotIn("@@", page)
+
+
+def picture(colour):
+    return "data:image/svg+xml;base64," + base64.b64encode(f"<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'><rect width='1600' height='900' fill='{colour}'/></svg>".encode()).decode()
+
+
+class InTheBrowser(unittest.TestCase):
+    def test_the_picture_goes_with_the_reading_and_the_named_part_is_seen(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        films, soch = FromTheLineForm().made()
+        pages = {"tasveer": kp.page(made(), tasveeren={"dil": picture("#a33"), "phephda": picture("#39a"), "harvey": picture("#777")}), "card": kp.page(soch, films=films, code=kachcha_film.player_code())}
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as play:
+            try:
+                browser = play.chromium.launch()
+            except Exception as exc:
+                raise unittest.SkipTest(f"no browser here: {exc}")
+            faults, asked = [], []
+            for name, html in pages.items():
+                path = Path(tmp) / f"{name}.html"
+                path.write_text("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>" + html, encoding="utf-8")
+                for w, h in ((1480, 924), (390, 844), (844, 390)):
+                    tab = browser.new_page(viewport={"width": w, "height": h})
+                    tab.emulate_media(reduced_motion="reduce")
+                    tab.on("pageerror", lambda e: faults.append(str(e)))
+                    tab.on("request", lambda r: asked.append(r.url) if not r.url.startswith(("file:", "data:")) and "fonts.g" not in r.url else None)
+                    tab.goto(path.as_uri())
+                    tab.wait_for_function("() => window.PANNA && document.querySelector('.cam.on')")
+                    n = tab.evaluate("() => PANNA.seq.length")
+                    for i in range(n):
+                        tab.evaluate("i => PANNA.go(i, true)", i)
+                        tab.wait_for_timeout(60)
+                        got = tab.evaluate("""() => { const m = document.getElementById('manch').getBoundingClientRect(), k = document.getElementById('kitab').getBoundingClientRect(), side = k.left > 40,
+                            free = side ? [0, 0, k.left, m.bottom] : [0, 0, m.right, k.top + 8], q = PANNA.seq[PANNA.at()], on = document.querySelector('.cam.on');
+                            return {lit: document.querySelectorAll('.ab').length, want: (q.q.hisse || []).length, wide: document.documentElement.scrollWidth <= innerWidth,
+                                    drawn: !!on.querySelector('img, .things'),
+                                    names: [...on.querySelectorAll('.roshni text')].map(t => { const b = t.getBoundingClientRect(); return b.left >= free[0] - 1 && b.top >= free[1] - 1 && b.right <= free[2] + 1 && b.bottom <= free[3] + 1; })}; }""")
+                        self.assertEqual((got["lit"], got["wide"], got["drawn"]), (1, True, True), (name, w, i))
+                        self.assertEqual(got["names"], [True] * got["want"], (name, w, i))
+                    if name == "tasveer":
+                        tab.evaluate("() => PANNA.go(0, true)")
+                        tab.wait_for_timeout(800)
+                        seen = tab.evaluate("async () => { const k = document.getElementById('kitab'), s = new Set(); for (let y = 0; y < k.scrollHeight; y += 60) { k.scrollTop = y; await new Promise(r => setTimeout(r, 30)); s.add(PANNA.seq[PANNA.at()].q.drishya); } return [...s]; }")
+                        self.assertEqual(sorted(seen), ["dil", "harvey", "phephda"])       # reading on is enough; nothing has to be tapped
+                    tab.close()
+            browser.close()
+        self.assertEqual((faults, asked), ([], []))
+
+
+if __name__ == "__main__":
+    unittest.main()
