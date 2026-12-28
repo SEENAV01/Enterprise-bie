@@ -956,6 +956,11 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             start = hilao(world, name, one.get("se"), model, whose) if one.get("se") and not isinstance(one.get("tak"), dict) else {}
             if start is None and act == "aana-jaana":
                 why.append(f"{word!r}: {name} from {one.get('se')!r}: code cannot read where from")
+            if act == "aana-jaana" and card in ("naap.gaadi", "naap.bindu") and "maan" in tak and world[name]["par"] and world[world[name]["par"]]["card"]["id"] == "naap.rekha":
+                road = world[world[name]["par"]]["maan"]
+                wide, far = abs(float(road["tak"]) - float(road["se"])), abs(float(tak["maan"]) - float((start or {}).get("maan", world[name]["maan"]["maan"])))
+                if 0 < far < 0.04 * wide:                # "gaadi chal rahi hai" over a car that goes 0.64 m of 20: it stood still for the eye (2.2c line 7)
+                    why.append(f"{word!r}: {name} goes {far:.3g} on a scale {wide:g} long: it is not seen to move; let it go farther, or give it a nearer scale")
             its = name if card in CHORDS else _refs(world, name) if card == "naap.bindu" and _end(world, name) else ""
             if its and not tak and act != "mitna" and not world[its]["maan"].get("dikhe") and \
                     any(abs(float(world[its]["maan"][k]) - v) > 1e-9 for k, v in chords[its].items()):

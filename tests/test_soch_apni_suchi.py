@@ -141,6 +141,12 @@ class SochaHua(unittest.TestCase):
         self.assertEqual([round(at[n]["Gola"]["maan"], 4) for n in (1, 2, 3, 4)], [17.28, 0.64, 5.12, 10.0])
         self.assertEqual([at[n]["Velocity teer"]["dikhe"] for n in (3, 4)], [1, 0])
 
+    def test_a_move_too_small_to_see_is_no_move(self):
+        road = [{"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 0, "tak": 20, "kadam": 5, "naam": "x (m)"}}, {"naam": "Gaadi", "card": "naap.gaadi", "par": "Sadak", "gati": "gaadi", "maan": {"maan": 0}}]
+        for far, told in (("0.64 m", True), ("6 m", False)):
+            _, left, _ = film([("Gaadi chal rahi hai", pal("chal", "Gaadi", "aana-jaana", "gaadi chale", se="0 m", tak=far))], road)
+            self.assertEqual("not seen to move" in " ".join(left.get(1) or []), told)
+
     def test_an_interval_said_to_be_about_a_moment_keeps_its_middle(self):
         line = [{"naam": "Samay", "card": "naap.rekha", "maan": {"se": 2.5, "tak": 5.5, "kadam": 0.5, "naam": "t (s)"}}, {"naam": "Patti", "card": "naap.patti", "par": "Samay", "maan": {"shuru": 3.0, "lambai": 2.0, "naam": "Δt", "ikai": "s"}}]
         _, _, at = film([("4 s ke dono taraf barabar interval lo", pal("interval", "Patti", "dikhna", "patti")), ("4 s ke dono taraf ab Δt = 0.5 s hai", pal("Δt = 0.5 s", "Patti", "roop badalna", "patti sikude", tak="Δt = 0.5 s"))], line)

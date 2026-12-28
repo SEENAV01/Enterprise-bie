@@ -1,5 +1,4 @@
 """Threads (bie/brain/saancha/taar.py): a picture's number runs as the model's motion runs, in Python and in the film's player."""
-import json
 import sys
 import unittest
 from math import sin

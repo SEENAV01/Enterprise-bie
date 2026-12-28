@@ -8813,3 +8813,33 @@ the motion, the moment of every hit and the length of every arrow. BIE had this 
   race of two. Cards for these open more than another engine would.
 - **Limits:** joined to no stage yet: no film, game or note asks it. No spin about a changing shape (a skater pulling in the arms), no three axes, no bending. The other engine's forms are kept out of this repository: they are the answer key for BIE's own
   writer. Maturity: IMPLEMENTED.
+
+## 28 December 2026, 08:15: the table's headings by the writer, and a moving thing that moves as its motion does
+
+**The run:** `ph29-a-soch-22-suchi` (9.2 minutes; 42 thousand output tokens, ph28 101 thousand, ph27 206 thousand). BIE's writer mended eight places and named the columns of the six tables; nothing in the form is Claude's any more. It passed its own
+checks in two rounds and left its raw film.
+
+**Code called 155 of 173 lines done, and again the count was wrong.** Every line was drawn in the film's player and read beside the script; then only the lines a mend had changed were looked at again (`farq`: two sets of photographs compared).
+
+| What was seen | Cause | Now |
+| --- | --- | --- |
+| "Har interval ka beech 4.0 s" over a bar that shrank to its left end | only its length was changed | an interval said to be about a moment keeps its middle, in every frame between too (`sthir` in the card) |
+| "Kya agli row mein theek wahi value aayegi?" over that row with its answer in it | the table was listed whole | a row the form brings on a later line is not there before it |
+| "3.840002 aata hai" over 3.8400 | the two are near, so the number counted as shown | the box says it in full, then rounds it; a number with three decimals or more counts only when it is written |
+| A stopwatch at 0 s over a ball where it is at 4 s; an arrow of 10 m/s carried on to 4 s, where it is 20 | each thing kept its own last value | a stopwatch, an upright line and what moves are at one moment; an arrow leaves with the moment it belonged to |
+| "v = lim" standing under "v = lim(Δt→0) Δx/Δt" for four lines | a piece was written as a new line | it is that line's beginning, and lights it |
+| "average thoda sa upar hi rehta hai": 3.84000002 on 3.84; "gaadi chal rahi hai": 0.64 m on a road of 20 m | nothing asked whether the eye can see it | said as not done, with the reason |
+
+- **The count now: 151 of 173** by the same rule that gave 138 on the last run. By Claude's eye three of the 151 are weak (2.2c 10, 13 and 14, as before). Four of the 22 left over look right on the screen (2.2b 24 and 30, 2.2g 11 and 20) and are kept as not done.
+  The film stage's own check finds nothing wrong in the 151 and all of them become the film's form with no gap.
+
+**The larger fault, found on the way: nothing on BIE's screen moved as its motion says.** Every number in the player started slowly, was fastest in the middle and stopped slowly. A car of constant velocity had a slow start and a slow end; the car
+of x = 0.08 t³, which is fastest where it ends, came to rest gently. The voice taught one motion and the picture another, and no check of numbers could see it, because both ends were right.
+
+- **Now:** a model's answer goes to the picture as a thread (`bie/brain/saancha/taar.py`): moments, values and slopes, with the one cubic between two of them, exact up to t³. A car runs on its own motion's thread, a clock and a
+  curve being drawn go evenly, so all of them are at one moment in every frame. Two to ten knots hold each of the 33 motions of 2.1, 2.2 and 2.4. Python and the player read the same thread, held together by a test.
+- **`bie/brain/bal_drishya.py`** lays a run of forces (`bal`) out in the thing cards by that thread: the place in metres, the things, their arrows and the arrows' parts, their way with marks at equal times, energy and momentum bars with their total, live
+  numbers in a row of their own. Five new cards: `naap.maidan`, `naap.gola`, `naap.raasta`, `naap.khambe`, `naap.ank`. A run of three seconds is under 5 KB. These are the companions that about 40 of the 65 half-done ideas waited for.
+- **Tried on six models of Claude's own**, photographed at three moments each, mended and photographed again: a bouncing ball, a throw, a hit, a heavy and a light ball, a wheel that slides and then rolls, a thing that breaks.
+- **Limits:** no film has been built this way. `bal_drishya` is asked by no stage: a writer's form cannot ask for it yet. The velocity arrow of a car that is shown while it moves still changes by the old way. Maturity: the thread is TECHNICALLY
+  VERIFIED on 2.2's form in the player; `bal_drishya` is IMPLEMENTED.
