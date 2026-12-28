@@ -317,6 +317,8 @@ def faasla(world: dict, naam: str, one: dict, model: dict | None, whose: str) ->
     par = world.get(thing["par"] or "") or {"card": {}, "maan": {}}
     if thing["card"]["id"] != "naap.teer" or par["card"].get("id") != "naap.rekha" or _dhuri_ikai(par["maan"].get("naam")) != str(thing["maan"].get("ikai") or "~"):
         return None
+    if soch_film.wahi_naap(par["maan"].get("naam"), thing["maan"].get("naam")):      # the scale's own quantity: "se +3, tak +5" is what it becomes, not where it lies
+        return None
     def jagah(text):
         got = hilao(dict(world, _={"card": {"id": "naap.nishan"}, "par": thing["par"], "jod": {}, "maan": {"maan": 0.0}}), "_", text, model, whose) if str(text or "").strip() else None
         return (got or {}).get("maan")
@@ -1179,6 +1181,8 @@ def teer_kaise(world: dict, name: str, one: dict, act: str, tak: dict, model: di
     if want[True] == want[False] or int(float(world[name]["maan"].get("disha") or 0)) % 180:      # nothing said, both said, or it does not lie level
         return name, {}, []
     to_left = want[True]
+    if tak.get("maan") and (float(tak["maan"]) < 0) == to_left:      # "tak −2 m s⁻¹, palat kar": this very arrow turns, whichever other one points that way now (2.3d line 40)
+        return name, {}, []
     if left(name) == to_left and float(world[name]["maan"]["maan"]):
         return name, {}, []
     if ways(to_left):
@@ -1918,7 +1922,10 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 continue
             if card == "naap.teer" and not tak and act != "mitna" and world[name]["jod"].get("per"):
                 its_ = next((q for q in reversed(moments) if q["cheez"] in world and world[q["cheez"]]["card"]["id"] in ("naap.gaadi", "naap.bindu") and world[q["cheez"]]["par"] == world[name]["par"] and q["kriya"] == "aana-jaana" and "maan" in (q.get("tak") or {})), None)
-                if its_ and abs(float(its_["tak"]["maan"]) - float(world[name]["maan"]["se_par"])) > 1e-9:
+                from_ = next((faasla(world, name, p, model, whose) for p in row.get("pal") or [] if its_ and p.get("cheez") == its_["cheez"] and p.get("se") and p.get("tak")), None) if not world[name]["maan"].get("naam") else None
+                if from_:                              # the step a dot has just made, by an arrow with no name: from where it stood to where it is
+                    tak = from_
+                elif its_ and abs(float(its_["tak"]["maan"]) - float(world[name]["maan"]["se_par"])) > 1e-9:
                     tak = {"maan": round(float(its_["tak"]["maan"]) - float(world[name]["maan"]["se_par"]), 10)}
             if card == "naap.teer":
                 name, more, wrong = teer_kaise(world, name, one, act, tak, model, whose)
