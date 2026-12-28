@@ -1,0 +1,1273 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 136390,
+    "output_tokens": 668
+   },
+   "minutes": 15.2,
+   "problems": 293,
+   "reply": "s not in `kosh.json`:** some measuring worlds use helper names, such as the A, B, C marks on Fig 2.6 and the \"Odd 3\" to \"Odd 11\" dots. Some helpers, such as \"Board\", appear in more than one world within one film.\n\n`banavat.json` is empty, because this heading does not open up the inside of anything."
+  },
+  {
+   "round": 1,
+   "turns": 45,
+   "usage": {
+    "input_tokens": 2832522,
+    "output_tokens": 12515
+   },
+   "minutes": 1.7,
+   "problems": 153,
+   "reply": "s \"har second 5 m/s kam\".\n  - Lines 1, 6, 12, 15, 23, 38 and 39 now say what wahi, yahi, isi and dono point at.\n- **Film b:**\n  - Lines 8, 19 and 24 now say what dono points at.\n  - Line 11's word is now \"velocity v\", which is in the line.\n  - Lines 13 and 21 have their moments back in spoken order."
+  },
+  {
+   "round": 2,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 198906,
+    "output_tokens": 392
+   },
+   "minutes": 1.6,
+   "problems": 83,
+   "reply": ":** film d line 35 is now two maan rows, 1 s and 3 s.\n- **Film e line 19:** the moment's word is now \"symbol\", because ∫ is not a word in the line.\n- **One change beyond the list:** in film c's soch, I also replaced \"mudi\" in the k5 game step, since it is the same kind of word you flagged elsewhere."
+  },
+  {
+   "round": 3,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 217157,
+    "output_tokens": 517
+   },
+   "minutes": 1.9,
+   "problems": 8,
+   "reply": " i, removed `\"ank\": true` and roop from the free-fall world. In soch j, changed \"khadi\" to vertical in the k22 game.\n\nThese may still come back:\n- **\"leti tangent\":** soch i still says this in the k20 game's maths step.\n- **Ball in the Fig 2.6 world:** in films g and h it still has `\"roop\": \"gend\"`."
+  }
+ ],
+ "film": "h2-4",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.4",
+ "bina_gati": {
+  "lines": 81,
+  "chhoote": {
+   "2.4-k18 line 14": [
+    "6400 km"
+   ],
+   "2.4-k24 line 1": [
+    "34 m",
+    "50 m"
+   ],
+   "2.4-k24 line 5": [
+    "50 m"
+   ],
+   "2.4-k24 line 6": [
+    "6.3 m/s²"
+   ],
+   "2.4-k26 line 8": [
+    "0.043 s"
+   ],
+   "2.4-k26 line 11": [
+    "0.3 second"
+   ]
+  }
+ },
+ "soch": {
+  "h2-4a": {
+   "lines": 45,
+   "ankahi": 29,
+   "pal": 101,
+   "maan": 12,
+   "chhupe": 1,
+   "kise": 7,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 2,
+   "notes": 7
+  },
+  "h2-4b": {
+   "lines": 34,
+   "ankahi": 12,
+   "pal": 63,
+   "maan": 1,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h2-4c": {
+   "lines": 35,
+   "ankahi": 11,
+   "pal": 67,
+   "maan": 9,
+   "chhupe": 1,
+   "kise": 4,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 8
+  },
+  "h2-4d": {
+   "lines": 38,
+   "ankahi": 24,
+   "pal": 79,
+   "maan": 5,
+   "chhupe": 0,
+   "kise": 9,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 2,
+   "notes": 8
+  },
+  "h2-4e": {
+   "lines": 34,
+   "ankahi": 13,
+   "pal": 63,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 5,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  },
+  "h2-4f": {
+   "lines": 31,
+   "ankahi": 10,
+   "pal": 58,
+   "maan": 8,
+   "chhupe": 2,
+   "kise": 6,
+   "kyun": 6,
+   "galat": 6,
+   "khel": 2,
+   "notes": 9
+  },
+  "h2-4g": {
+   "lines": 46,
+   "ankahi": 27,
+   "pal": 99,
+   "maan": 9,
+   "chhupe": 5,
+   "kise": 7,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 10
+  },
+  "h2-4h": {
+   "lines": 43,
+   "ankahi": 15,
+   "pal": 91,
+   "maan": 5,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 10
+  },
+  "h2-4i": {
+   "lines": 41,
+   "ankahi": 10,
+   "pal": 92,
+   "maan": 5,
+   "chhupe": 1,
+   "kise": 6,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 8
+  },
+  "h2-4j": {
+   "lines": 43,
+   "ankahi": 17,
+   "pal": 95,
+   "maan": 3,
+   "chhupe": 0,
+   "kise": 2,
+   "kyun": 2,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  },
+  "h2-4k": {
+   "lines": 30,
+   "ankahi": 13,
+   "pal": 60,
+   "maan": 9,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  },
+  "h2-4l": {
+   "lines": 43,
+   "ankahi": 10,
+   "pal": 82,
+   "maan": 4,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 6,
+   "khel": 3,
+   "notes": 10
+  }
+ },
+ "karo": {
+  "h2-4a": {
+   "naapne": 32,
+   "bane": 16,
+   "baaki": {
+    "1": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "3": [
+     "'graph ke neeche': Patli pattiyan up to 'line ke neeche poora, O se D': code cannot read how far"
+    ],
+    "9": [
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label",
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "11": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "22": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "23": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "24": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "25": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "27": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "28": [
+     "'direction bhi': a gaadi is asked for and none stands there: list it, with its card"
+    ],
+    "29": [
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "30": [
+     "'uniform acceleration': Speedometer stands at zero and nobody says zero: give its value in tak",
+     "the words '0' of Speedometer are too small to read (0.98 of 100 across, at least 1)"
+    ],
+    "32": [
+     "the words '0' of Tiki sui ka speedometer are too small to read (0.79 of 100 across, at least 1)"
+    ],
+    "35": [
+     "Displacement teer leaves the picture"
+    ],
+    "38": [
+     "Displacement teer leaves the picture"
+    ],
+    "39": [
+     "'dono alag': 10 m, 30 m is asked for and nothing stands there or is written: say it in tak",
+     "Displacement teer leaves the picture"
+    ]
+   }
+  },
+  "h2-4b": {
+   "naapne": 34,
+   "bane": 14,
+   "baaki": {
+    "2": [
+     "'neeche ka area': Patli pattiyan up to 'line ke neeche poora': code cannot read how far"
+    ],
+    "10": [
+     "'seedhi line': Line AB up to 'Point B': code cannot read how far"
+    ],
+    "13": [
+     "'barabar badh rahi': Line AB up to 'Point B': code cannot read how far"
+    ],
+    "14": [
+     "'dashed line seedhi neeche': B ki dashed line up to 'time axis': code cannot read how far"
+    ],
+    "18": [
+     "'rectangle OACD': Rectangle OACD up to 'O, A, C, D tak poora': code cannot read how far",
+     "'triangle ABC': Triangle ABC up to 'A, B, C tak poora': code cannot read how far"
+    ],
+    "20": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "21": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "v − v₀ teer runs over the words 'v₀ = 0 ' of v₀ ki dashed line"
+    ],
+    "22": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "Rectangle OACD runs over the words 'v − v₀ = 5 m' of Triangle ABC",
+     "Patli pattiyan runs over the words 'v − v₀ = 5 m' of Triangle ABC"
+    ],
+    "23": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "Rectangle OACD runs over the words 'v − v₀ = 5 m' of Triangle ABC",
+     "Patli pattiyan runs over the words 'v − v₀ = 5 m' of Triangle ABC"
+    ],
+    "24": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "Rectangle OACD runs over the words 'v − v₀ = 5 m' of Triangle ABC",
+     "Patli pattiyan runs over the words 'v − v₀ = 5 m' of Triangle ABC"
+    ],
+    "25": [
+     "'equation (2.5)': a dabba is asked for and none stands there: list it, with its card",
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "26": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "27": [
+     "'triangle ki height': v − v₀ teer up to 'label: at': code cannot read how far",
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "28": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "29": [
+     "'(2.6)': a dabba is asked for and none stands there: list it, with its card",
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "30": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "31": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "Rectangle OACD runs over the words 'v − v₀ = 5 m' of Triangle ABC",
+     "Patli pattiyan runs over the words 'v − v₀ = 5 m' of Triangle ABC"
+    ],
+    "32": [
+     "'t ka square': 2 is asked for and nothing stands there or is written: say it in tak",
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ],
+    "33": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other",
+     "Fig 2.5 ke axes lies on Board",
+     "Rectangle OACD runs over the words 'v − v₀ = 5 m' of Triangle ABC",
+     "Patli pattiyan runs over the words 'v − v₀ = 5 m' of Triangle ABC"
+    ],
+    "34": [
+     "Rectangle OACD: '40 s' and Patli pattiyan: '40 s' stand on each other"
+    ]
+   }
+  },
+  "h2-4c": {
+   "naapne": 35,
+   "bane": 23,
+   "baaki": {
+    "1": [
+     "'v–t graph': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "3": [
+     "nahi dikha: gaadi ka x (117.5) screen par kahin padha nahi jaata"
+    ],
+    "7": [
+     "nahi dikha: gaadi ka x (140) screen par kahin padha nahi jaata"
+    ],
+    "8": [
+     "'shuru ki speed ko time se guna': 80 m ka rectangle up to '0 s se 4 s, 20 m/s tak': code cannot read how far"
+    ],
+    "25": [
+     "'pehle aadhe time': Upar ka triangle up to '0 s se 2 s': code cannot read how far"
+    ],
+    "26": [
+     "'barabar kat gaye': Upar ka triangle up to 'Neeche ka khaali triangle': code cannot read how far"
+    ],
+    "29": [
+     "'yeh shart bhi': a dabbe is asked for and none stands there: list it, with its card"
+    ],
+    "30": [
+     "nahi dikha: doosri_gaadi ka x (10) screen par kahin padha nahi jaata",
+     "'doosri gaadi': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker",
+     "the words '0' of Doosri gaadi v–t axes are too small to read (0.76 of 100 across, at least 1)"
+    ],
+    "31": [
+     "nahi dikha: doosri_gaadi ka x (70) screen par kahin padha nahi jaata",
+     "the words '0' of Doosri gaadi v–t axes are too small to read (0.76 of 100 across, at least 1)"
+    ],
+    "33": [
+     "Doosri gaadi ka area leaves the picture"
+    ],
+    "34": [
+     "'phir zero': acceleration zero is spoken of and on the line drawn it changes: Doosri gaadi ki line here is doosri_gaadi's motion: say whose it is (kiska) on it in saamaan, or list another line",
+     "Doosri gaadi ka area leaves the picture"
+    ],
+    "35": [
+     "'kaam nahi aayi': 17.5 is asked for and nothing stands there or is written: say it in tak",
+     "Doosri gaadi ka area leaves the picture"
+    ]
+   }
+  },
+  "h2-4d": {
+   "naapne": 28,
+   "bane": 2,
+   "baaki": {
+    "4": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "5": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "6": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "7": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "8": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "9": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "10": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "11": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "12": [
+     "nothing happens on the screen"
+    ],
+    "14": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "15": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "16": [
+     "'wahi 40 metre': Teen raaston ke khambe up to '40 m': code cannot read how far"
+    ],
+    "17": [
+     "'ek hi seedhi line': a line that goes down is asked for and the one drawn turns on its way: Brake gaadi ki line here is gaadi's motion: say whose it is (kiska) on it in saamaan, or list another line"
+    ],
+    "18": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "19": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "20": [
+     "'v₀, v, a, t aur x': 5 dabbe are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "23": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "26": [
+     "'force ki baat': a dabbe is asked for and none stands there: list it, with its card"
+    ],
+    "27": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "28": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "29": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "30": [
+     "'gayab': say in tak which box, row or column is meant on Equations ki table, not 'har row ka ek khaali khaana chamke'"
+    ],
+    "33": [
+     "'na di gayi ho aur na poochhi gayi ho': say in tak which box, row or column is meant on Equations ki table, not 't ka poora column dhoosar ho'"
+    ],
+    "34": [
+     "'koi teen cheezein pata hon': v₀ ka khaana up to '3 dabbe': code cannot read how far"
+    ],
+    "37": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "38": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ]
+   }
+  },
+  "h2-4e": {
+   "naapne": 32,
+   "bane": 7,
+   "baaki": {
+    "1": [
+     "'origin': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "4": [
+     "'displacement sirf 40 m': 100 is asked for and nothing stands there or is written: say it in tak",
+     "Displacement teer runs over the words 'gaadi' of Number line ki gaadi"
+    ],
+    "5": [
+     "x₀ ka nishaan: 'x₀' and Displacement teer: 'displacement = 140 m' stand on each other",
+     "Displacement teer runs over the words 'gaadi' of Number line ki gaadi",
+     "Displacement teer runs over the words '100' of x₀ ka nishaan"
+    ],
+    "6": [
+     "x₀ ka nishaan: 'x₀' and Displacement teer: 'displacement = 140 m' stand on each other",
+     "Displacement teer runs over the words '100' of x₀ ka nishaan"
+    ],
+    "7": [
+     "x₀ ka nishaan: 'x₀' and Displacement teer: 'displacement = 140 m' stand on each other",
+     "Displacement teer runs over the words 'gaadi' of Number line ki gaadi",
+     "Displacement teer runs over the words '100' of x₀ ka nishaan"
+    ],
+    "8": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "9": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "10": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "11": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "13": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "14": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "15": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "17": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "19": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "22": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "23": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "24": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "25": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "26": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "27": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "28": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "30": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "31": [
+     "'at ka jod ½at²': Triangle ABC up to '4 s': code cannot read how far",
+     "'at ka jod ½at²': '½at²' is asked for and is written nowhere: say label: and the words"
+    ],
+    "32": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "33": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ]
+   }
+  },
+  "h2-4f": {
+   "naapne": 13,
+   "bane": 0,
+   "baaki": {
+    "1": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "2": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "3": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "5": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "6": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "7": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "8": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "9": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "10": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "11": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "12": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "13": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "14": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ]
+   }
+  },
+  "h2-4g": {
+   "naapne": 46,
+   "bane": 15,
+   "baaki": {
+    "5": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "6": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "7": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "8": [
+     "y − y₀ teer leaves the picture",
+     "y ki lambi line lies on y − y₀ teer",
+     "y − y₀ teer runs over the words '25' of y ki lambi line",
+     "y − y₀ teer runs over the words '25' of A (chhat)",
+     "y − y₀ teer runs over the words 'A' of A (chhat)"
+    ],
+    "9": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "'C': 'C' is asked for and is written nowhere: say label: and the words",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "10": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "11": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'usi height': 2 point are asked for and none stand there: list each as a thing of its own",
+     "'usi height': 'usi height' is asked for and is written nowhere: say label: and the words",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "12": [
+     "'zameen se upar naapi': y ki lambi line up to '25 m': code cannot read how far",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "13": [
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "14": [
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "15": [
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "16": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "17": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "18": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "19": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "20": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "21": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "22": [
+     "'direction sirf sign': say in tak the very line that is written on Signs ka card, not 'card par + aur − chamkein'",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "23": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): '25' and Aate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other",
+     "A (chhat): 'A' and Aate hue ka point: 'aate hue' stand on each other",
+     "Jaate hue ka point: '25' and Aate hue ka point: '25' stand on each other",
+     "Jaate hue ka point: 'jaate hue' and Aate hue ka point: 'aate hue' stand on each other"
+    ],
+    "24": [
+     "y ki lambi line lies on y − y₀ teer",
+     "y − y₀ teer runs over the words '25' of y ki lambi line",
+     "y − y₀ teer runs over the words '25' of A (chhat)",
+     "y − y₀ teer runs over the words 'A' of A (chhat)"
+    ],
+    "27": [
+     "'t na ho': say in tak the very line that is written on Board, not 'line ke har akshar par nazar, t kahin nahi: label: t nahi'",
+     "'t na ho': 't nahi' is asked for and is written nowhere: say label: and the words"
+    ],
+    "31": [
+     "'45 m': y ki lambi line up to '45 m': code cannot read how far",
+     "nahi dikha: ball ka ucchtam (45) screen par kahin padha nahi jaata",
+     "'45 m': '45 m' is asked for and is written nowhere: say label: and the words"
+    ],
+    "33": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "nahi dikha: ball ka v (10) screen par kahin padha nahi jaata",
+     "'20 m/s se uthi': a teer is asked for and none stands there: list it, with its card",
+     "'20 m/s se uthi': 20 m/s is asked for and nothing stands there or is written: say it in tak",
+     "'har second 10 m/s khoti': a teer is asked for and none stands there: list it, with its card",
+     "'har second 10 m/s khoti': 1 s, 10 m/s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "36": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'do tareekon': 'ek B par toota do rangon mein, ek poora ek rang mein' is asked for and is written nowhere: say label: and the words"
+    ],
+    "37": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par"
+    ],
+    "38": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'first method': 'first method' is asked for and is written nowhere: say label: and the words"
+    ],
+    "39": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "the voice names t₁, t₂ and it is written nowhere: give it as a dot with its naam, or a label",
+     "'A se B': 't₁' is asked for and is written nowhere: say label: and the words",
+     "'B se C': 't₂' is asked for and is written nowhere: say label: and the words"
+    ],
+    "41": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "42": [
+     "'gravity': Acceleration teer is zero long and nobody says zero: give its value in tak",
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "'negative y': '− y' is asked for and is written nowhere: say label: and the words"
+    ],
+    "44": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label",
+     "'v₀ = 0': 'v₀ = 0' is asked for and is written nowhere: say label: and the words"
+    ],
+    "46": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "the voice names t₁, t₂ and it is written nowhere: give it as a dot with its naam, or a label",
+     "'t₁ + t₂': 2 s, 3 s is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  },
+  "h2-4h": {
+   "naapne": 27,
+   "bane": 6,
+   "baaki": {
+    "1": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "'gaur karo': a ghadi is asked for and none stands there: list it, with its card"
+    ],
+    "2": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "nahi dikha: ball ka x (25) screen par kahin padha nahi jaata",
+     "'upar jaane mein 2 second': a ghadi is asked for and none stands there: list it, with its card",
+     "'upar jaane mein 2 second': 2 s is asked for and nothing stands there or is written: say it in tak",
+     "'agle 2 second': a ghadi is asked for and none stands there: list it, with its card",
+     "'agle 2 second': 4 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "3": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "nahi dikha: ball ka v (-20) screen par kahin padha nahi jaata"
+    ],
+    "4": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "'direction neeche': '− (neeche)' is asked for and is written nowhere: say label: and the words"
+    ],
+    "7": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "8": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "'1 second aur': 25 m is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "9": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'upar jaane ka time': 2 s is asked for and nothing stands there or is written: say it in tak",
+     "'neeche aane ka time': 2 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "10": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'second method': 'second method' is asked for and is written nowhere: say label: and the words"
+    ],
+    "11": [
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other"
+    ],
+    "12": [
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other"
+    ],
+    "13": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label",
+     "'v₀ = 20 m/s': 20 m/s is asked for and nothing stands there or is written: say it in tak",
+     "A (chhat): '25' and Jaate hue ka point: '25' stand on each other",
+     "A (chhat): 'A' and Jaate hue ka point: 'jaate hue' stand on each other"
+    ],
+    "16": [
+     "'(t − 5)(t + 1)': 1 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "17": [
+     "'t = 5 s': -1 s is asked for and nothing stands there or is written: say it in tak",
+     "'−1 s': -1 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "18": [
+     "'hai hi nahi': say in tak the very line that is written on Board, not '−1 s par ✕, woh kat jaaye'",
+     "'Minus 1 second': -1 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "19": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par"
+    ],
+    "20": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "21": [
+     "Ball ka raasta: Ball ka raasta: a Raasta (path) stands on a scale: give par",
+     "'ek hi equation': 'y = y₀ + v₀t + ½at²' is asked for and is written nowhere: say label: and the words"
+    ],
+    "22": [
+     "Chitra ki ball: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'"
+    ],
+    "25": [
+     "Ball ka velocity teer: Ball ka velocity teer: sire_par is a number, not 'Chitra ki ball'",
+     "'Minus yaani neeche': 30 m/s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "26": [
+     "'kahin zyada giri': y ki lambi line up to '0 m': code cannot read how far",
+     "nahi dikha: ball ka ucchtam (45) screen par kahin padha nahi jaata",
+     "'kahin zyada giri': 45 m is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "43": [
+     "'uniformly accelerated motion': 'free fall = uniformly accelerated motion' is asked for and is written nowhere: say label: and the words"
+    ]
+   }
+  },
+  "h2-4i": {
+   "naapne": 40,
+   "bane": 20,
+   "baaki": {
+    "1": [
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "2": [
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'",
+     "'minus y ki direction': a teer is asked for and none stands there: list it, with its card",
+     "'minus y ki direction': '− y' is asked for and is written nowhere: say label: and the words"
+    ],
+    "3": [
+     "Upar jaati gend: Upar jaati gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par"
+    ],
+    "4": [
+     "nothing happens on the screen"
+    ],
+    "5": [
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label",
+     "'released from rest': 'released from rest' is asked for and is written nowhere: say label: and the words",
+     "'v₀ = 0': 'v₀ = 0' is asked for and is written nowhere: say label: and the words"
+    ],
+    "6": [
+     "'rakhte hain': 'v₀ = 0, y₀ = 0, a = −g' is asked for and is written nowhere: say label: and the words"
+    ],
+    "10": [
+     "'ghabrao mat': which line of Board is crossed out is not said",
+     "'ghabrao mat': 'v² minus?\", phir ✕' is asked for and is written nowhere: say label: and the words"
+    ],
+    "11": [
+     "'y khud minus': say in tak the very line that is written on Board, not 'y ke neeche label: minus (neeche)'",
+     "'y khud minus': 'minus (neeche)' is asked for and is written nowhere: say label: and the words"
+    ],
+    "12": [
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'"
+    ],
+    "13": [
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'"
+    ],
+    "14": [
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'"
+    ],
+    "15": [
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'",
+     "Girti gend: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+     "'a bhi minus hai aur v bhi': 2 teer are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "16": [
+     "Girti gend ka v teer: Girti gend ka v teer: sire_par is a number, not 'Girti gend'",
+     "Upar gend ka v teer: Upar gend ka v teer: sire_par is a number, not 'Upar jaati gend'",
+     "'ek hi direction': 'tez' is asked for and is written nowhere: say label: and the words",
+     "'ulti direction': 'dheemi' is asked for and is written nowhere: say label: and the words"
+    ],
+    "24": [
+     "'0, −5 aur −10': 5, 10 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "25": [
+     "'−10 ke theek upar': 10 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "27": [
+     "'har second wahi': 1 s, 2 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'t(s), 1 se 5': 5 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "31": [
+     "'slope −9.8': Slope ka tikona up to '1 s se 2 s': code cannot read how far",
+     "'slope −9.8': 1 s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "38": [
+     "doosra pal: 3.0 par pucha hai, Free fall v–t line 0 par khada hai",
+     "'zyada distance': the slope of Free fall y–t curve is to be measured and nothing measures it",
+     "'speed har second badhti': 1, 2 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "39": [
+     "'free fall mein motion': 3 card are asked for and none stand there: list each as a thing of its own"
+    ]
+   }
+  },
+  "h2-4j": {
+   "naapne": 38,
+   "bane": 15,
+   "baaki": {
+    "2": [
+     "'Girti cheez': Chhaap ki gend up to 't = 3 s wali jagah': code cannot read how far",
+     "'Girti cheez': 'chhaap': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "5": [
+     "'tez hoti jaati': Chhaap ki gend up to 't = 3 s wali jagah': code cannot read how far"
+    ],
+    "7": [
+     "'1 : 3 : 5 : 7': 3, 5, 7 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "8": [
+     "\"Galileo's law\": 1, 3, 5, 7 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "9": [
+     "'2 se poore nahi': Odd numbers ke bindu up to '2 jodi aur 1 akela': code cannot read how far",
+     "'1, 3, 5, 7': 3, 5, 7 is asked for and nothing stands there or is written: say it in tak",
+     "'2 se poore nahi': 5 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "10": [
+     "'kitne guna': Chhaap wala raasta up to '3 baar': code cannot read how far"
+    ],
+    "11": [
+     "'teen guna': Chhaap wala raasta up to '3 baar': code cannot read how far",
+     "'paanch guna': Chhaap wala raasta up to '5 baar': code cannot read how far"
+    ],
+    "17": [
+     "'zero ho jaata': say in tak the very line that is written on Board, not 'p1 ka v₀t mit jaaye'"
+    ],
+    "19": [
+     "'t chhodne ke baad': Girti gend up to 't = 1 s wali jagah': code cannot read how far",
+     "'t chhodne ke baad': a ghadi is asked for and none stands there: list it, with its card",
+     "'t chhodne ke baad': 't' is asked for and is written nowhere: say label: and the words"
+    ],
+    "21": [
+     "'time t': say in tak which box, row or column is meant on Table 2.2, not 't ka column bhare: 0, τ, 2τ, 3τ'",
+     "'6τ tak': say in tak which box, row or column is meant on Table 2.2, not 'baaki rows bharein'"
+    ],
+    "22": [
+     "'jagah y': say in tak which box, row or column is meant on Table 2.2, not 'y ka column chamke, khaali'"
+    ],
+    "23": [
+     "'4 guna': 4 is asked for and nothing stands there or is written: say it in tak",
+     "'16 guna': 16 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "24": [
+     "'−½gτ²': say in tak which box, row or column is meant on Table 2.2, not 'τ wali row ka −½gτ² chamke'",
+     "'y₀': say in tak which box, row or column is meant on Table 2.2, not 'uske paas naam: y₀'"
+    ],
+    "27": [
+     "'t ka square': say in tak which box, row or column is meant on Table 2.2, not 'upar y = −½gt² mein t² chamke'",
+     "'squares': 6 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'har agle τ mein': say in tak which box, row or column is meant on Table 2.2, not 'do lagatar rows ki jagah saath chamkein'"
+    ],
+    "29": [
+     "'y₀': say in tak which box, row or column is meant on Table 2.2, not 'pehla box: y₀'",
+     "'3y₀': say in tak which box, row or column is meant on Table 2.2, not '4y₀ − y₀ = 3y₀'",
+     "'5y₀': say in tak which box, row or column is meant on Table 2.2, not '9y₀ − 4y₀ = 5y₀'",
+     "'11y₀': say in tak which box, row or column is meant on Table 2.2, not '7y₀, 9y₀, 11y₀ bharein'"
+    ],
+    "30": [
+     "'y₀ khud minus': say in tak which box, row or column is meant on Table 2.2, not 'y₀ = −½gτ² ka minus chamke'",
+     "'neeche gayi': say in tak which box, row or column is meant on Table 2.2, not 'label: minus = neeche'",
+     "'neeche gayi': 'minus = neeche' is asked for and is written nowhere: say label: and the words"
+    ],
+    "31": [
+     "'asal distances': say in tak which box, row or column is meant on Table 2.2, not 'distance column chamke'"
+    ],
+    "33": [
+     "'odd numbers ka niyam': 3, 5, 7, 9, 11 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "34": [
+     "'Odd hi kyon': say in tak the very line that is written on Board, not \"board par 1, 4, 9, 16 likhe, beech ke fark ke khaane khaali, '?'\"",
+     "'Odd hi kyon': 1, 4, 9, 16 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "36": [
+     "'odd hai': say in tak the very line that is written on Board, not '2n − 1 chamke, label: har n par odd'",
+     "'odd hai': 'har n par odd' is asked for and is written nowhere: say label: and the words"
+    ],
+    "37": [
+     "'τ = 1 second': 'chhaapen': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "38": [
+     "nahi dikha: girti ka doori (4.9) screen par kahin padha nahi jaata",
+     "nahi dikha: girti ka doori (14.7) screen par kahin padha nahi jaata",
+     "nahi dikha: girti ka doori (24.5) screen par kahin padha nahi jaata",
+     "'4.9 m': 4.9 m is asked for and nothing stands there or is written: say it in tak",
+     "'14.7 m': 14.7 m is asked for and nothing stands there or is written: say it in tak",
+     "'24.5 m': 24.5 m is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  },
+  "h2-4k": {
+   "naapne": 23,
+   "bane": 15,
+   "baaki": {
+    "3": [
+     "'stopping distance': 'STOPPING DISTANCE, patti par label dₛ' is asked for and is written nowhere: say label: and the words"
+    ],
+    "6": [
+     "'Velocity ghatane wale': a gaadi is asked for and none stands there: list it, with its card"
+    ],
+    "7": [
+     "Velocity teer leaves the picture"
+    ],
+    "12": [
+     "'signed acceleration': say in tak the very line that is written on Board, not 'p3 ka a chamke, label: sign ke saath'",
+     "'brake mein minus': say in tak the very line that is written on Board, not 'a ke neeche label: a < 0'",
+     "'signed acceleration': 'sign ke saath' is asked for and is written nowhere: say label: and the words"
+    ],
+    "18": [
+     "nothing happens on the screen"
+    ],
+    "21": [
+     "the words 'm/s' of Car test ki table are too small to read (0.92 of 100 across, at least 1)"
+    ],
+    "26": [
+     "the words 'm/s' of Car test ki table are too small to read (0.92 of 100 across, at least 1)"
+    ],
+    "29": [
+     "'ek-chauthai': 40 m is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  },
+  "h2-4l": {
+   "naapne": 23,
+   "bane": 9,
+   "baaki": {
+    "17": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "22": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "23": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "24": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "25": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "26": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "28": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "35": [
+     "'4 + 40': 40 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "37": [
+     "'area': Brake triangle up to '40 m': code cannot read how far"
+    ],
+    "38": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "39": [
+     "Teen raaston ke khambe: Teen raaston ke khambe: rang1 is a colour (white, ink, gold, green, blue, red, purple, cyan, grey or #rrggbb), not 'hara'"
+    ],
+    "40": [
+     "Teen raaston ke khambe: Teen raaston ke khambe: rang1 is a colour (white, ink, gold, green, blue, red, purple, cyan, grey or #rrggbb), not 'hara'"
+    ],
+    "41": [
+     "Board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)"
+    ],
+    "43": [
+     "'tirchha phenko': Tirchhi ball up to 'girne ki jagah': code cannot read how far",
+     "'aage bhi jaati hai': 2 teer are asked for and none stand there: list each as a thing of its own",
+     "'aage hum dekhenge': 'camera': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 463,
+  "happening": 175,
+  "happening_percent": 37.8,
+  "still": 288,
+  "trips": 87,
+  "changes": 12,
+  "worlds": 36,
+  "worlds_flowing": 8,
+  "asks": 31,
+  "asks_by_action": 23,
+  "misaal": 9,
+  "kahani": 5,
+  "prayog": 7,
+  "kriya": {
+   "dikhna": 150,
+   "chamakna": 116,
+   "aana-jaana": 86,
+   "roop badalna": 31,
+   "bharna-khaali": 25,
+   "bas dikhana": 16,
+   "mitna": 11,
+   "khulna-band": 7,
+   "naapna": 6,
+   "ghoomna": 5,
+   "tootna": 4,
+   "ginna": 3,
+   "pakadna-chhodna": 3
+  },
+  "naye": 2
+ },
+ "problems": [
+  "soch-h2-4d.json saamaan: Hisaab ka board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)",
+  "soch-h2-4e.json saamaan: Hisaab ka board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)",
+  "soch-h2-4f.json saamaan: Hisaab ka board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)",
+  "soch-h2-4g.json saamaan: Fig 2.6 ka chitra: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+  "soch-h2-4h.json saamaan: Fig 2.6 ka chitra: Chitra ki ball: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+  "soch-h2-4i.json saamaan: Free fall ki y line: Girti gend: a Cheez (gend, pahiya, dabba) stands on a scale: give par",
+  "soch-h2-4l.json saamaan: Hisaab ka board: Board: no property 'p9' (it has aks, chaudai, dikhe, hat_x, hat_y, kata, naam, p1, p2, p3, p4, p5, p6, p7, p8, panktiyan, rang, roshan_p, roshan_t, size, takhta, unchai)",
+  "soch-h2-4l.json saamaan: Teen raaste: Teen raaston ke khambe: rang1 is a colour (white, ink, gold, green, blue, red, purple, cyan, grey or #rrggbb), not 'hara'"
+ ],
+ "rounds": 4,
+ "lines": 463,
+ "films": [
+  "h2-4a",
+  "h2-4b",
+  "h2-4c",
+  "h2-4d",
+  "h2-4e",
+  "h2-4f",
+  "h2-4g",
+  "h2-4h",
+  "h2-4i",
+  "h2-4j",
+  "h2-4k",
+  "h2-4l"
+ ],
+ "usage": {
+  "input_tokens": 3384975,
+  "output_tokens": 14092
+ },
+ "minutes": 20.8,
+ "kachcha_error": "VastuError: cheezein is a list of 1 to 30 things"
+}
