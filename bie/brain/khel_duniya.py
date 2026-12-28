@@ -33,6 +33,7 @@ import json
 import math
 import random
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -460,13 +461,14 @@ def khiladi_problems(r: dict) -> list:
 
 # ---- the form, read before anything is run ----------------------------------------------------------------------------------
 _BAAT = {"en": str, "hi": str}                     # words for a child, in both languages
+_CHIP = dict(_BAAT, **{"jab?": object})             # what the child is told of this situation; ``jab``: only when it is true here
 _THING = {"naam": str, "card": str, "panel?": str, "par?": str, "x?": float, "y?": float, "dx?": float, "dy?": float, "maan": dict, "taar?": {"*": str}, "soch_mein?": bool}
 _STEP = {"id": str, "maan?": dict, "theek?": [object], "haath": {"naam": str, "se": object, "tak": object, "shuru": object, "kadam?": float, "par": str, "taraf": str, "saath?": object,
                                                                 "cheez?": str, "pakad?": [float]},
-         "lakshya": {"kami": object, "chhoot": object, "nahi?": object}, "kahe": _BAAT, "jaankari?": [_BAAT], "cheezein": [_THING], "khidki?": {"*": [float]},
+         "lakshya": {"kami": object, "chhoot": object, "nahi?": object}, "kahe": _BAAT, "jaankari?": [_CHIP], "cheezein": [_THING], "khidki?": {"*": [float]},
          "rekhaen?": {"*": {"kis": str, "se": object, "tak": object, "naap": object, "n?": float}}, "peeche?": {"*": [dict]},
          "soch?": [{"id": str, "jab?": object, "badlo": dict, "kahe": _BAAT}], "kam": _BAAT, "zyada": _BAAT, "jeet": _BAAT, "madad": [_BAAT]}
-_FORM = {"schema": str, "id": str, "naam": _BAAT, "kisne?": str, "maan": {"*": {"kya": _BAAT, "ikai": str, "shuru": float, "badle?": [float]}}, "hisaab?": {"*": object},
+_FORM = {"schema": str, "id": str, "naam": _BAAT, "kisne?": str, "maan": {"*": {"kya": _BAAT, "ikai": str, "shuru": float, "badle?": [float], "shabd?": {"*": _BAAT}}}, "hisaab?": {"*": object},
          "halat": {"*": object}, "chaal": [{"id": str, "dar": dict, "tak?": object, "phir?": dict}], "ruko?": [{"id": str, "jab": object}], "had": object, "theek?": [object], "kadam": [_STEP]}
 _SAY = {str: "words", float: "a number", dict: "a table by name", bool: "true or false", object: "a number or an expression"}
 
@@ -516,7 +518,11 @@ def problems(d: dict) -> list:
     out: list = []
     if not isinstance(d, dict) or d.get("schema") != SCHEMA:
         return [f"schema is {SCHEMA!r}"]
-    _shape(d, _FORM, "", out)
+    from . import khel_chunav
+    _shape(d, dict(_FORM, kadam=[dict]), "", out)
+    for i, k in enumerate(d["kadam"] if isinstance(d.get("kadam"), list) else [], 1):
+        if isinstance(k, dict) and k:
+            _shape(k, khel_chunav.STEP if "chunav" in k else _STEP, f"kadam {i}", out)
     if out:
         return out
     known: set = set()
@@ -544,7 +550,7 @@ def problems(d: dict) -> list:
         b = x.get("badle")
         if b is not None and (len(b) != 3 or not b[1] > b[0] or not b[2] > 0 or (b[1] - b[0]) / b[2] > 1000):
             out.append(f"maan {n}: badle is [from, to, step]")
-    for h in sorted({k["haath"]["naam"] for k in d["kadam"]} - known):
+    for h in sorted({k["haath"]["naam"] for k in d["kadam"] if "haath" in k} - known):
         out.append(f"haath {h}: it is a number of the world: give it in maan with its first value")
     for n, x in (d.get("hisaab") or {}).items():
         reads(x, f"hisaab {n}")
@@ -584,7 +590,9 @@ def problems(d: dict) -> list:
                 reads(x.get("shuru", 0), f"{w}: maan {n}: shuru")
             else:
                 reads(x, f"{w}: maan {n}")
-        h = k["haath"]
+        h = k.get("haath") or {}
+        if "chunav" in k:                              # he says how the world is, by choosing
+            out += khel_chunav.problems(d, k, w, reads, ended)
         for x in ("se", "tak", "shuru", "saath"):
             if x in h:
                 reads(h[x], f"{w}: haath {x}")
@@ -597,14 +605,15 @@ def problems(d: dict) -> list:
             reads(r["se"], f"{w}: rekhaen {n}: se")
             reads(r["tak"], f"{w}: rekhaen {n}: tak")
             reads(r["naap"], f"{w}: rekhaen {n}: naap", running)
-        if h.get("taraf") not in ("X", "Y"):
+        if h and h.get("taraf") not in ("X", "Y"):
             out.append(f"{w}: haath: taraf is X (along) or Y (up)")
-        L = k["lakshya"]
+        L = k.get("lakshya") or {}
         for x in ("kami", "chhoot"):
-            reads(L[x], f"{w}: lakshya {x}", ended)
+            if h:
+                reads(L[x], f"{w}: lakshya {x}", ended)
         if "nahi" in L:
             reads(L["nahi"], f"{w}: lakshya nahi", ended)
-        if not out and not _moves(d, k) and h["naam"] not in naam_of(L["kami"]):
+        if h and not out and not _moves(d, k) and h["naam"] not in naam_of(L["kami"]):
             out.append(f"{w}: the hand {h['naam']} changes nothing, in the world or in the aim")
         for s in k.get("soch") or []:
             for n, x in s["badlo"].items():
@@ -614,17 +623,20 @@ def problems(d: dict) -> list:
             reads(s.get("jab", 1), f"{w}: soch {s['id']}: jab")
             out += _holes(s["kahe"], reads, f"{w}: soch {s['id']}: kahe", ended)
         for x in ("kahe", "jeet", "kam", "zyada"):
-            out += _holes(k[x], reads, f"{w}: {x}", ended)
+            if x in k:
+                out += _holes(k[x], reads, f"{w}: {x}", ended)
         for x in ("jaankari", "madad"):
             for i, m in enumerate(k.get(x) or [], 1):
-                out += _holes(m, reads, f"{w}: {x} {i}", ended)
+                reads(m.get("jab", 1), f"{w}: {x} {i}: jab")
+                out += _holes({q: m[q] for q in ("en", "hi")}, reads, f"{w}: {x} {i}", ended)
         if len({s["id"] for s in k.get("soch") or []}) < len(k.get("soch") or []):
             out.append(f"{w}: two wrong ideas have one id")
         if out:
             continue
         try:
             maan = maan_of(d, k)
-            pahunch(k, maan, d)
+            if h:
+                pahunch(k, maan, d)
             manch(d, k, maan)
             for panel, back in (k.get("peeche") or {}).items():
                 vastu.draw({"naam": panel, "banao": back}, {})
@@ -677,8 +689,8 @@ def manch(d: dict, k: dict, maan: dict, env: dict | None = None, run: dict | Non
         if x.get("taar"):
             one["taar"] = {n: _taar_of(v, run, lines) for n, v in x["taar"].items()}
         out.setdefault(x.get("panel", "duniya"), []).append(one)
-    held = k["haath"]["par"]
-    if not any(x["naam"] == held for p in out.values() for x in p):
+    held = (k.get("haath") or {}).get("par")
+    if held is not None and not any(x["naam"] == held for p in out.values() for x in p):
         raise DuniyaError(f"haath: it moves along {held!r}, which is not a thing here")
     return {p: vastu.things({"cheezein": xs}) for p, xs in out.items()}
 
@@ -713,6 +725,7 @@ def engine_js() -> str:
 
 def page(forms: list, out: Path, *, n: int = 16, seed: int = 1, kicker: str = "") -> dict:
     """The playable page of one or more worlds: every situation in it solved and checked beforehand, every run made live."""
+    from . import khel_chunav
     pack, report = [], []
     for d in forms:
         found = problems(d)
@@ -720,9 +733,10 @@ def page(forms: list, out: Path, *, n: int = 16, seed: int = 1, kicker: str = ""
             raise DuniyaError(f"{d.get('id')}: " + "; ".join(found[:6]))
         steps = []
         for k in d["kadam"]:
-            got = sthitiyan(d, k, n, seed)
-            played = khiladi(d, k, got["list"])
-            found = khiladi_problems(played)
+            how = khel_chunav if "chunav" in k else sys.modules[__name__]
+            got = how.sthitiyan(d, k, n, seed)
+            played = how.khiladi(d, k, got["list"])
+            found = how.khiladi_problems(played)
             if found:
                 raise DuniyaError(f"{d['id']}/{k['id']}: " + "; ".join(found) + f" (of {got['dekhe']} looked at: {got['roki']})")
             steps.append(got["list"])

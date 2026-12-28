@@ -1,0 +1,37 @@
+{
+ "schema": "bie.khel-parchi/1", "point": "9.9-k7",
+ "naam": {"en": "Which sign?", "hi": "Kaun sa sign?"},
+ "maan": {
+  "upar": {"kya": {"en": "plus is", "hi": "plus hai"}, "ikai": "", "shuru": 1, "badle": [-1, 1, 2], "shabd": {"1": {"en": "up", "hi": "upar"}, "-1": {"en": "down", "hi": "neeche"}}},
+  "v": {"kya": {"en": "speed of the throw", "hi": "phenkne ki speed"}, "ikai": "m/s", "shuru": 20, "badle": [14, 22, 2]},
+  "phenka": {"kya": {"en": "thrown", "hi": "phenka"}, "ikai": "", "shuru": 1, "badle": [-1, 1, 2], "shabd": {"1": {"en": "up", "hi": "upar"}, "-1": {"en": "down", "hi": "neeche"}}},
+  "v0": {"kya": {"en": "velocity at the start", "hi": "shuru ki velocity"}, "ikai": "m/s", "shuru": 20},
+  "a": {"kya": {"en": "acceleration", "hi": "acceleration"}, "ikai": "m/s²", "shuru": -10}
+ },
+ "halat": {"x": 0, "w": "v0"},
+ "chaal": [{"id": "hawa", "dar": {"x": "w", "w": "a"}}],
+ "ruko": [{"id": "zameen", "jab": "-25 - upar * x"}],
+ "had": "5.2",
+ "gawaah": [{"kya": "t", "kitna": 5, "kahan": "kitab: a ball thrown up at 20 m/s from 25 m, g = 10 m/s²", "maan": {"v0": 20, "a": -10, "upar": 1}}],
+ "soch": [
+  {"id": "g-ulta", "badlo": {"a": "phenka * upar * 10"}, "jab": "phenka > 0", "kahe": {"en": "You gave the acceleration the sign of the throw. Then it only gets faster and never comes back.", "hi": "Tumne acceleration ko phenkne ka sign diya. Phir gend tez hi hoti jaati hai, lautti nahi."}},
+  {"id": "neeche-minus", "badlo": {"a": "-10"}, "jab": "upar < 0", "kahe": {"en": "Down is not always minus. Here plus is down, so your ball falls upward.", "hi": "Neeche hamesha minus nahi. Yahan plus neeche hai, isliye tumhari gend upar girti hai."}}
+ ],
+ "chunav": {
+  "jagah": "maidan",
+  "maan": {"v0": "upar * phenka * v", "a": "upar * -10"},
+  "chunna": [
+   {"naam": "v0", "kya": {"en": "Velocity at the start", "hi": "Shuru ki velocity"}, "vikalp": [{"maan": "v", "kahe": {"en": "+", "hi": "+"}}, {"maan": "-v", "kahe": {"en": "−", "hi": "−"}}]},
+   {"naam": "a", "kya": {"en": "Acceleration", "hi": "Acceleration"}, "vikalp": [{"maan": "10", "kahe": {"en": "+", "hi": "+"}}, {"maan": "-10", "kahe": {"en": "−", "hi": "−"}}]}
+  ],
+  "cheezein": [
+   {"naam": "Unchai", "card": "naap.rekha", "maan": {"khadi": 1, "naam": "height (m)"}},
+   {"naam": "Gend", "card": "naap.bindu", "par": "Unchai", "maan": {"maan": "upar * x", "ank": 0, "bada": 1.8, "rang": "gold"}},
+   {"naam": "Velocity", "card": "naap.teer", "maan": {"maan": "upar * w", "disha": 90, "naam": "v", "ank": 0}},
+   {"naam": "Acceleration", "card": "naap.teer", "maan": {"maan": "upar * a", "disha": 90, "naam": "a", "ank": 0, "rang": "red"}}
+  ],
+  "kahe": {"en": "Give each its sign. Then see which way your ball goes.", "hi": "Dono ko sign do. Phir dekho tumhari gend kidhar jaati hai."},
+  "jeet": {"en": "Yes! Gravity pulls down, whichever way is plus.", "hi": "Haan! Gravity neeche hi kheenchti hai, plus chahe jo ho."},
+  "madad": [{"en": "First look which way plus is.", "hi": "Pehle dekho plus kis taraf hai."}, {"en": "Gravity is always down. Is down plus here?", "hi": "Gravity hamesha neeche. Yahan neeche plus hai?"}]
+ }
+}

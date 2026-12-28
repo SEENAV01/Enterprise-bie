@@ -14,10 +14,12 @@ for one in (str(ROOT), str(ROOT / "tools")):
     if one not in sys.path:
         sys.path.insert(0, one)
 
-from bie.brain import khel_duniya as kd, khel_parchi as kp  # noqa: E402
+from bie.brain import khel_chunav as kc, khel_duniya as kd, khel_parchi as kp  # noqa: E402
 import vm_claude_parchi as stage  # noqa: E402
 
 SLIPS = {n: json.loads((ROOT / "tests/fixtures/parchi" / f"{n}.json").read_text(encoding="utf-8")) for n in ("brake", "chai", "gas", "dukaan")}
+CHUNO = {"gend": json.loads((ROOT / "tests/fixtures/parchi/gend.json").read_text(encoding="utf-8")),
+         "cell": json.loads((ROOT / "bie/brain/khel/chunav_namuna.json").read_text(encoding="utf-8"))}
 
 
 def spoiled(name, **change):
@@ -130,6 +132,124 @@ class ASlipWithAFault(unittest.TestCase):
             self.assertNotIn(word, text)
 
 
+class HeSaysHowItIs(unittest.TestCase):
+    """``chunav``: he chooses, his world runs, the true one beside it."""
+
+    def made(self, slip):
+        form, wrong = kp.banao(slip)
+        self.assertEqual(wrong, [])
+        return form, form["kadam"][0]
+
+    def test_the_truth_is_the_worlds_and_changes_with_the_situation(self):
+        for name, slip in CHUNO.items():
+            form, k = self.made(slip)
+            self.assertEqual(kd.problems(form), [])
+            pool = kc.sthitiyan(form, k, 12)["list"]
+            self.assertGreater(len({tuple(q["sahi"]) for q in pool}), 2, name)
+            for q in pool:
+                self.assertEqual(kc.chuna(form, k, q["maan"], q["sahi"]), q["maan"])
+                for i, order in enumerate(q["kram"]):
+                    self.assertEqual(sorted(order), list(range(len(k["chunav"][i]["vikalp"]))))
+        form, k = self.made(CHUNO["gend"])             # plus is down: the ball thrown up starts with minus and is pulled by plus
+        self.assertEqual(kc.sahi(form, k, kd.maan_of(form, k, {"upar": -1, "phenka": 1})), [1, 0])
+        self.assertEqual(kc.sahi(form, k, kd.maan_of(form, k, {"upar": 1, "phenka": 1})), [0, 1])
+
+    def test_what_would_tell_him_waits_till_he_has_chosen(self):
+        form, k = self.made(CHUNO["gend"])
+        self.assertTrue(all(q["chhupa"] == ["Velocity", "Acceleration"] for q in kc.sthitiyan(form, k, 6)["list"]))
+        slip = copy.deepcopy(CHUNO["gend"])
+        slip["chunav"]["kahe"] = {"en": "Here a is {a}. Give the signs.", "hi": "Yahan a {a} hai. Sign do."}
+        self.assertTrue(any("kahe says a, which he is to choose" in x for x in kp.banao(slip)[1]), kp.banao(slip)[1])
+        self.assertFalse([x for x in k["jaankari"] if "{a}" in x["en"] or "{v0}" in x["en"]])
+
+    def test_what_teaches_nothing_is_sent_back(self):
+        def said(change, name="gend"):
+            slip = copy.deepcopy(CHUNO[name])
+            change(slip)
+            return " ".join(kp.banao(slip)[1])
+
+        def still(p):                                  # which way is plus never changes: one answer is right every time
+            for n in ("upar", "phenka"):
+                p["maan"][n].pop("badle")
+        self.assertIn("remembered and not thought", said(still))
+        self.assertIn("goes on the screen as the true one does", said(lambda p: p["chunav"].update(cheezein=[x for x in p["chunav"]["cheezein"] if x["naam"] in ("Unchai",)] + [
+            {"naam": "Nishaan", "card": "naap.nishan", "par": "Unchai", "maan": {"maan": 0, "naam": "start"}}])))
+        self.assertIn("no option says so", said(lambda p: p["chunav"]["chunna"][1]["vikalp"].pop(0)))
+        self.assertIn("a blind choice wins 50%", said(lambda p: p["chunav"]["chunna"][0]["vikalp"].pop(2), "cell"))
+        self.assertIn("no wrong idea is a choice", said(lambda p: p.update(soch=[{"id": "x", "badlo": {"v": 3}, "kahe": p["soch"][0]["kahe"]}])))
+
+    def test_two_ideas_that_choose_alike_are_held_against_no_one(self):
+        form, k = self.made(CHUNO["gend"])
+        maan = kd.maan_of(form, k, {"upar": -1, "phenka": 1})
+        ideas = kc.soch_ke(form, k, maan, kc.sahi(form, k, maan))
+        self.assertEqual(set(ideas), {"g-ulta", "neeche-minus"})
+        self.assertEqual(kc.akele(ideas), {})
+
+    def test_every_field_left_out_or_of_another_kind_is_told_and_none_is_a_crash(self):
+        def paths(o, p=()):
+            for k, v in (o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ()):
+                yield (*p, k)
+                yield from paths(v, (*p, k))
+        for path in [p for p in paths(CHUNO["cell"]) if p[-1] not in ("en", "hi")]:
+            for value in ("gone", [], "no such number", 7):
+                bad = copy.deepcopy(CHUNO["cell"])
+                here = bad
+                for k in path[:-1]:
+                    here = here[k]
+                if value == "gone":
+                    del here[path[-1]]
+                else:
+                    here[path[-1]] = value
+                form, wrong = quick(bad)
+                self.assertTrue(form or wrong, path)
+
+    def test_he_plays_it_in_the_browser(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        form, k = self.made(CHUNO["gend"])
+        with tempfile.TemporaryDirectory() as tmp:
+            page_file = Path(tmp) / "khel.html"
+            kp.page([form], page_file)
+            with sync_playwright() as p:
+                try:
+                    browser = p.chromium.launch()
+                except Exception as exc:
+                    raise unittest.SkipTest(f"no browser here: {exc}")
+                page = browser.new_page(viewport={"width": 844, "height": 390})
+                faults = []
+                page.on("pageerror", lambda e: faults.append(str(e)))
+                page.goto(page_file.as_uri())
+                seen = "n => [...document.querySelectorAll('.duniya svg > g:nth-of-type(2) > g')].map(g => g.childNodes.length > 0)"
+
+                def say(pick):
+                    for i, j in enumerate(pick):
+                        page.click(f'#chunav button[data-i="{i}"][data-j="{j}"]')
+                    page.click("#chalao")
+                    page.wait_for_function("() => KHEL.state().phase === 'dekho'")
+                    return page.evaluate("() => KHEL.log[KHEL.log.length - 1]")
+                now = page.evaluate("() => KHEL.state().sthiti")
+                self.assertTrue(page.is_disabled("#chalao"))
+                for pick in ([0, 0], [0, 1], [1, 0], [1, 1]):                                   # the page's world is Python's, whichever he says
+                    said = page.evaluate("p => Duniya.chalao(PACK.duniya[0].form, Duniya.chuna(PACK.duniya[0].form, PACK.duniya[0].form.kadam[0], KHEL.state().sthiti.maan, p)).ant", pick)
+                    for n, v in kd.chalao(form, kc.chuna(form, k, now["maan"], pick))["ant"].items():
+                        self.assertAlmostEqual(v, said[n], places=7)
+                self.assertEqual(page.evaluate(seen), [True, False, False, True])            # the arrows wait; the line and the ball stand there
+                got = say(now["soch"]["g-ulta"])
+                self.assertEqual((got["kya"], got["soch"]), ("soch", "g-ulta"))
+                self.assertGreater(page.evaluate("() => document.querySelectorAll('.saaya > g > *').length"), 0)     # the true world beside his
+                self.assertEqual(say(now["sahi"])["kya"], "jeet")
+                page.click("#nayi")
+                self.assertTrue(page.is_disabled("#chalao"))
+                self.assertNotEqual(page.evaluate("() => KHEL.state().sthiti.sahi"), now["sahi"])
+                for size in ({"width": 390, "height": 780}, {"width": 1180, "height": 740}):
+                    page.set_viewport_size(size)
+                    self.assertTrue(page.evaluate("() => [...document.querySelectorAll('#chunav button, #chalao')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.height >= 44; })"))
+                self.assertEqual(faults, [])
+                browser.close()
+
+
 class TheStage(unittest.TestCase):
     form = {"baatein": [{"point": "4.2-k3", "khel": {"chaal": "khud badlo", "lakshya": "Sabse achha price rakho"}, "galat": []},
                         {"point": "4.2-k4", "khel": {"chaal": "chhaanto", "lakshya": "Cards baanto"}}, {"point": "4.2-k5", "khel": {"nahi": "sirf kahani"}}]}
@@ -158,7 +278,11 @@ class TheStage(unittest.TestCase):
     def test_the_example_the_writer_learns_from_stands(self):
         slip = json.loads((ROOT / "bie/brain/khel/parchi_namuna.json").read_text(encoding="utf-8"))
         self.assertEqual(quick(slip)[1], [])
+        self.assertEqual(kp.banao(CHUNO["cell"])[1], [])
         self.assertIn("naap.gaadi", stage.cards())
+        words = stage.task({"h4-2": [("4.2-k3", ["Price badhega."], {})]}, "4.2 Demand", Path("w"), None)
+        self.assertIn('"chunav"', words)
+        self.assertIn(CHUNO["cell"]["chunav"]["kahe"]["en"], words)
 
 
 if __name__ == "__main__":

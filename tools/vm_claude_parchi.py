@@ -32,11 +32,13 @@ presses Run, the world runs by its law, and he reads from the world itself why i
 graph and he marks what will come. BIE's code makes all of it from your slip: where things stand, the axes, how near is near enough, new
 situations without end. Before a child sees it code plays it as a blind hand, as one who remembers a place, as one who copies a number off
 the screen and as each wrong idea; none of them may win. You write only what needs a mind.
+When what he must say is no amount but HOW IT IS (plus or minus, which way it flows, which law holds here), the step is "chunav": he chooses, and the
+world AS HE SAID IT IS runs, with the true one beside it, faint. He is not told "wrong"; he sees what his words mean.
 
 A SLIP (JSON; every field with ? may be left out):
 {{"schema": "bie.khel-parchi/1", "point": "<teaching point>", "naam": {{"en", "hi"}},
- "maan": {{"<name>": {{"kya": {{"en": "speed", "hi": "speed"}}, "ikai": "m/s", "shuru": 20, "badle"?: [10, 30, 2]}}}},   the world's numbers: first value; badle
-   [least, most, step] for one that a new situation may change (the child is shown those by themselves: never repeat them in kahe)
+ "maan": {{"<name>": {{"kya": {{"en": "speed", "hi": "speed"}}, "ikai": "m/s", "shuru": 20, "badle"?: [10, 30, 2], "shabd"?: {{"1": {{"en": "up", "hi": "upar"}}, "-1": {{...}}}}}}}},   the world's numbers: first value; badle
+   [least, most, step] for one that a new situation may change (the child is shown those by themselves: never repeat them in kahe); shabd: when its values are words to him ("plus is: up")
  "hisaab"?: {{"<name>": "<sum of the numbers above>"}},
  "halat": {{"x": 0, "v": "v0"}},                                       what changes while it runs, each with its start
  "chaal": [{{"id": "...", "dar": {{"x": "v", "v": "-a"}}, "tak"?: "<ends when this reaches 0 from below>", "phir"?: {{}}}}],   the stages in order: the rate of each
@@ -44,13 +46,15 @@ A SLIP (JSON; every field with ? may be left out):
  "had": "<the longest it may run, in t>",
  "theek"?: ["ruk < 0.8 * L"],                                          what a situation must keep to
  "gawaah": [{{"kya": "<a number or sum at the end>", "kitna": 40, "kahan": "2.4-k4 line 7", "maan": {{"v0": 20, "a": 5}}}}],   see below
- "soch": [{{"id": "...", "badlo": {{"a": "a * v0 / v1"}}, "kahe": {{"en", "hi"}}, "jab"?: "<only when this is true>", "kahan"?: "duniya" or "graph"}}],
+ "soch": [{{"id": "...", "badlo": {{"a": "a * v0 / v1"}}, "kahe": {{"en", "hi"}}, "jab"?: "<only when this is true>", "kahan"?: "duniya", "chunav" or "graph"}}],
  "duniya"?: {{"jagah": one of {places}, "haath": {{"naam": "<the number his hand sets>", "kya": {{"en", "hi"}}, "ikai", "se": least, "tak": most, "par"?: "<the line it moves on>"}},
    "lakshya": "<how far off the run ended, signed: 0 is perfect, below 0 when he set too little>", "nahi"?: "<never a win when true: takkar>",
    "cheezein": [{{"naam", "card", "par"?: "<what it stands on>", "maan": {{...}}}}], "kahe", "kam", "zyada", "jeet", "madad": [2 or 3 hints, the last nearest]}},
+ "chunav"?: {{"jagah", "chunna": [{{"naam": "<the number of the world he says>", "kya": {{"en", "hi"}}, "vikalp": [{{"maan": <its value or a sum>, "kahe": {{"en", "hi"}}}}]}}],
+   "maan": {{"<that number>": "<what it truly is here, a sum>"}}, "cheezein": [as in duniya], "kahe", "jeet", "madad"}},
  "graph"?: {{"x": {{"naam": {{"en", "hi"}}, "ikai", "kis": "<the number that is along; it has badle>"}}, "y": {{"naam", "ikai", "kya": "<what is up: a number or sum at the end>"}},
    "maan"?: {{"<number>": "<what it is here>"}}, "jaana"?: [{{"x": "v1", "y": "<what the world gives there>"}}], "kahe", "jeet", "madad"}}}}
-At least one of duniya and graph; both when the idea has both. For a graph against time, "kis" is the number that says when to look, "had" is
+At least one of duniya, chunav and graph; more than one when the idea has them. For a graph against time, "kis" is the number that says when to look, "had" is
 the hand's number, and graph.maan says that they are one ("alarm": "kab").
 SUMS: + - * / ( ), < > <= >= == (true is 1), min max abs floor ceil round sqrt pow log10 sin cos clamp(v, a, b) agar(condition, then, else) pi. Names are Roman
 letters. While it runs: t (from 0), t0 (when this stage began), s (how much of the run is over, 0 to 1), chala (running or over), pakka (over).
@@ -61,6 +65,9 @@ WHAT MAKES IT A GAME
 - A wrong idea is THE SAME WORLD WITH ONE THING CHANGED, not a list of wrong answers: "the driver needs no time" is {{"der": 0}}; "twice the speed, twice the
   distance" lets the braking grow with speed: {{"a": "a * v0 / v1"}}. When an idea needs another law, give the world a switch (shuru 0, no badle), read it in the
   rate with agar(), and let the idea set it to 1. Take them from the form's own wrong tries. Two ideas never lead to one place, and none to the right one.
+- chunav: one to four choices of two to five options; all together at least four ways, or one choice of three. Which option is true follows from the
+  situation (badle on what decides it: which way is plus, which side has more), or it is remembered and not thought. Every option, the wrong ones too, is a
+  world that runs and is SEEN to go another way: an arrow, a ball on a standing line (naap.rekha with khadi 1), a level. At least one wrong idea is a choice.
 - What the hand sets is never written on the screen as the answer, and changes the run or the aim.
 - Situations differ enough that the right place moves; every one is possible in life.
 - gawaah: at least one number said OUTSIDE your slip that this world must give back when it is run with "maan" (the hand's number too): a line of the script
@@ -73,10 +80,10 @@ WHAT MAKES IT A GAME
 SCENE CARDS (say never where a thing stands or how wide it is; at most one number line and three things standing by themselves):
 {cards}
 
-A point whose move is something else (sorting into baskets, putting pieces in place or order, drawing a way with the finger, picking one of a few)
-is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
+A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
+when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
 
-EXAMPLE, of another chapter. Learn how it thinks, never copy:
+EXAMPLES, of other chapters: one with duniya and graph, one with chunav. Learn how they think, never copy:
 {example}
 {model}
 THE TEACHING POINTS, each with its lines and its row of the form:
@@ -119,11 +126,11 @@ def rows_of(thought: dict, points: dict, texts: dict, only=()) -> dict:
 def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     from bie.brain import khel_parchi
     from bie.brain.saancha import gati
-    example = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "parchi_namuna.json").read_text(encoding="utf-8"))
+    example = [json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / f"{n}_namuna.json").read_text(encoding="utf-8")) for n in ("parchi", "chunav")]
     said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
                        for film, them in rows.items() for pid, lines, row in them)
     return TASK.format(title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
-                       example=json.dumps(example, ensure_ascii=False, separators=(",", ":")), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
+                       example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 

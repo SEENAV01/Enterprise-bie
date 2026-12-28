@@ -7,6 +7,8 @@ thousands of teaching points. So the writer says on a slip only what needs a min
 - the world: its numbers and what each may become, how it runs (``halat``, ``chaal``, ``had``: as in ``khel_duniya``);
 - the wrong ideas, each as THE SAME WORLD WITH ONE THING CHANGED;
 - ``duniya``: the scene he plays in first: what his hand sets, how far off the run ended, which things are there;
+- ``chunav``: when what he must say is no amount but how it IS (the sign of a number, which law holds): the choices; his world runs and the true
+  one beside it (``khel_chunav``);
 - ``graph``: the same world with the eye of mathematics: what is along, what is up, what he already knows; he marks what comes;
 - the words;
 - ``gawaah``: a number the script, the book or the heading's motion model says, which this world must give back. A game whose law
@@ -28,6 +30,7 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
+from . import khel_chunav
 from . import khel_duniya as kd
 from . import soch, soch_film, vastu
 
@@ -38,11 +41,12 @@ TRY = 12                                           # situations that must pass b
 LOOK = 40                                          # situations looked at for the graph's axes
 SEE = Path(__file__).resolve().parent / "khel" / "jagah.json"
 MOVERS = ("naap.gaadi", "naap.gola")               # the wrong idea's own is shown beside these, faint
+SATH = (*MOVERS, "naap.bindu", "naap.teer", "naap.patti")   # and in a choosing step the true one's beside these
 GRAPH = {"x": 48, "y": 46, "chaudai": 40, "unchai": 28}
 PALETTE = ("gold", "red", "cyan", "green", "purple")
 
 _T = {"en": str, "hi": str}
-_WORLD = {"kya": _T, "ikai": str, "shuru": float, "badle?": [float]}
+_WORLD = {"kya": _T, "ikai": str, "shuru": float, "badle?": [float], "shabd?": {"*": _T}}
 _PARCHI = {
     "schema": str, "point": str, "naam": _T, "maan": {"*": _WORLD}, "hisaab?": {"*": object}, "halat": {"*": object},
     "chaal": [{"id": str, "dar": dict, "tak?": object, "phir?": dict}], "ruko?": [{"id": str, "jab": object}], "had": object, "theek?": [object],
@@ -50,6 +54,8 @@ _PARCHI = {
     "soch": [{"id": str, "badlo": dict, "kahe": _T, "jab?": object, "kahan?": str}],
     "duniya?": {"jagah": str, "haath": {"naam": str, "kya": _T, "ikai": str, "se": object, "tak": object, "par?": str}, "lakshya": object, "chhoot?": object, "nahi?": object,
                 "maan?": dict, "theek?": [object], "cheezein": [{"naam": str, "card": str, "par?": str, "maan": dict}], "kahe": _T, "kam": _T, "zyada": _T, "jeet": _T, "madad": [_T]},
+    "chunav?": {"jagah": str, "chunna": [{"naam": str, "kya": _T, "vikalp": [{"maan": object, "kahe": _T}]}], "maan?": dict, "theek?": [object],
+                "cheezein": [{"naam": str, "card": str, "par?": str, "maan": dict}], "kahe": _T, "jeet": _T, "alag?": _T, "madad": [_T]},
     "graph?": {"x": {"naam": _T, "ikai": str, "kis": str}, "y": {"naam": _T, "ikai": str, "kya": object}, "maan?": dict, "theek?": [object],
                "jaana?": [{"x": object, "y": object}], "kahe": _T, "kam?": _T, "zyada?": _T, "jeet": _T, "madad": [_T]}}
 
@@ -92,7 +98,7 @@ def _sthiti(form: dict, k: dict, many: int, seed: int = 5) -> list:
 def _chips(form: dict, k: dict, chhodo: set) -> list:
     """What the child is told of this situation: each number that may be another one next time and on which this step rests."""
     specs, fixed = kd.ank_of(form, k)
-    out, seen, todo = [], set(), [*form["halat"].values(), form["had"], *[r["jab"] for r in form.get("ruko") or []], *[v for q, v in k["lakshya"].items() if q != "chhoot"], *fixed.values()]
+    out, seen, todo = [], set(), [*form["halat"].values(), form["had"], *[r["jab"] for r in form.get("ruko") or []], *[v for q, v in (k.get("lakshya") or {}).items() if q != "chhoot"], *fixed.values()]
     for p in form["chaal"]:
         todo += [*p["dar"].values(), *(p.get("phir") or {}).values(), p.get("tak", 0)]
     while todo:
@@ -105,23 +111,28 @@ def _chips(form: dict, k: dict, chhodo: set) -> list:
         unit = f" {x['ikai']}" if x["ikai"] and x["ikai"] != "₹" else ""
         money = "₹" if x["ikai"] == "₹" else ""
         cap = lambda s: s[:1].upper() + s[1:]
+        if x.get("shabd"):                         # a number that is a word to him ("plus is: up")
+            out += [dict(_both(f"{cap(x['kya']['en'])}: {w['en']}", f"{cap(x['kya']['hi'])}: {w['hi']}"), jab=f"{n} == {v}") for v, w in x["shabd"].items()]
+            continue
         out.append(_both(f"{cap(x['kya']['en'])}: {money}{{{n}}}{unit}", f"{cap(x['kya']['hi'])}: {money}{{{n}}}{unit}"))
     return out
 
 
 # ---- the scene --------------------------------------------------------------------------------------------------------------
-def _naap(card: dict, props: dict, envs: list) -> tuple:
-    """(left, top, right, bottom) of a thing standing by itself at its size 1, over the moments it is seen at."""
+def _naap(lib: dict, group: list, envs: list) -> tuple:
+    """(left, top, right, bottom) of a thing standing by itself at its size 1, with what stands on it, over the moments it is seen at."""
     seen = []
     for env in envs:
-        given = {}
-        for n, v in props.items():
-            spec = vastu.properties(card).get(n)
-            if not spec:
-                raise ParchiError(f"its card has no number {n!r}")
-            given[n] = kd._clamp(spec, kd._num(v, env)) if spec["type"] == "number" else vastu.words(v, env) if spec["type"] == "text" else v
-        world = vastu.things({"cheezein": [{"naam": "x", "card": card["id"], "x": 0, "y": 0, "maan": dict(given, dikhe=1, size=1)}]})
-        seen += [b[2:] for b in vastu.boxes(world)]
+        them = []
+        for x in group:
+            given, card = {}, lib[x["card"]]
+            for n, v in x["maan"].items():
+                spec = vastu.properties(card).get(n)
+                if not spec:
+                    raise ParchiError(f"{x['naam']}: its card has no number {n!r}")
+                given[n] = kd._clamp(spec, kd._num(v, env)) if spec["type"] == "number" else vastu.words(v, env) if spec["type"] == "text" else v
+            them.append({"naam": x["naam"], "card": x["card"], **({"par": x["par"]} if them else {"x": 0, "y": 0}), "maan": dict(given, dikhe=1, **({} if them else {"size": 1}))})
+        seen += [b[2:] for b in vastu.boxes(vastu.things({"cheezein": them}))]
     if not seen:
         return (-4, -4, 4, 4)
     return min(b[0] for b in seen), min(b[1] for b in seen), max(b[2] for b in seen), max(b[3] for b in seen)
@@ -130,6 +141,70 @@ def _naap(card: dict, props: dict, envs: list) -> tuple:
 def _bharo(k: dict) -> dict:
     """The step without its empty fields."""
     return {n: v for n, v in k.items() if v not in ({}, [], None)}
+
+
+def _sawaar(step: str, things: list, names: set, line: dict | None, width: float) -> list:
+    """What stands on another thing, each made fit for the line it stands on: a car's front at its place, bars in rows under it."""
+    riders, there = [x for x in things if x.get("par")], names | ({line["naam"]} if line else set())
+    for x in riders:
+        if x["par"] not in there:
+            raise ParchiError(f"{step}: {x['naam']} stands on {x['par']}, which is not there")
+    bars = -1
+    if not line:
+        return riders
+    for x in riders:
+        m, card = x["maan"], x["card"]
+        if x["par"] != line["naam"]:
+            continue
+        if card == "naap.gaadi":
+            m.setdefault("bada", 1.4)
+            m["maan"] = f"({m.get('maan', 0)}) - {3.3 * float(m['bada'] if isinstance(m['bada'], (int, float)) else 1.4):.3g} * (({line['maan']['tak']}) - ({line['maan']['se']})) / {width}"
+            x["dy"] = 1.6
+        elif card == "roz.board":
+            x["dy"] = -3.2
+        elif card == "naap.patti":
+            m.setdefault("mota", 1.8)
+            m.setdefault("ank", 0)
+            if m.get("naam") and not m["ank"]:
+                m.setdefault("sirf_naam", 1)
+            with_ = next((y for y in riders if y is not x and y["card"] == "naap.patti" and "dy" in y and m.get("shuru") not in (0, "0", y["maan"].get("shuru"))), None)
+            if with_:                              # it begins where another ends: one row
+                x["dy"] = with_["dy"]
+            else:
+                bars += 1
+                x["dy"] = 9.8 + 5.4 * bars
+            m.setdefault("rang", PALETTE[(bars + (1 if with_ else 0)) % len(PALETTE)])
+        elif card == "naap.nishan":
+            m.setdefault("lamba", 4)
+            m.setdefault("rang", "red")
+    return riders
+
+
+def _khade(step: str, lib: dict, things: list, line: dict | None, place: dict, envs: list, most: int = 3) -> list:
+    """What stands by itself, each with a room of its own on the ground, as large as the room lets it be with all that stands on it."""
+    free = [x for x in things if not x.get("par") and x is not line]
+    if len(free) > most:
+        raise ParchiError(f"{step}: three things at most stand by themselves; more is a crowd, not a scene")
+    room, top = (place["tak"] - place["se"]) / max(1, len(free)), place["khidki"][1] + 3
+    for i, x in enumerate(free):
+        on = [x]
+        on += [y for y in things if y.get("par") in {z["naam"] for z in on}]
+        try:
+            box = _naap(lib, on, envs)
+        except (ParchiError, vastu.VastuError) as e:
+            raise ParchiError(f"{step}: {x['naam']}: {e}".replace(f"{x['naam']}: {x['naam']}: ", f"{x['naam']}: ")) from None
+        size = min((room - 3) / max(1e-6, box[2] - box[0]), (place["zameen"] - top) / max(1e-6, box[3] - box[1]), 1.6)
+        x["maan"]["size"] = round(size * float(x["maan"].get("size", 1) if isinstance(x["maan"].get("size", 1), (int, float)) else 1), 3)
+        x["x"] = round(place["se"] + room * (i + 0.5) - size * (box[0] + box[2]) / 2, 2)
+        x["y"] = round((place["zameen"] - size * box[3]) / 0.5625, 2)
+        x["_"] = (box, room, i)
+    arrows = [x for x in free if x["card"] == "naap.teer"]
+    for x in free:                                 # arrows of one scene are of one thickness, however far each goes
+        box, room, i = x.pop("_")
+        if x in arrows and len(arrows) > 1:
+            x["maan"]["size"] = size = min(y["maan"]["size"] for y in arrows)
+            x["x"], x["y"] = round(place["se"] + room * (i + 0.5) - size * (box[0] + box[2]) / 2, 2), round((place["zameen"] - size * box[3]) / 0.5625, 2)
+    return free
 
 
 def _scene(form: dict, P: dict, near: float = 0.04) -> dict:
@@ -174,57 +249,14 @@ def _scene(form: dict, P: dict, near: float = 0.04) -> dict:
     line.update(x=50 if width == 88 else 48, y=place["line"])
     line["maan"].setdefault("chaudai", width)
     k["haath"]["par"] = line["naam"]
-    riders = [x for x in things if x.get("par")]
-    for x in riders:
-        if x["par"] not in names | {line["naam"]}:
-            raise ParchiError(f"duniya: {x['naam']} stands on {x['par']}, which is not there")
-    bars = -1
-    for x in riders:
-        m, card = x["maan"], x["card"]
-        if x["par"] != line["naam"]:
-            continue
-        if card == "naap.gaadi":
-            m.setdefault("bada", 1.4)
-            m["maan"] = f"({m.get('maan', 0)}) - {3.3 * float(m['bada'] if isinstance(m['bada'], (int, float)) else 1.4):.3g} * (({line['maan']['tak']}) - ({line['maan']['se']})) / {width}"
-            x["dy"] = 1.6
-        elif card == "roz.board":
-            x["dy"] = -3.2
-        elif card == "naap.patti":
-            m.setdefault("mota", 1.8)
-            m.setdefault("ank", 0)
-            if m.get("naam") and not m["ank"]:
-                m.setdefault("sirf_naam", 1)
-            with_ = next((y for y in riders if y is not x and y["card"] == "naap.patti" and "dy" in y and m.get("shuru") not in (0, "0", y["maan"].get("shuru"))), None)
-            if with_:                              # it begins where another ends: one row
-                x["dy"] = with_["dy"]
-            else:
-                bars += 1
-                x["dy"] = 9.8 + 5.4 * bars
-            m.setdefault("rang", PALETTE[(bars + (1 if with_ else 0)) % len(PALETTE)])
-        elif card == "naap.nishan":
-            m.setdefault("lamba", 4)
-            m.setdefault("rang", "red")
+    riders = _sawaar("duniya", things, names, line, width)
     held = next((x for x in riders if x["par"] == line["naam"] and H["naam"] in kd.naam_of(str(x["maan"].get("maan", 0))) and x["card"] != "naap.gaadi"), None)
     if not held:
         held = {"naam": "Nishaan", "card": "naap.nishan", "par": line["naam"], "maan": {"maan": H["naam"], "naam": H["kya"]["en"], "ank": 1, "ikai": "", "lamba": 4, "rang": "red"}}
         held["maan"] = {n: v for n, v in held["maan"].items() if n in vastu.properties(lib["naap.nishan"])}
         things.append(held)
     k["haath"].update(cheez=held["naam"], pakad=[0, 6.6 if held["card"] != "roz.board" else 7.2])
-    free = [x for x in things if not x.get("par") and x is not line]
-    if len(free) > 3:
-        raise ParchiError("duniya: three things at most stand by themselves; more is a crowd, not a scene")
-    room = (place["tak"] - place["se"]) / max(1, len(free))
-    top = place["khidki"][1] + 3
-    for i, x in enumerate(free):
-        try:
-            box = _naap(lib[x["card"]], x["maan"], envs)
-        except (ParchiError, vastu.VastuError) as e:
-            raise ParchiError(f"duniya: {x['naam']}: {e}") from None
-        size = min((room - 3) / max(1e-6, box[2] - box[0]), (place["zameen"] - top) / max(1e-6, box[3] - box[1]), 1.6)
-        x["maan"]["size"] = round(size * float(x["maan"].get("size", 1) if isinstance(x["maan"].get("size", 1), (int, float)) else 1), 3)
-        middle_x = place["se"] + room * (i + 0.5)
-        x["x"] = round(middle_x - size * (box[0] + box[2]) / 2, 2)
-        x["y"] = round((place["zameen"] - size * box[3]) / 0.5625, 2)
+    free = _khade("duniya", lib, things, line, place, envs)
     for x in things:
         x["panel"] = "duniya"
         if x["card"] in MOVERS and k["soch"]:
@@ -248,6 +280,75 @@ def _scene(form: dict, P: dict, near: float = 0.04) -> dict:
         if not room_:
             raise ParchiError("duniya: lakshya: nowhere in the hand's reach is it 0")
         k["lakshya"]["chhoot"] = float(f"{sorted(room_)[len(room_) // 2]:.3g}")
+    return _bharo(k)
+
+
+# ---- the choices ------------------------------------------------------------------------------------------------------------
+ALAG = _both("Your world ran. The faint one is the true one: where do the two part?", "Tumhari duniya chali. Halki wali sach hai: dono kahan alag hue?")
+
+
+def _chunav(form: dict, P: dict) -> dict:
+    """The step in which he says how the world is by choosing: the scene, wide enough for his world and the true one. A line he moves
+    nothing on may lie or stand; its reach, an arrow's length and what is drawn faint are found by running every world he can say."""
+    D, place, lib = P["chunav"], dict(jagahen()[P["chunav"]["jagah"]]), vastu.cards()
+    chosen = {c["naam"] for c in D["chunna"]}
+    k = {"id": "chunav", "maan": dict(D.get("maan") or {}), "theek": list(D.get("theek") or []), "chunav": deepcopy(D["chunna"]), "kahe": D["kahe"], "cheezein": [],
+         "khidki": {"duniya": list(place["khidki"])}, "peeche": {"duniya": place["peeche"]},
+         "soch": [{q: s[q] for q in ("id", "jab", "badlo", "kahe") if q in s} for s in P["soch"] if s.get("kahan", "chunav") == "chunav" and set(s["badlo"]) <= chosen],
+         "alag": D.get("alag") or ALAG, "jeet": D["jeet"], "madad": D["madad"]}
+    if "graph" in P:
+        k["maan"][MARK] = "0"
+    lost = sorted(chosen - set(form["maan"]))
+    if lost:
+        raise ParchiError(f"chunna: {', '.join(lost)}: a choice is of a number of the world: give it in maan with its true first value")
+    if not k["soch"]:
+        raise ParchiError(f"soch: no wrong idea is a choice here: give one whose badlo changes {', '.join(sorted(chosen))} and nothing else")
+    there = _sthiti(form, k, 5)
+    if not there:
+        raise ParchiError("theek: no situation keeps to it")
+    true, every = [], []                           # the moments of the true worlds, and of every world one choice makes
+    for m in there:
+        right = khel_chunav.sahi(form, k, m)
+        for pick in [right, *[[*right[:i], j, *right[i + 1:]] for i, c in enumerate(k["chunav"]) for j in range(len(c["vikalp"])) if j != right[i]]]:
+            run = kd.chalao(form, khel_chunav.chuna(form, k, m, pick))
+            seen = [dict(kd.pal(form, run, u * run["T"]), s=u, chala=float(u > 0), pakka=float(u == 1)) for u in (0.0, 0.25, 0.5, 0.75, 1.0)]
+            every += seen
+            true += seen if pick == right else []
+    things, names = [deepcopy(x) for x in D["cheezein"]], {x["naam"] for x in D["cheezein"]}
+    for x in things:
+        if x["card"] == "naap.teer" and "per" not in x["maan"]:       # the longest arrow of all these worlds takes a sixth of the width
+            x["maan"]["per"] = float(f"{16 / max(1e-9, *[abs(kd._num(x['maan'].get('maan', 10), e)) for e in every]):.3g}")
+        if x["card"] == "naap.rekha":              # as far as the true worlds go
+            m = x["maan"]
+            at = [kd._num(y["maan"].get(n, 0), e) for y in things if y.get("par") == x["naam"] for n in ("maan", "shuru") if n in y["maan"] for e in true]
+            se, tak, _ = _axis(min(at, default=0), max(at, default=10))
+            m.setdefault("se", se)
+            m.setdefault("tak", tak)
+            span = max(kd._num(m["tak"], e) - kd._num(m["se"], e) for e in true)
+            m.setdefault("kadam", soch_film.tak_kadam(0, span, 6 if soch_film.khadi(x) else 10))
+            if soch_film.khadi(x):
+                m.setdefault("chaudai", soch_film.KHADI_LAMBI)
+    lines = [x for x in things if x["card"] == "naap.rekha" and "par" not in x and not soch_film.khadi(x)]
+    if len(lines) > 1:
+        raise ParchiError("one lying number line at most; the scene has one way along")
+    line = lines[0] if lines else None
+    if line:
+        line.update(x=50, y=place["line"])
+        line["maan"].setdefault("chaudai", 84)
+    else:                                          # nothing lies under the ground: the window ends there
+        a, b, w, _ = place["khidki"]
+        k["khidki"]["duniya"] = [a, b, w, round(place["zameen"] + 4 - b, 2)]
+    riders = _sawaar("chunav", things, names, line, 84)
+    free = _khade("chunav", lib, things, line, place, every)
+    moving = set(form["halat"]) | chosen | {"t"}
+    for _ in form.get("hisaab") or {}:
+        moving |= {n for n, v in form["hisaab"].items() if kd.naam_of(v) & moving}
+    for x in things:
+        x["panel"] = "duniya"
+        if x["card"] in SATH and any(kd.naam_of(v) & moving for n, v in x["maan"].items() if vastu.properties(lib[x["card"]]).get(n, {}).get("type") == "number"):
+            x["soch_mein"] = True
+    k["cheezein"] = [*([line] if line else []), *free, *riders]
+    k["jaankari"] = _chips(form, k, {MARK, *chosen})
     return _bharo(k)
 
 
@@ -396,17 +497,19 @@ def _hand(form: dict, k: dict) -> None:
 
 def _parkho(form: dict, k: dict) -> tuple:
     """(what is wrong with this step as a game, its players' report)."""
+    how = khel_chunav if "chunav" in k else kd
     try:
-        _hand(form, k)
-        got = kd.sthitiyan(form, k, TRY)
-        played = kd.khiladi(form, k, got["list"])
+        if how is kd:
+            _hand(form, k)
+        got = how.sthitiyan(form, k, TRY)
+        played = how.khiladi(form, k, got["list"])
     except (kd.DuniyaError, vastu.VastuError, ZeroDivisionError, OverflowError) as e:
         return [str(e)], {}
     gone = [s["id"] for s in k.get("soch") or [] if not played["soch"].get(s["id"], {}).get("aaya")]
     if gone and len(gone) < len(k["soch"]):        # an idea that has no answer here is met in the other step
         k["soch"] = [s for s in k["soch"] if s["id"] not in gone]
         return _parkho(form, k)
-    out = kd.khiladi_problems(played)
+    out = how.khiladi_problems(played)
     if out and got["roki"]:
         out.append("situations refused: " + "; ".join(f"{why} ({n})" for why, n in sorted(got["roki"].items(), key=lambda x: -x[1])[:3]))
     return out, dict(played, dekhe=got["dekhe"])
@@ -420,14 +523,13 @@ def banao(P: dict, points: dict | None = None) -> tuple:
     kd._shape(P, _PARCHI, "", out)
     if out:
         return None, out
-    if "duniya" not in P and "graph" not in P:
-        return None, ["duniya or graph: at least one of the two"]
-    if "duniya" in P and P["duniya"]["jagah"] not in jagahen():
-        return None, ["duniya: jagah is one of " + ", ".join(jagahen())]
+    if not {"duniya", "chunav", "graph"} & set(P):
+        return None, ["duniya, chunav or graph: at least one of the three"]
     lib = vastu.cards()
-    for x in (P.get("duniya") or {}).get("cheezein") or []:
-        if x["card"] not in lib:
-            out.append(f"duniya: {x['naam']}: no card {x['card']!r}")
+    for step in ("duniya", "chunav"):
+        if step in P and P[step]["jagah"] not in jagahen():
+            return None, [f"{step}: jagah is one of " + ", ".join(jagahen())]
+        out += [f"{step}: {x['naam']}: no card {x['card']!r}" for x in (P.get(step) or {}).get("cheezein") or [] if x["card"] not in lib]
     form = {"schema": kd.SCHEMA, "id": re.sub(r"[^a-z0-9]+", "-", P["point"].lower()).strip("-"), "naam": P["naam"], "kisne": "BIE",
             "maan": {n: dict(x) for n, x in P["maan"].items()}, "hisaab": dict(P.get("hisaab") or {}), "halat": P["halat"], "chaal": P["chaal"], "had": P["had"], "kadam": []}
     for n in ("ruko", "theek"):
@@ -451,8 +553,10 @@ def banao(P: dict, points: dict | None = None) -> tuple:
     out = [x for x in kd.problems(bare) if not x.startswith("kadam x")]
     if out:
         return None, out
+    hand = (P.get("duniya") or {}).get("haath", {}).get("naam")
+    if "chunav" in P and hand in _reads(P) and hand not in (P["chunav"].get("maan") or {}):
+        return None, [f"chunav: maan: say what {hand} is while he chooses (the hand is not on it there)"]
     if "graph" in P:
-        hand = (P.get("duniya") or {}).get("haath", {}).get("naam")
         if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}):
             return None, [f"graph: maan: say what {hand} is while the graph is asked (the hand is not on it there)"]
         own = (P["graph"].get("maan") or {}).get(kis)
@@ -466,15 +570,16 @@ def banao(P: dict, points: dict | None = None) -> tuple:
         return None, [f"the world does not run: {e}"]
     report = {}
     tries = {"duniya": [(_scene, (near,)) for near in ((0.04, 0.03, 0.022) if "chhoot" not in (P.get("duniya") or {}) else (0.04,))],
+             "chunav": [(_chunav, ())],
              "graph": [(_graph, x) for x in ((2, 0.042), (1, 0.042), (0, 0.042), (2, 0.03), (0, 0.03))]}
-    for name in ("duniya", "graph"):
+    for name in ("duniya", "chunav", "graph"):
         if name not in P:
             continue
         found = []
         for make, how in tries[name]:
             try:
                 k = make(form, P, *how)
-            except (ParchiError, kd.DuniyaError, vastu.VastuError, KeyError, StopIteration) as e:
+            except (ParchiError, kd.DuniyaError, vastu.VastuError, KeyError, StopIteration, ZeroDivisionError, OverflowError) as e:
                 found = [f"{name}: {e}" if not str(e).startswith(name) else str(e)]
                 break
             found = [x.replace(f"kadam {name}", name) for x in kd.problems(dict(form, kadam=[k]))]
