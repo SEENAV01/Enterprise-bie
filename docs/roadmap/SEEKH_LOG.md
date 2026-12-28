@@ -8933,7 +8933,7 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 - **Limits:** the count is of numbers with units; a motion told without a number is not seen by it. The two models were read by Claude, not by a teacher of Physics. `gawaah` has no writer yet: no stage asks for a `dhaara` model. The twelve of sixteen were on five small models of Claude's own.
 - **Next:** the thinking form of 2.3 and 2.4 on these models.
 
-## 28 December 2026, 15:45 · a short slip becomes a whole game in which the world answers
+## 28 December 2026, 15:20 · a short slip becomes a whole game in which the world answers
 
 - **Run:** none yet. The form of heading 2.2 (ph29, 269 lines, 19 teaching points) counted; four slips of four subjects written by Claude to build and test the maker, none of them a book's.
 - **Taught (the count):** of 2.2's 269 lines BIE's code draws 155, 96 stand in eleven real places (a road, a highway, a lane), and 18 measuring lines are still beyond code. Of its 19 teaching points 17 have a game thought out in words, and nothing turned those words into a game: the engine of
