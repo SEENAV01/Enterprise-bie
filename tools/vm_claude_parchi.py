@@ -74,6 +74,7 @@ WHAT MAKES IT A GAME
 - gawaah: at least one number said OUTSIDE your slip that this world must give back when it is run with "maan" (the hand's number too): a line of the script
   ("<point> line <n>": the line says that very number), or "kitab: <where>" or "model: <the ask>". A wrong law balances as well as a right one; only this tells
   them apart, so take one that depends on the law, not on a number you put in.
+- Every sentence holds in every situation that badle allows ("four times the distance" is false when the speed may be three times): say it with the numbers.
 - jeet says WHY with the numbers; kam and zyada say what the world did; a wrong idea's kahe says what he took to be true and what the world does instead.
 - en: one short plain sentence for a learner of fourteen (18 words at most); hi: the same as a student says it, science words in English ("speed", "graph",
   "distance"; never raftaar, rekha, doori ka anupaat). No book's name, no "maan lo".
