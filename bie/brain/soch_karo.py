@@ -49,7 +49,7 @@ RANG = {"narangi": "#ff9d3b", "orange": "#ff9d3b", "baingani": "purple", "purple
 APNA = ("purple", "#ff9d3b", "green", "gold", "red", "white")      # for a line nobody gave a colour, when another on its graph has the same
 SAID_RATIO = re.compile(r"(?<![\w/])(?:Δ[a-z]|d[a-z])/(?:Δ[a-z]|d[a-z])(?![\w/])")      # "Δx/Δt", "dx/dt"
 SAID_OF = re.compile(r"(?<!\w)([a-zA-Z]\([^()]{1,6}\))\s*=")                               # "x(4.0) ="
-SEEN = 0.02                        # of its scale: a bar or a gap thinner than this is not seen, so the scale comes nearer (NIYAM PH-11)
+SEEN = 0.02                        # of its scale: a bar or a gap thinner than this is not seen, so the scale comes nearer
 
 
 def _palon(text) -> list:
