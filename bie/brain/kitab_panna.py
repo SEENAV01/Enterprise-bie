@@ -264,18 +264,51 @@ def problems(p: dict, script: list = ()) -> list:
 
 
 # ---- the page ---------------------------------------------------------------------------------------------------------------
-def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "") -> str:
+def ghar(p: dict, banavat: dict, kiska: dict) -> dict:
+    """Which picture is inside which (F1, andar jao): {picture: {"bahar": [the picture round it, its name], "andar": {part as this
+    picture names it: the picture of its inside}}}. ``banavat``: the structure (``saancha/banavat.py``) that says what lies in
+    what; ``kiska``: {picture: the part it is a picture of}. No place is written: a part is entered where it is lit."""
+    from .saancha import banavat as bn
+    names, home = bn.naam_se(banavat), {h["naam"]: h.get("andar") for h in banavat["hisse"]}
+    wrong = sorted(v for v in kiska.values() if v not in home)
+    if wrong:
+        raise PannaError("the structure has no part: " + ", ".join(wrong))
+    of, out = {v: k for k, v in kiska.items()}, {}
+    known = {d["id"]: d for d in p["drishya"]}
+
+    def around(part):
+        seen = []
+        while home.get(part) and home[part] not in seen:
+            part = home[part]
+            seen.append(part)
+        return seen
+    for pic, part in kiska.items():
+        if pic not in known:
+            continue
+        up = next((q for q in around(part) if q in of), "")
+        inner = {}
+        for h in known[pic]["hisse"]:
+            what = next((names[bn.key(n)] for n in [h["naam"], *h["aur"]] if bn.key(n) in names), "")
+            if what in of and part in around(what):
+                inner[h["naam"]] = of[what]
+        out[pic] = {**({"bahar": [of[up], up]} if up else {}), "andar": inner}
+    return out
+
+
+def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None) -> str:
     """The whole page, offline. ``tasveeren``: {picture's name: its data address or file's address}; ``films`` and ``code``
-    (``tools/kachcha_film``'s scenes and the film player's drawing) when moments of kind ``card`` are among them."""
+    (``tools/kachcha_film``'s scenes and the film player's drawing) when moments of kind ``card`` are among them.
+    ``banavat`` and ``kiska`` (see ``ghar``) let the reader go inside a lit part and come back to the same sentence."""
     from . import vastu
-    need = {d["src"] for d in p["drishya"] if d["kind"] == "tasveer"} & {q["drishya"] for r in p["rows"] for q in r["lines"]}
+    inside = ghar(p, banavat, kiska) if banavat and kiska else {}
+    need = {d["src"] for d in p["drishya"] if d["kind"] == "tasveer"} & ({q["drishya"] for r in p["rows"] for q in r["lines"]} | set(inside))
     gone = sorted(need - set(tasveeren or {}))
     if gone:
         raise PannaError("no picture was given for: " + ", ".join(gone))
     if any(d["kind"] == "card" for d in p["drishya"]) and not (films and code):
         raise PannaError("a line drawn by code needs the film's scenes and the player's drawing")
     ids = sorted({x["card"] for f in films or [] for w in f["duniya"].values() for x in w})
-    data = {"panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}}
+    data = {"ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}}
     html = (HERE / "kitab_panna.html").read_text(encoding="utf-8")
     fill = {"@@TITLE@@": title, "@@NOTE@@": note, "@@CODE@@": code or "let TH=null;function thingsStep(){}function thingsBuild(){}function thingsSet(){}",
             "@@DATA@@": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}

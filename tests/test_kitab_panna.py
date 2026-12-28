@@ -95,6 +95,17 @@ class TheMatch(unittest.TestCase):
                 f()
 
 
+class AndarJao(unittest.TestCase):
+    BANAVAT = {"schema": "bie.banavat/1", "cheez": "Khoon ka chakkar", "kahan_se": "18.4", "hisse": [{"naam": "Dil"}, {"naam": "Ventricle", "andar": "Dil"}, {"naam": "Alveoli", "andar": "Phephda"}, {"naam": "Phephda"}]}
+
+    def test_which_picture_is_inside_which_comes_from_the_structure(self):
+        p = kp.panna(NOTES, kp.drishya_film(FILM, PICTURES, HISSE))
+        self.assertEqual(kp.ghar(p, self.BANAVAT, {"dil": "Dil", "phephda": "Ventricle"}), {"dil": {"andar": {"Ventricle": "phephda"}}, "phephda": {"bahar": ["dil", "Dil"], "andar": {}}})
+        self.assertEqual(kp.ghar(p, self.BANAVAT, {"dil": "Dil", "phephda": "Phephda"}), {"dil": {"andar": {}}, "phephda": {"andar": {}}})        # beside it, not inside it
+        with self.assertRaises(kp.PannaError):
+            kp.ghar(p, self.BANAVAT, {"dil": "Liver"})
+
+
 class FromTheLineForm(unittest.TestCase):
     BAATEIN = [{"point": "k1", "shart": "Sirf seedhi sadak par.", "kyun": [{"n": 1, "baat": "Chord do pal ke beech ka slope hai."}], "galat": [{"soch": "Camera hi sadak hai.", "sach": "Camera sirf dekhta hai."}],
                 "notes": [{"khaana": "seedhi baat", "kya": "Chord AB do pal jodti hai."}, {"khaana": "table", "kya": "Δt | x | v: 2.0 → 3.92; 1.0 → 3.86."}]}]
@@ -132,7 +143,7 @@ class InTheBrowser(unittest.TestCase):
         except ImportError:
             raise unittest.SkipTest("playwright is not installed here")
         films, soch = FromTheLineForm().made()
-        pages = {"tasveer": kp.page(made(), tasveeren={"dil": picture("#a33"), "phephda": picture("#39a"), "harvey": picture("#777")}), "card": kp.page(soch, films=films, code=kachcha_film.player_code())}
+        pages = {"tasveer": kp.page(made(), tasveeren={"dil": picture("#a33"), "phephda": picture("#39a"), "harvey": picture("#777")}, banavat=AndarJao.BANAVAT, kiska={"dil": "Dil", "phephda": "Ventricle"}), "card": kp.page(soch, films=films, code=kachcha_film.player_code())}
         with tempfile.TemporaryDirectory() as tmp, sync_playwright() as play:
             try:
                 browser = play.chromium.launch()
@@ -161,6 +172,16 @@ class InTheBrowser(unittest.TestCase):
                         self.assertEqual((got["lit"], got["wide"], got["drawn"]), (1, True, True), (name, w, i))
                         self.assertEqual(got["names"], [True] * got["want"], (name, w, i))
                     if name == "tasveer":
+                        i = tab.evaluate("() => { const i = PANNA.seq.findIndex(s => (s.q.hisse || []).includes('Ventricle')); PANNA.go(i, true); return i; }")
+                        buttons, src = "() => [...document.querySelectorAll('#andar button')].map(b => b.textContent)", "() => document.querySelector('.cam.on img').src"
+                        self.assertEqual(tab.evaluate(buttons), ["Andar jao: Ventricle"])
+                        home = tab.evaluate(src)
+                        tab.click("#andar button")
+                        self.assertNotEqual(tab.evaluate(src), home)
+                        self.assertEqual(tab.evaluate(buttons), ["Wapas padhne par", "Yeh kahan hai?"])
+                        self.assertGreaterEqual(min(tab.evaluate("() => [...document.querySelectorAll('#andar button')].map(b => b.getBoundingClientRect().height)")), 48)
+                        tab.click("#andar .wapas")
+                        self.assertEqual((tab.evaluate(src), tab.evaluate("() => PANNA.at()"), tab.evaluate(buttons)), (home, i, ["Andar jao: Ventricle"]))
                         tab.evaluate("() => PANNA.go(0, true)")
                         tab.wait_for_timeout(800)
                         seen = tab.evaluate("async () => { const k = document.getElementById('kitab'), s = new Set(); for (let y = 0; y < k.scrollHeight; y += 60) { k.scrollTop = y; await new Promise(r => setTimeout(r, 30)); s.add(PANNA.seq[PANNA.at()].q.drishya); } return [...s]; }")
