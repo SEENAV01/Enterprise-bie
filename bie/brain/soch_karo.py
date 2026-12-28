@@ -1901,7 +1901,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             for c, x in world.items():                   # a chord, a tangent or a point of a curve is nothing without the curve
                 if (x["card"]["id"] == "naap.vakra" or _akela(world, c)) and not x["maan"].get("dikhe") and x["par"] == world[p["cheez"]]["par"] and \
                         (owner.get(c) == owner.get(p["cheez"]) or c not in naye and (not owner.get(c) or not owner.get(p["cheez"]))) and \
-                        (world[p["cheez"]]["card"]["id"] in CHORDS or world[p["cheez"]]["card"]["id"] == "naap.bindu" and (c in dekhe or laaye.get(c, 0) <= n or re.search(r"(?i)\bcurve\s+par\b", str(p.get("dekha") or "")))) and p["cheez"] != c:      # points put on a graph before the curve is drawn through them bring no curve (2.2c line 8)
+                        (world[p["cheez"]]["card"]["id"] == "naap.jeeva" or world[p["cheez"]]["card"]["id"] == "naap.bindu" and (c in dekhe or laaye.get(c, 0) <= n or re.search(r"(?i)\bcurve\s+par\b", str(p.get("dekha") or "")))) and p["cheez"] != c:      # points put on a graph before the curve is drawn through them bring no curve (2.2c line 8)
                     moments.insert(0, {"shabd": p["shabd"], "cheez": c, "kriya": "dikhna"})
                     vastu.change(world, c, {"dikhe": 1})
         dekhe |= {c for c, x in world.items() if x["maan"].get("dikhe")}
@@ -1989,7 +1989,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             tri = next((k for k, x in after.items() if side and x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") and _kiska(world, k) == p["cheez"]), "")
             ends = SIRE_PAR.search(str(p.get("dekha") or "")) if card == "naap.patti" or card in CHORDS and "shuru" in (after[p["cheez"]]["card"].get("jagah") or {}) else None      # "neeche-baayein sire par label: T₁"
             if card == "naap.kshetra":                   # "khadi bhuja par: 3"
-                side_ = re.search(r"(?i)\b(khadi|leti|oonchai|chaudai)\b", str(p.get("dekha") or ""))
+                side_ = re.search(r"(?i)\b(khadi|leti|oonchai|chaudai)\b", re.split(r"[:=]", str(p.get("dekha") or ""))[0])      # "area = lambai × chaudai" is no place
                 return {"khadi": ": khadi", "oonchai": ": khadi", "leti": ": leti", "chaudai": ": leti"}[side_.group(1).lower()] if side_ else ""
             if card in ("naap.vakra", "naap.tukde") and re.search(r"(?i)\bshuru\b|\bt\s*=\s*0\b", str(p.get("dekha") or "")) and "shuru" in (after[p["cheez"]]["card"].get("jagah") or {}):
                 return ": shuru"
@@ -2013,7 +2013,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             sign = next((s for s, k in (("✕ ", "kaato"), ("✓ ", "theek")) if any(q == k for q, _ in likhna)), "")
             if sign and any(k == "likho" for k, _ in likhna):      # "'4 s ki velocity' par ✕": the words are crossed, not the point they stand at
                 likhna = [(k, sign + w if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
-            kahan_ = _kahan_likhe(after, p)
+            kahan_ = _kahan_likhe(after, p) if p.get("beech_me") is None else ""      # "t₁ ke baad ka hissa, label: ..." is of the part, not of the dot
             if kahan_ and likhna:
                 p["cheez"] = kahan_
             likhna = [(k, w.strip(" ,;:")) if k == "likho" else (k, w) for k, w in likhna]
