@@ -2,7 +2,7 @@
  "schema": "bie.vastu-card/1",
  "id": "naap.kshetra",
  "naam": "Graph ke neeche ka area",
- "kya": "the area between the straight line y = y0 + m x and the axis, from se to tak, whole or cut into thin strips; it fills as tak grows",
+ "kya": "the area between a line or a curve y = y0 + m x + c x² + d x³ and the axis, from se to tak, whole or cut into thin strips; it fills as tak grows and can write how much it is",
  "shabd": [
   "area",
   "kshetra",
@@ -66,16 +66,61 @@
    "min": 0,
    "max": 1,
    "kya": "a strip's height is the line's at its start (0), its middle (0.5) or its end (1); from its start the strips come nearer the true area as they grow thin, from its middle a straight line's strips are exact at once"
+  },
+  "c": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the curve's x² part (0 for a straight line)"
+  },
+  "d": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the curve's x³ part"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how much area there is, worked out and written (1) or not (0)"
+  },
+  "plus": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its plus sign is written (1) or not (0)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "m",
+   "max": 12,
+   "kya": "the unit of its area"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
   "n": "round(tukde)",
   "h": "(tak - se) / n",
-  "whole": "n == 1"
+  "whole": "n == 1",
+  "seedha": "(abs(c) < 0.000000001) * (abs(d) < 0.000000001)",
+  "kul": "y0 * (tak - se) + m * (tak * tak - se * se) / 2 + c * (pow(tak, 3) - pow(se, 3)) / 3 + d * (pow(tak, 4) - pow(se, 4)) / 4",
+  "um": "(se + tak) / 2",
+  "ym": "y0 + m * um + c * um * um + d * pow(um, 3)"
  },
  "banao": [
   {
-   "kab": "whole",
+   "kab": "whole * seedha",
    "op": 0.42,
    "poly": [
     [
@@ -101,13 +146,46 @@
   {
    "dohrao": {
     "i": "i",
+    "n": "60 * whole * (1 - seedha)"
+   },
+   "op": 0.42,
+   "mano": {
+    "p": "se + (tak - se) * i / 60",
+    "q": "se + (tak - se) * (i + 1) / 60",
+    "vp": "y0 + m * p + c * p * p + d * pow(p, 3)",
+    "vq": "y0 + m * q + c * q * q + d * pow(q, 3)"
+   },
+   "poly": [
+    [
+     "X(p)",
+     "Y(0)"
+    ],
+    [
+     "X(p)",
+     "Y(vp)"
+    ],
+    [
+     "X(q)",
+     "Y(vq)"
+    ],
+    [
+     "X(q)",
+     "Y(0)"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
     "n": "n"
    },
    "kab": "1 - whole",
    "op": 0.42,
    "mano": {
     "a": "se + i * h",
-    "v": "y0 + m * (a + h * kahan)"
+    "v": "y0 + m * (a + h * kahan) + c * pow(a + h * kahan, 2) + d * pow(a + h * kahan, 3)"
    },
    "poly": [
     [
@@ -138,7 +216,7 @@
    "kab": "1 - whole",
    "mano": {
     "a": "se + i * h",
-    "v": "y0 + m * (a + h * kahan)"
+    "v": "y0 + m * (a + h * kahan) + c * pow(a + h * kahan, 2) + d * pow(a + h * kahan, 3)"
    },
    "poly": [
     [
@@ -162,23 +240,112 @@
    "rang": "rang"
   },
   {
+   "kab": "roshan",
+   "line": [
+    "X(se)",
+    "Y(0)",
+    "X(se)",
+    "Y(y0 + m * se + c * se * se + d * pow(se, 3))"
+   ],
+   "mota": 0.5,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
+   "kab": "roshan",
+   "line": [
+    "X(tak)",
+    "Y(0)",
+    "X(tak)",
+    "Y(y0 + m * tak + c * tak * tak + d * pow(tak, 3))"
+   ],
+   "mota": 0.5,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
+   "kab": "roshan",
+   "curve": {
+    "i": "u",
+    "se": "se",
+    "tak": "tak",
+    "n": 40,
+    "x": "X(u)",
+    "y": "Y(y0 + m * u + c * u * u + d * pow(u, 3))"
+   },
+   "mota": 0.5,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
+   "kab": "roshan",
+   "line": [
+    "X(se)",
+    "Y(0)",
+    "X(tak)",
+    "Y(0)"
+   ],
+   "mota": 0.5,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
+   "kab": "1 - ank",
    "text": "{naam}",
    "at": [
-    "X((se + tak) / 2)",
-    "Y((y0 + m * (se + tak) / 2) * 0.42) + 0.7"
+    "X(um)",
+    "Y(ym * 0.42) + 0.7"
    ],
    "size": 2.1,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (naam_l > 0) * (1 - badal)",
+   "text": "{naam} = {kul|~2} {ikai}",
+   "at": [
+    "X(um)",
+    "Y(ym * 0.42) + 0.7"
+   ],
+   "size": 2.1,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (naam_l == 0) * (1 - badal) * (1 - plus * (kul > 0))",
+   "text": "{kul|~2} {ikai}",
+   "at": [
+    "X(um)",
+    "Y(ym * 0.42) + 0.7"
+   ],
+   "size": 2.4,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (naam_l == 0) * (1 - badal) * plus * (kul > 0)",
+   "text": "+{kul|~2} {ikai}",
+   "at": [
+    "X(um)",
+    "Y(ym * 0.42) + 0.7"
+   ],
+   "size": 2.4,
    "rang": "white"
   }
  ],
  "jagah": {
   "beech": [
-   "X((se + tak) / 2)",
-   "Y((y0 + m * (se + tak) / 2) / 2)"
+   "X(um)",
+   "Y(ym / 2)"
   ],
   "upar": [
-   "X((se + tak) / 2)",
-   "Y(y0 + m * (se + tak) / 2)"
+   "X(um)",
+   "Y(ym)"
+  ],
+  "khadi": [
+   "X(se)",
+   "Y((y0 + m * se + c * se * se + d * pow(se, 3)) / 2)"
+  ],
+  "leti": [
+   "X(um)",
+   "Y(0)"
   ]
  }
 }

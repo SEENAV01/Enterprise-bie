@@ -13,13 +13,13 @@
   "upar_naam": {
    "type": "text",
    "default": "Δx",
-   "max": 8,
+   "max": 24,
    "kya": "the name over the line"
   },
   "neeche_naam": {
    "type": "text",
    "default": "Δt",
-   "max": 8,
+   "max": 24,
    "kya": "the name under the line"
   },
   "upar": {
@@ -69,17 +69,30 @@
    "type": "color",
    "default": "gold",
    "kya": "the answer's colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
-  "r": "upar / neeche"
+  "r": "upar / neeche",
+  "lamba": "max(upar_naam_l, neeche_naam_l)",
+  "w": "clamp(1.05 * lamba, 5.2, 20)",
+  "akshar": "min(3, w / (0.56 * max(1, lamba)))",
+  "b": "w - 5.2",
+  "gol": "abs(r * 10000 - round(r * 10000)) > 0.001 * max(1, abs(r))",
+  "rs": "min(3.1, 19.8 / (0.56 * (ikai_l + 5 + gol * 1)))"
  },
  "banao": [
   {
    "rect": [
-    "-27",
+    "-27 - b",
     "-6.4",
-    "54",
+    "54 + b",
     "12.8"
    ],
    "gol": 2,
@@ -88,17 +101,30 @@
    "op": 0.62
   },
   {
+   "kab": "roshan",
+   "rect": [
+    "-27 - b",
+    "-6.4",
+    "54 + b",
+    "12.8"
+   ],
+   "gol": 2,
+   "mota": 0.45,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
    "text": "{upar_naam}",
    "at": [
-    "-21.4",
+    "-21.4 - b / 2",
     "-1.6"
    ],
-   "size": 3,
+   "size": "akshar",
    "rang": "white"
   },
   {
    "line": [
-    "-24",
+    "-24 - b",
     "0",
     "-18.8",
     "0"
@@ -109,10 +135,10 @@
   {
    "text": "{neeche_naam}",
    "at": [
-    "-21.4",
+    "-21.4 - b / 2",
     "3.9"
    ],
-   "size": 3,
+   "size": "akshar",
    "rang": "white"
   },
   {
@@ -161,16 +187,38 @@
     "0.9"
    ],
    "size": 3,
-   "rang": "white"
+   "rang": "white",
+   "kab": "1 - gol * jawab * (1 - badal)"
   },
   {
-   "kab": "jawab * (1 - badal)",
+   "text": "≈",
+   "at": [
+    "3.6",
+    "0.9"
+   ],
+   "size": 3,
+   "rang": "white",
+   "kab": "gol * jawab * (1 - badal)"
+  },
+  {
+   "kab": "jawab * (1 - badal) * (1 - gol)",
    "text": "{r|~4} {ikai}",
    "at": [
     "6.2",
     "1.1"
    ],
-   "size": 3.1,
+   "size": "rs",
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "jawab * (1 - badal) * gol",
+   "text": "{r|~2} {ikai}",
+   "at": [
+    "6.2",
+    "1.1"
+   ],
+   "size": "rs",
    "rang": "rang",
    "anchor": "start"
   },

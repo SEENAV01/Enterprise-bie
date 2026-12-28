@@ -29,19 +29,48 @@
    "type": "color",
    "default": "grey",
    "kya": "its colour"
+  },
+  "uncha": {
+   "type": "number",
+   "default": 1000000.0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the height it stands up to, from the axis (all of the graph unless given)"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
   "x": "X(maan)",
-  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)",
+  "poora": "uncha > 999999",
+  "ya": "agar(poora, YL(0), max(YH(0), min(YL(0), Y(0))))",
+  "yb": "agar(poora, YH(0), Y(uncha))"
  },
  "banao": [
   {
+   "kab": "roshan * andar",
+   "op": 0.3,
    "line": [
     "x",
-    "YL(0)",
+    "ya",
     "x",
-    "YH(0)"
+    "yb"
+   ],
+   "mota": 2,
+   "rang": "gold"
+  },
+  {
+   "line": [
+    "x",
+    "ya",
+    "x",
+    "yb"
    ],
    "mota": 0.3,
    "rang": "rang",
@@ -55,7 +84,7 @@
    "text": "{naam}",
    "at": [
     "x",
-    "YH(0) - 1"
+    "agar(yb > ya, yb + 2.4, yb - 1)"
    ],
    "size": 2,
    "rang": "rang",
@@ -65,15 +94,15 @@
  "jagah": {
   "beech": [
    "x",
-   "0"
+   "(ya + yb) / 2"
   ],
   "neeche": [
    "x",
-   "YL(0)"
+   "ya"
   ],
   "upar": [
    "x",
-   "YH(0)"
+   "yb"
   ]
  }
 }

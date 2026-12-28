@@ -96,7 +96,7 @@ class SochaHua(unittest.TestCase):
 
     def test_a_curve_cannot_be_bent_to_what_is_asked(self):
         _, left, _ = film([("Line neeche gire", pal("neeche gire", "Curve", "dikhna", "neeche girti line"))])
-        self.assertIn("a line going down is asked for and the motion it draws is not", left[1][0])
+        self.assertIn("a line that goes down is asked for and the one drawn goes up", left[1][0])
 
     def test_a_point_named_by_its_moment_or_height_is_lit_there(self):
         _, left, at = film([("Jaise 5 s par", pal("5 s", "Curve", "chamakna", "graph par 5 s ka point chamke"))])

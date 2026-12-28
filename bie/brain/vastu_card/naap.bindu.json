@@ -58,13 +58,22 @@
    "min": 0,
    "max": 1,
    "kya": "its number under the line (1), when a mark stands over the same place, or over it (0)"
+  },
+  "naam_kahan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "kya": "where its name and number stand: over it (0), at its right (1), at its left (2), under it (3), up and right of it (4), down and right of it (5)"
   }
  },
  "hisaab": {
   "x": "X(maan)",
   "y": "Y(uncha)",
   "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)",
-  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)",
+  "nk": "round(naam_kahan)",
+  "dono": "ank * (naam_l > 0)"
  },
  "banao": [
   {
@@ -90,7 +99,7 @@
    "kab": "andar"
   },
   {
-   "kab": "andar * ank * (1 - badal)",
+   "kab": "(andar * ank * (1 - badal)) * (nk == 0)",
    "text": "{maan|~4}",
    "at": [
     "x",
@@ -100,11 +109,75 @@
    "rang": "rang"
   },
   {
-   "kab": "andar * ank * badal",
+   "kab": "(andar * ank * (1 - badal)) * (nk == 1)",
+   "text": "{maan|~4}",
+   "at": [
+    "x + bada + 1.1",
+    "y + 0.8 + dono * 1.3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * (1 - badal)) * (nk == 2)",
+   "text": "{maan|~4}",
+   "at": [
+    "x - bada - 1.1",
+    "y + 0.8 + dono * 1.3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "end"
+  },
+  {
+   "kab": "(andar * ank * (1 - badal)) * (nk == 3)",
+   "text": "{maan|~4}",
+   "at": [
+    "x",
+    "y + agar(YL(0) < 900, 3.2, 6.6)"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 0)",
    "text": "{maan|~2}",
    "at": [
     "x",
     "ya"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 1)",
+   "text": "{maan|~2}",
+   "at": [
+    "x + bada + 1.1",
+    "y + 0.8 + dono * 1.3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 2)",
+   "text": "{maan|~2}",
+   "at": [
+    "x - bada - 1.1",
+    "y + 0.8 + dono * 1.3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "end"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 3)",
+   "text": "{maan|~2}",
+   "at": [
+    "x",
+    "y + agar(YL(0) < 900, 3.2, 6.6)"
    ],
    "size": 2.3,
    "rang": "rang"
@@ -117,7 +190,105 @@
    ],
    "size": 2.1,
    "rang": "rang",
-   "kab": "andar"
+   "kab": "(andar) * (nk == 0)"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x + bada + 1.1",
+    "y + 0.7 - dono * 1.3"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 1)",
+   "anchor": "start"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x - bada - 1.1",
+    "y + 0.7 - dono * 1.3"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 2)",
+   "anchor": "end"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x",
+    "y + agar(YL(0) < 900, 3.2, 6.6) + ank * 2.4"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 3)"
+  },
+  {
+   "kab": "(andar * ank * (1 - badal)) * (nk == 4)",
+   "text": "{maan|~4}",
+   "at": [
+    "x + 1.2",
+    "y - 1.5"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * (1 - badal)) * (nk == 5)",
+   "text": "{maan|~4}",
+   "at": [
+    "x + 1.2",
+    "y + 3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 4)",
+   "text": "{maan|~2}",
+   "at": [
+    "x + 1.2",
+    "y - 1.5"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 5)",
+   "text": "{maan|~2}",
+   "at": [
+    "x + 1.2",
+    "y + 3"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x + 1.2",
+    "y - 1.5 - ank * 2.4"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 4)",
+   "anchor": "start"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x + 1.2",
+    "y + 3 + ank * 2.4"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 5)",
+   "anchor": "start"
   }
  ],
  "jagah": {

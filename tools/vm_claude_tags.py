@@ -203,6 +203,12 @@ another chord's name; of a dot, a car or an arrow a value, a moment ("t = 4 s wa
 that is written there; of a table the box, row or column; "100 guna zoom, P" goes nearer to P. In dikhe, "bade shabd X" (at most 24
 letters), "label: X", ✕ and ✓ are written as they are. What dikhe says and tak does not (a line that falls instead of rising) is not
 drawn: give it as a thing of its own. "2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
+A figure of three or four small graphs is one world: list every one of its graphs in that world's saamaan, each with its own curve on it. A
+second thing's motion on the same graph is a curve of its own, listed by its own name with its kiska. An arrow, and a small picture in a
+corner, that a line speaks of is a thing of the saamaan too, or it is not drawn. A part of a curve is said in the
+curve's own dikhe by where it begins and ends ("0 se t₁ ka hissa chamke", "t₁ ke baad ka hissa"), and t₁ is a dot or a naap.khadi of that name
+on the same graph. A tak is a number with its unit: "u metre" draws nothing. What is written beside a thing is asked with "label: ..." and
+has at most 40 letters. What must be seen together ("dono", a sum, two areas) is named, each thing, in that line's own pal.
 CARDS:
 {cards}
 """

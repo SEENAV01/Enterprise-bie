@@ -42,6 +42,13 @@
    "type": "color",
    "default": "gold",
    "kya": "its colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
   }
  },
  "hisaab": {
@@ -49,6 +56,18 @@
   "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
  },
  "banao": [
+  {
+   "kab": "roshan * andar",
+   "op": 0.35,
+   "line": [
+    "x",
+    "-lamba",
+    "x",
+    "1.6"
+   ],
+   "mota": 2,
+   "rang": "rang"
+  },
   {
    "line": [
     "x",

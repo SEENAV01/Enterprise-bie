@@ -74,7 +74,7 @@ class TheCards(unittest.TestCase):
 
     def test_a_property_outside_the_card_is_refused_with_the_reason(self):
         w = vastu.things(LIMIT)
-        for maan, says in (({"rang": "neon"}, "colour"), ({"lambai": -1}, "outside"), ({"udna": 1}, "no property"),
+        for maan, says in (({"rang": "neon"}, "colour"), ({"mota": 50}, "outside"), ({"udna": 1}, "no property"),
                            ({"lambai": "chhota"}, "number")):
             with self.assertRaises(vastu.VastuError) as got:
                 vastu.change(w, "Δt patti", maan)
@@ -413,7 +413,7 @@ class InTheFixedForm(unittest.TestCase):
 
     def test_a_good_form_has_no_problem_and_a_wrong_one_says_why(self):
         self.assertEqual(self.problems(), [])
-        self.assertIn("outside", " ".join(self.problems(l1=[{"badlo": "Δt patti", "maan": {"lambai": -2}}])))
+        self.assertIn("outside", " ".join(self.problems(l1=[{"badlo": "Δt patti", "maan": {"mota": 50}}])))
         self.assertIn("not a thing", " ".join(self.problems(l1=[{"badlo": "hari patti", "maan": {"lambai": 1}}])))
         self.assertIn("stand on each other", " ".join(self.problems(l2=[{"badlo": "Limit ka nishaan", "maan": {"lamba": 2}},
                                                                         {"badlo": "Ratio ka bindu", "maan": {"maan": 3.8402}}])))
