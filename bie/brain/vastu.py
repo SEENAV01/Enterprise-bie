@@ -187,6 +187,77 @@ def _value(node, env):
             "==": lambda: float(abs(a - b) < 1e-9)}[sign]()
 
 
+# ---- threads: a number that runs as a model says (bie/brain/saancha/taar.py) -------------------------------------------------
+def taar(knots: list):
+    """The number of a thread at any moment: [[t, value, slope], ...]; the cubic between two knots that keeps both values and both
+    slopes; before its start and after its end it stays. Of two knots at one moment (a break) the later one counts."""
+    K = [[float(x) for x in k] for k in knots]
+
+    def at(t: float) -> float:
+        lo, hi = 0, len(K)
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            lo, hi = (mid, hi) if K[mid][0] <= t + 1e-12 else (lo, mid)
+        a = K[lo]
+        if lo + 1 >= len(K) or t <= a[0]:
+            return a[1]
+        b = K[lo + 1]
+        h = b[0] - a[0]
+        u = (t - a[0]) / h
+        return (2 * u ** 3 - 3 * u * u + 1) * a[1] + (u ** 3 - 2 * u * u + u) * h * a[2] + (3 * u * u - 2 * u ** 3) * b[1] + (u ** 3 - u * u) * h * b[2]
+    return at
+
+
+def kab(knots: list, v: float) -> list:
+    """Every moment at which a thread has the value ``v``, in order (24 looks between two knots)."""
+    at, out = taar(knots), []
+    near = 1e-6 * max(1e-9, max(k[1] for k in knots) - min(k[1] for k in knots))
+
+    def add(t):
+        if not out or t - out[-1] > 1e-6 * max(1e-9, knots[-1][0] - knots[0][0]):
+            out.append(t)
+    for a, b in zip(knots, knots[1:]):
+        h, last = b[0] - a[0], None
+        if h <= 0:
+            continue
+        for i in range(25):
+            t = a[0] + h * i / 24
+            got = (a[1] if i == 0 else b[1] if i == 24 else at(t)) - v
+            if abs(got) <= near:
+                add(t)
+            elif last and last[1] * got < 0 and abs(last[1]) > near:
+                lo, hi = last[0], t
+                for _ in range(40):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if (at(mid) - v) * last[1] > 0 else (lo, mid)
+                add((lo + hi) / 2)
+            last = (t, got)
+    return out
+
+
+def raah(knots: list, a: float, b: float, now: float | None = None) -> list:
+    """Between which two moments a thing goes from ``a`` to ``b`` on its own thread: from the moment it is at (``now``) or, not
+    knowing it, the shortest way forward in time, else back; [] when the thread never has one of them (then it is no motion)."""
+    ends = kab(knots, b)
+    starts = [now] if now is not None and abs(taar(knots)(now) - a) <= 1e-4 * max(1.0, abs(a)) else kab(knots, a)
+    ways = [(t1 < t0, abs(t1 - t0), t0, t1) for t0 in starts for t1 in ends if abs(t1 - t0) > 1e-9]
+    return list(min(ways)[2:]) if ways else []
+
+
+def dhaage(given, naam: str) -> dict:
+    """A thing's threads by name, each checked: {"tx": [[t, value, slope], ...]}."""
+    out = {}
+    for name, knots in (given or {}).items():
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", str(name)) or name in FUNCS or name in COMMON:
+            raise VastuError(f"{naam}: a thread's name is small letters: {name!r}")
+        if not isinstance(knots, list) or not 1 <= len(knots) <= 400 or \
+                any(not isinstance(k, (list, tuple)) or len(k) != 3 or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) for x in k) for k in knots) or \
+                any(b[0] < a[0] for a, b in zip(knots, knots[1:])):
+            raise VastuError(f"{naam}: the thread {name} is a list of [moment, value, slope] in the order of time")
+        out[str(name)] = [[float(x) for x in k] for k in knots]
+    return out
+
+
 HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
 
 
@@ -352,6 +423,7 @@ STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
     env = dict(defaults(card), **props)
     env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
+    env.update({name: float for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
     env.update(parent or {})
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
         if spec.get("type") == "text":
@@ -483,7 +555,7 @@ def follow(world: dict) -> None:
     """Every linked property worked out again, in the things' own order, inside its limits."""
     for naam, thing in world.items():
         for prop, link in thing["jod"].items():
-            got = value(link["e"], {f"r{i}": world[a]["maan"][b] for i, (a, b) in enumerate(link["refs"])})
+            got = value(link["e"], dict({k: taar(v) for k, v in (thing.get("taar") or {}).items()}, **{f"r{i}": world[a]["maan"][b] for i, (a, b) in enumerate(link["refs"])}))
             thing["maan"].update(checked(thing["card"], {prop: got}, naam))
 
 
@@ -500,7 +572,7 @@ def things(spec: dict) -> dict:
         card = lib.get(str(x.get("card") or ""))
         if not card:
             raise VastuError(f"{naam}: no card {x.get('card')!r} (there are {', '.join(lib)}); HOLD: it needs a new card")
-        extra = set(x) - {"naam", "card", "par", "x", "y", "dx", "dy", "maan", "avastha", "jod"}
+        extra = set(x) - {"naam", "card", "par", "x", "y", "dx", "dy", "maan", "avastha", "jod", "taar", "chaal"}
         if extra:
             raise VastuError(f"{naam}: {', '.join(sorted(extra))} is not a field of a thing")
         par = str(x.get("par") or "")
@@ -515,7 +587,10 @@ def things(spec: dict) -> dict:
                 raise VastuError(f"{naam}: {key} is 0 to {hi} across the picture")
         props = dict(defaults(card), **(state(card, x["avastha"]) if x.get("avastha") else {}))
         props.update(checked(card, x.get("maan") or {}, naam))
-        out[naam] = {"naam": naam, "card": card, "par": par, "x": float(x.get("x", 50)), "y": float(x.get("y", 50)) * HIGH / 100,
+        chaal = dhaage(x.get("chaal"), naam)
+        if any((properties(card).get(k) or {}).get("type") != "number" for k in chaal):
+            raise VastuError(f"{naam}: chaal gives a number of this card the course it runs on")
+        out[naam] = {"naam": naam, "card": card, "par": par, "taar": dhaage(x.get("taar"), naam), "chaal": chaal, "x": float(x.get("x", 50)), "y": float(x.get("y", 50)) * HIGH / 100,
                      "dx": float(x.get("dx") or 0), "dy": float(x.get("dy") or 0), "maan": props,
                      "jod": linked(naam, card, x.get("jod") or {}, dict(out, **{naam: {"card": card}}))}
     follow(out)
@@ -555,11 +630,11 @@ def _chain(world: dict, thing: dict) -> tuple:
     """A thing's origin and size in the world's unit, and what it stands on."""
     if not thing["par"]:
         return thing["x"] + thing["dx"] + float(thing["maan"].get("hat_x", 0)), thing["y"] + thing["dy"] + float(thing["maan"].get("hat_y", 0)), \
-            float(thing["maan"].get("size", 1)), {}
+            float(thing["maan"].get("size", 1)), {k: taar(v) for k, v in (thing.get("taar") or {}).items()}
     up = world[thing["par"]]
     x, y, size, on = _chain(world, up)
     return x + (thing["dx"] + float(thing["maan"].get("hat_x", 0))) * size, y + (thing["dy"] + float(thing["maan"].get("hat_y", 0))) * size, size * float(thing["maan"].get("size", 1)), \
-        naksha(up["card"], up["maan"], on)
+        dict(naksha(up["card"], up["maan"], on), **{k: taar(v) for k, v in (thing.get("taar") or {}).items()})
 
 
 def spot(world: dict, name: str) -> list:
@@ -769,12 +844,12 @@ def crowded(world: dict) -> list:
 def for_player(spec: dict) -> list:
     """The world's things as the player takes them: their card's id, their place and their properties now."""
     return [{"naam": t["naam"], "card": t["card"]["id"], "par": t["par"], "x": t["x"], "y": t["y"], "dx": t["dx"],
-             "dy": t["dy"], "maan": dict(t["maan"]), **({"jod": t["jod"]} if t.get("jod") else {})} for t in (spec if "cheezein" not in spec else things(spec)).values()]
+             "dy": t["dy"], "maan": dict(t["maan"]), **{k: t[k] for k in ("jod", "taar", "chaal") if t.get(k)}} for t in (spec if "cheezein" not in spec else things(spec)).values()]
 
 
 def cards_of(ids) -> dict:
     """The cards the player needs, with only what it draws from."""
-    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah")
+    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah", "taar")
     lib, out = cards(), {}
     for i in sorted(set(ids)):
         if i not in lib:

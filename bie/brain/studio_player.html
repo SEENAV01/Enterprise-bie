@@ -1692,7 +1692,18 @@ function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(
 const THC={white:'#f5f2ea',ink:'#17181c',gold:'#f2c75c',green:'#5fd35a',blue:'#5fb8e6',red:'#ff6a55',purple:'#b48be6',cyan:'#4fd6d2',grey:'#aab6bf'},THS=['line','rect','circle','poly','curve','text','tasveer','khulna'];
 function thColour(n,e){return typeof e[n]==='string'?e[n]:n;}
 function thTukde(s){return String(s==null?'':s).split('|').map(x=>x.trim()).filter(x=>x);}
-function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0},up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(e[k]);e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
+// a thread: a model's own answer at any moment, [[t,value,slope],...], the cubic between two knots (vastu.taar, 28 December 2026)
+function thTaar(K){return t=>{let lo=0,hi=K.length;while(hi-lo>1){const m=(lo+hi)>>1;if(K[m][0]<=t+1e-12)lo=m;else hi=m;}const a=K[lo],b=K[lo+1];if(!b||t<=a[0])return a[1];const h=b[0]-a[0],u=(t-a[0])/h;
+  return (2*u*u*u-3*u*u+1)*a[1]+(u*u*u-2*u*u+u)*h*a[2]+(3*u*u-2*u*u*u)*b[1]+(u*u*u-u*u)*h*b[2];};}
+function thKab(K,v){const at=thTaar(K),out=[],V=K.map(k=>k[1]),near=1e-6*Math.max(1e-9,Math.max(...V)-Math.min(...V)),all=Math.max(1e-9,K[K.length-1][0]-K[0][0]),add=t=>{if(!out.length||t-out[out.length-1]>1e-6*all)out.push(t);};
+  for(let j=0;j+1<K.length;j++){const a=K[j],b=K[j+1],h=b[0]-a[0];let last=null;if(h<=0)continue;for(let i=0;i<=24;i++){const t=a[0]+h*i/24,g=(i===0?a[1]:i===24?b[1]:at(t))-v;if(Math.abs(g)<=near)add(t);
+    else if(last&&last[1]*g<0&&Math.abs(last[1])>near){let lo=last[0],hi=t;for(let q=0;q<40;q++){const m=(lo+hi)/2;if((at(m)-v)*last[1]>0)lo=m;else hi=m;}add((lo+hi)/2);}last=[t,g];}}return out;}
+// between which moments a thing goes from a to b on its own course: forward in time where it can, else back (vastu.raah)
+function thRaah(K,a,b,now){const E=thKab(K,b),S=now!=null&&Math.abs(thTaar(K)(now)-a)<=1e-4*Math.max(1,Math.abs(a))?[now]:thKab(K,a);let best=null;
+  for(const p of S)for(const q of E){const d=Math.abs(q-p);if(d<=1e-9)continue;const c=[q<p?1:0,d,p,q];if(!best||c[0]<best[0]||(c[0]===best[0]&&c[1]<best[1]))best=c;}return best?[best[2],best[3]]:null;}
+function thFns(T){const o={};for(const k in T||{})o[k]=thTaar(T[k]);return o;}
+const thSame=v=>v;
+function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0});for(const k of C.taar||[])e[k]=thSame;Object.assign(e,up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(e[k]);e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
 function thScale(C,e){const out={};for(const a in C.naksha||{})out[a]=v=>thNum(C.naksha[a],Object.assign({},e,{v}));return out;}
 // the pieces with every number worked out (vastu.draw)
 function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?Math.max(0,Math.min(400,Math.trunc(thNum(D.n,e0)))):1;
@@ -1759,7 +1770,7 @@ function thWalls(host,it,q){let D=host._w;if(!D){D=host._w={need:1};const cv=doc
 function thShade(c){if(!/^#[0-9a-f]{6}$/i.test(c))return c;const id='ths'+c.slice(1);if(!wsvg.querySelector('#'+id)){const d=wsvg.querySelector('defs'),g=sv('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},d);
   [[0,mixHex(c,'#ffffff',.45)],[.35,c],[1,mixHex(c,'#000000',.28)]].forEach(([o,k])=>sv('stop',{offset:o,'stop-color':k},g));}return`url(#${id})`;}
 function thingsBuild(s){TH=null;const V=s.vastu||[];if(!V.length||!F.vastu)return;TH={s,items:{},order:[],t0:performance.now()};const box=sv('g',{class:'things'},wsvg);
-  for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),jod:x.jod||{},tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
+  for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),jod:x.jod||{},fn:thFns(x.taar),chaal:x.chaal||{},pal:{},tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
     it.g.dataset.naam=x.naam;TH.items[x.naam]=it;TH.order.push(it);}thingsStep(performance.now());}
 // what decides where a thing stands and how big: a thing that is not seen takes its new place at once, and is not seen flying there
 const thSeat={size:1,hat_x:1,hat_y:1,chaudai:1,unchai:1,aks:1};
@@ -1768,17 +1779,17 @@ const thStill={...thSeat,dikhe:1,ank:1,jaali:1,mota:1,roshan:1,roshan_p:1,roshan
 function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{},away=it.now.dikhe===0&&!it.tw.dikhe;let big=false;it.dirty=true;if(b.bola){if(!instant&&!it.pop)it.pop={t0:now,old:new Set(),only:b.bola};return;}        // the teacher's finger: it lights as it is said
   for(const k in b.maan){const v=b.maan[k];if(typeof v==='string'&&v!==it.now[k]&&!instant&&it.env)it.pop={t0:now,old:it.pop?it.pop.old:new Set(thDraw(it.C,it.env).filter(q=>q.text).map(q=>q.text))};
     if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(away&&thSeat[k])||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];continue;}
-    if(Math.abs(v-it.now[k])<1e-12){delete it.tw[k];continue;}it.tw[k]={a:it.now[k],b:v,t0:now,ms:Math.max(200,b.ms||1200),P:P[k]};if(k!=='dikhe')big=true;}
+    if(Math.abs(v-it.now[k])<1e-12){delete it.tw[k];continue;}const way=it.chaal&&it.chaal[k]?thRaah(it.chaal[k],it.now[k],v,it.pal[k]):null;it.tw[k]={a:it.now[k],b:v,t0:now,ms:Math.max(200,b.ms||1200),P:P[k],way};if(k!=='dikhe')big=true;}
   if(big)dreamEvent('whoosh',{soft:1});}
 // a number that changes many times over (1 s to 0.01 s) goes by equal ratios, so each step is seen
 function thMix(a,b,u,spec){return spec&&spec.badle==='log'&&a>0&&b>0&&(b/a>3||a/b>3)?a*Math.pow(b/a,u):a+(b-a)*u;}
 function thingsStep(now){if(!TH||!wsvg)return;const done={};
   for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let ran=false,fresh=it.dirty||it.pop||it.lives||!!(up&&up.fresh);
-    for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:thMix(w.a,w.b,ease(u),w.P);fresh=true;if(u>=1)delete it.tw[k];}
+    for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:w.way?thTaar(it.chaal[k])(w.way[0]+(w.way[1]-w.way[0])*u):thMix(w.a,w.b,w.P&&w.P.badle==='seedha'?u:ease(u),w.P);if(w.way)it.pal[k]=w.way[0]+(w.way[1]-w.way[0])*u;fresh=true;if(u>=1)delete it.tw[k];}
     // a number that follows another thing's is worked out from it at every frame (vastu.follow): one truth, not two clocks
-    for(const k in it.jod){const L=it.jod[k],e={};L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){if(!thStill[k])ran=true;it.now[k]=v;fresh=true;}}
+    for(const k in it.jod){const L=it.jod[k],e=Object.assign({},it.fn);L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){if(!thStill[k])ran=true;it.now[k]=v;fresh=true;}}
     const going=Object.keys(it.tw),badal=ran||going.some(k=>!thStill[k]),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+(it.dx+(it.now.hat_x||0))*(up?up.size:1),y=(up?up.y:it.y)+(it.dy+(it.now.hat_y||0))*(up?up.size:1);
-    const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,up?up.on:null,(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
+    const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,Object.assign({},up?up.on:null,it.fn),(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
     if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);it.g.style.opacity=it.now.dikhe==null?1:it.now.dikhe;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
 function clearShot(){clip=null;MS=null;TH=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
