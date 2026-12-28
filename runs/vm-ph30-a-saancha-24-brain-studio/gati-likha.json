@@ -1,0 +1,1127 @@
+{
+ "schema": "bie.gati/1",
+ "id": "gati-2.4",
+ "naam": "Kinematic equations: brake wali gaadi, chhat se phenki ball, girti cheez, ruler",
+ "heading": [
+  "2.4"
+ ],
+ "srot": {
+  "kitab": "Class 11 Physics, Chapter 2, heading 2.4 (items p005-i8 to p014-i27)",
+  "likha": "the heading's script, points 2.4-k1 to 2.4-k27"
+ },
+ "had": "Har cheez apne frame mein: sadak ki gaadiyon ka x sadak ke zero pathar se metre mein (gaadi 100 m wale pathar se chalti hai), aage plus; ball ka x zameen se upar height, upar plus; girti cheez aur ruler ka x chhodne ki jagah se, upar plus (girte hue minus). Model hawa ka rokna, ruler ka pakda jaana, ball ka zameen se takraane ke baad ka haal aur Ex 2.6 ki car ke naap nahi dikhata.",
+ "ikai": {
+  "x": "m",
+  "t": "s",
+  "v": "m/s",
+  "a": "m/s²"
+ },
+ "cheezein": {
+  "gaadi": {
+   "naam": "Brake wali gaadi: 20 m/s, brake se har second 5 m/s kam",
+   "chhota": "gaadi"
+  },
+  "bina_brake": {
+   "naam": "Wahi gaadi bina brake ke, 20 m/s par hi",
+   "chhota": "bina brake"
+  },
+  "doosri_gaadi": {
+   "naam": "Doosri gaadi: 1 second mein 0 se 20 m/s, phir 20 m/s par",
+   "chhota": "doosri gaadi"
+  },
+  "gaadi40": {
+   "naam": "Wahi gaadi, wahi brake, 40 m/s se",
+   "chhota": "40 m/s wali gaadi"
+  },
+  "gaadi_r": {
+   "naam": "Gaadi 20 m/s, 0.2 second reaction time, phir brake",
+   "chhota": "gaadi"
+  },
+  "gaadi_thaka": {
+   "naam": "Thaka driver: 20 m/s, 1 second reaction time, phir brake",
+   "chhota": "thaka driver"
+  },
+  "ball": {
+   "naam": "Ball, 25.0 m oonchi chhat se 20 m/s se upar phenki (g = 10)",
+   "chhota": "ball"
+  },
+  "girti": {
+   "naam": "Aaram se chhodi girti cheez, g = 9.8 m/s²",
+   "chhota": "girti cheez"
+  },
+  "ruler": {
+   "naam": "Dost ke haath se chhoota ruler, free fall mein",
+   "chhota": "ruler"
+  }
+ },
+ "gati": {
+  "gaadi": [
+   {
+    "t": [
+     0,
+     4
+    ],
+    "x0": "100",
+    "v0": "20",
+    "a": "-5"
+   },
+   {
+    "t": [
+     4,
+     6
+    ],
+    "a": "0"
+   }
+  ],
+  "bina_brake": [
+   {
+    "t": [
+     0,
+     4
+    ],
+    "x0": "100",
+    "v0": "20",
+    "a": "0"
+   }
+  ],
+  "doosri_gaadi": [
+   {
+    "t": [
+     0,
+     1
+    ],
+    "x0": "0",
+    "v0": "0",
+    "a": "20"
+   },
+   {
+    "t": [
+     1,
+     4
+    ],
+    "a": "0"
+   }
+  ],
+  "gaadi40": [
+   {
+    "t": [
+     0,
+     8
+    ],
+    "x0": "100",
+    "v0": "40",
+    "a": "-5"
+   },
+   {
+    "t": [
+     8,
+     10
+    ],
+    "a": "0"
+   }
+  ],
+  "gaadi_r": [
+   {
+    "t": [
+     0,
+     0.2
+    ],
+    "x0": "100",
+    "v0": "20",
+    "a": "0"
+   },
+   {
+    "t": [
+     0.2,
+     4.2
+    ],
+    "a": "-5"
+   },
+   {
+    "t": [
+     4.2,
+     6
+    ],
+    "a": "0"
+   }
+  ],
+  "gaadi_thaka": [
+   {
+    "t": [
+     0,
+     1
+    ],
+    "x0": "100",
+    "v0": "20",
+    "a": "0"
+   },
+   {
+    "t": [
+     1,
+     5
+    ],
+    "a": "-5"
+   },
+   {
+    "t": [
+     5,
+     6
+    ],
+    "a": "0"
+   }
+  ],
+  "ball": [
+   {
+    "t": [
+     0,
+     5
+    ],
+    "x0": "25",
+    "v0": "20",
+    "a": "-10"
+   }
+  ],
+  "girti": [
+   {
+    "t": [
+     0,
+     5
+    ],
+    "x0": "0",
+    "v0": "0",
+    "a": "-49/5"
+   }
+  ],
+  "ruler": [
+   {
+    "t": [
+     0,
+     0.25
+    ],
+    "x0": "0",
+    "v0": "0",
+    "a": "-49/5"
+   }
+  ]
+ },
+ "kitab": [
+  {
+   "kya": "ball ki shuru ki velocity (v₀ = +20 m/s)",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "p006-i11",
+   "nikalo": {
+    "v": "ball",
+    "t": 0
+   }
+  },
+  {
+   "kya": "ball ka acceleration (a = −g = −10 m/s²)",
+   "kitna": "-10",
+   "ikai": "m/s²",
+   "kahan": "p006-i11",
+   "nikalo": {
+    "a": "ball",
+    "t": 1
+   }
+  },
+  {
+   "kya": "launch se ball ki uthaan (y − y₀ = 20 m)",
+   "kitna": "20",
+   "ikai": "m",
+   "kahan": "p006-i12",
+   "nikalo": {
+    "visthapan": "ball",
+    "t": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "kya": "launch point A ki height (25 m)",
+   "kitna": "25",
+   "ikai": "m",
+   "kahan": "p007-i5",
+   "nikalo": {
+    "x": "ball",
+    "t": 0
+   }
+  },
+  {
+   "kya": "A se B tak ka time (t₁ = 2 s)",
+   "kitna": "2",
+   "ikai": "s",
+   "kahan": "p007-i11",
+   "nikalo": {
+    "kab": "ball",
+    "x": 45
+   }
+  },
+  {
+   "kya": "sabse oonchi jagah (y₀ = 45 m)",
+   "kitna": "45",
+   "ikai": "m",
+   "kahan": "p007-i13",
+   "nikalo": {
+    "ucchtam": "ball"
+   }
+  },
+  {
+   "kya": "zameen tak kul time (2 s + 3 s = 5 s)",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "p007-i14",
+   "nikalo": {
+    "kab": "ball",
+    "x": 0
+   }
+  },
+  {
+   "kya": "quadratic se zameen tak time (t = 5 s)",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "p007-i15",
+   "nikalo": {
+    "kab": "ball",
+    "x": 0
+   }
+  },
+  {
+   "kya": "free fall ka acceleration (a = −g = −9.8 m/s²)",
+   "kitna": "-9.8",
+   "ikai": "m/s²",
+   "kahan": "p007-i20",
+   "nikalo": {
+    "a": "girti",
+    "t": 1
+   }
+  },
+  {
+   "kya": "5 second par velocity, lagbhag −49 m/s",
+   "kitna": "-49",
+   "ikai": "m/s",
+   "chhoot": "0.05",
+   "kahan": "p008-i1",
+   "nikalo": {
+    "v": "girti",
+    "t": 5
+   }
+  },
+  {
+   "kya": "4 second par jagah, lagbhag −78 m",
+   "kitna": "-78",
+   "ikai": "m",
+   "chhoot": "0.05",
+   "kahan": "p008-i5",
+   "nikalo": {
+    "x": "girti",
+    "t": 4
+   }
+  },
+  {
+   "kya": "ruler 21.0 cm girne ka time, lagbhag 0.2 s",
+   "kitna": "0.2",
+   "ikai": "s",
+   "chhoot": "0.05",
+   "kahan": "p009-i13",
+   "nikalo": {
+    "kab": "ruler",
+    "x": -0.21
+   }
+  }
+ ],
+ "likha": [
+  {
+   "kya": "gaadi ki shuru ki velocity",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k1 line 7",
+   "nikalo": {
+    "v": "gaadi",
+    "t": 0
+   }
+  },
+  {
+   "kya": "brake se har second 5 m/s kam (a = −5 m/s²)",
+   "kitna": "-5",
+   "ikai": "m/s²",
+   "kahan": "2.4-k1 line 8",
+   "nikalo": {
+    "a": "gaadi",
+    "t": 1
+   }
+  },
+  {
+   "kya": "gaadi rukti hai (20 − 5 × 4 = 0)",
+   "kitna": "4",
+   "ikai": "s",
+   "kahan": "2.4-k1 line 9",
+   "nikalo": {
+    "rukna": "gaadi"
+   }
+  },
+  {
+   "kya": "brake ka acceleration (a = −5 m/s²)",
+   "kitna": "-5",
+   "ikai": "m/s²",
+   "kahan": "2.4-k2 line 12",
+   "nikalo": {
+    "a": "gaadi",
+    "t": 2
+   }
+  },
+  {
+   "kya": "4 second par velocity zero",
+   "kitna": "0",
+   "ikai": "m/s",
+   "kahan": "2.4-k4 line 2",
+   "nikalo": {
+    "v": "gaadi",
+    "t": 4
+   }
+  },
+  {
+   "kya": "rukne tak gaadi ki doori (½ × 4 × 20 = 40)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k4 line 7",
+   "nikalo": {
+    "doori": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "formula se displacement (80 − 40 = 40 m)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k4 line 10",
+   "nikalo": {
+    "visthapan": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "bina brake 4 second mein doori (20 × 4 = 80)",
+   "kitna": "80",
+   "ikai": "m",
+   "kahan": "2.4-k4 line 11",
+   "nikalo": {
+    "doori": "bina_brake",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "gaadi ki average velocity ((20 + 0)/2 = 10)",
+   "kitna": "10",
+   "ikai": "m/s",
+   "kahan": "2.4-k5 line 9",
+   "nikalo": {
+    "ausat_v": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "average se displacement (10 × 4 = 40 m)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k5 line 9",
+   "nikalo": {
+    "visthapan": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "doosri gaadi 1 second mein 20 m/s par",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k5 line 18",
+   "nikalo": {
+    "v": "doosri_gaadi",
+    "t": 1
+   }
+  },
+  {
+   "kya": "doosri gaadi ki aakhri velocity",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k5 line 20",
+   "nikalo": {
+    "v": "doosri_gaadi",
+    "t": 4
+   }
+  },
+  {
+   "kya": "pehle second ki doori (10 m)",
+   "kitna": "10",
+   "ikai": "m",
+   "kahan": "2.4-k5 line 21",
+   "nikalo": {
+    "doori": "doosri_gaadi",
+    "t": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "kya": "agle teen second ki doori (20 × 3 = 60)",
+   "kitna": "60",
+   "ikai": "m",
+   "kahan": "2.4-k5 line 21",
+   "nikalo": {
+    "doori": "doosri_gaadi",
+    "t": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "chaar second ki kul doori (10 + 60 = 70)",
+   "kitna": "70",
+   "ikai": "m",
+   "kahan": "2.4-k5 line 21",
+   "nikalo": {
+    "doori": "doosri_gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "doosri gaadi ki average velocity (70/4)",
+   "kitna": "17.5",
+   "ikai": "m/s",
+   "kahan": "2.4-k5 line 21",
+   "nikalo": {
+    "ausat_v": "doosri_gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "v² = v₀² + 2ax se displacement (400/10 = 40)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k6 line 15",
+   "nikalo": {
+    "visthapan": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "gaadi 100 m wale pathar se chali",
+   "kitna": "100",
+   "ikai": "m",
+   "kahan": "2.4-k8 line 3",
+   "nikalo": {
+    "x": "gaadi",
+    "t": 0
+   }
+  },
+  {
+   "kya": "gaadi 140 m wale pathar par ruki",
+   "kitna": "140",
+   "ikai": "m",
+   "kahan": "2.4-k8 line 4",
+   "nikalo": {
+    "x": "gaadi",
+    "t": 4
+   }
+  },
+  {
+   "kya": "displacement (140 − 100 = 40 m)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k8 line 4",
+   "nikalo": {
+    "visthapan": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "chhat ki height zameen se",
+   "kitna": "25",
+   "ikai": "m",
+   "kahan": "2.4-k11 line 3",
+   "nikalo": {
+    "x": "ball",
+    "t": 0
+   }
+  },
+  {
+   "kya": "ball upar phenkne ki velocity",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k11 line 4",
+   "nikalo": {
+    "v": "ball",
+    "t": 0
+   }
+  },
+  {
+   "kya": "ball ki velocity har second 10 m/s ghat-ti",
+   "kitna": "-10",
+   "ikai": "m/s²",
+   "kahan": "2.4-k12 line 4",
+   "nikalo": {
+    "a": "ball",
+    "t": 1
+   }
+  },
+  {
+   "kya": "poore safar mein acceleration (−10 m/s²)",
+   "kitna": "-10",
+   "ikai": "m/s²",
+   "kahan": "2.4-k12 line 8",
+   "nikalo": {
+    "a": "ball",
+    "t": 4
+   }
+  },
+  {
+   "kya": "ball ki shuru ki velocity (v₀ = +20 m/s)",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k13 line 16",
+   "nikalo": {
+    "v": "ball",
+    "t": 0
+   }
+  },
+  {
+   "kya": "sabse upar velocity (v = 0)",
+   "kitna": "0",
+   "ikai": "m/s",
+   "kahan": "2.4-k13 line 17",
+   "nikalo": {
+    "v": "ball",
+    "t": 2
+   }
+  },
+  {
+   "kya": "turning point par bhi a = −10 m/s²",
+   "kitna": "-10",
+   "ikai": "m/s²",
+   "kahan": "2.4-k13 line 20",
+   "nikalo": {
+    "a": "ball",
+    "t": 2
+   }
+  },
+  {
+   "kya": "launch se ball ki uthaan (y − y₀ = 20 m)",
+   "kitna": "20",
+   "ikai": "m",
+   "kahan": "2.4-k14 line 6",
+   "nikalo": {
+    "visthapan": "ball",
+    "t": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "kya": "zameen se sabse oonchi height (25 + 20 = 45)",
+   "kitna": "45",
+   "ikai": "m",
+   "kahan": "2.4-k14 line 8",
+   "nikalo": {
+    "ucchtam": "ball"
+   }
+  },
+  {
+   "kya": "ball 2 second chadhti hai (20 ÷ 10)",
+   "kitna": "2",
+   "ikai": "s",
+   "kahan": "2.4-k14 line 10",
+   "nikalo": {
+    "kab": "ball",
+    "x": 45
+   }
+  },
+  {
+   "kya": "chadhte hue average velocity (10 m/s)",
+   "kitna": "10",
+   "ikai": "m/s",
+   "kahan": "2.4-k14 line 11",
+   "nikalo": {
+    "ausat_v": "ball",
+    "t": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "kya": "A se B ka time (0 = 20 − 10t₁, t₁ = 2 s)",
+   "kitna": "2",
+   "ikai": "s",
+   "kahan": "2.4-k15 line 6",
+   "nikalo": {
+    "kab": "ball",
+    "x": 45
+   }
+  },
+  {
+   "kya": "zameen tak kul time (2 s + 3 s = 5 s)",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "2.4-k15 line 12",
+   "nikalo": {
+    "kab": "ball",
+    "x": 0
+   }
+  },
+  {
+   "kya": "4 second par ball phir chhat ki height par",
+   "kitna": "25",
+   "ikai": "m",
+   "kahan": "2.4-k16 line 2",
+   "nikalo": {
+    "x": "ball",
+    "t": 4
+   }
+  },
+  {
+   "kya": "chhat ki height par lautte hue speed",
+   "kitna": "20",
+   "ikai": "m/s",
+   "kahan": "2.4-k16 line 3",
+   "nikalo": {
+    "chaal": "ball",
+    "t": 4
+   }
+  },
+  {
+   "kya": "chhat se zameen tak aakhri 25 m girna",
+   "kitna": "25",
+   "ikai": "m",
+   "kahan": "2.4-k16 line 8",
+   "nikalo": {
+    "doori": "ball",
+    "t": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "kya": "zameen tak kul time (5 second, 4 nahi)",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "2.4-k16 line 8",
+   "nikalo": {
+    "kab": "ball",
+    "x": 0
+   }
+  },
+  {
+   "kya": "quadratic se time ((t − 5)(t + 1) = 0, t = 5)",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "2.4-k17 line 9",
+   "nikalo": {
+    "kab": "ball",
+    "x": 0
+   }
+  },
+  {
+   "kya": "zameen par velocity (20 − 10 × 5 = −30)",
+   "kitna": "-30",
+   "ikai": "m/s",
+   "kahan": "2.4-k17 line 15",
+   "nikalo": {
+    "v": "ball",
+    "t": 5
+   }
+  },
+  {
+   "kya": "girti cheez ka acceleration (a = −g = −9.8)",
+   "kitna": "-9.8",
+   "ikai": "m/s²",
+   "kahan": "2.4-k19 line 4",
+   "nikalo": {
+    "a": "girti",
+    "t": 1
+   }
+  },
+  {
+   "kya": "ek second baad velocity (−9.8 × 1)",
+   "kitna": "-9.8",
+   "ikai": "m/s",
+   "kahan": "2.4-k19 line 12",
+   "nikalo": {
+    "v": "girti",
+    "t": 1
+   }
+  },
+  {
+   "kya": "ek second baad jagah (−4.9 × 1²)",
+   "kitna": "-4.9",
+   "ikai": "m",
+   "kahan": "2.4-k19 line 12",
+   "nikalo": {
+    "x": "girti",
+    "t": 1
+   }
+  },
+  {
+   "kya": "do second baad velocity (−9.8 × 2)",
+   "kitna": "-19.6",
+   "ikai": "m/s",
+   "kahan": "2.4-k19 line 13",
+   "nikalo": {
+    "v": "girti",
+    "t": 2
+   }
+  },
+  {
+   "kya": "do second baad jagah (−4.9 × 2²)",
+   "kitna": "-19.6",
+   "ikai": "m",
+   "kahan": "2.4-k19 line 13",
+   "nikalo": {
+    "x": "girti",
+    "t": 2
+   }
+  },
+  {
+   "kya": "graph (a) ki seedhi line (−9.8 m/s²)",
+   "kitna": "-9.8",
+   "ikai": "m/s²",
+   "kahan": "2.4-k20 line 6",
+   "nikalo": {
+    "a": "girti",
+    "t": 2
+   }
+  },
+  {
+   "kya": "5 second par velocity (−9.8 × 5 = −49)",
+   "kitna": "-49",
+   "ikai": "m/s",
+   "kahan": "2.4-k20 line 11",
+   "nikalo": {
+    "v": "girti",
+    "t": 5
+   }
+  },
+  {
+   "kya": "v–t line ki slope (−9.8)",
+   "kitna": "-9.8",
+   "ikai": "m/s²",
+   "kahan": "2.4-k20 line 12",
+   "nikalo": {
+    "a": "girti",
+    "t": 3
+   }
+  },
+  {
+   "kya": "4 second par jagah (−4.9 × 4² = −78.4)",
+   "kitna": "-78.4",
+   "ikai": "m",
+   "kahan": "2.4-k20 line 15",
+   "nikalo": {
+    "x": "girti",
+    "t": 4
+   }
+  },
+  {
+   "kya": "shuru mein y–t curve ki slope (velocity 0)",
+   "kitna": "0",
+   "ikai": "m/s",
+   "kahan": "2.4-k20 line 17",
+   "nikalo": {
+    "v": "girti",
+    "t": 0
+   }
+  },
+  {
+   "kya": "pehle second mein giri doori",
+   "kitna": "4.9",
+   "ikai": "m",
+   "kahan": "2.4-k22 line 19",
+   "nikalo": {
+    "doori": "girti",
+    "t": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "kya": "doosre second mein giri doori",
+   "kitna": "14.7",
+   "ikai": "m",
+   "kahan": "2.4-k22 line 19",
+   "nikalo": {
+    "doori": "girti",
+    "t": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "kya": "teesre second mein giri doori",
+   "kitna": "24.5",
+   "ikai": "m",
+   "kahan": "2.4-k22 line 19",
+   "nikalo": {
+    "doori": "girti",
+    "t": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "kya": "20 m/s par gaadi ki stopping distance",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k23 line 18",
+   "nikalo": {
+    "doori": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "40 m/s wali gaadi ki shuru ki velocity",
+   "kitna": "40",
+   "ikai": "m/s",
+   "kahan": "2.4-k23 line 19",
+   "nikalo": {
+    "v": "gaadi40",
+    "t": 0
+   }
+  },
+  {
+   "kya": "40 m/s par stopping distance (40²/10 = 160)",
+   "kitna": "160",
+   "ikai": "m",
+   "kahan": "2.4-k23 line 19",
+   "nikalo": {
+    "doori": "gaadi40",
+    "t": [
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "kya": "ruler 0.210 m girne ka reaction time, lagbhag 0.2 s",
+   "kitna": "0.2",
+   "ikai": "s",
+   "chhoot": "0.05",
+   "kahan": "2.4-k26 line 8",
+   "nikalo": {
+    "kab": "ruler",
+    "x": -0.21
+   }
+  },
+  {
+   "kya": "reaction time mein doori (20 × 0.2 = 4 m)",
+   "kitna": "4",
+   "ikai": "m",
+   "kahan": "2.4-k27 line 3",
+   "nikalo": {
+    "doori": "gaadi_r",
+    "t": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "kya": "1 second reaction time mein doori (20 m)",
+   "kitna": "20",
+   "ikai": "m",
+   "kahan": "2.4-k27 line 4",
+   "nikalo": {
+    "doori": "gaadi_thaka",
+    "t": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "kya": "rukne ki kul doori (4 + 40 = 44 m)",
+   "kitna": "44",
+   "ikai": "m",
+   "kahan": "2.4-k27 line 6",
+   "nikalo": {
+    "doori": "gaadi_r",
+    "t": [
+     0,
+     4.2
+    ]
+   }
+  },
+  {
+   "kya": "gaadi ki average velocity (10 m/s × 4 s)",
+   "kitna": "10",
+   "ikai": "m/s",
+   "kahan": "2.4-k27 line 10",
+   "nikalo": {
+    "ausat_v": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "kya": "teeno raaston se doori (40 metre)",
+   "kitna": "40",
+   "ikai": "m",
+   "kahan": "2.4-k27 line 11",
+   "nikalo": {
+    "doori": "gaadi",
+    "t": [
+     0,
+     4
+    ]
+   }
+  }
+ ],
+ "drishya": [
+  {
+   "naam": "Seedhi sadak par gaadi ka brake",
+   "cheez": [
+    "gaadi"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k1 lines 7-12",
+    "2.4-k2 lines 3-12"
+   ],
+   "t_par": {
+    "kahan": "2.4-k2 line 7",
+    "t": "0"
+   }
+  },
+  {
+   "naam": "Brake wali gaadi aur bina brake ki gaadi",
+   "cheez": [
+    "gaadi",
+    "bina_brake"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k4 lines 1-12"
+   ]
+  },
+  {
+   "naam": "Doosri gaadi: pehle tezi, phir ek jaisi chaal",
+   "cheez": [
+    "doosri_gaadi"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k5 lines 18-23"
+   ]
+  },
+  {
+   "naam": "100 m wale pathar se 140 m wale pathar tak",
+   "cheez": [
+    "gaadi"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k8 lines 3-7"
+   ],
+   "sthir": [
+    {
+     "naam": "100 m wala pathar",
+     "x": [
+      "99.5",
+      "100.5"
+     ]
+    },
+    {
+     "naam": "140 m wala pathar",
+     "x": [
+      "139.5",
+      "140.5"
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "Chhat se upar phenki ball",
+   "cheez": [
+    "ball"
+   ],
+   "jagah": "imarat",
+   "kahan": [
+    "2.4-k11 lines 3-9",
+    "2.4-k12 lines 4-8",
+    "2.4-k14 lines 1-11",
+    "2.4-k15 lines 4-12",
+    "2.4-k16 lines 1-9",
+    "2.4-k17 lines 1-17"
+   ],
+   "sthir": [
+    {
+     "naam": "imarat",
+     "x": [
+      "0",
+      "25"
+     ]
+    }
+   ]
+  },
+  {
+   "naam": "20 m/s aur 40 m/s par wahi brake",
+   "cheez": [
+    "gaadi",
+    "gaadi40"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k23 lines 18-20"
+   ]
+  },
+  {
+   "naam": "Reaction time ke saath rukti gaadi",
+   "cheez": [
+    "gaadi_r",
+    "gaadi_thaka"
+   ],
+   "jagah": "sadak",
+   "kahan": [
+    "2.4-k27 lines 1-6"
+   ]
+  }
+ ]
+}
