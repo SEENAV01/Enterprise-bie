@@ -1,0 +1,315 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 18,
+   "usage": {
+    "input_tokens": 850678,
+    "output_tokens": 3962
+   },
+   "minutes": 0.8,
+   "problems": 0,
+   "reply": "id not name, so I left them as they are:\n- \"Zoom lens\" is still a `naap.nishan` on the \"Limit ki patti\" number line. The new rule says a lens is not listed, so a later check may send it back.\n- \"Formula card\" in the \"Table 2.1\" world still has `x`, `y` and `chaudai`, which the rules say not to give."
+  },
+  {
+   "round": 1,
+   "turns": 79,
+   "usage": {
+    "input_tokens": 7943210,
+    "output_tokens": 38516
+   },
+   "minutes": 7.3,
+   "problems": 0,
+   "reply": "number line. I found no code that zooms a number line.\n- **h2-2e lines 17 and 18:** the hand.\n\nLine 20's −1.25 m s⁻¹ assumes the walk back runs at a steady −1.25 m s⁻¹ around t = 450 s. The message showed only the walk's first four pieces, so BIE's model will check this when it works the number out."
+  }
+ ],
+ "film": "h2-2",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.2-pal-ki-velocity",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph28-a-soch-22-sudhaar-brain-studio",
+  "problems": 8,
+  "found": [
+   "soch-h2-2c.json saamaan: Sutra board: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 7 columns and naam gives 1: 'numerically'",
+   "soch-h2-2d.json saamaan: Position-time graph: Zoom lens: a mark (naap.nishan) stands on a number line, not on 'Graph ke axes'. For a point on a graph use naap.bindu; a thing no card shows (a hand, a lens, a person) is not listed: a maker draws that line",
+   "soch-h2-2d.json saamaan: Table 2.1: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 7 columns and naam gives 1: 'Table 2.1'",
+   "soch-h2-2e.json saamaan: Table 2.1: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 7 columns and naam gives 1: 'Table 2.1'",
+   "soch-h2-2e.json saamaan: Limit ki patti: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 2 columns and naam gives 1: 'Table 2.1'",
+   "soch-h2-2e.json saamaan: Position-time graph: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 7 columns and naam gives 1: 't = 5 s ki table'",
+   "soch-h2-2e.json saamaan: Haath ka graph: Haath: a mark (naap.nishan) stands on a number line, not on 'Graph ke axes'. For a point on a graph use naap.bindu; a thing no card shows (a hand, a lens, a person) is not listed: a maker draws that line",
+   "soch-h2-2g.json saamaan: Position-time graph: Table: naam is the headings of its columns, one for each, parted by | (\"Δt | t₁ | Δx/Δt\"), and ikai their units (\"s | s | m/s\"); it has 2 columns and naam gives 1: 'Table 2.1'"
+  ]
+ },
+ "soch": {
+  "h2-2a": {
+   "lines": 43,
+   "ankahi": 42,
+   "pal": 97,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 9
+  },
+  "h2-2b": {
+   "lines": 43,
+   "ankahi": 35,
+   "pal": 92,
+   "maan": 13,
+   "chhupe": 7,
+   "kise": 10,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2c": {
+   "lines": 38,
+   "ankahi": 27,
+   "pal": 85,
+   "maan": 5,
+   "chhupe": 5,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2d": {
+   "lines": 42,
+   "ankahi": 26,
+   "pal": 86,
+   "maan": 6,
+   "chhupe": 4,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-2e": {
+   "lines": 32,
+   "ankahi": 20,
+   "pal": 69,
+   "maan": 2,
+   "chhupe": 1,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 3,
+   "notes": 7
+  },
+  "h2-2f": {
+   "lines": 37,
+   "ankahi": 24,
+   "pal": 80,
+   "maan": 7,
+   "chhupe": 7,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2g": {
+   "lines": 34,
+   "ankahi": 17,
+   "pal": 68,
+   "maan": 4,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 2,
+   "galat": 1,
+   "khel": 1,
+   "notes": 6
+  }
+ },
+ "karo": {
+  "h2-2a": {
+   "naapne": 5,
+   "bane": 5,
+   "baaki": {}
+  },
+  "h2-2b": {
+   "naapne": 23,
+   "bane": 20,
+   "baaki": {
+    "24": [
+     "nahi dikha: gaadi ka secant (3.92) screen par kahin padha nahi jaata"
+    ],
+    "29": [
+     "'0/0 kabhi': say in tak the very line that is written on Equation card, not \"'0/0 = ?' wali pankti mit jaaye\""
+    ],
+    "30": [
+     "nahi dikha: gaadi ka secant (3.8402) screen par kahin padha nahi jaata"
+    ]
+   }
+  },
+  "h2-2c": {
+   "naapne": 35,
+   "bane": 30,
+   "baaki": {
+    "1": [
+     "'asli sawaal': say in tak the very line that is written on Equation card, not 'limit wali equation board par'"
+    ],
+    "8": [
+     "'ek point lagate': many of Position ke points are asked for ('har pal graph par ek neela point') and one is listed: list each, with its own kahan"
+    ],
+    "15": [
+     "'scale badlo': Graph ke axes up to 'time axis do guna chauda': code cannot read how far"
+    ],
+    "16": [
+     "'neeche gire': a line going down is asked for and the motion it draws is not: give the thing whose motion goes so (kiska), or another line"
+    ],
+    "29": [
+     "'gaadi ka raasta': Gaadi up to 'curve ka upar ka sira': code cannot read how far"
+    ]
+   }
+  },
+  "h2-2d": {
+   "naapne": 40,
+   "bane": 39,
+   "baaki": {
+    "5": [
+     "'click paas aaye': Camera is not among this world's things"
+    ]
+   }
+  },
+  "h2-2e": {
+   "naapne": 29,
+   "bane": 25,
+   "baaki": {
+    "5": [
+     "'theek 3.84 nahi': 'zoom mein 3.84 aur nishaan ke beech zara sa gap': code cannot go nearer on a number line by itself: give two numbers in tak that it must show apart"
+    ],
+    "17": [
+     "'Graph wala raasta': Haath is not among this world's things",
+     "'aasaan nahi': Haath is not among this world's things"
+    ],
+    "18": [
+     "'dhyan se': Haath is not among this world's things"
+    ],
+    "32": [
+     "'aage maths': say in tak the very line that is written on Formula card, not \"niyam chamke: 'n tⁿ⁻¹', teer aage\""
+    ]
+   }
+  },
+  "h2-2f": {
+   "naapne": 29,
+   "bane": 26,
+   "baaki": {
+    "1": [
+     "'haath se': nothing on Formula card is written or lit: say which line or box"
+    ],
+    "19": [
+     "'koi kaam nahi': say in tak the very line that is written on Formula card, not \"'Δx = 12b' chamke: usmein a nahi\""
+    ],
+    "35": [
+     "Velocity teer: 'v = 0 m s⁻¹' and Ulta velocity teer: 'v = −24 m s⁻¹' stand on each other"
+    ]
+   }
+  },
+  "h2-2g": {
+   "naapne": 12,
+   "bane": 10,
+   "baaki": {
+    "11": [
+     "galat cheez: paidal pucha hai, par screen par gaadi hai"
+    ],
+    "20": [
+     "galat cheez: paidal pucha hai, par screen par gaadi hai"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 269,
+  "happening": 94,
+  "happening_percent": 34.9,
+  "still": 175,
+  "trips": 38,
+  "changes": 35,
+  "worlds": 19,
+  "worlds_flowing": 6,
+  "asks": 17,
+  "asks_by_action": 11,
+  "misaal": 14,
+  "kahani": 4,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 107,
+   "chamakna": 39,
+   "aana-jaana": 38,
+   "roop badalna": 31,
+   "naapna": 21,
+   "mitna": 9,
+   "bas dikhana": 8,
+   "ghoomna": 8,
+   "dhoondhna": 3,
+   "bharna-khaali": 2,
+   "tootna": 2,
+   "ginna": 1
+  },
+  "naye": 1
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 269,
+ "films": [
+  "h2-2a",
+  "h2-2b",
+  "h2-2c",
+  "h2-2d",
+  "h2-2e",
+  "h2-2f",
+  "h2-2g"
+ ],
+ "usage": {
+  "input_tokens": 8793888,
+  "output_tokens": 42478
+ },
+ "minutes": 8.9,
+ "kachcha": {
+  "h2-2a": [
+   5,
+   5
+  ],
+  "h2-2b": [
+   23,
+   20
+  ],
+  "h2-2c": [
+   35,
+   30
+  ],
+  "h2-2d": [
+   40,
+   39
+  ],
+  "h2-2e": [
+   29,
+   25
+  ],
+  "h2-2f": [
+   29,
+   26
+  ],
+  "h2-2g": [
+   12,
+   10
+  ]
+ }
+}
