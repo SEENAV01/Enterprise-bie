@@ -95,10 +95,10 @@ class Kiski(unittest.TestCase):
 
     def test_three_lines_of_one_graph_are_told_by_their_names(self):
         things = [AXES, on("Pehli", "naap.tukde", maan={"x1": 0, "y1": 0, "x2": 3, "y2": -3, "kone": 2, "naam": "chhodi hui"}), on("Doosri", "naap.tukde", maan={"x1": 0, "y1": 2, "x2": 2, "y2": 0, "kone": 2, "naam": "halka dhakka"}),
-                  on("Line", "naap.vakra", maan={"se": 0, "tak": 5, "naam": "zor dhakka"})]
-        _, _, at, _ = film([("Yeh teeno dekho", pal("dekho", "Line", "chamakna", "halke dhakke wali line")), ("Teeno ek jaisi", pal("Teeno", "Line", "chamakna", "teeno line saath, label: ek slope"))], things, Line="upar_gend")
-        self.assertEqual([at[1][k]["dikhe"] for k in ("Pehli", "Doosri", "Line")], [0, 1, 0])
-        self.assertEqual([at[2][k]["roshan"] for k in ("Pehli", "Doosri", "Line")], [1, 1, 1])
+                  on("v–t line", "naap.vakra", maan={"se": 0, "tak": 5, "naam": "zor dhakka"})]
+        _, _, at, _ = film([("Yeh teeno dekho", pal("dekho", "v–t line", "chamakna", "halke dhakke wali line")), ("Teeno ek jaisi", pal("Teeno", "v–t line", "chamakna", "teeno line saath, label: ek slope"))], things, **{"v–t line": "upar_gend"})
+        self.assertEqual([at[1][k]["dikhe"] for k in ("Pehli", "Doosri", "v–t line")], [0, 1, 0])
+        self.assertEqual([at[2][k]["roshan"] for k in ("Pehli", "Doosri", "v–t line")], [1, 1, 1])
 
 
 class EkPal(unittest.TestCase):
