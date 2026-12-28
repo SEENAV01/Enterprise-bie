@@ -297,6 +297,9 @@ def khaane_do(alone: list) -> dict:
         under = lambda x, i: (30, 74, 57) if x["card"] == "naap.board" or i else (82, 74, 28)      # under one of the two, never across both
         return {table["naam"]: (30, 38, 57), main["naam"]: (82, 38, 28), **{x["naam"]: under(x, i) for i, x in enumerate(rest)}}
     rest = [x for x in alone if x is not main]
+    small_ = [x for x in rest if x["card"] in CHHOTE]
+    if not main and len(small_) > 2 and len(rest) - len(small_) == 1 and rest[0]["card"] and all(x["card"] == "naap.dabba" for x in small_):      # five boxes and the equation that joins them: the boxes in a row, the board under them (2.4a line 41)
+        return {**{x["naam"]: (round(4 + 92 * (i + 0.5) / len(small_), 1), 24, max(15, min(30, round(92 / len(small_) - 1.5)))) for i, x in enumerate(small_)}, **{x["naam"]: (50, 66, 70) for x in rest if x not in small_}}
     low = None
     if main:                                          # a long word in capitals is too small in the narrow column too;  a fraction is wide, a long line is too small to read in the narrow column, and so are three things in it: one goes under the graph
         low = next((x for x in rest if x["card"] == "naap.bhaag" or x["card"] == "naap.dabba" and vastu.lambai((x.get("maan") or {}).get("naam") or "") > 12), None) or next((x for x in rest if x["card"] == "naap.board" and (len(rest) > 2 or _lambi(x) > 20)), None)
@@ -420,6 +423,9 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 maan["maan"] = float(place.replace("−", "-"))
                 if curve:
                     jod["uncha"] = height(f"{{{one['naam']}.maan}}", curve)
+            on_ = lambda t: next((_seedha(kone[par], p[0]) for p, q in zip(kone[par], kone[par][1:]) if p[0] - 1e-9 <= t <= q[0] + 1e-9), None) if kone.get(par) else None
+            if not curve and "uncha" in maan and "maan" in maan and on_(float(maan["maan"])) and abs(sum(float(k) * float(maan["maan"]) ** i for i, k in enumerate(on_(float(maan["maan"])))) - float(maan["uncha"])) < 1e-6:
+                maan.pop("uncha")                     # given by its two numbers, and they are a point of the line: it keeps to the line when it moves (2.4b line 33)
             if not curve and kone.get(par) and "uncha" not in maan and "uncha" not in jod and "maan" in maan and place not in ("slope", "pehla", "doosra", "beech"):
                 jod["uncha"] = height_kone(f"{{{one['naam']}.maan}}", kone[par])
             maan.setdefault("ank", 1 if place == "slope" else 0)
@@ -484,6 +490,13 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                     longest = max([abs(float(v)) for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par and str((x.get("maan") or {}).get("ikai") or "") == str(maan.get("ikai") or "")
                                    for v in [(x.get("maan") or {}).get("maan", 10), *(x.get("lambaiyan") or [])]] + [1e-9])
                     maan["per"] = round((long / 6 if up else min(long / (5 if its else 3), 9 * longest)) / longest, 6)      # one that goes along with its thing needs room at both ends
+            field, balls = next((x for x in out if x["naam"] == par and x["card"] == "naap.maidan"), None), [x["naam"] for x in out if x.get("par") == par and x["card"] == "naap.gola"]
+            if field and len(balls) == 1 and "per" not in maan:      # in a field with one thing in it the arrow is at that thing, a quarter of the field long
+                f_, g_ = field["maan"], next(x for x in out if x["naam"] == balls[0])["naam"]
+                span_ = lambda e: f"({{{par}.{e}_tak}} - {{{par}.{e}_se}})"
+                scale_ = f"min({{{par}.chaudai}} / max({span_('x')}, 0.000001), {{{par}.unchai}} / max({span_('y')}, 0.000001))"
+                jod.update(hat_x=f"({{{g_}.x}} - ({{{par}.x_se}} + {{{par}.x_tak}}) / 2) * {scale_}", hat_y=f"(({{{par}.y_se}} + {{{par}.y_tak}}) / 2 - {{{g_}.y}}) * {scale_}")
+                maan["per"] = round(float(f_.get("chaudai") or 80) / 4 / max(abs(float(maan.get("maan", 1))), 1e-6), 6)
             axes = next((x for x in out if x["naam"] == par and x["card"] == "naap.graph"), None)
             if axes:                                  # on a graph it stands up from the axis to the height it says, at the moment its line is there
                 line_ = poly.get(par) or None
@@ -580,8 +593,11 @@ def kataar(out: list, sirf=None) -> dict:
         gone: dict = {}
         if not khadi(line):
             bars, cars = [x for x in on if x["card"] == "naap.patti" and not x.get("dy")], [x for x in on if x["card"] == "naap.gaadi"]
-            if bars and cars:                             # the bar lay on the car it measured the way of
-                new.update({x["naam"]: {"hat_y": -4.6} for x in bars})
+            up_ = 4.6 if cars else 0.0                    # the bar lay on the car it measured the way of
+            piled = [x for x in on if x["card"] == "naap.patti" and not (x.get("dy") or 0) > 0]
+            for i, x in enumerate(piled):
+                new[x["naam"]] = {"hat_y": round(-up_ - 6.4 * i - float(x.get("dy") or 0), 2)}
+            if bars and cars:
                 new.update({x["naam"]: {"hat_y": -5.4} for x in arrows})
             for x in marks if arrows else []:
                 new[x["naam"]] = {"lamba": min(20.0, round(max(-float(y.get("dy") or 0) for y in arrows) + 4.6, 1))}
@@ -711,6 +727,9 @@ def jamao(spec: dict, upar: float = 1.5, sirf=None, wide: dict | None = None) ->
     high = vastu.HIGH * FOOT
     many = [x for x in alone if x["card"] == "naap.graph"]
     foot = [x for x in alone if x["card"] != "naap.graph"] if len(many) in (3, 4) else []
+    boxes_ = [x for x in alone if x["card"] == "naap.dabba"]
+    if not foot and len(boxes_) > 2 and len(alone) == len(boxes_) + 1 and len({x["x"] for x in boxes_}) == len(boxes_):      # a row of boxes, and one thing under all of them
+        foot = [x for x in alone if x not in boxes_]
     if foot:                                              # a word under a figure of four graphs has a strip of its own at the foot, and the graphs the rest (2.3g line 27)
         box = tall()
         need = max(box[x["naam"]][1] - box[x["naam"]][0] for x in foot)
@@ -896,7 +915,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                     entries.append({"badlo": naam, "maan": {"roshan_p": one["tak"]["roshan_p"]}, "shabd": word})      # and "khaali table" stands there, empty, as it is asked for
             elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and not one.get("tak") and not one.get("likhna") and was == world[naam]["maan"] and verb != "mitna":
                 report.append(f"line {n}: {word!r}: nothing on {naam} is written or lit: say which line or box")      # a ring round the middle of a board says nothing
-            elif verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna"):
+            elif not one.get("chup") and (verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna")):
                 entries.append({"chamke": naam, "shabd": word})
             for said in QUOTED.findall(str(one.get("dikhe") or "")):
                 entries.append({"likho": said, "par": naam, "shabd": word})
@@ -920,7 +939,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             """A number neither the voice nor the form has given up to this line, or any number on a line about every interval."""
             return "kahe" in row and (row.get("aam") or not any(abs(abs(v) - q) < 1e-6 for q in row["kahe"]))
         for naam, x in world.items():                  # "har interval t₁ par shuru hota hai" over "Δt = 0.01 s", left from the line before (Navin, 28 December 2026)
-            if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam"):
+            if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam") and not re.search(r" gap \d+$", naam):      # a gap of a strobe's way says only what the form gives it
                 only = 1 if unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it
                 put(naam, {"sirf_naam": only}, first_word if only else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
         for naam, x in world.items():                  # "do point jodne wali line ki slope average velocity hoti hai" over "slope = 16.1481 m s⁻¹": a chord writes no number that nobody has given (2.3c line 37)

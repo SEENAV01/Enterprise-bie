@@ -167,6 +167,101 @@ class ATableByItsNames(unittest.TestCase):
         self.assertEqual((maan["p2"].replace(" ", ""), maan["roshan_p"], maan["roshan_k"]), ("2τ||3y₀", 2, 3))
 
 
+    def test_a_row_named_by_its_order_opens(self):
+        _, left, stands = film([("Yeh table dekho", pal("table", "Table", seen="table ki pehli do rows")), ("Teesri row bhi", pal("teesri row", "Table", seen="teesri row bane", tak="teesri row"))], [self.TABLE])
+        self.assertEqual(left, {})
+        self.assertEqual([bool(stands[1]["Table"]["maan"][f"p{i}"].strip(" |")) for i in (1, 2, 3)], [True, True, False])
+        self.assertEqual(stands[2]["Table"]["maan"]["p3"].replace(" ", ""), "3τ|9y₀|5y₀")
+
+
+class WhatIsCountedIsTrue(unittest.TestCase):
+    """Lines that code had counted as drawn and that showed something false, found by looking at all twelve films (29 December 2026)."""
+    ROAD = {"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 90, "tak": 150, "kadam": 10, "naam": "x (m)"}}
+    AXES = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 5, "y_se": 0, "y_tak": 25, "x_naam": "t (s)", "y_naam": "v (m/s)"}}
+
+    def test_a_speedometer_goes_with_its_clock(self):
+        dial = {"naam": "Speedometer", "card": "naap.meter", "maan": {"maan": 0, "se": 0, "tak": 30, "ikai": "m/s", "naam": "v"}}
+        clock = {"naam": "Ghadi", "card": "naap.ghadi", "maan": {"pal": 0, "naam": "t"}}
+        _, left, stands = film([("Zero par ruki gend aur ghadi", pal("ghadi", "Ghadi"), pal("gend", "Speedometer", tak="0 m/s")), ("Do second baad sui dekho", pal("do second", "Ghadi", "aana-jaana", "ghadi 2 s tak chale", tak="2 s"), pal("sui", "Speedometer", "chamakna", "sui chamke"))],
+                               [dial, clock], Speedometer="girti", Ghadi="girti")
+        self.assertEqual(left, {})
+        self.assertAlmostEqual(stands[2]["Speedometer"]["maan"]["maan"], 19.6)
+
+    def test_both_said_of_something_else_moves_one_dot(self):
+        dots = [{"naam": f"Point {k}", "card": "naap.bindu", "par": "Axes", "maan": {"maan": t, "uncha": 5 + 2.5 * t, "naam": k}} for k, t in (("A", 0), ("B", 4), ("C", 2))]
+        got, _, stands = film([("Yeh teen point hain", *(pal("point", d["naam"]) for d in dots)), ("Height aur base dono badhte hain", pal("dono", "Point B", "chamakna", "B chamke; height aur base dono saath"))], [self.AXES, *dots])
+        self.assertEqual({e.get("chamke") or e.get("badlo") for e in got["2"]}, {"Point B"})
+        got, _, _ = film([("Yeh teen point hain", *(pal("point", d["naam"]) for d in dots)), ("Teeno ek line mein hain", pal("teeno", "Point B", "chamakna", "teeno points chamkein"))], [self.AXES, *dots])
+        self.assertEqual({e.get("chamke") or e.get("badlo") for e in got["2"]}, {"Point A", "Point B", "Point C"})
+
+    def test_a_bar_told_its_length_and_a_bar_told_its_end(self):
+        bar = {"naam": "Doori", "card": "naap.patti", "par": "Sadak", "maan": {"shuru": 100, "lambai": 10, "ikai": "m"}}
+        for tak, long in (("20 m", 20), ("120 m", 20)):
+            _, left, stands = film([("Itni doori hui", pal("doori", "Doori", "bharna-khaali", "patti lambi ho", tak=tak, se="100 m"))], [self.ROAD, bar])
+            self.assertEqual((left, stands[1]["Doori"]["maan"]["shuru"], stands[1]["Doori"]["maan"]["lambai"]), ({}, 100, long))
+
+    def test_a_curve_that_is_measured_is_not_cut(self):
+        line = {"naam": "Line", "card": "naap.vakra", "par": "Axes", "maan": {}}
+        _, _, stands = film([("Yeh line hai", pal("line", "Line", tak="5 s")), ("Teen second tak dekho", pal("teen second", "Line", "chamakna", "3 s tak chamke", tak="3 s"))], [self.AXES, line], Line="girti")
+        self.assertEqual([stands[2]["Line"]["maan"][k] for k in ("tak", "r_se", "r_tak")], [5, 0, 3])
+
+    def test_the_arrow_of_a_velocity_is_as_long_as_the_velocity_then(self):
+        arrow = {"naam": "Teer", "card": "naap.teer", "maan": {"maan": 20, "naam": "v", "ikai": "m/s"}}
+        _, left, stands = film([("Ek second baad velocity", pal("velocity", "Teer", "roop badalna", "teer chhota ho", tak="t = 1 s wali jagah"))], [FIELD, LINE, BALL, arrow], Gend="ball", Teer="ball")
+        self.assertEqual((left, stands[1]["Teer"]["maan"]["maan"]), ({}, 10))
+
+    def test_an_arrow_with_no_unit_writes_no_number_and_stands_at_the_box(self):
+        field = {"naam": "Maidan", "card": "naap.maidan", "maan": {"x_se": 0, "x_tak": 10, "y_se": 0, "y_tak": 5, "zameen": 0}}
+        box = {"naam": "Dabba", "card": "naap.gola", "par": "Maidan", "maan": {"x": 2, "y": 1}}
+        push = {"naam": "Dhakka", "card": "naap.teer", "par": "Maidan", "maan": {"maan": 1, "naam": "F ?"}}
+        _, left, stands = film([("Dhakka kisne diya?", pal("dhakka", "Dhakka", seen="dabbe par laal teer"))], [field, box, push])
+        world = stands[1]
+        self.assertEqual((left, world["Dabba"]["maan"]["roop"], there(world, "Dabba"), world["Dhakka"]["maan"]["ank"]), ({}, 2, True, 0))
+        for i in (0, 1):
+            self.assertAlmostEqual(vastu.spot(world, "Dhakka: shuru")[i], vastu.spot(world, "Dabba")[i], delta=0.05)
+
+    def test_bars_spoken_of_together_come_each_on_its_own_number(self):
+        line = {"naam": "Rekha", "card": "naap.rekha", "maan": {"se": 0, "tak": 60, "kadam": 10, "naam": "d (m)"}}
+        bars = [{"naam": f"Patti {i}", "card": "naap.patti", "par": "Rekha", "maan": {"shuru": 0, "lambai": d, "naam": f"{v} m/s", "ikai": "m"}} for i, (v, d) in enumerate(((10, 8), (20, 32), (25, 50)), 1)]
+        got, left, stands = film([("Yeh 8 m, 32 m aur 50 m nikle", pal("8 m, 32 m aur 50 m", "Patti 1", "bharna-khaali", "teen pattiyan ek-ek karke: 8 m, 32 m, 50 m", tak="50 m")),
+                                  ("Pehli aur aakhri ko dekho", pal("pehli aur aakhri", "Patti 1", "chamakna", "pehli aur aakhri patti chamkein"))], [line, *bars])
+        self.assertEqual(left, {})
+        self.assertEqual({e["badlo"]: e["shabd"] for e in got["1"] if e.get("badlo", "").startswith("Patti") and e["maan"].get("dikhe")}, {"Patti 1": "8 m", "Patti 2": "32 m", "Patti 3": "50 m"})
+        self.assertEqual([stands[1][b["naam"]]["maan"]["lambai"] for b in bars], [8, 32, 50])
+        self.assertEqual([bool(stands[2][b["naam"]]["maan"].get("roshan")) for b in bars], [True, False, True])
+
+    def test_an_equation_that_is_not_on_the_board_yet_is_written_when_it_is_named(self):
+        board = {"naam": "Board", "card": "naap.board", "maan": {"p1": "v = v₀ + at", "p2": "v² = v₀² + 2ax"}}
+        _, left, stands = film([("Pehli equation", pal("pehli", "Board", tak="v = v₀ + at")), ("Aur doosri", pal("doosri", "Board", "chamakna", "", tak="v² = v₀² + 2ax"))], [board])
+        self.assertEqual((left, stands[2]["Board"]["maan"]["p2"], stands[2]["Board"]["maan"]["roshan_p"]), ({}, "v² = v₀² + 2ax", 2))
+
+
+    def test_pillars_keep_their_whole_names_and_write_no_number_while_empty(self):
+        three = {"naam": "Khambe", "card": "naap.khambe", "maan": {"naam1": "graph ka area", "naam2": "seedha hisaab", "ikai": "m"}}
+        _, left, stands = film([("Do raaste hain", pal("do raaste", "Khambe", seen="do khaali khambe")), ("Dono se 30 metre", pal("30 metre", "Khambe", "bharna-khaali", "dono khambe badhein", tak="30 m"))], [three])
+        first, then = stands[1]["Khambe"]["maan"], stands[2]["Khambe"]["maan"]
+        self.assertEqual((left, f"{first['naam1']} {first['naam1b']}", first["ank"]), ({}, "graph ka area", 0))
+        self.assertEqual((then["a"], then["b"], then["ank"]), (30, 30, 1))
+
+    def test_a_sign_that_could_be_goes_with_its_line(self):
+        car = {"naam": "Gaadi", "card": "naap.gaadi", "par": "Sadak", "maan": {"maan": 100}}
+        arrow = {"naam": "Badlaav", "card": "naap.teer", "par": "Sadak", "maan": {"maan": 20, "ikai": "m", "naam": "Δx"}}
+        rows = [("Gaadi itna aage gayi", pal("gaadi", "Gaadi", "aana-jaana", "gaadi chale", tak="120 m", se="100 m"), pal("aage", "Badlaav", seen="teer 100 m se 120 m tak")),
+                ("Yeh minus bhi ho sakta tha", pal("minus", "Badlaav", "roop badalna", "teer palte", tak="−20 m")), ("Ab gaadi ko dekho", pal("gaadi", "Gaadi", "chamakna", "gaadi chamke"))]
+        _, _, stands = film(rows, [self.ROAD, car, arrow], Gaadi="gaadi", Badlaav="gaadi")
+        self.assertEqual([stands[i]["Badlaav"]["maan"]["maan"] for i in (1, 2, 3)], [20, -20, 20])
+
+    def test_a_dot_is_not_moved_past_the_end_of_its_line(self):
+        line = {"naam": "Line AB", "card": "naap.tukde", "par": "Axes", "maan": {"x1": 0, "y1": 5, "x2": 4, "y2": 15, "kone": 2}}
+        dot = {"naam": "Point B", "card": "naap.bindu", "par": "Axes", "maan": {"maan": 4, "uncha": 15, "naam": "B"}}
+        for to, bad in (("2 s", False), ("5 s", True)):
+            _, left, stands = film([("B yahan hai", pal("B", "Line AB"), pal("B", "Point B")), ("Ab B khiska", pal("B", "Point B", "aana-jaana", "B line par khiske", tak=to))], [self.AXES, line, dot])
+            self.assertEqual(bool(left.get(2)), bad)
+            if not bad:
+                a, b, now = vastu.spot(stands[1], "Line AB: shuru"), vastu.spot(stands[1], "Point B"), vastu.spot(stands[2], "Point B")
+                self.assertAlmostEqual(now[1], (a[1] + b[1]) / 2, delta=0.3)      # half way along, on the line
+
+
 class TheTokens(unittest.TestCase):
     def test_a_sitting_in_two_parts_is_counted_whole(self):
         import vm_claude

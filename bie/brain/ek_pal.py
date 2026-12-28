@@ -79,12 +79,12 @@ def kya_padhta(world: dict, naam: str) -> tuple:
         return ("", "") if re.search(r"(?i)[Δā]|average|ausat|dx/dt|dv/dt", name) else (soch_film.kya_hai(name), "maan")
     if card == "naap.teer" and on and on["card"]["id"] == "naap.rekha" and re.search(rf"\({re.escape(str(maan.get('ikai') or '~'))}\)", str(on["maan"].get("naam") or "")):
         return "", ""                                    # a change of place on its own scale: from where to where is said by the form
-    if card in ("naap.ank", "naap.teer") and maan.get("ikai"):
+    if card in ("naap.ank", "naap.teer", "naap.meter") and maan.get("ikai"):
         own = str(maan.get("naam") or "")
         kya = soch_film.kya_hai(f"q ({maan['ikai']})")
         if re.search(r"(?i)[Δā]|average|ausat|\?|₀|neeche", own):
             return "", ""
-        return ("chaal", "maan") if kya == "v" and (SPEED.search(own) or maan.get("bina_sign")) else (kya, "maan")
+        return ("chaal", "maan") if kya == "v" and (SPEED.search(own) or maan.get("bina_sign") or card == "naap.meter") else (kya, "maan")      # a speedometer has no sign
     return "", ""
 
 

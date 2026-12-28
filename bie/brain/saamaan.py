@@ -18,6 +18,7 @@ from . import patra, soch, vastu
 MAIDAN, REKHA, GOLA = "naap.maidan", "naap.rekha", "naap.gola"
 KHADA = re.compile(r"(?i)\bkhad[iae]\b|\boo?nch|\bunch|\bheight|\bgeh?ra|\bdepth|\blambi\s+line|^\s*[yh]\b")      # a line that stands up, by its own name or its quantity's ("y (m)", "height (m)")
 SCALES = ("naap.graph", REKHA, MAIDAN)
+DABBA = re.compile(r"(?i)\b(?:dabba|box|block|gutka)\b")
 LINE = re.compile(r"p(\d{1,2})")
 
 
@@ -99,6 +100,10 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
             its = next((y for y in things if isinstance(y, dict) and y.get("naam") == tip), None)
             if its and its.get("par") and not x.get("par"):
                 x["par"] = its["par"]
+        if x.get("card") == GOLA and "roop" in spec and "roop" not in x["maan"] and DABBA.search(f"{x['naam']} {x['maan'].get('naam') or ''}"):
+            x["maan"]["roop"] = 2                        # "Dabba" in a field is a box, not a ball
+        if x.get("card") == "naap.teer" and not {"ikai", "maan"} <= set(x["maan"]) and "ikai" not in x["maan"]:      # an arrow told no unit has no number to write: "F ?" was drawn "F ? = 1 m/s" (2.4d line 26)
+            x["maan"].update(ikai="", ank=0)
         out.append(takhta(x) if x.get("card") == "naap.board" else x)
     out, names = khadi_rekha(out, kiska, model)
     out += gaps(out, kiska, model)
@@ -148,11 +153,11 @@ def gap(things, p: dict) -> list:
     said = re.search(r"(?i)(?:label\s*:?|\bke)\s*((?:\d+\s*[,:]\s*)+\d+)", seen)
     names = re.findall(r"\d+", said.group(1)) if said else [m.group(1) for m in [re.search(r"(?i)\blabel\s*:\s*([^\s,;]{1,8})", seen)] if m]
     one = {k: v for k, v in p.items() if k not in ("tak", "se", "dikhe")}
-    out = [dict(p, dikhe="har second ek chhaap", kriya="dikhna" if p.get("kriya") in ("naapna", "ginna", "chamakna", "bas dikhana") else p.get("kriya"), **({} if not baar else {"tak": ""}))]      # the way itself stands there too, as far as its thing has gone
+    out = [dict(p, chup=1, dikhe="har second ek chhaap", kriya="dikhna" if p.get("kriya") in ("naapna", "ginna", "chamakna", "bas dikhana") else p.get("kriya"), **({} if not baar else {"tak": ""}))]      # the way itself stands there too, as far as its thing has gone
     if baar and len(named) > 1:                          # the first one laid on the second, so many times
         pick = pick[-1:]
     for i, x in enumerate(pick):
-        tak = {"tukde": min(20, int(baar.group(1)))} if baar else {}
+        tak = {"tukde": min(20, int(baar.group(1))), "sirf_naam": 1, "naam": baar.group(1)} if baar else {"tukde": 1}      # "3 baar": cut in three, and the 3 by it
         if len(names) == len(pick) or len(names) > len(pick) > 1:
             tak["naam"] = names[i]
         elif "?" in seen:
@@ -160,8 +165,22 @@ def gap(things, p: dict) -> list:
         for v, u in soch.numbers(f"{seen} "):
             if u == x["maan"]["ikai"] and abs(abs(float(v)) - abs(x["maan"]["lambai"])) < 0.006 * abs(x["maan"]["lambai"]):
                 tak.update(naam=f"{abs(float(v)):g} {u}")
-        out.append(dict(one, cheez=x["naam"], kriya="dikhna" if p.get("kriya") in ("naapna", "ginna") else p.get("kriya"), dikhe="", **({"tak": tak} if tak else {})))
+        out.append(dict(one, cheez=x["naam"], kriya="chamakna" if baar else "dikhna" if p.get("kriya") in ("naapna", "ginna") else p.get("kriya"), dikhe="", **({"tak": tak} if tak else {})))
     return out
+
+
+def saath_naam(pal: list) -> list:
+    """A gap that was measured on this line and is then counted ("4.9 m, 14.7 m, 24.5 m: yaani 1 : 3 : 5") keeps what it measured beside
+    its count: "14.7 m (3)"."""
+    had: dict = {}
+    for p in pal:
+        tak = p.get("tak") if isinstance(p.get("tak"), dict) else {}
+        name = str(tak.get("naam") or "")
+        if name.isdigit() and had.get(p.get("cheez")):
+            p["tak"] = dict(tak, naam=f"{had[p['cheez']]} ({name})")
+        elif re.search(r"\d\s*[^\W\d]", name):
+            had[p.get("cheez")] = name
+    return pal
 
 
 def naap(things, p: dict) -> dict:
@@ -176,6 +195,8 @@ def naap(things, p: dict) -> dict:
     if a == b:
         return p
     bar = f"{line['naam']} ka naap"
+    if b < a and round(b - a, 6) not in {round(float(v), 6) for v, u in soch.numbers(f"{p.get('shabd') or ''} {p.get('dikhe') or ''} ") if u == unit}:
+        a, b = b, a                                      # how long it is has no sign, unless the line says one ("y − y₀ = −45 m")
     if not any(x.get("naam") == bar for x in things):
         things.append({"naam": bar, "card": "naap.patti", "par": line["naam"], "maan": {"shuru": a, "lambai": round(b - a, 10), "ikai": unit, "naam": ""}})
     return dict({k: v for k, v in p.items() if k != "se"}, cheez=bar, kriya="dikhna", tak=f"{a:g} {unit} se {b:g} {unit}".replace("-", "−"))
@@ -190,6 +211,11 @@ def khambe(things: list, pal: list) -> None:
         maan.setdefault("kul", 0)
         for c in "abcd":
             maan.setdefault(c, 0)
+        for i in range(1, 5):                            # "v² wali equation" under a pillar stands in two lines, never cut at its tenth letter
+            words = str(maan.get(f"naam{i}") or "").split()
+            if len(" ".join(words)) > 10 and len(words) > 1 and not maan.get(f"naam{i}b"):
+                cut = min(range(1, len(words)), key=lambda k: max(len(" ".join(words[:k])), len(" ".join(words[k:]))))
+                maan[f"naam{i}"], maan[f"naam{i}b"] = " ".join(words[:cut]), " ".join(words[cut:])
         most = max([float(v) for p in pal if p.get("cheez") == x["naam"] for v, _ in soch.numbers(f"{p.get('tak') or ''} ")] + [float(maan[c]) for c in "abcd"] + [0.0])
         if most and "tak" not in maan:
             maan["tak"] = round(most * 1.25, 6)
@@ -209,7 +235,7 @@ def saaf(form: dict, where: dict, model: dict | None, rang: dict) -> dict:
         w = where.get(r.get("n"))
         gone = names.get(w) or {}
         pal = [dict(p, cheez=gone.get(p.get("cheez"), p.get("cheez"))) for p in map(patra.sirf_tak, r.get("pal") or [])]
-        lines.append(dict(r, pal=[q for p in pal for q in gap(worlds.get(w), naap(worlds.get(w), p))]))
+        lines.append(dict(r, pal=saath_naam([q for p in pal for q in gap(worlds.get(w), naap(worlds.get(w), p))])))
     for w, things in worlds.items():
         khambe(things if isinstance(things, list) else [], [p for r in lines if where.get(r.get("n")) == w for p in r["pal"]])
     return dict(form, saamaan=worlds, lines=lines)

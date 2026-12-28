@@ -23,7 +23,7 @@ GINTI = {"ek": 1, "do": 2, "dono": 2, "donon": 2, "teen": 3, "teeno": 3, "teenon
 KISM = {"graph": ("naap.graph",), "graphs": ("naap.graph",), "tangent": ("naap.jeeva",), "tangents": ("naap.jeeva",), "chord": ("naap.jeeva",), "teer": ("naap.teer",),
         "nishaan": ("naap.nishan", "naap.bindu", "naap.khadi"), "point": ("naap.bindu",), "points": ("naap.bindu",), "gola": ("naap.bindu",), "tikona": ("naap.tikona",),
         "triangle": ("naap.tikona", "naap.kshetra"), "ghadi": ("naap.ghadi", "naap.meter"), "ghadiyan": ("naap.ghadi",), "table": ("naap.talika",), "board": ("naap.board",),
-        "dabba": ("naap.dabba",), "dabbe": ("naap.dabba",), "card": ("naap.board", "naap.dabba", "naap.talika"), "gaadi": ("naap.gaadi",), "gaadiyan": ("naap.gaadi",),
+        "dabba": ("naap.dabba", "naap.gola"), "dabbe": ("naap.dabba", "naap.gola"), "card": ("naap.board", "naap.dabba", "naap.talika"), "gaadi": ("naap.gaadi",), "gaadiyan": ("naap.gaadi",),
         "bhaag": ("naap.bhaag",), "rectangle": ("naap.kshetra",)}
 KITNE = re.compile(rf"(?i)\b({'|'.join(GINTI)})\s+((?:[a-z-]+\s+){{0,3}}?)({'|'.join(KISM)})\b")
 SAB_KA = re.compile(r"(?i)\b(?:teenon?|chaaron?|donon?)\b")
@@ -33,7 +33,7 @@ JHALAK = re.compile(r"(?i)\bkone\s+m(?:ein|e)\b|\bjhalak\b|\bchhaap\w*\b|\bcamer
 RUKE = re.compile(r"(?i)(?:,|;|\baur\b)?\s*(?:chhoti\s+)?(?:ghadi\s*[;,]\s*)?\d+(?:\.\d+)?\s*s\s+(?:ka\s+)?ruk\w*")      # "chhoti ghadi; 3 s ruk": the learner's time to think
 GINNE_KE = re.compile(r"(?i)^\s*(?:tukd|tik\b|baar\b|guna\b|jagah|row|column|pankti|khaan|card|graph|point|hiss|patti|line|nishaan|strip)")
 LIKHO = re.compile(r"(?i)\b(?:label|point|patti|naam-?patti|naam|nishaan|shabd|neeche|upar|paas|par|mein|aage|khadi|leti|board|dabba|card|bhaag|table|lambaai|=)\s*:\s*([^;]+?)(?:\s*;.*)?$")
-CHALE = re.compile(r"(?i)\b(?:chal\w*|hot[aie]|ho|badh\w*|ghat\w*|chamk\w*|ban\w*|aa\w+|jaa\w*|khisk\w*|ruk\w*|dikh\w*|bach\w*)\b")
+CHALE = re.compile(r"(?i)\b(?:chal\w*|hot[aie]|ho|badh\w*|ghat\w*|chamk\w*|ban\w*|aa\w+|jaa\w*|khisk\w*|ruk\w*|dikh\w*|bach\w*|hil(?:e|ein|ta|ti|te|kar)?)\b")
 NUM = re.compile(r"(?<![\w.])[-−+]?\d+(?:\.\d+)?")
 
 
