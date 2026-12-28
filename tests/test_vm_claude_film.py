@@ -801,6 +801,10 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             tmp = Path(tmp)
             run_dir, n = self._script_run(tmp)
             tags_dir = self._tags_run(tmp, n)
+            # what the membrane is made of, from the heading's writer (28 December 2026)
+            (tags_dir / "banavat.json").write_text(json.dumps({"schema": "bie.banavat-heading/1", "banavat": [
+                {"schema": "bie.banavat/1", "cheez": "Membrane", "kahan_se": "namuna", "hisse": [{"naam": n} for n in ("Jhilli", "upar", "neeche", "ATP synthase")],
+                 "deewar": [{"hissa": "Jhilli", "ek": ["upar"], "doosri": ["neeche"], "aarpaar": ["ATP synthase"]}]}]}), encoding="utf-8")
             out = tmp / "out"
             tasks, seen = [], {}
 
@@ -889,7 +893,11 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             self.assertEqual(summary["for_navin"]["unshown"], len(summary["form"]["unshown"]))
             self.assertEqual(summary["for_navin"]["ready"], summary["status"] == "ok" and not summary["form"]["unshown"])
             self.assertIn("BIE's code wrote film.json", tasks[-1])          # the review is told what not to fight
-            for name in ("maps.json", "voices.json", "shots.json", "needs.json", "form-report.json", "film.json"):
+            self.assertIn("Jhilli is a wall: on one side upar; on the other neeche; across it ATP synthase", tasks[0])
+            self.assertNotIn("MADE OF", tasks[1])                             # the one who reads the places off the picture is not told
+            self.assertEqual((summary["banavat"]["cheezein"], summary["banavat"]["shak"]), (["Membrane"], []))
+            self.assertGreater(summary["banavat"]["dekha"], 0)                # and code held the picture's map to it
+            for name in ("maps.json", "voices.json", "shots.json", "needs.json", "form-report.json", "film.json", "banavat.json"):
                 self.assertTrue((out / name).exists(), name)
             self.assertEqual(looks[:2], ["watch-1", "watch-1-again"])          # a frozen look is looked at again
             self.assertNotIn("stays still", json.dumps(summary.get("problems") or []))

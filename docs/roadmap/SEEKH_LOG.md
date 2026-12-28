@@ -8906,3 +8906,16 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
   asked of the network. The sample's part boxes for 11.6.3a were placed by Claude's eye; BIE's own step for it is the film stage's map.
 - **Claude's own mistake, told:** task 10 asked for the heart turned over ("the camera turned"). A heart turned over is a wrong heart, and
   a child would learn right for left. A thing with its own right and left is never mirrored; the camera goes round it or nearer.
+
+## 28 December 2026, 13:20 · a thing's structure asked of the writer, told to the planner, held against the picture
+
+- **Run:** none. 34 different maps of the thylakoid and the mitochondrion from 102 published film and game runs; the worlds of seven filled headings (201 worlds).
+- **Taught:** the structure (`bie.banavat/1`) can say which name stands wrongly, but nothing gave it one and nothing asked it. Two hands are what makes it a check, so the session that reads the places off a picture is not told the structure: a reader who knows
+  where a part ought to be finds it there. The one who asks for the picture is told, before it is drawn.
+- **Changed in BIE (IMPLEMENTED):** stage `tags` asks the writer once for a heading what its things are made of, or why nothing opens up (`banavat.json`), and sends back what cannot be read, what BIE holds already, and a cut-open world no structure speaks of. The film
+  stage takes the ones that speak of the film's own worlds, tells the planner, and `code_form` holds the maps to them; a doubt goes to the review with where to look. A shelf, `bie/brain/saancha/banavat_namune/`: thylakoid, mitochondria.
+- **Measured:** true maps doubted: 0 of 34 (before this change 2 of 22). The two were a close look at an edge, where a strip of the outer membrane was taken as a bag that holds the matrix, and a balloon in a bucket, an example, now left alone. Two names changed over
+  between different sides: 236 of 403 seen, 59 % (before 141 of 234, 60 %). The shelf reaches the right film: all six films of 11.6.3 in the run get the thylakoid, and the one that shows a mitochondrion gets that too; of the thirteen films of 12.2 and 12.6 only the three that go inside one get the mitochondrion. A heading of motion
+  (2.1 to 2.4, 132 worlds) is asked for nothing.
+- **Limits:** the same maps showed the two faults and measure the repair, so 0 of 34 is not a promise for a new thing. No run has asked a writer for a structure yet, and the review has not yet had a doubt to judge. The text to the writer grows by about 250 words a heading.
+- **Next:** the first Biology or Chemistry form job shows what a writer gives; a structure he writes well goes to the shelf by a reviewed PR.

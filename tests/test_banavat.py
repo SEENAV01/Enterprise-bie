@@ -83,6 +83,56 @@ class OnRealPictures(unittest.TestCase):
         self.assertEqual((got["dekha"], got["galat"], got["naye"]), (0, [], ["Robot"]))
 
 
+class InTheStages(unittest.TestCase):
+    MEM = {"naam": "Thylakoid", "scale": "anu", "misaal_ka_mel": "", "jagahen": ["stroma (upar)", "thylakoid membrane", "lumen (neeche)", "PS II: paani wala hissa"]}
+    PATTA = {"naam": "Patte ka kata tukda", "scale": "sharir", "misaal_ka_mel": "", "jagahen": ["upar ki parat", "beech ke cell", "andar ki hawa wali jagah", "neeche ki parat"]}
+
+    def test_the_shelf_can_be_read_and_knows_a_place_by_its_name_with_or_without_brackets(self):
+        self.assertEqual([p for b in bn.ghar() for p in bn.jaanch(b)], [])
+        self.assertEqual([b["cheez"] for b in bn.jaante(bn.ghar(), self.MEM["jagahen"])], ["Thylakoid membrane"])
+        self.assertEqual(bn.jaante(bn.ghar(), ["Stroma", "Graph"]), [])
+
+    def test_a_writer_answers_what_is_made_of_what_or_why_nothing_is(self):
+        self.assertIn("banavat", bn.heading_problems(None, [])[0])
+        self.assertIn("nahi", bn.heading_problems({"banavat": []}, [])[0])
+        self.assertEqual(bn.heading_problems({"banavat": [], "nahi": "sadak ki baat hai"}, [{"naam": "Sadak", "scale": "roz", "jagahen": ["a", "b", "c", "deewar", "andar"]}]), [])
+        self.assertEqual(bn.heading_problems({"banavat": [], "nahi": "x"}, [self.MEM]), [])                          # the shelf speaks of it
+        said = bn.heading_problems({"banavat": [], "nahi": "x"}, [self.PATTA])
+        self.assertEqual(len(said), 1)
+        self.assertIn("Patte ka kata tukda", said[0])
+        leaf = {"schema": bn.SCHEMA, "cheez": "Patta", "kahan_se": "Chapter 6, Figure 6.8", "hisse": [{"naam": "Upper epidermis", "aur": ["upar ki parat"]}, {"naam": "Mesophyll", "aur": ["beech ke cell"]}, {"naam": "Lower epidermis", "aur": ["neeche ki parat"]}],
+                "kram": [{"naam": "upar se neeche", "hisse": ["Upper epidermis", "Mesophyll", "Lower epidermis"]}]}
+        self.assertEqual(bn.heading_problems({"banavat": [leaf]}, [self.PATTA]), [])
+        self.assertIn("no structure", bn.heading_problems({"banavat": [{k: v for k, v in leaf.items() if k != "kram"}]}, [])[0])
+        self.assertIn("holds this one already", bn.heading_problems({"banavat": [B]}, [])[0])
+        self.assertEqual([b["cheez"] for b in bn.mere({"banavat": [leaf, {"junk": 1}]}, [self.PATTA, self.MEM])], ["Patta", "Thylakoid membrane"])
+        self.assertEqual(bn.mere(None, [dict(self.MEM, misaal_ka_mel="membrane = deewar")]), [])                      # an example's world asks for none
+
+    def test_a_films_pictures_are_held_to_it_and_a_doubt_says_where_to_look(self):
+        maps = {"worlds": {f"{i} {w['picture']}": w for i, w in enumerate(WORLDS)}}
+        got = bn.film(maps, bn.ghar())
+        self.assertGreater(got["dekha"], 90)
+        self.assertEqual(got["shak"], [], "a true picture was doubted")
+        name, w = next((n, w) for n, w in maps["worlds"].items() if {"Stroma", "Lumen"} <= set(bn.tasveer(w, B)))
+        maps["worlds"][name] = palto(w, "Stroma", "Lumen")
+        doubt = bn.film(maps, bn.ghar())["shak"]
+        self.assertEqual([d["duniya"] for d in doubt], [name])
+        self.assertIn(w["picture"], bn.kahiye(doubt[0]))
+        self.assertEqual(bn.film(maps, bn.ghar(), [name])["shak"], [])                                             # an example's world is left alone
+        for junk in (None, {}, {"worlds": {"x": 3, "y": {"at": {"Stroma": [], "Lumen": "a", "PQ": [1]}}}}):
+            self.assertEqual(bn.film(junk, bn.ghar())["shak"], [])
+
+    def test_a_skin_seen_near_holds_nothing(self):
+        # 28 December 2026: a close look at a mitochondrion's edge shows a strip of the outer membrane, and the matrix is not inside the strip
+        near = {"at": {"Bahari membrane": [50, 12], "Intermembrane space": [50, 25], "Andar wali membrane": [50, 40], "Matrix": [50, 75]},
+                "areas": {"Bahari membrane": {"box": [2, 8, 98, 16]}}}
+        self.assertEqual(bn.film({"worlds": {"paas se": near}}, bn.ghar())["shak"], [])
+
+    def test_the_structure_in_words(self):
+        self.assertIn("Septum is a wall: on one side Right atrium, Right ventricle", bn.bolo(DIL))
+        self.assertIn("seen from the front: Right atrium, Right ventricle on the left of the picture", bn.bolo(DIL))
+
+
 class RightAndLeft(unittest.TestCase):
     def test_a_hearts_right_is_on_the_readers_left(self):
         self.assertEqual(bn.milao(DIL, {"at": AT})["galat"], [])

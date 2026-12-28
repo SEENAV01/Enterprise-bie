@@ -25,18 +25,29 @@ right and left; seen from the front they stand on the reader's left and right.
 
 ``jaanch`` checks the form itself; ``milao`` lays it on a picture's map; ``sawaal`` makes "where is it" and "what comes next"
 from it. What the book does not say is left out, never guessed.
+
+Where it is used (28 December 2026): BIE's writer writes one for a thing his heading opens up (``banavat.json``, stage ``tags``,
+``heading_problems``), unless it stands on the shelf already (``ghar``). The film's planner is told it before he asks for a picture
+(``bolo``), and the eyes' maps are held to it after (``film``). The session that reads the places off a picture is not told: a
+reader who knows where a part ought to be finds it there.
 """
 from __future__ import annotations
 
 import itertools
+import json
 import re
 from collections import Counter
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
 from ..bole_naam import plain
 
 SCHEMA = "bie.banavat/1"
+HEADING = "bie.banavat-heading/1"                   # a heading's structures, as its writer gives them
+GHAR = Path(__file__).resolve().parent / "banavat_namune"
+MILE = 3                                            # a structure speaks of a world that names this many of its parts
 W, H = 192, 108                                     # the grid a picture's outlines are laid on
 PAAS = 4.0                                          # a point this near an outline (percent of the frame) is taken as on it
 DOOR = 8.0                                          # a part across a wall stands this near it (percent of the width)
@@ -63,6 +74,23 @@ def naam_se(b: dict) -> dict:
         for n in [h["naam"], *(h.get("aur") or [])]:
             out[key(n)] = h["naam"]
     return out
+
+
+def kaunsa(names: dict, said) -> str | None:
+    """The part a map's or a world's name means: "Matrix", or "stroma (upar)" and "matrix: Krebs' cycle" without what is added."""
+    return names.get(key(said)) or names.get(key(re.sub(r"\s*\([^)]*\)|:.*", " ", str(said or ""))))
+
+
+@lru_cache(maxsize=1)
+def ghar() -> tuple:
+    """The structures BIE holds already, one for a thing, whichever heading asks: a leaf's inside is not written twice."""
+    return tuple(json.loads(p.read_text(encoding="utf-8")) for p in sorted(GHAR.glob("*.json")))
+
+
+def jaante(forms, said, mile: int = MILE) -> list:
+    """The structures that speak of a place: those that know ``mile`` or more of its names, the one that knows most first."""
+    got = [(len({kaunsa(names, n) for n in said} - {None}), i, b) for i, b in enumerate(forms) for names in [naam_se(b)]]
+    return [b for many, _, b in sorted(got, key=lambda g: (-g[0], g[1])) if many >= mile]
 
 
 def jaanch(b: dict) -> list:
@@ -188,7 +216,7 @@ def tasveer(world: dict, b: dict) -> dict:
     names, out = naam_se(b), {}
     areas = world.get("areas") or {}
     for said, at in (world.get("at") or {}).items():
-        part = names.get(key(said))
+        part = kaunsa(names, said)
         if not part:
             continue
         got = out.setdefault(part, {"at": [], "mask": None, "naam": []})
@@ -236,7 +264,7 @@ def milao(b: dict, world: dict, taraf: dict | None = None) -> dict:
         galat.append({"rishta": rel, "hisse": list(parts), "kya": said})
     for h in b.get("hisse") or []:                                         # inside
         a, home = h["naam"], h.get("andar")
-        if a in T and home in T and T[home]["mask"] is not None:
+        if a in T and home in T and T[home]["mask"] is not None and _rukh(T[home]["mask"]) is None:       # a long strip is a piece of a skin seen near, and holds nothing
             ys, xs = np.nonzero(T[home]["mask"])
             box = (xs.min() / W * 100 - PAAS, ys.min() / H * 100 - PAAS, xs.max() / W * 100 + PAAS, ys.max() / H * 100 + PAAS)
             seen += 1
@@ -279,7 +307,7 @@ def milao(b: dict, world: dict, taraf: dict | None = None) -> dict:
             if (x > y + MOTI) if front else (x < y - MOTI):
                 bad("daayan-baayan", (r, l), f"{r} stands on the {'right' if front else 'left'} of {l} as the reader sees it; from the {'front' if front else 'back'} it is the other way")
     names = naam_se(b)
-    return {"dekha": seen, "galat": galat, "naye": [n for n in world.get("at") or {} if key(n) not in names]}
+    return {"dekha": seen, "galat": galat, "naye": [n for n in world.get("at") or {} if not kaunsa(names, n)]}
 
 
 def shak(galat: list) -> list:
@@ -289,6 +317,102 @@ def shak(galat: list) -> list:
         for n in g["hisse"][:2]:
             count[n] = count.get(n, 0) + 1
     return sorted(count, key=lambda n: (-count[n], n))
+
+
+# ---- in BIE's stages ----------------------------------------------------------------------------------------------------------
+def heading_problems(given, worlds: list) -> list:
+    """What is wrong with the structures a heading's writer gave (``banavat.json``), and which cut-open world of the heading
+    none speaks of. He answers each time: the things his heading opens up, or why there is none. ``worlds``: the heading's
+    picture worlds (its kosh's ``duniya``)."""
+    if not isinstance(given, dict) or not isinstance(given.get("banavat"), list):
+        return [f'write {{"schema": "{HEADING}", "banavat": [...]}}; [] with "nahi": why, when the heading opens nothing up']
+    mine, out = given["banavat"], []
+    if not mine and not str(given.get("nahi") or "").strip():
+        out.append("banavat is empty: say in nahi why this heading opens nothing up")
+    for i, b in enumerate(mine, 1):
+        name = str((b.get("cheez") if isinstance(b, dict) else "") or i)
+        wrong = jaanch(b)
+        out += [f"{name}: {p}" for p in wrong]
+        if not wrong and any(key(b["cheez"]) == key(g["cheez"]) for g in ghar()):
+            out.append(f"{name}: BIE holds this one already; leave it out")
+        elif not wrong and not b.get("deewar") and not b.get("kram") and not b.get("upar") and not any(h.get("andar") for h in b["hisse"]):
+            out.append(f"{name}: a list of names is no structure; say what lies in what, a wall's two sides, or an order")
+    sound = [b for b in mine if not jaanch(b)] + list(ghar())
+    for w in worlds or []:
+        places = [str(p) for p in w.get("jagahen") or []]
+        if khuli(w) and not jaante(sound, places, MILE - 1):
+            out.append(f"{w.get('naam')}: this world shows a thing cut open ({', '.join(places)}) and no structure names its parts; "
+                       "write one, its parts' names (naam or aur) as the world has them")
+    return out
+
+
+DEEWAR = re.compile(r"\b(?:membrane|jhilli|deewaa?r|parat|wall|layer|septum|chhilka|crust|mantle)\b", re.I)
+JAGAH = re.compile(r"\b(?:lumen|matrix|stroma|cytoplasm|space|chamber|cavity|atrium|ventricle|core|andar|bahar)\b", re.I)
+
+
+def khuli(world: dict) -> bool:
+    """Does this world show a thing cut open: four or more places, a wall among them, and a room inside or outside it? An example
+    from daily life (its misaal says what it stands for) and a page of figures are not asked for."""
+    places = [str(p) for p in world.get("jagahen") or []]
+    return (len(places) >= 4 and world.get("scale") not in ("abstract", "roz", "lab") and not str(world.get("misaal_ka_mel") or "").strip()
+            and any(DEEWAR.search(p) for p in places) and sum(bool(JAGAH.search(p) and not DEEWAR.search(p)) for p in places) >= 1)
+
+
+def bolo(b: dict) -> str:
+    """The structure in words, for the one who asks for its picture."""
+    out = [f"{b['cheez']} ({b['kahan_se']}):"]
+    out += [f"- {h['naam']} lies inside {h['andar']}" for h in b["hisse"] if h.get("andar")]
+    for d in b.get("deewar") or []:
+        out.append(f"- {d['hissa']} is a wall: on one side {', '.join(d['ek'])}; on the other {', '.join(d['doosri'])}"
+                   + (f"; across it {', '.join(d['aarpaar'])}" if d.get("aarpaar") else ""))
+    out += [f"- {k['naam']}, in this order: {' → '.join(k['hisse'])}" for k in b.get("kram") or []]
+    out += [f"- {a} stands above {c}" for a, c in b.get("upar") or []]
+    if b.get("daayan") or b.get("baayan"):
+        right, left = ("left", "right") if b.get("nazar") == "saamne" else ("right", "left")
+        out.append(f"- seen from the {'front' if b.get('nazar') == 'saamne' else 'back'}: {', '.join(b.get('daayan') or [])} on the {right} of the picture, "
+                   f"{', '.join(b.get('baayan') or [])} on the {left}")
+    return "\n".join(out)
+
+
+def mere(given, worlds: list) -> list:
+    """The structures a film needs: of those its heading's writer gave and those on the shelf, each that speaks of one of its
+    worlds. An example's world asks for none."""
+    sound = [b for b in ((given or {}).get("banavat") if isinstance(given, dict) else None) or [] if not jaanch(b)] + list(ghar())
+    asked = [w for w in worlds or [] if not str(w.get("misaal_ka_mel") or "").strip()]
+    wanted = {id(b) for w in asked for b in jaante(sound, w.get("jagahen") or [], MILE - 1)}
+    return [b for b in sound if id(b) in wanted]
+
+
+def film(maps: dict, forms, chhod=()) -> dict:
+    """A film's maps held to the structures that speak of its worlds: {"dekha": relations looked at, "shak": [{"duniya", "tasveer",
+    "cheez", "naam": the part most likely in the wrong place, "kya": [what is broken]}]}. A doubt, not a verdict: on 28 December
+    2026 a true picture was doubted now and then, so the review looks at the picture before anything is changed. ``chhod``: worlds not
+    to look at, an example's (a balloon in a bucket is named after the lumen and is not built like one)."""
+    dekha, doubts, leave = 0, [], {key(w) for w in chhod}
+    worlds = {w: x for w, x in ((maps or {}).get("worlds") or {}).items() if isinstance(x, dict) and key(w) not in leave}
+    for b in forms or []:
+        mine = {}
+        for w, x in worlds.items():
+            try:
+                if len(tasveer(x, b)) >= MILE:
+                    mine[w] = x
+            except (TypeError, ValueError, IndexError, KeyError, AttributeError):
+                continue                                                   # a map that cannot be read is told by the form's own checks
+        way = disha(b, list(mine.values()))
+        for w, x in mine.items():
+            got = milao(b, x, way)
+            dekha += got["dekha"]
+            if got["galat"]:
+                doubts.append({"duniya": w, "tasveer": str(x.get("picture") or ""), "cheez": b["cheez"],
+                               "naam": shak(got["galat"])[0], "kya": list(dict.fromkeys(g["kya"] for g in got["galat"]))})
+    return {"dekha": dekha, "shak": doubts}
+
+
+def kahiye(doubt: dict) -> str:
+    """One doubt for the review, which looks at the picture and decides."""
+    return (f"{doubt['duniya']} (picture {doubt['tasveer'] or '?'}): {'; '.join(doubt['kya'])}. Look at that picture beside the structure in banavat.json: a point "
+            f"read off wrongly ({doubt['naam']} first) is corrected in maps.json and film.json; a part drawn in the wrong place is said in review.md; "
+            "a picture that is right stays")
 
 
 # ---- questions, from the same data ---------------------------------------------------------------------------------------------

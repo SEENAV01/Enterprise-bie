@@ -18,6 +18,10 @@ tangent": one form for film, game and notes): what each line leaves unsaid, ever
 working, and per teaching point the reason, the wrong thought, the learner's move and the notes' boxes. BIE works every
 number out and sends back what is missing or wrong; ``soch.json`` is published beside the chhaya.
 
+And once for the heading, what the things it opens up are made of (``banavat.json``, ``bie.brain.saancha.banavat``, 28 December
+2026): what lies in what, a wall's two sides, an order. The film's planner reads it before he asks for a picture, and BIE holds
+the picture to it after.
+
 Navin, 6 December 2026: "Chhaya extra bojh na bane balki aage ka poora time aur tokens bachaye". So the writer reads no
 file: what it needs is in the message, its tools are writing and editing in its work folder and reading back what it
 wrote. This machine's sign-ins, keys, the chat copy, ``/etc`` and ``/root`` are refused, and so are the golden film of a
@@ -41,7 +45,8 @@ if str(ROOT / "tools") not in sys.path:
 
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
-PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html")
+PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
+           "banavat.json")
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -95,7 +100,9 @@ WRITE in {work}:
 2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
    with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, hisaab
    (when it is due), dekhna, and naya only when needed;
-3. for each film its soch, one file each: {soch_files}.
+3. for each film its soch, one file each: {soch_files};
+4. banavat.json, once: what the things this heading opens up are made of (below).
+{banavat}
 When every file is written, reply DONE."""
 
 SOCH = """THE SOCH (what each line means, thought out once: BIE makes the film, the game and the notes from this one form, and nobody
@@ -149,6 +156,19 @@ EXAMPLE of a soch (a few lines of {example_name}, another heading; learn how it 
 {example}
 {model}"""
 
+BANAVAT = """
+WHAT A THING IS MADE OF (banavat.json: {{"schema": "bie.banavat-heading/1", "banavat": [...], "nahi": ""}}). For every thing whose inside
+or make-up this heading shows (a cell cut open, a heart, a leaf, a battery, the layers of the earth or the air, a machine), one entry, from
+the book, never from a picture you imagine:
+{{"schema": "bie.banavat/1", "cheez": "Dil", "kahan_se": "chapter and figure or paragraph",
+ "hisse": [{{"naam": "Right atrium", "aur": ["the same part as your worlds name it"], "kaam": "what it does, a few words", "andar": "the part it lies inside"}}],
+ "deewar": [{{"hissa": "Septum", "ek": [parts on one side], "doosri": [parts on the other], "aarpaar": [parts that stand across it]}}],
+ "kram": [{{"naam": "khoon ka raasta", "hisse": [at least three parts, in order]}}],
+ "upar": [["the part above", "the part below"]], "daayan": [the thing's own right], "baayan": [its left], "nazar": "saamne" or "peeche"}}
+Only what the book says; leave a field out when it says nothing. upar only where up is up in the world (sea and air), not where a drawing
+happens to put it. The parts carry the names your worlds' jagahen use (naam, or one of aur). When the heading opens nothing up: "banavat": []
+and "nahi": why. BIE holds these already, for every heading; do not write them again, use their names: {held}."""
+
 SOCH_MODEL = """
 THE HEADING'S MOTION MODEL (one motion, held by BIE as data: ask it, never work a number out yourself):
 {model}
@@ -199,17 +219,18 @@ counts from here and never work them out again):
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
 {problems}
 Fix every one in the file it names (kosh.json for vastu_kosh and duniya, lines-<film>.json for a film's line,
-soch-<film>.json for its soch; change only what a problem names) and reply DONE."""
+soch-<film>.json for its soch, banavat.json for what a thing is made of; change only what a problem names) and reply DONE."""
 
 
 SUDHAAR = """You are BIE's writer. The chhaya and the soch of heading {title} ({films_note}) are written already, in {work}. Since then BIE's
 lists and checks have grown, and they found the problems below. Everything else stays as it is: do not write a file anew, do
 not touch a line that no problem names. The script is final; never change, drop or join a line. What you need is in this
-message and in those files (kosh.json; lines-<film>.json; soch-<film>.json).
+message and in those files (kosh.json; lines-<film>.json; soch-<film>.json; banavat.json, which an earlier filling may lack).
 
 {lists}
 
 {soch}
+{banavat}
 
 THE TEACHER LINES of the films with a problem (line numbers are the films' own):
 {lines}
@@ -256,6 +277,12 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model), cards=soch_karo.card_suchi()) if model else "")
+
+
+def banavat_task() -> str:
+    """The ask for what a thing is made of, with the structures BIE holds already and their parts' names."""
+    from bie.brain.saancha import banavat
+    return BANAVAT.format(held="; ".join(f"{b['cheez']} ({', '.join(h['naam'] for h in b['hisse'])})" for b in banavat.ghar()) or "(none)")
 
 
 def held(film_id: str) -> list:
@@ -375,6 +402,9 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
             return {}
     bundle, soch = maybe("chhaya.json"), read(base, "soch.json")
     held, kosh = [], {}
+    made_of = maybe("banavat.json")
+    if made_of:
+        (work / "banavat.json").write_text(json.dumps(made_of, ensure_ascii=False, indent=1), encoding="utf-8")
     for film in films:
         tags, thought = ((bundle.get("films") or {}).get(film) or {}).get("tags") or maybe(f"tags-{film}.json"), (soch.get("films") or {}).get(film)      # a run that stopped before its bundle was written still left each film's tags (ph28, 28 December 2026)
         if not tags or not thought:
@@ -398,7 +428,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_studio
     import chhaya_board
     from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, soch_karo, studio_script
-    from bie.brain.saancha import gati
+    from bie.brain.saancha import banavat, gati
     run = run or subprocess.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -442,7 +472,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         known = saancha.for_heading(heading.get("section") or "")     # the heading's one checked model, where it has one
         motion = gati.for_heading(heading.get("section") or "", args.course)  # and its one motion, where it has one
         summary["motion"] = (motion or {}).get("id") or ""
-        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name),
+        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name), banavat=banavat_task(),
                     soch_files=", ".join(f"soch-{f}.json" for f in films), title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
@@ -464,6 +494,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                     found += [f"lines-{f}.json {m}" for f, part in parts.items() for m in saancha.film_jaanch(part, fill["heading"])]
                 thought, more = read_soch(work, films)
                 found += more
+                made_of, more = read_json(work / "banavat.json", "banavat.json")
+                found += more or [f"banavat.json {m}" for m in banavat.heading_problems(made_of, kosh.get("duniya") if isinstance(kosh, dict) else [])]
                 joined = chhaya.films(kosh, parts)
                 found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined
                           for m in soch.check(t, joined[f], texts[f], points[f], motion)]
@@ -501,7 +533,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
             elif round_no == 0 and "sudhaar" in summary:
                 named = [q for q, f in zip(questions, films) if any(re.search(rf"\b{re.escape(f)}\b", p) for p in problems)]
-                task = SUDHAAR.format(work=work, title=fill["title"], films_note=fill["films_note"], lists=fill["lists"], soch=fill["soch"],
+                task = SUDHAAR.format(work=work, title=fill["title"], films_note=fill["films_note"], lists=fill["lists"], soch=fill["soch"], banavat=fill["banavat"],
                                       lines=heading_lines(named or questions), problems="\n".join(f"- {p}" for p in problems))
             elif round_no == 0:
                 task = TASK.format(**fill)

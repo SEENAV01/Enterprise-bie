@@ -267,6 +267,8 @@ class Stage(unittest.TestCase):
                 "duniya": [{"naam": "Bagicha", "scale": "roz", "jagahen": ["ped"], "cheezon_ki_jagah": "beech mein ped",
                             "misaal_ka_mel": "", "peeche_chalti": ""}]}
             (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False), encoding="utf-8")
+            if len(calls) > 1:                                 # what its things are made of, or why nothing opens up; forgotten once
+                (work / "banavat.json").write_text(json.dumps({"schema": "bie.banavat-heading/1", "banavat": [], "nahi": "patta andar se nahi dikhta"}), encoding="utf-8")
             for fid, texts in films.items():
                 rows = [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
                          "kriya": "bas dikhana", "shabd": text.split()[-1].strip(".?!"), "raasta": "", "badlaav": "",
@@ -313,9 +315,11 @@ class Stage(unittest.TestCase):
             self.assertIn("APNE AAP NAHI", calls[0])                      # and another heading's thinking as the example
             self.assertNotIn("MOTION MODEL", calls[0])                    # a heading with no motion is not told of one
             self.assertIn("soch-h11-6.json was not written", calls[1])
+            self.assertIn("banavat.json was not written", calls[1])
+            self.assertIn("Thylakoid membrane (Stroma, Lumen", calls[0])  # what BIE holds is not asked for again
             allowed = cmds[0][cmds[0].index("--allowedTools") + 1:cmds[0].index("--disallowedTools")]
             self.assertFalse([a for a in allowed if a.startswith(("Read(/" + str(ROOT) + "/**", "Glob", "Grep", "Bash"))])
-            for name in ("tags.json", "lines.md", "chhaya.json", "board.html", "tags-h11-6.json", "soch.json"):
+            for name in ("tags.json", "lines.md", "chhaya.json", "board.html", "tags-h11-6.json", "soch.json", "banavat.json"):
                 self.assertTrue((out / name).exists(), name)
             self.assertFalse((out / "work").exists())
             saved = json.loads((out / "SUMMARY.json").read_text(encoding="utf-8"))
