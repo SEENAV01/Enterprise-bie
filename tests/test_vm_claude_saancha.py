@@ -143,6 +143,23 @@ class Stage(unittest.TestCase):
             self.assertFalse((out / "work").exists())
 
 
+class ALongMessage(unittest.TestCase):
+    def test_a_message_longer_than_a_command_takes_reaches_the_writer_whole(self):
+        """Job ph31-a, 28 December 2026: the form of a heading of 463 lines was longer than one word of a command may be."""
+        import os
+        import vm_claude
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "claude"
+            fake.write_text(f"#!{sys.executable}\nimport json, sys\nargs = sys.argv[1:]\n"
+                            "said = args[1] if args[1] != '--model' else sys.stdin.read()\n"
+                            "print(json.dumps({'result': [len(said), args[-1], args[1][:7]], 'session_id': 's'}))\n", encoding="utf-8")
+            fake.chmod(0o755)
+            for long in (10, 200_000):
+                got = vm_claude.call_writer([str(fake), "-p", "क" * long, "--model", "opus"], dict(os.environ))["result"]
+                self.assertEqual(got[:2], [long, "opus"])
+                self.assertEqual(got[2] == "--model", long > 10)
+
+
 class MotionModel(unittest.TestCase):
     """A Physics heading about motion: BIE's writer writes its gati model (Navin, 25 December 2026, 19:07)."""
     COURSE = "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line"

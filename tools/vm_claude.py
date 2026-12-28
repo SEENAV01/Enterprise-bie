@@ -574,10 +574,18 @@ def reset_at(text: str, now: float | None = None) -> float:
     return min(when.timestamp(), now + 8 * 86400) + 180
 
 
+# Linux takes one word of a command up to 131,072 bytes; heading 2.4's form (463 lines) was longer and never began (job
+# ph31-a, 28 December 2026: "Argument list too long")
+LONG_TASK = 100_000
+
+
 def call_writer(cmd: list, env: dict, run=subprocess.run, timeout: int = TIMEOUT) -> dict:
     """One Claude Code call; its JSON result, or Limit when the plan's limit stopped it, or SystemExit saying why."""
+    given = {}
+    if len(cmd) > 2 and cmd[1] == "-p" and len(cmd[2].encode("utf-8")) > LONG_TASK:      # the same words, by the door that has no size
+        given, cmd = {"input": cmd[2]}, [*cmd[:2], *cmd[3:]]
     try:
-        done = run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=timeout)
+        done = run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=timeout, **given)
     except FileNotFoundError:
         raise SystemExit("Claude Code is not installed on this machine: sudo bie-claude-setup") from None
     except subprocess.TimeoutExpired:
