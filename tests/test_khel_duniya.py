@@ -97,6 +97,15 @@ class WhatAChildDoes(unittest.TestCase):
             for name, x in played["soch"].items():
                 self.assertEqual((x["jeeta"], x["pehchana"]), (0, x["aaya"]), name)
 
+    def test_headings_no_one_chose_are_written_as_data_alone(self):
+        """Every ninth of the ninety headings that wait for this move, written after the engine was done and with no change to it."""
+        given = json.loads((ROOT / "tests/fixtures/duniya/anjaan.json").read_text(encoding="utf-8"))["forms"]
+        self.assertEqual(len(given), 8)
+        for d in given:
+            k = d["kadam"][0]
+            self.assertEqual(kd.problems(d), [], d["id"])
+            self.assertEqual(kd.khiladi_problems(kd.khiladi(d, k, kd.sthitiyan(d, k, 12)["list"])), [], d["id"])
+
     def test_a_step_that_a_remembered_place_wins_is_refused(self):
         d = copy.deepcopy(FORMS["dukaan"])            # nothing costs anything: the best price is always the middle of the reach
         k = d["kadam"][0]

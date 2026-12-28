@@ -8843,3 +8843,40 @@ of x = 0.08 t³, which is fastest where it ends, came to rest gently. The voice 
 - **Tried on six models of Claude's own**, photographed at three moments each, mended and photographed again: a bouncing ball, a throw, a hit, a heavy and a light ball, a wheel that slides and then rolls, a thing that breaks.
 - **Limits:** no film has been built this way. `bal_drishya` is asked by no stage: a writer's form cannot ask for it yet. The velocity arrow of a car that is shown while it moves still changes by the old way. Maturity: the thread is TECHNICALLY
   VERIFIED on 2.2's form in the player; `bal_drishya` is IMPLEMENTED.
+
+## 28 December 2026, 09:20: Astra's eighth task, and a world the child sets, lets run and reads
+
+**Read and rerun:** Astra's six games were played by drags in a real browser with the network off (a wrong and a right try each), its tests rerun with the same numbers, and its braking checked by a solver of our own: 2,000 places of the hand in 500
+situations, no difference. One of the six is truly a world that is set and runs (braking). In the other five the answer can be seen on the screen, copied, or is one of six places. **Its most useful result is a count:** of 487 Class 11 headings its games
+open 3 whole, and 90 wait for one move no game has: change one quantity and mark on the graph what comes.
+
+**The problem:** BIE's games ask for an answer. 14 of the passed game's 35 asks come again with another move and the same answer. **The baseline:** no game in BIE runs what the hand sets; a wrong try's reason is written by hand for each option.
+
+**Built:** `bie/brain/khel_duniya.py` and its browser twin (`bie.duniya/1`): a world as data (its numbers, what changes and how fast, in stages; what ends it), and steps on it (what the hand sets, what wins, the words, the things on the screen by the
+films' own thing cards). The browser runs the world itself, whatever the hand sets.
+
+- **A wrong idea is written as the same world with one thing changed** ("the driver needs no time": his delay is 0; "twice the speed, twice the braking": the braking grows with the speed). Code runs that world, finds where it would put the hand, knows the
+  child's idea by that place in every new situation, and can draw the child's own world beside the real one (a dashed line, a pale car). Nothing is written for a situation. Its kin are known: "buggy" procedures and model tracing in the tutoring systems of
+  the 1970s to 1990s; here the bug is a change in a physical, chemical or economic world, so one engine serves all. No claim of invention is made.
+- **Code refuses what tests no thought,** before a child sees it: a situation that cannot be won, is won untouched, or where a wrong idea wins or two ideas give one answer; a step that a blind hand (over 20 %), one remembered place (over 40 %) or a number
+  read off the screen (over 40 %) wins; words that stand on words or are cut by the edge; Hinglish a student does not say (S-21; it caught two of Claude's own words).
+
+| Three worlds, six steps, 16 situations each | |
+| --- | --- |
+| A blind hand wins | 6 to 10 % |
+| One remembered place wins | 19 to 31 % |
+| A number on the screen wins | 0 to 19 % |
+| A wrong idea wins / is known by its own name | 0 / every time |
+| The right thought wins | every time |
+| AI asked for a new situation | never |
+| Python and the browser, 120 runs | one answer, to nine figures |
+
+- **It found the weak steps itself.** The first draft's graph had an axis that grew with the answer, so the answer always stood at the same height: one place won 62 %. A shop with no costs has its best price always in the middle: one situation only. Both
+  were changed because of these numbers.
+- **On headings no one chose:** every ninth of the 90, ten in all, taken after the engine was done. For eight the world and the graph step were written as data with no change to the engine and pass every check (growth, Kc, instantaneous velocity, the
+  spring, stress, gas pressure and temperature, PV, an oscillation); two needed a second writing of Claude's data. Two have no such relation (bond parameters, how the air is heated). They are kept as a test. The eight have a graph only: seven of them have
+  no picture of their thing yet (a plant, a beaker, a spring, a wire, a cylinder, a swing), and their words are not written.
+- **Every field of three forms spoiled in nine ways** (11,757 forms): no crash; the 2,009 not refused are harmless by kind (another word for a word, an optional field gone).
+- **Limits:** not joined to BIE's game form (`bie.khel/1`) or to any writer; the three worlds are Claude's samples, not BIE output. The drawn things (a wall, a cup, a shop's people) are for games only and are not offered to a film. No child, no real phone.
+  A slip of the finger and a wrong idea are told apart by distance alone. Maturity: IMPLEMENTED.
+- **Next:** Navin plays the sample; then the line form's `khel` row gives this form's data by name, on one test slice; pictures for the things that open the most headings.
