@@ -294,7 +294,7 @@ def mandal(needs: list, naya: list = ()) -> list:
 def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = "neela") -> tuple:
     """(the world, [for each stretch {thing: what changes in its place and size}]). ``stretches``: [(things that stand by
     themselves, the room kept at the head)]. A thing's own place is the first it stands in; a later one is how far it moves."""
-    lib = vastu.cards()
+    lib = vastu.film_cards()
     def seats_of(spec):
         """Each thing's place across and down (the world's unit) and how big it is there, a card's own size where none is given."""
         return {x["naam"]: {"hat_x": float(x["x"]), "hat_y": float(x["y"]) * vastu.HIGH / 100,

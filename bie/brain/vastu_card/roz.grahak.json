@@ -1,0 +1,171 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "roz.grahak",
+ "naam": "Log (ek kataar mein)",
+ "kya": "people standing in rows, each for as many as har says: the first kitne of them in their colour, the rest of kul in grey (who buys, who votes, who is ill)",
+ "ghar": "khel",
+ "shabd": [
+  "log",
+  "grahak",
+  "people",
+  "customers",
+  "voters"
+ ],
+ "maan": {
+  "kitne": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "how many are in their colour",
+   "dheere": true
+  },
+  "har": {
+   "type": "number",
+   "default": 1,
+   "min": 0.001,
+   "max": 1000000.0,
+   "kya": "how many one figure stands for"
+  },
+  "kataar": {
+   "type": "number",
+   "default": 10,
+   "min": 1,
+   "max": 40,
+   "kya": "how many in one row"
+  },
+  "bada": {
+   "type": "number",
+   "default": 1,
+   "min": 0.3,
+   "max": 2.5,
+   "kya": "their size"
+  },
+  "rang": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "their colour"
+  },
+  "kul": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "how many there are in all; 0: only those of kitne"
+  }
+ },
+ "hisaab": {
+  "n": "min(60, floor(kitne / har + 0.5))",
+  "sab": "min(60, max(n, floor(kul / har + 0.5)))",
+  "dx": "3.5 * bada",
+  "dy": "6.6 * bada",
+  "rows": "ceil(sab / kataar)"
+ },
+ "banao": [
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "sab"
+   },
+   "mano": {
+    "x": "(mod(i, kataar) - (kataar - 1) / 2) * dx",
+    "y": "(floor(i / kataar) - (max(1, rows) - 1) / 2) * dy"
+   },
+   "circle": [
+    "x",
+    "y - 2.1 * bada",
+    "1.05 * bada"
+   ],
+   "bhara": 1,
+   "rang": "#f0c9a4"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "sab"
+   },
+   "mano": {
+    "x": "(mod(i, kataar) - (kataar - 1) / 2) * dx",
+    "y": "(floor(i / kataar) - (max(1, rows) - 1) / 2) * dy"
+   },
+   "poly": [
+    [
+     "x - 1.35 * bada",
+     "y + 2.6 * bada"
+    ],
+    [
+     "x - 1.35 * bada",
+     "y - 0.2 * bada"
+    ],
+    [
+     "x - 0.6 * bada",
+     "y - 0.9 * bada"
+    ],
+    [
+     "x + 0.6 * bada",
+     "y - 0.9 * bada"
+    ],
+    [
+     "x + 1.35 * bada",
+     "y - 0.2 * bada"
+    ],
+    [
+     "x + 1.35 * bada",
+     "y + 2.6 * bada"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "kab": "i < n"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "sab"
+   },
+   "mano": {
+    "x": "(mod(i, kataar) - (kataar - 1) / 2) * dx",
+    "y": "(floor(i / kataar) - (max(1, rows) - 1) / 2) * dy"
+   },
+   "poly": [
+    [
+     "x - 1.35 * bada",
+     "y + 2.6 * bada"
+    ],
+    [
+     "x - 1.35 * bada",
+     "y - 0.2 * bada"
+    ],
+    [
+     "x - 0.6 * bada",
+     "y - 0.9 * bada"
+    ],
+    [
+     "x + 0.6 * bada",
+     "y - 0.9 * bada"
+    ],
+    [
+     "x + 1.35 * bada",
+     "y - 0.2 * bada"
+    ],
+    [
+     "x + 1.35 * bada",
+     "y + 2.6 * bada"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#b9b2a6",
+   "kab": "i >= n"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-4 * bada"
+  ]
+ }
+}
