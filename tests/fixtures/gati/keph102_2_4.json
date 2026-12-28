@@ -1,0 +1,91 @@
+{
+ "schema": "bie.gati/1",
+ "id": "keph102-2-4",
+ "naam": "Kinematic equations: the ball from the building (Example 2.3) and the falling ruler (Example 2.7)",
+ "heading": [
+  "2.4"
+ ],
+ "srot": {
+  "kitab": "Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.4"
+ },
+ "had": "Hawa ka rukaav nahi; g = 10 m/s² Example 2.3 mein aur 9.8 m/s² Example 2.7 mein, jaise kitaab leti hai; upar ki disha +.",
+ "ikai": {
+  "x": "m",
+  "t": "s",
+  "v": "m/s",
+  "a": "m/s²"
+ },
+ "cheezein": {
+  "gend": {
+   "naam": "Ball (Example 2.3)"
+  },
+  "ruler": {
+   "naam": "Ruler (Example 2.7)"
+  }
+ },
+ "gati": {
+  "gend": [
+   {
+    "t": [
+     0,
+     5
+    ],
+    "x0": 25,
+    "v0": 20,
+    "a": -10
+   }
+  ],
+  "ruler": [
+   {
+    "t": [
+     0,
+     "0.3"
+    ],
+    "x0": 0,
+    "v0": 0,
+    "a": "-9.8"
+   }
+  ]
+ },
+ "kitab": [
+  {
+   "kya": "Example 2.3: time to the highest point",
+   "kitna": "2",
+   "ikai": "s",
+   "kahan": "p007-i11",
+   "nikalo": {
+    "rukna": "gend"
+   }
+  },
+  {
+   "kya": "Example 2.3: the highest point above the ground (25 m + 20 m)",
+   "kitna": "45",
+   "ikai": "m",
+   "kahan": "p007-i13",
+   "nikalo": {
+    "ucchtam": "gend"
+   }
+  },
+  {
+   "kya": "Example 2.3: total time before the ball hits the ground",
+   "kitna": "5",
+   "ikai": "s",
+   "kahan": "p007-i14",
+   "nikalo": {
+    "kab": "gend",
+    "x": 0
+   }
+  },
+  {
+   "kya": "Example 2.7: reaction time for d = 21.0 cm (≅ 0.2 s)",
+   "kitna": "0.2",
+   "chhoot": "0.05",
+   "ikai": "s",
+   "kahan": "p009-i13",
+   "nikalo": {
+    "kab": "ruler",
+    "x": "-0.21"
+   }
+  }
+ ]
+}

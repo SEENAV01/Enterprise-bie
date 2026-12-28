@@ -155,6 +155,13 @@ class TheCheck(unittest.TestCase):
         self.assertFalse(fact("0.045"))
         self.assertTrue(fact("0.045", chhoot="0.01"))      # the fact's own word still counts
 
+    def test_an_average_acceleration_is_asked_for_by_name(self):
+        import json
+        m = json.loads((gati.HERE / "keph102_2_3.json").read_text(encoding="utf-8"))         # BIE's own: a car, 0 to 100 km per ghanta in 10 s
+        ask = {"ausat_a": "car", "t": [0, 10]}
+        self.assertEqual((gati.nikalo(m, ask), gati.ikai_of(m, ask)), (F(25, 9), "m/s²"))
+        self.assertNotEqual(gati.a(m, "car", 0), F(25, 9))                                    # its pull is stronger at the start
+
     def test_an_idealised_kink_is_allowed_only_when_marked(self):
         m = model(kan=[{"t": [0, 1], "x0": 0, "v0": 2}, {"t": [1, 2], "v0": -1, "jhatka": True}])
         self.assertEqual(gati.jaanch(m), [])

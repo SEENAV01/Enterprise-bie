@@ -51,6 +51,10 @@ class Soch(unittest.TestCase):
         change(form)
         return "\n".join(soch.check(form, TAGS, TEXTS, POINTS, self.model))
 
+    def test_per_second_square_is_an_acceleration(self):
+        self.assertEqual(soch.numbers("Har second 1 metre per second square, aur 3 metre per second."), [(1, "metre per second square"), (3, "metre per second")])
+        self.assertEqual(soch.ikai("metre per second square"), soch.ikai("m/s²"))
+
     def test_a_whole_form_passes(self):
         self.assertEqual(soch.check(right(), TAGS, TEXTS, POINTS, self.model), [])
         self.assertEqual(soch.ginti(right())["chhupe"], 1)

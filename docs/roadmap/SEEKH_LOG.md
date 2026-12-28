@@ -8919,3 +8919,16 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
   (2.1 to 2.4, 132 worlds) is asked for nothing.
 - **Limits:** the same maps showed the two faults and measure the repair, so 0 of 34 is not a promise for a new thing. No run has asked a writer for a structure yet, and the review has not yet had a doubt to judge. The text to the writer grows by about 250 words a heading.
 - **Next:** the first Biology or Chemistry form job shows what a writer gives; a structure he writes well goes to the shelf by a reviewed PR.
+
+## 28 December 2026, 14:45 · the script's own motions stand behind its numbers; a rate asks for a witness
+
+- **Run:** ph30-a-saancha-24 and ph30-b-saancha-23 (Claude plan, effort medium, ₹0): 2.9 and 2.4 minutes, 16,579 and 14,414 written tokens. At xhigh the same stage took 9 to 16 minutes and 64,000 to 104,000 on 2.1 and 2.2; nothing in the two models was worse for it. Astra's eleventh task read, opened and run again.
+- **Taught (by looking before building):** the next work was to be a new form in which a script brings its own motion. BIE had it: stage `saancha` writes a gati model from the script, each number with its line. It had never been run on 2.4, whose hand-made model held only the book's ball and ruler and was whole and true. **A model
+  that passes every check can still know nothing of what the script says.** What was missing was the count.
+- **Taught (Astra 11):** nine worlds of water and heat, every number balanced at 7,474 moments. Claude wrote 13 wrong laws into them (dry air gives more drops; a cooker boils lower): the balance caught 1, rules written by hand for each world 4 more, 8 went through. **A balance does not prove a law.** One mistake was really there: a hot vessel cools
+  about four times as fast as the book's own pan (Example 10.8), and no check spoke. The same trial on BIE's model of slow change: a wrong law 8 of 8 named, a rate ten times wrong 12 of 16 let through.
+- **Changed in BIE:** `gati.chhoote`: the script's lines that say a length, a time or a speed the model does not give, by line; stage `saancha` tells its writer once, stage `tags` reports it (`bina_gati`). Models of 2.3 and 2.4 written by BIE. `ausat_a`, an average acceleration, can be asked for (2.3 teaches it and nothing could answer). "Metre per second square" is read as an
+  acceleration, not as a speed. `dhaara`: a `gawaah`, a reading of the source at a moment, is held to the run, and `bina_gawaah` names each rate that nobody would miss if it were ten times wrong; a rate BIE chose is left out, its numbers are never written.
+- **Measured:** lines with such a number and nothing behind it: 2.1 4 of 36, 2.2 1 of 72, 2.3 60 of 60 then 3, 2.4 38 of 81 then 6. The 14 that are left are a day of 24 hours, a hill, a planet's radius, a change of units, measured cars of a company, a root on its way: none is a motion of the story.
+- **Limits:** the count is of numbers with units; a motion told without a number is not seen by it. The two models were read by Claude, not by a teacher of Physics. `gawaah` has no writer yet: no stage asks for a `dhaara` model. The twelve of sixteen were on five small models of Claude's own.
+- **Next:** the thinking form of 2.3 and 2.4 on these models.

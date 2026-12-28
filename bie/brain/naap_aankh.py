@@ -254,7 +254,7 @@ def readings(world: dict, model: dict, kiski: dict | None = None) -> list:
 
 
 # ---- the question ------------------------------------------------------------------------------------------------------
-KEYS = ("x", "v", "a", "chaal", "ausat_v", "ausat_chaal", "doori", "visthapan", "secant", "kab", "rukna", "ucchtam",
+KEYS = ("x", "v", "a", "chaal", "ausat_v", "ausat_a", "ausat_chaal", "doori", "visthapan", "secant", "kab", "rukna", "ucchtam",
         "sapeksh_v", "pichhla_sira")
 
 
@@ -289,7 +289,7 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
         return f"jawab pehle dikh gaya: {early['kahan']} par {want:.6g} likha hai" if early else ""
     if want is None:
         return ""
-    kinds = {"x": ("x",), "v": ("v",), "a": ("a",), "chaal": ("chaal", "v"), "secant": ("v",), "ausat_v": ("v",),
+    kinds = {"x": ("x",), "v": ("v",), "a": ("a",), "chaal": ("chaal", "v"), "secant": ("v",), "ausat_v": ("v",), "ausat_a": ("a",),
              "visthapan": ("antar x",)}.get(key, ())
     there = [r for r in theirs if r["kya"] in kinds and r["kitna"] is not None]
     now = [r for r in there if moment(r)]
@@ -297,7 +297,7 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
         now = [dict(r, kitna=abs(r["kitna"])) for r in now]
     if any(same(r, want) for r in now) or any(same(r, want) for r in written):
         arrow = next((r for r in theirs if r["kya"] == "disha"), None)
-        if arrow and key in ("v", "ausat_v", "visthapan", "secant") and want and arrow["kitna"] != math.copysign(1, want):
+        if arrow and key in ("v", "ausat_v", "ausat_a", "visthapan", "secant") and want and arrow["kitna"] != math.copysign(1, want):
             return f"ulti disha: {arrow['kahan']} ka teer {'peeche' if arrow['kitna'] < 0 else 'aage'} hai, maan {want:.6g} hai"
         return ""
     if any(same(r, -want) for r in now) and want:

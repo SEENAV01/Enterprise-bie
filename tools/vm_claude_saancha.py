@@ -142,7 +142,7 @@ The form (schema "bie.gati/1"):
   and "nikalo": how code works it out of the motion, one of:
   {{"x": c, "t": T}}, {{"v": c, "t": T}}, {{"a": c, "t": T}}, {{"chaal": c, "t": T}}, {{"ausat_v": c, "t": [t1, t2]}},
   {{"ausat_chaal": c, "t": [t1, t2]}}, {{"doori": c, "t": [t1, t2]}} (path length), {{"visthapan": c, "t": [t1, t2]}},
-  {{"secant": c, "t": T, "dt": d}}, {{"kab": c, "x": X}} (first time its x is X), {{"rukna": c}}, {{"ucchtam": c}},
+  {{"ausat_a": c, "t": [t1, t2]}} (average acceleration, Δv/Δt), {{"secant": c, "t": T, "dt": d}}, {{"kab": c, "x": X}} (first time its x is X), {{"rukna": c}}, {{"ucchtam": c}},
   {{"sapeksh_v": [b, a], "t": T}} (b's velocity as seen from a), {{"pichhla_sira": c, "t": T}} (where a long thing's back
   end is). Where the script rounds ("lagbhag"), give "chhoot" (the share it may differ by, "0.05").
 - kitab: each number the BOOK ITEMS state about a motion, the same way, with "kahan" the book item's id.

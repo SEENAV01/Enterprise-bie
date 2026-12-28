@@ -86,6 +86,7 @@ def puchne_ke_tareeke(model: dict) -> str:
             + "\nAsks: " + "; ".join(('{"x": thing, "t": T} where it is', '{"v": thing, "t": T} velocity at T',
                                       '{"a": thing, "t": T}', '{"chaal": thing, "t": T} speed at T',
                                       '{"ausat_v": thing, "t": [T1, T2]} average velocity', '{"ausat_chaal": thing, "t": [T1, T2]}',
+                                      '{"ausat_a": thing, "t": [T1, T2]} average acceleration, Δv/Δt',
                                       '{"doori": thing, "t": [T1, T2]} path length', '{"visthapan": thing, "t": [T1, T2]} displacement',
                                       '{"secant": thing, "t": T, "dt": d} average over a gap d with T in its middle',
                                       '{"kab": thing, "x": X} when it reaches X', '{"rukna": thing} when it stops',
@@ -257,7 +258,7 @@ def nikalo(model: dict, ask: dict):
     """One quantity the model is asked for. Kinds (key names the thing, "t" the time or span):
     {"x": c, "t": T}, {"v": c, "t": T}, {"a": c, "t": T}, {"chaal": c, "t": T} (|v|),
     {"ausat_v": c, "t": [t1, t2]}, {"ausat_chaal": c, "t": [t1, t2]}, {"doori": c, "t": [t1, t2]} (path length),
-    {"visthapan": c, "t": [t1, t2]} (Δx, the area under v–t), {"secant": c, "t": T, "dt": d},
+    {"visthapan": c, "t": [t1, t2]} (Δx, the area under v–t), {"secant": c, "t": T, "dt": d}, {"ausat_a": c, "t": [t1, t2]} (Δv/Δt),
     {"kab": c, "x": X} (first time x = X), {"rukna": c} (first time v = 0 after the start),
     {"ucchtam": c} (the largest x), {"sapeksh_v": [b, a], "t": T} (b's velocity as seen from a),
     {"pichhla_sira": c, "t": T} (where a long thing's back end is: x is its front, ``cheezein[c].lambai`` its length)."""
@@ -278,6 +279,9 @@ def nikalo(model: dict, ask: dict):
         t1, t2 = (num(s) for s in ask["t"])
         d = path(model, c, t1, t2)
         return d / (t2 - t1) if "ausat_chaal" in ask else d
+    if "ausat_a" in ask:                               # 2.3's car: 0 to 27.8 m/s in 10 s is 2.8 m/s², and nothing could be asked for it
+        t1, t2 = (num(s) for s in ask["t"])
+        return (v(model, ask["ausat_a"], t2) - v(model, ask["ausat_a"], t1)) / (t2 - t1)
     if "secant" in ask:
         return secant_table(model, ask["secant"], ask["t"], (ask["dt"],))[0][-1]
     if "kab" in ask or "rukna" in ask:
@@ -307,7 +311,7 @@ def nikalo(model: dict, ask: dict):
 
 # what each asked quantity is measured in: x (a place or a length), t (a time), v or a
 KIS_IKAI = {"x": "x", "visthapan": "x", "doori": "x", "ucchtam": "x", "pichhla_sira": "x", "kab": "t", "rukna": "t", "v": "v",
-            "chaal": "v", "ausat_v": "v", "ausat_chaal": "v", "secant": "v", "sapeksh_v": "v", "a": "a"}
+            "chaal": "v", "ausat_v": "v", "ausat_chaal": "v", "secant": "v", "sapeksh_v": "v", "a": "a", "ausat_a": "a"}
 
 
 def _ikai(text) -> str:

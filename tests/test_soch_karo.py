@@ -50,6 +50,11 @@ def film(rows, things=THINGS, name=W, points=None, **kiska):
 
 
 class SochKaro(unittest.TestCase):
+    def test_an_average_acceleration_is_not_taken_for_an_average_velocity(self):
+        car = gati.for_heading("2.3", "Class 11 Physics (NCERT), Chapter 2")
+        self.assertAlmostEqual(soch_karo._asked("0 s se 10 s wala average acceleration", car, "car"), 25 / 9)
+        self.assertAlmostEqual(soch_karo._asked("0 s se 10 s wala average", car, "car"), float(gati.nikalo(car, {"ausat_v": "car", "t": [0, 10]})))
+
     def test_an_interval_said_in_words_is_a_middle_and_a_gap(self):
         _, left, at = film([("Δt ko 2 s se ghataakar 1 s karo, yaani 3.5 s se 4.5 s", pal("ghataakar 1 s", "Interval", "roop badalna", "patti sikude", "Δt = 1 s", "Δt = 2 s"),
                              pal("3.5 s se 4.5 s", "Interval", "dikhna", "sire 3.5 s aur 4.5 s par"))])
