@@ -60,7 +60,7 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
             for m in [m for m in moving if when(text, m.get("shabd")) <= at and not m.get("_done")]:
                 m["_done"] = True
                 vastu.change(world, m["badlo"], m["maan"])
-                moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd"))})
+                moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd")), **({"kshan": m["kshan"]} if "kshan" in m else {})})
             if e in moving:
                 continue
             if e.get("bada"):
@@ -74,7 +74,7 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
                 for m in [m for m in moving if when(text, m.get("shabd")) <= at and not m.get("_done")]:
                     m["_done"] = True
                     vastu.change(world, m["badlo"], m["maan"])
-                    moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd"))})
+                    moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd")), **({"kshan": m["kshan"]} if "kshan" in m else {})})
             place = vastu.spot(world, named)
             if not place:
                 continue
@@ -150,10 +150,10 @@ function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove(
 function show(i,fresh){li=Math.max(0,Math.min(film().lines.length-1,i));if(fresh||line().duniya!==world)build();clearMarks();fired=0;still=0;t0=performance.now();
   const L=line();$('line').textContent='';const b=document.createElement('b');b.textContent=L.n+'. ';$('line').append(b,L.text);$('why').textContent=L.why.length?'Code ne nahi banayi: '+L.why[0]:'';
   [...$('strip').children].forEach((c,j)=>{c.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest',inline:'nearest'});});
-  [...$('script').children].forEach((c,j)=>{c.firstChild.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest'});});}
+  [...$('script').children].forEach((c,j)=>{c.firstChild.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest'});});fit();}
 function strip(){$('strip').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l.n;b.className=l.why.length?'no':'';b.onclick=()=>{play(false);show(j,true);};$('strip').appendChild(b);});
   $('script').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button'),n=document.createElement('i'),t=document.createElement('span');n.textContent=l.n+(l.why.length?' ✗':' ✓');t.textContent=l.text;b.className=l.why.length?'no':'';b.append(n,t);
-    b.onclick=()=>{play(false);show(j,true);};const li_=document.createElement('li');li_.appendChild(b);$('script').appendChild(li_);});}
+    b.onclick=()=>{play(false);show(j,true);};const li_=document.createElement('li');li_.appendChild(b);$('script').appendChild(li_);});fit();}
 function play(on){playing=on;$('play').textContent=on?'Roko':'Chalao';}
 $('prev').onclick=()=>{play(false);show(li-1,true);};$('next').onclick=()=>{play(false);show(li+1);};$('play').onclick=()=>{if(!playing&&li===film().lines.length-1)show(0,true);else if(!playing)show(li,true);play(!playing);};
 $('which').onchange=e=>{fi=+e.target.value;li=0;strip();show(0,true);};
@@ -161,7 +161,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key===
 F.films.forEach((f,i)=>{const o=document.createElement('option');o.value=i;const done=f.lines.filter(l=>!l.why.length).length;o.textContent=`${f.title} · ${f.lines.length} mein ${done}`;$('which').appendChild(o);});
 $('note').textContent=F.note;
 function tick(){const now=performance.now(),L=line(),u=(now-t0)/L.ms,all=[...L.badlo.map(b=>({at:b.at,b})),...L.nishaan.map(m=>({at:Math.min(.92,m.at+.02),m}))].sort((a,b)=>a.at-b.at);
-  while(fired<all.length&&all[fired].at*.85<=u&&(all[fired].b||now>=still)){const x=all[fired++],ms=Math.max(700,Math.min(1800,L.ms*.35));if(x.b){thingsSet(Object.assign({ms},x.b),now);still=now+ms;}else mark(x.m);}
+  while(fired<all.length&&all[fired].at*.85<=u&&(all[fired].b||now>=still)){const x=all[fired++];let ms=Math.max(700,Math.min(1800,L.ms*.35));if(x.b){const next=all.slice(fired).find(y=>y.b&&y.b.thing===x.b.thing&&Object.keys(y.b.maan).some(k=>k in x.b.maan));if(next)ms=Math.max(250,Math.min(ms,(next.at*.85-u)*L.ms));thingsSet(Object.assign({ms},x.b),now);still=now+ms;}else mark(x.m);}
   for(const g of marks.querySelectorAll('[data-tak]'))if(+g.dataset.tak*.85<=u){g.removeAttribute('data-tak');g.setAttribute('opacity',0);setTimeout(()=>g.remove(),350);}   // a sign waits till what it stands on has come to rest
   thingsStep(now);if(playing&&now-t0>L.ms+700&&fired>=all.length&&now>=still+500){if(li<film().lines.length-1)show(li+1);else play(false);}requestAnimationFrame(tick);}
 fit();strip();show(0,true);requestAnimationFrame(tick);

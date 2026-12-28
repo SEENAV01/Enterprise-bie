@@ -262,6 +262,56 @@ class WhatIsCountedIsTrue(unittest.TestCase):
                 self.assertAlmostEqual(now[1], (a[1] + b[1]) / 2, delta=0.3)      # half way along, on the line
 
 
+class WordsOfASheet(unittest.TestCase):
+    """Ways of saying what is seen that heading 2.4's sheet used and code sent back (29 December 2026)."""
+    BOARD = {"naam": "Board", "card": "naap.board", "maan": {"p1": "t = 7 s ya t = −2 s", "p2": "a = −4 m/s²"}}
+    ROWS = [("Do jawab hain", pal("jawab", "Board", tak="t = 7 s ya t = −2 s")), ("Aur acceleration", pal("acceleration", "Board", tak="a = −4 m/s²"))]
+
+    def board(self, text, *moments):
+        got, left, stands = film([*self.ROWS, (text, *moments)], [self.BOARD])
+        return got["3"], left.get(3), stands[3]["Board"]["maan"]
+
+    def test_one_answer_of_two_is_crossed_where_it_stands(self):
+        got, left, now = self.board("Minus wala nahi chalega", pal("minus", "Board", "mitna", "−2 s par ✕, woh kat jaaye"))
+        self.assertEqual((left, now["p1"]), (None, "t = 7 s ya t = ⟬−2 s⟭"))
+        self.assertFalse([e for e in got if "kaato" in e])                  # no cross over the whole board
+
+    def test_the_signs_are_lit_and_a_line_is_asked_about(self):
+        _, left, now = self.board("Sign dekho", pal("sign", "Board", "chamakna", "+ aur − chamkein"))
+        self.assertEqual((left, now["p1"], now["p2"]), (None, "t = 7 s ya t = ⟦−⟧2 s", "a = ⟦−⟧4 m/s²"))
+        got, left, now = self.board("Kya yeh theek hai?", pal("theek", "Board", "bas dikhana", "7 s ke paas '?'"))
+        self.assertEqual((left, now["roshan_p"], [e.get("likho") for e in got if e.get("likho")]), (None, 1, ["?"]))
+
+    def test_an_arrow_that_turns_with_its_ball(self):
+        arrow = {"naam": "Teer", "card": "naap.teer", "maan": {"maan": 20, "naam": "v", "ikai": "m/s"}}
+        got, left, stands = film([("Gend upar jakar mudti hai", pal("gend", "Gend", "aana-jaana", "gend upar mude", tak="t = 3 s wali jagah", se="t = 1 s wali jagah"),
+                                   pal("mudti", "Teer", "roop badalna", "upar ka teer chhota, phir neeche", tak="neeche ka teer"))], [FIELD, LINE, BALL, arrow], Gend="ball", Teer="ball")
+        self.assertEqual((left, stands[1]["Teer"]["maan"]["maan"]), ({}, -10))
+        ways = [(e["badlo"], e["maan"]["maan"], e["kshan"]) for e in got["1"] if "kshan" in e]
+        self.assertEqual({w for w in ways if w[2] == 1}, {("Gend", 40, 1), ("Teer", 10, 1)})
+        self.assertEqual({w for w in ways if w[2] == 3}, {("Gend", 40, 3), ("Teer", -10, 3)})      # the same height again, two seconds later
+
+    def test_an_arrow_that_comes_while_its_ball_falls_grows_with_it(self):
+        from bie.brain import ek_pal
+        arrow = {"naam": "Teer", "card": "naap.teer", "maan": {"maan": 20, "naam": "v", "ikai": "m/s"}}
+        got, left, stands = film([("Gend sabse upar gayi", pal("upar", "Gend", "aana-jaana", "gend upar jaaye", tak="t = 2 s wali jagah", se="chhodne ki jagah")),
+                                  ("Phir woh khud neeche girti hai", pal("girti", "Gend", "aana-jaana", "gend gire", tak="t = 5 s wali jagah"), pal("girti", "Teer", seen="saath neeche ka teer"))], [FIELD, LINE, BALL, arrow], Gend="ball", Teer="ball")
+        self.assertEqual(left, {})
+        self.assertEqual([(e["maan"]["maan"], e.get("kshan"), e["maan"].get("dikhe")) for e in got["2"] if e.get("badlo") == "Teer" and "maan" in e["maan"]], [(0, 2, None), (-30, 5, 1)])
+        self.assertEqual([ek_pal.se_kab(MODEL, "ball", "x", a, b) for a, b in ((25, 45), (45, 0), (25, 0))], [0, 2, 0])      # on the roof's height twice, it leaves it the first time
+
+    def test_big_words_end_at_the_comma(self):
+        from bie.brain import maang
+        self.assertEqual(maang.likhe("bade shabd: AREA, line ke neeche label A"), "AREA")
+        self.assertEqual(maang.likhe('halke rang mein: "minus?", phir ✕'), "minus?")
+
+    def test_what_stands_beside_an_upright_line_stays_in_the_picture(self):
+        arrows = [{"naam": k, "card": "naap.teer", "maan": {"maan": v, "naam": n, "ikai": u}} for k, v, n, u in (("V", 20, "velocity", "m/s"), ("A", -10, "acceleration", "m/s²"), ("D", 20, "displacement", "m"))]
+        marks = [dict(MARK), {"naam": "B", "card": "naap.nishan", "par": "y ki lambi line", "maan": {"maan": 45, "naam": "sabse ooncha"}}]
+        _, left, _ = film([("Sab kuchh dekho", *(pal("sab", x["naam"]) for x in (*marks, BALL, *arrows)), pal("dekho", "Gend", "aana-jaana", "gend gire", tak="t = 5 s wali jagah"))], [FIELD, LINE, *marks, BALL, *arrows], Gend="ball", V="ball", A="ball", D="ball")
+        self.assertFalse([w for w in left.get(1, []) if "leaves the picture" in w], left)
+
+
 class TheTokens(unittest.TestCase):
     def test_a_sitting_in_two_parts_is_counted_whole(self):
         import vm_claude

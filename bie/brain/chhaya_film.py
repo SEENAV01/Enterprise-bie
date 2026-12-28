@@ -501,7 +501,7 @@ KARO_VERBS = {
     "badlo": "a thing of the world's own cards (\"duniya\") changes, over its word: {\"badlo\": thing, \"maan\": {property: value}} "
              "or {\"badlo\": thing, \"avastha\": state}; it stays so for the next lines",
 }
-KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate"}      # "hate": the later word of the same line on which these words go
+KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan"}      # "hate": the later word of the same line on which these words go
 
 
 # a unit as a line says it in full
@@ -1851,7 +1851,7 @@ class Writer:
                                                            if x.get("dheere")})
             s.setdefault("badlo", []).append(dict(new, on=on_word(text, e.get("shabd") or "") or word,
                                                   ms=500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
-                                                  **({"dheere": True} if amount and not quick else {})))
+                                                  **({"dheere": True} if amount and not quick else {}), **({"kshan": float(e["kshan"])} if isinstance(e.get("kshan"), (int, float)) else {})))      # kshan: the moment of its own motion it gets to
         # a mark on a thing this line moves is drawn where the thing goes, not where it leaves (job ph19-k1b, 2.1d line
         # 21: the arrows stayed on the rail car's old place as it went, and the labels ran into each other)
         goes = {}

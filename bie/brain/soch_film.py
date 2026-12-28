@@ -548,12 +548,16 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
             maan.setdefault("se", lo)
             maan.setdefault("phail", round(8 / max(1e-6, max(hi, lo + 1e-6) - lo), 6))
             thing["taar"] = {"tx": [[lo, lo, 1.0], [max(hi, lo + 1e-6), max(hi, lo + 1e-6), 1.0]], "ty": knots}
-        chaal = apni_chaal(one, maan, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), None), model)
+        chaal = apni_chaal(one, maan, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), None), model, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.rekha"), None)) if not (one["card"] == "naap.bindu" and "maan" in jod) else {}
         if chaal:
             thing["chaal"] = chaal
         out.append(thing)
     for naam, more in kataar(out).items():
-        next(x for x in out if x["naam"] == naam)["maan"].update(more)
+        x = next(x for x in out if x["naam"] == naam)
+        x["maan"].update({k: v for k, v in more.items() if k[0] != "_"})
+        if DAAYEIN in more and not x.get("par"):
+            x["x"], size = samao(float(x["x"]), float(x["maan"].get("size") or 1), more)
+            x["maan"].update({"size": size} if size != 1 or "size" in x["maan"] else {})
     return jamao({"tasveer": tasveer, "cheezein": out}, upar, sirf, {k: v[2] for k, v in places.items()})
 
 
@@ -580,17 +584,32 @@ def raaste_par(cheezein: list, model: dict | None) -> list:
     return out
 
 
-def kataar(out: list, sirf=None) -> dict:
+def samao(x: float, size: float, room: dict) -> tuple:
+    """A standing line whose lanes would run out of the picture: farther to the left, and if they are still too wide, all of it smaller."""
+    wide, left = room[DAAYEIN], room[BAAYEIN]
+    if x + wide * size <= 98:
+        return x, size
+    x = round(max(min(left, x), 98 - wide * size), 2)
+    return x, max(CHHOTA, min(size, round((98 - x) / wide, 3)))
+
+
+DAAYEIN, BAAYEIN = "_daayein", "_baayein"      # how far a standing line's lanes reach at its right, and the room its numbers and its way need at its left
+
+
+def kataar(out: list, sirf=None, lines: list = ()) -> dict:
     """Where the things on a number line stand beside one another, for those of them that share the picture (``sirf``; all of them when
     it is not given): {thing: what changes}. On a line that stands up the way gone, the arrows, the bars and outermost the names of the
-    marks are side by side at its right; on one that lies, the names of the marks are above its arrows. None lies on another."""
+    marks are side by side at its right; on one that lies, the names of the marks are above its arrows. None lies on another.
+    ``lines``: what is seen on each line of the voice: two things that are never seen together may have one place, so that a ball's
+    velocity is beside its ball and not at the far end of the picture (2.4h line 25)."""
     new: dict = {}
+    together = lambda a, b: not lines or any(a in s and b in s for s in lines)
     name = lambda x: str(x["maan"].get("naam") or "")
     here = lambda x: sirf is None or x["naam"] in sirf
     for line in (x for x in out if x["card"] == "naap.rekha"):
         on = [x for x in out if x.get("par") == line["naam"] and here(x)]
         arrows, marks = [x for x in on if x["card"] == "naap.teer"], [x for x in on if x["card"] == "naap.nishan"]
-        gone: dict = {}
+        gone, upto = {}, {}
         if not khadi(line):
             bars, cars = [x for x in on if x["card"] == "naap.patti" and not x.get("dy")], [x for x in on if x["card"] == "naap.gaadi"]
             up_ = 4.6 if cars else 0.0                    # the bar lay on the car it measured the way of
@@ -609,19 +628,33 @@ def kataar(out: list, sirf=None) -> dict:
             value = round(float(x["maan"].get("maan") or 0), 6)
             new[x["naam"]] = {"lamba": 2.4, "naam_hat": round(min(60.0, gone.get(value, 0)), 1), "ank": 0 if value in gone else float(x["maan"].get("ank", 1))}      # two marks at one height: their names stand in a row, and the number once
             gone[value] = gone.get(value, 0) + 1.3 * max(2, len(name(x))) + 1.4
-        at = min(13.0, 2.6 + max(gone.values())) if gone else 3.4 if any(x["card"] == "naap.bindu" for x in on) else 0.6
+            upto[x["naam"]] = 2.6 + gone[value]
+        placed: list = []                                  # [(who, from, to)]
+
+        def jagah(who, wide):
+            """The first place of this width that nobody who is seen with them has."""
+            its = [v for k, v in upto.items() if any(together(k, a) for a in who)]
+            at = min(13.0, max(its)) if its else 3.4 if any(x["card"] == "naap.bindu" and any(together(x["naam"], a) for a in who) for x in on) else 0.6
+            for _ in placed:
+                on_it = [q for q in placed if q[1] < at + wide - 1e-9 and at < q[2] - 1e-9 and any(together(a, b) for a in who for b in q[0])]
+                if not on_it:
+                    break
+                at = max(q[2] for q in on_it)
+            placed.append((who, at, at + wide))
+            return at
         ek_kataar: dict = {}
         for x in (x for x in on if x["card"] == "naap.patti"):
             base = re.sub(r" gap \d+$", "", x["naam"])      # the gaps of one way stand one over another
             if base not in ek_kataar:
-                ek_kataar[base], at = round(at - 1.1, 2), at + 4 + 1.35 * min(14, len(name(x)) + 6)
+                ek_kataar[base] = round(jagah([y["naam"] for y in on if y["card"] == "naap.patti" and re.sub(r" gap \d+$", "", y["naam"]) == base], 4 + 1.35 * min(14, len(name(x)) + 6)) - 1.1, 2)
             new[x["naam"]] = {"hat_x": ek_kataar[base]}
         lane = lambda x: str(x["maan"].get("ikai") or name(x))      # an arrow of the same quantity takes the same place
         for x in arrows:
             if lane(x) not in lanes:
-                wide = 0.62 * min(16, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in arrows if lane(y) == lane(x)))      # half of its words: they stand over its tip
-                lanes[lane(x)], at = round(at + wide + 0.6, 2), at + 2 * wide + 1.2
+                wide = 0.62 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in arrows if lane(y) == lane(x)))      # half of its words: they stand over its tip
+                lanes[lane(x)] = round(jagah([y["naam"] for y in arrows if lane(y) == lane(x)], 2 * wide + 1.2) + wide + 0.6, 2)
             new[x["naam"]] = {"hat_x": lanes[lane(x)]}
+        new[line["naam"]] = {DAAYEIN: round(max([q[2] for q in placed] + list(upto.values()) + [3.4]), 2), BAAYEIN: 24.0 if any(x["card"] == "naap.raasta" for x in on) else 12.0}
     return new
 
 
@@ -655,9 +688,9 @@ def mandal(needs: list, naya: list = (), kism: dict | None = None) -> list:
     return out
 
 
-def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = "neela", sab: list = ()) -> tuple:
+def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = "neela", sab: list = (), har: list = ()) -> tuple:
     """(the world, [for each stretch {thing: what changes in its place and size}]). ``stretches``: [(things that stand by
-    themselves, the room kept at the head)]. A thing's own place is the first it stands in; a later one is how far it moves."""
+    themselves, the room kept at the head)]; ``sab``, ``har``: all that is seen in each, and on each of its lines. A thing's own place is the first it stands in; a later one is how far it moves."""
     lib = vastu.film_cards()
     def seats_of(spec):
         """Each thing's place across and down (the world's unit) and how big it is there, a card's own size where none is given."""
@@ -673,7 +706,19 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             seat = own[x["naam"]]
             x.update(x=seat["hat_x"], y=round(seat["hat_y"] / vastu.HIGH * 100, 2), maan=dict(x["maan"], **{k: v for k, v in seat.items() if k in THAUR}))
     now = {naam: dict(seat) for naam, seat in own.items()}
-    beside = [kataar(base["cheezein"], set(sab[i])) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
+    beside = [kataar(base["cheezein"], set(sab[i]), har[i] if i < len(har) else ()) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
+    for i, (one, spec) in enumerate(zip(beside, specs)):     # its lanes ran out of the picture (2.4h line 19): it stands farther left while they do
+        for naam in [k for k, v in one.items() if DAAYEIN in v]:
+            room = one.pop(naam)
+            if naam in spec:
+                spec[naam]["hat_x"], spec[naam]["size"] = samao(spec[naam]["hat_x"], float(spec[naam].get("size") or 1), room)
+    for naam in own:                                         # and where it stands first is its own place still
+        first_ = next((s for (sirf, _), s in zip(stretches, specs) if naam in sirf), None)
+        if first_ and any(first_[naam][k] != own[naam][k] for k in ("hat_x", "size") if k in own[naam]):
+            for k in ("hat_x", "size"):
+                own[naam][k] = now[naam][k] = first_[naam][k]
+            x = next(x for x in base["cheezein"] if x["naam"] == naam)
+            x["x"], x["maan"]["size"] = own[naam]["hat_x"], own[naam]["size"]
     for naam, more in [q for one in reversed(beside) for q in one.items()]:
         next(x for x in base["cheezein"] if x["naam"] == naam)["maan"].update(more)
     side = {x["naam"]: dict(x["maan"]) for x in base["cheezein"]}
@@ -707,6 +752,14 @@ def jamao(spec: dict, upar: float = 1.5, sirf=None, wide: dict | None = None) ->
             line = world.get(x["par"]) or {"card": {}}
             if x["card"]["id"] == "naap.patti" and line["card"].get("id") == "naap.rekha" and "lambai" not in x["jod"]:      # a bar that is short now will be long, and its number stands over it then
                 x["maan"].update(shuru=float(line["maan"]["se"]), lambai=float(line["maan"]["tak"]) - float(line["maan"]["se"]))
+        falls = [x for x in world.values() if x["card"]["id"] == "naap.teer" and (world.get(x["par"]) or {"card": {}})["card"].get("id") == "naap.rekha" and float(world[x["par"]]["maan"].get("khadi") or 0) and x["maan"].get("ikai") and f"({x['maan']['ikai']})" not in str(world[x["par"]]["maan"].get("naam") or "")]
+        for x in falls:                                   # a ball at the foot of its line still has its velocity's arrow under it: that room is kept
+            x["maan"]["maan"] = -float(world[x["par"]]["maan"]["chaudai"]) / 6 / max(1e-9, float(x["maan"].get("per") or 1))      # its longest is a sixth of the line (``duniya``)
+            for y in world.values():
+                if y["card"]["id"] == "naap.bindu" and y["par"] == x["par"]:
+                    y["maan"]["maan"] = float(world[x["par"]]["maan"]["se"])
+        if falls:
+            vastu.follow(world)
         out: dict = {}
         for naam, _, x0, y0, x1, y1 in vastu.boxes(world):
             top = naam
@@ -819,7 +872,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
     ``rows`` are the soch's lines of this world; a line of another world is left to whoever shows it."""
     world = vastu.things(spec)
     first = {k: dict(v["maan"]) for k, v in world.items()}
-    out, report, held, lit = {}, [], [], []
+    out, report, held, lit, pahuncha = {}, [], [], [], {}      # pahuncha: the moment of its own motion each thing was last at
     names, poora = {k: v["maan"].get("naam") for k, v in world.items()}, {}
     for row in rows:
         n, entries = int(row["n"]), []
@@ -830,8 +883,11 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             for q in soch.numbers(f"{entry.get('likho') or ''} "):
                 held = [h for h in held if not soch._same(h, q)] + ([q] if entry.get("screen") is False else [])
 
-        def put(naam, maan, word):
+        def put(naam, maan, word, kshan=None):
             changed = {k: v for k, v in maan.items() if world[naam]["maan"].get(k) != v}
+            runs = kshan is not None and next((k for k in maan if k in world[naam]["chaal"]), "")
+            if runs and pahuncha.get(naam) is not None and abs(pahuncha[naam] - kshan) > 1e-9:      # the same height again, later: it went up and came back
+                changed[runs] = maan[runs]
             if not changed:
                 return
             vastu.change(world, naam, changed)
@@ -839,7 +895,12 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             if last:
                 last["maan"].update(changed)
             else:
-                entries.append({"badlo": naam, "maan": changed, "shabd": word})
+                last = {"badlo": naam, "maan": changed, "shabd": word}
+                entries.append(last)
+            if runs and runs in changed:
+                last["kshan"] = pahuncha[naam] = kshan
+            elif any(k in world[naam]["chaal"] for k in changed):
+                pahuncha.pop(naam, None)
 
         def stands(word):
             """A number line that carries nothing any more goes too (a road without its car)."""
@@ -860,7 +921,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 put(k, {q: 0 for q in ("roshan_p", "roshan_k", "roshan_kai") if x["maan"].get(q)}, first_word)
         for k in lit:                                  # what glowed on the line before is only a line again
             put(k, {"roshan": 0}, first_word)
-        lit = []
+        lit, chhupe = [], {k for k in world if not _shown(world, k)}
         for one in row.get("pal") or []:
             naam, word, verb = one.get("cheez"), one.get("shabd"), one.get("kriya")
             if naam in world and world[naam]["par"] and verb != "mitna" and not _shown(world, world[naam]["par"]):
@@ -882,6 +943,10 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             if times:
                 for other, maan in zoom(world, naam, float(times), first):
                     put(other, maan, word)
+            if one.get("pehle") and naam in chhupe and first_word and word != first_word:      # it comes into sight while its thing moves: as the line begins it is what it was before
+                entries[:] = [e for e in entries if not (e.get("badlo") == naam and e.get("shabd") == first_word and set(e["maan"]) <= set(one["pehle"]["tak"]))]
+                entries.insert(0, {"badlo": naam, "maan": dict(one["pehle"]["tak"]), "shabd": first_word, "kshan": one["pehle"]["kshan"]})
+                vastu.change(world, naam, one["pehle"]["tak"])
             before, was = len(entries), dict(world[naam]["maan"])
             chord = world[naam]["card"]["id"] in ("naap.jeeva", "naap.tukde")
             its = [k for k, x in world.items() if any(r[0] == naam for y in x["jod"].values() for r in y["refs"])] if chord else []
@@ -895,12 +960,12 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 put(naam, {"dikhe": 1}, word)
                 put(tri, {"dikhe": 1}, word)
             elif not _shown(world, naam):
-                if tak and first_word and soch_place(text, word) - soch_place(text, first_word) > 6:      # hidden, it takes its value as the line begins; at its word it only comes ("Δt = 0.0112 s" ran past while a bar grew into sight, 2.2d line 16)
-                    put(naam, tak, first_word)
+                if tak and first_word and not one.get("pehle") and soch_place(text, word) - soch_place(text, first_word) > 6:      # hidden, it takes its value as the line begins; at its word it only comes ("Δt = 0.0112 s" ran past while a bar grew into sight, 2.2d line 16)
+                    put(naam, tak, first_word, one.get("kshan"))
                     tak = {}
-                put(naam, dict(tak, dikhe=1), word)
+                put(naam, dict(tak, dikhe=1), word, one.get("kshan"))
             elif tak:
-                put(naam, tak, word)
+                put(naam, tak, word, one.get("kshan"))
             level = world[naam]["card"]["id"] == "naap.bindu" and "uncha" in world[naam]["maan"] and world[world[naam]["par"]]["card"]["id"] == "naap.graph"
             level = level or world[naam]["card"]["id"] == "naap.teer" and bool(world[naam]["par"]) and world[world[naam]["par"]]["card"]["id"] == "naap.graph" and bool(world[naam]["maan"].get("naam"))      # an arrow up to −v₀ says −v₀, not a length (2.3f line 37)
             level = level or world[naam]["card"]["id"] in ("naap.kshetra", "naap.tikona") and nishani((world.get(world[naam]["par"]) or {"maan": {}})["maan"])      # a figure of signs has no number to write
@@ -916,7 +981,12 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and not one.get("tak") and not one.get("likhna") and was == world[naam]["maan"] and verb != "mitna":
                 report.append(f"line {n}: {word!r}: nothing on {naam} is written or lit: say which line or box")      # a ring round the middle of a board says nothing
             elif not one.get("chup") and (verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna")):
-                entries.append({"chamke": naam, "shabd": word})
+                last_ = max([int(k[1:]) for k, v in world[naam]["maan"].items() if re.fullmatch(r"p\d+", k) and str(v).strip()] or [0]) if world[naam]["card"]["id"] == "naap.board" else 0
+                if last_:                                 # a ring round the middle of a board shows nothing: its last line is what was said
+                    entries.append({"badlo": naam, "maan": {"roshan_p": int(float(world[naam]["maan"].get("roshan_p") or 0)) or last_}, "shabd": word})
+                    vastu.change(world, naam, entries[-1]["maan"])
+                else:
+                    entries.append({"chamke": naam, "shabd": word})
             for said in QUOTED.findall(str(one.get("dikhe") or "")):
                 entries.append({"likho": said, "par": naam, "shabd": word})
         for naam, thing in world.items():              # two ends that have come together: their names would lie on each other
@@ -993,13 +1063,22 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
     return out, report
 
 
-def apni_chaal(one: dict, maan: dict, graph: dict | None, model: dict | None) -> dict:
+def apni_chaal(one: dict, maan: dict, graph: dict | None, model: dict | None, par: dict | None = None) -> dict:
     """The course a thing's number runs on when it changes (``taar``): a moving thing goes as its motion goes, slow where it is slow
     and fast where it is fast; what goes along a graph's level axis (a moment, a curve being drawn) goes evenly, so that both are
     at one moment all the way. Every number used to start slowly and stop slowly, a car of constant velocity too (28 December 2026)."""
     from .saancha import taar
-    if one["card"] == "naap.gaadi" and one.get("gati") in ((model or {}).get("gati") or {}):
+    moves = one.get("gati") in ((model or {}).get("gati") or {})
+    if one["card"] == "naap.gaadi" and moves:
         return {"maan": taar.gati_ki(model, one["gati"])}
+    if moves and not graph:                              # the ball on its line, its velocity's arrow, its clock and its way: all of them at one moment while they move, so a ball that goes from the roof to the ground goes up first (29 December 2026)
+        kya = kya_hai(str(par.get("naam") or "")) if par and one["card"] == "naap.bindu" and not re.search(r"(?i)[Δā]|average|ausat", str(par.get("naam") or "")) else kya_hai(f"q ({maan.get('ikai')})") if one["card"] == "naap.teer" and maan.get("ikai") else ""
+        if kya in ("x", "v") and not (one["card"] == "naap.teer" and kya == "x"):
+            return {"maan": taar.gati_ki(model, one["gati"], kya)}
+        whole = taar.gati_ki(model, one["gati"])
+        if one["card"] in ("naap.ghadi", "naap.raasta") and whole[-1][0] > whole[0][0]:
+            return {"pal" if one["card"] == "naap.ghadi" else "tak": [[whole[0][0], whole[0][0], 1.0], [whole[-1][0], whole[-1][0], 1.0]]}
+        return {}
     prop = {"naap.bindu": "maan", "naap.khadi": "maan", "naap.vakra": "tak", "naap.tukde": "tak"}.get(one["card"])
     if graph and prop and prop in maan:
         lo, hi = float(graph["x_se"]), float(graph["x_tak"])
