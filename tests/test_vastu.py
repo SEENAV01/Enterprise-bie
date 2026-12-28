@@ -724,7 +724,7 @@ class LaidInTheRun(unittest.TestCase):
     def test_the_makers_task_names_every_card_and_its_json_can_be_read(self):
         import vm_claude_film
         task = vm_claude_film.karo_task(Path("/w"))
-        for card in vastu.cards():
+        for card in vastu.film_cards():
             self.assertIn(f"- {card}:", task)
         self.assertNotIn("{{", task)
         some = vm_claude_film.karo_task(Path("/w"), ["Limit ki patti", "v–t graph"])
