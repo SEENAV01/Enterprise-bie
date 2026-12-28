@@ -1,0 +1,470 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 17,
+   "usage": {
+    "input_tokens": 709338,
+    "output_tokens": 11301
+   },
+   "minutes": 3.5,
+   "problems": 2,
+   "reply": "ir plus aayega; minus kahin nahi aayega.\n- Line 9 par ek `naya` row likh di hai. Usmein maanga hai ki heading ke model mein yeh motion joda jaaye: x = 4.5 − 3t + 0.5t², 0 se 6 s.\n- Jab yeh motion model mein jud jaaye, tab yeh kiska us par badal dena. Is film ka Positive a graph tabhi sach dikhayega."
+  },
+  {
+   "round": 1,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 197338,
+    "output_tokens": 943
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": ":** `phail: 0` likh diya. Pehle yeh field likhi hi nahi thi aur code apni taraf se 8000000 maan le raha tha. Ab nishaan rekha ke saath bagal mein nahi khiskenge.\n\nPichhli baat abhi bhi khuli hai: jab tak yeh motion model mein nahi judti, h2-3e ka Positive a graph shuru ka minus slope nahi dikhayega."
+  },
+  {
+   "round": 2,
+   "turns": 7,
+   "usage": {
+    "input_tokens": 565244,
+    "output_tokens": 3936
+   },
+   "minutes": 2.4,
+   "problems": 29,
+   "reply": "m ka yeh field padhta bhi hai ya nahi, yeh nahi jaanch paaya.\n- **Positive a graph abhi bhi galat dikhega:** h2-3e lines 9–10 (\"neeche aata\", \"slope minus\") sach tabhi dikhenge jab heading ke model mein aisi positive a motion judegi jo pehle neeche aaye aur phir chadhe. Woh BIE ki taraf ka kaam hai."
+  },
+  {
+   "round": 3,
+   "turns": 11,
+   "usage": {
+    "input_tokens": 982911,
+    "output_tokens": 5101
+   },
+   "minutes": 0.9,
+   "problems": 0,
+   "reply": "r rakhi duniya:** do naamon ki duniya film ki lines se pakki nahi ho saki.\n- **Palti line:** \"v–t graph (c)\" rakhi, kyunki pichhle helper ne use wahin joda tha.\n- **t₁ (d):** \"Chaar v–t graph\" rakhi, kyunki line 26 isi duniya ki hai.\n\nBIE ka check bataayega agar kisi cheez ki duniya mel nahi khaati."
+  }
+ ],
+ "film": "h2-3",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.3-acceleration",
+ "bina_gati": {
+  "lines": 60,
+  "chhoote": {
+   "2.3-k6 line 4": [
+    "1 kilometre",
+    "1000 metre",
+    "1 ghante",
+    "3600 second"
+   ],
+   "2.3-k6 line 7": [
+    "2.8 metre per second square"
+   ],
+   "2.3-k7 line 5": [
+    "2.1 second"
+   ]
+  }
+ },
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph31-b-soch-23-brain-studio",
+  "problems": 3,
+  "found": [
+   "soch-h2-3b.json saamaan: Ramp ka naap: a thing needs its own naam (without a colon): 'Ramp ke nishaan'",
+   "soch-h2-3e.json saamaan: x–t graph: Positive a: Curve: 4.5 − 3 t + 0.5 t² is no motion of the heading's model",
+   "soch-h2-3e.json saamaan: x–t graph: Positive a: Tangent: 4.5 − 3 t + 0.5 t² is no motion of the heading's model"
+  ]
+ },
+ "soch": {
+  "h2-3a": {
+   "lines": 12,
+   "ankahi": 17,
+   "pal": 33,
+   "maan": 6,
+   "chhupe": 4,
+   "kise": 2,
+   "kyun": 0,
+   "galat": 0,
+   "khel": 0,
+   "notes": 2
+  },
+  "h2-3b": {
+   "lines": 38,
+   "ankahi": 40,
+   "pal": 82,
+   "maan": 10,
+   "chhupe": 0,
+   "kise": 9,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h2-3c": {
+   "lines": 46,
+   "ankahi": 46,
+   "pal": 104,
+   "maan": 18,
+   "chhupe": 3,
+   "kise": 4,
+   "kyun": 1,
+   "galat": 4,
+   "khel": 3,
+   "notes": 9
+  },
+  "h2-3d": {
+   "lines": 47,
+   "ankahi": 39,
+   "pal": 93,
+   "maan": 13,
+   "chhupe": 3,
+   "kise": 8,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 9
+  },
+  "h2-3e": {
+   "lines": 48,
+   "ankahi": 34,
+   "pal": 88,
+   "maan": 5,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-3f": {
+   "lines": 47,
+   "ankahi": 38,
+   "pal": 92,
+   "maan": 12,
+   "chhupe": 3,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 5,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-3g": {
+   "lines": 40,
+   "ankahi": 28,
+   "pal": 81,
+   "maan": 6,
+   "chhupe": 3,
+   "kise": 11,
+   "kyun": 2,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-3h": {
+   "lines": 40,
+   "ankahi": 23,
+   "pal": 83,
+   "maan": 9,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 4
+  },
+  "h2-3i": {
+   "lines": 15,
+   "ankahi": 9,
+   "pal": 30,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 1,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h2-3j": {
+   "lines": 39,
+   "ankahi": 19,
+   "pal": 78,
+   "maan": 8,
+   "chhupe": 1,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  }
+ },
+ "karo": {
+  "h2-3a": {
+   "naapne": 5,
+   "bane": 5,
+   "baaki": {}
+  },
+  "h2-3b": {
+   "naapne": 23,
+   "bane": 21,
+   "baaki": {
+    "16": [
+     "Ramp ki rekha lies on Ghadi",
+     "Ghadi runs over the words 'har second ka' of Ramp ke nishaan"
+    ],
+    "29": [
+     "'zyada metre': 1.5 m, 2.5 m is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  },
+  "h2-3c": {
+   "naapne": 43,
+   "bane": 42,
+   "baaki": {
+    "29": [
+     "'pahaad ka thermometer': Thermometer is not among this world's things",
+     "'zero se neeche': Thermometer is not among this world's things",
+     "'pahaad ka thermometer': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  },
+  "h2-3d": {
+   "naapne": 36,
+   "bane": 32,
+   "baaki": {
+    "14": [
+     "'ek pal ki velocity': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "15": [
+     "'chhota, aur chhota': 'jhalak': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "19": [
+     "doosra pal: (2.0, 2.1) par pucha hai, Chord 2.95 se 3.05 par khada hai"
+    ],
+    "21": [
+     "'x–t graph': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  },
+  "h2-3e": {
+   "naapne": 46,
+   "bane": 38,
+   "baaki": {
+    "13": [
+     "'katori ki tarah': Katori is not among this world's things",
+     "'katori ki tarah': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "15": [
+     "'ulti katori': Katori is not among this world's things",
+     "'ulti katori': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "18": [
+     "Graph ke axes leaves the picture"
+    ],
+    "21": [
+     "Graph ke axes lies on Farsh ki rekha"
+    ],
+    "25": [
+     "Graph ke axes leaves the picture"
+    ],
+    "26": [
+     "'zero acceleration': 3 graph are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "46": [
+     "'abhi hamari upar dhakeli gend': 'jhalak': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "48": [
+     "the words '0' of Car ke axes are too small to read (0.98 of 100 across, at least 1)"
+    ]
+   }
+  },
+  "h2-3f": {
+   "naapne": 37,
+   "bane": 32,
+   "baaki": {
+    "6": [
+     "'ek pal ruk gayi': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker",
+     "the words 's' of Upar gend ki table are too small to read (0.95 of 100 across, at least 1)"
+    ],
+    "15": [
+     "'chaar graph': 4 graph are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "20": [
+     "'Chaaron graph seedhi line': 4 graph are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "26": [
+     "'acceleration ek jaisa': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "31": [
+     "'upar dhakeli gend': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  },
+  "h2-3g": {
+   "naapne": 28,
+   "bane": 27,
+   "baaki": {
+    "30": [
+     "Graph ke axes leaves the picture"
+    ]
+   }
+  },
+  "h2-3h": {
+   "naapne": 34,
+   "bane": 31,
+   "baaki": {
+    "16": [
+     "'dx/dt aur dv/dt': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "27": [
+     "'har second u metre': Gend up to 'u metre': code cannot read how far",
+     "'har second u metre': 'chhaap': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "37": [
+     "Displacement teer runs over the words '6 m' of Farsh ki rekha ka naap"
+    ]
+   }
+  },
+  "h2-3i": {
+   "naapne": 12,
+   "bane": 12,
+   "baaki": {}
+  },
+  "h2-3j": {
+   "naapne": 23,
+   "bane": 15,
+   "baaki": {
+    "2": [
+     "'x-t, v-t aur a-t': 3 graph are asked for and 1 stands there: list each as a thing of its own"
+    ],
+    "10": [
+     "'zeene ka ek kadam': Zeena is not among this world's things",
+     "'zeene ka ek kadam': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "16": [
+     "'har point par differentiable': Curve up to 'gol corner': code cannot read how far"
+    ],
+    "20": [
+     "'1 se zero tak': a–t line up to '0 m s⁻²': code cannot read how far"
+    ],
+    "21": [
+     "'chhota sa curve': Curve up to 'gol corner': code cannot read how far",
+     "'chhoti si dhalaan': a–t line up to 'chhoti dhalaan': code cannot read how far"
+    ],
+    "25": [
+     "'thoda gol': Curve up to 'gol corner': code cannot read how far"
+    ],
+    "32": [
+     "v–t line runs over the words 'halka dhakka' of Halke dhakke ki line"
+    ],
+    "39": [
+     "'aage hum dekhenge': 'camera': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 372,
+  "happening": 134,
+  "happening_percent": 36.0,
+  "still": 238,
+  "trips": 74,
+  "changes": 45,
+  "worlds": 49,
+  "worlds_flowing": 3,
+  "asks": 20,
+  "asks_by_action": 13,
+  "misaal": 32,
+  "kahani": 7,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 161,
+   "aana-jaana": 68,
+   "chamakna": 60,
+   "roop badalna": 20,
+   "bas dikhana": 11,
+   "naapna": 11,
+   "bharna-khaali": 9,
+   "ginna": 8,
+   "khulna-band": 6,
+   "ghoomna": 5,
+   "pakadna-chhodna": 4,
+   "tootna": 4,
+   "mitna": 3,
+   "failna": 1,
+   "judna": 1
+  },
+  "naye": 5
+ },
+ "problems": [],
+ "rounds": 4,
+ "lines": 372,
+ "films": [
+  "h2-3a",
+  "h2-3b",
+  "h2-3c",
+  "h2-3d",
+  "h2-3e",
+  "h2-3f",
+  "h2-3g",
+  "h2-3h",
+  "h2-3i",
+  "h2-3j"
+ ],
+ "usage": {
+  "input_tokens": 2454831,
+  "output_tokens": 21281
+ },
+ "minutes": 8.7,
+ "kachcha": {
+  "h2-3a": [
+   5,
+   5
+  ],
+  "h2-3b": [
+   23,
+   21
+  ],
+  "h2-3c": [
+   43,
+   42
+  ],
+  "h2-3d": [
+   36,
+   32
+  ],
+  "h2-3e": [
+   46,
+   38
+  ],
+  "h2-3f": [
+   37,
+   32
+  ],
+  "h2-3g": [
+   28,
+   27
+  ],
+  "h2-3h": [
+   34,
+   31
+  ],
+  "h2-3i": [
+   12,
+   12
+  ],
+  "h2-3j": [
+   23,
+   15
+  ]
+ }
+}
