@@ -18,6 +18,9 @@ card by name, so a new thing needs a new file and no new code:
 - ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
   bar whose ``par`` is that thing goes to 3.84 by saying 3.84; XL and XH, its two ends, which nothing on it runs past;
 - ``jagah``: its named places (its tip, its value), for words, arrows and the camera;
+- ``sthir``: what a change may leave in its place, and how a number is worked out from it: a bar's middle, ``{"shuru": ["shuru +
+  lambai / 2", "m - lambai / 2"]}``; when a change keeps it, it is kept in every frame between;
+- ``taar``: the names of the threads a thing may be given (``saancha/taar.py``): a path is drawn through tx(u), ty(u);
 - ``avastha``: named states, each a set of properties; ``nayi_tasveer``: the views code cannot make: asked for, they are
   refused with the reason (HOLD), never guessed.
 
@@ -849,7 +852,7 @@ def for_player(spec: dict) -> list:
 
 def cards_of(ids) -> dict:
     """The cards the player needs, with only what it draws from."""
-    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah", "taar")
+    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah", "taar", "sthir")
     lib, out = cards(), {}
     for i in sorted(set(ids)):
         if i not in lib:

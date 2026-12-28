@@ -86,7 +86,7 @@ class OnTheScreen(unittest.TestCase):
         cls.tab = cls.browser.new_page()
         cls.errors = []
         cls.tab.on("pageerror", lambda e: cls.errors.append(str(e)))
-        cls.tab.set_content("<svg id=w></svg><script>const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),wsvg=$('w'),reduced=false,dreamEvent=()=>{},ease=t=>t<0?0:t>1?1:t*t*(3-2*t);let F={};"
+        cls.tab.set_content("<svg id=w><defs></defs></svg><script>const mixHex=a=>a;const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),wsvg=$('w'),reduced=false,dreamEvent=()=>{},ease=t=>t<0?0:t>1?1:t*t*(3-2*t);let F={};"
                             "function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}\n" + page[a:b] + "\nwindow.T={thTaar,thKab,thRaah};</script>")
 
     @classmethod
@@ -120,6 +120,14 @@ class OnTheScreen(unittest.TestCase):
         for name, start, end, t0, t1 in (("tez", 0.64, 17.28, 2, 6), ("barabar", 2, 26, 0, 8)):
             for u, now in zip(share, self.play(road(name, start), "Gaadi", {"maan": end}, share)):
                 self.assertAlmostEqual(now["Gaadi"]["maan"], float(gati.x(CAR, name, t0 + (t1 - t0) * u)), places=5)
+
+    def test_a_bar_closes_in_on_its_middle_all_the_way(self):
+        """Its start went evenly and its length by equal ratios: in between it slid aside from the moment it is about (2.2g line 24)."""
+        spec = {"cheezein": [{"naam": "Samay", "card": "naap.rekha", "maan": {"se": 2, "tak": 6}}, {"naam": "Patti", "card": "naap.patti", "par": "Samay", "maan": {"shuru": 3, "lambai": 2}}]}
+        for maan, middle in (({"shuru": 3.995, "lambai": 0.01}, 4), ({"lambai": 0.01}, None)):
+            for now in self.play(spec, "Patti", maan, [0.1, 0.3, 0.5, 0.8, 1]):
+                p = now["Patti"]
+                self.assertAlmostEqual(p["shuru"] + p["lambai"] / 2 if middle else p["shuru"], middle or 3, places=6)
 
     def test_all_that_follow_a_clock_are_at_its_moment(self):
         run = bal.chalao(BALL)

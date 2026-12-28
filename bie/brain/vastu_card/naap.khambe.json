@@ -1,0 +1,415 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.khambe",
+ "naam": "Khambe (bars side by side)",
+ "kya": "up to four quantities of one kind as upright bars on one scale, and all of them together in a last bar: one shrinks as another grows and the total stays (energy, momentum, money)",
+ "shabd": [
+  "bar",
+  "khambe",
+  "energy bar",
+  "momentum bar",
+  "total"
+ ],
+ "maan": {
+  "a": {
+   "type": "number",
+   "default": 6,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how much of quantity 1",
+   "dheere": true
+  },
+  "b": {
+   "type": "number",
+   "default": 3,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how much of quantity 2",
+   "dheere": true
+  },
+  "c": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how much of quantity 3",
+   "dheere": true
+  },
+  "d": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how much of quantity 4",
+   "dheere": true
+  },
+  "naam1": {
+   "type": "text",
+   "default": "KE",
+   "max": 10,
+   "kya": "the name of quantity 1 (empty: there is none)"
+  },
+  "naam2": {
+   "type": "text",
+   "default": "PE",
+   "max": 10,
+   "kya": "the name of quantity 2 (empty: there is none)"
+  },
+  "naam3": {
+   "type": "text",
+   "default": "",
+   "max": 10,
+   "kya": "the name of quantity 3 (empty: there is none)"
+  },
+  "naam4": {
+   "type": "text",
+   "default": "",
+   "max": 10,
+   "kya": "the name of quantity 4 (empty: there is none)"
+  },
+  "rang1": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the colour of quantity 1"
+  },
+  "rang2": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "the colour of quantity 2"
+  },
+  "rang3": {
+   "type": "color",
+   "default": "red",
+   "kya": "the colour of quantity 3"
+  },
+  "rang4": {
+   "type": "color",
+   "default": "purple",
+   "kya": "the colour of quantity 4"
+  },
+  "se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the least value of the scale (below zero for what has a direction)"
+  },
+  "tak": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the most value of the scale"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 30,
+   "min": 8,
+   "max": 48,
+   "kya": "how high the scale is"
+  },
+  "mota": {
+   "type": "number",
+   "default": 5,
+   "min": 2,
+   "max": 12,
+   "kya": "how wide a bar is"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "each number written at its bar (1) or not (0)"
+  },
+  "kul": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 2,
+   "kya": "a last bar for all of them together: one piled on the other (1), their sum (2), or none (0)"
+  },
+  "kul_naam": {
+   "type": "text",
+   "default": "total",
+   "max": 10,
+   "kya": "the name of that bar"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "J",
+   "max": 8,
+   "kya": "the unit, over the bars"
+  }
+ },
+ "hisaab": {
+  "per": "unchai / max(tak - se, 0.000001)",
+  "z": "unchai / 2 + se * per",
+  "g": "mota * 1.55",
+  "n": "(naam1_l > 0) + (naam2_l > 0) + (naam3_l > 0) + (naam4_l > 0)",
+  "nk": "n + (kul > 0)",
+  "L": "0 - (nk - 1) * g / 2",
+  "S": "a * (naam1_l > 0) + b * (naam2_l > 0) + c * (naam3_l > 0) + d * (naam4_l > 0)",
+  "kx": "L + n * g",
+  "x1": "L + (0) * g",
+  "x2": "L + (0 + (naam1_l > 0)) * g",
+  "x3": "L + (0 + (naam1_l > 0) + (naam2_l > 0)) * g",
+  "x4": "L + (0 + (naam1_l > 0) + (naam2_l > 0) + (naam3_l > 0)) * g"
+ },
+ "banao": [
+  {
+   "line": [
+    "L - mota * 0.9",
+    "z",
+    "L + (nk - 1) * g + mota * 0.9",
+    "z"
+   ],
+   "mota": 0.3,
+   "rang": "white"
+  },
+  {
+   "kab": "(naam1_l > 0) * (abs(a) * per > 0.04)",
+   "rect": [
+    "x1 - mota / 2",
+    "z - max(a, 0) * per",
+    "mota",
+    "abs(a) * per"
+   ],
+   "gol": 0.25,
+   "bhara": 1,
+   "rang": "rang1"
+  },
+  {
+   "kab": "(naam1_l > 0)",
+   "text": "{naam1}",
+   "at": [
+    "x1",
+    "agar(a < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang1"
+  },
+  {
+   "kab": "ank * (naam1_l > 0)",
+   "text": "{a|~1}",
+   "at": [
+    "x1",
+    "agar(a < 0, z - a * per + 2.1, z - a * per - 0.8)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "(naam2_l > 0) * (abs(b) * per > 0.04)",
+   "rect": [
+    "x2 - mota / 2",
+    "z - max(b, 0) * per",
+    "mota",
+    "abs(b) * per"
+   ],
+   "gol": 0.25,
+   "bhara": 1,
+   "rang": "rang2"
+  },
+  {
+   "kab": "(naam2_l > 0)",
+   "text": "{naam2}",
+   "at": [
+    "x2",
+    "agar(b < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang2"
+  },
+  {
+   "kab": "ank * (naam2_l > 0)",
+   "text": "{b|~1}",
+   "at": [
+    "x2",
+    "agar(b < 0, z - b * per + 2.1, z - b * per - 0.8)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "(naam3_l > 0) * (abs(c) * per > 0.04)",
+   "rect": [
+    "x3 - mota / 2",
+    "z - max(c, 0) * per",
+    "mota",
+    "abs(c) * per"
+   ],
+   "gol": 0.25,
+   "bhara": 1,
+   "rang": "rang3"
+  },
+  {
+   "kab": "(naam3_l > 0)",
+   "text": "{naam3}",
+   "at": [
+    "x3",
+    "agar(c < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang3"
+  },
+  {
+   "kab": "ank * (naam3_l > 0)",
+   "text": "{c|~1}",
+   "at": [
+    "x3",
+    "agar(c < 0, z - c * per + 2.1, z - c * per - 0.8)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "(naam4_l > 0) * (abs(d) * per > 0.04)",
+   "rect": [
+    "x4 - mota / 2",
+    "z - max(d, 0) * per",
+    "mota",
+    "abs(d) * per"
+   ],
+   "gol": 0.25,
+   "bhara": 1,
+   "rang": "rang4"
+  },
+  {
+   "kab": "(naam4_l > 0)",
+   "text": "{naam4}",
+   "at": [
+    "x4",
+    "agar(d < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "rang4"
+  },
+  {
+   "kab": "ank * (naam4_l > 0)",
+   "text": "{d|~1}",
+   "at": [
+    "x4",
+    "agar(d < 0, z - d * per + 2.1, z - d * per - 0.8)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "(kul == 1) * (naam1_l > 0) * (max(a, 0) * per > 0.04)",
+   "rect": [
+    "kx - mota / 2",
+    "z - (0 + max(a, 0)) * per",
+    "mota",
+    "max(a, 0) * per"
+   ],
+   "bhara": 1,
+   "rang": "rang1"
+  },
+  {
+   "kab": "(kul == 1) * (naam2_l > 0) * (max(b, 0) * per > 0.04)",
+   "rect": [
+    "kx - mota / 2",
+    "z - (0 + max(a, 0) * (naam1_l > 0) + max(b, 0)) * per",
+    "mota",
+    "max(b, 0) * per"
+   ],
+   "bhara": 1,
+   "rang": "rang2"
+  },
+  {
+   "kab": "(kul == 1) * (naam3_l > 0) * (max(c, 0) * per > 0.04)",
+   "rect": [
+    "kx - mota / 2",
+    "z - (0 + max(a, 0) * (naam1_l > 0) + max(b, 0) * (naam2_l > 0) + max(c, 0)) * per",
+    "mota",
+    "max(c, 0) * per"
+   ],
+   "bhara": 1,
+   "rang": "rang3"
+  },
+  {
+   "kab": "(kul == 1) * (naam4_l > 0) * (max(d, 0) * per > 0.04)",
+   "rect": [
+    "kx - mota / 2",
+    "z - (0 + max(a, 0) * (naam1_l > 0) + max(b, 0) * (naam2_l > 0) + max(c, 0) * (naam3_l > 0) + max(d, 0)) * per",
+    "mota",
+    "max(d, 0) * per"
+   ],
+   "bhara": 1,
+   "rang": "rang4"
+  },
+  {
+   "kab": "(kul == 2) * (abs(S) * per > 0.04)",
+   "rect": [
+    "kx - mota / 2",
+    "z - max(S, 0) * per",
+    "mota",
+    "abs(S) * per"
+   ],
+   "gol": 0.25,
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "kab": "kul > 0",
+   "line": [
+    "L - mota * 0.9",
+    "z - S * per",
+    "kx + mota * 0.9",
+    "z - S * per"
+   ],
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.7,
+   "tapka": [
+    1,
+    0.8
+   ]
+  },
+  {
+   "kab": "kul > 0",
+   "text": "{kul_naam}",
+   "at": [
+    "kx",
+    "agar(S < 0, z - 1.1, z + 2.7)"
+   ],
+   "size": 2.1,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kul > 0)",
+   "text": "{S|~1}",
+   "at": [
+    "kx",
+    "agar(S < 0, z - S * per + 2.1, z - S * per - 0.8)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "text": "({ikai})",
+   "at": [
+    "L - mota * 0.9 - 0.7",
+    "z + 2.7"
+   ],
+   "size": 1.7,
+   "anchor": "end",
+   "rang": "grey"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "kul": [
+   "kx",
+   "z - S * per"
+  ],
+  "upar": [
+   "0",
+   "0 - unchai / 2 - 2"
+  ]
+ }
+}

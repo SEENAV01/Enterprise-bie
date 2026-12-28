@@ -1,0 +1,119 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.raasta",
+ "naam": "Raasta (path)",
+ "kya": "the way a thing has gone in an open place or on a graph, drawn as it goes; with chhaap, its place marked after every equal time, as a strobe photo shows it",
+ "shabd": [
+  "raasta",
+  "path",
+  "trail",
+  "strobe"
+ ],
+ "chahiye_par": true,
+ "taar": [
+  "tx",
+  "ty"
+ ],
+ "maan": {
+  "se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "from which moment"
+  },
+  "tak": {
+   "type": "number",
+   "default": 1,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "up to which moment it is drawn"
+  },
+  "chhaap": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "a mark after every this much time (0: none)"
+  },
+  "rekha": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the line of the way (1) or its marks alone (0)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 18,
+   "kya": "its name, at its end"
+  },
+  "rang": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "e": "max(se, tak)",
+  "n": "agar(chhaap > 0, min(80, floor((e - se) / max(chhaap, 0.000001) + 0.0001) + 1), 0)"
+ },
+ "banao": [
+  {
+   "kab": "rekha",
+   "curve": {
+    "i": "u",
+    "se": "se",
+    "tak": "e",
+    "n": 120,
+    "x": "X(tx(u))",
+    "y": "Y(ty(u))"
+   },
+   "mota": 0.3,
+   "rang": "rang",
+   "op": 0.8,
+   "tapka": [
+    0.9,
+    0.7
+   ]
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "u": "se + i * chhaap"
+   },
+   "circle": [
+    "X(tx(u))",
+    "Y(ty(u))",
+    "0.62"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "op": 0.9
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "X(tx(e)) + 1.6",
+    "Y(ty(e)) - 1.4"
+   ],
+   "size": 1.9,
+   "anchor": "start",
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "X(tx(e))",
+   "Y(ty(e))"
+  ],
+  "shuru": [
+   "X(tx(se))",
+   "Y(ty(se))"
+  ]
+ }
+}

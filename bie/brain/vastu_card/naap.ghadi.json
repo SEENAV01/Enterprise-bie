@@ -35,6 +35,13 @@
    "type": "color",
    "default": "red",
    "kya": "its hand's colour"
+  },
+  "aks": {
+   "type": "number",
+   "default": 2.4,
+   "min": 1,
+   "max": 8,
+   "kya": "the size of its words (larger when the watch is drawn small)"
   }
  },
  "hisaab": {
@@ -92,9 +99,9 @@
    "text": "{naam} = {pal|~2} s",
    "at": [
     "0",
-    "12.6"
+    "10.2 + aks"
    ],
-   "size": 2.4,
+   "size": "aks",
    "rang": "white"
   }
  ],

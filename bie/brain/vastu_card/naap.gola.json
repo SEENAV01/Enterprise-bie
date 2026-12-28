@@ -1,0 +1,214 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.gola",
+ "naam": "Cheez (gend, pahiya, dabba)",
+ "kya": "a thing standing or going in an open place at its own (x, y): a ball, a wheel whose mark turns with it, or a box",
+ "shabd": [
+  "gend",
+  "ball",
+  "pahiya",
+  "dabba",
+  "cheez"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "x": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its middle, along",
+   "dheere": true
+  },
+  "y": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its middle, up",
+   "dheere": true
+  },
+  "r": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "its radius (half its side), in the place's own unit; a small one is drawn big enough to see"
+  },
+  "kon": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far it has turned, in radians, anticlockwise"
+  },
+  "roop": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "kya": "a ball (0), a wheel (1) or a box (2)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 16,
+   "kya": "its name"
+  },
+  "naam_kahan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "kya": "where its name stands: over it (0), at its left (1) or under it (2)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "R": "max(1.3, abs(X(r) - X(0)))",
+  "cx": "X(x)",
+  "cy": "Y(y)",
+  "a": "0 - kon",
+  "goli": "roop < 0.5",
+  "pahiya": "(roop >= 0.5) * (roop < 1.5)",
+  "dabba": "roop >= 1.5"
+ },
+ "banao": [
+  {
+   "kab": "goli",
+   "circle": [
+    "cx",
+    "cy",
+    "R"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "goli",
+   "circle": [
+    "cx - R * 0.32",
+    "cy - R * 0.34",
+    "R * 0.34"
+   ],
+   "bhara": 1,
+   "rang": "white",
+   "op": 0.55
+  },
+  {
+   "kab": "goli",
+   "circle": [
+    "cx",
+    "cy",
+    "R"
+   ],
+   "mota": 0.2,
+   "rang": "#0b1622",
+   "op": 0.55
+  },
+  {
+   "kab": "pahiya",
+   "circle": [
+    "cx",
+    "cy",
+    "R"
+   ],
+   "bhara": 1,
+   "rang": "#1c2a36"
+  },
+  {
+   "kab": "pahiya",
+   "circle": [
+    "cx",
+    "cy",
+    "R * 0.9"
+   ],
+   "mota": "R * 0.2",
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "3 * pahiya"
+   },
+   "mano": {
+    "b": "a + i * pi / 3"
+   },
+   "line": [
+    "cx - R * 0.8 * cos(b)",
+    "cy - R * 0.8 * sin(b)",
+    "cx + R * 0.8 * cos(b)",
+    "cy + R * 0.8 * sin(b)"
+   ],
+   "mota": "max(0.16, R * 0.05)",
+   "rang": "white",
+   "op": 0.6
+  },
+  {
+   "kab": "pahiya",
+   "circle": [
+    "cx + R * 0.9 * cos(a)",
+    "cy + R * 0.9 * sin(a)",
+    "max(0.4, R * 0.15)"
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "kab": "dabba",
+   "rect": [
+    "cx - R",
+    "cy - R",
+    "2 * R",
+    "2 * R"
+   ],
+   "gol": "R * 0.12",
+   "bhara": 1,
+   "rang": "rang",
+   "ghoom": "a * 180 / pi",
+   "dhuri": [
+    "cx",
+    "cy"
+   ]
+  },
+  {
+   "kab": "(naam_kahan < 0.5) + (naam_kahan > 1.5)",
+   "text": "{naam}",
+   "at": [
+    "cx",
+    "agar(naam_kahan > 1.5, cy + R + 2.2, cy - R - 0.9)"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "(naam_kahan >= 0.5) * (naam_kahan <= 1.5)",
+   "text": "{naam}",
+   "at": [
+    "cx - R - 0.9",
+    "cy + 0.65"
+   ],
+   "size": 1.9,
+   "anchor": "end",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "cx",
+   "cy"
+  ],
+  "upar": [
+   "cx",
+   "cy - R"
+  ],
+  "neeche": [
+   "cx",
+   "cy + R"
+  ]
+ }
+}

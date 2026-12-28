@@ -79,14 +79,10 @@ def gati_ki(model: dict, cheez: str, kya: str = "x") -> list:
 def bal_ki(chaal, puch: dict, tol: float = 2e-4) -> list:
     """The thread of one ask of a run of ``bal`` ({"kya": "jagah", "kiska": "gend", "disha": "y"}): it breaks where an event is."""
     from bie.brain.saancha import bal
-    T = chaal.model["T"]
-
-    def f(t):
-        try:
-            got = bal.nikalo(chaal, dict(puch, t=min(max(t, 0.0), T)))["value"]
-        except bal.Galat:                              # a whole that has broken, a piece that is not there yet
-            return last[0]
-        last[0] = got
-        return got
-    last = [0.0]
-    return bunno(f, [0.0, T] + [g["t"] for g in chaal.ghatna] + [q["tak"] for q in chaal.model.get("bal", []) if q.get("tak", T) < T], tol)
+    T, who = float(chaal.model["T"]), puch.get("kiska")
+    who = who if isinstance(who, (list, tuple)) else [who]
+    lo = max([g["t"] for g in chaal.ghatna if g["kya"] == "toota" and set(g["tukde"]) & set(who)], default=0.0)      # a piece begins where the whole broke,
+    hi = min([g["t"] for g in chaal.ghatna if g["kya"] == "toota" and g["kise"] in who], default=T)                    # and the whole ends there
+    f = lambda t: bal.nikalo(chaal, dict(puch, t=min(max(t, lo), hi - KARAN * T if hi < T else hi)))["value"]
+    marks = [lo, hi] + [g["t"] for g in chaal.ghatna] + [q["tak"] for q in chaal.model.get("bal", []) if q.get("tak", T) < T]
+    return bunno(f, [t for t in marks if lo <= t <= hi], tol)
