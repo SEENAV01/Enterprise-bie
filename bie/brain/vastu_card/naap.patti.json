@@ -134,8 +134,18 @@
    "rang": "#08111b"
   },
   {
-   "kab": "((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
+   "kab": "(((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
    "text": "{naam} = {ek|~4} {ikai}",
+   "at": [
+    "xt",
+    "ym - mota / 2 - 1.2"
+   ],
+   "size": 2.5,
+   "rang": "white"
+  },
+  {
+   "kab": "(((ank * (1 - chhota)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "text": "{ek|~4} {ikai}",
    "at": [
     "xt",
     "ym - mota / 2 - 1.2"
@@ -154,8 +164,19 @@
    "rang": "white"
   },
   {
-   "kab": "((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
    "text": "{naam} = {ek|~4} {ikai}",
+   "at": [
+    "x1 + 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "text": "{ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
     "ym + 0.85"
@@ -176,8 +197,19 @@
    "rang": "white"
   },
   {
-   "kab": "((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)",
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l > 0)",
    "text": "{naam} = {ek|~4} {ikai}",
+   "at": [
+    "x0 - 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "end",
+   "rang": "white"
+  },
+  {
+   "kab": "(((ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)) * (tn < 2)) * (naam_l < 1)",
+   "text": "{ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
     "ym + 0.85"

@@ -442,7 +442,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 maan["disha"] = 90
                 jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
                            per=f"{{{par}.unchai}} / {span('y')}")
-                maan.setdefault("ank", 0 if maan.get("naam") else 1)
+                maan["ank"] = 0 if maan.get("naam") else 1
         if one["card"] == "naap.leti" and "ikai" not in maan:      # a level on a v–t graph is written in that axis's unit, not in the card's
             own = next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), {})
             maan["ikai"] = (re.findall(r"\(([^)]{1,8})\)", str(own.get("y_naam") or "")) or [""])[-1] if own else maan.get("ikai", "")
@@ -723,6 +723,8 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             chord = world[naam]["card"]["id"] in ("naap.jeeva", "naap.tukde")
             its = [k for k, x in world.items() if any(r[0] == naam for y in x["jod"].values() for r in y["refs"])] if chord else []
             tri = next((k for k in its if world[k]["card"]["id"] == "naap.tikona"), "") if verb == "naapna" else ""
+            if tri and any(k != tri and x["card"]["id"] == "naap.tikona" and _shown(world, k) and x["par"] == world[tri]["par"] for k, x in world.items()) and "ank" in world[naam]["maan"]:      # "ek taraf slope 1, doosri taraf zero": two triangles on one point were eight words on each other (2.3j line 11)
+                tri = ""
             if verb == "mitna":
                 for k in [naam] + [k for k in its if _shown(world, k)]:       # what goes with a chord goes when it goes
                     put(k, {"dikhe": 0}, word)
@@ -737,6 +739,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             elif tak:
                 put(naam, tak, word)
             level = world[naam]["card"]["id"] == "naap.bindu" and "uncha" in world[naam]["maan"] and world[world[naam]["par"]]["card"]["id"] == "naap.graph"
+            level = level or world[naam]["card"]["id"] == "naap.teer" and bool(world[naam]["par"]) and world[world[naam]["par"]]["card"]["id"] == "naap.graph" and bool(world[naam]["maan"].get("naam"))      # an arrow up to −v₀ says −v₀, not a length (2.3f line 37)
             if verb == "naapna" and "ank" in world[naam]["maan"] and not tri and not level:      # a graph's dot would write its moment, not its height
                 put(naam, {"ank": 1}, word)
             rekha = "roshan" in world[naam]["maan"] and not one.get("dhuri")
@@ -780,6 +783,9 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 b, c, d, t, g = (float(x["maan"][k]) for k in ("b", "c", "d", "beech", "gap"))
                 own = next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word)
                 put(naam, {"ank": 0 if unsaid(round(b + 2 * c * t + d * (3 * t * t + g * g / 4), 4)) else 1}, own)
+        for naam, x in world.items():                  # "sab pattiyon ko jodne par poora displacement milta hai": 175.93 m is a number nobody gave (2.3h line 30)
+            if x["card"]["id"] == "naap.kshetra" and _shown(world, naam) and float(x["maan"].get("ank") or 0) and first[naam].get("naam") and unsaid(round(vastu.env_of(x["card"], x["maan"], vastu._chain(world, x)[3])["kul"], 2)):
+                put(naam, {"ank": 0, "naam": first[naam]["naam"]}, next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
         for naam, x in world.items():                  # a triangle's two sides give its slope away: they carry only their names then
             if x["card"]["id"] == "naap.tikona" and _shown(world, naam):
                 aage, upar = (float(x["maan"][f"{k}2"]) - float(x["maan"][f"{k}1"]) for k in "xy")

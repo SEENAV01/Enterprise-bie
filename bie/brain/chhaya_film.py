@@ -1878,7 +1878,7 @@ class Writer:
 
         def clear(words, tries, size):
             """Where words stand clear of the world's things (its numbers, its bar): only in a world of things."""
-            w, h = vastu.LETTER * size * len(words) + 0.6, size * 1.1
+            w, h = vastu.lambai(words) * size + 0.6, size * 1.1
             at = vastu.free_place(now, w, h, tries, put + stood, vastu.ASK_FOOT * vastu.HIGH / 100 if "?" in text else 1.2)
             put.append((at[0] - w / 2, at[1] * vastu.HIGH / 100 - h / 2, at[0] + w / 2, at[1] * vastu.HIGH / 100 + h / 2))
             return at

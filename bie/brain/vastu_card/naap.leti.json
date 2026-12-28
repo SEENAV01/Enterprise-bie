@@ -63,8 +63,8 @@
    "type": "number",
    "default": 0,
    "min": 0,
-   "max": 1,
-   "kya": "its word under the line (1) or over it (0)"
+   "max": 3,
+   "kya": "where its name stands: over its far end (0), under it (1), over its near end (2), under it (3)"
   }
  },
  "banao": [
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "kab": "ank",
+   "kab": "(ank) * (round(naam_neeche) < 2)",
    "text": "{naam} = {maan|~2} {ikai}",
    "at": [
     "max(xe - 0.4, XL(0) + 14)",
@@ -106,7 +106,18 @@
    "rang": "rang"
   },
   {
-   "kab": "1 - ank",
+   "kab": "(ank) * (round(naam_neeche) > 1)",
+   "text": "{naam} = {maan|~2} {ikai}",
+   "at": [
+    "XL(0) + 0.8",
+    "Y(maan) + agar(round(naam_neeche) > 2, 2.4, 0 - 0.9)"
+   ],
+   "size": 2,
+   "anchor": "start",
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - ank) * (round(naam_neeche) < 2)",
    "text": "{naam}",
    "at": [
     "max(xe - 0.4, XL(0) + 14)",
@@ -114,6 +125,17 @@
    ],
    "size": 2,
    "anchor": "end",
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - ank) * (round(naam_neeche) > 1)",
+   "text": "{naam}",
+   "at": [
+    "XL(0) + 0.8",
+    "Y(maan) + agar(round(naam_neeche) > 2, 2.4, 0 - 0.9)"
+   ],
+   "size": 2,
+   "anchor": "start",
    "rang": "rang"
   }
  ],

@@ -875,12 +875,14 @@ def under_the_question(world: dict) -> list:
     return [(b[0], b[1]) for b in boxes(world) if b[1] and b[3] < ASK_FOOT * HIGH / 100 and b[4] > 8 and b[2] < 92]
 
 
-def crowded(world: dict) -> list:
-    """The pairs of words that stand on each other as the world stands now: ("3.8402" of the dot, "3.84" of the mark)."""
+def crowded(world: dict, paas: float = 0.0) -> list:
+    """The pairs of words that stand on each other as the world stands now: ("3.8402" of the dot, "3.84" of the mark). ``paas``: words of
+    two things on one level that stand nearer than this are read as one ("Bslope = −1") and are counted too."""
     said, out = [b for b in boxes(world) if b[1]], []
     for i, a in enumerate(said):
         for b in said[i + 1:]:
-            if a[0] != b[0] and min(a[4], b[4]) - max(a[2], b[2]) > 0.3 and min(a[5], b[5]) - max(a[3], b[3]) > 0.3:
+            across, down = min(a[4], b[4]) - max(a[2], b[2]), min(a[5], b[5]) - max(a[3], b[3])
+            if a[0] != b[0] and (across > 0.3 and down > 0.3 or paas and across > -paas and down > 0.5 * min(a[5] - a[3], b[5] - b[3])):
                 out.append((f"{a[0]}: {a[1]!r}", f"{b[0]}: {b[1]!r}"))
     return out
 

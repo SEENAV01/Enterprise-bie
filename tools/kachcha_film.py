@@ -79,7 +79,7 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
             if not place:
                 continue
             if e.get("likho"):
-                wide, high = vastu.LETTER * 2.4 * len(e["likho"]) + 0.6, 2.7
+                wide, high = vastu.lambai(e["likho"]) * 2.4 + 0.6, 2.7
                 side = -1 if re.search(r":\s*(?:shuru|pehla)$", named) else 1 if re.search(r":\s*(?:sira|doosra)$", named) else 0
                 place = [min(max(place[0] + side * (wide / 2 - 1), wide / 2 + 1), 99 - wide / 2), place[1]]      # an end's words run outward from it
                 x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], [q[:4] for q in put if q[4] > at])
