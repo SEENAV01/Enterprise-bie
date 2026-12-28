@@ -1,0 +1,7639 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "2.3",
+ "films": {
+  "h2-3a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Pichhli film ka x–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "x_kadam": 2,
+         "y_se": 0,
+         "y_tak": 200,
+         "y_kadam": 50,
+         "x_naam": "t (s)",
+         "y_naam": "x (m)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 2.5,
+         "d": -0.07407407407407407,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chord",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 4,
+         "gap": 4,
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "rang": "red",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 2.5,
+         "d": -0.07407407407407407,
+         "lamba": 1.25,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Tangent",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 4,
+         "gap": 0,
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "rang": "gold",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 2.5,
+         "d": -0.07407407407407407,
+         "lamba": 2.5,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Point P",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 4.0,
+         "naam": "P",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "uncha": "(0) + {Point P.maan} * ((0) + {Point P.maan} * ((2.5) + {Point P.maan} * (-0.07407407407)))"
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tikona",
+        "card": "naap.tikona",
+        "maan": {
+         "aage_naam": "Δt",
+         "upar_naam": "Δx",
+         "aage_ikai": "s",
+         "upar_ikai": "m",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "x1": "{Tangent.beech} - agar({Tangent.gap} > 0, {Tangent.gap}, (2.5)) / 2",
+         "x2": "{Tangent.beech} + agar({Tangent.gap} > 0, {Tangent.gap}, (2.5)) / 2",
+         "y1": "(0) + (0) * {Tangent.beech} + (2.5) * ({Tangent.beech} * {Tangent.beech} + {Tangent.gap} * {Tangent.gap} / 4) + (-0.07407407407) * ({Tangent.beech} * {Tangent.beech} * {Tangent.beech} + 3 * {Tangent.beech} * {Tangent.gap} * {Tangent.gap} / 4) - ((0) + (5) * {Tangent.beech} + (-0.07407407407) * (3 * {Tangent.beech} * {Tangent.beech} + {Tangent.gap} * {Tangent.gap} / 4)) * agar({Tangent.gap} > 0, {Tangent.gap}, (2.5)) / 2",
+         "y2": "(0) + (0) * {Tangent.beech} + (2.5) * ({Tangent.beech} * {Tangent.beech} + {Tangent.gap} * {Tangent.gap} / 4) + (-0.07407407407) * ({Tangent.beech} * {Tangent.beech} * {Tangent.beech} + 3 * {Tangent.beech} * {Tangent.gap} * {Tangent.gap} / 4) + ((0) + (5) * {Tangent.beech} + (-0.07407407407) * (3 * {Tangent.beech} * {Tangent.beech} + {Tangent.gap} * {Tangent.gap} / 4)) * agar({Tangent.gap} > 0, {Tangent.gap}, (2.5)) / 2"
+        }
+       }
+      ]
+     },
+     "Direction ki rekha": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Direction ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -5,
+         "tak": 5,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Plus teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 1,
+         "naam": "+",
+         "sire_par": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       },
+       {
+        "naam": "Velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "ank": 1,
+         "per": 6.4,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "1": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pichhli"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pichhli"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pichhli"
+      },
+      {
+       "badlo": "Point P",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek pal ki velocity"
+      },
+      {
+       "chamke": "Point P",
+       "shabd": "ek pal ki velocity"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "gap": 0.1
+       },
+       "shabd": "chhota karte-karte"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tik jaata"
+      },
+      {
+       "likho": "v = dx/dt",
+       "par": "Tangent: sira",
+       "shabd": "dx/dt"
+      }
+     ],
+     "2": [
+      {
+       "badlo": "Chord",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Graph"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "x–t curve"
+      },
+      {
+       "badlo": "Tikona",
+       "maan": {
+        "dikhe": 1,
+        "ank": 0
+       },
+       "shabd": "tangent ki slope"
+      },
+      {
+       "likho": "slope = v",
+       "par": "Tikona",
+       "shabd": "tangent ki slope"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Direction ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity"
+      },
+      {
+       "chamke": "Velocity teer",
+       "shabd": "direction"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Plus teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Chuni hui direction"
+      },
+      {
+       "chamke": "Velocity teer",
+       "shabd": "plus"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "minus"
+      },
+      {
+       "likho": "−",
+       "par": "Plus teer",
+       "shabd": "Chuni hui direction"
+      },
+      {
+       "likho": "+3 m s⁻¹",
+       "par": "Velocity teer",
+       "shabd": "plus"
+      },
+      {
+       "likho": "−3 m s⁻¹",
+       "par": "Velocity teer",
+       "shabd": "minus"
+      },
+      {
+       "likho": "speed = 3 m s⁻¹",
+       "par": "Velocity teer",
+       "shabd": "size"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Plus teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aage"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": 3.0
+       },
+       "shabd": "aage"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": 5.0
+       },
+       "shabd": "badalne lage"
+      },
+      {
+       "chamke": "Velocity teer",
+       "shabd": "kaise padhein"
+      }
+     ]
+    }
+   },
+   "bane": [
+    2,
+    3,
+    5
+   ],
+   "baaki": {
+    "1": [
+     "the voice says Δx/Δt and it is written nowhere",
+     "Chord: 'slope = 16.4443 m s⁻¹' and Tangent: 'slope = 16.4444 m s⁻¹' stand on each other"
+    ],
+    "4": [
+     "'Chuni hui direction': an arrow each way is asked for (\"rekha ke daayein sire par '+', baayein '−'\") and one is listed: list the other too"
+    ]
+   },
+   "naapne": 5
+  },
+  "h2-3b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Pehle second ki speed": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 1,
+         "x_kadam": 0.5,
+         "y_se": 0,
+         "y_tak": 1.2,
+         "y_kadam": 0.5,
+         "x_naam": "t (s)",
+         "y_naam": "speed (m s⁻¹)",
+         "chaudai": 54,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 37.0,
+        "y": 44.6
+       },
+       {
+        "naam": "Ramp ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 1,
+         "kadam": 0.5,
+         "naam": "doori",
+         "chaudai": 26,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 44.94
+       },
+       {
+        "naam": "Speed ki line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -1.0,
+           -1.0,
+           1.0
+          ],
+          [
+           2.0,
+           2.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Average ki leti",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0.5,
+         "naam": "average speed",
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Gend",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Ramp ki rekha"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "20": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "0 se"
+      },
+      {
+       "badlo": "Speed ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "0 se"
+      },
+      {
+       "badlo": "Speed ki line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "ek jaisi badhte hue"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Speed ki line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Ramp ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "toh"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "toh"
+      },
+      {
+       "badlo": "Average ki leti",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "average speed beech wali"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 0.5
+       },
+       "shabd": "0.5 metre chali"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Average ki leti",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "1"
+      },
+      {
+       "badlo": "Ramp ki rekha",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "1"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "1"
+      },
+      {
+       "badlo": "Speed ki line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "ant ki speed"
+      },
+      {
+       "likho": "ant ki speed 1 m s⁻¹",
+       "par": "Speed ki line: sira",
+       "shabd": "ant ki speed"
+      }
+     ]
+    }
+   },
+   "bane": [
+    20,
+    21,
+    22
+   ],
+   "baaki": {
+    "3": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "16": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "17": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "18": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "19": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "26": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "28": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "29": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "30": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "31": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "35": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "36": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ]
+   },
+   "naapne": 23
+  },
+  "h2-3c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Do ramp ka naap": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Ghadi A",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "Gend A",
+         "dikhe": 0,
+         "size": 0.725,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 24.1
+       },
+       {
+        "naam": "Ghadi B",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "Gend B",
+         "dikhe": 0,
+         "size": 0.725,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 64.56
+       },
+       {
+        "naam": "Speed ank A",
+        "card": "naap.ank",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend A ki speed",
+         "ikai": "m s⁻¹",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 79.05
+       },
+       {
+        "naam": "Speed ank B",
+        "card": "naap.ank",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend B ki speed",
+         "ikai": "m s⁻¹",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 20.42
+       },
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "Do ramp",
+         "panktiyan": 2,
+         "p1": "",
+         "p2": "",
+         "chaudai": 80,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 55.24
+       }
+      ]
+     },
+     "Velocity meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 55.68
+       },
+       {
+        "naam": "Naam ka dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "m s⁻²",
+         "neeche": "har second nishaan kitne m s⁻¹ khiska",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 61.17
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       }
+      ]
+     },
+     "Gend ka v–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3,
+         "x_kadam": 1,
+         "y_se": -3,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 36.0
+       },
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v",
+         "chaudai": 26,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 44.44
+       },
+       {
+        "naam": "Tez chadhti line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 1.5,
+         "naam": "bada + a",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 1.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chord",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 1.5,
+         "gap": 1,
+         "ank": 1,
+         "ikai": "m s⁻²",
+         "rang": "red",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 1.0,
+         "d": 0.0,
+         "lamba": 0.375,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 2,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       },
+       {
+        "naam": "Point A",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "A",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "maan": "{Chord.beech} - {Chord.gap} / 2",
+         "uncha": "(0) + ({Chord.beech} - {Chord.gap} / 2) * ((0) + ({Chord.beech} - {Chord.gap} / 2) * ((1) + ({Chord.beech} - {Chord.gap} / 2) * (0)))"
+        }
+       },
+       {
+        "naam": "Point B",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "B",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "maan": "{Chord.beech} + {Chord.gap} / 2",
+         "uncha": "(0) + ({Chord.beech} + {Chord.gap} / 2) * ((0) + ({Chord.beech} + {Chord.gap} / 2) * ((1) + ({Chord.beech} + {Chord.gap} / 2) * (0)))"
+        }
+       },
+       {
+        "naam": "Tikona",
+        "card": "naap.tikona",
+        "maan": {
+         "aage_naam": "Δt",
+         "upar_naam": "Δv",
+         "aage_ikai": "s",
+         "upar_ikai": "m s⁻¹",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "x1": "{Chord.beech} - agar({Chord.gap} > 0, {Chord.gap}, (0.75)) / 2",
+         "x2": "{Chord.beech} + agar({Chord.gap} > 0, {Chord.gap}, (0.75)) / 2",
+         "y1": "(0) + (0) * {Chord.beech} + (1) * ({Chord.beech} * {Chord.beech} + {Chord.gap} * {Chord.gap} / 4) + (0) * ({Chord.beech} * {Chord.beech} * {Chord.beech} + 3 * {Chord.beech} * {Chord.gap} * {Chord.gap} / 4) - ((0) + (2) * {Chord.beech} + (0) * (3 * {Chord.beech} * {Chord.beech} + {Chord.gap} * {Chord.gap} / 4)) * agar({Chord.gap} > 0, {Chord.gap}, (0.75)) / 2",
+         "y2": "(0) + (0) * {Chord.beech} + (1) * ({Chord.beech} * {Chord.beech} + {Chord.gap} * {Chord.gap} / 4) + (0) * ({Chord.beech} * {Chord.beech} * {Chord.beech} + 3 * {Chord.beech} * {Chord.gap} * {Chord.gap} / 4) + ((0) + (2) * {Chord.beech} + (0) * (3 * {Chord.beech} * {Chord.beech} + {Chord.gap} * {Chord.gap} / 4)) * agar({Chord.gap} > 0, {Chord.gap}, (0.75)) / 2"
+        }
+       },
+       {
+        "naam": "Tez utarti line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 3,
+         "x2": 1.5,
+         "y2": 0,
+         "kone": 2,
+         "naam": "bada − a",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "17": [],
+     "18": [
+      {
+       "badlo": "Ghadi A",
+       "maan": {
+        "pal": 6.0
+       },
+       "shabd": "Ek"
+      },
+      {
+       "badlo": "Ghadi B",
+       "maan": {
+        "pal": 3.0
+       },
+       "shabd": "Ek"
+      },
+      {
+       "badlo": "Ghadi A",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "6 second mein"
+      },
+      {
+       "badlo": "Ghadi B",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sirf 3 second mein"
+      }
+     ],
+     "19": [
+      {
+       "badlo": "Ghadi B",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Badlav"
+      },
+      {
+       "badlo": "Ghadi A",
+       "maan": {
+        "hat_y": 12.234,
+        "size": 1
+       },
+       "shabd": "Badlav"
+      },
+      {
+       "badlo": "Speed ank A",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Badlav dono mein barabar"
+      },
+      {
+       "chamke": "Speed ank A",
+       "shabd": "Badlav dono mein barabar"
+      },
+      {
+       "likho": "Δv = 6 m s⁻¹",
+       "par": "Speed ank A",
+       "shabd": "Badlav dono mein barabar"
+      }
+     ],
+     "20": [
+      {
+       "chamke": "Speed ank A",
+       "shabd": "change barabar"
+      },
+      {
+       "chamke": "Ghadi A",
+       "shabd": "time alag"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Ghadi A",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "6"
+      },
+      {
+       "badlo": "Speed ank A",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "6"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "6 ÷ 6 = 1 m s⁻¹ har second",
+        "roshan_p": 1,
+        "dikhe": 1
+       },
+       "shabd": "6 bata 6"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "6 ÷ 3 = 2 m s⁻¹ har second",
+        "roshan_p": 2
+       },
+       "shabd": "6 bata 3"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 0
+       },
+       "shabd": "Time"
+      },
+      {
+       "badlo": "Speed ank B",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "doosre ramp par"
+      },
+      {
+       "chamke": "Speed ank B",
+       "shabd": "doosre ramp par"
+      }
+     ],
+     "28": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity meter"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "vertical patri"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "beech mein zero"
+      }
+     ],
+     "31": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Patri"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "patri"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "ek nishaan"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 2.0
+       },
+       "shabd": "har pal"
+      }
+     ],
+     "32": [
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "zero se jitna door"
+      },
+      {
+       "likho": "speed = 0 se doori",
+       "par": "Meter ka nishaan",
+       "shabd": "utni tez"
+      }
+     ],
+     "33": [
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "zero ke upar"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "neeche ho"
+      }
+     ],
+     "34": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "hat_y": -17.454
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "har second"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 0.0
+       },
+       "shabd": "har second"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "kis taraf"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Upar"
+      },
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "hat_y": -11.278
+       },
+       "shabd": "Upar"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 2.0
+       },
+       "shabd": "upar"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "plus 2 se plus 1"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "minus ki taraf"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 2.0
+       },
+       "shabd": "isliye"
+      },
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "metre per second square"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "kitne metre per second khiskta"
+      }
+     ],
+     "39": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "vertical axis par velocity"
+      },
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "horizontal axis"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "velocity–time graph"
+      },
+      {
+       "likho": "v–t graph",
+       "par": "Graph ke axes",
+       "shabd": "v–t graph"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": -13.0,
+        "hat_y": 6.677,
+        "chaudai": 54,
+        "roshan": 0
+       },
+       "shabd": "Hamare"
+      },
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aage khiska kar"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aage khiska kar"
+      }
+     ],
+     "42": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Gend"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Gend"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": 0.0,
+        "hat_y": 0.0,
+        "chaudai": 64
+       },
+       "shabd": "Gend"
+      },
+      {
+       "badlo": "Tez chadhti line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do point lagao"
+      },
+      {
+       "badlo": "Point A",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do point lagao"
+      },
+      {
+       "chamke": "Point A",
+       "shabd": "1 second par plus 2"
+      },
+      {
+       "badlo": "Point B",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "2 second par plus 1"
+      }
+     ],
+     "43": [
+      {
+       "badlo": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "jodne wali seedhi line"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "average acceleration"
+      },
+      {
+       "likho": "slope = ā",
+       "par": "Chord: sira",
+       "shabd": "average acceleration"
+      }
+     ],
+     "44": [
+      {
+       "badlo": "Chord",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Kyunki"
+      },
+      {
+       "badlo": "Tikona",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "upar-neeche ka badlav Δv"
+      },
+      {
+       "chamke": "Tikona",
+       "shabd": "aage ka badlav Δt"
+      },
+      {
+       "chamke": "Tikona",
+       "shabd": "Δv bata Δt"
+      },
+      {
+       "likho": "Δv/Δt = ā",
+       "par": "Tikona",
+       "shabd": "Δv bata Δt"
+      }
+     ],
+     "45": [
+      {
+       "badlo": "Chord",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "neeche utarti"
+      },
+      {
+       "chamke": "Tikona",
+       "shabd": "Δv minus 1"
+      },
+      {
+       "chamke": "Tikona",
+       "shabd": "Δt ek second"
+      },
+      {
+       "likho": "slope = −1 m s⁻²",
+       "par": "Chord: sira",
+       "shabd": "slope minus 1"
+      }
+     ],
+     "46": [
+      {
+       "badlo": "Tikona",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Tez chadhti line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "tezi se chadhe"
+      },
+      {
+       "badlo": "Tez utarti line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tezi se utre"
+      },
+      {
+       "chamke": "Tez utarti line",
+       "shabd": "tezi se utre"
+      }
+     ]
+    }
+   },
+   "bane": [
+    21,
+    30,
+    32,
+    33,
+    35,
+    36,
+    39,
+    40
+   ],
+   "baaki": {
+    "1": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "4": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "5": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "6": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "7": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "8": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "9": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "10": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "11": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "12": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "13": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "17": [
+     "'Dono par': Gend A is not among this world's things",
+     "'6 metre per second tak': Speed ank A up to '6 m s⁻¹': code cannot read how far"
+    ],
+    "18": [
+     "nahi dikha: ramp_b ka v (6) screen par kahin padha nahi jaata"
+    ],
+    "19": [
+     "'bhaag kyon': say in tak the very line that is written on Formula board, not \"board par khaali bhaag ka nishaan aur '?'\""
+    ],
+    "20": [
+     "'time alag': a clock shows one moment, and 'time alag' names two"
+    ],
+    "22": [
+     "'do guni tezi': Speed ank B up to 't = 3 s: A 3, B 6 m s⁻¹': code cannot read how far"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "26": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "28": [
+     "'gend ke saath': Gend is not among this world's things"
+    ],
+    "29": [
+     "'pahaad ka thermometer': Thermometer is not among this world's things",
+     "'zero se neeche': Thermometer is not among this world's things"
+    ],
+    "31": [
+     "nahi dikha: upar_gend ka v (3) screen par kahin padha nahi jaata"
+    ],
+    "34": [
+     "'kitna khiskta': Meter ka nishaan up to 'agla khaana': code cannot read how far"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Tikona: aage_naam is a text of at most 8 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Tikona: aage_naam is a text of at most 8 letters"
+    ],
+    "41": [
+     "'vertical patri hi': Velocity meter up to 'graph ki v axis': code cannot read how far"
+    ],
+    "42": [
+     "Point B leaves the picture"
+    ],
+    "43": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "44": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "45": [
+     "nahi dikha: upar_gend ka ausat_a (-1) screen par kahin padha nahi jaata",
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "46": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ]
+   },
+   "naapne": 43
+  },
+  "h2-3d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Upar gend ka naap": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Ramp ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 5,
+         "kadam": 1,
+         "naam": "ramp par x, upar +",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 40.04
+       },
+       {
+        "naam": "Velocity ank",
+        "card": "naap.ank",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 66.22
+       },
+       {
+        "naam": "Gend",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Ramp ki rekha"
+       }
+      ]
+     },
+     "Car ka hisaab": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "Car",
+         "panktiyan": 5,
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "p5": "",
+         "p6": "",
+         "p7": "",
+         "p8": "",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Naam ka dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "dv/dt",
+         "neeche": "velocity ka time ke saath derivative",
+         "dikhe": 0,
+         "size": 0.866,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 75.11
+       }
+      ]
+     },
+     "Velocity ka teer": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Direction ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -5,
+         "tak": 5,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "ank": 1,
+         "per": 6.4,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       },
+       {
+        "naam": "Acceleration teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 1,
+         "naam": "a",
+         "ikai": "m s⁻²",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "35": [
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 4.0,
+        "naam": ""
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Ramp ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "dheemi ho rahi"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "dheemi ho rahi"
+      },
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "minus 1"
+      },
+      {
+       "likho": "a = −1 m s⁻²",
+       "par": "Velocity ank",
+       "shabd": "minus 1"
+      }
+     ],
+     "36": [],
+     "37": [
+      {
+       "likho": "✓",
+       "par": "Gend",
+       "shabd": "dheema hona bhi acceleration"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "naam": ""
+       },
+       "shabd": "dheema hona bhi acceleration"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "km/h → m s⁻¹",
+        "roshan_p": 1
+       },
+       "shabd": "Pehle"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "unit badal"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "1 km = 1000 m",
+        "roshan_p": 2
+       },
+       "shabd": "1000 metre"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p3": "1 ghanta = 3600 s",
+        "roshan_p": 3
+       },
+       "shabd": "3600 second"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p4": "km/h ÷ 3.6 = m s⁻¹",
+        "roshan_p": 4
+       },
+       "shabd": "3.6 se bhaag"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p5": "100 ÷ 3.6 ≈ 27.8 m s⁻¹",
+        "roshan_p": 5
+       },
+       "shabd": "100 bata 3.6"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "27.8"
+      }
+     ],
+     "7": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "1 km = 1000 m",
+        "p2": "1 ghanta = 3600 s",
+        "p3": "km/h ÷ 3.6 = m s⁻¹",
+        "p4": "100 ÷ 3.6 ≈ 27.8 m s⁻¹",
+        "p5": "10"
+       },
+       "shabd": "bata 10"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "1 ghanta = 3600 s",
+        "p2": "km/h ÷ 3.6 = m s⁻¹",
+        "p3": "100 ÷ 3.6 ≈ 27.8 m s⁻¹",
+        "p4": "10",
+        "p5": "ā = (27.8 − 0)/10 ≈ 2.8 m s⁻²"
+       },
+       "shabd": "2.8 metre per second square"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "poore 10 second"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "pata nahi chalta"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 0,
+        "p1": "a = lim(Δt→0) Δv/Δt = dv/dt",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "p5": "",
+        "roshan_p": 1
+       },
+       "shabd": "Likhte"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "dv/dt"
+      }
+     ],
+     "27": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": -8.634,
+        "size": 0.866,
+        "chaudai": 80,
+        "roshan_p": 0
+       },
+       "shabd": "dv/dt"
+      },
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "derivative"
+      }
+     ],
+     "38": [
+      {
+       "badlo": "Direction ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do cheezein"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do cheezein"
+      }
+     ],
+     "39": [
+      {
+       "chamke": "Velocity teer",
+       "shabd": "magnitude"
+      },
+      {
+       "chamke": "Velocity teer",
+       "shabd": "direction"
+      },
+      {
+       "likho": "magnitude = size",
+       "par": "Velocity teer",
+       "shabd": "magnitude"
+      },
+      {
+       "likho": "direction",
+       "par": "Velocity teer",
+       "shabd": "direction"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": 5.0
+       },
+       "shabd": "sirf size badle"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "sirf direction badle"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "dono badlein"
+      }
+     ],
+     "41": [
+      {
+       "chamke": "Velocity teer",
+       "shabd": "velocity ke badlav"
+      },
+      {
+       "likho": "acceleration",
+       "par": "Velocity teer",
+       "shabd": "dono ke badalne"
+      }
+     ],
+     "45": [
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": 3.0,
+        "dikhe": 1
+       },
+       "shabd": "is"
+      },
+      {
+       "chamke": "Velocity teer",
+       "shabd": "ek seedhi line"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "reverse"
+      }
+     ],
+     "46": [
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "positive"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "maan": -1.0
+       },
+       "shabd": "negative"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "maan": 0.0
+       },
+       "shabd": "zero"
+      }
+     ]
+    }
+   },
+   "bane": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    35,
+    38,
+    39,
+    45,
+    46
+   ],
+   "baaki": {
+    "7": [
+     "'27.8 minus 0': say in tak the very line that is written on Formula board, not 'upar: 27.8 − 0'"
+    ],
+    "11": [
+     "'Kisi ek pal par': say in tak the very line that is written on Formula board, not 'patti: kisi ek pal par kitna?'"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "16": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "17": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "18": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "19": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "20": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "21": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "22": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "26": [
+     "'limit Δt tends to zero': say in tak the very line that is written on Formula board, not 'a = lim(Δt→0) likha jaaye'",
+     "'Δv bata Δt': say in tak the very line that is written on Formula board, not 'aage Δv/Δt'"
+    ],
+    "27": [
+     "'derivative': a card with 'dv/dt = velocity ka time ke saath derivative' has no board in this world to stand on"
+    ],
+    "28": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "29": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "30": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "31": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "32": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "33": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "36": [
+     "'dheema hona': Gend up to 'ramp ka beech': code cannot read how far"
+    ],
+    "37": [
+     "'kisi bhi badlav': Velocity ank up to '+1 m s⁻¹': code cannot read how far"
+    ],
+    "40": [
+     "'teen tarah': Velocity teer up to 'teen khaane': code cannot read how far"
+    ],
+    "41": [
+     "'banta': Velocity teer up to 'acceleration ka teer': code cannot read how far"
+    ]
+   },
+   "naapne": 36
+  },
+  "h2-3e": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Velocity meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 0.5,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 55.68
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "v",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       }
+      ]
+     },
+     "x–t graph: Positive a": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 6,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 5,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "x (m)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.36
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "se": 0,
+         "tak": 6,
+         "naam": "Positive a",
+         "rang": "cyan",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tangent",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 1,
+         "gap": 0,
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "rang": "gold",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "lamba": 1.5,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "x–t graph: Negative a": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 6,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 5,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "x (m)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 6,
+         "naam": "Negative a",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tangent",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 1,
+         "gap": 0,
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "rang": "gold",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "lamba": 1.5,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "x–t graph: a = 0": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 4,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 12,
+         "y_kadam": 3,
+         "x_naam": "t (s)",
+         "y_naam": "x (m)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 4,
+         "naam": "a = 0",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -4.0,
+           -4.0,
+           1.0
+          ],
+          [
+           8.0,
+           8.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tangent",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 1,
+         "gap": 0,
+         "ank": 1,
+         "ikai": "m s⁻¹",
+         "rang": "gold",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "lamba": 1.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "Constant a ki v–t line": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3,
+         "x_kadam": 0.5,
+         "y_se": 0,
+         "y_tak": 3.5,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 38,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0,
+         "size": 0.888
+        },
+        "x": 27.0,
+        "y": 46.03
+       },
+       {
+        "naam": "Car ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "x_kadam": 2,
+         "y_se": 0,
+         "y_tak": 30,
+         "y_kadam": 10,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 38,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0,
+         "size": 0.829
+        },
+        "x": 77.0,
+        "y": 31.73
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 3,
+         "naam": "ramp wali gend",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "naam": "car",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Car ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chord",
+        "card": "naap.jeeva",
+        "maan": {
+         "beech": 1.5,
+         "gap": 2,
+         "ank": 1,
+         "ikai": "m s⁻²",
+         "rang": "red",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.5,
+         "d": 0.0,
+         "lamba": 0.375,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Time ke tukde",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 1,
+         "ikai": "s",
+         "ank": 1,
+         "mota": 2,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "dy": 25,
+        "jod": {
+         "shuru": "{Chord.beech} - {Chord.gap} / 2",
+         "lambai": "{Chord.gap}"
+        }
+       }
+      ]
+     },
+     "v = v₀ + at ka board": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 0.925
+        },
+        "x": 50.0,
+        "y": 12.11
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 32.67
+       },
+       {
+        "naam": "Naam ka dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "v₀",
+         "neeche": "shuruaati velocity (v-zero, v-naught)",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 72.46
+       },
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "v = v₀ + at",
+         "panktiyan": 5,
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "p5": "",
+         "p6": "",
+         "p7": "",
+         "p8": "",
+         "chaudai": 80,
+         "dikhe": 0,
+         "size": 0.63,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 62.08
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 3,
+         "naam": "v₀",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "33": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "meter ka nishaan"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "meter ka nishaan"
+      }
+     ],
+     "34": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 0.5
+       },
+       "shabd": "theek aadha"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "lagaataar"
+      }
+     ],
+     "1": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "x–t graph"
+      }
+     ],
+     "2": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "ek-ek hissa"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "teen chhote"
+      },
+      {
+       "likho": "x–t graph",
+       "par": "Graph ke axes",
+       "shabd": "x–t graph"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Har"
+      },
+      {
+       "chamke": "Graph ke axes: y axis",
+       "shabd": "vertical axis par x"
+      }
+     ],
+     "5": [
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "Horizontal axis par t"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "corner mein 0"
+      }
+     ],
+     "7": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yaad"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tangent ki slope"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tangent ki slope"
+      },
+      {
+       "likho": "x–t par tangent ka slope = us pal ki v",
+       "par": "Tangent: sira",
+       "shabd": "tangent ki slope"
+      }
+     ],
+     "8": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Positive a"
+      }
+     ],
+     "9": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Iska"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "sabse nichle point"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 0.5
+       },
+       "shabd": "is"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 5.5
+       },
+       "shabd": "tangent chalao"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "shuru mein slope minus"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "badh rahi hai ya ghat rahi"
+      },
+      {
+       "likho": "v ?",
+       "par": "Tangent: sira",
+       "shabd": "badh rahi hai ya ghat rahi"
+      }
+     ],
+     "12": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Velocity"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Velocity badh rahi"
+      },
+      {
+       "likho": "a +",
+       "par": "Tangent: sira",
+       "shabd": "acceleration plus"
+      }
+     ],
+     "13": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Dekho"
+      },
+      {
+       "likho": "curves upward",
+       "par": "Curve: sira",
+       "shabd": "curves upward"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "acceleration plus"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "position-time graph"
+      }
+     ],
+     "14": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Negative a"
+      }
+     ],
+     "15": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "sabse oonche point"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yahan"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 0.5,
+        "dikhe": 1
+       },
+       "shabd": "yahan"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 3.0
+       },
+       "shabd": "plus se zero"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 5.5
+       },
+       "shabd": "phir minus"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Velocity ghat rahi"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "neeche ki taraf curve"
+      },
+      {
+       "likho": "a −",
+       "par": "Tangent: sira",
+       "shabd": "acceleration minus"
+      },
+      {
+       "likho": "curves downward",
+       "par": "Curve: sira",
+       "shabd": "neeche ki taraf curve"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": null
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": null
+      }
+     ],
+     "25": [
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Curve"
+      }
+     ],
+     "19": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "a = 0"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "yeh"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 0.5,
+        "dikhe": 1
+       },
+       "shabd": "yeh"
+      },
+      {
+       "badlo": "Tangent",
+       "maan": {
+        "gap": 3.5
+       },
+       "shabd": "har jagah ek jaisi"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Slope na badle"
+      },
+      {
+       "likho": "slope same → v same → a = 0",
+       "par": "Curve: sira",
+       "shabd": "Slope na badle"
+      }
+     ],
+     "27": [
+      {
+       "badlo": "Car ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "badal bhi sakta"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "badal bhi sakta"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "car mein"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "car mein"
+      }
+     ],
+     "28": [
+      {
+       "badlo": "Car ke axes",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": 23.0,
+        "hat_y": -5.642,
+        "size": 1,
+        "chaudai": 64
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "sirf woh motion"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "gap": 1.0
+       },
+       "shabd": "barabar time"
+      },
+      {
+       "badlo": "Time ke tukde",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "barabar time"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "likho": "✓ sirf yahi nahi",
+       "par": "Time ke tukde",
+       "shabd": "har poore second"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Chord",
+       "maan": {
+        "gap": 0.5
+       },
+       "shabd": "Har aadhe second"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "gap": 0.1
+       },
+       "shabd": "usse bhi chhote"
+      }
+     ],
+     "31": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "constant acceleration"
+      }
+     ],
+     "32": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aisi"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "gap": 2.0
+       },
+       "shabd": "Aisi"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kisi bhi interval"
+      },
+      {
+       "badlo": "Chord",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "usi constant value"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "t = 0"
+      },
+      {
+       "likho": "t = 0",
+       "par": "Ghadi",
+       "shabd": "t = 0"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "v₀"
+      },
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "shuruaati velocity"
+      }
+     ],
+     "37": [
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "hat_y": -6.216,
+        "size": 0.63
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "t = 0 par v₀, t par v",
+        "roshan_p": 1
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity v"
+      },
+      {
+       "likho": "v",
+       "par": "Ghadi",
+       "shabd": "t time baad"
+      }
+     ],
+     "38": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Average"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": -6.03,
+        "size": 0.954,
+        "chaudai": 84
+       },
+       "shabd": "Average"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "ā = (v − v₀)/(t − 0)",
+        "roshan_p": 2
+       },
+       "shabd": "v minus v₀"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "t minus 0"
+      }
+     ],
+     "39": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "ā hi a"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p3": "ā = a  ⇒  v − v₀ = at",
+        "roshan_p": 3
+       },
+       "shabd": "a into t"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "dono taraf v₀ jodo"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p4": "v = v₀ + at",
+        "roshan_p": 4
+       },
+       "shabd": "v₀ plus at"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "at ka matlab"
+      }
+     ],
+     "42": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 4
+       },
+       "shabd": "at ka matlab yeh"
+      }
+     ],
+     "43": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": -5.659,
+        "size": 0.925,
+        "chaudai": 80
+       },
+       "shabd": "a"
+      },
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "har second velocity ka change"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "har second velocity ka change"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p5": "a = har second ka change;  at = t second ka kul change",
+        "roshan_p": 5
+       },
+       "shabd": "t second mein kul change"
+      }
+     ],
+     "44": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Unit"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Unit"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "ā = (v − v₀)/(t − 0)",
+        "p2": "ā = a  ⇒  v − v₀ = at",
+        "p3": "v = v₀ + at",
+        "p4": "a = har second ka change;  at = t second ka kul change",
+        "p5": "m s⁻² × s = m s⁻¹"
+       },
+       "shabd": "yaani metre per second"
+      }
+     ],
+     "45": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "sign ke saath"
+      }
+     ],
+     "46": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "a"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "a"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p5": "a − ⇒ at − ⇒ v < v₀",
+        "roshan_p": 5
+       },
+       "shabd": "a minus ho"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "v₀ se kam"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "abhi hamari upar dhakeli gend"
+      }
+     ],
+     "47": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": -6.795,
+        "size": 1,
+        "chaudai": 84
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "aakhri velocity"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "ā = a  ⇒  v − v₀ = at",
+        "p2": "v = v₀ + at",
+        "p3": "a = har second ka change;  at = t second ka kul change",
+        "p4": "a − ⇒ at − ⇒ v < v₀",
+        "p5": "aakhri velocity = shuru ki velocity + kul badlav (sirf constant a ke liye)"
+       },
+       "shabd": "kul badlav"
+      }
+     ],
+     "48": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "acceleration constant"
+      }
+     ]
+    }
+   },
+   "bane": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    14,
+    19,
+    27,
+    35,
+    37,
+    41,
+    42,
+    45,
+    46,
+    47
+   ],
+   "baaki": {
+    "7": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "8": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "9": [
+     "'neeche aata': Curve up to '3 s': code cannot read how far",
+     "'upar jaata': Curve up to '6 s': code cannot read how far",
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "10": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "11": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "12": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "13": [
+     "'katori ki tarah': Katori is not among this world's things",
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "15": [
+     "'upar jaata': Curve up to '3 s': code cannot read how far",
+     "'ulti katori': Katori is not among this world's things",
+     "nahi dikha: upar_gend ka ucchtam (4.5) screen par kahin padha nahi jaata",
+     "nahi dikha: upar_gend ka rukna (3) screen par kahin padha nahi jaata",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other"
+    ],
+    "16": [
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "17": [
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "18": [
+     "'position badhti': Gend is not among this world's things",
+     "'ek pal rukti': Gend is not among this world's things",
+     "'position ghatne': Gend is not among this world's things",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "20": [
+     "'seedhi chadhti line': Curve up to '4 s': code cannot read how far",
+     "galat cheez: farsh_gend pucha hai, par screen par upar_gend hai",
+     "Tangent leaves the picture"
+    ],
+    "21": [
+     "'chikne farsh': Gend is not among this world's things",
+     "Tangent leaves the picture"
+    ],
+    "22": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "25": [
+     "'position': Gend is not among this world's things",
+     "'time ke saath': Curve up to '6 s': code cannot read how far",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other"
+    ],
+    "26": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "28": [
+     "v–t line leaves the picture"
+    ],
+    "29": [
+     "v–t line leaves the picture"
+    ],
+    "30": [
+     "v–t line leaves the picture"
+    ],
+    "31": [
+     "v–t line leaves the picture"
+    ],
+    "32": [
+     "nahi dikha: girti_gend ka ausat_a (1) screen par kahin padha nahi jaata",
+     "v–t line leaves the picture"
+    ],
+    "33": [
+     "'theek ek metre per second': Meter ka nishaan up to '+3 m s⁻¹, t = 3 s': code cannot read how far",
+     "'meter ka nishaan': 'patri par nishaan 0 par, ghadi chalu' asks for Ghadi and it is not on the screen"
+    ],
+    "34": [
+     "'theek aadha': 'ghadi 0.5 s, nishaan aadha khaana' asks for Ghadi and it is not on the screen"
+    ],
+    "36": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "38": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "39": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "40": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "43": [
+     "'har second velocity ka change': Meter ka nishaan from 'v₀': code cannot read where from",
+     "Velocity meter: 'v (m s⁻¹)' and Meter ka nishaan: 'v₀' stand on each other"
+    ],
+    "44": [
+     "'metre per second square into second': say in tak the very line that is written on Formula board, not 'm s⁻² × s, ek s kat-ta hai'"
+    ],
+    "48": [
+     "'seedhe nahi laga sakte': Curve is not among this world's things"
+    ]
+   },
+   "naapne": 46
+  },
+  "h2-3f": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Upar gend ka naap": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Ramp ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 5,
+         "kadam": 1,
+         "naam": "ramp par x, upar + (m)",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 36.0,
+        "y": 30.68
+       },
+       {
+        "naam": "Velocity ank",
+        "card": "naap.ank",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 0.881,
+         "aks": 2.4
+        },
+        "x": 83.0,
+        "y": 44.33
+       },
+       {
+        "naam": "Gend",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Ramp ki rekha"
+       }
+      ]
+     },
+     "Velocity meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 3,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 55.68
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "v",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       }
+      ]
+     },
+     "Velocity ka teer": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Direction ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -5,
+         "tak": 5,
+         "kadam": 1,
+         "naam": "ramp ke saath (upar +)",
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -1,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       },
+       {
+        "naam": "Acceleration teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -1,
+         "naam": "a",
+         "ikai": "m s⁻²",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       }
+      ]
+     },
+     "Upar gend ki table": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 0.776,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 25.46
+       },
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "Upar dhakeli gend",
+         "panktiyan": 3,
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "chaudai": 80,
+         "dikhe": 0,
+         "size": 0.776,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 65.91
+       },
+       {
+        "naam": "Upar gend ki table",
+        "card": "naap.talika",
+        "maan": {
+         "naam": "t | v",
+         "ikai": "s | m s⁻¹",
+         "p1": "1 | 2",
+         "p2": "2 | 1",
+         "p3": "3 | 0",
+         "p4": "5 | −2",
+         "chaudai": 80,
+         "aks": 2.1,
+         "dikhe": 0,
+         "size": 0.774,
+         "unchai": 4.6
+        },
+        "x": 50.0,
+        "y": 70.12
+       }
+      ]
+     },
+     "v–t graph (a)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 6,
+         "x_kadam": 1,
+         "y_se": -4,
+         "y_tak": 12,
+         "y_kadam": 2,
+         "x_naam": "t",
+         "y_naam": "v",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 36.0
+       },
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -4,
+         "tak": 12,
+         "kadam": 2,
+         "naam": "v",
+         "chaudai": 26,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 44.44
+       },
+       {
+        "naam": "Car ki sadak",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 40,
+         "kadam": 10,
+         "naam": "x",
+         "chaudai": 26,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 46.82
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 5,
+         "naam": "(a)",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Zero ki line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0,
+         "naam": "v = 0",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Tooti lakeer",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 5,
+         "naam": "t",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tooti lakeer v",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 10,
+         "naam": "v",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Car",
+        "card": "naap.gaadi",
+        "maan": {
+         "maan": 0,
+         "disha": 1,
+         "naam": "Car",
+         "dikhe": 0
+        },
+        "par": "Car ki sadak",
+        "chaal": {
+         "maan": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           5.0,
+           37.5,
+           10.0
+          ],
+          [
+           12.0,
+           107.5,
+           10.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "v–t graph (b)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3,
+         "x_kadam": 1,
+         "y_se": -4,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t",
+         "y_naam": "v",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 2,
+         "naam": "(b)",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Zero ki line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0,
+         "naam": "v = 0",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Tooti lakeer",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 2,
+         "naam": "t",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tooti lakeer v",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 1,
+         "naam": "v",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "v–t graph (c)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3,
+         "x_kadam": 1,
+         "y_se": -4,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t",
+         "y_naam": "v",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.62
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 2,
+         "naam": "(c)",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Zero ki line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0,
+         "naam": "v = 0",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -1,
+         "naam": "−v₀",
+         "bina_sign": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Doosra velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -3,
+         "naam": "−v",
+         "bina_sign": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "3": [
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plus 3 metre per second"
+      }
+     ],
+     "40": [
+      {
+       "likho": "a = −1 m s⁻²",
+       "par": "Velocity ank",
+       "shabd": "wahi minus 1 metre per second square"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "3 second par nishaan zero"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "3 second par nishaan zero"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -1.0
+       },
+       "shabd": "4 second par minus 1"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "minus 2 par"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "nishaan"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -1.0
+       },
+       "shabd": "zero ko paar"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "neeche chala gaya"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "minus 1 se minus 2, minus 3"
+      },
+      {
+       "chamke": "Meter ka nishaan",
+       "shabd": "zero se door"
+      },
+      {
+       "likho": "tez",
+       "par": "Meter ka nishaan",
+       "shabd": "tez ho rahi"
+      }
+     ],
+     "44": [
+      {
+       "badlo": "Direction ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sirf direction"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sirf direction"
+      },
+      {
+       "chamke": "Acceleration teer",
+       "shabd": "sirf direction"
+      },
+      {
+       "likho": "minus = direction",
+       "par": "Acceleration teer",
+       "shabd": "sirf direction"
+      }
+     ],
+     "45": [
+      {
+       "chamke": "Acceleration teer",
+       "shabd": "acceleration bhi neeche"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "gend bhi neeche ki taraf"
+      }
+     ],
+     "46": [
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "aur tez"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Ghadi usi pal"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "v₀ = +3 m s⁻¹,  a = −1 m s⁻²",
+        "roshan_p": 1
+       },
+       "shabd": "Ghadi"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "minus 1 metre per second square"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": -16.47,
+        "size": 0.774
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "v = (3 m s⁻¹) − (1 m s⁻²) × t",
+        "roshan_p": 2
+       },
+       "shabd": "3 minus 1 into t"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "t ko second mein"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "v metre per second"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 0
+       },
+       "shabd": "Isse"
+      },
+      {
+       "badlo": "Upar gend ki table",
+       "maan": {
+        "roshan_k": 1,
+        "dikhe": 1
+       },
+       "shabd": "1 second par velocity 2"
+      },
+      {
+       "badlo": "Upar gend ki table",
+       "maan": {
+        "roshan_p": 0
+       },
+       "shabd": "2 second par 1"
+      },
+      {
+       "badlo": "Upar gend ki table",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "3 second par zero"
+      }
+     ],
+     "7": [
+      {
+       "badlo": "Upar gend ki table",
+       "maan": {
+        "roshan_p": 0,
+        "roshan_k": 0
+       },
+       "shabd": "Ab"
+      }
+     ],
+     "8": [
+      {
+       "badlo": "Upar gend ki table",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "5"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p3": "v = 3 − 5 = −2 m s⁻¹",
+        "roshan_p": 3
+       },
+       "shabd": "minus 2 metre per second"
+      }
+     ],
+     "13": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity–time graph"
+      }
+     ],
+     "14": [
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "ek-ek hissa"
+      }
+     ],
+     "15": [
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "chaar graph"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "(a), (b), (c), (d)"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Har"
+      },
+      {
+       "chamke": "Graph ke axes: y axis",
+       "shabd": "vertical axis velocity"
+      },
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "horizontal axis time"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "corner mein 0"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Wahan"
+      },
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "zero velocity ki line"
+      },
+      {
+       "chamke": "Zero ki line",
+       "shabd": "zero velocity ki line"
+      },
+      {
+       "likho": "+",
+       "par": "Zero ki line",
+       "shabd": "upar velocity plus"
+      },
+      {
+       "likho": "−",
+       "par": "Zero ki line",
+       "shabd": "upar velocity plus"
+      }
+     ],
+     "19": [
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": -13.0,
+        "hat_y": 4.837,
+        "chaudai": 54
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity meter ka hi zero"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Chaaron"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": 0.0,
+        "hat_y": 0.0,
+        "chaudai": 64
+       },
+       "shabd": "Chaaron"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Chaaron graph seedhi line"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "acceleration constant"
+      },
+      {
+       "likho": "a constant → seedhi line",
+       "par": "v–t line: sira",
+       "shabd": "acceleration constant"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Graph"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Graph (a)"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Line"
+      },
+      {
+       "likho": "v₀",
+       "par": "v–t line: sira",
+       "shabd": "v₀ se shuru"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Tooti lakeer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Tooti hui lines"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "Tooti lakeer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Kuch"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "hat_x": -13.0,
+        "hat_y": 4.837,
+        "chaudai": 54
+       },
+       "shabd": "Kuch"
+      },
+      {
+       "badlo": "Car",
+       "maan": {
+        "maan": 37.5
+       },
+       "shabd": "Kuch"
+      },
+      {
+       "badlo": "Car ki sadak",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "acceleration ek jaisa"
+      },
+      {
+       "badlo": "Car",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "acceleration ek jaisa"
+      }
+     ],
+     "27": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "graph (b)"
+      }
+     ],
+     "28": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plus direction"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "acceleration minus"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Line"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "v₀ se shuru"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Dono"
+      },
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Dono velocity plus"
+      },
+      {
+       "chamke": "Zero ki line",
+       "shabd": "Dono velocity plus"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "baad wali chhoti"
+      }
+     ],
+     "31": [
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yeh"
+      }
+     ],
+     "32": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kahani palat"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kahani palat"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "acceleration bhi minus"
+      }
+     ],
+     "33": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Line"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "−v₀ se shuru"
+      }
+     ],
+     "34": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Ek"
+      },
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "zero se door"
+      },
+      {
+       "chamke": "Zero ki line",
+       "shabd": "zero se door"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Ruko"
+      },
+      {
+       "likho": "?",
+       "par": "v–t line: sira",
+       "shabd": "pehle khud socho"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "tez ho rahi"
+      },
+      {
+       "likho": "tez",
+       "par": "v–t line: sira",
+       "shabd": "tez ho rahi"
+      }
+     ],
+     "37": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Line"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "zero se door"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "zyada door"
+      },
+      {
+       "likho": "size badha → tez",
+       "par": "Velocity teer",
+       "shabd": "size badh raha"
+      }
+     ],
+     "42": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": null
+      }
+     ]
+    }
+   },
+   "bane": [
+    5,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    27,
+    28,
+    30,
+    32,
+    34,
+    35,
+    36,
+    41,
+    44,
+    46
+   ],
+   "baaki": {
+    "3": [
+     "'dhakka khatam': Gend up to 'ramp ka nichla sira se thoda upar': code cannot read how far",
+     "'plus 3 metre per second': 'gend ke paas: v = +3 m s⁻¹' asks for Gend and it is not on the screen"
+    ],
+    "4": [
+     "'v₀ plus 3': say in tak the very line that is written on Formula board, not 'board: v₀ = +3 m s⁻¹'"
+    ],
+    "6": [
+     "'ek pal ruk gayi': Gend is not among this world's things"
+    ],
+    "7": [
+     "'5 second par': say in tak which box, row or column is meant on Upar gend ki table, not 'table ki 5 s wali pankti, v ka khaana khaali chamke; ruk'"
+    ],
+    "8": [
+     "'3 minus 5': say in tak the very line that is written on Formula board, not 'pankti: v = 3 − 5'"
+    ],
+    "10": [
+     "nahi dikha: upar_gend ka v (-1) screen par kahin padha nahi jaata",
+     "'3 second par nishaan zero': 'ghadi 3 s, nishaan 0' asks for Ghadi and it is not on the screen",
+     "'4 second par minus 1': 'ghadi 4 s, nishaan −1' asks for Ghadi and it is not on the screen",
+     "'minus 2 par': 'ghadi 5 s, nishaan −2' asks for Ghadi and it is not on the screen"
+    ],
+    "22": [
+     "'v tak chadh': v–t line up to '5 s': code cannot read how far",
+     "galat cheez: car2 pucha hai, par screen par upar_gend hai"
+    ],
+    "26": [
+     "'aage ki taraf hi tez': v–t line up to '5 s': code cannot read how far"
+    ],
+    "29": [
+     "'v tak utarti': v–t line up to '2 s': code cannot read how far",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "31": [
+     "'upar dhakeli gend': Gend is not among this world's things",
+     "'3 se 1 metre per second': v–t line up to '2 s': code cannot read how far"
+    ],
+    "33": [
+     "'aur neeche utar': v–t line up to '2 s': code cannot read how far",
+     "galat cheez: neeche_gend pucha hai, par screen par upar_gend hai",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "37": [
+     "'zero se door': 'line ka neeche jaana zero ki line se door chamke' asks for Zero ki line and it is not on the screen"
+    ],
+    "40": [
+     "'minus 1 se minus 2': Velocity ank up to '−2 m s⁻¹': code cannot read how far",
+     "'phir minus 3': Velocity ank up to '−3 m s⁻¹': code cannot read how far",
+     "galat cheez: neeche_gend pucha hai, par screen par upar_gend hai"
+    ],
+    "42": [
+     "'Aksar hum sochte': Gend is not among this world's things",
+     "'dheema hona': Gend is not among this world's things"
+    ],
+    "45": [
+     "Velocity teer: 'v = −1 m s⁻¹' and Acceleration teer: 'a = −1 m s⁻²' stand on each other"
+    ]
+   },
+   "naapne": 37
+  },
+  "h2-3g": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Velocity meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       }
+      ]
+     },
+     "Velocity ka teer": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Direction ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -4,
+         "tak": 4,
+         "kadam": 1,
+         "naam": "ramp ke saath",
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Velocity teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 2,
+         "naam": "v",
+         "ikai": "m s⁻¹",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       },
+       {
+        "naam": "Acceleration teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -1,
+         "naam": "a",
+         "ikai": "m s⁻²",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Direction ki rekha"
+       }
+      ]
+     },
+     "v–t graph (c)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3,
+         "x_kadam": 1,
+         "y_se": -4,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": -1,
+         "x2": 2,
+         "y2": -3,
+         "kone": 2,
+         "tak": 2,
+         "naam": "upar +",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Palti line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 1,
+         "x2": 2,
+         "y2": 3,
+         "kone": 2,
+         "tak": 2,
+         "naam": "neeche +",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.0,
+           -3.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "v–t graph (d)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 6,
+         "x_kadam": 1,
+         "y_se": -3,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 5,
+         "naam": "(d)",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Zero ki line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0,
+         "naam": "v = 0",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "t₁",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "t₁",
+         "ank": 1,
+         "maan": 3.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "uncha": "(0) + {t₁.maan} * ((3) + {t₁.maan} * ((-0.5) + {t₁.maan} * (0)))"
+        },
+        "chaal": {
+         "maan": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tooti lakeer",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 5,
+         "naam": "t₂",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -6.0,
+           -6.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Tooti lakeer v",
+        "card": "naap.leti",
+        "maan": {
+         "maan": -2,
+         "naam": "−v",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Tikona",
+        "card": "naap.tikona",
+        "maan": {
+         "x1": 2.5,
+         "y1": 0.5,
+         "x2": 3.5,
+         "y2": -0.5,
+         "aage_naam": "Δt",
+         "upar_naam": "Δv",
+         "aage_ikai": "s",
+         "upar_ikai": "m s⁻¹",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "Ulti ginti ka hisaab": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity ank",
+        "card": "naap.ank",
+        "maan": {
+         "maan": -3,
+         "naam": "v (neeche +)",
+         "ikai": "m s⁻¹",
+         "dikhe": 0,
+         "size": 1,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Ghadi",
+        "card": "naap.ghadi",
+        "maan": {
+         "pal": 0,
+         "naam": "t",
+         "dikhe": 0,
+         "size": 0.696,
+         "aks": 2.4
+        },
+        "x": 50.0,
+        "y": 23.33
+       },
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "Neeche ki taraf +",
+         "panktiyan": 4,
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 51.36
+       }
+      ]
+     }
+    },
+    "lines": {
+     "9": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "meter"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "meter"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 0.0
+       },
+       "shabd": "plus 3 se neeche"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "bina ruke"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "ank": 0
+       },
+       "shabd": "us"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 0.1
+       },
+       "shabd": "us"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 0.0
+       },
+       "shabd": "ek pal pehle woh plus"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -0.1
+       },
+       "shabd": "minus hogi"
+      },
+      {
+       "likho": "+",
+       "par": "Meter ka nishaan",
+       "shabd": "ek pal pehle woh plus"
+      },
+      {
+       "likho": "−",
+       "par": "Meter ka nishaan",
+       "shabd": "minus hogi"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -1.0
+       },
+       "shabd": "hamare"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "zero se door"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "zero ki taraf"
+      },
+      {
+       "likho": "tez",
+       "par": "Meter ka nishaan",
+       "shabd": "zero se door"
+      },
+      {
+       "likho": "dheemi",
+       "par": "Meter ka nishaan",
+       "shabd": "zero ki taraf"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Direction ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tez ho rahi hai ya dheemi"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "tez ho rahi hai ya dheemi"
+      },
+      {
+       "likho": "✕ tez?",
+       "par": "Acceleration teer",
+       "shabd": "sign akela nahi"
+      },
+      {
+       "likho": "✕ dheemi?",
+       "par": "Acceleration teer",
+       "shabd": "sign akela nahi"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek hi direction"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": 2.0
+       },
+       "shabd": "ulti direction"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "maan": -1.0
+       },
+       "shabd": "dono"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "maan": -3.0
+       },
+       "shabd": "tez hoti"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "maan": 1.0
+       },
+       "shabd": "dheemi"
+      }
+     ],
+     "38": [
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 0,
+        "maan": -3.0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plus acceleration"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity minus"
+      },
+      {
+       "badlo": "Velocity teer",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "ulti direction"
+      }
+     ],
+     "30": [],
+     "1": [],
+     "3": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "v₀ se shuru"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "v₀ se shuru"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "t₁",
+       "maan": {
+        "ank": 0
+       },
+       "shabd": "t₁"
+      },
+      {
+       "badlo": "t₁",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "t₁"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "time axis ko kaat-ti"
+      },
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "velocity zero"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Zero ki line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Phir"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Phir"
+      },
+      {
+       "badlo": "Tooti lakeer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "−v tak pahunchti"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Tooti lakeer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Yaani"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "0 se t₁ tak"
+      }
+     ],
+     "8": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Hamare"
+      },
+      {
+       "likho": "3 s",
+       "par": "v–t line: sira",
+       "shabd": "3 second"
+      },
+      {
+       "likho": "−2 m s⁻¹",
+       "par": "v–t line: sira",
+       "shabd": "velocity minus 2"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "direction reverse"
+      },
+      {
+       "badlo": "Tikona",
+       "maan": {
+        "dikhe": 1,
+        "ank": 0
+       },
+       "shabd": "slope nahi badalti"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": null
+      }
+     ],
+     "14": [
+      {
+       "badlo": "Tikona",
+       "maan": {
+        "ank": 0
+       },
+       "shabd": "line ka jhukaav"
+      }
+     ],
+     "32": [
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ab minus"
+      }
+     ],
+     "33": [
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      }
+     ],
+     "34": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "a +",
+        "roshan_p": 1
+       },
+       "shabd": "Iske"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sign plus"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "Δv = (−2) − (−3)",
+        "roshan_p": 2
+       },
+       "shabd": "baad wala minus pehle wala"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p2": "Δv = (−2) − (−3) = +1 m s⁻¹"
+       },
+       "shabd": "plus 1 metre per second"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": 6.998,
+        "size": 0.696,
+        "chaudai": 80
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "pal": 1.0,
+        "dikhe": 1
+       },
+       "shabd": "ek second mein"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p3": "Δt = 1 s  ⇒  a = +1 m s⁻²",
+        "roshan_p": 3
+       },
+       "shabd": "plus 1 metre per second square"
+      }
+     ],
+     "37": [
+      {
+       "badlo": "Ghadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Uski"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "hat_y": 0.045,
+        "size": 1
+       },
+       "shabd": "Uski"
+      },
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "hat_y": -20.908
+       },
+       "shabd": "Uski"
+      },
+      {
+       "badlo": "Velocity ank",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "speed ghat rahi"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p4": "speed 3 → 2 m s⁻¹: dheemi",
+        "roshan_p": 4
+       },
+       "shabd": "3 se 2 metre per second"
+      }
+     ]
+    }
+   },
+   "bane": [
+    9,
+    20,
+    23,
+    34,
+    35,
+    36,
+    37
+   ],
+   "baaki": {
+    "1": [
+     "'t₁ tak plus direction': v–t line up to '3 s': code cannot read how far",
+     "'laut jaati': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka rukna (3) screen par kahin padha nahi jaata",
+     "the voice names t₁ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "3": [
+     "'neeche utarti': v–t line up to '3 s': code cannot read how far",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "4": [
+     "Graph ke axes: 't (s)' and Zero ki line: 'v = 0 = 0 m/s' stand on each other",
+     "t₁ leaves the picture"
+    ],
+    "5": [
+     "'axis ke neeche': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka v (-2) screen par kahin padha nahi jaata",
+     "t₁ leaves the picture"
+    ],
+    "6": [
+     "t₁ leaves the picture"
+    ],
+    "8": [
+     "t₁ leaves the picture"
+    ],
+    "10": [
+     "nahi dikha: upar_gend ka a (-1) screen par kahin padha nahi jaata",
+     "t₁ leaves the picture"
+    ],
+    "11": [
+     "'pehle, beech mein aur baad mein': Acceleration teer is not among this world's things",
+     "'wahi rehta': Acceleration teer is not among this world's things",
+     "t₁ leaves the picture"
+    ],
+    "14": [
+     "'wahi minus 1': Acceleration teer is not among this world's things",
+     "t₁ leaves the picture"
+    ],
+    "17": [
+     "'ek pal pehle woh plus': Meter ka nishaan goes 0.1 on a scale 6 long: it is not seen to move; let it go farther, or give it a nearer scale",
+     "'minus hogi': Meter ka nishaan goes 0.1 on a scale 6 long: it is not seen to move; let it go farther, or give it a nearer scale"
+    ],
+    "21": [
+     "Velocity teer: 'v = 2 m s⁻¹' and Acceleration teer: 'a = −1 m s⁻²' stand on each other"
+    ],
+    "22": [
+     "Velocity teer: 'v = 2 m s⁻¹' and Acceleration teer: 'a = 1 m s⁻²' stand on each other"
+    ],
+    "24": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "25": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "26": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "27": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "28": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "30": [
+     "'velocity bhi plus': Gend is not among this world's things",
+     "'(a) jaisi dikhne': v–t line up to 'Palti line': code cannot read how far"
+    ],
+    "32": [
+     "'minus 3 se minus 2': Velocity ank up to '−2 m s⁻¹': code cannot read how far"
+    ],
+    "33": [
+     "'sign kya hai': say in tak the very line that is written on Formula board, not 'sawaal-patti: a ka sign? speed?; ruk'"
+    ],
+    "38": [
+     "Velocity teer: 'v = −2 m s⁻¹' and Acceleration teer: 'a = 1 m s⁻²' stand on each other"
+    ]
+   },
+   "naapne": 28
+  },
+  "h2-3h": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Farsh ka v–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 7,
+         "x_kadam": 1,
+         "y_se": -3,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 3,
+         "x2": 4,
+         "y2": 3,
+         "x3": 4,
+         "y3": -2,
+         "x4": 7,
+         "y4": -2,
+         "kone": 4,
+         "tak": 4,
+         "naam": "farsh ki gend",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -7.0,
+           -7.0,
+           1.0
+          ],
+          [
+           14.0,
+           14.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Area ka rectangle",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": 3,
+         "m": 0,
+         "se": 0,
+         "tak": 0,
+         "naam": "+12 m",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Neeche ka area",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": -2,
+         "m": 0,
+         "se": 4,
+         "tak": 4,
+         "naam": "−6 m",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "Area wala figure (Fig. 2.4)": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 5,
+         "y_se": 0,
+         "y_tak": 4,
+         "x_naam": "t",
+         "y_naam": "v",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "x_kadam": 0.5,
+         "y_kadam": 0.5,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 3,
+         "naam": "u",
+         "ikai": "m s⁻¹",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "T",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 4,
+         "naam": "T",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -5.0,
+           -5.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Area ka rectangle",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": 3,
+         "m": 0,
+         "se": 0,
+         "tak": 0,
+         "naam": "area = u × T = uT",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "Curve ke neeche pattiyan": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "x_kadam": 2,
+         "y_se": 0,
+         "y_tak": 30,
+         "y_kadam": 10,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 2.5,
+         "d": -0.07407407407407407,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Pattiyan",
+        "card": "naap.kshetra",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "tukde": 10,
+         "naam": "pattiyan",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "9": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "v–t graph banao"
+      },
+      {
+       "likho": "farsh ki direction +",
+       "par": "Graph ke axes",
+       "shabd": "direction ko plus"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "horizontal line"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "horizontal line"
+      },
+      {
+       "likho": "leti line",
+       "par": "v–t line",
+       "shabd": "horizontal line"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "0"
+      },
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "height 3"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "width 4"
+      }
+     ],
+     "12": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "length into breadth"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "3 into 4"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "12 hua"
+      }
+     ],
+     "13": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "yahi 12"
+      }
+     ],
+     "14": [
+      {
+       "likho": "✕ sanyog?",
+       "par": "Area ka rectangle",
+       "shabd": "sanyog nahi"
+      }
+     ],
+     "15": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "curve ke neeche ka area"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "area under the curve"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "displacement batata"
+      }
+     ],
+     "31": [
+      {
+       "likho": "−",
+       "par": "Area ka rectangle",
+       "shabd": "minus gina"
+      }
+     ],
+     "32": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "poora chala hua distance"
+      }
+     ],
+     "34": [],
+     "36": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "minus 6"
+      }
+     ],
+     "39": [
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Deewaar"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "bahut chhota time"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "bahut chhota time"
+      },
+      {
+       "likho": "takkar ka chhota time chhoda",
+       "par": "v–t line",
+       "shabd": "chhod rahe"
+      }
+     ],
+     "40": [
+      {
+       "chamke": "v–t line",
+       "shabd": "ek pal ka nahi"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "thodi der mein"
+      },
+      {
+       "likho": "?",
+       "par": "v–t line",
+       "shabd": "ek pal ka nahi"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "seedha-saada case"
+      },
+      {
+       "likho": "constant velocity u",
+       "par": "Graph ke axes: x axis",
+       "shabd": "constant velocity u"
+      }
+     ],
+     "18": [
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "ek-ek hissa"
+      }
+     ],
+     "19": [
+      {
+       "chamke": "Graph ke axes: y axis",
+       "shabd": "Vertical axis par v"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "yeh u"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "metre per second"
+      }
+     ],
+     "21": [
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "Horizontal axis par t"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "corner ke 0"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Neeche"
+      },
+      {
+       "chamke": "Graph ke axes: x axis",
+       "shabd": "yeh T"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "maan": 4
+       },
+       "shabd": "Velocity har pal u"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "parallel"
+      }
+     ],
+     "24": [
+      {
+       "chamke": "v–t line",
+       "shabd": "time axis ke saath-saath"
+      },
+      {
+       "chamke": "v–t line",
+       "shabd": "ek hi oonchai"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "t"
+      },
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "height u aur base T"
+      },
+      {
+       "likho": "u aur T",
+       "par": "Area ka rectangle",
+       "shabd": "height u aur base T"
+      }
+     ],
+     "26": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "u into T"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "uT"
+      }
+     ],
+     "28": [
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "figure ka naam"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "area under v–t curve"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "calculus"
+      },
+      {
+       "badlo": "Pattiyan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "calculus"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "dx/dt aur dv/dt"
+      },
+      {
+       "likho": "calculus",
+       "par": "Pattiyan",
+       "shabd": "calculus"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "graph curve ho"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Har"
+      },
+      {
+       "chamke": "Pattiyan",
+       "shabd": "chhota rectangle"
+      }
+     ]
+    }
+   },
+   "bane": [
+    9,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    39,
+    40
+   ],
+   "baaki": {
+    "4": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "6": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "7": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "8": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "10": [
+     "'har pal 3': v–t line up to '4 s': code cannot read how far"
+    ],
+    "11": [
+     "'rectangle banta': Area ka rectangle up to '4 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "12": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "13": [
+     "'12 metre ka displacement': Gend is not among this world's things",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "14": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "15": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "16": [
+     "'bahut chhote tukdon': Pattiyan up to '10 tukde': code cannot read how far",
+     "the voice says dx/dt, dv/dt and it is written nowhere",
+     "Curve leaves the picture"
+    ],
+    "25": [
+     "'bhara hua hissa': Area ka rectangle up to 'T': code cannot read how far"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "29": [
+     "'patli vertical pattiyon': Pattiyan up to '20 pattiyan': code cannot read how far",
+     "Curve leaves the picture"
+    ],
+    "30": [
+     "'jodne par': Pattiyan up to '20 pattiyan': code cannot read how far",
+     "nahi dikha: car ka visthapan (175.926) screen par kahin padha nahi jaata",
+     "Curve leaves the picture"
+    ],
+    "31": [
+     "'time axis ke neeche': Area ka rectangle up to '7 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "32": [
+     "'bina sign': Area ka rectangle up to '18 m': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "34": [
+     "'plus 3 metre per second': v–t line up to '4 s': code cannot read how far",
+     "'time axis ke upar': Area ka rectangle up to '4 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "36": [
+     "'axis ke neeche': v–t line up to '7 s': code cannot read how far",
+     "'height minus 2 aur width 3': Area ka rectangle up to '7 s': code cannot read how far",
+     "nahi dikha: farsh_gend ka visthapan (-6) screen par kahin padha nahi jaata",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ]
+   },
+   "naapne": 34
+  },
+  "h2-3i": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Farsh ka naap": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Farsh ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 12,
+         "kadam": 3,
+         "naam": "x (m)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Gend",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0,
+         "naam": "Gend",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Farsh ki rekha"
+       },
+       {
+        "naam": "Δx ki patti",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 12,
+         "naam": "Δx",
+         "ikai": "m",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Farsh ki rekha"
+       },
+       {
+        "naam": "Raaste ki patti",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 12,
+         "naam": "distance",
+         "ikai": "m",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Farsh ki rekha"
+       }
+      ]
+     },
+     "Farsh ka v–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 7,
+         "x_kadam": 1,
+         "y_se": -3,
+         "y_tak": 4,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.62
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 3,
+         "x2": 4,
+         "y2": 3,
+         "x3": 4,
+         "y3": -2,
+         "x4": 7,
+         "y4": -2,
+         "kone": 4,
+         "tak": 7,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -7.0,
+           -7.0,
+           1.0
+          ],
+          [
+           14.0,
+           14.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Area ka rectangle",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": 3,
+         "m": 0,
+         "se": 0,
+         "tak": 4,
+         "naam": "+12 m",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Neeche ka area",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": -2,
+         "m": 0,
+         "se": 4,
+         "tak": 7,
+         "naam": "−6 m",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     },
+     "Unit ka board": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Naam ka dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "DIMENSIONS",
+         "neeche": "length se, time se, ya dono se bani",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Formula board",
+        "card": "naap.board",
+        "maan": {
+         "naam": "Unit",
+         "panktiyan": 4,
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "chaudai": 84,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 50.0
+       }
+      ]
+     }
+    },
+    "lines": {
+     "12": [
+      {
+       "badlo": "Farsh ki rekha",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aur"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "dikhe": 1,
+        "naam": ""
+       },
+       "shabd": "aur"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 12.0
+       },
+       "shabd": "ek hi direction"
+      },
+      {
+       "likho": "distance = |Δx|",
+       "par": "Gend",
+       "shabd": "Δx ka size"
+      }
+     ],
+     "13": [
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 0.0,
+        "naam": ""
+       },
+       "shabd": "jaise"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 12.0
+       },
+       "shabd": "pehle 4 second"
+      },
+      {
+       "likho": "12 m distance",
+       "par": "Gend",
+       "shabd": "12 metre distance"
+      },
+      {
+       "likho": "+12 m displacement",
+       "par": "Gend",
+       "shabd": "plus 12 metre displacement"
+      }
+     ],
+     "14": [
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 10.0,
+        "naam": "Gend"
+       },
+       "shabd": "dono alag"
+      },
+      {
+       "badlo": "Gend",
+       "maan": {
+        "maan": 6.0
+       },
+       "shabd": "deewaar se lautti gend"
+      },
+      {
+       "badlo": "Farsh ki rekha",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "plus 6 metre"
+      },
+      {
+       "likho": "distance ≠ |Δx|",
+       "par": "Gend",
+       "shabd": "distance 18 metre"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "dono axes ki quantities"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Area ka rectangle",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek area, ek distance ke barabar"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "ek area, ek distance ke barabar"
+      }
+     ],
+     "7": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "oonchai metre nahi"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "metre per second mein"
+      }
+     ],
+     "8": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "chaudai time"
+      },
+      {
+       "likho": "s",
+       "par": "Area ka rectangle",
+       "shabd": "chaudai time"
+      }
+     ],
+     "15": [
+      {
+       "chamke": "Area ka rectangle",
+       "shabd": "Area displacement deta"
+      },
+      {
+       "likho": "area = displacement",
+       "par": "Area ka rectangle",
+       "shabd": "distance nahi"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "length se bani hai"
+      },
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "dimensions"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Naam ka dabba",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Jaise"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "velocity = length ÷ time",
+        "roshan_p": 1
+       },
+       "shabd": "Jaise"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "length bata time"
+      }
+     ],
+     "9": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "oonchai × chaudai = m s⁻¹ × s",
+        "dikhe": 1
+       },
+       "shabd": "oonchai into chaudai"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "metre per second into second"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "",
+        "roshan_p": 0
+       },
+       "shabd": "Second kat jaata"
+      },
+      {
+       "badlo": "Formula board",
+       "maan": {
+        "p1": "= m",
+        "roshan_p": 1
+       },
+       "shabd": "sirf metre"
+      }
+     ]
+    }
+   },
+   "bane": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    15
+   ],
+   "baaki": {
+    "12": [
+     "'Δx ka size': 'raaste ki patti aur Δx ki patti barabar; label: distance = |Δx|' asks for Δx ki patti and it is not on the screen",
+     "'Δx ka size': 'raaste ki patti aur Δx ki patti barabar; label: distance = |Δx|' asks for Raaste ki patti and it is not on the screen"
+    ],
+    "14": [
+     "nahi dikha: farsh_gend ka visthapan (6) screen par kahin padha nahi jaata",
+     "nahi dikha: farsh_gend ka doori (18) screen par kahin padha nahi jaata",
+     "'dono alag': 'gend laute, Δx ki patti aur raaste ki patti alag hone lagein' asks for Δx ki patti and it is not on the screen",
+     "'dono alag': 'gend laute, Δx ki patti aur raaste ki patti alag hone lagein' asks for Raaste ki patti and it is not on the screen",
+     "'plus 6 metre': 'Δx ki patti: +6 m' asks for Δx ki patti and it is not on the screen",
+     "'distance 18 metre': 'raaste ki patti: 18 m; label: distance ≠ |Δx|' asks for Raaste ki patti and it is not on the screen"
+    ]
+   },
+   "naapne": 12
+  },
+  "h2-3j": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Velocity meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Velocity meter",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -3,
+         "tak": 3,
+         "kadam": 1,
+         "naam": "v (m s⁻¹)",
+         "ank": 1,
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Meter ka nishaan",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 3,
+         "naam": "v",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Velocity meter"
+       },
+       {
+        "naam": "Acceleration teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": -1,
+         "naam": "a",
+         "ikai": "m s⁻²",
+         "ank": 1,
+         "dikhe": 0
+        },
+        "par": "Velocity meter",
+        "dy": -6,
+        "jod": {
+         "hat_x": "({Meter ka nishaan.maan} - {Velocity meter.se}) / ({Velocity meter.tak} - {Velocity meter.se}) * {Velocity meter.chaudai} - {Velocity meter.chaudai} / 2"
+        }
+       }
+      ]
+     },
+     "Teen graph ke kink": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "x-t axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 7,
+         "y_se": 0,
+         "y_tak": 14,
+         "x_naam": "t (s)",
+         "y_naam": "x (m)",
+         "chaudai": 54,
+         "unchai": 30,
+         "jaali": 1,
+         "x_kadam": 1.0,
+         "y_kadam": 2,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 37.0,
+        "y": 44.6
+       },
+       {
+        "naam": "v-t axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 12,
+         "y_se": 0,
+         "y_tak": 12,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "x_kadam": 2,
+         "y_kadam": 2,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 36.0
+       },
+       {
+        "naam": "a-t axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 12,
+         "y_se": -0.5,
+         "y_tak": 1.5,
+         "x_naam": "t (s)",
+         "y_naam": "a (m s⁻²)",
+         "chaudai": 28,
+         "unchai": 30,
+         "jaali": 1,
+         "x_kadam": 2,
+         "y_kadam": 0.2,
+         "dikhe": 0,
+         "size": 0.593
+        },
+        "x": 83.0,
+        "y": 64.72
+       },
+       {
+        "naam": "x-t curve",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 0,
+         "x2": 4,
+         "y2": 12,
+         "x3": 7,
+         "y3": 6,
+         "kone": 3,
+         "tak": 7,
+         "naam": "farsh ki gend",
+         "dikhe": 0
+        },
+        "par": "x-t axes",
+        "chaal": {
+         "tak": [
+          [
+           -7.0,
+           -7.0,
+           1.0
+          ],
+          [
+           14.0,
+           14.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Curve",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 5,
+         "x2": 5,
+         "y2": 10,
+         "x3": 12,
+         "y3": 10,
+         "kone": 3,
+         "tak": 12,
+         "dikhe": 0
+        },
+        "par": "v-t axes",
+        "chaal": {
+         "tak": [
+          [
+           -12.0,
+           -12.0,
+           1.0
+          ],
+          [
+           24.0,
+           24.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "a–t line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 1,
+         "x2": 5,
+         "y2": 1,
+         "x3": 5,
+         "y3": 0,
+         "x4": 12,
+         "y4": 0,
+         "kone": 4,
+         "tak": 12,
+         "dikhe": 0
+        },
+        "par": "a-t axes",
+        "chaal": {
+         "tak": [
+          [
+           -12.0,
+           -12.0,
+           1.0
+          ],
+          [
+           24.0,
+           24.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Kink",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "kink",
+         "maan": 5.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "v-t axes",
+        "chaal": {
+         "maan": [
+          [
+           -12.0,
+           -12.0,
+           1.0
+          ],
+          [
+           24.0,
+           24.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Teen gendon ka v–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 5,
+         "x_kadam": 1,
+         "y_se": -3,
+         "y_tak": 3.5,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹), upar +",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 0,
+         "naam": "zor ka dhakka",
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -5.0,
+           -5.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Zero ki line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       },
+       {
+        "naam": "Chhodi gend ki line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 0,
+         "x2": 3,
+         "y2": -3,
+         "kone": 2,
+         "tak": 0,
+         "naam": "chhodi gend",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -5.0,
+           -5.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Halke dhakke ki line",
+        "card": "naap.tukde",
+        "maan": {
+         "x1": 0,
+         "y1": 2,
+         "x2": 2,
+         "y2": 0,
+         "kone": 2,
+         "tak": 0,
+         "naam": "halka dhakka",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -5.0,
+           -5.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Ludhakti gend ka v–t graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 3.5,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 3.5,
+         "y_kadam": 1,
+         "x_naam": "t (s)",
+         "y_naam": "v (m s⁻¹)",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.62
+       },
+       {
+        "naam": "v–t line",
+        "card": "naap.vakra",
+        "maan": {
+         "se": 0,
+         "tak": 0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 3.0,
+         "c": -0.5,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "chaal": {
+         "tak": [
+          [
+           -3.5,
+           -3.5,
+           1.0
+          ],
+          [
+           7.0,
+           7.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Triangle",
+        "card": "naap.kshetra",
+        "maan": {
+         "y0": 0,
+         "m": 1,
+         "se": 0,
+         "tak": 0,
+         "naam": "4.5 m?",
+         "dikhe": 0
+        },
+        "par": "Graph ke axes"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "31": [
+      {
+       "badlo": "Velocity meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aur"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aur"
+      },
+      {
+       "badlo": "Meter ka nishaan",
+       "maan": {
+        "maan": -2.0
+       },
+       "shabd": "zero se guzar kar palat"
+      },
+      {
+       "badlo": "Acceleration teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek pal ke liye bhi nahi badla"
+      }
+     ],
+     "1": [],
+     "2": [
+      {
+       "badlo": "v-t axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "x-t, v-t aur a-t"
+      },
+      {
+       "badlo": "Curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "x-t, v-t aur a-t"
+      },
+      {
+       "badlo": "Kink",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "nukile corner"
+      },
+      {
+       "chamke": "Kink",
+       "shabd": "nukile corner"
+      }
+     ],
+     "32": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek hi slope"
+      },
+      {
+       "badlo": "v–t line",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "ek hi slope"
+      },
+      {
+       "likho": "slope −1 m s⁻²",
+       "par": "v–t line: sira",
+       "shabd": "ek hi slope"
+      }
+     ],
+     "35": [],
+     "36": [],
+     "37": [
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "triangle ka area"
+      },
+      {
+       "badlo": "Triangle",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "triangle ka area"
+      },
+      {
+       "chamke": "Triangle",
+       "shabd": "triangle ka area"
+      }
+     ],
+     "38": [
+      {
+       "chamke": "Triangle",
+       "shabd": "kaun se niyam"
+      }
+     ],
+     "39": [
+      {
+       "chamke": "Triangle",
+       "shabd": "aage hum dekhenge"
+      }
+     ]
+    }
+   },
+   "bane": [
+    2,
+    31,
+    38,
+    39
+   ],
+   "baaki": {
+    "1": [
+     "'graphs ki shakal': Graph ke axes is not among this world's things"
+    ],
+    "3": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "7": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "9": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "10": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "11": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "12": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "13": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "14": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "15": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "16": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "18": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "20": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "21": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "25": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "32": [
+     "'v–t graph par teeno': v–t line up to '3 s': code cannot read how far",
+     "'seedhi lines': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka v (3) screen par kahin padha nahi jaata"
+    ],
+    "35": [
+     "'Motion ki direction ko plus': Plus teer is not among this world's things",
+     "'3 metre per second tak': v–t line up to '3 s': code cannot read how far"
+    ],
+    "36": [
+     "'triangle banta': Triangle up to '3 s': code cannot read how far"
+    ],
+    "37": [
+     "'4.5 metre kyon': Gend is not among this world's things"
+    ]
+   },
+   "naapne": 23
+  }
+ }
+}

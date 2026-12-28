@@ -1,0 +1,1031 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 28,
+   "usage": {
+    "input_tokens": 6234687,
+    "output_tokens": 246472
+   },
+   "minutes": 33.4,
+   "problems": 212,
+   "reply": " maine khud diye aur unka kiska khaali (\"\") rakha:\n- Positive a wala x–t curve: x = 4.5 − 3t + 0.5t².\n- Neeche ki taraf plus lene wali ginti (h2-3g).\n- Aakhri summary mein chhodi gend (0 se) aur halke dhakke wali gend (+2 m/s) ki v–t lines.\n\nModel mein in teeno ke liye apni motion jodi ja sakti hai."
+  },
+  {
+   "round": 1,
+   "turns": 64,
+   "usage": {
+    "input_tokens": 1819149,
+    "output_tokens": 19551
+   },
+   "minutes": 2.6,
+   "problems": 144,
+   "reply": " rejects it, the fix is to take the dates off the screen.\n- **Other soch fixes:**\n  - Added the missing meanings for \"wahi\", \"yahi\", \"isi\" and \"dono\".\n  - Added moments on the missing words.\n  - Changed \"khadi\" to \"vertical\" in the h2-3c game text.\n  - Cut the over-long h2-3c note to under 30 words."
+  },
+  {
+   "round": 2,
+   "turns": 74,
+   "usage": {
+    "input_tokens": 1994036,
+    "output_tokens": 23360
+   },
+   "minutes": 3.1,
+   "problems": 70,
+   "reply": " the over-long notes and game aims to the word limits.\n\n**Possible next flag:** two sums that BIE didn't flag still use \"/\" and \"*\" — h2-3b lines 26–27 (\"1 m s⁻¹ / 1.5 m\") and h2-3c lines 21–22. I left them alone because you asked me to change only what was named, but BIE may reject them next round."
+  },
+  {
+   "round": 3,
+   "turns": 55,
+   "usage": {
+    "input_tokens": 2153866,
+    "output_tokens": 17863
+   },
+   "minutes": 2.3,
+   "problems": 9,
+   "reply": "d added the missing moment on \"dono alag\" in h2-3i.\n- **Pehle second ki doori (h2-3b line 21):** BIE rejected this sum twice. I've now written it as \"1 m s⁻¹ / 2 × 1 s\", in the same style as sums BIE already accepted. If it fails again, the next thing to try is writing it as the plain value \"0.5 m\"."
+  }
+ ],
+ "film": "h2-3",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.3-acceleration",
+ "bina_gati": {
+  "lines": 60,
+  "chhoote": {
+   "2.3-k6 line 4": [
+    "1 kilometre",
+    "1000 metre",
+    "1 ghante",
+    "3600 second"
+   ],
+   "2.3-k6 line 7": [
+    "2.8 metre per second square"
+   ],
+   "2.3-k7 line 5": [
+    "2.1 second"
+   ]
+  }
+ },
+ "soch": {
+  "h2-3a": {
+   "lines": 12,
+   "ankahi": 17,
+   "pal": 33,
+   "maan": 6,
+   "chhupe": 4,
+   "kise": 2,
+   "kyun": 0,
+   "galat": 0,
+   "khel": 0,
+   "notes": 2
+  },
+  "h2-3b": {
+   "lines": 38,
+   "ankahi": 40,
+   "pal": 82,
+   "maan": 10,
+   "chhupe": 0,
+   "kise": 9,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h2-3c": {
+   "lines": 46,
+   "ankahi": 46,
+   "pal": 104,
+   "maan": 18,
+   "chhupe": 3,
+   "kise": 5,
+   "kyun": 1,
+   "galat": 4,
+   "khel": 3,
+   "notes": 9
+  },
+  "h2-3d": {
+   "lines": 47,
+   "ankahi": 39,
+   "pal": 93,
+   "maan": 13,
+   "chhupe": 3,
+   "kise": 9,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 9
+  },
+  "h2-3e": {
+   "lines": 48,
+   "ankahi": 34,
+   "pal": 88,
+   "maan": 5,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-3f": {
+   "lines": 47,
+   "ankahi": 38,
+   "pal": 92,
+   "maan": 12,
+   "chhupe": 3,
+   "kise": 8,
+   "kyun": 3,
+   "galat": 5,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-3g": {
+   "lines": 40,
+   "ankahi": 28,
+   "pal": 81,
+   "maan": 6,
+   "chhupe": 3,
+   "kise": 13,
+   "kyun": 2,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-3h": {
+   "lines": 40,
+   "ankahi": 23,
+   "pal": 82,
+   "maan": 9,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 4
+  },
+  "h2-3i": {
+   "lines": 15,
+   "ankahi": 9,
+   "pal": 30,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 1,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h2-3j": {
+   "lines": 39,
+   "ankahi": 19,
+   "pal": 78,
+   "maan": 8,
+   "chhupe": 1,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  }
+ },
+ "karo_error": {
+  "h2-3b": "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters",
+  "h2-3c": "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1",
+  "h2-3d": "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4",
+  "h2-3g": "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind",
+  "h2-3h": "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters",
+  "h2-3j": "code stopped on this world: KeyError: 'Graph ke axes'"
+ },
+ "karo": {
+  "h2-3a": {
+   "naapne": 5,
+   "bane": 3,
+   "baaki": {
+    "1": [
+     "the voice says Δx/Δt and it is written nowhere",
+     "Chord: 'slope = 16.4443 m s⁻¹' and Tangent: 'slope = 16.4444 m s⁻¹' stand on each other"
+    ],
+    "4": [
+     "'Chuni hui direction': an arrow each way is asked for (\"rekha ke daayein sire par '+', baayein '−'\") and one is listed: list the other too"
+    ]
+   }
+  },
+  "h2-3b": {
+   "naapne": 23,
+   "bane": 3,
+   "baaki": {
+    "3": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "16": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "17": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "18": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "19": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "26": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "28": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "29": [
+     "code stopped on this world: VastuError: a thing needs its own naam (without a colon): 'Ramp ke nishaan'"
+    ],
+    "30": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "31": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "35": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "36": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Metre wala bhaag: upar_naam is a text of at most 8 letters"
+    ]
+   }
+  },
+  "h2-3c": {
+   "naapne": 43,
+   "bane": 8,
+   "baaki": {
+    "1": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "4": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "5": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "6": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "7": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "8": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "9": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "10": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "11": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "12": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "13": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "17": [
+     "'Dono par': Gend A is not among this world's things",
+     "'6 metre per second tak': Speed ank A up to '6 m s⁻¹': code cannot read how far"
+    ],
+    "18": [
+     "nahi dikha: ramp_b ka v (6) screen par kahin padha nahi jaata"
+    ],
+    "19": [
+     "'bhaag kyon': say in tak the very line that is written on Formula board, not \"board par khaali bhaag ka nishaan aur '?'\""
+    ],
+    "20": [
+     "'time alag': a clock shows one moment, and 'time alag' names two"
+    ],
+    "22": [
+     "'do guni tezi': Speed ank B up to 't = 3 s: A 3, B 6 m s⁻¹': code cannot read how far"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "26": [
+     "code stopped on this world: VastuError: Bhaag: jawab is -1, outside 0 to 1"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Badlav ki patti: lambai is -3, outside 0 to 1000000.0"
+    ],
+    "28": [
+     "'gend ke saath': Gend is not among this world's things"
+    ],
+    "29": [
+     "'pahaad ka thermometer': Thermometer is not among this world's things",
+     "'zero se neeche': Thermometer is not among this world's things"
+    ],
+    "31": [
+     "nahi dikha: upar_gend ka v (3) screen par kahin padha nahi jaata"
+    ],
+    "34": [
+     "'kitna khiskta': Meter ka nishaan up to 'agla khaana': code cannot read how far"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Tikona: aage_naam is a text of at most 8 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Tikona: aage_naam is a text of at most 8 letters"
+    ],
+    "41": [
+     "'vertical patri hi': Velocity meter up to 'graph ki v axis': code cannot read how far"
+    ],
+    "42": [
+     "Point B leaves the picture"
+    ],
+    "43": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "44": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "45": [
+     "nahi dikha: upar_gend ka ausat_a (-1) screen par kahin padha nahi jaata",
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ],
+    "46": [
+     "Chord leaves the picture",
+     "Point B leaves the picture"
+    ]
+   }
+  },
+  "h2-3d": {
+   "naapne": 36,
+   "bane": 10,
+   "baaki": {
+    "7": [
+     "'27.8 minus 0': say in tak the very line that is written on Formula board, not 'upar: 27.8 − 0'"
+    ],
+    "11": [
+     "'Kisi ek pal par': say in tak the very line that is written on Formula board, not 'patti: kisi ek pal par kitna?'"
+    ],
+    "14": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "15": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "16": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "17": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "18": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "19": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "20": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "21": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "22": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "23": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "24": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "25": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "26": [
+     "'limit Δt tends to zero': say in tak the very line that is written on Formula board, not 'a = lim(Δt→0) likha jaaye'",
+     "'Δv bata Δt': say in tak the very line that is written on Formula board, not 'aage Δv/Δt'"
+    ],
+    "27": [
+     "'derivative': a card with 'dv/dt = velocity ka time ke saath derivative' has no board in this world to stand on"
+    ],
+    "28": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "29": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "30": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "31": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "32": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "33": [
+     "code stopped on this world: VastuError: Graph ke axes: size is 0.193, outside 0.2 to 4"
+    ],
+    "36": [
+     "'dheema hona': Gend up to 'ramp ka beech': code cannot read how far"
+    ],
+    "37": [
+     "'kisi bhi badlav': Velocity ank up to '+1 m s⁻¹': code cannot read how far"
+    ],
+    "40": [
+     "'teen tarah': Velocity teer up to 'teen khaane': code cannot read how far"
+    ],
+    "41": [
+     "'banta': Velocity teer up to 'acceleration ka teer': code cannot read how far"
+    ]
+   }
+  },
+  "h2-3e": {
+   "naapne": 46,
+   "bane": 16,
+   "baaki": {
+    "7": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "8": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "9": [
+     "'neeche aata': Curve up to '3 s': code cannot read how far",
+     "'upar jaata': Curve up to '6 s': code cannot read how far",
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "10": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "11": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "12": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "13": [
+     "'katori ki tarah': Katori is not among this world's things",
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "15": [
+     "'upar jaata': Curve up to '3 s': code cannot read how far",
+     "'ulti katori': Katori is not among this world's things",
+     "nahi dikha: upar_gend ka ucchtam (4.5) screen par kahin padha nahi jaata",
+     "nahi dikha: upar_gend ka rukna (3) screen par kahin padha nahi jaata",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other"
+    ],
+    "16": [
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "17": [
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "18": [
+     "'position badhti': Gend is not among this world's things",
+     "'ek pal rukti': Gend is not among this world's things",
+     "'position ghatne': Gend is not among this world's things",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other",
+     "Tangent leaves the picture"
+    ],
+    "20": [
+     "'seedhi chadhti line': Curve up to '4 s': code cannot read how far",
+     "galat cheez: farsh_gend pucha hai, par screen par upar_gend hai",
+     "Tangent leaves the picture"
+    ],
+    "21": [
+     "'chikne farsh': Gend is not among this world's things",
+     "Tangent leaves the picture"
+    ],
+    "22": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "25": [
+     "'position': Gend is not among this world's things",
+     "'time ke saath': Curve up to '6 s': code cannot read how far",
+     "Graph ke axes: 't (s)' and Curve: 'Negative a' stand on each other"
+    ],
+    "26": [
+     "Graph ke axes: 't (s)' and Curve: 'Positive a' stand on each other"
+    ],
+    "28": [
+     "v–t line leaves the picture"
+    ],
+    "29": [
+     "v–t line leaves the picture"
+    ],
+    "30": [
+     "v–t line leaves the picture"
+    ],
+    "31": [
+     "v–t line leaves the picture"
+    ],
+    "32": [
+     "nahi dikha: girti_gend ka ausat_a (1) screen par kahin padha nahi jaata",
+     "v–t line leaves the picture"
+    ],
+    "33": [
+     "'theek ek metre per second': Meter ka nishaan up to '+3 m s⁻¹, t = 3 s': code cannot read how far",
+     "'meter ka nishaan': 'patri par nishaan 0 par, ghadi chalu' asks for Ghadi and it is not on the screen"
+    ],
+    "34": [
+     "'theek aadha': 'ghadi 0.5 s, nishaan aadha khaana' asks for Ghadi and it is not on the screen"
+    ],
+    "36": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "38": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "39": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "40": [
+     "the voice names v₀ and that dot is not on the screen"
+    ],
+    "43": [
+     "'har second velocity ka change': Meter ka nishaan from 'v₀': code cannot read where from",
+     "Velocity meter: 'v (m s⁻¹)' and Meter ka nishaan: 'v₀' stand on each other"
+    ],
+    "44": [
+     "'metre per second square into second': say in tak the very line that is written on Formula board, not 'm s⁻² × s, ek s kat-ta hai'"
+    ],
+    "48": [
+     "'seedhe nahi laga sakte': Curve is not among this world's things"
+    ]
+   }
+  },
+  "h2-3f": {
+   "naapne": 37,
+   "bane": 22,
+   "baaki": {
+    "3": [
+     "'dhakka khatam': Gend up to 'ramp ka nichla sira se thoda upar': code cannot read how far",
+     "'plus 3 metre per second': 'gend ke paas: v = +3 m s⁻¹' asks for Gend and it is not on the screen"
+    ],
+    "4": [
+     "'v₀ plus 3': say in tak the very line that is written on Formula board, not 'board: v₀ = +3 m s⁻¹'"
+    ],
+    "6": [
+     "'ek pal ruk gayi': Gend is not among this world's things"
+    ],
+    "7": [
+     "'5 second par': say in tak which box, row or column is meant on Upar gend ki table, not 'table ki 5 s wali pankti, v ka khaana khaali chamke; ruk'"
+    ],
+    "8": [
+     "'3 minus 5': say in tak the very line that is written on Formula board, not 'pankti: v = 3 − 5'"
+    ],
+    "10": [
+     "nahi dikha: upar_gend ka v (-1) screen par kahin padha nahi jaata",
+     "'3 second par nishaan zero': 'ghadi 3 s, nishaan 0' asks for Ghadi and it is not on the screen",
+     "'4 second par minus 1': 'ghadi 4 s, nishaan −1' asks for Ghadi and it is not on the screen",
+     "'minus 2 par': 'ghadi 5 s, nishaan −2' asks for Ghadi and it is not on the screen"
+    ],
+    "22": [
+     "'v tak chadh': v–t line up to '5 s': code cannot read how far",
+     "galat cheez: car2 pucha hai, par screen par upar_gend hai"
+    ],
+    "26": [
+     "'aage ki taraf hi tez': v–t line up to '5 s': code cannot read how far"
+    ],
+    "29": [
+     "'v tak utarti': v–t line up to '2 s': code cannot read how far",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "31": [
+     "'upar dhakeli gend': Gend is not among this world's things",
+     "'3 se 1 metre per second': v–t line up to '2 s': code cannot read how far"
+    ],
+    "33": [
+     "'aur neeche utar': v–t line up to '2 s': code cannot read how far",
+     "galat cheez: neeche_gend pucha hai, par screen par upar_gend hai",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "37": [
+     "'zero se door': 'line ka neeche jaana zero ki line se door chamke' asks for Zero ki line and it is not on the screen"
+    ],
+    "40": [
+     "'minus 1 se minus 2': Velocity ank up to '−2 m s⁻¹': code cannot read how far",
+     "'phir minus 3': Velocity ank up to '−3 m s⁻¹': code cannot read how far",
+     "galat cheez: neeche_gend pucha hai, par screen par upar_gend hai"
+    ],
+    "42": [
+     "'Aksar hum sochte': Gend is not among this world's things",
+     "'dheema hona': Gend is not among this world's things"
+    ],
+    "45": [
+     "Velocity teer: 'v = −1 m s⁻¹' and Acceleration teer: 'a = −1 m s⁻²' stand on each other"
+    ]
+   }
+  },
+  "h2-3g": {
+   "naapne": 28,
+   "bane": 7,
+   "baaki": {
+    "1": [
+     "'t₁ tak plus direction': v–t line up to '3 s': code cannot read how far",
+     "'laut jaati': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka rukna (3) screen par kahin padha nahi jaata",
+     "the voice names t₁ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "3": [
+     "'neeche utarti': v–t line up to '3 s': code cannot read how far",
+     "the voice names v₀ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "4": [
+     "Graph ke axes: 't (s)' and Zero ki line: 'v = 0 = 0 m/s' stand on each other",
+     "t₁ leaves the picture"
+    ],
+    "5": [
+     "'axis ke neeche': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka v (-2) screen par kahin padha nahi jaata",
+     "t₁ leaves the picture"
+    ],
+    "6": [
+     "t₁ leaves the picture"
+    ],
+    "8": [
+     "t₁ leaves the picture"
+    ],
+    "10": [
+     "nahi dikha: upar_gend ka a (-1) screen par kahin padha nahi jaata",
+     "t₁ leaves the picture"
+    ],
+    "11": [
+     "'pehle, beech mein aur baad mein': Acceleration teer is not among this world's things",
+     "'wahi rehta': Acceleration teer is not among this world's things",
+     "t₁ leaves the picture"
+    ],
+    "14": [
+     "'wahi minus 1': Acceleration teer is not among this world's things",
+     "t₁ leaves the picture"
+    ],
+    "17": [
+     "'ek pal pehle woh plus': Meter ka nishaan goes 0.1 on a scale 6 long: it is not seen to move; let it go farther, or give it a nearer scale",
+     "'minus hogi': Meter ka nishaan goes 0.1 on a scale 6 long: it is not seen to move; let it go farther, or give it a nearer scale"
+    ],
+    "21": [
+     "Velocity teer: 'v = 2 m s⁻¹' and Acceleration teer: 'a = −1 m s⁻²' stand on each other"
+    ],
+    "22": [
+     "Velocity teer: 'v = 2 m s⁻¹' and Acceleration teer: 'a = 1 m s⁻²' stand on each other"
+    ],
+    "24": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "25": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "26": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "27": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "28": [
+     "code stopped on this world: ValueError: car2: its motion is not one curve of the card's kind"
+    ],
+    "30": [
+     "'velocity bhi plus': Gend is not among this world's things",
+     "'(a) jaisi dikhne': v–t line up to 'Palti line': code cannot read how far"
+    ],
+    "32": [
+     "'minus 3 se minus 2': Velocity ank up to '−2 m s⁻¹': code cannot read how far"
+    ],
+    "33": [
+     "'sign kya hai': say in tak the very line that is written on Formula board, not 'sawaal-patti: a ka sign? speed?; ruk'"
+    ],
+    "38": [
+     "Velocity teer: 'v = −2 m s⁻¹' and Acceleration teer: 'a = 1 m s⁻²' stand on each other"
+    ]
+   }
+  },
+  "h2-3h": {
+   "naapne": 34,
+   "bane": 13,
+   "baaki": {
+    "4": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "6": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "7": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "8": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "10": [
+     "'har pal 3': v–t line up to '4 s': code cannot read how far"
+    ],
+    "11": [
+     "'rectangle banta': Area ka rectangle up to '4 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "12": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "13": [
+     "'12 metre ka displacement': Gend is not among this world's things",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "14": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "15": [
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "16": [
+     "'bahut chhote tukdon': Pattiyan up to '10 tukde': code cannot read how far",
+     "the voice says dx/dt, dv/dt and it is written nowhere",
+     "Curve leaves the picture"
+    ],
+    "25": [
+     "'bhara hua hissa': Area ka rectangle up to 'T': code cannot read how far"
+    ],
+    "27": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "29": [
+     "'patli vertical pattiyon': Pattiyan up to '20 pattiyan': code cannot read how far",
+     "Curve leaves the picture"
+    ],
+    "30": [
+     "'jodne par': Pattiyan up to '20 pattiyan': code cannot read how far",
+     "nahi dikha: car ka visthapan (175.926) screen par kahin padha nahi jaata",
+     "Curve leaves the picture"
+    ],
+    "31": [
+     "'time axis ke neeche': Area ka rectangle up to '7 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "32": [
+     "'bina sign': Area ka rectangle up to '18 m': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "34": [
+     "'plus 3 metre per second': v–t line up to '4 s': code cannot read how far",
+     "'time axis ke upar': Area ka rectangle up to '4 s': code cannot read how far",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "36": [
+     "'axis ke neeche': v–t line up to '7 s': code cannot read how far",
+     "'height minus 2 aur width 3': Area ka rectangle up to '7 s': code cannot read how far",
+     "nahi dikha: farsh_gend ka visthapan (-6) screen par kahin padha nahi jaata",
+     "Graph ke axes: '1' and Area ka rectangle: '+12 m' stand on each other"
+    ],
+    "37": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ],
+    "38": [
+     "code stopped on this world: VastuError: Naam ka dabba: neeche is a text of at most 40 letters"
+    ]
+   }
+  },
+  "h2-3i": {
+   "naapne": 12,
+   "bane": 10,
+   "baaki": {
+    "12": [
+     "'Δx ka size': 'raaste ki patti aur Δx ki patti barabar; label: distance = |Δx|' asks for Δx ki patti and it is not on the screen",
+     "'Δx ka size': 'raaste ki patti aur Δx ki patti barabar; label: distance = |Δx|' asks for Raaste ki patti and it is not on the screen"
+    ],
+    "14": [
+     "nahi dikha: farsh_gend ka visthapan (6) screen par kahin padha nahi jaata",
+     "nahi dikha: farsh_gend ka doori (18) screen par kahin padha nahi jaata",
+     "'dono alag': 'gend laute, Δx ki patti aur raaste ki patti alag hone lagein' asks for Δx ki patti and it is not on the screen",
+     "'dono alag': 'gend laute, Δx ki patti aur raaste ki patti alag hone lagein' asks for Raaste ki patti and it is not on the screen",
+     "'plus 6 metre': 'Δx ki patti: +6 m' asks for Δx ki patti and it is not on the screen",
+     "'distance 18 metre': 'raaste ki patti: 18 m; label: distance ≠ |Δx|' asks for Raaste ki patti and it is not on the screen"
+    ]
+   }
+  },
+  "h2-3j": {
+   "naapne": 23,
+   "bane": 4,
+   "baaki": {
+    "1": [
+     "'graphs ki shakal': Graph ke axes is not among this world's things"
+    ],
+    "3": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "7": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "9": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "10": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "11": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "12": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "13": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "14": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "15": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "16": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "18": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "20": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "21": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "25": [
+     "code stopped on this world: KeyError: 'Graph ke axes'"
+    ],
+    "32": [
+     "'v–t graph par teeno': v–t line up to '3 s': code cannot read how far",
+     "'seedhi lines': v–t line up to '5 s': code cannot read how far",
+     "nahi dikha: upar_gend ka v (3) screen par kahin padha nahi jaata"
+    ],
+    "35": [
+     "'Motion ki direction ko plus': Plus teer is not among this world's things",
+     "'3 metre per second tak': v–t line up to '3 s': code cannot read how far"
+    ],
+    "36": [
+     "'triangle banta': Triangle up to '3 s': code cannot read how far"
+    ],
+    "37": [
+     "'4.5 metre kyon': Gend is not among this world's things"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 372,
+  "happening": 135,
+  "happening_percent": 36.3,
+  "still": 237,
+  "trips": 73,
+  "changes": 45,
+  "worlds": 49,
+  "worlds_flowing": 3,
+  "asks": 20,
+  "asks_by_action": 14,
+  "misaal": 32,
+  "kahani": 7,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 158,
+   "aana-jaana": 68,
+   "chamakna": 54,
+   "roop badalna": 22,
+   "naapna": 17,
+   "bas dikhana": 11,
+   "bharna-khaali": 9,
+   "ginna": 9,
+   "khulna-band": 6,
+   "ghoomna": 5,
+   "pakadna-chhodna": 4,
+   "tootna": 4,
+   "mitna": 3,
+   "failna": 1,
+   "judna": 1
+  },
+  "naye": 4
+ },
+ "problems": [
+  "soch-h2-3b.json saamaan: Ramp ka naap: a thing needs its own naam (without a colon): 'Ramp ke nishaan'",
+  "soch-h2-3b.json saamaan: Badlav ki table: Metre wala bhaag: upar_naam is a text of at most 8 letters",
+  "soch-h2-3c.json saamaan: Average acceleration ka board: Bhaag: jawab is -1, outside 0 to 1",
+  "soch-h2-3c.json saamaan: Upar gend ka naap: Badlav ki patti: lambai is -3, outside 0 to 1000000.0",
+  "soch-h2-3c.json saamaan: Pichhli film ka x–t graph: Tikona: aage_naam is a text of at most 8 letters",
+  "soch-h2-3c.json saamaan: Gend ka v–t graph: Chord: 1 t² is no motion of the heading's model",
+  "soch-h2-3g.json saamaan: Chaar v–t graph: car2: its motion is not one curve of the card's kind",
+  "soch-h2-3h.json saamaan: Farsh ka naap: Naam ka dabba: neeche is a text of at most 40 letters",
+  "soch-h2-3j.json saamaan: Sadak car ka v–t aur a–t graph: 'Graph ke axes' is missing"
+ ],
+ "rounds": 4,
+ "lines": 372,
+ "films": [
+  "h2-3a",
+  "h2-3b",
+  "h2-3c",
+  "h2-3d",
+  "h2-3e",
+  "h2-3f",
+  "h2-3g",
+  "h2-3h",
+  "h2-3i",
+  "h2-3j"
+ ],
+ "usage": {
+  "input_tokens": 12201738,
+  "output_tokens": 307246
+ },
+ "minutes": 41.6,
+ "kachcha": {
+  "h2-3a": [
+   5,
+   3
+  ],
+  "h2-3b": [
+   3,
+   3
+  ],
+  "h2-3c": [
+   23,
+   8
+  ],
+  "h2-3d": [
+   18,
+   10
+  ],
+  "h2-3e": [
+   46,
+   16
+  ],
+  "h2-3f": [
+   37,
+   22
+  ],
+  "h2-3g": [
+   23,
+   7
+  ],
+  "h2-3h": [
+   27,
+   13
+  ],
+  "h2-3i": [
+   12,
+   10
+  ],
+  "h2-3j": [
+   9,
+   4
+  ]
+ }
+}
