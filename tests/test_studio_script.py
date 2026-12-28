@@ -547,6 +547,13 @@ class TeacherWay(unittest.TestCase):
                                      "Aisa isliye hota hai kyunki PS II ko apne electrons wapas chahiye."]
         self.assertNotIn("says the book's line again", check(2, part))
 
+    def test_each_chapter_has_its_own_words(self):
+        # an address is given out again once its chapter is gone; the words must still be this chapter's (28 December 2026)
+        for n in range(200):
+            said = studio_script.vocabulary({"items": {"a": {"text": f"The lamp{'abcdefghij'[n % 10] * (1 + n // 10)} glows."}}})[0]
+            self.assertIn(f"lamp{'abcdefghij'[n % 10] * (1 + n // 10)}", said)
+        self.assertLessEqual(len(studio_script._VOCAB), 8)
+
     def test_ordinary_words_are_said_in_hindi(self):
         ch = chapter()
         heavy = "Plants apna food make karte hain, aur light reactions protons released karti hain."
