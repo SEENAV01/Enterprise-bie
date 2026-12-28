@@ -256,6 +256,9 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
         maan.setdefault("dikhe", 0)
         if jod:
             thing["jod"] = jod
+        chaal = apni_chaal(one, maan, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), None), model)
+        if chaal:
+            thing["chaal"] = chaal
         out.append(thing)
     return jamao({"tasveer": tasveer, "cheezein": out}, upar, sirf, {k: v[2] for k, v in places.items()})
 
@@ -584,6 +587,20 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
         entries.sort(key=lambda e: order[id(e)])       # as the words are said
         out[str(n)] = [e for e in entries if e.get("maan") != {}]
     return out, report
+
+
+def apni_chaal(one: dict, maan: dict, graph: dict | None, model: dict | None) -> dict:
+    """The course a thing's number runs on when it changes (``taar``): a moving thing goes as its motion goes, slow where it is slow
+    and fast where it is fast; what goes along a graph's level axis (a moment, a curve being drawn) goes evenly, so that both are
+    at one moment all the way. Every number used to start slowly and stop slowly, a car of constant velocity too (28 December 2026)."""
+    from .saancha import taar
+    if one["card"] == "naap.gaadi" and one.get("gati") in ((model or {}).get("gati") or {}):
+        return {"maan": taar.gati_ki(model, one["gati"])}
+    prop = {"naap.bindu": "maan", "naap.khadi": "maan", "naap.vakra": "tak", "naap.tukde": "tak"}.get(one["card"])
+    if graph and prop and prop in maan:
+        lo, hi = float(graph["x_se"]), float(graph["x_tak"])
+        return {prop: [[2 * lo - hi, 2 * lo - hi, 1.0], [2 * hi - lo, 2 * hi - lo, 1.0]]}
+    return {}
 
 
 def banao(cheezein: list, rows: list, texts: list, model: dict | None = None, tasveer: str = "neela") -> dict:

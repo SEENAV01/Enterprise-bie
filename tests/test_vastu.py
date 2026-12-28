@@ -274,7 +274,7 @@ class OnTheScreen(unittest.TestCase):
                 for v in ([None] if not name else [spec.get("min"), spec.get("max"), spec.get("default")] if spec["type"] == "number"
                           else ["Δt"] if spec["type"] == "text" else []):
                     props = dict(base, **({name: v} if v is not None and name else {}))
-                    cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha", "maan")}, "props": props, "id": card["id"], "of": name})
+                    cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha", "maan", "taar")}, "props": props, "id": card["id"], "of": name})
         got = self.tab.evaluate("""cs=>cs.map(c=>{const up={X:v=>v*2-7,Y:v=>-v,XL:v=>-40,XH:v=>40,YL:v=>15,YH:v=>-15};const e=thEnv(c.card,c.props,up,1.25,0);return thDraw(c.card,e);})""", cases)
         up = {"X": lambda v: v * 2 - 7, "Y": lambda v: -v, "XL": lambda v: -40.0, "XH": lambda v: 40.0, "YL": lambda v: 15.0, "YH": lambda v: -15.0}
         self.assertGreater(len(cases), 30)

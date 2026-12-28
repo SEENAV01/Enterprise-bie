@@ -1,0 +1,261 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.maidan",
+ "naam": "Maidan (seen from the side, in metres)",
+ "kya": "an open place seen from the side, as wide and as high as its numbers, one scale both ways; things stand in it at their own (x, y)",
+ "shabd": [
+  "maidan",
+  "jagah",
+  "zameen",
+  "side view"
+ ],
+ "maan": {
+  "x_se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its left end"
+  },
+  "x_tak": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its right end"
+  },
+  "y_se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its lowest value"
+  },
+  "y_tak": {
+   "type": "number",
+   "default": 6,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its highest value"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 80,
+   "min": 12,
+   "max": 96,
+   "kya": "the most room it takes across"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 42,
+   "min": 8,
+   "max": 52,
+   "kya": "the most room it takes up"
+  },
+  "zameen": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the ground drawn at height 0 (1) or not (0)"
+  },
+  "kadam": {
+   "type": "number",
+   "default": 1,
+   "min": 1e-06,
+   "max": 1000000.0,
+   "kya": "the step of the numbers up its side"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "a scale of heights at its side (1) or none (0)"
+  },
+  "ank_x": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "a scale along the ground (1) or none (0)"
+  },
+  "x_kadam": {
+   "type": "number",
+   "default": 1,
+   "min": 1e-06,
+   "max": 1000000.0,
+   "kya": "the step of the numbers along"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "m",
+   "max": 8,
+   "kya": "its unit"
+  }
+ },
+ "hisaab": {
+  "per": "min(chaudai / max(x_tak - x_se, 0.000001), unchai / max(y_tak - y_se, 0.000001))",
+  "W": "(x_tak - x_se) * per / 2",
+  "H": "(y_tak - y_se) * per / 2",
+  "z": "H + y_se * per",
+  "i0": "ceil(y_se / kadam - 0.0001)",
+  "n": "max(0, min(30, floor(y_tak / kadam + 0.0001) - i0 + 1))",
+  "j0": "ceil(x_se / x_kadam - 0.0001)",
+  "m": "max(0, min(30, floor(x_tak / x_kadam + 0.0001) - j0 + 1))"
+ },
+ "naksha": {
+  "X": "(v - (x_se + x_tak) / 2) * per",
+  "Y": "((y_se + y_tak) / 2 - v) * per",
+  "XL": "0 - W",
+  "XH": "W",
+  "YL": "H",
+  "YH": "0 - H"
+ },
+ "banao": [
+  {
+   "kab": "zameen * (y_se <= 0) * (y_tak >= 0)",
+   "rect": [
+    "0 - W - 2",
+    "z",
+    "2 * W + 4",
+    "3"
+   ],
+   "bhara": 1,
+   "gol": 0.3,
+   "rang": "#3b4a3f",
+   "op": 0.95
+  },
+  {
+   "kab": "zameen * (y_se <= 0) * (y_tak >= 0)",
+   "line": [
+    "0 - W - 2",
+    "z",
+    "W + 2",
+    "z"
+   ],
+   "mota": 0.34,
+   "rang": "#b9c9a5"
+  },
+  {
+   "kab": "ank",
+   "line": [
+    "0 - W - 2",
+    "H",
+    "0 - W - 2",
+    "0 - H"
+   ],
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.75
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n * (ank > 0)"
+   },
+   "mano": {
+    "v": "(i0 + i) * kadam",
+    "y": "((y_se + y_tak) / 2 - v) * per"
+   },
+   "line": [
+    "0 - W - 2.9",
+    "y",
+    "0 - W - 2",
+    "y"
+   ],
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.75
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n * (ank > 0)"
+   },
+   "mano": {
+    "v": "(i0 + i) * kadam",
+    "y": "((y_se + y_tak) / 2 - v) * per"
+   },
+   "text": "{v|~3}",
+   "at": [
+    "0 - W - 3.4",
+    "y + 0.62"
+   ],
+   "size": 1.8,
+   "anchor": "end",
+   "rang": "white"
+  },
+  {
+   "kab": "ank",
+   "text": "{ikai}",
+   "at": [
+    "0 - W - 2",
+    "0 - H - 1.3"
+   ],
+   "size": 1.8,
+   "rang": "grey"
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "m * (ank_x > 0)"
+   },
+   "mano": {
+    "v": "(j0 + j) * x_kadam",
+    "x": "(v - (x_se + x_tak) / 2) * per"
+   },
+   "line": [
+    "x",
+    "z + 3",
+    "x",
+    "z + 3.9"
+   ],
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.75
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "m * (ank_x > 0)"
+   },
+   "mano": {
+    "v": "(j0 + j) * x_kadam",
+    "x": "(v - (x_se + x_tak) / 2) * per"
+   },
+   "text": "{v|~3}",
+   "at": [
+    "x",
+    "z + 6"
+   ],
+   "size": 1.8,
+   "rang": "white"
+  },
+  {
+   "kab": "ank_x",
+   "text": "{ikai}",
+   "at": [
+    "W + 2",
+    "z + 6"
+   ],
+   "size": 1.8,
+   "anchor": "start",
+   "rang": "grey"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "zameen": [
+   "0",
+   "z"
+  ],
+  "upar": [
+   "0",
+   "0 - H"
+  ]
+ }
+}

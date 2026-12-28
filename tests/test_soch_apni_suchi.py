@@ -112,7 +112,7 @@ class SochaHua(unittest.TestCase):
         self.assertEqual((left, at[1]["Teer"]["dikhe"], at[1]["Ulta teer"]["dikhe"], at[1]["Teer"]["disha"]), ({}, 1, 0, 0))
         self.assertEqual((at[2]["Ulta teer"]["dikhe"], at[2]["Ulta teer"]["maan"]), (1, -24))
         self.assertEqual([(at[3][k]["dikhe"], at[3][k]["bina_sign"], at[3][k]["naam"]) for k in ("Teer", "Ulta teer")], [(1, 1, "|v|")] * 2)      # the sign goes, the arrows stay
-        self.assertEqual([at[4][k]["dikhe"] for k in ("Teer", "Ulta teer")], [0, 0])
+        self.assertEqual([(at[4][k]["dikhe"], at[4][k]["maan"]) for k in ("Teer", "Ulta teer")], [(1, 0), (0, -24)])      # an arrow of no length, and "v = 0" where it was
         world = vastu.things({"cheezein": [{"naam": "T", "card": "naap.teer", "maan": {"maan": -24, "naam": "|v|", "bina_sign": 1}}]})
         self.assertIn("|v| = 24 m/s", [g.get("text") for g in vastu.draw(world["T"]["card"], world["T"]["maan"])])
 
@@ -129,6 +129,57 @@ class SochaHua(unittest.TestCase):
         things = [copy.deepcopy(RAIL), dict(copy.deepcopy(TEER[0]), maan={"maan": 0, "naam": "v", "ikai": "m s⁻¹"})]
         _, left, at = film([("Uski velocity kya hai?", pal("velocity kya", "Teer", "dikhna", "teer ki khaali jagah")), ("Velocity 10 m s⁻¹ hai", pal("10 m s⁻¹", "Teer", "chamakna", "10 m s⁻¹ ka teer"))], things, "Teer ki duniya")
         self.assertEqual((left, [(at[n]["Teer"]["naam"], at[n]["Teer"]["ank"]) for n in (1, 2)], at[2]["Teer"]["maan"]), ({}, [("v = ?", 0), ("v", 1)], 10.0))
+
+    def test_what_stands_on_the_screen_is_of_one_moment(self):
+        """2.2f lines 3 and 12: a stopwatch at 0 s over a ball where it is at 4 s; the velocity of 2 s carried along to 4 s."""
+        road = [{"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 0, "tak": 20, "kadam": 5, "naam": "x (m)"}}, {"naam": "Gola", "card": "naap.bindu", "par": "Sadak", "gati": "gaadi", "maan": {"maan": 0.64, "naam": "gola"}},
+                {"naam": "Velocity teer", "card": "naap.teer", "par": "Sadak", "gati": "gaadi", "maan": {"maan": 3.84, "disha": 1, "naam": "v", "ikai": "m s⁻¹"}}, {"naam": "Ghadi", "card": "naap.ghadi", "maan": {"pal": 2, "naam": "t"}}]
+        rows = [("Gola aage chalta hai", pal("chalta", "Gola", "aana-jaana", "gola aage", se="0.64 m", tak="t = 6 s wali jagah")), ("Ghadi 2 s par hai", pal("Ghadi", "Ghadi", "dikhna", "ghadi")),
+                ("4 s par velocity 3.84 m/s hai", pal("4 s", "Gola", "aana-jaana", "gola wahan", tak="t = 4 s wali jagah"), pal("velocity", "Velocity teer", "dikhna", "teer")),
+                ("Ab gola 5 s par hai", pal("5 s", "Gola", "aana-jaana", "gola aage", tak="t = 5 s wali jagah"))]
+        _, _, at = film(rows, road)
+        self.assertEqual([round(at[n]["Gola"]["maan"], 4) for n in (1, 2, 3, 4)], [17.28, 0.64, 5.12, 10.0])
+        self.assertEqual([at[n]["Velocity teer"]["dikhe"] for n in (3, 4)], [1, 0])
+
+    def test_a_move_too_small_to_see_is_no_move(self):
+        road = [{"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 0, "tak": 20, "kadam": 5, "naam": "x (m)"}}, {"naam": "Gaadi", "card": "naap.gaadi", "par": "Sadak", "gati": "gaadi", "maan": {"maan": 0}}]
+        for far, told in (("0.64 m", True), ("6 m", False)):
+            _, left, _ = film([("Gaadi chal rahi hai", pal("chal", "Gaadi", "aana-jaana", "gaadi chale", se="0 m", tak=far))], road)
+            self.assertEqual("not seen to move" in " ".join(left.get(1) or []), told)
+
+    def test_an_interval_said_to_be_about_a_moment_keeps_its_middle(self):
+        line = [{"naam": "Samay", "card": "naap.rekha", "maan": {"se": 2.5, "tak": 5.5, "kadam": 0.5, "naam": "t (s)"}}, {"naam": "Patti", "card": "naap.patti", "par": "Samay", "maan": {"shuru": 3.0, "lambai": 2.0, "naam": "Δt", "ikai": "s"}}]
+        _, _, at = film([("4 s ke dono taraf barabar interval lo", pal("interval", "Patti", "dikhna", "patti")), ("4 s ke dono taraf ab Δt = 0.5 s hai", pal("Δt = 0.5 s", "Patti", "roop badalna", "patti sikude", tak="Δt = 0.5 s"))], line)
+        self.assertEqual((at[2]["Patti"]["shuru"], at[2]["Patti"]["lambai"]), (3.75, 0.5))
+
+    def test_the_row_a_question_asks_about_is_not_there_yet(self):
+        table = {"naam": "Table", "card": "naap.talika", "maan": {"khaane": 2, "panktiyan": 3, "naam": "Δt | Δx/Δt", "p1": "2.0 | 3.92", "p2": "1.0 | 3.86", "p3": "0.001 | 3.84000002"}}
+        rows = [("Aakhri column dekho", pal("column", "Table", "chamakna", "aakhri column chamke")), ("Δt = 0.001 s ki agli row mein kya aayega?", pal("Δt = 0.001 s", "Table", "dikhna", "nayi row, pehle khaane mein 0.001"))]
+        _, _, at = film(rows, [table])
+        self.assertEqual((at[1]["Table"]["p2"], at[1]["Table"]["p3"], at[2]["Table"]["p3"].split("|")[1].strip()), ("1.0 | 3.86", "", ""))
+
+    def test_a_box_says_the_number_in_full_and_then_rounded(self):
+        table = {"naam": "Table", "card": "naap.talika", "maan": {"khaane": 2, "panktiyan": 2, "naam": "Δt | Δx/Δt", "p1": "2.0 | 3.92", "p2": "0.01 | 3.8400"}}
+        rows = [("Table dekho", pal("Table", "Table", "chamakna", "aakhri column chamke")), ("Poore ankon tak yeh 3.840002 aata hai", pal("3.840002", "Table", "dikhna", "doosri row ka doosra khaana, label: 3.840002")), ("Isko round karke likha", pal("round", "Table", "roop badalna", "3.8400", tak="3.8400"))]
+        _, left, at = film(rows, [table])
+        self.assertEqual([at[n]["Table"]["p2"] for n in (2, 3)], ["0.01 | 3.840002", "0.01 | 3.8400"])
+        _, left, _ = film([rows[0], ("Poore ankon tak yeh 3.840002 aata hai", pal("yeh", "Table", "chamakna", "aakhri column chamke"))], [table])
+        self.assertIn("3.840002 and it is written nowhere", " ".join(left[2]))      # not told by a box that reads 3.8400
+
+    def test_a_difference_that_cannot_be_seen_is_not_done(self):
+        line = [{"naam": "Rekha", "card": "naap.rekha", "maan": {"se": 3.8, "tak": 4.0, "kadam": 0.05, "naam": "Δx/Δt (m/s)"}}, {"naam": "Limit", "card": "naap.nishan", "par": "Rekha", "maan": {"maan": 3.84, "naam": "limit"}}, {"naam": "Average", "card": "naap.bindu", "par": "Rekha", "maan": {"maan": 3.84000002}}]
+        both = (pal("limit", "Limit", "dikhna", "3.84 ka nishaan"), pal("average", "Average", "dikhna", "bindu"))
+        _, left, _ = film([("limit aur average yahan hain", *both), ("average thoda sa upar hi rehta hai, limit se", pal("average", "Average", "chamakna", "bindu chamke"))], line)
+        self.assertNotIn(1, left)
+        self.assertIn("cannot be seen", " ".join(left[2]))
+
+    def test_a_velocity_of_zero_is_said_where_its_arrow_was(self):
+        _, _, at = film([("Velocity 24 hai", pal("Velocity", "Teer", "dikhna", "teer")), ("Us pal velocity bhi zero hai", pal("zero", "Teer", "mitna", "teer gayab"))], [copy.deepcopy(RAIL), copy.deepcopy(TEER[0])])
+        self.assertEqual((at[2]["Teer"]["maan"], at[2]["Teer"]["dikhe"]), (0, 1))
+
+    def test_a_piece_of_a_formula_that_stands_is_not_written_under_it(self):
+        _, _, at = film([("Hum likhte hain v = lim Δt→0 Δx/Δt", pal("likhte", "Card", "dikhna", "card: v = lim(Δt→0) Δx/Δt")), ("Dekho, v = lim likha", pal("v = lim", "Card", "dikhna", "'v = lim' likha jaaye"))], [copy.deepcopy(BOARD)])
+        self.assertEqual((at[2]["Card"]["p1"], at[2]["Card"]["p2"], at[2]["Card"]["roshan_p"]), ("v = lim(Δt→0) Δx/Δt", "", 1))
 
     def test_an_arrow_starts_at_the_thing_whose_velocity_it_is(self):
         things = [{"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 0, "tak": 20, "naam": "x (m)"}}, {"naam": "Gola", "card": "naap.bindu", "par": "Sadak", "maan": {"maan": 5, "naam": ""}},
