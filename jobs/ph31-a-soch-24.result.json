@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "OSError: [Errno 7] Argument list too long: '/usr/bin/claude'",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1798454430.6347034,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ph31-a-soch-24",
+ "map_status": null,
+ "minutes": 0.2,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-ph31-a-soch-24-brain-studio",
+ "started_at": 1798454415.6504295,
+ "status": "failed",
+ "stop_reason": null
+}
