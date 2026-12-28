@@ -8963,3 +8963,13 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
   long (133,000 letters, worked out on this run's own files; no writer has written it so).
 - **A red gate that was not this change's (its own PR, #648):** the chapter's vocabulary was kept by the chapter's memory address, and an address is used again once its chapter is gone; a test read another chapter's words. Two tests had worked around it before without saying why. The chapter is now held beside its words.
 - **Next:** 2.4's form, drawn with this code and counted before anything is mended (the honest test of whether these rules are general); 2.3's form mended from the reasons; then the game slips of one heading.
+
+## 28 December 2026, 21:45 · the form's lines written once, as plain rows
+
+- **Run:** none. The two forms that stand already (2.2: 269 lines, 2.3: 372 lines), written over and read back.
+- **Taught (the count):** the writer filled two files for the same lines. In 531 of 641 lines the first (`lines-<film>.json`) said a word and a movement that a moment of the second (`soch-<film>.json`) says again, and in 473 it named the same things; the field names were written anew for each of 1,340 moments. Written tokens are what a whole book costs (826 a line in the last run).
+- **Changed in BIE (IMPLEMENTED):** `bie/brain/patra.py`: one sheet a film (`film-<film>.txt`), a row for each moment, number, unsaid thing; what the line itself does (its word, movement, things, what is seen, the way it goes) is taken from its moments by code. The sheet is read into the two forms every check, the drawing code and the film stage have always read, so nothing after it changes. An earlier filling
+  is put back as a sheet when it is mended. The example the writer learns from is shown the same way; his whole message is 7 % shorter.
+- **Measured:** the lines of 2.2: 182,188 letters to 79,621 (44 %); of 2.3: 255,185 to 115,485 (45 %). The soch comes back letter for letter; code draws the same 152 and 237 lines. The checks find three new things in 2.2 and none of substance in 2.3: two lines whose numbers stood only in the sentence that is no longer written, which is the fault the check is for.
+- **Limits:** letters, not tokens; no writer has written a sheet yet, and what he spends on thinking does not shrink. The things and worlds (`kosh.json`), the teaching points and the lists of the measuring worlds stay JSON.
+- **Next:** 2.4's form is the first sheet: tokens a line against 826, and the lines code draws, counted before anything is mended.
