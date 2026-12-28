@@ -1,0 +1,866 @@
+{
+ "schema": "bie.duniya/1",
+ "id": "brake",
+ "kisne": "Claude ka namuna, BIE ka output nahi",
+ "naam": {
+  "en": "Stop before the wall",
+  "hi": "Deewar se pehle roko"
+ },
+ "maan": {
+  "v0": {
+   "kya": {
+    "en": "speed",
+    "hi": "speed"
+   },
+   "ikai": "m/s",
+   "shuru": 10,
+   "badle": [
+    10,
+    20,
+    2
+   ]
+  },
+  "der": {
+   "kya": {
+    "en": "driver's delay",
+    "hi": "driver ki der"
+   },
+   "ikai": "s",
+   "shuru": 0.5,
+   "badle": [
+    0.5,
+    1.0,
+    0.25
+   ]
+  },
+  "b": {
+   "kya": {
+    "en": "braking",
+    "hi": "brake"
+   },
+   "ikai": "m/s²",
+   "shuru": 5,
+   "badle": [
+    4,
+    8,
+    1
+   ]
+  },
+  "L": {
+   "kya": {
+    "en": "the wall",
+    "hi": "deewar"
+   },
+   "ikai": "m",
+   "shuru": 40,
+   "badle": [
+    40,
+    80,
+    10
+   ]
+  },
+  "patti": {
+   "kya": {
+    "en": "safe strip",
+    "hi": "hari patti"
+   },
+   "ikai": "m",
+   "shuru": 4
+  },
+  "nishan": {
+   "kya": {
+    "en": "brake board",
+    "hi": "brake ka board"
+   },
+   "ikai": "m",
+   "shuru": 4
+  },
+  "v1": {
+   "kya": {
+    "en": "speed seen before",
+    "hi": "pehle wali speed"
+   },
+   "ikai": "m/s",
+   "shuru": 10
+  },
+  "andaza": {
+   "kya": {
+    "en": "your mark",
+    "hi": "tumhara nishaan"
+   },
+   "ikai": "m",
+   "shuru": 5
+  }
+ },
+ "hisaab": {
+  "d0": "v0 * der",
+  "db": "v0 * v0 / (2 * b)",
+  "d1": "v1 * der + v1 * v1 / (2 * b)",
+  "ytak": 120
+ },
+ "halat": {
+  "x": 0,
+  "v": "v0"
+ },
+ "chaal": [
+  {
+   "id": "board tak",
+   "dar": {
+    "x": "v"
+   },
+   "tak": "x - nishan"
+  },
+  {
+   "id": "driver ki der",
+   "dar": {
+    "x": "v"
+   },
+   "tak": "t - t0 - der"
+  },
+  {
+   "id": "brake",
+   "dar": {
+    "x": "v",
+    "v": "-b"
+   },
+   "tak": "-v"
+  }
+ ],
+ "ruko": [
+  {
+   "id": "takkar",
+   "jab": "x - L"
+  }
+ ],
+ "had": "nishan / v0 + der + v0 / b + 1",
+ "kadam": [
+  {
+   "id": "rakho",
+   "maan": {
+    "andaza": "5"
+   },
+   "theek": [
+    "d0 + db + patti < 0.93 * L",
+    "d0 + db > 0.2 * L"
+   ],
+   "haath": {
+    "naam": "nishan",
+    "se": 0,
+    "tak": "L",
+    "kadam": 0.5,
+    "shuru": "0.12 * L",
+    "par": "Sadak",
+    "taraf": "X",
+    "cheez": "Board",
+    "pakad": [
+     0,
+     7.2
+    ]
+   },
+   "lakshya": {
+    "kami": "x - (L - patti / 2)",
+    "chhoot": "patti / 2",
+    "nahi": "takkar"
+   },
+   "kahe": {
+    "en": "Drag the BRAKE board so the car stops on the green strip.",
+    "hi": "BRAKE board khiskao: gaadi green strip par ruke."
+   },
+   "jaankari": [
+    {
+     "en": "Speed {v0} m/s",
+     "hi": "Speed {v0} m/s"
+    },
+    {
+     "en": "Driver's delay {der} s",
+     "hi": "Driver ki der {der} s"
+    },
+    {
+     "en": "Brakes cut {b} m/s every second",
+     "hi": "Brake har second {b} m/s ghatata hai"
+    }
+   ],
+   "khidki": {
+    "duniya": [
+     2,
+     20,
+     96,
+     41
+    ]
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       90
+      ],
+      "bhara": 1,
+      "rang": "#bfe3f2"
+     },
+     {
+      "poly": [
+       [
+        -80,
+        31
+       ],
+       [
+        -56,
+        20
+       ],
+       [
+        -34,
+        27
+       ],
+       [
+        -12,
+        21
+       ],
+       [
+        8,
+        26
+       ],
+       [
+        24,
+        19
+       ],
+       [
+        44,
+        27
+       ],
+       [
+        66,
+        20
+       ],
+       [
+        84,
+        27
+       ],
+       [
+        108,
+        19
+       ],
+       [
+        130,
+        27
+       ],
+       [
+        156,
+        21
+       ],
+       [
+        180,
+        31
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#9fc7a4"
+     },
+     {
+      "rect": [
+       -80,
+       30,
+       260,
+       8.2
+      ],
+      "bhara": 1,
+      "rang": "#7fb37d"
+     },
+     {
+      "rect": [
+       -80,
+       34.6,
+       260,
+       6.6
+      ],
+      "bhara": 1,
+      "rang": "#4b545c"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "42"
+      },
+      "rect": [
+       "i * 6 - 76",
+       38.2,
+       3,
+       0.5
+      ],
+      "bhara": 1,
+      "rang": "white",
+      "op": 0.7
+     },
+     {
+      "rect": [
+       -80,
+       41.2,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#2d3a44"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Sadak",
+     "card": "naap.rekha",
+     "panel": "duniya",
+     "x": 48,
+     "y": 73.3,
+     "maan": {
+      "se": "-0.16 * L",
+      "tak": "L",
+      "kadam": 10,
+      "chaudai": 84
+     }
+    },
+    {
+     "naam": "Hari patti",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 3.4,
+     "maan": {
+      "shuru": "L - patti",
+      "lambai": "patti",
+      "mota": 2.2,
+      "ank": 0,
+      "rang": "green"
+     }
+    },
+    {
+     "naam": "Der ka hissa",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 16.6,
+     "maan": {
+      "shuru": "nishan",
+      "lambai": "min(d0, max(0, x - nishan))",
+      "mota": 1.7,
+      "ank": 0,
+      "rang": "gold",
+      "dikhe": "pakka",
+      "naam": "delay",
+      "sirf_naam": 1
+     }
+    },
+    {
+     "naam": "Brake ka hissa",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 16.6,
+     "maan": {
+      "shuru": "nishan + d0",
+      "lambai": "max(0, x - nishan - d0)",
+      "mota": 1.7,
+      "ank": 0,
+      "rang": "red",
+      "dikhe": "pakka * (x > nishan + d0)",
+      "naam": "braking",
+      "sirf_naam": 1
+     }
+    },
+    {
+     "naam": "Board",
+     "card": "roz.board",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": -3.2,
+     "maan": {
+      "maan": "nishan"
+     }
+    },
+    {
+     "naam": "Deewar",
+     "card": "roz.deewar",
+     "panel": "duniya",
+     "par": "Sadak",
+     "maan": {
+      "maan": "L",
+      "laga": "takkar"
+     }
+    },
+    {
+     "naam": "Gaadi",
+     "card": "naap.gaadi",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 1.6,
+     "soch_mein": true,
+     "maan": {
+      "maan": "x - 4.6 * 1.16 * L / 84",
+      "bada": 1.4,
+      "rang": "red"
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "der",
+     "jab": "d0 > 0.05 * L",
+     "badlo": {
+      "der": 0
+     },
+     "kahe": {
+      "en": "Your place is right for a driver who brakes the very moment he sees the board. In {der} s this car went {d0|~1} m more.",
+      "hi": "Yeh jagah tab sahi thi jab driver board dekhte hi usi pal brake dabata. Us {der} s mein gaadi {d0|~1} m aur chal gayi."
+     }
+    },
+    {
+     "id": "seedha",
+     "jab": "v0 > 11",
+     "badlo": {
+      "b": "b * v0 / v1"
+     },
+     "kahe": {
+      "en": "You let braking grow only as fast as speed. Braking goes with speed × speed: here it takes {db|~1} m.",
+      "hi": "Tumne socha speed jitni badhi, braking distance bhi utna hi badha. Braking distance speed × speed se badhta hai: yahan {db|~1} m."
+     }
+    },
+    {
+     "id": "turant",
+     "badlo": {
+      "b": 100000
+     },
+     "kahe": {
+      "en": "You left no room for braking. After the brake the car still slides on for {db|~1} m.",
+      "hi": "Tumne brake ke liye jagah hi nahi chhodi. Brake dabne ke baad bhi gaadi {db|~1} m chalti hai."
+     }
+    }
+   ],
+   "kam": {
+    "en": "It stopped {abs(L - patti - x)|~1} m before the strip.",
+    "hi": "Gaadi strip se {abs(L - patti - x)|~1} m pehle ruk gayi."
+   },
+   "zyada": {
+    "en": "It hit the wall: the board came too late.",
+    "hi": "Deewar se takra gayi: board der se aaya."
+   },
+   "jeet": {
+    "en": "Stopped! Delay {d0|~1} m + braking {db|~1} m = {d0 + db|~1} m.",
+    "hi": "Ruk gayi! Der mein {d0|~1} m + brake mein {db|~1} m = {d0 + db|~1} m."
+   },
+   "madad": [
+    {
+     "en": "Two parts lie between the board and the stop. Look for both.",
+     "hi": "Board aur rukne ke beech do hisse hain. Dono dekho."
+    },
+    {
+     "en": "First the driver's delay, then the braking. Braking goes with speed × speed.",
+     "hi": "Pehle driver ki der, phir brake. Braking distance speed × speed se badhta hai."
+    },
+    {
+     "en": "Delay: {v0} × {der} = {d0|~1} m. Now find the braking part.",
+     "hi": "Der: {v0} × {der} = {d0|~1} m. Ab brake wala hissa nikalo."
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "maan": {
+    "nishan": "0",
+    "L": "100000",
+    "v0": {
+     "shuru": 20,
+     "badle": [
+      16,
+      30,
+      2
+     ]
+    },
+    "b": {
+     "badle": [
+      5,
+      8,
+      1
+     ]
+    }
+   },
+   "haath": {
+    "naam": "andaza",
+    "se": 0,
+    "tak": "ytak",
+    "kadam": 1,
+    "shuru": "0.14 * ytak",
+    "par": "Graph",
+    "taraf": "Y",
+    "saath": "v0",
+    "cheez": "Nishaan",
+    "pakad": [
+     8,
+     0
+    ]
+   },
+   "lakshya": {
+    "kami": "andaza - x",
+    "chhoot": 4.5
+   },
+   "theek": [
+    "d0 + db < 112"
+   ],
+   "kahe": {
+    "en": "At {v1} m/s it stops in {d1|~1} m. Mark where {v0} m/s will come.",
+    "hi": "{v1} m/s par {d1|~1} m mein rukti hai. {v0} m/s ka nishaan lagao."
+   },
+   "jaankari": [
+    {
+     "en": "Same car, same driver",
+     "hi": "Wahi gaadi, wahi driver"
+    },
+    {
+     "en": "Only the speed is changed",
+     "hi": "Sirf speed badli"
+    }
+   ],
+   "khidki": {
+    "duniya": [
+     2,
+     16,
+     96,
+     34
+    ],
+    "graph": [
+     19.5,
+     6,
+     57,
+     39.5
+    ]
+   },
+   "rekhaen": {
+    "doori": {
+     "kis": "v0",
+     "se": 0,
+     "tak": "v0 * 1.02",
+     "naap": "x",
+     "n": 24
+    }
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       90
+      ],
+      "bhara": 1,
+      "rang": "#bfe3f2"
+     },
+     {
+      "poly": [
+       [
+        -80,
+        31
+       ],
+       [
+        -56,
+        20
+       ],
+       [
+        -34,
+        27
+       ],
+       [
+        -12,
+        21
+       ],
+       [
+        8,
+        26
+       ],
+       [
+        24,
+        19
+       ],
+       [
+        44,
+        27
+       ],
+       [
+        66,
+        20
+       ],
+       [
+        84,
+        27
+       ],
+       [
+        108,
+        19
+       ],
+       [
+        130,
+        27
+       ],
+       [
+        156,
+        21
+       ],
+       [
+        180,
+        31
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#9fc7a4"
+     },
+     {
+      "rect": [
+       -80,
+       30,
+       260,
+       8.2
+      ],
+      "bhara": 1,
+      "rang": "#7fb37d"
+     },
+     {
+      "rect": [
+       -80,
+       34.6,
+       260,
+       6.6
+      ],
+      "bhara": 1,
+      "rang": "#4b545c"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "42"
+      },
+      "rect": [
+       "i * 6 - 76",
+       38.2,
+       3,
+       0.5
+      ],
+      "bhara": 1,
+      "rang": "white",
+      "op": 0.7
+     },
+     {
+      "rect": [
+       -80,
+       41.2,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#2d3a44"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Sadak",
+     "card": "naap.rekha",
+     "panel": "duniya",
+     "x": 50,
+     "y": 73.3,
+     "maan": {
+      "se": "-0.16 * ytak",
+      "tak": "ytak",
+      "kadam": 20,
+      "chaudai": 88
+     }
+    },
+    {
+     "naam": "Der ka hissa",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 9.6,
+     "maan": {
+      "shuru": 0,
+      "lambai": "min(d0, x)",
+      "mota": 1.7,
+      "ank": 0,
+      "rang": "gold",
+      "dikhe": "chala * (x > 0.1)"
+     }
+    },
+    {
+     "naam": "Brake ka hissa",
+     "card": "naap.patti",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 9.6,
+     "maan": {
+      "shuru": "d0",
+      "lambai": "max(0, x - d0)",
+      "mota": 1.7,
+      "ank": 0,
+      "rang": "red",
+      "dikhe": "chala * (x > d0)"
+     }
+    },
+    {
+     "naam": "Board",
+     "card": "roz.board",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": -3.2,
+     "maan": {
+      "maan": 0
+     }
+    },
+    {
+     "naam": "Gaadi",
+     "card": "naap.gaadi",
+     "panel": "duniya",
+     "par": "Sadak",
+     "dy": 1.6,
+     "maan": {
+      "maan": "x - 4.6 * 1.16 * ytak / 88",
+      "bada": 1.4,
+      "rang": "red"
+     }
+    },
+    {
+     "naam": "Graph",
+     "card": "naap.graph",
+     "panel": "graph",
+     "x": 48,
+     "y": 46,
+     "maan": {
+      "x_se": 0,
+      "x_tak": "ceil(v0 * 1.12 / 5) * 5",
+      "x_kadam": 5,
+      "y_se": 0,
+      "y_tak": "ytak",
+      "y_kadam": "agar(ytak > 100, 20, 10)",
+      "chaudai": 40,
+      "unchai": 28,
+      "x_naam": "speed (m/s)",
+      "y_naam": "stopping distance (m)"
+     }
+    },
+    {
+     "naam": "Rekha",
+     "card": "naap.raasta",
+     "panel": "graph",
+     "par": "Graph",
+     "soch_mein": true,
+     "taar": {
+      "ty": "doori"
+     },
+     "maan": {
+      "se": 0,
+      "tak": "v0 * s",
+      "dikhe": "chala",
+      "rang": "cyan",
+      "thos": 1
+     }
+    },
+    {
+     "naam": "Pehla",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "v1",
+      "uncha": "d1",
+      "naam": "{v1} m/s: {d1|~1} m",
+      "ank": 0,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Khadi",
+     "card": "naap.khadi",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "v0",
+      "naam": "{v0} m/s"
+     }
+    },
+    {
+     "naam": "Asli",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "v0",
+      "uncha": "x",
+      "naam": "{x|~1} m",
+      "ank": 0,
+      "rang": "green",
+      "dikhe": "pakka",
+      "bada": 1.4
+     }
+    },
+    {
+     "naam": "Nishaan",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "v0",
+      "uncha": "andaza",
+      "ank": 0,
+      "rang": "white",
+      "bada": 1.6
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "seedha",
+     "badlo": {
+      "b": "b * v0 / v1"
+     },
+     "kahe": {
+      "en": "You made distance grow just as speed grows, a straight line. Only the delay part does that; braking bends up.",
+      "hi": "Tumne distance ko speed ke saath seedha badhaya, ek straight line. Sirf der wala hissa aise badhta hai; brake wala speed × speed se."
+     }
+    },
+    {
+     "id": "varg",
+     "badlo": {
+      "der": "der * v0 / v1"
+     },
+     "kahe": {
+      "en": "You squared the whole distance. The delay part grows only {v0 / v1|~1} times; only braking grows {v0 * v0 / v1 / v1|~2} times.",
+      "hi": "Tumne poore distance ka square kar diya. Der wala hissa sirf {v0 / v1|~1} guna badhta hai; {v0 * v0 / v1 / v1|~2} guna sirf brake wala."
+     }
+    }
+   ],
+   "kam": {
+    "en": "Too low: it needs {x|~1} m to stop.",
+    "hi": "Kam: rukne mein {x|~1} m lagte hain."
+   },
+   "zyada": {
+    "en": "Too high: it stops in {x|~1} m.",
+    "hi": "Zyada: {x|~1} m mein hi ruk jaati hai."
+   },
+   "jeet": {
+    "en": "Yes: {d0|~1} m + {db|~1} m = {x|~1} m. The curve bends up.",
+    "hi": "Haan: {d0|~1} m + {db|~1} m = {x|~1} m. Curve upar ki taraf bend hoti hai."
+   },
+   "madad": [
+    {
+     "en": "Split the distance: the yellow part and the red part.",
+     "hi": "Distance ko do hisson mein dekho: yellow aur red."
+    },
+    {
+     "en": "Delay grows with speed. Braking grows with speed × speed.",
+     "hi": "Der wala hissa speed se badhta hai. Brake wala speed × speed se."
+    },
+    {
+     "en": "Delay part at {v0} m/s: {v0} × {der} = {d0|~1} m.",
+     "hi": "{v0} m/s par der wala hissa: {v0} × {der} = {d0|~1} m."
+    }
+   ]
+  }
+ ]
+}

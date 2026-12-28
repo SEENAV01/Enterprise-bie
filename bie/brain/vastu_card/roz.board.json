@@ -1,0 +1,161 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "roz.board",
+ "naam": "Sadak ka board",
+ "kya": "a road sign on a post at its place on the line, with one word on it (BRAKE, STOP); it can be moved along the road",
+ "ghar": "khel",
+ "shabd": [
+  "board",
+  "sign",
+  "brake ka nishaan"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its place on the line",
+   "dheere": true
+  },
+  "likha": {
+   "type": "text",
+   "default": "BRAKE",
+   "max": 10,
+   "kya": "the word on it"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 9,
+   "min": 4,
+   "max": 24,
+   "kya": "how high its middle stands"
+  },
+  "rang": {
+   "type": "color",
+   "default": "red",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "x": "X(maan)",
+  "r": "max(2.9, likha_l * 0.62 + 0.7)",
+  "q": "r * 0.4142"
+ },
+ "banao": [
+  {
+   "line": [
+    "x",
+    "0",
+    "x",
+    "-unchai"
+   ],
+   "mota": 0.6,
+   "rang": "#c8ced3"
+  },
+  {
+   "poly": [
+    [
+     "x - r",
+     "-unchai - q"
+    ],
+    [
+     "x - q",
+     "-unchai - r"
+    ],
+    [
+     "x + q",
+     "-unchai - r"
+    ],
+    [
+     "x + r",
+     "-unchai - q"
+    ],
+    [
+     "x + r",
+     "-unchai + q"
+    ],
+    [
+     "x + q",
+     "-unchai + r"
+    ],
+    [
+     "x - q",
+     "-unchai + r"
+    ],
+    [
+     "x - r",
+     "-unchai + q"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "p": "r * 0.89",
+    "w": "q * 0.89"
+   },
+   "poly": [
+    [
+     "x - p",
+     "-unchai - w"
+    ],
+    [
+     "x - w",
+     "-unchai - p"
+    ],
+    [
+     "x + w",
+     "-unchai - p"
+    ],
+    [
+     "x + p",
+     "-unchai - w"
+    ],
+    [
+     "x + p",
+     "-unchai + w"
+    ],
+    [
+     "x + w",
+     "-unchai + p"
+    ],
+    [
+     "x - w",
+     "-unchai + p"
+    ],
+    [
+     "x - p",
+     "-unchai + w"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "text": "{likha}",
+   "at": [
+    "x",
+    "-unchai + 0.65"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x",
+   "-unchai"
+  ],
+  "neeche": [
+   "x",
+   "0"
+  ],
+  "upar": [
+   "x",
+   "-unchai - r - 1"
+  ]
+ }
+}

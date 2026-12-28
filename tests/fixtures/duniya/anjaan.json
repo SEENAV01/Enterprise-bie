@@ -1,0 +1,1492 @@
+{
+ "kahan_se": "every ninth of the 90 headings Astra's count of 28 December 2026 put under 'change one quantity, mark the graph'; two of the ten (4.3 bond parameters, the heating of the atmosphere) give no such relation",
+ "forms": [
+  {
+   "schema": "bie.duniya/1",
+   "id": "growth",
+   "naam": {
+    "en": "13.1 Growth",
+    "hi": "13.1 Growth"
+   },
+   "maan": {
+    "W0": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 10,
+     "badle": [
+      5,
+      20,
+      5
+     ]
+    },
+    "r": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.1,
+     "badle": [
+      0.06,
+      0.2,
+      0.02
+     ]
+    },
+    "n": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 12,
+     "badle": [
+      6,
+      20,
+      2
+     ]
+    },
+    "sam": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "W": "W0"
+   },
+   "chaal": [
+    {
+     "id": "badhna",
+     "dar": {
+      "W": "agar(sam, r * W0, r * W)"
+     }
+    }
+   ],
+   "had": "n",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 100,
+      "shuru": 6.0,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "n"
+     },
+     "lakshya": {
+      "kami": "andaza - (W)",
+      "chhoot": 4
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "W0 * pow(2.718281828, r * n) < 95"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 20,
+        "x_kadam": 2,
+        "y_se": 0,
+        "y_tak": 100,
+        "y_kadam": 20,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": 0,
+        "uncha": "W0",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "P1",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": 2,
+        "uncha": "W0 * pow(2.718281828, 2 * r)",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "n",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "sam",
+       "badlo": {
+        "sam": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "sangat",
+   "naam": {
+    "en": "6.4 Kp, Kc",
+    "hi": "6.4 Kp, Kc"
+   },
+   "maan": {
+    "a": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.1,
+     "badle": [
+      0.05,
+      0.2,
+      0.05
+     ]
+    },
+    "Kc": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 4.24,
+     "badle": [
+      0.25,
+      16,
+      0.75
+     ]
+    },
+    "ek": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "x": 0
+   },
+   "chaal": [
+    {
+     "id": "chalna",
+     "dar": {
+      "x": "(a - x) * (a - x) / a - ek * x * x / Kc / a"
+     }
+    }
+   ],
+   "had": "60",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 0.2,
+      "shuru": 0.012,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "60"
+     },
+     "lakshya": {
+      "kami": "andaza - (x)",
+      "chhoot": 0.008
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "1"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 60,
+        "x_kadam": 10,
+        "y_se": 0,
+        "y_tak": 0.2,
+        "y_kadam": 0.05,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": 0,
+        "uncha": 0,
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "60",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "poora",
+       "badlo": {
+        "ek": 0
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      },
+      {
+       "id": "aadha",
+       "badlo": {
+        "Kc": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "pal",
+   "naam": {
+    "en": "2.2 Instantaneous velocity",
+    "hi": "2.2 Instantaneous velocity"
+   },
+   "maan": {
+    "c": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.08,
+     "badle": [
+      0.04,
+      0.2,
+      0.02
+     ]
+    },
+    "n": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 4,
+     "badle": [
+      2,
+      6,
+      1
+     ]
+    },
+    "ausat": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "x": 0,
+    "v": 0
+   },
+   "chaal": [
+    {
+     "id": "chalna",
+     "dar": {
+      "x": "3 * c * t * t",
+      "v": "6 * c * t * agar(ausat, 1 / 3, 1)"
+     }
+    }
+   ],
+   "had": "n",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 12,
+      "shuru": 0.72,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "n"
+     },
+     "lakshya": {
+      "kami": "andaza - (v)",
+      "chhoot": 0.5
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "3 * c * n * n < 11.5"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 6,
+        "x_kadam": 1,
+        "y_se": 0,
+        "y_tak": 12,
+        "y_kadam": 2,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": 0,
+        "uncha": 0,
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "n",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "ausat",
+       "badlo": {
+        "ausat": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "spring",
+   "naam": {
+    "en": "5.9 Energy of a spring",
+    "hi": "5.9 Energy of a spring"
+   },
+   "maan": {
+    "k": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 200,
+     "badle": [
+      100,
+      500,
+      50
+     ]
+    },
+    "x1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.1
+    },
+    "x2": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.2,
+     "badle": [
+      0.15,
+      0.4,
+      0.05
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "poora": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "E": 0
+   },
+   "chaal": [
+    {
+     "id": "kheenchna",
+     "dar": {
+      "E": "agar(seedha, k * x1 / 2, k * t * agar(poora, 2, 1))"
+     }
+    }
+   ],
+   "had": "x2",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 20,
+      "shuru": 1.2,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "x2"
+     },
+     "lakshya": {
+      "kami": "andaza - (E)",
+      "chhoot": 0.8
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "k * x2 * x2 < 19"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 0.4,
+        "x_kadam": 0.1,
+        "y_se": 0,
+        "y_tak": 20,
+        "y_kadam": 5,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "x1",
+        "uncha": "k * x1 * x1 / 2",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "x2",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "seedha",
+       "badlo": {
+        "seedha": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      },
+      {
+       "id": "poora",
+       "badlo": {
+        "poora": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "stress",
+   "naam": {
+    "en": "8.2 Stress and strain",
+    "hi": "8.2 Stress and strain"
+   },
+   "maan": {
+    "F": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 100,
+     "badle": [
+      50,
+      300,
+      50
+     ]
+    },
+    "d1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 4
+    },
+    "d2": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 2,
+     "badle": [
+      1.5,
+      3,
+      0.5
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "dab": 0
+   },
+   "chaal": [
+    {
+     "id": "kheenchna",
+     "dar": {
+      "dab": "F / (3.14159265 * d2 * d2 / 4) * agar(seedha, d2 / d1, 1)"
+     }
+    }
+   ],
+   "had": "1",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 100,
+      "shuru": 6.0,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "d2"
+     },
+     "lakshya": {
+      "kami": "andaza - (dab)",
+      "chhoot": 4
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "F / (3.14159265 * d2 * d2 / 4) < 95"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 5,
+        "x_kadam": 1,
+        "y_se": 0,
+        "y_tak": 100,
+        "y_kadam": 20,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "d1",
+        "uncha": "F / (3.14159265 * d1 * d1 / 4)",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "d2",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "seedha",
+       "badlo": {
+        "seedha": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "kelvin",
+   "naam": {
+    "en": "10.4 Gas pressure and absolute temperature",
+    "hi": "10.4 Gas pressure and absolute temperature"
+   },
+   "maan": {
+    "p1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 100,
+     "badle": [
+      60,
+      220,
+      20
+     ]
+    },
+    "T1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 50,
+     "badle": [
+      20,
+      100,
+      10
+     ]
+    },
+    "T2": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 200,
+     "badle": [
+      100,
+      300,
+      20
+     ]
+    },
+    "celsius": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "P": "p1",
+    "theta": "T1"
+   },
+   "chaal": [
+    {
+     "id": "garam",
+     "dar": {
+      "theta": 1,
+      "P": "agar(celsius, p1 / T1, p1 / (273.15 + T1))"
+     },
+     "tak": "theta - T2"
+    }
+   ],
+   "had": "500",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 400,
+      "shuru": 24.0,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "T2"
+     },
+     "lakshya": {
+      "kami": "andaza - (P)",
+      "chhoot": 16
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "T2 > T1 + 40"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 300,
+        "x_kadam": 50,
+        "y_se": 0,
+        "y_tak": 400,
+        "y_kadam": 100,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "T1",
+        "uncha": "p1",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "T2",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "celsius",
+       "badlo": {
+        "celsius": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "gas",
+   "naam": {
+    "en": "11.7 Equation of state",
+    "hi": "11.7 Equation of state"
+   },
+   "maan": {
+    "P1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 100,
+     "badle": [
+      50,
+      150,
+      25
+     ]
+    },
+    "V1": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 4
+    },
+    "V2": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 2,
+     "badle": [
+      1,
+      3,
+      0.5
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "V": "V1"
+   },
+   "chaal": [
+    {
+     "id": "dabana",
+     "dar": {
+      "V": -1
+     },
+     "tak": "V2 - V"
+    }
+   ],
+   "had": "10",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": 0,
+      "tak": 400,
+      "shuru": 24.0,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "V2"
+     },
+     "lakshya": {
+      "kami": "andaza - (agar(seedha, P1 * (1 + (V1 - V) / V1), P1 * V1 / V))",
+      "chhoot": 16
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "P1 * V1 / V2 < 390"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 5,
+        "x_kadam": 1,
+        "y_se": 0,
+        "y_tak": 400,
+        "y_kadam": 100,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "V1",
+        "uncha": "P1",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "V2",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "seedha",
+       "badlo": {
+        "seedha": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "bie.duniya/1",
+   "id": "jhoola",
+   "naam": {
+    "en": "13.2 Period, displacement",
+    "hi": "13.2 Period, displacement"
+   },
+   "maan": {
+    "A": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 10,
+     "badle": [
+      6,
+      12,
+      2
+     ]
+    },
+    "T0": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 4,
+     "badle": [
+      2,
+      6,
+      1
+     ]
+    },
+    "n": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0.5,
+     "badle": [
+      0.25,
+      3,
+      0.25
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 0
+    },
+    "andaza": {
+     "kya": {
+      "en": "x",
+      "hi": "x"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "hisaab": {},
+   "halat": {
+    "x": "A",
+    "v": 0
+   },
+   "chaal": [
+    {
+     "id": "jhoolna",
+     "dar": {
+      "x": "agar(seedha, -4 * A / T0, v)",
+      "v": "agar(seedha, 0, -4 * pi * pi / T0 / T0 * x)"
+     }
+    }
+   ],
+   "had": "n",
+   "kadam": [
+    {
+     "id": "graph",
+     "haath": {
+      "naam": "andaza",
+      "se": -12,
+      "tak": 12,
+      "shuru": -11,
+      "par": "Graph",
+      "taraf": "Y",
+      "saath": "n"
+     },
+     "lakshya": {
+      "kami": "andaza - (x)",
+      "chhoot": 1
+     },
+     "kahe": {
+      "en": "Mark it.",
+      "hi": "Mark it."
+     },
+     "theek": [
+      "n < T0 / 2"
+     ],
+     "khidki": {
+      "graph": [
+       19.5,
+       6,
+       57,
+       39.5
+      ]
+     },
+     "cheezein": [
+      {
+       "naam": "Graph",
+       "card": "naap.graph",
+       "panel": "graph",
+       "x": 48,
+       "y": 46,
+       "maan": {
+        "x_se": 0,
+        "x_tak": 3,
+        "x_kadam": 1,
+        "y_se": -12,
+        "y_tak": 12,
+        "y_kadam": 4,
+        "chaudai": 40,
+        "unchai": 28,
+        "x_naam": "x",
+        "y_naam": "y"
+       }
+      },
+      {
+       "naam": "P0",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": 0,
+        "uncha": "A",
+        "ank": 0,
+        "rang": "gold"
+       }
+      },
+      {
+       "naam": "N",
+       "card": "naap.bindu",
+       "panel": "graph",
+       "par": "Graph",
+       "maan": {
+        "maan": "n",
+        "uncha": "andaza",
+        "ank": 0
+       }
+      }
+     ],
+     "soch": [
+      {
+       "id": "seedha",
+       "badlo": {
+        "seedha": 1
+       },
+       "kahe": {
+        "en": "x",
+        "hi": "x"
+       }
+      }
+     ],
+     "kam": {
+      "en": "less",
+      "hi": "less"
+     },
+     "zyada": {
+      "en": "more",
+      "hi": "more"
+     },
+     "jeet": {
+      "en": "yes",
+      "hi": "yes"
+     },
+     "madad": [
+      {
+       "en": "look",
+       "hi": "look"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

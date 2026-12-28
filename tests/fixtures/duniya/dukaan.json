@@ -1,0 +1,774 @@
+{
+ "schema": "bie.duniya/1",
+ "id": "dukaan",
+ "kisne": "Claude ka namuna, BIE ka output nahi",
+ "naam": {
+  "en": "The best price",
+  "hi": "Sabse achha price"
+ },
+ "maan": {
+  "log0": {
+   "kya": {
+    "en": "people who would take it free",
+    "hi": "muft mein lene wale log"
+   },
+   "ikai": "",
+   "shuru": 100,
+   "badle": [
+    80,
+    120,
+    10
+   ]
+  },
+  "ghate": {
+   "kya": {
+    "en": "people lost for each rupee",
+    "hi": "har rupaye par kitne log kam"
+   },
+   "ikai": "",
+   "shuru": 2,
+   "badle": [
+    1,
+    2,
+    0.5
+   ]
+  },
+  "lagat": {
+   "kya": {
+    "en": "what one costs you",
+    "hi": "ek par tumhara kharcha"
+   },
+   "ikai": "₹",
+   "shuru": 10,
+   "badle": [
+    5,
+    40,
+    5
+   ]
+  },
+  "daam": {
+   "kya": {
+    "en": "price",
+    "hi": "daam"
+   },
+   "ikai": "₹",
+   "shuru": 5
+  },
+  "d1": {
+   "kya": {
+    "en": "price seen",
+    "hi": "dekha hua daam"
+   },
+   "ikai": "₹",
+   "shuru": 20
+  },
+  "puchha": {
+   "kya": {
+    "en": "price asked",
+    "hi": "puchha hua daam"
+   },
+   "ikai": "₹",
+   "shuru": 40
+  },
+  "andaza": {
+   "kya": {
+    "en": "your mark",
+    "hi": "tumhara nishaan"
+   },
+   "ikai": "₹",
+   "shuru": 100
+  },
+  "wahi": {
+   "kya": {
+    "en": "as many buy at any price (1) or not",
+    "hi": "har daam par utne hi log (1) ya nahi"
+   },
+   "ikai": "",
+   "shuru": 0
+  },
+  "mehnga": {
+   "kya": {
+    "en": "dearer is always better (1) or not",
+    "hi": "mehnga hamesha achha (1) ya nahi"
+   },
+   "ikai": "",
+   "shuru": 0
+  }
+ },
+ "hisaab": {
+  "tak": "log0 / ghate",
+  "log1": "log0 - ghate * d1",
+  "f1": "(d1 - lagat) * log1",
+  "kharide": "agar(wahi, log1, max(0, log0 - ghate * daam))",
+  "sabse": "agar(mehnga, tak * 0.96, (tak + lagat) / 2)"
+ },
+ "halat": {
+  "fayda": 0
+ },
+ "chaal": [
+  {
+   "id": "din",
+   "dar": {
+    "fayda": "(daam - lagat) * kharide"
+   }
+  }
+ ],
+ "had": 1,
+ "kadam": [
+  {
+   "id": "daam",
+   "maan": {
+    "puchha": "30",
+    "andaza": "0"
+   },
+   "theek": [
+    "tak > 1.7 * lagat",
+    "tak <= 100"
+   ],
+   "haath": {
+    "naam": "daam",
+    "se": 0,
+    "tak": 100,
+    "kadam": 1,
+    "shuru": 4,
+    "par": "Daam",
+    "taraf": "X",
+    "cheez": "Daam ka nishaan",
+    "pakad": [
+     0,
+     6.2
+    ]
+   },
+   "lakshya": {
+    "kami": "daam - sabse",
+    "chhoot": 4
+   },
+   "kahe": {
+    "en": "Set the price that leaves you the most profit today.",
+    "hi": "Aisa price rakho jisse aaj sabse zyada profit ho."
+   },
+   "jaankari": [
+    {
+     "en": "One costs you ₹{lagat}",
+     "hi": "Ek ka cost ₹{lagat}"
+    },
+    {
+     "en": "Free: {log0} people take it (each figure is 5)",
+     "hi": "Muft mein {log0} log le jaate (ek chitra = 5)"
+    },
+    {
+     "en": "Each ₹1 more: {ghate} fewer",
+     "hi": "Har ₹1 badhao: {ghate} log kam"
+    }
+   ],
+   "khidki": {
+    "duniya": [
+     2,
+     7,
+     96,
+     50
+    ]
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       140
+      ],
+      "bhara": 1,
+      "rang": "#f6ead0"
+     },
+     {
+      "rect": [
+       -80,
+       41,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#8d6a45"
+     },
+     {
+      "rect": [
+       4,
+       8,
+       28,
+       36
+      ],
+      "bhara": 1,
+      "rang": "#8a5a3b"
+     },
+     {
+      "rect": [
+       6,
+       17,
+       24,
+       15
+      ],
+      "bhara": 1,
+      "rang": "#3b2a20"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "7"
+      },
+      "poly": [
+       [
+        "3 + i * 4.3",
+        8
+       ],
+       [
+        "7.3 + i * 4.3",
+        8
+       ],
+       [
+        "7.3 + i * 4.3",
+        14
+       ],
+       [
+        "5.15 + i * 4.3",
+        15.6
+       ],
+       [
+        "3 + i * 4.3",
+        14
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#d94f3d"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "3"
+      },
+      "poly": [
+       [
+        "7.3 + i * 8.6",
+        8
+       ],
+       [
+        "11.6 + i * 8.6",
+        8
+       ],
+       [
+        "11.6 + i * 8.6",
+        14
+       ],
+       [
+        "9.45 + i * 8.6",
+        15.6
+       ],
+       [
+        "7.3 + i * 8.6",
+        14
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#fff6e6"
+     },
+     {
+      "rect": [
+       4,
+       32,
+       28,
+       2
+      ],
+      "bhara": 1,
+      "rang": "#b98456"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "5"
+      },
+      "circle": [
+       "9 + i * 4.6",
+       29.6,
+       1.7
+      ],
+      "bhara": 1,
+      "rang": "#e8a13a"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Log",
+     "card": "roz.grahak",
+     "panel": "duniya",
+     "x": 54,
+     "y": 44,
+     "maan": {
+      "kitne": "kharide * s",
+      "kul": "log0",
+      "har": 5,
+      "kataar": 8,
+      "bada": 1.3,
+      "rang": "blue"
+     }
+    },
+    {
+     "naam": "Munafa",
+     "card": "naap.khambe",
+     "panel": "duniya",
+     "x": 86,
+     "y": 43,
+     "maan": {
+      "a": "max(0, fayda)",
+      "b": 0,
+      "naam1": "profit",
+      "naam2": "",
+      "kul": 0,
+      "se": 0,
+      "tak": 2400,
+      "size": 1.35,
+      "unchai": 17,
+      "mota": 5,
+      "ank": "chala",
+      "ikai": "₹",
+      "rang1": "green"
+     }
+    },
+    {
+     "naam": "Daam",
+     "card": "naap.rekha",
+     "panel": "duniya",
+     "x": 50,
+     "y": 83,
+     "maan": {
+      "se": 0,
+      "tak": 100,
+      "kadam": 10,
+      "chaudai": 88,
+      "naam": "price (₹)"
+     }
+    },
+    {
+     "naam": "Daam ka nishaan",
+     "card": "naap.nishan",
+     "panel": "duniya",
+     "par": "Daam",
+     "maan": {
+      "maan": "daam",
+      "ank": 1,
+      "lamba": 4,
+      "rang": "red"
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "mehnga",
+     "badlo": {
+      "mehnga": 1
+     },
+     "kahe": {
+      "en": "Dear, but only {kharide|0} people bought. What each leaves you and how many buy both count.",
+      "hi": "Mehnga to hai, par sirf {kharide|0} logon ne kharida. Ek se kitna bacha aur kitnon ne liya, dono ginte hain."
+     }
+    },
+    {
+     "id": "kharcha",
+     "badlo": {
+      "lagat": 0
+     },
+     "kahe": {
+      "en": "This price brings the most money in, but ₹{lagat} of each goes to its cost. Profit is what is left.",
+      "hi": "Is price par sabse zyada paisa aata hai, par har ek mein se ₹{lagat} cost nikal jaata hai. Profit woh hai jo bacha."
+     }
+    }
+   ],
+   "kam": {
+    "en": "{kharide|0} bought, but each left only ₹{daam - lagat|~0}: ₹{fayda|0}.",
+    "hi": "{kharide|0} logon ne liya, par har ek se bacha sirf ₹{daam - lagat|~0}: kul ₹{fayda|0}."
+   },
+   "zyada": {
+    "en": "₹{daam - lagat|~0} from each, but only {kharide|0} bought: ₹{fayda|0}.",
+    "hi": "Har ek se ₹{daam - lagat|~0} bacha, par liya sirf {kharide|0} ne: kul ₹{fayda|0}."
+   },
+   "jeet": {
+    "en": "₹{daam - lagat|~0} × {kharide|0} people = ₹{fayda|0}. No price leaves much more.",
+    "hi": "₹{daam - lagat|~0} × {kharide|0} log = ₹{fayda|0}. Isse khaas zyada kisi price par nahi bachta."
+   },
+   "madad": [
+    {
+     "en": "Watch two things: what one leaves you, and how many buy.",
+     "hi": "Do cheezein dekho: ek se kitna bacha, aur kitnon ne liya."
+    },
+    {
+     "en": "At ₹{lagat} nothing is left. At ₹{tak|~0} nobody buys.",
+     "hi": "₹{lagat} par kuchh nahi bachta. ₹{tak|~0} par koi nahi leta."
+    },
+    {
+     "en": "The best price stands halfway between those two.",
+     "hi": "Sabse achha price un dono ke theek beech hai."
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "maan": {
+    "daam": "puchha",
+    "d1": "lagat + 10",
+    "puchha": {
+     "shuru": 40,
+     "badle": [
+      20,
+      90,
+      5
+     ]
+    }
+   },
+   "theek": [
+    "puchha < 0.96 * tak",
+    "puchha > d1 + 5",
+    "tak <= 120",
+    "tak > 1.7 * lagat",
+    "f1 < 2300"
+   ],
+   "haath": {
+    "naam": "andaza",
+    "se": 0,
+    "tak": 2400,
+    "kadam": 10,
+    "shuru": 250,
+    "par": "Graph",
+    "taraf": "Y",
+    "saath": "puchha",
+    "cheez": "Nishaan",
+    "pakad": [
+     8,
+     0
+    ]
+   },
+   "lakshya": {
+    "kami": "andaza - fayda",
+    "chhoot": 110
+   },
+   "kahe": {
+    "en": "At ₹{d1} the day leaves ₹{f1|0}. Mark the profit at ₹{puchha}.",
+    "hi": "₹{d1} par din ka profit ₹{f1|0}. ₹{puchha} par nishaan lagao."
+   },
+   "jaankari": [
+    {
+     "en": "One costs you ₹{lagat}",
+     "hi": "Ek ka cost ₹{lagat}"
+    },
+    {
+     "en": "Free: {log0} people take it (each figure is 5)",
+     "hi": "Muft mein {log0} log le jaate (ek chitra = 5)"
+    },
+    {
+     "en": "Each ₹1 more: {ghate} fewer",
+     "hi": "Har ₹1 badhao: {ghate} log kam"
+    }
+   ],
+   "rekhaen": {
+    "munafa": {
+     "kis": "daam",
+     "se": "lagat",
+     "tak": "tak",
+     "naap": "fayda",
+     "n": 24
+    }
+   },
+   "khidki": {
+    "duniya": [
+     2,
+     1,
+     82,
+     55
+    ],
+    "graph": [
+     19.5,
+     6,
+     57,
+     39.5
+    ]
+   },
+   "peeche": {
+    "duniya": [
+     {
+      "rect": [
+       -80,
+       -40,
+       260,
+       140
+      ],
+      "bhara": 1,
+      "rang": "#f6ead0"
+     },
+     {
+      "rect": [
+       -80,
+       41,
+       260,
+       60
+      ],
+      "bhara": 1,
+      "rang": "#8d6a45"
+     },
+     {
+      "rect": [
+       4,
+       8,
+       28,
+       36
+      ],
+      "bhara": 1,
+      "rang": "#8a5a3b"
+     },
+     {
+      "rect": [
+       6,
+       17,
+       24,
+       15
+      ],
+      "bhara": 1,
+      "rang": "#3b2a20"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "7"
+      },
+      "poly": [
+       [
+        "3 + i * 4.3",
+        8
+       ],
+       [
+        "7.3 + i * 4.3",
+        8
+       ],
+       [
+        "7.3 + i * 4.3",
+        14
+       ],
+       [
+        "5.15 + i * 4.3",
+        15.6
+       ],
+       [
+        "3 + i * 4.3",
+        14
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#d94f3d"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "3"
+      },
+      "poly": [
+       [
+        "7.3 + i * 8.6",
+        8
+       ],
+       [
+        "11.6 + i * 8.6",
+        8
+       ],
+       [
+        "11.6 + i * 8.6",
+        14
+       ],
+       [
+        "9.45 + i * 8.6",
+        15.6
+       ],
+       [
+        "7.3 + i * 8.6",
+        14
+       ]
+      ],
+      "bhara": 1,
+      "rang": "#fff6e6"
+     },
+     {
+      "rect": [
+       4,
+       32,
+       28,
+       2
+      ],
+      "bhara": 1,
+      "rang": "#b98456"
+     },
+     {
+      "dohrao": {
+       "i": "i",
+       "n": "5"
+      },
+      "circle": [
+       "9 + i * 4.6",
+       29.6,
+       1.7
+      ],
+      "bhara": 1,
+      "rang": "#e8a13a"
+     }
+    ]
+   },
+   "cheezein": [
+    {
+     "naam": "Log",
+     "card": "roz.grahak",
+     "panel": "duniya",
+     "x": 58,
+     "y": 50,
+     "maan": {
+      "kitne": "kharide * s",
+      "kul": "log0",
+      "har": 5,
+      "kataar": 7,
+      "bada": 1.45,
+      "rang": "blue"
+     }
+    },
+    {
+     "naam": "Graph",
+     "card": "naap.graph",
+     "panel": "graph",
+     "x": 48,
+     "y": 46,
+     "maan": {
+      "x_se": 0,
+      "x_tak": 120,
+      "x_kadam": 20,
+      "y_se": 0,
+      "y_tak": 2400,
+      "y_kadam": 600,
+      "chaudai": 40,
+      "unchai": 28,
+      "x_naam": "price (₹)",
+      "y_naam": "profit (₹)"
+     }
+    },
+    {
+     "naam": "Rekha",
+     "card": "naap.raasta",
+     "panel": "graph",
+     "par": "Graph",
+     "soch_mein": true,
+     "taar": {
+      "ty": "munafa"
+     },
+     "maan": {
+      "se": "lagat",
+      "tak": "lagat + (tak - lagat) * s",
+      "dikhe": "chala",
+      "rang": "cyan",
+      "thos": 1
+     }
+    },
+    {
+     "naam": "Pehla",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "d1",
+      "uncha": "f1",
+      "naam": "₹{f1|0}",
+      "ank": 0,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Khadi",
+     "card": "naap.khadi",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "puchha"
+     }
+    },
+    {
+     "naam": "Asli",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "puchha",
+      "uncha": "fayda",
+      "naam": "₹{fayda|0}",
+      "ank": 0,
+      "rang": "green",
+      "dikhe": "pakka",
+      "bada": 1.4
+     }
+    },
+    {
+     "naam": "Nishaan",
+     "card": "naap.bindu",
+     "panel": "graph",
+     "par": "Graph",
+     "maan": {
+      "maan": "puchha",
+      "uncha": "andaza",
+      "ank": 0,
+      "rang": "white",
+      "bada": 1.6
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "wahi",
+     "badlo": {
+      "wahi": 1
+     },
+     "kahe": {
+      "en": "You kept the same number of buyers. At ₹{puchha} only {kharide|0} come.",
+      "hi": "Tumne utne hi grahak rakhe. ₹{puchha} par sirf {kharide|0} aate hain."
+     }
+    },
+    {
+     "id": "kharcha",
+     "badlo": {
+      "lagat": 0
+     },
+     "kahe": {
+      "en": "That is all the money taken. Take ₹{lagat} for each out of it; the rest is profit.",
+      "hi": "Yeh to aaya hua poora paisa hai. Har ek par ₹{lagat} cost nikalo; jo bacha woh profit."
+     }
+    }
+   ],
+   "kam": {
+    "en": "Too low: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}.",
+    "hi": "Kam: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}."
+   },
+   "zyada": {
+    "en": "Too high: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}.",
+    "hi": "Zyada: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}."
+   },
+   "jeet": {
+    "en": "Yes: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}. The curve goes up, then comes down.",
+    "hi": "Haan: ₹{puchha - lagat} × {kharide|0} = ₹{fayda|0}. Curve upar jaakar phir neeche aati hai."
+   },
+   "madad": [
+    {
+     "en": "First: how many buy at ₹{puchha}?",
+     "hi": "Pehle: ₹{puchha} par kitne log lenge?"
+    },
+    {
+     "en": "Buyers = {log0} − {ghate} × price. Profit = (price − cost) × buyers.",
+     "hi": "Log = {log0} − {ghate} × price. Profit = (price − cost) × log."
+    },
+    {
+     "en": "{log0} − {ghate} × {puchha} = {kharide|0} people. Each leaves ₹{puchha - lagat}.",
+     "hi": "{log0} − {ghate} × {puchha} = {kharide|0} log. Har ek se ₹{puchha - lagat} bacha."
+    }
+   ]
+  }
+ ]
+}

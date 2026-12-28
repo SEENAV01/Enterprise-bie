@@ -53,6 +53,13 @@
    "type": "color",
    "default": "cyan",
    "kya": "its colour"
+  },
+  "thos": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "a whole line (1), a model's own curve, not a broken one (0), a way gone"
   }
  },
  "hisaab": {
@@ -61,7 +68,7 @@
  },
  "banao": [
   {
-   "kab": "rekha",
+   "kab": "rekha * (1 - thos)",
    "curve": {
     "i": "u",
     "se": "se",
@@ -77,6 +84,20 @@
     0.9,
     0.7
    ]
+  },
+  {
+   "kab": "rekha * thos",
+   "curve": {
+    "i": "u",
+    "se": "se",
+    "tak": "e",
+    "n": 120,
+    "x": "X(tx(u))",
+    "y": "Y(ty(u))"
+   },
+   "mota": 0.6,
+   "rang": "rang",
+   "op": 1
   },
   {
    "dohrao": {
