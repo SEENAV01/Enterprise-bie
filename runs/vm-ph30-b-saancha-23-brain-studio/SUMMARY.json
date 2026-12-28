@@ -1,0 +1,38 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "saancha",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing a heading's shared model",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 195799,
+    "output_tokens": 14414
+   },
+   "problems": 0,
+   "minutes": 2.3
+  }
+ ],
+ "film": "h2-3",
+ "heading": "2.3",
+ "held": [],
+ "kind": "gati",
+ "cheezein": 8,
+ "likha": 68,
+ "kitab": 0,
+ "problems": [],
+ "rounds": 1,
+ "usage": {
+  "input_tokens": 195799,
+  "output_tokens": 14414
+ },
+ "minutes": 2.4
+}
