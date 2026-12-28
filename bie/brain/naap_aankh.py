@@ -406,19 +406,22 @@ def alag_chaudai(world: dict, spoken: set = frozenset()) -> list:
 
 def jaanch(spec: dict, changes: dict, rows: list, model: dict, kiski: dict | None = None) -> list:
     """A film's measuring world walked through line by line: what each line asked for (the soch's ``maan`` with ``puch``)
-    against what stands on the screen when the line ends. ``changes``: the film form's lines, {"4": [{"badlo", "maan"}]}."""
+    against what stands on the screen as the line is said, one word's changes after another. ``changes``: the film form's lines, {"4": [{"badlo", "maan"}]}."""
     world, out = vastu.things(spec), []
     for row in rows:
-        n = int(row["n"])
-        for e in changes.get(str(n)) or []:
-            if e.get("badlo") and e.get("maan"):
-                vastu.change(world, e["badlo"], e["maan"])
+        n, stages = int(row["n"]), []
         asks = [m for m in row.get("maan") or [] if isinstance(m.get("puch"), dict)]
+        mine = [e for e in changes.get(str(n)) or [] if e.get("badlo") and e.get("maan")]
+        for i, e in enumerate(mine):
+            vastu.change(world, e["badlo"], e["maan"])
+            if asks and i + 1 < len(mine) and mine[i + 1].get("shabd") != e.get("shabd"):
+                stages.append(readings(world, model, kiski))      # "1 s par plus 2, aur 2 s par plus 1": the first was there while it was said
         if not asks:
             continue
-        seen = readings(world, model, kiski)
+        stages.append(readings(world, model, kiski))
         for m in asks:
-            why = dikha(model, m["puch"], seen, m.get("screen") is not False)
+            whys = [dikha(model, m["puch"], seen, m.get("screen") is not False) for seen in stages]
+            why = next((w for w in whys if w), "") if m.get("screen") is False else "" if "" in whys else whys[-1]
             if why:
                 out.append(f"line {n}: {why}")
     return out

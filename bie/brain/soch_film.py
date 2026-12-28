@@ -452,6 +452,9 @@ def jamao(spec: dict, upar: float = 1.5, sirf=None, wide: dict | None = None) ->
             for k in x["maan"]:
                 if re.fullmatch(r"p\d", k) and not x["maan"][k] and int(k[1]) <= int(x["maan"].get("panktiyan", 0)):
                     x["maan"][k] = "x"
+            line = world.get(x["par"]) or {"card": {}}
+            if x["card"]["id"] == "naap.patti" and line["card"].get("id") == "naap.rekha" and "lambai" not in x["jod"]:      # a bar that is short now will be long, and its number stands over it then
+                x["maan"].update(shuru=float(line["maan"]["se"]), lambai=float(line["maan"]["tak"]) - float(line["maan"]["se"]))
         out: dict = {}
         for naam, _, x0, y0, x1, y1 in vastu.boxes(world):
             top = naam
