@@ -55,6 +55,12 @@ def ank(seen: str) -> list:
 
 def likhe(seen: str) -> str:
     """The words a phrase wants written after a colon ("patti: v +, a +"); "" when what follows is something that happens."""
+    big = re.search(r"(?i)\bbade\s+shabd\s*:\s*([^,;]+?)\s*(?:[,;]|$)", seen)
+    if big:                                              # "bade shabd: STOPPING DISTANCE, patti par label d": the big words end at the comma
+        return "" if CHALE.search(big.group(1)) else big.group(1).strip(" .'’‘“”\"")
+    in_quotes = re.search(r":\s*[\"“‘']([^\"”’']{1,40})[\"”’'](?=\s*(?:[,;]|$))", seen)
+    if in_quotes:
+        return in_quotes.group(1).strip()
     m = LIKHO.search(seen)
     said = m.group(1).strip(" .'’‘“”\"") if m else ""
     if m and re.match(r"(?i)label", m.group(0)):
@@ -111,6 +117,12 @@ def kami(p: dict, states: list, written: list) -> list:
     there = [abs(float(v)) for w in states for v, _, _ in naap_aankh.khade(w)] + [abs(float(q.replace("−", "-").replace("+", ""))) for t in texts for q in NUM.findall(t)]
     ends = [q for w in states for k in stands(w, ("naap.vakra",)) for q in (w[k]["maan"]["se"], w[k]["maan"]["tak"])]
     there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another
+    for w in states:                                     # a bar and a change of place on their own scale: from one number of it to the other ("100 se 140 tak hara teer")
+        for k in stands(w, ("naap.teer", "naap.patti")):
+            m_, on_ = w[k]["maan"], w.get(w[k]["par"] or "") or {"card": {}, "maan": {}}
+            if on_["card"].get("id") == "naap.rekha" and m_.get("ikai") and f"({m_['ikai']})" in str(on_["maan"].get("naam") or ""):
+                a, long = float(m_.get("se_par", m_.get("shuru", 0)) or 0), float(m_.get("maan", m_.get("lambai", 0)) or 0)
+                there += [abs(a), abs(a + long)]
     if re.search(r"(?i)\b(?:axis|corner|nishaan)\b", seen) or mine["card"].get("id") in ("naap.rekha", "naap.graph"):
         there += [abs(float(q.replace("−", "-"))) for w in states for t in _likha(w, True) for q in NUM.findall(t)]
     on = states[-1].get(mine["par"] or "") or {"card": {}}

@@ -106,11 +106,11 @@ class OnTheScreen(unittest.TestCase):
                 for x, y in zip(theirs, ours):
                     self.assertAlmostEqual(x, y, places=7)
 
-    def play(self, spec, thing, maan, at):
+    def play(self, spec, thing, maan, at, before=None, **more):
         """Where every thing is at these shares of one change of ``thing``, in the player itself."""
         things = vastu.for_player(spec)
-        return self.tab.evaluate("""([V,C,b,at])=>{F={vastu:C};thingsBuild({vastu:V});const t=5000;thingsStep(t);thingsSet(Object.assign({ms:1000},b),t);
-            return at.map(u=>{thingsStep(t+1000*u);const o={};for(const n in TH.items)o[n]=Object.assign({},TH.items[n].now);return o;});}""", [things, vastu.cards_of(x["card"] for x in things), {"thing": thing, "maan": maan}, at])
+        return self.tab.evaluate("""([V,C,b,at,first])=>{F={vastu:C};thingsBuild({vastu:V});const t=5000;thingsStep(t);if(first){thingsSet(Object.assign({ms:1},first),t-900);thingsStep(t-100);}thingsSet(Object.assign({ms:1000},b),t);
+            return at.map(u=>{thingsStep(t+1000*u);const o={};for(const n in TH.items)o[n]=Object.assign({},TH.items[n].now);return o;});}""", [things, vastu.cards_of(x["card"] for x in things), dict(more, thing=thing, maan=maan), at, before])
 
     def test_a_car_goes_as_its_motion_goes(self):
         def road(name, start):
@@ -119,6 +119,19 @@ class OnTheScreen(unittest.TestCase):
         for name, start, end, t0, t1 in (("tez", 0.64, 17.28, 2, 6), ("barabar", 2, 26, 0, 8)):
             for u, now in zip(share, self.play(road(name, start), "Gaadi", {"maan": end}, share)):
                 self.assertAlmostEqual(now["Gaadi"]["maan"], float(gati.x(CAR, name, t0 + (t1 - t0) * u)), places=5)
+
+    def test_a_ball_from_the_roof_to_the_ground_goes_up_first(self):
+        """Until 29 December 2026 a ball on a standing line went straight from the roof to the ground, and one that turned at its top did not move at all."""
+        thrown = dict(CAR, gati={"gend": [{"t": [0, 5], "x0": "25", "v0": "20", "a": "-10"}]})
+        way = taar.gati_ki(thrown, "gend")
+        self.assertEqual([round(t, 6) for t in vastu.kab(way, 45)], [2])          # its top, where it is for no time
+        self.assertEqual([round(t, 6) for t in self.tab.evaluate("([K,v])=>T.thKab(K,v)", [way, 45])], [2])
+        self.assertEqual(vastu.raah(way, 43.75, 43.75, 1.5, 2.5), [1.5, 2.5])     # it passed its top, and is at that height again
+        spec = lambda start: {"cheezein": [{"naam": "Line", "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "khadi": 1}}, {"naam": "Gend", "card": "naap.bindu", "par": "Line", "maan": {"maan": start}, "chaal": {"maan": way}}]}
+        down = self.play(spec(25), "Gend", {"maan": 0}, [0.2, 0.4, 1], kshan=5)
+        self.assertEqual([round(q["Gend"]["maan"], 4) for q in down], [40, 45, 0])
+        turn = self.play(spec(43.75), "Gend", {"maan": 43.75}, [0.5, 1], before={"thing": "Gend", "maan": {"maan": 43.75}, "kshan": 1.5}, kshan=2.5)
+        self.assertEqual([round(q["Gend"]["maan"], 4) for q in turn], [45, 43.75])
 
     def test_a_bar_closes_in_on_its_middle_all_the_way(self):
         """Its start went evenly and its length by equal ratios: in between it slid aside from the moment it is about (2.2g line 24)."""

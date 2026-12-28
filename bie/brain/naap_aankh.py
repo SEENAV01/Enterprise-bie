@@ -399,7 +399,7 @@ EK = re.compile(r"\s*([^=:|]{1,12}?)\s*=\s*([-−]?\d+(?:\.\d+)?)\s*([^\d\s=]\S{
 def ek_naam(world: dict, line: str) -> list:
     """One name written with two values at once: "Δt = 1 s" on a triangle over "Δt = 0.01 s" under a bar. Each number is right
     for its own thing, and a learner reads one name with two answers (Navin, 28 December 2026, 2.2d line 12: "do delta t ek ka
-    maan 1 sec aur neeche 0.01 sec"). Two things may carry one name with two values only on a line whose voice says both."""
+    maan 1 sec aur neeche 0.01 sec"). Two things may carry one name with two values only on a line whose voice says both ("minus 3" is said as 3)."""
     from . import soch
     seen: dict = {}
     for naam, thing in world.items():
@@ -410,7 +410,7 @@ def ek_naam(world: dict, line: str) -> list:
                     seen.setdefault(got[1], {}).setdefault(_num(got[2]), []).append((naam, f"{got[2]} {got[3] or ''}".strip()))
     spoken, out = [float(v) for v, _ in soch.ank(line + " ")], []
     for name, values in seen.items():
-        if len(values) > 1 and len({k for v in values.values() for k, _ in v}) > 1 and not all(any(abs(v - q) < 1e-9 for q in spoken) for v in values):
+        if len(values) > 1 and len({k for v in values.values() for k, _ in v}) > 1 and not all(any(abs(abs(v) - abs(q)) < 1e-9 for q in spoken) for v in values):
             out.append(f"{name} has two values at once: " + ", ".join(f"{w} on {k}" for v in values.values() for k, w in v[:1]))
     return out
 

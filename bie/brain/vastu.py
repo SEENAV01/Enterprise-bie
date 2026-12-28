@@ -241,8 +241,19 @@ def taar(knots: list):
     return at
 
 
+def mod_(a: list, b: list, h: float) -> list:
+    """Where between two knots a thread turns (0 to 1): a ball is at its highest for no time, and 24 looks went past it."""
+    A, B, C = 6 * (a[1] - b[1]) + 3 * h * (a[2] + b[2]), -6 * (a[1] - b[1]) - 4 * h * a[2] - 2 * h * b[2], h * a[2]
+    if abs(A) < 1e-9 * max(1.0, abs(B), abs(C)):
+        found = [-C / B] if B else []
+    else:
+        D = B * B - 4 * A * C
+        found = [(-B + s * math.sqrt(D)) / (2 * A) for s in (-1, 1)] if D >= 0 else []
+    return [u for u in found if 1e-9 < u < 1 - 1e-9]
+
+
 def kab(knots: list, v: float) -> list:
-    """Every moment at which a thread has the value ``v``, in order (24 looks between two knots)."""
+    """Every moment at which a thread has the value ``v``, in order (24 looks between two knots, and one at each turn)."""
     at, out = taar(knots), []
     near = 1e-6 * max(1e-9, max(k[1] for k in knots) - min(k[1] for k in knots))
 
@@ -253,9 +264,9 @@ def kab(knots: list, v: float) -> list:
         h, last = b[0] - a[0], None
         if h <= 0:
             continue
-        for i in range(25):
-            t = a[0] + h * i / 24
-            got = (a[1] if i == 0 else b[1] if i == 24 else at(t)) - v
+        for u in sorted([i / 24 for i in range(25)] + mod_(a, b, h)):
+            t = a[0] + h * u
+            got = (a[1] if u == 0 else b[1] if u == 1 else at(t)) - v
             if abs(got) <= near:
                 add(t)
             elif last and last[1] * got < 0 and abs(last[1]) > near:
@@ -268,10 +279,11 @@ def kab(knots: list, v: float) -> list:
     return out
 
 
-def raah(knots: list, a: float, b: float, now: float | None = None) -> list:
+def raah(knots: list, a: float, b: float, now: float | None = None, tak: float | None = None) -> list:
     """Between which two moments a thing goes from ``a`` to ``b`` on its own thread: from the moment it is at (``now``) or, not
-    knowing it, the shortest way forward in time, else back; [] when the thread never has one of them (then it is no motion)."""
-    ends = kab(knots, b)
+    knowing it, the shortest way forward in time, else back; [] when the thread never has one of them (then it is no motion).
+    ``tak``: the very moment it gets to, when the form knows it: a ball that passes its top is at the height it left from again."""
+    ends = [tak] if tak is not None and abs(taar(knots)(tak) - b) <= 1e-4 * max(1.0, abs(b)) else kab(knots, b)
     starts = [now] if now is not None and abs(taar(knots)(now) - a) <= 1e-4 * max(1.0, abs(a)) else kab(knots, a)
     ways = [(t1 < t0, abs(t1 - t0), t0, t1) for t0 in starts for t1 in ends if abs(t1 - t0) > 1e-9]
     return list(min(ways)[2:]) if ways else []
