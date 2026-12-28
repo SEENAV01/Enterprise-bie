@@ -551,7 +551,7 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
 
 # ---- a world made of things: no picture is asked for, and every place is known exactly -----------------------------------
 PLATES = {"neela": ((9, 24, 40), (24, 58, 84)), "slate": ((22, 27, 31), (52, 63, 70)), "saanjh": ((30, 22, 40), (74, 52, 84))}
-MOST = 20                          # the most things in one world (14 until code wrote the form too, 28 December 2026)
+MOST = 30                          # the most things in one world (14 until code wrote the form too, 20 until it added second curves and their triangles: 28 December 2026)
 
 
 LINK = re.compile(r"\{([^{}]+?)\.([a-z][a-z0-9_]*)\}")

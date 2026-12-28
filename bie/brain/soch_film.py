@@ -132,10 +132,10 @@ def _axes(graph: str, cheezein: list) -> dict:
     return next((x.get("maan") or {} for x in cheezein if x.get("naam") == graph), {})
 
 
-def poly_of(graph: str, cheezein: list, model: dict | None) -> list:
-    """The constants of the curve that is drawn on a graph: its thing's motion, or its own when it is nobody's (a curve that only shows
-    a shape: "curves upward")."""
-    curve = next(x for x in cheezein if x.get("par") == graph and x.get("card") == "naap.vakra")
+def poly_of(graph: str, cheezein: list, model: dict | None, naam: str = "") -> list:
+    """The constants of the curve that is drawn on a graph (of the first one, or of the one named ``naam``: two curves on one graph are two
+    motions): its thing's motion, or its own when it is nobody's (a curve that only shows a shape: "curves upward")."""
+    curve = next(x for x in cheezein if x.get("par") == graph and x.get("card") == "naap.vakra" and naam in ("", x.get("naam")))
     if curve.get("apni"):
         return [Fraction(str(v)) for v in curve["apni"]]
     return motion(model, curve["gati"], curve.get("kya") or kya_hai(_axes(graph, cheezein).get("y_naam")))
@@ -340,12 +340,13 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 maan.setdefault("aks", 2.4)
                 maan.setdefault("unchai", 4.6)
         if one["card"] == "naap.vakra":
-            poly[par] = poly_of(par, cheezein, model)
+            poly[one["naam"]] = poly_of(par, cheezein, model, one["naam"])
+            poly.setdefault(par, poly[one["naam"]])      # what stands on the graph and names no curve is of its first one
             low = next(float(x["maan"]["x_se"]) for x in out if x["naam"] == par)
             maan.setdefault("se", low)
             maan.setdefault("tak", next(float(x["maan"]["x_tak"]) for x in out if x["naam"] == par))
         if one["card"] in CURVES:
-            its = poly.get(par)
+            its = poly.get(one["naam"]) or poly.get(par)
             axes = next((x["maan"] for x in out if x["naam"] == par), {})
             own = motions(model, one["gati"], kya_hai(axes.get("y_naam"))) if one["card"] == "naap.jeeva" and one.get("gati") in ((model or {}).get("gati") or {}) else []
             if own and not any(x.get("card") == "naap.vakra" and x.get("par") == par and x.get("gati") == one["gati"] for x in cheezein):      # its own thing's motion, when the curve that stands there is another's
@@ -368,7 +369,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
             maan.setdefault("lamba", round(room / (8 if float(maan.get("gap", 2)) else 4), 6))      # how far it runs past its points: of its own graph
             maan.setdefault("ank", 0)
         follows = one.get("saath") or next((c for c, p in chords.items() if p == par), "") or (next(iter(chords), "") if one["card"] == "naap.bindu" and one.get("kahan") == "slope" else "")
-        curve = poly.get(follows) or poly.get(chords.get(follows) or par)
+        curve = poly.get(follows) or next((poly[x["naam"]] for x in cheezein if one.get("gati") and x.get("card") == "naap.vakra" and x.get("par") == par and x.get("gati") == one["gati"] and x["naam"] in poly), None) or poly.get(chords.get(follows) or par)
         if one["card"] == "naap.bindu":
             place = str(one.get("kahan") if one.get("kahan") is not None else "")
             if place == "slope":                      # a dot on a number line that reads the chord's slope

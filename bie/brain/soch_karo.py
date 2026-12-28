@@ -420,12 +420,38 @@ def _kaunsa_graph(p: dict, here: list) -> list:
     return [dict(p, cheez=meant[0]["naam"])] if len(meant) == 1 else [p]
 
 
+def _bhai(p: dict, here: list) -> list:
+    """A moment of one line of a graph whose words are of the others on it: "chhodi gend ... utarti line" of v–t line where Chhodi gend ki
+    line stands too, "teeno parallel lines" of three (2.3j line 32). As it is when they name no other."""
+    mine = next((x for x in here if x.get("naam") == p.get("cheez")), None)
+    if not mine or mine.get("card") not in kiski.VAKRA:
+        return [p]
+    kin = [x for x in here if x.get("card") in kiski.VAKRA and x.get("par") == mine.get("par")]
+    text = sawaal._plain(f"{p.get('shabd') or ''} {p.get('dikhe') or ''}").split()
+    def named(x):
+        name = str((x.get("maan") or {}).get("naam") or "")
+        if re.search(r"[+−=(]", name):                    # "bada + a" and "bada − a" are one name but for the sign
+            return name in str(p.get("dikhe") or "")
+        stems = [w[:4] for w in sawaal._plain(name).split() if w not in ("ka", "ki", "ke", "wali", "wala", "se")]
+        return len(stems) > 1 and all(len(s) > 2 for s in stems) and all(any(w.startswith(s) for w in text) for s in stems)
+    if len(kin) < 2:
+        return [p]
+    many = re.search(r"(?i)\b(dono|teeno|chaaron?)\b[^,;]{0,24}\bline", str(p.get("dikhe") or ""))
+    meant = kin if many and GINTI[many.group(1).lower()[:4]] == len(kin) else [x for x in kin if named(x)]
+    if not meant or [x["naam"] for x in meant] == [p["cheez"]]:
+        return [p]
+    bina = re.sub(r"(?i)[,;]?\s*\blabel\s*:.*$", "", str(p.get("dikhe") or ""))      # three lines are lit, and one label says it of all
+    return [dict(p, cheez=x["naam"], kiska=p.get("kiska") if x is mine else None, dikhe=p.get("dikhe") if x is meant[-1] else bina) for x in meant]
+
+
 def yahan_ka(p: dict, here: list, all_: dict, have: set, kiska: dict, pichhle: list = ()) -> list:
     """A moment that names a thing by another world's name, given to the things of this world it means: "v–t line ... (a) ke neeche: tez" where
     four lines (a) to (d) stand is Line (a); "chaaron graph" is all four. Borrowing the other world's line drew graph (d) while the voice
     spoke of (a) (2.3g lines 24 to 27). Its own thing, or one nothing here is like, is left as it is."""
     name = str(p.get("cheez"))
-    if name in have or name not in all_:
+    if name in have:
+        return _bhai(p, here)
+    if name not in all_:
         return [p]
     card, text = all_[name][1].get("card"), f"{p.get('shabd') or ''} {p.get('dikhe') or ''}"
     kin = [x for x in here if x.get("card") == card or {x.get("card"), card} <= {"naap.vakra", "naap.tukde"}]
@@ -1310,6 +1336,7 @@ def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict,
     things ever stand together, and then with the picture set for those alone."""
     things, rows = durust(naam, dict(soch_form.get("saamaan") or {}, **{naam: things}), rows, soch_form.get("kiska"))
     things = kiski.malik(things, rows, soch_form, model)
+    things, rows = kiski.do_malik(things, rows, model)
     chhoda = kharab(soch_form, things, model)
     things = [x for x in things if x["naam"] not in chhoda]
     if not things:
@@ -1324,12 +1351,19 @@ def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict,
 
 def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = (), needs: list | None = None) -> dict:
     points_ka: dict = {}
+    naye = {x["naam"]: x["jaisa"] for x in things if x.get("jaisa")}      # a second thing's curve, and the one whose place it takes
     cheezein, whole_table, tikone = _rangna(soch_film.seedhe(_things(soch_form, things), model), soch_form.get("rang") or rango([soch_form])), {}, {}
     rekhaen = {x["naam"] for x in cheezein if x.get("card") == "naap.rekha"}
     cheezein = [x for x in cheezein if x.get("card") != "naap.nishan" or x.get("par") in rekhaen]      # a hand or a lens listed as a mark on a graph: no card shows it, and its lines go to a maker
     naapi = {p.get("cheez") for r in rows for p in r.get("pal") or [] if p.get("kriya") == "naapna"}
     for x in cheezein:                                   # a triangle listed by itself is the one of the line that is measured on its graph
         on = [y["naam"] for y in cheezein if y.get("par") == x.get("par") and y.get("card") in (*CHORDS, "naap.vakra", "naap.tukde") and y["naam"] in naapi]
+        if len(on) > 1 and x.get("card") == "naap.tikona":      # two curves are measured on this graph: it is of the one its corners lie on
+            m_, ax_ = x.get("maan") or {}, next((y.get("maan") or {} for y in cheezein if y["naam"] == x.get("par")), {})
+            def par_hai(y):
+                line_ = kiski._of(model, y.get("gati") or "", soch_film.kya_hai(ax_.get("y_naam")))
+                return bool(line_) and all(any(a - 1e-9 <= float(m_[f"x{i}"]) <= b + 1e-9 and abs(kiski._at(q, float(m_[f"x{i}"])) - float(m_[f"y{i}"])) < 1e-3 * (1 + abs(float(m_[f"y{i}"]))) for a, b, q in line_) for i in (1, 2))
+            on = [y["naam"] for y in cheezein if y["naam"] in on and {"x1", "x2", "y1", "y2"} <= set(m_) and par_hai(y)] or on
         if x.get("card") == "naap.tikona" and not x.get("saath") and len(on) == 1:
             if next(y for y in cheezein if y["naam"] == on[0])["card"] == "naap.vakra":
                 tikone[on[0]] = x["naam"]                # it stands at its own numbers, on the curve
@@ -1473,6 +1507,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         rahe_ = _jawab_wale(world, row, model, owner)
         jode_ = lambda k: [q for q, x in world.items() if q != k and x["card"] is world[k]["card"] and _bina_ank(q) == _bina_ank(k) != k and x["maan"].get("dikhe")]
         gone = [k for k in gone if k not in rahe_ and not any(q in rahe_ or q not in gone for q in jode_(k))]      # "Ghadi A" and "Ghadi B" are looked at together: they leave together (2.3c line 19)
+        gone += [k for k in world if world[k]["maan"].get("dikhe") and k not in gone and k not in {p.get("cheez") for p in row.get("pal") or []} and
+                 any({k, q} <= {a, b, *[n for n, o in naye.items() if o == b]} and q != k for a, b in naye.items() for q in {p.get("cheez") for p in row.get("pal") or []})]      # one thing's curve makes room for the other's, unless the line names both
         gone += [k for k, x in world.items() if x["par"] in gone and x["maan"].get("dikhe") and k not in gone]      # what stands on a graph goes with it
         named = {p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world}
         for c in [c for c in named if world[c]["card"]["id"] == "naap.tukde"]:      # another motion's line: the car's curve makes room for it
@@ -1950,7 +1986,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             card = after[p["cheez"]]["card"]["id"]
             side = next((k for t, k in (("Δx", "upar"), ("Δt", "aage")) if re.match(rf"\s*{t}\s+ke\s+saath", str(p.get("dekha") or ""))), "")
             tri = next((k for k, x in after.items() if side and x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") and _kiska(world, k) == p["cheez"]), "")
-            ends = SIRE_PAR.search(str(p.get("dekha") or "")) if card == "naap.patti" else None
+            ends = SIRE_PAR.search(str(p.get("dekha") or "")) if card == "naap.patti" or card in CHORDS and "shuru" in (after[p["cheez"]]["card"].get("jagah") or {}) else None      # "neeche-baayein sire par label: T₁"
             if card == "naap.kshetra":                   # "khadi bhuja par: 3"
                 side_ = re.search(r"(?i)\b(khadi|leti|oonchai|chaudai)\b", str(p.get("dekha") or ""))
                 return {"khadi": ": khadi", "oonchai": ": khadi", "leti": ": leti", "chaudai": ": leti"}[side_.group(1).lower()] if side_ else ""
@@ -2347,7 +2383,7 @@ def _apni_row(thing: dict, v: float, row: int = 0, unit: str = "") -> dict:
     seen = ([c.strip() for c in str(thing["maan"][f"p{row}"]).split("|")] + [""] * len(full))[:len(full)]
     units, first = [u.strip() for u in str(thing["maan"].get("ikai") or "").split("|")], 1 if len(full) > 2 else 0
     close = lambda k: k < len(units) and unit and units[k].split(" per ")[0] == unit
-    order = sorted(range(first, len(full)), key=lambda k: (not close(k), k))
+    order = sorted(range(0 if first and close(0) else first, len(full)), key=lambda k: (not close(k), k))      # "Δt = 0.5 s" of a row whose first box is Δt in seconds
     span = lambda c: re.fullmatch(r"(\d+(?:\.\d+)?)\s*(?:se|–|-)\s*(\d+(?:\.\d+)?)", c)      # "0.5 se 2": the stretch of 1.5 m that the voice speaks of
     holds = lambda c: re.fullmatch(r"[-−]?\d+(?:\.\d+)?", c) and abs(float(c.replace("−", "-")) - v) < 1e-9 or bool(span(c)) and abs(float(span(c)[2]) - float(span(c)[1]) - v) < 1e-9
     at = next((k for k in order if holds(full[k]) and not seen[k]), -1)

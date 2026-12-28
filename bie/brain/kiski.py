@@ -56,6 +56,40 @@ def jaisi(model: dict | None, poly: list, kya: str, lo: float, hi: float) -> lis
     return out
 
 
+def do_malik(things: list, rows: list, model: dict | None) -> tuple:
+    """(the things, the lines): a curve that the form gives to another thing on a line of its own ("neeche girti
+    seedhi line", the car that comes back) is a second curve on the same graph, as far as that thing's motion is inside it. Until now such
+    a line was drawn over the first thing's curve, or sent back. The second one knows whose place it takes (``jaisa``)."""
+    gati, axes = (model or {}).get("gati") or {}, {x.get("naam"): x.get("maan") or {} for x in things if x.get("card") == "naap.graph"}
+    things, rows = list(things), [dict(r, pal=[dict(p) for p in r.get("pal") or []]) for r in rows]
+    for x in [x for x in things if x.get("card") == "naap.vakra" and x.get("par") in axes]:
+        ax = axes[x["par"]]
+        kya, have = soch_film.kya_hai(ax.get("y_naam")), {y.get("naam") for y in things}
+        for other in dict.fromkeys(p["kiska"] for r in rows for p in r["pal"] if p.get("cheez") == x["naam"] and p.get("kiska") in gati and p["kiska"] != x.get("gati_yahan")):
+            if any(y.get("card") in VAKRA and y.get("par") == x["par"] and y is not x and (y.get("gati_yahan") or y.get("kiska")) == other for y in things):
+                continue                                     # that thing has its own line here
+            pieces = _of(model, other, kya)
+            lo, hi, down, up = float(ax.get("x_se", 0)), float(ax.get("x_tak", 1)), float(ax.get("y_se", 0)), float(ax.get("y_tak", 1))
+            room = 0.02 * (up - down)
+            see = [(t, next((_at(p, t) for a, b, p in pieces if a - 1e-9 <= t <= b + 1e-9), None)) for t in (lo + (hi - lo) * i / 200 for i in range(201))]
+            inside = [t for t, v in see if v is not None and down - room <= v <= up + room]
+            if len(inside) < 20 or see[0][1] is None or inside[0] > lo + 1e-9:
+                continue
+            till = next((t for t, u in zip(inside, inside[1:]) if u - t > (hi - lo) / 100), inside[-1])
+            naam = f"{x['naam']} ({other})"
+            if naam in have:
+                continue
+            things.append({"naam": naam, "card": "naap.vakra", "par": x["par"], "kiska": other, "gati_yahan": other, "jaisa": x["naam"], "maan": {"se": lo, "tak": round(till, 6), "naam": ""}})
+            for r in rows:
+                for p in r["pal"]:
+                    if p.get("cheez") == x["naam"] and p.get("kiska") == other:
+                        p["cheez"] = naam
+            if any(p.get("cheez") == naam and p.get("kriya") == "naapna" for r in rows for p in r["pal"]):      # its slope has a triangle of its own, on it
+                a, b = lo + (till - lo) * 0.3, lo + (till - lo) * 0.6
+                things.append({"naam": f"Tikona {naam}", "card": "naap.tikona", "par": x["par"], "maan": {k: round(v, 6) for k, v in zip(("x1", "y1", "x2", "y2"), (a, next(_at(p, a) for s, e, p in pieces if s - 1e-9 <= a <= e + 1e-9), b, next(_at(p, b) for s, e, p in pieces if s - 1e-9 <= b <= e + 1e-9)))}})
+    return things, rows
+
+
 def har_line(rows: list, owner: dict) -> list:
     """Whose each thing is as each line is said: the world's word for it, until a moment gives it to another ("Velocity ank" is the
     pushed ball's on line 3 and the falling ball's on line 40, on the same road)."""
@@ -95,6 +129,9 @@ def malik(things: list, rows: list, form: dict, model: dict | None) -> list:
             ax = axes.get(x.get("par")) or {}
             lo, hi = float(maan.get("se", ax.get("x_se", 0)) or 0), float(ax.get("x_tak", 1) if maan.get("tak") in (None, 0) else maan["tak"])
             typed = _typed(maan) if x["card"] == "naap.vakra" and hi > lo else []
+            if its and film_ka and film_ka not in its and not x.get("kiska") and {name, str(x.get("kaha"))} & bina and \
+                    2 * len({r.get("n") for r in rows if any(p.get("cheez") in (name, x.get("kaha")) and p.get("kiska") for p in r.get("pal") or [])}) < len({r.get("n") for r in rows if any(p.get("cheez") in (name, x.get("kaha")) for p in r.get("pal") or [])}):      # one line of several shows another thing's curve; the others are the film's (``do_malik`` makes it a second one)
+                whose = film_ka
             fits = jaisi(model, typed, kya, lo, hi) if typed else []
             if not whose and typed and film_ka not in fits:
                 whose = fits[0] if fits else ""

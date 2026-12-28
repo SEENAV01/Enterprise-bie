@@ -221,6 +221,8 @@ def readings(world: dict, model: dict, kiski: dict | None = None) -> list:
         for naam, one, own in all_:
             for kya in {k for _, k in own}:
                 add([c for c, k in own if k == kya], f"graph {kya}", None, None, 0, naam)
+                for t, y in (one["points"][0], one["points"][-1]):      # where a line begins and where it ends are read off its axes
+                    add([c for c, k in own if k == kya], kya, t, y, one["tol"][1], naam)
             if not own:
                 add([], "graph", None, None, 0, naam)
     for naam, one in seen.items():
