@@ -4,9 +4,9 @@ Updated: 28 December 2026, 07:00 (code writes 138 of 2.2's 173 measuring lines f
 
 ## Now (28 December 2026, 07:00): code writes the film's form; forces give motion
 
-- **PR #639, its last check running** (it carries #638): code writes the measuring lines of a film's form from the writer's own lists: 138 of 173 on 2.2, every line looked at in the film's player beside the
+- **PR #639 merged** (it carries #638): code writes the measuring lines of a film's form from the writer's own lists: 138 of 173 on 2.2, every line looked at in the film's player beside the
   script. The headings of six tables were put in by Claude. The film stage takes these lines and asks an AI only for the rest; every form run leaves its raw film. No full film was made.
-- **Next, after its merge:** `ph29-a-soch-22-suchi`: BIE's writer gives the table headings and looks at the lines code could not do. A form, no film.
+- **Running:** `ph29-a-soch-22-suchi`: BIE's writer gives the table headings and looks at the lines code could not do. A form, no film.
 - **BIE's fourth model** (`bie/brain/saancha/bal.py`): who pushes whom and what touches what, and code finds the motion, the hits and the arrows. After steps, motion and flow. Agrees with Astra's engine on its 97 forms,
   and does what that one could not: many touches at once, pulleys, hinges, ladders, wound, slack and cut cords. Joined to no stage yet.
 - **Astra's seventh task is read and closed; its eighth is with Navin to give** (games in which the learner sets the world and it runs). The ledger: 19 numbers done, 22 Claude's to join, 17 half, 265 to come.
