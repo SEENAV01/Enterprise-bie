@@ -6,7 +6,7 @@ neeche aata hai aur phir upar jaata hai" was said over a curve that goes up and 
 falls, and code counted the lines as done, for every number on the screen was right.
 
 ``malik`` settles it for one world from what the form itself holds, nearest first: the thing's own ``kiska``; what the moments of this
-world say of it; the constants that were typed with it, when they are another thing's motion, or nobody's (then the curve is drawn as it
+world say of it; what the lines it is on ask of (``puch``); the constants that were typed with it, when they are another thing's motion, or nobody's (then the curve is drawn as it
 was typed: a shape that belongs to no thing); its name on the screen, when that is a thing of the model; the film's word for the name. What
 stands on a graph with one curve is that curve's. ``ulta`` then reads the words of a line against the line that is drawn: up, down, level;
 v and a plus, minus or zero. Two that differ are said, never drawn over."""
@@ -56,6 +56,15 @@ def jaisi(model: dict | None, poly: list, kya: str, lo: float, hi: float) -> lis
     return out
 
 
+def har_line(rows: list, owner: dict) -> list:
+    """Whose each thing is as each line is said: the world's word for it, until a moment gives it to another ("Velocity ank" is the
+    pushed ball's on line 3 and the falling ball's on line 40, on the same road)."""
+    out = []
+    for r in rows:
+        out.append({k: v for k, v in dict(owner, **{p["cheez"]: p["kiska"] for p in r.get("pal") or [] if p.get("cheez") and p.get("kiska")}).items() if v})
+    return out
+
+
 def malik(things: list, rows: list, form: dict, model: dict | None) -> list:
     """The things of one world, each that shows a motion with ``gati_yahan``: whose it is here ("" for nobody's), and a curve that is
     nobody's with ``apni``: the constants it was typed with."""
@@ -63,9 +72,13 @@ def malik(things: list, rows: list, form: dict, model: dict | None) -> list:
     chhota: dict = {}
     for k, v in ((model or {}).get("cheezein") or {}).items():
         chhota.setdefault(str((v or {}).get("chhota") or "").lower(), []).append(k)
-    said: dict = {}
+    said, asked, bina = {}, {}, set()
     for r in rows:
+        of = {w for m in r.get("maan") or [] if isinstance(m.get("puch"), dict) for v in m["puch"].values() for w in (v if isinstance(v, list) else [v]) if isinstance(w, str) and w in gati}
         for p in r.get("pal") or []:
+            asked.setdefault(str(p.get("cheez")), set()).update(of)
+            if not p.get("kiska"):
+                bina.add(str(p.get("cheez")))
             if p.get("kiska"):
                 said.setdefault(str(p.get("cheez")), set()).add(p["kiska"])
     axes = {x.get("naam"): x.get("maan") or {} for x in things if x.get("card") == "naap.graph"}
@@ -92,8 +105,14 @@ def malik(things: list, rows: list, form: dict, model: dict | None) -> list:
                 whose = own or film_ka
             on.setdefault(x.get("par"), []).append((whose, x.get("apni")))
             x["gati_yahan"] = whose
-        elif whose:
-            x["gati_yahan"] = whose
+        else:                                            # "Velocity ank" is the falling ball's in one world and the pushed ball's here: the lines it is on ask of one thing
+            of = asked.get(name) or asked.get(str(x.get("kaha"))) or set()
+            film_ka = film.get(name) or film.get(x.get("kaha")) or ""
+            if its and film_ka and not x.get("kiska") and {name, str(x.get("kaha"))} & bina:      # one line gives it to another thing, the others leave it as the film has it (``har_line``)
+                whose = film_ka
+            whose = whose or (next(iter(of)) if len(of) == 1 and film_ka and film_ka not in of else "")
+            if whose:
+                x["gati_yahan"] = whose
         out.append(x)
     lines = {x.get("naam") for x in things if x.get("card") == "naap.rekha"}
     movers: dict = {}

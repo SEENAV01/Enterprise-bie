@@ -443,6 +443,13 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
                            per=f"{{{par}.unchai}} / {span('y')}")
                 maan.setdefault("ank", 0 if maan.get("naam") else 1)
+        if one["card"] == "naap.tikona":                 # its sides are its own graph's quantities: on a v–t graph the way up is Δv in m s⁻¹, never the card's Δx in m (2.3j line 11)
+            axes = next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), {})
+            for side, k in (("aage", "x_naam"), ("upar", "y_naam")):
+                m = re.fullmatch(r"\s*([A-Za-zθω])\s*\(([^)]{1,8})\)\s*", str(axes.get(k) or ""))
+                if m:
+                    maan.setdefault(f"{side}_naam", f"Δ{m.group(1)}")
+                    maan.setdefault(f"{side}_ikai", m.group(2))
         straight = next((x for x in out if x["naam"] == follows and x["card"] == "naap.tukde"), None)
         if one["card"] == "naap.tikona" and straight:
             jod = {f"{k}{i}": f"{{{follows}.{k}1}} + ({{{follows}.{k}2}} - {{{follows}.{k}1}}) * {part}" for k in "xy" for i, part in ((1, 0.25), (2, 0.75))}
@@ -586,7 +593,7 @@ def _reads(world: dict, naam: str) -> float | None:
     if card == "naap.jeeva":
         a, b, c, d, t, g = (float(maan[k]) for k in ("a", "b", "c", "d", "beech", "gap"))
         return b + 2 * c * t + d * (3 * t * t + g * g / 4)
-    if card == "naap.bindu":
+    if card in ("naap.bindu", "naap.nishan"):
         return float(maan["maan"])
     return None
 
@@ -762,9 +769,9 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 chords = [r[0] for y in x["jod"].values() for r in y["refs"] if r[1] == "gap"]
                 bare = not chords or not float(world[chords[0]]["maan"]["gap"])      # a tangent has no interval of its own: how far along it is measured is anybody's choice
                 bare = bare and not any(abs(float(v) - upar) < 1e-6 for v, _ in soch.numbers(text))
-                tiny = re.search(r"\bdt\b", text) and re.search(r"\bdx\b", text) and any(p.get("kriya") == "naapna" for p in row.get("pal") or [])
+                tiny = re.search(r"\bdt\b", text) and re.search(r"\bd[xv]\b", text) and any(p.get("kriya") == "naapna" for p in row.get("pal") or [])
                 if tiny:
-                    put(naam, {"aage_naam": "dt", "upar_naam": "dx"}, own)
+                    put(naam, {"aage_naam": "dt", "upar_naam": re.sub("^Δ", "d", str(x["maan"]["upar_naam"]).split(" = ")[0])}, own)
                 if not upar and aage:                  # a level line: there is no side to draw, so it is said
                     put(naam, {"upar_naam": f"{str(x['maan']['upar_naam']).split(' = ')[0]} = 0"}, own)
                 put(naam, {"ank": 0 if bare or tiny or unsaid(aage) and unsaid(upar) and unsaid(upar / aage if aage else 0) or kept(upar) or aage and kept(upar / aage) else 1}, own)

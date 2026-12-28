@@ -194,11 +194,14 @@ def _on(model: dict, cheez: str, kya: str, t: float, y: float, tx: float, ty: fl
 
 
 def _rekha_ka(world: dict, par: str) -> str | None:
-    """What a number line measures, "x", "v" or "a"; None when it is a ratio, an average, or no number line."""
+    """What a number line measures, "x", "v" or "a", or "ausat_v" and "ausat_a" when it is of averages; None when it is no number line."""
     from . import soch_film
     line = world.get(par or "")
-    if not line or line["card"]["id"] != "naap.rekha" or re.search(r"(?i)[Δā]|average|ausat|dx/dt|dv/dt", str(line["maan"].get("naam") or "")):
+    name = str(line["maan"].get("naam") or "") if line else ""
+    if not line or line["card"]["id"] != "naap.rekha" or re.search(r"(?i)dx/dt|dv/dt", name):
         return None
+    if re.search(r"(?i)[Δā]|average|ausat", name):
+        return {"x": "ausat_v", "v": "ausat_a"}.get((re.findall(r"Δ([xv])\s*/\s*Δt", name) or [""])[0]) or {"m s⁻¹": "ausat_v", "m s⁻²": "ausat_a"}.get((re.findall(r"\(([^)]*)\)", name) or [""])[-1])
     return soch_film.kya_hai(line["maan"].get("naam"))
 
 
@@ -290,10 +293,12 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
     theirs = [r for r in seen if r["kis"] & set(who)]
     if not theirs and known:
         return f"galat cheez: {', '.join(who)} pucha hai, par screen par {', '.join(sorted(known))} hai"
+    if known <= set(who):                                # nothing on the screen is anybody else's: a mark that names no owner is of the one thing there
+        theirs = theirs + [r for r in seen if not r["kis"]]
     same = lambda r, v: abs(r["kitna"] - v) <= r["tol"] + abs(v) * 1e-6
     moment = lambda r: r["t"] is None or t is None or _together(r["t"], t, r["pas"])
     clock = key in ("kab", "rukna")                      # "Δt = 2 s" answers a question of time, never one of place or speed
-    written = [r for r in (theirs or seen) if str(r["kya"] or "").startswith("likha") and want is not None
+    written = [r for r in theirs if str(r["kya"] or "").startswith("likha") and want is not None
                and bool(re.match(r"likha Δ?t\b", r["kya"])) in ((True, False) if clock else (False,))
                and (not r["kya"].startswith("likha Δ") or clock or key in ("visthapan", "doori")) and moment(r)]
     if not likhna:
@@ -301,7 +306,7 @@ def dikha(model: dict, ask: dict, seen: list, likhna: bool = True) -> str:
         return f"jawab pehle dikh gaya: {early['kahan']} par {want:.6g} likha hai" if early else ""
     if want is None:
         return ""
-    kinds = {"x": ("x",), "v": ("v",), "a": ("a",), "chaal": ("chaal", "v"), "secant": ("v",), "ausat_v": ("v",), "ausat_a": ("a",),
+    kinds = {"x": ("x",), "v": ("v",), "a": ("a",), "chaal": ("chaal", "v"), "secant": ("v", "ausat_v"), "ausat_v": ("v", "ausat_v"), "ausat_a": ("a", "ausat_a"),
              "visthapan": ("antar x",)}.get(key, ())
     there = [r for r in theirs if r["kya"] in kinds and r["kitna"] is not None]
     steady = kinds and isinstance(t, float) and kinds[0] in ("v", "a") and any(p0 - 1e-9 <= t <= p1 + 1e-9 and not any(poly[kinds[0]][1:]) for w in who for p0, p1, poly in _pieces(model, w))
@@ -422,20 +427,26 @@ def alag_chaudai(world: dict, spoken: set = frozenset()) -> list:
 
 
 def jaanch(spec: dict, changes: dict, rows: list, model: dict, kiski: dict | None = None) -> list:
-    """A film's measuring world walked through line by line: what each line asked for (the soch's ``maan`` with ``puch``)
+    """A film's measuring world walked through line by line (a row's own ``kiski`` goes before the world's): what each line asked for (the soch's ``maan`` with ``puch``)
     against what stands on the screen as the line is said, one word's changes after another. ``changes``: the film form's lines, {"4": [{"badlo", "maan"}]}."""
     world, out = vastu.things(spec), []
     for row in rows:
-        n, stages = int(row["n"]), []
+        n, stages, whose = int(row["n"]), [], row.get("kiski") or kiski
         asks = [m for m in row.get("maan") or [] if isinstance(m.get("puch"), dict)]
         mine = [e for e in changes.get(str(n)) or [] if e.get("badlo") and e.get("maan")]
         for i, e in enumerate(mine):
             vastu.change(world, e["badlo"], e["maan"])
             if asks and i + 1 < len(mine) and mine[i + 1].get("shabd") != e.get("shabd"):
-                stages.append(readings(world, model, kiski))      # "1 s par plus 2, aur 2 s par plus 1": the first was there while it was said
+                stages.append(readings(world, model, whose))      # "1 s par plus 2, aur 2 s par plus 1": the first was there while it was said
         if not asks:
             continue
-        stages.append(readings(world, model, kiski))
+        notes = []                                       # what is written beside a thing on this line: "a = −1 m s⁻²" by the arrow
+        for e in changes.get(str(n)) or []:
+            par = str(e.get("par") or "").split(":")[0]
+            if e.get("likho") and par in world and float(world[par]["maan"].get("dikhe", 1) or 0):
+                notes += [{"kis": {whose[par]} if (whose or {}).get(par) else set(), "kya": f"likha {k}".strip(), "t": None, "kitna": v, "tol": abs(v) * 0.005, "kahan": par, "pas": 0}
+                          for k, v in said([{"kind": "text", "text": e["likho"]}])]
+        stages = [s + notes for s in stages + [readings(world, model, whose)]]
         for m in asks:
             whys = [dikha(model, m["puch"], seen, m.get("screen") is not False) for seen in stages]
             why = next((w for w in whys if w), "") if m.get("screen") is False else "" if "" in whys else whys[-1]
