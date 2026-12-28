@@ -1468,6 +1468,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         rahe_ = _jawab_wale(world, row, model, owner)
         jode_ = lambda k: [q for q, x in world.items() if q != k and x["card"] is world[k]["card"] and _bina_ank(q) == _bina_ank(k) != k and x["maan"].get("dikhe")]
         gone = [k for k in gone if k not in rahe_ and not any(q in rahe_ or q not in gone for q in jode_(k))]      # "Ghadi A" and "Ghadi B" are looked at together: they leave together (2.3c line 19)
+        gone += [k for k, x in world.items() if x["par"] in gone and x["maan"].get("dikhe") and k not in gone]      # what stands on a graph goes with it
         named = {p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world}
         for c in [c for c in named if world[c]["card"]["id"] == "naap.tukde"]:      # another motion's line: the car's curve makes room for it
             gone += [k for k, x in world.items() if x["card"]["id"] == "naap.vakra" and x["par"] == world[c]["par"] and x["maan"].get("dikhe") and k not in named | set(gone)]

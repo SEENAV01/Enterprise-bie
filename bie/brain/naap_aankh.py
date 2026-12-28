@@ -357,7 +357,7 @@ def khade(world: dict) -> list:
             unit[naam] = [(re.findall(r"\(([^)]*)\)", str(n or "")) or [""])[-1] for n in names]
             continue
         x, y = unit.get(one["par"]) or ("", "")
-        pts = [one["bindu"]] if "bindu" in one else (one.get("sire") or []) + (one.get("kone") or []) + (one["points"] if one["card"] == "naap.tukde" else [])
+        pts = [one["bindu"]] if "bindu" in one else (one.get("sire") or []) + (one.get("kone") or []) + (one.get("points") or [] if one["card"] == "naap.tukde" else [])
         out += [(p[0], x, naam) for p in pts] + [(p[1], y, naam) for p in pts if p[1] is not None]
         ends = [q[0] for q in (one.get("sire") or [])]
         out += [(ends[1] - ends[0], x, naam)] if len(ends) == 2 else []
