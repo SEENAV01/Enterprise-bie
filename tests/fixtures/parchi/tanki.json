@@ -1,0 +1,33 @@
+{
+ "schema": "bie.khel-parchi/1", "point": "7.7-k1",
+ "naam": {"en": "How full will the tank be?", "hi": "Tanki kitni bharegi?"},
+ "maan": {
+  "bhari": {"kya": {"en": "water now", "hi": "abhi paani"}, "ikai": "cm", "shuru": 20, "badle": [10, 40, 5]},
+  "nal": {"kya": {"en": "tap fills each minute", "hi": "nal har minute bharta hai"}, "ikai": "cm", "shuru": 9, "badle": [6, 12, 0.5]},
+  "chhed": {"kya": {"en": "hole empties each minute", "hi": "chhed har minute nikaalta hai"}, "ikai": "cm", "shuru": 3, "badle": [1, 5, 0.5]},
+  "kitni_der": {"kya": {"en": "for", "hi": "itni der"}, "ikai": "min", "shuru": 8, "badle": [4, 12, 1]},
+  "band": {"kya": {"en": "hole closed", "hi": "chhed band"}, "ikai": "", "shuru": 0}
+ },
+ "halat": {"h": "bhari"},
+ "chaal": [{"id": "bharna", "dar": {"h": "nal - agar(band, 0, chhed)"}}],
+ "had": "kitni_der",
+ "theek": ["(nal - chhed) * kitni_der + bhari < 115", "nal * kitni_der + bhari < 118"],
+ "gawaah": [{"kya": "h", "kitna": 68, "kahan": "kitab: a tank with a tap and a hole", "maan": {"bhari": 20, "nal": 9, "chhed": 3, "kitni_der": 8}}],
+ "soch": [{"id": "chhed-bhoola", "badlo": {"band": 1}, "kahe": {"en": "You forgot the hole. Every minute some water goes out too.", "hi": "Tum chhed bhool gaye. Har minute thoda paani nikalta bhi hai."}}],
+ "duniya": {
+  "jagah": "maidan",
+  "haath": {"naam": "nishaan", "kya": {"en": "your mark", "hi": "tumhara nishaan"}, "ikai": "cm", "se": 0, "tak": 120, "par": "Tanki"},
+  "lakshya": "nishaan - h",
+  "cheezein": [
+   {"naam": "Tanki", "card": "naap.rekha", "maan": {"khadi": 1, "naam": "level (cm)"}},
+   {"naam": "Level", "card": "naap.bindu", "par": "Tanki", "maan": {"maan": "h", "ank": 0, "rang": "cyan"}},
+   {"naam": "Ek minute", "card": "naap.nishan", "par": "Tanki", "maan": {"maan": "bhari + nal - chhed", "naam": "after 1 min"}},
+   {"naam": "Nishaan", "card": "naap.nishan", "par": "Tanki", "maan": {"maan": "nishaan", "naam": "you"}}
+  ],
+  "kahe": {"en": "Mark where the water will stand when the time is over.", "hi": "Time khatam hone par paani kahan hoga? Nishaan lagao."},
+  "kam": {"en": "The water went higher: {h|~1} cm.", "hi": "Paani aur upar gaya: {h|~1} cm."},
+  "zyada": {"en": "The water stopped lower: {h|~1} cm.", "hi": "Paani neeche hi ruka: {h|~1} cm."},
+  "jeet": {"en": "Yes, {h|~1} cm: what comes in less what goes out, every minute.", "hi": "Haan, {h|~1} cm: har minute jitna aaya, usmein se jitna nikla ghatao."},
+  "madad": [{"en": "How much stays in one minute?", "hi": "Ek minute mein kitna bachta hai?"}, {"en": "Take the hole from the tap, then count the minutes.", "hi": "Nal mein se chhed ghatao, phir minute gino."}]
+ }
+}

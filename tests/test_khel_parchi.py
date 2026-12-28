@@ -132,6 +132,79 @@ class ASlipWithAFault(unittest.TestCase):
             self.assertNotIn(word, text)
 
 
+class WhatTheFirstRealSlipsTaught(unittest.TestCase):
+    """29 December 2026: BIE's writer wrote its first eight slips; seven became games by the checks, and a look at each found what the
+    checks had not asked. The slips here are our own."""
+    TANKI = json.loads((ROOT / "tests/fixtures/parchi/tanki.json").read_text(encoding="utf-8"))
+
+    def test_a_finger_goes_up_and_down_a_line_that_stands(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        form, wrong = kp.banao(self.TANKI)
+        self.assertEqual(wrong, [])
+        k = form["kadam"][0]
+        self.assertEqual((k["haath"]["par"], k["haath"]["taraf"]), ("Tanki", "V"))
+        mark, other = [next(x for x in k["cheezein"] if x["naam"] == n)["maan"] for n in ("Nishaan", "Ek minute")]
+        self.assertGreater(mark["naam_hat"], other["naam_hat"] + 10)                       # "you" does not write over "after 1 min"
+        with tempfile.TemporaryDirectory() as tmp:
+            page_file = Path(tmp) / "khel.html"
+            kp.page([form], page_file)
+            with sync_playwright() as p:
+                try:
+                    browser = p.chromium.launch()
+                except Exception as exc:
+                    raise unittest.SkipTest(f"no browser here: {exc}")
+                page = browser.new_page(viewport={"width": 1180, "height": 740})
+                page.goto(page_file.as_uri())
+                spot = "() => { const g = document.querySelector('.pakad circle:nth-child(3)').getBoundingClientRect(); return [g.x + g.width / 2, g.y + g.height / 2]; }"
+                win = page.evaluate("() => KHEL.state().sthiti.hal.beech")
+                x, y = page.evaluate(spot)
+                there = page.evaluate("v => { const was = KHEL.state().hand; KHEL.rakho(v); const a = (" + spot + ")(); KHEL.rakho(was); return a; }", win)
+                self.assertGreater(abs(there[1] - y), 40)                                   # it stands somewhere else, up or down
+                self.assertLess(abs(there[0] - x), 1)
+                page.mouse.move(x, y)
+                page.mouse.down()
+                page.mouse.move(x, (y + there[1]) / 2)
+                page.mouse.move(*there)
+                page.mouse.up()
+                page.click("#chalao")
+                page.wait_for_function("() => KHEL.state().phase === 'dekho'")
+                self.assertEqual(page.evaluate("() => KHEL.log[0].kya"), "jeet")
+                browser.close()
+
+    def test_a_stage_that_begins_at_its_own_end_is_not_over(self):
+        d = {"maan": {"v": {"shuru": 20}}, "halat": {"y": 0, "w": "v"}, "chaal": [{"id": "hawa", "dar": {"y": "w", "w": "-10"}, "tak": "-y"}], "had": "9"}
+        self.assertAlmostEqual(kd.chalao(d, {"v": 20.0})["T"], 4, places=6)                 # thrown up from the ground: it is on the ground at the first instant too
+        self.assertEqual(kd.chalao(d, {"v": 0.0})["T"], 0)                                  # at rest there, it is over
+
+    def test_what_is_told_at_the_win_is_the_worlds_number_not_the_fingers(self):
+        slip = copy.deepcopy(SLIPS["chai"])
+        slip["graph"]["jeet"] = {"en": "Yes, {andaza|~1} °C.", "hi": "Haan, {andaza|~1} °C."}
+        self.assertEqual(quick(slip)[0]["kadam"][1]["jeet"]["en"], "Yes, {T|~1} °C.")
+
+    def test_the_only_car_is_not_called_car_and_nothing_flickers(self):
+        slip = copy.deepcopy(SLIPS["brake"])
+        car = next(x for x in slip["duniya"]["cheezein"] if x["card"] == "naap.gaadi")
+        car["maan"]["naam"] = "Gaadi"
+        slip["duniya"]["cheezein"].append({"naam": "Meter", "card": "naap.meter", "maan": {"maan": "v", "se": 0, "tak": 30, "kadam": 5, "ikai": "m/s"}})
+        form, wrong = quick(slip)
+        self.assertEqual(wrong, [])
+        there = {x["naam"]: x for x in form["kadam"][0]["cheezein"]}
+        self.assertNotIn("naam", there[car["naam"]]["maan"])
+        self.assertEqual(kd._num(there["Meter"]["maan"]["maan"], {"v": 13.4712}), 13.5)
+        road = next(x for x in form["kadam"][0]["cheezein"] if x["card"] == "naap.rekha")
+        self.assertLess(there["Meter"]["y"] * 0.5625, road["y"] * 0.5625 - 12)              # it hangs over the road; no car drives through it
+
+    def test_the_way_of_a_thing_is_its_own_run(self):
+        slip = copy.deepcopy(self.TANKI)
+        slip["duniya"]["cheezein"].append({"naam": "Chhaap", "card": "naap.raasta", "par": "Tanki", "maan": {"chhaap": 1}})
+        form, wrong = quick(slip)
+        self.assertEqual(wrong, [])
+        self.assertEqual(next(x for x in form["kadam"][0]["cheezein"] if x["naam"] == "Chhaap")["taar"], {"ty": "h"})
+
+
 class HeSaysHowItIs(unittest.TestCase):
     """``chunav``: he chooses, his world runs, the true one beside it."""
 

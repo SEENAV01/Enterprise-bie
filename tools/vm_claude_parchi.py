@@ -30,7 +30,7 @@ TASK = """You are BIE's writer. The thinking form of heading {title} is written.
 THE GAME: the child picks no answer. His hand sets ONE number (where the brake board stands, when the alarm rings, how far to squeeze), he
 presses Run, the world runs by its law, and he reads from the world itself why it went right or wrong. Then the same world comes on its
 graph and he marks what will come. BIE's code makes all of it from your slip: where things stand, the axes, how near is near enough, new
-situations without end. Before a child sees it code plays it as a blind hand, as one who remembers a place, as one who copies a number off
+situations without end. Work nothing out by hand and test nothing yourself: before a child sees it code plays it as a blind hand, as one who remembers a place, as one who copies a number off
 the screen and as each wrong idea; none of them may win. You write only what needs a mind.
 When what he must say is no amount but HOW IT IS (plus or minus, which way it flows, which law holds here), the step is "chunav": he chooses, and the
 world AS HE SAID IT IS runs, with the true one beside it, faint. He is not told "wrong"; he sees what his words mean.
@@ -68,6 +68,7 @@ WHAT MAKES IT A GAME
 - chunav: one to four choices of two to five options; all together at least four ways, or one choice of three. Which option is true follows from the
   situation (badle on what decides it: which way is plus, which side has more), or it is remembered and not thought. Every option, the wrong ones too, is a
   world that runs and is SEEN to go another way: an arrow, a ball on a standing line (naap.rekha with khadi 1), a level. At least one wrong idea is a choice.
+- The hand may go along a lying line or up a standing one (naap.rekha with khadi 1: a height, a level); say which in haath.par.
 - What the hand sets is never written on the screen as the answer, and changes the run or the aim.
 - Situations differ enough that the right place moves; every one is possible in life.
 - gawaah: at least one number said OUTSIDE your slip that this world must give back when it is run with "maan" (the hand's number too): a line of the script
@@ -199,7 +200,7 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
         words = task(rows, title, work, model) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in found[:80]))
         session, used = ask(words, session)
         entries, forms, found = parkho(work, rows, script_points, done)
-        steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(found)})
+        steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(found), "why": found[:40]})      # what was sent back is what BIE learns from
         if not found:
             break
     moves: dict = {}

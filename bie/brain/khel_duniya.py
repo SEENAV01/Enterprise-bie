@@ -154,9 +154,9 @@ def chalao(d: dict, maan: dict) -> dict:
             break
         env["t0"] = env["t"]
         end = _of(p["tak"]) if "tak" in p else None
-        if end and end(env) >= 0:
-            continue                                # it is over before it starts (the brake board stands behind the car)
         f = [_of(p["dar"].get(n, 0)) for n in names]
+        if end and end(env) >= 0 and end(step(f, env, h / 1000)) >= 0:
+            continue                                # it is over before it starts (the brake board stands behind the car); a ball thrown up from the ground is at its end only for that instant
         watch = [w for _, w in stops] + ([end] if end else [])
         knot(f, env)
         while env["t"] < T - 1e-9:
@@ -464,7 +464,7 @@ _BAAT = {"en": str, "hi": str}                     # words for a child, in both 
 _CHIP = dict(_BAAT, **{"jab?": object})             # what the child is told of this situation; ``jab``: only when it is true here
 _THING = {"naam": str, "card": str, "panel?": str, "par?": str, "x?": float, "y?": float, "dx?": float, "dy?": float, "maan": dict, "taar?": {"*": str}, "soch_mein?": bool}
 _STEP = {"id": str, "maan?": dict, "theek?": [object], "haath": {"naam": str, "se": object, "tak": object, "shuru": object, "kadam?": float, "par": str, "taraf": str, "saath?": object,
-                                                                "cheez?": str, "pakad?": [float]},
+                                                                "cheez?": str, "pakad?": [float], "kinare?": bool},
          "lakshya": {"kami": object, "chhoot": object, "nahi?": object}, "kahe": _BAAT, "jaankari?": [_CHIP], "cheezein": [_THING], "khidki?": {"*": [float]},
          "rekhaen?": {"*": {"kis": str, "se": object, "tak": object, "naap": object, "n?": float}}, "peeche?": {"*": [dict]},
          "soch?": [{"id": str, "jab?": object, "badlo": dict, "kahe": _BAAT}], "kam": _BAAT, "zyada": _BAAT, "jeet": _BAAT, "madad": [_BAAT]}
@@ -605,8 +605,8 @@ def problems(d: dict) -> list:
             reads(r["se"], f"{w}: rekhaen {n}: se")
             reads(r["tak"], f"{w}: rekhaen {n}: tak")
             reads(r["naap"], f"{w}: rekhaen {n}: naap", running)
-        if h and h.get("taraf") not in ("X", "Y"):
-            out.append(f"{w}: haath: taraf is X (along) or Y (up)")
+        if h and h.get("taraf") not in ("X", "Y", "V"):
+            out.append(f"{w}: haath: taraf is X (along), Y (up a graph) or V (up a line that stands)")
         L = k.get("lakshya") or {}
         for x in ("kami", "chhoot"):
             if h:
