@@ -395,6 +395,22 @@ class Stage(unittest.TestCase):
         self.assertIn("soch-h11-6.json line 2: 'gap': say in tak", calls[0])
         self.assertEqual(summary["karo"], {"h11-6": {"naapne": 2, "bane": 1, "baaki": {2: got["baaki"][2]}}})
 
+    def test_codes_own_fault_never_costs_the_writers_run(self):
+        # ph28, 28 December 2026: "IndexError" in code's drawing, after 18 minutes of writing, and the bundle was never written
+        from unittest import mock
+        from bie.brain import soch_karo
+        from bie.brain.saancha import gati
+        for broken in ({"side_effect": IndexError("list assignment index out of range")},
+                       {"return_value": {"karo": {}, "bane": [], "baaki": {1: [f"{soch_karo.RUKA}: IndexError: x"]}, "naapne": 1}}):
+            with mock.patch.object(soch_karo, "likho", **broken), mock.patch.object(gati, "for_heading", return_value=None) as asked:
+                def spoil(film):
+                    film["kiska"] = {"Patta": ""}
+                    asked.return_value = gati.lao("keph102_2_2")
+                calls, summary, _, after = self._again(spoil)
+            self.assertEqual((summary["status"], summary["error"], len(calls)), ("ok", None, 0))      # nothing is asked of the writer for it
+            self.assertIn("IndexError", summary["karo_error"]["h11-6"])
+            self.assertTrue(after["lines"])
+
     def test_a_filling_with_nothing_wrong_costs_no_writer(self):
         calls, summary, before, after = self._again(lambda film: None)
         self.assertEqual((summary["status"], calls, summary["rounds"]), ("ok", [], 0), summary.get("error"))

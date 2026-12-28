@@ -31,7 +31,7 @@
    "default": 0,
    "min": -360,
    "max": 360,
-   "kya": "its direction in degrees: 0 right, 90 up"
+   "kya": "its direction in degrees: 0 right, 90 up (never 1 or -1: an arrow to the left has a value below zero)"
   },
   "naam": {
    "type": "text",
@@ -51,6 +51,13 @@
    "min": 0,
    "max": 1,
    "kya": "its number written (1) or its name alone (0)"
+  },
+  "bina_sign": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its number without its sign, the magnitude (1), or as it is (0); the arrow keeps its way"
   },
   "mota": {
    "type": "number",
@@ -73,7 +80,8 @@
   "d": "sin(a)",
   "h": "min(abs(L), mota * 3.2) * s",
   "w": "mota * 1.7 * min(1, abs(L) / (mota * 3.2))",
-  "tedha": "abs(d) > 0.35"
+  "tedha": "abs(d) > 0.35",
+  "kitna": "agar(bina_sign, abs(maan), maan)"
  },
  "banao": [
   {
@@ -110,7 +118,7 @@
   },
   {
    "kab": "ank * (1 - tedha)",
-   "text": "{naam} = {maan|~2} {ikai}",
+   "text": "{naam} = {kitna|~2} {ikai}",
    "at": [
     "L * c / 2",
     "L * d / 2 - 1.9"
@@ -120,7 +128,7 @@
   },
   {
    "kab": "ank * tedha",
-   "text": "{naam} = {maan|~2} {ikai}",
+   "text": "{naam} = {kitna|~2} {ikai}",
    "at": [
     "L * c / 2 + 2.6",
     "L * d / 2 + 0.8"

@@ -1761,21 +1761,25 @@ function thShade(c){if(!/^#[0-9a-f]{6}$/i.test(c))return c;const id='ths'+c.slic
 function thingsBuild(s){TH=null;const V=s.vastu||[];if(!V.length||!F.vastu)return;TH={s,items:{},order:[],t0:performance.now()};const box=sv('g',{class:'things'},wsvg);
   for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),jod:x.jod||{},tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
     it.g.dataset.naam=x.naam;TH.items[x.naam]=it;TH.order.push(it);}thingsStep(performance.now());}
-function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{};let big=false;it.dirty=true;if(b.bola){if(!instant&&!it.pop)it.pop={t0:now,old:new Set(),only:b.bola};return;}        // the teacher's finger: it lights as it is said
+// what decides where a thing stands and how big: a thing that is not seen takes its new place at once, and is not seen flying there
+const thSeat={size:1,hat_x:1,hat_y:1,chaudai:1,unchai:1,aks:1};
+// a change of these is not a change of a number: what glows, or moves as a whole, keeps its numbers in sight
+const thStill={...thSeat,dikhe:1,ank:1,jaali:1,mota:1,roshan:1,roshan_p:1,roshan_k:1,sirf_naam:1,ank_neeche:1};
+function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{},away=it.now.dikhe===0&&!it.tw.dikhe;let big=false;it.dirty=true;if(b.bola){if(!instant&&!it.pop)it.pop={t0:now,old:new Set(),only:b.bola};return;}        // the teacher's finger: it lights as it is said
   for(const k in b.maan){const v=b.maan[k];if(typeof v==='string'&&v!==it.now[k]&&!instant&&it.env)it.pop={t0:now,old:it.pop?it.pop.old:new Set(thDraw(it.C,it.env).filter(q=>q.text).map(q=>q.text))};
-    if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];continue;}
+    if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(away&&thSeat[k])||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];continue;}
     if(Math.abs(v-it.now[k])<1e-12){delete it.tw[k];continue;}it.tw[k]={a:it.now[k],b:v,t0:now,ms:Math.max(200,b.ms||1200),P:P[k]};if(k!=='dikhe')big=true;}
   if(big)dreamEvent('whoosh',{soft:1});}
 // a number that changes many times over (1 s to 0.01 s) goes by equal ratios, so each step is seen
 function thMix(a,b,u,spec){return spec&&spec.badle==='log'&&a>0&&b>0&&(b/a>3||a/b>3)?a*Math.pow(b/a,u):a+(b-a)*u;}
 function thingsStep(now){if(!TH||!wsvg)return;const done={};
-  for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let fresh=it.dirty||it.pop||it.lives||!!(up&&up.fresh);
+  for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let ran=false,fresh=it.dirty||it.pop||it.lives||!!(up&&up.fresh);
     for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:thMix(w.a,w.b,ease(u),w.P);fresh=true;if(u>=1)delete it.tw[k];}
     // a number that follows another thing's is worked out from it at every frame (vastu.follow): one truth, not two clocks
-    for(const k in it.jod){const L=it.jod[k],e={};L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){it.now[k]=v;fresh=true;}}
-    const going=Object.keys(it.tw),badal=going.some(k=>k!=='dikhe'&&k!=='size'),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+it.dx*(up?up.size:1),y=(up?up.y:it.y)+it.dy*(up?up.size:1);
+    for(const k in it.jod){const L=it.jod[k],e={};L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){if(!thStill[k])ran=true;it.now[k]=v;fresh=true;}}
+    const going=Object.keys(it.tw),badal=ran||going.some(k=>!thStill[k]),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+(it.dx+(it.now.hat_x||0))*(up?up.size:1),y=(up?up.y:it.y)+(it.dy+(it.now.hat_y||0))*(up?up.size:1);
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,up?up.on:null,(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
-    if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);it.g.style.opacity=it.now.dikhe==null?1:it.now.dikhe;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=going.length>0;}}}
+    if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);it.g.style.opacity=it.now.dikhe==null?1:it.now.dikhe;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
 function clearShot(){clip=null;MS=null;TH=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);

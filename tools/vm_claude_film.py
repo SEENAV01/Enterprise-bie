@@ -264,10 +264,24 @@ cut, no analogy pin) is the chhaya's choice: leave it. Reply in one line."""
 FRESH_CARDS = False
 
 
-def karo_task(work: Path, only: list | None = None) -> str:
+KARO_BAAKI = """BIE's code has already written {done} of this film's lines in this form, from the soch: they stand in
+{work}/karo.json, with their worlds in "duniya". Those lines are done and are put back as they are, whatever you write; do
+not touch them, and do not change a thing they use. YOUR LINES ARE THESE AND NO OTHERS ({asked}), each with what code could
+not do; what code did write for them stands in karo.json as a beginning. Write each of them whole, in karo.json, so that it
+shows what its line explains:
+{listed}
+Before you write a line, read how the line before it leaves the world: a thing keeps its last change. What your line brings
+only for itself goes again on it or is hidden (dikhe 0) on its last word, so that the next line of code finds the world as
+it left it. A thing you need that is not there: add it to that world's "cheezein", under a new name, "dikhe": 0.
+
+"""
+
+
+def karo_task(work: Path, only: list | None = None, code: dict | None = None) -> str:
     """The maker's step for the fixed form (karo, the experiment of 26 December 2026): after mapping, each line's showing
     in a few fixed words, which code does exactly and checks before the film is built. ``only``: the worlds it is asked
-    for (a fresh film's measuring worlds)."""
+    for (a fresh film's measuring worlds). ``code``: what BIE's code wrote from the soch (soch_karo.film_ka); then only the
+    lines it could not do are asked for."""
     from bie.brain import chhaya_film, vastu
     verbs = "\n".join(f"   - {v}: {how}" for v, how in chhaya_film.KARO_VERBS.items())
     which = ("does not begin\nwith \"Manch: \" (the manch shows those lines from the motion model)" if only is None else
@@ -281,7 +295,9 @@ def karo_task(work: Path, only: list | None = None) -> str:
                 "\n".join(f"   - {x}" for x in gati.sutr(model))
     except (OSError, ValueError, KeyError):
         moves = ""
-    return (f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
+    first = KARO_BAAKI.format(done=len(code["bane"]), work=work, asked=len(code["baaki"]), listed="\n".join(
+        f"- line {n}: {'; '.join(why)}" for n, why in sorted(code["baaki"].items()))) if code else ""
+    return (first + f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
 exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) {which}, write in {work}/karo.json what the line does on the
 screen, in these words only:
 {verbs}
@@ -1318,6 +1334,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         chhaya_from = str(getattr(args, "chhaya", "") or "")
         form, carried = str(getattr(args, "form", "") or ""), None
         by_cards: list = []                              # a fresh film's measuring worlds, drawn by BIE's cards
+        coded: dict = {}                                 # the lines of those worlds that code wrote from the soch
         if form and (form != "code" or not chhaya_from or brain != "claude"):
             raise SystemExit("form: \"code\" only, for a film made from its chhaya with Claude as the maker")
         if chhaya_from:                                  # the film from its chhaya (a stage tags run): checked first
@@ -1325,6 +1342,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                 [str(x.get("roman") or "") for x in question.get("teacher_lines") or []])
             carried = shadow.pop("carried", None)
             (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
+            if form == "code" and not carried and not getattr(args, "resume_from", ""):      # the measuring lines code wrote in that run (soch-karo.json)
+                from bie.brain import soch_karo
+                coded = soch_karo.film_ka(vm_studio.maybe_json(chhaya_from, "soch-karo.json") or {}, args.videos)
             summary["chhaya"] = {"from": chhaya_from, "lines": len(shadow["lines"]), "worlds": len(shadow["duniya"]),
                                  "things": len(shadow["vastu_kosh"])}
             if carried:
@@ -1349,8 +1369,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
             outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith("Manch: ")}
-            if form == "code" and FRESH_CARDS and not getattr(args, "resume_from", ""):
-                by_cards = chhaya_film.measuring(shadow)
+            if form == "code" and (FRESH_CARDS or coded) and not getattr(args, "resume_from", ""):
+                by_cards = [x for x in chhaya_film.measuring(shadow) if FRESH_CARDS or x in coded["karo"]["duniya"]]
                 gone = {chhaya_film.norm(x) for x in by_cards}
                 outline["worlds"] = {k: v for k, v in outline["worlds"].items() if chhaya_film.norm(k) not in gone}
                 outline["shots"] = [dict(x, by="cards") if chhaya_film.norm(x.get("world")) in gone else x for x in outline["shots"]]
@@ -1556,8 +1576,13 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # the fixed form (karo, Navin 26 December 2026): the maker writes each line's showing in fixed words, code
             # checks the form before anything is built and hands its problems back once
             from bie.brain import chhaya_film
+            from bie.brain import soch_karo
             only = None if karo_on else by_cards
-            step("karo", karo_task(work, only))
+            coded = {} if karo_on else coded
+            if coded:                                    # code's own lines first; a maker is asked only for what it could not do
+                (work / "karo.json").write_text(json.dumps(coded["karo"], ensure_ascii=False, indent=1), encoding="utf-8")
+            if not coded or coded["baaki"]:
+                step("karo", karo_task(work, only, coded or None))
             said = [{"roman": str(x.get("roman") or "")} for x in question.get("teacher_lines") or []]
 
             def karo_found() -> list:
@@ -1565,9 +1590,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     else {"worlds": {}}
                 karo = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() \
                     else {}
-                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said, only)
+                if coded:                                # his lines beside code's, and code's as code wrote them
+                    karo = soch_karo.milao(coded, karo)
+                    (work / "karo.json").write_text(json.dumps(karo, ensure_ascii=False, indent=1), encoding="utf-8")
+                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said, only, set(coded.get("bane") or ()))
             found = karo_found()
-            summary["karo"] = {"problems": len(found)}
+            summary["karo"] = dict({"problems": len(found)}, **({"by_code": len(coded["bane"]), "asked": len(coded["baaki"])} if coded else {}))
             if found:
                 step("karo again", KARO_FIX.format(work=work, found=len(found),
                                                    listed="\n".join(f"- {x}" for x in found[:40])))

@@ -8752,3 +8752,41 @@ reason (t₁ and t₂ written nowhere), and still showed the wrong number.
   a full board drops the line the voice says nothing of, not the formula it is explaining.
 - **A fault of this very change, found by looking at every line again:** the fifth column was spoken of and the third one lit, and the line was called done. The lit column is now held to the one the voice names.
 - **The count:** 102 of 161 (97 before).
+
+## 28 December 2026, 02:45: the film stage takes the lines code wrote
+
+**The gap:** `soch_karo` wrote a film's measuring lines, and the film stage still asked an AI for all of them. Now a film made from a tags run that holds `soch-karo.json` begins its fixed form with
+code's lines. Its measuring worlds are drawn by BIE's cards, so no picture is asked for them; the maker is given only the lines code could not do, each with the reason; what he writes over a line of code
+is put back as code wrote it, and a thing he adds to a world stands beside code's. With nothing left over, no AI is asked at all.
+
+- **Measured on 2.2 (Claude's sample lists):** the film stage's own check (`karo_problems`) finds nothing wrong in code's 102 lines, and `chhaya_film.write` turns all 102 into the film's form with no gap.
+  The check's limit of six things a line was made for a hand; code's lines are free of it. Worlds with a question in them now leave the picture's head to BIE's question card (four lines had words under it).
+- **Not changed:** `FRESH_CARDS` stays off for films without such a form. **Limits:** no film has been built this way; the 59 lines left over still need a maker. Maturity: IMPLEMENTED.
+
+## 28 December 2026, 05:15: the writer's own lists of things, and every line looked at in the player
+
+**The run:** `ph28-a-soch-22-sudhaar` mended 2.2's form and listed, for the first time by BIE's own writer, the things that stand in each measuring world (18.8 minutes, 101 thousand output tokens;
+ph27 wrote the whole form in 29.5 minutes and 206 thousand). It then stopped on code's fault: a table's `naam` was "Table 2.1" where code wanted the columns' headings, and the program read past
+the end of a list. The writer's work was saved; the bundle was not written.
+
+**The first count on its lists was 144 of 173, and it was wrong.** All 173 lines were drawn and read beside the script. About twenty-five lines that code had called done were not what the line said:
+
+| Kind of fault | Example | Now |
+| --- | --- | --- |
+| The picture set as if everything stood together | 2.2e's table as small as beside a graph it never meets; 2.2d's formula lying on the table | the lines are cut into stretches by what is in the picture together; each stretch has its own setting (`mandal`, `baithao`) |
+| A graph left standing for 25 lines | 2.2c's second graph | it leaves with all that stands on it and comes back with its curve |
+| Tied by nothing | a chord 1 s wide over "7.84 m ÷ 2 s"; a point that moved to 5 s and stayed 5.12 m high; an arrow that began in the middle of the road | the fraction, the point's height and the arrow's start follow what they belong to |
+| Asked for and not there, yet done | a line that should fall; "har pal ek point"; two arrows; an arrow and a dial at zero over "speed velocity ke barabar" | said by the line's number, with the reason |
+| Taking away a part took away the whole | "sign hata do" removed the arrow | the sign goes: `|v| = 24`; the arrow stays |
+| Written too early, or never | 5.100824 and 5.139224 said and their boxes empty for good; "velocity kya hai?" over "v = 0" | each box opens at its number's word; a question shows "v = ?" |
+| Numbers that ran past | "Δt = 1.7646 s" while a bar shrank | the name alone while it changes, the number when it rests |
+
+- **The count now: 138 of 173**, lower than 144 and truer. By Claude's eye three of the 138 are still weak (2.2c 10, 13 and 14: one point where several are meant, and a graph kept because a line names the wrong axes).
+  The film stage's own check finds nothing wrong in the 138, and all of them become the film's form with no gap.
+- **What was looked at:** every line, twice, in the film's own player (at its middle and at its end), not in a drawing of Claude's. The player showed what the drawing had not: a point that came before its graph, numbers of
+  a scale that vanished while it glowed, a bar that grew where it was to shrink.
+- **A fault of code can no longer cost the writer's run:** it is caught for each world and each film, reported in the summary, and never sent to the writer as his mistake; the bundle is written first. A place the writer
+  gives by hand (which made two of ph28's four rounds) is not taken and not an error. He is told what a table's `naam` is, that a mark stands on a number line, and to leave out what no card shows.
+- **Every form run now leaves its raw film** (`kachcha.html` in the run's folder), so the first look comes before any picture, voice or film.
+- **The lesson:** a count made by the code that did the work is a guess. It is worth telling only after somebody has looked.
+- **Limits:** one heading. The headings of six tables were put in by Claude for this measurement; the next run asks the writer for them. The other 35 lines wait for the writer's second look or a maker. Maturity: IMPLEMENTED.

@@ -972,6 +972,83 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             self.assertEqual([x["kind"] for x in first["sketch"]], ["ring", "text"])
             self.assertEqual(first["moves"], [])                                  # nothing guessed from the dekhna
 
+    def test_the_lines_code_wrote_from_the_soch_stand_and_a_maker_is_asked_only_for_the_rest(self):
+        # promised 4 and 27 December 2026 ("To film banane wale ko andaja na pagana pade isiliye yeh kaam tha na"): the
+        # tags run's soch-karo.json is the film's fixed form; the maker writes what code could not, and nothing over it
+        for left in (True, False):
+            with self.subTest(left=left), tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                run_dir, n = self._script_run(tmp)
+                lines = [{"n": i, "kaam": ["naam"], "shape": "kram", "duniya": "Board", "cheezein": [], "kriya": "dikhna", "shabd": "x",
+                          "raasta": "", "badlaav": "", "dekhna": "board par likha"} for i in range(1, n + 1)]
+                tags_dir = self._tags_run(tmp, n, lines=lines)
+                tags = json.loads((tags_dir / "tags-h11-6.json").read_text(encoding="utf-8"))
+                tags["duniya"] = [{"naam": "Board", "scale": "abstract"}]
+                (tags_dir / "tags-h11-6.json").write_text(json.dumps(tags), encoding="utf-8")
+                board = {"tasveer": "neela", "cheezein": [{"naam": "Card", "card": "naap.board", "x": 50, "y": 50, "maan": {"panktiyan": 3, "dikhe": 0}}]}
+                mine = {str(i): [{"badlo": "Card", "maan": {"dikhe": 1, "p1": f"a = {i}", "roshan_p": 1}}] + ([{"chamke": "Card"}] * 7 if i == 1 else []) for i in range(1, n + 1)}
+                baaki = {str(n): ["'x': say in tak the very line that is written on Card"]} if left else {}
+                if left:
+                    mine[str(n)] = []
+                (tags_dir / "soch-karo.json").write_text(json.dumps({"schema": "bie.soch-karo/1", "films": {"h11-6": {
+                    "karo": {"schema": "bie.karo/1", "duniya": {"Board": board}, "lines": mine}, "bane": [i for i in range(1, n + 1) if str(i) not in baaki], "baaki": baaki, "naapne": n}}}), encoding="utf-8")
+                out, tasks, seen = tmp / "out", [], {}
+
+                def fake_run(cmd, **kw):
+                    if cmd[0] == "claude":
+                        task, work = cmd[2], out / "work"
+                        tasks.append(task)
+                        if "Step 1 of 3" in task:
+                            seen["shots"] = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+                            said = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                            (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {}}))
+                            (work / "voices.json").write_text(json.dumps({l: "देवनागरी" for l in said}, ensure_ascii=False))
+                        elif "Step 2 of 3" in task:
+                            (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {}}))
+                        elif "The fixed form (karo)" in task:
+                            seen["asked"] = task
+                            karo = json.loads((work / "karo.json").read_text(encoding="utf-8"))
+                            seen["began"] = sorted(karo["lines"], key=int)
+                            karo["lines"]["1"] = [{"chamke": "Card"}]                   # code's line, written over
+                            karo["lines"][str(n)] = [{"badlo": "Teer", "maan": {"dikhe": 1}}]
+                            karo["duniya"]["Board"]["cheezein"] = [{"naam": "Teer", "card": "naap.teer", "x": 50, "y": 84, "maan": {"maan": 5, "dikhe": 0}}]
+                            (work / "karo.json").write_text(json.dumps(karo))
+                        elif "Step 3 of 3" in task:
+                            seen["karo"] = json.loads((work / "karo.json").read_text(encoding="utf-8"))
+                            seen["report"] = json.loads((work / "form-report.json").read_text(encoding="utf-8"))
+                            (work / "review.md").write_text("fine")
+                        return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1", "usage": {"input_tokens": 1, "output_tokens": 1}}), stderr="")
+                    return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+                def fake_build(spec):
+                    page = spec.parent / "built" / "film.html"
+                    page.parent.mkdir(exist_ok=True)
+                    page.write_text("<html>")
+                    return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+                def fake_look(page, folder):
+                    from PIL import Image
+                    (folder / "frames").mkdir(parents=True, exist_ok=True)
+                    Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
+                    return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80}]}
+                (tmp / "venv" / "bin").mkdir(parents=True)
+                args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET", language="Hinglish",
+                                          chhaya=str(tags_dir), form="code", redo="")
+                summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=lambda *a, **k: {"status": "ok"}, build=fake_build,
+                                                  look=fake_look, python=str(tmp / "venv" / "bin" / "python"), measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+                self.assertIsNone(summary["error"], summary)
+                self.assertEqual({x.get("by") for x in seen["shots"]}, {"cards"})                       # no picture is asked for
+                self.assertEqual((summary["karo"]["by_code"], summary["karo"]["asked"], summary["karo"]["problems"]), (n - 1, 1, 0) if left else (n, 0, 0))
+                self.assertEqual(seen["karo"]["lines"]["1"], mine["1"])                                # as code wrote it, eight things and all
+                self.assertEqual(seen["report"]["karo"], list(range(1, n + 1)))
+                if left:
+                    self.assertIn("YOUR LINES ARE THESE AND NO OTHERS (1)", seen["asked"])
+                    self.assertIn(f"- line {n}: 'x': say in tak the very line", seen["asked"])
+                    self.assertEqual([x["naam"] for x in seen["karo"]["duniya"]["Board"]["cheezein"]], ["Card", "Teer"])      # his thing beside code's
+                else:
+                    self.assertNotIn("asked", seen)                                                    # nothing left: no AI is asked
+
+
 class SciencePictures(unittest.TestCase):
     """Navin, 8 December 2026, on 11.6.3b (3 of 10): "tasveere bhi khilona jaisi lagi"."""
 
