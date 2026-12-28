@@ -1,0 +1,280 @@
+{
+ "schema": "bie.khel-parchi/1",
+ "point": "2.4-k23",
+ "naam": {
+  "en": "Stop before the wall",
+  "hi": "Deewar se pehle roko"
+ },
+ "maan": {
+  "v0": {
+   "kya": {
+    "en": "speed",
+    "hi": "speed"
+   },
+   "ikai": "m/s",
+   "shuru": 20,
+   "badle": [
+    10,
+    30,
+    2
+   ]
+  },
+  "a": {
+   "kya": {
+    "en": "braking",
+    "hi": "brake"
+   },
+   "ikai": "m/s²",
+   "shuru": 5,
+   "badle": [
+    4,
+    8,
+    1
+   ]
+  },
+  "L": {
+   "kya": {
+    "en": "the wall is at",
+    "hi": "deewar"
+   },
+   "ikai": "m",
+   "shuru": 120,
+   "badle": [
+    60,
+    160,
+    20
+   ]
+  },
+  "v1": {
+   "kya": {
+    "en": "speed seen",
+    "hi": "dekhi speed"
+   },
+   "ikai": "m/s",
+   "shuru": 10
+  }
+ },
+ "hisaab": {
+  "ruk": "v0 * v0 / (2 * a)"
+ },
+ "halat": {
+  "x": 0,
+  "v": "v0"
+ },
+ "chaal": [
+  {
+   "id": "board tak",
+   "dar": {
+    "x": "v"
+   },
+   "tak": "x - board"
+  },
+  {
+   "id": "brake",
+   "dar": {
+    "x": "v",
+    "v": "-a"
+   },
+   "tak": "-v"
+  }
+ ],
+ "ruko": [
+  {
+   "id": "takkar",
+   "jab": "x - L"
+  }
+ ],
+ "had": "board / v0 + v0 / a + 1",
+ "gawaah": [
+  {
+   "kya": "x",
+   "kitna": 40,
+   "kahan": "2.4-k4 line 7",
+   "maan": {
+    "v0": 20,
+    "a": 5,
+    "board": 0
+   }
+  },
+  {
+   "kya": "x",
+   "kitna": 160,
+   "kahan": "2.4-k23 line 19",
+   "maan": {
+    "v0": 40,
+    "a": 5,
+    "board": 0,
+    "L": 1000
+   }
+  }
+ ],
+ "soch": [
+  {
+   "id": "seedha",
+   "badlo": {
+    "a": "a * v0 / v1"
+   },
+   "jab": "v0 > 12",
+   "kahe": {
+    "en": "You let the stopping distance grow just as speed grows. It grows with speed × speed: here it is {ruk|~1} m.",
+    "hi": "Tumne stopping distance ko speed jitna hi badhaya. Woh speed × speed se badhti hai: yahan {ruk|~1} m."
+   }
+  },
+  {
+   "id": "poora",
+   "kahan": "duniya",
+   "badlo": {
+    "a": "a / 2"
+   },
+   "kahe": {
+    "en": "You took speed × time, as if the car never slowed. It slows all the way, so it needs only half: {ruk|~1} m.",
+    "hi": "Tumne speed × time liya, jaise gaadi dheemi hui hi nahi. Woh poore raaste dheemi hoti hai, isliye aadha hi lagta hai: {ruk|~1} m."
+   }
+  }
+ ],
+ "duniya": {
+  "jagah": "sadak",
+  "haath": {
+   "naam": "board",
+   "kya": {
+    "en": "BRAKE board",
+    "hi": "BRAKE board"
+   },
+   "ikai": "m",
+   "se": 0,
+   "tak": "L",
+   "par": "Sadak"
+  },
+  "lakshya": "x - (L - 4)",
+  "nahi": "takkar",
+  "theek": [
+   "ruk + 12 < 0.9 * L"
+  ],
+  "cheezein": [
+   {
+    "naam": "Sadak",
+    "card": "naap.rekha",
+    "maan": {
+     "se": 0,
+     "tak": "L"
+    }
+   },
+   {
+    "naam": "Gaadi",
+    "card": "naap.gaadi",
+    "par": "Sadak",
+    "maan": {
+     "maan": "x"
+    }
+   },
+   {
+    "naam": "Board",
+    "card": "roz.board",
+    "par": "Sadak",
+    "maan": {
+     "maan": "board"
+    }
+   },
+   {
+    "naam": "Deewar",
+    "card": "roz.deewar",
+    "par": "Sadak",
+    "maan": {
+     "maan": "L",
+     "laga": "takkar"
+    }
+   },
+   {
+    "naam": "Brake ka raasta",
+    "card": "naap.patti",
+    "par": "Sadak",
+    "maan": {
+     "shuru": "board",
+     "lambai": "max(0, x - board)",
+     "naam": "braking",
+     "dikhe": "pakka"
+    }
+   }
+  ],
+  "kahe": {
+   "en": "Drag the BRAKE board so the car stops just before the wall.",
+   "hi": "BRAKE board aise rakho ki gaadi deewar se bas pehle ruke."
+  },
+  "kam": {
+   "en": "It stopped {L - x|~1} m short of the wall.",
+   "hi": "Gaadi deewar se {L - x|~1} m pehle hi ruk gayi."
+  },
+  "zyada": {
+   "en": "It hit the wall: the brake came too late.",
+   "hi": "Deewar se takra gayi: brake der se laga."
+  },
+  "jeet": {
+   "en": "Stopped! It needed {ruk|~1} m to stop.",
+   "hi": "Ruk gayi! Rukne mein {ruk|~1} m lage."
+  },
+  "madad": [
+   {
+    "en": "How far does it go after the brake?",
+    "hi": "Brake ke baad kitni door jaati hai?"
+   },
+   {
+    "en": "Stopping distance = speed × speed ÷ (2 × braking).",
+    "hi": "Stopping distance = speed × speed ÷ (2 × brake)."
+   }
+  ]
+ },
+ "graph": {
+  "x": {
+   "naam": {
+    "en": "speed",
+    "hi": "speed"
+   },
+   "ikai": "m/s",
+   "kis": "v0"
+  },
+  "y": {
+   "naam": {
+    "en": "stopping distance",
+    "hi": "stopping distance"
+   },
+   "ikai": "m",
+   "kya": "x"
+  },
+  "maan": {
+   "board": "0",
+   "L": "100000",
+   "v0": {
+    "shuru": 20,
+    "badle": [
+     14,
+     30,
+     2
+    ]
+   }
+  },
+  "jaana": [
+   {
+    "x": "v1",
+    "y": "v1 * v1 / (2 * a)"
+   }
+  ],
+  "kahe": {
+   "en": "Same car, same brake, now {v0} m/s. Mark where it will stop.",
+   "hi": "Wahi gaadi, wahi brake, ab {v0} m/s. Kitni door rukegi, nishaan lagao."
+  },
+  "jeet": {
+   "en": "Yes: {x|~1} m. The curve bends up, because of speed × speed.",
+   "hi": "Haan: {x|~1} m. Curve upar bend hoti hai, speed × speed ki wajah se."
+  },
+  "madad": [
+   {
+    "en": "How many times faster than {v1} m/s?",
+    "hi": "{v1} m/s se kitne guna tez?"
+   },
+   {
+    "en": "Twice the speed, four times the distance.",
+    "hi": "Do guna speed, chaar guna distance."
+   }
+  ]
+ }
+}

@@ -348,7 +348,7 @@ class Stage(unittest.TestCase):
             self.assertEqual(json.loads((work / "lines-h1a.json").read_text())["lines"], lines)
             self.assertNotIn("id", json.loads((work / "kosh.json").read_text())["vastu_kosh"][0])          # code gives the ids again
 
-    def _again(self, spoil):
+    def _again(self, spoil, videos="h11-6"):
         """One filling made by the stage, spoiled by ``spoil``, then given back to the stage as ``chhaya``."""
         calls = []
         with tempfile.TemporaryDirectory() as tmp:
@@ -368,7 +368,7 @@ class Stage(unittest.TestCase):
                 now["lines"][0]["pal"][0]["dikhe"] = "patta theek dikhe"
                 path.write_text(json.dumps(now, ensure_ascii=False), encoding="utf-8")
                 return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s2", "num_turns": 2}), stderr="")
-            args = argparse.Namespace(out=str(Path(tmp) / "out2"), from_run=str(Path(tmp) / "run"), chapter_map="", videos="h11-6", course="NEET",
+            args = argparse.Namespace(out=str(Path(tmp) / "out2"), from_run=str(Path(tmp) / "run"), chapter_map="", videos=videos, course="NEET",
                                       chhaya=str(first))
             summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
             after = json.loads((Path(tmp) / "out2" / "soch.json").read_text(encoding="utf-8"))["films"]["h11-6"]
@@ -398,6 +398,15 @@ class Stage(unittest.TestCase):
         self.assertIn("These lines it could not draw as you mean them", calls[0])
         self.assertIn("soch-h11-6.json line 2: 'gap': say in tak", calls[0])
         self.assertEqual(summary["karo"], {"h11-6": {"naapne": 2, "bane": 1, "baaki": {2: got["baaki"][2]}}})
+
+    def test_the_games_are_asked_for_by_a_word_beside_the_films(self):
+        from unittest import mock
+        import vm_claude_parchi
+        with mock.patch.object(vm_claude_parchi, "likho", return_value={"points": 1, "bane": 1}) as wrote:
+            calls, summary, _, _ = self._again(lambda film: None, "h11-6,khel,k4")
+        self.assertEqual((summary["status"], summary["films"], summary["khel"], calls), ("ok", ["h11-6"], {"points": 1, "bane": 1}, []), summary.get("error"))
+        self.assertEqual(wrote.call_args.kwargs["only"], ["k4"])
+        self.assertIn("khel-duniya.html", vm_claude_tags.PUBLISH)
 
     def test_the_run_says_which_lines_no_motion_stands_behind(self):
         from unittest import mock

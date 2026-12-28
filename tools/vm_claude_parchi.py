@@ -1,0 +1,205 @@
+"""The games of a heading in which the world answers, written by BIE's writer as short slips and made by code (28 December 2026).
+
+Part of stage ``tags``: ``khel`` among ``videos`` ("h2-4,khel"; with "k23" too, only that teaching point) asks for it after the
+form is right. The form's ``khel`` row already says what the child does, what he gets wrong and why; here the writer, in a new
+sitting that is told only what it needs, turns each row into a slip (``bie.khel-parchi/1``): the world, the wrong ideas as the
+same world with one thing changed, the words, and a number from outside that the world must give back. ``bie.brain.khel_parchi``
+makes the whole game of it, runs it as every kind of player, and sends back in one sentence what no player could learn from.
+
+Published: ``khel-parchi.json`` (every slip, or why that point's move is not this one, with what is still wrong) and
+``khel-duniya.html``, the games that passed, playable. A point whose move is sorting, joining or drawing a way is not forced
+into this game; it is named with its move, so that the count says which engine is missing most.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROUNDS = 3
+MOVES = ("chhaantna", "jodna", "raasta kheenchna", "chunna", "aur")
+# the cards of a scene: what moves along a line, what stands by itself, what is measured
+SCENE = ("naap.rekha", "naap.gaadi", "naap.patti", "naap.nishan", "naap.bindu", "naap.teer", "naap.meter", "naap.ghadi", "naap.khambe", "naap.maidan", "naap.gola",
+         "naap.raasta", "roz.board", "roz.deewar", "roz.grahak", "roz.pyaala", "rasayan.beaker")
+INNER = re.compile(r"^(?:bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|rang\d?|p\d|roshan\w*|kata|takhta)$")
+
+TASK = """You are BIE's writer. The thinking form of heading {title} is written. Now write the short slip of each teaching point's game.
+
+THE GAME: the child picks no answer. His hand sets ONE number (where the brake board stands, when the alarm rings, how far to squeeze), he
+presses Run, the world runs by its law, and he reads from the world itself why it went right or wrong. Then the same world comes on its
+graph and he marks what will come. BIE's code makes all of it from your slip: where things stand, the axes, how near is near enough, new
+situations without end. Before a child sees it code plays it as a blind hand, as one who remembers a place, as one who copies a number off
+the screen and as each wrong idea; none of them may win. You write only what needs a mind.
+
+A SLIP (JSON; every field with ? may be left out):
+{{"schema": "bie.khel-parchi/1", "point": "<teaching point>", "naam": {{"en", "hi"}},
+ "maan": {{"<name>": {{"kya": {{"en": "speed", "hi": "speed"}}, "ikai": "m/s", "shuru": 20, "badle"?: [10, 30, 2]}}}},   the world's numbers: first value; badle
+   [least, most, step] for one that a new situation may change (the child is shown those by themselves: never repeat them in kahe)
+ "hisaab"?: {{"<name>": "<sum of the numbers above>"}},
+ "halat": {{"x": 0, "v": "v0"}},                                       what changes while it runs, each with its start
+ "chaal": [{{"id": "...", "dar": {{"x": "v", "v": "-a"}}, "tak"?: "<ends when this reaches 0 from below>", "phir"?: {{}}}}],   the stages in order: the rate of each
+ "ruko"?: [{{"id": "takkar", "jab": "x - L"}}],                          ends the whole run when it reaches 0; true (1) afterwards under its own name
+ "had": "<the longest it may run, in t>",
+ "theek"?: ["ruk < 0.8 * L"],                                          what a situation must keep to
+ "gawaah": [{{"kya": "<a number or sum at the end>", "kitna": 40, "kahan": "2.4-k4 line 7", "maan": {{"v0": 20, "a": 5}}}}],   see below
+ "soch": [{{"id": "...", "badlo": {{"a": "a * v0 / v1"}}, "kahe": {{"en", "hi"}}, "jab"?: "<only when this is true>", "kahan"?: "duniya" or "graph"}}],
+ "duniya"?: {{"jagah": one of {places}, "haath": {{"naam": "<the number his hand sets>", "kya": {{"en", "hi"}}, "ikai", "se": least, "tak": most, "par"?: "<the line it moves on>"}},
+   "lakshya": "<how far off the run ended, signed: 0 is perfect, below 0 when he set too little>", "nahi"?: "<never a win when true: takkar>",
+   "cheezein": [{{"naam", "card", "par"?: "<what it stands on>", "maan": {{...}}}}], "kahe", "kam", "zyada", "jeet", "madad": [2 or 3 hints, the last nearest]}},
+ "graph"?: {{"x": {{"naam": {{"en", "hi"}}, "ikai", "kis": "<the number that is along; it has badle>"}}, "y": {{"naam", "ikai", "kya": "<what is up: a number or sum at the end>"}},
+   "maan"?: {{"<number>": "<what it is here>"}}, "jaana"?: [{{"x": "v1", "y": "<what the world gives there>"}}], "kahe", "jeet", "madad"}}}}
+At least one of duniya and graph; both when the idea has both. For a graph against time, "kis" is the number that says when to look, "had" is
+the hand's number, and graph.maan says that they are one ("alarm": "kab").
+SUMS: + - * / ( ), < > <= >= == (true is 1), min max abs floor ceil round sqrt pow log10 sin cos clamp(v, a, b) agar(condition, then, else) pi. Names are Roman
+letters. While it runs: t (from 0), t0 (when this stage began), s (how much of the run is over, 0 to 1), chala (running or over), pakka (over).
+WORDS carry the world's numbers: {{ruk|~1}} is ruk to at most one decimal, {{v0}} as it is.
+
+WHAT MAKES IT A GAME
+- duniya is a place the child knows (a road, a cup, a shop, a tap), never a formula or a graph; graph is the same world with the eye of mathematics.
+- A wrong idea is THE SAME WORLD WITH ONE THING CHANGED, not a list of wrong answers: "the driver needs no time" is {{"der": 0}}; "twice the speed, twice the
+  distance" lets the braking grow with speed: {{"a": "a * v0 / v1"}}. When an idea needs another law, give the world a switch (shuru 0, no badle), read it in the
+  rate with agar(), and let the idea set it to 1. Take them from the form's own wrong tries. Two ideas never lead to one place, and none to the right one.
+- What the hand sets is never written on the screen as the answer, and changes the run or the aim.
+- Situations differ enough that the right place moves; every one is possible in life.
+- gawaah: at least one number said OUTSIDE your slip that this world must give back when it is run with "maan" (the hand's number too): a line of the script
+  ("<point> line <n>": the line says that very number), or "kitab: <where>" or "model: <the ask>". A wrong law balances as well as a right one; only this tells
+  them apart, so take one that depends on the law, not on a number you put in.
+- jeet says WHY with the numbers; kam and zyada say what the world did; a wrong idea's kahe says what he took to be true and what the world does instead.
+- en: one short plain sentence for a learner of fourteen (18 words at most); hi: the same as a student says it, science words in English ("speed", "graph",
+  "distance"; never raftaar, rekha, doori ka anupaat). No book's name, no "maan lo".
+
+SCENE CARDS (say never where a thing stands or how wide it is; at most one number line and three things standing by themselves):
+{cards}
+
+A point whose move is something else (sorting into baskets, putting pieces in place or order, drawing a way with the finger, picking one of a few)
+is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
+
+EXAMPLE, of another chapter. Learn how it thinks, never copy:
+{example}
+{model}
+THE TEACHING POINTS, each with its lines and its row of the form:
+{points}
+
+WRITE one file for each film in {work}: {files}; each {{"schema": "bie.khel-parchi-heading/1", "khel": [one entry for each of its teaching points above]}}. Then reply DONE."""
+
+AGAIN = """BIE's code made the games from your slips in {work} and played them. These do not stand yet; the reason is after each:
+{problems}
+Mend the world or the idea, never a number alone to get past a check: "remembered place" means the right place hardly moves (widen badle, or let the reach stay
+fixed); "a wrong idea wins" means it does not differ enough here (a theek or a jab keeps such situations out). If the point's move is truly another one, say so
+("nahi"). Change only what is named and reply DONE."""
+
+
+def cards() -> str:
+    """The scene's cards in short: what each is and the names it is set by."""
+    from bie.brain import vastu
+    lib, out = vastu.cards(), []
+    for name in SCENE:
+        c = lib[name]
+        out.append(f"  {name}: {c['kya']}. maan: {', '.join(n for n in c.get('maan') or {} if not INNER.match(n))}")
+    return "\n".join(out)
+
+
+def rows_of(thought: dict, points: dict, texts: dict, only=()) -> dict:
+    """{film: [(teaching point, its lines, its row)]} for the points whose form names a move of the child's."""
+    out = {}
+    for film, form in thought.items():
+        rows = []
+        for b in form.get("baatein") or []:
+            pid = str(b.get("point") or "")
+            if not (b.get("khel") or {}).get("chaal") or only and pid.rpartition("-")[2] not in only:
+                continue
+            rows.append((pid, [t for t, p in zip(texts[film], points[film]) if p == pid], {k: b[k] for k in ("shart", "kyun", "galat", "khel") if b.get(k)}))
+        if rows:
+            out[film] = rows
+    return out
+
+
+def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
+    from bie.brain import khel_parchi
+    from bie.brain.saancha import gati
+    example = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "parchi_namuna.json").read_text(encoding="utf-8"))
+    said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+                       for film, them in rows.items() for pid, lines, row in them)
+    return TASK.format(title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+                       example=json.dumps(example, ensure_ascii=False, separators=(",", ":")), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
+                       model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
+
+
+def _one(job: tuple) -> tuple:
+    from bie.brain import khel_parchi
+    slip, points = job
+    try:
+        return khel_parchi.banao(slip, points)
+    except Exception as exc:                        # code's own fault is told as such and never costs the writer his other slips
+        return None, [f"BIE's code could not read it ({type(exc).__name__}: {str(exc)[:160]}); write it more simply"]
+
+
+def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
+    """(entries of every film in order, {point: form}, problems) of what stands in the work folder. ``done`` keeps what was
+    already made, by its text, so that a second round costs only what was changed."""
+    entries, found, todo = [], [], []
+    for film, them in rows.items():
+        path, want = work / f"khel-{film}.json", [pid for pid, _, _ in them]
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            given = {str(x.get("point")): x for x in data.get("khel") or [] if isinstance(x, dict)}
+        except FileNotFoundError:
+            found.append(f"khel-{film}.json was not written")
+            continue
+        except (ValueError, AttributeError) as exc:
+            found.append(f"khel-{film}.json is not JSON in the form asked: {exc}")
+            continue
+        found += [f"khel-{film}.json {pid}: missing" for pid in want if pid not in given]
+        for pid in want:
+            x = given.get(pid)
+            if x is None:
+                continue
+            entries.append(x)
+            if "nahi" in x:
+                if x["nahi"] not in MOVES:
+                    found.append(f"khel-{film}.json {pid}: nahi is one of {', '.join(MOVES)}")
+                continue
+            key = json.dumps(x, sort_keys=True, ensure_ascii=False)
+            if key not in done:
+                todo.append((key, x))
+    if todo:
+        with ProcessPoolExecutor(max_workers=max(1, min(4, os.cpu_count() or 1))) as pool:
+            for (key, _), got in zip(todo, pool.map(_one, [(x, points) for _, x in todo])):
+                done[key] = got
+    forms = {}
+    for x in entries:
+        if "nahi" in x:
+            continue
+        form, why = done[json.dumps(x, sort_keys=True, ensure_ascii=False)]
+        if form:
+            forms[x["point"]] = form
+        film = next(f for f, them in rows.items() if x["point"] in [p for p, _, _ in them])
+        found += [f"khel-{film}.json {x['point']}: {w}" for w in why]
+    return entries, forms, found
+
+
+def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=()) -> dict:
+    """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
+    ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
+    from bie.brain import khel_parchi
+    rows = rows_of(thought, points, texts, only)
+    if not rows:
+        return {"points": 0}
+    session, done, steps, entries, forms, found = "", {}, [], [], {}, []
+    for turn in range(ROUNDS):
+        words = task(rows, title, work, model) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in found[:80]))
+        session, used = ask(words, session)
+        entries, forms, found = parkho(work, rows, script_points, done)
+        steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(found)})
+        if not found:
+            break
+    moves: dict = {}
+    for x in entries:
+        if "nahi" in x:
+            moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
+    (work / "khel-parchi.json").write_text(json.dumps({"schema": "bie.khel-parchi-heading/1", "khel": entries, "bane": list(forms), "problems": found}, ensure_ascii=False, indent=1), encoding="utf-8")
+    if forms:
+        khel_parchi.page(list(forms.values()), work / "khel-duniya.html", kicker="jaanch ka namuna")
+    return {"points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}

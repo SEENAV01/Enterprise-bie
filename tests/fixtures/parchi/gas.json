@@ -1,0 +1,206 @@
+{
+ "schema": "bie.khel-parchi/1",
+ "point": "11.7-k1",
+ "naam": {
+  "en": "Squeeze the gas",
+  "hi": "Gas dabao"
+ },
+ "maan": {
+  "P1": {
+   "kya": {
+    "en": "pressure now",
+    "hi": "abhi pressure"
+   },
+   "ikai": "kPa",
+   "shuru": 100,
+   "badle": [
+    50,
+    150,
+    25
+   ]
+  },
+  "V1": {
+   "kya": {
+    "en": "volume now",
+    "hi": "abhi volume"
+   },
+   "ikai": "L",
+   "shuru": 4
+  },
+  "chahiye": {
+   "kya": {
+    "en": "wanted pressure",
+    "hi": "chahiye pressure"
+   },
+   "ikai": "kPa",
+   "shuru": 150,
+   "badle": [
+    75,
+    250,
+    12.5
+   ]
+  },
+  "V2": {
+   "kya": {
+    "en": "volume asked",
+    "hi": "poochha volume"
+   },
+   "ikai": "L",
+   "shuru": 2,
+   "badle": [
+    1,
+    3,
+    0.5
+   ]
+  },
+  "seedha": {
+   "kya": {
+    "en": "straight",
+    "hi": "seedha"
+   },
+   "ikai": "",
+   "shuru": 0
+  }
+ },
+ "halat": {
+  "V": "V1"
+ },
+ "chaal": [
+  {
+   "id": "dabana",
+   "dar": {
+    "V": -1
+   },
+   "tak": "tak_ - V"
+  }
+ ],
+ "had": 10,
+ "hisaab": {
+  "P": "P1"
+ },
+ "gawaah": [
+  {
+   "kya": "P1 * V1 / V",
+   "kitna": 200,
+   "kahan": "kitab: Boyle, half the volume",
+   "maan": {
+    "tak_": 2
+   }
+  }
+ ],
+ "soch": [
+  {
+   "id": "seedha",
+   "badlo": {
+    "seedha": 1
+   },
+   "kahe": {
+    "en": "You let pressure rise by equal steps. As the gas gets small, each litre taken away counts for more.",
+    "hi": "Tumne pressure ko barabar kadam se badhaya. Gas jitni chhoti, har litre utna zyada asar karta hai."
+   }
+  }
+ ],
+ "duniya": {
+  "jagah": "mez",
+  "haath": {
+   "naam": "tak_",
+   "kya": {
+    "en": "squeeze to",
+    "hi": "yahan tak dabao"
+   },
+   "ikai": "L",
+   "se": 0.8,
+   "tak": 4
+  },
+  "lakshya": "chahiye - agar(seedha, P1 * (1 + (V1 - V) / V1), P1 * V1 / V)",
+  "theek": [
+   "chahiye > 1.2 * P1",
+   "chahiye < 1.75 * P1"
+  ],
+  "cheezein": [
+   {
+    "naam": "Gauge",
+    "card": "naap.meter",
+    "maan": {
+     "maan": "P1 * V1 / V",
+     "se": 0,
+     "tak": 500,
+     "kadam": 100,
+     "ikai": "kPa",
+     "naam": "pressure"
+    }
+   },
+   {
+    "naam": "Dabba",
+    "card": "rasayan.beaker",
+    "maan": {
+     "bhara": "V / V1"
+    }
+   }
+  ],
+  "kahe": {
+   "en": "Squeeze the gas till the gauge says {chahiye} kPa.",
+   "hi": "Gas ko itna dabao ki gauge {chahiye} kPa bataye."
+  },
+  "kam": {
+   "en": "Too small: {P1 * V1 / V|~0} kPa.",
+   "hi": "Zyada dab gayi: {P1 * V1 / V|~0} kPa."
+  },
+  "zyada": {
+   "en": "Not enough: only {P1 * V1 / V|~0} kPa.",
+   "hi": "Kam dabi: sirf {P1 * V1 / V|~0} kPa."
+  },
+  "jeet": {
+   "en": "{P1 * V1 / V|~0} kPa at {V|~2} L: pressure × volume stayed {P1 * V1|~0}.",
+   "hi": "{V|~2} L par {P1 * V1 / V|~0} kPa: pressure × volume wahi {P1 * V1|~0} raha."
+  },
+  "madad": [
+   {
+    "en": "Pressure × volume stays one number.",
+    "hi": "Pressure × volume ek hi number rehta hai."
+   }
+  ]
+ },
+ "graph": {
+  "x": {
+   "naam": {
+    "en": "volume",
+    "hi": "volume"
+   },
+   "ikai": "L",
+   "kis": "V2"
+  },
+  "y": {
+   "naam": {
+    "en": "pressure",
+    "hi": "pressure"
+   },
+   "ikai": "kPa",
+   "kya": "agar(seedha, P1 * (1 + (V1 - V) / V1), P1 * V1 / V)"
+  },
+  "maan": {
+   "tak_": "V2",
+   "chahiye": "200"
+  },
+  "jaana": [
+   {
+    "x": "V1",
+    "y": "P1"
+   }
+  ],
+  "kahe": {
+   "en": "Squeezed to {V2} L: mark the pressure.",
+   "hi": "{V2} L tak dabaya: pressure ka nishaan lagao."
+  },
+  "jeet": {
+   "en": "Yes. Half the volume, twice the pressure.",
+   "hi": "Haan. Volume aadha, pressure do guna."
+  },
+  "madad": [
+   {
+    "en": "Pressure × volume stays {P1 * V1|~0}.",
+    "hi": "Pressure × volume {P1 * V1|~0} hi rehta hai."
+   }
+  ]
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "schema": "bie.khel-parchi/1",
+ "point": "4.2-k3",
+ "naam": {
+  "en": "The best price",
+  "hi": "Sabse achha price"
+ },
+ "maan": {
+  "log0": {
+   "kya": {
+    "en": "take it free",
+    "hi": "muft mein lete"
+   },
+   "ikai": "people",
+   "shuru": 100,
+   "badle": [
+    80,
+    120,
+    10
+   ]
+  },
+  "ghate": {
+   "kya": {
+    "en": "fewer for each ₹1",
+    "hi": "har ₹1 par kam"
+   },
+   "ikai": "people",
+   "shuru": 2,
+   "badle": [
+    1,
+    2,
+    0.5
+   ]
+  },
+  "lagat": {
+   "kya": {
+    "en": "one costs you",
+    "hi": "ek ka cost"
+   },
+   "ikai": "₹",
+   "shuru": 10,
+   "badle": [
+    5,
+    40,
+    5
+   ]
+  },
+  "mehnga": {
+   "kya": {
+    "en": "dearer is better",
+    "hi": "mehnga achha"
+   },
+   "ikai": "",
+   "shuru": 0
+  }
+ },
+ "hisaab": {
+  "tak": "log0 / ghate",
+  "kharide": "max(0, log0 - ghate * daam)",
+  "sabse": "agar(mehnga, tak * 0.96, (tak + lagat) / 2)"
+ },
+ "halat": {
+  "fayda": 0
+ },
+ "chaal": [
+  {
+   "id": "din",
+   "dar": {
+    "fayda": "(daam - lagat) * kharide"
+   }
+  }
+ ],
+ "had": 1,
+ "gawaah": [
+  {
+   "kya": "fayda",
+   "kitna": 600,
+   "kahan": "kitab: 60 people × ₹10",
+   "maan": {
+    "daam": 20
+   }
+  }
+ ],
+ "soch": [
+  {
+   "id": "mehnga",
+   "badlo": {
+    "mehnga": 1
+   },
+   "kahe": {
+    "en": "Dear, but only {kharide|0} people bought.",
+    "hi": "Mehnga to hai, par sirf {kharide|0} logon ne liya."
+   }
+  },
+  {
+   "id": "kharcha",
+   "badlo": {
+    "lagat": 0
+   },
+   "kahe": {
+    "en": "This brings the most money in, but ₹{lagat} of each goes to its cost.",
+    "hi": "Isse sabse zyada paisa aata hai, par har ek mein ₹{lagat} cost nikal jaata hai."
+   }
+  }
+ ],
+ "duniya": {
+  "jagah": "dukaan",
+  "haath": {
+   "naam": "daam",
+   "kya": {
+    "en": "price",
+    "hi": "price"
+   },
+   "ikai": "₹",
+   "se": 0,
+   "tak": 100
+  },
+  "lakshya": "daam - sabse",
+  "theek": [
+   "tak > 1.7 * lagat",
+   "tak <= 100"
+  ],
+  "cheezein": [
+   {
+    "naam": "Log",
+    "card": "roz.grahak",
+    "maan": {
+     "kitne": "kharide * s",
+     "kul": "log0",
+     "har": 5,
+     "kataar": 8,
+     "rang": "blue"
+    }
+   },
+   {
+    "naam": "Munafa",
+    "card": "naap.khambe",
+    "maan": {
+     "a": "max(0, fayda)",
+     "b": 0,
+     "naam1": "profit",
+     "naam2": "",
+     "kul": 0,
+     "se": 0,
+     "tak": 2400,
+     "ikai": "₹",
+     "ank": "chala",
+     "rang1": "green"
+    }
+   }
+  ],
+  "kahe": {
+   "en": "Set the price that leaves the most profit today.",
+   "hi": "Aisa price rakho jisse aaj sabse zyada profit ho."
+  },
+  "kam": {
+   "en": "{kharide|0} bought, but each left little: ₹{fayda|0}.",
+   "hi": "{kharide|0} ne liya, par har ek se kam bacha: ₹{fayda|0}."
+  },
+  "zyada": {
+   "en": "Dear: only {kharide|0} bought: ₹{fayda|0}.",
+   "hi": "Mehnga: sirf {kharide|0} ne liya: ₹{fayda|0}."
+  },
+  "jeet": {
+   "en": "₹{fayda|0} from {kharide|0} people.",
+   "hi": "{kharide|0} logon se ₹{fayda|0}."
+  },
+  "madad": [
+   {
+    "en": "What one leaves you, and how many buy.",
+    "hi": "Ek se kitna bacha, aur kitnon ne liya."
+   }
+  ]
+ }
+}
