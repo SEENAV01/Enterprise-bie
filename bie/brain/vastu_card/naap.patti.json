@@ -21,11 +21,18 @@
   "lambai": {
    "type": "number",
    "default": 1,
-   "min": 0,
+   "min": -1000000.0,
    "max": 1000000.0,
-   "kya": "how long it is, in the line's own unit",
+   "kya": "how long it is, in the line's own unit; below 0 it goes the other way (a change that is a fall)",
    "badle": "log",
    "dheere": true
+  },
+  "tukde": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 20,
+   "kya": "in how many equal pieces it is cut; the number written is then one piece's"
   },
   "mota": {
    "type": "number",
@@ -67,12 +74,14 @@
   }
  },
  "hisaab": {
-  "x0": "clamp(X(shuru), XL(0), XH(0))",
-  "x1": "clamp(X(shuru + lambai), XL(0), XH(0) + 1.4)",
+  "x0": "clamp(X(min(shuru, shuru + lambai)), XL(0), XH(0))",
+  "x1": "clamp(X(max(shuru, shuru + lambai)), XL(0), XH(0) + 1.4)",
   "w": "max(0.18, x1 - x0)",
   "ym": "-mota / 2 - 1.1",
   "xt": "max(x0 + 0.1, (x0 + x1) / 2)",
-  "chhota": "w < 12"
+  "chhota": "w < 12",
+  "tn": "round(tukde)",
+  "ek": "lambai / tn"
  },
  "banao": [
   {
@@ -88,8 +97,25 @@
    "rang": "rang"
   },
   {
+   "dohrao": {
+    "i": "i",
+    "n": "tn - 1"
+   },
+   "mano": {
+    "xc": "x0 + w * (i + 1) / tn"
+   },
+   "line": [
+    "xc",
+    "ym - mota / 2 - 0.4",
+    "xc",
+    "ym + mota / 2 + 0.4"
+   ],
+   "mota": 0.5,
+   "rang": "#08111b"
+  },
+  {
    "kab": "(ank * (1 - chhota)) * (sirf_naam + badal < 0.5)",
-   "text": "{naam} = {lambai|~4} {ikai}",
+   "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "xt",
     "ym - mota / 2 - 1.2"
@@ -99,7 +125,7 @@
   },
   {
    "kab": "(ank * chhota * (XH(0) + 8 - x1 >= 14)) * (sirf_naam + badal < 0.5)",
-   "text": "{naam} = {lambai|~4} {ikai}",
+   "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "x1 + 1.4",
     "ym + 0.85"
@@ -110,7 +136,7 @@
   },
   {
    "kab": "(ank * chhota * (XH(0) + 8 - x1 < 14)) * (sirf_naam + badal < 0.5)",
-   "text": "{naam} = {lambai|~4} {ikai}",
+   "text": "{naam} = {ek|~4} {ikai}",
    "at": [
     "x0 - 1.4",
     "ym + 0.85"

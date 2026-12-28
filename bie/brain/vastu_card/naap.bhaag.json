@@ -13,13 +13,13 @@
   "upar_naam": {
    "type": "text",
    "default": "Δx",
-   "max": 8,
+   "max": 24,
    "kya": "the name over the line"
   },
   "neeche_naam": {
    "type": "text",
    "default": "Δt",
-   "max": 8,
+   "max": 24,
    "kya": "the name under the line"
   },
   "upar": {
@@ -72,14 +72,18 @@
   }
  },
  "hisaab": {
-  "r": "upar / neeche"
+  "r": "upar / neeche",
+  "lamba": "max(upar_naam_l, neeche_naam_l)",
+  "w": "clamp(1.05 * lamba, 5.2, 20)",
+  "akshar": "min(3, w / (0.56 * max(1, lamba)))",
+  "b": "w - 5.2"
  },
  "banao": [
   {
    "rect": [
-    "-27",
+    "-27 - b",
     "-6.4",
-    "54",
+    "54 + b",
     "12.8"
    ],
    "gol": 2,
@@ -90,15 +94,15 @@
   {
    "text": "{upar_naam}",
    "at": [
-    "-21.4",
+    "-21.4 - b / 2",
     "-1.6"
    ],
-   "size": 3,
+   "size": "akshar",
    "rang": "white"
   },
   {
    "line": [
-    "-24",
+    "-24 - b",
     "0",
     "-18.8",
     "0"
@@ -109,10 +113,10 @@
   {
    "text": "{neeche_naam}",
    "at": [
-    "-21.4",
+    "-21.4 - b / 2",
     "3.9"
    ],
-   "size": 3,
+   "size": "akshar",
    "rang": "white"
   },
   {

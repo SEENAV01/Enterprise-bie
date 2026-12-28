@@ -19,8 +19,14 @@
   "neeche": {
    "type": "text",
    "default": "",
-   "max": 40,
+   "max": 60,
    "kya": "the smaller line under it"
+  },
+  "neeche2": {
+   "type": "text",
+   "default": "",
+   "max": 60,
+   "kya": "the rest of that line when it is long (code sets it)"
   },
   "chaudai": {
    "type": "number",
@@ -78,7 +84,7 @@
    "text": "{naam}",
    "at": [
     "0",
-    "agar(unchai > 9, -0.4, 0.9)"
+    "agar(neeche2_l > 0, -2.2, agar(unchai > 9, -0.4, 0.9))"
    ],
    "size": "min(2.8, (chaudai - 2.4) / (0.6 * max(1, naam_l)))",
    "rang": "white"
@@ -87,9 +93,18 @@
    "text": "{neeche}",
    "at": [
     "0",
-    "3.1"
+    "agar(neeche2_l > 0, 1.3, 3.1)"
    ],
-   "size": "min(1.8, (chaudai - 2.4) / (0.6 * max(1, neeche_l)))",
+   "size": "min(1.8, (chaudai - 2.4) / (0.6 * max(1, max(neeche_l, neeche2_l))))",
+   "rang": "grey"
+  },
+  {
+   "text": "{neeche2}",
+   "at": [
+    "0",
+    "4"
+   ],
+   "size": "min(1.8, (chaudai - 2.4) / (0.6 * max(1, max(neeche_l, neeche2_l))))",
    "rang": "grey"
   }
  ],

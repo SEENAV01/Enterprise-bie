@@ -105,10 +105,21 @@
    "type": "color",
    "default": "cyan",
    "kya": "its colour"
+  },
+  "naam_hissa": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "where along the line its name stands, up to 1 at its end; 0 is at its second corner (code moves it when there is no room)"
   }
  },
  "hisaab": {
-  "n": "round(kone)"
+  "n": "round(kone)",
+  "xn": "agar(n == 2, x2, agar(n == 3, x3, agar(n == 4, x4, x5)))",
+  "nu": "agar(naam_hissa > 0, x1 + (xn - x1) * naam_hissa, x2)",
+  "ny": "agar(naam_hissa > 0, agar(nu <= x2, y1 + (y2 - y1) * (nu - x1) / (x2 - x1), agar(nu <= x3, y2 + (y3 - y2) * (nu - x2) / (x3 - x2), agar(nu <= x4, y3 + (y4 - y3) * (nu - x3) / (x4 - x3), y4 + (y5 - y4) * (nu - x4) / (x5 - x4)))), y2)",
+  "ulta": "agar(naam_hissa > 0, agar(nu <= x2, y2 > y1, agar(nu <= x3, y3 > y2, agar(nu <= x4, y4 > y3, y5 > y4))), 0)"
  },
  "banao": [
   {
@@ -136,13 +147,25 @@
    "chamak": 0.7
   },
   {
+   "kab": "1 - ulta",
    "text": "{naam}",
    "at": [
-    "X(x2) + 1",
-    "Y(y2) - 1.6"
+    "X(nu) + 1",
+    "Y(ny) - 1.6"
    ],
    "size": 2.1,
    "anchor": "start",
+   "rang": "rang"
+  },
+  {
+   "kab": "ulta",
+   "text": "{naam}",
+   "at": [
+    "X(nu) - 1",
+    "Y(ny) - 1"
+   ],
+   "size": 2.1,
+   "anchor": "end",
    "rang": "rang"
   }
  ],
