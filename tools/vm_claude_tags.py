@@ -10,6 +10,9 @@ teacher lines of every film. It writes the heading's things and worlds once (``k
 gives the problems back, at most ``MAX_ROUNDS`` times, and publishes each film's tags, the chhaya bundle and its rough
 storyboard (``tools/chhaya_board.py``).
 
+With ``khel`` among ``videos`` ("h2-4,khel", or "h2-4,khel,k23" for one teaching point) the games in which the world answers are
+written and made after the form (``tools/vm_claude_parchi.py``).
+
 With ``chhaya`` (an earlier run of this stage) nothing is written anew: BIE's checks of today read that filling and the writer
 mends only what they name (``pichhla``, ``SUDHAAR``).
 
@@ -46,7 +49,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html")
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -447,6 +450,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         naksha = vm_studio.maybe_json(base, "naksha.json")
         script = vm_studio.read_json(args.from_run, "script.json")
         wanted = [w.strip() for w in str(args.videos or "").split(",") if w.strip()]
+        khel, only = "khel" in wanted, [w for w in wanted if re.fullmatch(r"k\d+[a-z]?", w)]      # the games too; of these points alone
+        wanted = [w for w in wanted if w != "khel" and w not in only]
         questions = studio_script.film_questions(script, chapter, naksha, wanted=wanted)["questions"]
         if not questions:
             raise SystemExit(f"videos: {args.videos!r} names no film of this script")
@@ -528,7 +533,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 raise SystemExit(f"chhaya: that run holds no filling of {', '.join(f for f in films if f not in back)}")
             problems = jaancho()
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
-            first = 0 if problems or banao() else MAX_ROUNDS + 1
+            first = 0 if problems or not khel and banao() else MAX_ROUNDS + 1      # asked for the games of a right form: straight to them
         for round_no in range(first, MAX_ROUNDS + 1):
             if round_no and not problems:                 # the form is right; what code could not draw from it is told once
                 task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
@@ -590,6 +595,21 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
                        lines=n_all, films=films)
+        if khel and thought and not problems:
+            import vm_claude_parchi
+
+            def ask(words: str, sitting: str) -> tuple:
+                cmd = command(words, work, binary=binary, env=env, session=sitting, hold=hold, model=model, effort=effort)
+                try:
+                    result = vm_claude.call_writer(cmd, env, run)
+                except vm_claude.Limit as stop:
+                    raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
+                got = vm_claude.usage_of(result)
+                for k in usage:
+                    usage[k] += got[k]
+                return str(result.get("session_id") or sitting), got
+            summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only,
+                                                     script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why

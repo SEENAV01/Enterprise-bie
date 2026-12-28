@@ -1,0 +1,238 @@
+{
+ "schema": "bie.khel-parchi/1",
+ "point": "9.9-k4",
+ "naam": {
+  "en": "When is the tea ready?",
+  "hi": "Chai kab peene layak?"
+ },
+ "maan": {
+  "garam0": {
+   "kya": {
+    "en": "tea now",
+    "hi": "chai abhi"
+   },
+   "ikai": "°C",
+   "shuru": 94,
+   "badle": [
+    80,
+    95,
+    5
+   ]
+  },
+  "kamra": {
+   "kya": {
+    "en": "room",
+    "hi": "kamra"
+   },
+   "ikai": "°C",
+   "shuru": 20,
+   "badle": [
+    10,
+    30,
+    5
+   ]
+  },
+  "gira": {
+   "kya": {
+    "en": "fall in the first 2 minutes",
+    "hi": "pehle 2 minute mein giri"
+   },
+   "ikai": "°C",
+   "shuru": 8,
+   "badle": [
+    8,
+    16,
+    2
+   ]
+  },
+  "chahiye": {
+   "kya": {
+    "en": "wanted",
+    "hi": "chahiye"
+   },
+   "ikai": "°C",
+   "shuru": 60,
+   "badle": [
+    45,
+    65,
+    5
+   ]
+  },
+  "kab": {
+   "kya": {
+    "en": "moment asked",
+    "hi": "kis pal"
+   },
+   "ikai": "min",
+   "shuru": 10,
+   "badle": [
+    6,
+    20,
+    2
+   ]
+  },
+  "barabar": {
+   "kya": {
+    "en": "same fall every minute",
+    "hi": "har minute barabar"
+   },
+   "ikai": "",
+   "shuru": 0
+  }
+ },
+ "hisaab": {
+  "k": "log10((garam0 - kamra) / (garam0 - gira - kamra)) / log10(2.718281828) / 2"
+ },
+ "halat": {
+  "T": "garam0"
+ },
+ "chaal": [
+  {
+   "id": "thandi",
+   "dar": {
+    "T": "agar(barabar, -gira / 2, -k * (T - kamra))"
+   }
+  }
+ ],
+ "had": "max(0.01, alarm)",
+ "gawaah": [
+  {
+   "kya": "T",
+   "kitna": 86,
+   "kahan": "kitab: keph203 Example 10.8",
+   "maan": {
+    "garam0": 94,
+    "kamra": 20,
+    "gira": 8,
+    "alarm": 2
+   }
+  }
+ ],
+ "soch": [
+  {
+   "id": "barabar",
+   "badlo": {
+    "barabar": 1
+   },
+   "kahe": {
+    "en": "You took the same fall every minute. As the tea nears the room, each minute takes less from it.",
+    "hi": "Tumne har minute barabar giravat li. Chai jaise-jaise kamre ke paas aati hai, har minute kam girti hai."
+   }
+  }
+ ],
+ "duniya": {
+  "jagah": "kamra",
+  "haath": {
+   "naam": "alarm",
+   "kya": {
+    "en": "alarm",
+    "hi": "alarm"
+   },
+   "ikai": "min",
+   "se": 0,
+   "tak": 24
+  },
+  "lakshya": "chahiye - T",
+  "theek": [
+   "chahiye > kamra + 12",
+   "garam0 - gira > chahiye + 6"
+  ],
+  "cheezein": [
+   {
+    "naam": "Pyaala",
+    "card": "roz.pyaala",
+    "maan": {
+     "garam": "clamp((T - kamra) / 75, 0, 1)"
+    }
+   },
+   {
+    "naam": "Garmi",
+    "card": "naap.khambe",
+    "maan": {
+     "a": "T",
+     "b": 0,
+     "naam1": "tea",
+     "naam2": "",
+     "kul": 0,
+     "se": 0,
+     "tak": 100,
+     "ikai": "°C",
+     "ank": "chala",
+     "rang1": "red"
+    }
+   }
+  ],
+  "kahe": {
+   "en": "Set the alarm for the moment the tea is at {chahiye} °C.",
+   "hi": "Alarm us pal par rakho jab chai {chahiye} °C ki ho."
+  },
+  "kam": {
+   "en": "Still {T|~1} °C: too early.",
+   "hi": "Abhi {T|~1} °C hai: jaldi baj gaya."
+  },
+  "zyada": {
+   "en": "Already {T|~1} °C: too late.",
+   "hi": "{T|~1} °C ho chuki: der ho gayi."
+  },
+  "jeet": {
+   "en": "{T|~1} °C at {t|~1} minutes!",
+   "hi": "{t|~1} minute par {T|~1} °C!"
+  },
+  "madad": [
+   {
+    "en": "Look at the gap between tea and room.",
+    "hi": "Chai aur kamre ka farq dekho."
+   },
+   {
+    "en": "Every 2 minutes the gap keeps the same share.",
+    "hi": "Har 2 minute mein farq ka ek hi hissa bachta hai."
+   }
+  ]
+ },
+ "graph": {
+  "x": {
+   "naam": {
+    "en": "time",
+    "hi": "time"
+   },
+   "ikai": "min",
+   "kis": "kab"
+  },
+  "y": {
+   "naam": {
+    "en": "temperature",
+    "hi": "temperature"
+   },
+   "ikai": "°C",
+   "kya": "T"
+  },
+  "maan": {
+   "alarm": "kab",
+   "chahiye": "kamra + 13"
+  },
+  "jaana": [
+   {
+    "x": "0",
+    "y": "garam0"
+   },
+   {
+    "x": "2",
+    "y": "garam0 - gira"
+   }
+  ],
+  "kahe": {
+   "en": "The tea after {kab} minutes: mark it.",
+   "hi": "{kab} minute baad chai kitni garam? Nishaan lagao."
+  },
+  "jeet": {
+   "en": "Yes, {T|~1} °C. The curve falls fast, then slowly.",
+   "hi": "Haan, {T|~1} °C. Curve pehle tez girti hai, phir dheere."
+  },
+  "madad": [
+   {
+    "en": "The room is the lowest it can go.",
+    "hi": "Kamre se neeche nahi ja sakti."
+   }
+  ]
+ }
+}
