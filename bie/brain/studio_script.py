@@ -922,7 +922,10 @@ def vocabulary(chapter: dict) -> tuple:
     """(the chapter's English words, its terms' words): every word of the book's own lines, and the words of every term
     the chapter names (marked terms, unpacked terms, concepts), which a teacher says in English."""
     key = id(chapter)
-    if key not in _VOCAB:
+    held = _VOCAB.get(key)
+    if held is None or held[0] is not chapter:            # an address is used again once its chapter is gone: the words of a gone chapter
+        if len(_VOCAB) > 7:                               # were then given for another (a red gate on 28 December 2026), so the chapter is held
+            _VOCAB.clear()
         english, terms = set(), set()
         for text in _strings(chapter):                   # every English line of the chapter file: the book's own lines and
             if not DEVANAGARI.search(text):              # Section 1's notes on them ("contribution", "pool", "handover")
@@ -934,8 +937,8 @@ def vocabulary(chapter: dict) -> tuple:
                 terms.update(_tokens(t.get("term", "")))
         for c in (chapter.get("map") or {}).get("concepts") or []:
             terms.update(_tokens(c.get("name", "")))
-        _VOCAB[key] = (frozenset(english), frozenset(terms))
-    return _VOCAB[key]
+        held = _VOCAB[key] = (chapter, (frozenset(english), frozenset(terms)))
+    return held[1]
 
 
 def english_words(sentence: str, chapter: dict, keep=frozenset()) -> tuple:
