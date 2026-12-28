@@ -5,8 +5,9 @@ after the script and without changing it (design v2, padav 2, route B; the blind
 ``videos`` names one film (``h11-6-3a``), a heading (``h11-7-2``: all its films) or films joined by commas. The writer
 (Claude Code on this machine, a new session, NIYAM TG-1: opus, effort xhigh) gets everything in one message: the
 sawaal-suchi in short, an example chhaya of another heading (a passed film's lines, tagged), the book items and the
-teacher lines of every film. It writes the heading's things and worlds once (``kosh.json``) and one lines file per film
-(``lines-<film>.json``). BIE joins them into each film's tags (``bie.brain.chhaya``), checks them against the lists and
+teacher lines of every film. It writes the heading's things and worlds once (``kosh.json``) and one sheet of plain rows per
+film (``film-<film>.txt``, ``bie.brain.patra``, 28 December 2026: each thing said once, under half as long as the two JSON files it
+replaces). BIE joins them into each film's tags (``bie.brain.chhaya``), checks them against the lists and
 gives the problems back, at most ``MAX_ROUNDS`` times, and publishes each film's tags, the chhaya bundle and its rough
 storyboard (``tools/chhaya_board.py``).
 
@@ -50,6 +51,8 @@ MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the c
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
            "banavat.json", "khel-parchi.json", "khel-duniya.html")
+PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
+PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -68,7 +71,7 @@ own small scene in a corner, doing the same thing on the same word (the camera's
 Learned from the blind tests: a route is shown by the thing going along it (a line about two routes shows something
 travelling them); a line that says something is made shows it being made; a question is asked by an action in the picture
 when it can be (a thing tries and falls back), a card only when it cannot; every world names what keeps moving behind its
-lines (peeche_chalti) when something does; "dekhna" names exactly what is seen (which experiment, which result); a thing
+lines (peeche_chalti) when something does; a moment names exactly what is seen (which experiment, which result); a thing
 going round a path is aana-jaana with its raasta, ghoomna is a spin in place.
 
 Learned from writing many films at once: a story moves through its own places and moments (the old lab, the scientist's
@@ -100,39 +103,50 @@ TEACHER LINES ({n} in all; n starts at 1 in each film; [2.2-k3] in front of a li
 WRITE in {work}:
 1. kosh.json: {{"schema": "bie.chhaya-kosh/1", "heading": "{heading}", "vastu_kosh": [...], "duniya": [...]}}: every
    thing and every picture world of the whole heading, once (the same thing keeps one name and one colour in every film);
-2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
-   with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, hisaab
-   (when it is due), dekhna, and naya only when needed;
-3. for each film its soch, one file each: {soch_files};
+2. then, film by film, one sheet each: {files}; every teacher line of that film in plain rows (HOW A SHEET IS WRITTEN, below);
+3. for each film what its teaching points are, one file each: {soch_files};
 4. banavat.json, once: what the things this heading opens up are made of (below).
 {banavat}
 When every file is written, reply DONE."""
 
 SOCH = """THE SOCH (what each line means, thought out once: BIE makes the film, the game and the notes from this one form, and nobody
-after you will think about the line again). One file per film:
-{{"schema": "bie.chhaya-soch/1", "film": "<film>", "lines": [...], "baatein": [...]}}
+after you will think about the line again).
 
-"lines": one entry per teacher line: {{"n", "ankahi", "kise", "pal", "maan"}}
-- ankahi: up to 3 short sentences: what the line itself does NOT say and the picture must have right. Ask: exactly which two
+HOW A SHEET IS WRITTEN (film-<film>.txt: plain rows, no JSON, nothing said twice; " | " with a space on each side parts a row). One teacher line:
+<n> | <KAAM, or two with a comma> | <SHAPE> | <world>
+- <ankahi: one row for each sentence>
+* <word> | <thing> | <KRIYA> | <what is seen> | tak <...> | se <...> | kiska <...> | chuna <...>
+** <the same: the one moment that is the line's own, when it is not the first that moves or changes something>
+= <what the number is of> | <its sum, or its ask as {{...}}> | <as it is written, with its unit> | chhupa
+@ <dono, teeno, wahi ...>: <what it points at>
++ <a thing that also stands on the screen, and no moment names>
+raasta: <from> → <to>
+badlaav: <...>
+hisaab: <{{...}}>
+naya: <...>
+Only the first row and the moments are always there; every other row, and every cell after "what is seen", only where it is due. BIE takes
+the line's word, movement, things and sight from its moments: a line shows at most 4 things. What each row holds:
+- ankahi (-): up to 3 short sentences: what the line itself does NOT say and the picture must have right. Ask: exactly which two
   points, from where to where, how much, on whose scale, seen by whom, what stays still, what must NOT be shown yet, what
-  the picture would wrongly suggest. Never say the line again. [] when it leaves nothing unsaid.
-- kise: only for "dono", "teeno", "chaaron", "wahi", "yahi", "usi", "isi": what the word points at, by name
-  ({{"dono": "A aur B"}}). {{}} when the line has none.
-- pal: 1 to 4 moments, in the order spoken: {{"shabd": the line's own word or words, "cheez": a vastu-kosh name, "kriya": a
-  KRIYA name, "dikhe": what is seen then, at most 18 words}}. A thing happens on the word that says it, never before. One of
-  them is on the word of the line's own kriya. A long line with one moment leaves the screen still: look for the next one.
+  the picture would wrongly suggest. Never say the line again. No row when it leaves nothing unsaid.
+- kise (@): only for "dono", "teeno", "chaaron", "wahi", "yahi", "usi", "isi": what the word points at, by name
+  ("@ dono: A aur B").
+- pal (*): 1 to 4 moments, in the order spoken: the line's own word or words (shabd), a vastu-kosh name (cheez), a
+  KRIYA name, what is seen then in at most 18 words (dikhe). A thing happens on the word that says it, never before.
+  A long line with one moment leaves the screen still: look for the next one.
   A thing that moves or changes ({amount}) also says how far: "tak": where it ends or how much it becomes (a named place or
   thing, or a number with its unit: "Δt = 0.1 s", "10 guna, axis 3.8 s se 4.2 s", "stroma", "₹80"), and "se": where it starts
   when the line does not say. "Smaller", "nearer", "some steps" leave the maker to guess. A number that is your own choice
   carries "chuna": why that much, in a few words.
-- maan: every number the picture needs that the line does not say: {{"kya": what it is of, "puch": an ask of the heading's
-  model, or "hisaab": a sum with its units ("0.1 mol/L * 10 mL", "200 km / 4 h"), "likho": as it is written, with its
-  unit, "screen": true, or false when it must stay hidden (the learner is asked for it later)}}. BIE works each one out,
-  number and unit; a number the line says is seen on its word (in dikhe, se, tak or maan); a number in ankahi, dikhe, dekhna, kyun, galat, khel or notes that neither a line nor maan accounts
+- maan (=): every number the picture needs that the line does not say: what it is of (kya); an ask of the heading's
+  model (puch), or a sum with its units (hisaab: "0.1 mol/L * 10 mL", "200 km / 4 h"); as it is written, with its
+  unit (likho); and chhupa when it must stay hidden (the learner is asked for it later). BIE works each one out,
+  number and unit; a number the line says is seen on its word (in dikhe, se, tak or maan); a number in ankahi, dikhe, kyun, galat, khel or notes that neither a line nor maan accounts
   for is sent back.
 Think of every line by itself. One picture written on many lines, or every line changing only at its first word, is a form
 filled and not thought out, and is sent back.
 
+THE TEACHING POINTS (soch-<film>.json: {{"schema": "bie.chhaya-soch/1", "film": "<film>", "baatein": [...]}}):
 "baatein": one entry per teaching point: {{"point", "shart", "kyun", "galat", "khel", "notes"}}
 - shart: one sentence: when this is true, what it is measured from, which way is plus ("" for a story, a recall or a link).
 - kyun: [{{"n": line, "baat": why it is true}}], the cause, only where a line states a thing without its reason.
@@ -155,7 +169,7 @@ say they stay one; a difference the eye cannot see on the graph (well under a de
 
 {lists}
 
-EXAMPLE of a soch (a few lines of {example_name}, another heading; learn how it thinks, never copy):
+EXAMPLE of a soch (a few lines of {example_name}, another heading, as a sheet; then its teaching point; learn how it thinks, never copy):
 {example}
 {model}"""
 
@@ -175,7 +189,7 @@ and "nahi": why. BIE holds these already, for every heading; do not write them a
 SOCH_MODEL = """
 THE HEADING'S MOTION MODEL (one motion, held by BIE as data: ask it, never work a number out yourself):
 {model}
-Because this heading has one, each soch file also has "kiska", beside "lines": for every vastu-kosh name that stands in this
+Because this heading has one, each soch file also has "kiska", beside "baatein": for every vastu-kosh name that stands in this
 film's pal, whose it is: a thing of the model above, or "" when it is nobody's motion ({{"Curve": "gaadi", "Velocity teer": "cheez",
 "Newton": ""}}). A graph, a chord, an arrow, a speedometer, a table and a formula card do not say it themselves, and BIE draws them
 from the motion of the thing you name. Where one name is another thing's on a line, that moment carries its own "kiska"
@@ -227,14 +241,14 @@ counts from here and never work them out again):
 
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
 {problems}
-Fix every one in the file it names (kosh.json for vastu_kosh and duniya, lines-<film>.json for a film's line,
-soch-<film>.json for its soch, banavat.json for what a thing is made of; change only what a problem names) and reply DONE."""
+Fix every one in the file it names (kosh.json for vastu_kosh and duniya, film-<film>.txt for a film's line,
+soch-<film>.json for its teaching points and saamaan, banavat.json for what a thing is made of; change only what a problem names) and reply DONE."""
 
 
 SUDHAAR = """You are BIE's writer. The chhaya and the soch of heading {title} ({films_note}) are written already, in {work}. Since then BIE's
 lists and checks have grown, and they found the problems below. Everything else stays as it is: do not write a file anew, do
 not touch a line that no problem names. The script is final; never change, drop or join a line. What you need is in this
-message and in those files (kosh.json; lines-<film>.json; soch-<film>.json; banavat.json, which an earlier filling may lack).
+message and in those files (kosh.json; film-<film>.txt; soch-<film>.json; banavat.json, which an earlier filling may lack).
 
 {lists}
 
@@ -260,7 +274,8 @@ def brief_lists(lists: dict) -> str:
         rows = [f"  {e['naam']}: {e.get(what, '')}" + (f" | BIE: {e[does]}" if does and e.get(does) else "")
                 for e in lists.get(key) or []]
         out.append(f"{key.upper()} (only these names):\n" + "\n".join(rows))
-    out.append("LINE FIELDS:\n" + "\n".join(f"  {f['khana']} ({f['kab']}): {f['jawab']}" for f in lists.get("line") or []))
+    out.append("LINE FIELDS (the things, the movement with its word, and what is seen are the line's moments, below):\n" +
+               "\n".join(f"  {f['khana']} ({f['kab']}): {f['jawab']}" for f in lists.get("line") or [] if f["khana"] not in PAL_SE))
     out.append("WORLD FIELDS (duniya: naam, scale, jagahen, cheezon_ki_jagah, misaal_ka_mel, peeche_chalti):\n" +
                "\n".join(f"  {f['khana']}: {f['jawab']}" for f in lists.get("duniya") or []))
     out.append("VASTU-KOSH FIELDS (naam, asli_shakal, rang, hilte_hisse, duniya, scale, asli_naap; smiles and sutra for a "
@@ -274,14 +289,16 @@ def brief_lists(lists: dict) -> str:
 def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
-    from bie.brain import sawaal, soch_karo
+    from bie.brain import patra, sawaal, soch_karo
     from bie.brain.saancha import gati
     path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
     rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
     example = "(none)"
     if example_name and path.exists():
         data = json.loads(path.read_text(encoding="utf-8"))
-        example = json.dumps({k: data[k] for k in ("lines", "baatein")}, ensure_ascii=False, separators=(",", ":"))
+        said = {r["n"] for r in data["lines"]}
+        tagged = [r for r in json.loads((sawaal.NAMUNA_TAGS / f"{example_name}.json").read_text(encoding="utf-8"))["lines"] if r["n"] in said]
+        example = patra.likho(tagged, data["lines"]) + json.dumps({"baatein": data["baatein"]}, ensure_ascii=False, separators=(",", ":"))
     return SOCH.format(lists=f"CHAAL (only these names):\n{rows['chaal']}\n\nKHAANA (only these names):\n{rows['khaana']}",
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
@@ -308,14 +325,18 @@ def held(film_id: str) -> list:
 
 
 def example_for(hold: list) -> tuple:
-    """(name, text) of the example chhaya the writer learns from: the golden's, unless it is held from this heading."""
-    from bie.brain import sawaal
+    """(name, text) of the example chhaya the writer learns from: the golden's, unless it is held from this heading. Its things and
+    worlds as they are written, its lines as a sheet's rows, each with its own movement only (it was tagged before moments were)."""
+    from bie.brain import patra, sawaal
     held_paths = {Path(p) for p in hold}
     for name in EXAMPLES:
         path = sawaal.NAMUNA_TAGS / f"{name}.json"
         if path.exists() and path not in held_paths:
             data = json.loads(path.read_text(encoding="utf-8"))
-            return name, json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            only = [{"n": r["n"], "pal": [{"shabd": r.get("shabd") or "", "cheez": (r.get("cheezein") or [""])[0], "kriya": r.get("kriya") or "", "dikhe": r.get("dekhna") or ""}]}
+                    for r in data["lines"]]
+            return name, (json.dumps({k: data[k] for k in ("vastu_kosh", "duniya")}, ensure_ascii=False, separators=(",", ":")) +
+                          "\nIts lines (tagged before moments were written, so each has only its own movement; yours has every moment):\n" + patra.likho(data["lines"], only))
     return "", "(none)"
 
 
@@ -375,35 +396,43 @@ def read_json(path: Path, label: str) -> tuple:
         return None, [f"{label} is not JSON: {exc}"]
 
 
-def read_soch(work: Path, films: list) -> tuple:
-    """({film: its soch}, problems reading them)."""
-    out, problems = {}, []
+def read_chhaya(work: Path, films: list) -> tuple:
+    """(kosh, {film: lines}, {film: its soch}, problems reading them): each film's sheet of rows (``bie.brain.patra``) and what its
+    teaching points are, made into the two forms every check and every later stage reads."""
+    from bie.brain import patra
+    kosh, problems = read_json(work / "kosh.json", "kosh.json")
+    parts, thought = {}, {}
     for film in films:
+        sheet = work / patra.naam(film)
+        lines = []
+        if sheet.exists():
+            parts[film], own, wrong = patra.padho(sheet.read_text(encoding="utf-8"), film)
+            lines = own["lines"]
+            problems += [f"{patra.naam(film)} {w}" for w in wrong]
+        else:
+            problems.append(f"{patra.naam(film)} was not written")
         part, more = read_json(work / f"soch-{film}.json", f"soch-{film}.json")
         problems += more
         if isinstance(part, dict):
-            out[film] = part
+            thought[film] = dict(part, lines=lines)
         elif part is not None:
             problems.append(f"soch-{film}.json is not an object")
-    return out, problems
+    return kosh, parts, thought, problems
 
 
-def read_chhaya(work: Path, films: list) -> tuple:
-    """(kosh, {film: lines file}, problems reading them)."""
-    kosh, problems = read_json(work / "kosh.json", "kosh.json")
-    parts = {}
-    for film in films:
-        part, more = read_json(work / f"lines-{film}.json", f"lines-{film}.json")
-        problems += more
-        if part is not None:
-            parts[film] = part
-    return kosh, parts, problems
+def kahan(problem: str, films: list) -> str:
+    """A problem of a teacher line named with the sheet that line stands in."""
+    from bie.brain import patra
+    m = re.match(r"(?:lines-|soch-)?([\w-]+?)(?:\.json)? (lines?\b.*)", problem, re.S)
+    return f"{patra.naam(m.group(1))} {m.group(2)}" if m and m.group(1) in films else problem
 
 
 def pichhla(base: str, work: Path, films: list, read) -> list:
-    """An earlier filling put back as the files its writer wrote (kosh.json, lines-, soch-), so that only what a newer check
+    """An earlier filling put back as the files its writer writes (kosh.json, film-, soch-), so that only what a newer check
     finds is written again. Returns the films it held. A chapter's form is hours of writing; a better check must not cost
     them twice (27 December 2026)."""
+    from bie.brain import patra
+
     def maybe(name):
         try:
             return read(base, name)
@@ -423,9 +452,8 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
             kosh = {"schema": "bie.chhaya-kosh/1", "heading": tags.get("heading") or "",
                     "vastu_kosh": [{k: v for k, v in thing.items() if k != "id"} for thing in tags.get("vastu_kosh") or []],
                     "duniya": tags.get("duniya") or []}
-        for name, data in ((f"lines-{film}.json", {"schema": "bie.chhaya-lines/1", "film": film, "lines": tags.get("lines") or []}),
-                           (f"soch-{film}.json", thought)):
-            (work / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        (work / patra.naam(film)).write_text(patra.likho(tags.get("lines") or [], thought.get("lines") or []), encoding="utf-8")
+        (work / f"soch-{film}.json").write_text(json.dumps({k: v for k, v in thought.items() if k != "lines"}, ensure_ascii=False, indent=1), encoding="utf-8")
     if kosh:
         (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False, indent=1), encoding="utf-8")
     return held
@@ -437,7 +465,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_claude_saancha
     import vm_studio
     import chhaya_board
-    from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, soch_karo, studio_script
+    from bie.brain import chhaya, patra, pehchaan, saancha, sawaal, soch, soch_karo, studio_script
     from bie.brain.saancha import banavat, gati
     run = run or subprocess.run
     out = Path(args.out)
@@ -493,7 +521,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
                     book="\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught) or "(none)",
                     model=MODEL.format(model=saancha.brief(known)) if known else "",
-                    lines=heading_lines(questions), files=", ".join(f"lines-{f}.json" for f in films))
+                    lines=heading_lines(questions), files=", ".join(patra.naam(f) for f in films))
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         session, problems, left = "", [], []
@@ -502,13 +530,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         def jaancho() -> list:
             """Reads what stands in the work folder and names every problem in it."""
             nonlocal kosh, parts, thought
-            kosh, parts, found = read_chhaya(work, films)
+            kosh, parts, thought, found = read_chhaya(work, films)
             if kosh is not None:
-                found += chhaya.check_heading(kosh, parts, texts)
+                found += [p for p in chhaya.check_heading(kosh, parts, texts) if not PAL_KE.match(p)]
                 if known:
                     found += [f"lines-{f}.json {m}" for f, part in parts.items() for m in saancha.film_jaanch(part, fill["heading"])]
-                thought, more = read_soch(work, films)
-                found += more
                 made_of, more = read_json(work / "banavat.json", "banavat.json")
                 found += more or [f"banavat.json {m}" for m in banavat.heading_problems(made_of, kosh.get("duniya") if isinstance(kosh, dict) else [])]
                 joined = chhaya.films(kosh, parts)
@@ -516,7 +542,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                           for m in soch.check(t, joined[f], texts[f], points[f], motion)]
                 if motion:
                     found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in soch_karo.saamaan_problems(t, joined[f], motion)]
-            return found
+            return [kahan(p, films) for p in found]
 
         def banao() -> list:
             """The measuring worlds drawn by code from the form as it stands, and every line it could not draw, with why."""
@@ -531,7 +557,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                         continue
                     for w in {w for why in drawn[f]["baaki"].values() for w in why if w.startswith(soch_karo.RUKA)}:
                         summary.setdefault("karo_error", {})[f] = w
-            return [f"soch-{f}.json line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why if not w.startswith(soch_karo.RUKA)]
+            return [f"{patra.naam(f)} line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why if not w.startswith(soch_karo.RUKA)]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again
             back = pichhla(args.chhaya, work, films, vm_studio.read_json)
