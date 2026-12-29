@@ -57,6 +57,10 @@ class TheStringOfWhy(unittest.TestCase):
                 self.assertTrue(all(a["tak"] <= b["se"] + 1e-6 and b["se"] <= b["tak"] for a, b in zip(rows, rows[1:])), (band, f))
                 self.assertTrue(rows[-1]["khula"] and rows[-2]["khula"] and not rows[0].get("khula"))      # and last: had it not been shut
 
+    def test_what_is_written_by_a_sign_is_said_by_its_name(self):
+        slip = json.loads(json.dumps(LAMBI).replace('"aata', '"e\\u207b'))
+        self.assertEqual(gk.kahani(slip, ghatna.se_parchi(slip), "f2", "f1")[0]["bol"], "Dekho, Aangan mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.")
+
     def test_a_long_chain_is_told_once_in_full_and_then_shortly(self):
         rows = [r["bol"] for r in self.beats("f4", "f2")]
         self.assertEqual(sum("aage le jaane ka kaam" in r for r in rows), 1)

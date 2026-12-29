@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import dhaara_drishya as dd
 from . import dhaara_parchi as dp
-from . import jeeti
+from . import hisaab, jeeti
 from .saancha import ghatna
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -53,7 +53,7 @@ class Bol:
 
     def cheez(self, key: str) -> str:
         thing = ghatna._todo(key)[0]
-        return str((self.p["cheez"].get(thing) or {}).get("naam") or thing)
+        return str((self.p["cheez"].get(thing) or {}).get("naam") or (hisaab.KAN[thing][0] if thing in hisaab.AKELA_NAHI else thing))      # "e⁻" is written, "electron" is said
 
     def bahut(self, key: str) -> str:
         """The name when there are many of it ("boriyan"), where the slip gives one."""
