@@ -43,6 +43,13 @@
    "min": 0,
    "max": 1,
    "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "naam_kahan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 3,
+   "kya": "where its word stands: over its top (0), beside its top, right (1) or left (2), or beside its middle (3)"
   }
  },
  "hisaab": {
@@ -88,7 +95,40 @@
    ],
    "size": 2,
    "rang": "rang",
-   "kab": "andar"
+   "kab": "andar * (naam_kahan < 0.5)"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x + 0.9",
+    "agar(yb > ya, yb - 0.4, yb + 4.4)"
+   ],
+   "size": 2,
+   "rang": "rang",
+   "kab": "andar * (naam_kahan >= 0.5) * (naam_kahan < 1.5)",
+   "anchor": "start"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x - 0.9",
+    "agar(yb > ya, yb - 0.4, yb + 4.4)"
+   ],
+   "size": 2,
+   "rang": "rang",
+   "kab": "andar * (naam_kahan >= 1.5) * (naam_kahan < 2.5)",
+   "anchor": "end"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x + 0.9",
+    "(ya + yb) / 2"
+   ],
+   "size": 2,
+   "rang": "rang",
+   "kab": "andar * (naam_kahan >= 2.5)",
+   "anchor": "start"
   }
  ],
  "jagah": {

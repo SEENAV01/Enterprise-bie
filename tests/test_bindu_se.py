@@ -122,6 +122,54 @@ class AGraphOfAnySubject(unittest.TestCase):
         self.assertEqual(soch.malik_problems(form, None), [])
 
 
+class AFormOfAnotherSubject(unittest.TestCase):
+    """What the first form of a heading with no motion taught (11.10.1, 29 December 2026: 52 of its 96 measuring lines were drawn, 83 with this). The sentences are our own."""
+    METER = [{"naam": "Khaad ka meter", "card": "naap.meter", "maan": {"maan": 3, "se": 0, "tak": 10, "naam": "Khaad"}}, {"naam": "Paani ka meter", "card": "naap.meter", "maan": {"maan": 8, "se": 0, "tak": 10, "naam": "Paani"}}]
+
+    def test_a_straight_run_is_straight_up_to_its_last_point(self):
+        model, _ = gati.jodo(None, {"ginti": {"naam": "machine ki ginti", "points": [[0, 0], [1, 5], [2, 10], [3, 15], [4, 18], [5, 20], [6, 20], [8, 20]], "srot": "kitab"}})
+        line = vastu.taar(taar.gati_ki(model, "ginti"))
+        self.assertTrue(all(abs(line(i / 20) - i / 4) < 1e-6 for i in range(61)))
+        self.assertTrue(all(abs(line(5 + i / 20) - 20) < 1e-6 for i in range(61)))
+        rise = [line(3 + i / 25) for i in range(51)]
+        self.assertTrue(all(b >= a - 1e-9 for a, b in zip(rise, rise[1:])) and max(rise) <= 20 + 1e-9)
+
+    def test_a_meter_of_no_unit_writes_no_number_and_is_moved_in_words(self):
+        got, stands, _, _ = film([["Khaad aur paani dono chahiye.", pal("Khaad aur paani", "Khaad ka meter", seen="khaad aur paani ke meter ubhrein")],
+                                  ["Paani bharpoor karo.", pal("Paani bharpoor", "Paani ka meter", "bharna-khaali", "suui upar", tak="bharpoor")]], self.METER, {})
+        self.assertEqual(got["baaki"], {})
+        self.assertTrue(all(stands[1][k]["maan"]["dikhe"] for k in ("Khaad ka meter", "Paani ka meter")))      # both that the words name
+        written = [g["text"] for k in stands[1] for g in vastu.draw(stands[1][k]["card"], stands[1][k]["maan"]) if g["kind"] == "text"]
+        self.assertEqual(sorted(written), ["Khaad", "Paani", "kam", "kam", "zyada", "zyada"])
+        self.assertAlmostEqual(stands[2]["Paani ka meter"]["maan"]["maan"], 9.5)
+
+    def test_a_point_given_its_height_stays_off_the_curve(self):
+        things = [dict(AXES, maan=dict(AXES["maan"], x_tak=30, y_tak=12, x_naam="roshni", y_naam="raftaar")), dict(CURVE, naam="Rate ki curve"),
+                  {"naam": "P", "card": "naap.bindu", "par": "Graph", "kahan": 24, "maan": {"uncha": 0, "naam": "P"}}, {"naam": "Q", "card": "naap.bindu", "par": "Graph", "kahan": 24, "maan": {"naam": "Q"}}]
+        got, stands, _, _ = film([["Raftaar badhi: P neeche ki line par hai, aur Q curve par.", pal("Raftaar badhi", "Rate ki curve"), pal("P neeche", "P", seen="bindu neeche ki line par"), pal("Q curve", "Q", seen="bindu curve par")]], things, RATE, **{"Rate ki curve": "rate"})
+        self.assertEqual((stands[1]["P"]["maan"]["uncha"], round(stands[1]["Q"]["maan"]["uncha"], 6)), (0, 10))
+
+    def test_the_part_that_is_level_or_falls_is_lit_by_itself(self):
+        curve = {"girna": {"naam": "bikri mausam ke saath", "points": [[0, 0], [10, 40], [20, 80], [30, 80], [40, 80], [50, 60], [60, 40]], "srot": "kitab"}}
+        things = [dict(AXES, maan=dict(AXES["maan"], x_tak=60)), dict(CURVE, naam="Bikri ki line")]
+        got, stands, _, _ = film([["Bikri pehle badhi, phir tiki, phir ghati.", pal("Bikri pehle badhi", "Bikri ki line", tak="60")],
+                                  ["Yahan bikri tiki rahi.", pal("tiki rahi", "Bikri ki line", "chamakna", "samtal hissa chamke")], ["Yahan ghatne lagi.", pal("ghatne lagi", "Bikri ki line", "chamakna", "girta hissa chamke")]], things, curve, **{"Bikri ki line": "girna"})
+        lit = {n: [e["maan"] for e in got["karo"]["lines"][str(n)] if "r_se" in (e.get("maan") or {})][0] for n in (2, 3)}
+        self.assertTrue(abs(lit[2]["r_se"] - 20) < 2 and abs(lit[2]["r_tak"] - 40) < 2, lit)
+        self.assertTrue(abs(lit[3]["r_se"] - 40) < 2 and abs(lit[3]["r_tak"] - 60) < 1, lit)
+
+    def test_marks_on_a_line_without_numbers_have_none(self):
+        things = [{"naam": "Safar", "card": "naap.rekha", "maan": {"se": 0, "tak": 4, "kadam": 1, "ank": 0, "naam": "Kahani"}}, {"naam": "Pehla padaav", "card": "naap.nishan", "par": "Safar", "maan": {"maan": 0.5, "naam": "Beej"}}]
+        _, stands, _, _ = film([["Kahani ka pehla padaav beej hai.", pal("pehla padaav beej", "Pehla padaav", seen="nishaan ubhre")]], things, {})
+        x = stands[1]["Pehla padaav"]
+        self.assertEqual([g["text"] for g in vastu.draw(x["card"], x["maan"], vastu._chain(stands[1], x)[3]) if g["kind"] == "text"], ["Beej"])
+
+    def test_an_arrow_in_words_goes_that_way(self):
+        from bie.brain import saamaan
+        out, _ = saamaan.seedha([{"naam": "teer", "card": "naap.teer", "maan": {"maan": 2, "disha": "neeche"}}], {}, None, {})
+        self.assertEqual((out[0]["maan"]["disha"], out[0]["maan"]["maan"]), (90, -2))
+
+
 class TheWriterIsAsked(unittest.TestCase):
     def test_every_heading_is_asked_for_its_measuring_things(self):
         import vm_claude_tags as stage
