@@ -140,7 +140,7 @@ class Diary:
 
     def __init__(self, model):
         self.model, self.kaam, self.ruka, self.nag, self.T, self.levels, self.kul = model, [], {h["id"]: [] for h in model["hisse"]}, {}, 0.0, {}, {}
-        self.band, self.band_se, self.kholo, self.shuru, self.ant = None, 0.0, None, {}, {}      # ant: which seats are taken when it ends
+        self.band, self.band_se, self.kholo, self.haath, self.shuru, self.ant = None, 0.0, None, [], {}, {}      # haath: what a hand from outside put or took; ant: which seats are taken when it ends
 
     def ginti(self, key: str, t: float | None = None) -> int:
         now = 0
@@ -163,7 +163,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     if band_se is None:
         band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else WARM
-    out.band, out.band_se, out.kholo = band, band_se, kholo
+    out.band, out.band_se, out.kholo, out.haath = band, band_se, kholo, list(haath) if isinstance(haath, list) else [haath] if haath else []
     chhua = [(tick(h["t"] + 0.6 * n), h["kya"], "@".join(_todo(h["key"]))) for h in (haath if isinstance(haath, list) else [haath] if haath else []) for n in range(h.get("kitne", 1))]
     jagah, parts = model["jagah"], model["hisse"]
     slots = {}                                                       # {key: {slot: its number}}: what stands where
@@ -470,8 +470,12 @@ def kaun_ruka(model: dict, band: str, *, tez: dict | None = None) -> dict:
     """{part: when it ended its last work} of every part that stops for good when one is shut. A part has stopped when it waits at the end, far longer
     than it ever has to when nothing is shut."""
     waits = _waits(model, tez)
-    run = ruki_duniya(model, band, tez=tez, waits=waits)
-    out = {}
+    return rukte(model, ruki_duniya(model, band, tez=tez, waits=waits), waits)
+
+
+def rukte(model: dict, run: Diary, waits: dict | None = None) -> dict:
+    """The same of one run, whatever a hand has done in it."""
+    waits, band, out = waits if waits is not None else _waits(model, None), run.band, {}
     for h in model["hisse"]:
         f = h["id"]
         if f == band or h.get("chalata"):
@@ -494,10 +498,10 @@ def _waits(model: dict, tez: dict | None) -> dict:
     return kept[key]
 
 
-def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None) -> Diary:
+def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None, haath: list | None = None) -> Diary:
     """The run with one part shut, on until nothing has happened for longer than any part ever had to wait before."""
     waits = waits if waits is not None else _waits(model, tez)
-    return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
+    return chalao(model, band=band, tez=tez, haath=haath, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
 
 
 def farq_se(model: dict, run: Diary, ruka: dict, sahi: Diary | None = None) -> dict:
@@ -590,7 +594,7 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
     run = run or ruki_duniya(model, band)
     f, key = link["f"], link["key"]
     if link["wajah"] == "chalak":                                    # what drives it: opened again, they go
-        after = chalao(model, band=band, kholo=run.T, T=run.T + 12)
+        after = chalao(model, band=band, kholo=run.T, T=run.T + 12, haath=run.haath)
         return any(e.get("f") == f and e["t0"] > run.T - DT for e in after.kaam)
     part = next(h for h in model["hisse"] if h["id"] == f)
     if link["wajah"] == "kab":
@@ -599,7 +603,7 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
         kya, need = "do", (1 if part.get("gaadi") else part["leta"][key]) * sum(1 for h in model["hisse"] if key in h["leta"])
     else:
         kya, need = "lo", 1
-    after = chalao(model, band=band, haath={"t": run.T, "kya": kya, "key": key, "kitne": need}, T=run.T + 12 + 0.6 * need)
+    after = chalao(model, band=band, haath=[*run.haath, {"t": run.T, "kya": kya, "key": key, "kitne": need}], T=run.T + 12 + 0.6 * need)
     mere = ("laad", "utaar") if part.get("gaadi") and not part["gaadi"]["rukti"] else ("laad", "utaar", "jaana", "kaam", "do")
     return any(e.get("f") == f and e["k"] in mere and e["t0"] >= run.T - DT for e in after.kaam)
 

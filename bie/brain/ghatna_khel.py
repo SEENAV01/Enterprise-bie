@@ -16,6 +16,7 @@ does not hang on the times code has chosen; no blind player wins (the same answe
 picked); and where the slip says what the source says of a shut part, the diary agrees. No AI is asked."""
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 
@@ -101,6 +102,22 @@ class Bol:
         """In the place, or on it ("Dukaan ke counter par")."""
         return self.me(key) + (" par" if self.p["jagah"][ghatna._todo(key)[1]].get("par") else " mein")
 
+    def row(self, f: str) -> dict:
+        return next((h for h in self.p["hisse"] if h["naam"] == self.hissa[f]), {})
+
+    def paar(self, f: str) -> str:
+        """The name of what goes through a part by itself (a gas through a wall), or "": such a part takes nothing and carries nothing, and is not said to."""
+        return self.cheez(next(iter(next(h for h in self.model["hisse"] if h["id"] == f)["leta"]))) if self.row(f).get("paar") else ""
+
+    def kam(self, f: str) -> str:
+        """Why it goes across: "O₂ kam hai", or by the measure the book names in the slip ("paar": "partial pressure"): "O₂ ka partial pressure kam hai"."""
+        said = self.row(f).get("paar")
+        return f"{self.paar(f)} ka {said} kam hai" if isinstance(said, str) else f"{self.paar(f)} kam hai"
+
+    def kaam_ka(self, f: str) -> str:
+        """What of a part goes on or stops: "Tractor ka kaam", "Alveolus ki deewar ke paar O₂ jaana"."""
+        return f"{self.se(f)} ke paar {self.paar(f)} jaana" if self.paar(f) else f"{self.se(f)} ka kaam"
+
     def chhota(self, key: str) -> bool:
         return self.model["jagah"][ghatna._todo(key)[1]]["chhota"]
 
@@ -132,7 +149,7 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
     ruka = ruka if ruka is not None else ghatna.kaun_ruka(model, band)
     b, links, out, marks = Bol(p, model), ghatna.kyun(model, band, f, run, ruka), [], [[band, "band"]]
     at, now = lambda key: "@" + ghatna._todo(key)[1], [run.band_se]
-    parts, round_ = {h["id"]: h for h in model["hisse"]}, ghatna.bekaar(model, run)
+    parts, round_, sukshm = {h["id"]: h for h in model["hisse"]}, ghatna.bekaar(model, run), p.get("duniya") != "jeeti"      # too small to be seen: a place that gets nothing new is not said to be empty of it
     last = {f: max([e["t1"] for e in run.kaam if e.get("f") == f and e["k"] in ("laad", "utaar")] or [run.band_se]) for f in round_}
 
     def beat(bol, se=None, tak=None, der=2.6, dekho=(), teer=None, nag=(), **more):
@@ -145,17 +162,20 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
         ends, se, key = link["f"], link["se"], link["key"]
         g, h, gg, hh, first, car, me = b.hissa[ends], b.hissa[se], b.se(ends), b.se(se), n == 0, bool(parts[ends].get("gaadi")), b.hling(ends)
         his = b.hling(se)
-        gone = f"{h} to {'pehle se bhar' if round_.get(se) == 'bhara' else 'khaali aa rah'}{his['a']}{' hua' if round_.get(se) == 'bhara' and his['a'] == 'a' else ' hui' if round_.get(se) == 'bhara' else ''} hai" if se in round_ else f"{hh} ka kaam to ruk chuka hai"
+        gone = f"{h} to {'pehle se bhar' if round_.get(se) == 'bhara' else 'khaali aa rah'}{his['a']}{' hua' if round_.get(se) == 'bhara' and his['a'] == 'a' else ' hui' if round_.get(se) == 'bhara' else ''} hai" if se in round_ else f"{b.kaam_ka(se)} to ruk chuka hai"
         stopped = f"Lekin {h} band hai." if first else f"Lekin {gone}."
         when = max(ruka[ends] if ends in ruka else last[ends], run.band_se, 0 if car else ((kab_se or {}).get(ends) or {}).get("t") or 0)      # one that waited already has stopped when it would have gone on, and does not
         if link["wajah"] == "chalak":
             beat(f"{g} khud nahi chalt{me['a']}. Use {h} chalat{b.hling(se)['a']} hai.", dekho=[ends, se], teer=[se, ends])
             beat(stopped, dekho=[se], der=2.2)
             marks.append([ends, "ruka"])
-            beat(f"Isliye {g} wahin ruk {me['gaya']}." if car else f"Isliye {gg} ka kaam ruk gaya.", when, when + 1.5, dekho=[ends], der=3.0)
+            beat(f"Isliye {g} wahin ruk {me['gaya']}." if car else f"Isliye {b.kaam_ka(ends)} ruk gaya.", when, when + 1.5, dekho=[ends], der=3.0)
+            held = [n for v in {v["g"] for v in run.kaam if v.get("f") == ends and v.get("g") is not None} for n in _lada(run, ends, v, now[0])] if car else []
+            if held:                                                 # it has them, and they do not come on: nobody is to think that none is left in it
+                beat(f"{gg} par {b.bahut(next(iter(parts[ends]['leta'])))} abhi bhi {'hain' if len(held) > 1 else 'hai'}, par woh aage nahi badh rahe.", dekho=[ends], nag=held, der=3.0)
             continue
         thing, many, place, pl, s, w, small = b.cheez(key), b.bahut(key), b.jagah(key), b.me(key), at(key), b.ling(key), b.chhota(key)
-        pm = b.mein(key)
+        pm, thru, ant = b.mein(key), b.paar(ends), n == len(chain) - 1
         if link["wajah"] == "bhara":
             e = _pichhla(run, ends, key, "do")
             t0, t1 = (max(now[0], e["t0"]), max(now[0], e["t1"])) if e else (when, when)
@@ -163,16 +183,16 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
             if t0 - now[0] > 2.5 and not first:                      # it went on filling while the next one already stood
                 beat(f"Udhar {g} abhi chal rah{me['a']} {me['tha']}. {pm} {many} aat{w['e']} {w['gaye']}, aur jagah bhar gayi.", now[0], t1, der=min(8.0, max(4.5, 0.5 * (t1 - now[0]))), dekho=[ends, s])
             elif small:
-                beat(f"{'Dekho, ' if first else ''}{place} ne ek {thing} le {w['liya']}.", t0, t1, der=3.0, dekho=[ends, s], nag=nag)
+                beat(f"{'Dekho, ' if first else ''}{place} ne ek {thing} le {w['liya']}.", t0, t1, der=3.0, dekho=[ends, s], nag=nag, khaas=ant)
             else:
-                beat(f"{'Dekho, ' if first else ''}{pm} ek aur {thing} aa {w['gaya']}. Ab wahan jagah nahi bachi.", t0, t1, der=3.0, dekho=[ends, s], nag=nag)
+                beat(f"{'Dekho, ' if first else ''}{pm} ek aur {thing} aa {w['gaya']}. " + (f"Ab wahan bhi utn{w['a']} hi {thing} hai." if thru else "Ab wahan jagah nahi bachi."), t0, t1, der=3.0, dekho=[ends, s], nag=nag, khaas=ant)
             full = _khade(run, key, now[0])
             stuck = f"{many if len(full) > 1 else thing} {pl + ' ke paas' if small else pm} hi reh {w['gaye'] if len(full) > 1 else w['gaya']}."
             if not first:                                            # the child has heard once how this goes: now in one breath
                 marks.append([s, "bhara"])
                 beat(f"{gone}, isliye {stuck}", dekho=[s, se], nag=full, der=3.4)
             else:
-                beat(f"Ab {pl} ko yeh {hh} ko dena hai." if small else f"Yahan se {many} aage le jaane ka kaam {hh} ka hai.", dekho=[s, se], teer=[s, se], nag=nag if small else ())
+                beat(f"Ab {pl} ko yeh {hh} ko dena hai." if small else f"Yahan se {thing} {hh} ke paar hokar hi aage jaat{w['a']} hai." if b.paar(se) else f"Yahan se {many} aage le jaane ka kaam {hh} ka hai.", dekho=[s, se], teer=[s, se], nag=nag if small else ())
                 beat(stopped, dekho=[se, s], der=2.2)
                 marks.append([s, "bhara"])
                 beat(f"Isliye {stuck}", dekho=[s], nag=full)
@@ -181,40 +201,44 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
                 turn = next((v for v in run.kaam if v["k"] == "lautna" and v["f"] == ends and v["bed"] and v["t0"] >= now[0] - 0.5), None)
                 beat(f"Ab {g} apn{w['a']} {thing} kahan utaare?", now[0], turn["t0"] + 0.2 if turn else None, der=3.2, dekho=[ends, s], sawaal=True, nag=(turn or {}).get("bed", ()))
                 beat(f"{place[0].upper() + place[1:]} bhar{'i' if b.jling(key) == 'f' else 'a'} hai. Isliye {g} {thing} wapas le jaat{me['a']} hai.", now[0], turn["t1"] if turn else now[0] + 3, der=4.2, dekho=[ends, s], nag=(turn or {}).get("bed", ()))
+            elif thru:
+                beat(f"To ab agl{w['a']} {thing} paar kyun jaaye?", when, dekho=[ends, s], teer=[ends, s], nag=full, der=3.0, sawaal=True, khaas=ant)
+                marks.append([ends, "ruka"])
+                beat(f"Dono taraf ka farq nahi bacha. Isliye {b.kaam_ka(ends)} ruk gaya.", dekho=[ends, s], khaas=ant)
             elif wait:                                                 # the next one comes, loaded, and finds no room
                 same = e is not None and wait[1] == e["g"] and wait[0] < e["t1"] + 0.5 and e["seat"]
-                beat(f"{gg} mein abhi {'ek' if same == 1 else same} {thing if same == 1 else many} aur hai{'' if same == 1 else 'n'}. Woh kahan utaare?" if same else f"Ab agl{me['a']} {g} {me['aaya']}. Woh {thing} kahan utaare?", now[0], max(now[0], wait[0]) + 0.4, der=min(7.0, max(3.4, 0.6 * (wait[0] - now[0]))), dekho=[ends, s], sawaal=True)
+                beat(f"{gg} mein abhi {'ek' if same == 1 else same} {thing if same == 1 else many} aur hai{'' if same == 1 else 'n'}. Woh kahan utaare?" if same else f"Ab agl{me['a']} {g} {me['aaya']}. Woh {thing} kahan utaare?", now[0], max(now[0], wait[0]) + 0.4, der=min(7.0, max(3.4, 0.6 * (wait[0] - now[0]))), dekho=[ends, s], sawaal=True, khaas=ant)
                 marks.append([ends, "ruka", wait[1]])                   # this one of them; the others may still be on their way
-                beat(f"Kahin jagah nahi. Isliye {g} wahin {me['khada']} reh {me['gaya']}.", dekho=[ends, s])
+                beat(f"Kahin jagah nahi. Isliye {g} wahin {me['khada']} reh {me['gaya']}.", dekho=[ends, s], khaas=ant)
                 behind = [v["t1"] for v in run.kaam if v["k"] == "jaana" and v["f"] == ends and v["g"] != wait[1] and v["bed"] and v["t1"] > now[0]]
                 if behind:
                     beat(f"Uske peeche doosr{me['a']} {g} bhi aakar ruk {me['gaya']}.", now[0], behind[0] + 0.3, der=min(6.0, max(3.2, 0.5 * (behind[0] - now[0]))), dekho=[ends, s])
                 if len(behind) < 2:
                     marks[-1] = [ends, "ruka"]                         # now all of them stand
             else:
-                beat(f"Ab {g} {w['agla']} {thing} {'kise de' if small else 'kahan rakhe'}?", when, dekho=[ends, s], teer=[ends, s], nag=full, der=3.0, sawaal=True)
+                beat(f"Ab {g} {w['agla']} {thing} {'kise de' if small else 'kahan rakhe'}?", when, dekho=[ends, s], teer=[ends, s], nag=full, der=3.0, sawaal=True, khaas=ant)
                 marks.append([ends, "ruka"])
-                beat(f"Kahin jagah nahi. Isliye {gg} ka kaam bhi ruk gaya.", dekho=[ends])
+                beat(f"Kahin jagah nahi. Isliye {gg} ka kaam bhi ruk gaya.", dekho=[ends], khaas=ant)
         elif link["wajah"] == "khaali":
             e, need = _pichhla(run, ends, key, "lo"), 1 if car else parts[ends]["leta"][key]
             some = e is not None and e["t0"] >= now[0] - 0.05
             if first:
-                beat(f"{gg} ko {thing} chahiye. Woh {pl} se milt{w['a']} hai.", dekho=[ends, s], teer=[s, ends])
-                beat(f"{pl} tak {thing} pahunchane ka kaam {hh} ka hai.", dekho=[se, s], teer=[se, s])
+                beat(f"{gg} ke paar jaane wal{w['a']} {thing} {pl} se aat{w['a']} hai." if thru else f"{gg} ko {thing} chahiye. Woh {pl} se milt{w['a']} hai.", dekho=[ends, s], teer=[s, ends])
+                beat(f"{pl} tak {thing} {hh} ke paar hokar hi pahunchat{w['a']} hai." if b.paar(se) else f"{pl} tak {thing} pahunchane ka kaam {hh} ka hai.", dekho=[se, s], teer=[se, s])
                 beat(stopped, dekho=[se], der=2.2)
             else:
                 beat(f"{gone}. Isliye {pl} tak {thing} nahi aa rah{w['a']}.", dekho=[se, s], teer=[se, s], der=3.4)
             if some:
-                beat(f"Jo {thing} bach{w['a']} {w['tha']}, woh {g} ne le {w['liya']}.", e["t0"], e["t0"] + 1.0, der=3.0, dekho=[ends, s], nag=_nag(e, key, "lo"))
+                beat(f"Jo {thing} bach{w['a']} {w['tha']}, woh bhi paar chal{w['a']} {w['gaya']}." if thru else f"Jo {thing} bach{w['a']} {w['tha']}, woh {gg} ne le {w['liya']}.", e["t0"], e["t0"] + 1.0, der=3.0, dekho=[ends, s], nag=_nag(e, key, "lo"))
             left = _khade(run, key, run.T)
             marks.append([s, "kam" if left else "khaali"])
-            beat(f"Ab {pm} sirf {len(left)} {thing} hai, aur {gg} ko {need} chahiye. {w['naya'].capitalize()} {thing} aa hi nahi rah{w['a']}." if left else f"Ab {place} khaali hai. {w['naya'].capitalize()} {thing} aa hi nahi rah{w['a']}.", when, dekho=[s, se], nag=left)
+            beat(f"Ab {pm} sirf {len(left)} {thing} hai, aur {gg} ko {need} chahiye. {w['naya'].capitalize()} {thing} aa hi nahi rah{w['a']}." if left else f"Ab {pl} tak {w['naya']} {thing} aa hi nahi rah{w['a']}." if sukshm else f"Ab {place} khaali hai. {w['naya'].capitalize()} {thing} aa hi nahi rah{w['a']}.", when, dekho=[s, se], nag=left, khaas=ant)
             if ends in round_:
                 turn = next((v for v in run.kaam if v["k"] == "jaana" and v["f"] == ends and not v["bed"] and v["t0"] >= now[0] - 0.5), None)
                 beat(f"Isliye {g} khaali hi aage jaat{me['a']} hai.", turn["t0"] if turn else None, turn["t1"] if turn else None, der=3.6, dekho=[ends])
                 continue
             marks.append([ends, "ruka"])
-            beat(f"Isliye {g} {'bhi ' if not first else ''}wahin {me['khada']} reh {me['gaya']}." if car else f"Isliye {gg} ka kaam {'bhi ' if not first else ''}ruk gaya.", when, dekho=[ends])
+            beat(f"Isliye {g} {'bhi ' if not first else ''}wahin {me['khada']} reh {me['gaya']}." if car else f"Isliye {b.kaam_ka(ends)} {'bhi ' if not first else ''}ruk gaya.", when, dekho=[ends], khaas=ant)
         else:
             more = parts[ends]["kab"]["se"] in (">", ">=")
             beat(f"{g} tabhi chalt{me['a']} hai jab {pm} {many} {'zyada' if more else 'kam'} ho.", dekho=[ends, s], teer=[s, ends])
@@ -226,7 +250,7 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
     key, g, gg, me = link["key"], b.hissa[f], b.se(f), b.hling(f)
     marks[:] = []
     beat(f"Ab socho {b.hissa[band]} band na hot{b.hling(band)['a']}.", run.T, dekho=[band], der=2.0, khula=True)
-    on = f"{g} chalt{me['a']} reht{me['a']}" if parts[f].get("gaadi") else f"{gg} ka kaam chalta rehta"
+    on = f"{g} chalt{me['a']} reht{me['a']}" if parts[f].get("gaadi") else f"{b.paar(f)} {gg} ke paar jaata rehta" if b.paar(f) else f"{gg} ka kaam chalta rehta"
     if link["wajah"] == "bhara":
         w = b.ling(key)
         said = f"{b.jagah(key)} apna {b.cheez(key)} de deta, uske paas jagah ho jaati, aur {on}." if b.chhota(key) else f"{b.me(key)} se {b.bahut(key)} aage jaat{w['e']}, jagah khaali hoti, aur {on}."
@@ -298,26 +322,31 @@ def safar(p: dict, model: dict, run) -> list:
         paidal = any(h["id"] == f and h.get("paidal") for h in model["hisse"])
         first = (thing[0].upper() + thing[1:]) if thing else ""
         if e["k"] == "laad":
-            beat(f"{g} ne {b.me(key)} se {thing} le {w['liya']}." if walks else f"{first} {gg} par rakh{w['a']} {w['gaya']}.", e["t0"], e["t1"], nag, max(2.6, e["t1"] - e["t0"]))
+            beat(f"{gg} ne {b.me(key)} se {thing} le {w['liya']}." if walks else f"{first} {gg} par rakh{w['a']} {w['gaya']}.", e["t0"], e["t1"], nag, max(2.6, e["t1"] - e["t0"]))
         elif e["k"] == "jaana":
             to = next(iter(next(h for h in model["hisse"] if h["id"] == f)["deta"]))
             beat(f"{g} {b.me(to)} ki taraf chal{me['a']}.", e["t0"], e["t1"], nag, max(2.8, 0.75 * (e["t1"] - e["t0"])))
         elif e["k"] == "utaar":
-            beat(f"{g} ne {thing} {b.mein(key)} chhod {w['di']}." if walks and not paidal else f"{first} {b.mein(key)} {'pahunch' if paidal else 'utar'} {w['gaya']}.", e["t0"], e["t1"], nag, max(2.6, e["t1"] - e["t0"]))
+            beat(f"{gg} ne {thing} {b.mein(key)} chhod {w['di']}." if walks and not paidal else f"{first} {b.mein(key)} {'pahunch' if paidal else 'utar'} {w['gaya']}.", e["t0"], e["t1"], nag, max(2.6, e["t1"] - e["t0"]))
         elif e["k"] == "kaam" and (banta := next((h["mashine"] for h in model["hisse"] if h["id"] == f and h.get("mashine")), None)):
             was, new = thing, next((b.cheez(r[1]) for r in e["bana"]), "")
             daala, nikla = e["t0"] + 1.3 + 1.25, e["t0"] + 1.3 + 1.2 + ghatna.BANANA[1] * banta["kitne"]
             what = banta.get("se") or thing
             beat(f"{thing[0].upper() + thing[1:]} {g} mein daal{w['a']} {w['gaya']}.", e["t0"], daala, nag, 3.0, f, paas=True)
-            beat(f"{g} ne usi {what} ke {banta['kitne']} {banta['banta']} bhare.", daala, nikla, nag, 4.4, f, paas=True)
+            beat(f"{gg} ne usi {what} ke {banta['kitne']} {banta['banta']} bhare.", daala, nikla, nag, 4.4, f, paas=True)
             beat(f"Wahi {banta['kitne']} {banta['banta']} {new} mein gire, aur {new} bhar gay{me['a'] if new == thing else 'a'}.", nikla, e["t0"] + 1.3 + sum(ghatna.BANANA) + ghatna.BANANA[1] * (banta["kitne"] - 1), nag, 3.0, f, paas=True)
             pakka = f"Bhara {new}"
+        elif e["k"] == "kaam" and b.paar(f):
+            was = thing
+            beat(f"{first} {b.me(key)} se {gg} ke paar nikl{w['a']}, kyunki doosri taraf {b.kam(f)}.", e["t0"], e["t0"] + 1.1, nag, 3.4, f)
+        elif b.paar(f):
+            beat(f"{first} {b.mein(key)} pahunch {w['gaya']}.", e["t0"], e["t1"], nag, 2.6, f)
         elif e["k"] == "kaam":
             was = thing
-            beat(f"{g} ne {b.me(key)} se {thing} {w['liya']}.", e["t0"], e["t0"] + 1.1, nag, 2.6, f)
+            beat(f"{gg} ne {b.me(key)} se {thing} {w['liya']}.", e["t0"], e["t0"] + 1.1, nag, 2.6, f)
         else:
             new = b.cheez(key) != was
-            said = f"{pakka} {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and pakka else f"{g} ne {thing} {b.me(key)} ko de {w['di']}." if b.chhota(key) else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and has(key) else f"Usse {thing} ban{w['a']}, jo bahar chal{w['a']} {w['gaya']}." if new and not model["jagah"][ghatna._todo(key)[1]]["dikhe"] else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} {w['gaya']}." if new else f"{g} ne {thing} {b.mein(key)} {'rakh' if has(key) else 'chhod'} {w['di']}."
+            said = f"{pakka} {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and pakka else f"{gg} ne {thing} {b.me(key)} ko de {w['di']}." if b.chhota(key) else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and has(key) else f"Usse {thing} ban{w['a']}, jo bahar chal{w['a']} {w['gaya']}." if new and not model["jagah"][ghatna._todo(key)[1]]["dikhe"] else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} {w['gaya']}." if new else f"{gg} ne {thing} {b.mein(key)} {'rakh' if has(key) else 'chhod'} {w['di']}."
             beat(said, e["t0"], e["t1"], nag, 2.6, f)
     return out
 
@@ -330,7 +359,18 @@ def _khadi(run, f: str, t: float) -> tuple | None:
 
 def khuli(model: dict, band: str, run) -> "ghatna.Diary":
     """The same world with its shut part opened again after it had come to rest."""
-    return ghatna.chalao(model, band=band, kholo=run.T, T=run.T + 16)
+    return ghatna.chalao(model, band=band, kholo=run.T, T=run.T + 16, haath=run.haath)
+
+
+def _lada(run, f: str, g: int, t: float) -> list:
+    """The numbers of the things that lie on one of those that go, at a time."""
+    on = []
+    for e in sorted((e for e in run.kaam if e.get("f") == f and e.get("g") == g and e["k"] in ("laad", "utaar")), key=lambda e: e["t0"]):
+        if e["k"] == "laad" and e["t1"] <= t + 1e-6:
+            on.append(e["nag"])
+        elif e["k"] == "utaar" and e["t0"] <= t + 1e-6 and e["nag"] in on:
+            on.remove(e["nag"])
+    return on
 
 
 def _khade(run, key: str, t: float) -> list:
@@ -445,7 +485,7 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
     kadam, said = [{"kism": "dekho", "safar": safar(p, model, ghatna.chalao(model, T=SAFAR))}], [r["band"] for r in p.get("ruke") or []]
     names = {h["naam"]: h["id"] for h in model["hisse"]}
     first = [names[n] for n in said if n in names]
-    ways = {}
+    ways, goes = {}, {h["id"] for h in model["hisse"] if h.get("gaadi")}      # those that go are seen to stop even when nobody is asked of them (a blood cell): the first stop is shown, whoever's it is
     for f in runs:
         stories = {}
         for g in ruka[f]:
@@ -455,7 +495,7 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
                 if not ghatna.kaato(model, f, link, runs[f]):
                     raise KhelError(f"{link['f']} is said to stop for want of {link['key']}, and with it given there it does not go again")
             stories[g] = kahani(p, model, f, g, runs[f], ruka[f], se[f])
-        ways[f] = {"se": {g: v for g, v in se[f].items() if g in sab}, "wajah": {g: wajah(p, model, runs[f], ruka[f], f, g, se[f]) for g in ruka[f] if g in sab}, "haal": {g: sorted(v) for g, v in haal(model, f, runs[f], ruka[f]).items() if g in sab}, "ruka": {g: round(t, 2) for g, t in ruka[f].items()}, "kahani": stories}
+        ways[f] = {"se": {g: v for g, v in se[f].items() if g in sab}, "wajah": {g: wajah(p, model, runs[f], ruka[f], f, g, se[f]) for g in ruka[f] if g in sab or g in goes}, "haal": {g: sorted(v) for g, v in haal(model, f, runs[f], ruka[f]).items() if g in sab}, "ruka": {g: round(t, 2) for g, t in ruka[f].items()}, "kahani": stories}
     mixed = [f for f in runs if not any(all(state in v for v in ways[f]["haal"].values()) for state in HAAL)]      # nobody wins by one answer for all
     for f in sorted(mixed, key=lambda f: (f not in first, -len({tuple(v) for v in ways[f]["haal"].values()}), parts.index(f)))[:kitne]:
         kadam.append({"kism": "kaise", "band": f, "abhi": abhi(p, model, f, runs[f], ruka[f], sab, "bhara" if sum(k["kism"] == "kaise" for k in kadam) % 2 else "khaali")})
@@ -472,12 +512,21 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
             kadam.insert(next(i for i, k in enumerate(kadam) if k.get("band") == band and k["kism"] == "kaise") + 1, got[0])
             hands = got[1]
             break
-    if len([k for k in kadam if k["kism"] != "haath"]) < 3:
+    way = raaste(p, model, runs)
+    if way:
+        kadam[0]["safar"] = way[0]
+        if way[1]:
+            kadam.insert(1, way[1])
+    if len([k for k in kadam if k["kism"] not in ("haath", "raaste")]) < 3:
         raise KhelError("fewer than two fair asks: " + ("; ".join(loose[:2]) or "with any part shut all the others fare alike, or no two shut worlds can be told apart"))
-    for k in kadam[1:]:
+    for k in [k for k in kadam[1:] if k["kism"] != "raaste"]:
         k.update({x: ways[k["band"]][x] for x in (("haal", "ruka", "se", "wajah", "kahani") if k["kism"] != "haath" else ("ruka", "se"))})
     if any(k["kism"] == "pakdo" for k in kadam):                      # for him who was wrong: the same thought in another situation, to be answered anew
         kadam[0]["badli"] = {f: {**ways[f], "farq": {g: q for g, q in ((g, farq_ka_sawaal(p, model, f, g, runs)) for g in runs if g != f) if q}, "chhupa": f in hidden} for f in runs if ways[f]["kahani"]}
+    ant = pehle(p, model, runs, ruka, se, sab, [k["band"] for k in kadam if k["kism"] == "kaise"])
+    if ant:
+        kadam.append(ant[0])
+        hands = {**hands, **ant[1]}
     return kadam, runs, hands
 
 
@@ -501,21 +550,141 @@ def abhi(p: dict, model: dict, band: str, run, ruka: dict, sab: list, pasand: st
         took = [e for e in run.kaam if e.get("f") == f and e["t0"] > run.band_se + ghatna.DT and (e["k"] in (("laad",) if side == "khaali" else ("utaar", "do")) and e["key"] == key or side == "khaali" and e["k"] == "kaam" and any(k == key for _, k, _ in e["liya"]))]
         if n >= need and took and took[0]["t0"] < ruka[f] + ghatna.DT and model["jagah"][ghatna._todo(key)[1]]["dikhe"]:
             what = b.bahut(key) if n > 1 else b.cheez(key)
-            left = f"{b.mein(key)} {n} {what} {'hain' if n > 1 else 'hai'}" if side == "khaali" else f"{b.mein(key)} {n} jagah khaali {'hain' if n > 1 else 'hai'}"
-            got.append(((side == pasand, n >= 2, n), {"f": f, "kaho": left, "jagah": "@" + ghatna._todo(key)[1], "kitne": n}))
+            left = f"{b.mein(key)} abhi {b.cheez(key)} kam hai" if side == "bhara" and b.paar(f) else f"{b.mein(key)} {n} {what} {'hain' if n > 1 else 'hai'}" if side == "khaali" else f"{b.mein(key)} {n} jagah khaali {'hain' if n > 1 else 'hai'}"
+            got.append(((side == pasand, n >= 2, n), {"f": f, "kaho": left, "jagah": "@" + ghatna._todo(key)[1], "kitne": n, "key": key, "haal": side, "seat": (model["jagah"][ghatna._todo(key)[1]]["seat"].get(ghatna._todo(key)[0]) or 0), "likha": {"ek": f"{b.cheez(key)} kam hai", "kai": f"{b.cheez(key)} kam hai", "nahi": "barabar"} if side == "bhara" and b.paar(f) else {"ek": "1 jagah khaali", "kai": "{n} jagah khaali", "nahi": "jagah nahi"} if side == "bhara" else {"ek": f"1 {b.cheez(key)}", "kai": f"{{n}} {b.bahut(key)}", "nahi": "khaali"}, "kahani": _abhi_kyun(b, model, band, run, f, key, side, n, took[0])}))
     return max(got, key=lambda r: r[0])[1] if got else None
+
+
+def _abhi_kyun(b: Bol, model: dict, band: str, run, f: str, key: str, side: str, n: int, e: dict) -> list:
+    """For him who said that it stops at once: the very moment, with what it still has, and the first thing it does with it (Navin, 30 December 2026: he had only "now" wrong, and was told why it stopped later).
+    Beats as ``kahani`` gives them."""
+    w, me, s, thing, place = b.ling(key), b.hling(f), "@" + ghatna._todo(key)[1], b.cheez(key), b.mein(key)
+    g, gg, B, start, de = b.hissa[f], b.se(f), b.hissa[band], run.band_se, side == "bhara" and b.chhota(key)      # one that holds it itself (PQ) is given it
+    marks, nag = [[band, "band"], [s, "baaki"]], [e["nag"]] if "nag" in e else [r[0] for r in e["liya"] if r[1] == key]
+    def beat(bol, se, tak, der, dekho, nag=(), **more):
+        return {"bol": bol, "se": round(se, 2), "tak": round(tak, 2), "der": der, "dekho": dekho, "teer": None, "nishan": [list(m) for m in marks], "nag": list(nag), "khaas": True, **more}
+    got = "jagah khaali" if side == "bhara" else thing if n == 1 else b.bahut(key)
+    ask = f"Kya {'yeh ' + thing + ' paar jaa sakt' + w['a'] if b.paar(f) else g + ' yeh ' + thing + (f' {b.me(key)} ko de' if de else ' utaar' if side == 'bhara' and f in b.gaadi else ' rakh' if side == 'bhara' else ' le') + ' sakt' + me['a']} hai?"
+    did = f"Haan! Yeh {thing} paar chal{w['a']} {w['gaya']}. " if b.paar(f) else f"Haan! {gg} ne {thing} {b.me(key) + ' ko de ' + w['di'] if de else 'utaar ' + w['di'] if side == 'bhara' and f in b.gaadi else 'rakh ' + w['di'] if side == 'bhara' else 'le ' + w['liya']}. "
+    left = n - 1
+    on = f"Ab {left} jagah aur khaali hai{'n' if left > 1 else ''}." if side == "bhara" and left else f"Ab {left} aur {'hain' if left > 1 else 'hai'}." if left else ""
+    say = f"Abhi {b.kaam_ka(f)} ruk{'i' if me['a'] == 'i' and f in b.gaadi else 'a'} nahi hai." if f not in b.gaadi else f"{g} abhi ruk{me['a']} nahi hai."
+    if b.paar(f) and side == "bhara":                                # through a wall a thing goes as long as there is less of it on the other side
+        thir, on = f"{B} band hai. Par {place} abhi {thing} kam hai.", ""
+        end = f"Jab tak wahan {thing} kam hai, paar jaat{w['a']} raheg{w['a']}. Dono taraf barabar hua, tab rukeg{w['a']}."
+    else:
+        thir = f"{B} band hai. Par {place} abhi {n} {got} {'hain' if n > 1 else 'hai'}."
+        end = "Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega." if side == "bhara" else f"Jab tak {thing} hai, kaam chalega. Khatam hu{w['a']}, tab rukega."
+    return [beat(thir, start + 0.1, start + 0.1, 3.4, [s, f]),
+            beat(ask, start + 0.1, max(start + 0.1, e["t0"]), 3.2, [f, s], nag, sawaal=True),
+            beat(did + say, e["t0"], e["t1"], 3.8, [f, s], nag),
+            beat((on + " " if on else "") + end, e["t1"], e["t1"], 3.8, [s, f])]
+
+
+GHAT = 4.0                                      # s that lie at least between the two of whom the last question asks: the eye is to see which one stops first
+
+
+def pehle(p: dict, model: dict, runs: dict, ruka: dict, se: dict, sab: list, bands: list) -> tuple | None:
+    """The last ask, with nothing lit up (review of 30 December 2026: "agli baar khaali jagah aur pehle se rakhe crates ki ginti badlo, taaki yaad hua kram kaafi na ho"): of two that stop when one is shut,
+    which stops first, is it for one kind of reason or two, and at which place is it seen? A hand has put things there or taken some away before it is shut, just so many that the OTHER one stops first than when
+    the child saw it. So what he remembers is wrong and what he works out is right. (the step, {run's id: diary}); None when no such pair is there."""
+    b, shown = Bol(p, model), lambda k: model["jagah"][ghatna._todo(k)[1]]["dikhe"]
+    order = lambda s, x, y: (x if s[x]["t"] < s[y]["t"] else y) if x in s and y in s and abs(s[x]["t"] - s[y]["t"]) >= GHAT else None
+    for band in bands:
+        run, first = runs[band], {f: ghatna.kyun(model, band, f, runs[band], ruka[band])[0] for f in ruka[band] if f in sab}
+        pairs = [(x, y) for i, x in enumerate(first) for y in list(first)[i + 1:] if first[x]["wajah"] in ("khaali", "bhara") and first[y]["wajah"] in ("khaali", "bhara") and first[x]["key"] != first[y]["key"] and shown(first[x]["key"]) and shown(first[y]["key"]) and order(se[band], x, y)]
+        pairs.sort(key=lambda q: first[q[0]]["wajah"] == first[q[1]]["wajah"])
+        if not pairs:
+            continue
+        at, moves = run.band_se - 1.0, []
+        for key in dict.fromkeys(first[f]["key"] for q in pairs for f in q):
+            n, seat = run.ginti(key, at), model["jagah"][ghatna._todo(key)[1]]["seat"].get(ghatna._todo(key)[0])
+            moves += [{"t": at - 0.6 * (k - 1), "kya": "do", "key": key, "kitne": k} for k in range(1, (seat - n if seat else 3) + 1)] + [{"t": at - 0.6 * (k - 1), "kya": "lo", "key": key, "kitne": k} for k in range(1, n + 1)]
+        for did in [[m] for m in sorted(moves, key=lambda m: m["kitne"])] + sorted(([a, c] for i, a in enumerate(moves) for c in moves[i + 1:] if a["key"] != c["key"]), key=lambda q: q[0]["kitne"] + q[1]["kitne"]):
+            new = ghatna.ruki_duniya(model, band, haath=did)
+            if [e["kya"] for e in new.haath] and sum(e["k"] == "haath" for e in new.kaam) != sum(m["kitne"] for m in did) or ghatna.sach(new):
+                continue                                             # there was no room for it, or nothing to take
+            stop = ghatna.rukte(model, new)
+            if set(stop) != set(ruka[band]):
+                continue
+            when = ghatna.farq_se(model, new, stop, ghatna.chalao(model, haath=did, T=new.T + 60))
+            pair = next(((x, y) for x, y in pairs if order(when, x, y) not in (None, order(se[band], x, y)) and all(ghatna.kyun(model, band, f, new, stop)[0]["key"] == first[f]["key"] for f in (x, y))), None)
+            if not pair:
+                continue
+            late = max([v["t"] for v in when.values()] or [0]) + 2.5
+            if late > new.T:
+                new = ghatna.chalao(model, band=band, haath=did, T=late)
+            x, y = sorted(pair, key=lambda f: when[f]["t"])
+            links, B, both = {f: ghatna.kyun(model, band, f, new, stop)[0] for f in (x, y)}, b.hissa[band], sorted(pair, key=sab.index)
+            one = links[x]["wajah"] == links[y]["wajah"]
+            why = lambda f: (f"{b.mein(links[f]['key'])} jagah nahi bachi" if links[f]["wajah"] == "bhara" else f"{b.mein(links[f]['key'])} {b.cheez(links[f]['key'])} nahi bach{b.ling(links[f]['key'])['a']}") if p.get("duniya") == "jeeti" else (f"{b.mein(links[f]['key'])} jagah nahi bachi" if links[f]["wajah"] == "bhara" else f"{b.me(links[f]['key'])} tak {b.ling(links[f]['key'])['naya']} {b.cheez(links[f]['key'])} nahi pahuncha")
+            stands = lambda f: f"{b.hissa[f]} isliye ruk{b.hling(f)['a'] if f in b.gaadi else 'a'}" if f in b.gaadi else f"{b.kaam_ka(f)} isliye ruka"
+            diye = lambda m: b.ling(m["key"])["di"] if m["kitne"] == 1 or b.ling(m["key"])["e"] == "i" else "diye"
+            what = lambda m: f"ek {b.cheez(m['key'])}" if m["kitne"] == 1 else f"{m['kitne']} {b.bahut(m['key'])}"
+            told = " Aur ".join(f"{b.me(m['key'])} se {what(m)} hata {diye(m)}." if m["kya"] == "lo" else f"{b.mein(m['key'])} {what(m)} aur rakh {diye(m)}." for m in did)
+            stories = {f: kahani(p, model, band, f, new, stop, when) for f in (x, y)}
+            name = "pehle:" + band
+            return ({"kism": "pehle", "band": band, "run": name, "badla_se": round(min(m["t"] for m in did), 2), "badla": told, "badle": sorted({"@" + ghatna._todo(m["key"])[1] for m in did}), "kaun": both, "sahi": x, "ek": one,
+                     "jagahen": ["@" + n for n, r in model["jagah"].items() if r["dikhe"]], "kahan": {f: "@" + ghatna._todo(links[f]["key"])[1] for f in (x, y)},
+                     "poochho": f"{B} band hog{b.hling(band)['a']}. {b.se(both[0])} aur {b.se(both[1])} mein se kaun pehle rukega?", "jawab": f"{stands(x)}, kyunki {why(x)}. {stands(y)}, kyunki {why(y)}. " + ("Rukaawat ek, aur dono ki wajah bhi ek jaisi." if one else "Rukaawat ek, wajah do."),
+                     "ruka": {f: round(stop[f], 2) for f in (x, y)}, "se": {f: when[f] for f in (x, y) if f in when}, "wajah": {f: wajah(p, model, new, stop, band, f, when) for f in (x, y)}, "kahani": stories}, {name: new, "khula:" + name: khuli(model, band, new)})
+    return None
+
+
+def raaste(p: dict, model: dict, runs: dict) -> tuple | None:
+    """Two ways by which one thing comes to one place, and which of them stops first when a part is shut: for a lesson that asks how a thing gathers somewhere ("Lumen mein H⁺ kaise jama hote hain"), so that the eye goes with
+    that thing and not with another (Navin, 30 December 2026: "guided safar ka mukhya dhyaan electron par chala jaata hai"). The slip says of each way its part, its name and its words
+    (``raaste``: [{"hissa", "kya": "H⁺@lumen", "naam", "bol": [...]}]); the diary says that the thing does come that way. (the tour's beats, the step or None)."""
+    rows = p.get("raaste") or []
+    if not rows:
+        return None
+    b, run, beats, ids = Bol(p, model), ghatna.chalao(model, T=SAFAR), [], {h["naam"]: h["id"] for h in model["hisse"]}
+    now = 12.0
+    for i, r in enumerate(rows, 1):
+        f, key = ids.get(r.get("hissa")), r.get("kya")
+        if f is None or key not in next(h for h in model["hisse"] if h["id"] == f)["deta"]:
+            raise KhelError(f"raasta {i}: {r.get('hissa')!r} does not give {key}")
+        e = next((e for e in run.kaam if e["k"] == "kaam" and e["f"] == f and e["t0"] >= now and any(k == key for _, k, _ in e["bana"])), None)
+        nag = [q[0] for q in e["bana"] if q[1] == key] if e else []
+        out = [d for d in run.kaam if d["k"] == "do" and d["nag"] in nag]
+        if not out:
+            raise KhelError(f"raasta {i}: {key} never comes by {r['hissa']}")
+        took = [q[0] for q in e["liya"] if q[0] in nag] or [q[0] for q in e["liya"]]
+        said, w = list(r.get("bol") or []), b.ling(key)
+        said += [f"{b.se(f)} ne {' aur '.join(dict.fromkeys(b.me(k) + ' se ' + b.cheez(k) for _, k, _ in e['liya']))} liya.", f"{b.cheez(key)} {b.mein(key)} pahunch {w['gaya'] if len(nag) == 1 else w['gaye']}."][len(said):]
+        put = {"teer": None, "nishan": [], "raasta": f"Raasta {i}: {r['naam']}"}
+        beats += [{"bol": said[0], "se": e["t0"], "tak": round(e["t0"] + 1.1, 2), "der": 4.2, "dekho": [*[f"#{n}" for n in took[:2]], f], "nag": took, **put},
+                  {"bol": said[1], "se": round(e["t0"] + 1.1, 2), "tak": round(max(d["t1"] for d in out), 2), "der": 4.2, "dekho": [f, *[f"#{n}" for n in nag[:3]]], "nag": nag, **put}]
+        now = max(d["t1"] for d in out)
+    best = None
+    for band, r in runs.items():
+        last = [max([e["t1"] for e in r.kaam if e["k"] == "do" and e["f"] == ids[q["hissa"]] and e["key"] == q["kya"]] or [0.0]) for q in rows]
+        if len(rows) == 2 and abs(last[0] - last[1]) >= 2.5 and max(last) < r.T - 3 and min(last) <= r.band_se + 1.0:
+            first = last.index(min(last))
+            score = (ids[rows[first]["hissa"]] == band, abs(last[0] - last[1]))
+            if best is None or score > best[0]:
+                best = (score, band, first, last)
+    if best is None:
+        return beats, None
+    _, band, first, last = best
+    late, r = ids[rows[1 - first]["hissa"]], runs[band]
+    link = ghatna.kyun(model, band, late, r)[0]
+    left = f"{b.mein(link['key'])} abhi jagah thi, isliye woh thodi der aur chala. Jagah bharte hi woh bhi ruk gaya." if link["wajah"] == "bhara" else f"{b.mein(link['key'])} abhi {b.cheez(link['key'])} bach{b.ling(link['key'])['a']} {b.ling(link['key'])['tha']}, isliye woh thodi der aur chala. Khatam hote hi woh bhi ruk gaya."
+    names = [q["naam"] for q in rows]
+    return beats, {"kism": "raaste", "band": band, "naam": names, "kya": [[ids[q["hissa"]], q["kya"]] for q in rows], "sahi": first, "cheez": b.cheez(rows[0]["kya"]), "wahan": b.mein(rows[0]["kya"]), "ruke": [round(t, 2) for t in last], "jagah": "@" + ghatna._todo(link["key"])[1],
+                   "poochho": f"{b.hissa[band]} ruk jaaye to kaunsa raasta PEHLE rukega?", "bol": f"{names[first]} wahin ruk gaya, kyunki {b.hissa[band]} band hai. {names[1 - first]}: {left}"}
 
 
 def wajah(p: dict, model: dict, run, ruka: dict, band: str, f: str, se: dict | None = None) -> dict:
     """Why a part stopped, for the moment at which it is seen to stop: {"haal": "bhara" | "khaali" | ..., "jagah": the place at which it is seen (or None), "se": the part it is owed to, "kaho", "dekho": the same without naming who}."""
     b, link = Bol(p, model), ghatna.kyun(model, band, f, run, ruka)[0]
     me, car = b.hling(f), any(h["id"] == f and h.get("gaadi") for h in model["hisse"])
-    said = f"{b.hissa[f]} ruk {me['gaya']}." if car else f"{new[:-1]} gaya." if (new := _rukna(p, model, next(h for h in model["hisse"] if h["id"] == f))) and p.get("duniya") == "jeeti" else f"{b.se(f)} ka kaam ruk gaya."
+    said = f"{b.hissa[f]} ruk {me['gaya']}." if car else f"{b.kaam_ka(f)} ruk gaya." if b.paar(f) else f"{new[:-1]} gaya." if (new := _rukna(p, model, next(h for h in model["hisse"] if h["id"] == f))) and p.get("duniya") == "jeeti" else f"{b.se(f)} ka kaam ruk gaya."
     if link["wajah"] == "chalak":
         return {"haal": "chalak", "jagah": None, "se": link["se"], "kaho": said, "dekho": f"Use {b.hissa[link['se']]} chalat{b.hling(link['se'])['a']} hai."}
     key = link["key"]
     left = run.ginti(key, run.T)
-    see = f"{b.mein(key)} jagah nahi bachi." if link["wajah"] == "bhara" else f"{b.mein(key)} {b.cheez(key)} nahi bach{b.ling(key)['a']}." if link["wajah"] == "khaali" and not left else f"{b.mein(key)} {b.bahut(key)} kam hain."
+    see = f"{b.mein(key)} bhi utn{b.ling(key)['a']} hi {b.cheez(key)} hai. Farq nahi bacha." if link["wajah"] == "bhara" and b.paar(f) else f"{b.mein(key)} jagah nahi bachi." if link["wajah"] == "bhara" else f"{b.me(key)} tak {b.ling(key)['naya']} {b.cheez(key)} nahi pahunch rah{b.ling(key)['a']}." if link["wajah"] == "khaali" and p.get("duniya") != "jeeti" and not left else f"{b.mein(key)} {b.cheez(key)} nahi bach{b.ling(key)['a']}." if link["wajah"] == "khaali" and not left else f"{b.mein(key)} {b.bahut(key)} kam hain."
     began = max([e["t1"] for e in run.kaam if e.get("f") == f and e["t0"] <= run.band_se] or [0.0])
     if not car and link["wajah"] == "khaali" and began <= run.band_se + 0.5 and ruka[f] <= run.band_se + 0.5 and ((se or {}).get(f) or {}).get("t", 0) > run.band_se + 1:      # it stood already, as it does before every next one: only now is it late
         see = f"Ab tak agl{b.ling(key)['a']} {b.cheez(key)} aa jaat{b.ling(key)['a']}. Nahi aay{b.ling(key)['a']}."
@@ -560,7 +729,8 @@ def haath(p: dict, model: dict, band: str, runs: dict, ruka: dict, sab: list, pa
         return None
     _, f, first, ok = best
     F, B, me, bme, key = b.hissa[f], b.hissa[band], b.hling(f), b.hling(band), first["key"]
-    chal = lambda g: f"{b.hissa[g]} chal pad{b.hling(g)['a']}" if g in b.gaadi else f"{b.se(g)} ka kaam phir shuru hua"      # a cart goes; a wall or a machine works
+    phir = lambda g: f"{b.se(g)} ke paar {b.paar(g)} jaana" if b.paar(g) else f"{b.se(g)} ka kaam"
+    chal = lambda g: f"{b.hissa[g]} chal pad{b.hling(g)['a']}" if g in b.gaadi else f"{phir(g)} phir shuru hua"      # a cart goes; a wall or a machine works
     kept, chaal = {}, []
     for n, t in enumerate(tries):
         w, name = b.ling(t["key"]), f"haath:{band}:{n}"
@@ -573,15 +743,15 @@ def haath(p: dict, model: dict, band: str, runs: dict, ruka: dict, sab: list, pa
         else:
             who = next((g for g in order if g in sab), None)
             till = min(HAATH, (t["hila"][who] + 5) if who else 5)
-            said = f"{did}. " + (f"{_hua(b, model, run, t['after'], who, till)}. " if who else "") + f"Par {b.se(f)} ka kaam shuru nahi hua."
+            said = f"{did}. " + (f"{_hua(b, model, run, t['after'], who, till)}. " if who else "") + f"Par {phir(f)} shuru nahi hua."
         chaal.append({"key": t["key"], "kya": t["kya"], "run": name, "sahi": f in t["hila"], "hila": order, "tak": round(till, 2), "bol": said, "kaho": f"{b.me(t['key'])} se ek {b.cheez(t['key'])} hatao" if t["kya"] == "lo" else f"{b.mein(t['key'])} ek {b.cheez(t['key'])} rakho"})
         kept[name] = t["after"]
     w = b.ling(key)
     long = ghatna.chalao(model, band=band, haath={"t": run.T, "kya": ok[0]["kya"], "key": ok[0]["key"], "kitne": 1}, T=run.T + 80)      # does it stop once more, as is going to be said?
     again = max(e["t0"] for e in long.kaam if e.get("f") == f and e["k"] != "ruk") < run.T + 60
-    lack = {"bhara": f"{b.se(f)} ko apn{w['a']} {b.cheez(key)} rakhne ki jagah chahiye.", "khaali": f"{b.se(f)} ko ek {b.cheez(key)} chahiye."}[first["wajah"]]
-    return ({"kism": "haath", "band": band, "kise": f, "chaal": chaal, "poochho": f"Bas EK cheez ko haath lagao, aur {b.se(f)} ka kaam phir shuru karo.", "aur": f"{B} band hi raheg{bme['a']}. Socho, {b.se(f)} ko kya chahiye?",
-             "madad": [lack, f"{lack} Woh {b.mein(key)} milegi." if first["wajah"] == "bhara" or w["a"] == "i" else f"{lack} Woh {b.mein(key)} milega."],
+    lack = {"bhara": f"Aur {b.cheez(key)} tabhi paar jaayega jab doosri taraf {b.cheez(key)} kam ho.", "khaali": f"Paar jaane ke liye pehle {b.cheez(key)} chahiye."}[first["wajah"]] if b.paar(f) else {"bhara": f"{b.se(f)} ko apn{w['a']} {b.cheez(key)} rakhne ki jagah chahiye.", "khaali": f"{b.se(f)} ko ek {b.cheez(key)} chahiye."}[first["wajah"]]
+    return ({"kism": "haath", "band": band, "kise": f, "chaal": chaal, "poochho": f"Bas EK cheez ko haath lagao, aur {phir(f)} phir shuru karo.", "aur": f"{B} band hi raheg{bme['a']}. Socho, " + ("paar jaana kab hota hai?" if b.paar(f) else f"{b.se(f)} ko kya chahiye?"),
+             "madad": [lack, f"{lack} {b.me(key)[0].upper() + b.me(key)[1:]} ko dekho." if b.paar(f) else f"{lack} Woh {b.mein(key)} milegi." if first["wajah"] == "bhara" or w["a"] == "i" else f"{lack} Woh {b.mein(key)} milega."],
              "ant": f"Par yeh thodi der ka hai: {B} abhi bhi band hai. Asli ilaaj wahin hai." if again else "", "ilaaj": f"{chal(band)}. Ab dekho, baaki bhi chal pade."}, kept)
 
 
@@ -591,7 +761,7 @@ def _hua(b: Bol, model: dict, run, after, g: str, till: float) -> str:
     did = [e for e in after.kaam if e.get("f") == g and run.T - ghatna.DT <= e["t0"] < run.T + till - 0.3]
     kind = lambda k: [e for e in did if e["k"] == k and e["t1"] <= run.T + till + 0.2]
     if not h.get("gaadi"):
-        return f"{b.se(g)} ka kaam phir shuru hua"
+        return f"{b.kaam_ka(g)} phir shuru hua"
     gone, laad, utaar = [e for e in did if e["k"] in ("jaana", "lautna")], kind("laad"), kind("utaar")
     if h.get("paidal"):
         return f"{b.hissa[g]} ko ek {b.cheez(laad[0]['key'])} mil gay{b.ling(laad[0]['key'])['a']}" if laad else f"{b.hissa[g]} chal pad{me['a']}"
@@ -601,7 +771,7 @@ def _hua(b: Bol, model: dict, run, after, g: str, till: float) -> str:
         return on + (f" aur woh chal pad{me['a']}" if any(v["g"] == e["g"] for v in gone) else f". {b.hissa[g]} abhi {me['khada']} hai: {e['seat'] + 1}/{h['gaadi']['bhaar']} bhar{me['a']}")
     if utaar:
         e, w = utaar[-1], b.ling(utaar[-1]["key"])
-        return f"{b.hissa[g]} ne {'ek' if len(utaar) == 1 else len(utaar)} {b.cheez(e['key']) if len(utaar) == 1 else b.bahut(e['key'])} utaar {w['di'] if len(utaar) == 1 else 'diy' + w['e'] if w['e'] == 'e' else 'di'}" + (f" aur woh laut gay{me['a']}" if any(v["g"] == e["g"] for v in gone) else "")
+        return f"{b.se(g)} ne {'ek' if len(utaar) == 1 else len(utaar)} {b.cheez(e['key']) if len(utaar) == 1 else b.bahut(e['key'])} utaar {w['di'] if len(utaar) == 1 else 'diy' + w['e'] if w['e'] == 'e' else 'di'}" + (f" aur woh laut gay{me['a']}" if any(v["g"] == e["g"] for v in gone) else "")
     return f"{b.hissa[g]} chal pad{me['a']}"
 
 
@@ -668,12 +838,25 @@ def _rukna(p: dict, model: dict, h: dict) -> str:
     return f"Nay{w['e']} {b.bahut(made[0])} banna ruka"
 
 
+def _paar_ke_shabd(p: dict, model: dict, h: dict) -> dict:
+    """How a wall is asked of: it does no work and takes nothing (Navin, 30 December 2026: "deewar ne O₂ liya" is wrong), a gas goes across it by itself as long as there is less of it on the
+    other side. So the child is asked whether the gas goes on going across, and "no room" is "the same on both sides"."""
+    b, key = Bol(p, model), next(iter(h["leta"]))
+    w, c = b.ling(key), b.cheez(key)
+    return {"kaam_ka": b.kaam_ka(h["id"]), "rukna": f"{c} paar jaana ruka",
+            "haal": {"chalega": f"{c} paar jaat{w['a']} raheg{w['a']}", "khaali": f"Rukega: nay{w['a']} {c} aayeg{w['a']} nahi", "bhara": f"Rukega: dono taraf {c} barabar"},
+            "hua": {"chalega": f"{c} paar jaat{w['a']} rah{w['a']}", "khaali": f"ruka: nay{w['a']} {c} aay{w['a']} nahi", "bhara": f"ruka: dono taraf {c} barabar"}}
+
+
 def kaam(p: dict, model: dict, f: str) -> str:
     """What a part does, in one line, from its own turn."""
     b, h = Bol(p, model), next(x for x in model["hisse"] if x["id"] == f)
     if h.get("chalata"):
         return f"{h['naam']}: {' aur '.join(b.hissa[g] for g in h['chalata'])} ko chalata hai."
     a, z = (list(h[side].items()) for side in ("leta", "deta"))
+    if b.paar(f):
+        w = b.ling(a[0][0])
+        return f"{b.paar(f)} {b.se(f)} ke paar khud jaat{w['a']} hai: {b.me(a[0][0])} se {b.me(z[0][0])} mein, jab tak wahan {b.kam(f)[:-3]}ho."
     if h.get("mashine"):
         q = h["mashine"]
         return f"{h['naam']} {q['se'] or b.cheez(a[0][0])} ke {q['kitne']} {q['banta']} bhart{b.hling(f)['a']} hai. Unse ek {b.cheez(z[0][0])} bharta hai."
@@ -723,7 +906,7 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
     return {"schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm",
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
-            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
+            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
             "poochh": [f for f in parts if f in runs], "kadam": kadam, "badli": badli, "runs": {"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:] if k.get("band")} | set(badli))}}}
 
 
@@ -859,12 +1042,18 @@ def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
+def aksar() -> str:
+    """The page's two letter faces, carried in it: a game plays where there is no internet (Navin, 30 December 2026). Nunito and Baloo 2, SIL Open Font License 1.1, cut to the letters used; the
+    licences lie beside them. A sign they do not have (₂, ⁺) comes from the device."""
+    return "".join(f'@font-face{{font-family:"{name}";font-weight:600 800;font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((KHEL / "font" / f"{file}.woff2").read_bytes()).decode()}) format("woff2")}}' for name, file in (("Nunito", "nunito"), ("Baloo 2", "baloo2")))
+
+
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     """The playable page. ``khel``: games of ``banao``, each with its ``manch``; ``tasveeren``: {picture id: its data: address}. The things of a living world are BIE's own (``jeeti.saaman``)."""
     html = (KHEL / "ghatna.html").read_text(encoding="utf-8")
     kinds = list(dict.fromkeys(k["duniya"] for k in khel))
     lean = [dict({x: v for x, v in k.items() if x != "runs"}, runs=k["runs"]) for k in khel]
-    fill = {"/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
+    fill = {"/*__FONT__*/": aksar(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": lean, "tasveer": tasveeren, "saaman": jeeti.saaman(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

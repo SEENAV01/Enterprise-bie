@@ -52,6 +52,8 @@ SAAMAAN = {
     "crate_khaali": ("mashine-b", 2, 2, 1, 0.84, {}, True),
     "packet": ("mashine-a", 2, 2, 2, 0.25, {}, False),
     "packet_leta": ("mashine-b", 2, 2, 2, 0.36, {}, False),
+    "seedhi": ("seedhi-a", 2, 2, 0, 1.22, {"wide": 240, "paidan": [[205, 296], [360, 204], [585, 116]]}, False),      # the machine is higher than a man: from here his hands reach its funnel
+    "kanastar_khaali": ("seedhi-a", 2, 2, 1, 0.82, {}, True),       # emptied: it lies on its side, its mouth open
     "kaagaz_thaila": ("mashine-a", 2, 2, 3, 0.3, {}, False),
     "potli": ("mashine-b", 2, 2, 3, 0.42, {}, False),
     "dher": ("saamaan", 2, 2, 0, 3.6, {}, False),
@@ -210,6 +212,8 @@ def cheez(roop: str, sheets) -> dict:
             continue
         if name == "pahiye":
             out[name] = [[X(a), Y(b), round(r / cut.width, 4)] for a, b, r in v]
+        elif name == "paidan":
+            out[name] = [[X(q[0]), Y(q[1])] for q in v]
         elif name in ("bed", "farsh", "taak"):
             out[name] = [X(v[0]), X(v[1]), Y(v[2])]
         elif name == "shutter":
@@ -446,7 +450,7 @@ def saaman(khel: list, ghar: Path = GHAR) -> dict | None:
         need |= {g[0] for g in m["saaj"]} | {g["roop"] for g in m["ghar"].values()} | {g["roop"] for g in m["gaadi"].values()} | {c["roop"] for c in game["cheez"].values() if c.get("roop")}
         people |= {g["kaun"] for g in m["gaadi"].values()} | ({"mazdoor"} if any(g["roop"] != "paidal" for g in m["gaadi"].values()) else set())
         if any(h.get("mashine") for h in m["hissa"].values()):
-            need |= {"mashine", "crate_khaali", "packet", "packet_leta"}
+            need |= {"mashine", "crate_khaali", "packet", "packet_leta", "seedhi", "kanastar_khaali"}
         ox = ox or any(g["roop"] == "bailgaadi" for g in m["gaadi"].values())
     if "khet" in need:
         need |= {"fasal", "dher"}

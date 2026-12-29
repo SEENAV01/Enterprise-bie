@@ -117,6 +117,10 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
    nothing: "chalata": ["<their naam>"]. "band_nahi": true: never shut itself, only asked how it fares (the families at the end). Name exactly what stops: a heart beats on when the
    cells take no oxygen. A part and a place never share their word ("Cytochrome kadi" that takes from "Kadi"): the voice says both in one sentence.
+   A WALL that a thing goes across by itself, from where there is more of it to where there is less (O₂ through the wall of an alveolus; no pump, no energy) has "paar": "<the measure the
+   book names: partial pressure, concentration>" (or true): the same one thing in leta and deta, 1 and 1. It takes nothing: the voice says that the gas goes across, and stops when it is alike on both sides.
+ "raaste"?: [{{"hissa": "PS II", "kya": "H⁺@lumen", "naam": "<what this way is called>", "bol": ["<what happens at that part>", "<where the thing is now>"]}}, <the other way>]: when the point is how ONE thing gathers at
+   one place by TWO ways: the tour then follows that thing alone, way by way, and the child is asked which way stops first when a part is shut.
  "duniya"?: "jeeti": when it can all be seen with bare eyes (grain from a field to a home), it is played as a living world: carts, lorries and people go about, no picture is
    ordered. Then every place has "roop" and no kahan ("paas": "<another place's key>" when it is a corner of that one), every mover and every thing too, from these alone:
    places {jagahen}; movers {gaadiyan}; things {cheezein}. If any is missing among them, leave duniya out.
