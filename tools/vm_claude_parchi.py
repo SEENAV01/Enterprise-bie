@@ -68,6 +68,7 @@ WHAT MAKES IT A GAME
 - chunav: one to four choices of two to five options; all together at least four ways, or one choice of three. Which option is true follows from the
   situation (badle on what decides it: which way is plus, which side has more), or it is remembered and not thought. Every option, the wrong ones too, is a
   world that runs and is SEEN to go another way: an arrow, a ball on a standing line (naap.rekha with khadi 1), a level. At least one wrong idea is a choice.
+- A thing that has come to the ground stays there (its dar is 0 from then on) when another is still falling.
 - The hand may go along a lying line or up a standing one (naap.rekha with khadi 1: a height, a level); say which in haath.par.
 - What the hand sets is never written on the screen as the answer, and changes the run or the aim.
 - Situations differ enough that the right place moves; every one is possible in life.

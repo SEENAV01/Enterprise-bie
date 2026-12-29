@@ -27,6 +27,7 @@ worked numbers and the tutor's "what if".
 from __future__ import annotations
 
 import json
+import re
 import math
 from fractions import Fraction
 from functools import lru_cache
@@ -167,6 +168,62 @@ def hai(model: dict, poly: list) -> str:
                        for i in range(n)):
                     return f"{cheez}: {what}"
     return ""
+
+
+AUR_KITNI = 3                                        # a film's own motions; more is another model, and stage saancha writes that
+
+
+def shakl(model: dict, cheez: str) -> tuple:
+    """How a motion looks whatever its numbers: where its x–t line goes up, is level or goes down, in order, and which way it bends.
+    ((-1, 1), (1,)) comes down, then goes up, and opens upward."""
+    way, bend = [], []
+    for lo, hi, p, _ in tukde(model, cheez):
+        v = _der(p)
+        for i in range(1, 40):                       # inside the piece: a moment's rest at its ends is no part of the shape
+            s = _val(v, lo + (hi - lo) * Fraction(i, 40))
+            way.append((s > 0) - (s < 0))
+        a = _val(_der(v), (lo + hi) / 2)
+        bend.append((a > 0) - (a < 0))
+    way = [w for i, w in enumerate(way) if w or not (0 < i < len(way) - 1 and way[i - 1] * way[i + 1])]      # the turning instant itself is no level part
+    return tuple(tuple(x for i, x in enumerate(xs) if not i or x != xs[i - 1]) for xs in (way, bend))
+
+
+def jodo(model: dict | None, aur) -> tuple:
+    """The heading's model with the motions a film's form adds to it (``gati_aur``), and what is wrong with them: (model, problems).
+
+    Why (29 December 2026): a line of 2.3 speaks of an x–t graph that comes down, has a lowest point and goes up. None of the heading's
+    eight things moves so. The writer drew it himself; BIE refused a curve that is no motion of the model; he then put the ramp's ball
+    there, which only rises, and the picture was false. So a form may add a motion when NO motion of the model has its shape. One that
+    has is asked for by its name, and its numbers stay the script's own."""
+    if not model or not aur:
+        return model, []
+    if not isinstance(aur, dict) or len(aur) > AUR_KITNI:
+        return model, [f"gati_aur: an object of at most {AUR_KITNI} motions, by name"]
+    out, new, names = [], {}, {}
+    known = {m: shakl(model, m) for m in model["gati"] if m not in (model.get("apni") or [])}
+    for naam, g in aur.items():
+        w = f"gati_aur {naam}"
+        if naam in model["gati"]:
+            if naam not in (model.get("apni") or []):
+                out.append(f"{w}: the model has a thing of this name: give the new motion its own")
+            continue
+        try:
+            piece = {"t": [num(x) for x in g["t"]], **{q: num(g.get(q, 0)) for q in ("x0", "v0", "a")}}
+            if not re.fullmatch(r"[a-z][a-z0-9_]{1,30}", naam) or len(piece["t"]) != 2 or not 0 <= piece["t"][0] < piece["t"][1] or not str(g.get("naam") or "").strip() or set(g) - {"naam", "t", "x0", "v0", "a"}:
+                raise ValueError
+            piece = dict({q: str(piece[q]) for q in ("x0", "v0", "a")}, t=[str(x) for x in piece["t"]])
+            its = shakl({"gati": {naam: [piece]}}, naam)
+        except (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError):
+            out.append(f'{w}: {{"naam": what it is, "t": [from, to], "x0": .., "v0": .., "a": ..}}, its key in small letters')
+            continue
+        like = [m for m, s in known.items() if s == its]
+        if like:
+            out.append(f"{w}: {', '.join(like)} of the model goes the same way: say that one in kiska")
+            continue
+        new[naam], names[naam] = [piece], {"naam": str(g["naam"]).strip(), "chhota": str(g["naam"]).strip()}
+    if new:
+        model = dict(model, gati={**model["gati"], **new}, cheezein={**(model.get("cheezein") or {}), **names}, apni=[*(model.get("apni") or []), *new])
+    return model, out
 
 
 def _piece(model: dict, cheez: str, t) -> tuple:

@@ -20,9 +20,9 @@ def pal(word, thing, act="dikhna", seen="", tak="", se=""):
     return dict({"shabd": word, "cheez": thing, "kriya": act, "dikhe": seen}, **{k: v for k, v in (("tak", tak), ("se", se)) if v})
 
 
-def film(rows, things, **kiska):
+def film(rows, things, aur=None, **kiska):
     """({line: entries}, {line: why}, the world as each line leaves it)."""
-    form = {"kiska": kiska, "saamaan": {W: copy.deepcopy(things)}, "lines": [{"n": i, "pal": list(r[1:]), "maan": []} for i, r in enumerate(rows, 1)]}
+    form = {"kiska": kiska, "saamaan": {W: copy.deepcopy(things)}, "lines": [{"n": i, "pal": list(r[1:]), "maan": []} for i, r in enumerate(rows, 1)], **({"gati_aur": aur} if aur else {})}
     tags = {"duniya": [{"naam": W, "scale": "abstract"}], "lines": [{"n": i, "duniya": W} for i in range(1, len(rows) + 1)]}
     got = soch_karo.likho(form, tags, [r[0] for r in rows], MODEL, ["k1"] * len(rows))
     world, stands = vastu.things(got["karo"]["duniya"][W]), {}
@@ -293,11 +293,11 @@ class ACurveGoesAsItIsSaid(unittest.TestCase):
     both lines were counted as done."""
     AXES = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 5, "y_se": 0, "y_tak": 50, "x_naam": "t (s)", "y_naam": "y (m)"}}
 
-    def drawn(self, whose, word, slope, **axes):
+    def drawn(self, whose, word, slope, aur=None, **axes):
         curve = {"naam": "Rekha", "card": "naap.vakra", "par": "Axes", "maan": {}}
         touch = {"naam": "Sparsh", "card": "naap.jeeva", "par": "Axes", "saath": "Rekha", "maan": {"beech": 0.5, "gap": 0}}
         rows = [(f"Yeh rekha {word} hai", pal(word, "Rekha", seen="rekha bane", tak="2 s")), (f"Is par tangent: {slope}", pal("tangent", "Sparsh", "aana-jaana", "tangent chale", tak="t = 3 s", se="t = 0.5 s"), pal(slope, "Sparsh", "bas dikhana", slope))]
-        return film(rows, [dict(self.AXES, maan=dict(self.AXES["maan"], **axes)), curve, touch], Rekha=whose, Sparsh=whose)[1]
+        return film(rows, [dict(self.AXES, maan=dict(self.AXES["maan"], **axes)), curve, touch], aur=aur, Rekha=whose, Sparsh=whose)[1]
 
     def test_the_way_of_the_line_and_the_slopes_of_its_tangent(self):
         self.assertEqual(self.drawn("ball", "upar jaati", "slope plus, phir zero, phir minus"), {})
@@ -307,6 +307,11 @@ class ACurveGoesAsItIsSaid(unittest.TestCase):
         left = self.drawn("girti", "neeche aati", "slope minus, phir plus", y_se=-130, y_tak=10)      # what falls only falls
         self.assertEqual(set(left), {2})
         self.assertIn("slope plus is spoken of and it has none on this line", " ".join(left[2]))
+
+    def test_a_motion_the_film_adds_is_drawn_and_asked_like_any_other(self):
+        nayi = {"lauti": {"naam": "paas aakar lauti cheez", "t": [0, 5], "x0": 40, "v0": -30, "a": 12}}
+        self.assertEqual(self.drawn("lauti", "neeche aati", "slope minus, phir zero, phir plus", aur=nayi), {})
+        self.assertIn("goes up is asked for", " ".join(self.drawn("lauti", "upar jaati", "slope minus", aur=nayi).get(1, [])))
 
 
 class WordsOfASheet(unittest.TestCase):

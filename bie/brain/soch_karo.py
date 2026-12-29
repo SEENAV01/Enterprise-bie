@@ -380,6 +380,8 @@ def card_suchi() -> str:
 
 def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     """What is missing or wrong in the things a film's measuring worlds are said to hold."""
+    from .saancha import gati
+    model = gati.jodo(model, soch_form.get("gati_aur"))[0]
     said = soch_form.get("saamaan")
     worlds = [d["naam"] for d in tags.get("duniya") or [] if d.get("scale") == "abstract"]
     where = {r.get("n"): r.get("duniya") for r in tags.get("lines") or []}
@@ -1326,7 +1328,7 @@ def dhalaan_ulta(world: dict, row: dict, moments: list, thi: dict) -> list:
         got = [s for s in (_dhalaan(dict(world, **{c: dict(world[c], maan=dict(world[c]["maan"], beech=lo + (hi - lo) * i / 8))}), c) for i in range(9 if hi > lo else 1)) if s is not None]
         near = 0.02 * max(map(abs, got), default=0)
         there = {1 for s in got if s > near} | {-1 for s in got if s < -near} | ({0} if any(abs(s) <= near for s in got) or got and min(got) < 0 < max(got) else set())
-        out += [f"{c}: slope {({1: 'plus', -1: 'minus', 0: 'zero'})[w]} is spoken of and it has none on this line: say whose curve it stands on, or ask for that motion" for w in sorted(said - there)] if got else []
+        out += [f"{c}: slope {({1: 'plus', -1: 'minus', 0: 'zero'})[w]} is spoken of and it has none on this line: say whose curve it stands on, or add a motion that has it (gati_aur)" for w in sorted(said - there)] if got else []
     return out
 
 
@@ -3032,6 +3034,8 @@ def _bheed(spec: dict, got: dict, ready: list) -> dict:
 def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, points: list = ()) -> dict:
     """The film's fixed form for its measuring worlds: {"karo": bie.karo/1, "bane": [lines code wrote whole], "baaki":
     {line: [what is left for a maker]}, "naapne": how many lines stand in such worlds}."""
+    from .saancha import gati
+    model = gati.jodo(model, soch_form.get("gati_aur"))[0]
     where = {int(r["n"]): r.get("duniya") for r in tags.get("lines") or []}
     soch_form = saamaan.saaf(soch_form, where, model, RANG)      # what the writer's lists plainly mean, before anything is drawn or refused
     said = soch_form.get("saamaan") or {}

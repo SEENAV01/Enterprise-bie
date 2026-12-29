@@ -83,7 +83,14 @@ def chhupa(d: dict, k: dict, maan: dict, true: list) -> list:
         run = kd.chalao(d, there)
         env = dict(kd.pal(d, run, 0.0), s=0.0, chala=0.0, pakka=0.0)
         return {n: (repr(x["maan"]), x["x"], x["y"]) for world in kd.manch(d, k, there, env, run).values() for n, x in world.items()}
-    first, out = start(true), set()
+    asked = {c["naam"] for c in k["chunav"]}
+    for _ in d.get("hisaab") or {}:
+        asked |= {n for n, v in d["hisaab"].items() if kd.naam_of(v) & asked}
+    first, out, lib = start(true), set(), vastu.cards()
+    for x in k["cheezein"]:                      # "a = 0" before he has said what a is would be an answer too
+        num = {n for n, spec in vastu.properties(lib.get(x["card"]) or {}).items() if spec["type"] == "number"}
+        if any(kd.naam_of(v) & asked for n, v in x["maan"].items() if n in num and isinstance(v, str)):
+            out.add(x["naam"])
     for i, c in enumerate(k["chunav"]):
         for j in range(len(c["vikalp"])):
             if j != true[i]:
@@ -148,6 +155,7 @@ def bheed(d: dict, k: dict, maan: dict, picks: list) -> list:
         for done in ((0.0, 1.0) if not n else (1.0,)):
             for panel, world in kd.manch(d, k, there, dict(kd.pal(d, run, done * run["T"]), s=done, chala=done, pakka=done), run).items():
                 out += [f"on the screen {a.split(':')[0]}'s words stand on {b.split(':')[0]}'s" for a, b in vastu.crowded(world)]
+                out += [f"{x} is off its line and is not seen: the line begins before it and ends after it" for x in kd.gayab(world)] if not n else []      # a world of his own may run off the line; the true one stays
                 x, y, w, h = (k.get("khidki") or {}).get(panel) or (0, 0, 100, vastu.HIGH)
                 out += [f"{b[0]}'s word is cut by the edge of {panel}" for b in vastu.boxes(world) if b[1] and (b[2] < x or b[4] > x + w or b[3] < y or b[5] > y + h)]
     return sorted(set(out))
