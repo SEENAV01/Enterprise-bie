@@ -10,8 +10,9 @@ Which choice is right is never written: ``jaal.sawaal`` runs both worlds and rea
 ``model`` (``saancha/jaal``), ``dikhao`` (``jaal_drishya``, one step), ``naam``, ``pehle`` (what is said of the first run), and ``sawaal``, each
 {"badlo": {path: value}, "kya": "Dori aur kas di", "poochho": the question, "puch": what is read of both runs, "vikalp": {"kam" | "wahi" |
 "zyada" | "ulta": the choice in words}, "wajah": why it is so, "galat": {each other choice: why not}, "roop": how the changed thing looks,
-where that is seen (a heavier string is thicker)}. When it is the speed that is asked, both runs stop as the faster one gets to the far end, so
-that what is left on the screen is the answer.
+where that is seen (a heavier string is thicker), "pehle_roop": how the old one looks beside it}. When it is the speed that is asked, both runs stop as the
+faster one gets to the far end, so that what is left on the screen is the answer. A bar that warms (``roop`` "taap") stands under the one it is held against,
+in one fire and on one scale of light.
 
 What code proves before a child sees it: the right answer is among the choices, every wrong one has its own reason, no choice's words nor
 the question tell the answer, and the two runs can be told apart by the eye (or, when nothing changes, lie on each other). No AI is asked."""
@@ -28,17 +29,18 @@ from .saancha import jaal
 KHEL = Path(__file__).resolve().parent / "khel"
 SCHEMA = "bie.jaal-khel/1"
 FARQ = 3.0                           # of 100: at some moment the two runs must be this far apart to be told apart
-FEEKA = {"dori": {"rang": "#8fa5b5", "reshe": "#c3d2dc", "mota": 0.45, "aaraam": 0}, "parat": {"rang": "#8fa5b5"}}      # the world as it was, gone pale
+FEEKA = {"dori": {"rang": "#8fa5b5", "reshe": "#c3d2dc", "mota": 0.45, "aaraam": 0}, "parat": {"rang": "#8fa5b5"}, "taap": {}}      # the world as it was, gone pale
+GARMI_FARQ = 0.15                    # of the whole scale: at some moment two bars must differ by this much somewhere, or no eye tells them apart
 
 
 class KhelError(ValueError):
     """No fair ask can be made of this, and why."""
 
 
-def _duniya(form: dict, model: dict, k: float | None, look: dict) -> dict:
+def _duniya(form: dict, model: dict, k: float | dict | None, look: dict) -> dict:
     how = dict(deepcopy(form["dikhao"]), **look)
     if k:
-        how["bada"] = {"k": k}
+        how["bada"] = k if isinstance(k, dict) else {"k": k}
     return jd.drishya(model, how, form.get("world") or {}, jaancho=False)
 
 
@@ -63,11 +65,24 @@ def _hat(kahan: dict, y: float) -> dict:
     return {a: [x, h + y] for a, (x, h) in kahan.items()}
 
 
+def _naap(form: dict, new: dict) -> float | dict:
+    """The one scale both runs are drawn to: how much a move is enlarged, or which level is full light."""
+    look = form["dikhao"]
+    first = lambda w: next(x for x in w["cheezein"] if x["card"] == jd.ROOP[look["roop"]])["maan"]
+    base = first(_duniya(form, form["model"], None, {}))
+    if look["roop"] != "taap":
+        return base["k"]
+    other = first(_duniya(form, new, None, {}))
+    return {"kam": min(base["kam"], other["kam"]), "zyada": max(base["zyada"], other["zyada"])}
+
+
 def _farq(a: dict, b: dict, roop: str) -> float:
     """How far apart the two runs come, at any moment, on the picture: a line by its bits, a way of bits by where it is crowded most."""
     p, q = (next(x for x in w["cheezein"] if x["card"] == jd.ROOP[roop]) for w in (a, b))
     m, n = (vastu.taar(x["taar"]["kh"]) for x in (p, q))
     U = p["taar"]["kh"]["t"][1]
+    if roop == "taap":
+        return FARQ / GARMI_FARQ / (p["maan"]["zyada"] - p["maan"]["kam"]) * max(abs(m(i / 40, U * j / 60) - n(i / 40, U * j / 60)) for i in range(41) for j in range(61))
     if roop == "parat":
         way = abs(p["maan"]["x2"] - p["maan"]["x1"])
         out = 0.0
@@ -92,8 +107,6 @@ def problems(form: dict) -> list:
         return out
     if not form.get("sawaal"):
         return ["sawaal: at least one change to ask about"]
-    base = _duniya(form, form["model"], None, {})
-    k = next(x for x in base["cheezein"] if x["card"] == jd.ROOP[look["roop"]])["maan"]["k"]
     for i, q in enumerate(form["sawaal"], 1):
         who = f"sawaal {i}"
         gone = [x for x in ("badlo", "kya", "poochho", "puch", "vikalp", "wajah", "galat") if not q.get(x)]
@@ -118,7 +131,7 @@ def problems(form: dict) -> list:
         told = words(q["vikalp"][sahi]) & (words(q["kya"]) - set().union(*[words(v) for x, v in q["vikalp"].items() if x != sahi]))
         if told:
             out.append(f"{who}: the change's own words say the answer ({', '.join(sorted(told))})")
-        end = _tak(form, new, q["puch"])
+        end, k = _tak(form, new, q["puch"]), _naap(form, new)
         gap = _farq(_duniya(form, form["model"], k, end), _duniya(form, new, k, end), look["roop"])
         if sahi != "wahi" and gap < FARQ:
             out.append(f"{who}: the two runs are at most {gap:.1f} of 100 apart; the child could not see it")
@@ -133,15 +146,16 @@ def banao(form: dict) -> dict:
     look = form["dikhao"]
     roop, U = look["roop"], float(look["kadam"][0].get("der") or 8)
     base = _duniya(form, form["model"], None, {})
-    thing = next(x for x in base["cheezein"] if x["card"] == jd.ROOP[roop])
-    k, runs, kadam = thing["maan"]["k"], {"": vastu.for_player({"cheezein": base["cheezein"]})}, [{"kism": "dekho", "bol": str(form.get("pehle") or "")}]
+    runs, kadam = {"": vastu.for_player({"cheezein": base["cheezein"]})}, [{"kism": "dekho", "bol": str(form.get("pehle") or "")}]
     for i, q in enumerate(form["sawaal"], 1):
         new = jaal.agar(form["model"], q["badlo"])
-        apart = {"kahan": _hat(look["kahan"], -100 * (float(look.get("mota") or 12) + 4.5) / vastu.HIGH)} if roop == "parat" else {}       # a way of bits over another is a crowd: the old world stands above
-        end = _tak(form, new, q["puch"])
-        old = _duniya(form, form["model"], k, dict(apart, nishaan={}, **end))["cheezein"]
+        room = {"parat": float(look.get("mota") or 12) + 4.5, "taap": float(look.get("mota") or 6) * 1.3 + 0.9}.get(roop, 0.0)       # a way of bits, or a bar, over another is a crowd: the old world stands above
+        up, down = {"parat": (room, 0.0), "taap": (room / 2, room / 2)}.get(roop, (0.0, 0.0))      # two bars share the one mouth of the fire
+        apart, place = ({"kahan": _hat(look["kahan"], 100 * y / vastu.HIGH)} if y else {} for y in (-up, down))
+        end, k = _tak(form, new, q["puch"]), _naap(form, new)
+        old = _duniya(form, form["model"], k, dict(apart, nishaan={}, **dict(q.get("pehle_roop") or {}), **end))["cheezein"]
         seen = dict(q.get("roop") or {})
-        now = _duniya(form, new, k, dict(end, **dict(seen, nishaan=dict(look.get("nishaan") or {}, **(seen.get("nishaan") or {})))))["cheezein"]
+        now = _duniya(form, new, k, dict(place, **end, **dict(seen, nishaan=dict(look.get("nishaan") or {}, **(seen.get("nishaan") or {})))))["cheezein"]
         old = [dict(x, naam="Pehle", maan=dict(x["maan"], **FEEKA[roop])) for x in old if x["card"] == jd.ROOP[roop]]
         runs[f"q{i}"] = vastu.for_player({"cheezein": [now[0], *old, *now[1:]]})
         kadam.append({"kism": "badlo", "run": f"q{i}", "sahi": jaal.sawaal(form["model"], q["badlo"], q["puch"])["sahi"],
