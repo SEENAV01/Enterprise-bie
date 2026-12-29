@@ -12,8 +12,9 @@ Updated: 29 December 2026, 17:22 (a person who pushes himself along: walking, st
 - **Limits:** no walking on a slope, no running, no swimming; a jump only from standing.
 - **A fault of ours found on the way:** a game's clock could begin a moment before zero; in three of BIE's games it is now held at zero. In this one it had stopped the game.
 - **#656 and #657 are merged** (one thing of many pieces; kinds told apart).
-- **Waiting for Navin:** may the studio machine take one new step (draw a slip's picture, find its places, make the game's page)?
-- **With Navin:** "Aage kaun badhata hai", "Dabbe mein kaun", "Dori, awaaz aur samundar", "Kaunsa hissa band hai", "Khel 2.4", "Khel 2.4 chuno", the raw film of 2.4, the Biology Living Book, Astra's seventeenth task. No verdict is in.
+- **Navin's verdict on "Kaunsa hissa band hai" (17:35): not accepted.** The idea is right ("concept achha hai"); why a thing stops is told and not shown, grain flows like molecules where carts and people should move, a wrong try is not followed by a question, a heart is written over as stopped, and taking every choice wins. Six new rules, TG-17 to TG-22 in NIYAM.md. The next version is being built.
+- **The studio machine's new step `tasveer` (Navin, 17:35: "Haan jod do"; IMPLEMENTED, no job yet):** from a run's slips it draws the pictures they order, finds the places on them, and makes the playable pages: chains, waves and heat, kinds, and now a person who walks or pushes. One new stage name and its need of an earlier run in `tools/codex_vm.py`; no new permission, key, library or cost; at most eight pictures a job on the ChatGPT plan.
+- **With Navin:** "Aage kaun badhata hai", "Dabbe mein kaun", "Dori, awaaz aur samundar", "Khel 2.4", "Khel 2.4 chuno", the raw film of 2.4, the Biology Living Book, Astra's seventeenth task. No verdict is in.
 
 ## Earlier (29 December 2026, 16:27): which kind is this
 

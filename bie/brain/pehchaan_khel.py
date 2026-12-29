@@ -150,6 +150,17 @@ def hukm(t: dict) -> list:
     return out
 
 
+def chauthai(point) -> int:
+    """Which quarter of a picture this point (percent) lies in: 0 top left, 1 top right, 2 bottom left, 3 bottom right."""
+    return (1 if point[0] > 50 else 0) + (2 if point[1] > 50 else 0)
+
+
+def tasveer_jaanch(t: dict, order: dict, at: dict) -> list:
+    """Does each quarter show its own kind? ``at``: {a kind's name: where a look at the picture found it}. What is said goes to the picture maker as it is."""
+    names, where = [ph.samooh(t)[k] for k in order["kaun"]], ("top left", "top right", "bottom left", "bottom right")
+    return [f"the {where[i]} quarter does not show {g['roop'].strip()}" for i, g in enumerate(names) if not at.get(g["naam"]) or chauthai(at[g["naam"]]) != i]
+
+
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     """The playable page; ``tasveeren``: {picture id: a data: address}."""
     html = (KHEL / "khel_duniya.html").read_text(encoding="utf-8")
