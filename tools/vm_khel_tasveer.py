@@ -79,6 +79,13 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
         found = vm_studio.maybe_json(args.from_run, name) or vm_studio.maybe_json(args.from_run, f"slips/{name}")
         if found:
             (source / name).write_text(json.dumps(found, ensure_ascii=False), encoding="utf-8")
+    for name in ("soch.json", "lines.md"):                     # the script's lines and what is to be seen on them: with these a chain's film is made on the game's own world
+        for at in (name, f"slips/{name}"):
+            try:
+                (source / name).write_bytes(vm_studio.read_bytes(args.from_run, at))
+                break
+            except Exception:                                   # a run that has none makes its games all the same
+                continue
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
     if not slips and not persons:
         raise RuntimeError("the run has no slip that asks for a picture (khel-dhaara.json, khel-jaal.json, khel-pehchaan.json, khel-sharir.json)")
@@ -109,4 +116,5 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
         again = set(why)
         if not left:
             break
-    summary.update(status="ok" if not left else "needs_fix", slips=report.get("slips", len(slips)), bane=report.get("bane", 0), pictures=drawn, problems=[f"{r['id']}: {'; '.join(r['problems'])}" for r in left], model=model)
+    summary.update(status="ok" if not left else "needs_fix", slips=report.get("slips", len(slips)), bane=report.get("bane", 0), pictures=drawn, problems=[f"{r['id']}: {'; '.join(r['problems'])}" for r in left], model=model,
+                   **({"film": {k: {x: v for x, v in r.items() if x != "baaki"} for k, r in report["film"].items()}} if report.get("film") else {}))

@@ -1,0 +1,501 @@
+"""A film of a chain, made by code from the diary its game is played on: the world waits for the word (29 December 2026).
+
+Why. A chain slip gives a game (``ghatna_khel``): every electron, every sack is one thing, and what happens is a diary that has been proved. The film of the same
+heading still asked an AI, line by line, what moves where in how many seconds, and code could only ask whether the screen had changed. TG-10 says that film, game and
+notes are made from one form of the meaning. Here the film is made from that diary. The form of the meaning (``soch``) says what is to be seen on which word; code
+
+1. finds which things of the world a line's words are (``Naam``): by the slip's own names, and by its witnesses: the slip says "PS I, line 5", so what line 5 calls
+   "doosra acceptor" is the place to which PS I gives. A name that is nothing of this world is said to be so, and the line waits for another world;
+2. turns what is to be seen into an ask of the diary (``maang``): a thing goes from here to there, a place is empty, a part is shut, a part stands;
+3. looks for the moments of the diary at which each ask is true, and lays the two clocks, the film's and the world's, on each other so that each comes true on its
+   word: in order, never back in time, at a pace an eye can follow, the same electron where the line says "wahi" (``ghadi``, a beam search). The times of the parts
+   are chosen by code in any case, so a part may be slower where that lets the lines be seen; who stops does not hang on them (``ghatna.pakka``);
+4. says where to look at each moment (``nazar``).
+
+What cannot be met is not hidden: ``baaki`` has each such line with its reason. ``jaanch`` reads the finished film back, line by line, from the diary at the film's
+own moments. No AI is asked, no picture is made: the picture is the game's. Nothing here knows a subject.
+
+Not an invention: laying events on words is what an animator does by hand with a dope sheet. What is new for BIE is that a proved run is bent to the voice, and the
+film's movements, its game's and its reasons are one thing."""
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+
+from . import ghatna_khel as gk
+from .saancha import ghatna
+from .sawaal import _plain
+
+KHEL = Path(__file__).resolve().parent / "khel"
+SCHEMA = "bie.ghatna-film/1"
+CHAAL = 0.45                                    # seconds of the world in one second of the film, when nothing asks for more: a trip of 2.4 s takes about five
+TEZ = 2.2                                       # and the most at which an eye still follows one thing
+DER = 0.9                                       # a thing has come this long after its word is begun
+KAAM = {"aana-jaana", "le jaana", "bharna-khaali", "pakadna-chhodna", "judna"}      # the kriya in which a thing goes somewhere
+CHHOTE = {"ki", "ka", "ke", "ko", "se", "par", "mein", "tak", "ek", "woh", "yeh", "wala", "wali", "wale", "aur", "apna", "apni", "apne", "hi", "bhi"}
+PAAS = {"beech", "sira", "sire", "kinara", "kinare", "upar", "neeche", "paas", "jagah", "taraf", "or", "andar", "bahar", "ghera", "ghere", "sab", "pura", "poora", "poori"}     # where at a thing, not which
+KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
+BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
+WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
+YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
+KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
+
+
+def shabd(name: str) -> list:
+    """The words of a name that say which thing it is ("kadi ka beech" is the kadi)."""
+    all_ = [w for w in _plain(name).split() if w not in CHHOTE and not KHAALI.fullmatch(w) and not BHARA.fullmatch(w)]
+    return [w for w in all_ if w not in PAAS] or all_
+
+
+class Naam:
+    """Which thing of the world a name in the form is: "=e⁻" (a thing), "@p700" (a place), "f3" (a part)."""
+
+    def __init__(self, p: dict, model: dict):
+        self.rows, self.seekha, self.p = [], {}, p
+        for k, r in p["cheez"].items():
+            self._add("=" + k, k, r.get("naam"))
+        for k, r in p["jagah"].items():
+            self._add("@" + k, k, r.get("naam"), r.get("kahan"))
+        for h, row in zip(model["hisse"], p["hisse"]):
+            self._add(h["id"], h["naam"], row.get("kahan") if isinstance(row.get("kahan"), str) else None)
+
+    def _add(self, id_, *names):
+        for n in names:
+            if n and shabd(n):
+                self.rows.append((id_, shabd(n)))
+
+    def kaun(self, name: str | None) -> set:
+        """The ids a name may stand for; empty when it is nothing of this world. The last word of a name says what it is: "PS II ka electron" is an electron."""
+        q = shabd(name or "")
+        if not q:
+            return set()
+        if tuple(q) in self.seekha:
+            return {self.seekha[tuple(q)]}
+        fit = [(id_, n) for id_, n in self.rows if set(n) <= set(q) or set(q) <= set(n)]
+        head = [(id_, n) for id_, n in fit if q[-1] in n]
+        best = max((len(set(n) & set(q)) for _, n in head or fit), default=0)
+        return {id_ for id_, n in head or fit if len(set(n) & set(q)) == best}
+
+    def apna(self, name: str | None) -> bool:
+        """Is it the thing itself, and not only something of it ("PS II wala acceptor" is not PS II)?"""
+        q = shabd(name or "")
+        return bool(q) and (tuple(q) in self.seekha or any(q[-1] in n for _, n in self.rows))
+
+    def seekho(self, name: str, id_: str) -> None:
+        self.seekha[tuple(shabd(name))] = id_
+
+
+def gawaah(p: dict, model: dict, naam: Naam, lines: list) -> dict:
+    """What the slip's witnesses teach: the part that is written from line n takes from here and gives there, so an unknown name in that line is the end that is not named. {the line's name: the id}."""
+    out = {}
+    for h, row in zip(model["hisse"], p["hisse"]):
+        m = re.fullmatch(r"\s*(\S+)\s+line\s+(\d+)\s*", str(row.get("srot") or ""))
+        if not m or len(h["leta"]) != 1 and len(h["deta"]) != 1:
+            continue
+        for pal in next((x["pal"] for x in lines if x["point"] == m[1] and x["n"] == int(m[2])), []):
+            what = {i[1:] for i in naam.kaun(pal.get("cheez")) if i[0] == "="}
+            ends = {side: [k for k in h[side] if ghatna._todo(k)[0] in what] for side in ("leta", "deta")}
+            if any(len(v) != 1 for v in ends.values()):
+                continue
+            a, b = ("@" + ghatna._todo(ends[side][0])[1] for side in ("leta", "deta"))
+            se, tak = naam.kaun(pal.get("se")), naam.kaun(pal.get("tak"))
+            if pal.get("tak") and not tak and se & {a, h["id"]}:
+                naam.seekho(pal["tak"], b)
+                out[pal["tak"]] = b
+            elif pal.get("se") and not se and tak & {b, h["id"]}:
+                naam.seekho(pal["se"], a)
+                out[pal["se"]] = a
+    return out
+
+
+# ---- what a line asks of the diary --------------------------------------------------------------------------------------
+def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
+    """A line's asks in the order spoken: {"kya": "safar" | "haal" | "band" | "kholo" | "dekho" | "nahi", "shabd", "u" (how far into the line its word is), ...}."""
+    out, text = [], _plain(line["bol"])
+    seats = {"@" + k: next(iter(r.get("seat") or r.get("hai") or {"": 0})) for k, r in p["jagah"].items()}
+    for pal in line["pal"]:
+        said = _plain(pal.get("shabd"))
+        at = text.find(said) if said else -1
+        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe")}
+        what, se, tak = naam.kaun(pal.get("cheez")), naam.kaun(pal.get("se")), naam.kaun(pal.get("tak"))
+        things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
+        see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
+        look = sorted(what | se | tak)
+        if not what:
+            out.append({**row, "kya": "nahi" if not (se | tak) else "dekho", "dekho": look, "kami": f"{pal.get('cheez')} is nothing of this world"})
+        elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] == "@"}):
+            f = min(parts) if parts else next((h["id"] for h in model["hisse"] if any("@" + ghatna._todo(k)[1] in what for k in h["leta"])), None)
+            out.append({**row, "kya": "band" if BAND.search(see + " " + text) else "kholo", "hissa": f, "dekho": [f]})
+        elif things and pal["kriya"] in KAAM and (se | tak):
+            place = lambda ids: {i for i in ids if i[0] != "="}
+            a, b = place(se), place(tak)
+            if "upar" in _plain(pal.get("tak")).split() and a & b:       # "se P700, tak P700 ke upar": it leaves
+                b = set()
+            elif a == b:
+                a = set()
+            if not a and not b:
+                out.append({**row, "kya": "dekho", "dekho": look})
+                continue
+            kai = 3 if KAI.search(f"{see} {_plain(pal.get('chuna'))} {text}") else 1
+            wahi = WAHI.search(text)
+            same = "wahi" if wahi and naam.kaun(wahi[1]) & things else "yeh" if YEH.search(text) else ""
+            adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n)]
+            out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})
+        elif pal["kriya"] == "mitna" and things:
+            maker = next((h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] == min(things)[1:] for k in h["deta"])), None)
+            out.append({**row, "kya": "haal", "hissa": maker, "haal": "ruka", "dekho": [maker]} if maker else {**row, "kya": "dekho", "dekho": look})
+        elif {i for i in what if i[0] == "@"} and (KHAALI.search(see) or BHARA.search(see)):
+            key = min(i for i in what if i[0] == "@")
+            out.append({**row, "kya": "haal", "key": f"{seats[key]}@{key[1:]}", "haal": "khaali" if KHAALI.search(see) else "bhara", "dekho": [key]})
+        else:
+            out.append({**row, "kya": "dekho", "dekho": look})
+    return out
+
+
+# ---- the diary, asked ------------------------------------------------------------------------------------------------
+def padaav(run) -> dict:
+    """{a thing's number: its stops in order, [where, from, till]}: where is a place ("@p700") or the part that has it in hand ("f3")."""
+    out = {n: [["@" + ghatna._todo(k)[1], -1.0, math.inf]] for k, row in run.shuru.items() for n in row.values()}
+    todo = sorted([(e["t0"], 1, e) for e in run.kaam] + [(e["t1"], 0, e) for e in run.kaam if e["k"] in ("do", "utaar")], key=lambda r: (r[0], r[1]))
+    def end(n, t):
+        if out.get(n):
+            out[n][-1][2] = min(out[n][-1][2], t)
+    for t, first, e in todo:                                         # what comes at the very moment it is taken on has been there
+        if not first:
+            out.setdefault(e["nag"], []).append(["@" + ghatna._todo(e["key"])[1], t, math.inf])
+        elif e["k"] == "kaam":
+            for n, _, _ in e["liya"]:
+                end(n, t)
+                out.setdefault(n, []).append([e["f"], t + 0.75, math.inf])
+            for n, _, at in e["bana"]:
+                if n not in {r[0] for r in e["liya"]}:
+                    out.setdefault(n, []).append([e["f"], at, math.inf])
+        elif e["k"] == "laad":
+            end(e["nag"], t)
+            out.setdefault(e["nag"], []).append([e["f"], e["t1"], math.inf])
+        elif e["k"] in ("do", "utaar", "kharch"):
+            end(e["nag"], t)
+        elif e["k"] == "aaya":
+            out.setdefault(e["nag"], []).append(["@" + ghatna._todo(e["key"])[1], t, math.inf])
+    return out
+
+
+def safar(run, stops: dict, ask: dict, model: dict) -> list:
+    """Every time a thing goes as asked: [(leaves, comes, its number (or theirs, when it is asked for again and again), how long it then stays)], by when it comes."""
+    a, b, out = set(ask["se"]), set(ask["tak"]), []
+    door = {k for h in model["hisse"] if h["id"] in b for k in ("@" + ghatna._todo(x)[1] for x in h["leta"])}       # to a part it has come when it is at its door
+    for n, rows in stops.items():
+        if run.nag[n] != ask["cheez"]:
+            continue
+        for j in range(1, len(rows)):
+            here = rows[j][0] in b or not b and rows[j - 1][0] in a
+            near = not here and rows[j][0] in door
+            if not here and not near:
+                continue
+            i = j - 1
+            while a and i >= 0 and rows[i][0] not in a:
+                i -= 1
+            if i < 0 or any(r[0] in b for r in rows[i + 1:j]):
+                continue
+            if rows[i][2] < math.inf and rows[j][1] < run.T - 0.5:
+                out.append((rows[i][2], rows[j][1], n, rows[j][2] - rows[j][1]))
+                if near:                       # it is just being handed over: a next line may still say that the seat is filled
+                    out.append((rows[i][2], rows[j - 1][2], n, 1.0))
+    out.sort(key=lambda r: r[1])
+    k = ask.get("kai", 1)
+    return [(out[i][0], out[i + k - 1][1], tuple(r[2] for r in out[i:i + k]), 1.0) for i in range(len(out) - k + 1) if len({r[2] for r in out[i:i + k]}) == k] if k > 1 else out
+
+
+def haal(run, ask: dict, stops: dict) -> list:
+    """Every stretch of time in which a state is true: [(from, till)]."""
+    if ask.get("hissa"):
+        return [(a, b) for a, b, *_ in run.ruka.get(ask["hissa"], []) if b - a > 0.4]
+    rows, out = run.levels.get(ask["key"]) or [[0.0, 0]], []
+    thing, place = ghatna._todo(ask["key"])
+    if ask["haal"] == "khaali":                                      # from when the last one leaves till the next comes, though that one be taken on at once
+        full, now = sorted((a, b) for n, v in stops.items() if run.nag[n] == thing for w, a, b in v if w == "@" + place), 0.0
+        for a, b in [*full, (run.T, run.T)]:
+            if a - now > 0.1:
+                out.append((now, a))
+            now = max(now, b)
+        return out
+    most = run.model["jagah"][place]["seat"].get(thing)
+    want = lambda n: n >= (most or 1)
+    for (t, n), after in zip(rows, [r[0] for r in rows[1:]] + [run.T]):
+        if want(n):
+            out = [*out[:-1], (out[-1][0], after)] if out and abs(out[-1][1] - t) < 1e-9 else [*out, (t, after)]
+    return [(a, b) for a, b in out if b - a > 0.1]
+
+
+# ---- the two clocks ----------------------------------------------------------------------------------------------------
+def _daam(df: float, dd: float) -> float:
+    """What it costs an eye that the world goes ``dd`` while the film goes ``df``: nothing at the world's own pace, more the longer it crawls or runs."""
+    if df <= 1e-6:
+        return 0.0 if dd <= 1e-6 else 50.0
+    r = dd / df
+    return abs(math.log((r + 0.06) / (CHAAL + 0.06))) * min(df, 8.0) / 4.0 + max(0.0, r - TEZ) * 4.0 * min(df, 3.0)
+
+
+CHHODA = 9.0                                    # an ask that is left out costs this
+
+
+def ghadi(model: dict, run, asks: list, f0: float, d0: float, *, beam: int = 80, khula: bool = False) -> dict:
+    """The asks laid on one run from a moment on: {"daam", "gaanth": [(film, world)], "mila": {ask's index: {...}}}. ``asks``: [{..., "kab": its word's moment, "ant": its line's end}].
+    ``khula``: the film begins here, so the world may be found at any moment of its first minute."""
+    stops = padaav(run)
+    paths = [(0.0, f0, d, ((f0, d),), {}, None, None) for d in ([d0] if not khula else [2.0 * k for k in range(20)])]      # cost, film, world, knots, found, a state that must last, the thing last seen
+    for i, ask in enumerate(asks):
+        if ask["kya"] not in ("safar", "haal"):
+            continue
+        cands = safar(run, stops, ask, model) if ask["kya"] == "safar" else haal(run, ask, stops)
+        nxt = []
+        for cost, f, d, knots, got, held, last in paths:
+            if held and (ask["n"] > held["n"] + 6):
+                held = None
+            nxt.append((cost + CHHODA, f, d, knots, got, held, last))
+            if ask["kya"] == "haal":
+                w = max(f + 0.05, ask["kab"])
+                for a, b in cands:
+                    if b < d + 0.1 or a > d + 60:
+                        continue
+                    more = 2.0 if run.band and b < run.T - 1.0 else 0.0      # of a world in which a part is shut a line says what comes of it, not what passes
+                    if held and not (held["ask"].get("key") == ask.get("key") and held["ask"]["haal"] != ask["haal"]) and a >= held["b"]:
+                        more = 8.0
+                    keep = {"b": b, "n": ask["n"], "ask": ask} if ask.get("key") else held
+                    for pace in (CHAAL, 0.2, 0.05):                  # it may have to last over some lines: then the world takes its time
+                        e = min(max(d + pace * (w - f), a + min(0.8, 0.4 * (b - a)), d), max(d, b - 0.12))        # what has just been taken up is still near
+                        nxt.append((cost + _daam(w - f, e - d) + more, w, e, (*knots, (w, e)), {**got, i: {"world": e, "film": w, "tak": b}}, keep, last))
+                continue
+            for a, b, nag, stay in cands:
+                if b < d + 0.15 or a > d + 45:
+                    continue
+                fb = min(ask["kab"] + DER, ask["ant"] - 0.05) if ask.get("kai", 1) == 1 else ask["ant"] - 0.15
+                fb, start = max(fb, f + 0.35), max(a, d)
+                fa = max(f + 0.02, fb - min(4.5 if ask.get("kai", 1) == 1 else 9.0, max(1.1, (b - start) / 1.05)))
+                more = (0.0 if a >= d else 0.1 if nag == last else 1.2) + (0.8 if stay < 0.5 else 0.0)     # what is taken on at once is not seen to have come
+                if ask["same"] and nag != last:
+                    more += 5.0 if ask["same"] == "wahi" else 0.7
+                left = held
+                if held and held["ask"].get("key"):
+                    place = "@" + ghatna._todo(held["ask"]["key"])[1]
+                    if held["ask"]["haal"] == "khaali" and place in ask["tak"] or held["ask"]["haal"] == "bhara" and place in ask["se"]:
+                        more += 0.0 if abs((b if held["ask"]["haal"] == "khaali" else a) - held["b"]) < 0.06 else 6.0        # the very one that ends it
+                        left = None
+                    elif b > held["b"] - 0.03:
+                        more += 8.0
+                        left = None
+                c = cost + _daam(fa - f, start - d) + max(0.0, (b - start) / max(0.2, fb - fa) - TEZ) * 4.0 + more
+                nxt.append((c, fb, b, (*knots, (fa, start), (fb, b)), {**got, i: {"world": b, "se": start, "film": fb, "film_se": fa, "nag": nag if isinstance(nag, tuple) else (nag,)}}, left, nag[-1] if isinstance(nag, tuple) else nag))
+        seen, paths = set(), []
+        for row in sorted(nxt, key=lambda r: r[0]):
+            key = (round(row[2], 1), row[6], None if row[5] is None else round(row[5]["b"], 1))
+            if key not in seen:
+                seen.add(key)
+                paths.append(row)
+            if len(paths) == beam:
+                break
+    cost, f, d, knots, got, held, last = min(paths, key=lambda r: r[0])
+    return {"daam": cost, "gaanth": list(knots), "mila": got, "f": f, "d": d}
+
+
+def _tez(model: dict) -> list:
+    """The times the parts may be given: all as chosen, one of them slower, or two. A place that must stay empty over four lines wants the part that fills it slow."""
+    ids, by = [h["id"] for h in model["hisse"]], (1.5, 2.2, 3.5)
+    return [{}, *[{a: x} for x in by for a in ids], *([{a: x, b: y} for i, a in enumerate(ids) for b in ids[i + 1:] for x in by for y in by] if len(ids) <= 5 else [])]
+
+
+def samay(lines: list, sec=None) -> list:
+    """When each line is said: [(from, till)]. ``sec``: {line's index: the voice's own length}; else about 0.31 s a word and 1.4 s more, as measured on BIE's films."""
+    out, t = [], 0.0
+    for i, line in enumerate(lines):
+        long = (sec or {}).get(i) or 0.307 * len(line["bol"].split()) + 1.44
+        out.append((round(t, 2), round(t + long, 2)))
+        t += long
+    return out
+
+
+def script(soch: dict, lines_md: str, points) -> list:
+    """A run's lines of these teaching points, in the order spoken, each with what is to be seen on which word: from its ``soch.json`` and its ``lines.md``."""
+    out = []
+    for film, row in (soch.get("films") or {}).items():
+        part = re.search(rf"^== {re.escape(film)}\b.*?$(.*?)(?=^== |\Z)", lines_md, re.M | re.S)
+        said = {int(m[1]): (m[2], m[3].strip()) for m in re.finditer(r"^(\d+)\. \[(\S+)\] (.*)$", part[1] if part else "", re.M)}
+        out += [{"point": said[x["n"]][0], "n": x["n"], "bol": said[x["n"]][1], "pal": x.get("pal") or []} for x in row.get("lines") or [] if said.get(x["n"], ("",))[0] in points]
+    return out
+
+
+def ginti(film: dict) -> dict:
+    """{"lines", "poori": lines of which all is seen, "aadhi", "nahi": lines of which nothing is}: what this world carries of the script."""
+    by = {}
+    for i, a in enumerate(film["asks"]):
+        by.setdefault(a["n"], []).append(a["kya"] != "nahi" and not a.get("kami") and (a["kya"] not in ("safar", "haal") or i in film["mila"]))
+    poori = sum(all(v) for v in by.values())
+    return {"lines": len(film["lines"]), "poori": poori, "aadhi": sum(any(v) for v in by.values()) - poori, "nahi": sum(not any(v) for v in by.values())}
+
+
+def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None) -> dict:
+    """The film as data. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
+    the second of its line at which the voice says a word (None: it does not)."""
+    p = gk.ek_ling(p)
+    model = ghatna.se_parchi(p)
+    naam = Naam(p, model)
+    known = gawaah(p, model, naam, lines)
+    when, asks = when or samay(lines, sec), []
+    for i, line in enumerate(lines):
+        a, b = when[i]
+        for ask in maang(p, model, naam, line):
+            at = kab(i, ask["shabd"]) if kab else None
+            asks.append({**ask, "n": i, "kab": round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2), "ant": b})
+    parts, shut = [[]], None                                         # a part that is shut or opened begins another run
+    for i, ask in enumerate(asks):
+        if ask["kya"] in ("band", "kholo") and (ask["hissa"] == shut) == (ask["kya"] == "band"):       # it is shut already, or was never shut
+            ask["kya"] = "dekho"
+        if ask["kya"] in ("band", "kholo"):
+            shut = ask["hissa"] if ask["kya"] == "band" else None
+            parts.append([i])
+        else:
+            parts[-1].append(i)
+    best = None
+    for tez in _tez(model):
+        got = _ek_tez(model, asks, parts, tez, when)
+        if best is None or got["daam"] < best["daam"] - (0.0 if tez else -1e-9):
+            best = got
+    names = {}                                                       # the word the voice uses for a thing stands on the screen, not the slip's
+    for said, id_ in known.items():
+        names.setdefault(id_, said)
+    film = {"schema": SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
+            "gaanth": best["gaanth"], "runs": best["runs"], "tez": best["tez"], "daam": round(best["daam"], 2), "seekha": known, "naye_naam": names}
+    film["nazar"] = nazar(p, model, asks, best["mila"], when)
+    film["baaki"] = [{"n": lines[a["n"]]["n"], "point": lines[a["n"]]["point"], "shabd": a["shabd"], "kyun": a.get("kami") or "no moment of the world fits here"}
+                     for i, a in enumerate(asks) if a["kya"] == "nahi" or a.get("kami") or a["kya"] in ("safar", "haal") and i not in best["mila"]]
+    film["asks"], film["mila"] = asks, best["mila"]
+    return film
+
+
+def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list) -> dict:
+    """The film with the parts at one choice of their times: each stretch between two shuttings is one run; a run with a part shut is the same as the one before up to that moment."""
+    f = d = total = 0.0
+    band, was, knots, runs, mila = None, (None, 0.0), [], {}, {}
+    for k, group in enumerate(parts):
+        long = max(90.0, 0.8 * (when[-1][1] - f) + 45.0)             # of the world, for what is left of the film
+        if k:
+            head = asks[group[0]]
+            at = max(f + 0.05, head["kab"])
+            d, f = d + CHAAL * (at - f), at
+            band = head["hissa"] if head["kya"] == "band" else None
+            mila[group[0]] = {"world": d, "film": f}
+        if k and band is None:                                       # opened again: the same run goes on, with its part at work from now on
+            run = ghatna.chalao(model, tez=tez, band=was[0], band_se=was[1], kholo=d, T=d + long)
+        else:
+            run = ghatna.chalao(model, tez=tez, T=d + long) if band is None else ghatna.chalao(model, tez=tez, band=band, band_se=d, T=d + long)
+            was = (band, d)
+        name = f"r{k}"
+        runs[name] = run
+        idx = {n: i for n, i in enumerate(group)}
+        got = ghadi(model, run, [asks[i] for i in group], f, d, khula=not k)
+        total += got["daam"]
+        knots += [[round(a, 2), round(b, 3), name] for a, b in got["gaanth"]]
+        mila.update({idx[n]: v for n, v in got["mila"].items()})
+        f, d = got["f"], got["d"]
+    end = when[-1][1]
+    knots.append([round(end, 2), round(d + CHAAL * max(0.0, end - f), 3), name])
+    return {"daam": total, "gaanth": knots, "runs": runs, "tez": tez, "mila": mila}
+
+
+# ---- where to look -------------------------------------------------------------------------------------------------------
+def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
+    """The eye's rows in order: {"a" (film), "dekho": ids, "nag", "nishan": [[id, mark]], "naam": the ids whose names stand from now on}. A question of the voice is looked at, not answered."""
+    out, shut, named = [], None, []
+    for i, ask in enumerate(asks):
+        got, marks = mila.get(i) or {}, []
+        if ask["kya"] == "band":
+            shut = ask["hissa"]
+        elif ask["kya"] == "kholo":
+            shut = None
+        if shut:
+            marks.append([shut, "band"])
+        if ask["kya"] == "haal" and got:
+            marks.append([ask["hissa"], "ruka"] if ask.get("hissa") else ["@" + ghatna._todo(ask["key"])[1], ask["haal"]])
+        ids = [x for x in ask.get("dekho") or [] if x[0] != "="]
+        named += [x for x in ids if x not in named]
+        begin = min(ask["kab"], got.get("film_se", 1e9)) - 0.35
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"]})
+    return out
+
+
+def jaanch(film: dict, model: dict) -> list:
+    """The finished film read back at its own moments, from the diary alone: is what each line asked for true when it is said? What is not, in words."""
+    out = []
+    def world(f):
+        rows = film["gaanth"]
+        for (a, x, r), (b, y, _) in zip(rows, rows[1:]):
+            if a - 0.01 <= f <= b + 0.01 and b > a:                  # up to where a part is shut both runs are one
+                return x + (y - x) * min(1.0, max(0.0, (f - a) / (b - a))), r
+        return rows[-1][1], rows[-1][2]
+    for (a, x, r), (b, y, s) in zip(film["gaanth"], film["gaanth"][1:]):
+        if b < a - 1e-6 or r == s and y < x - 1e-6:
+            out.append(f"at {a} s the world goes back in time")
+        elif r == s and b - a > 0.2 and (y - x) / (b - a) > TEZ + 0.9:
+            out.append(f"from {a} to {b} s the world runs at {(y - x) / (b - a):.1f}: no eye follows")
+    for i, ask in enumerate(film["asks"]):
+        got = film["mila"].get(i)
+        if not got or ask["kya"] not in ("safar", "haal"):
+            continue
+        t, r = world(got["film"])
+        run = film["runs"][r]
+        if ask["kya"] == "safar":
+            if not any(abs(b - t) < 0.12 and (n if isinstance(n, tuple) else (n,)) == tuple(got["nag"]) for _, b, n, _ in safar(run, padaav(run), ask, model)):
+                out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: nothing has come at that moment")
+            if got["film"] > ask["ant"] + 0.4:
+                out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: it comes {got['film'] - ask['ant']:.1f} s after the line has ended")
+        elif not any(a - 0.05 <= t <= b + 0.05 for a, b in haal(run, ask, padaav(run))):
+            out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: it is not {ask['haal']} at that moment")
+    return out
+
+
+def _khel(p: dict, film: dict, world: dict | None) -> dict:
+    """The game's data with the film's own runs on it: what the stage draws."""
+    game = gk.banao(p, kitne=1)
+    game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
+    game["manch"] = gk.manch(game, world)
+    return {k: v for k, v in game.items() if k != "kadam"}
+
+
+def code(kinds) -> str:
+    """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
+    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
+
+
+def for_player(row: dict, sentences: list) -> dict:
+    """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's]}; ``sentences`` carry their
+    voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
+    when, t = [], 0.0
+    for s in sentences:
+        when.append((round(t, 2), round(t + float(s["dur"]), 2)))
+        t += float(s["dur"]) + float(s.get("after") if s.get("after") is not None else 0.45)
+    p = row["parchi"]
+    lines = [{"point": row.get("point") or p.get("point"), "n": i + 1, "bol": str(s["text"]), "pal": pal or []} for i, (s, pal) in enumerate(zip(sentences, row["pal"]))]
+
+    def kab(i, word):
+        text, long = sentences[i]["text"], float(sentences[i]["dur"])
+        at = str(text).lower().find(str(word or "").lower()) if word else -1
+        return None if at < 0 else min(long - 0.3, text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long)
+    film = banao(p, lines, when=when, kab=kab)
+    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki")}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p)))}
+
+
+def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
+    """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
+    game = _khel(p, film, world)
+    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki")}
+    html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
+    fill = {"/*__JS__*/": code([game["duniya"]]),
+            "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+    for mark, said in fill.items():
+        if html.count(mark) != 1:
+            raise gk.KhelError(f"the page has no place {mark}")
+        html = html.replace(mark, said)
+    Path(out).write_text(html, encoding="utf-8")
+    return {"size": len(html), "s": film["lines"][-1]["b"]}

@@ -2898,6 +2898,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     line from BIE's autodub, shown under the film while the voice stays Hinglish (Navin, 29 November 2026: "neeche jo
     subtitles likhe aa rahe hai wo english mein ho")."""
     take_molecules(film)
+    from . import ghatna_film
     from .studio_voice import gaps
     shots, lines = [], []
     steps = steps or {}         # E2: {shot id: [picture data URI per state]}, the first the shot's own picture
@@ -3079,6 +3080,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
+                      # a chain's world: the diary of its game, bent to this voice (bie/brain/ghatna_film.py)
+                      **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences)} if shot.get("ghatna") else {}),
                       **({"whole": True} if shot.get("whole") else {}),
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
@@ -3091,6 +3094,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     if used:
         from . import vastu
         data["vastu"] = vastu.cards_of(used)
+    living = [s["ghatna"]["g"] for s in shots if s.get("ghatna") and s["ghatna"]["g"]["duniya"] == "jeeti"]
+    if living:                                          # what a world of carts and shops is drawn with is BIE's own
+        from . import jeeti
+        data["ghatna_saaman"] = jeeti.saaman(living)
     return with_cupboard(data, formulas)
 
 
