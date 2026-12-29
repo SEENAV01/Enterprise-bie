@@ -11,7 +11,7 @@ Updated: 29 December 2026, 14:25 (one thing of many pieces: waves, sound, heat a
 - **The missing step between a slip and its game (IMPLEMENTED, in no job yet):** `tools/khel_tasveer` draws the picture a slip orders, finds its places and makes the page. To run it on the studio machine a new step must be allowed there: Navin's to decide.
 - **Tried by Claude:** three slips of our own (a washing line, air in a tube, two bars in a furnace); their three pictures were ordered by code and came right the first time; eleven steps played and looked at. "Dori, awaaz aur samundar" is with Navin. Claude's samples, not BIE output.
 - **Limits:** along one line only (no ripples on a pond); sea waves only when long; places on the pictures were given by Claude's eye, not yet by the studio's eyes; no film uses it.
-- **#654 merged, its gates are green; #655 is waiting for its gates** (one was red for a missing library, mended at 13:42).
+- **#655 merged at 15:02**, all its gates green (one had been red for a missing library, mended at 13:42). Next on the writer's side: 11.10.1's form again at low effort, to see what a heading's form costs.
 - **With Navin:** "Dori, awaaz aur samundar", "Kaunsa hissa band hai", "Khel 2.4", "Khel 2.4 chuno", the raw film of 2.4, the Biology Living Book, Astra's sixteenth task. No verdict is in.
 
 ## Earlier (29 December 2026, 12:35): the first Biology form with a graph and no motion
