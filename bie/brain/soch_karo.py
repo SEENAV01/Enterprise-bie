@@ -391,6 +391,10 @@ def card_suchi() -> str:
     return "\n".join(out)
 
 
+KISKI_CURVE = "a curve draws the motion of its kiska: say whose each curve is"
+BINDU_DO = ": give its points in gati_aur, and name them for it in kiska"
+
+
 def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     """What is missing or wrong in the things a film's measuring worlds are said to hold."""
     from .saancha import gati
@@ -431,7 +435,7 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
                 near = dict(model, gati={whose: model["gati"][whose]}) if model and whose in (model.get("gati") or {}) else model
                 out += [f"saamaan: {w}: {y}" for y in off_the_model({x["naam"]: world[x["naam"]]}, near)]
         except KeyError as exc:
-            out.append(f"saamaan: {w}: " + ("a curve draws the motion of its kiska: say whose each curve is, or give its points (gati_aur) and name them in kiska" if exc.args == ("gati",) else f"{exc} is missing"))
+            out.append(f"saamaan: {w}: " + (KISKI_CURVE + ("" if model else BINDU_DO) if exc.args == ("gati",) else f"{exc} is missing"))
         except (TypeError, ValueError, StopIteration, AttributeError) as exc:
             out.append(f"saamaan: {w}: {exc}")
     return out
@@ -609,7 +613,7 @@ def kharab(soch_form: dict, things: list, model: dict | None) -> dict:
         try:
             vastu.things(soch_film.duniya(_things(soch_form, these), model))
         except (KeyError, TypeError, ValueError, StopIteration, AttributeError, IndexError) as exc:
-            return "a curve draws the motion of its kiska: say whose each curve is, or give its points (gati_aur) and name them in kiska" if isinstance(exc, KeyError) and exc.args == ("gati",) else f"{exc} is missing" if isinstance(exc, KeyError) else f"{exc}"
+            return KISKI_CURVE if isinstance(exc, KeyError) and exc.args == ("gati",) else f"{exc} is missing" if isinstance(exc, KeyError) else f"{exc}"
         return ""
     def without(these, naam):
         gone = {naam}
