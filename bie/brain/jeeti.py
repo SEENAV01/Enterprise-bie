@@ -171,10 +171,10 @@ def chaal(frames: int = 24) -> dict:
     def between(p, q, u):
         near = lambda x, y, k: y + 360 * round((x - y) / 360) if k % 3 == 2 else y
         return [round(x + (near(x, y, k) - x) * u, 4) for k, (x, y) in enumerate(zip(p, q))]
-    begin, out = shape(rows[a]), []
+    out = []
     for i in range(frames):                                          # its end is led into its beginning, so that it goes round
         u = i / frames
-        out.append(between(shape(rows[round(a + whole * u)]), between(shape(rows[round(a - whole * (1 - u))]), begin, 0) if a >= whole else begin, max(0.0, (u - 0.7) / 0.3)))
+        out.append(between(shape(rows[round(a + whole * u)]), shape(rows[round(a - whole * (1 - u))]), max(0.0, (u - 0.7) / 0.3)))
     stand = sd.tasveer(sharir.chalao(dict(was, kaam=[{"kya": "khada", "der": 0.3}])), fps=30)["fr"][0]
     return {"ang": d["ang"], "lamba": {k: round(v / h, 4) for k, v in d["lamba"].items()}, "takhna": round(d["takhna"] / h, 4), "kadam": round((rows[b][thigh] - rows[a][thigh]) / h, 4), "fr": out, "khada": shape(stand)}
 
@@ -183,6 +183,7 @@ def chaal(frames: int = 24) -> dict:
 W, H = 40.0, 25.0                               # metres: as wide and as deep as one look takes in
 PANKTI = ((7.7, 9.9, 8.95), (17.25, 19.6, 18.55))       # each row of the world: where its houses stand, the way out, the way back
 GHAR_X = (5.2, 19.0, 33.0)                      # the first row, from left to right; the second comes back
+JAGAHEN, CHEEZEIN = ("khet", "shed", "godaam", "dukaan", "ghar"), ("bori", "thaila")      # what a slip may ask for
 LAMBAI = {"bailgaadi": 6.6, "truck": 6.4, "tempo": 4.4, "paidal": 1.15}
 HAANKNE = {"bailgaadi": "kisaan", "truck": "mazdoor", "tempo": "mazdoor"}
 
@@ -200,10 +201,9 @@ def naksha(game: dict) -> dict:
     if set(order) != set(jagah):
         raise JeetiError(f"not one way through all its places: {', '.join(sorted(set(jagah) - set(order)))} stand off it")
     houses = [n for n in order if jagah[n].get("roop")]
-    known = {"khet", *SAAMAAN}
-    bad = [str(jagah[n]["roop"]) for n in houses if jagah[n]["roop"] not in known] + [str(h.get("roop")) for h in hisse if h.get("gaadi") and h.get("roop") not in LAMBAI]
+    bad = [str(jagah[n]["roop"]) for n in houses if jagah[n]["roop"] not in JAGAHEN] + [str(h.get("roop")) for h in hisse if h.get("gaadi") and h.get("roop") not in LAMBAI] + [str(c.get("roop")) for c in game["cheez"].values() if c.get("roop") not in CHEEZEIN]
     if bad:
-        raise JeetiError(f"BIE keeps no such thing yet: {', '.join(bad)}")
+        raise JeetiError(f"BIE keeps no such thing yet: {', '.join(bad)}; it has {', '.join([*JAGAHEN, *LAMBAI, *CHEEZEIN])}")
     if not 3 <= len(houses) <= 5:
         raise JeetiError(f"{len(houses)} places with houses of their own; a world holds three to five")
     out = {"W": W, "H": H, "ghar": {}, "jagah": {}, "gaadi": {}, "hissa": {}}
@@ -229,7 +229,7 @@ def naksha(game: dict) -> dict:
                 x0, y = g["x"] + 0.4, g["y"] + 0.35
                 spots[thing] = [[round(x0 + (i % 4) * step, 2), round(y - 0.55 * (i // 4), 2)] for i in range(n)]
             elif jagah[name].get("kahan") == "taak":
-                wide, tall = g["m"], g["m"] * 1.0
+                wide = g["m"]
                 spots[thing] = [[round(g["x"] - wide / 2 + wide * (0.2 + 0.42 * (i + 0.5) / n), 2), round(g["y"] - 1.24, 2)] for i in range(n)]
             elif g["pankti"] == 1 and name != near or g["roop"] == "ghar":
                 x0 = g["x"] + g["m"] / 2 + 0.45

@@ -398,14 +398,14 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
     parts = [f for f in sab if next(h["naam"] for h in model["hisse"] if h["id"] == f) not in never]
     if len(parts) < 3:
         raise KhelError(f"{len(parts)} parts that can be shut; a choice needs three")
-    runs, ruka, order, loose = {}, {}, {}, []
+    runs, ruka, loose = {}, {}, []
     for f in parts:
         try:
             got = ghatna.pakka(model, f)
         except ghatna.Galat as exc:
             loose.append(str(exc))
             continue
-        runs[f], ruka[f], order[f] = ghatna.ruki_duniya(model, f), got["ruka"], got["pehla"]
+        runs[f], ruka[f] = ghatna.ruki_duniya(model, f), got
         bad = ghatna.sach(runs[f])
         if bad:
             raise KhelError(bad[0])

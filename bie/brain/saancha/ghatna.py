@@ -324,8 +324,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
             moved = True
-        if any(e["k"] not in ("jaana", "lautna") or e["f"] not in golgol for e in out.kaam[seen:]):      # one that only goes round, as it always does, keeps no world awake
-            last = i
+        last = max([last, *[round((e["t1"] or e["t0"]) / DT) for e in out.kaam[seen:] if e["k"] not in ("jaana", "lautna") or e["f"] not in golgol]])      # one that only goes round, as it always does, keeps no world awake
         seen = len(out.kaam)
         if T is None and i - last > tick(chup) and i * DT > band_se + chup:
             break
@@ -490,18 +489,14 @@ def bekaar(model: dict, run: Diary) -> dict:
 
 
 def pakka(model: dict, band: str) -> dict:
-    """Who stops, and in what order, as far as it does not hang on the times code has chosen: {"ruka": {part: when}, "pehla": the first to stop, or None when that hangs on them}."""
-    ids = [h["id"] for h in model["hisse"]]
+    """Who stops, and when, as ``kaun_ruka`` says it: Galat when who stops hangs on the times code has chosen (every part once nearly twice as fast, and once as slow)."""
     base = kaun_ruka(model, band)
-    firsts = {min(base, key=base.get)} if base else set()
-    for n, f in enumerate(ids):
+    for f in [h["id"] for h in model["hisse"]]:
         for by in (0.55, 1.8):
             got = kaun_ruka(model, band, tez={f: by})
             if set(got) != set(base):
                 raise Galat(f"who stops when {band} is shut hangs on how long {f} takes: {sorted(base)} or {sorted(got)}")
-            if got:
-                firsts.add(min(got, key=got.get))
-    return {"ruka": base, "pehla": firsts.pop() if len(firsts) == 1 else None}
+    return base
 
 
 def ant_ki_wajah(run: Diary, f: str) -> list:

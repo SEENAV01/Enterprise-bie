@@ -100,16 +100,26 @@ THE TEACHING POINTS, each with its lines and its row of the form:
 WRITE one file for each film in {work}: {files}; each {{"schema": "bie.khel-parchi-heading/1", "khel": [one entry for each of its teaching points above]}}. Then reply DONE."""
 
 DHAARA = """A CHAIN. When the point is how one thing hands on to the next (a chain of carriers, a road through organs, a cycle, a supply line, a relay of signals), the
-question is not a number but "what stops when this part is shut, and why?" Then write THIS slip instead, for the same teaching point. Code runs the chain, shuts each part,
-asks the child which others will stop, hides a shut part for him to find by what piles up and what runs dry, says why from the chain itself, and orders the picture.
+question is not a number but "what stops when this part is shut, and why?" Then write THIS slip instead, for the same teaching point. Code runs the chain thing by thing, shuts
+each part, asks the child how every other one will fare (it goes on, it stops with nothing to work on, it stops with no room), hides a shut part for him to find, tells why as a
+string of events (each sentence with its own event: "PC ne ek electron le liya. Ab PC ko yeh PS I ko dena hai. Lekin PS I band hai."), and orders the picture.
 {{"schema": "bie.dhaara-parchi/1", "point", "naam": "<a few words>", "drishya": "<the scene in one English line: what is seen, from where, what stands left to right>",
- "cheez": {{"H⁺": {{"nishan": "<what is written on it, or empty>", "rang": "red"}}}},          the kinds of thing, by the name the voice says
+ "cheez": {{"H⁺": {{"nishan": "<what is written on it, or empty>", "rang": "red"}}}},          the kinds of thing, by the name the voice says; "naam"? when it is said otherwise than
+   written (e⁻: "electron"), "bahut"? its plural (bori: "boriyan"), "ling"? "f" when it is feminine
  "jagah": {{"<key>": {{"naam": "<on the screen>", "kahan": "<its name on the picture>", "roop": "<how it looks, in English>", "hai": {{"H⁺": 2}}, "seat": {{"e⁻": 4}}, "chhota": true}}}},
    where things are: hai is how many are drawn there at the start (0 for what only comes there), seat how many it can hold when it cannot hold any number, chhota for a small
-   carrier; a place without kahan is not drawn (what goes away). All the seats together hold clearly less than the first store gives.
+   carrier; a place without kahan is not drawn (what goes away). All the seats together hold clearly less than the first store gives. "par"?: true when one says "counter par" and
+   not "mein"; "tirchha"? the name before mein, se and ka when more of it bends than its " ka " ("Dukaan ka store" is bent by code), "ling"? for a place and a part too.
  "hisse": [{{"naam", "kahan", "roop", "leta": {{"H₂O@lumen": 2}}, "deta": {{"H⁺@lumen": 4}}, "kab"?: {{"kya": "Ca²⁺@cell", "se": ">", "itna": 5}}, "kam_zyada"?: "<why the turn does not balance>", "srot"}}],
    three to seven parts, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only
    while something is many (>) or few (<) there. Its picture is one thing with an edge of its own that touches the places it carries between.
+   One that GOES from place to place (a cart, a blood cell) has no kahan but "gaadi": {{"kitni": <1 to 4 of them>, "bhaar": <1 to 6 things on one>, "rukti": <does it wait till it is
+   loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
+   nothing: "chalata": ["<their naam>"]. "band_nahi": true: never shut itself, only asked how it fares (the families at the end). Name exactly what stops: a heart beats on when the
+   cells take no oxygen.
+ "duniya"?: "jeeti": when it can all be seen with bare eyes (grain from a field to a home), it is played as a living world: carts, lorries and people go about, no picture is
+   ordered. Then every place has "roop" and no kahan ("paas": "<another place's key>" when it is a corner of that one), every mover and every thing too, from these alone:
+   places {jagahen}; movers {gaadiyan}; things {cheezein}. If any is missing among them, leave duniya out.
  "sach": [{{"kya": "H⁺@lumen", "hota": "badhta", "ghatta" or "utna hi", "srot"}}],           what the script or the book says has grown or fallen in the end
  "ruke"?: [{{"band": "<a part>", "ruka": ["<parts that stop>"], "chala": ["<parts that go on>"], "srot"}}]}}      only what the script or the book itself says of it
 srot: "<teaching point> line <n>", a line that speaks of that very part or thing, or "kitab: <where>". No rate, no time, no unit: the book gives none, code sets them and never
@@ -196,7 +206,7 @@ def rows_of(thought: dict, points: dict, texts: dict, only=()) -> dict:
 
 
 def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
-    from bie.brain import khel_parchi
+    from bie.brain import jeeti, khel_parchi
     from bie.brain.saancha import gati, padarth
     example = [json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / f"{n}_namuna.json").read_text(encoding="utf-8")) for n in ("parchi", "chunav")]
     said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
@@ -214,7 +224,7 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     if SHARIR_KI_BAAT.search(said):
         body = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "sharir_namuna.json").read_text(encoding="utf-8"))
         sharir = SHARIR.format(farsh=", ".join(padarth.FARSH), kisse=" | ".join(f'"{k}"' for k in padarth.RAGAD), example=json.dumps(body, ensure_ascii=False, separators=(",", ":")))
-    return TASK.format(jaal=jaal, pehchaan=pehchaan, sharir=sharir, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    return TASK.format(jaal=jaal, pehchaan=pehchaan, sharir=sharir, dhaara=DHAARA.format(jagahen=", ".join(jeeti.JAGAHEN), gaadiyan=", ".join(jeeti.LAMBAI), cheezein=", ".join(jeeti.CHEEZEIN), example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 

@@ -360,6 +360,9 @@ def hukm(p: dict, game: dict | None = None) -> str:
     at_once: dict = {}
     for key, n in ghatna_khel._jagahen(game or ghatna_khel.banao(p)).items():      # the most that stand there at any moment of any run, or can
         at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + n
+    for h in p["hisse"]:
+        for key in [*h["leta"], *h["deta"]] if h.get("gaadi") else []:       # those that go stand there too, each as wide as three things
+            at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + 6
     rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota")]
     small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota")]
     touch = _chhuta(p)
