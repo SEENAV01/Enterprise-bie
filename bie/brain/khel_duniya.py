@@ -757,7 +757,8 @@ def page(forms: list, out: Path, *, n: int = 16, seed: int = 1, kicker: str = ""
     if any("khulna" in c for c in cards.values()):
         raise DuniyaError("a picture that opens and closes is drawn by the film's player only")
     here = HERE / "khel"
-    html = (here / "khel_duniya.html").read_text(encoding="utf-8")
+    from . import aksar
+    html = aksar.bharo((here / "khel_duniya.html").read_text(encoding="utf-8"))
     fill = {"/*__ENGINE__*/": engine_js(), "/*__JS__*/": (here / "khel_duniya.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"duniya": pack, "cards": cards, "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():

@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from . import aksar
 from .saancha import pehchaan as ph
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -163,7 +164,7 @@ def tasveer_jaanch(t: dict, order: dict, at: dict) -> list:
 
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     """The playable page; ``tasveeren``: {picture id: a data: address}."""
-    html = (KHEL / "khel_duniya.html").read_text(encoding="utf-8")
+    html = aksar.bharo((KHEL / "khel_duniya.html").read_text(encoding="utf-8"))
     need = {g["tasveer"] for k in khel for g in k["samooh"] if g["tasveer"]}
     fill = {"/*__ENGINE__*/": (KHEL / "pehchaan.css.js").read_text(encoding="utf-8"), "/*__JS__*/": (KHEL / "pehchaan_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": khel, "tasveer": {k: tasveeren[k] for k in need}, "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}

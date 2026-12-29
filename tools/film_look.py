@@ -128,6 +128,8 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
   if (typeof TH !== 'undefined' && TH) TH.order.forEach(it => { if (!it.g || (it.now.dikhe != null && it.now.dikhe <= 0)) return;
     const d = it.g.innerHTML; if (it._seen !== undefined && it._seen !== d) badal = 1; it._seen = d;
     if (it.pop || (Object.keys(it.tw).length && it.g.querySelector('foreignObject'))) badal = 1; });        // a wall moved in a picture is not in the drawing's text
+  // a chain's world is drawn on one canvas: it says itself whether anything in the eye's reach has gone somewhere (bie/brain/khel/ghatna_film.js)
+  if (typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.badla(GH.f)) badal = 1;
   return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks

@@ -19,5 +19,9 @@ window.GHATNA_FILM = (g, F, PACK) => {
     if (!cam) cam = want; else { cam.k *= Math.pow(want.k / cam.k, e); cam.x += (want.x - cam.x) * e; cam.y += (want.y - cam.y) * e; cam = hadd(cam); }
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); const names = {}; for (const id of row ? row.naam : []) names[id] = naam(id);
     M.draw(c, K, at.t, {now, k: cam.k, x: cam.x, y: cam.y, W, H, D, marks: row ? row.nishan : [], ank: {}, teer: null, nag: row && row.nag.length ? new Set(row.nag) : null, saath: null, shak: null, bada: Math.max(1, Math.min(2, W / 1050)), chuna: row && row.kya === 'dekho' && row.dekho.length === 1 && row.dekho[0][0] === 'f' ? row.dekho[0] : null, naam: names}); }
-  return {M, kaal, duniya, paint};
+  // has anything within the eye's reach gone somewhere since this was last asked, or the eye itself? (tools/film_look.py: a picture drawn on a canvas tells nothing of it. What only shimmers is not counted)
+  let pehle = null; function badla(f) { if (!cam) return 0; const at = duniya(f), K = kaal(at.r), ab = {cam: {...cam}, at: {}}; for (const n of K.nags) { const b = M.nagBox(n, K, at.t); if (b) ab.at[n] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; } for (const f2 in g.manch.gaadi || {}) K.gaadi[f2].forEach((_, i) => { const b = M.ekDabba ? M.ekDabba(f2, i, K, at.t) : null; if (b) ab.at[f2 + '#' + i] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; });
+    const p = pehle, px = 6 / cam.k, mein = q => Math.abs(q[0] - cam.x) < W / 2 / cam.k && Math.abs(q[1] - cam.y) < H / 2 / cam.k; pehle = ab; if (!p) return 0; if (Math.abs(ab.cam.k / p.cam.k - 1) > .01 || Math.hypot(ab.cam.x - p.cam.x, ab.cam.y - p.cam.y) > px) return 1;
+    for (const n of new Set([...Object.keys(ab.at), ...Object.keys(p.at)])) { const a = ab.at[n], b = p.at[n]; if ((!a || !b) ? mein(a || b) : (mein(a) || mein(b)) && Math.hypot(a[0] - b[0], a[1] - b[1]) > px) return 1; } return 0; }
+  return {M, kaal, duniya, paint, badla};
 };
