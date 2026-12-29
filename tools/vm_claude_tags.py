@@ -444,6 +444,25 @@ def read_chhaya(work: Path, films: list) -> tuple:
     return kosh, parts, thought, problems
 
 
+def saamaan_kosh(kosh, thought: dict):
+    """The kosh with every thing of the measuring worlds that the writer listed only in a film's ``saamaan``: it is drawn by code from its card, and
+    is known by that list. (11.6, 29 December 2026: told that an arrow stood nowhere, he listed it, and was then told seven times that the kosh
+    did not know it; the rounds ran out on it and three games were never asked.)"""
+    from bie.brain import vastu
+    if not isinstance(kosh, dict) or not isinstance(kosh.get("vastu_kosh"), list):
+        return kosh
+    seen, more, cards, worlds = {str(t.get("naam") or "").strip() for t in kosh["vastu_kosh"] if isinstance(t, dict)}, [], vastu.cards(), {str(w.get("naam") or "") for w in kosh.get("duniya") or [] if isinstance(w, dict)}
+    for t in thought.values():
+        for world, things in (t.get("saamaan") or {}).items() if isinstance(t.get("saamaan"), dict) else ():
+            for one in things if isinstance(things, list) else ():
+                naam = str(one.get("naam") or "").strip() if isinstance(one, dict) else ""
+                card = cards.get(str(one.get("card") or "")) if naam else None
+                if card and naam not in seen and world in worlds:
+                    seen.add(naam)
+                    more.append({"naam": naam, "asli_shakal": card["kya"].split(";")[0][:120], "rang": "apna", "hilte_hisse": "form ke hisaab se", "duniya": world, "scale": "abstract", "asli_naap": "nahi (naap ki cheez)"})
+    return dict(kosh, vastu_kosh=[*kosh["vastu_kosh"], *more]) if more else kosh
+
+
 def kahan(problem: str, films: list) -> str:
     """A problem of a teacher line named with the sheet that line stands in."""
     from bie.brain import patra
@@ -550,11 +569,12 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         binary = binary or shutil.which("claude") or "claude"
         session, problems, left = "", [], []
         kosh, parts, thought = None, {}, {}
-        drawn, told = {}, False
+        drawn, told, achha = {}, False, {}             # achha: the files of the last form in which nothing was wrong
         def jaancho() -> list:
             """Reads what stands in the work folder and names every problem in it."""
             nonlocal kosh, parts, thought
             kosh, parts, thought, found = read_chhaya(work, films)
+            kosh = saamaan_kosh(kosh, thought)
             if kosh is not None:
                 found += [p for p in chhaya.check_heading(kosh, parts, texts) if not PAL_KE.match(p)]
                 if known:
@@ -587,6 +607,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             if back != films:
                 raise SystemExit(f"chhaya: that run holds no filling of {', '.join(f for f in films if f not in back)}")
             problems = jaancho()
+            achha = {} if problems else {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
             first = 0 if problems or not khel and banao() else MAX_ROUNDS + 1      # asked for the games of a right form: straight to them
         for round_no in range(first, MAX_ROUNDS + 1):
@@ -618,10 +639,18 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
             if not problems:
+                achha = {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
                 left = banao()
                 if told or not left or round_no == MAX_ROUNDS:
                     break
                 told = True
+        if problems and achha:                            # a right form was made worse while a drawing was asked of it: the right one stands
+            summary["wapas"] = problems[:80]
+            for p in [p for p in work.iterdir() if p.is_file() and p.name not in achha]:
+                p.unlink()
+            for name, data in achha.items():
+                (work / name).write_bytes(data)
+            problems = jaancho()
         (work / "check.json").write_text(json.dumps({"problems": problems}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
         if kosh is not None:
