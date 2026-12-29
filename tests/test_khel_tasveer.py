@@ -21,6 +21,19 @@ SAB = {"dhaara-1": WORLD["areas"], "jaal-1": {"Haath": box(0, 46, 18, 58), "Kham
 AT = {"dhaara-1": WORLD["at"], "jaal-1": {"Haath": [8, 52], "Khamba": [94, 60]}}
 
 
+class TheMap(unittest.TestCase):
+    def test_a_thing_of_several_pieces_has_the_outline_round_all_of_them(self):
+        asked = {}
+        def areas(image, at):
+            asked.update(at)
+            return {n: box(x - 2, y - 5, x + 2, y + 5) for n, (x, y) in at.items() if n != "Kadi#2"}
+        got = kt.duniya("dhaara-1", {"Pool": [50, 80], "Kadi": [[20, 40], [30, 40], [40, 40], [50, 42]]}, None, areas)
+        self.assertEqual(sorted(asked), ["Kadi", "Kadi#1", "Kadi#2", "Kadi#3", "Pool"])
+        self.assertEqual((got["at"], sorted(got["areas"])), ({"Pool": [50, 80], "Kadi": [20, 40]}, ["Kadi", "Pool"]))
+        self.assertEqual((got["areas"]["Kadi"]["box"], got["areas"]["Kadi"]["mid"]), ([18.0, 35.0, 52.0, 47.0], [[20.0, 40.0], [30.0, 40.0], [50.0, 42.0]]))
+        self.assertEqual(got["areas"]["Pool"]["box"], [48, 75, 52, 85])
+
+
 class ThePicture(unittest.TestCase):
     def run_it(self, areas, slips=None, never=()):
         with tempfile.TemporaryDirectory() as tmp:

@@ -200,6 +200,32 @@ class OnAPicture(unittest.TestCase):
         self.assertRegex(gk.tasveer_jaanch(LAMBI, far)[0], "'Tava' does not touch 'Gali'")
 
 
+    def test_a_seat_inside_another_part_is_reached_at_that_parts_edge(self):
+        """BIE's writer put the P700 inside its photosystem, and the carrier stood at the photosystem's side: "does not touch" (job bi2-d)."""
+        deep = deepcopy(NAKSHA)
+        deep["areas"]["Dukaan"], deep["at"]["Dukaan"] = _box(76, 45, 80, 55), [78, 50]
+        deep["areas"]["Khidki"], deep["at"]["Khidki"] = _box(59, 20, 85, 90), [62, 80]
+        said = [s for s in gk.tasveer_jaanch(LAMBI, deep) if "touch" in s]
+        self.assertEqual(said, [])
+        deep["areas"]["Khidki"] = _box(76, 20, 85, 90)
+        deep["at"]["Khidki"] = [84, 80]
+        self.assertRegex(" ".join(gk.tasveer_jaanch(LAMBI, deep)), "'Phaatak' does not touch 'Dukaan'")
+
+    def test_a_row_of_beads_has_a_seat_on_each_bead(self):
+        beads = deepcopy(NAKSHA)
+        beads["areas"]["Aangan"]["mid"] = [[33, 50], [40, 50], [47, 50]]
+        spots = gk.manch(gk.banao(LAMBI), beads)["jagah"]["aangan"]["spots"]["aata"]
+        self.assertEqual([round(x) for x, _ in spots], [33, 40, 47])
+
+    def test_a_places_name_does_not_stand_on_a_part(self):
+        crowd = deepcopy(NAKSHA)
+        crowd["areas"]["Chakki"], crowd["at"]["Chakki"] = _box(2, 20, 30, 40), [26, 30]      # over the top of the first place
+        m = gk.manch(gk.banao(LAMBI), crowd)
+        x, y = m["jagah"]["godaam"]["naam_at"]
+        poly = m["hisse"]["f1"]["poly"]
+        self.assertFalse(min(p[0] for p in poly) < x < max(p[0] for p in poly) and min(p[1] for p in poly) < y < max(p[1] for p in poly), (x, y))
+
+
 class ALivingWorld(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

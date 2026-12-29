@@ -675,7 +675,11 @@ def manch(game: dict, world: dict | None = None) -> dict:
             thing = ghatna._todo(k)[0]
             seats, size = row["seat"].get(thing), game["cheez"][thing]["r"]
             need = max(most[k], seats or 0)
-            got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(taken), taken)
+            mid = [(x, y * dd.UNCHAI / 100) for x, y in ((world.get("areas") or {}).get(row["kahan"]) or {}).get("mid") or []] if seats and len(keys) == 1 else []
+            if mid and need <= 2 * len(mid):                         # a row of beads: a seat on each bead, and not between them
+                got = [(x + (0 if need <= len(mid) else (-1.3 if i < len(mid) else 1.3) * size), y) for i, (x, y) in ((i, mid[i % len(mid)]) for i in range(need))]
+            else:
+                got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(taken), taken)
             if len(got) < min(need, (seats or 6)):
                 raise KhelError(f"{row['kahan']} is too small on this picture for {need} {thing}")
             taken += [(x, y, size) for x, y in got]
@@ -691,14 +695,15 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     """A place for every name: on or just over its own thing, off the seats, off each other (checked for a screen where a letter is 1.3 of the picture's hundred high)."""
     boxes, high = [], 2.3
     dots = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q]
-    def put(text, tries, low=False):
+    def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
             box = (x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
             off = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in boxes)
             on = sum(1 for a, b in dots if box[0] - 0.8 < a < box[2] + 0.8 and box[1] - 0.8 < b < box[3] + 0.8)
             out_ = max(0, 0.5 - box[0]) + max(0, box[2] - 99.5) + max(0, 0.5 - box[1]) + max(0, box[3] - dd.UNCHAI + 0.5)
-            return 12 * off + 9 * on + 40 * out_ + (4 if y < 8 and not low else 0)
+            wrong = sum(1 for poly in others for q in ((x, y), box[:2], box[2:], (box[0], box[3]), (box[2], box[1])) if dd._andar(poly, *q))      # a name on another thing names that thing
+            return 12 * off + 9 * on + 40 * out_ + 8 * wrong + (4 if y < 8 and not low else 0)
         x, y = min(tries, key=lambda t: cost(*t) + 0.02 * tries.index(t))
         boxes.append((x - wide / 2, y - high / 2, x + wide / 2, y + high / 2))
         return [round(x, 2), round(y, 2)]
@@ -716,7 +721,9 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
             spot = places[game["jagah"][name]["kahan"]]
             xs, ys = [p[0] for p in j["poly"]], [p[1] for p in j["poly"]]
             tries = [(x, y) for y in [min(ys) + (max(ys) - min(ys)) * v / 8 for v in range(1, 8)] for x in [min(xs) + (max(xs) - min(xs)) * v / 14 for v in range(1, 14)] if dd._andar(spot.poly, x, y)] or [spot.beech()]
-        j["naam_at"] = put(j["naam"], tries)
+        own = places[game["jagah"][name]["kahan"]]
+        away = [h["poly"] for h in out["hisse"].values() if not dd._andar(h["poly"], own.x, own.y)]      # a seat inside a part may have its name there
+        j["naam_at"] = put(j["naam"], tries, others=away)
 
 
 PAAS = 6.0                                      # of the picture's hundred: a part stands by the places it carries between, or a thing would leap across
@@ -732,13 +739,19 @@ def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     if game["duniya"] == "jeeti":
         return []
     places, out = dd.jagahen(world), []
+    its = {h["id"]: places[dd._hisse(h["kahan"])[0]] for h in game["hisse"] if h["kahan"] and not h.get("chalata")}
     for h, row in zip(game["hisse"], p["hisse"]):
-        if not h["kahan"] or h.get("chalata"):
+        if h["id"] not in its or row.get("darar"):
             continue
+        me = its[h["id"]]
         for key in [*h["leta"], *h["deta"]]:
             other = game["jagah"][ghatna._todo(key)[1]]["kahan"]
-            if other and places[dd._hisse(h["kahan"])[0]].paas(places[other]) > PAAS and not row.get("darar"):
-                out.append(f"{dd._hisse(h['kahan'])[0]!r} does not touch {other!r}, from or to which it carries")
+            if not other:
+                continue
+            # a seat that lies inside another part (the P700 of a photosystem) is reached at that part's own edge
+            doors = [places[other], *[its[g["id"]] for g in game["hisse"] if g["id"] in its and g is not h and key in {**g["leta"], **g["deta"]} and its[g["id"]].poly and its[g["id"]].door(places[other].x, places[other].y) <= PAAS]]
+            if min(me.paas(q) for q in doors) > PAAS:
+                out.append(f"{me.naam!r} does not touch {other!r}, from or to which it carries")
     return list(dict.fromkeys(out))
 
 

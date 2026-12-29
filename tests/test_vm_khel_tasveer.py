@@ -5,6 +5,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -82,6 +83,37 @@ class TheStep(unittest.TestCase):
         self.assertEqual([o["id"] for o in summary["orders"]], ["putla-ladka", "zameen-sookhi-sadak", "zameen-bilkul-chikni-barf", "putla-ladka"])
         self.assertEqual((client.asked, summary["status"], summary["slips"], summary["bane"]), ([], "ok", 2, 2))
         self.assertIn("too small in its box", client.orders[3])
+
+    def test_a_row_of_pieces_is_pointed_at_piece_by_piece(self):
+        client = Client([{"name": "Haath", "seen": True, "x": 9, "y": 52, "more": [{"x": 14.04, "y": 52}, {"x": 140, "y": 5}, {"x": 9, "y": 52}]}, {"name": "Khamba", "seen": True, "x": 90, "y": 50, "more": []}])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.png"
+            Image.new("RGB", (32, 18)).save(path)
+            self.assertEqual(vk.point(client, "m", path, {"Haath": "", "Khamba": ""}), {"Haath": [[9.0, 52.0], [14.0, 52.0]], "Khamba": [90.0, 50.0]})
+
+    def test_a_picture_drawn_before_is_only_looked_at_again(self):
+        client = Client([{"name": "Haath", "seen": True, "x": 9, "y": 52}])
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out, summary = Path(tmp) / "run", Path(tmp) / "out", {}
+            (run / "slips").mkdir(parents=True)
+            (run / "pictures").mkdir()
+            out.mkdir()
+            (run / "slips" / "khel-jaal.json").write_text(json.dumps({"khel": [{"parchi": RASSI}]}), encoding="utf-8")
+            Image.new("RGB", (320, 180), (1, 2, 3)).save(run / "pictures" / "jaal-1.png")
+            vk.run(types.SimpleNamespace(from_run=str(run)), client, "m", out, summary, look=lambda: {"khel": [{"id": "jaal-1", "bana": True, "problems": []}], "bane": 1})
+            self.assertEqual((out / "pictures" / "jaal-1.png").read_bytes(), (run / "pictures" / "jaal-1.png").read_bytes())
+        self.assertEqual((client.orders, summary["pictures"], summary["orders"][0]["kept"], len(client.asked)), ([], 0, True, 1))
+
+    def test_the_eyes_are_told_where_the_cutters_model_lies(self):
+        """Job bi2-d: they were not, and every outline was grown from one colour (job k15 had the same fault in the film's eyes)."""
+        seen = {}
+        def run(cmd, **kw):
+            seen.update(kw)
+            (Path(cmd[4]) / "khel-tasveer.json").write_text("{}", encoding="utf-8")
+            return types.SimpleNamespace(returncode=0, stderr="", stdout="")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vk.subprocess, "run", run):
+            vk.eyes("python", Path(tmp), Path(tmp), Path(tmp), Path(tmp) / "at.json")
+        self.assertTrue(seen["env"]["HF_HOME"].endswith("parts-models"))
 
     def test_a_run_without_such_a_slip_says_so(self):
         with tempfile.TemporaryDirectory() as tmp:
