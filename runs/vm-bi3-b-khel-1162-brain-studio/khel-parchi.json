@@ -1,0 +1,739 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k3",
+   "naam": "Electron ki seedhi relay",
+   "drishya": "a thylakoid membrane seen from the side as a clean diagram, left to right: water in the lumen, PS II under light, the carrier chain, PS I under light, the acceptor, NADP reductase over the stroma",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd54a",
+     "naam": "electron"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#9e9e9e"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#ff9800"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#90caf9"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#1e88e5"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "#4dd0e1",
+     "naam": "paani"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "#e0f7fa"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    }
+   },
+   "jagah": {
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the clear inside space below the membrane",
+     "hai": {
+      "H₂O": 10,
+      "H⁺": 0
+     }
+    },
+    "ps2jagah": {
+     "naam": "PS II ka centre",
+     "kahan": "PS II ka centre",
+     "roop": "a small green pocket",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "beech": {
+     "naam": "Carriers ke beech",
+     "kahan": "Carriers ke beech",
+     "roop": "a narrow channel in the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "ps1jagah": {
+     "naam": "PS I ka centre",
+     "kahan": "PS I ka centre",
+     "roop": "a small green pocket",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "fd": {
+     "naam": "Acceptor ki jagah",
+     "kahan": "Acceptor ki jagah",
+     "roop": "a small pocket on the stroma side",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a pale green fluid above the membrane",
+     "hai": {
+      "NADP⁺": 6,
+      "NADPH": 0,
+      "ADP": 10,
+      "ATP": 0,
+      "H⁺": 8
+     }
+    },
+    "hawa": {
+     "naam": "Hawa",
+     "hai": {
+      "O₂": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Paani todna",
+     "kahan": "Paani todne wala hissa",
+     "roop": "a small cluster on PS II facing the lumen",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "O₂@hawa": 1,
+      "H⁺@lumen": 4,
+      "e⁻@ps2jagah": 4
+     },
+     "srot": "11.6.2-k3 line 14"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green complex lit by a light arrow",
+     "leta": {
+      "e⁻@ps2jagah": 1
+     },
+     "deta": {
+      "e⁻@beech": 1
+     },
+     "srot": "11.6.2-k3 line 8"
+    },
+    {
+     "naam": "Electron transport chain",
+     "kahan": "Electron transport chain",
+     "roop": "a row of linked carrier proteins",
+     "leta": {
+      "e⁻@beech": 1,
+      "ADP@stroma": 1
+     },
+     "deta": {
+      "e⁻@ps1jagah": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "Pi aur paani ka hisaab chhoda; ATP kadi ke kaam ke saath banta hai",
+     "srot": "11.6.2-k3 line 3"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large green complex lit by a light arrow",
+     "leta": {
+      "e⁻@ps1jagah": 1
+     },
+     "deta": {
+      "e⁻@fd": 1
+     },
+     "srot": "11.6.2-k3 line 10"
+    },
+    {
+     "naam": "NADP reductase",
+     "kahan": "NADP reductase",
+     "roop": "an enzyme on the stroma side of the membrane",
+     "leta": {
+      "e⁻@fd": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6.2-k3 line 11"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k3 line 11"
+    },
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k3 line 13"
+    },
+    {
+     "kya": "O₂@hawa",
+     "hota": "badhta",
+     "srot": "11.6.2-k3 line 14"
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k4",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean diagram, left to right: the P 700 reaction centre under a light beam, the e⁻ acceptor above it, the carrier chain bending back down to P 700, the stroma below with ADP and NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd54a",
+     "naam": "electron"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#9e9e9e"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#ff9800"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#90caf9"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#1e88e5"
+    }
+   },
+   "jagah": {
+    "centre": {
+     "naam": "Reaction centre",
+     "kahan": "P 700 ka centre",
+     "roop": "a glowing green pocket in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "pakad": {
+     "naam": "Acceptor ki jagah",
+     "kahan": "Acceptor ki jagah",
+     "roop": "a small pocket high in the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "raasta": {
+     "naam": "Carriers ke beech",
+     "kahan": "Carriers ke beech",
+     "roop": "a narrow channel running back down the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 3
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a pale green fluid below the membrane",
+     "hai": {
+      "ADP": 10,
+      "ATP": 0,
+      "NADP⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre complex lit by a dashed light arrow",
+     "leta": {
+      "e⁻@centre": 1
+     },
+     "deta": {
+      "e⁻@pakad": 1
+     },
+     "srot": "11.6.2-k4 line 9"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small round molecule at the top of the membrane",
+     "leta": {
+      "e⁻@pakad": 1
+     },
+     "deta": {
+      "e⁻@raasta": 1
+     },
+     "srot": "11.6.2-k4 line 12"
+    },
+    {
+     "naam": "Electron transport system",
+     "kahan": "Electron transport system",
+     "roop": "a row of linked carrier proteins curving down to P 700",
+     "leta": {
+      "e⁻@raasta": 1
+     },
+     "deta": {
+      "e⁻@centre": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP aur Pi stroma mein hamesha milte hain (ATP kaam mein kharch hokar ADP banta hai), isliye unka hisaab nahi; ATP kadi ke kaam ke saath banta hai",
+     "srot": "11.6.2-k4 line 16"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k4 line 23"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "utna hi",
+     "srot": "kitab: NCERT Biology XI, 11.6 cyclic photo-phosphorylation: only ATP is made, not NADPH + H⁺"
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k5",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean diagram, left to right: the P 700 reaction centre under a light beam, the e⁻ acceptor above it, the carrier chain bending back down to P 700, the stroma below with ADP and NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd54a",
+     "naam": "electron"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#9e9e9e"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#ff9800"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#90caf9"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#1e88e5"
+    }
+   },
+   "jagah": {
+    "centre": {
+     "naam": "Reaction centre",
+     "kahan": "P 700 ka centre",
+     "roop": "a glowing green pocket in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "pakad": {
+     "naam": "Acceptor ki jagah",
+     "kahan": "Acceptor ki jagah",
+     "roop": "a small pocket high in the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "raasta": {
+     "naam": "Carriers ke beech",
+     "kahan": "Carriers ke beech",
+     "roop": "a narrow channel running back down the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 3
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a pale green fluid below the membrane",
+     "hai": {
+      "ADP": 10,
+      "ATP": 0,
+      "NADP⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre complex lit by a dashed light arrow",
+     "leta": {
+      "e⁻@centre": 1
+     },
+     "deta": {
+      "e⁻@pakad": 1
+     },
+     "srot": "11.6.2-k5 line 25"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small round molecule at the top of the membrane",
+     "leta": {
+      "e⁻@pakad": 1
+     },
+     "deta": {
+      "e⁻@raasta": 1
+     },
+     "srot": "11.6.2-k5 line 2"
+    },
+    {
+     "naam": "Electron transport system",
+     "kahan": "Electron transport system",
+     "roop": "a row of linked carrier proteins curving down to P 700",
+     "leta": {
+      "e⁻@raasta": 1
+     },
+     "deta": {
+      "e⁻@centre": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP aur Pi stroma mein hamesha milte hain (ATP kaam mein kharch hokar ADP banta hai), isliye unka hisaab nahi; ATP kadi ke kaam ke saath banta hai",
+     "srot": "11.6.2-k5 line 2"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k5 line 19"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "utna hi",
+     "srot": "11.6.2-k5 line 19"
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k6",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean diagram, left to right: the P 700 reaction centre under a light beam, the e⁻ acceptor above it, the carrier chain bending back down to P 700, the stroma below with ADP and NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd54a",
+     "naam": "electron"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#9e9e9e"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#ff9800"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#90caf9"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#1e88e5"
+    }
+   },
+   "jagah": {
+    "centre": {
+     "naam": "Reaction centre",
+     "kahan": "P 700 ka centre",
+     "roop": "a glowing green pocket in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "pakad": {
+     "naam": "Acceptor ki jagah",
+     "kahan": "Acceptor ki jagah",
+     "roop": "a small pocket high in the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "raasta": {
+     "naam": "Carriers ke beech",
+     "kahan": "Carriers ke beech",
+     "roop": "a narrow channel running back down the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 3
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a pale green fluid below the membrane",
+     "hai": {
+      "ADP": 10,
+      "ATP": 0,
+      "NADP⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre complex lit by a dashed light arrow",
+     "leta": {
+      "e⁻@centre": 1
+     },
+     "deta": {
+      "e⁻@pakad": 1
+     },
+     "srot": "11.6.2-k6 line 2"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small round molecule at the top of the membrane",
+     "leta": {
+      "e⁻@pakad": 1
+     },
+     "deta": {
+      "e⁻@raasta": 1
+     },
+     "srot": "11.6.2-k6 line 3"
+    },
+    {
+     "naam": "Electron transport system",
+     "kahan": "Electron transport system",
+     "roop": "a row of linked carrier proteins curving down to P 700",
+     "leta": {
+      "e⁻@raasta": 1
+     },
+     "deta": {
+      "e⁻@centre": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP aur Pi stroma mein hamesha milte hain (ATP kaam mein kharch hokar ADP banta hai), isliye unka hisaab nahi; ATP kadi ke kaam ke saath banta hai",
+     "srot": "11.6.2-k6 line 5"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k6 line 6"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "utna hi",
+     "srot": "11.6.2-k6 line 7"
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k7",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean diagram, left to right: the P 700 reaction centre under a light beam, the e⁻ acceptor above it, the carrier chain bending back down to P 700, the stroma below with ADP and NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd54a",
+     "naam": "electron"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#9e9e9e"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#ff9800"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#90caf9"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#1e88e5"
+    }
+   },
+   "jagah": {
+    "centre": {
+     "naam": "Reaction centre",
+     "kahan": "P 700 ka centre",
+     "roop": "a glowing green pocket in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "pakad": {
+     "naam": "Acceptor ki jagah",
+     "kahan": "Acceptor ki jagah",
+     "roop": "a small pocket high in the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "raasta": {
+     "naam": "Carriers ke beech",
+     "kahan": "Carriers ke beech",
+     "roop": "a narrow channel running back down the membrane",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 3
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a pale green fluid below the membrane",
+     "hai": {
+      "ADP": 10,
+      "ATP": 0,
+      "NADP⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre complex lit by a dashed light arrow",
+     "leta": {
+      "e⁻@centre": 1
+     },
+     "deta": {
+      "e⁻@pakad": 1
+     },
+     "srot": "11.6.2-k7 line 7"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small round molecule at the top of the membrane",
+     "leta": {
+      "e⁻@pakad": 1
+     },
+     "deta": {
+      "e⁻@raasta": 1
+     },
+     "srot": "11.6.2-k7 line 10"
+    },
+    {
+     "naam": "Electron transport system",
+     "kahan": "Electron transport system",
+     "roop": "a row of linked carrier proteins curving down to P 700",
+     "leta": {
+      "e⁻@raasta": 1
+     },
+     "deta": {
+      "e⁻@centre": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP aur Pi stroma mein hamesha milte hain (ATP kaam mein kharch hokar ADP banta hai), isliye unka hisaab nahi; ATP kadi ke kaam ke saath banta hai",
+     "srot": "11.6.2-k7 line 10"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k7 line 11"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "utna hi",
+     "srot": "11.6.2-k7 line 8"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.6.2-k3"
+ ],
+ "problems": [
+  "khel-h11-6-2b.json 11.6.2-k4: f1 is said to stop for want of e⁻@pakad, and with it given there it does not go again",
+  "khel-h11-6-2c.json 11.6.2-k5: f1 is said to stop for want of e⁻@pakad, and with it given there it does not go again",
+  "khel-h11-6-2d.json 11.6.2-k6: f1 is said to stop for want of e⁻@pakad, and with it given there it does not go again",
+  "khel-h11-6-2d.json 11.6.2-k7: f1 is said to stop for want of e⁻@pakad, and with it given there it does not go again"
+ ]
+}

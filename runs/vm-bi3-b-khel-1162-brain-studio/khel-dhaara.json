@@ -1,0 +1,8023 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k3",
+   "naam": "Electron ki seedhi relay",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6.2-k3",
+    "naam": "Electron ki seedhi relay",
+    "drishya": "a thylakoid membrane seen from the side as a clean diagram, left to right: water in the lumen, PS II under light, the carrier chain, PS I under light, the acceptor, NADP reductase over the stroma",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "#ffd54a",
+      "naam": "electron"
+     },
+     "ADP": {
+      "nishan": "ADP",
+      "rang": "#9e9e9e"
+     },
+     "ATP": {
+      "nishan": "ATP",
+      "rang": "#ff9800"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#90caf9"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "#1e88e5"
+     },
+     "H₂O": {
+      "nishan": "H₂O",
+      "rang": "#4dd0e1",
+      "naam": "paani"
+     },
+     "O₂": {
+      "nishan": "O₂",
+      "rang": "#e0f7fa"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     }
+    },
+    "jagah": {
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the clear inside space below the membrane",
+      "hai": {
+       "H₂O": 10,
+       "H⁺": 0
+      }
+     },
+     "ps2jagah": {
+      "naam": "PS II ka centre",
+      "kahan": "PS II ka centre",
+      "roop": "a small green pocket",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 4
+      },
+      "chhota": true
+     },
+     "beech": {
+      "naam": "Carriers ke beech",
+      "kahan": "Carriers ke beech",
+      "roop": "a narrow channel in the membrane",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "ps1jagah": {
+      "naam": "PS I ka centre",
+      "kahan": "PS I ka centre",
+      "roop": "a small green pocket",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "fd": {
+      "naam": "Acceptor ki jagah",
+      "kahan": "Acceptor ki jagah",
+      "roop": "a small pocket on the stroma side",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "a pale green fluid above the membrane",
+      "hai": {
+       "NADP⁺": 6,
+       "NADPH": 0,
+       "ADP": 10,
+       "ATP": 0,
+       "H⁺": 8
+      }
+     },
+     "hawa": {
+      "naam": "Hawa",
+      "hai": {
+       "O₂": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Paani todna",
+      "kahan": "Paani todne wala hissa",
+      "roop": "a small cluster on PS II facing the lumen",
+      "leta": {
+       "H₂O@lumen": 2
+      },
+      "deta": {
+       "O₂@hawa": 1,
+       "H⁺@lumen": 4,
+       "e⁻@ps2jagah": 4
+      },
+      "srot": "11.6.2-k3 line 14"
+     },
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large green complex lit by a light arrow",
+      "leta": {
+       "e⁻@ps2jagah": 1
+      },
+      "deta": {
+       "e⁻@beech": 1
+      },
+      "srot": "11.6.2-k3 line 8"
+     },
+     {
+      "naam": "Electron transport chain",
+      "kahan": "Electron transport chain",
+      "roop": "a row of linked carrier proteins",
+      "leta": {
+       "e⁻@beech": 1,
+       "ADP@stroma": 1
+      },
+      "deta": {
+       "e⁻@ps1jagah": 1,
+       "ATP@stroma": 1
+      },
+      "kam_zyada": "Pi aur paani ka hisaab chhoda; ATP kadi ke kaam ke saath banta hai",
+      "srot": "11.6.2-k3 line 3"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a large green complex lit by a light arrow",
+      "leta": {
+       "e⁻@ps1jagah": 1
+      },
+      "deta": {
+       "e⁻@fd": 1
+      },
+      "srot": "11.6.2-k3 line 10"
+     },
+     {
+      "naam": "NADP reductase",
+      "kahan": "NADP reductase",
+      "roop": "an enzyme on the stroma side of the membrane",
+      "leta": {
+       "e⁻@fd": 2,
+       "NADP⁺@stroma": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "NADPH@stroma": 1
+      },
+      "srot": "11.6.2-k3 line 11"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "NADPH@stroma",
+      "hota": "badhta",
+      "srot": "11.6.2-k3 line 11"
+     },
+     {
+      "kya": "ATP@stroma",
+      "hota": "badhta",
+      "srot": "11.6.2-k3 line 13"
+     },
+     {
+      "kya": "O₂@hawa",
+      "hota": "badhta",
+      "srot": "11.6.2-k3 line 14"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: a thylakoid membrane seen from the side as a clean diagram, left to right: water in the lumen, PS II under light, the carrier chain, PS I under light, the acceptor, NADP reductase over the stroma.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lumen: the clear inside space below the membrane (room for about 23 small balls, each as wide as a fiftieth of the picture)\n- Stroma: a pale green fluid above the membrane (room for about 51 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Paani todne wala hissa: a small cluster on PS II facing the lumen; it stands between and touches Lumen and PS II ka centre\n- PS II: a large green complex lit by a light arrow; it stands between and touches PS II ka centre and Carriers ke beech\n- Electron transport chain: a row of linked carrier proteins; it stands between and touches Carriers ke beech and Stroma and PS I ka centre\n- PS I: a large green complex lit by a light arrow; it stands between and touches PS I ka centre and Acceptor ki jagah\n- NADP reductase: an enzyme on the stroma side of the membrane; it stands between and touches Acceptor ki jagah and Stroma\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- PS II ka centre: a small green pocket; beside Paani todne wala hissa and PS II\n- Carriers ke beech: a narrow channel in the membrane; beside PS II and Electron transport chain\n- PS I ka centre: a small green pocket; beside Electron transport chain and PS I\n- Acceptor ki jagah: a small pocket on the stroma side; beside PS I and NADP reductase\nDO NOT paint: e⁻, ADP, ATP, NADP⁺, NADPH, H₂O, O₂, H⁺, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho",
+     "safar": [
+      {
+       "bol": "Paani todna ne Lumen se paani liya.",
+       "se": 0.0,
+       "tak": 1.1,
+       "der": 2.6,
+       "dekho": [
+        "#1",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        1
+       ]
+      },
+      {
+       "bol": "Paani todna ne Lumen se paani liya.",
+       "se": 1.1,
+       "tak": 2.25,
+       "der": 0.8,
+       "dekho": [
+        "#1",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        1
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Paani todna ne electron PS II ke centre ko de diya.",
+       "se": 2.25,
+       "tak": 2.75,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "PS II ne PS II ke centre se electron liya.",
+       "se": 2.75,
+       "tak": 3.85,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "PS II ne PS II ke centre se electron liya.",
+       "se": 3.85,
+       "tak": 4.85,
+       "der": 0.8,
+       "dekho": [
+        "#40",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ],
+       "chup": true
+      },
+      {
+       "bol": "PS II ne electron Carriers ke beech ko de diya.",
+       "se": 4.85,
+       "tak": 5.35,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "Electron transport chain ne Carriers ke beech se electron liya.",
+       "se": 5.35,
+       "tak": 6.45,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "Electron transport chain ne Carriers ke beech se electron liya.",
+       "se": 6.45,
+       "tak": 7.25,
+       "der": 0.8,
+       "dekho": [
+        "#40",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Electron transport chain ne electron PS I ke centre ko de diya.",
+       "se": 7.25,
+       "tak": 7.75,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "PS I ne PS I ke centre se electron liya.",
+       "se": 7.75,
+       "tak": 8.85,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "PS I ne PS I ke centre se electron liya.",
+       "se": 8.85,
+       "tak": 9.45,
+       "der": 0.8,
+       "dekho": [
+        "#40",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ],
+       "chup": true
+      },
+      {
+       "bol": "PS I ne electron Acceptor ki jagah ko de diya.",
+       "se": 9.45,
+       "tak": 9.95,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "PS I ne electron Acceptor ki jagah ko de diya.",
+       "se": 9.95,
+       "tak": 12.2,
+       "der": 0.8,
+       "dekho": [
+        "#40",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ],
+       "chup": true
+      },
+      {
+       "bol": "NADP reductase ne Acceptor ki jagah se electron liya.",
+       "se": 12.2,
+       "tak": 13.3,
+       "der": 2.6,
+       "dekho": [
+        "#40",
+        "f5"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ]
+      },
+      {
+       "bol": "NADP reductase ne Acceptor ki jagah se electron liya.",
+       "se": 13.3,
+       "tak": 15.2,
+       "der": 0.8,
+       "dekho": [
+        "#40",
+        "f5"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        40
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Usse NADPH bana. Woh Stroma mein gaya.",
+       "se": 15.2,
+       "tak": 15.7,
+       "der": 2.6,
+       "dekho": [
+        "#64",
+        "f5"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        64
+       ]
+      }
+     ]
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "abhi": {
+      "f": "f1",
+      "kaho": "PS II ke centre mein 4 jagah khaali hain",
+      "jagah": "@ps2jagah",
+      "kitne": 4
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f5": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 18.5,
+      "f3": 10.0,
+      "f4": 12.2,
+      "f5": 15.7
+     },
+     "se": {
+      "f1": {
+       "t": 39.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.0,
+       "g": {}
+      },
+      "f4": {
+       "t": 12.25,
+       "g": {}
+      },
+      "f5": {
+       "t": 16.7,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@ps2jagah",
+       "se": "f2",
+       "kaho": "Paani todna ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@beech",
+       "se": "f2",
+       "kaho": "Electron transport chain ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein electron nahi bacha."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@ps1jagah",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein electron nahi bacha."
+      },
+      "f5": {
+       "haal": "khaali",
+       "jagah": "@fd",
+       "se": "f4",
+       "kaho": "NADP reductase ka kaam ruk gaya.",
+       "dekho": "Acceptor ki jagah mein electron nahi bacha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, PS II ka centre ne ek electron le liya.",
+        "se": 15.75,
+        "tak": 16.25,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         57
+        ]
+       },
+       {
+        "bol": "Ab PS II ke centre ko yeh PS II ko dena hai.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         57
+        ]
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron PS II ke centre ke paas hi reh gaye.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55,
+         56,
+         57
+        ]
+       },
+       {
+        "bol": "Ab Paani todna agla electron kise de?",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55,
+         56,
+         57
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todna ka kaam bhi ruk gaya.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS II ka centre apna electron de deta, uske paas jagah ho jaati, aur Paani todna ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 46.8,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Carriers ke beech tak aata rehta, aur Electron transport chain ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 46.8,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 10.0,
+        "tak": 11.0,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron PS I ke centre tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 47.35,
+        "der": 5.549999999999997,
+        "dekho": [
+         "f2",
+         "@ps1jagah",
+         "@beech",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f5": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 10.0,
+        "tak": 11.0,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Acceptor ki jagah tak electron nahi aa raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh NADP reductase ne le liya.",
+        "se": 12.25,
+        "tak": 13.2,
+        "der": 3.0,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah khaali hai. Naya electron aa hi nahi raha.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye NADP reductase ka kaam bhi ruk gaya.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor ki jagah tak aata rehta, aur NADP reductase ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 52.95,
+        "der": 9.0,
+        "dekho": [
+         "f2",
+         "@fd",
+         "@ps1jagah",
+         "@beech",
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "haath",
+     "band": "f2",
+     "kise": "f1",
+     "chaal": [
+      {
+       "key": "e⁻@ps2jagah",
+       "kya": "lo",
+       "run": "haath:f2:0",
+       "sahi": true,
+       "hila": [
+        "f1"
+       ],
+       "tak": 7.0,
+       "bol": "PS II ke centre mein ek jagah bani. Paani todna ka kaam phir shuru hua!",
+       "kaho": "PS II ke centre se ek electron hatao"
+      },
+      {
+       "key": "e⁻@beech",
+       "kya": "do",
+       "run": "haath:f2:1",
+       "sahi": false,
+       "hila": [
+        "f3",
+        "f4"
+       ],
+       "tak": 5.0,
+       "bol": "Carriers ke beech mein ek electron rakha. Electron transport chain ka kaam phir shuru hua. Par Paani todna ka kaam shuru nahi hua.",
+       "kaho": "Carriers ke beech mein ek electron rakho"
+      },
+      {
+       "key": "e⁻@ps1jagah",
+       "kya": "do",
+       "run": "haath:f2:2",
+       "sahi": false,
+       "hila": [
+        "f4"
+       ],
+       "tak": 5.0,
+       "bol": "PS I ke centre mein ek electron rakha. PS I ka kaam phir shuru hua. Par Paani todna ka kaam shuru nahi hua.",
+       "kaho": "PS I ke centre mein ek electron rakho"
+      },
+      {
+       "key": "e⁻@fd",
+       "kya": "do",
+       "run": "haath:f2:3",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Acceptor ki jagah mein ek electron rakha. Par Paani todna ka kaam shuru nahi hua.",
+       "kaho": "Acceptor ki jagah mein ek electron rakho"
+      },
+      {
+       "key": "H⁺@stroma",
+       "kya": "do",
+       "run": "haath:f2:4",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma mein ek H⁺ rakha. Par Paani todna ka kaam shuru nahi hua.",
+       "kaho": "Stroma mein ek H⁺ rakho"
+      },
+      {
+       "key": "NADPH@stroma",
+       "kya": "lo",
+       "run": "haath:f2:5",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma se ek NADPH hataya. Par Paani todna ka kaam shuru nahi hua.",
+       "kaho": "Stroma se ek NADPH hatao"
+      }
+     ],
+     "poochho": "Bas EK cheez ko haath lagao, aur Paani todna ka kaam phir shuru karo.",
+     "aur": "PS II band hi rahega. Socho, Paani todna ko kya chahiye?",
+     "madad": [
+      "Paani todna ko apna electron rakhne ki jagah chahiye.",
+      "Paani todna ko apna electron rakhne ki jagah chahiye. Woh PS II ke centre mein milegi."
+     ],
+     "ant": "Par yeh thodi der ka hai: PS II abhi bhi band hai. Asli ilaaj wahin hai.",
+     "ilaaj": "PS II ka kaam phir shuru hua. Ab dekho, baaki bhi chal pade.",
+     "ruka": {
+      "f1": 18.5,
+      "f3": 10.0,
+      "f4": 12.2,
+      "f5": 15.7
+     },
+     "se": {
+      "f1": {
+       "t": 39.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.0,
+       "g": {}
+      },
+      "f4": {
+       "t": 12.25,
+       "g": {}
+      },
+      "f5": {
+       "t": 16.7,
+       "g": {}
+      }
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f3",
+     "abhi": {
+      "f": "f1",
+      "kaho": "PS II ke centre mein 4 jagah khaali hain",
+      "jagah": "@ps2jagah",
+      "kitne": 4
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f2": [
+       "bhara"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f5": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 18.5,
+      "f2": 12.1,
+      "f4": 9.95,
+      "f5": 0.0
+     },
+     "se": {
+      "f1": {
+       "t": 18.5,
+       "g": {}
+      },
+      "f2": {
+       "t": 12.1,
+       "g": {}
+      },
+      "f4": {
+       "t": 10.0,
+       "g": {}
+      },
+      "f5": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@ps2jagah",
+       "se": "f2",
+       "kaho": "Paani todna ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein jagah nahi bachi."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@beech",
+       "se": "f3",
+       "kaho": "PS II ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein jagah nahi bachi."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@ps1jagah",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein electron nahi bacha."
+      },
+      "f5": {
+       "haal": "kam",
+       "jagah": "@fd",
+       "se": "f4",
+       "kaho": "NADP reductase ka kaam ruk gaya.",
+       "dekho": "Ab tak agla electron aa jaata. Nahi aaya."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Carriers ke beech ne ek electron le liya.",
+        "se": 11.6,
+        "tak": 12.1,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "Ab Carriers ke beech ko yeh Electron transport chain ko dena hai.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "Lekin Electron transport chain band hai.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Udhar Paani todna abhi chal raha tha. PS II ke centre mein electron aate gaye, aur jagah bhar gayi.",
+        "se": 12.1,
+        "tak": 18.5,
+        "der": 4.5,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai, isliye electron PS II ke centre ke paas hi reh gaye.",
+        "se": 18.5,
+        "tak": 18.5,
+        "der": 3.4,
+        "dekho": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56,
+         57,
+         58
+        ]
+       },
+       {
+        "bol": "Ab Paani todna agla electron kise de?",
+        "se": 18.5,
+        "tak": 18.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56,
+         57,
+         58
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todna ka kaam bhi ruk gaya.",
+        "se": 18.5,
+        "tak": 18.5,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Electron transport chain band na hota.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS II ka centre apna electron de deta, uske paas jagah ho jaati, aur Paani todna ka kaam chalta rehta.",
+        "se": 39.3,
+        "tak": 44.3,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@ps2jagah",
+         "@beech",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Carriers ke beech ne ek electron le liya.",
+        "se": 11.6,
+        "tak": 12.1,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "Ab Carriers ke beech ko yeh Electron transport chain ko dena hai.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "Lekin Electron transport chain band hai.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 12.1,
+        "tak": 12.1,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Electron transport chain band na hota.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Carriers ke beech apna electron de deta, uske paas jagah ho jaati, aur PS II ka kaam chalta rehta.",
+        "se": 39.3,
+        "tak": 44.3,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "PS I ko electron chahiye. Woh PS I ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ke centre tak electron pahunchane ka kaam Electron transport chain ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Electron transport chain band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Electron transport chain band na hota.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron PS I ke centre tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 39.3,
+        "tak": 44.3,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f5": [
+       {
+        "bol": "PS I ko electron chahiye. Woh PS I ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ke centre tak electron pahunchane ka kaam Electron transport chain ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Electron transport chain band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Acceptor ki jagah tak electron nahi aa raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor ki jagah mein sirf 1 electron hai, aur NADP reductase ko 2 chahiye. Naya electron aa hi nahi raha.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "kam"
+         ]
+        ],
+        "nag": [
+         40
+        ]
+       },
+       {
+        "bol": "Isliye NADP reductase ka kaam bhi ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "kam"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Electron transport chain band na hota.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor ki jagah tak aata rehta, aur NADP reductase ka kaam chalta rehta.",
+        "se": 39.3,
+        "tak": 46.1,
+        "der": 6.799999999999997,
+        "dekho": [
+         "f3",
+         "@fd",
+         "@ps1jagah",
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f4",
+     "abhi": {
+      "f": "f1",
+      "kaho": "PS II ke centre mein 4 jagah khaali hain",
+      "jagah": "@ps2jagah",
+      "kitne": 4
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f2": [
+       "bhara"
+      ],
+      "f3": [
+       "bhara"
+      ],
+      "f5": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 27.5,
+      "f2": 14.35,
+      "f3": 12.25,
+      "f5": 0.0
+     },
+     "se": {
+      "f1": {
+       "t": 48.3,
+       "g": {}
+      },
+      "f2": {
+       "t": 14.35,
+       "g": {}
+      },
+      "f3": {
+       "t": 12.25,
+       "g": {}
+      },
+      "f5": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@ps2jagah",
+       "se": "f2",
+       "kaho": "Paani todna ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein jagah nahi bachi."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@beech",
+       "se": "f3",
+       "kaho": "PS II ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@ps1jagah",
+       "se": "f4",
+       "kaho": "Electron transport chain ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein jagah nahi bachi."
+      },
+      "f5": {
+       "haal": "khaali",
+       "jagah": "@fd",
+       "se": "f4",
+       "kaho": "NADP reductase ka kaam ruk gaya.",
+       "dekho": "Ab tak agla electron aa jaata. Nahi aaya."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, PS I ka centre ne ek electron le liya.",
+        "se": 11.75,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS I ke centre ko yeh PS I ko dena hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.2,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech ne ek electron le liya.",
+        "se": 13.85,
+        "tak": 14.35,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         55
+        ]
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai, isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 3.4,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Udhar Paani todna abhi chal raha tha. PS II ke centre mein electron aate gaye, aur jagah bhar gayi.",
+        "se": 14.35,
+        "tak": 20.75,
+        "der": 4.5,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai, isliye electron PS II ke centre ke paas hi reh gaye.",
+        "se": 20.75,
+        "tak": 20.75,
+        "der": 3.4,
+        "dekho": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         56,
+         57,
+         58,
+         68
+        ]
+       },
+       {
+        "bol": "Ab Paani todna agla electron kise de?",
+        "se": 48.3,
+        "tak": 48.3,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         56,
+         57,
+         58,
+         68
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todna ka kaam bhi ruk gaya.",
+        "se": 48.3,
+        "tak": 48.3,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS II ka centre apna electron de deta, uske paas jagah ho jaati, aur Paani todna ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f4",
+         "@ps2jagah",
+         "@beech",
+         "@ps1jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, PS I ka centre ne ek electron le liya.",
+        "se": 11.75,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS I ke centre ko yeh PS I ko dena hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.2,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech ne ek electron le liya.",
+        "se": 13.85,
+        "tak": 14.35,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         55
+        ]
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai, isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 3.4,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 14.35,
+        "tak": 14.35,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Carriers ke beech apna electron de deta, uske paas jagah ho jaati, aur PS II ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f4",
+         "@beech",
+         "@ps1jagah",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, PS I ka centre ne ek electron le liya.",
+        "se": 11.75,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS I ke centre ko yeh PS I ko dena hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.2,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         41,
+         42
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS I ka centre apna electron de deta, uske paas jagah ho jaati, aur Electron transport chain ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f5": [
+       {
+        "bol": "NADP reductase ko electron chahiye. Woh Acceptor ki jagah se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": [
+         "@fd",
+         "f5"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Acceptor ki jagah tak electron pahunchane ka kaam PS I ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor ki jagah khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye NADP reductase ka kaam ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f4",
+          "band"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor ki jagah tak aata rehta, aur NADP reductase ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 57.05,
+        "der": 6.25,
+        "dekho": [
+         "f4",
+         "@fd",
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {
+      "f2": {
+       "jagah": "@ps2jagah",
+       "key": "e⁻@ps2jagah",
+       "kaha": "Agar PS II band hota, to PS II ke centre mein electron jam jaate.",
+       "sach": "Asli mein PS II ka centre khaali hai.",
+       "poochho": "To electron kahan atke: PS II ke centre tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron PS II ke centre tak pahunch hi nahi rahe. Matlab rukaawat PS II ke centre se pehle hai.",
+       "yahan": [
+        "f1"
+       ]
+      },
+      "f3": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar Electron transport chain band hota, to Carriers ke beech mein electron jam jaate.",
+       "sach": "Asli mein Carriers ke beech khaali hai.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Carriers ke beech tak pahunch hi nahi rahe. Matlab rukaawat Carriers ke beech se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      },
+      "f4": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar PS I band hota, to Carriers ke beech mein electron jam jaate.",
+       "sach": "Asli mein Carriers ke beech khaali hai.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Carriers ke beech tak pahunch hi nahi rahe. Matlab rukaawat Carriers ke beech se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      },
+      "f5": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar NADP reductase band hota, to Carriers ke beech mein electron jam jaate.",
+       "sach": "Asli mein Carriers ke beech khaali hai.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Carriers ke beech tak pahunch hi nahi rahe. Matlab rukaawat Carriers ke beech se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      }
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f5": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f2": 9.85,
+      "f3": 12.25,
+      "f4": 14.45,
+      "f5": 15.7
+     },
+     "se": {
+      "f2": {
+       "t": 9.85,
+       "g": {}
+      },
+      "f3": {
+       "t": 12.25,
+       "g": {}
+      },
+      "f4": {
+       "t": 14.5,
+       "g": {}
+      },
+      "f5": {
+       "t": 16.7,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@ps2jagah",
+       "se": "f1",
+       "kaho": "PS II ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein electron nahi bacha."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@beech",
+       "se": "f2",
+       "kaho": "Electron transport chain ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein electron nahi bacha."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@ps1jagah",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein electron nahi bacha."
+      },
+      "f5": {
+       "haal": "kam",
+       "jagah": "@fd",
+       "se": "f4",
+       "kaho": "NADP reductase ka kaam ruk gaya.",
+       "dekho": "Acceptor ki jagah mein electron kam hain."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "PS II ko electron chahiye. Woh PS II ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ke centre tak electron pahunchane ka kaam Paani todna ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todna band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS II ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Paani todna band na hota.",
+        "se": 36.5,
+        "tak": 36.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron PS II ke centre tak aata rehta, aur PS II ka kaam chalta rehta.",
+        "se": 36.5,
+        "tak": 41.5,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "PS II ko electron chahiye. Woh PS II ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ke centre tak electron pahunchane ka kaam Paani todna ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todna band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS II ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai. Isliye Carriers ke beech tak electron nahi aa raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Electron transport chain ne le liya.",
+        "se": 9.85,
+        "tak": 10.85,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Paani todna band na hota.",
+        "se": 36.5,
+        "tak": 36.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Carriers ke beech tak aata rehta, aur Electron transport chain ka kaam chalta rehta.",
+        "se": 36.5,
+        "tak": 42.1,
+        "der": 5.600000000000001,
+        "dekho": [
+         "f1",
+         "@beech",
+         "@ps2jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "PS II ko electron chahiye. Woh PS II ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ke centre tak electron pahunchane ka kaam Paani todna ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todna band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS II ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai. Isliye Carriers ke beech tak electron nahi aa raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Electron transport chain ne le liya.",
+        "se": 9.85,
+        "tak": 10.85,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 12.25,
+        "tak": 13.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Paani todna band na hota.",
+        "se": 36.5,
+        "tak": 36.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron PS I ke centre tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 36.5,
+        "tak": 44.3,
+        "der": 7.800000000000004,
+        "dekho": [
+         "f1",
+         "@ps1jagah",
+         "@beech",
+         "@ps2jagah",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f5": [
+       {
+        "bol": "PS II ko electron chahiye. Woh PS II ke centre se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ke centre tak electron pahunchane ka kaam Paani todna ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todna band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab PS II ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai. Isliye Carriers ke beech tak electron nahi aa raha.",
+        "se": 9.85,
+        "tak": 9.85,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Electron transport chain ne le liya.",
+        "se": 9.85,
+        "tak": 10.85,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 12.25,
+        "tak": 13.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Acceptor ki jagah tak electron nahi aa raha.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor ki jagah mein sirf 1 electron hai, aur NADP reductase ko 2 chahiye. Naya electron aa hi nahi raha.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "kam"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Isliye NADP reductase ka kaam bhi ruk gaya.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "kam"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Paani todna band na hota.",
+        "se": 36.5,
+        "tak": 36.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor ki jagah tak aata rehta, aur NADP reductase ka kaam chalta rehta.",
+        "se": 36.5,
+        "tak": 47.8,
+        "der": 9.0,
+        "dekho": [
+         "f1",
+         "@fd",
+         "@ps1jagah",
+         "@beech",
+         "@ps2jagah",
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f5",
+     "farq": {
+      "f1": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar Paani todna band hota, to Carriers ke beech mein electron bachta hi nahi.",
+       "sach": "Asli mein Carriers ke beech mein electron jam gaye hain.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Electron Carriers ke beech tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat Carriers ke beech mein hi hai, ya usse aage.",
+       "yahan": [
+        "f3",
+        "f4",
+        "f5"
+       ]
+      },
+      "f2": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar PS II band hota, to Carriers ke beech mein electron bachta hi nahi.",
+       "sach": "Asli mein Carriers ke beech mein electron jam gaye hain.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Electron Carriers ke beech tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat Carriers ke beech mein hi hai, ya usse aage.",
+       "yahan": [
+        "f3",
+        "f4",
+        "f5"
+       ]
+      },
+      "f3": {
+       "jagah": "@ps1jagah",
+       "key": "e⁻@ps1jagah",
+       "kaha": "Agar Electron transport chain band hota, to PS I ke centre mein electron bachta hi nahi.",
+       "sach": "Asli mein PS I ke centre mein electron jam gaye hain.",
+       "poochho": "To electron kahan atke: PS I ke centre tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Electron PS I ke centre tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat PS I ke centre mein hi hai, ya usse aage.",
+       "yahan": [
+        "f4",
+        "f5"
+       ]
+      },
+      "f4": {
+       "jagah": "@fd",
+       "key": "e⁻@fd",
+       "kaha": "Agar PS I band hota, to Acceptor ki jagah mein electron bachta hi nahi.",
+       "sach": "Asli mein Acceptor ki jagah mein electron jam gaye hain.",
+       "poochho": "To electron kahan atke: Acceptor ki jagah tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Electron Acceptor ki jagah tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat Acceptor ki jagah mein hi hai, ya usse aage.",
+       "yahan": [
+        "f5"
+       ]
+      }
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f2": [
+       "bhara"
+      ],
+      "f3": [
+       "bhara"
+      ],
+      "f4": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 27.5,
+      "f2": 16.6,
+      "f3": 14.5,
+      "f4": 12.2
+     },
+     "se": {
+      "f1": {
+       "t": 48.3,
+       "g": {}
+      },
+      "f2": {
+       "t": 16.6,
+       "g": {}
+      },
+      "f3": {
+       "t": 14.5,
+       "g": {}
+      },
+      "f4": {
+       "t": 12.25,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@ps2jagah",
+       "se": "f2",
+       "kaho": "Paani todna ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein jagah nahi bachi."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@beech",
+       "se": "f3",
+       "kaho": "PS II ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@ps1jagah",
+       "se": "f4",
+       "kaho": "Electron transport chain ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein jagah nahi bachi."
+      },
+      "f4": {
+       "haal": "bhara",
+       "jagah": "@fd",
+       "se": "f5",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "Acceptor ki jagah mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Acceptor ki jagah ne ek electron le liya.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah ko yeh NADP reductase ko dena hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f5"
+        ],
+        "teer": [
+         "@fd",
+         "f5"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Lekin NADP reductase band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ki jagah ke paas hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka centre ne ek electron le liya.",
+        "se": 14.0,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai, isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.4,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech ne ek electron le liya.",
+        "se": 16.1,
+        "tak": 16.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         56
+        ]
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai, isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 3.4,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Udhar Paani todna abhi chal raha tha. PS II ke centre mein electron aate gaye, aur jagah bhar gayi.",
+        "se": 16.6,
+        "tak": 23.0,
+        "der": 4.5,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai, isliye electron PS II ke centre ke paas hi reh gaye.",
+        "se": 23.0,
+        "tak": 23.0,
+        "der": 3.4,
+        "dekho": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         57,
+         58,
+         70,
+         71
+        ]
+       },
+       {
+        "bol": "Ab Paani todna agla electron kise de?",
+        "se": 48.3,
+        "tak": 48.3,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         57,
+         58,
+         70,
+         71
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todna ka kaam bhi ruk gaya.",
+        "se": 48.3,
+        "tak": 48.3,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho NADP reductase band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS II ka centre apna electron de deta, uske paas jagah ho jaati, aur Paani todna ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f5",
+         "@ps2jagah",
+         "@beech",
+         "@ps1jagah",
+         "@fd",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Acceptor ki jagah ne ek electron le liya.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah ko yeh NADP reductase ko dena hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f5"
+        ],
+        "teer": [
+         "@fd",
+         "f5"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Lekin NADP reductase band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ki jagah ke paas hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka centre ne ek electron le liya.",
+        "se": 14.0,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai, isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.4,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech ne ek electron le liya.",
+        "se": 16.1,
+        "tak": 16.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         56
+        ]
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai, isliye electron Carriers ke beech ke paas hi reh gaye.",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 3.4,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kise de?",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         55,
+         56
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 16.6,
+        "tak": 16.6,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho NADP reductase band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Carriers ke beech apna electron de deta, uske paas jagah ho jaati, aur PS II ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f5",
+         "@beech",
+         "@ps1jagah",
+         "@fd",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, Acceptor ki jagah ne ek electron le liya.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah ko yeh NADP reductase ko dena hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f5"
+        ],
+        "teer": [
+         "@fd",
+         "f5"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Lekin NADP reductase band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ki jagah ke paas hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka centre ne ek electron le liya.",
+        "se": 14.0,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         43
+        ]
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai, isliye electron PS I ke centre ke paas hi reh gaye.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.4,
+        "dekho": [
+         "@ps1jagah",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ]
+       },
+       {
+        "bol": "Ab Electron transport chain agla electron kise de?",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         42,
+         43
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Electron transport chain ka kaam bhi ruk gaya.",
+        "se": 14.5,
+        "tak": 14.5,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho NADP reductase band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS I ka centre apna electron de deta, uske paas jagah ho jaati, aur Electron transport chain ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f5",
+         "@ps1jagah",
+         "@fd",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "Dekho, Acceptor ki jagah ne ek electron le liya.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah ko yeh NADP reductase ko dena hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f5"
+        ],
+        "teer": [
+         "@fd",
+         "f5"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Lekin NADP reductase band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ki jagah ke paas hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f5",
+          "band"
+         ],
+         [
+          "@fd",
+          "bhara"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho NADP reductase band na hota.",
+        "se": 50.8,
+        "tak": 50.8,
+        "der": 2.0,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Acceptor ki jagah apna electron de deta, uske paas jagah ho jaati, aur PS I ka kaam chalta rehta.",
+        "se": 50.8,
+        "tak": 55.8,
+        "der": 5.0,
+        "dekho": [
+         "f5",
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f2",
+     "farq": {
+      "f1": {
+       "jagah": "@fd",
+       "key": "e⁻@fd",
+       "kaha": "Agar Paani todna band hota, to Acceptor ki jagah mein electron jam jaate.",
+       "sach": "Asli mein Acceptor ki jagah khaali hai.",
+       "poochho": "To electron kahan atke: Acceptor ki jagah tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Acceptor ki jagah tak pahunch hi nahi rahe. Matlab rukaawat Acceptor ki jagah se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+       ]
+      },
+      "f3": {
+       "jagah": "@fd",
+       "key": "e⁻@fd",
+       "kaha": "Agar Electron transport chain band hota, to Acceptor ki jagah mein electron jam jaate.",
+       "sach": "Asli mein Acceptor ki jagah khaali hai.",
+       "poochho": "To electron kahan atke: Acceptor ki jagah tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Acceptor ki jagah tak pahunch hi nahi rahe. Matlab rukaawat Acceptor ki jagah se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+       ]
+      },
+      "f4": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar PS I band hota, to Carriers ke beech mein electron jam jaate.",
+       "sach": "Asli mein Carriers ke beech khaali hai.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Carriers ke beech tak pahunch hi nahi rahe. Matlab rukaawat Carriers ke beech se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      },
+      "f5": {
+       "jagah": "@beech",
+       "key": "e⁻@beech",
+       "kaha": "Agar NADP reductase band hota, to Carriers ke beech mein electron jam jaate.",
+       "sach": "Asli mein Carriers ke beech khaali hai.",
+       "poochho": "To electron kahan atke: Carriers ke beech tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Carriers ke beech tak pahunch hi nahi rahe. Matlab rukaawat Carriers ke beech se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      }
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f5": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 18.5,
+      "f3": 10.0,
+      "f4": 12.2,
+      "f5": 15.7
+     },
+     "se": {
+      "f1": {
+       "t": 39.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.0,
+       "g": {}
+      },
+      "f4": {
+       "t": 12.25,
+       "g": {}
+      },
+      "f5": {
+       "t": 16.7,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@ps2jagah",
+       "se": "f2",
+       "kaho": "Paani todna ka kaam ruk gaya.",
+       "dekho": "PS II ke centre mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@beech",
+       "se": "f2",
+       "kaho": "Electron transport chain ka kaam ruk gaya.",
+       "dekho": "Carriers ke beech mein electron nahi bacha."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@ps1jagah",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "PS I ke centre mein electron nahi bacha."
+      },
+      "f5": {
+       "haal": "khaali",
+       "jagah": "@fd",
+       "se": "f4",
+       "kaho": "NADP reductase ka kaam ruk gaya.",
+       "dekho": "Acceptor ki jagah mein electron nahi bacha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, PS II ka centre ne ek electron le liya.",
+        "se": 15.75,
+        "tak": 16.25,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         57
+        ]
+       },
+       {
+        "bol": "Ab PS II ke centre ko yeh PS II ko dena hai.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "teer": [
+         "@ps2jagah",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         57
+        ]
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron PS II ke centre ke paas hi reh gaye.",
+        "se": 16.25,
+        "tak": 16.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps2jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55,
+         56,
+         57
+        ]
+       },
+       {
+        "bol": "Ab Paani todna agla electron kise de?",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "teer": [
+         "f1",
+         "@ps2jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         43,
+         55,
+         56,
+         57
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todna ka kaam bhi ruk gaya.",
+        "se": 39.3,
+        "tak": 39.3,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2jagah",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "PS II ka centre apna electron de deta, uske paas jagah ho jaati, aur Paani todna ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 46.8,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@ps2jagah",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Carriers ke beech tak aata rehta, aur Electron transport chain ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 46.8,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 10.0,
+        "tak": 11.0,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron PS I ke centre tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 47.35,
+        "der": 5.549999999999997,
+        "dekho": [
+         "f2",
+         "@ps1jagah",
+         "@beech",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f5": [
+       {
+        "bol": "Electron transport chain ko electron chahiye. Woh Carriers ke beech se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Carriers ke beech tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Carriers ke beech khaali hai. Naya electron aa hi nahi raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Electron transport chain ka kaam ruk gaya.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Electron transport chain ka kaam to ruk chuka hai. Isliye PS I ke centre tak electron nahi aa raha.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "teer": [
+         "f3",
+         "@ps1jagah"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 10.0,
+        "tak": 11.0,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@ps1jagah"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         41
+        ]
+       },
+       {
+        "bol": "Ab PS I ka centre khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "@ps1jagah",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Acceptor ki jagah tak electron nahi aa raha.",
+        "se": 12.25,
+        "tak": 12.25,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "f4",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh NADP reductase ne le liya.",
+        "se": 12.25,
+        "tak": 13.2,
+        "der": 3.0,
+        "dekho": [
+         "f5",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         40,
+         41
+        ]
+       },
+       {
+        "bol": "Ab Acceptor ki jagah khaali hai. Naya electron aa hi nahi raha.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye NADP reductase ka kaam bhi ruk gaya.",
+        "se": 16.7,
+        "tak": 16.7,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@ps1jagah",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 41.8,
+        "tak": 41.8,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor ki jagah tak aata rehta, aur NADP reductase ka kaam chalta rehta.",
+        "se": 41.8,
+        "tak": 52.95,
+        "der": 9.0,
+        "dekho": [
+         "f2",
+         "@fd",
+         "@ps1jagah",
+         "@beech",
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
