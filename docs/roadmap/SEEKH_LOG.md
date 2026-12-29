@@ -9033,5 +9033,6 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
   A number is read in the axis's own words ("3 hafte" on "samay (hafte)", "40 rupaye" on "daam (₹)"), a level line with no name no longer says "average".
 - **Also:** a motion that bends and changes its rule on the way, refused until now, is drawn by the same thread. `dhaara.charge`: a place begins with as much plus as minus, or says why not; an ion without its charge is asked for it.
 - **Guard:** 2.2 153 of 173, 2.3 253 of 287 (255 with its added motion), 2.4 339 of 371: none lost.
+- **How many headings it touches:** in our reading of the four Class 11 books (487 headings) a curve is named in 80, 50 of them outside Physics, and a table in 143, 101 outside Physics. That is a count of words, not of pictures made.
 - **Limits:** samples of our own; no form by the writer yet, no real heading, not seen by Navin. Twelve bars side by side (a year's rain) have no card.
 
