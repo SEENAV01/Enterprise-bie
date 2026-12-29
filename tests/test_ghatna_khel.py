@@ -34,6 +34,49 @@ ANAJ = {"schema": dp.SCHEMA, "point": "anaj", "naam": "Bori ghar tak", "duniya":
         "sach": [{"kya": "bori@ghar", "hota": "badhta", "srot": "ours"}]}
 
 
+class AHandInTheWorld(unittest.TestCase):
+    """One thing put in or taken out, the shut part staying shut: does the child know what the one that stands is waiting for, and where?"""
+
+    def ask(self, slip):
+        got = [k for k in gk.banao(slip, kitne=2)["kadam"] if k["kism"] == "haath"]
+        self.assertEqual(len(got), 1, slip["naam"])
+        return got[0]
+
+    def test_every_try_is_a_run_of_the_world_and_few_of_them_help(self):
+        for slip in (ANAJ, LAMBI):
+            game = gk.banao(slip, kitne=2)
+            k = self.ask(slip)
+            self.assertIn(k["kise"], k["ruka"])
+            self.assertLessEqual(3 * sum(c["sahi"] for c in k["chaal"]), len(k["chaal"]))
+            for c in k["chaal"]:
+                run = game["runs"][c["run"]]
+                rest = game["runs"][k["band"]]["T"]
+                touched = [e for e in run["kaam"] if e["k"] == "haath"]
+                self.assertEqual([(e["key"], bool(e.get("gaya"))) for e in touched], [(c["key"], c["kya"] == "lo")])
+                moved = {e["f"] for e in run["kaam"] if e.get("f") and e["t0"] >= rest - 0.05 and e["k"] != "ruk"}
+                self.assertEqual(c["sahi"], k["kise"] in moved, c)
+                self.assertNotIn(k["band"], moved)                        # what is shut stays shut
+                self.assertLessEqual(rest + c["tak"], run["T"] + 1e-6)
+
+    def test_what_helps_is_what_the_string_of_why_named(self):
+        model = ghatna.se_parchi(ANAJ)
+        k = self.ask(ANAJ)
+        link = ghatna.kyun(model, k["band"], k["kise"])[0]
+        self.assertIn((link["key"], {"bhara": "lo", "khaali": "do"}[link["wajah"]]), [(c["key"], c["kya"]) for c in k["chaal"] if c["sahi"]])
+
+    def test_one_more_where_it_all_begins_helps_nobody(self):
+        k = self.ask(ANAJ)
+        first = next(c for c in k["chaal"] if c["key"] == "bori@khet")
+        self.assertEqual((first["kya"], first["sahi"], first["hila"]), ("do", False, []))
+
+    def test_it_is_said_that_it_stops_once_more_only_when_it_does(self):
+        model, k = ghatna.se_parchi(ANAJ), self.ask(ANAJ)
+        self.assertTrue(k["ant"])
+        c, rest = next(c for c in k["chaal"] if c["sahi"]), ghatna.ruki_duniya(model, k["band"]).T
+        run = ghatna.chalao(model, band=k["band"], haath={"t": rest, "kya": c["kya"], "key": c["key"], "kitne": 1}, T=rest + 90)
+        self.assertLess(max(e["t0"] for e in run.kaam if e.get("f") == k["kise"] and e["k"] != "ruk"), rest + 60)
+
+
 class TheStringOfWhy(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -93,7 +136,7 @@ class TheAsks(unittest.TestCase):
         model = ghatna.se_parchi(LAMBI)
         self.assertEqual(self.game["kadam"][0]["kism"], "dekho")
         self.assertEqual(gk.andhe(self.game["kadam"]), [])
-        for k in self.game["kadam"][1:]:
+        for k in [k for k in self.game["kadam"][1:] if k["kism"] != "haath"]:
             stopped = set(ghatna.kaun_ruka(model, k["band"]))
             self.assertEqual({f for f, v in k["haal"].items() if v != ["chalega"]}, stopped)
             self.assertEqual(set(k["kahani"]), stopped)

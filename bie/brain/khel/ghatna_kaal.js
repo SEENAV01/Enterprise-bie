@@ -12,7 +12,7 @@ window.Kaal = class {
           for (const [n, key, slot] of e.liya) { end(n, t); const i = made.indexOf(n), s = {a: t, b: t + 1.3, k: 'le', e, se: [key, slot], i, of: made.length}; if (i >= 0) held(n, s); else put(n, s); } e.bana.forEach(([n, key, at], i) => { if (!e.liya.some(r => r[0] === n)) held(n, {a: late(at), k: 'haath', e, i, of: made.length}); }); }
         else if (e.k === 'do') { end(e.nag, t); put(e.nag, {a: t, b: e.t1, k: 'do', e}); }
         else if (e.k === 'laad' || e.k === 'utaar') { end(e.nag, t); put(e.nag, {a: t, b: e.t1, k: e.k, e}); }
-        else if (e.k === 'aaya') rest(e.nag, t, e.key, e.slot); else if (e.k === 'kharch') { end(e.nag, t); put(e.nag, {a: t, b: e.t1, k: 'kharch', key: e.key, slot: e.slot}); } }
+        else if (e.k === 'aaya') rest(e.nag, t, e.key, e.slot); else if (e.k === 'haath') { if (e.gaya) { end(e.nag, t); put(e.nag, {a: t, b: t + .6, k: 'kharch', key: e.key, slot: e.slot}); } else rest(e.nag, t, e.key, e.slot); } else if (e.k === 'kharch') { end(e.nag, t); put(e.nag, {a: t, b: e.t1, k: 'kharch', key: e.key, slot: e.slot}); } }
       else if (e.k === 'laad') bed(e.nag, t, e.f, e.g, e.seat); else rest(e.nag, t, e.key, e.slot); }
     for (const f in this.gaadi) for (const v of this.gaadi[f]) { let kahan = 'A', a = 0; for (const e of v.ev) { if (e.k === 'jaana') { v.at.push({kahan, a, b: e.t0}); kahan = 'B'; a = e.t1; } if (e.k === 'lautna') { v.at.push({kahan, a, b: e.t0}); kahan = 'A'; a = e.t1; } } v.at.push({kahan, a, b: Infinity}); }
     this.nags = Object.keys(this.seg).map(Number); }

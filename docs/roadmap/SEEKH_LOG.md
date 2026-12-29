@@ -9121,3 +9121,11 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 - **Measured:** when a queue of carts moved up, the next one was drawn a cart's length further on in one step and stood inside the one before it. A small program now looks at every run ten times a second: 0 overlaps in about 23,000 looks. No test that asked whether the numbers of the diary are right could have found this: the diary was right and the picture was not.
 - **Found by looking at two worlds beside each other:** the words said "the dairy is empty" and one can stood in it. The loader had been stopped between putting it down and the diary's moment of arrival. A thing that was being brought is now in hand till it has come, and one that was being taken has left (tested).
 - **Speed:** a frame of a living world is drawn in about 15 ms on the cloud computer without a graphics card (23 before).
+
+## 29 December 2026, 20:27 · a reason tested by the child's own hand (`haath`)
+
+- **The problem:** a string of why, however well shown, is still told. Whether it has been understood was asked only by "which part is shut?", which can be answered by looking where things pile up.
+- **The idea:** the proof that a link is a cause (`kaato`: one thing given or taken at its place, and the part must go again) is itself the best question. The shut part stays shut, and the child has one touch. He must know what the one that stands is waiting for, whether it is a thing or a place, and where. Astra's worlds let the child give one thing back at one planned place; here the tries are at every place, and code runs each one.
+- **What the runs showed, before any screen was made:** in four worlds (grain, milk, oxygen, electrons) and 57 pairs of a shut part and one that stands, one try helps in 35 pairs, two in 16, three in 3 and none in 3 (it needs two things, or a driver); where too many help, or none, the pair is not asked. One more sack in the field, or one less at home, helps nobody in any of them: that is the wrong idea worth meeting.
+- **It teaches a second thing by itself:** what helped soon stops again, since the shut part is still shut. The game says so only after a longer run of the world has shown it, and then lets the child mend the real cause.
+- **Cost:** no picture, no word from a writer; a game grows by about 20 KB for each try.
