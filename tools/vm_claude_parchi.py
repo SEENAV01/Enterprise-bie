@@ -224,7 +224,7 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     if SHARIR_KI_BAAT.search(said):
         body = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "sharir_namuna.json").read_text(encoding="utf-8"))
         sharir = SHARIR.format(farsh=", ".join(padarth.FARSH), kisse=" | ".join(f'"{k}"' for k in padarth.RAGAD), example=json.dumps(body, ensure_ascii=False, separators=(",", ":")))
-    return TASK.format(jaal=jaal, pehchaan=pehchaan, sharir=sharir, dhaara=DHAARA.format(jagahen=", ".join(jeeti.JAGAHEN), gaadiyan=", ".join(jeeti.LAMBAI), cheezein=", ".join(jeeti.CHEEZEIN), example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    return TASK.format(jaal=jaal, pehchaan=pehchaan, sharir=sharir, dhaara=DHAARA.format(**{k: ", ".join(f"{n} ({how})" if how else n for n, how in them.items()) for k, them in (("jagahen", jeeti.JAGAHEN), ("gaadiyan", jeeti.SAWAARI), ("cheezein", jeeti.CHEEZEIN))}, example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 

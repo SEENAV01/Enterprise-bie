@@ -52,6 +52,13 @@ class TheDiary(unittest.TestCase):
         self.assertTrue(all(e["bed"] for e in loaded[-2:]))
         self.assertEqual(len({e["g"] for e in run.kaam if e["k"] == "utaar"}), 2)      # each cart's load is its own
 
+    def test_where_it_can_be_seen_someone_walks_there_with_it(self):
+        mill = {"cheez": {"bori": {}, "peti": {}}, "jagah": {"khet": {"naam": "Khet", "roop": "khet", "hai": {"bori": 3}}, "mill": {"naam": "Mill", "roop": "kaarkhana", "hai": {"peti": 0}}},
+                "hisse": [{"naam": "Machine", "leta": {"bori@khet": 1}, "deta": {"peti@mill": 1}}]}
+        took = lambda p: {round(e["t1"] - e["t0"], 2) for e in ghatna.chalao(ghatna.se_parchi(p), T=20).kaam if e["k"] == "do"}
+        self.assertEqual(took(mill), {ghatna.DENA})
+        self.assertEqual(took({**mill, "duniya": "jeeti"}), {ghatna.LE_JAANA})
+
     def test_going_round_and_round_keeps_no_world_awake(self):
         model = ghatna.se_parchi(RAHAT)
         run = ghatna.ruki_duniya(model, "f3")

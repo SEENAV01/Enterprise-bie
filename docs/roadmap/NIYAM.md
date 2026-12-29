@@ -149,6 +149,9 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | TG-22 | On a phone the picture fills the screen; no empty bands above and below a small picture | TAY | Navin, 29 Dec 2026, 17:35 |
 | TG-23 | A chain begins with the whole way of one thing, the eye going along with it, each sentence with its event; only then is a part shut | Claude's choice, waits for Navin's verdict on the new version of "Kaunsa hissa band hai" | made from Navin's "jaise ek film mein hota hai", 29 Dec 2026, 17:35 |
 | TG-24 | A place of which it is said that it is full is seen full, and one of which it is said that it is empty is seen empty; what finds no room stays in the hand or on the cart. In a string of why nothing goes back in time, and what caused a stop has stopped before it | Claude's choice, in code (`saancha/ghatna.py`), waits for the same verdict | found by looking, 29 Dec 2026 |
+| TG-25 | After a wrong guess the child's world and the real one run beside each other, the same place at the same size at the same moment; the question comes when both stand before him | Claude's choice, waits for Navin's verdict on "Kaunsa hissa band hai" | from Navin's fourth point (TG-20) and Astra's Kaam 18, 29 Dec 2026 |
+| TG-26 | What can be seen with bare eyes does not move by itself: a person, a cart or a machine that is in the picture carries it, and what was stopped on its way is still in hand | Claude's choice, in code (`khel/ghatna_jeeti.js`), waits for the same verdict | from TG-18, found by looking, 29 Dec 2026 |
+| TG-27 | A reason that has been told is then tested by the child's own hand: one thing at one place, the shut part staying shut; what comes of it is a run of the world and nobody's opinion | Claude's choice, waits for Navin's verdict | from Navin's "agar woh nahi rukta toh kya hota" (TG-17) and Astra's Kaam 17 and 18, 29 Dec 2026 |
 
 ## 3. Demo verdicts (learning track, not BIE output)
 

@@ -34,6 +34,49 @@ ANAJ = {"schema": dp.SCHEMA, "point": "anaj", "naam": "Bori ghar tak", "duniya":
         "sach": [{"kya": "bori@ghar", "hota": "badhta", "srot": "ours"}]}
 
 
+class AHandInTheWorld(unittest.TestCase):
+    """One thing put in or taken out, the shut part staying shut: does the child know what the one that stands is waiting for, and where?"""
+
+    def ask(self, slip):
+        got = [k for k in gk.banao(slip, kitne=2)["kadam"] if k["kism"] == "haath"]
+        self.assertEqual(len(got), 1, slip["naam"])
+        return got[0]
+
+    def test_every_try_is_a_run_of_the_world_and_few_of_them_help(self):
+        for slip in (ANAJ, LAMBI):
+            game = gk.banao(slip, kitne=2)
+            k = self.ask(slip)
+            self.assertIn(k["kise"], k["ruka"])
+            self.assertLessEqual(3 * sum(c["sahi"] for c in k["chaal"]), len(k["chaal"]))
+            for c in k["chaal"]:
+                run = game["runs"][c["run"]]
+                rest = game["runs"][k["band"]]["T"]
+                touched = [e for e in run["kaam"] if e["k"] == "haath"]
+                self.assertEqual([(e["key"], bool(e.get("gaya"))) for e in touched], [(c["key"], c["kya"] == "lo")])
+                moved = {e["f"] for e in run["kaam"] if e.get("f") and e["t0"] >= rest - 0.05 and e["k"] != "ruk"}
+                self.assertEqual(c["sahi"], k["kise"] in moved, c)
+                self.assertNotIn(k["band"], moved)                        # what is shut stays shut
+                self.assertLessEqual(rest + c["tak"], run["T"] + 1e-6)
+
+    def test_what_helps_is_what_the_string_of_why_named(self):
+        model = ghatna.se_parchi(ANAJ)
+        k = self.ask(ANAJ)
+        link = ghatna.kyun(model, k["band"], k["kise"])[0]
+        self.assertIn((link["key"], {"bhara": "lo", "khaali": "do"}[link["wajah"]]), [(c["key"], c["kya"]) for c in k["chaal"] if c["sahi"]])
+
+    def test_one_more_where_it_all_begins_helps_nobody(self):
+        k = self.ask(ANAJ)
+        first = next(c for c in k["chaal"] if c["key"] == "bori@khet")
+        self.assertEqual((first["kya"], first["sahi"], first["hila"]), ("do", False, []))
+
+    def test_it_is_said_that_it_stops_once_more_only_when_it_does(self):
+        model, k = ghatna.se_parchi(ANAJ), self.ask(ANAJ)
+        self.assertTrue(k["ant"])
+        c, rest = next(c for c in k["chaal"] if c["sahi"]), ghatna.ruki_duniya(model, k["band"]).T
+        run = ghatna.chalao(model, band=k["band"], haath={"t": rest, "kya": c["kya"], "key": c["key"], "kitne": 1}, T=rest + 90)
+        self.assertLess(max(e["t0"] for e in run.kaam if e.get("f") == k["kise"] and e["k"] != "ruk"), rest + 60)
+
+
 class TheStringOfWhy(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -56,6 +99,15 @@ class TheStringOfWhy(unittest.TestCase):
                 rows = self.beats(band, f)
                 self.assertTrue(all(a["tak"] <= b["se"] + 1e-6 and b["se"] <= b["tak"] for a, b in zip(rows, rows[1:])), (band, f))
                 self.assertTrue(rows[-1]["khula"] and rows[-2]["khula"] and not rows[0].get("khula"))      # and last: had it not been shut
+
+    def test_one_noun_has_one_gender(self):
+        slip = deepcopy(LAMBI)
+        slip["jagah"]["gali"]["ling"] = "f"
+        slip["hisse"][-1]["naam"] = "Peeche ki gali"
+        got = gk.ek_ling(slip)
+        self.assertEqual(got["hisse"][-1]["ling"], "f")
+        self.assertNotIn("ling", slip["hisse"][-1])                       # the writer's own slip stays as he wrote it
+        self.assertNotIn("ling", got["hisse"][0])
 
     def test_what_is_written_by_a_sign_is_said_by_its_name(self):
         slip = json.loads(json.dumps(LAMBI).replace('"aata', '"e\\u207b'))
@@ -93,7 +145,7 @@ class TheAsks(unittest.TestCase):
         model = ghatna.se_parchi(LAMBI)
         self.assertEqual(self.game["kadam"][0]["kism"], "dekho")
         self.assertEqual(gk.andhe(self.game["kadam"]), [])
-        for k in self.game["kadam"][1:]:
+        for k in [k for k in self.game["kadam"][1:] if k["kism"] != "haath"]:
             stopped = set(ghatna.kaun_ruka(model, k["band"]))
             self.assertEqual({f for f, v in k["haal"].items() if v != ["chalega"]}, stopped)
             self.assertEqual(set(k["kahani"]), stopped)
@@ -148,6 +200,32 @@ class OnAPicture(unittest.TestCase):
         self.assertRegex(gk.tasveer_jaanch(LAMBI, far)[0], "'Tava' does not touch 'Gali'")
 
 
+    def test_a_seat_inside_another_part_is_reached_at_that_parts_edge(self):
+        """BIE's writer put the P700 inside its photosystem, and the carrier stood at the photosystem's side: "does not touch" (job bi2-d)."""
+        deep = deepcopy(NAKSHA)
+        deep["areas"]["Dukaan"], deep["at"]["Dukaan"] = _box(76, 45, 80, 55), [78, 50]
+        deep["areas"]["Khidki"], deep["at"]["Khidki"] = _box(59, 20, 85, 90), [62, 80]
+        said = [s for s in gk.tasveer_jaanch(LAMBI, deep) if "touch" in s]
+        self.assertEqual(said, [])
+        deep["areas"]["Khidki"] = _box(76, 20, 85, 90)
+        deep["at"]["Khidki"] = [84, 80]
+        self.assertRegex(" ".join(gk.tasveer_jaanch(LAMBI, deep)), "'Phaatak' does not touch 'Dukaan'")
+
+    def test_a_row_of_beads_has_a_seat_on_each_bead(self):
+        beads = deepcopy(NAKSHA)
+        beads["areas"]["Aangan"]["mid"] = [[33, 50], [40, 50], [47, 50]]
+        spots = gk.manch(gk.banao(LAMBI), beads)["jagah"]["aangan"]["spots"]["aata"]
+        self.assertEqual([round(x) for x, _ in spots], [33, 40, 47])
+
+    def test_a_places_name_does_not_stand_on_a_part(self):
+        crowd = deepcopy(NAKSHA)
+        crowd["areas"]["Chakki"], crowd["at"]["Chakki"] = _box(2, 20, 30, 40), [26, 30]      # over the top of the first place
+        m = gk.manch(gk.banao(LAMBI), crowd)
+        x, y = m["jagah"]["godaam"]["naam_at"]
+        poly = m["hisse"]["f1"]["poly"]
+        self.assertFalse(min(p[0] for p in poly) < x < max(p[0] for p in poly) and min(p[1] for p in poly) < y < max(p[1] for p in poly), (x, y))
+
+
 class ALivingWorld(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -166,6 +244,20 @@ class ALivingWorld(unittest.TestCase):
                 self.assertTrue(all(abs(x - q["x"]) < q["m"] / 2 and y < q["y"] for x, y in j["spots"]["bori"]), n)
         self.assertEqual(dp.hukm(ANAJ), "")                           # nothing is to be drawn for it
 
+    def test_every_kept_place_mover_and_thing_can_be_played(self):
+        places, movers, things = [p for p in jeeti.JAGAHEN if p != "khet"], [m for m in jeeti.LAMBAI if m != "paidal"], list(jeeti.CHEEZEIN)
+        for i in range(max(len(places), len(movers), len(things))):
+            slip = deepcopy(ANAJ)
+            slip["jagah"]["mandi"]["roop"], slip["jagah"]["store"]["roop"] = places[i % len(places)], places[(i + 3) % len(places)]
+            slip["hisse"][0]["roop"], slip["hisse"][1]["roop"], slip["cheez"]["bori"]["roop"] = movers[i % len(movers)], movers[(i + 1) % len(movers)], things[i % len(things)]
+            game = gk.banao(slip, kitne=1)
+            m = gk.manch(game)
+            for j in m["jagah"].values():
+                for q in j["spots"].values():
+                    self.assertTrue(all(0 < x < jeeti.W and 4 < y < 20 for x, y in q))
+                    self.assertEqual(len({tuple(p) for p in q}), len(q))
+            self.assertTrue(jeeti.saaman([dict(game, manch=m)])["cheez"])
+
     def test_a_thing_bie_does_not_keep_is_named(self):
         slip = deepcopy(ANAJ)
         slip["jagah"]["mandi"]["roop"] = "hawai adda"
@@ -179,10 +271,12 @@ class ALivingWorld(unittest.TestCase):
         self.assertEqual(files, {p.name for p in jeeti.GHAR.glob("*.webp")})
         self.assertTrue(all((jeeti.GHAR / f).read_bytes()[8:12] == b"WEBP" for f in files))
         self.assertEqual(set(jeeti.SAAMAAN), set(kept["cheez"]))
-        for roop in ("bailgaadi", "truck", "tempo"):
+        self.assertEqual(set(jeeti.SAWAARI), set(jeeti.LAMBAI))
+        self.assertTrue({*jeeti.JAGAHEN, *jeeti.CHEEZEIN, *jeeti.LAMBAI} - {"khet", "paidal"} <= set(kept["cheez"]))
+        for roop in set(jeeti.LAMBAI) - {"paidal"}:
             row = kept["cheez"][roop]
             self.assertTrue(all(0 < v < 1 for wheel in row["pahiye"] for v in wheel) and row["bed"][0] < row["bed"][1], roop)
-        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 1_200_000)
+        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 1_600_000)
 
     def test_he_walks_the_walk_of_bies_own_body(self):
         walk = jeeti.chaal()
@@ -209,6 +303,23 @@ class ThePage(unittest.TestCase):
         if shutil.which("node"):
             for name in ("ghatna_khel.js", "ghatna_kaal.js", "ghatna_sukshm.js", "ghatna_jeeti.js"):
                 self.assertEqual(subprocess.run(["node", "--check", str(gk.KHEL / name)], capture_output=True).returncode, 0, name)
+
+    def test_what_was_stopped_on_its_way_is_still_in_hand(self):
+        """The diary says the place is empty; so must the eye: a thing being put down when its carrier was stopped is not yet there (29 December 2026, found beside "it is empty")."""
+        if not shutil.which("node"):
+            self.skipTest("no node here")
+        run = ghatna.ruki_duniya(ghatna.se_parchi(ANAJ), "f1")
+        held = [e for e in run.kaam if e.get("ruki") and e["k"] in ("laad", "utaar")]
+        rows = held + [{**e, "k": k, "ruki": [e["t0"] + part * 2, e["t0"] + 60], "t1": e["t0"] + 62.05} for e in run.kaam if e["k"] == "laad" for k in ("laad", "utaar") for part in (0.1, 0.45, 0.9)][:12]
+        self.assertTrue(held or rows)
+        js = "globalThis.window={};" + (gk.KHEL / "ghatna_kaal.js").read_text(encoding="utf-8") + ";const K=window.Kaal;console.log(JSON.stringify(" + json.dumps(rows) + ".map(e=>[e.k,K.haath(e,e.t0),K.haath(e,e.ruki[1]),K.haath(e,e.t1),Array.from({length:40},(_,i)=>K.haath(e,e.t0+(e.t1-e.t0)*i/39)).every((v,i,a)=>!i||v>=a[i-1]-1e-9)])))"
+        got = subprocess.run(["node", "-e", js.replace("window.Kaal = class", "window.Kaal = globalThis.Kaal = class")], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stderr[-400:])
+        for kind, first, stopped, last, onward in json.loads(got.stdout):
+            self.assertAlmostEqual(first, 0)
+            self.assertAlmostEqual(last, 1, places=3)
+            self.assertTrue(onward)                                       # it never goes back
+            self.assertTrue(stopped > 0.499 if kind == "laad" else stopped < 0.501, (kind, stopped))
 
     def test_no_subject_is_known_to_the_code(self):
         root = Path(gk.__file__).parent

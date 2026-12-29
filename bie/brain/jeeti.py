@@ -31,6 +31,21 @@ SAAMAAN = {
     "godaam": ("imaarat-1", 2, 1, 1, 10.0, {"farsh": [945, 1560, 648]}, False),
     "dukaan": ("imaarat-2", 2, 1, 0, 5.8, {"farsh": [560, 692, 752], "taak": [165, 540, 606], "shutter": [152, 352, 690, 604]}, False),
     "ghar": ("imaarat-2", 2, 1, 1, 6.6, {"dwaar": [1245, 705]}, False),
+    "tractor": ("gaadi-2", 2, 2, 0, 6.2, {"pahiye": [[179, 360, 58], [474, 330, 86], [715, 360, 57]], "bed": [46, 338, 312], "baith": [468, 214]}, True),
+    "tanker": ("gaadi-2", 2, 2, 1, 5.9, {"pahiye": [[1054, 357, 62], [1491, 357, 62]], "bed": [940, 1390, 262], "baith": [1520, 236], "dhaka": [1160, 236]}, True),
+    "van": ("gaadi-2", 2, 2, 2, 4.3, {"pahiye": [[231, 823, 58], [625, 823, 58]], "bed": [150, 440, 782], "baith": [535, 712], "dhaka": [300, 690]}, True),
+    "kaarkhana": ("imaarat-3", 2, 1, 0, 10.4, {"farsh": [118, 556, 716], "takhti": [420, 452], "kaam": [660, 610]}, False),
+    "haat": ("imaarat-3", 2, 1, 1, 5.8, {"taak": [950, 1560, 612]}, True),
+    "baada": ("imaarat-4", 2, 1, 0, 7.6, {"farsh": [118, 716, 668]}, True),
+    "daftar": ("imaarat-4", 2, 1, 1, 8.6, {"farsh": [1298, 1580, 613], "taak": [935, 1236, 527]}, False),
+    "kanastar": ("saamaan-2", 4, 2, 0, 0.5, {}, True),
+    "crate": ("saamaan-2", 4, 2, 1, 0.74, {}, False),
+    "gaanth": ("saamaan-2", 4, 2, 2, 0.86, {}, False),
+    "thaan": ("saamaan-2", 4, 2, 3, 0.84, {}, False),
+    "peti": ("saamaan-2", 4, 2, 4, 0.8, {}, False),
+    "daak": ("saamaan-2", 4, 2, 5, 0.66, {}, False),
+    "matka": ("saamaan-2", 4, 2, 6, 0.6, {}, False),
+    "tokri": ("saamaan-2", 4, 2, 7, 0.78, {}, False),
     "dher": ("saamaan", 2, 2, 0, 3.6, {}, False),
     "fasal": ("saamaan", 2, 2, 1, 6.4, {}, True),
     "bori": ("saamaan", 2, 2, 2, 0.78, {}, False),
@@ -38,7 +53,7 @@ SAAMAAN = {
 }
 BAIL = (("dhad", "sir", "aage_jaangh", "aage_pindli"), ("peeche_jaangh", "peeche_pindli", "poonchh", None))
 SAAJ = {"aam": (0, 4.8), "neem": (1, 3.2), "jhaadi": (2, 1.7), "puaal": (3, 2.7), "nal": (4, 1.0), "baad": (5, 1.7), "kuaan": (6, 2.0), "khaat": (7, 1.9)}      # what only stands about: its box in the sheet "saaj-gaon", metres wide
-SAAMAAN.update({n: ("saaj-gaon", 4, 2, box, wide, {}, n not in ("jhaadi", "puaal")) for n, (box, wide) in SAAJ.items()})
+SAAMAAN.update({n: ("saaj-gaon", 4, 2, box, wide, {}, "patte" if n in ("aam", "neem") else n not in ("jhaadi", "puaal")) for n, (box, wide) in SAAJ.items()})
 ZAMEEN = {"picture": "zameen-mod", "raaste": [[0.371, 0.451], [0.790, 0.885]], "modh": [0.83, 0.915, 0.99], "dhako": [["jhaadi", 26.75, 13.3]]}      # the ground with its road: where each stretch lies (shares of its height), where the bend begins, its inner and outer edge
 
 
@@ -53,7 +68,7 @@ def _dibba(rgb, cols: int, rows: int, n: int):
     return round(W * c / cols), round(H * r / rows), rgb[round(H * r / rows):round(H * (r + 1) / rows), round(W * c / cols):round(W * (c + 1) / cols)]
 
 
-def _kaato(box, holes: bool, name: str = ""):
+def _kaato(box, holes, name: str = ""):
     """(the thing with what is not it seen through, its corner): white paper that shows inside it is taken out too where the thing has such windows."""
     import numpy as np
     from PIL import Image
@@ -65,9 +80,19 @@ def _kaato(box, holes: bool, name: str = ""):
     see = solid.copy()
     if holes:
         light = (box.min(axis=2) >= 243) & ((box.max(axis=2) - box.min(axis=2)) <= 8) & solid
-        p = np.pad(light, 1)
-        calm = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1)) >= 6
-        see &= ~(light & calm)
+        def near(m, r, how):                                         # every cell with all (or any) of the square round it
+            for axis in (0, 1):
+                pad = np.pad(m, [(r, r) if k == axis else (0, 0) for k in (0, 1)])
+                rows = [np.take(pad, np.arange(m.shape[axis]) + k, axis=axis) for k in range(2 * r + 1)]
+                m = np.logical_and.reduce(rows) if how == "all" else np.logical_or.reduce(rows)
+            return m
+        window = near(light, 1 if holes == "patte" else max(3, round(min(box.shape[:2]) * 0.0095)), "all")      # a window is a wide clean piece of paper; the shine on a can is not. Between leaves there are only small ones
+        while True:
+            more = near(window, 3, "any") & light
+            if (more == window).all():
+                break
+            window = more
+        see &= ~window
     cut = np.dstack([box[y0:y1, x0:x1].astype(np.uint8), (sd._narm_kinara(see)[y0:y1, x0:x1] * 255).astype(np.uint8)])
     return Image.fromarray(cut, "RGBA"), (int(x0), int(y0))
 
@@ -183,9 +208,12 @@ def chaal(frames: int = 24) -> dict:
 W, H = 40.0, 25.0                               # metres: as wide and as deep as one look takes in
 PANKTI = ((7.7, 9.9, 8.95), (17.25, 19.6, 18.55))       # each row of the world: where its houses stand, the way out, the way back
 GHAR_X = (5.2, 19.0, 33.0)                      # the first row, from left to right; the second comes back
-JAGAHEN, CHEEZEIN = ("khet", "shed", "godaam", "dukaan", "ghar"), ("bori", "thaila")      # what a slip may ask for
-LAMBAI = {"bailgaadi": 6.6, "truck": 6.4, "tempo": 4.4, "paidal": 1.15}
-HAANKNE = {"bailgaadi": "kisaan", "truck": "mazdoor", "tempo": "mazdoor"}
+# what a slip may ask for, each with what the writer is told of it
+JAGAHEN = {"khet": "a field", "shed": "an open shed with scales", "godaam": "a godown", "dukaan": "a shop with a counter", "ghar": "a home", "kaarkhana": "a factory", "haat": "a market stall", "baada": "a cattle shed", "daftar": "an office with a counter: bank, post, panchayat"}
+CHEEZEIN = {"bori": "a sack", "thaila": "a small bag", "kanastar": "a milk can", "crate": "a crate of milk pouches", "gaanth": "a bale of cotton", "thaan": "a roll of cloth", "peti": "a wooden box", "daak": "a mail bag", "matka": "a water pot", "tokri": "a basket of coal"}
+SAWAARI = {"bailgaadi": "an ox cart", "tractor": "with its trolley", "truck": "a lorry", "tanker": "", "van": "", "tempo": "", "paidal": "people on foot, one thing each"}
+LAMBAI = {"bailgaadi": 6.6, "truck": 6.4, "tempo": 4.4, "tractor": 6.9, "tanker": 6.6, "van": 5.0, "paidal": 1.15}
+HAANKNE = {"bailgaadi": "kisaan", "tractor": "kisaan", "truck": "mazdoor", "tempo": "mazdoor", "tanker": "mazdoor", "van": "mazdoor"}
 
 
 def naksha(game: dict) -> dict:
@@ -213,6 +241,16 @@ def naksha(game: dict) -> dict:
         roop, wide = jagah[name]["roop"], 6.6 if jagah[name]["roop"] == "khet" else SAAMAAN[jagah[name]["roop"]][4]
         out["ghar"][name] = {"roop": roop, "x": GHAR_X[n] if far else row2[n - 3], "y": PANKTI[0 if far else 1][0], "m": wide, "pankti": 0 if far else 1}
     keys = sorted({k for h in hisse for k in [*h["leta"], *h["deta"]]})
+    kept = json.loads((GHAR / "saamaan.json").read_text(encoding="utf-8"))["cheez"]
+
+    def on(g: dict, mark: str, n: int, step: float) -> list:
+        """n spots on a house's floor or its table, from its left, in rows of as many as it is wide."""
+        row = kept[g["roop"]]
+        a, b = (g["x"] - g["m"] / 2 + g["m"] * row[mark][k] for k in (0, 1))
+        y, wide = g["y"] - g["m"] * row["h"] / row["w"] * (1 - row[mark][2]), max(1, min(n, int((b - a) / step + 0.02)))
+        if mark == "taak":
+            step, wide = (b - a) / n, n
+        return [[round(a + (i % wide + 0.5) * step, 2), round(y - 0.5 * (i // wide), 2)] for i in range(n)]
     for name in order:                                               # where what lies there lies
         here = [k for k in keys if place(k) == name]
         near = name if name in out["ghar"] else jagah[name].get("paas")
@@ -228,17 +266,14 @@ def naksha(game: dict) -> dict:
             if g["roop"] == "khet":
                 x0, y = g["x"] + 0.4, g["y"] + 0.35
                 spots[thing] = [[round(x0 + (i % 4) * step, 2), round(y - 0.55 * (i // 4), 2)] for i in range(n)]
-            elif jagah[name].get("kahan") == "taak":
-                wide = g["m"]
-                spots[thing] = [[round(g["x"] - wide / 2 + wide * (0.2 + 0.42 * (i + 0.5) / n), 2), round(g["y"] - 1.24, 2)] for i in range(n)]
-            elif g["pankti"] == 1 and name != near or g["roop"] == "ghar":
+            elif name == near and jagah[name].get("kahan") == "taak" and "taak" in kept[g["roop"]]:
+                spots[thing] = on(g, "taak", n, step)
+            elif name == near and "farsh" in kept[g["roop"]]:
+                spots[thing] = on(g, "farsh", n, step)
+            else:                                                    # beside the house, at its right
                 x0 = g["x"] + g["m"] / 2 + 0.45
                 spots[thing] = [[round(x0 + (i % 4) * step, 2), round(g["y"] + 0.12 - 0.5 * (i // 4), 2)] for i in range(n)]
-            else:                                                    # on the floor of the house, from its left
-                a = g["x"] - g["m"] * (0.36 if g["roop"] == "shed" else 0.37)
-                y = g["y"] - (0.28 if g["roop"] == "shed" else 0.83)
-                spots[thing] = [[round(a + (i % 4 + 0.5) * step, 2), round(y - 0.5 * (i // 4), 2)] for i in range(n)]
-        keeper = next((h["naam"] for h in hisse if not h.get("gaadi") and place(next(iter(h["deta"]))) == name), None)
+        keeper = next((h["naam"] for h in hisse if name in out["ghar"] and not h.get("gaadi") and place(next(iter(h["deta"]))) == name), None)
         out["jagah"][name] = {"takhti": keeper, "spots": spots, "ghar": near, "naam": jagah[name]["naam"], "seat": jagah[name]["seat"]}
     for h in hisse:
         a, b = (next(iter(h[side])) for side in ("leta", "deta"))
@@ -255,7 +290,8 @@ def naksha(game: dict) -> dict:
             raah = [A, [A[0] + 2.2 * d, way - 0.5], [B[0] - 2.6 * d, way - 0.5], B]
             wapas = [B, [B[0] - 2.6 * d, back - 0.15], [A[0] + 2.2 * d, back - 0.15], A]
         elif g["pankti"] == q["pankti"]:
-            A, B = [g["x"] + (3.4 if g["roop"] != "khet" else -1.9) * d, way], [q["x"] - (q["m"] * 0.32 + (2.6 if roop == "bailgaadi" else 0.4)) * d, way]
+            brought = any(q_.get("gaadi") and out["jagah"][place(next(iter(q_["deta"])))]["ghar"] == at[0]["ghar"] for q_ in hisse)      # where one unloads before this house another loads at its far side
+            A, B = [g["x"] + (3.4 if brought else -1.9) * d, way], [q["x"] - (q["m"] * 0.32 + (2.6 if roop == "bailgaadi" else 0.4)) * d, way]
             raah = [A, B]
             wapas = [B, [B[0] - 1.6 * d, back], [A[0] + 1.6 * d, back], A]
         else:                                                        # round the bend at the right

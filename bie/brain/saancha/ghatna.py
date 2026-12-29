@@ -27,7 +27,9 @@ SCHEMA = "bie.ghatna/1"
 DT = 0.05                                       # s: one tick of the diary
 TURN = 1.5                                      # s: a turn of the busiest part, as a child can follow it
 DER = (1.2, 9.0)                                # and of any (one that gives four things in a turn gives them one after another)
+AAGE = (1.0, 3.5)                               # s: the next one moves up when the one before it has gone half its way, within these
 DENA = 0.5                                      # s: from its hands to the place
+LE_JAANA = 1.4                                  # and where it can be seen with bare eyes, someone walks there with it
 DHEERE = 1.12                                   # a maker is so much slower than who takes from it: a store is not full before anything is wrong
 AUR = 1.4                                       # s till a store that never ends shows its next one
 DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
@@ -70,9 +72,12 @@ def se_parchi(p: dict) -> dict:
             row["kab"] = {"kya": "@".join(_todo(h["kab"]["kya"])), "se": h["kab"]["se"], "itna": float(h["kab"]["itna"])}
         if h.get("roop") == "paidal":
             row["paidal"] = True
+        if p.get("duniya") == "jeeti" and not h.get("gaadi"):
+            row["dena"] = LE_JAANA
         if h.get("gaadi"):
             g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
             row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
+            row["gaadi"]["aage"] = round(min(AAGE[1], max(AAGE[0], 0.5 * row["gaadi"]["chal"])), 2)
         hisse.append(row)
     by = {h["naam"]: h["id"] for h in hisse}
     for row, h in zip(hisse, p["hisse"]):
@@ -230,7 +235,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
 
     busy, flying = {}, []
     cars = {h["id"]: [{"g": g, "kahan": "A", "till": tick(0.4 + 1.1 * g), "bed": [], "next": None} for g in range(h["gaadi"]["kitni"])] for h in parts if h.get("gaadi")}
-    lines = {f: {"A": [c["g"] for c in rows], "B": []} for f, rows in cars.items()}
+    lines = {f: {"A": [c["g"] for c in rows], "B": [], "khaali": {}} for f, rows in cars.items()}      # who stands where, and from when each place is clear of the last one
     drives = {f: h["id"] for h in parts for f in h.get("chalata") or []}
     limit, i, last, seen = tick(T or SABSE), 0, 0, 0
     golgol = {h["id"] for h in parts if h.get("gaadi") and not h["gaadi"]["rukti"]}
@@ -288,8 +293,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                         continue
                     n = slot(key)
                     now["haath"].remove(row)
-                    flying.append((i + tick(DENA), key, n, nag))
-                    out.kaam.append({"k": "do", "f": f, "t0": i * DT, "t1": i * DT + DENA, "nag": nag, "key": key, "slot": n})
+                    flying.append((i + tick(h.get("dena", DENA)), key, n, nag))
+                    out.kaam.append({"k": "do", "f": f, "t0": i * DT, "t1": i * DT + h.get("dena", DENA), "nag": nag, "key": key, "slot": n})
                     moved = True
                 if full:
                     rok(f, i, [w for n, w in enumerate(full) if w not in full[:n]])
@@ -333,7 +338,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *([tick(haath["t"] + 0.6 * n) for n in range(haath.get("kitne", 1))] if haath else [])]
             for now in busy.values():
                 due += [r[0] + now["der"] for r in now["haath"]] + [now["till"] + now["der"]] if "jama" not in now else []
-            due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c]
+            due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c] + [t for row in lines.values() for t in row["khaali"].values()]
             i = max(i, min([d for d in due if d >= i], default=i))
     out.T = min(i, limit) * DT
     for c in [c for rows in cars.values() for c in rows if "jama" in c and c.get("e")]:
@@ -381,6 +386,8 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
         if here and here[0] != who:                                  # another stands before it
             rok(f, i, [["qataar", c["kahan"]]], who)
             continue
+        if i < line["khaali"].get(c["kahan"], 0):                    # it moves up to where the last one stood
+            continue
 
         def ab(kind, seconds, then, **more):
             till = i + tick(slow(h, seconds))
@@ -398,6 +405,7 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
             else:
                 chalu(f, i, who)
                 here.pop(0)
+                line["khaali"][c["kahan"]] = i + tick(g["aage"])
                 c["kahan"] = "raasta"
                 ab("jaana", g["chal"], lambda c=c: c.update(kahan="B"), bed=list(c["bed"]))
                 moved = True
@@ -414,6 +422,7 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
             else:
                 chalu(f, i, who)
                 here.pop(0)
+                line["khaali"][c["kahan"]] = i + tick(g["aage"])
                 c["kahan"] = "raasta"
                 ab("lautna", g["chal"], lambda c=c: c.update(kahan="A"), bed=list(c["bed"]))
                 moved = moved or bool(g["rukti"])

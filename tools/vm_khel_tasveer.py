@@ -22,33 +22,52 @@ import khel_tasveer  # noqa: E402
 
 SABSE = 8
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["places"], "properties": {"places": {"type": "array", "items": {
-    "type": "object", "additionalProperties": False, "required": ["name", "seen", "x", "y"],
-    "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "x": {"type": "number"}, "y": {"type": "number"}}}}}}
+    "type": "object", "additionalProperties": False, "required": ["name", "seen", "x", "y", "more"],
+    "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "x": {"type": "number"}, "y": {"type": "number"}, "more": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}}}}}}}
 POOCHHO = """The picture is attached. For each name below give one point that lies well inside that very thing, far from its edge and on no other thing that stands
 before it: x and y in percent of the picture's width and height, from the top left. seen is false when the thing is not in the picture. For a
-hollow or open thing (a tube, a mouth of a furnace, a room) the point is in its empty inside. Names, each with how it was ordered:
+hollow or open thing (a tube, a mouth of a furnace, a room) the point is in its empty inside. more is [] unless the thing is a row or a group of separate
+pieces (beads in a row, two halves with a gap): then one point in the middle of each other piece, five at the most. Names, each with how it was ordered:
 {names}"""
 
 
 def point(client, model: str, path: Path, names: dict) -> dict:
-    """{name: [x, y]} of the places that are seen, by one look. ``names``: {name: how it was ordered}."""
+    """{name: [x, y]} of the places that are seen, by one look; [[x, y], ...] for one of several pieces. ``names``: {name: how it was ordered}."""
     import vm_studio
     from bie.brain.studio import parse
     said = POOCHHO.format(names="\n".join(f"- {n}: {how}" if how else f"- {n}" for n, how in names.items()))
     reply = client.chat(model=model, messages=[{"role": "user", "content": [{"type": "text", "text": said}, vm_studio.vision_part(path)]}], schema=SCHEMA)
     got = parse(reply.get("content", "")) or {}
-    return {str(r["name"]): [round(float(r["x"]), 1), round(float(r["y"]), 1)] for r in got.get("places") or []
-            if r.get("seen") and r.get("name") in names and 0 <= float(r["x"]) <= 100 and 0 <= float(r["y"]) <= 100}
+    spot = lambda q: [round(float(q["x"]), 1), round(float(q["y"]), 1)] if 0 <= float(q["x"]) <= 100 and 0 <= float(q["y"]) <= 100 else None
+    out = {}
+    for r in got.get("places") or []:
+        first = spot(r) if r.get("seen") and r.get("name") in names else None
+        if first:
+            rest = [q for q in map(spot, (r.get("more") or [])[:5]) if q and q != first]
+            out[str(r["name"])] = [first, *rest] if rest else first
+    return out
 
 
 def eyes(python: str, run_folder: Path, out: Path, pictures: Path, at: Path) -> dict:
     """The games made from these pictures and points, in the environment that has SAM; the report as ``khel_tasveer`` writes it."""
+    import vm_studio
     done = subprocess.run([python, "-B", str(ROOT / "tools" / "khel_tasveer.py"), str(run_folder), str(out), "--pictures", str(pictures), "--at", str(at)],
-                          cwd=str(ROOT), capture_output=True, text=True, timeout=1800)
+                          cwd=str(ROOT), env=vm_studio.parts_env(), capture_output=True, text=True, timeout=1800)      # where the cutter's own model lies: without it the eyes went by colour alone (job bi2-d; k15 before it)
     report = out / "khel-tasveer.json"
     if done.returncode not in (0, 1) or not report.exists():
         raise RuntimeError(f"the eyes did not run: {(done.stderr or done.stdout)[-400:]}")
     return json.loads(report.read_text(encoding="utf-8"))
+
+
+def drawn_before(source: str, pid: str) -> bytes | None:
+    """This slip's picture from an earlier run of this step (``from_run`` may be one), or None."""
+    import vm_studio
+    try:
+        data = vm_studio.read_bytes(source, f"pictures/{pid}.png", 12 * 1024 * 1024)
+    except Exception:                                    # a tags run has none
+        return None
+    return data if data[:8] == b"\x89PNG\r\n\x1a\n" else None
 
 
 def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> None:
@@ -57,7 +76,7 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
     source.mkdir(parents=True, exist_ok=True)
     pictures.mkdir(exist_ok=True)
     for name in ("khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json"):
-        found = vm_studio.maybe_json(args.from_run, name)
+        found = vm_studio.maybe_json(args.from_run, name) or vm_studio.maybe_json(args.from_run, f"slips/{name}")
         if found:
             (source / name).write_text(json.dumps(found, ensure_ascii=False), encoding="utf-8")
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
@@ -75,10 +94,14 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
             target = pictures / f"{pid}.png"
             if target.exists():
                 target.rename(pictures / f"{pid}.pehli.png")          # kept: what was wrong in it is what BIE learns from
-            vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(why[pid][:3])) if baar else ""), target)
-            drawn += 1
+            kept = None if baar else drawn_before(args.from_run, pid)
+            if kept:
+                target.write_bytes(kept)                               # an earlier run of this step has drawn it: it is only looked at again
+            else:
+                vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(why[pid][:3])) if baar else ""), target)
+                drawn += 1
             at[pid] = point(client, model, target, names) if names else {}
-            summary.setdefault("orders", []).append({"id": pid, "baar": baar + 1, "not_seen": [n for n in names if n not in at[pid]]})
+            summary.setdefault("orders", []).append({"id": pid, "baar": baar + 1, "not_seen": [n for n in names if n not in at[pid]], **({"kept": True} if kept else {})})
         at_path.write_text(json.dumps(at, ensure_ascii=False, indent=1), encoding="utf-8")
         report = look()
         left = [r for r in report["khel"] if not r["bana"]]

@@ -67,7 +67,7 @@ def chaar(sid: str, kind, slip: dict, draw, point) -> dict:
         found = []
         for baar in range(1, BAAR + 1):
             path = draw(pid if baar == 1 else f"{pid}-phir", order + (PHIR.format(why="; ".join(found[:3])) if found else ""))
-            found = (found or ["no picture came"]) if not path else kind.tasveer_jaanch(slip, rows, point(path, list(names)) or {})
+            found = (found or ["no picture came"]) if not path else kind.tasveer_jaanch(slip, rows, {n: p[0] if p and isinstance(p[0], (list, tuple)) else p for n, p in (point(path, list(names)) or {}).items()})
             most = max(most, baar)
             if not found:
                 break
@@ -105,11 +105,42 @@ def _uri(image, kind: str = "JPEG", size=(1600, 900)) -> str:
     return f"data:image/{kind.lower()};base64," + base64.b64encode(box.getvalue()).decode()
 
 
+def _gher(points: list) -> list:
+    """The outline round all these points (their hull), for a thing of several pieces."""
+    pts = sorted({(float(x), float(y)) for x, y in points})
+    if len(pts) < 3:
+        return [list(p) for p in pts]
+    def side(rows):
+        out = []
+        for p in rows:
+            while len(out) > 1 and (out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) - (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0]) <= 0:
+                out.pop()
+            out.append(p)
+        return out[:-1]
+    return [list(p) for p in side(pts) + side(pts[::-1])]
+
+
+def duniya(sid: str, seen: dict, image, areas) -> dict:
+    """The picture's map from what was pointed at: a name with one point has the outline round it; one with several (a row of beads) the outline
+    round all its pieces."""
+    many = {n: p for n, p in seen.items() if p and isinstance(p[0], (list, tuple))}
+    at = {n: list(p[0]) if n in many else list(p) for n, p in seen.items()}
+    found = areas(image, {**at, **{f"{n}#{i}": list(q) for n, p in many.items() for i, q in enumerate(p[1:], 1)}})
+    for n, p in many.items():
+        parts = [found.pop(k) for k in [n, *[f"{n}#{i}" for i in range(1, len(p))]] if k in found]
+        if parts:
+            poly = _gher([q for a in parts for q in a["poly"]])
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            found[n] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(sum(a.get("share", 0) for a in parts), 1), "by": parts[0].get("by", ""),
+                        "mid": sorted([round((a["box"][0] + a["box"][2]) / 2, 1), round((a["box"][1] + a["box"][3]) / 2, 1)] for a in parts)}
+    return {"picture": sid, "at": at, "areas": found}
+
+
 def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     """One slip: {"khel", "tasveer": its address, "hisse", "baar": times ordered, "problems"}; no khel when no picture carried it."""
     from PIL import Image
     from bie.brain import jaal_drishya
-    order, found = kind.hukm(slip), []
+    order, found, world = kind.hukm(slip), [], None
     if not order:
         return {"khel": kind.khel(slip), "tasveer": None, "hisse": {}, "baar": 0, "problems": []}
     for baar in range(1, BAAR + 1):
@@ -118,8 +149,7 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
             found = found or ["no picture came"]         # the first one's fault is still what is wrong
             continue
         image = Image.open(path).convert("RGB")
-        at = {n: p for n, p in (point(path, kind.jagahen(slip)) or {}).items() if n in kind.jagahen(slip) and p}
-        world = {"picture": sid, "at": at, "areas": areas(image, at)}
+        world = duniya(sid, {n: p for n, p in (point(path, kind.jagahen(slip)) or {}).items() if n in kind.jagahen(slip) and p}, image, areas)
         found = kind.tasveer_jaanch(slip, world)
         if found:
             continue
@@ -128,7 +158,7 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
             way = kind.jagah(slip, world)
             look.update(jaal_drishya.dori_ka_rang(image, way))
         return {"khel": kind.khel(slip, world, **look), "tasveer": _uri(image), "hisse": hisse, "baar": baar, "problems": [], "world": world}
-    return {"khel": None, "baar": BAAR, "problems": found}
+    return {"khel": None, "baar": BAAR, "problems": found, "world": world}
 
 
 def _sharir_slips(folder: Path) -> list:
@@ -195,7 +225,7 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
     made, report = {"dhaara": [], "jaal": [], "pehchaan": []}, []
     for sid, kind, slip in slips(folder):
         got = chaar(sid, kind, slip, draw, point) if hasattr(kind, "chauthai") else ek(sid, kind, slip, draw, point, areas)
-        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"],
+        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"], "aankh": sorted({a.get("by") or "" for a in ((got.get("world") or {}).get("areas") or {}).values()}),
                        "phir": got.get("phir", [sid] if not got["khel"] else [])})
         if got["khel"]:
             made[sid.split("-")[0]].append((sid, got))
