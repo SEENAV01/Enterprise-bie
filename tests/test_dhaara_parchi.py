@@ -85,6 +85,14 @@ class ASlipThatIsWrong(unittest.TestCase):
         self.says(lambda p: p["ruke"].append({"band": "Khidki", "chala": ["Chakki"], "srot": "x"}), "the book says Chakki goes on when Khidki is shut")
         self.says(lambda p: p.pop("sach"), "a slip that says nothing cannot be caught")
 
+    def test_a_part_does_not_wear_a_places_name(self):
+        """Job bi2-e: "Cytochrome kadi ne Kadi se electron liya": who took it, and from whom?"""
+        self.says(lambda p: p["hisse"][2].update(naam="Lakdi ki dukaan") or p["ruke"][0].update(ruka=["Phaatak", "Lakdi ki dukaan"]), "hissa Lakdi ki dukaan: a place is called 'Dukaan'")
+        slip = deepcopy(PARCHI)                                      # a word that only begins alike is another word
+        slip["hisse"][2].update(naam="Dukaandaar")
+        slip["ruke"][0]["ruka"] = ["Phaatak", "Dukaandaar"]
+        self.assertFalse([x for x in dp.dekho(slip) if "a place is called" in x])
+
     def test_atoms_and_charge_are_weighed(self):
         slip = {"hisse": [{"naam": "x", "leta": {"H₂O@a": 1}, "deta": {"H⁺@a": 4, "e⁻@b": 4}}]}
         self.assertRegex(dp.santulan(slip)[0], "O: 1 on the left, 0 on the right")

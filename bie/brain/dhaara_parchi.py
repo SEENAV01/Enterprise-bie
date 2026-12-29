@@ -95,6 +95,10 @@ def dekho(p: dict) -> list:
     names = [str(h.get("naam") or "") for h in parts]
     if len(set(names)) < len(names) or "" in names:
         out.append("hisse: each part has its own naam")
+    for name in names:                                               # "Cytochrome kadi ne Kadi se electron liya": who took it, and from whom?
+        same = next((str(r.get("naam") or n) for n, r in places.items() if (r.get("kahan") or r.get("roop") or r.get("paas")) and str(r.get("naam") or n).lower().split() == name.lower().split()[-1:]), None)
+        if same:
+            out.append(f"hissa {name}: a place is called {same!r}: the voice says both in one sentence, and a child cannot tell them apart; call them by two different words")
     for h in parts:
         where = f"hissa {h.get('naam')}"
         drives = h.get("chalata")

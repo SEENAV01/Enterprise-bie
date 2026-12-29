@@ -116,7 +116,7 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    One that GOES from place to place (a cart, a blood cell) has no kahan but "gaadi": {{"kitni": <1 to 4 of them>, "bhaar": <1 to 6 things on one>, "rukti": <does it wait till it is
    loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
    nothing: "chalata": ["<their naam>"]. "band_nahi": true: never shut itself, only asked how it fares (the families at the end). Name exactly what stops: a heart beats on when the
-   cells take no oxygen.
+   cells take no oxygen. A part and a place never share their word ("Cytochrome kadi" that takes from "Kadi"): the voice says both in one sentence.
  "duniya"?: "jeeti": when it can all be seen with bare eyes (grain from a field to a home), it is played as a living world: carts, lorries and people go about, no picture is
    ordered. Then every place has "roop" and no kahan ("paas": "<another place's key>" when it is a corner of that one), every mover and every thing too, from these alone:
    places {jagahen}; movers {gaadiyan}; things {cheezein}. If any is missing among them, leave duniya out.
