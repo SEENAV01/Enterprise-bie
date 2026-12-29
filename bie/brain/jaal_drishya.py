@@ -115,10 +115,11 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
     ex, ey = (x2 - x1) / lamb, (y2 - y1) / lamb
     beha = jaal.Chaal(model, "lehar", run.x, run.t, run.beha) if roop == "paani" else None
     field = (lambda s, u: -beha.dhaal(s * L, samay.t(u))) if roop == "paani" else (lambda s, u: run.u_par(s * L, samay.t(u)))
-    net = _jaali(field, samay.U)
+    nx = 199 if roop == "paani" else 91                    # in shallow water a wave gets short
+    net = _jaali(field, samay.U, nx)
     top, kad = net["k"] * 9999, dict(dikhao.get("bada") or {})
     if roop == "parat":                  # the gap between two bits may close by PASS at the most, and the bit's own move is as great as that lets it
-        steep = max(abs(net["v"][j * 91 + i + 1] - net["v"][j * 91 + i]) for j in range(net["nt"]) for i in range(90)) * net["k"] * 90 / lamb
+        steep = max(abs(net["v"][j * nx + i + 1] - net["v"][j * nx + i]) for j in range(net["nt"]) for i in range(nx - 1)) * net["k"] * (nx - 1) / lamb
         k = float(kad.get("k") or min(PASS / steep if steep else 1e30, 14 / top))
     elif roop == "taap":
         k = 1.0

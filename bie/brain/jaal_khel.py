@@ -149,6 +149,12 @@ def banao(form: dict) -> dict:
     return {"schema": SCHEMA, "naam": str(form.get("naam") or ""), "tasveer": (form.get("world") or {}).get("picture") or "", "ghadi": jd.GHADI, "U": U, "runs": runs, "kadam": kadam}
 
 
+def dekhne(got: dict, naam: str, bol: str, ant: str) -> dict:
+    """A run only to be watched (``jaal_drishya.drishya``), as one step of the page: ``bol`` before it, ``ant`` when it has been seen."""
+    return {"schema": SCHEMA, "naam": naam, "tasveer": got.get("tasveer") or "", "ghadi": jd.GHADI, "U": sum(k["ms"] for k in got["kadam"]) / 1000,
+            "runs": {"": vastu.for_player({"cheezein": got["cheezein"]})}, "kadam": [{"kism": "dekho", "bol": bol, "ant": ant}]}
+
+
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "", hisse: dict | None = None) -> dict:
     """The playable page; ``tasveeren``: {picture id: a data: address}; ``hisse``: {a cut part's name: its address} (``dhakka``)."""
     ids = {x["card"] for k in khel for run in k["runs"].values() for x in run}

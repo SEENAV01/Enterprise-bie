@@ -25,7 +25,7 @@
     for (const id in k.vikalp) { const b = el('button', null, row); b.type = 'button'; b.dataset.id = id; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); el('b', k.vikalp[id], b);
       b.onclick = () => { if (phase !== 'socho') return; chuna = id; for (const q of row.children) q.setAttribute('aria-checked', q === b); $('chalao').disabled = false; bol('', `Tumhara andaaza: ${k.vikalp[id]}.`, 'Ab Chalao dabao aur khud dekho.'); }; } }
   const DIKHAO = {
-    dekho() { text2(S.g.naam, S.k.bol); lagao(''); button('Chalao', () => chalo('', () => { done(); bol('jeet', 'Yeh hai pehle wali duniya.', 'Ab ismein ek cheez badlenge. Aage dabao.'); })); },
+    dekho() { text2(S.g.naam, S.k.bol); lagao(''); button('Chalao', () => chalo('', () => { done(); if (S.k.ant) { $('chalao').textContent = 'Dobara dekho'; bol('jeet', S.k.ant); } else bol('jeet', 'Yeh hai pehle wali duniya.', 'Ab ismein ek cheez badlenge. Aage dabao.'); })); },
     badlo() { text2(`${S.k.kya}. ${S.k.poochho}`, 'Pehle andaaza lagao, phir Chalao. Feeka wala pehle ka hai, rangeen wala badla hua.'); lagao(S.k.run); vikalp();
       button('Chalao', () => { if (phase === 'khula') { chalo(S.k.run, null); return; } if (!chuna) return; phase = 'chal'; $('chunav').querySelectorAll('button').forEach(b => { b.disabled = true; }); chup(); chalo(S.k.run, khulo); }); $('chalao').disabled = true; }};
   function khulo() { const k = S.k, ok = chuna === k.sahi; phase = 'khula'; log.push({sawaal: k.run, chuna, sahi: ok}); done(); $('chalao').textContent = 'Dobara dekho';
