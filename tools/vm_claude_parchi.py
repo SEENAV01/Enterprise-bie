@@ -283,6 +283,8 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     aside = {}
     for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
         aside[name] = [f for f in forms.values() if f.get("schema") == kind.SCHEMA]
+        if name == "dhaara" and len(aside[name]) > 1:     # one chain for two points is one game and one picture
+            aside[name] = [dict(dhaara_parchi.bina_tasveer(p)[0], points=p.get("points") or [p.get("point")]) for p in dhaara_parchi.ek_jaise([f["parchi"] for f in aside[name]])]
         if aside[name]:
             (work / f"khel-{name}.json").write_text(json.dumps({"schema": f"bie.{name}-parchi-heading/1", "khel": aside[name]}, ensure_ascii=False, indent=1), encoding="utf-8")
     worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA)]

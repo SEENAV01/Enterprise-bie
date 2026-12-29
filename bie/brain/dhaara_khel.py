@@ -135,15 +135,16 @@ def nateeja(model: dict, dikhao: dict, shut: str) -> str:
     return (". ".join(said) + ". " if said else "") + f"Dono ke beech {_hissa(dikhao, shut)} hai." if len(said) == 2 else (". ".join(said) + f". Yeh kaam {_hissa(dikhao, shut)} ka tha." if said else f"Yeh kaam {_hissa(dikhao, shut)} ka tha.")
 
 
-def sawaal(model: dict, dikhao: dict, parts: list, kitne: int = 3) -> list:
-    """The steps of the game, in order, from the model alone; the picture is not asked. KhelError when no fair ask is in it."""
+def sawaal(model: dict, dikhao: dict, parts: list, kitne: int = 3, pehle=()) -> list:
+    """The steps of the game, in order, from the model alone; the picture is not asked. ``pehle``: the parts whose shutting the source speaks of,
+    asked first. KhelError when no fair ask is in it."""
     if len(parts) < 3:
         raise KhelError(f"{len(parts)} parts that can be shut; a choice needs three")
     ruka = {f: [g for g in dd.kaun_ruka(model, f)["ruka"] if g in parts] for f in parts}
     slow = {f: [g for g in dd.kaun_ruka(model, f)["dheema"] if g in parts] for f in parts}
     twins, kadam, seen = alag(model, dikhao, parts), [{"kism": "dekho"}], []
     peeche = {f: sum(chala_phir_ruka(model, dikhao, f, g) for g in ruka[f]) for f in parts}
-    for f in sorted(parts, key=lambda f: (-peeche[f], abs(len(ruka[f]) - (len(parts) - 1) / 2), parts.index(f))):
+    for f in sorted(parts, key=lambda f: (f not in pehle, -peeche[f], abs(len(ruka[f]) - (len(parts) - 1) / 2), parts.index(f))):
         kind = "sab" if len(ruka[f]) == len(parts) - 1 else tuple(sorted(ruka[f]))      # "all of them" is asked once, where the jam comes back the farthest
         if not slow[f] and kind not in seen and len(kadam) <= kitne:       # one that only slows has no clean answer
             seen.append(kind)
@@ -156,7 +157,7 @@ def sawaal(model: dict, dikhao: dict, parts: list, kitne: int = 3) -> list:
     return kadam
 
 
-def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
+def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3, pehle=()) -> dict:
     """The whole game as data: the runs, the parts, the steps in order. KhelError when no fair ask is in it."""
     one = dict(deepcopy(dikhao), kadam=[{"tak": model["dt"] * model["steps"], "der": DER}])
     found = dd.jaanch(model, one, world)
@@ -164,7 +165,7 @@ def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
         raise KhelError("; ".join(found[:4]))
     places = dd.jagahen(world)
     parts = [f for f in model["dhaara"] if f in dikhao["kahan"] and places[dd._hisse(dikhao["kahan"][f])[0]].poly]
-    kadam = sawaal(model, dikhao, parts, kitne)
+    kadam = sawaal(model, dikhao, parts, kitne, pehle)
     runs = {"": dd.drishya(model, one, world)}
     for f in parts:
         shut, form = dd.band_karo(model, one, f)

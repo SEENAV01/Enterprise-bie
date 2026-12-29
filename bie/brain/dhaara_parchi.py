@@ -122,8 +122,12 @@ def dekho(p: dict) -> list:
 
 
 def santulan(p: dict) -> list:
-    """Each part's turn as an equation, weighed by BIE's ledger: atoms and charge. A name the ledger does not know weighs nothing."""
+    """Each part's turn as an equation, weighed by BIE's ledger: atoms and charge. A name the ledger does not know weighs nothing. An electron
+    also has to be on something: BIE's writer's first chain (11.6, 29 December 2026) had twelve of them loose in the water, and it balanced."""
     out = []
+    for name, row in (p.get("jagah") or {}).items():
+        for kan in [k for k in hisaab.AKELA_NAHI if row.get("kahan") and k in (row.get("hai") or {}) and k not in (row.get("seat") or {}) and not str(row.get("khula") or "").strip()]:
+            out.append(f"jagah {name}: {kan} is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula")
     for h in p["hisse"]:
         side = lambda row: " + ".join(f"{n} {_todo(k)[0]}" if n > 1 else _todo(k)[0] for k, n in row.items())
         eq = f"{side(h['leta'])} → {side(h['deta'])}"
@@ -366,8 +370,8 @@ def srot_jaanch(p: dict, points: dict | None) -> list:
     if points is None:
         return []
     out = []
-    def words(*texts):
-        return {w for t in texts for w in re.findall(r"[^\W_]{3,}|[A-Z][A-Za-z]?[⁺⁻₀-₉²³]+", str(t))}
+    def words(*texts):                                    # "PS II" is a name too, though no word of it has three letters; and a line says "electron" where the slip has e⁻
+        return {w for t in texts for w in re.findall(r"[^\W_]{3,}|[A-Z][A-Za-z]?[⁺⁻₀-₉²³]+", str(t))} | {str(t).strip() for t in texts if len(str(t).strip()) > 2} | {said for t in texts if str(t).strip() in hisaab.KAN for said in hisaab.KAN[str(t).strip()]}
     rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*h["leta"], *h["deta"]]])) for h in p["hisse"]]
     rows += [(f"sach {i}", s, words(*_todo(s["kya"]))) for i, s in enumerate(p.get("sach") or [], 1)]
     rows += [(f"ruke {i}", r, words(r["band"], *(r.get("ruka") or []), *(r.get("chala") or []))) for i, r in enumerate(p.get("ruke") or [], 1)]
@@ -382,8 +386,30 @@ def srot_jaanch(p: dict, points: dict | None) -> list:
         n = int(found.group(2))
         if not 1 <= n <= len(lines):
             out.append(f"{where}: {said!r}: no such line")
-        elif not any(w.lower() in str(lines[n - 1]).lower() for w in mine):
+        elif not any(re.search(rf"(?<!\w){re.escape(w.lower())}" + ("(?!\\w)" if len(w) < 6 and " " in w else ""), str(lines[n - 1]).lower()) for w in mine):
             out.append(f"{where}: {said!r} says nothing of it: {str(lines[n - 1])[:90]!r}")
+    return out
+
+
+def _pehle(p: dict) -> list:
+    """The parts whose shutting the source itself speaks of: asked before any other."""
+    by = {h["naam"]: f"f{n}" for n, h in enumerate(p["hisse"], 1)}
+    return [by[r["band"]] for r in p.get("ruke") or [] if r.get("band") in by]
+
+
+def ek_jaise(slips: list) -> list:
+    """The same chain written for two teaching points, once: the first of them, with ``points`` and what either says of a part that is shut. (11.6-k5 and
+    -k10: one chain, two slips; the child would have played one game twice, and two pictures of one membrane would have been drawn.)"""
+    out, seen = [], {}
+    chain = lambda p: repr([sorted((k, sorted((r.get("hai") or {}).items()), sorted((r.get("seat") or {}).items())) for k, r in p["jagah"].items()), [(h["naam"], sorted(h["leta"].items()), sorted(h["deta"].items()), sorted((h.get("kab") or {}).items(), key=str)) for h in p["hisse"]]])
+    for p in slips:
+        first = seen.get(chain(p))
+        if first is None:
+            seen[chain(p)] = p = dict(p)
+            out.append(p)
+            continue
+        first["points"] = list(dict.fromkeys([*(first.get("points") or [first.get("point")]), p.get("point")]))
+        first["ruke"] = [*(first.get("ruke") or []), *[r for r in p.get("ruke") or [] if r["band"] not in [q["band"] for q in first.get("ruke") or []]]]
     return out
 
 
@@ -397,7 +423,7 @@ def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
     found = srot_jaanch(p, points)
     parts = [f for f in model["dhaara"] if f in dikhao["kahan"]]
     try:
-        kadam = dhaara_khel.sawaal(model, dikhao, parts)
+        kadam = dhaara_khel.sawaal(model, dikhao, parts, pehle=_pehle(p))
     except dhaara_khel.KhelError as exc:
         return None, found + [str(exc)]
     return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p), "kadam": kadam}, found
@@ -436,4 +462,4 @@ def khel(p: dict, world: dict, **more) -> dict:
     """The slip's game (``dhaara_khel.banao``), with its name."""
     from . import dhaara_khel
     model, dikhao = banao(p, world)
-    return dict(dhaara_khel.banao(model, dikhao, world, **more), naam=str(p.get("naam") or ""))
+    return dict(dhaara_khel.banao(model, dikhao, world, pehle=_pehle(p), **more), naam=str(p.get("naam") or ""))

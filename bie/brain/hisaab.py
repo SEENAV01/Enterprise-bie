@@ -37,6 +37,9 @@ class NotAFormula(ValueError):
     pass
 
 
+KAN = {"e⁻": ("electron",), "H⁺": ("proton",)}       # what a line calls a particle a form writes by its sign
+AKELA_NAHI = ("e⁻",)                                  # never met alone in water or in a cell: always on an atom, a molecule or a metal
+
 def atoms(formula: str) -> Counter:
     """Atoms in a formula, brackets and hydrates included: Ca(OH)₂ -> Ca 1, O 2, H 2; CuSO₄·5H₂O -> Cu 1, S 1, O 9, H 10.
     Raises NotAFormula when a symbol is not an element."""
