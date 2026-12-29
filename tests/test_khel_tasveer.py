@@ -59,6 +59,14 @@ class ThePicture(unittest.TestCase):
         got, _, _ = self.run_it(lambda sid: SAB["jaal-1"], {"jaal": RASSI}, never=("jaal-1", "jaal-1-2"))
         self.assertEqual(got["khel"][0]["problems"], ["no picture came"])
 
+    def test_a_living_world_is_played_with_nothing_drawn(self):
+        from bie.brain import dhaara_parchi
+        from tests.test_ghatna_khel import ANAJ
+        got, orders, files = self.run_it(lambda sid: {}, {"dhaara": ANAJ})
+        self.assertEqual((got["bane"], got["khel"][0]["baar"], orders), (1, 0, []))
+        self.assertIn("MANCH.jeeti", files["khel-dhaara.html"])
+        self.assertEqual(kt.hukm("dhaara-1", dhaara_parchi, ANAJ), [])
+
     def test_half_a_hand_is_never_moved(self):
         half = {"Haath": box(0, 46, 18, 58, "grow"), "Khamba": box(90, 30, 98, 100)}
         got, _, files = self.run_it(lambda sid: half, {"jaal": RASSI})

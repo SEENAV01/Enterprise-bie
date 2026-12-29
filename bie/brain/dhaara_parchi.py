@@ -12,12 +12,16 @@ what, how many a carrier can hold, and what the book says comes of it. That is t
   only while some other thing is many or few; ``tez``: twice or half as fast as the rest, when the book says so;
 - ``sach``: [{"kya": "H⁺@lumen", "hota": "badhta" | "ghatta" | "utna hi", "srot": "..."}]: what the book says is so when it has run;
 - ``ruke``: [{"band": "PS I", "ruka": ["FNR"], "chala": [], "srot": "..."}]: what the book says stops, or goes on, when a part is shut (when it says).
+- some do not stand between two places but go from one to the other: ``gaadi`` {"kitni": 2, "bhaar": 4, "rukti": false} (a cart, a blood cell; one that does not wait goes on
+  empty or full); ``chalata``: ["RBC"]: a part that only drives those (a heart); ``band_nahi``: never shut itself, only asked how it fares (the families at the end);
+- ``duniya``: "jeeti": what can be seen with bare eyes is shown as it is, carts and people going about (``jeeti``), each place and mover with its ``roop`` from BIE's own things;
+- ``ling`` "f", ``bahut`` (the plural), ``tirchha`` (the form before "mein" and "ka"), ``par``: how a name is said.
 
 Code makes the model: a carrier's empty seats are things too (a full one takes no more, so a jam goes back up the chain), a part runs on
 all it takes, the rates are set so that every part works and the store is most of the way used when the run ends. They are BIE's
 choice, so no number of time or speed is ever written on the screen. Then the slip is held to what does not come from it: each part's turn
 is an equation BIE's ledger can weigh (``hisaab.balance``: atoms and charge), the run must do what ``sach`` and ``ruke`` say, and the
-picture's own checks (``dhaara_drishya.jaanch``) must pass. What no try can mend goes back to the writer in one sentence. No AI is asked.
+picture's own checks (``dhaara_drishya.jaanch``) must pass. That model is a film's; the game (``bina_tasveer``, ``khel``) runs the same slip as a world of separate things (``ghatna_khel``). What no try can mend goes back to the writer in one sentence. No AI is asked.
 
 The picture is asked for from the slip too (``hukm``): which places are open and how much each must hold, which parts stand between which places,
 that nothing that moves is painted. A picture made for a film shows a thing; this one has to work, and ``tasveer_jaanch`` says whether it does: every
@@ -91,13 +95,20 @@ def dekho(p: dict) -> list:
         out.append("hisse: each part has its own naam")
     for h in parts:
         where = f"hissa {h.get('naam')}"
-        if not h.get("leta") or not h.get("deta"):
+        drives = h.get("chalata")
+        if drives:                                                   # it takes and gives nothing: it makes others go
+            out += [f"{where}: chalata: {n!r} is no hissa with gaadi" for n in drives if not any(q.get("naam") == n and q.get("gaadi") for q in parts)]
+        elif not h.get("leta") or not h.get("deta"):
             out.append(f"{where}: leta and deta: what it takes and what it gives")
         for side in ("leta", "deta"):
             for key, n in (h.get(side) or {}).items():
                 known(key, where)
                 if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= dd.MOST_EK_SAATH:
                     out.append(f"{where}: {key}: a whole number of things in one turn, 1 to {dd.MOST_EK_SAATH}")
+        if h.get("gaadi"):
+            g = h["gaadi"]
+            if not isinstance(g, dict) or not all(isinstance(g.get(k, 1), int) and not isinstance(g.get(k, 1), bool) and lo <= g.get(k, 1) <= hi for k, lo, hi in (("kitni", 1, 4), ("bhaar", 1, 6))) or len(h.get("leta") or {}) != 1 or len(h.get("deta") or {}) != 1:
+                out.append(f"{where}: gaadi: {{\"kitni\": 1 to 4 of them, \"bhaar\": 1 to 6 things on one}}, and one thing from one place to one place")
         if set(h.get("leta") or {}) & set(h.get("deta") or {}):
             out.append(f"{where}: it takes and gives one thing at one place; write only what is left of it")
         if not str(h.get("srot") or "").strip():
@@ -129,6 +140,8 @@ def santulan(p: dict) -> list:
         for kan in [k for k in hisaab.AKELA_NAHI if row.get("kahan") and k in (row.get("hai") or {}) and k not in (row.get("seat") or {}) and not str(row.get("khula") or "").strip()]:
             out.append(f"jagah {name}: {kan} is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula")
     for h in p["hisse"]:
+        if h.get("chalata"):
+            continue
         side = lambda row: " + ".join(f"{n} {_todo(k)[0]}" if n > 1 else _todo(k)[0] for k, n in row.items())
         eq = f"{side(h['leta'])} → {side(h['deta'])}"
         found = hisaab.balance(eq)
@@ -334,16 +347,22 @@ def _chhuta(p: dict) -> dict:
     """{a part's name: the places it stands between, by their names on the picture}, from what it takes and gives."""
     out = {}
     for h in p["hisse"]:
-        ends = [p["jagah"][_todo(k)[1]] for k in [*h["leta"], *h["deta"]]]
+        ends = [p["jagah"][_todo(k)[1]] for k in [*(h.get("leta") or {}), *(h.get("deta") or {})]]
         out[h["naam"]] = list(dict.fromkeys(str(e["kahan"]) for e in ends if e.get("kahan")))
     return out
 
 
-def hukm(p: dict) -> str:
-    """The order for the slip's picture, in plain English for the picture maker: only what the run needs of it, and nothing that code draws."""
-    model, _ = banao(p)
-    run, stocks = dhaara.chalao(model), {n: [s for s, r in model["khaane"].items() if r.get("jagah") == n] for n in p["jagah"]}
-    at_once = {n: max(int(max(sum(z[s] for s in its) for z, _, _ in run.pal)) + 1, sum((p["jagah"][n].get("seat") or {}).values())) for n, its in stocks.items() if its}      # the most that stand there at any moment, or can (when a part is shut)
+def hukm(p: dict, game: dict | None = None) -> str:
+    """The order for the slip's picture ("" for a living world, which needs none), in plain English for the picture maker: only what the run needs of it, and nothing that code draws."""
+    from . import ghatna_khel
+    if p.get("duniya") == "jeeti":                       # its things are BIE's own, and code lays it out
+        return ""
+    at_once: dict = {}
+    for key, n in ghatna_khel._jagahen(game or ghatna_khel.banao(p)).items():      # the most that stand there at any moment of any run, or can
+        at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + n
+    for h in p["hisse"]:
+        for key in [*h["leta"], *h["deta"]] if h.get("gaadi") else []:       # those that go stand there too, each as wide as three things
+            at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + 6
     rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota")]
     small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota")]
     touch = _chhuta(p)
@@ -354,9 +373,11 @@ def hukm(p: dict) -> str:
     out += [line(r["kahan"], r.get("roop")) + f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" for n, r in rooms]
     out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
     out += [line(_first(h["kahan"]), h.get("roop")) + f"; it stands between and touches {' and '.join(touch[h['naam']])}" for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    movers = {h["naam"]: h for h in p["hisse"] if h.get("gaadi")}
+    out += [line(_first(h["kahan"]), h.get("roop")) + f"; {', '.join(h['chalata'])} (drawn by code) will pass through it from {' to '.join(dict.fromkeys(q for n in h['chalata'] for q in touch[n]))}, so it joins them" for h in p["hisse"] if h.get("kahan") and h.get("chalata") and all(n in movers for n in h["chalata"])]
     if small:
         out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it:")
-        out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*h['leta'], *h['deta']])))}" for n, r in small]
+        out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*(h.get('leta') or {}), *(h.get('deta') or {})])))}" for n, r in small]
     out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
     return "\n".join(out)
 
@@ -372,7 +393,7 @@ def srot_jaanch(p: dict, points: dict | None) -> list:
     out = []
     def words(*texts):                                    # "PS II" is a name too, though no word of it has three letters; and a line says "electron" where the slip has e⁻
         return {w for t in texts for w in re.findall(r"[^\W_]{3,}|[A-Z][A-Za-z]?[⁺⁻₀-₉²³]+", str(t))} | {str(t).strip() for t in texts if len(str(t).strip()) > 2} | {said for t in texts if str(t).strip() in hisaab.KAN for said in hisaab.KAN[str(t).strip()]}
-    rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*h["leta"], *h["deta"]]])) for h in p["hisse"]]
+    rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*(h.get("leta") or {}), *(h.get("deta") or {})]], *(h.get("chalata") or []), *[str((p["cheez"].get(_todo(k)[0]) or {}).get("naam") or "") for k in (h.get("leta") or {})])) for h in p["hisse"]]
     rows += [(f"sach {i}", s, words(*_todo(s["kya"]))) for i, s in enumerate(p.get("sach") or [], 1)]
     rows += [(f"ruke {i}", r, words(r["band"], *(r.get("ruka") or []), *(r.get("chala") or []))) for i, r in enumerate(p.get("ruke") or [], 1)]
     for where, row, mine in rows:
@@ -391,17 +412,11 @@ def srot_jaanch(p: dict, points: dict | None) -> list:
     return out
 
 
-def _pehle(p: dict) -> list:
-    """The parts whose shutting the source itself speaks of: asked before any other."""
-    by = {h["naam"]: f"f{n}" for n, h in enumerate(p["hisse"], 1)}
-    return [by[r["band"]] for r in p.get("ruke") or [] if r.get("band") in by]
-
-
 def ek_jaise(slips: list) -> list:
     """The same chain written for two teaching points, once: the first of them, with ``points`` and what either says of a part that is shut. (11.6-k5 and
     -k10: one chain, two slips; the child would have played one game twice, and two pictures of one membrane would have been drawn.)"""
     out, seen = [], {}
-    chain = lambda p: repr([sorted((k, sorted((r.get("hai") or {}).items()), sorted((r.get("seat") or {}).items())) for k, r in p["jagah"].items()), [(h["naam"], sorted(h["leta"].items()), sorted(h["deta"].items()), sorted((h.get("kab") or {}).items(), key=str)) for h in p["hisse"]]])
+    chain = lambda p: repr([sorted((k, sorted((r.get("hai") or {}).items()), sorted((r.get("seat") or {}).items())) for k, r in p["jagah"].items()), [(h["naam"], sorted((h.get("leta") or {}).items()), sorted((h.get("deta") or {}).items()), sorted((h.get("kab") or {}).items(), key=str)) for h in p["hisse"]]])
     for p in slips:
         first = seen.get(chain(p))
         if first is None:
@@ -414,19 +429,21 @@ def ek_jaise(slips: list) -> list:
 
 
 def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
-    """({the slip's model, the picture to be ordered, the game's steps}, problems): all that can be made and proved before a picture is drawn."""
-    from . import dhaara_khel
-    try:
-        model, dikhao = banao(p)
-    except ParchiError as exc:
-        return None, [str(exc)]
+    """({the slip, the picture to be ordered, the game's steps}, problems): all that can be made and proved before a picture is drawn. The game is of separate things
+    (``ghatna_khel``): who stops, when, why. (Till 29 December 2026 it was made from the model of flows, in which nothing ever happens at a moment; Navin's
+    verdict: "lekin kyun ho raha hai, yeh abhi adhura".)"""
+    from . import ghatna_khel
+    wrong = dekho(p)
+    if wrong:
+        return None, wrong[:6]
     found = srot_jaanch(p, points)
-    parts = [f for f in model["dhaara"] if f in dikhao["kahan"]]
     try:
-        kadam = dhaara_khel.sawaal(model, dikhao, parts, pehle=_pehle(p))
-    except dhaara_khel.KhelError as exc:
+        game = ghatna_khel.banao(p)
+        if game["duniya"] == "jeeti":
+            ghatna_khel.manch(game)
+    except ghatna_khel.KhelError as exc:
         return None, found + [str(exc)]
-    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p), "kadam": kadam}, found
+    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p, game), "kadam": game["kadam"]}, found
 
 
 def _first(kahan) -> str:
@@ -435,12 +452,17 @@ def _first(kahan) -> str:
 
 def jagahen(p: dict) -> list:
     """The names the eyes must find on the picture: every place and every part that is drawn."""
+    if p.get("duniya") == "jeeti":
+        return []
     return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))]))
 
 
 def tasveer_jaanch(p: dict, world: dict) -> list:
     """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
     and the things fit. What is said here goes to the picture maker as it is."""
+    if p.get("duniya") == "jeeti":
+        from . import ghatna_khel
+        return ghatna_khel.tasveer_jaanch(p)
     places, out = dd.jagahen(world), []
     for name in jagahen(p):
         if name not in places:
@@ -451,15 +473,12 @@ def tasveer_jaanch(p: dict, world: dict) -> list:
                 out.append(f"{name} has no clear edge of its own")
     if out:
         return out
-    try:
-        model, dikhao = banao(p, world)
-        return dd.jaanch(model, dict(dikhao, kadam=[{"tak": T, "der": 13}]), world)
-    except (ParchiError, dd.Galat) as exc:
-        return [str(exc)]
+    from . import ghatna_khel
+    return ghatna_khel.tasveer_jaanch(p, world)
 
 
-def khel(p: dict, world: dict, **more) -> dict:
-    """The slip's game (``dhaara_khel.banao``), with its name."""
-    from . import dhaara_khel
-    model, dikhao = banao(p, world)
-    return dict(dhaara_khel.banao(model, dikhao, world, pehle=_pehle(p), **more), naam=str(p.get("naam") or ""))
+def khel(p: dict, world: dict | None = None, **more) -> dict:
+    """The slip's game, with where everything of it stands."""
+    from . import ghatna_khel
+    game = ghatna_khel.banao(p, **more)
+    return dict(game, manch=ghatna_khel.manch(game, world))

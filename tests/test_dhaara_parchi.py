@@ -1,9 +1,6 @@
-"""The slip of a process, its model and its game (bie/brain/dhaara_parchi.py, dhaara_khel.py). The example is our own mill, on a picture of
+"""The slip of a process, its model and its game (bie/brain/dhaara_parchi.py; the game itself: test_ghatna_khel.py). The example is our own mill, on a picture of
 plain shapes; no lesson of BIE's and no answer of another AI's bank stands here."""
 import json
-import re
-import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,8 +13,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import vm_claude_parchi as stage  # noqa: E402
 
 from bie.brain import dhaara_drishya as dd
-from bie.brain import dhaara_khel as dk
 from bie.brain import dhaara_parchi as dp
+from bie.brain import ghatna_khel
 from bie.brain.saancha import dhaara
 
 
@@ -55,17 +52,12 @@ class ASlipBecomesARun(unittest.TestCase):
 
     def test_a_jam_goes_back_up_the_chain(self):
         self.assertEqual(set(dd.kaun_ruka(self.model, "f3")["ruka"]), {"f1", "f2"})
-        self.assertIn("khaali jagah chahiye (Aangan)", dk.kyun(self.model, self.dikhao, "f3", "f1"))
-        self.assertIn("Pehle thoda chala", dk.kyun(self.model, self.dikhao, "f3", "f1"))
-        self.assertIn("jo band hai", dk.kyun(self.model, self.dikhao, "f3", "f2"))
-        self.assertEqual([dk.kya_karta(self.model, self.dikhao, f) for f in ("f1", "f2")], ["aata banana", "aata le jaana"])      # the work stops, not the part: a heart beats on when a cell takes no oxygen
 
     def test_one_that_opens_only_when_another_is_few(self):
         slip = deepcopy(PARCHI)
         slip["hisse"][1]["kab"] = {"kya": "aata@dukaan", "se": "<", "itna": 2}
         model, dikhao = dp.banao(slip, WORLD)
         self.assertTrue(all(z["q3"] < 2.6 for z, _, _ in dhaara.chalao(model).pal))
-        self.assertIn("tabhi chalta hai jab aata (Dukaan) kam ho", dk.kyun(model, dikhao, "f3", "f2"))
 
 
 class ASlipThatIsWrong(unittest.TestCase):
@@ -85,9 +77,6 @@ class ASlipThatIsWrong(unittest.TestCase):
         self.says(lambda p: p.pop("sach"), "a slip that says nothing cannot be caught")
 
     def test_atoms_and_charge_are_weighed(self):
-        slip = deepcopy(PARCHI)
-        slip["jagah"]["aangan"]["seat"]["aata"] = slip["jagah"]["dukaan"]["seat"]["aata"] = 9      # carriers that hold nearly all: the last part's jam is not felt in time, so it is not asked who stops
-        self.assertEqual([k["band"] for k in dp.khel(slip, WORLD)["kadam"] if k["kism"] == "rukega"], ["f1"])
         slip = {"hisse": [{"naam": "x", "leta": {"H₂O@a": 1}, "deta": {"H⁺@a": 4, "e⁻@b": 4}}]}
         self.assertRegex(dp.santulan(slip)[0], "O: 1 on the left, 0 on the right")
         slip["hisse"][0].update(leta={"H₂O@a": 2}, deta={"H⁺@a": 4, "e⁻@b": 4, "O₂@c": 1})
@@ -133,7 +122,7 @@ class BeforeAnyPicture(unittest.TestCase):
         got, found = dp.bina_tasveer(self.slip(), self.LINES)
         self.assertEqual(found, [])
         self.assertIn("OPEN PLACES", got["hukm"])
-        self.assertEqual([k["kism"] for k in got["kadam"]][:2], ["dekho", "rukega"])
+        self.assertEqual([k["kism"] for k in got["kadam"]][:2], ["dekho", "kaise"])
 
     def test_a_line_that_says_nothing_of_it_is_no_witness(self):
         self.assertRegex(dp.bina_tasveer(self.slip(Khidki="mill line 4"), self.LINES)[1][0], "hissa Khidki: 'mill line 4' says nothing of it")
@@ -165,9 +154,16 @@ class WhatTheWritersFirstChainsTaught(unittest.TestCase):
 
     def test_the_part_the_source_speaks_of_is_asked_first(self):
         slip = deepcopy(PARCHI)
-        slip["ruke"] = [{"band": "Phaatak", "ruka": ["Khidki"], "srot": "ours"}]
-        self.assertEqual(next(k["band"] for k in dp.khel(slip, WORLD)["kadam"] if k["kism"] == "rukega"), "f2")
-        self.assertNotEqual(next(k["band"] for k in dp.khel(dict(slip, ruke=[]), WORLD)["kadam"] if k["kism"] == "rukega"), "f2")
+        slip["cheez"]["roti"] = {"nishan": "r", "rang": "orange"}
+        slip["jagah"]["gali"] = {"naam": "Gali", "kahan": "Dukaan", "seat": {"aata": 3}}
+        slip["jagah"]["ghar"] = {"hai": {"roti": 0}}
+        slip["hisse"].append({"naam": "Tava", "kahan": "Gali", "leta": {"aata@gali": 1}, "deta": {"roti@ghar": 1}, "srot": "ours"})      # a fourth part, so that a shut one leaves the others mixed
+        slip["sach"] = [slip["sach"][1]]
+        asks = {}
+        for band, ruka in (("Khidki", "Tava"), ("Phaatak", "Khidki")):
+            slip["ruke"] = [{"band": band, "ruka": [ruka], "srot": "ours"}]
+            asks[band] = [k["band"] for k in ghatna_khel.banao(slip)["kadam"] if k["kism"] == "kaise"][0]
+        self.assertEqual(asks, {"Khidki": "f3", "Phaatak": "f2"})
 
     def test_one_chain_for_two_points_is_one_game(self):
         a, b, c = deepcopy(PARCHI), dict(deepcopy(PARCHI), point="mill-2", naam="Aur naam", ruke=[{"band": "Khidki", "ruka": ["Phaatak"], "srot": "ours"}]), deepcopy(PARCHI)
@@ -184,10 +180,11 @@ class TheWriterIsToldOfIt(unittest.TestCase):
         slip = json.loads((ROOT / "bie/brain/khel/dhaara_namuna.json").read_text(encoding="utf-8"))
         got, found = dp.bina_tasveer(slip, {"namuna": self.LINES})
         self.assertEqual(found, [])
-        self.assertGreaterEqual(len(got["kadam"]), 4)
+        self.assertGreaterEqual(len(got["kadam"]), 3)
         words = stage.task({"h9-1": [("9.1-k1", ["Khoon dil se nikalta hai."], {})]}, "9.1", Path("w"), None)
         self.assertIn("bie.dhaara-parchi/1", words)
         self.assertIn("Daakiya", words)
+        self.assertIn("places khet, shed, godaam, dukaan, ghar", words)      # of a living world only what BIE keeps
 
     def test_a_chain_is_mended_counted_and_kept_for_its_picture(self):
         slip = json.loads((ROOT / "bie/brain/khel/dhaara_namuna.json").read_text(encoding="utf-8"))
@@ -211,44 +208,6 @@ class TheWriterIsToldOfIt(unittest.TestCase):
         self.assertIn("chitthi@ghar should have fallen", asked[1])
         self.assertEqual((got["bane"], got["dhaara"], got["problems"]), (1, 1, []))
         self.assertIn("a red letter box", kept["khel"][0]["hukm"])
-
-
-class TheGame(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.game = dp.khel(PARCHI, WORLD)
-
-    def test_every_answer_is_the_runs_own(self):
-        model, _ = dp.banao(PARCHI, WORLD)
-        kinds = [k["kism"] for k in self.game["kadam"]]
-        self.assertEqual(kinds[0], "dekho")
-        self.assertIn("rukega", kinds)
-        self.assertGreaterEqual(kinds.count("pakdo"), 2)
-        for k in self.game["kadam"]:
-            if k["kism"] == "rukega":
-                self.assertEqual(set(k["sahi"]), set(dd.kaun_ruka(model, k["band"])["ruka"]))
-                self.assertEqual(set(k["kyun"]), {h["id"] for h in self.game["hisse"]} - {k["band"]})
-
-    def test_a_hidden_part_is_asked_only_when_its_run_looks_its_own(self):
-        model, dikhao = dp.banao(PARCHI, WORLD)
-        self.assertEqual(dk.alag(model, dikhao, ["f1", "f2", "f3"]), {"f1": [], "f2": [], "f3": []})
-
-    def test_no_number_of_the_models_is_written_and_no_subject_is_known(self):
-        said = json.dumps([[list((k.get("kyun") or {}).values()), k.get("nateeja")] for k in self.game["kadam"]], ensure_ascii=False)
-        self.assertEqual(re.findall(r"\d", said), [])
-        for name in ("dhaara_khel.py", "dhaara_parchi.py"):
-            code = (Path(dk.__file__).parent / name).read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r"(?i)\b(membrane|heart|enzyme|dam|thylakoid|proton)\b", re.sub(r'""".*?"""|#[^\n]*', "", code, flags=re.S)), [], name)
-
-    def test_the_page_is_whole_and_its_script_reads(self):
-        with tempfile.TemporaryDirectory() as box:
-            out = Path(box) / "khel.html"
-            got = dk.page([self.game], {"chakki": "data:image/png;base64,"}, out)
-            self.assertEqual(got["kadam"], [k["kism"] for k in self.game["kadam"]])
-            self.assertNotIn("/*__", out.read_text(encoding="utf-8"))
-        if shutil.which("node"):
-            js = Path(dk.__file__).parent / "khel" / "dhaara_khel.js"
-            self.assertEqual(subprocess.run(["node", "--check", str(js)], capture_output=True).returncode, 0)
 
 
 if __name__ == "__main__":

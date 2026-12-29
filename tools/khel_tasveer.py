@@ -5,7 +5,8 @@ shows its own. Two of BIE's games need a picture that works, not one that only s
 thing (``jaal_parchi``). The writer's slip already orders its own picture (``hukm``), says which places must be found on it (``jagahen``), and
 says whether a picture carries its run (``tasveer_jaanch``). This is the step between: draw, find the places, look whether it works, ask once
 more with the reason when it does not, and make the page. A third, a person who walks, pushes or jumps (``sharir_parchi``), needs no picture of its own:
-two puppets and one picture for each ground serve every slip, so each is drawn once and nothing on it has to be pointed at.
+two puppets and one picture for each ground serve every slip, so each is drawn once and nothing on it has to be pointed at. A chain of what bare eyes can see (carts, sacks, people)
+needs none at all: BIE's own things play it (``jeeti``).
 
     python3 tools/khel_tasveer.py RUN_FOLDER OUT_FOLDER --pictures FOLDER --at AT.json      (pictures already drawn, places already pointed at)
 
@@ -46,6 +47,8 @@ def hukm(sid: str, kind, slip: dict) -> list:
     if hasattr(kind, "chauthai"):
         rows = {g["id"]: g for g in slip["samooh"]}
         return [(f"{sid}-{n}", o["hukm"], {rows[k]["naam"]: rows[k]["roop"] for k in o["kaun"]}) for n, o in enumerate(kind.hukm(slip), 1)]
+    if not kind.hukm(slip):                               # a living world is made of BIE's own things: nothing to draw
+        return []
     said = {}
     for row in [*(slip.get("jagah") or {}).values(), *(slip.get("hisse") or []), *(slip.get("sire") or [])]:
         for name in (row.get("kahan") if isinstance(row.get("kahan"), list) else [row.get("kahan") or row.get("naam")]):
@@ -107,6 +110,8 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     from PIL import Image
     from bie.brain import jaal_drishya
     order, found = kind.hukm(slip), []
+    if not order:
+        return {"khel": kind.khel(slip), "tasveer": None, "hisse": {}, "baar": 0, "problems": []}
     for baar in range(1, BAAR + 1):
         path = draw(sid if baar == 1 else f"{sid}-{baar}", order + (PHIR.format(why="; ".join(found[:3])) if found else ""))
         if not path:
@@ -181,7 +186,7 @@ def sharir_ke(folder: Path, out: Path, draw, kicker: str = "") -> tuple:
 
 def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "") -> dict:
     """Every slip of a run made into its game; one page for the chains and one for the pushes. The report counts what stood and says what did not."""
-    from bie.brain import dhaara_khel, jaal_khel, pehchaan_khel
+    from bie.brain import ghatna_khel, jaal_khel, pehchaan_khel
     if areas is None:
         import numpy as np
         from bie.brain import aankh
@@ -197,11 +202,11 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
         if got.get("world"):
             (out / f"{sid}.world.json").write_text(json.dumps(got["world"], ensure_ascii=False, indent=1), encoding="utf-8")
     pages = {}
-    for name, engine in (("dhaara", dhaara_khel), ("jaal", jaal_khel), ("pehchaan", pehchaan_khel)):
+    for name, engine in (("dhaara", ghatna_khel), ("jaal", jaal_khel), ("pehchaan", pehchaan_khel)):
         rows = made[name]
         if rows:
             more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
-            engine.page([g["khel"] for _, g in rows], {k: v for sid, g in rows for k, v in (g.get("tasveeren") or {sid: g.get("tasveer")}).items()}, out / f"khel-{name}.html", kicker, **more)
+            engine.page([g["khel"] for _, g in rows], {k: v for sid, g in rows for k, v in (g.get("tasveeren") or {sid: g.get("tasveer")}).items() if v}, out / f"khel-{name}.html", kicker, **more)
             pages[name] = f"khel-{name}.html"
     more, its = sharir_ke(folder, out, draw, kicker)
     report, pages = report + more, {**pages, **its}

@@ -147,6 +147,8 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | TG-20 | No game can be won by taking everything: the one who picks all choices is one of the blind players code tries before a child sees it | TAY | Navin, 29 Dec 2026, 17:35, on steps 2, 7 and 12 of "Kaunsa hissa band hai" |
 | TG-21 | What stops is named exactly: a part that goes on working while its load does not come off is never written over as stopped (a heart pumps on when the cells take no oxygen) | TAY | Navin, 29 Dec 2026, 17:35 |
 | TG-22 | On a phone the picture fills the screen; no empty bands above and below a small picture | TAY | Navin, 29 Dec 2026, 17:35 |
+| TG-23 | A chain begins with the whole way of one thing, the eye going along with it, each sentence with its event; only then is a part shut | Claude's choice, waits for Navin's verdict on the new version of "Kaunsa hissa band hai" | made from Navin's "jaise ek film mein hota hai", 29 Dec 2026, 17:35 |
+| TG-24 | A place of which it is said that it is full is seen full, and one of which it is said that it is empty is seen empty; what finds no room stays in the hand or on the cart. In a string of why nothing goes back in time, and what caused a stop has stopped before it | Claude's choice, in code (`saancha/ghatna.py`), waits for the same verdict | found by looking, 29 Dec 2026 |
 
 ## 3. Demo verdicts (learning track, not BIE output)
 
