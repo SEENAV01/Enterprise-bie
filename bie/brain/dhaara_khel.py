@@ -69,6 +69,10 @@ def kyun(model: dict, dikhao: dict, shut: str, f: str, run=None, seen: tuple = (
     """Why a part stopped or went on when another was shut, read back along the flows."""
     run = run or dhaara.chalao(dd.band_karo(model, {}, shut)[0], jaancho=False)
     names, sab = _cheezein(dikhao), dd.kaun_ruka(model, shut)
+    gate = model["dhaara"][f].get("darwaza")
+    if f in sab["ruka"] and gate and isinstance(gate[0], str) and gate[0] in names and not dhaara._khula(gate, run.pal[-1][0]):
+        word = {">": "zyada", ">=": "zyada", "<": "kam", "<=": "kam"}[gate[1]]
+        return f"{_hissa(dikhao, f)} tabhi chalta hai jab {names[gate[0]]} ({_jagah(dikhao, gate[0])}) {word} ho. Ab woh {'kam' if word == 'zyada' else 'zyada'} hai."
     much, stock = _bhara(model, dikhao, f, run)[0]
     thing = f"{names[stock]} ({_jagah(dikhao, stock)})" if stock in names else str(model["khaane"][stock].get("naam") or stock)
     if f not in sab["ruka"]:
@@ -145,7 +149,7 @@ def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
     for f in sorted(hidden, key=lambda f: (f in [k.get("band") for k in kadam], parts.index(f)))[:kitne]:
         kadam.append({"kism": "pakdo", "band": f, "sahi": [f], "nateeja": nateeja(model, dikhao, f)})
     if len(kadam) < 3:
-        raise KhelError("fewer than two asks whose answer can be seen")
+        raise KhelError("fewer than two asks whose answer can be seen: the others only slow down when a part is shut (carriers that hold too much beside the store), or two parts look alike when shut")
     return {"schema": SCHEMA, "tasveer": world.get("picture"), "runs": {k: vastu.for_player({"cheezein": v["cheezein"]}) for k, v in runs.items()}, "ghadi": dd.GHADI,
             "cheez": [{"naam": n, "nishan": str(c.get("nishan") or ""), "rang": c["rang"]} for n, c in {c["naam"]: c for c in reversed(list(dd._roop(model, dikhao).values()))}.items()][::-1],
             "U": sum(k["ms"] for k in runs[""]["kadam"]) / 1000, "kadam": kadam,
