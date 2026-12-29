@@ -4,7 +4,7 @@ Updated: 30 December 2026, 02:42 (a road that runs against its line and a number
 
 ## Now (30 December 2026, 02:42): BIE's film check asks the way and the number without knowing the science
 
-- **Astra's twentieth task is read; its idea is in BIE, its code is not.** `raah` (which way) and `kitne` (how many) are asked of every film, `kitne` of every script too. TECHNICALLY VERIFIED on 16 of BIE's own films and 39,574 script lines; no new film has been made with them yet.
+- **Astra's twentieth task is read; its idea is in BIE, its code is not.** `raah` (which way) and `kitne` (how many) are asked of every film, `kitne` of every script too. TECHNICALLY VERIFIED on 16 of BIE's own films and 8,531 different script lines; no new film has been made with them yet.
 - **Backward roads told on 13 films of Chapter 12, a chapter the old checks did not know: 2 → 102 of 241.** On the three passed films, of what would really teach wrong: 34 → 56 of 76. No new false alarm.
 - **It still cannot:** say anything where the line speaks of no way (more than half of the backward roads), check a number that only the book holds (Astra's twenty-first task is about that), or look at the finished picture's pixels.
 
