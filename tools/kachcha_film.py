@@ -93,6 +93,14 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
     return {"film": film, "title": title, "duniya": start, "lines": out}
 
 
+def jeevit(film: str, title: str, got: dict, tasveer: str) -> dict:
+    """A run of flows on one of BIE's pictures (``dhaara_drishya.drishya``) as a film for this page; ``tasveer``: the picture as a data: address."""
+    from bie.brain import vastu
+    name = str(got.get("tasveer") or film)
+    return {"film": film, "title": title, "duniya": {name: vastu.for_player({"cheezein": got["cheezein"]})}, "tasveer": {name: tasveer},
+            "lines": [{"n": i, "text": k["bol"], "duniya": name, "ms": k["ms"], "badlo": [dict(b, at=0) for b in k["badlo"]], "nishaan": [], "why": []} for i, k in enumerate(got["kadam"], 1)]}
+
+
 def page(films: list, title: str = "Kachcha film", note: str = "") -> str:
     """The whole page, with everything it needs in it."""
     from bie.brain import vastu
@@ -145,7 +153,7 @@ function mark(m){const g=sv('g',m.tak==null?{class:'mark',opacity:0}:{class:'mar
   else if(m.kind==='kaato')sv('path',{d:`M${m.x-3} ${m.y-3}L${m.x+3} ${m.y+3}M${m.x+3} ${m.y-3}L${m.x-3} ${m.y+3}`,stroke:'#ff6a55','stroke-width':.9,'stroke-linecap':'round',fill:'none'},g);
   else{sv('circle',{cx:m.x,cy:m.y,r:3.6,fill:'#f2c75c','fill-opacity':.16},g);sv('circle',{cx:m.x,cy:m.y,r:2.2,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);}      // small enough to leave a point's name over it to be read
   requestAnimationFrame(()=>g.setAttribute('opacity',1));}
-function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove());world=line().duniya;thingsBuild({vastu:film().duniya[world]});
+function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove());world=line().duniya;const pic=(film().tasveer||{})[world];$('pic').style.background=pic?`#0a1826 url(${pic}) center/100% 100%`:'';thingsBuild({vastu:film().duniya[world]});
   for(const l of film().lines.slice(0,li))if(l.duniya===world)for(const b of l.badlo)thingsSet(b,performance.now(),true);thingsStep(performance.now());}
 function show(i,fresh){li=Math.max(0,Math.min(film().lines.length-1,i));if(fresh||line().duniya!==world)build();clearMarks();fired=0;still=0;t0=performance.now();
   const L=line();$('line').textContent='';const b=document.createElement('b');b.textContent=L.n+'. ';$('line').append(b,L.text);$('why').textContent=L.why.length?'Code ne nahi banayi: '+L.why[0]:'';

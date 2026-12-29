@@ -190,8 +190,9 @@ def shakl(model: dict, cheez: str) -> tuple:
 
 def rekha(points: list) -> list:
     """The pieces of a smooth line through points, [[x, y], ...], by the one rule that never overshoots (Fritsch and Carlson, 1980): where
-    the points rise it rises, where they are level it is level, and it has a highest point only where they have one. A curve of a book
-    (rate against light, a year's rain, a demand) is known by its points, never by a formula."""
+    the points rise it rises, where they are level it is level, and it has a highest point only where they have one. Three points on one
+    straight line are joined by a straight line ("pehle bindu ek seedhi chadhti line mein lagte hain" had a bend before its third point,
+    11.10.1b, 29 December 2026). A curve of a book (rate against light, a year's rain, a demand) is known by its points, never by a formula."""
     P = [(num(x), num(y)) for x, y in points]
     if len(P) < 2 or any(b[0] <= a[0] for a, b in zip(P, P[1:])):
         raise ValueError("points: at least two [x, y], each x more than the last")
@@ -207,10 +208,21 @@ def rekha(points: list) -> list:
         a, b, w1, w2 = s[i - 1], s[i], 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
         m.append(Fraction(0) if a * b <= 0 else (w1 + w2) / (w1 / a + w2 / b))
     m.append(sira(h[-1], h[-2], s[-1], s[-2]))
+    into, away = list(m), list(m)                       # the slope as it comes to a point, and as it leaves it
+    run = [i > 0 and s[i - 1] == s[i] or i + 1 < len(s) and s[i] == s[i + 1] for i in range(len(s))]      # a stretch of a straight run
+    for i, straight in enumerate(run):
+        if straight:
+            away[i] = into[i + 1] = s[i]
+    for i in range(1, len(P) - 1):                       # where a straight run ends the next stretch goes on from it, unless it would then turn back
+        if run[i - 1] and not run[i]:
+            away[i] = s[i - 1] if 0 <= s[i - 1] * s[i] and abs(s[i - 1]) <= 3 * abs(s[i]) else s[i]
+        if run[i] and not run[i - 1]:
+            into[i] = s[i] if 0 <= s[i - 1] * s[i] and abs(s[i]) <= 3 * abs(s[i - 1]) else s[i - 1]
     out = []
     for i, (x0, y0) in enumerate(P[:-1]):
-        c2, c3 = (3 * s[i] - 2 * m[i] - m[i + 1]) / h[i], (m[i] + m[i + 1] - 2 * s[i]) / h[i] ** 2
-        poly = [y0 - m[i] * x0 + c2 * x0 ** 2 - c3 * x0 ** 3, m[i] - 2 * c2 * x0 + 3 * c3 * x0 ** 2, c2 - 3 * c3 * x0, c3]      # in x itself, not in x - x0
+        m0, m1 = away[i], into[i + 1]
+        c2, c3 = (3 * s[i] - 2 * m0 - m1) / h[i], (m0 + m1 - 2 * s[i]) / h[i] ** 2
+        poly = [y0 - m0 * x0 + c2 * x0 ** 2 - c3 * x0 ** 3, m0 - 2 * c2 * x0 + 3 * c3 * x0 ** 2, c2 - 3 * c3 * x0, c3]      # in x itself, not in x - x0
         out.append({"t": [str(x0), str(P[i + 1][0])], "x": [str(q) for q in poly]})
     return out
 

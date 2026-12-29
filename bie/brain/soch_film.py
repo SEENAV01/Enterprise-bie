@@ -479,7 +479,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 jod["uncha"] = height(f"{{{one['naam']}.maan}}", curve)      # and stays on it while it moves
             elif re.fullmatch(r"[-−]?\d+(?:\.\d+)?", place):
                 maan["maan"] = float(place.replace("−", "-"))
-                if curve:
+                if curve and "uncha" not in maan:        # given its height too, it stands there: D at the foot of the dashed line, E on the upright axis (Figure 11.10: both had gone up onto the curve)
                     jod["uncha"] = height(f"{{{one['naam']}.maan}}", curve)
             on_ = lambda t: next((_seedha(kone[par], p[0]) for p, q in zip(kone[par], kone[par][1:]) if p[0] - 1e-9 <= t <= q[0] + 1e-9), None) if kone.get(par) else None
             if not curve and "uncha" in maan and "maan" in maan and on_(float(maan["maan"])) and abs(sum(float(k) * float(maan["maan"]) ** i for i, k in enumerate(on_(float(maan["maan"])))) - float(maan["uncha"])) < 1e-6:
@@ -572,6 +572,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
                            per=f"{{{par}.unchai}} / {span('y')}")
                 maan["ank"] = 0 if maan.get("naam") else 1
+                if isinstance(line_, Dhaaga) and "kahan" in one:      # it stands at its own place on the curve, not on the axis under it ("girte hisse par neeche ki or teer", 11.10.1e)
+                    jod["hat_y"] = f"{{{par}.unchai}} / 2 - ({_n(vastu.taar(line_)(at))} - {{{par}.y_se}}) / {span('y')} * {{{par}.unchai}}"
                 less = re.fullmatch(r"\s*(\S+)\s*[−-]\s*(\S+)\s*", str(maan.get("naam") or ""))      # "v − v₀": from the height called v₀ up to v, not from the axis
                 foot = next((x for x in cheezein if less and x.get("par") == par and x.get("card") in ("naap.leti", "naap.bindu") and str((x.get("maan") or {}).get("naam") or "") == less.group(2)), None)
                 if foot:

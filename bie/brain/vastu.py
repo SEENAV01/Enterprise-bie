@@ -21,7 +21,8 @@ card by name, so a new thing needs a new file and no new code:
 - ``sthir``: what a change may leave in its place, and how a number is worked out from it: a bar's middle, ``{"shuru": ["shuru +
   lambai / 2", "m - lambai / 2"]}``; when a change keeps it, it is kept in every frame between;
 - ``taar``: the names of the threads a thing may be given (``saancha/taar.py``): a path is drawn through tx(u), ty(u);
-- ``ghar``: "khel" for a thing drawn for a game only; no film is told of it;
+- ``ghar``: "khel" for a thing drawn for a game only, "tasveer" for one that code alone lays on a picture (``dhaara_drishya``); no
+  film's writer is told of either;
 - ``avastha``: named states, each a set of properties; ``nayi_tasveer``: the views code cannot make: asked for, they are
   refused with the reason (HOLD), never guessed.
 
@@ -1010,7 +1011,7 @@ def cards_of(ids) -> dict:
 def film_cards() -> dict:
     """The cards a film may use: not those whose ``ghar`` is the game ("khel"), where a drawn wall or cup is enough; in a film
     a real thing keeps a picture at the films' own level (Navin's verdict, 26 December 2026)."""
-    return {i: c for i, c in cards().items() if c.get("ghar") != "khel"}
+    return {i: c for i, c in cards().items() if not c.get("ghar")}
 
 
 def catalogue() -> str:

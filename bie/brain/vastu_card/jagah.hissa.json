@@ -1,0 +1,39 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jagah.hissa",
+ "naam": "Tasveer ka hissa (a part of the picture)",
+ "kya": "a part of a real picture by its own outline, as BIE's eyes found it: it lights while it works, goes dark when it is shut, fills up to its level; code writes it from a model of flows (dhaara_drishya), never a writer",
+ "shabd": ["hissa", "jagah"],
+ "ghar": "tasveer",
+ "taar": ["bx", "by"],
+ "maan": {
+  "sab": {"type": "number", "default": 3, "min": 3, "max": 200, "kya": "how many points its outline has"},
+  "roshan": {"type": "number", "default": 0, "min": 0, "max": 1, "kya": "how much it works now, as a share of its most"},
+  "band": {"type": "number", "default": 0, "min": 0, "max": 1, "kya": "shut (1) or not (0)"},
+  "bharta": {"type": "number", "default": 0, "min": 0, "max": 2, "kya": "not filled (0); filled to a level (1); painted full in the picture, and emptied down to its level (2)"},
+  "khaali_rang": {"type": "color", "default": "grey", "kya": "what is seen behind it where it is empty"},
+  "bhar": {"type": "number", "default": 0, "min": 0, "max": 1, "kya": "how full it is"},
+  "upar": {"type": "number", "default": 0, "min": -10, "max": 70, "kya": "its top, down from the picture's top"},
+  "neeche": {"type": "number", "default": 10, "min": -10, "max": 70, "kya": "its foot"},
+  "cx": {"type": "number", "default": 0, "min": -10, "max": 110, "kya": "its middle, across"},
+  "cy": {"type": "number", "default": 5, "min": -10, "max": 70, "kya": "its middle, down"},
+  "rang": {"type": "color", "default": "gold", "kya": "its light's colour"},
+  "bhar_rang": {"type": "color", "default": "blue", "kya": "the colour of what fills it"},
+  "naam": {"type": "text", "default": "", "max": 22, "kya": "its name"},
+  "nx": {"type": "number", "default": 0, "min": -10, "max": 110, "kya": "where its name stands, across"},
+  "ny": {"type": "number", "default": 0, "min": -10, "max": 70, "kya": "where its name stands, down"},
+  "aks": {"type": "number", "default": 2.2, "min": 1, "max": 5, "kya": "how big its name is"}
+ },
+ "hisaab": {"satah": "neeche - bhar * (neeche - upar)"},
+ "banao": [
+  {"kab": "(bharta > 1.5) * (bhar < 0.999)", "curve": {"i": "k", "se": "0", "tak": "sab", "n": "sab", "x": "bx(k)", "y": "min(by(k), satah)"}, "bhara": 1, "rang": "khaali_rang"},
+  {"kab": "(bharta > 0.5) * (bharta < 1.5) * (bhar > 0.001)", "curve": {"i": "k", "se": "0", "tak": "sab", "n": "sab", "x": "bx(k)", "y": "max(by(k), satah)"}, "bhara": 1, "rang": "bhar_rang", "op": 0.6, "milao": "multiply"},
+  {"kab": "roshan > 0.02", "curve": {"i": "k", "se": "0", "tak": "sab", "n": "sab", "x": "bx(k)", "y": "by(k)"}, "bhara": 1, "rang": "rang", "op": "roshan * 0.32", "milao": "screen"},
+  {"kab": "roshan > 0.02", "curve": {"i": "k", "se": "0", "tak": "sab", "n": "sab", "x": "bx(k)", "y": "by(k)"}, "mota": 0.34, "rang": "rang", "op": "0.35 + roshan * 0.6", "chamak": 1},
+  {"kab": "band > 0.02", "curve": {"i": "k", "se": "0", "tak": "sab", "n": "sab", "x": "bx(k)", "y": "by(k)"}, "bhara": 1, "rang": "#2b3038", "op": "band * 0.72", "milao": "multiply"},
+  {"kab": "band > 0.02", "line": ["cx - 2.4", "cy - 2.4", "cx + 2.4", "cy + 2.4"], "mota": 0.9, "rang": "red", "op": "band"},
+  {"kab": "band > 0.02", "line": ["cx - 2.4", "cy + 2.4", "cx + 2.4", "cy - 2.4"], "mota": 0.9, "rang": "red", "op": "band"},
+  {"kab": "naam_l > 0.5", "text": "{naam}", "at": ["nx", "ny"], "size": "aks", "rang": "white"}
+ ],
+ "jagah": {"beech": ["cx", "cy"], "naam": ["nx", "ny"]}
+}

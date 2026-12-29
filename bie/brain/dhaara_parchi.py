@@ -1,0 +1,434 @@
+"""The writer's short slip for a process on a picture (``bie.dhaara-parchi/1``), and code's making of its whole model (29 December 2026).
+
+A model of flows (``dhaara``) asks for units, rates, ledgers, step sizes and from where each number is measured: some 6,000 letters for
+four parts of one sac, most of them bookkeeping. What needs a mind is little: what there is, where it is, who takes what and gives
+what, how many a carrier can hold, and what the book says comes of it. That is the slip:
+
+- ``cheez``: {"H⁺": {"nishan": "+", "rang": "red"}}: the kinds of thing, by the name the voice says;
+- ``jagah``: {"lumen": {"naam": "Lumen", "kahan": the place's name on the picture's map, "hai": {"H⁺": 2}, "seat": {"e⁻": 4}, "chhota": true for a small carrier}}: the places,
+  what is in each at the start (as many as are drawn; 0 for what only comes there), and how many a carrier can hold; no ``kahan``: it is not drawn (what goes away);
+- ``hisse``: [{"naam": "PS II", "kahan": ..., "leta": {"H₂O@lumen": 2}, "deta": {"H⁺@lumen": 4}, "kab": {"kya": "Ca²⁺@cytosol", "se": ">", "itna": 5},
+  "bina": ["roshni"], "tez": 1, "srot": where the book says it}]: the parts, each with what it takes and gives in one turn; ``kab`` opens it
+  only while some other thing is many or few; ``tez``: twice or half as fast as the rest, when the book says so;
+- ``sach``: [{"kya": "H⁺@lumen", "hota": "badhta" | "ghatta" | "utna hi", "srot": "..."}]: what the book says is so when it has run;
+- ``ruke``: [{"band": "PS I", "ruka": ["FNR"], "chala": [], "srot": "..."}]: what the book says stops, or goes on, when a part is shut (when it says).
+
+Code makes the model: a carrier's empty seats are things too (a full one takes no more, so a jam goes back up the chain), a part runs on
+all it takes, the rates are set so that every part works and the store is most of the way used when the run ends. They are BIE's
+choice, so no number of time or speed is ever written on the screen. Then the slip is held to what does not come from it: each part's turn
+is an equation BIE's ledger can weigh (``hisaab.balance``: atoms and charge), the run must do what ``sach`` and ``ruke`` say, and the
+picture's own checks (``dhaara_drishya.jaanch``) must pass. What no try can mend goes back to the writer in one sentence. No AI is asked.
+
+The picture is asked for from the slip too (``hukm``): which places are open and how much each must hold, which parts stand between which places,
+that nothing that moves is painted. A picture made for a film shows a thing; this one has to work, and ``tasveer_jaanch`` says whether it does: every
+place and part found by the eyes, each part touching what it carries between. ``drishya`` (the scene in a line) and each place's and part's ``roop``
+(how it looks) are the writer's."""
+from __future__ import annotations
+
+import re
+
+from . import dhaara_drishya as dd
+from . import hisaab
+from .saancha import dhaara
+
+SCHEMA = "bie.dhaara-parchi/1"
+T, STEPS = 30.0, 600                 # the model's own seconds; nobody is told of them
+KHARCH = 0.72                        # how much of the store that runs out first is used when the run ends, about
+BACHE = (0.2, 0.42)                  # and how much of it may be left: the least and the most
+TRY = 40
+HOTA = ("badhta", "ghatta", "utna hi")
+SUPER = {"⁺": 1, "⁻": -1}
+
+
+class ParchiError(ValueError):
+    """The slip cannot be made into a run, and why, in the slip's own words."""
+
+
+def _todo(key: str) -> tuple:
+    thing, sep, place = str(key).partition("@")
+    if not sep or not thing.strip() or not place.strip():
+        raise ParchiError(f"{key!r}: write a thing at a place, \"H⁺@lumen\"")
+    return thing.strip(), place.strip()
+
+
+def _charge(thing: str) -> int:
+    found = re.search(r"([²³⁴]?)([⁺⁻])$", thing)
+    return ({"": 1, "²": 2, "³": 3, "⁴": 4}[found.group(1)] * SUPER[found.group(2)]) if found else 0
+
+
+def dekho(p: dict) -> list:
+    """What is wrong in the slip as it is written, before anything runs."""
+    out = []
+    if p.get("schema") != SCHEMA:
+        return [f"schema: {SCHEMA}"]
+    things, places, parts = p.get("cheez") or {}, p.get("jagah") or {}, p.get("hisse") or []
+    if len(parts) < 2 or not things or not places:
+        return ["cheez, jagah and at least two hisse"]
+
+    def known(key, where):
+        try:
+            thing, place = _todo(key)
+        except ParchiError as exc:
+            out.append(f"{where}: {exc}")
+            return
+        if thing not in things:
+            out.append(f"{where}: {thing!r} is not in cheez")
+        if place not in places:
+            out.append(f"{where}: {place!r} is not in jagah")
+        elif thing not in {**(places[place].get("hai") or {}), **(places[place].get("seat") or {})}:
+            out.append(f"{where}: {place} does not say that {thing} can be there; give it in hai (0 when there is none at first) or in seat")
+    for name, row in places.items():
+        for what in ("hai", "seat"):
+            for thing, many in (row.get(what) or {}).items():
+                if thing not in things:
+                    out.append(f"jagah {name}: {thing!r} is not in cheez")
+                elif isinstance(many, bool) or not isinstance(many, int) or not (0 if what == "hai" else 1) <= many <= dd.MOST_KAN:
+                    out.append(f"jagah {name}: {what} is a whole number of drawn things, up to {dd.MOST_KAN}")
+        if any((row.get("hai") or {}).get(t, 0) > n for t, n in (row.get("seat") or {}).items()):
+            out.append(f"jagah {name}: more in it than its seats")
+    names = [str(h.get("naam") or "") for h in parts]
+    if len(set(names)) < len(names) or "" in names:
+        out.append("hisse: each part has its own naam")
+    for h in parts:
+        where = f"hissa {h.get('naam')}"
+        if not h.get("leta") or not h.get("deta"):
+            out.append(f"{where}: leta and deta: what it takes and what it gives")
+        for side in ("leta", "deta"):
+            for key, n in (h.get(side) or {}).items():
+                known(key, where)
+                if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= dd.MOST_EK_SAATH:
+                    out.append(f"{where}: {key}: a whole number of things in one turn, 1 to {dd.MOST_EK_SAATH}")
+        if set(h.get("leta") or {}) & set(h.get("deta") or {}):
+            out.append(f"{where}: it takes and gives one thing at one place; write only what is left of it")
+        if not str(h.get("srot") or "").strip():
+            out.append(f"{where}: srot: where the book says it")
+        if h.get("kab"):
+            known(h["kab"].get("kya"), where)
+            if h["kab"].get("se") not in dhaara.ULTA or not isinstance(h["kab"].get("itna"), (int, float)):
+                out.append(f"{where}: kab: {{\"kya\": a thing at a place, \"se\": > or <, \"itna\": how many}}")
+    for i, s in enumerate(p.get("sach") or [], 1):
+        known(s.get("kya"), f"sach {i}")
+        if s.get("hota") not in HOTA:
+            out.append(f"sach {i}: hota is {', '.join(HOTA)}")
+        if not str(s.get("srot") or "").strip():
+            out.append(f"sach {i}: srot: the line of the book or the script")
+    if not p.get("sach"):
+        out.append("sach: what the book says has grown or fallen when it has run (a slip that says nothing cannot be caught)")
+    for i, r in enumerate(p.get("ruke") or [], 1):
+        for n in [r.get("band"), *(r.get("ruka") or []), *(r.get("chala") or [])]:
+            if n not in names:
+                out.append(f"ruke {i}: {n!r} is no hissa")
+    return out
+
+
+def santulan(p: dict) -> list:
+    """Each part's turn as an equation, weighed by BIE's ledger: atoms and charge. A name the ledger does not know weighs nothing."""
+    out = []
+    for h in p["hisse"]:
+        side = lambda row: " + ".join(f"{n} {_todo(k)[0]}" if n > 1 else _todo(k)[0] for k, n in row.items())
+        eq = f"{side(h['leta'])} → {side(h['deta'])}"
+        found = hisaab.balance(eq)
+        if found and not str(h.get("kam_zyada") or "").strip():
+            out.append(f"hissa {h['naam']}: {eq} does not balance ({'; '.join(found)}); write what is missing (a place without kahan takes what is not shown), or say in kam_zyada why it is left out")
+    return out
+
+
+def _dhancha(p: dict) -> tuple:
+    """The model with its rates still 1, its picture form, and which stock is which: (model, dikhao, ids, flows)."""
+    ids, khaane, dikhao = {}, {}, {"kahan": {}, "cheez": {}, "hisse": {}, "jagah_naam": {}}
+    used = [k for h in p["hisse"] for k in [*h["leta"], *h["deta"]] + ([h["kab"]["kya"]] if h.get("kab") else [])] + [s["kya"] for s in p.get("sach") or []]
+    used += [f"{t}@{name}" for name, row in p["jagah"].items() for t in {**(row.get("hai") or {}), **(row.get("seat") or {})}]
+    row_ = lambda **more: dict({"unit": "1", "naap": "absolute", "kahan_se": "absolute|0", "srot": "chuna", "why": "as many as are drawn"}, **more)
+    named = set()
+    for n, key in enumerate(dict.fromkeys("@".join(_todo(k)) for k in used), 1):
+        thing, place = _todo(key)
+        here, sid = p["jagah"][place], f"q{n}"
+        ids[key] = sid
+        many = int((here.get("hai") or {}).get(thing, 0))
+        khaane[sid] = row_(shuru=many, naam=f"{thing} ({here.get('naam') or place})", jagah=place)
+        if dhaara.ION.search(khaane[sid]["naam"]) or _charge(thing):
+            khaane[sid]["charge"] = _charge(thing)
+        seats = (here.get("seat") or {}).get(thing)
+        if seats:
+            ids["khaali " + key] = f"k{n}"
+            khaane[f"k{n}"] = row_(shuru=int(seats) - many, naam=f"khaali {here.get('naam') or place}")
+        if here.get("kahan"):
+            look = p["cheez"][thing] or {}
+            sign = str(look.get("nishan") if look.get("nishan") is not None else thing if len(thing) <= 6 else "")
+            dikhao["kahan"][sid], dikhao["jagah_naam"][sid] = here["kahan"], here.get("naam") or place
+            dikhao["cheez"][sid] = {k: v for k, v in {"naam": thing, "rang": look.get("rang"), "nishan": sign, "r": float(look.get("r") or (0.75 if not sign else 1.15 if len(sign) < 2 else 1.5 if len(sign) < 4 else 2.2)), "dum": look.get("dum")}.items() if v is not None}
+            if place not in named and here.get("naam"):
+                named.add(place)
+                dikhao["hisse"][sid] = here["naam"]
+    flows = {}
+    for n, h in enumerate(p["hisse"], 1):
+        f, se, tak = f"f{n}", {}, {}
+        for key, many in h["leta"].items():
+            key = "@".join(_todo(key))
+            se[ids[key]] = many
+            if "khaali " + key in ids:                    # it gives a seat back
+                tak[ids["khaali " + key]] = many
+        for key, many in h["deta"].items():
+            key = "@".join(_todo(key))
+            tak[ids[key]] = many
+            if "khaali " + key in ids:
+                se[ids["khaali " + key]] = many
+        flows[f] = {"se": se, "tak": tak, "naam": h["naam"]}
+        dikhao["hisse"][f] = h["naam"]
+        if h.get("kahan"):
+            dikhao["kahan"][f] = h["kahan"]
+    for n, h in enumerate(p["hisse"], 1):
+        if h.get("darar"):
+            dikhao.setdefault("door", {})[f"f{n}"] = h["darar"]
+    return khaane, dikhao, ids, flows
+
+
+def _bahaav(flows: dict, khaane: dict) -> dict:
+    """How often each part turns beside the others when the chain runs evenly: what a carrier is given it gives on."""
+    import numpy as np
+    names = list(flows)
+    inside = [s for s, r in khaane.items() if any(s in f["se"] for f in flows.values()) and any(s in f["tak"] for f in flows.values()) and (s[0] == "k" or not r["shuru"])]
+    rows = [[f["tak"].get(s, 0) - f["se"].get(s, 0) for f in flows.values()] for s in inside]
+    heavy = 20.0
+    A = np.array([[heavy * v for v in r] for r in rows] + np.eye(len(names)).tolist(), dtype=float)
+    b = np.array([0.0] * len(rows) + [1.0] * len(names))
+    got = np.linalg.lstsq(A, b, rcond=None)[0]
+    low = max(got) * 0.02 if max(got) > 0 else 1.0
+    return {n: float(max(v, low)) for n, v in zip(names, got)}
+
+
+def _likho(p: dict, khaane: dict, flows: dict, speed: dict) -> dict:
+    """The model at these speeds. A part runs on two of the things it takes, those it can run out of first, and slows as any other ends."""
+    out, dhar, limits = dict(khaane), {}, {}
+    for n, (f, flow) in enumerate(flows.items()):
+        h = p["hisse"][n]
+        small = sorted(flow["se"], key=lambda s: (max(_most(khaane, flows, s), 1) / flow["se"][s], s))
+        main, rest = small[:2], small[2:]
+        size = 1.0
+        for s in main:
+            size *= max(_most(khaane, flows, s), 1) / 2
+        out[f"r{n}"] = {"fix": speed[f] / size, "unit": "s^-1", "naap": "absolute", "kahan_se": "absolute|0", "srot": "chuna", "why": "BIE's own speed; the book gives none"}
+        k = f"r{n}"
+        if rest:
+            expr = k
+            for s in rest:
+                expr = ["*", expr, ["/", s, ["+", s, 0.5]]]
+            out[f"kk{n}"] = {"expr": expr, "unit": "s^-1", "naap": "absolute", "kahan_se": "absolute|0", "srot": "derived", "why": "it slows as what else it takes runs out"}
+            k = f"kk{n}"
+        dhar[f] = {"se": flow["se"], "tak": flow["tak"], "niyam": "guna" if len(main) == 2 else "maatra", "k": k, "x": main, "unit": "s^-1", "srot": h["srot"]}
+        if h.get("kab"):
+            limits[f"h{n}"] = {"fix": float(h["kab"]["itna"]), "unit": "1", "naap": "absolute", "kahan_se": "absolute|0", "srot": "chuna", "why": "how many open it"}
+            dhar[f]["darwaza"] = ["@".join(_todo(h["kab"]["kya"])), h["kab"]["se"], f"h{n}"]
+    return {"khaane": dict(out, **limits), "dhaara": dhar}
+
+
+def _most(khaane: dict, flows: dict, s: str) -> float:
+    """The most a stock can come to hold: its seats, or all that is there and can be made of it."""
+    twin = ("k" if s[0] == "q" else "q") + s[1:]
+    if twin in khaane:
+        return khaane[s]["shuru"] + khaane[twin]["shuru"]
+    if khaane[s]["shuru"]:
+        return khaane[s]["shuru"]
+    return max([4.0] + [f["tak"][s] * 2.0 for f in flows.values() if s in f["tak"]])
+
+
+def banao(p: dict, world: dict | None = None) -> tuple:
+    """(model, dikhao) of a slip: ParchiError with what no try could mend. The model needs no picture; ``tasveer_jaanch`` holds it to one."""
+    wrong = dekho(p)
+    if wrong:
+        raise ParchiError("; ".join(wrong[:6]))
+    wrong = santulan(p)
+    if wrong:
+        raise ParchiError("; ".join(wrong[:4]))
+    khaane, dikhao, ids, flows = _dhancha(p)
+    even = _bahaav(flows, khaane)
+    tez = {f: float(h.get("tez") or 1) for f, h in zip(flows, p["hisse"])}
+    fed = {s for f in flows.values() for s in f["tak"] if s[0] == "q"}
+    stores = [s for s in khaane if s[0] == "q" and s not in fed and any(s in f["se"] for f in flows.values())]
+    drain = {s: sum(even[f] * flow["se"].get(s, 0) for f, flow in flows.items()) for s in stores}
+    turns = min([KHARCH * khaane[s]["shuru"] / d for s, d in drain.items() if d > 0 and khaane[s]["shuru"]] or [6.0 / max(even.values())]) / T
+    speed = {f: even[f] * turns * 3.0 * tez[f] for f in flows}
+    charged = {}
+    for r in khaane.values():
+        if "charge" in r:
+            charged[r["jagah"]] = charged.get(r["jagah"], 0) + r["charge"] * r["shuru"]
+    base = {"schema": dhaara.SCHEMA, "dt": T / STEPS, "steps": STEPS, "open": [s for s in khaane if s[0] == "q"],
+            "bachat": [{s: 1, "k" + s[1:]: 1} for s in khaane if s[0] == "q" and "k" + s[1:] in khaane],
+            "charge_farq": {w: "only the things of this lesson are counted here" for w, v in charged.items() if v}}
+    held = {s for row in base["bachat"] for s in row}
+    base["open"] = [s for s in base["open"] if s not in held]
+    base["nateeja"] = [["end", ids["@".join(_todo(s["kya"]))], {"badhta": ">", "ghatta": "<", "utna hi": "~"}[s["hota"]], float(khaane[ids["@".join(_todo(s["kya"]))]]["shuru"]), 0.6] for s in p["sach"]]
+    model, seen = None, []
+    for _ in range(TRY):
+        model = dict(base, **_likho(p, khaane, flows, speed))
+        for flow in model["dhaara"].values():
+            if flow.get("darwaza"):
+                flow["darwaza"][0] = ids[flow["darwaza"][0]]
+        try:
+            run = dhaara.chalao(dict(model, nateeja=[["end", next(iter(ids.values())), ">=", 0, 0]]), jaancho=False)
+        except (dhaara.Galat, ZeroDivisionError, OverflowError) as exc:
+            seen.append(str(exc))
+            speed = {f: v * 0.6 for f, v in speed.items()}
+            continue
+        change = _sudhaar(run, khaane, flows, stores)
+        if not change:
+            break
+        speed = {f: v * change.get(f, 1.0) for f, v in speed.items()}
+    model = {k: v for k, v in model.items()}
+    found = dhaara.jaanch(model)
+    if found:
+        raise ParchiError("; ".join(_kaho(x, p, ids, flows) for x in found[:4]))
+    found = _ruke(p, model, flows)
+    if found:
+        raise ParchiError("; ".join(found[:4]))
+    return model, dikhao
+
+
+def _sudhaar(run, khaane: dict, flows: dict, stores: list) -> dict:
+    """{part: how many times faster}: a carrier that stays full waits for a quicker taker; a store hardly touched for quicker parts all."""
+    end, out = run.dt * (len(run.pal) - 1), {}
+    for s in khaane:
+        twin = "k" + s[1:]
+        if s[0] != "q" or twin not in khaane:
+            continue
+        full = run.par(s, 0.6 * end) / (khaane[s]["shuru"] + khaane[twin]["shuru"])
+        takers = [f for f, flow in flows.items() if s in flow["se"]]
+        if full > 0.6 and takers:
+            out.update({f: 1.5 for f in takers})
+    left = [run.par(s, end) / khaane[s]["shuru"] for s in stores if khaane[s]["shuru"]]      # the stores nobody fills
+    if left and min(left) < BACHE[0]:                    # it has all run out before the end: nothing could be seen to stop then
+        return {f: 0.8 for f in flows}
+    if not out and left and min(left) > BACHE[1]:
+        return {f: 1.18 for f in flows}
+    return out
+
+
+def _ruke(p: dict, model: dict, flows: dict) -> list:
+    """What the book says of a part that is shut, asked of the run."""
+    out, by = [], {flow["naam"]: f for f, flow in flows.items()}
+    for i, r in enumerate(p.get("ruke") or [], 1):
+        got = dd.kaun_ruka(model, by[r["band"]])
+        for want, kind in ((r.get("ruka") or [], "ruka"), (r.get("chala") or [], "chala")):
+            for name in want:
+                if by[name] not in got[kind]:
+                    now = next((k for k in got if by[name] in got[k]), "nothing")
+                    out.append(f"ruke {i}: the book says {name} {'stops' if kind == 'ruka' else 'goes on'} when {r['band']} is shut; in this slip's world it is {now!r}: is something it takes missing from leta, or a carrier's seat?")
+    return out
+
+
+def _kaho(said: str, p: dict, ids: dict, flows: dict) -> str:
+    """An engine's sentence in the slip's own names."""
+    found = re.match(r"nateeja (\d+) is not so", said)
+    if found:
+        s = p["sach"][int(found.group(1)) - 1]
+        return f"sach: {s['kya']} should have {'grown' if s['hota'] == 'badhta' else 'fallen' if s['hota'] == 'ghatta' else 'stayed'} ({s['srot']}); in this slip's world it does not"
+    back = {**{v: k for k, v in ids.items()}, **{f: flow["naam"] for f, flow in flows.items()}}
+    return re.sub(r"\b([qkf]\d+)\b", lambda m: str(back.get(m.group(1), m.group(1))), said)
+
+
+def _chhuta(p: dict) -> dict:
+    """{a part's name: the places it stands between, by their names on the picture}, from what it takes and gives."""
+    out = {}
+    for h in p["hisse"]:
+        ends = [p["jagah"][_todo(k)[1]] for k in [*h["leta"], *h["deta"]]]
+        out[h["naam"]] = list(dict.fromkeys(str(e["kahan"]) for e in ends if e.get("kahan")))
+    return out
+
+
+def hukm(p: dict) -> str:
+    """The order for the slip's picture, in plain English for the picture maker: only what the run needs of it, and nothing that code draws."""
+    model, _ = banao(p)
+    run, stocks = dhaara.chalao(model), {n: [s for s, r in model["khaane"].items() if r.get("jagah") == n] for n in p["jagah"]}
+    at_once = {n: max(int(max(sum(z[s] for s in its) for z, _, _ in run.pal)) + 1, sum((p["jagah"][n].get("seat") or {}).values())) for n, its in stocks.items() if its}      # the most that stand there at any moment, or can (when a part is shut)
+    rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota")]
+    small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota")]
+    touch = _chhuta(p)
+    line = lambda name, look: f"- {name}" + (f": {look}" if str(look or "").strip() else "")
+    out = [f"One picture, 16:9, real-looking, for a lesson: {str(p.get('drishya') or p.get('naam') or '').strip()}.",
+           "Small things will be drawn over it by code and will move through it, so it must be a clear stage:",
+           "OPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:"]
+    out += [line(r["kahan"], r.get("roop")) + f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" for n, r in rooms]
+    out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
+    out += [line(_first(h["kahan"]), h.get("roop")) + f"; it stands between and touches {' and '.join(touch[h['naam']])}" for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    if small:
+        out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it:")
+        out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*h['leta'], *h['deta']])))}" for n, r in small]
+    out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
+    return "\n".join(out)
+
+
+LINE = re.compile(r"^\s*(\S+)\s+line\s+(\d+)\b")
+
+
+def srot_jaanch(p: dict, points: dict | None) -> list:
+    """Does the line a claim rests on speak of it? ``points``: {a teaching point: its lines}. "<point> line <n>" must be there and carry a word of the
+    part or of a thing it takes or gives; "kitab: <where>" is read against the book by a person."""
+    if points is None:
+        return []
+    out = []
+    def words(*texts):
+        return {w for t in texts for w in re.findall(r"[^\W_]{3,}|[A-Z][A-Za-z]?[⁺⁻₀-₉²³]+", str(t))}
+    rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*h["leta"], *h["deta"]]])) for h in p["hisse"]]
+    rows += [(f"sach {i}", s, words(*_todo(s["kya"]))) for i, s in enumerate(p.get("sach") or [], 1)]
+    rows += [(f"ruke {i}", r, words(r["band"], *(r.get("ruka") or []), *(r.get("chala") or []))) for i, r in enumerate(p.get("ruke") or [], 1)]
+    for where, row, mine in rows:
+        said = str(row.get("srot") or "")
+        found = LINE.match(said)
+        if not found:
+            if not re.match(r"(?i)\s*kitab\s*:\s*\S", said):
+                out.append(f"{where}: srot is \"<teaching point> line <n>\" of the script, or \"kitab: <where>\"")
+            continue
+        lines = points.get(found.group(1)) or []
+        n = int(found.group(2))
+        if not 1 <= n <= len(lines):
+            out.append(f"{where}: {said!r}: no such line")
+        elif not any(w.lower() in str(lines[n - 1]).lower() for w in mine):
+            out.append(f"{where}: {said!r} says nothing of it: {str(lines[n - 1])[:90]!r}")
+    return out
+
+
+def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
+    """({the slip's model, the picture to be ordered, the game's steps}, problems): all that can be made and proved before a picture is drawn."""
+    from . import dhaara_khel
+    try:
+        model, dikhao = banao(p)
+    except ParchiError as exc:
+        return None, [str(exc)]
+    found = srot_jaanch(p, points)
+    parts = [f for f in model["dhaara"] if f in dikhao["kahan"]]
+    try:
+        kadam = dhaara_khel.sawaal(model, dikhao, parts)
+    except dhaara_khel.KhelError as exc:
+        return None, found + [str(exc)]
+    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p), "kadam": kadam}, found
+
+
+def _first(kahan) -> str:
+    return dd._hisse(kahan)[0]
+
+
+def tasveer_jaanch(p: dict, world: dict) -> list:
+    """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
+    and the things fit. What is said here goes to the picture maker as it is."""
+    places, out = dd.jagahen(world), []
+    for name in list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))])):
+        if name not in places:
+            out.append(f"{name} was not found in the picture")
+    for h in p["hisse"]:
+        for name in dd._hisse(h.get("kahan"))[:1]:
+            if name in places and not places[name].poly:
+                out.append(f"{name} has no clear edge of its own")
+    if out:
+        return out
+    try:
+        model, dikhao = banao(p, world)
+        return dd.jaanch(model, dict(dikhao, kadam=[{"tak": T, "der": 13}]), world)
+    except (ParchiError, dd.Galat) as exc:
+        return [str(exc)]
+
+
+def khel(p: dict, world: dict, **more) -> dict:
+    """The slip's game (``dhaara_khel.banao``), with its name."""
+    from . import dhaara_khel
+    model, dikhao = banao(p, world)
+    return dict(dhaara_khel.banao(model, dikhao, world, **more), naam=str(p.get("naam") or ""))
