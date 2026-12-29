@@ -45,7 +45,6 @@ PLAYER = HERE / "studio_player.html"               # the thing cards' drawing li
 KADAM = 48                                          # steps of a run; both engines take the same ones
 GRID = 60                                           # looks across the hand's reach when code solves a situation
 CHAUDAI = (0.035, 0.2)                              # how much of the hand's reach may win: a finger can meet it, chance seldom does
-CHALNE = ("naap.gaadi", "naap.gola", "naap.bindu")  # what goes along a line; off its line it draws nothing
 ALAG = 0.03                                         # two answers closer than this, of the hand's reach, are one answer
 OWN = ("t", "t0", "s", "chala", "pakka")            # seconds, the stage's start, the run's share done, running or done, done
 NAME = re.compile(r"^[a-zA-Z][a-zA-Z0-9_]*$")
@@ -350,7 +349,7 @@ def gayab(world: dict) -> list:
     """The things that go along a line and draw nothing now, though they are told to be seen: they stand off their line (a small car's
     body is behind its front, and a road that begins at 0 has no place for it: the choosing game showed an empty road, 29 December 2026)."""
     seen = {b[0] for b in vastu.boxes(world)}
-    return [n for n, x in world.items() if x["card"]["id"] in CHALNE and float(x["maan"].get("dikhe", 1) or 0) > 0 and n not in seen]
+    return [n for n, x in world.items() if "andar" in (x["card"].get("hisaab") or {}) and float(x["maan"].get("dikhe", 1) or 0) > 0 and n not in seen]
 
 
 def bheed(d: dict, k: dict, maan: dict, solved: dict) -> list:

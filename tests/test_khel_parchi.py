@@ -3,6 +3,7 @@ slips here are Claude's own small ones, of four subjects; no game of a book is m
 import argparse
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -14,7 +15,7 @@ for one in (str(ROOT), str(ROOT / "tools")):
     if one not in sys.path:
         sys.path.insert(0, one)
 
-from bie.brain import khel_chunav as kc, khel_duniya as kd, khel_parchi as kp  # noqa: E402
+from bie.brain import khel_chunav as kc, khel_duniya as kd, khel_parchi as kp, vastu  # noqa: E402
 import vm_claude_parchi as stage  # noqa: E402
 
 SLIPS = {n: json.loads((ROOT / "tests/fixtures/parchi" / f"{n}.json").read_text(encoding="utf-8")) for n in ("brake", "chai", "gas", "dukaan")}
@@ -336,6 +337,48 @@ class WhatTheNextSlipsTaught(unittest.TestCase):
                 browser.close()
         self.assertIn("Plus is up.", said)
         self.assertIn("Plus upar hai.", said)
+
+
+def renamed(slip):
+    """The same slip with every number of its world called by another name, wherever it is named."""
+    names = {*slip["maan"], *slip["halat"], *(slip.get("hisaab") or {})}
+
+    def said(v):
+        if "{" in v:                               # a sentence: the numbers told in it
+            return re.sub(r"\{([^{}|]+)", lambda m: "{" + said(m[1]), v)
+        try:
+            inside = kd.naam_of(v)
+        except (kd.DuniyaError, vastu.VastuError):
+            return v
+        return re.sub(r"[A-Za-z_]\w*", lambda m: m[0] + "Q" if m[0] in names else m[0], v) if inside & names else v
+
+    def go(x, key=""):
+        if isinstance(x, dict):
+            own = key in ("maan", "halat", "hisaab", "dar", "phir", "badlo")
+            return {k + "Q" if own and k in names else k: go(v, k) for k, v in x.items()}
+        if isinstance(x, list):
+            return [go(v, key) for v in x]
+        return said(x) if isinstance(x, str) and ("{" in x or key not in ("card", "id", "en", "rang", "point", "jagah", "ikai")) else x
+    out = go(slip)
+    for part in ("duniya", "graph", "chunav"):     # a card's own numbers keep their names; only what stands in them is renamed
+        for x, y in zip((slip.get(part) or {}).get("cheezein") or [], (out.get(part) or {}).get("cheezein") or []):
+            y["maan"] = dict(zip(x["maan"], y["maan"].values()))
+    return out
+
+
+class TheWorldStandsInTheSlip(unittest.TestCase):
+    def test_every_name_changed_everywhere_alike_changes_nothing(self):
+        """Another AI's three worlds stopped at 44 of 55 such names (29 December 2026): its engine had the world written in itself."""
+        def numbers(form, k):
+            return [[round(v, 9) for v in q["maan"].values()] for q in (kc if "chunav" in k else kd).sthitiyan(form, k, 4)["list"]]
+        for name, slip in {**SLIPS, **CHUNO}.items():
+            other = renamed(slip)
+            self.assertFalse(set(slip["maan"]) & set(other["maan"]), name)
+            (a, wrong), (b, wrong_b) = quick(slip), quick(other)
+            self.assertEqual((wrong, wrong_b), ([], []), name)
+            for x, y in zip(a["kadam"], b["kadam"]):
+                self.assertEqual([t["naam"] for t in x["cheezein"]], [t["naam"] for t in y["cheezein"]], name)
+                self.assertEqual(numbers(a, x), numbers(b, y), name)
 
 
 class HeSaysHowItIs(unittest.TestCase):
