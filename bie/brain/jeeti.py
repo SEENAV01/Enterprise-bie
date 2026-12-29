@@ -6,11 +6,13 @@ here, and kept with what the eye needs to move it: how wide it is in metres, whe
 (``SAAMAAN``: read off the kept picture, in its own pixels). People and beasts are puppets of parts (``sharir_drishya``), and a person's walk is the walk
 that BIE's body with weight and push has walked (``sharir``), not a drawn one.
 
-``naksha`` lays a world out: every place, and between two of them the way of who carries. ``saaman`` gives the page the pictures. No AI is asked."""
+``naksha`` lays a world out: every place, and between two of them the way of who carries. ``rakho`` cuts and keeps the pictures (done once for each new sheet), ``saaman`` gives the page
+those it needs. A chain whose things are not among them is played on a picture of its own (``ghatna_sukshm.js``) till they are drawn. No AI is asked."""
 from __future__ import annotations
 
 import base64
 import io
+import json
 from pathlib import Path
 
 from . import sharir_drishya as sd
@@ -289,18 +291,49 @@ def _saaj(m: dict) -> list:
     return out
 
 
-def saaman(game: dict, map_: dict, sheets, putle: dict) -> dict:
-    """The pictures one world needs: {"cheez": {roop: ...}, "putla": {kaun: ...}, "bail", "chaal"}. ``sheets``: name -> picture; ``putle``: {kaun: picture}."""
-    need = {g[0] for g in map_["saaj"]} | {g["roop"] for g in map_["ghar"].values()} | {g["roop"] for g in map_["gaadi"].values()} | {c["roop"] for c in game["cheez"].values()} - {None}
+def rakho(sheets, putle: dict, out: Path = GHAR) -> dict:
+    """The kept cut-outs, made once from the sheets the picture maker drew (``sheets``: name -> picture; ``putle``: {kaun: picture}): every thing, puppet and the ground as a small
+    picture, and ``saamaan.json`` with what the eye must know of each."""
+    from PIL import Image
+    out.mkdir(parents=True, exist_ok=True)
+    kept, seen = {"schema": "bie.jeeti-saamaan/1", "cheez": {}, "putla": {}, "bail": {}}, {}
+
+    def write(name: str, data: bytes) -> str:
+        (out / name).write_bytes(data)
+        seen[name] = len(data)
+        return name
+    for roop in SAAMAAN:
+        row = cheez(roop, sheets)
+        kept["cheez"][roop] = {k: write(f"{roop}{'' if k == 'png' else '-' + k}.webp", v) if isinstance(v, bytes) else v for k, v in row.items()}
+    for kaun, picture in putle.items():
+        kept["putla"][kaun] = {}
+        for n, part in sd.kaato(picture, high=200).items():
+            small = _webp(Image.open(io.BytesIO(part["png"])), wide=400)
+            kept["putla"][kaun][n] = {"png": write(f"{kaun}-{n}.webp", small["png"]), "w": part["w"], "h": part["h"], **{q: [round(v, 2) for v in part[q]] for q in ("a", "b")}}
+    for n, part in bail(sheets("bail")).items():
+        kept["bail"][n] = {"png": write(f"bail-{n}.webp", part["png"]), "w": part["w"], "h": part["h"]}
+    ground = io.BytesIO()
+    picture = sheets(ZAMEEN["picture"])
+    (picture if isinstance(picture, Image.Image) else Image.open(picture)).convert("RGB").save(ground, "WEBP", quality=84, method=6)
+    kept["zameen"] = write("zameen.webp", ground.getvalue())
+    (out / "saamaan.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
+    return seen
+
+
+def saaman(khel: list, ghar: Path = GHAR) -> dict | None:
+    """The kept pictures that the living worlds among these games need: {"cheez": {roop: ...}, "putla": {kaun: ...}, "bail", "chaal", "zameen"}; None when none of them is one."""
+    maps = [(g, g["manch"]) for g in khel if g["duniya"] == "jeeti"]
+    if not maps:
+        return None
+    kept = json.loads((ghar / "saamaan.json").read_text(encoding="utf-8"))
+    need, people, ox = set(), set(), False
+    for game, m in maps:
+        need |= {g[0] for g in m["saaj"]} | {g["roop"] for g in m["ghar"].values()} | {g["roop"] for g in m["gaadi"].values()} | {c["roop"] for c in game["cheez"].values() if c.get("roop")}
+        people |= {g["kaun"] for g in m["gaadi"].values()} | ({"mazdoor"} if any(g["roop"] != "paidal" for g in m["gaadi"].values()) else set())
+        ox = ox or any(g["roop"] == "bailgaadi" for g in m["gaadi"].values())
     if "khet" in need:
-        need = need - {"khet"} | {"fasal", "dher"}
-    people = {g["kaun"] for g in map_["gaadi"].values()} | ({"mazdoor"} if any(g["roop"] != "paidal" for g in map_["gaadi"].values()) else set())
-    src = lambda b: "data:image/webp;base64," + base64.b64encode(b).decode()
-    out = {"cheez": {}, "putla": {}, "chaal": chaal()}
-    for roop in sorted(need - {"paidal"}):
-        out["cheez"][roop] = {k: src(v) if isinstance(v, bytes) else v for k, v in cheez(roop, sheets).items()}
-    for kaun in sorted(people):
-        out["putla"][kaun] = {n: {**p, "png": sd.data(p["png"])} for n, p in sd.kaato(putle[kaun], high=200).items()}
-    if any(g["roop"] == "bailgaadi" for g in map_["gaadi"].values()):
-        out["bail"] = {n: {**p, "png": src(p["png"])} for n, p in bail(sheets("bail")).items()}
-    return out
+        need |= {"fasal", "dher"}
+    src = lambda name: "data:image/webp;base64," + base64.b64encode((ghar / name).read_bytes()).decode()
+    with_pictures = lambda row: {k: src(v) if isinstance(v, str) and v.endswith(".webp") else v for k, v in row.items()}
+    return {"cheez": {n: with_pictures(kept["cheez"][n]) for n in sorted(need - {"khet", "paidal"})}, "putla": {k: {n: with_pictures(p) for n, p in kept["putla"][k].items()} for k in sorted(people)},
+            "bail": {n: with_pictures(p) for n, p in kept["bail"].items()} if ox else None, "chaal": chaal(), "zameen": src(kept["zameen"])}

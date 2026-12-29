@@ -134,7 +134,8 @@ class Diary:
 
     def aakhri(self, f: str) -> float:
         """When a part last took, gave or went (0 when it never did)."""
-        return max([e["t1"] if e["k"] != "kaam" else e["t0"] for e in self.kaam if e.get("f") == f] or [0.0])
+        end = lambda e: e["t0"] if e["k"] == "kaam" else e["ruki"][0] if e.get("ruki") and e["ruki"][1] >= self.T - 0.1 else e["t1"]      # one that was stopped on its way stopped there
+        return max([end(e) for e in self.kaam if e.get("f") == f] or [0.0])
 
 
 def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
@@ -231,7 +232,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     cars = {h["id"]: [{"g": g, "kahan": "A", "till": tick(0.4 + 1.1 * g), "bed": [], "next": None} for g in range(h["gaadi"]["kitni"])] for h in parts if h.get("gaadi")}
     lines = {f: {"A": [c["g"] for c in rows], "B": []} for f, rows in cars.items()}
     drives = {f: h["id"] for h in parts for f in h.get("chalata") or []}
-    limit, i, last = tick(T or SABSE), 0, 0
+    limit, i, last, seen = tick(T or SABSE), 0, 0, 0
+    golgol = {h["id"] for h in parts if h.get("gaadi") and not h["gaadi"]["rukti"]}
     shut = lambda f, i: f == band and i * DT >= band_se and (kholo is None or i * DT < kholo)
 
     while i <= limit:
@@ -322,8 +324,9 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
             moved = True
-        if moved:
+        if any(e["k"] not in ("jaana", "lautna") or e["f"] not in golgol for e in out.kaam[seen:]):      # one that only goes round, as it always does, keeps no world awake
             last = i
+        seen = len(out.kaam)
         if T is None and i - last > tick(chup) and i * DT > band_se + chup:
             break
         i += 1
@@ -472,6 +475,20 @@ def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict 
     return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
 
 
+def bekaar(model: dict, run: Diary) -> dict:
+    """{part: "bhara" | "khaali"}: those that go on and on though nothing is loaded or unloaded any more (a blood cell does not wait: with no room for what it
+    brings it goes round full, with nothing to take it goes round empty). They have not stopped, and yet they hand the trouble on."""
+    out = {}
+    for h in model["hisse"]:
+        if not h.get("gaadi") or h["gaadi"]["rukti"] or h["id"] == run.band:
+            continue
+        mine = [e for e in run.kaam if e.get("f") == h["id"]]
+        did, went = max([e["t1"] for e in mine if e["k"] in ("laad", "utaar")] or [0.0]), [e for e in mine if e["k"] in ("jaana", "lautna")]
+        if went and run.T - went[-1]["t0"] < 2 * h["gaadi"]["chal"] + 2 and run.T - did > max(CHUP * 0.5, 2 * h["gaadi"]["chal"]):
+            out[h["id"]] = "bhara" if went[-1]["bed"] else "khaali"
+    return out
+
+
 def pakka(model: dict, band: str) -> dict:
     """Who stops, and in what order, as far as it does not hang on the times code has chosen: {"ruka": {part: when}, "pehla": the first to stop, or None when that hangs on them}."""
     ids = [h["id"] for h in model["hisse"]]
@@ -500,11 +517,12 @@ def kyun(model: dict, band: str, f: str, run: Diary | None = None, ruka: dict | 
     ruka = ruka if ruka is not None else kaun_ruka(model, band)
     if f not in ruka:
         raise Galat(f"{f} does not stop when {band} is shut")
-    dead = set(ruka) | {band}
+    round_ = bekaar(model, run)
+    dead = set(ruka) | {band} | set(round_)
 
     def owed(g):
         out = []
-        for w in ant_ki_wajah(run, g):
+        for w in ant_ki_wajah(run, g) if g not in round_ else [[round_[g], next(iter(next(h for h in model["hisse"] if h["id"] == g)["deta" if round_[g] == "bhara" else "leta"]))]]:
             if w[0] == "chalak":
                 out.append(("chalak", None, w[1]))
             elif w[0] in ("khaali", "bhara", "kab"):
@@ -540,7 +558,8 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
     else:
         kya, need = "lo", 1
     after = chalao(model, band=band, haath={"t": run.T, "kya": kya, "key": key, "kitne": need}, T=run.T + 12 + 0.6 * need)
-    return any(e.get("f") == f and e["t0"] >= run.T - DT for e in after.kaam)
+    mere = ("laad", "utaar") if part.get("gaadi") and not part["gaadi"]["rukti"] else ("laad", "utaar", "jaana", "kaam", "do")
+    return any(e.get("f") == f and e["k"] in mere and e["t0"] >= run.T - DT for e in after.kaam)
 
 
 # ---- what must hold in every diary -----------------------------------------------------------------------------
