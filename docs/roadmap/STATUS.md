@@ -8,6 +8,7 @@ Updated: 29 December 2026, 12:35 (the first Biology form with a graph and no mot
 - **Looked at line by line by Claude:** "Roshni" had stood at "3 km/h" (the meter's own unit), D and E had been pulled onto the curve, one of two named meters came. Mended here.
 - **Not a film:** no voice, no pictures, no verdict. Eight of the twelve lines left need a real picture.
 - **Physics unchanged or better:** 2.2 153 of 173, 2.3 256 of 287 (253 before), 2.4 339 of 371.
+- **A picture that runs (IMPLEMENTED; no writer and no film has used it):** a flow model is laid on one of BIE's own pictures by the places its eyes found; what one part gives, the next takes; a shut part stops the others. Code makes from it a game ("who else will stop?", "which part is shut?") and, from a short slip of the writer's, the model, the asks and the order for the picture. Tried by Claude on BIE's thylakoid picture ("Kaunsa hissa band hai", a sample, not BIE output). The way of tying a model to a picture is Astra's (task 14); the rest is BIE's own.
 - **#654 merged.** Main's gates for #653 are green.
 - **Too dear for a book:** 179,649 written tokens for 200 lines. Next: the writer is told what each field of a card means, and effort low is tried.
 - **With Navin:** "Khel 2.4", "Khel 2.4 chuno", the raw film of 2.4, the Biology Living Book (Claude's sample), "Kaunsa hissa band hai" (Claude's sample of a game made by code from a flow model on BIE's own picture), Astra's fifteenth task. No verdict is in.
