@@ -34,8 +34,23 @@ DHWANI = {
     "aluminium": {"naam": "Aluminium", "Y": 7.0e10, "ghanatva": 2700.0, "chaal": 5000.0, "srot": METAL},
     "steel": {"naam": "Steel", "Y": 2.0e11, "ghanatva": 7900.0, "chaal": 5000.0, "srot": METAL},
 }
+OSX = "OpenStax, University Physics vol. 1, table 6.1 (approximate coefficients of friction)"
+FARSH = {     # what stands on what: pakad (the grip before a slip), ghisav (during it); roop: how the ground looks, in English, for its picture
+    "sookhi sadak": {"naam": "Sookhi sadak", "pakad": 1.0, "ghisav": 0.7, "roop": "a dry grey tar road with green fields and a few far trees beyond it", "srot": [f"{OSX}: rubber on dry concrete"]},
+    "geeli sadak": {"naam": "Geeli sadak", "pakad": 0.6, "ghisav": 0.4, "roop": "a wet dark tar road just after rain, a little shining, with green fields under a grey sky beyond it", "srot": [f"{OSX}: rubber on wet concrete, 0.5 to 0.7 and 0.3 to 0.5: the middle is used"]},
+    "lakdi ka farsh": {"naam": "Lakdi ka farsh", "pakad": 0.9, "ghisav": 0.7, "roop": "a plain polished wooden floor of a school hall with a plain light wall beyond it", "srot": [f"{OSX}: shoes on wood"]},
+    "barf": {"naam": "Barf", "pakad": 0.1, "ghisav": 0.05, "roop": "the smooth ice of a frozen lake with far snowy hills beyond it", "srot": [f"{OSX}: shoes on ice", "Hsu et al. 2015 measured 0.08 on wet ice and 0.20 on dry"]},
+    "bilkul chikni barf": {"naam": "Bilkul chikni barf", "pakad": 0.0, "ghisav": 0.0, "roop": "the smooth clear ice of a frozen lake with far snowy hills beyond it", "srot": ["chosen: no friction at all, as a law is thought through to its end; no real ice is so"]},
+}
+RAGAD = {"lakdi": (0.5, 0.3), "dhaatu": (0.5, 0.3)}      # a thing of this on a floor: OpenStax, the same table: wood on wood, metal on wood
 AUR_NAAM = {"tamba": "copper", "taamba": "copper", "iron": "loha", "wood": "lakdi", "glass": "kaanch", "brass": "peetal", "silver": "chaandi", "lead": "seesa", "air": "hawa",
             "water": "paani", "carbon dioxide": "co2", "co₂": "co2", "aluminum": "aluminium"}
+
+
+def farsh(naam: str) -> dict | None:
+    """The ground of this name, or None when BIE has no checked number for it."""
+    row = FARSH.get(str(naam or "").strip().lower())
+    return None if row is None else dict(row, id=str(naam).strip().lower())
 
 
 def kaun(naam: str, kaam: str) -> dict | None:

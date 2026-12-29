@@ -36,6 +36,19 @@ class KhelError(ValueError):
     """No fair ask can be made of this, and why."""
 
 
+def daud(model: dict) -> sharir.Chaal:
+    """The run of a model; the last few are kept, for one game asks the same two again and again."""
+    key = json.dumps(model, sort_keys=True, ensure_ascii=False)
+    if key not in _DAUD:
+        while len(_DAUD) >= 6:
+            _DAUD.pop(next(iter(_DAUD)))
+        _DAUD[key] = sharir.chalao(model)
+    return _DAUD[key]
+
+
+_DAUD: dict = {}
+
+
 def badla(model: dict, badlo: dict) -> dict:
     """The model with these paths set ("zameen.pakad", "kaam.0.aage")."""
     new = deepcopy(model)
@@ -86,7 +99,7 @@ def problems(form: dict) -> list:
         out.append("sawaal: at least one change to ask about")
     if out:
         return out
-    old = sharir.chalao(form["model"])
+    old = daud(form["model"])
     if old.gira is not None:
         return [f"model: in the first world he falls at {old.gira:.1f} s: begin with one in which he does what he sets out to do"]
     for i, q in enumerate(form["sawaal"], 1):
@@ -104,7 +117,7 @@ def problems(form: dict) -> list:
         if bad:
             out.append(f"{who}: the changed world: {bad[0]}")
             continue
-        new = sharir.chalao(new_model)
+        new = daud(new_model)
         bad = sharir.sach(new)
         if bad:
             out.append(f"{who}: the changed world: {bad[0]}")
@@ -140,12 +153,12 @@ def banao(form: dict) -> dict:
     if found:
         raise KhelError("; ".join(found[:6]))
     ground = lambda g: {"naam": g["naam"], "zameen": g.get("tasveer") or "", "rang": g.get("rang") or ""}
-    first = sharir.chalao(form["model"])
+    first = daud(form["model"])
     old = {"d": sd.tasveer(first, kaun=form["kaun"]), **ground(form["zameen"])}
     runs, kadam = {"": [old]}, [{"kism": "dekho", "bol": str(form.get("pehle") or "")}]
     T = old["d"]["T"]
     for i, q in enumerate(form["sawaal"], 1):
-        new_run = sharir.chalao(badla(form["model"], q["badlo"]))
+        new_run = daud(badla(form["model"], q["badlo"]))
         new = {"d": sd.tasveer(new_run, kaun=form["kaun"]), **ground(q.get("zameen") or form["zameen"]), "naam": q["naam"]}
         runs[f"q{i}"] = [old, new]
         kadam.append({"kism": "badlo", "run": f"q{i}", "sahi": sahi(first, new_run, q["puch"]), **{x: q[x] for x in ("kya", "poochho", "vikalp", "wajah", "galat")}})
