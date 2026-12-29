@@ -4,20 +4,20 @@
   window.HISSE = window.PACK.hisse || {};
   const PACK = window.PACK, $ = id => document.getElementById(id), REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps = []; PACK.khel.forEach(g => g.kadam.forEach((k, j) => steps.push({g, k, j, ho: false})));
-  let at = 0, S = null, run = '', u = 0, playing = false, last = 0, phase = 'dekho', chuna = '', layer = null, things = [], after = null; const t0 = performance.now(), log = [];
+  let at = 0, S = null, run = '', u = 0, playing = false, last = 0, phase = 'dekho', chuna = '', layer = null, things = [], after = null, manchan = null; const t0 = performance.now(), log = [];
   const el = (t, s, p) => { const e = document.createElement(t); if (s != null) e.textContent = s; if (p) p.appendChild(e); return e; };
   function bol(kind, big, small) { const b = $('bol'); b.className = 'on ' + kind; b.textContent = ''; el('b', big, b); if (small) el('span', small, b); }
   const chup = () => { $('bol').className = ''; };
   function manch() { const m = $('maidan'); m.textContent = ''; m.dataset.kitne = 1; const p = el('div', null, m); p.className = 'panel duniya';
     wsvg = sv('svg', {viewBox: '0 0 100 56.25', role: 'img', 'aria-label': S.g.naam || ''}, p); sv('defs', {}, wsvg);
     if (S.g.tasveer) { const im = sv('image', {x: 0, y: 0, width: 100, height: 56.25, preserveAspectRatio: 'none'}, wsvg); im.setAttribute('href', PACK.tasveer[S.g.tasveer]); } layer = sv('g', {}, wsvg); }
-  function lagao(id) { run = id; layer.textContent = ''; things = S.g.runs[id].map(x => ({x, C: PACK.cards[x.card], fn: thFns(x.taar), g: sv('g', {}, layer)})); paint(); }
-  function paint() { const now = (performance.now() - t0) / 1000;
+  function lagao(id) { run = id; layer.textContent = ''; manchan = S.g.manch ? window.MANCH[S.g.manch](layer, S.g.runs[id], S.g, PACK) : null; if (manchan) { things = []; paint(); return; } things = S.g.runs[id].map(x => ({x, C: PACK.cards[x.card], fn: thFns(x.taar), g: sv('g', {}, layer)})); paint(); }
+  function paint() { const now = (performance.now() - t0) / 1000; if (manchan) manchan(u, playing);
     for (const h of things) { const m = Object.assign({}, h.x.maan); if (m.dikhe === 0) continue;
       for (const k in h.x.jod || {}) { const e = Object.assign({}, h.fn); h.x.jod[k].refs.forEach((r, i) => { e['r' + i] = r[0] === S.g.ghadi ? u : 0; }); m[k] = thNum(h.x.jod[k].e, e); }
       thPaint({g: h.g, C: h.C, now: m}, thDraw(h.C, thEnv(h.C, m, h.fn, REDUCED ? 0 : now, false))); } }
   function chalo(id, then) { if (run !== id) lagao(id); u = 0; playing = true; last = performance.now(); after = then; $('chalao').disabled = true; }
-  function tick(now) { if (S && playing) { u = Math.min(S.g.U, u + (now - last) / 1000 * (window.TEZ || 1)); last = now; paint(); if (u >= S.g.U) { playing = false; $('chalao').disabled = false; const f = after; after = null; if (f) f(); } } requestAnimationFrame(tick); }
+  function tick(now) { if (S && playing) { u = Math.min(S.g.U, u + Math.max(0, now - last) / 1000 * (window.TEZ || 1)); last = now; paint(); if (u >= S.g.U) { playing = false; $('chalao').disabled = false; const f = after; after = null; if (f) f(); } } requestAnimationFrame(tick); }
   function text2(a, b) { const l = $('lakshya'); l.textContent = ''; el('b', a, l); el('span', b, l); }
   function button(s, f) { const b = $('chalao'); b.hidden = false; b.disabled = false; b.textContent = s; b.onclick = f; }
   function done() { S.ho = true; const n = $('raasta').children[at]; if (n) n.classList.add('ho'); $('aage').hidden = at >= steps.length - 1; $('dobara').hidden = at < steps.length - 1; }
@@ -26,7 +26,7 @@
       b.onclick = () => { if (phase !== 'socho') return; chuna = id; for (const q of row.children) q.setAttribute('aria-checked', q === b); $('chalao').disabled = false; bol('', `Tumhara andaaza: ${k.vikalp[id]}.`, 'Ab Chalao dabao aur khud dekho.'); }; } }
   const DIKHAO = {
     dekho() { text2(S.g.naam, S.k.bol); lagao(''); button('Chalao', () => chalo('', () => { done(); if (S.k.ant) { $('chalao').textContent = 'Dobara dekho'; bol('jeet', S.k.ant); } else bol('jeet', 'Yeh hai pehle wali duniya.', 'Ab ismein ek cheez badlenge. Aage dabao.'); })); },
-    badlo() { text2(`${S.k.kya}. ${S.k.poochho}`, 'Pehle andaaza lagao, phir Chalao. Feeka wala pehle ka hai, rangeen wala badla hua.'); lagao(S.k.run); vikalp();
+    badlo() { text2(`${S.k.kya}. ${S.k.poochho}`, S.g.manch ? 'Pehle andaaza lagao, phir Chalao. Baayein pehle wala, daayein badla hua. Dono saath chalenge.' : 'Pehle andaaza lagao, phir Chalao. Feeka wala pehle ka hai, rangeen wala badla hua.'); lagao(S.k.run); vikalp();
       button('Chalao', () => { if (phase === 'khula') { chalo(S.k.run, null); return; } if (!chuna) return; phase = 'chal'; $('chunav').querySelectorAll('button').forEach(b => { b.disabled = true; }); chup(); chalo(S.k.run, khulo); }); $('chalao').disabled = true; }};
   function khulo() { const k = S.k, ok = chuna === k.sahi; phase = 'khula'; document.body.classList.add('khula'); log.push({sawaal: k.run, chuna, sahi: ok}); done(); $('chalao').textContent = 'Dobara dekho';
     if (ok) bol('jeet', `Sahi. ${k.vikalp[k.sahi]}.`, k.wajah); else bol('soch', `Tumne kaha: ${k.vikalp[chuna]}. Hua: ${k.vikalp[k.sahi]}.`, k.galat[chuna] + ' ' + k.wajah); }
