@@ -45,6 +45,7 @@ PLAYER = HERE / "studio_player.html"               # the thing cards' drawing li
 KADAM = 48                                          # steps of a run; both engines take the same ones
 GRID = 60                                           # looks across the hand's reach when code solves a situation
 CHAUDAI = (0.035, 0.2)                              # how much of the hand's reach may win: a finger can meet it, chance seldom does
+CHALNE = ("naap.gaadi", "naap.gola", "naap.bindu")  # what goes along a line; off its line it draws nothing
 ALAG = 0.03                                         # two answers closer than this, of the hand's reach, are one answer
 OWN = ("t", "t0", "s", "chala", "pakka")            # seconds, the stage's start, the run's share done, running or done, done
 NAME = re.compile(r"^[a-zA-Z][a-zA-Z0-9_]*$")
@@ -337,14 +338,19 @@ def sthiti_problems(d: dict, k: dict, maan: dict) -> list:
     if min(min(abs(first - a), abs(first - b)) if not a <= first <= b else 0 for a, b in solved["jeet"]) / reach < 0.05:
         out.append("the hand wins where it starts, or a hair from it")
     ideas = {n: v for n, v in soch_ke_hal(d, k, maan).items() if v is not None and solved["se"] <= v <= solved["tak"]}
-    if k.get("soch") and not ideas:
-        out.append("no wrong idea has its answer within the hand's reach")
     for n, v in ideas.items():
         if min(max(a - v, v - b, 0) for a, b in solved["jeet"]) / reach < 0.015:
             out.append(f"the wrong idea {n} wins here")
     names = sorted(ideas, key=ideas.get)
     out += [f"the wrong ideas {a} and {b} give one answer here" for a, b in zip(names, names[1:]) if (ideas[b] - ideas[a]) / reach < ALAG]
     return out or bheed(d, k, maan, solved)
+
+
+def gayab(world: dict) -> list:
+    """The things that go along a line and draw nothing now, though they are told to be seen: they stand off their line (a small car's
+    body is behind its front, and a road that begins at 0 has no place for it: the choosing game showed an empty road, 29 December 2026)."""
+    seen = {b[0] for b in vastu.boxes(world)}
+    return [n for n, x in world.items() if x["card"]["id"] in CHALNE and float(x["maan"].get("dikhe", 1) or 0) > 0 and n not in seen]
 
 
 def bheed(d: dict, k: dict, maan: dict, solved: dict) -> list:
@@ -356,7 +362,7 @@ def bheed(d: dict, k: dict, maan: dict, solved: dict) -> list:
         there = dict(maan, **{hand: place})
         run = chalao(d, there)
         for panel, world in manch(d, k, there, dict(pal(d, run, done * run["T"]), s=done, chala=done, pakka=done), run).items():
-            out += [f"on the screen {a.split(':')[0]}'s words stand on {b.split(':')[0]}'s" for a, b in vastu.crowded(world)]
+            out += [f"on the screen {a.split(':')[0]}'s words stand on {b.split(':')[0]}'s" for a, b in vastu.crowded(world)] + [f"{n} is off its line and is not seen: the line begins before it and ends after it" for n in gayab(world)]
             x, y, w, h = (k.get("khidki") or {}).get(panel) or (0, 0, 100, vastu.HIGH)
             out += [f"{b[0]}'s word is cut by the edge of {panel}" for b in vastu.boxes(world) if b[1] and (b[2] < x or b[4] > x + w or b[3] < y or b[5] > y + h)]
     return sorted(set(out))
@@ -463,8 +469,8 @@ def khiladi_problems(r: dict) -> list:
 _BAAT = {"en": str, "hi": str}                     # words for a child, in both languages
 _CHIP = dict(_BAAT, **{"jab?": object})             # what the child is told of this situation; ``jab``: only when it is true here
 _THING = {"naam": str, "card": str, "panel?": str, "par?": str, "x?": float, "y?": float, "dx?": float, "dy?": float, "maan": dict, "taar?": {"*": str}, "soch_mein?": bool}
-_STEP = {"id": str, "maan?": dict, "theek?": [object], "haath": {"naam": str, "se": object, "tak": object, "shuru": object, "kadam?": float, "par": str, "taraf": str, "saath?": object,
-                                                                "cheez?": str, "pakad?": [float], "kinare?": bool},
+_STEP = {"id": str, "maan?": dict, "theek?": [object], "haath": {"naam": str, "se": object, "tak": object, "shuru": object, "kadam?": float, "par?": str, "taraf": str, "saath?": object,
+                                                                "cheez?": str, "pakad?": [float], "kinare?": bool, "ulta?": bool, "kya?": _BAAT, "ikai?": str},
          "lakshya": {"kami": object, "chhoot": object, "nahi?": object}, "kahe": _BAAT, "jaankari?": [_CHIP], "cheezein": [_THING], "khidki?": {"*": [float]},
          "rekhaen?": {"*": {"kis": str, "se": object, "tak": object, "naap": object, "n?": float}}, "peeche?": {"*": [dict]},
          "soch?": [{"id": str, "jab?": object, "badlo": dict, "kahe": _BAAT}], "kam": _BAAT, "zyada": _BAAT, "jeet": _BAAT, "madad": [_BAAT]}
@@ -605,8 +611,10 @@ def problems(d: dict) -> list:
             reads(r["se"], f"{w}: rekhaen {n}: se")
             reads(r["tak"], f"{w}: rekhaen {n}: tak")
             reads(r["naap"], f"{w}: rekhaen {n}: naap", running)
-        if h and h.get("taraf") not in ("X", "Y", "V"):
-            out.append(f"{w}: haath: taraf is X (along), Y (up a graph) or V (up a line that stands)")
+        if h and h.get("taraf") not in ("X", "Y", "V", "S"):
+            out.append(f"{w}: haath: taraf is X (along), Y (up a graph), V (up a line that stands) or S (a slider under the scene)")
+        elif h and (h["taraf"] == "S") == ("par" in h):
+            out.append(f"{w}: haath: it moves along its par; only a slider (S) has none")
         L = k.get("lakshya") or {}
         for x in ("kami", "chhoot"):
             if h:
@@ -689,7 +697,7 @@ def manch(d: dict, k: dict, maan: dict, env: dict | None = None, run: dict | Non
         if x.get("taar"):
             one["taar"] = {n: _taar_of(v, run, lines) for n, v in x["taar"].items()}
         out.setdefault(x.get("panel", "duniya"), []).append(one)
-    held = (k.get("haath") or {}).get("par")
+    held = (k.get("haath") or {}).get("par") if (k.get("haath") or {}).get("taraf") != "S" else None
     if held is not None and not any(x["naam"] == held for p in out.values() for x in p):
         raise DuniyaError(f"haath: it moves along {held!r}, which is not a thing here")
     return {p: vastu.things({"cheezein": xs}) for p, xs in out.items()}
@@ -706,6 +714,9 @@ def _taar_of(said: str, run: dict, lines: dict) -> list:
         return run["taar"][said]
     if said == "pal":
         return [[0.0, 0.0, 1.0], [max(1e-6, run["T"]), max(1e-6, run["T"]), 1.0]]
+    if naam_of(said) <= set(run["ant"]) - set(run["taar"]) - {"t"}:      # what stands still: a ball thrown straight up keeps its place along
+        c = _num(said, run["ant"])
+        return [[0.0, c, 0.0], [max(1e-6, run["T"]), c, 0.0]]
     raise DuniyaError(f"taar: {said!r} is neither a graph of this step (rekhaen) nor a changing thing (halat)")
 
 

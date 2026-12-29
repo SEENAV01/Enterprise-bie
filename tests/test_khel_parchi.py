@@ -65,6 +65,10 @@ class ASlipBecomesAGame(unittest.TestCase):
         self.assertIn("Wanted", said[0])
         self.assertNotIn("Moment asked", said[0])                    # the graph's question, not the alarm's
         self.assertNotIn("Wanted", said[1])
+        slip = copy.deepcopy(SLIPS["chai"])
+        n = next(n for n, x in slip["maan"].items() if x["kya"]["en"].lower().startswith("wanted"))
+        slip["maan"][n]["kya"] = {"en": "a at the start", "hi": "a shuru mein"}
+        self.assertIn("a at the start:", " ".join(x["en"] for x in quick(slip)[0]["kadam"][0]["jaankari"]))     # the symbol a, never A
 
     def test_a_curve_with_no_place_at_nought_stays_on_its_graph(self):
         form, _ = quick(SLIPS["gas"])
@@ -203,6 +207,135 @@ class WhatTheFirstRealSlipsTaught(unittest.TestCase):
         form, wrong = quick(slip)
         self.assertEqual(wrong, [])
         self.assertEqual(next(x for x in form["kadam"][0]["cheezein"] if x["naam"] == "Chhaap")["taar"], {"ty": "h"})
+
+
+class WhatTheNextSlipsTaught(unittest.TestCase):
+    """The same day, sixteen more slips by the writer: what was sent back to him, or looked wrong, and is code's work now."""
+    TANKI = WhatTheFirstRealSlipsTaught.TANKI
+
+    def made(self, change=None):
+        slip = copy.deepcopy(self.TANKI)
+        (change or (lambda p: None))(slip)
+        form, wrong = quick(slip)
+        self.assertEqual(wrong, [])
+        return form, form["kadam"][0]
+
+    def test_a_depth_stands_on_its_line_the_other_way(self):
+        def depth(p):                                                                       # the same water, told as the way down from the brim: the line goes from -120 to 0
+            line, level, minute, mark = p["duniya"]["cheezein"]
+            line["maan"].update(se=-120, tak=0, naam="depth (cm)")
+            level["maan"]["maan"], minute["maan"]["maan"], mark["maan"]["maan"] = "-h", "-(bhari + nal - chhed)", "nishaan"
+        form, k = self.made(depth)
+        mark = next(x for x in k["cheezein"] if x["naam"] == "Nishaan")
+        self.assertEqual((k["haath"]["ulta"], mark["maan"]["maan"]), (True, "-(nishaan)"))
+        _, wrong = quick(dict(copy.deepcopy(self.TANKI), duniya=dict(self.TANKI["duniya"], cheezein=[dict(self.TANKI["duniya"]["cheezein"][0], maan={"khadi": 1, "se": 0, "tak": 50, "naam": "level (cm)"}), *self.TANKI["duniya"]["cheezein"][1:]])))
+        self.assertIn("goes from 0 to 120 and its line Tanki only from 0 to 50", " ".join(wrong))
+
+    def test_what_he_sets_is_never_marked_on_a_scale_of_something_else(self):
+        def tap(p):                                                                         # he sets how fast the tap runs; the only line is the level's
+            p["maan"].pop("nal")
+            p["maan"]["had_tak"] = {"kya": {"en": "fill up to", "hi": "yahan tak bharo"}, "ikai": "cm", "shuru": 80, "badle": [60, 110, 5]}
+            p["theek"] = ["(had_tak - bhari) / kitni_der + chhed < 19", "(had_tak - bhari) / kitni_der > 2"]
+            p["gawaah"][0]["maan"]["nal"] = 9
+            p["duniya"].update(haath={"naam": "nal", "kya": {"en": "tap", "hi": "nal"}, "ikai": "cm/min", "se": 0, "tak": 20}, lakshya="h - had_tak", cheezein=[
+                {"naam": "Paani", "card": "naap.rekha", "maan": {"se": 0, "tak": 200, "naam": "level (cm)"}},
+                {"naam": "Level", "card": "naap.bindu", "par": "Paani", "maan": {"maan": "h"}}, {"naam": "Yahan tak", "card": "naap.nishan", "par": "Paani", "maan": {"maan": "had_tak", "naam": "up to"}},
+                {"naam": "Nal", "card": "naap.nishan", "par": "Paani", "maan": {"maan": "nal", "naam": "tap"}}])
+        form, k = self.made(tap)
+        self.assertEqual((k["haath"]["taraf"], "par" in k["haath"], [x["naam"] for x in k["cheezein"]]), ("S", False, ["Paani", "Level", "Yahan tak"]))      # no "9 cm/min" at 9 cm
+        self.assertEqual(kd.problems(form), [])
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        with tempfile.TemporaryDirectory() as tmp:
+            page_file = Path(tmp) / "khel.html"
+            kp.page([form], page_file)
+            with sync_playwright() as p:
+                try:
+                    browser = p.chromium.launch()
+                except Exception as exc:
+                    raise unittest.SkipTest(f"no browser here: {exc}")
+                page = browser.new_page(viewport={"width": 844, "height": 390})
+                page.goto(page_file.as_uri())
+                page.locator(".patti input").fill(str(round(page.evaluate("() => KHEL.state().sthiti.hal.beech") * 10) / 10))
+                page.click("#chalao")
+                page.wait_for_function("() => KHEL.state().phase === 'dekho'")
+                self.assertEqual(page.evaluate("() => KHEL.log[0].kya"), "jeet")
+                self.assertIn("cm/min", page.inner_text(".patti output"))
+                browser.close()
+
+    def test_words_on_words_are_cleared_by_code_and_not_sent_back(self):
+        def crowd(p):
+            p["duniya"]["cheezein"][2]["maan"] = {"maan": "h", "naam": "how high water is now"}      # stands where his own mark stands at the win
+        form, k = self.made(crowd)
+        said = {x["naam"]: x["maan"] for x in k["cheezein"]}
+        self.assertNotEqual(said["Nishaan"].get("naam_hat"), said["Ek minute"].get("naam_hat"))      # one of the two words has moved off the other
+        self.assertGreater(len(kd.sthitiyan(form, k, 8)["list"]), 5)
+
+    def test_a_car_is_on_its_road_when_the_run_begins(self):
+        slip = copy.deepcopy(CHUNO["gend"])
+        slip["chunav"]["cheezein"] = [{"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 0, "tak": 120, "naam": "metre"}}, {"naam": "Gaadi", "card": "naap.gaadi", "par": "Sadak", "maan": {"maan": "w * t"}}, *slip["chunav"]["cheezein"][:2]]
+        form, wrong = quick(slip)
+        self.assertEqual(wrong, [])
+        k = form["kadam"][0]
+        road, maan = next(x for x in k["cheezein"] if x["naam"] == "Sadak"), kd.maan_of(form, k)
+        run = kd.chalao(form, maan)
+        start = lambda: kd.gayab(kd.manch(form, k, maan, dict(kd.pal(form, run, 0.0), s=0.0, chala=0.0, pakka=0.0), run)["duniya"])
+        self.assertEqual(start(), [])
+        road["maan"]["se"] = 0                                                               # as the slip said it: its front at 0, its body before the road
+        self.assertEqual(start(), ["Gaadi"])
+
+    def test_two_that_fall_side_by_side_and_the_straight_way_of_one(self):
+        things = [{"naam": "Line", "card": "naap.rekha", "maan": {"khadi": 1}}, *[{"naam": n, "card": "naap.bindu", "par": "Line", "maan": {"maan": v, "naam": n}} for n, v in (("stone", "y"), ("paper", "z"))]]
+        d = {"maan": {"x0": {"shuru": 4}}, "halat": {"y": 0, "z": 0}, "chaal": [{"id": "gir", "dar": {"y": "-9", "z": "-3"}}], "had": "2"}
+        kp._saaf(things, [{"x0": 4.0}], d, {"y", "z", "t"})
+        self.assertGreater(things[2]["dx"] - things[1]["dx"], 10)
+        self.assertNotEqual(things[1]["maan"]["rang"], things[2]["maan"]["rang"])
+        field = [{"naam": "F", "card": "naap.maidan", "maan": {}}, {"naam": "Ball", "card": "naap.gola", "par": "F", "maan": {"x": "x0", "y": "y"}}, {"naam": "Way", "card": "naap.raasta", "par": "F", "maan": {"chhaap": 1, "naam": "path"}}]
+        kp._saaf(field, [{"x0": 4.0}], d, {"y", "z", "t"})
+        self.assertEqual((field[2]["taar"], "naam" in field[2]["maan"]), ({"tx": "x0", "ty": "y"}, False))
+        run = kd.chalao(d, {"x0": 4.0})
+        self.assertEqual([k[1] for k in kd._taar_of("x0", run, {})], [4.0, 4.0])             # it goes straight down at 4, and does not drift with the clock
+        with self.assertRaises(kd.DuniyaError):
+            kd._taar_of("kuchh", run, {})
+
+    def test_arrows_along_the_way_have_one_room(self):
+        def arrows(p):
+            p["chunav"]["cheezein"] = [{"naam": n, "card": "naap.teer", "maan": {"maan": v, "naam": n}} for n, v in (("v", "upar * w"), ("a", "upar * a * agar(chala, 1, 0)"))] + p["chunav"]["cheezein"][:2]
+        slip = copy.deepcopy(CHUNO["gend"])
+        arrows(slip)
+        form, wrong = kp.banao(slip)
+        self.assertEqual(wrong, [])
+        k = form["kadam"][0]
+        v, a = [next(x for x in k["cheezein"] if x["naam"] == n) for n in ("v", "a")]
+        self.assertGreater(a["y"] - v["y"], 5)
+        self.assertEqual(v["maan"]["size"], a["maan"]["size"])
+        self.assertNotIn("chala", a["maan"]["maan"])
+        self.assertTrue(all({"v", "a"} <= set(q["chhupa"]) for q in kc.sthitiyan(form, k, 4)["list"]))      # no "a = 0" before he has said what a is
+
+    def test_a_number_that_is_a_word_is_said_by_its_word(self):
+        slip = copy.deepcopy(CHUNO["gend"])
+        slip["chunav"]["kahe"] = {"en": "Plus is {upar}. Give each its sign.", "hi": "Plus {upar} hai. Dono ko sign do."}
+        form, wrong = kp.banao(slip)
+        self.assertEqual(wrong, [])
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        with tempfile.TemporaryDirectory() as tmp:
+            kp.page([form], Path(tmp) / "khel.html")
+            with sync_playwright() as p:
+                try:
+                    browser = p.chromium.launch()
+                except Exception as exc:
+                    raise unittest.SkipTest(f"no browser here: {exc}")
+                page = browser.new_page()
+                page.goto((Path(tmp) / "khel.html").as_uri())
+                said = page.inner_text("#lakshya")
+                browser.close()
+        self.assertIn("Plus is up.", said)
+        self.assertIn("Plus upar hai.", said)
 
 
 class HeSaysHowItIs(unittest.TestCase):
