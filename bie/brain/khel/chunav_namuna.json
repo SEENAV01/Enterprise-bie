@@ -1,0 +1,33 @@
+{
+ "schema": "bie.khel-parchi/1", "point": "8.8-k2",
+ "naam": {"en": "Which way does the water go?", "hi": "Paani kis taraf jaata hai?"},
+ "maan": {
+  "bahar": {"kya": {"en": "salt outside", "hi": "bahar namak"}, "ikai": "%", "shuru": 3, "badle": [0.3, 3.9, 0.3]},
+  "andar": {"kya": {"en": "salt inside", "hi": "andar namak"}, "ikai": "%", "shuru": 0.9, "badle": [0.9, 2.7, 0.9]},
+  "disha": {"kya": {"en": "way of the water", "hi": "paani ki disha"}, "ikai": "", "shuru": -1}
+ },
+ "halat": {"V": 1},
+ "chaal": [{"id": "paani", "dar": {"V": "disha * 0.1"}}],
+ "ruko": [{"id": "phata", "jab": "V - 1.5"}],
+ "had": "4",
+ "theek": ["(abs(bahar - andar) > 0.5) + (bahar == andar)"],
+ "gawaah": [{"kya": "V", "kitna": 0.6, "kahan": "kitab: a cell in strong salt water shrinks", "maan": {"disha": -1}}],
+ "soch": [
+  {"id": "namak-ke-saath", "badlo": {"disha": "agar(bahar > andar, 1, agar(bahar < andar, -1, 0))"}, "jab": "(bahar > andar) + (bahar < andar)", "kahe": {"en": "You sent the water with the salt. Water goes to where there is more salt.", "hi": "Tumne paani ko namak ke saath bheja. Paani wahan jaata hai jahan namak zyada hai."}}
+ ],
+ "chunav": {
+  "jagah": "mez",
+  "maan": {"disha": "agar(bahar > andar, -1, agar(bahar < andar, 1, 0))"},
+  "chunna": [
+   {"naam": "disha", "kya": {"en": "The water goes", "hi": "Paani jaata hai"}, "vikalp": [{"maan": 1, "kahe": {"en": "in", "hi": "andar"}}, {"maan": -1, "kahe": {"en": "out", "hi": "bahar"}}, {"maan": 0, "kahe": {"en": "both ways alike", "hi": "dono taraf barabar"}}]}
+  ],
+  "cheezein": [
+   {"naam": "Ghol", "card": "naap.maidan", "maan": {"x_se": 0, "x_tak": 14, "y_se": 0, "y_tak": 9, "zameen": 0, "ank": 0, "ikai": ""}},
+   {"naam": "Cell", "card": "naap.gola", "par": "Ghol", "maan": {"x": 7, "y": 4.5, "r": "3 * pow(V, 0.5)", "rang": "red"}},
+   {"naam": "Paani", "card": "naap.khambe", "maan": {"a": "100 * V", "b": 0, "naam1": "water", "naam2": "", "kul": 0, "se": 0, "tak": 160, "ikai": "%", "rang1": "cyan"}}
+  ],
+  "kahe": {"en": "A cell is put in this salt water. Say which way the water goes.", "hi": "Cell ko is namak ke paani mein daala. Bolo paani kis taraf jaata hai."},
+  "jeet": {"en": "Yes! Water goes to the side with more salt: {andar} % inside, {bahar} % outside.", "hi": "Haan! Paani zyada namak ki taraf jaata hai: andar {andar} %, bahar {bahar} %."},
+  "madad": [{"en": "Where is there more salt?", "hi": "Namak kahan zyada hai?"}, {"en": "More salt means less water there. Water goes to where there is less of it.", "hi": "Zyada namak matlab wahan paani kam. Paani wahan jaata hai jahan paani kam hai."}]
+ }
+}

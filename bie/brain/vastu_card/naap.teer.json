@@ -154,7 +154,7 @@
    "chamak": 0.8
   },
   {
-   "kab": "ank * (1 - tedha) * (1 - sire_par)",
+   "kab": "ank * (1 - tedha) * (1 - sire_par) * (naam_l > 0)",
    "text": "{naam} = {kitna|~2} {ikai}",
    "at": [
     "L * c / 2",
@@ -164,8 +164,29 @@
    "rang": "rang"
   },
   {
-   "kab": "ank * tedha * (1 - sire_par)",
+   "kab": "ank * (1 - tedha) * (1 - sire_par) * (naam_l < 1)",
+   "text": "{kitna|~2} {ikai}",
+   "at": [
+    "L * c / 2",
+    "L * d / 2 - 1.9"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "kab": "ank * tedha * (1 - sire_par) * (naam_l > 0)",
    "text": "{naam} = {kitna|~2} {ikai}",
+   "at": [
+    "L * c / 2 + 2.6",
+    "L * d / 2 + 0.8"
+   ],
+   "size": 2.3,
+   "anchor": "start",
+   "rang": "rang"
+  },
+  {
+   "kab": "ank * tedha * (1 - sire_par) * (naam_l < 1)",
+   "text": "{kitna|~2} {ikai}",
    "at": [
     "L * c / 2 + 2.6",
     "L * d / 2 + 0.8"

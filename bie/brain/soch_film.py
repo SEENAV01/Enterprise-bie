@@ -246,6 +246,13 @@ def nishani(axes: dict) -> bool:
     return bool(re.fullmatch(r"\s*\w\s*", str(axes.get("y_naam") or "")))
 
 
+def wahi_naap(line: str, naam: str) -> bool:
+    """Whether an arrow is the very quantity its line measures ("v" on "v (m s⁻¹)"): it stands from nought to its value. One of the
+    line's unit with another name ("Δx" on "x (m)"), or with none, is a change: from one value to another."""
+    name = str(naam or "").strip()
+    return bool(name) and name in (kya_hai(str(line or "")), re.split(r"\s*[,(]", str(line or ""))[0].strip())
+
+
 def khadi(x: dict) -> bool:
     """A number line that stands up (a height, a depth, a level)."""
     return x.get("card") == "naap.rekha" and float((x.get("maan") or {}).get("khadi") or 0) > 0.5
@@ -474,9 +481,14 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                     maan.setdefault("sire_par", 1)
                 else:
                     its_name = lambda x: str((x.get("maan") or {}).get("naam") or "")
-                    level = list(dict.fromkeys(its_name(x) for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par)).index(its_name(one))      # v and a of one ball stand one over the other, not one on the other
+                    heads = [x for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par]
+                    row = lambda x: x["naam"] if str((x.get("maan") or {}).get("ikai") or "") == unit and wahi_naap(on["maan"].get("naam"), its_name(x)) else its_name(x)      # several values of the scale's own quantity all begin at nought: each on its own row (2.3d line 40)
+                    level = list(dict.fromkeys(row(x) for x in heads)).index(row(one))      # v and a of one ball stand one over the other, not one on the other
                     thing["dy"] = -6 - 5 * level       # over the line, not on it
                 if own:                               # a change of place begins where its thing began and does not go along with it; when the scale comes nearer, it does too
+                    maan.setdefault("naam", "")       # a change with no name of its own is not "v" (2.3c line 34)
+                    if tail is None and wahi_naap(on["maan"].get("naam"), maan["naam"]):      # the quantity itself: from nought ("v = 4 m s⁻¹" went from −3 to 1, 2.3c line 34)
+                        tail = min(float(on["maan"]["tak"]), max(float(on["maan"]["se"]), 0.0))
                     begin = tail if tail is not None else shuru_ki(model, one.get("gati"))
                     maan.setdefault("se_par", float(on["maan"]["se"]) if begin is None else begin)
                     jod.update([spot_(f"{{{one['naam']}.se_par}}")])

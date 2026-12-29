@@ -262,6 +262,53 @@ class WhatIsCountedIsTrue(unittest.TestCase):
                 self.assertAlmostEqual(now[1], (a[1] + b[1]) / 2, delta=0.3)      # half way along, on the line
 
 
+class AnArrowOnTheScaleOfItsOwnQuantity(unittest.TestCase):
+    """29 December 2026, the look at 2.3's mended form: "v = 4 m s⁻¹" went from −3 to 1 on a scale of v."""
+    SCALE = {"naam": "Meter", "card": "naap.rekha", "maan": {"se": -5, "tak": 5, "kadam": 1, "naam": "v (m/s)"}}
+
+    def arrow(self, naam, **maan):
+        return {"naam": naam, "card": "naap.teer", "par": "Meter", "maan": {"maan": 3, "naam": "v", "ikai": "m/s", **maan}}
+
+    def test_it_stands_from_nought_and_becomes_what_it_is_told(self):
+        rows = [("Cycle ki velocity yeh hai", pal("velocity", "Pehla", seen="teen teer")),
+                ("Pehli badh kar 5 hui, doosri palti toh minus 3, teesri palat kar chhoti, minus 2", pal("badhi", "Pehla", "roop badalna", "teer lamba ho", tak="+5 m/s", se="+3 m/s"),
+                 pal("doosri palti", "Doosra", "roop badalna", "teer palte", tak="−3 m/s", se="+3 m/s"), pal("chhoti", "Teesra", "roop badalna", "teer palat kar chhota", tak="−2 m/s", se="+3 m/s"))]
+        _, left, stands = film(rows, [self.SCALE, *[self.arrow(n) for n in ("Pehla", "Doosra", "Teesra")]])
+        self.assertEqual(left, {})
+        now = [stands[2][n]["maan"] for n in ("Pehla", "Doosra", "Teesra")]
+        self.assertEqual([(m["se_par"], m["maan"]) for m in now], [(0, 5), (0, -3), (0, -2)])      # each its own, though another points that way too
+        self.assertEqual(len({stands[2][n]["dy"] for n in ("Pehla", "Doosra", "Teesra")}), 3)      # all from nought: each on its own row
+
+    def test_one_with_no_name_is_the_step_its_dot_has_just_made(self):
+        dot = {"naam": "Nishaan", "card": "naap.bindu", "par": "Meter", "maan": {"maan": 4, "naam": "v"}}
+        step = {"naam": "Khiskaav", "card": "naap.teer", "par": "Meter", "maan": {"maan": -1, "ikai": "m/s"}}
+        rows = [("Nishaan yahan hai", pal("nishaan", "Nishaan")), ("Ek second mein nishaan itna khiska, is taraf", pal("khiska", "Nishaan", "aana-jaana", "nishaan khiske", tak="+2 m/s", se="+4 m/s"), pal("is taraf", "Khiskaav", seen="chhota teer"))]
+        _, left, stands = film(rows, [self.SCALE, dot, step])
+        self.assertEqual((left, stands[2]["Khiskaav"]["maan"]["se_par"], stands[2]["Khiskaav"]["maan"]["maan"]), ({}, 4, -2))
+        self.assertEqual([b[1] for b in vastu.boxes(stands[2]) if b[0].split(":")[0] == "Khiskaav" and b[1]], ["−2 m/s"])      # its number alone, not "= −2 m/s" nor "v = −2 m/s"
+
+
+class ACurveGoesAsItIsSaid(unittest.TestCase):
+    """2.3's film e said of a curve "neeche aata hai, phir upar", and of its tangent "shuru mein slope minus": the one drawn only rose, and
+    both lines were counted as done."""
+    AXES = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 5, "y_se": 0, "y_tak": 50, "x_naam": "t (s)", "y_naam": "y (m)"}}
+
+    def drawn(self, whose, word, slope, **axes):
+        curve = {"naam": "Rekha", "card": "naap.vakra", "par": "Axes", "maan": {}}
+        touch = {"naam": "Sparsh", "card": "naap.jeeva", "par": "Axes", "saath": "Rekha", "maan": {"beech": 0.5, "gap": 0}}
+        rows = [(f"Yeh rekha {word} hai", pal(word, "Rekha", seen="rekha bane", tak="2 s")), (f"Is par tangent: {slope}", pal("tangent", "Sparsh", "aana-jaana", "tangent chale", tak="t = 3 s", se="t = 0.5 s"), pal(slope, "Sparsh", "bas dikhana", slope))]
+        return film(rows, [dict(self.AXES, maan=dict(self.AXES["maan"], **axes)), curve, touch], Rekha=whose, Sparsh=whose)[1]
+
+    def test_the_way_of_the_line_and_the_slopes_of_its_tangent(self):
+        self.assertEqual(self.drawn("ball", "upar jaati", "slope plus, phir zero, phir minus"), {})
+        left = self.drawn("ball", "neeche aati", "slope plus")
+        self.assertIn("goes down is asked for", " ".join(left[1]))
+        self.assertNotIn(2, left)
+        left = self.drawn("girti", "neeche aati", "slope minus, phir plus", y_se=-130, y_tak=10)      # what falls only falls
+        self.assertEqual(set(left), {2})
+        self.assertIn("slope plus is spoken of and it has none on this line", " ".join(left[2]))
+
+
 class WordsOfASheet(unittest.TestCase):
     """Ways of saying what is seen that heading 2.4's sheet used and code sent back (29 December 2026)."""
     BOARD = {"naam": "Board", "card": "naap.board", "maan": {"p1": "t = 7 s ya t = −2 s", "p2": "a = −4 m/s²"}}
