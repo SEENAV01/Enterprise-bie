@@ -711,7 +711,8 @@ def chhaya_for(source: str, film_id: str, n_lines: int, said: list | None = None
     return {"schema": sawaal.SCHEMA, "film": film_id, "heading": tags.get("heading") or "",
             "duniya": [w for w in tags.get("duniya") or [] if isinstance(w, dict) and w.get("naam") in worlds],
             "vastu_kosh": [t for t in tags.get("vastu_kosh") or [] if isinstance(t, dict) and t.get("naam") in things],
-            "lines": [{k: line[k] for k in CHHAYA_FIELDS if k in line} for line in lines], **carried}
+            "lines": [{k: line[k] for k in CHHAYA_FIELDS if k in line} for line in lines],
+            **({"gati_aur": tags["gati_aur"]} if tags.get("gati_aur") else {}), **carried}
 
 
 def planned_cuts(source: str, film_id: str, script: dict) -> tuple:

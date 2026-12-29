@@ -220,7 +220,9 @@ In these worlds code reads your words exactly: "tak" of a chord or its bar is a 
 another chord's name; of a dot, a car or an arrow a value, a moment ("t = 4 s wali jagah") or a mark's name; of a board the very line
 that is written there; of a table the box, row or column; "100 guna zoom, P" goes nearer to P. In dikhe, "bade shabd X" (at most 24
 letters), "label: X", ✕ and ✓ are written as they are. What dikhe says and tak does not (a line that falls instead of rising) is not
-drawn: give it as a thing of its own. "2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
+drawn: give it as a thing of its own. When a line needs a graph of a SHAPE no motion above has (it comes down, has a lowest point and goes up), never put
+another thing's motion there: add yours to the soch file, beside "kiska": "gati_aur": {{"neeche_phir_upar": {{"naam": "what it is", "t": [0, 6], "x0": "4.5",
+"v0": "-3", "a": "1"}}}} (at most three), and name it in kiska. "2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
 A figure of three or four small graphs is one world: list every one of its graphs in that world's saamaan, each with its own curve on it. A
 second thing's motion on the same graph is a curve of its own, listed by its own name with its kiska. An arrow, and a small picture in a
 corner, that a line speaks of is a thing of the saamaan too, or it is not drawn. A part of a curve is said in the
@@ -608,6 +610,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         if kosh is not None:
             tags_by_film = chhaya.films(kosh, parts)
             for film, tags in tags_by_film.items():
+                if (thought.get(film) or {}).get("gati_aur"):      # the film's own motions go with it: its curves are asked against them (chhaya_film.motions)
+                    tags["gati_aur"] = thought[film]["gati_aur"]
                 (out / f"tags-{film}.json").write_text(json.dumps(tags, ensure_ascii=False, indent=1), encoding="utf-8")
             if len(films) == 1 and films[0] in tags_by_film:
                 (work / "tags.json").write_text(json.dumps(tags_by_film[films[0]], ensure_ascii=False, indent=1),

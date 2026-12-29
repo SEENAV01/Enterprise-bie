@@ -208,3 +208,38 @@ class Heading21(unittest.TestCase):
         m = copy.deepcopy(gati.lao("keph102_2_1"))
         m["likha"][2]["kitna"] = "25"
         self.assertEqual(gati.jaanch(m), ['"engine pul ke us paar (400 m) pahunchta hai": 2.1-k8 line 6 says 25 s, the motion gives 20'])
+
+
+class AMotionTheFilmAdds(unittest.TestCase):
+    """``gati_aur``: 2.3 speaks of a graph that comes down, has a lowest point and goes up; its model has no such motion, and a rule that
+    only knew the model made the writer put another thing's curve there."""
+    NAYI = {"laut_aayi": {"naam": "paas aakar lauti cheez", "t": [0, 6], "x0": "4.5", "v0": "-3", "a": "1"}}
+
+    def test_a_shape_the_model_has_not_joins_it_for_this_film(self):
+        m = gati.lao("keph102_2_3")
+        got, wrong = gati.jodo(m, self.NAYI)
+        self.assertEqual((wrong, got["apni"], gati.shakl(got, "laut_aayi")), ([], ["laut_aayi"], ((-1, 1), (1,))))
+        self.assertEqual(gati.nikalo(got, {"x": "laut_aayi", "t": 3}), 0)
+        self.assertNotIn("laut_aayi", m["gati"])                                  # the heading's own model is as it was
+        self.assertEqual(gati.jodo(got, self.NAYI), (got, []))                    # asked for twice, it is there once
+        self.assertEqual(gati.jodo(None, self.NAYI), (None, []))
+
+    def test_one_it_has_is_asked_for_by_name_and_a_wrong_one_is_told(self):
+        m = gati.lao("keph102_2_3")
+        for aur, said in (({"nayi": {"naam": "tez", "t": [0, 6], "x0": 1, "v0": 2, "a": 1}}, "ramp_a"),        # the ramp's ball with other numbers
+                          ({"nayi": {"naam": "phenki", "t": [0, 5], "x0": 0, "v0": 20, "a": -10}}, "upar_gend"),
+                          ({"car": self.NAYI["laut_aayi"]}, "has a thing of this name"), ({"nayi": {"naam": "x", "t": [3, 1]}}, "its key in small letters"),
+                          ({"nayi": 7}, "its key in small letters"), ([1], "an object of at most"), ({f"n{i}x": self.NAYI["laut_aayi"] for i in range(4)}, "an object of at most")):
+            got, wrong = gati.jodo(m, aur)
+            self.assertEqual(got, m)
+            self.assertIn(said, " ".join(wrong))
+
+    def test_a_film_carries_its_own_motion_to_the_check_of_its_curves(self):
+        from bie.brain import chhaya_film, vastu
+        curve = {"cheezein": [{"naam": "Axes", "card": "naap.graph", "x": 50, "y": 60, "maan": {"x_se": 0, "x_tak": 6, "y_se": 0, "y_tak": 5}},
+                              {"naam": "Curve", "card": "naap.vakra", "par": "Axes", "maan": {"se": 0, "tak": 6}}]}
+        world = vastu.things(curve)
+        names = world["Curve"]["card"]["sach"]["poly"]
+        world["Curve"]["maan"].update(zip(names, (4.5, -3, 0.5, *[0] * (len(names) - 3))))
+        self.assertIn("no motion of the heading's model", " ".join(chhaya_film.off_the_model(world, chhaya_film.motions({"heading": "2.3"}))))
+        self.assertEqual(chhaya_film.off_the_model(world, chhaya_film.motions({"heading": "2.3", "gati_aur": self.NAYI})), [])

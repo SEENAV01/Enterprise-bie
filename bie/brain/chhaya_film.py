@@ -526,7 +526,8 @@ def motions(chhaya: dict) -> dict | None:
     """The heading's own motion model (``saancha.gati``), or None: what its graphs and meters take their numbers from."""
     from .saancha import gati
     heading = str(chhaya.get("heading") or "").strip()
-    return next((m for m in map(gati.lao, gati.sab()) if heading in (m.get("heading") or [])), None)
+    model = next((m for m in map(gati.lao, gati.sab()) if heading in (m.get("heading") or [])), None)
+    return gati.jodo(model, chhaya.get("gati_aur"))[0]
 
 
 def off_the_model(now: dict, model: dict | None) -> list:

@@ -558,11 +558,13 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
     """Every way a film's soch is incomplete or wrong. ``texts`` are its teacher lines in order, ``points`` the script's
     teaching point of each line ("2.2-k10"), ``model`` the heading's motion model when it has one."""
     lists = lists or sawaal.load()
+    from .saancha import gati
+    model, aur = gati.jodo(model, soch.get("gati_aur"))          # and the motions this film adds, of a shape the model has not
     kriya, chaal, khaana = (set(sawaal.names(lists, k)) for k in ("kriya", "chaal", "khaana"))
     amount = {k["naam"] for k in lists.get("kriya") or [] if isinstance(k, dict) and k.get("kitna")}
     kosh = {str(v.get("naam")) for v in tags.get("vastu_kosh") or []}
     rows = {r.get("n"): r for r in tags.get("lines") or []}
-    out = [] if soch.get("schema") == SCHEMA else [f"schema: {SCHEMA}"]
+    out = [*([] if soch.get("schema") == SCHEMA else [f"schema: {SCHEMA}"]), *aur]
     given = [r for r in soch.get("lines") or [] if isinstance(r, dict)]
     ns = [r.get("n") for r in given]
     gone = [n for n in range(1, len(texts) + 1) if n not in ns]
