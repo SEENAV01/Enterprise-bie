@@ -1,0 +1,45 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798542160.8098652,
+ "ganit": {
+  "ready": true
+ },
+ "images_made": 4,
+ "job": "sharir-ang-a",
+ "map_status": null,
+ "minutes": 3.9,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 0,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1799121043,
+  "rateLimits.primary.usedPercent": 5,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799121043,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 5,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "plan_usage_before": {
+  "rateLimitResetCredits.availableCount": 0,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1799121043,
+  "rateLimits.primary.usedPercent": 5,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799121043,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 5,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-sharir-ang-a-brain-image",
+ "started_at": 1798541928.298564,
+ "status": "ok",
+ "stop_reason": null
+}
