@@ -36,23 +36,23 @@
   function chhua(id) { const k = S.k;
     if (k.kism === 'dekho') { bol('madad', part(id).kaam, 'Aur kisi hisse ko chhuo, ya Chalao dabao.'); chune = new Set([id]); rang(); return; }
     if (phase === 'socho' && k.kism === 'rukega') { if (id === k.band) { bol('madad', part(id).kaam, 'Yeh band hai. Baaki mein se chuno.'); return; }
-      if (chune.has(id)) chune.delete(id); else chune.add(id); rang(); $('chalao').disabled = false; bol('', part(id).kaam, chune.has(id) ? 'Tumne kaha: yeh ruk jaayega.' : 'Tumne kaha: yeh chalta rahega.'); return; }
+      if (chune.has(id)) chune.delete(id); else chune.add(id); rang(); $('chalao').disabled = false; bol('', part(id).kaam, chune.has(id) ? 'Tumne kaha: yahan kaam ruk jaayega.' : 'Tumne kaha: yahan kaam chalta rahega.'); return; }
     if (phase === 'pakdo') { chune = new Set([id]); rang(); jaancho(); return; }
     if (phase === 'khula') bol('madad', part(id).kaam, k.kyun && k.kyun[id] || ''); }
 
   // ---- a step
   const DIKHAO = {
     dekho() { text2('Pehle dekho: sab chal raha hai', 'Kisi hisse ko chhuo, woh apna kaam batayega. Phir Chalao.'); lagao(''); button('Chalao', () => chalo('', () => { S.ho = true; done(); bol('jeet', 'Dekha? Ek hisse ka banaya doosre ka khaana hai.', 'Ab ek hissa band karenge. Socho kya hoga.'); })); },
-    rukega() { text2(`${naam(S.k.band)} band. Ab kaun ruk jaayega?`, 'Jo ruk jaayenge un sab hisson ko chhuo, phir Chalao.'); lagao(S.k.band); const n = $('nayi'); n.hidden = false; n.textContent = 'Koi nahi rukega'; n.onclick = () => { chune.clear(); rang(); $('chalao').disabled = false; bol('', 'Tumne kaha: baaki sab chalte rahenge.', 'Ab Chalao dabao aur dekho.'); };
+    rukega() { text2(`${naam(S.k.band)} band. Ab aur kahan kaam ruk jaayega?`, 'Jahan-jahan ruk jaayega un sab hisson ko chhuo, phir Chalao.'); lagao(S.k.band); const n = $('nayi'); n.hidden = false; n.textContent = 'Kahin nahi rukega'; n.onclick = () => { chune.clear(); rang(); $('chalao').disabled = false; bol('', 'Tumne kaha: baaki sab chalte rahenge.', 'Ab Chalao dabao aur dekho.'); };
       button('Chalao', () => { if (phase !== 'socho') return; phase = 'chal'; $('nayi').hidden = true; chup(); chalo(S.k.band, rukaDekho); }); $('chalao').disabled = true; },
     pakdo() { text2('Ek hissa chupke se band hai. Kaunsa?', 'Chalao. Dekho kahan kya jam gaya aur kya nahi pahuncha. Phir us hisse ko chhuo.'); lagao(S.k.band); button('Chalao', () => { phase = 'chal'; chune.clear(); rang(); chup(); chalo(S.k.band, () => { phase = 'pakdo'; bol('madad', 'Kaunsa hissa band hai? Use chhuo.', 'Dobara dekhna ho to Chalao dabao.'); }); }); }};
   function text2(a, b) { const l = $('lakshya'); l.textContent = ''; el('b', a, l); el('span', b, l); }
   function button(s, f) { const b = $('chalao'); b.hidden = false; b.disabled = false; b.textContent = s; b.onclick = f; }
   function done() { const n = $('raasta').children[at]; if (n) n.classList.add('ho'); $('aage').hidden = at >= steps.length - 1; $('dobara').hidden = at < steps.length - 1; }
   function rukaDekho() { const k = S.k, ids = S.g.hisse.map(h => h.id).filter(id => id !== k.band), wrong = ids.filter(id => chune.has(id) !== k.sahi.includes(id)); phase = 'khula'; const said = new Set(chune); chune.clear(); rang();
-    for (const id of ids) nishaan(id, said.has(id) === k.sahi.includes(id), k.sahi.includes(id) ? 'ruk gaya' : 'chalta raha', said.has(id) === k.sahi.includes(id) ? '' : said.has(id) ? 'tumne: rukega' : 'tumne: chalega');
+    for (const id of ids) nishaan(id, said.has(id) === k.sahi.includes(id), k.sahi.includes(id) ? 'kaam ruka' : 'kaam chala', said.has(id) === k.sahi.includes(id) ? '' : said.has(id) ? 'tumne: rukega' : 'tumne: chalega');
     log.push({kism: 'rukega', band: k.band, kaha: [...said], galat: wrong}); S.ho = true; done();
-    if (!wrong.length) bol('jeet', 'Bilkul sahi!', k.sahi.length ? k.kyun[k.sahi[k.sahi.length - 1]] : 'Koi nahi ruka: ' + k.kyun[ids[0]]); else bol('soch', `${naam(wrong[0])} ${k.sahi.includes(wrong[0]) ? 'ruk gaya' : 'chalta raha'}.`, k.kyun[wrong[0]]); }
+    if (!wrong.length) bol('jeet', 'Bilkul sahi!', k.sahi.length ? k.kyun[k.sahi[k.sahi.length - 1]] : 'Koi nahi ruka: ' + k.kyun[ids[0]]); else bol('soch', `${naam(wrong[0])}: ${part(wrong[0]).kya} ${k.sahi.includes(wrong[0]) ? 'ruk gaya' : 'chalta raha'}.`, k.kyun[wrong[0]]); }
   function jaancho() { const id = [...chune][0], k = S.k; log.push({kism: 'pakdo', band: k.band, kaha: id});
     if (id === k.band) { phase = 'khula'; chune.clear(); rang(); nishaan(id, true, 'band'); S.ho = true; done(); bol('jeet', `Pakda! ${naam(id)} band tha.`, k.nateeja); return; }
     missed++; phase = 'chal'; bol('soch', `Agar ${naam(id)} band hota, to aisa hota. Dekho.`, 'Yeh tumhare jawab ki duniya hai.');

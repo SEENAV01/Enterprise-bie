@@ -353,7 +353,7 @@ def hukm(p: dict) -> str:
     if small:
         out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it:")
         out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*h['leta'], *h['deta']])))}" for n, r in small]
-    out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. Leave a little empty space above every part for its name.")
+    out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
     return "\n".join(out)
 
 

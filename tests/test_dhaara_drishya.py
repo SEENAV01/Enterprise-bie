@@ -93,6 +93,18 @@ class TheRunIsSeen(unittest.TestCase):
         self.assertEqual(dd._ek_baar({"se": {"a": 1}, "tak": {"b": 3}}, {"a": {"ek": 2}, "b": {"ek": 1}}), (2.0, {"a": 1, "b": 6}))
 
 
+class NamesStandApart(unittest.TestCase):
+    def test_no_name_lies_on_another_where_many_stand_close(self):
+        form = deepcopy(FORM)
+        form["hisse"] = {"peesna": "Badi purani Chakki", "bhejna": "Gaon ka Phaatak", "bori": "Godaam", "aata": "Aangan", "aata_bahar": "Dukaan ka kamra"}
+        got = list(dd.naam_ki_jagah(MODEL, form, dd.jagahen(WORLD)).values())
+        self.assertEqual(len(got), 5)
+        for i, a in enumerate(got):
+            for b in got[i + 1:]:
+                self.assertFalse(min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]), (a, b))
+        self.assertEqual(dd.jaanch(MODEL, form, WORLD), [])
+
+
 class OnePartIsShut(unittest.TestCase):
     def test_only_the_shut_one_is_crossed_and_the_rest_is_the_runs_answer(self):
         self.assertEqual(set(dd.kaun_ruka(MODEL, "peesna")["ruka"]), {"bhejna"})

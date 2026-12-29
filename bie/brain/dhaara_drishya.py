@@ -162,16 +162,34 @@ def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int
     return spots
 
 
-def naam_ka_dabba(part: Jagah, naam: str, thehrav: bool = False, aks: float = 2.2) -> tuple:
-    """Where a name stands: over a part; in a room (``thehrav``: things stay there) at the room's own point; (x0, y0, x1, y1)."""
-    if thehrav and part.rakba >= CHHOTI:
-        wide = vastu.lambai(naam) * aks + 1.4
-        x, y = min(max(part.x, wide / 2 + 1), 99 - wide / 2), min(max(part.y, aks + 0.5), UNCHAI - 1)
-        return x - wide / 2, y - aks, x + wide / 2, y + 0.5
-    wide, (x, _) = vastu.lambai(naam) * aks + 1.4, part.beech()
-    top = min(p[1] for p in part.poly) if part.poly else part.y - 2.2
-    x = min(max(x, wide / 2 + 1), 99 - wide / 2)
-    return x - wide / 2, max(0.4, top - 0.9 - aks), x + wide / 2, max(0.4 + aks, top - 0.9) + 0.3
+def naam_ki_jagah(model: dict, dikhao: dict, places: dict) -> dict:
+    """Where every name of ``hisse`` stands, none on another: {id: (x0, y0, x1, y1, its size)}. A part's name is over it, else under it or beside
+    it; a room's is at its own point, else elsewhere in it. Parts first, the large names first: they have the least choice."""
+    names = {i: str(n) for i, n in (dikhao.get("hisse") or {}).items() if n and i in dikhao["kahan"]}
+    parts = [places[_hisse(k)[0]] for i, k in dikhao["kahan"].items() if i in model["dhaara"]]
+    out: dict = {}
+    for i in sorted(names, key=lambda i: (i not in model["dhaara"], -vastu.lambai(names[i]))):
+        place, room = places[_hisse(dikhao["kahan"][i])[0]], i not in model["dhaara"] and places[_hisse(dikhao["kahan"][i])[0]].rakba >= CHHOTI
+        aks = 1.9 if i not in model["dhaara"] and not room else 2.2
+        wide, (cx, cy) = vastu.lambai(names[i]) * aks + 1.4, place.beech()
+        xs, ys = ([p[0] for p in place.poly], [p[1] for p in place.poly]) if place.poly else ([place.x - 2.2, place.x + 2.2], [place.y - 2.2, place.y + 2.2])
+        over, under = min(ys) - 0.9, max(ys) + 0.8 + aks
+        if room:
+            tries = [(place.x, place.y)] + [(x, y) for y in (min(ys) + aks + 1, max(ys) - 1.2, cy) for x in (cx, min(xs) + wide / 2 + 1, max(xs) - wide / 2 - 1)] + [(cx, over), (cx, under)]
+        else:
+            tries = [(cx, over), (cx, under), (cx - wide / 3, over), (cx + wide / 3, over), (cx - wide / 3, under), (cx + wide / 3, under), (max(xs) + wide / 2 + 0.6, cy), (min(xs) - wide / 2 - 0.6, cy), (cx, over - aks - 0.8), (cx, under + aks + 0.8)]
+        best = None
+        for n, (x, y) in enumerate(tries):
+            x, y = min(max(x, wide / 2 + 1), 99 - wide / 2), min(max(y, aks + 0.5), UNCHAI - 1)
+            box = (x - wide / 2, y - aks, x + wide / 2, y + 0.4)
+            hit = sum(max(0.0, min(box[2], q[2]) - max(box[0], q[0]) + 0.4) * max(0.0, min(box[3], q[3]) - max(box[1], q[1]) + 0.3) for q in out.values())
+            hit += 0.4 * sum(p.door(box[0] + wide * k / 6, y - aks / 2) == 0 for p in parts if p is not place and p.poly for k in range(7)) if not room or n else 0
+            if best is None or hit + 0.02 * n < best[0]:
+                best = (hit + 0.02 * n, box)
+            if hit == 0:
+                break
+        out[i] = (*(round(v, 2) for v in best[1]), aks)
+    return out
 
 
 def _raasta(se: tuple, place: Jagah, part: Jagah) -> list:
@@ -297,7 +315,7 @@ def _chalo(model: dict, run, dikhao: dict, samay: Samay, places: dict) -> tuple:
         for s, n in ((s, n) for s, n in many.items() if s in cheez):
             now[s] += n if s in model["dhaara"][name]["tak"] else -n
             need[s] = max(need[s], now[s] + n)
-    spots, rests, taken = {}, {}, [naam_ka_dabba(places[_hisse(kahan[f])[0]], n, f in sab) for f, n in (dikhao.get("hisse") or {}).items() if f in kahan and n]
+    spots, rests, taken = {}, {}, [q[:4] for q in naam_ki_jagah(model, dikhao, places).values()]
     for i, (s, c) in sorted(enumerate(cheez.items()), key=lambda x: -float(x[1][1].get("r") or 1.1)):      # the large ones first
         place, r = places[kahan[s]], float(c.get("r") or 1.1)
         gates = [places[_hisse(kahan[f])[0 if s in flow["se"] else -1]].beech() for f, flow in model["dhaara"].items() if f in kahan and (s in flow["se"] or s in flow["tak"])]
@@ -609,7 +627,7 @@ def drishya(model: dict, dikhao: dict, world: dict) -> dict:
     kan, count, faults = _chalo(model, run, dikhao, samay, places)
     if faults:
         raise Galat("; ".join(faults[:5]))
-    cheez, kahan = dikhao["cheez"], dikhao["kahan"]
+    cheez, kahan, likha = dikhao["cheez"], dikhao["kahan"], naam_ki_jagah(model, dikhao, places)
     clock, marks = f"{{{GHADI}.pal}}", samay.nishaan()
     out = [{"naam": GHADI, "card": "naap.ghadi", "x": 90, "y": 14, "maan": {"pal": 0, "dikhe": 0}}]
     for s, c in cheez.items():
@@ -628,8 +646,8 @@ def drishya(model: dict, dikhao: dict, world: dict) -> dict:
             if not places[part].poly and j:                # a point on the way (a bend of a pipe) is no part that shines
                 continue
             g, name = _ghera(places[part]), str((dikhao.get("hisse") or {}).get(f) or "") if j == 0 else ""
-            x0, _, x1, y1 = naam_ka_dabba(places[part], name)
-            maan = dict(g["maan"], naam=name, band=1 if shut and j == 0 else 0, nx=round((x0 + x1) / 2, 2), ny=round(y1 - 0.3, 2))
+            x0, _, x1, y1, aks = likha[f] if name else (0, 0, 0, 0, 2.2)
+            maan = dict(g["maan"], naam=name, band=1 if shut and j == 0 else 0, nx=round((x0 + x1) / 2, 2), ny=round(y1 - 0.4, 2), aks=aks)
             thing = {"naam": f"{part} ({f})", "card": "jagah.hissa", "x": 0, "y": 0, "taar": g["taar"], "maan": maan}
             if not (shut or idle):
                 moving = [(a, b) for a, b, _, t0, t1 in samay.rows if t1 > t0]
@@ -639,9 +657,8 @@ def drishya(model: dict, dikhao: dict, world: dict) -> dict:
     for s in cheez:
         name = str((dikhao.get("hisse") or {}).get(s) or "")
         if name:
-            x0, _, x1, y1 = naam_ka_dabba(places[kahan[s]], name, True)
-            small = places[kahan[s]].rakba < CHHOTI
-            out.append({"naam": f"naam: {name}".replace(":", ""), "card": "jagah.hissa", "x": 0, "y": 0, "maan": {"naam": name, "nx": round((x0 + x1) / 2, 2), "ny": round(y1 - (0.3 if small else 0.5), 2), "aks": 1.9 if small else 2.2}})
+            x0, _, x1, y1, aks = likha[s]
+            out.append({"naam": f"naam {name}", "card": "jagah.hissa", "x": 0, "y": 0, "maan": {"naam": name, "nx": round((x0 + x1) / 2, 2), "ny": round(y1 - 0.4, 2), "aks": aks}})
     per = round(samay.U + 1.0, 3)
     whose = {}
     for naam, all_ in kan.items():

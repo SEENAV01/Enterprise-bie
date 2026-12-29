@@ -55,9 +55,10 @@ class ASlipBecomesARun(unittest.TestCase):
 
     def test_a_jam_goes_back_up_the_chain(self):
         self.assertEqual(set(dd.kaun_ruka(self.model, "f3")["ruka"]), {"f1", "f2"})
-        self.assertIn("khaali Aangan chahiye", dk.kyun(self.model, self.dikhao, "f3", "f1"))
+        self.assertIn("khaali jagah chahiye (Aangan)", dk.kyun(self.model, self.dikhao, "f3", "f1"))
         self.assertIn("Pehle thoda chala", dk.kyun(self.model, self.dikhao, "f3", "f1"))
         self.assertIn("jo band hai", dk.kyun(self.model, self.dikhao, "f3", "f2"))
+        self.assertEqual([dk.kya_karta(self.model, self.dikhao, f) for f in ("f1", "f2")], ["aata banana", "aata le jaana"])      # the work stops, not the part: a heart beats on when a cell takes no oxygen
 
     def test_one_that_opens_only_when_another_is_few(self):
         slip = deepcopy(PARCHI)

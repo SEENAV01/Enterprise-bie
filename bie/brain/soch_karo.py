@@ -401,13 +401,24 @@ def bolta(dikhe: str) -> list:
     return [(k, re.sub(r"(?i)^(?:(?:us)?ke\s+)?(?:neeche|upar|paas)\s*:\s*", "", w) if k == "likho" else w) for k, w in out]      # "label ke neeche: −9.8 × 5": where it stands is not a word of it
 
 
+# the fields of a card that code sets: where a word stands, what is lit, how wide a thing is. The writer is not shown them: he guessed at them
+# ("card ki fields ka matlab saaf nahi tha", his own words after 11.10.1, 29 December 2026)
+CODE_KA = re.compile(r"(?:x_)?naam_(?:kahan|neeche|hat|hissa|w)|ank_neeche|r_se|r_tak|roshan\w*|kata\w*|takhta|dhaaga|per|sire_par|thos|phail|kam|zyada|rang\d?|bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|p[2-8]|[abcd]|neeche2|naam[2-4]b?|naam1b|[xy][3-5]")
+SAB_JAGAH = {"maan": "its value", "naam": "its name", "ikai": "its unit", "se": "the least", "tak": "the most, or up to where it is drawn", "kadam": "the step of its numbers", "ank": "1: its number is written, 0: not"}      # one meaning in every card
+
+
 def card_suchi() -> str:
-    """BIE's measuring cards in short, for the writer who lists a world's things: what each is and the names it is set by."""
-    out = []
+    """BIE's measuring cards in short, for the writer who lists a world's things: what each is, and each name it is set by with its meaning."""
+    out = ["  In every card: " + "; ".join(f"{k} {v}" for k, v in SAB_JAGAH.items()) + ". Where words stand, how large a thing is and what glows is code's."]
     for card in vastu.film_cards().values():
         if card["id"].startswith("naap."):
-            names = [k for k in card.get("maan") or {} if k not in ("rang", "bada", "mota", "size", "dikhe", "jaali", "aks", "unchai", "chaudai", "lamba")
-                     and not re.fullmatch(r"p[2-8]|[abcd]|roshan_\w|kata|takhta|neeche2", k)]
+            names = []
+            for k, spec in (card.get("maan") or {}).items():
+                if not CODE_KA.fullmatch(k):
+                    kya, whole = str(spec["kya"]), bool(re.search(r"\([012]\)", str(spec["kya"])))      # a switch keeps what each of its numbers means
+                    said = kya.split(";")[0].strip() if whole else re.split(r"[;(]|, so that|: \"", kya)[0].strip()
+                    more = "; " + k[:-1] + "2 and so on" if k[-1] == "1" and k[:-1] + "2" in card["maan"] and CODE_KA.fullmatch(k[:-1] + "2") else ""
+                    names.append(k if k in SAB_JAGAH else f"{k} ({said[:150 if whole else 70].rstrip()}{more})")
             out.append(f"  {card['id']}: {card['kya']}. maan: {', '.join(names)}")
     return "\n".join(out)
 

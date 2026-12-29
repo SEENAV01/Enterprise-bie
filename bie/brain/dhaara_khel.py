@@ -3,7 +3,7 @@
 BIE's film shows how one thing moves another; whether the child has it is seen only when the child must use it. Two asks, both by code, for
 any model of flows (``dhaara``) laid on any picture (``dhaara_drishya``), with no question written by anyone:
 
-- ``rukega``: one part is shut before the child's eyes. Which others will stop? The child touches them, the world runs, and the answer is
+- ``rukega``: one part is shut before the child's eyes. Where else will the work stop? The child touches them, the world runs, and the answer is
   the run's own (``dhaara_drishya.kaun_ruka``). Why each stopped or went on is read back along the flows: what it runs on, who made that;
 - ``pakdo``: a part is shut and nobody says which. The child runs the world, sees what piles up and what runs dry, and touches the part.
   A wrong guess is not only "wrong": the world of that guess is run, so the child sees that it would have looked different.
@@ -50,12 +50,23 @@ def kaam(model: dict, dikhao: dict, f: str) -> str:
     left = [s for s in flow["se"] if s in names]
     right = [s for s in flow["tak"] if s in names]
     same = [(a, b) for a in left for b in right if names[a] == names[b] and flow["se"][a] == flow["tak"][b]]
-    said = [f"{names[a]} ko {_jagah(dikhao, a)} se {_jagah(dikhao, b)} tak le jaata hai" for a, b in same]
+    said = [f"{names[a]} le jaata hai ({_jagah(dikhao, a)} → {_jagah(dikhao, b)})" for a, b in same]
     left, right = [s for s in left if s not in [a for a, _ in same]], [s for s in right if s not in [b for _, b in same]]
     if left or right:
         go, come = " + ".join(many(flow["se"][s]) + names[s] for s in left), " + ".join(many(flow["tak"][s]) + names[s] for s in right)
         said.append(f"{go} se {come} banata hai" if go and come else f"{go} leta hai" if go else f"{come} deta hai")
     return f"{_hissa(dikhao, f)}: " + "; ".join(said) + "."
+
+
+def kya_karta(model: dict, dikhao: dict, f: str) -> str:
+    """Its work as a noun, for what stops: "O₂ le jaana", "NADPH banana". A heart does not stop because a cell takes no oxygen; the
+    oxygen it carries on does, and that is what the game says."""
+    flow, names = model["dhaara"][f], _cheezein(dikhao)
+    left, right = [s for s in flow["se"] if s in names], [s for s in flow["tak"] if s in names]
+    same = list(dict.fromkeys(names[a] for a in left for b in right if names[a] == names[b]))
+    made = list(dict.fromkeys(names[b] for b in right if names[b] not in [names[a] for a in left]))
+    said = ([" + ".join(same) + " le jaana"] if same else []) + ([" + ".join(made) + " banana"] if made else [])
+    return " aur ".join(said) or " + ".join(dict.fromkeys(names[a] for a in left)) + " lena"
 
 
 def _bhara(model: dict, dikhao: dict, f: str, shut_run) -> list:
@@ -81,8 +92,10 @@ def kyun(model: dict, dikhao: dict, shut: str, f: str, run=None, seen: tuple = (
     dead = next((g for g in makers if g == shut), None) or next((g for g in makers if g in sab["ruka"] and g not in seen), None)
     if not dead:
         return f"{_hissa(dikhao, f)} ko {thing} chahiye, aur woh khatam ho gaya."
-    more = ", jo band hai." if dead == shut else f", aur {_hissa(dikhao, dead)} khud ruk gaya."
+    more = ", jo band hai." if dead == shut else f", aur wahan kaam khud ruk gaya."
     first = "Pehle thoda chala, phir ruka. " if chala_phir_ruka(model, dikhao, shut, f, run) else ""
+    if thing.startswith("khaali "):                       # a seat is no thing that comes: it is made free
+        return f"{first}{_hissa(dikhao, f)} ko khaali jagah chahiye ({thing[7:]}). Jagah {_hissa(dikhao, dead)} khaali karta tha{more}"
     return f"{first}{_hissa(dikhao, f)} ko {thing} chahiye. Woh {_hissa(dikhao, dead)} se aata tha{more}"
 
 
@@ -119,7 +132,7 @@ def nateeja(model: dict, dikhao: dict, shut: str) -> str:
         said.append(" aur ".join(f"{names[s]} ({_jagah(dikhao, s)})" for s in piled[:2]) + " jam gaye: unhe lene wala koi nahi")
     if dry:
         said.append(" aur ".join(f"{names[s]} ({_jagah(dikhao, s)})" for s in dry[:2]) + " kam reh gaye: unhe dene wala koi nahi")
-    return (". ".join(said) + ". " if said else "") + f"Dono ke beech {_hissa(dikhao, shut)} khada hai." if len(said) == 2 else (". ".join(said) + f". Yeh kaam {_hissa(dikhao, shut)} ka tha." if said else f"Yeh kaam {_hissa(dikhao, shut)} ka tha.")
+    return (". ".join(said) + ". " if said else "") + f"Dono ke beech {_hissa(dikhao, shut)} hai." if len(said) == 2 else (". ".join(said) + f". Yeh kaam {_hissa(dikhao, shut)} ka tha." if said else f"Yeh kaam {_hissa(dikhao, shut)} ka tha.")
 
 
 def sawaal(model: dict, dikhao: dict, parts: list, kitne: int = 3) -> list:
@@ -159,7 +172,7 @@ def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
     return {"schema": SCHEMA, "tasveer": world.get("picture"), "runs": {k: vastu.for_player({"cheezein": v["cheezein"]}) for k, v in runs.items()}, "ghadi": dd.GHADI,
             "cheez": [{"naam": n, "nishan": str(c.get("nishan") or ""), "rang": c["rang"]} for n, c in {c["naam"]: c for c in reversed(list(dd._roop(model, dikhao).values()))}.items()][::-1],
             "U": sum(k["ms"] for k in runs[""]["kadam"]) / 1000, "kadam": kadam,
-            "hisse": [{"id": f, "naam": _hissa(dikhao, f), "kaam": kaam(model, dikhao, f), "poly": [[round(x, 2), round(y, 2)] for x, y in places[dd._hisse(dikhao["kahan"][f])[0]].poly]} for f in parts]}
+            "hisse": [{"id": f, "naam": _hissa(dikhao, f), "kaam": kaam(model, dikhao, f), "kya": kya_karta(model, dikhao, f), "poly": [[round(x, 2), round(y, 2)] for x, y in places[dd._hisse(dikhao["kahan"][f])[0]].poly]} for f in parts]}
 
 
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
