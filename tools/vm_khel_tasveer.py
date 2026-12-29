@@ -10,6 +10,7 @@ look points at the places the slip names; BIE's eyes find each place's outline i
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -70,6 +71,24 @@ def drawn_before(source: str, pid: str) -> bytes | None:
     return data if data[:8] == b"\x89PNG\r\n\x1a\n" else None
 
 
+def aage(source: str, out: Path, summary: dict) -> None:
+    """The heading's chhaya, as the run before this one wrote it, kept beside the games: a film job is given one run (``chhaya``), and in this one it finds both what is to be
+    seen on each line and the world the chain's lines are played on (bie/brain/dhaara_shot.py)."""
+    import vm_studio
+    from vm_claude_tags import PUBLISH
+    before = vm_studio.maybe_json(source, "SUMMARY.json") or {}
+    films = [str(f) for f in before.get("films") or [] if re.fullmatch(r"[a-z0-9-]{1,40}", str(f))]
+    for name in [*PUBLISH, *(f"tags-{f}.json" for f in films)]:
+        if name.endswith(".html"):                       # pages to be looked at: they stay where they were made
+            continue
+        try:
+            (out / name).write_bytes(vm_studio.read_bytes(source, name))
+        except Exception:                                # not in that run: this step makes its games all the same
+            continue
+    if films:
+        summary["films"] = films
+
+
 def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> None:
     import vm_studio
     source, pictures, at_path = out / "slips", out / "pictures", out / "at.json"
@@ -86,6 +105,7 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
                 break
             except Exception:                                   # a run that has none makes its games all the same
                 continue
+    aage(args.from_run, out, summary)
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
     if not slips and not persons:
         raise RuntimeError("the run has no slip that asks for a picture (khel-dhaara.json, khel-jaal.json, khel-pehchaan.json, khel-sharir.json)")

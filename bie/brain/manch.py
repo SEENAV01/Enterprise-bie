@@ -636,12 +636,13 @@ GAP = re.compile(r"(?i)peeche ho (?:jaat|gay|rah)|aage nikal|peeche reh|\bdoori\
 
 
 def off_stage_gaps(gaps: list, chhaya: dict) -> list:
-    """The form's gaps (what code could not show) less those of lines on the manch: the manch shows those lines itself, so
+    """The form's gaps (what code could not show) less those of lines on the manch, or in another world that shows its lines itself (a chain's: dhaara_shot.py), so
     "the map of 'Manch: ...' has no place ..." is not a gap (job ph13d listed 34, every one a manch line's)."""
-    on = {str(r.get("n")) for r in chhaya.get("lines") or [] if str(r.get("duniya") or "").startswith(WORLD)}
+    from .chhaya_film import APNI
+    on = {str(r.get("n")) for r in chhaya.get("lines") or [] if str(r.get("duniya") or "").startswith(APNI)}
     def staged(g):
         found = re.match(r"line (\S+?)[: ]", str(g))
-        return WORLD in str(g) or bool(found and found.group(1) in on)
+        return any(w in str(g) for w in APNI) or bool(found and found.group(1) in on)
     return [g for g in gaps or [] if not staged(g)]
 
 
