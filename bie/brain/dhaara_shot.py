@@ -129,8 +129,9 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             for n in range(a, b + 1):
                 rows[n]["duniya"] = name
                 taken.add(n)
-            shot = plan["shots"].setdefault(name, {"id": k["id"], "point": str(slip.get("point") or ""), "lines": {}})
+            shot = plan["shots"].setdefault(name, {"id": k["id"], "point": str(slip.get("point") or ""), "lines": {}, "points": {}, "seekha": film["seekha"]})
             shot["lines"].update({str(x["yahan"]): x["pal"] for x in said if a <= x["yahan"] <= b})
+            shot["points"].update({str(x["yahan"]): x["point"] for x in said if a <= x["yahan"] <= b})
         if name in plan["shots"] and not any(str(d.get("naam")) == name for d in out.get("duniya") or []):
             out.setdefault("duniya", []).append({"naam": name, "scale": "roz", "jagahen": [], "cheezon_ki_jagah": "the chain's own world (bie/brain/dhaara_shot.py)",
                                                  "misaal_ka_mel": "", "peeche_chalti": ""})
@@ -176,7 +177,9 @@ def apply(film: dict, plan: dict) -> dict:
         shot["visual"] = {"type": "photo", "image_prompt": _hukm(slip)}
         for gone in ("dive", "vastu", "split", "table", "figure", "frame", "whole", "side_words"):
             shot.pop(gone, None)
-        shot["ghatna"] = {"parchi": slip, "world": by[its["id"]].get("world"), "point": its["point"], "pal": [its["lines"].get(str(first + k + 1)) or [] for k in range(len(sentences))]}
+        numbers = [first + k + 1 for k in range(len(sentences))]
+        shot["ghatna"] = {"parchi": slip, "world": by[its["id"]].get("world"), "point": its["point"], "pal": [its["lines"].get(str(n)) or [] for n in numbers],
+                          "points": [(its.get("points") or {}).get(str(n)) for n in numbers], "ns": numbers, "seekha": its.get("seekha") or {}}
     return film
 
 
