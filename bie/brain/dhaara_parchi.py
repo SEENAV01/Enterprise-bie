@@ -457,6 +457,9 @@ def jagahen(p: dict) -> list:
 def tasveer_jaanch(p: dict, world: dict) -> list:
     """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
     and the things fit. What is said here goes to the picture maker as it is."""
+    if p.get("duniya") == "jeeti":
+        from . import ghatna_khel
+        return ghatna_khel.tasveer_jaanch(p)
     places, out = dd.jagahen(world), []
     for name in jagahen(p):
         if name not in places:
