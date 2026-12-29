@@ -1,0 +1,40 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jagah.bheed",
+ "naam": "Bheed (many of one kind)",
+ "kya": "many small things of one kind on a picture (H⁺, electrons, ATP, people, trucks), each at its own place and on its own way at every moment; code writes their ways from a model of flows (dhaara_drishya), never a writer",
+ "shabd": ["bheed", "kan", "particles"],
+ "ghar": "tasveer",
+ "taar": ["kx", "ky", "kd"],
+ "maan": {
+  "n": {"type": "number", "default": 0, "min": 0, "max": 40, "kya": "how many there are in all, seen or not"},
+  "per": {"type": "number", "default": 1, "min": 0.001, "max": 100000, "kya": "how long one thing's own stretch of the threads is"},
+  "u": {"type": "number", "default": 0, "min": 0, "max": 100000, "kya": "the moment now"},
+  "r": {"type": "number", "default": 1.1, "min": 0.3, "max": 6, "kya": "how big each is"},
+  "dum": {"type": "number", "default": 0, "min": 0, "max": 3, "kya": "beads in its tail (ATP has three, ADP two)"},
+  "naam": {"type": "text", "default": "", "max": 6, "kya": "what is written on each"},
+  "rang": {"type": "color", "default": "gold", "kya": "its colour"},
+  "dum_rang": {"type": "color", "default": "gold", "kya": "its tail's colour"},
+  "hilna": {"type": "number", "default": 0.22, "min": 0, "max": 2, "kya": "how far each one trembles where it is; in a liquid nothing stands still"}
+ },
+ "hisaab": {"akshar": "agar(naam_l < 1.5, r * 1.75, agar(naam_l < 2.5, r * 1.2, r * 2.7 / max(naam_l, 1)))"},
+ "banao": [
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "(kd(v) > 0.02) * (dum > 0.5)", "op": "kd(v)", "line": ["px + r * 0.8", "py", "px + r * (0.9 + 0.86 * dum)", "py"], "mota": "r * 0.34", "rang": "#1d2a33"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "(kd(v) > 0.02) * (dum > 0.5)", "op": "kd(v)", "circle": ["px + r * 1.42", "py", "r * 0.46"], "bhara": 1, "rang": "dum_rang"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "(kd(v) > 0.02) * (dum > 1.5)", "op": "kd(v)", "circle": ["px + r * 2.3", "py", "r * 0.46"], "bhara": 1, "rang": "dum_rang"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "(kd(v) > 0.02) * (dum > 2.5)", "op": "kd(v)", "circle": ["px + r * 3.18", "py", "r * 0.46"], "bhara": 1, "rang": "dum_rang"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "kd(v) > 0.02", "op": "kd(v)", "circle": ["px", "py", "r"], "bhara": 1, "rang": "rang"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "kd(v) > 0.02", "op": "kd(v) * 0.5", "circle": ["px - r * 0.3", "py - r * 0.36", "r * 0.36"], "bhara": 1, "rang": "white"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "kd(v) > 0.02", "op": "kd(v) * 0.7", "circle": ["px", "py", "r"], "mota": "r * 0.14", "rang": "#0b1622"},
+  {"dohrao": {"i": "i", "n": "n"}, "mano": {"v": "i * per + u", "px": "kx(v) + hilna * sin(t * 1.9 + i * 2.4)", "py": "ky(v) + hilna * cos(t * 1.6 + i * 1.7)"},
+   "kab": "(kd(v) > 0.02) * (naam_l > 0.5)", "op": "kd(v)", "text": "{naam}", "at": ["px", "py + akshar * 0.35"], "size": "akshar", "rang": "white"}
+ ],
+ "jagah": {"beech": ["kx(u)", "ky(u)"]}
+}
