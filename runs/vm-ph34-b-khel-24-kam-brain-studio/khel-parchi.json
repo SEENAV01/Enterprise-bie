@@ -1,0 +1,1657 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k5",
+   "naam": {
+    "en": "Where is the car when the clock stops?",
+    "hi": "Ghadi rukne par gaadi kahan?"
+   },
+   "maan": {
+    "v1": {
+     "kya": {
+      "en": "top speed",
+      "hi": "top speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      30,
+      5
+     ]
+    },
+    "t1": {
+     "kya": {
+      "en": "time to reach it",
+      "hi": "wahan tak pahunchne ka time"
+     },
+     "ikai": "s",
+     "shuru": 1,
+     "badle": [
+      1,
+      3,
+      1
+     ]
+    },
+    "T": {
+     "kya": {
+      "en": "whole time",
+      "hi": "poora time"
+     },
+     "ikai": "s",
+     "shuru": 4,
+     "badle": [
+      4,
+      6,
+      1
+     ]
+    },
+    "kab": {
+     "kya": {
+      "en": "moment asked",
+      "hi": "kis pal"
+     },
+     "ikai": "s",
+     "shuru": 4,
+     "badle": [
+      2,
+      6,
+      1
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "same push all the time",
+      "hi": "poore time barabar dabaav"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "x": 0,
+    "v": 0
+   },
+   "chaal": [
+    {
+     "id": "tez",
+     "dar": {
+      "x": "v",
+      "v": "agar(seedha, v1 / T, v1 / t1)"
+     },
+     "tak": "agar(seedha, t - T, t - t1)"
+    },
+    {
+     "id": "ek_si",
+     "dar": {
+      "x": "v",
+      "v": "0"
+     }
+    }
+   ],
+   "had": "T",
+   "theek": [
+    "t1 < T"
+   ],
+   "gawaah": [
+    {
+     "kya": "x",
+     "kitna": 70,
+     "kahan": "2.4-k5 line 21",
+     "maan": {
+      "v1": 20,
+      "t1": 1,
+      "T": 4,
+      "jhanda": 70
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "hamesha-beech",
+     "badlo": {
+      "seedha": 1
+     },
+     "kahe": {
+      "en": "You took the average as (start + end)/2. That holds only when speed grows evenly throughout.",
+      "hi": "Tumne average (shuru + aakhir)/2 liya. Yeh tabhi sach hai jab speed poore time barabar badhe."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "sadak",
+    "haath": {
+     "naam": "jhanda",
+     "kya": {
+      "en": "flag",
+      "hi": "jhanda"
+     },
+     "ikai": "m",
+     "se": 0,
+     "tak": 180,
+     "par": "Sadak"
+    },
+    "lakshya": "jhanda - x",
+    "cheezein": [
+     {
+      "naam": "Sadak",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 180,
+       "kadam": 20,
+       "ank": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Gaadi",
+      "card": "naap.gaadi",
+      "par": "Sadak",
+      "maan": {
+       "maan": "x",
+       "naam": "car"
+      }
+     },
+     {
+      "naam": "Jhanda",
+      "card": "naap.nishan",
+      "par": "Sadak",
+      "maan": {
+       "maan": "jhanda",
+       "naam": "flag",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Ghadi",
+      "card": "naap.ghadi",
+      "maan": {
+       "pal": "t",
+       "chakkar": "T"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "The car goes from 0 to {v1} m/s in {t1} s, then holds it. Flag its place at {T} s.",
+     "hi": "Gaadi {t1} s mein 0 se {v1} m/s, phir wahi speed. {T} s par gaadi jahan hogi, wahan jhanda lagao."
+    },
+    "kam": {
+     "en": "The car passed the flag, to {x|~1} m: it ran fast for longer.",
+     "hi": "Gaadi jhande se aage {x|~1} m tak gayi: woh zyada time tez chali."
+    },
+    "zyada": {
+     "en": "The car stayed short, at {x|~1} m.",
+     "hi": "Gaadi pehle hi {x|~1} m par reh gayi."
+    },
+    "jeet": {
+     "en": "Yes, {x|~1} m in {T} s: more than (0 + {v1})/2 × {T}.",
+     "hi": "Haan, {T} s mein {x|~1} m: (0 + {v1})/2 × {T} se zyada, kyunki zyada time {v1} m/s par chali."
+    },
+    "madad": [
+     {
+      "en": "How long did it run at full speed?",
+      "hi": "Kitna time poori speed par chali?"
+     },
+     {
+      "en": "Add the speeding-up part and the steady part.",
+      "hi": "Badhne wala hissa aur ek-si speed wala hissa jodo."
+     },
+     {
+      "en": "First part: {v1}/2 × {t1}. Then {v1} × the time left.",
+      "hi": "Pehla hissa {v1}/2 × {t1}; phir {v1} × baaki time."
+     }
+    ]
+   },
+   "graph": {
+    "x": {
+     "naam": {
+      "en": "time",
+      "hi": "time"
+     },
+     "ikai": "s",
+     "kis": "kab"
+    },
+    "y": {
+     "naam": {
+      "en": "position",
+      "hi": "position"
+     },
+     "ikai": "m",
+     "kya": "x"
+    },
+    "maan": {
+     "T": "kab"
+    },
+    "jaana": [
+     {
+      "x": "0",
+      "y": "0"
+     },
+     {
+      "x": "t1",
+      "y": "v1 * t1 / 2"
+     }
+    ],
+    "kahe": {
+     "en": "Where is the car at {kab} s? Mark it.",
+     "hi": "{kab} s par gaadi kahan? Nishaan lagao."
+    },
+    "jeet": {
+     "en": "Yes, {x|~1} m. After {t1} s the line runs straight.",
+     "hi": "Haan, {x|~1} m. {t1} s ke baad line seedhi chalti hai."
+    },
+    "madad": [
+     {
+      "en": "Up to {t1} s the curve bends; after that it is straight.",
+      "hi": "{t1} s tak line curve hai; uske baad seedhi."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k6",
+   "naam": {
+    "en": "Where will the car stop?",
+    "hi": "Gaadi kahan rukegi?"
+   },
+   "maan": {
+    "v0": {
+     "kya": {
+      "en": "speed on the speed-gun",
+      "hi": "speed-gun ki speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      30,
+      2
+     ]
+    },
+    "a": {
+     "kya": {
+      "en": "speed lost each second",
+      "hi": "har second ghati speed"
+     },
+     "ikai": "m/s²",
+     "shuru": 5,
+     "badle": [
+      3,
+      8,
+      1
+     ]
+    },
+    "ulta": {
+     "kya": {
+      "en": "brake pushes forward",
+      "hi": "brake aage dhakelta"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "x": 0,
+    "v": "v0"
+   },
+   "chaal": [
+    {
+     "id": "brake",
+     "dar": {
+      "x": "v",
+      "v": "agar(ulta, a, -a)"
+     },
+     "tak": "-v"
+    }
+   ],
+   "had": "v0 / a + 1",
+   "theek": [
+    "v0 * v0 / (2 * a) < 150"
+   ],
+   "gawaah": [
+    {
+     "kya": "x",
+     "kitna": 40,
+     "kahan": "2.4-k6 line 15",
+     "maan": {
+      "v0": 20,
+      "a": 5,
+      "cone": 40
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "speed-tiki",
+     "badlo": {
+      "a": "a / 2"
+     },
+     "kahe": {
+      "en": "You kept the first speed the whole way. Speed falls every moment, so it stops at half.",
+      "hi": "Tumne poore time shuru wali speed rakhi. Speed har pal ghat-ti hai, isliye gaadi aadhe par rukti hai."
+     }
+    },
+    {
+     "id": "sign-chhoda",
+     "badlo": {
+      "ulta": 1
+     },
+     "kahe": {
+      "en": "You dropped the brake's minus. Then it speeds the car up, and it never stops.",
+      "hi": "Tumne brake ka minus chhoda. Tab brake gaadi ko tez karta hai aur woh rukti hi nahi."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "sadak",
+    "haath": {
+     "naam": "cone",
+     "kya": {
+      "en": "cone",
+      "hi": "cone"
+     },
+     "ikai": "m",
+     "se": 0,
+     "tak": 160,
+     "par": "Sadak"
+    },
+    "lakshya": "cone - x",
+    "cheezein": [
+     {
+      "naam": "Sadak",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 160,
+       "kadam": 20,
+       "ank": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Gaadi",
+      "card": "naap.gaadi",
+      "par": "Sadak",
+      "maan": {
+       "maan": "x",
+       "naam": "car"
+      }
+     },
+     {
+      "naam": "Cone",
+      "card": "roz.board",
+      "par": "Sadak",
+      "maan": {
+       "maan": "cone",
+       "likha": "STOP"
+      }
+     },
+     {
+      "naam": "Speed",
+      "card": "naap.meter",
+      "maan": {
+       "maan": "v",
+       "se": 0,
+       "tak": 30,
+       "kadam": 5,
+       "ikai": "m/s",
+       "naam": "speed"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "At the police post the car does {v0} m/s and loses {a} m/s each second. Place the cone.",
+     "hi": "Police naka par gaadi {v0} m/s par hai, brake se har second {a} m/s ghat-ti hai. Cone lagao."
+    },
+    "kam": {
+     "en": "The car ran past the cone and stopped at {x|~1} m.",
+     "hi": "Gaadi cone se aage {x|~1} m par ruki."
+    },
+    "zyada": {
+     "en": "The car stopped at {x|~1} m, before the cone; empty road was left.",
+     "hi": "Gaadi {x|~1} m par cone se pehle ruki; khaali sadak bachi."
+    },
+    "jeet": {
+     "en": "Yes: {v0}² = 2 × {a} × {x|~1}, with no time needed.",
+     "hi": "Haan: {v0}² = 2 × {a} × {x|~1}, time ki zaroorat hi nahi."
+    },
+    "madad": [
+     {
+      "en": "Time is not known, so use the law without t.",
+      "hi": "Time nahi pata, toh woh equation lo jisme t nahi."
+     },
+     {
+      "en": "At the stop v = 0, and the brake's a is minus.",
+      "hi": "Rukne par v = 0, aur brake ka a minus hai."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k14",
+   "naam": {
+    "en": "How high does the ball go?",
+    "hi": "Ball kitni oonchi jaayegi?"
+   },
+   "maan": {
+    "h": {
+     "kya": {
+      "en": "roof height",
+      "hi": "chhat ki height"
+     },
+     "ikai": "m",
+     "shuru": 25,
+     "badle": [
+      10,
+      30,
+      5
+     ]
+    },
+    "v0": {
+     "kya": {
+      "en": "throw speed",
+      "hi": "phenkne ki speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      25,
+      5
+     ]
+    },
+    "g": {
+     "kya": {
+      "en": "gravity",
+      "hi": "gravity"
+     },
+     "ikai": "m/s²",
+     "shuru": 10
+    }
+   },
+   "halat": {
+    "y": "h",
+    "v": "v0"
+   },
+   "chaal": [
+    {
+     "id": "upar",
+     "dar": {
+      "y": "v",
+      "v": "-g"
+     },
+     "tak": "-v"
+    }
+   ],
+   "had": "v0 / g + 0.5",
+   "gawaah": [
+    {
+     "kya": "y",
+     "kitna": 45,
+     "kahan": "2.4-k14 line 8",
+     "maan": {
+      "h": 25,
+      "v0": 20,
+      "jhanda": 45
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "zameen-se",
+     "badlo": {
+      "h": "0"
+     },
+     "kahe": {
+      "en": "You counted the climb from the ground. It starts at the roof, {h} m up.",
+      "hi": "Tumne chadhai zameen se gini. Ball chhat se uthi, jo {h} m upar hai."
+     }
+    },
+    {
+     "id": "speed-tiki",
+     "badlo": {
+      "g": "g / 2"
+     },
+     "kahe": {
+      "en": "You kept {v0} m/s all the way up. It slows every second, so it climbs half that.",
+      "hi": "Tumne poori chadhai {v0} m/s rakhi. Speed har second ghat-ti hai, isliye aadha hi chadhti hai."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "maidan",
+    "haath": {
+     "naam": "jhanda",
+     "kya": {
+      "en": "flag height",
+      "hi": "jhande ki height"
+     },
+     "ikai": "m",
+     "se": 0,
+     "tak": 70,
+     "par": "Oonchai"
+    },
+    "lakshya": "jhanda - y",
+    "cheezein": [
+     {
+      "naam": "Oonchai",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 70,
+       "kadam": 10,
+       "ank": 1,
+       "khadi": 1,
+       "zameen": 0,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Ball",
+      "card": "naap.bindu",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "y",
+       "naam": "ball"
+      }
+     },
+     {
+      "naam": "Chhat",
+      "card": "naap.nishan",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "h",
+       "naam": "roof",
+       "ank": 1
+      }
+     }
+    ],
+    "kahe": {
+     "en": "A ball is thrown up at {v0} m/s from the roof. Set the flag where it stops rising.",
+     "hi": "Chhat se ball {v0} m/s se upar phenki. Jhanda wahan lagao jahan woh chadhna band kare."
+    },
+    "kam": {
+     "en": "The ball rose past the flag, to {y|~1} m.",
+     "hi": "Ball jhande se upar {y|~1} m tak gayi."
+    },
+    "zyada": {
+     "en": "The ball turned back at {y|~1} m, below the flag.",
+     "hi": "Ball {y|~1} m par jhande se neeche hi laut gayi."
+    },
+    "jeet": {
+     "en": "Yes, {y|~1} m from the ground: the {h} m roof plus the climb.",
+     "hi": "Haan, zameen se {y|~1} m: {h} m chhat plus chadhai."
+    },
+    "madad": [
+     {
+      "en": "Is the flag measured from the roof or the ground?",
+      "hi": "Jhanda chhat se naap rahe ho ya zameen se?"
+     },
+     {
+      "en": "While climbing, the average speed is {v0}/2.",
+      "hi": "Chadhte waqt average speed {v0}/2 hai."
+     },
+     {
+      "en": "Climb = {v0}² ÷ 20; then add {h}.",
+      "hi": "Chadhai = {v0}² ÷ 20; phir {h} jodo."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k16",
+   "naam": {
+    "en": "When does the ball reach the ground?",
+    "hi": "Ball zameen par kab aayegi?"
+   },
+   "maan": {
+    "h": {
+     "kya": {
+      "en": "roof height",
+      "hi": "chhat ki height"
+     },
+     "ikai": "m",
+     "shuru": 25,
+     "badle": [
+      15,
+      40,
+      5
+     ]
+    },
+    "v0": {
+     "kya": {
+      "en": "throw speed",
+      "hi": "phenkne ki speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      25,
+      5
+     ]
+    },
+    "g": {
+     "kya": {
+      "en": "gravity",
+      "hi": "gravity"
+     },
+     "ikai": "m/s²",
+     "shuru": 10
+    },
+    "kab": {
+     "kya": {
+      "en": "moment asked",
+      "hi": "kis pal"
+     },
+     "ikai": "s",
+     "shuru": 2,
+     "badle": [
+      1,
+      3,
+      0.5
+     ]
+    }
+   },
+   "halat": {
+    "y": "h",
+    "v": "v0"
+   },
+   "chaal": [
+    {
+     "id": "udaan",
+     "dar": {
+      "y": "v",
+      "v": "-g"
+     }
+    }
+   ],
+   "ruko": [
+    {
+     "id": "zameen",
+     "jab": "-y"
+    }
+   ],
+   "had": "max(0.01, alarm)",
+   "gawaah": [
+    {
+     "kya": "t",
+     "kitna": 5,
+     "kahan": "2.4-k16 line 8",
+     "maan": {
+      "h": 25,
+      "v0": 20,
+      "alarm": 6
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "do-guna",
+     "badlo": {
+      "h": "0"
+     },
+     "kahe": {
+      "en": "You took twice the climb time. That brings it only back to the roof; the ground is {h} m lower.",
+      "hi": "Tumne chadhai ka time do guna liya. Usse ball sirf chhat tak lauti; zameen {h} m aur neeche hai."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "maidan",
+    "haath": {
+     "naam": "alarm",
+     "kya": {
+      "en": "alarm",
+      "hi": "alarm"
+     },
+     "ikai": "s",
+     "se": 0,
+     "tak": 10
+    },
+    "lakshya": "agar(zameen, alarm - t, -y)",
+    "cheezein": [
+     {
+      "naam": "Oonchai",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 75,
+       "kadam": 10,
+       "ank": 1,
+       "khadi": 1,
+       "zameen": 0,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Ball",
+      "card": "naap.bindu",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "y",
+       "naam": "ball"
+      }
+     },
+     {
+      "naam": "Chhat",
+      "card": "naap.nishan",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "h",
+       "naam": "roof",
+       "ank": 1
+      }
+     },
+     {
+      "naam": "Ghadi",
+      "card": "naap.ghadi",
+      "maan": {
+       "pal": "t",
+       "chakkar": 10
+      }
+     }
+    ],
+    "kahe": {
+     "en": "From a {h} m roof the ball goes up at {v0} m/s. Set the alarm for its landing.",
+     "hi": "{h} m chhat se ball {v0} m/s se upar gayi. Alarm us pal rakho jab woh zameen chhooye."
+    },
+    "kam": {
+     "en": "The alarm rang with the ball still {y|~1} m up.",
+     "hi": "Alarm baja, ball abhi {y|~1} m upar thi."
+    },
+    "zyada": {
+     "en": "The ball landed at {t|~1} s, before the alarm.",
+     "hi": "Ball {t|~1} s par alarm se pehle gir gayi."
+    },
+    "jeet": {
+     "en": "Yes, {t|~1} s: more than twice the climb, as the ground is {h} m below the roof.",
+     "hi": "Haan, {t|~1} s: chadhai ke do guna se zyada, kyunki zameen chhat se {h} m neeche hai."
+    },
+    "madad": [
+     {
+      "en": "Where is the ball when its speed is {v0} m/s again?",
+      "hi": "Jab speed phir {v0} m/s ho, ball kahan hai?"
+     },
+     {
+      "en": "After it passes the roof, {h} m are still left to fall.",
+      "hi": "Chhat paar karne ke baad bhi {h} m girna baaki hai."
+     }
+    ]
+   },
+   "graph": {
+    "x": {
+     "naam": {
+      "en": "time",
+      "hi": "time"
+     },
+     "ikai": "s",
+     "kis": "kab"
+    },
+    "y": {
+     "naam": {
+      "en": "height",
+      "hi": "height"
+     },
+     "ikai": "m",
+     "kya": "y"
+    },
+    "maan": {
+     "alarm": "kab"
+    },
+    "jaana": [
+     {
+      "x": "0",
+      "y": "h"
+     },
+     {
+      "x": "2 * v0 / g",
+      "y": "h"
+     }
+    ],
+    "kahe": {
+     "en": "How high is the ball at {kab} s? Mark it.",
+     "hi": "{kab} s par ball kitni oonchi? Nishaan lagao."
+    },
+    "jeet": {
+     "en": "Yes, {y|~1} m. The curve crosses the roof line twice.",
+     "hi": "Haan, {y|~1} m. Curve chhat wali line ko do baar kaatti hai."
+    },
+    "madad": [
+     {
+      "en": "The curve is highest at {v0}/10 s.",
+      "hi": "Curve {v0}/10 s par sabse upar hai."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k18",
+   "naam": {
+    "en": "Stone or paper: which lands first?",
+    "hi": "Pathar ya kaagaz: pehle kaun?"
+   },
+   "maan": {
+    "H": {
+     "kya": {
+      "en": "drop height",
+      "hi": "girne ki height"
+     },
+     "ikai": "m",
+     "shuru": 5,
+     "badle": [
+      5,
+      20,
+      5
+     ]
+    },
+    "hawa": {
+     "kya": {
+      "en": "air in the room",
+      "hi": "kamre mein hawa"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "badle": [
+      0,
+      1,
+      1
+     ],
+     "shabd": {
+      "1": {
+       "en": "on",
+       "hi": "on"
+      },
+      "0": {
+       "en": "off",
+       "hi": "off"
+      }
+     }
+    },
+    "g": {
+     "kya": {
+      "en": "gravity",
+      "hi": "gravity"
+     },
+     "ikai": "m/s²",
+     "shuru": 9.8
+    },
+    "pehle": {
+     "kya": {
+      "en": "first to land",
+      "hi": "pehle girta"
+     },
+     "ikai": "",
+     "shuru": 0,
+     "shabd": {
+      "1": {
+       "en": "stone",
+       "hi": "pathar"
+      },
+      "0": {
+       "en": "together",
+       "hi": "saath"
+      },
+      "-1": {
+       "en": "paper",
+       "hi": "kaagaz"
+      }
+     }
+    }
+   },
+   "halat": {
+    "y1": 0,
+    "v1": 0,
+    "y2": 0,
+    "v2": 0
+   },
+   "chaal": [
+    {
+     "id": "girna",
+     "dar": {
+      "y1": "v1",
+      "v1": "-g + agar(pehle < -0.5, 0.6 * v1 * v1, 0)",
+      "y2": "v2",
+      "v2": "-g + agar(pehle > 0.5, 0.6 * v2 * v2, 0)"
+     }
+    }
+   ],
+   "ruko": [
+    {
+     "id": "farsh",
+     "jab": "-(H + max(y1, y2))"
+    }
+   ],
+   "had": "10",
+   "gawaah": [
+    {
+     "kya": "t",
+     "kitna": 1,
+     "kahan": "model: girti: kab x = −4.9 m",
+     "maan": {
+      "H": 4.9,
+      "hawa": 0,
+      "pehle": 0
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "bhaari-tez",
+     "badlo": {
+      "pehle": 1
+     },
+     "jab": "hawa < 0.5",
+     "kahan": "chunav",
+     "kahe": {
+      "en": "You said heavy falls faster. With no air both fall with one g and land together.",
+      "hi": "Tumne kaha bhaari tez girta hai. Hawa na ho to dono ek hi g se girte hain, saath girte hain."
+     }
+    },
+    {
+     "id": "halka-tez",
+     "badlo": {
+      "pehle": -1
+     },
+     "kahan": "chunav",
+     "kahe": {
+      "en": "You said the paper lands first. Air holds the paper back, not the stone.",
+      "hi": "Tumne kaha kaagaz pehle. Hawa kaagaz ko rokti hai, pathar ko nahi."
+     }
+    }
+   ],
+   "chunav": {
+    "jagah": "kamra",
+    "chunna": [
+     {
+      "naam": "pehle",
+      "kya": {
+       "en": "Which lands first?",
+       "hi": "Pehle kaun girta hai?"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "the stone",
+         "hi": "pathar"
+        }
+       },
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "both together",
+         "hi": "dono saath"
+        }
+       },
+       {
+        "maan": -1,
+        "kahe": {
+         "en": "the paper",
+         "hi": "kaagaz"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "pehle": "agar(hawa > 0.5, 1, 0)"
+    },
+    "cheezein": [
+     {
+      "naam": "Oonchai",
+      "card": "naap.rekha",
+      "maan": {
+       "se": -20,
+       "tak": 0,
+       "kadam": 5,
+       "ank": 1,
+       "khadi": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Pathar",
+      "card": "naap.bindu",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "y1",
+       "naam": "stone"
+      }
+     },
+     {
+      "naam": "Kaagaz",
+      "card": "naap.bindu",
+      "par": "Oonchai",
+      "maan": {
+       "maan": "y2",
+       "naam": "paper"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "A stone and an open paper drop from {H} m. Air is {hawa}. Which lands first?",
+     "hi": "Pathar aur khula kaagaz {H} m se chhode. Hawa {hawa} hai. Pehle kaun girta hai?"
+    },
+    "jeet": {
+     "en": "Yes! Only air holds the paper back; without air both fall with 9.8 m/s².",
+     "hi": "Haan! Sirf hawa kaagaz ko rokti hai; hawa na ho to dono 9.8 m/s² se girte hain."
+    },
+    "madad": [
+     {
+      "en": "Is the air on or off?",
+      "hi": "Hawa on hai ya off?"
+     },
+     {
+      "en": "Gravity gives everything the same g; only the air differs.",
+      "hi": "Gravity har cheez ko ek hi g deti hai; fark sirf hawa ka hai."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k21",
+   "naam": {
+    "en": "Where is the next flash?",
+    "hi": "Agli chhaap kahan?"
+   },
+   "maan": {
+    "tau": {
+     "kya": {
+      "en": "time between flashes",
+      "hi": "chhaapon ke beech time"
+     },
+     "ikai": "s",
+     "shuru": 1,
+     "badle": [
+      0.5,
+      1.5,
+      0.5
+     ]
+    },
+    "n": {
+     "kya": {
+      "en": "flash asked",
+      "hi": "kaunsi chhaap"
+     },
+     "ikai": "",
+     "shuru": 3,
+     "badle": [
+      2,
+      4,
+      1
+     ]
+    },
+    "g": {
+     "kya": {
+      "en": "gravity",
+      "hi": "gravity"
+     },
+     "ikai": "m/s²",
+     "shuru": 9.8
+    },
+    "barabar": {
+     "kya": {
+      "en": "same gap each time",
+      "hi": "har baar barabar gap"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "y": 0,
+    "v": 0
+   },
+   "chaal": [
+    {
+     "id": "girna",
+     "dar": {
+      "y": "agar(barabar, -g * tau / 2, v)",
+      "v": "-g"
+     }
+    }
+   ],
+   "had": "n * tau",
+   "theek": [
+    "g * n * n * tau * tau / 2 > 15"
+   ],
+   "gawaah": [
+    {
+     "kya": "y",
+     "kitna": -19.6,
+     "kahan": "model: girti: x at 2 s",
+     "maan": {
+      "tau": 1,
+      "n": 2,
+      "nishan": 19.6
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "barabar-gap",
+     "badlo": {
+      "barabar": 1
+     },
+     "kahe": {
+      "en": "You kept every gap equal. It speeds up, so the gaps grow: 1, 3, 5.",
+      "hi": "Tumne har gap barabar rakhi. Speed badhti hai, isliye gaps badhte hain: 1, 3, 5."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "mez",
+    "haath": {
+     "naam": "nishan",
+     "kya": {
+      "en": "mark below the start",
+      "hi": "shuru se neeche nishaan"
+     },
+     "ikai": "m",
+     "se": 0,
+     "tak": 180,
+     "par": "Gehrai"
+    },
+    "lakshya": "nishan + y",
+    "cheezein": [
+     {
+      "naam": "Gehrai",
+      "card": "naap.rekha",
+      "maan": {
+       "se": -180,
+       "tak": 0,
+       "kadam": 20,
+       "ank": 1,
+       "khadi": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Gend",
+      "card": "naap.bindu",
+      "par": "Gehrai",
+      "maan": {
+       "maan": "y",
+       "naam": "ball"
+      }
+     },
+     {
+      "naam": "Chhaap",
+      "card": "naap.raasta",
+      "par": "Gehrai",
+      "maan": {
+       "se": 0,
+       "tak": "n * tau",
+       "chhaap": "tau"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "A ball is let go, with a flash every {tau} s. Mark where flash {n} falls.",
+     "hi": "Gend chhodi, har {tau} s par chhaap. Chhaap number {n} kahan padegi, nishaan lagao."
+    },
+    "kam": {
+     "en": "The ball went below your mark, to {y|~1} m.",
+     "hi": "Gend nishaan ke neeche {y|~1} m tak gayi."
+    },
+    "zyada": {
+     "en": "The flash fell at {y|~1} m, above your mark.",
+     "hi": "Chhaap {y|~1} m par, nishaan se upar padi."
+    },
+    "jeet": {
+     "en": "Yes, {y|~1} m: the gaps grew as 1 : 3 : 5.",
+     "hi": "Haan, {y|~1} m: gaps 1 : 3 : 5 ki tarah badhe."
+    },
+    "madad": [
+     {
+      "en": "Look at the first gap.",
+      "hi": "Pehli gap dekho."
+     },
+     {
+      "en": "Each next gap is the next odd number times the first: 1, 3, 5, 7.",
+      "hi": "Har agli gap pehli ki agle odd guna: 1, 3, 5, 7."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k23",
+   "naam": {
+    "en": "How fast may the car come?",
+    "hi": "Gaadi kitni tez aa sakti hai?"
+   },
+   "maan": {
+    "a": {
+     "kya": {
+      "en": "speed lost each second",
+      "hi": "har second ghati speed"
+     },
+     "ikai": "m/s²",
+     "shuru": 5,
+     "badle": [
+      4,
+      8,
+      1
+     ]
+    },
+    "L": {
+     "kya": {
+      "en": "distance to the child",
+      "hi": "bachche tak distance"
+     },
+     "ikai": "m",
+     "shuru": 40,
+     "badle": [
+      30,
+      90,
+      10
+     ]
+    },
+    "v1": {
+     "kya": {
+      "en": "known speed",
+      "hi": "jaani hui speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      20,
+      5
+     ]
+    },
+    "puchh": {
+     "kya": {
+      "en": "speed asked",
+      "hi": "poochhi speed"
+     },
+     "ikai": "m/s",
+     "shuru": 30,
+     "badle": [
+      10,
+      30,
+      5
+     ]
+    }
+   },
+   "hisaab": {
+    "d1": "v1 * v1 / (2 * a)"
+   },
+   "halat": {
+    "x": 0,
+    "v": "v0"
+   },
+   "chaal": [
+    {
+     "id": "brake",
+     "dar": {
+      "x": "v",
+      "v": "-a"
+     },
+     "tak": "-v"
+    }
+   ],
+   "ruko": [
+    {
+     "id": "takkar",
+     "jab": "x - L"
+    }
+   ],
+   "had": "v0 / a + 1",
+   "theek": [
+    "d1 < L - 8"
+   ],
+   "gawaah": [
+    {
+     "kya": "x",
+     "kitna": 160,
+     "kahan": "2.4-k23 line 19",
+     "maan": {
+      "a": 5,
+      "L": 200,
+      "v1": 20,
+      "v0": 40
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "double-double",
+     "badlo": {
+      "a": "a * v0 / v1"
+     },
+     "kahe": {
+      "en": "You took twice the speed as twice the distance. Distance grows with the square of speed.",
+      "hi": "Tumne double speed par double distance socha. Distance speed ke square se badhti hai."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "sadak",
+    "haath": {
+     "naam": "v0",
+     "kya": {
+      "en": "speed at braking",
+      "hi": "brake ke pal ki speed"
+     },
+     "ikai": "m/s",
+     "se": 0,
+     "tak": 40
+    },
+    "lakshya": "x - (L - 3)",
+    "nahi": "takkar",
+    "cheezein": [
+     {
+      "naam": "Sadak",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 100,
+       "kadam": 10,
+       "ank": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Gaadi",
+      "card": "naap.gaadi",
+      "par": "Sadak",
+      "maan": {
+       "maan": "x",
+       "naam": "car"
+      }
+     },
+     {
+      "naam": "Bachcha",
+      "card": "roz.deewar",
+      "par": "Sadak",
+      "maan": {
+       "maan": "L",
+       "naam": "child"
+      }
+     },
+     {
+      "naam": "Rukna",
+      "card": "naap.patti",
+      "par": "Sadak",
+      "maan": {
+       "shuru": 0,
+       "lambai": "x",
+       "naam": "stopping distance",
+       "ikai": "m"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "At {v1} m/s this car stops in {d1|~1} m. The child is {L} m ahead: stop just before.",
+     "hi": "{v1} m/s par yeh gaadi {d1|~1} m mein rukti hai. Bachcha {L} m aage hai: theek pehle roko."
+    },
+    "kam": {
+     "en": "It stopped at {x|~1} m, far before the child: it could come faster.",
+     "hi": "Gaadi {x|~1} m par, bachche se kaafi pehle ruki: thoda tez aa sakti thi."
+    },
+    "zyada": {
+     "en": "The car reached the child: too fast.",
+     "hi": "Gaadi bachche tak pahunch gayi: bahut tez."
+    },
+    "jeet": {
+     "en": "Yes, stopped at {x|~1} m: distance grows as speed squared.",
+     "hi": "Haan, {x|~1} m par ruki: distance speed ke square se badhti hai."
+    },
+    "madad": [
+     {
+      "en": "Double the speed: how many times the distance?",
+      "hi": "Speed double karo to distance kitne guna?"
+     },
+     {
+      "en": "Distance ÷ {d1|~1} = (speed ÷ {v1})².",
+      "hi": "Distance ÷ {d1|~1} = (speed ÷ {v1})²."
+     }
+    ]
+   },
+   "graph": {
+    "x": {
+     "naam": {
+      "en": "speed",
+      "hi": "speed"
+     },
+     "ikai": "m/s",
+     "kis": "puchh"
+    },
+    "y": {
+     "naam": {
+      "en": "stopping distance",
+      "hi": "stopping distance"
+     },
+     "ikai": "m",
+     "kya": "x"
+    },
+    "maan": {
+     "v0": "puchh",
+     "L": "1000"
+    },
+    "jaana": [
+     {
+      "x": "v1",
+      "y": "d1"
+     }
+    ],
+    "kahe": {
+     "en": "Stopping distance at {puchh} m/s: mark it.",
+     "hi": "{puchh} m/s par stopping distance? Nishaan lagao."
+    },
+    "jeet": {
+     "en": "Yes, {x|~1} m. The curve bends upward: a parabola.",
+     "hi": "Haan, {x|~1} m. Curve upar ki taraf tez chadhti hai: parabola."
+    },
+    "madad": [
+     {
+      "en": "Compare with {d1|~1} m at {v1} m/s, using the square.",
+      "hi": "{v1} m/s par {d1|~1} m se square ka ratio lo."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "2.4-k27",
+   "naam": {
+    "en": "Where does the car really stop?",
+    "hi": "Gaadi asal mein kahan rukti hai?"
+   },
+   "maan": {
+    "v0": {
+     "kya": {
+      "en": "speed",
+      "hi": "speed"
+     },
+     "ikai": "m/s",
+     "shuru": 20,
+     "badle": [
+      10,
+      25,
+      5
+     ]
+    },
+    "a": {
+     "kya": {
+      "en": "speed lost each second",
+      "hi": "har second ghati speed"
+     },
+     "ikai": "m/s²",
+     "shuru": 5,
+     "badle": [
+      4,
+      8,
+      1
+     ]
+    },
+    "der": {
+     "kya": {
+      "en": "reaction time",
+      "hi": "reaction time"
+     },
+     "ikai": "s",
+     "shuru": 0.2,
+     "badle": [
+      0.2,
+      1.2,
+      0.2
+     ]
+    }
+   },
+   "halat": {
+    "x": 0,
+    "v": "v0"
+   },
+   "chaal": [
+    {
+     "id": "dekha",
+     "dar": {
+      "x": "v",
+      "v": "0"
+     },
+     "tak": "t - der"
+    },
+    {
+     "id": "brake",
+     "dar": {
+      "x": "v",
+      "v": "-a"
+     },
+     "tak": "-v"
+    }
+   ],
+   "had": "der + v0 / a + 1",
+   "gawaah": [
+    {
+     "kya": "x",
+     "kitna": 44,
+     "kahan": "2.4-k27 line 6",
+     "maan": {
+      "v0": 20,
+      "a": 5,
+      "der": 0.2,
+      "board": 44
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "sirf-brake",
+     "badlo": {
+      "der": 0
+     },
+     "kahe": {
+      "en": "You counted only the braking. During the reaction the car runs on at {v0} m/s.",
+      "hi": "Tumne sirf brake wali distance gini. Reaction ke time gaadi {v0} m/s par chalti rehti hai."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "sadak",
+    "haath": {
+     "naam": "board",
+     "kya": {
+      "en": "STOP board",
+      "hi": "STOP board"
+     },
+     "ikai": "m",
+     "se": 0,
+     "tak": 120,
+     "par": "Sadak"
+    },
+    "lakshya": "board - x",
+    "cheezein": [
+     {
+      "naam": "Sadak",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 120,
+       "kadam": 10,
+       "ank": 1,
+       "naam": "m"
+      }
+     },
+     {
+      "naam": "Gaadi",
+      "card": "naap.gaadi",
+      "par": "Sadak",
+      "maan": {
+       "maan": "x",
+       "naam": "car"
+      }
+     },
+     {
+      "naam": "Board",
+      "card": "roz.board",
+      "par": "Sadak",
+      "maan": {
+       "maan": "board",
+       "likha": "STOP"
+      }
+     },
+     {
+      "naam": "Reaction",
+      "card": "naap.patti",
+      "par": "Sadak",
+      "maan": {
+       "shuru": 0,
+       "lambai": "min(x, v0 * der)",
+       "naam": "reaction",
+       "ikai": "m"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "At {v0} m/s the driver sees a child and reacts in {der} s. Board where the car stops.",
+     "hi": "{v0} m/s par driver bachcha dekhta hai, reaction {der} s. Board wahan lagao jahan gaadi rukegi."
+    },
+    "kam": {
+     "en": "The car ran past the board, to {x|~1} m.",
+     "hi": "Gaadi board se aage {x|~1} m tak gayi."
+    },
+    "zyada": {
+     "en": "The car stopped at {x|~1} m, before the board.",
+     "hi": "Gaadi {x|~1} m par board se pehle ruki."
+    },
+    "jeet": {
+     "en": "Yes, {x|~1} m: the reaction distance plus the braking distance.",
+     "hi": "Haan, {x|~1} m: reaction ki distance plus brake ki distance."
+    },
+    "madad": [
+     {
+      "en": "Does the car slow while the driver reacts?",
+      "hi": "Reaction ke time gaadi dheemi hoti hai?"
+     },
+     {
+      "en": "Reaction part: {v0} × {der}. Then add the braking part.",
+      "hi": "Reaction hissa {v0} × {der}. Phir brake wala hissa jodo."
+     }
+    ]
+   }
+  }
+ ],
+ "bane": [
+  "2.4-k5",
+  "2.4-k6",
+  "2.4-k14",
+  "2.4-k16",
+  "2.4-k18",
+  "2.4-k21",
+  "2.4-k23",
+  "2.4-k27"
+ ],
+ "problems": []
+}
