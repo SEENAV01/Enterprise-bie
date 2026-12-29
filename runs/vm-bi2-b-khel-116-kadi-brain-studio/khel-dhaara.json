@@ -1,0 +1,367 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah kaun bharta hai",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k5",
+    "naam": "PS I ki khaali jagah kaun bharta hai",
+    "drishya": "the thylakoid membrane seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "yellow"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#7fb0ff"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "#2f6fdf"
+     }
+    },
+    "jagah": {
+     "pani": {
+      "naam": "Paani ke electron",
+      "kahan": "Lumen",
+      "roop": "a pale blue water space below PS II",
+      "hai": {
+       "e⁻": 12
+      }
+     },
+     "a2": {
+      "naam": "PS II acceptor",
+      "kahan": "PS II acceptor",
+      "roop": "a small dark acceptor knob atop PS II",
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700",
+      "roop": "a green reaction centre ring inside PS I",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "a1": {
+      "naam": "PS I acceptor",
+      "kahan": "PS I acceptor",
+      "roop": "a small bright acceptor knob high above PS I",
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "a wide pale green space above the membrane",
+      "hai": {
+       "NADP⁺": 6,
+       "H⁺": 6,
+       "NADPH": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large green protein block in the membrane",
+      "leta": {
+       "e⁻@pani": 1
+      },
+      "deta": {
+       "e⁻@a2": 1
+      },
+      "srot": "kitab: light excites P680 of PS II and its electron goes to the PS II acceptor"
+     },
+     {
+      "naam": "Kadi",
+      "kahan": "Cytochrome kadi",
+      "roop": "a sloping rail of small orange cytochromes",
+      "leta": {
+       "e⁻@a2": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k5 line 17"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a second large green protein block",
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@a1": 1
+      },
+      "srot": "kitab: light excites P700 of PS I and its electron goes to the PS I acceptor"
+     },
+     {
+      "naam": "NADP⁺ reductase",
+      "kahan": "NADP⁺ reductase",
+      "roop": "a small enzyme on the stroma face",
+      "leta": {
+       "e⁻@a1": 2,
+       "NADP⁺@stroma": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "NADPH@stroma": 1
+      },
+      "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "NADPH@stroma",
+      "hota": "badhta",
+      "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+     }
+    ],
+    "ruke": [
+     {
+      "band": "Kadi",
+      "ruka": [
+       "PS I",
+       "NADP⁺ reductase"
+      ],
+      "srot": "11.6-k10 line 3"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: the thylakoid membrane seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lumen: a pale blue water space below PS II (room for about 13 small balls, each as wide as a fiftieth of the picture)\n- Stroma: a wide pale green space above the membrane (room for about 13 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- PS II: a large green protein block in the membrane; it stands between and touches Lumen and PS II acceptor\n- Cytochrome kadi: a sloping rail of small orange cytochromes; it stands between and touches PS II acceptor and P700\n- PS I: a second large green protein block; it stands between and touches P700 and PS I acceptor\n- NADP⁺ reductase: a small enzyme on the stroma face; it stands between and touches PS I acceptor and Stroma\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- PS II acceptor: a small dark acceptor knob atop PS II; beside PS II and Cytochrome kadi\n- P700: a green reaction centre ring inside PS I; beside Cytochrome kadi and PS I\n- PS I acceptor: a small bright acceptor knob high above PS I; beside PS I and NADP⁺ reductase\nDO NOT paint: e⁻, NADP⁺, H⁺, NADPH, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho"
+    },
+    {
+     "kism": "rukega",
+     "band": "f4",
+     "sahi": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "kyun": {
+      "f1": "Pehle thoda chala, phir ruka. PS II ko khaali jagah chahiye (PS II acceptor). Jagah Kadi khaali karta tha, aur wahan kaam khud ruk gaya.",
+      "f2": "Pehle thoda chala, phir ruka. Kadi ko khaali jagah chahiye (P700). Jagah PS I khaali karta tha, aur wahan kaam khud ruk gaya.",
+      "f3": "Pehle thoda chala, phir ruka. PS I ko khaali jagah chahiye (PS I acceptor). Jagah NADP⁺ reductase khaali karta tha, jo band hai."
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "sahi": [
+      "f1"
+     ],
+     "nateeja": "e⁻ (Paani ke electron) jam gaye: unhe lene wala koi nahi. e⁻ (PS II acceptor) kam reh gaye: unhe dene wala koi nahi. Dono ke beech PS II hai."
+    },
+    {
+     "kism": "pakdo",
+     "band": "f4",
+     "sahi": [
+      "f4"
+     ],
+     "nateeja": "NADP⁺ (Stroma) aur H⁺ (Stroma) jam gaye: unhe lene wala koi nahi. NADPH (Stroma) kam reh gaye: unhe dene wala koi nahi. Dono ke beech NADP⁺ reductase hai."
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k10",
+   "naam": "Kadi band to kya rukta hai",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k10",
+    "naam": "Kadi band to kya rukta hai",
+    "drishya": "the thylakoid membrane of a weed's leaf seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "yellow"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#7fb0ff"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "#2f6fdf"
+     }
+    },
+    "jagah": {
+     "pani": {
+      "naam": "Paani ke electron",
+      "kahan": "Lumen",
+      "roop": "a pale blue water space below PS II",
+      "hai": {
+       "e⁻": 12
+      }
+     },
+     "a2": {
+      "naam": "PS II acceptor",
+      "kahan": "PS II acceptor",
+      "roop": "a small dark acceptor knob atop PS II",
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700",
+      "roop": "a green reaction centre ring inside PS I",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "a1": {
+      "naam": "PS I acceptor",
+      "kahan": "PS I acceptor",
+      "roop": "a small bright acceptor knob high above PS I",
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "a wide pale green space above the membrane",
+      "hai": {
+       "NADP⁺": 6,
+       "H⁺": 6,
+       "NADPH": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large green protein block in the membrane",
+      "leta": {
+       "e⁻@pani": 1
+      },
+      "deta": {
+       "e⁻@a2": 1
+      },
+      "srot": "kitab: light excites P680 of PS II and its electron goes to the PS II acceptor"
+     },
+     {
+      "naam": "Kadi",
+      "kahan": "Cytochrome kadi",
+      "roop": "a sloping rail of small orange cytochromes",
+      "leta": {
+       "e⁻@a2": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k10 line 2"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a second large green protein block",
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@a1": 1
+      },
+      "srot": "kitab: light excites P700 of PS I and its electron goes to the PS I acceptor"
+     },
+     {
+      "naam": "NADP⁺ reductase",
+      "kahan": "NADP⁺ reductase",
+      "roop": "a small enzyme on the stroma face",
+      "leta": {
+       "e⁻@a1": 2,
+       "NADP⁺@stroma": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "NADPH@stroma": 1
+      },
+      "srot": "11.6-k10 line 4"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "NADPH@stroma",
+      "hota": "badhta",
+      "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+     }
+    ],
+    "ruke": [
+     {
+      "band": "Kadi",
+      "ruka": [
+       "PS I",
+       "NADP⁺ reductase"
+      ],
+      "srot": "11.6-k10 line 3"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: the thylakoid membrane of a weed's leaf seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lumen: a pale blue water space below PS II (room for about 13 small balls, each as wide as a fiftieth of the picture)\n- Stroma: a wide pale green space above the membrane (room for about 13 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- PS II: a large green protein block in the membrane; it stands between and touches Lumen and PS II acceptor\n- Cytochrome kadi: a sloping rail of small orange cytochromes; it stands between and touches PS II acceptor and P700\n- PS I: a second large green protein block; it stands between and touches P700 and PS I acceptor\n- NADP⁺ reductase: a small enzyme on the stroma face; it stands between and touches PS I acceptor and Stroma\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- PS II acceptor: a small dark acceptor knob atop PS II; beside PS II and Cytochrome kadi\n- P700: a green reaction centre ring inside PS I; beside Cytochrome kadi and PS I\n- PS I acceptor: a small bright acceptor knob high above PS I; beside PS I and NADP⁺ reductase\nDO NOT paint: e⁻, NADP⁺, H⁺, NADPH, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho"
+    },
+    {
+     "kism": "rukega",
+     "band": "f4",
+     "sahi": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "kyun": {
+      "f1": "Pehle thoda chala, phir ruka. PS II ko khaali jagah chahiye (PS II acceptor). Jagah Kadi khaali karta tha, aur wahan kaam khud ruk gaya.",
+      "f2": "Pehle thoda chala, phir ruka. Kadi ko khaali jagah chahiye (P700). Jagah PS I khaali karta tha, aur wahan kaam khud ruk gaya.",
+      "f3": "Pehle thoda chala, phir ruka. PS I ko khaali jagah chahiye (PS I acceptor). Jagah NADP⁺ reductase khaali karta tha, jo band hai."
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "sahi": [
+      "f1"
+     ],
+     "nateeja": "e⁻ (Paani ke electron) jam gaye: unhe lene wala koi nahi. e⁻ (PS II acceptor) kam reh gaye: unhe dene wala koi nahi. Dono ke beech PS II hai."
+    },
+    {
+     "kism": "pakdo",
+     "band": "f4",
+     "sahi": [
+      "f4"
+     ],
+     "nateeja": "NADP⁺ (Stroma) aur H⁺ (Stroma) jam gaye: unhe lene wala koi nahi. NADPH (Stroma) kam reh gaye: unhe dene wala koi nahi. Dono ke beech NADP⁺ reductase hai."
+    }
+   ]
+  }
+ ]
+}

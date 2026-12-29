@@ -1,0 +1,453 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah kaun bharta hai",
+   "drishya": "the thylakoid membrane seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#7fb0ff"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#2f6fdf"
+    }
+   },
+   "jagah": {
+    "pani": {
+     "naam": "Paani ke electron",
+     "kahan": "Lumen",
+     "roop": "a pale blue water space below PS II",
+     "hai": {
+      "e⁻": 12
+     }
+    },
+    "a2": {
+     "naam": "PS II acceptor",
+     "kahan": "PS II acceptor",
+     "roop": "a small dark acceptor knob atop PS II",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a green reaction centre ring inside PS I",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "a1": {
+     "naam": "PS I acceptor",
+     "kahan": "PS I acceptor",
+     "roop": "a small bright acceptor knob high above PS I",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a wide pale green space above the membrane",
+     "hai": {
+      "NADP⁺": 6,
+      "H⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green protein block in the membrane",
+     "leta": {
+      "e⁻@pani": 1
+     },
+     "deta": {
+      "e⁻@a2": 1
+     },
+     "srot": "kitab: light excites P680 of PS II and its electron goes to the PS II acceptor"
+    },
+    {
+     "naam": "Kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a sloping rail of small orange cytochromes",
+     "leta": {
+      "e⁻@a2": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k5 line 17"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a second large green protein block",
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@a1": 1
+     },
+     "srot": "kitab: light excites P700 of PS I and its electron goes to the PS I acceptor"
+    },
+    {
+     "naam": "NADP⁺ reductase",
+     "kahan": "NADP⁺ reductase",
+     "roop": "a small enzyme on the stroma face",
+     "leta": {
+      "e⁻@a1": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Kadi",
+     "ruka": [
+      "PS I",
+      "NADP⁺ reductase"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ]
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.6-k9",
+   "naam": {
+    "en": "How many photons for NADPH?",
+    "hi": "NADPH ke liye kitne photon?"
+   },
+   "maan": {
+    "ne": {
+     "kya": {
+      "en": "NADPH wanted",
+      "hi": "NADPH chahiye"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "badle": [
+      1,
+      4,
+      1
+     ]
+    },
+    "ek": {
+     "kya": {
+      "en": "one push per electron",
+      "hi": "har electron ko ek dhakka"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "e": 0
+   },
+   "chaal": [
+    {
+     "id": "dhakke",
+     "dar": {
+      "e": "1 / agar(ek, 1, 2)"
+     }
+    }
+   ],
+   "had": "max(0.01, p)",
+   "gawaah": [
+    {
+     "kya": "p / (e / 2)",
+     "kitna": 4,
+     "kahan": "kitab: Z-scheme, at least 4 photons per NADPH, 2 at PS II and 2 at PS I",
+     "maan": {
+      "p": 4,
+      "ne": 1
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "ek-dhakka",
+     "badlo": {
+      "ek": 1
+     },
+     "kahe": {
+      "en": "You gave each electron one photon. It needs one at PS II and one at PS I.",
+      "hi": "Tumne har electron ko ek photon diya. Use PS II aur PS I dono par ek-ek chahiye."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "mez",
+    "haath": {
+     "naam": "p",
+     "kya": {
+      "en": "photons sent",
+      "hi": "bheje photon"
+     },
+     "ikai": "",
+     "se": 0,
+     "tak": 20
+    },
+    "lakshya": "floor(e + 0.001) - 2 * ne",
+    "cheezein": [
+     {
+      "naam": "Electron",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "floor(e + 0.001)",
+       "b": 0,
+       "naam1": "electrons",
+       "naam2": "",
+       "kul": 0,
+       "se": 0,
+       "tak": 10,
+       "ank": "chala",
+       "rang1": "gold"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Send just enough photons to make {ne} NADPH.",
+     "hi": "Itne photon bhejo ki {ne} NADPH ban jaaye."
+    },
+    "kam": {
+     "en": "Only {e|~1} electrons reached NADP⁺: too few photons.",
+     "hi": "Sirf {e|~1} electron NADP⁺ tak pahunche: photon kam pade."
+    },
+    "zyada": {
+     "en": "{e|~1} electrons came, more than needed: photons wasted.",
+     "hi": "{e|~1} electron aaye, zarurat se zyada: photon bekaar gaye."
+    },
+    "jeet": {
+     "en": "{e|~1} electrons, each pushed twice, make {ne} NADPH!",
+     "hi": "{e|~1} electron, har ek ko do dhakke: {ne} NADPH ban gaye!"
+    },
+    "madad": [
+     {
+      "en": "One NADPH needs two electrons.",
+      "hi": "Ek NADPH ko do electron chahiye."
+     },
+     {
+      "en": "Each electron is pushed at PS II and again at PS I.",
+      "hi": "Har electron PS II par uthta hai, phir PS I par dobara."
+     }
+    ]
+   },
+   "graph": {
+    "x": {
+     "naam": {
+      "en": "NADPH",
+      "hi": "NADPH"
+     },
+     "ikai": "",
+     "kis": "ne"
+    },
+    "y": {
+     "naam": {
+      "en": "photons",
+      "hi": "photons"
+     },
+     "ikai": "",
+     "kya": "4 * ne"
+    },
+    "jaana": [
+     {
+      "x": "1",
+      "y": "4"
+     }
+    ],
+    "kahe": {
+     "en": "Photons for {ne} NADPH: mark it.",
+     "hi": "{ne} NADPH ke liye kitne photon? Nishaan lagao."
+    },
+    "jeet": {
+     "en": "Yes, four photons for every NADPH.",
+     "hi": "Haan, har NADPH ko chaar photon."
+    },
+    "madad": [
+     {
+      "en": "Two electrons, two pushes each.",
+      "hi": "Do electron, har ek ko do dhakke."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k10",
+   "naam": "Kadi band to kya rukta hai",
+   "drishya": "the thylakoid membrane of a weed's leaf seen from the side as a clean lit band, left to right: PS II above the water side, the cytochrome chain as a sloping rail, PS I with its P700 ring, and the stroma with NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#7fb0ff"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#2f6fdf"
+    }
+   },
+   "jagah": {
+    "pani": {
+     "naam": "Paani ke electron",
+     "kahan": "Lumen",
+     "roop": "a pale blue water space below PS II",
+     "hai": {
+      "e⁻": 12
+     }
+    },
+    "a2": {
+     "naam": "PS II acceptor",
+     "kahan": "PS II acceptor",
+     "roop": "a small dark acceptor knob atop PS II",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a green reaction centre ring inside PS I",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "a1": {
+     "naam": "PS I acceptor",
+     "kahan": "PS I acceptor",
+     "roop": "a small bright acceptor knob high above PS I",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a wide pale green space above the membrane",
+     "hai": {
+      "NADP⁺": 6,
+      "H⁺": 6,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green protein block in the membrane",
+     "leta": {
+      "e⁻@pani": 1
+     },
+     "deta": {
+      "e⁻@a2": 1
+     },
+     "srot": "kitab: light excites P680 of PS II and its electron goes to the PS II acceptor"
+    },
+    {
+     "naam": "Kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a sloping rail of small orange cytochromes",
+     "leta": {
+      "e⁻@a2": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k10 line 2"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a second large green protein block",
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@a1": 1
+     },
+     "srot": "kitab: light excites P700 of PS I and its electron goes to the PS I acceptor"
+    },
+    {
+     "naam": "NADP⁺ reductase",
+     "kahan": "NADP⁺ reductase",
+     "roop": "a small enzyme on the stroma face",
+     "leta": {
+      "e⁻@a1": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6-k10 line 4"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "kitab: electrons from PS I reduce NADP⁺ to NADPH"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Kadi",
+     "ruka": [
+      "PS I",
+      "NADP⁺ reductase"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.6-k5",
+  "11.6-k10"
+ ],
+ "problems": [
+  "khel-h11-6f.json 11.6-k9: graph: maan: say what p is while the graph is asked (the hand is not on it there)"
+ ]
+}
