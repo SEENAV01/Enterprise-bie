@@ -12,7 +12,7 @@ Updated: 30 December 2026, 01:30 (Navin accepts the visual world of the living c
 - **The milk machine is seen at its work:** can, milk in the window, six packets on the belt, the crate, and a second man who carries it off.
 - **Two oxen no longer meet head on at the turn:** the most that two carts lie over each other in any run fell from 3.0 m to 0.9 m (for a tenth of a second, on two lanes). The check of the evening before had looked only at carts going the same way.
 - **Phones:** no button or panel lies over another at 844 × 390 or 390 × 844 in any step; the child touches a place first, then does the one thing that can be done there.
-- **Smoothness, tablet size (1480 × 924 at double density, software drawing on the cloud computer):** the way of one thing 21 → 34 and 18 → 40 pictures a second (grain, milk), step 2 21 → 49 and 27 → 49. On a real tablet the numbers will differ.
+- **Smoothness, tablet size (1480 × 924 at double density, software drawing on the cloud computer):** the way of one thing 26 → 35 and 24 → 45 pictures a second (grain, milk), step 2 30 → 52 and 27 → 49, the old page and the new one measured one after the other. On a real tablet the numbers will differ.
 - **Limits:** no voice; no child has played it; the slips are still Claude's. BIE keeps one machine that is seen at its work (it fills crates with packets); another trade needs its own.
 
 ## Earlier (29 December 2026, 21:02): a second living world from the same code
