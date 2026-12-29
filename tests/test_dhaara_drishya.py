@@ -161,14 +161,28 @@ class ALevel(unittest.TestCase):
         self.assertTrue(drops and all(min(mill.door(*w(u / 20)[:2]) for u in range(320) if w(u / 20)[2] > 0.5) < 0.6 for w in drops))
 
     def test_what_stands_before_the_level_is_cut_out_of_it(self):
-        try:
-            import cv2  # noqa: F401
-        except ImportError:
-            self.skipTest("no OpenCV here")
         whole, valve = dd.Jagah("lake", (30, 50), _box(5, 20, 55, 90)["poly"]), dd.Jagah("valve", (30, 60), _box(26, 50, 34, 70)["poly"])
         left = dd._kaato(whole, [valve])
         self.assertGreater(left.door(30, 34), 2)
         self.assertEqual((left.door(15, 34), left.door(30, 20)), (0, 0))
+
+
+class TheRims(unittest.TestCase):
+    def test_a_block_with_a_hole_and_two_that_touch_by_a_corner(self):
+        import numpy as np
+        mask = np.zeros((40, 60), bool)
+        mask[5:30, 10:50], mask[12:20, 20:30] = True, False
+        self.assertEqual({size: set(line) for size, line in dd._kinare(mask)}, {1000: {(10, 5), (50, 5), (50, 30), (10, 30)}, -80: {(20, 12), (30, 12), (30, 20), (20, 20)}})
+        mask = np.zeros((9, 9), bool)
+        mask[2:4, 2:4] = mask[4:6, 4:6] = True
+        self.assertEqual([size for size, _ in dd._kinare(mask)], [4, 4])
+
+    def test_a_slanted_side_is_a_side_and_not_a_stair(self):
+        import numpy as np
+        y, x = np.mgrid[0:200, 0:200]
+        (size, line), = dd._kinare((y > 20) & (x > 20) & (x + 2 * y < 300))
+        self.assertLess(len(line), 12)
+        self.assertAlmostEqual(size, int(((y > 20) & (x > 20) & (x + 2 * y < 300)).sum()))
 
 
 class NothingHereKnowsASubject(unittest.TestCase):

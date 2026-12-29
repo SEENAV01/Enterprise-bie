@@ -491,27 +491,68 @@ def _ghera(place: Jagah, n: int = 90) -> dict:
             "maan": {"sab": n, "upar": round(min(ys), 3), "neeche": round(max(ys), 3), "cx": round(place.beech()[0], 3), "cy": round(place.beech()[1], 3)}}
 
 
+def _kinare(mask) -> list:
+    """Every rim of what is lit in a mask, [(its area, its points)]: an outer rim's area is above zero, a hole's below. Each side between
+    a lit dot and a dark one is one step with the lit dot on its right; the steps are followed round, and what lies on one line is one side.
+    (Written here because the machines that hold BIE's gates have no OpenCV, and a picture must be the same on all of them.)"""
+    import numpy as np
+    lit = np.pad(mask, 1)
+    go = {}
+    for (dy, dx), (a, b) in {(-1, 0): ((0, 0), (1, 0)), (0, 1): ((1, 0), (1, 1)), (1, 0): ((1, 1), (0, 1)), (0, -1): ((0, 1), (0, 0))}.items():
+        for y, x in zip(*np.nonzero(lit & ~np.roll(lit, (-dy, -dx), (0, 1)))):
+            go.setdefault((int(x) - 1 + a[0], int(y) - 1 + a[1]), []).append((int(x) - 1 + b[0], int(y) - 1 + b[1]))
+    out = []
+    while go:
+        start = at = next(iter(go))
+        line, way = [], (0, 0)
+        while at in go:
+            ways = go[at]
+            k = max(range(len(ways)), key=lambda k: (ways[k][0] - at[0]) * -way[1] + (ways[k][1] - at[1]) * way[0]) if len(ways) > 1 else 0      # where two dots touch by a corner it keeps to its own
+            to = ways.pop(k)
+            if not ways:
+                del go[at]
+            line.append(at)
+            at, way = to, (to[0] - at[0], to[1] - at[1])
+            if at == start:
+                break
+        size = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(line, line[1:] + line[:1])) / 2
+        half = max(range(len(line)), key=lambda i: (line[i][0] - line[0][0]) ** 2 + (line[i][1] - line[0][1]) ** 2)
+        out.append((size, _seedha(line[:half + 1])[:-1] + _seedha(line[half:] + line[:1])[:-1]))
+    return out
+
+
+def _seedha(line: list, kam: float = 1.05) -> list:
+    """A line with every point left out that the line without it passes within ``kam`` of (dots): the mask's steps go, its corners stay."""
+    keep, todo = {0, len(line) - 1}, [(0, len(line) - 1)]
+    while todo:
+        a, b = todo.pop()
+        (x1, y1), (x2, y2) = line[a], line[b]
+        wide = math.hypot(x2 - x1, y2 - y1) or 1.0
+        far, k = max(((abs((x2 - x1) * (y1 - line[i][1]) - (x1 - line[i][0]) * (y2 - y1)) / wide if (x1, y1) != (x2, y2) else math.hypot(line[i][0] - x1, line[i][1] - y1), i) for i in range(a + 1, b)), default=(0, 0))
+        if far > kam:
+            keep.add(k)
+            todo += [(a, k), (k, b)]
+    return [line[i] for i in sorted(keep)]
+
+
 def _kaato(place: Jagah, fronts: list) -> Jagah:
     """A place without what stands before it: water that goes down goes down behind the valve, not over it."""
     fronts = [p for p in fronts if p is not place and sum(place.door(*q) == 0 for q in _bharo(p.poly)) > 3]
     if not fronts or not place.poly:
         return place
-    import cv2
     import numpy as np
+    from PIL import Image, ImageDraw
     per = 12.0                                           # dots of the mask in one of the player's units
-    dots = lambda poly: np.array([[(x + 5) * per, (y + 5) * per] for x, y in poly], dtype=np.int32)
-    mask = np.zeros((int((UNCHAI + 10) * per), int(110 * per)), np.uint8)
-    cv2.fillPoly(mask, [dots(place.poly)], 255)
-    for p in fronts:
-        cv2.fillPoly(mask, [dots(p.poly)], 0)
-    rims, inner = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    image = Image.new("1", (int(110 * per), int((UNCHAI + 10) * per)))
+    pen = ImageDraw.Draw(image)
+    for p, on in [(place, 1)] + [(p, 0) for p in fronts]:
+        pen.polygon([((x + 5) * per, (y + 5) * per) for x, y in p.poly], fill=on, outline=on)
+    rims = _kinare(np.array(image, dtype=bool))
     if not rims:
         return place
-    whole = max((i for i in range(len(rims)) if inner[0][i][3] < 0), key=lambda i: cv2.contourArea(rims[i]))
-    line = [tuple(q[0]) for q in rims[whole]]
-    for i in range(len(rims)):                            # a part wholly inside: its hole is joined to the rim by a cut no eye sees
-        if inner[0][i][3] == whole and cv2.contourArea(rims[i]) > 30:
-            hole = [tuple(q[0]) for q in rims[i]]
+    area, line = max(rims, key=lambda r: r[0])
+    for size, hole in rims:                               # a part wholly inside: its hole is joined to the rim by a cut no eye sees
+        if size < -30 and _andar(line, *hole[0]):
             a, b = min(((a, b) for a in range(len(line)) for b in range(len(hole))), key=lambda ab: (line[ab[0]][0] - hole[ab[1]][0]) ** 2 + (line[ab[0]][1] - hole[ab[1]][1]) ** 2)
             line = line[:a + 1] + hole[b:] + hole[:b + 1] + line[a:]
     out = Jagah(place.naam, (place.x, 0))
