@@ -42,6 +42,7 @@ DHAKKA = {"zyada": 1.45, "kam": 0.6}
 PULSE = 0.3                          # a push is as long as this part of the thing: shorter is not seen, longer has no front
 SABSE_LAMBA = 0.44                   # and no longer than this in the quickest thing the slip asks of: in helium the same push is three times as long as in air
 IKAI = {"lambai": "m", "tanaav": "N", "bhaar": "kg", "chaal": "m/s"}
+DOOR = 25.0                          # one stuff may be this many times as quick as another; beyond it both cannot be seen on one clock
 DER = 8                              # seconds on the screen
 MOTA = {"dori": None, "awaaz": 8.0, "garmi": 5.5}
 
@@ -205,14 +206,19 @@ def banao(p: dict) -> tuple:
         if hot <= low:
             raise ParchiError("sire: the left end is the hot one")
         model.update(sire=[{"kya": "bandha", "kitna": hot}, {"kya": "bandha", "kitna": low} if end["kya"] == "thanda" else {"kya": "khula"}], shuru={"kitna": low}, chuna=chuna + ["hisse.0.area"])
-        model["T"] = _garmi_samay(p, model, L)
         mark = 0.5 * L if end["kya"] == "thanda" else L
+        model["T"] = 1.0
+        model["T"] = _garmi_samay(model, [model["hisse"][0]], mark)
     else:
-        move = L / 90 if kya == "dori" else L * 1e-5
-        model.update(T=1.0, sire=[{"kya": "dhakka", "kitna": move, "der": 1.0}, {"kya": p["sire"][1]["kya"]}], chuna=chuna + ["sire.0.kitna", "sire.0.der", "T"])
+        model.update(T=1.0, sire=[{"kya": "dhakka", "kitna": L / 90, "der": 1.0}, {"kya": p["sire"][1]["kya"]}], chuna=chuna + ["sire.0.kitna", "sire.0.der", "T"])
         whole = _samay(model)
-        quick = min([whole, *[_samay(jaal.agar(model, b)) for b in (_badlo(p, model, q)[0] for q in asks) if not {"sire.1", "sire.0.kitna"} & set(b)]])
-        model["sire"][0]["der"] = min(PULSE * whole, SABSE_LAMBA * quick)
+        others = [(i, _samay(jaal.agar(model, b))) for i, b in enumerate((_badlo(p, model, q)[0] for q in asks), 1) if not {"sire.1", "sire.0.kitna"} & set(b)]
+        for i, t in others:
+            if max(t / whole, whole / t) > DOOR:
+                raise ParchiError(f"sawaal {i}: one of the two is {max(t / whole, whole / t):.0f} times as quick as the other: on one clock only one of them could be seen; change it less, or take a stuff nearer to it")
+        quick, slow = min([whole, *[t for _, t in others]]), max([whole, *[t for _, t in others]])
+        push = min(PULSE * whole, SABSE_LAMBA * quick)
+        model["sire"][0].update(der=push, kitna=L * (0.045 * push / slow if kya == "dori" else 1e-5))       # how far it is pushed is BIE's own and is enlarged anyway: small enough for the law to hold in the slowest of them
         model["T"] = (1.72 if any(q["dekho"] == "lautna" for q in asks) else 1.55) * whole
         if p.get("gawaah"):
             model["gawaah"] = [{"puch": {"kya": "raftaar", "se": 0.07 * L, "tak": 0.55 * L}, "kitna": _si(p["gawaah"]["chaal"], "chaal"), "srot": p["gawaah"]["srot"]}]
@@ -222,35 +228,35 @@ def banao(p: dict) -> tuple:
     out = []
     for i, q in enumerate(asks, 1):
         change, look, old = _badlo(p, model, q)
+        T = model["T"]
         if q["dekho"] == "garmi":
-            puch = {"kya": "matra", "kahan": mark, "t": model["T"]}
+            T = _garmi_samay(model, [model["hisse"][0], jaal.agar(model, change)["hisse"][0]], mark)
+            puch = {"kya": "matra", "kahan": mark, "t": T}
         elif q["dekho"] == "lautna":
             puch = {"kya": "sabse", "kahan": 0.5 * L, "t_se": 1.15 * whole}
         else:
             two = sorted(_samay(m) for m in (model, jaal.agar(model, change)))
-            puch = {"kya": "raftaar", "se": 0.05 * L, "tak": round(max(0.2, min(0.5, 0.8 * two[0] / two[1])), 3) * L}
+            far = round(max(0.2, min(0.5, 0.8 * two[0] / two[1])), 3)
+            puch = {"kya": "raftaar", "se": 0.05 * L, "tak": far * L}
+            T = max(model["T"], 1.1 * far * two[1] + 1.2 * model["sire"][0]["der"])        # until the slower one, too, has come to the second watcher
         try:
-            got = jaal.sawaal(model, change, puch)
+            got = jaal.sawaal(dict(model, T=T), change, puch)
         except jaal.Galat as exc:
             raise ParchiError(f"sawaal {i}: {exc}") from None
         if got["sahi"] != q["hoga"]:
             raise ParchiError(f"sawaal {i}: you believe {q['hoga']!r} ({q['srot']}); the run comes to {got['sahi']!r} ({got['pehle']:.3g} before, {got['baad']:.3g} after). One of the two is wrong: read the line again, then the measures")
-        out.append({"badlo": change, "puch": puch, "roop": look, "pehle_roop": old, **{k: q[k] for k in ("kya", "poochho", "vikalp", "wajah", "galat")}})
+        out.append({"badlo": change, "puch": puch, "roop": look, "pehle_roop": old, **({"T": T} if T != model["T"] else {}), **{k: q[k] for k in ("kya", "poochho", "vikalp", "wajah", "galat")}})
     return model, out
 
 
-def _garmi_samay(p: dict, model: dict, L: float) -> float:
-    """Until the quicker of the bars this slip speaks of has all but done what it will do at the place that is read: later all look alike,
-    earlier none has changed."""
-    stuffs = [p["cheez"]["kisse"], *[q["badlo"]["kisse"] for q in p["sawaal"] if "kisse" in q["badlo"]]]
-    rows = [padarth.naap(padarth.kaun(s, "garmi")) for s in stuffs]
-    quick = max(rows, key=lambda r: r["K"] / r["garmi_m3"])
-    slowest = L * L / (quick["K"] / quick["garmi_m3"])
-    m = dict(model, T=2 * slowest, hisse=[dict(model["hisse"][0], **quick)])
-    run, at = jaal.chalao(m), 0.5 * L if model["sire"][1]["kya"] == "bandha" else L
-    lo, hi = model["shuru"]["kitna"], run.u_par(at, 2 * slowest)
-    level = lo + 0.8 * (hi - lo)
-    return next(t for t, v in zip(run.t, run.samay_par(at)) if v >= level)
+def _garmi_samay(model: dict, bars: list, at: float) -> float:
+    """Until the quicker of these bars has all but done what it will do at the place that is read: later all look alike, earlier none has
+    changed. Each pair has its own time: copper warms in minutes, wood in days."""
+    quick = max(bars, key=lambda r: r["K"] / r["garmi_m3"])
+    whole = quick["tak"] ** 2 * quick["garmi_m3"] / quick["K"]
+    run = jaal.chalao(dict(model, T=2 * whole, hisse=[quick]))
+    lo, hi = model["shuru"]["kitna"], run.u_par(at, 2 * whole)
+    return next(t for t, v in zip(run.t, run.samay_par(at)) if v >= lo + 0.8 * (hi - lo))
 
 
 # ---- the game, and the picture ------------------------------------------------------------------------------------------

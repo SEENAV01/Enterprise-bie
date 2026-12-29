@@ -141,11 +141,11 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
     if roop == "dori" and mota:
         maan["mota"] = float(mota)
     if roop == "parat":                 # the bits go by the one scale; how brightly a crowd shines is each run's own, or a light gas, crowded little, would show nothing of its push
-        maan.update({"h": float(mota)} if mota else {}, gadha=round(min(3.0, max(1.0, PASS / (steep * k))), 3) if steep else 1)
+        maan.update({"h": float(mota)} if mota else {}, gadha=round(min(30.0, max(1.0, PASS / (steep * k))), 3) if steep else 1)
     if roop == "taap":
         wide = mota if isinstance(mota, list) else [mota or 6]
         ends = [e.get("kitna", 0) for e in model["sire"] if e["kya"] == "bandha"] + [(model.get("shuru") or {}).get("kitna", 0)]
-        maan.update(h1=float(wide[0]), h2=float(wide[-1]), jod=model["hisse"][0]["tak"] / L if len(model["hisse"]) > 1 else 2, kam=float(kad.get("kam", min(ends))), zyada=float(kad.get("zyada", max(max(ends), net["k"] * 9999))))
+        maan.update(h1=float(wide[0]), h2=float(wide[-1]), jod=model["hisse"][0]["tak"] / L if len(model["hisse"]) > 1 else 2, kam=float(kad.get("kam", min(ends))), zyada=float(kad.get("zyada", f"{max(max(ends), net['k'] * 9999):.9g}")))
         if dikhao.get("dhatu"):
             maan.update(thos=1, dhatu=str(dikhao["dhatu"]))
         if dikhao.get("upar"):

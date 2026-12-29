@@ -90,6 +90,25 @@ class TheSlip(unittest.TestCase):
             self.assertIsNone(got, word)
             self.assertTrue(any(word in x for x in found), (word, found))
 
+    def test_each_pair_runs_for_its_own_time_and_one_much_quicker_is_still_seen(self):
+        slip = kadhai()
+        slip["cheez"]["kisse"], slip["sawaal"] = "lakdi", [ask({"kisse": "copper"}, "garmi", "zyada"), ask({"kisse": "kaanch"}, "garmi", "zyada")]
+        self.assertEqual(jp.bina_tasveer(slip)[1], [])
+        model, asks = jp.banao(slip)
+        self.assertGreater(model["T"], 50 * asks[0]["T"])                      # wood alone takes days, beside copper a few minutes
+        slip = nali()
+        slip["sawaal"] = [ask({"kisse": "steel"}, "raftaar", "zyada")]
+        self.assertEqual(jp.bina_tasveer(slip)[1], [])
+        light = next(x for x in jk.banao(jp.form(slip))["runs"]["q1"] if x["naam"] == "Hawa")["maan"]["gadha"]
+        self.assertGreater(light, 8)                                            # crowded fifteen times less than air, lit as much more
+
+    def test_a_string_of_any_size_is_pushed_no_harder_than_the_law_allows(self):
+        for lamb, pull, mass in (("5 cm", "0.5 N", "2 kg"), ("1 km", "5000 N", "50 g"), ("30 cm", "60 N", "0.5 g")):
+            slip = dict(deepcopy(RASSI), cheez=dict(RASSI["cheez"], lambai=lamb, tanaav=pull, bhaar=mass))
+            n, m = float(pull.split()[0]), mass.split()
+            slip["sawaal"] = [ask({"tanaav": f"{n * 0.3} N"}, "raftaar", "kam"), ask({"bhaar": f"{float(m[0]) * 9} {m[1]}"}, "raftaar", "kam"), ask({"dhakka": "zyada"}, "raftaar", "wahi")]
+            self.assertEqual(jp.bina_tasveer(slip)[1], [], lamb)
+
     def test_a_number_bie_chose_is_never_to_be_written(self):
         model, _ = jp.banao(RASSI)
         self.assertFalse(jaal.likh_sakte(model, {"kya": "raftaar", "se": 0.6, "tak": 3.0}))

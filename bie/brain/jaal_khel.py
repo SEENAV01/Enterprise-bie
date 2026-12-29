@@ -10,7 +10,8 @@ Which choice is right is never written: ``jaal.sawaal`` runs both worlds and rea
 ``model`` (``saancha/jaal``), ``dikhao`` (``jaal_drishya``, one step), ``naam``, ``pehle`` (what is said of the first run), and ``sawaal``, each
 {"badlo": {path: value}, "kya": "Dori aur kas di", "poochho": the question, "puch": what is read of both runs, "vikalp": {"kam" | "wahi" |
 "zyada" | "ulta": the choice in words}, "wajah": why it is so, "galat": {each other choice: why not}, "roop": how the changed thing looks,
-where that is seen (a heavier string is thicker), "pehle_roop": how the old one looks beside it}. When it is the speed that is asked, both runs stop as the
+where that is seen (a heavier string is thicker), "pehle_roop": how the old one looks beside it, "T": how long
+these two run, when that is not the model's own time (copper warms in minutes, wood in days)}. When it is the speed that is asked, both runs stop as the
 faster one gets to the far end, so that what is left on the screen is the answer. A bar that warms (``roop`` "taap") stands under the one it is held against,
 in one fire and on one scale of light.
 
@@ -42,6 +43,14 @@ def _duniya(form: dict, model: dict, k: float | dict | None, look: dict) -> dict
     if k:
         how["bada"] = k if isinstance(k, dict) else {"k": k}
     return jd.drishya(model, how, form.get("world") or {}, jaancho=False)
+
+
+def _yahan(form: dict, q: dict) -> dict:
+    """The form as this one ask runs it: for its own time, when it has one."""
+    if not q.get("T"):
+        return form
+    T, look = float(q["T"]), form["dikhao"]
+    return dict(form, model=dict(form["model"], T=T), dikhao=dict(look, kadam=[dict(look["kadam"][0], tak=T)]))
 
 
 def _tak(form: dict, new: dict, puch: dict) -> dict:
@@ -113,13 +122,14 @@ def problems(form: dict) -> list:
         if gone:
             out.append(f"{who}: {', '.join(gone)} missing")
             continue
+        here = _yahan(form, q)
         try:
-            new = jaal.agar(form["model"], q["badlo"])
+            new = jaal.agar(here["model"], q["badlo"])
             bad = jaal.jaanch(new)
             if bad:
                 out.append(f"{who}: the changed thing: {bad[0]}")
                 continue
-            sahi = jaal.sawaal(form["model"], q["badlo"], q["puch"])["sahi"]
+            sahi = jaal.sawaal(here["model"], q["badlo"], q["puch"])["sahi"]
         except jaal.Galat as exc:
             out.append(f"{who}: {exc}")
             continue
@@ -131,8 +141,8 @@ def problems(form: dict) -> list:
         told = words(q["vikalp"][sahi]) & (words(q["kya"]) - set().union(*[words(v) for x, v in q["vikalp"].items() if x != sahi]))
         if told:
             out.append(f"{who}: the change's own words say the answer ({', '.join(sorted(told))})")
-        end, k = _tak(form, new, q["puch"]), _naap(form, new)
-        gap = _farq(_duniya(form, form["model"], k, end), _duniya(form, new, k, end), look["roop"])
+        end, k = _tak(here, new, q["puch"]), _naap(here, new)
+        gap = _farq(_duniya(here, here["model"], k, end), _duniya(here, new, k, end), look["roop"])
         if sahi != "wahi" and gap < FARQ:
             out.append(f"{who}: the two runs are at most {gap:.1f} of 100 apart; the child could not see it")
     return out
@@ -148,17 +158,18 @@ def banao(form: dict) -> dict:
     base = _duniya(form, form["model"], None, {})
     runs, kadam = {"": vastu.for_player({"cheezein": base["cheezein"]})}, [{"kism": "dekho", "bol": str(form.get("pehle") or "")}]
     for i, q in enumerate(form["sawaal"], 1):
-        new = jaal.agar(form["model"], q["badlo"])
+        here = _yahan(form, q)
+        new = jaal.agar(here["model"], q["badlo"])
         room = {"parat": float(look.get("mota") or 12) + 4.5, "taap": float(look.get("mota") or 6) * 1.3 + 0.9}.get(roop, 0.0)       # a way of bits, or a bar, over another is a crowd: the old world stands above
         up, down = {"parat": (room, 0.0), "taap": (room / 2, room / 2)}.get(roop, (0.0, 0.0))      # two bars share the one mouth of the fire
         apart, place = ({"kahan": _hat(look["kahan"], 100 * y / vastu.HIGH)} if y else {} for y in (-up, down))
-        end, k = _tak(form, new, q["puch"]), _naap(form, new)
-        old = _duniya(form, form["model"], k, dict(apart, nishaan={}, **dict(q.get("pehle_roop") or {}), **end))["cheezein"]
+        end, k = _tak(here, new, q["puch"]), _naap(here, new)
+        old = _duniya(here, here["model"], k, dict(apart, nishaan={}, **dict(q.get("pehle_roop") or {}), **end))["cheezein"]
         seen = dict(q.get("roop") or {})
-        now = _duniya(form, new, k, dict(place, **end, **dict(seen, nishaan=dict(look.get("nishaan") or {}, **(seen.get("nishaan") or {})))))["cheezein"]
+        now = _duniya(here, new, k, dict(place, **end, **dict(seen, nishaan=dict(look.get("nishaan") or {}, **(seen.get("nishaan") or {})))))["cheezein"]
         old = [dict(x, naam="Pehle", maan=dict(x["maan"], **FEEKA[roop])) for x in old if x["card"] == jd.ROOP[roop]]
         runs[f"q{i}"] = vastu.for_player({"cheezein": [now[0], *old, *now[1:]]})
-        kadam.append({"kism": "badlo", "run": f"q{i}", "sahi": jaal.sawaal(form["model"], q["badlo"], q["puch"])["sahi"],
+        kadam.append({"kism": "badlo", "run": f"q{i}", "sahi": jaal.sawaal(here["model"], q["badlo"], q["puch"])["sahi"],
                       **{x: q[x] for x in ("kya", "poochho", "vikalp", "wajah", "galat")}})
     return {"schema": SCHEMA, "naam": str(form.get("naam") or ""), "tasveer": (form.get("world") or {}).get("picture") or "", "ghadi": jd.GHADI, "U": U, "runs": runs, "kadam": kadam}
 
