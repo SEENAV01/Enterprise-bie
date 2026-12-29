@@ -84,7 +84,8 @@ STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub
           "free",   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
           "scenes",   # the scene planner (Navin, 1 December 2026): bie/brain/dikhana.py, a plan.json for the films stage
           "student",  # the AI student (design v2, padav 2a): bie/brain/studio_student.py, STUDENT.md
-          "reviewer")  # the blind second reviewer of a script (design v2, padav 2a): REVIEW.md
+          "reviewer",  # the blind second reviewer of a script (design v2, padav 2a): REVIEW.md
+          "tasveer")  # the games that need a picture of their own (29 December 2026): tools/vm_khel_tasveer.py
 # Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
 # E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
 # 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
@@ -1621,8 +1622,11 @@ def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
             source_hash, page_count, pages = load((read or read_pdf)(args.source), args.pages or None, with_images=False)
             summary.update(source_sha256=source_hash, page_count=page_count, pages_read=[p.number for p in pages])
         if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free", "scenes", "student",
-                          "reviewer"):
-            if args.stage in ("student", "reviewer"):
+                          "reviewer", "tasveer"):
+            if args.stage == "tasveer":
+                import vm_khel_tasveer
+                vm_khel_tasveer.run(args, client, model, out, summary)
+            elif args.stage in ("student", "reviewer"):
                 review_layers(args, client, model, out, summary)
             elif args.stage == "free":
                 import vm_free_film
@@ -1714,7 +1718,7 @@ def main(argv=None):
     if args.stage == "pyq" and not (args.source and args.pyqs):
         parser.error("--source and --pyqs are needed for pyq")
     if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free", "scenes", "student",
-                      "reviewer") and not args.from_run:
+                      "reviewer", "tasveer") and not args.from_run:
         parser.error(f"--from-run is needed for {args.stage}")
     summary = run(args)
     print(json.dumps({k: summary.get(k) for k in ("status", "questions", "coverage", "voice", "error")}, ensure_ascii=False))

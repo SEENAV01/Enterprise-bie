@@ -34,8 +34,23 @@ DHWANI = {
     "aluminium": {"naam": "Aluminium", "Y": 7.0e10, "ghanatva": 2700.0, "chaal": 5000.0, "srot": METAL},
     "steel": {"naam": "Steel", "Y": 2.0e11, "ghanatva": 7900.0, "chaal": 5000.0, "srot": METAL},
 }
+OSX = "OpenStax, University Physics vol. 1, table 6.1 (approximate coefficients of friction)"
+FARSH = {     # what stands on what: pakad (the grip before a slip), ghisav (during it); roop: what is looked across, what the ground is close by, what is far behind it, in English, for its picture
+    "sookhi sadak": {"naam": "Sookhi sadak", "pakad": 1.0, "ghisav": 0.7, "roop": ("an empty asphalt village road in India on a clear morning", "plain grey dry asphalt", "green fields, a few trees, a pale sky filling the upper half"), "srot": [f"{OSX}: rubber on dry concrete"]},
+    "geeli sadak": {"naam": "Geeli sadak", "pakad": 0.6, "ghisav": 0.4, "roop": ("an empty asphalt village road in India just after rain", "dark wet asphalt with a thin film of water that shines a little", "green fields, a few trees, a grey sky filling the upper half"), "srot": [f"{OSX}: rubber on wet concrete, 0.5 to 0.7 and 0.3 to 0.5: the middle is used"]},
+    "lakdi ka farsh": {"naam": "Lakdi ka farsh", "pakad": 0.9, "ghisav": 0.7, "roop": ("the empty wooden floor of a large school hall", "plain polished wooden boards", "a plain light wall and a few tall windows filling the upper half"), "srot": [f"{OSX}: shoes on wood"]},
+    "barf": {"naam": "Barf", "pakad": 0.1, "ghisav": 0.05, "roop": ("a wide frozen lake in the mountains on a cloudy morning", "smooth white-blue ice with a little frost on it", "snowy slopes and a pale sky filling the upper half"), "srot": [f"{OSX}: shoes on ice", "Hsu et al. 2015 measured 0.08 on wet ice and 0.20 on dry"]},
+    "bilkul chikni barf": {"naam": "Bilkul chikni barf", "pakad": 0.0, "ghisav": 0.0, "roop": ("a wide frozen lake in the mountains on a clear morning", "smooth pale blue glassy ice with a few fine cracks", "snowy slopes and a pale sky filling the upper half"), "srot": ["chosen: no friction at all, as a law is thought through to its end; no real ice is so"]},
+}
+RAGAD = {"lakdi": (0.5, 0.3), "dhaatu": (0.5, 0.3)}      # a thing of this on a floor: OpenStax, the same table: wood on wood, metal on wood
 AUR_NAAM = {"tamba": "copper", "taamba": "copper", "iron": "loha", "wood": "lakdi", "glass": "kaanch", "brass": "peetal", "silver": "chaandi", "lead": "seesa", "air": "hawa",
             "water": "paani", "carbon dioxide": "co2", "co₂": "co2", "aluminum": "aluminium"}
+
+
+def farsh(naam: str) -> dict | None:
+    """The ground of this name, or None when BIE has no checked number for it."""
+    row = FARSH.get(str(naam or "").strip().lower())
+    return None if row is None else dict(row, id=str(naam).strip().lower())
 
 
 def kaun(naam: str, kaam: str) -> dict | None:

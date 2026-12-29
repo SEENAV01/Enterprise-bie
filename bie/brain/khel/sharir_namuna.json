@@ -1,0 +1,34 @@
+{
+ "schema": "bie.sharir-parchi/1",
+ "point": "namuna",
+ "naam": "Bhaari sandook",
+ "kaun": "ladka",
+ "karta": "dhakelta",
+ "zameen": "sookhi sadak",
+ "cheez": {"naam": "Sandook", "vazan": "18 kg", "kisse": "lakdi", "chuna": true},
+ "pehle": "Dev sandook ko dhakel kar le jaata hai. Haath ke teer aur pair ke teer, dono dekho.",
+ "sawaal": [
+  {
+   "badlo": {"zameen": "bilkul chikni barf"},
+   "kya": "Ab Dev ke pair bilkul chikni barf par hain. Sandook wahi, haath wahi",
+   "poochho": "Sandook ka kya hoga?",
+   "dekho": "cheez",
+   "hoga": "nahi",
+   "srot": "namuna line 2",
+   "vikalp": {"zyada": "Aur aasaani se jaayega", "wahi": "Utna hi jaayega", "nahi": "Hilega hi nahi"},
+   "wajah": "Sandook ko utna hi zor milta hai jitna zameen Dev ke pair ko deti hai. Pair phisle, to haath mein zor bacha hi nahi.",
+   "galat": {"zyada": "Barf Dev ke pair ke neeche hai, sandook ke neeche nahi.", "wahi": "Haath wahi hain, par haath ka zor pair ke neeche ki zameen se aata hai."}
+  },
+  {
+   "badlo": {"vazan": "30 kg"},
+   "kya": "Sandook mein kitaabein bhar di: ab woh bhaari hai",
+   "poochho": "Teen kadam mein sandook kitni door jaayega?",
+   "dekho": "cheez",
+   "hoga": "wahi",
+   "srot": "namuna line 3",
+   "vikalp": {"kam": "Kam door", "wahi": "Utni hi door"},
+   "wajah": "Sadak ki pakad mazboot hai, isliye Dev pair se zyada zor laga paata hai: teer lambe hue, door wahi rahi.",
+   "galat": {"kam": "Bhaari cheez ko zyada zor chahiye, aur sadak woh zor de deti hai."}
+  }
+ ]
+}

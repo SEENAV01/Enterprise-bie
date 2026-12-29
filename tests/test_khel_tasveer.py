@@ -66,5 +66,38 @@ class ThePicture(unittest.TestCase):
         self.assertNotIn("jaal.dhakka", files["khel-jaal.html"])
 
 
+class TheKinds(unittest.TestCase):
+    TABLE = json.loads((ROOT / "bie/brain/khel/pehchaan_namuna.json").read_text(encoding="utf-8"))
+    THEEK = {"Cheeni": [25, 25], "Namak": [75, 25], "Meetha soda": [25, 75], "Maida": [75, 75]}
+
+    def go(self, points):
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out, orders = Path(tmp) / "run", Path(tmp) / "out", []
+            run.mkdir()
+            (run / "khel-pehchaan.json").write_text(json.dumps({"khel": [{"parchi": self.TABLE}]}), encoding="utf-8")
+
+            def draw(pid, order):
+                orders.append((pid, order))
+                path = Path(tmp) / f"{pid}.png"
+                Image.new("RGB", (640, 360), (190, 180, 160)).save(path)
+                return path
+            got = kt.banao(run, out, draw, lambda path, names: points.pop(0), areas=lambda image, at: {})
+            return got, orders, (out / "khel-pehchaan.html").read_text(encoding="utf-8") if (out / "khel-pehchaan.html").exists() else ""
+
+    def test_each_kind_gets_its_quarter(self):
+        got, orders, page = self.go([self.THEEK])
+        self.assertEqual((got["bane"], len(orders), got["khel"][0]["phir"]), (1, 1, []))
+        self.assertEqual(page.count("data:image/jpeg"), 4)
+
+    def test_a_quarter_that_shows_another_kind_is_ordered_again_by_name(self):
+        turned = dict(self.THEEK, Cheeni=[75, 25], Namak=[25, 25])
+        got, orders, _ = self.go([turned, self.THEEK])
+        self.assertEqual((got["bane"], len(orders)), (1, 2))
+        self.assertIn("the top left quarter does not show a small heap of fine white powdered sugar", orders[1][1])
+        got, orders, page = self.go([turned, {k: v for k, v in self.THEEK.items() if k != "Maida"}])
+        self.assertEqual((got["bane"], got["khel"][0]["phir"], page), (0, ["pehchaan-1-1"], ""))
+        self.assertIn("bottom right quarter does not show", got["khel"][0]["problems"][0])
+
+
 if __name__ == "__main__":
     unittest.main()

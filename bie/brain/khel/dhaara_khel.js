@@ -25,7 +25,7 @@
       if (S.k.kism === 'pakdo' && phase !== 'khula') m.band = 0;                          // nobody says which one is shut
       thPaint({g: h.g, C: h.C, now: m}, thDraw(h.C, thEnv(h.C, m, h.fn, REDUCED ? 0 : now, false))); } }
   function chalo(id, then) { if (run !== id) lagao(id); u = 0; playing = true; last = performance.now(); after = then; $('chalao').disabled = true; }
-  function tick(now) { if (S) { if (playing) { u = Math.min(S.g.U, u + (now - last) / 1000 * (window.TEZ || 1)); last = now; }
+  function tick(now) { if (S) { if (playing) { u = Math.min(S.g.U, u + Math.max(0, now - last) / 1000 * (window.TEZ || 1)); last = now; }
       paint(); if (playing && u >= S.g.U) { playing = false; $('chalao').disabled = false; const f = after; after = null; if (f) f(); } } requestAnimationFrame(tick); }
 
   // ---- what the child has touched

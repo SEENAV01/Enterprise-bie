@@ -10,7 +10,8 @@ Published: ``khel-parchi.json`` (every slip, or why that point's move is not thi
 ``khel-duniya.html``, the games that passed, playable. A point that is a chain (one part hands on to the next) is answered by another slip
 (``bie.brain.dhaara_parchi``): its model, its asks and the order for its picture are kept in ``khel-dhaara.json``. A push or heat going through one thing (a string,
 the air, a bar) is answered by a third (``bie.brain.jaal_parchi``), kept in ``khel-jaal.json``. Kinds that must be told apart are
-answered by a table of kinds and features (``bie.brain.saancha.pehchaan``), kept in ``khel-pehchaan.json``. He is told of these two only when a point asks for such a thing. A point whose move is sorting, joining or drawing a way is not forced
+answered by a table of kinds and features (``bie.brain.saancha.pehchaan``), kept in ``khel-pehchaan.json``. Friction and pushing by one's own
+feet are shown by a person who walks, stops, pushes or jumps (``bie.brain.sharir_parchi``), kept in ``khel-sharir.json``. He is told of these three only when a point asks for such a thing. A point whose move is sorting, joining or drawing a way is not forced
 into this game; it is named with its move, so that the count says which engine is missing most.
 """
 from __future__ import annotations
@@ -87,7 +88,7 @@ SCENE CARDS (say never where a thing stands or how wide it is; at most one numbe
 {cards}
 
 {dhaara}
-{jaal}{pehchaan}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
+{jaal}{pehchaan}{sharir}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
 when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
 
 EXAMPLES, of other chapters: one with duniya and graph, one with chunav. Learn how they think, never copy:
@@ -145,6 +146,20 @@ would be were one feature other; every answer and every reason is read from the 
 EXAMPLE, of no chapter: {example}
 
 """
+SHARIR = """A PERSON WHO PUSHES THE GROUND. When the point is friction, the push back (the third law) or what takes a walker ahead, a formula with an arrow teaches the formula. Show a PERSON
+instead, for that teaching point: he walks, stops, pushes a thing or jumps, ONE thing is changed (the ground, the weight, where the foot is put), the child guesses, and both go side by side.
+How far he gets is written nowhere: code makes every joint and works out the rest from what the ground gives him.
+{{"schema": "bie.sharir-parchi/1", "point", "naam": "<a few words>", "kaun": "ladka" | "ladki", "karta": "chalta" (three steps) | "rukta" (comes walking, stops on one foot) | "dhakelta" (pushes a
+   thing along) | "koodta" (straight up), "zameen": "<one of: {farsh}; the friction is BIE's>",
+ "cheez": {{"naam", "vazan": "<with kg>", "kisse": {kisse}, "srot" or "chuna": true}} only for dhakelta, "pehle": "<said before the first run>",
+ "sawaal": [{{"badlo": {{ONE of "zameen": "<another>" (under his feet only), "pair": "neeche" (rukta: his foot comes down under him, not ahead), "vazan": "30 kg"}}, "kya": "<the change, in words that do not
+   tell the answer>", "poochho", "dekho": "aage" | "gira" | "cheez" (how far the thing goes) | "upar", "hoga": what the source says happens: "nahi" (not at all), "kam", "wahi", "zyada" or "gira",
+   "srot": "<the line that says so>", "vikalp": {{two or three of those five: "<the choice in words>"}}, "wajah": "<why, by who pushes whom>", "galat": {{each other choice: "<why it is not so>"}}}}]}}
+One to three asks. The person is Dev (ladka) or Asha (ladki). srot as above. "bilkul chikni barf" has no friction at all; on real "barf" he does get on, and slides past. If the run does not do what hoga says, code tells you both.
+EXAMPLE, of no chapter: {example}
+
+"""
+SHARIR_KI_BAAT = re.compile(r"(?i)\b(?:friction\w*|gharshan\w*|ragad\w*|phisal\w*|slip(?:s|ped|ping|pery)?|third law|teesr[ae] niyam|action[- ]reaction|locomotion|walk(?:s|ed|ing|er)?|koodn?[aei]\w*|jump\w*)\b|घर्षण|रगड़|फिसल|तीसरा नियम|कूद")
 FARQ_KI_BAAT = re.compile(r'"chaal":"chhaanto"|(?i:\b(?:farq|antar|prakaar|kism(?:on|ein)?|types?|parivaar|differences?|differ|classif\w*|classes|groups?|kingdoms?|phyl(?:um|a))\b)|अंतर|प्रकार|वर्ग')
 JAAL_KI_BAAT = re.compile(r"(?i)\b(?:lehar\w*|leher\w*|tarang\w*|waves?|pulse\w*|awaa?z\w*|dhwani|sound|goonj|echo|vibrat\w*|kampan|conduct\w*|chaalak\w*|kuchaalak|garmi|ooshma|ushma|heat)\b|लहर|तरंग|आवाज|ध्वनि|ऊष्मा|गर्मी|चालक")
 
@@ -195,17 +210,23 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     if FARQ_KI_BAAT.search(said):
         table = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "pehchaan_namuna.json").read_text(encoding="utf-8"))
         pehchaan = PEHCHAAN.format(example=json.dumps(table, ensure_ascii=False, separators=(",", ":")))
-    return TASK.format(jaal=jaal, pehchaan=pehchaan, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    sharir = ""
+    if SHARIR_KI_BAAT.search(said):
+        body = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "sharir_namuna.json").read_text(encoding="utf-8"))
+        sharir = SHARIR.format(farsh=", ".join(padarth.FARSH), kisse=" | ".join(f'"{k}"' for k in padarth.RAGAD), example=json.dumps(body, ensure_ascii=False, separators=(",", ":")))
+    return TASK.format(jaal=jaal, pehchaan=pehchaan, sharir=sharir, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 
 def _one(job: tuple) -> tuple:
-    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, pehchaan_khel
+    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, pehchaan_khel, sharir_parchi
     slip, points = job
     try:
         if slip.get("schema") == pehchaan_khel.ph.SCHEMA:
             return pehchaan_khel.bina_tasveer(slip, points)
+        if slip.get("schema") == sharir_parchi.SCHEMA:
+            return sharir_parchi.bina_tasveer(slip, points)
         if slip.get("schema") == jaal_parchi.SCHEMA:
             return jaal_parchi.bina_tasveer(slip, points)
         if slip.get("schema") == dhaara_parchi.SCHEMA:
@@ -262,7 +283,7 @@ def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
 def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=()) -> dict:
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
     ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
-    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi
+    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, sharir_parchi
     from bie.brain.saancha import pehchaan
     rows = rows_of(thought, points, texts, only)
     if not rows:
@@ -281,13 +302,13 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
             moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
     (work / "khel-parchi.json").write_text(json.dumps({"schema": "bie.khel-parchi-heading/1", "khel": entries, "bane": list(forms), "problems": found}, ensure_ascii=False, indent=1), encoding="utf-8")
     aside = {}
-    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
+    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan), ("sharir", sharir_parchi)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
         aside[name] = [f for f in forms.values() if f.get("schema") == kind.SCHEMA]
         if name == "dhaara" and len(aside[name]) > 1:     # one chain for two points is one game and one picture
             aside[name] = [dict(dhaara_parchi.bina_tasveer(p)[0], points=p.get("points") or [p.get("point")]) for p in dhaara_parchi.ek_jaise([f["parchi"] for f in aside[name]])]
         if aside[name]:
             (work / f"khel-{name}.json").write_text(json.dumps({"schema": f"bie.{name}-parchi-heading/1", "khel": aside[name]}, ensure_ascii=False, indent=1), encoding="utf-8")
-    worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA)]
+    worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA, sharir_parchi.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
     return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}

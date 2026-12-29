@@ -1,15 +1,17 @@
 """A slip's picture, and its game on it (29 December 2026).
 
-Two of BIE's games need a picture that works, not one that only shows: a chain (``dhaara_parchi``) and a push or heat going through one
+Kinds that are told apart (``saancha/pehchaan``) need a picture of each kind, ordered four together and parted here; a look says whether each quarter
+shows its own. Two of BIE's games need a picture that works, not one that only shows: a chain (``dhaara_parchi``) and a push or heat going through one
 thing (``jaal_parchi``). The writer's slip already orders its own picture (``hukm``), says which places must be found on it (``jagahen``), and
 says whether a picture carries its run (``tasveer_jaanch``). This is the step between: draw, find the places, look whether it works, ask once
-more with the reason when it does not, and make the page.
+more with the reason when it does not, and make the page. A third, a person who walks, pushes or jumps (``sharir_parchi``), needs no picture of its own:
+two puppets and one picture for each ground serve every slip, so each is drawn once and nothing on it has to be pointed at.
 
     python3 tools/khel_tasveer.py RUN_FOLDER OUT_FOLDER --pictures FOLDER --at AT.json      (pictures already drawn, places already pointed at)
 
 ``draw`` and ``point`` are given by whoever runs it: on the studio machine Codex draws (``vm_image``) and the film stage's own reader points;
 in a test they are plain functions. The outline round each point is found by BIE's eyes (``aankh.areas``: its colour field, or SAM's cut).
-No AI is called here, and nothing here is wired into a job yet: that changes what the studio machine does, and is Navin's to allow."""
+No AI is called here; the studio's step is ``tools/vm_khel_tasveer.py``."""
 from __future__ import annotations
 
 import argparse
@@ -28,14 +30,55 @@ PHIR = "\n\nTHE LAST PICTURE COULD NOT BE USED: {why}. Everything else in this o
 
 
 def slips(folder: Path) -> list:
-    """[(its id, the kind's module, the slip)] of a run's ``khel-dhaara.json`` and ``khel-jaal.json``."""
-    from bie.brain import dhaara_parchi, jaal_parchi
+    """[(its id, the kind's module, the slip)] of a run's ``khel-dhaara.json``, ``khel-jaal.json`` and ``khel-pehchaan.json``."""
+    from bie.brain import dhaara_parchi, jaal_parchi, pehchaan_khel
     out = []
-    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi)):
+    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan_khel)):
         path = Path(folder) / f"khel-{name}.json"
         for i, row in enumerate(json.loads(path.read_text(encoding="utf-8")).get("khel") or [] if path.exists() else [], 1):
             out.append((f"{name}-{i}", kind, row["parchi"]))
     return out
+
+
+def hukm(sid: str, kind, slip: dict) -> list:
+    """[(the picture's id, its order, {each name to be found on it: how it was ordered})]: one picture of a slip that is run on it, one for every four kinds
+    of a table."""
+    if hasattr(kind, "chauthai"):
+        rows = {g["id"]: g for g in slip["samooh"]}
+        return [(f"{sid}-{n}", o["hukm"], {rows[k]["naam"]: rows[k]["roop"] for k in o["kaun"]}) for n, o in enumerate(kind.hukm(slip), 1)]
+    said = {}
+    for row in [*(slip.get("jagah") or {}).values(), *(slip.get("hisse") or []), *(slip.get("sire") or [])]:
+        for name in (row.get("kahan") if isinstance(row.get("kahan"), list) else [row.get("kahan") or row.get("naam")]):
+            if name:
+                said.setdefault(str(name), str(row.get("roop") or ""))
+    return [(sid, kind.hukm(slip), {n: said.get(n, "") for n in kind.jagahen(slip)})]
+
+
+def chaar(sid: str, kind, slip: dict, draw, point) -> dict:
+    """A table's kinds, each with its own quarter of a picture: {"khel", "tasveeren", "baar", "problems", "phir": the pictures to be drawn again}."""
+    import grid_split
+    import tempfile
+    from PIL import Image
+    pics, phir, wrong, most = {}, [], [], 1
+    for (pid, order, names), rows in zip(hukm(sid, kind, slip), kind.hukm(slip)):
+        found = []
+        for baar in range(1, BAAR + 1):
+            path = draw(pid if baar == 1 else f"{pid}-phir", order + (PHIR.format(why="; ".join(found[:3])) if found else ""))
+            found = (found or ["no picture came"]) if not path else kind.tasveer_jaanch(slip, rows, point(path, list(names)) or {})
+            most = max(most, baar)
+            if not found:
+                break
+        if found:
+            phir, wrong = [*phir, pid], [*wrong, *found]
+            continue
+        with tempfile.TemporaryDirectory() as box:
+            for k, part in zip(rows["kaun"], grid_split.split(path, box, stem=pid)):
+                image = Image.open(part).convert("RGB")
+                image.thumbnail((900, 900))
+                pics[k] = _uri(image, size=None)
+    if wrong:
+        return {"khel": None, "baar": most, "problems": wrong, "phir": phir}
+    return {"khel": kind.banao(slip, {k: f"{sid}.{k}" for k in pics}), "tasveeren": {f"{sid}.{k}": v for k, v in pics.items()}, "baar": most, "problems": [], "phir": []}
 
 
 def _haath(kind, slip: dict, world: dict, image) -> tuple:
@@ -53,9 +96,9 @@ def _haath(kind, slip: dict, world: dict, image) -> tuple:
     return {"dhakka": how}, {how["hissa"]: _uri(part, "PNG")}, plate
 
 
-def _uri(image, kind: str = "JPEG") -> str:
+def _uri(image, kind: str = "JPEG", size=(1600, 900)) -> str:
     box = io.BytesIO()
-    (image if kind == "PNG" else image.convert("RGB").resize((1600, 900))).save(box, kind, **({} if kind == "PNG" else {"quality": 86}))
+    (image if kind == "PNG" or not size else image.convert("RGB").resize(size)).save(box, kind, **({} if kind == "PNG" else {"quality": 86}))
     return f"data:image/{kind.lower()};base64," + base64.b64encode(box.getvalue()).decode()
 
 
@@ -67,7 +110,7 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     for baar in range(1, BAAR + 1):
         path = draw(sid if baar == 1 else f"{sid}-{baar}", order + (PHIR.format(why="; ".join(found[:3])) if found else ""))
         if not path:
-            found = ["no picture came"]
+            found = found or ["no picture came"]         # the first one's fault is still what is wrong
             continue
         image = Image.open(path).convert("RGB")
         at = {n: p for n, p in (point(path, kind.jagahen(slip)) or {}).items() if n in kind.jagahen(slip) and p}
@@ -83,28 +126,85 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     return {"khel": None, "baar": BAAR, "problems": found}
 
 
+def _sharir_slips(folder: Path) -> list:
+    path = Path(folder) / "khel-sharir.json"
+    return [row["parchi"] for row in json.loads(path.read_text(encoding="utf-8")).get("khel") or []] if path.exists() else []
+
+
+def _sid(key: str) -> str:
+    return key.replace(":", "-").replace(" ", "-")
+
+
+def sharir_hukm(folder: Path) -> list:
+    """[(the picture's id, its order, {})] of the puppets and grounds that a run's slips need, each once; nothing is pointed at on them."""
+    from bie.brain import sharir_parchi
+    need = {}
+    for slip in _sharir_slips(folder):
+        got, _ = sharir_parchi.bina_tasveer(slip)
+        need.update(got["hukm"] if got else {})
+    return [(_sid(k), order, {}) for k, order in need.items()]
+
+
+def sharir_ke(folder: Path, out: Path, draw, kicker: str = "") -> tuple:
+    """The games of ``khel-sharir.json``: (the report's rows, their page). Each picture is ordered once for all of them; a puppet is held to be cut
+    into its parts, a ground to have an edge it begins at."""
+    from bie.brain import sharir_drishya, sharir_khel, sharir_parchi
+    have, lost, times, rows, games = {}, {}, {}, [], []
+    for i, slip in enumerate(_sharir_slips(folder), 1):
+        got, found = sharir_parchi.bina_tasveer(slip)
+        for key, order in (got["hukm"] if got else {}).items():
+            why = ""
+            for baar in range(1, BAAR + 1) if key not in have and key not in lost else ():
+                sid, times[key] = _sid(key) + ("" if baar == 1 else f"-{baar}"), baar
+                drawn = draw(sid, order + (PHIR.format(why=why) if why else ""))
+                if not drawn:
+                    why = why or "no picture came"               # the first one's fault is still what is wrong
+                    continue
+                try:
+                    have[key] = (sharir_drishya.kaato if key.startswith("putla:") else sharir_drishya.zameen)(str(drawn))
+                    break
+                except sharir_drishya.DrishyaError as exc:
+                    why = str(exc)
+            if key not in have:
+                lost[key] = lost.get(key) or why
+        found = list(found) + [f"{k}: {lost[k]}" for k in (got["hukm"] if got else {}) if k in lost]
+        rows.append({"id": f"sharir-{i}", "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": not found, "baar": max([times.get(k, 0) for k in (got["hukm"] if got else {})] or [0]), "problems": found,
+                     "phir": [_sid(k) for k in (got["hukm"] if got else {}) if k in lost]})
+        if not found:
+            games.append(sharir_khel.banao(sharir_parchi.form(slip)))
+    if not games:
+        return rows, {}
+    pick = lambda kind: {k.partition(":")[2]: v for k, v in have.items() if k.startswith(kind + ":")}
+    sharir_khel.page(games, pick("putla"), pick("zameen"), out / "khel-sharir.html", kicker)
+    return rows, {"sharir": "khel-sharir.html"}
+
+
 def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "") -> dict:
     """Every slip of a run made into its game; one page for the chains and one for the pushes. The report counts what stood and says what did not."""
-    from bie.brain import dhaara_khel, jaal_khel
+    from bie.brain import dhaara_khel, jaal_khel, pehchaan_khel
     if areas is None:
         import numpy as np
         from bie.brain import aankh
         areas = lambda image, at: aankh.areas(np.asarray(image), at)
     out.mkdir(parents=True, exist_ok=True)
-    made, report = {"dhaara": [], "jaal": []}, []
+    made, report = {"dhaara": [], "jaal": [], "pehchaan": []}, []
     for sid, kind, slip in slips(folder):
-        got = ek(sid, kind, slip, draw, point, areas)
-        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"]})
+        got = chaar(sid, kind, slip, draw, point) if hasattr(kind, "chauthai") else ek(sid, kind, slip, draw, point, areas)
+        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"],
+                       "phir": got.get("phir", [sid] if not got["khel"] else [])})
         if got["khel"]:
             made[sid.split("-")[0]].append((sid, got))
+        if got.get("world"):
             (out / f"{sid}.world.json").write_text(json.dumps(got["world"], ensure_ascii=False, indent=1), encoding="utf-8")
     pages = {}
-    for name, engine in (("dhaara", dhaara_khel), ("jaal", jaal_khel)):
+    for name, engine in (("dhaara", dhaara_khel), ("jaal", jaal_khel), ("pehchaan", pehchaan_khel)):
         rows = made[name]
         if rows:
             more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
-            engine.page([g["khel"] for _, g in rows], {sid: g["tasveer"] for sid, g in rows}, out / f"khel-{name}.html", kicker, **more)
+            engine.page([g["khel"] for _, g in rows], {k: v for sid, g in rows for k, v in (g.get("tasveeren") or {sid: g.get("tasveer")}).items()}, out / f"khel-{name}.html", kicker, **more)
             pages[name] = f"khel-{name}.html"
+    more, its = sharir_ke(folder, out, draw, kicker)
+    report, pages = report + more, {**pages, **its}
     found = {"schema": "bie.khel-tasveer/1", "slips": len(report), "bane": sum(r["bana"] for r in report), "pages": pages, "khel": report}
     (out / "khel-tasveer.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
     return found
@@ -118,7 +218,7 @@ def main(argv=None) -> int:
     ap.add_argument("--at", required=True, help="{slip id: {place's name: [x, y] in percent}}")
     a = ap.parse_args(argv)
     at = json.loads(Path(a.at).read_text(encoding="utf-8"))
-    draw = lambda sid, order: next(iter(sorted(Path(a.pictures).glob(f"{sid}.*"))), None)
+    draw = lambda sid, order: next((q for q in (Path(a.pictures) / f"{sid}.{end}" for end in ("png", "jpg", "webp")) if q.exists()), None)
     got = banao(Path(a.run), Path(a.out), draw, lambda path, names: at.get(Path(path).stem) or {})
     print(json.dumps(got, ensure_ascii=False, indent=1))
     return 0 if got["slips"] and got["bane"] == got["slips"] else 1
