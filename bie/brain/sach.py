@@ -398,7 +398,8 @@ def names(film: dict, maps: dict, far: float = 12.0) -> list[str]:
 
 
 def picture(film: dict, maps: dict) -> list[str]:
-    """The checks that need the picture's areas: roads and names."""
+    """The checks that need the picture's areas: roads and names, by the science known here and by what the line itself says (``raah``, any subject)."""
     if not isinstance(maps, dict):
         return []
-    return roads(film, maps) + names(film, maps)
+    from . import raah
+    return roads(film, maps) + names(film, maps) + raah.dekho(film, maps)["galti"]

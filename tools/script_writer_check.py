@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kitab_jaanch, kitne, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -114,6 +114,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
                                                        for where, text, why in beside]
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
                       + sach.bare_charges(line)]
+    # a number this heading says, against what its own lines list, count on or subtract (bie.brain.kitne, 30 December 2026): "teen hisson" and two are listed
+    spoken = [str(line) for p in part.get("points") or [] for line in p.get("says") or []]
+    out["ginti"] = [{"says": spoken[i][:120], "why": why} for i, why in kitne.lines(spoken)]
     # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said
     # here, said in an earlier heading, or not said yet (kitab_jaanch.bold_for_heading; the reader keeps them)
     facts = "\n".join(json.dumps(f, ensure_ascii=False) for f in part.get("facts") or [])
@@ -206,7 +209,9 @@ def main(argv=None) -> int:
                                      "own text for this heading (teach it right, keep the book's word for the exam, S-14; "
                                      "a hurtful word is replaced; never say the book is wrong)"),
                       ("science", "lines that go against settled science (wrong side of the membrane, a lost charge; "
-                                  "bie.brain.sach)")):
+                                  "bie.brain.sach)"),
+                      ("ginti", "numbers that this heading's own lines do not hold (a list, a count or a difference that "
+                                "comes to another number; bie.brain.kitne)")):
         if result.get(key):
             print(f"{len(result[key])} {what}:")
             for f in result[key]:

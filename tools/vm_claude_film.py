@@ -1184,6 +1184,8 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     from bie.brain import bola_dikha                 # a side, a colour or a word to read the voice and the picture disagree on
     checked["bola"] = bola_dikha.faults(film, maps, shadow)
     report["raftaar"] = bola_dikha.raftaar(film)
+    from bie.brain import raah                       # beside the faults, how many roads nothing could be told about: silence is not "all is well"
+    report["raah"] = {k: v for k, v in raah.dekho(film, maps).items() if k != "galti"}
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:
