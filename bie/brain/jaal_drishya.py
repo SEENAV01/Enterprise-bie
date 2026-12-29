@@ -62,13 +62,17 @@ class Samay:
         return self.rows[-1][3]
 
 
+def gher(world: dict | None, name) -> list | None:
+    """The outline of a place of the picture's map, by its name (``areas``, as every BIE world map has them); None when the eyes found none."""
+    return (((world or {}).get("areas") or {}).get(str(name)) or {}).get("poly") or None
+
+
 def _jagah(where, world) -> tuple:
     """The thing's two ends on the picture, in the player's unit."""
     if isinstance(where, str):
-        rows = [a for a in (world or {}).get("areas") or [] if a.get("name") == where]
-        if not rows:
+        pts = gher(world, where)
+        if not pts:
             raise Galat(f"kahan: the picture's map has no place {where!r}")
-        pts = rows[0].get("poly") or [rows[0]["at"]]
         left, right = min(pts), max(pts)
         mid = lambda x: [y for px, y in pts if abs(px - x) < 2]
         where = {"se": [left[0], sum(mid(left[0])) / len(mid(left[0]))], "tak": [right[0], sum(mid(right[0])) / len(mid(right[0]))]}
@@ -149,7 +153,7 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
     if roop == "paani":
         bed = dikhao.get("tal")
         if isinstance(bed, str):
-            bed = next((a["poly"] for a in (world or {}).get("areas") or [] if a.get("name") == bed and a.get("poly")), None)
+            bed = gher(world, bed)
         if not bed or len(bed) < 2:
             raise Galat("tal: the bed under the water, [[x, y], ...] in percent, or a place's name on the map")
         rows, bed = sorted([(float(a) - x1) / (x2 - x1), float(b) * vastu.HIGH / 100] for a, b in bed), []

@@ -108,7 +108,7 @@ class TheSlip(unittest.TestCase):
 
 
 class ThePicture(unittest.TestCase):
-    WORLD = {"picture": "namuna", "areas": [{"name": "Chulha", "poly": [[2, 30], [22, 30], [22, 70], [2, 70]]}, {"name": "Taak", "poly": [[84, 40], [98, 40], [98, 62], [84, 62]]}]}
+    WORLD = {"picture": "namuna", "areas": {"Chulha": {"poly": [[2, 30], [22, 30], [22, 70], [2, 70]]}, "Taak": {"poly": [[84, 40], [98, 40], [98, 62], [84, 62]]}}}
 
     def test_the_order_leaves_out_all_that_code_draws(self):
         said = jp.hukm(kadhai())
@@ -119,8 +119,8 @@ class ThePicture(unittest.TestCase):
     def test_the_way_is_found_between_the_two_and_a_picture_that_cannot_hold_it_is_refused(self):
         self.assertEqual(jp.jagah(kadhai(), self.WORLD), {"se": [21.4, 50.0], "tak": [84.6, 50.0]})
         self.assertEqual(jp.khel(kadhai(), self.WORLD)["tasveer"], "namuna")
-        for spoil, word in ((lambda w: w["areas"].pop(), "not found"), (lambda w: w["areas"][1].update(poly=[[40, 40], [98, 40], [98, 62], [40, 62]]), "needs 45"),
-                            (lambda w: w["areas"][1].update(poly=[[84, 2], [98, 2], [98, 20], [84, 20]]), "misses it")):
+        for spoil, word in ((lambda w: w["areas"].pop("Taak"), "not found"), (lambda w: w["areas"]["Taak"].update(poly=[[40, 40], [98, 40], [98, 62], [40, 62]]), "needs 45"),
+                            (lambda w: w["areas"]["Taak"].update(poly=[[84, 2], [98, 2], [98, 20], [84, 20]]), "misses it")):
             bad = deepcopy(self.WORLD)
             spoil(bad)
             with self.assertRaisesRegex(jp.ParchiError, word):
@@ -130,14 +130,14 @@ class ThePicture(unittest.TestCase):
     def test_a_push_inside_something_painted_stays_in_it_and_a_light_gas_is_seen_too(self):
         slip = nali()
         slip["cheez"]["kahan"], slip["sawaal"][0] = "Kaanch ki nali", ask({"kisse": "helium"}, "raftaar", "zyada")
-        world = {"picture": "n", "areas": [{"name": n, "poly": [[a, b], [c, b], [c, d], [a, d]]} for n, a, b, c, d in (("Bhonpu", 0, 30, 12, 80), ("Kaan", 90, 40, 100, 70), ("Kaanch ki nali", 12, 46, 90, 62))]}
+        world = {"picture": "n", "areas": {n: {"poly": [[a, b], [c, b], [c, d], [a, d]]} for n, a, b, c, d in (("Bhonpu", 0, 30, 12, 80), ("Kaan", 90, 40, 100, 70), ("Kaanch ki nali", 12, 46, 90, 62))}}
         self.assertEqual(jp.jagah(slip, world), {"se": [13, 54.0], "tak": [89, 54.0], "mota": 7.02})
         self.assertIn("Kaanch ki nali", jp.hukm(slip))
         game = jp.khel(slip, world)
         now, old = (next(x["maan"] for x in game["runs"]["q1"] if x["naam"] == n) for n in ("Hawa", "Pehle"))
         self.assertEqual((now["h"], now["k"]), (7.02, old["k"]))
         self.assertGreater(now["gadha"], 1.5 * old["gadha"])                  # crowded less, lit more: its push is still seen
-        world["areas"].pop()
+        world["areas"].pop("Kaanch ki nali")
         with self.assertRaisesRegex(jp.ParchiError, "Kaanch ki nali: not found"):
             jp.jagah(slip, world)
 

@@ -27,7 +27,7 @@ and the slip goes back with both. Numbers BIE chose are never written on the lea
 drawn by code. ``jagah`` finds the way between the two things on the picture's map. No AI is asked."""
 from __future__ import annotations
 
-from . import ank, jaal_khel, vastu
+from . import ank, jaal_drishya, jaal_khel, vastu
 from . import dhaara_parchi as dp
 from .saancha import jaal, padarth
 
@@ -290,12 +290,11 @@ def _chhuta(end: dict) -> str:
 def jagah(p: dict, world: dict) -> dict:
     """The way of the thing on this picture: from the right side of what stands at the left end to the near side of what stands at the right;
     ``mota`` too, when it goes inside something painted."""
-    rows = {str(a.get("name")): a.get("poly") or [] for a in (world or {}).get("areas") or []}
-    left, right = (rows.get(_chhuta(e)) for e in p["sire"])
+    left, right = (jaal_drishya.gher(world, _chhuta(e)) for e in p["sire"])
     gone = [_chhuta(e) for e, r in zip(p["sire"], (left, right)) if not r]
     if gone:
         raise ParchiError(f"{', '.join(gone)}: not found on the picture's map")
-    inside = rows.get(str(p["cheez"].get("kahan") or ""))
+    inside = jaal_drishya.gher(world, p["cheez"].get("kahan"))
     if p["cheez"].get("kahan") and not inside:
         raise ParchiError(f"{p['cheez']['kahan']}: not found on the picture's map")
     if inside:
@@ -351,6 +350,20 @@ def dhakka(p: dict, image, mask) -> tuple:
     from . import picture_parts
     part, box = picture_parts.layer(image, mask)
     return {"hissa": _chhuta(p["sire"][0]), "box": [round(float(v), 3) for v in (box[0], box[1], box[2] - box[0], box[3] - box[1])]}, part, picture_parts.plate(image, [mask], shade=0.96)      # it stands before a wall or the sky, not over a pit
+
+
+def tasveer_jaanch(p: dict, world: dict) -> list:
+    """Will this picture carry the slip's run? What is said here goes to the picture maker as it is."""
+    try:
+        jagah(p, world)
+        return []
+    except ParchiError as exc:
+        return [str(exc)]
+
+
+def jagahen(p: dict) -> list:
+    """The names the eyes must find on the picture."""
+    return [n for n in [*(_chhuta(e) for e in p["sire"]), p["cheez"].get("kahan")] if n]
 
 
 def khel(p: dict, world: dict, **aur) -> dict:

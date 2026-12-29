@@ -150,7 +150,7 @@ class OnThePicture(unittest.TestCase):
 
     def test_a_place_is_taken_from_the_pictures_own_map(self):
         model, look = dori()
-        world = {"picture": "aangan", "areas": [{"name": "dori ki jagah", "at": [50, 50], "poly": [[10, 48], [90, 48], [90, 52], [10, 52]]}]}
+        world = {"picture": "aangan", "areas": {"dori ki jagah": {"poly": [[10, 48], [90, 48], [90, 52], [10, 52]]}}}
         a, b = jd.drishya(model, dict(look, kahan="dori ki jagah"), world), jd.drishya(model, look)
         self.assertEqual(a["cheezein"][1]["maan"]["x1"], b["cheezein"][1]["maan"]["x1"])
         self.assertEqual(a["tasveer"], "aangan")
