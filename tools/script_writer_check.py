@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kitab_jaanch, kitne, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kadam, kitab_jaanch, kitne, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -49,9 +49,9 @@ def voice(part: dict) -> dict:
 
 def numbers(text: str, book: bool = False) -> list:
     """The number engine's and the ledger engine's findings, in reading order. A book's text layer loses the subscripts
-    formulas need and breaks displayed equations across lines, so for the book formulas are not checked and an equation
-    counts only when it fills its line."""
-    found = ank.check(text, formulas=not book) + hisaab.check(text, whole_lines=book)
+    formulas need and breaks displayed equations across lines, so for the book formulas are not checked, an equation
+    counts only when it fills its line, and the written working (``bie.brain.kadam``) is done again only for the script."""
+    found = ank.check(text, formulas=not book) + hisaab.check(text, whole_lines=book) + ([] if book else kadam.check(text))
     return [{"kind": f["kind"], "says": f["says"], "why": f["why"], **({"minor": True} if f.get("minor") else {})}
             for f in sorted(found, key=lambda f: f["start"])]
 
@@ -79,6 +79,8 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # the heading says and shows, and in the book's own text for this heading
     said = "\n".join(line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""])
     out["numbers"] = numbers(said)
+    # how much of the written working was done again by code, and which lines have working that no rule could read
+    out["working"] = {"read": len(kadam.workings(said)), "not_read": [line[:160] for line in kadam.unread(said)]}
     book = "\n".join(str((chapter.get("items") or {}).get(i, {}).get("content", "")) for i in heads[n].get("items") or [])
     out["book_numbers"] = numbers(book, book=True)
     # names and terms (bie.brain.naam; register R6): misprinted names, renamed places, confused terms, and a synonym
@@ -186,6 +188,10 @@ def main(argv=None) -> int:
               "equations; fix each, the engine counted them):")
         for f in result["numbers"]:
             print(f" - [{f['kind']}{', minor' if f.get('minor') else ''}] {f['why']}")
+    if (result.get("working") or {}).get("not_read"):
+        print(f"written working done again by code: {result['working']['read']}; not read by any rule ({len(result['working']['not_read'])} lines): check these by hand:")
+        for line in result["working"]["not_read"]:
+            print("  -", line)
     if result.get("book_numbers"):
         print(f"{len(result['book_numbers'])} number problems in the book's own text for this heading (say the right value, "
               "never copy the book's slip; a lost superscript is the text layer's, read the page):")
