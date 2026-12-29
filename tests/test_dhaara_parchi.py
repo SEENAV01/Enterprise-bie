@@ -184,7 +184,7 @@ class TheWriterIsToldOfIt(unittest.TestCase):
         words = stage.task({"h9-1": [("9.1-k1", ["Khoon dil se nikalta hai."], {})]}, "9.1", Path("w"), None)
         self.assertIn("bie.dhaara-parchi/1", words)
         self.assertIn("Daakiya", words)
-        self.assertIn("places khet, shed, godaam, dukaan, ghar", words)      # of a living world only what BIE keeps
+        self.assertIn("places khet (a field), shed (", words)      # of a living world only what BIE keeps
 
     def test_a_chain_is_mended_counted_and_kept_for_its_picture(self):
         slip = json.loads((ROOT / "bie/brain/khel/dhaara_namuna.json").read_text(encoding="utf-8"))

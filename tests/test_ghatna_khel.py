@@ -166,6 +166,20 @@ class ALivingWorld(unittest.TestCase):
                 self.assertTrue(all(abs(x - q["x"]) < q["m"] / 2 and y < q["y"] for x, y in j["spots"]["bori"]), n)
         self.assertEqual(dp.hukm(ANAJ), "")                           # nothing is to be drawn for it
 
+    def test_every_kept_place_mover_and_thing_can_be_played(self):
+        places, movers, things = [p for p in jeeti.JAGAHEN if p != "khet"], [m for m in jeeti.LAMBAI if m != "paidal"], list(jeeti.CHEEZEIN)
+        for i in range(max(len(places), len(movers), len(things))):
+            slip = deepcopy(ANAJ)
+            slip["jagah"]["mandi"]["roop"], slip["jagah"]["store"]["roop"] = places[i % len(places)], places[(i + 3) % len(places)]
+            slip["hisse"][0]["roop"], slip["hisse"][1]["roop"], slip["cheez"]["bori"]["roop"] = movers[i % len(movers)], movers[(i + 1) % len(movers)], things[i % len(things)]
+            game = gk.banao(slip, kitne=1)
+            m = gk.manch(game)
+            for j in m["jagah"].values():
+                for q in j["spots"].values():
+                    self.assertTrue(all(0 < x < jeeti.W and 4 < y < 20 for x, y in q))
+                    self.assertEqual(len({tuple(p) for p in q}), len(q))
+            self.assertTrue(jeeti.saaman([dict(game, manch=m)])["cheez"])
+
     def test_a_thing_bie_does_not_keep_is_named(self):
         slip = deepcopy(ANAJ)
         slip["jagah"]["mandi"]["roop"] = "hawai adda"
@@ -179,10 +193,12 @@ class ALivingWorld(unittest.TestCase):
         self.assertEqual(files, {p.name for p in jeeti.GHAR.glob("*.webp")})
         self.assertTrue(all((jeeti.GHAR / f).read_bytes()[8:12] == b"WEBP" for f in files))
         self.assertEqual(set(jeeti.SAAMAAN), set(kept["cheez"]))
-        for roop in ("bailgaadi", "truck", "tempo"):
+        self.assertEqual(set(jeeti.SAWAARI), set(jeeti.LAMBAI))
+        self.assertTrue({*jeeti.JAGAHEN, *jeeti.CHEEZEIN, *jeeti.LAMBAI} - {"khet", "paidal"} <= set(kept["cheez"]))
+        for roop in set(jeeti.LAMBAI) - {"paidal"}:
             row = kept["cheez"][roop]
             self.assertTrue(all(0 < v < 1 for wheel in row["pahiye"] for v in wheel) and row["bed"][0] < row["bed"][1], roop)
-        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 1_200_000)
+        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 1_600_000)
 
     def test_he_walks_the_walk_of_bies_own_body(self):
         walk = jeeti.chaal()
