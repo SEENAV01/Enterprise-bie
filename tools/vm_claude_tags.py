@@ -50,7 +50,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test

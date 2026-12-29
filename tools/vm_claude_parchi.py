@@ -9,7 +9,8 @@ makes the whole game of it, runs it as every kind of player, and sends back in o
 Published: ``khel-parchi.json`` (every slip, or why that point's move is not this one, with what is still wrong) and
 ``khel-duniya.html``, the games that passed, playable. A point that is a chain (one part hands on to the next) is answered by another slip
 (``bie.brain.dhaara_parchi``): its model, its asks and the order for its picture are kept in ``khel-dhaara.json``. A push or heat going through one thing (a string,
-the air, a bar) is answered by a third (``bie.brain.jaal_parchi``), kept in ``khel-jaal.json``; he is told of it only when a point speaks of such a thing. A point whose move is sorting, joining or drawing a way is not forced
+the air, a bar) is answered by a third (``bie.brain.jaal_parchi``), kept in ``khel-jaal.json``. Kinds that must be told apart are
+answered by a table of kinds and features (``bie.brain.saancha.pehchaan``), kept in ``khel-pehchaan.json``. He is told of these two only when a point asks for such a thing. A point whose move is sorting, joining or drawing a way is not forced
 into this game; it is named with its move, so that the count says which engine is missing most.
 """
 from __future__ import annotations
@@ -86,7 +87,7 @@ SCENE CARDS (say never where a thing stands or how wide it is; at most one numbe
 {cards}
 
 {dhaara}
-{jaal}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
+{jaal}{pehchaan}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
 when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
 
 EXAMPLES, of other chapters: one with duniya and graph, one with chunav. Learn how they think, never copy:
@@ -132,6 +133,19 @@ Two to four asks, each a thing learners get wrong; at least one where nothing ch
 EXAMPLE, of no chapter: {example}
 
 """
+PEHCHAAN = """KINDS THAT MUST BE TOLD APART. When the point is which kind a thing is, or how two or more kinds differ (groups, types, families, acids and bases, forests, tissues), a list of
+"what goes in which basket" teaches the list. Write the TABLE instead, for that teaching point; one table may serve several points (then give the others {{"nahi": "chhaantna", "kyun": "<the point whose
+table has it>"}}). Code covers a specimen and lets the child ask it one feature after another and strike out who it cannot be, asks which ONE question would part two that look alike, and what a thing
+would be were one feature other; every answer and every reason is read from the table.
+{{"schema": "bie.pehchaan/1", "point", "naam": "<of the table, a few words>", "cheez": "<what one of them is called>",
+ "lakshan": [{{"id", "naam": "<up to 30 letters>", "poochho": "<the question to a specimen, a whole sentence>", "maan": {{"<value>": "<its words, up to 24 letters>"}}, "shabd": ["<words by which the lines speak of it>"]}}],   two to eight, each parting some kinds from others
+ "samooh": [{{"id", "naam": "<up to 24 letters>", "misaal": "<one of them>", "hai": {{"<lakshan>": "<value>" or [both, when the kind has both]}}, "srot": ["<point>" or "<point> line <n>" or "kitab: <where>"], "apna"?: ["<lakshan the lines do not
+   tell of this kind but you know for sure>"], "roop": "<how one of them looks, in English>"}}],   three to nine. Leave out what neither the lines nor you know for sure: never guess a cell
+ "gawaah": [{{"sirf": [ids] | "sivay": [ids] | "sab": true | "koi_nahi": true, "lakshan", "maan", "srot"}}]}}   what the source says across the kinds: only these have it, all but these, all, none. At least two, from other lines than the cells
+EXAMPLE, of no chapter: {example}
+
+"""
+FARQ_KI_BAAT = re.compile(r'"chaal":"chhaanto"|(?i:\b(?:farq|antar|prakaar|kism(?:on|ein)?|types?|parivaar|differences?|differ|classif\w*|classes|groups?|kingdoms?|phyl(?:um|a))\b)|अंतर|प्रकार|वर्ग')
 JAAL_KI_BAAT = re.compile(r"(?i)\b(?:lehar\w*|leher\w*|tarang\w*|waves?|pulse\w*|awaa?z\w*|dhwani|sound|goonj|echo|vibrat\w*|kampan|conduct\w*|chaalak\w*|kuchaalak|garmi|ooshma|ushma|heat)\b|लहर|तरंग|आवाज|ध्वनि|ऊष्मा|गर्मी|चालक")
 
 AGAIN = """BIE's code made the games from your slips in {work} and played them. These do not stand yet; the reason is after each:
@@ -177,15 +191,21 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     if JAAL_KI_BAAT.search(said):                         # a heading with no wave and no heat is not told of it: every word he reads is paid for
         push = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "jaal_namuna.json").read_text(encoding="utf-8"))
         jaal = JAAL.format(dhwani=padarth.suchi("dhwani"), garmi=padarth.suchi("garmi"), example=json.dumps(push, ensure_ascii=False, separators=(",", ":")))
-    return TASK.format(jaal=jaal, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    pehchaan = ""
+    if FARQ_KI_BAAT.search(said):
+        table = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "pehchaan_namuna.json").read_text(encoding="utf-8"))
+        pehchaan = PEHCHAAN.format(example=json.dumps(table, ensure_ascii=False, separators=(",", ":")))
+    return TASK.format(jaal=jaal, pehchaan=pehchaan, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 
 def _one(job: tuple) -> tuple:
-    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi
+    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, pehchaan_khel
     slip, points = job
     try:
+        if slip.get("schema") == pehchaan_khel.ph.SCHEMA:
+            return pehchaan_khel.bina_tasveer(slip, points)
         if slip.get("schema") == jaal_parchi.SCHEMA:
             return jaal_parchi.bina_tasveer(slip, points)
         if slip.get("schema") == dhaara_parchi.SCHEMA:
@@ -243,6 +263,7 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
     ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
     from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi
+    from bie.brain.saancha import pehchaan
     rows = rows_of(thought, points, texts, only)
     if not rows:
         return {"points": 0}
@@ -260,11 +281,11 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
             moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
     (work / "khel-parchi.json").write_text(json.dumps({"schema": "bie.khel-parchi-heading/1", "khel": entries, "bane": list(forms), "problems": found}, ensure_ascii=False, indent=1), encoding="utf-8")
     aside = {}
-    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
+    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
         aside[name] = [f for f in forms.values() if f.get("schema") == kind.SCHEMA]
         if aside[name]:
             (work / f"khel-{name}.json").write_text(json.dumps({"schema": f"bie.{name}-parchi-heading/1", "khel": aside[name]}, ensure_ascii=False, indent=1), encoding="utf-8")
-    worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA)]
+    worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
     return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
