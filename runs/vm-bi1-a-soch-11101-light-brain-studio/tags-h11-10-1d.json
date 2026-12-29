@@ -1,0 +1,2433 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-10-1d",
+ "heading": "11.10.1",
+ "vastu_kosh": [
+  {
+   "naam": "Roshni ka meter",
+   "asli_shakal": "gol meter, suui beech se ghoomti, minimal value ka nishaan",
+   "rang": "sunehri",
+   "hilte_hisse": "suui ghoomti hai; kam par laal, bharpoor par hara",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.roshni-ka-meter"
+  },
+  {
+   "naam": "CO₂ ka meter",
+   "asli_shakal": "gol meter, suui beech se ghoomti",
+   "rang": "dhoosar",
+   "hilte_hisse": "suui ghoomti hai",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.co2-ka-meter"
+  },
+  {
+   "naam": "Temperature ka meter",
+   "asli_shakal": "gol meter, suui beech se ghoomti",
+   "rang": "narangi",
+   "hilte_hisse": "suui ghoomti hai",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.temperature-ka-meter"
+  },
+  {
+   "naam": "Paani ka meter",
+   "asli_shakal": "gol meter, suui beech se ghoomti",
+   "rang": "neela",
+   "hilte_hisse": "suui ghoomti hai",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.paani-ka-meter"
+  },
+  {
+   "naam": "Enzyme ka meter",
+   "asli_shakal": "gol meter, suui beech se ghoomti",
+   "rang": "baingani",
+   "hilte_hisse": "suui ghoomti hai",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.enzyme-ka-meter"
+  },
+  {
+   "naam": "Raftaar ki suui",
+   "asli_shakal": "bada gol meter: patti ki photosynthesis ki raftaar",
+   "rang": "hara",
+   "hilte_hisse": "suui upar-neeche ghoomti hai",
+   "duniya": "Factor ke meter",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)",
+   "id": "abstract.raftaar-ki-suui"
+  },
+  {
+   "naam": "Patti",
+   "asli_shakal": "asli hari patti, nasein dikhein",
+   "rang": "hara",
+   "hilte_hisse": "roshni mein halki chamak; thand mein os se dhaki",
+   "duniya": "Dhoop mein patti",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm lambi",
+   "id": "roz.patti"
+  },
+  {
+   "naam": "Suraj ki dhoop",
+   "asli_shakal": "upar se girti dhoop ki kiranein",
+   "rang": "sunehri",
+   "hilte_hisse": "tez-madhdham hoti hai, girti hai",
+   "duniya": "Dhoop mein patti",
+   "scale": "roz",
+   "asli_naap": "nahi (roshni)",
+   "id": "roz.suraj-ki-dhoop"
+  },
+  {
+   "naam": "Photon",
+   "asli_shakal": "roshni ka chhota chamakta packet",
+   "rang": "peela",
+   "hilte_hisse": "girta hai, pakda jaata hai",
+   "duniya": "Photon aur pigment",
+   "scale": "kan",
+   "asli_naap": "nahi (roshni ka packet)",
+   "id": "kan.photon"
+  },
+  {
+   "naam": "Chlorophyll",
+   "asli_shakal": "chlorophyll a molecule: porphyrin ka chhalla, beech mein Mg, lambi phytol poonch",
+   "rang": "gehra hara",
+   "hilte_hisse": "photon pakad kar chamakta hai; had se zyada roshni mein toot kar bikharta hai",
+   "duniya": "Chlorophyll paas se",
+   "scale": "anu",
+   "asli_naap": "chhalla lagbhag 1 nm, poonch lagbhag 2 nm",
+   "smiles": "CCC1=C(C2=NC1=CC3=C(C4=C([N-]3)C(=C5C(C(C(=N5)C=C6C(=C(C(=C2)[N-]6)C=C)C)C)CCC(=O)OCC=C(C)CCCC(C)CCCC(C)CCCC(C)C)C(C4=O)C(=O)OC)C)C.[Mg+2]",
+   "sutra": "C55H72MgN4O5",
+   "id": "anu.atnhdldrlwwwcb.chlorophyll"
+  },
+  {
+   "naam": "CO₂",
+   "asli_shakal": "ek C, do O: seedha molecule (moti jaisa)",
+   "rang": "dhoosar",
+   "hilte_hisse": "hawa se aata hai, pakda jaata hai",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O=C=O",
+   "sutra": "CO2",
+   "id": "anu.carbon-dioxide"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "paani: boond ya gilaas bhar",
+   "rang": "neela",
+   "hilte_hisse": "behta hai, bhar kar bahar girta hai",
+   "duniya": "Bhara gilaas",
+   "scale": "roz",
+   "asli_naap": "gilaas bhar lagbhag 250 mL",
+   "smiles": "O",
+   "sutra": "H2O",
+   "id": "anu.water"
+  },
+  {
+   "naam": "Thermometer",
+   "asli_shakal": "kaanch ka thermometer, andar laal dhaagaa",
+   "rang": "kaanch, laal",
+   "hilte_hisse": "dhaagaa chadhta-utarta hai",
+   "duniya": "Thandi patti",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.thermometer"
+  },
+  {
+   "naam": "Sugar",
+   "asli_shakal": "glucose ke chhote safed kan",
+   "rang": "safed",
+   "hilte_hisse": "bante hain, gine jaate hain",
+   "duniya": "Dhoop mein patti",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OCC1OC(O)C(O)C(O)C1O",
+   "sutra": "C6H12O6",
+   "id": "anu.sugar"
+  },
+  {
+   "naam": "Soch ka badal",
+   "asli_shakal": "halka soch ka badal, andar galat ya andaaze wali baat",
+   "rang": "dhoosar",
+   "hilte_hisse": "banta hai, toot jaata hai",
+   "duniya": "Dhoop mein patti",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.soch-ka-badal"
+  },
+  {
+   "naam": "Subah ki patti",
+   "asli_shakal": "subah ki tirchhi halki dhoop mein patti",
+   "rang": "hara, halki sunehri roshni",
+   "hilte_hisse": "nahi",
+   "duniya": "Subah aur dopahar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "roz.subah-ki-patti"
+  },
+  {
+   "naam": "Dopahar ki patti",
+   "asli_shakal": "dopahar ki seedhi tez dhoop mein patti",
+   "rang": "hara, tez sunehri roshni",
+   "hilte_hisse": "nahi",
+   "duniya": "Subah aur dopahar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "roz.dopahar-ki-patti"
+  },
+  {
+   "naam": "Safar ki line",
+   "asli_shakal": "padaav wali seedhi raah",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Teen padaav",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.safar-ki-line"
+  },
+  {
+   "naam": "Pehla padaav",
+   "asli_shakal": "raah par nishaan",
+   "rang": "sunehri",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Teen padaav",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.pehla-padaav"
+  },
+  {
+   "naam": "Doosra padaav",
+   "asli_shakal": "raah par nishaan",
+   "rang": "hara",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Teen padaav",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doosra-padaav"
+  },
+  {
+   "naam": "Teesra padaav",
+   "asli_shakal": "raah par nishaan",
+   "rang": "laal",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Teen padaav",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.teesra-padaav"
+  },
+  {
+   "naam": "Bulb",
+   "asli_shakal": "chhat se latakta ghar ka bulb",
+   "rang": "safed; laal ya neela ho sakta",
+   "hilte_hisse": "rang aur chamak badalti hai",
+   "duniya": "Kamre ka bulb",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.bulb"
+  },
+  {
+   "naam": "Rang ka daila",
+   "asli_shakal": "deewar par gol daila, rangon ki patti",
+   "rang": "laal-neela",
+   "hilte_hisse": "ghoomta hai (saamne se); taala lag sakta",
+   "duniya": "Kamre ka bulb",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6 cm",
+   "id": "roz.rang-ka-daila"
+  },
+  {
+   "naam": "Regulator",
+   "asli_shakal": "deewar ka fan-light regulator, gol knob",
+   "rang": "safed, sunehri nishaan",
+   "hilte_hisse": "knob ghoomta hai (saamne se)",
+   "duniya": "Kamre ka bulb",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6 cm",
+   "id": "roz.regulator"
+  },
+  {
+   "naam": "Samay ka daila",
+   "asli_shakal": "timer ka gol daila",
+   "rang": "safed, neela nishaan",
+   "hilte_hisse": "ghoomta hai; taala lag sakta",
+   "duniya": "Kamre ka bulb",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6 cm",
+   "id": "roz.samay-ka-daila"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "gol deewar ghadi, suiyan",
+   "rang": "safed, kaali suiyan",
+   "hilte_hisse": "suiyan chalti hain",
+   "duniya": "Kamre ka bulb",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Roshni ki lehar",
+   "asli_shakal": "chalti lehar, chot se chot ki doori dikhe",
+   "rang": "apne rang ki (neeli, hari, laal)",
+   "hilte_hisse": "aage chalti hai",
+   "duniya": "Roshni ki lehar",
+   "scale": "abstract",
+   "asli_naap": "wavelength lagbhag 400-700 nm",
+   "id": "abstract.roshni-ki-lehar"
+  },
+  {
+   "naam": "Wavelength ki line",
+   "asli_shakal": "number line, neela se laal",
+   "rang": "neela se laal",
+   "hilte_hisse": "nahi",
+   "duniya": "Roshni ki lehar",
+   "scale": "abstract",
+   "asli_naap": "400-700 nm",
+   "id": "abstract.wavelength-ki-line"
+  },
+  {
+   "naam": "Pehli patti",
+   "asli_shakal": "patti par madhdham roshni",
+   "rang": "hara",
+   "hilte_hisse": "halki chamak",
+   "duniya": "Do pattiyan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "roz.pehli-patti"
+  },
+  {
+   "naam": "Doosri patti",
+   "asli_shakal": "patti par tez roshni",
+   "rang": "hara",
+   "hilte_hisse": "tez chamak",
+   "duniya": "Do pattiyan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "roz.doosri-patti"
+  },
+  {
+   "naam": "Spectrum ke axes",
+   "asli_shakal": "graph ke axes: neeche wavelength, khadi raftaar",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Action spectrum",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.spectrum-ke-axes"
+  },
+  {
+   "naam": "Action spectrum ki curve",
+   "asli_shakal": "do choti wali curve: neele aur laal par oonchi, hare par neechi",
+   "rang": "neela se laal",
+   "hilte_hisse": "banti hai",
+   "duniya": "Action spectrum",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.action-spectrum-ki-curve"
+  },
+  {
+   "naam": "Neeli choti",
+   "asli_shakal": "curve par bindu",
+   "rang": "neela",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Action spectrum",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.neeli-choti"
+  },
+  {
+   "naam": "Hari ghaati",
+   "asli_shakal": "curve par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Action spectrum",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.hari-ghaati"
+  },
+  {
+   "naam": "Laal choti",
+   "asli_shakal": "curve par bindu",
+   "rang": "laal",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Action spectrum",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.laal-choti"
+  },
+  {
+   "naam": "Hydrilla",
+   "asli_shakal": "paani ke paudhe ki hari tehni, chhoti pattiyon ke ghere",
+   "rang": "hara",
+   "hilte_hisse": "pattiyon se bulbule nikalte",
+   "duniya": "Hydrilla ka prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 10-15 cm tehni",
+   "id": "abstract.hydrilla"
+  },
+  {
+   "naam": "Gilaas",
+   "asli_shakal": "paani bhara kaanch ka gilaas ya beaker",
+   "rang": "kaanch, halka neela paani",
+   "hilte_hisse": "nahi",
+   "duniya": "Hydrilla ka prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 15 cm ooncha",
+   "id": "abstract.gilaas"
+  },
+  {
+   "naam": "Lamp",
+   "asli_shakal": "table lamp, saath mein regulator ka knob",
+   "rang": "dhaatu, peeli roshni",
+   "hilte_hisse": "regulator ghoomta, roshni tez-madhdham",
+   "duniya": "Hydrilla ka prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 40 cm",
+   "id": "abstract.lamp"
+  },
+  {
+   "naam": "O₂ ka bulbula",
+   "asli_shakal": "paani mein chhota gol bulbula",
+   "rang": "chandi jaisa safed",
+   "hilte_hisse": "upar uthta, sateh par phootta",
+   "duniya": "Hydrilla ka prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 1-2 mm",
+   "smiles": "O=O",
+   "sutra": "O2",
+   "id": "anu.oxygen"
+  },
+  {
+   "naam": "Bulbulon ki ginti",
+   "asli_shakal": "kone mein counter: ek minute ke bulbule",
+   "rang": "safed number, hara",
+   "hilte_hisse": "number badhta hai",
+   "duniya": "Hydrilla ka prayog",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bulbulon-ki-ginti"
+  },
+  {
+   "naam": "Bulbulon ki table",
+   "asli_shakal": "do column ki table: roshni aur bulbule",
+   "rang": "safed",
+   "hilte_hisse": "khaane bharte",
+   "duniya": "Bulbulon ki table",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bulbulon-ki-table"
+  },
+  {
+   "naam": "Bulbule ke axes",
+   "asli_shakal": "graph: neeche roshni (guna), khadi bulbule ek minute mein",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bulbule-ke-axes"
+  },
+  {
+   "naam": "Bulbulon ki curve",
+   "asli_shakal": "seedhi chadhti, phir mudti, phir sapaat curve",
+   "rang": "hara",
+   "hilte_hisse": "banti hai",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bulbulon-ki-curve"
+  },
+  {
+   "naam": "Madhdham ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.madhdham-ka-bindu"
+  },
+  {
+   "naam": "Dugni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.dugni-ka-bindu"
+  },
+  {
+   "naam": "Teen guni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.teen-guni-ka-bindu"
+  },
+  {
+   "naam": "Chaar guni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chaar-guni-ka-bindu"
+  },
+  {
+   "naam": "Paanch guni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.paanch-guni-ka-bindu"
+  },
+  {
+   "naam": "Chhe guni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhe-guni-ka-bindu"
+  },
+  {
+   "naam": "Aath guni ka bindu",
+   "asli_shakal": "graph par bindu",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.aath-guni-ka-bindu"
+  },
+  {
+   "naam": "Pehla paaydan",
+   "asli_shakal": "do bindu ke beech seedhi ka paaydan: aage aur upar",
+   "rang": "sunehri",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.pehla-paaydan"
+  },
+  {
+   "naam": "Doosra paaydan",
+   "asli_shakal": "agla paaydan, pehle jitna",
+   "rang": "sunehri",
+   "hilte_hisse": "chamakta",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doosra-paaydan"
+  },
+  {
+   "naam": "Roshni ki khadi",
+   "asli_shakal": "graph par khadi line: abhi ki roshni",
+   "rang": "sunehri",
+   "hilte_hisse": "daayein-baayein chalti",
+   "duniya": "Bulbulon ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.roshni-ki-khadi"
+  },
+  {
+   "naam": "Seedhi",
+   "asli_shakal": "lakdi ki chhoti seedhi, barabar paaydan",
+   "rang": "bhoora",
+   "hilte_hisse": "nahi",
+   "duniya": "Bulbulon ka graph",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2 m",
+   "id": "roz.seedhi"
+  },
+  {
+   "naam": "Roshni ki kiran",
+   "asli_shakal": "lamp ya suraj se aati kiran",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "abstract",
+   "asli_naap": "nahi (kiran)",
+   "id": "abstract.roshni-ki-kiran"
+  },
+  {
+   "naam": "RuBisCO",
+   "asli_shakal": "bada enzyme protein, asli structural shakal (8 bade, 8 chhote hisse)",
+   "rang": "baingani",
+   "hilte_hisse": "CO₂ pakadta, chhodta",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 10-12 nm",
+   "id": "anu.rubisco"
+  },
+  {
+   "naam": "RuBP",
+   "asli_shakal": "paanch carbon ki chain, do phosphate",
+   "rang": "halka hara",
+   "hilte_hisse": "CO₂ se judta",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "O=C(COP(=O)(O)O)C(O)C(O)COP(=O)(O)O",
+   "sutra": "C5H12O11P2",
+   "id": "anu.rubp"
+  },
+  {
+   "naam": "PGA",
+   "asli_shakal": "teen carbon ka molecule, ek phosphate",
+   "rang": "peela-hara",
+   "hilte_hisse": "banta hai",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "OC(=O)C(O)COP(=O)(O)O",
+   "sutra": "C3H7O7P",
+   "id": "anu.3-pga"
+  },
+  {
+   "naam": "ADP",
+   "asli_shakal": "molecule: do phosphate, teesre ki khaali jagah",
+   "rang": "halka sunehra",
+   "hilte_hisse": "Pᵢ se judta hai",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H15N5O10P2",
+   "id": "anu.adp"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "molecule, teen phosphate (moti ki tarah gine jaayein)",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "banta, chakkar tak jaata",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H16N5O13P3",
+   "id": "anu.atp"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "molecule",
+   "rang": "halka baingani",
+   "hilte_hisse": "judkar NADPH banta",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(O)(=O)OP(O)(=O)OCC2OC(C(OP(O)(O)=O)C2O)n2cnc3c(N)ncnc23)C(O)C1O",
+   "sutra": "C21H29N7O17P3",
+   "id": "anu.nadp-plus"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "molecule (moti ki tarah gine jaayein)",
+   "rang": "gehra baingani",
+   "hilte_hisse": "chakkar tak jaata",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(O)(=O)OP(O)(=O)OCC2OC(C(OP(O)(O)=O)C2O)n2cnc3c(N)ncnc23)C(O)C1O",
+   "sutra": "C21H30N7O17P3",
+   "id": "anu.nadph"
+  },
+  {
+   "naam": "Calvin cycle",
+   "asli_shakal": "stroma mein stations ka gol chakkar: RuBP, PGA, sugar, wapas RuBP",
+   "rang": "hara chakkar, stations safed",
+   "hilte_hisse": "nahi (moti us par chalta)",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "koshika",
+   "asli_naap": "nahi (raasta)",
+   "id": "abstract.calvin-cycle"
+  },
+  {
+   "naam": "Chakkar ka moti",
+   "asli_shakal": "chakkar par chalta carbon ka moti",
+   "rang": "dhoosar",
+   "hilte_hisse": "gol raaste par chalta, dheema ya tez",
+   "duniya": "Chloroplast ka kaam",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chakkar-ka-moti"
+  },
+  {
+   "naam": "Darzi",
+   "asli_shakal": "silai machine par baitha darzi",
+   "rang": "kurta safed",
+   "hilte_hisse": "haath kapda aage badhate",
+   "duniya": "Darzi ki dukaan",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.darzi"
+  },
+  {
+   "naam": "Silai machine",
+   "asli_shakal": "bijli wali silai machine, gol pahiya",
+   "rang": "kaali",
+   "hilte_hisse": "pahiya ghoomta (saamne se), suui chalti",
+   "duniya": "Darzi ki dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 40 cm",
+   "id": "roz.silai-machine"
+  },
+  {
+   "naam": "Silai ka kapda",
+   "asli_shakal": "machine se nikalta silta kapda",
+   "rang": "neela",
+   "hilte_hisse": "aage khiskta",
+   "duniya": "Darzi ki dukaan",
+   "scale": "roz",
+   "asli_naap": "kuch metre",
+   "id": "roz.silai-ka-kapda"
+  },
+  {
+   "naam": "Kapde ka thaan",
+   "asli_shakal": "lipta kapde ka thaan",
+   "rang": "neela",
+   "hilte_hisse": "khulta, khatam hota",
+   "duniya": "Darzi ki dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m chauda",
+   "id": "roz.kapde-ka-thaan"
+  },
+  {
+   "naam": "Thela",
+   "asli_shakal": "golgappe ka lakdi ka thela, pahiye, kaanch ka dabba",
+   "rang": "laal-peela",
+   "hilte_hisse": "dhakela jaata; ulat sakta",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.5 m",
+   "id": "roz.thela"
+  },
+  {
+   "naam": "Golgappe wala",
+   "asli_shakal": "thele ke peeche khada aadmi",
+   "rang": "safed kurta",
+   "hilte_hisse": "khada rehta, kaam karta",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.golgappe-wala"
+  },
+  {
+   "naam": "Haath",
+   "asli_shakal": "golgappe wale ke do haath, puri bharte",
+   "rang": "twacha ke rang",
+   "hilte_hisse": "puri pakadte, bharte, plate dete; khaali ya vyast",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.haath"
+  },
+  {
+   "naam": "Plate",
+   "asli_shakal": "patte ki chhoti plate, golgappe se bhari",
+   "rang": "hari patte ki plate",
+   "hilte_hisse": "bharti, di jaati, gini jaati",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "lagbhag 12 cm",
+   "id": "roz.plate"
+  },
+  {
+   "naam": "Grahak",
+   "asli_shakal": "shaam ke bazaar ke log",
+   "rang": "rang-birange kapde",
+   "hilte_hisse": "aate hain, gine jaate",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.grahak"
+  },
+  {
+   "naam": "Grahakon ki line",
+   "asli_shakal": "thele ke bagal intezaar karte log ki kataar",
+   "rang": "rang-birange",
+   "hilte_hisse": "lambi hoti",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "kuch metre",
+   "id": "roz.grahakon-ki-line"
+  },
+  {
+   "naam": "Puriyon ka dher",
+   "asli_shakal": "kaanch ke dabbe mein puriyon ka dher",
+   "rang": "sunehra bhoora",
+   "hilte_hisse": "ghatta-badhta",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.puriyon-ka-dher"
+  },
+  {
+   "naam": "Matka",
+   "asli_shakal": "mitti ka matka, paani bhara",
+   "rang": "laal mitti",
+   "hilte_hisse": "toot sakta",
+   "duniya": "Golgappe ka thela",
+   "scale": "roz",
+   "asli_naap": "lagbhag 35 cm",
+   "id": "roz.matka"
+  },
+  {
+   "naam": "Behisaab bheed",
+   "asli_shakal": "thele par toot padti bheed, dhakka-mukki",
+   "rang": "rang-birange",
+   "hilte_hisse": "dhakelti hai",
+   "duniya": "Bheed wala thela",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.behisaab-bheed"
+  },
+  {
+   "naam": "Thele ke axes",
+   "asli_shakal": "chhota graph: neeche grahak ek minute mein, khadi plate ek minute mein",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Thele ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.thele-ke-axes"
+  },
+  {
+   "naam": "Plate ki curve",
+   "asli_shakal": "chadhti seedhi line, phir das par sapaat",
+   "rang": "hari",
+   "hilte_hisse": "banti hai",
+   "duniya": "Thele ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.plate-ki-curve"
+  },
+  {
+   "naam": "Haath bhare ka bindu",
+   "asli_shakal": "curve par mod ka bindu",
+   "rang": "laal",
+   "hilte_hisse": "chamakta",
+   "duniya": "Thele ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.haath-bhare-ka-bindu"
+  },
+  {
+   "naam": "Peene ka gilaas",
+   "asli_shakal": "kaanch ka peene ka gilaas, kinare tak bhara",
+   "rang": "kaanch",
+   "hilte_hisse": "nahi",
+   "duniya": "Bhara gilaas",
+   "scale": "roz",
+   "asli_naap": "lagbhag 12 cm",
+   "id": "roz.peene-ka-gilaas"
+  },
+  {
+   "naam": "Jag",
+   "asli_shakal": "paani ka jag",
+   "rang": "steel",
+   "hilte_hisse": "jhuk kar paani daalta",
+   "duniya": "Bhara gilaas",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.jag"
+  },
+  {
+   "naam": "Dhoop ki line",
+   "asli_shakal": "poori dhoop ki number line, 0 se 100 %",
+   "rang": "sunehri",
+   "hilte_hisse": "nahi",
+   "duniya": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.dhoop-ki-line"
+  },
+  {
+   "naam": "Poori dhoop",
+   "asli_shakal": "lamba patta, barabar hisson mein bata",
+   "rang": "halka sunehra",
+   "hilte_hisse": "hisson mein batta",
+   "duniya": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.poori-dhoop"
+  },
+  {
+   "naam": "Bharne tak ka hissa",
+   "asli_shakal": "patte ka shuru wala hissa, roshan",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "roshan hota",
+   "duniya": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bharne-tak-ka-hissa"
+  },
+  {
+   "naam": "10 percent ka nishaan",
+   "asli_shakal": "line par nishaan",
+   "rang": "laal",
+   "hilte_hisse": "chamakta",
+   "duniya": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.10-percent-ka-nishaan"
+  },
+  {
+   "naam": "Had ki suui",
+   "asli_shakal": "line par chalta bindu: andaaze ki had",
+   "rang": "safed",
+   "hilte_hisse": "line par chalta",
+   "duniya": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.had-ki-suui"
+  },
+  {
+   "naam": "Oonche ped",
+   "asli_shakal": "ghane jungle ke lambe ped",
+   "rang": "gehra hara, bhoore tane",
+   "hilte_hisse": "nahi",
+   "duniya": "Ghana jungle",
+   "scale": "roz",
+   "asli_naap": "dasiyon metre oonche",
+   "id": "roz.oonche-ped"
+  },
+  {
+   "naam": "Chhatri",
+   "asli_shakal": "oonche pedon ki pattiyon ki ghani chhatri (canopy)",
+   "rang": "gehra hara",
+   "hilte_hisse": "dhoop rokti",
+   "duniya": "Ghana jungle",
+   "scale": "roz",
+   "asli_naap": "kai metre moti parat",
+   "id": "roz.chhatri"
+  },
+  {
+   "naam": "Chhote paudhe",
+   "asli_shakal": "jungle ki zameen ke chhote paudhe, chaudi gehri hari pattiyan",
+   "rang": "gehra hara",
+   "hilte_hisse": "pattiyan dhabbe ki or",
+   "duniya": "Ghana jungle",
+   "scale": "roz",
+   "asli_naap": "lagbhag 20-50 cm",
+   "id": "roz.chhote-paudhe"
+  },
+  {
+   "naam": "Roshni ke dhabbe",
+   "asli_shakal": "zameen par chhatri ke chhedon se aaye dhoop ke chhote dhabbe",
+   "rang": "sunehri",
+   "hilte_hisse": "girte, khiskte, bade-chhote",
+   "duniya": "Ghana jungle",
+   "scale": "roz",
+   "asli_naap": "kuch cm",
+   "id": "roz.roshni-ke-dhabbe"
+  },
+  {
+   "naam": "Figure ke axes",
+   "asli_shakal": "kitab ki Figure 11.10 jaise axes: neeche Light intensity, khadi Rate of photosynthesis, teer sire par, koi number nahi",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.figure-ke-axes"
+  },
+  {
+   "naam": "Rate ki curve",
+   "asli_shakal": "shuru se seedhi chadhti, B par mudti, C par sapaat curve",
+   "rang": "hara",
+   "hilte_hisse": "banti hai, hisse chamakte",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.rate-ki-curve"
+  },
+  {
+   "naam": "Zyada CO₂ ki curve",
+   "asli_shakal": "wahi chaal, par plateau zyada oonchai par",
+   "rang": "dhoosar-hara",
+   "hilte_hisse": "banti hai",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.zyada-co2-ki-curve"
+  },
+  {
+   "naam": "A",
+   "asli_shakal": "chadhte hisse ke paas akshar A",
+   "rang": "laal",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.a"
+  },
+  {
+   "naam": "B",
+   "asli_shakal": "mod ke paas akshar B",
+   "rang": "peela",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.b"
+  },
+  {
+   "naam": "C",
+   "asli_shakal": "sapaat hisse par akshar C",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.c"
+  },
+  {
+   "naam": "D",
+   "asli_shakal": "neeche ki line par akshar D",
+   "rang": "sunehri",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.d"
+  },
+  {
+   "naam": "E",
+   "asli_shakal": "khadi line par akshar E",
+   "rang": "hara",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "kan.electron"
+  },
+  {
+   "naam": "Plateau ka shuru",
+   "asli_shakal": "curve par woh bindu jahan plateau shuru",
+   "rang": "safed",
+   "hilte_hisse": "chamakta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.plateau-ka-shuru"
+  },
+  {
+   "naam": "Chalta bindu",
+   "asli_shakal": "curve par chalta bindu",
+   "rang": "safed",
+   "hilte_hisse": "curve par chalta",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chalta-bindu"
+  },
+  {
+   "naam": "D ki dashed line",
+   "asli_shakal": "plateau ke shuru se neeche tak dashed khadi line",
+   "rang": "sunehri",
+   "hilte_hisse": "banti",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.d-ki-dashed-line"
+  },
+  {
+   "naam": "E ki dashed line",
+   "asli_shakal": "plateau se baayein khadi line tak dashed leti line",
+   "rang": "hara",
+   "hilte_hisse": "banti",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.e-ki-dashed-line"
+  },
+  {
+   "naam": "Figure ki khadi",
+   "asli_shakal": "graph par khadi line: abhi ki roshni",
+   "rang": "sunehri",
+   "hilte_hisse": "daayein-baayein chalti",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.figure-ki-khadi"
+  },
+  {
+   "naam": "Pahaad",
+   "asli_shakal": "chadhaai ke baad samtal choti wala pahaad (plateau)",
+   "rang": "bhoora-hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "roz",
+   "asli_naap": "kai sau metre",
+   "id": "roz.pahaad"
+  },
+  {
+   "naam": "Yatri",
+   "asli_shakal": "pahaad par chalta chhota yatri",
+   "rang": "laal jacket",
+   "hilte_hisse": "chalta hai",
+   "duniya": "Figure 11.10 ka graph",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.yatri"
+  },
+  {
+   "naam": "Lambe axes",
+   "asli_shakal": "lambi neeche ki line wala graph, koi number nahi",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.lambe-axes"
+  },
+  {
+   "naam": "Lambi curve",
+   "asli_shakal": "chadhti, plateau, phir had ke baad girti curve",
+   "rang": "hara, girta hissa laal",
+   "hilte_hisse": "banti hai",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.lambi-curve"
+  },
+  {
+   "naam": "Plateau ka bindu",
+   "asli_shakal": "lambi curve par plateau ka shuru",
+   "rang": "safed",
+   "hilte_hisse": "chamakta",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.plateau-ka-bindu"
+  },
+  {
+   "naam": "Had ka bindu",
+   "asli_shakal": "jahan se curve girne lagti",
+   "rang": "laal",
+   "hilte_hisse": "chamakta",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.had-ka-bindu"
+  },
+  {
+   "naam": "Aakhri bindu",
+   "asli_shakal": "girti curve ka aakhri bindu",
+   "rang": "laal",
+   "hilte_hisse": "chamakta",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.aakhri-bindu"
+  },
+  {
+   "naam": "Lambi khadi",
+   "asli_shakal": "graph par khadi line: abhi ki roshni",
+   "rang": "sunehri",
+   "hilte_hisse": "daayein chalti",
+   "duniya": "Had ke baad ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.lambi-khadi"
+  },
+  {
+   "naam": "Chhota plateau graph",
+   "asli_shakal": "chhote axes",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Do graph saath",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhota-plateau-graph"
+  },
+  {
+   "naam": "Chhoti plateau curve",
+   "asli_shakal": "chadh kar sapaat curve (A se E wali chaal)",
+   "rang": "hara",
+   "hilte_hisse": "banti, chamakti",
+   "duniya": "Do graph saath",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhoti-plateau-curve"
+  },
+  {
+   "naam": "Chhota girta graph",
+   "asli_shakal": "chhote axes",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Do graph saath",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhota-girta-graph"
+  },
+  {
+   "naam": "Chhoti girti curve",
+   "asli_shakal": "chadh kar, tik kar, phir girti curve",
+   "rang": "laal",
+   "hilte_hisse": "banti, chamakti",
+   "duniya": "Do graph saath",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhoti-girti-curve"
+  },
+  {
+   "naam": "Kapda",
+   "asli_shakal": "rassi par sookhta rangeen sooti kapda",
+   "rang": "gehra neela, dheere phika",
+   "hilte_hisse": "hawa mein hilta, rang udta",
+   "duniya": "Sookhta kapda",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m",
+   "id": "roz.kapda"
+  },
+  {
+   "naam": "Kapde ka rang",
+   "asli_shakal": "rang ka molecule (indigo): do chhalle, beech mein dohra bandh",
+   "rang": "gehra neela",
+   "hilte_hisse": "roshni se toot kar bikharta",
+   "duniya": "Rang ka molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "O=C1C(=C2Nc3ccccc3C2=O)Nc2ccccc12",
+   "sutra": "C16H10N2O2",
+   "id": "anu.cohythobjlshdf"
+  },
+  {
+   "naam": "Carotenoid",
+   "asli_shakal": "beta-carotene: lambi zig-zag chain, dono sire par chhalla",
+   "rang": "narangi",
+   "hilte_hisse": "energy leta, garmi chhodta",
+   "duniya": "Chlorophyll paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 3 nm lamba",
+   "smiles": "CC1=C(C(C)(C)CCC1)/C=C/C(C)=C/C=C/C(C)=C/C=C/C=C(C)/C=C/C=C(C)/C=C/C1=C(C)CCCC1(C)C",
+   "sutra": "C40H56",
+   "id": "anu.oenhqhleoonyie"
+  },
+  {
+   "naam": "Energy ki chingari",
+   "asli_shakal": "chhoti chamakti chingari: faltu energy",
+   "rang": "safed-peeli",
+   "hilte_hisse": "chalti hai",
+   "duniya": "Chlorophyll paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.energy-ki-chingari"
+  },
+  {
+   "naam": "Garmi ki lehar",
+   "asli_shakal": "halki lehraati garmi ki lakeerein",
+   "rang": "laal-narangi",
+   "hilte_hisse": "bahar nikalti",
+   "duniya": "Chlorophyll paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.garmi-ki-lehar"
+  },
+  {
+   "naam": "Chloroplast",
+   "asli_shakal": "lens jaisa hara organelle",
+   "rang": "hara",
+   "hilte_hisse": "cell mein khiskta",
+   "duniya": "Cell mein chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm",
+   "id": "koshika.chloroplast"
+  },
+  {
+   "naam": "Koshika",
+   "asli_shakal": "patti ki cell, deewar ke saath, upar se roshni",
+   "rang": "halka hara, deewar safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell mein chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 50 µm",
+   "id": "koshika.koshika"
+  },
+  {
+   "naam": "Kone ka money plant",
+   "asli_shakal": "kamre ke andhere kone mein gamle mein patla money plant",
+   "rang": "halka hara",
+   "hilte_hisse": "dheere nayi pattiyan; gamla khiskaya ja sakta",
+   "duniya": "Ghar ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 40 cm",
+   "id": "roz.kone-ka-money-plant"
+  },
+  {
+   "naam": "Khidki ka money plant",
+   "asli_shakal": "khidki ke paas ghana money plant",
+   "rang": "gehra hara",
+   "hilte_hisse": "tez nayi pattiyan",
+   "duniya": "Ghar ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 60 cm",
+   "id": "roz.khidki-ka-money-plant"
+  },
+  {
+   "naam": "Bagiche ka paudha",
+   "asli_shakal": "khule bagiche mein dhoop mein khada paudha",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Khula bagicha",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m",
+   "id": "roz.bagiche-ka-paudha"
+  },
+  {
+   "naam": "Bada bulb",
+   "asli_shakal": "stand par laga bada bijli ka bulb",
+   "rang": "safed roshni",
+   "hilte_hisse": "jalta hai",
+   "duniya": "Khula bagicha",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.bada-bulb"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Factor ke meter",
+   "scale": "abstract",
+   "jagahen": [
+    "beech ki raftaar ki suui",
+    "chaaron taraf factor ke meter",
+    "neeche ki kataar"
+   ],
+   "cheezon_ki_jagah": "Beech mein bada Raftaar ki suui meter; uske chaaron taraf ya ek kataar mein Roshni, CO₂, Temperature, Paani aur Enzyme ke meter.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Dhoop mein patti",
+   "scale": "roz",
+   "jagahen": [
+    "aasmaan aur suraj",
+    "patti",
+    "hawa",
+    "kone ki suui"
+   ],
+   "cheezon_ki_jagah": "Upar suraj, beech mein daal par patti, aas-paas hawa; kone mein raftaar ki suui.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "patti par dhoop girti rahe"
+  },
+  {
+   "naam": "Thandi patti",
+   "scale": "roz",
+   "jagahen": [
+    "patti",
+    "thermometer"
+   ],
+   "cheezon_ki_jagah": "Thandi subah, os wali patti beech mein, bagal mein thermometer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Photon aur pigment",
+   "scale": "koshika",
+   "jagahen": [
+    "upar se aati roshni",
+    "patti ki sateh",
+    "pigment"
+   ],
+   "cheezon_ki_jagah": "Patti ka chhota hissa paas se: upar se photon girte, sateh ke andar chlorophyll ke kan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "photon patti par girte rahein"
+  },
+  {
+   "naam": "Subah aur dopahar",
+   "scale": "roz",
+   "jagahen": [
+    "baayein subah",
+    "daayein dopahar"
+   ],
+   "cheezon_ki_jagah": "Baayein subah ki tirchhi halki dhoop mein patti, daayein dopahar ki seedhi tez dhoop mein patti; dono ek hi paimane par.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dono taraf photon girte rahein"
+  },
+  {
+   "naam": "Teen padaav",
+   "scale": "abstract",
+   "jagahen": [
+    "raah",
+    "pehla padaav",
+    "doosra padaav",
+    "teesra padaav"
+   ],
+   "cheezon_ki_jagah": "Baayein se daayein ek raah, us par teen padaav.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Kamre ka bulb",
+   "scale": "roz",
+   "jagahen": [
+    "chhat ka bulb",
+    "deewar ke daile",
+    "deewar ki ghadi",
+    "mez ka gamla"
+   ],
+   "cheezon_ki_jagah": "Ghar ka kamra: chhat se latakta bulb, deewar par teen daile (rang, regulator, samay) aur ghadi, neeche mez par gamle mein patti.",
+   "misaal_ka_mel": "rang ka daila = light quality; regulator = light intensity; samay ka daila aur ghadi = duration of exposure",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Roshni ki lehar",
+   "scale": "abstract",
+   "jagahen": [
+    "lehar",
+    "wavelength ki line"
+   ],
+   "cheezon_ki_jagah": "Upar chalti roshni ki lehar, neeche wavelength ki line neela se laal.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "lehar baayein se daayein chalti rahe"
+  },
+  {
+   "naam": "Do pattiyan",
+   "scale": "roz",
+   "jagahen": [
+    "baayein patti",
+    "daayein patti",
+    "ghadi"
+   ],
+   "cheezon_ki_jagah": "Baayein madhdham roshni mein patti, daayein tez roshni mein patti, beech mein ghadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Action spectrum",
+   "scale": "abstract",
+   "jagahen": [
+    "graph",
+    "neela hissa",
+    "hara hissa",
+    "laal hissa"
+   ],
+   "cheezon_ki_jagah": "Graph: neeche wavelength neela se laal, khadi photosynthesis ki raftaar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hydrilla ka prayog",
+   "scale": "lab",
+   "jagahen": [
+    "mez",
+    "gilaas",
+    "paani ki sateh",
+    "lamp",
+    "kone ka counter"
+   ],
+   "cheezon_ki_jagah": "School lab ki mez: beech mein paani bhara gilaas, andar Hydrilla ki tehni, baayein lamp, kone mein ghadi aur bulbulon ki ginti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "lamp jalte hi pattiyon se bulbule uthte rahein"
+  },
+  {
+   "naam": "Bulbulon ki table",
+   "scale": "abstract",
+   "jagahen": [
+    "roshni column",
+    "bulbule column"
+   ],
+   "cheezon_ki_jagah": "Do column ki table: baayein roshni (guna), daayein bulbule ek minute mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Bulbulon ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "neeche ki line (roshni)",
+    "khadi line (bulbule)",
+    "chadhta hissa",
+    "mod",
+    "sapaat hissa"
+   ],
+   "cheezon_ki_jagah": "Graph: neeche roshni guna mein, khadi ek minute ke bulbule; table ke bindu us par.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Chloroplast ka kaam",
+   "scale": "koshika",
+   "jagahen": [
+    "thylakoid",
+    "stroma",
+    "Calvin cycle"
+   ],
+   "cheezon_ki_jagah": "Chloroplast aadha kata: baayein thylakoid ke dher jahan ATP aur NADPH bante, daayein stroma mein Calvin cycle ka gol chakkar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "chakkar ka moti Calvin cycle par ghoomta rahe, roshni ke hisaab se dheema ya tez"
+  },
+  {
+   "naam": "RuBisCO paas se",
+   "scale": "anu",
+   "jagahen": [
+    "hawa ki taraf",
+    "RuBisCO",
+    "stroma"
+   ],
+   "cheezon_ki_jagah": "Beech mein bada RuBisCO enzyme, baayein se CO₂ aate, uske paas RuBP, daayein bante PGA.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Darzi ki dukaan",
+   "scale": "roz",
+   "jagahen": [
+    "silai machine",
+    "kapde ka thaan",
+    "mez ka kinara"
+   ],
+   "cheezon_ki_jagah": "Dukaan: beech mein silai machine par darzi, baayein kapde ka thaan, daayein mez par silta kapda.",
+   "misaal_ka_mel": "bijli = roshni; kapda = CO₂ aur doosre factor; silai ki raftaar = photosynthesis ki raftaar",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Golgappe ka thela",
+   "scale": "roz",
+   "jagahen": [
+    "bazaar ka kona",
+    "thela",
+    "thele ke aage",
+    "thele ke bagal ki kataar",
+    "kone ki ghadi"
+   ],
+   "cheezon_ki_jagah": "Shaam ka bazaar: beech mein thela, peeche golgappe wala, thele par puriyon ka dher aur matka, aage grahak, bagal mein line; kone mein ghadi aur plate ki ginti.",
+   "misaal_ka_mel": "grahak = roshni; ek minute ke grahak = light intensity; ek minute ki plate = photosynthesis ki raftaar; haath aur puriyon ka dher = doosre factor (enzymes aur CO₂)",
+   "peeche_chalti": "grahak aate rahein, haath plate bharte rahein"
+  },
+  {
+   "naam": "Thele ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "chadhta hissa",
+    "sapaat hissa"
+   ],
+   "cheezon_ki_jagah": "Chhota graph: neeche grahak ek minute mein, khadi plate ek minute mein.",
+   "misaal_ka_mel": "grahak = light intensity; plate = raftaar",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Bhara gilaas",
+   "scale": "roz",
+   "jagahen": [
+    "gilaas",
+    "gilaas ka munh",
+    "mez"
+   ],
+   "cheezon_ki_jagah": "Mez par kinare tak bhara gilaas, upar jhukta jag.",
+   "misaal_ka_mel": "gilaas = patti; paani = roshni; bhar jaana = light saturation",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Poori dhoop ka patta",
+   "scale": "abstract",
+   "jagahen": [
+    "dhoop ki line",
+    "shuru ka hissa"
+   ],
+   "cheezon_ki_jagah": "Lamba patta 0 se 100 % ki line par, shuru ka hissa roshan ho sakta.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Khula khet",
+   "scale": "roz",
+   "jagahen": [
+    "khet",
+    "patti",
+    "aasmaan"
+   ],
+   "cheezon_ki_jagah": "Dopahar ka khula khet, beech mein ek patti paas se, upar tez dhoop; patti ke paas roshni aur CO₂ ke meter.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dhoop lagaataar girti rahe"
+  },
+  {
+   "naam": "Ghana jungle",
+   "scale": "roz",
+   "jagahen": [
+    "chhatri (upar)",
+    "tane",
+    "zameen (neeche)"
+   ],
+   "cheezon_ki_jagah": "Jungle bagal se: upar oonche pedon ki chhatri, neeche zameen par chhote paudhe aur roshni ke gine-chune dhabbe.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "chhatri ke chhedon se dhabbe zameen par khiskte rahein"
+  },
+  {
+   "naam": "Sunsaan gali",
+   "scale": "roz",
+   "jagahen": [
+    "thela",
+    "khaali gali"
+   ],
+   "cheezon_ki_jagah": "Sunsaan gali mein akela thela, golgappe wala khaali haath.",
+   "misaal_ka_mel": "har grahak = thodi roshni; khaali haath = roshni hi kam",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Figure 11.10 ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "neeche ki line (Light intensity)",
+    "khadi line (Rate of photosynthesis)",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna saaf graph, kitab ki Figure 11.10 se: koi number nahi; curve par A, B, C; neeche D, khadi line par E; kone mein meter.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Had ke baad ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "chadhta hissa",
+    "plateau",
+    "girta hissa"
+   ],
+   "cheezon_ki_jagah": "Lamba graph: neeche Light intensity, khadi Rate; plateau ke aage girta hissa.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Do graph saath",
+   "scale": "abstract",
+   "jagahen": [
+    "baayein graph",
+    "daayein graph"
+   ],
+   "cheezon_ki_jagah": "Baayein plateau par tika graph, daayein had ke baad girta graph.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Sookhta kapda",
+   "scale": "roz",
+   "jagahen": [
+    "rassi",
+    "aasmaan"
+   ],
+   "cheezon_ki_jagah": "Chhat par rassi, us par rangeen kapda, upar dhoop.",
+   "misaal_ka_mel": "kapde ka rang = chlorophyll; dhoop = had se zyada roshni",
+   "peeche_chalti": "dhoop kapde par girti rahe"
+  },
+  {
+   "naam": "Rang ka molecule",
+   "scale": "anu",
+   "jagahen": [
+    "kapde ka dhaaga",
+    "upar se aate photon"
+   ],
+   "cheezon_ki_jagah": "Kapde ke dhaage par rang ke molecule paas se, upar se photon.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Chlorophyll paas se",
+   "scale": "anu",
+   "jagahen": [
+    "thylakoid ki sateh",
+    "upar se aati roshni",
+    "bahar"
+   ],
+   "cheezon_ki_jagah": "Thylakoid membrane par chlorophyll ke molecule kataar mein, bagal mein carotenoid, upar se photon.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "photon girte rahein"
+  },
+  {
+   "naam": "Cell mein chloroplast",
+   "scale": "koshika",
+   "jagahen": [
+    "cell ki saamne wali sateh",
+    "cell ki bagal wali deewar"
+   ],
+   "cheezon_ki_jagah": "Patti ki cell: upar se roshni, chloroplast pehle saamne ki sateh par phaile.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Bheed wala thela",
+   "scale": "roz",
+   "jagahen": [
+    "thela",
+    "bheed"
+   ],
+   "cheezon_ki_jagah": "Wahi thela, chaaron taraf behisaab bheed.",
+   "misaal_ka_mel": "thela = chlorophyll; behisaab bheed = had se zyada roshni",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Ghar ke andar",
+   "scale": "roz",
+   "jagahen": [
+    "andhera kona",
+    "khidki",
+    "kamra"
+   ],
+   "cheezon_ki_jagah": "Kamra: baayein andhera kona mein money plant, daayein khidki ke paas money plant, khidki se bahar tez dhoop.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Khula bagicha",
+   "scale": "roz",
+   "jagahen": [
+    "paudha",
+    "bulb ka stand",
+    "aasmaan"
+   ],
+   "cheezon_ki_jagah": "Dopahar ka khula bagicha, beech mein paudha, bagal mein bada bulb.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dhoop girti rahe"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ke axes",
+    "Rate ki curve"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ek-ek hissa",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "saaf bada graph, A se E tak ke akshar halke; curve shuru se aakhir tak ek baar bane"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ke axes"
+   ],
+   "kriya": "chamakna",
+   "shabd": "letti line light intensity",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neeche ki line chamke, label: Light intensity; neeche ki line ka daayein sire ka teer chamke"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ki khadi",
+    "Lamp"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Daayein chalo",
+   "raasta": "A → C",
+   "badlaav": "",
+   "dekhna": "khadi line baayein se daayein chale; kone mein chhota lamp saath-saath tez"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ke axes"
+   ],
+   "kriya": "chamakna",
+   "shabd": "khadi line rate of photosynthesis",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khadi line chamke, label: Rate of photosynthesis; khadi line ka upar ka teer chamke"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Chalta bindu",
+    "Raftaar ki suui"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Upar chalo",
+   "raasta": "A → B",
+   "badlaav": "",
+   "dekhna": "bindu curve par neeche se upar chadhe; kone mein raftaar ki suui saath upar"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ke axes"
+   ],
+   "kriya": "dhoondhna",
+   "shabd": "koi number ya unit nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "magnifier dono lines par chale, kahin number nahi"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Rate ki curve",
+    "Figure ke axes"
+   ],
+   "kriya": "chamakna",
+   "shabd": "sirf chaal",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "curve ki shakal chamke; ✕ \"exact maan\""
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Chalta bindu",
+    "A"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "shuru se chalo",
+   "raasta": "shuru → A",
+   "badlaav": "",
+   "dekhna": "bindu shuru se curve par chale; chadhte hisse ke paas akshar A"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ki khadi",
+    "Chalta bindu",
+    "Roshni ka meter"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "A par roshni badhao",
+   "raasta": "shuru → A",
+   "badlaav": "",
+   "dekhna": "khadi line A ke paas daayein chale; bindu khadi ke saath seedha chadhe; kone mein roshni ka meter laal, label: limiting factor"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Rate ki curve",
+    "B"
+   ],
+   "kriya": "chamakna",
+   "shabd": "curve mudne lagti",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A se Plateau ka shuru tak ka hissa chamke; mod par akshar B"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Roshni ka meter",
+    "CO₂ ka meter",
+    "Chalta bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chadhaai dheemi",
+   "raasta": "A → Plateau ka shuru",
+   "badlaav": "",
+   "dekhna": "roshni ka meter peela; CO₂ ka meter bhi peela; bindu B par dheere chadhe"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Rate ki curve",
+    "C"
+   ],
+   "kriya": "chamakna",
+   "shabd": "bilkul sapaat",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "Plateau ka shuru ke baad ka hissa chamke; sapaat hisse par akshar C"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ki khadi",
+    "Chalta bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "roshni kitni bhi badhao",
+   "raasta": "Plateau ka shuru → 10",
+   "badlaav": "",
+   "dekhna": "khadi line plateau par daayein chale; bindu khadi ke saath chale, oonchai wahi"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Rate ki curve",
+    "Pahaad",
+    "Yatri"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chalte raho",
+   "raasta": "samtal ka shuru → samtal ke us paar",
+   "badlaav": "",
+   "dekhna": "bade shabd: PLATEAU; kone mein pahaad, chadhaai ke baad samtal upar; yatri samtal upar chale, oonchai na badhe"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "C",
+    "CO₂ ka meter",
+    "Temperature ka meter"
+   ],
+   "kriya": "chamakna",
+   "shabd": "light saturation",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "C par label: light saturation; CO₂ aur temperature ke meter laal"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Plateau ka shuru",
+    "D ki dashed line",
+    "D"
+   ],
+   "kriya": "chamakna",
+   "shabd": "plateau shuru",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "plateau ke shuru ka bindu chamke; dashed khadi line neeche ki line tak bane; neeche akshar D"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "daava",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "D",
+    "Plateau ka shuru",
+    "D ki dashed line"
+   ],
+   "kriya": "chamakna",
+   "shabd": "light intensity",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "D par label: saturation wali light intensity; plateau ka shuru aur D ki dashed line saath chamkein"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ki khadi",
+    "Chalta bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Isse aage",
+   "raasta": "D → 10",
+   "badlaav": "",
+   "dekhna": "khadi line D se aage chale; bindu plateau par chale, upar na uthe"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "E ki dashed line",
+    "E"
+   ],
+   "kriya": "dikhna",
+   "shabd": "dashed line seedhi baayein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "plateau se dashed leti line khadi line tak bane; khadi line par akshar E"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "matlab",
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "E",
+    "CO₂ ka meter",
+    "E ki dashed line",
+    "Temperature ka meter"
+   ],
+   "kriya": "chamakna",
+   "shabd": "plateau wali raftaar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "E par label: plateau wali raftaar; kone mein CO₂ aur temperature ke meter apni jagah tike; label: is haalat mein sabse oonchi raftaar"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "CO₂ ka meter",
+    "Zyada CO₂ ki curve",
+    "Rate ki curve"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "CO₂ ya temperature badhe",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "CO₂ ka meter upar; doosri curve bane, plateau oonchi"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "daava",
+    "tulna"
+   ],
+   "shape": "tulna",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "D",
+    "E",
+    "Figure ke axes"
+   ],
+   "kriya": "chamakna",
+   "shabd": "D roshni ki reading",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "D aur neeche ki line saath chamkein; E aur khadi line saath chamkein; dono lines alag rang mein"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "galatfahmi"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Soch ka badal"
+   ],
+   "kriya": "tootna",
+   "shabd": "aisa nahi",
+   "raasta": "",
+   "badlaav": "galat soch tooti",
+   "dekhna": "plateau ke upar soch ka badal: \"Photosynthesis band\"; nahi par soch ka badal toote"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "E ki dashed line",
+    "Chalta bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "aage badhna ruka",
+   "raasta": "Plateau ka shuru → 10",
+   "badlaav": "",
+   "dekhna": "E ki dashed line chamke; bindu plateau par aage chalta rahe, oonchai wahi"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Golgappe ka thela",
+   "cheezein": [
+    "Plate",
+    "Haath",
+    "Ghadi"
+   ],
+   "kriya": "ginna",
+   "shabd": "das plate",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "plate counter 10 par tika; haath lagaataar plate bharte rahein"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "exam",
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Figure ke axes",
+    "Rate ki curve"
+   ],
+   "kriya": "dikhna",
+   "shabd": "pakad parakh",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "graph laute, A, B, C dikhein; poori curve ek baar chamke"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "A",
+    "B",
+    "C"
+   ],
+   "kriya": "chamakna",
+   "shabd": "A, B ya C",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A, B aur C baari-baari chamkein, koi na ruke"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "A",
+    "Figure ki khadi",
+    "Chalta bindu",
+    "Roshni ka meter"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "roshni badhate hi",
+   "raasta": "shuru → A",
+   "badlaav": "",
+   "dekhna": "A chamke, kone mein roshni ka meter laal; khadi line A par daayein chale; bindu saath-saath upar"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "tulna"
+   ],
+   "shape": "tulna",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "B",
+    "C",
+    "Roshni ka meter"
+   ],
+   "kriya": "chamakna",
+   "shabd": "B par roshni thodi-si",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "B par roshni ka meter aadha laal; C par roshni ka meter hara"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "A"
+   ],
+   "kriya": "chamakna",
+   "shabd": "had kaun baandh",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A ke upar khaali meter ka dabba jhilmilaye"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Roshni ka meter",
+    "CO₂ ka meter",
+    "Temperature ka meter",
+    "A"
+   ],
+   "kriya": "chamakna",
+   "shabd": "kam light intensity",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "roshni ka meter laal; CO₂ aur temperature ke meter hare"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "C",
+    "D"
+   ],
+   "kriya": "chamakna",
+   "shabd": "C aur D",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "C aur D par khaali label ke dabbe jhilmilaayein"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "C",
+    "Chalta bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "raftaar sthir",
+   "raasta": "Plateau ka shuru → 10",
+   "badlaav": "",
+   "dekhna": "C par label: plateau: light saturation; bindu plateau par chale, oonchai wahi"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "D",
+    "Figure ki khadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "zyada roshni dene",
+   "raasta": "D → 10",
+   "badlaav": "",
+   "dekhna": "D par label: saturation yahan se shuru; khadi line D se aage chale"
+  },
+  {
+   "n": 35,
+   "kaam": [
+    "daava",
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "CO₂ ka meter",
+    "Temperature ka meter"
+   ],
+   "kriya": "chamakna",
+   "shabd": "doosre factor",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "CO₂ aur temperature ke meter laal; dono meteron ke aage khaali teer"
+  },
+  {
+   "n": 36,
+   "kaam": [
+    "niyam"
+   ],
+   "shape": "tulna",
+   "duniya": "Figure 11.10 ka graph",
+   "cheezein": [
+    "Rate ki curve"
+   ],
+   "kriya": "chamakna",
+   "shabd": "curve chadh rahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "shuru se B tak ka hissa chamke, label: roshni rokti; Plateau ka shuru ke baad ka hissa chamke, label: kuch aur"
+  }
+ ],
+ "gati_aur": {
+  "rate": {
+   "naam": "photosynthesis ki raftaar light intensity ke saath",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1.6
+    ],
+    [
+     2,
+     3.2
+    ],
+    [
+     3,
+     4.8
+    ],
+    [
+     4,
+     6.2
+    ],
+    [
+     5,
+     7.2
+    ],
+    [
+     6,
+     7.8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8.5,
+     8
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "srot": "shakl"
+  },
+  "rate_co2": {
+   "naam": "zyada CO₂ par raftaar light intensity ke saath",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1.6
+    ],
+    [
+     2,
+     3.2
+    ],
+    [
+     3,
+     4.8
+    ],
+    [
+     4,
+     6.3
+    ],
+    [
+     5,
+     7.6
+    ],
+    [
+     6,
+     8.6
+    ],
+    [
+     7,
+     9.2
+    ],
+    [
+     8,
+     9.5
+    ],
+    [
+     9,
+     9.6
+    ],
+    [
+     10,
+     9.6
+    ]
+   ],
+   "srot": "shakl"
+  }
+ }
+}

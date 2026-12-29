@@ -1,0 +1,6892 @@
+{
+ "schema": "bie.soch-heading/1",
+ "heading": "11.10.1",
+ "motion": "",
+ "films": {
+  "h11-10-1a": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-1a",
+   "baatein": [
+    {
+     "point": "11.10.1-k1",
+     "shart": "Sach jab baaki factor bharpoor hon: raftaar usi factor se rukti hai jo sabse kam pad raha ho, aur usi ke badhne par badhti hai.",
+     "kyun": [
+      {
+       "n": 4,
+       "baat": "Jo factor sabse kam hai wahi rate ki chhat hai; bharpoor factor badhane se woh kami poori nahi hoti."
+      },
+      {
+       "n": 7,
+       "baat": "Light reaction roshni se hi ATP aur NADPH banati hai; inke bina sugar nahi banti."
+      }
+     ],
+     "galat": [
+      {
+       "n": 10,
+       "soch": "Dhoop jitni tez, patti ka kaam utna hi tez, hamesha.",
+       "sach": "Hydrilla ke prayog mein lamp aur tez kiya, par bulbule ek had par ruk gaye."
+      }
+     ],
+     "khel": {
+      "nahi": "yeh pichhli baat ki yaad aur aage ka naksha hai; limiting factor ka khel pichhle hisse mein hua, roshni ke khel agli films mein"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Jo factor sabse kam pad raha ho, wahi rate rokta hai; usi ko badhane par rate badhti hai. Roshni hi photosynthesis ki energy hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Roshni energy hai, toh roshni badhane se sugar hamesha badhegi? Ek had tak haan; uske baad nahi. Yeh agle prayog mein dikhega."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k2",
+     "shart": "Ek hi roshni ki teen alag naap: light quality (rang, wavelength), light intensity (ek jagah par har second kitne photon), duration of exposure (kitni der).",
+     "kyun": [
+      {
+       "n": 26,
+       "baat": "Har photon ki energy uske rang se tay hai; tezi badhane par photon bade nahi hote, zyada girte hain."
+      },
+      {
+       "n": 36,
+       "baat": "Chlorophyll neeli aur laal roshni sabse zyada pakadta hai; hari roshni ka bada hissa laut jaata hai, isliye patti hari dikhti hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 26,
+       "soch": "Tez roshni ka matlab hai har photon zyada taaqatwar.",
+       "sach": "Neeli roshni ka regulator ghumao: photon zyada girte hain, par har photon wahi neela rehta hai."
+      },
+      {
+       "n": 33,
+       "soch": "Roshni toh roshni hai; kitni der mili ya kitni tez, ek hi baat.",
+       "sach": "Madhdham poore din aur tez aadha ghanta: dono patti par alag asar karte hain, isliye alag naap chahiye."
+      }
+     ],
+     "khel": {
+      "chaal": "chhaanto",
+      "lakshya": "Kamre ke bulb ki har badli hui baat ko sahi daile par lagao.",
+      "badle": "badli hui baat ka card (laal se neela, madhdham se tez, paanch minute se poori raat) teen dailon mein se ek par khiskana",
+      "sahi": "card sahi daile par tikta hai aur bulb wahi badlaav karke dikhata hai",
+      "galtiyan": [
+       {
+        "kare": "laal se neela wala card regulator par rakhta hai",
+        "dikhe": "regulator ghoomta hai, bulb tez-madhdham hota hai par rang wahi; card phisal kar wapas aata hai",
+        "wajah": "rang wavelength hai, light quality; tezi nahi"
+       },
+       {
+        "kare": "poori raat wala card regulator par rakhta hai",
+        "dikhe": "bulb tez ho jaata hai par ghadi ruki rehti hai; card gir jaata hai",
+        "wajah": "kitni der jala, yeh duration of exposure hai"
+       }
+      ],
+      "phir": "ab patti par: ek jagah har second zyada photon girna, kis daile ka kaam hai?",
+      "ganit": {
+       "lakshya": "Action spectrum par light quality ka asar dhoondho",
+       "badle": "wavelength ki line par ek nishaan khiskana",
+       "sahi": "nishaan neele aur laal par ho toh rate oonchi, hare par sabse neeche dikhti hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Roshni ko factor kehte waqt teen cheezein alag dekhte hain: light quality (wavelength), light intensity (ek jagah, ek samay ki roshni), duration of exposure."
+      },
+      {
+       "khaana": "table",
+       "kya": "Teen row: naam | bulb mein kya badla | patti ko kya mila. Quality: rang, kaunse photon. Intensity: tezi, kitne photon. Duration: der, kitni der kaam."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "Patti A: madhdham roshni din bhar. Patti B: tez roshni aadha ghanta. Dono ka asar ek hi khaane mein nahi likh sakte."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: intensity ko quality likh dena. Quality = wavelength ya rang; intensity = tezi. Aaj ke graph mein sirf intensity badalti hai."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Factor ke meter": [
+     {
+      "naam": "Raftaar ki suui",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Raftaar"
+      }
+     },
+     {
+      "naam": "Roshni ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Roshni"
+      }
+     },
+     {
+      "naam": "CO₂ ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "CO₂"
+      }
+     },
+     {
+      "naam": "Temperature ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "Temperature"
+      }
+     },
+     {
+      "naam": "Paani ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "Paani"
+      }
+     }
+    ],
+    "Teen padaav": [
+     {
+      "naam": "Safar ki line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 4,
+       "kadam": 1,
+       "ank": 0,
+       "naam": "Roshni ka safar"
+      }
+     },
+     {
+      "naam": "Pehla padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 0.5,
+       "naam": "Badlaav"
+      }
+     },
+     {
+      "naam": "Doosra padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 2,
+       "naam": "Prayog"
+      }
+     },
+     {
+      "naam": "Teesra padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 3.5,
+       "naam": "Had"
+      }
+     }
+    ],
+    "Roshni ki lehar": [
+     {
+      "naam": "Wavelength ki line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 400,
+       "tak": 700,
+       "kadam": 100,
+       "naam": "Wavelength (nm)"
+      }
+     }
+    ],
+    "Action spectrum": [
+     {
+      "naam": "Spectrum ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Wavelength (neela se laal)",
+       "y_naam": "Photosynthesis ki raftaar"
+      }
+     },
+     {
+      "naam": "Action spectrum ki curve",
+      "card": "naap.vakra",
+      "par": "Spectrum ke axes"
+     },
+     {
+      "naam": "Neeli choti",
+      "card": "naap.bindu",
+      "par": "Spectrum ke axes",
+      "kahan": 2
+     },
+     {
+      "naam": "Hari ghaati",
+      "card": "naap.bindu",
+      "par": "Spectrum ke axes",
+      "kahan": 5
+     },
+     {
+      "naam": "Laal choti",
+      "card": "naap.bindu",
+      "par": "Spectrum ke axes",
+      "kahan": 8
+     }
+    ]
+   },
+   "gati_aur": {
+    "spectrum": {
+     "naam": "action spectrum: rang ke saath photosynthesis",
+     "points": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       2,
+       9
+      ],
+      [
+       3,
+       6.5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       9.5
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "srot": "shakl"
+    }
+   },
+   "kiska": {
+    "Action spectrum ki curve": "spectrum",
+    "Neeli choti": "spectrum",
+    "Hari ghaati": "spectrum",
+    "Laal choti": "spectrum"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Chaaron ek hi patti par ek hi samay asar daalte hain; is line par koi meter laal nahi, rokne wala agli line batati hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni, CO₂",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "roshni aur CO₂ ke meter ubhrein"
+      },
+      {
+       "shabd": "temperature aur paani",
+       "cheez": "Temperature ka meter",
+       "kriya": "dikhna",
+       "dikhe": "unke bagal temperature aur paani ke meter"
+      },
+      {
+       "shabd": "ek saath",
+       "cheez": "Paani ka meter",
+       "kriya": "chamakna",
+       "dikhe": "chaaron meter ek saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [
+      "Minimal value yaani us factor ki sabse kam zaroori maatra; har meter par uska nishaan alag hai.",
+      "Baaki meter bharpoor hon; raftaar unse nahi rukti."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ke meter ki suui apne nishaan ke paas, laal chamke"
+      },
+      {
+       "shabd": "raftaar ki had",
+       "cheez": "Raftaar ki suui",
+       "kriya": "dikhna",
+       "dikhe": "beech mein raftaar ki suui, roshni ke meter ke barabar neeche atki"
+      },
+      {
+       "shabd": "minimal value ke sabse paas",
+       "cheez": "Roshni ka meter",
+       "kriya": "bas dikhana",
+       "dikhe": "label: minimal value ke sabse paas"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Do factor tab rokte hain jab dono apne-apne nishaan ke lagbhag barabar paas hon."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do factor",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ aur temperature ke meter dono laal"
+      },
+      {
+       "shabd": "saath mein bhi rokte",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bas dikhana",
+       "dikhe": "raftaar ki suui dono ke neeche wale star par atki"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "Koi bharpoor factor badhaya jaaye toh suui nahi hilti; yeh agli line ki thandi patti mein bhi dikhega."
+     ],
+     "kise": {
+      "usi": "jo factor abhi raftaar rok raha hai (yahan roshni)"
+     },
+     "pal": [
+      {
+       "shabd": "Yaad rakhein",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter laal: yahi rokne wala"
+      },
+      {
+       "shabd": "usi rokne wale factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ke meter ki suui upar chadhe",
+       "tak": "6",
+       "se": "3",
+       "chuna": "baaki meteron (8) se ab bhi neeche, toh wahi rokne wala rahe"
+      },
+      {
+       "shabd": "badhaya jaaye",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bharna-khaali",
+       "dikhe": "saath-saath raftaar ki suui upar",
+       "tak": "6",
+       "se": "3",
+       "chuna": "roshni ke meter ke barabar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [
+      "Roshni, CO₂ aur paani pehle se bharpoor the; sirf temperature kam tha."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Thandi patti",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "os aur halki barf se dhaki patti, kaam ruka"
+      },
+      {
+       "shabd": "sirf temperature badha",
+       "cheez": "Thermometer",
+       "kriya": "bharna-khaali",
+       "dikhe": "thermometer ka laal dhaaga chadhe",
+       "tak": "garam din ka nishaan",
+       "se": "thand ka nishaan"
+      },
+      {
+       "shabd": "kaam chal pada",
+       "cheez": "Patti",
+       "kriya": "chamakna",
+       "dikhe": "os pighle, patti ka hara khile aur kaam ki chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Ek baar mein sirf ek factor badle, baaki wahi; is line mein abhi kisi ka nateeja na dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek-ek factor",
+       "cheez": "Temperature ka meter",
+       "kriya": "dikhna",
+       "dikhe": "chaaron meter ek kataar mein"
+      },
+      {
+       "shabd": "akele badhane",
+       "cheez": "CO₂ ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "sirf ek meter ki suui upar, baaki tike",
+       "tak": "10",
+       "se": "8",
+       "chuna": "farq saaf dikhe, nateeja nahi"
+      },
+      {
+       "shabd": "shuruaat roshni se",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter kataar se aage aakar chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Roshni",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop upar se patti par gire",
+       "tak": "patti ki sateh"
+      },
+      {
+       "shabd": "energy",
+       "cheez": "Chlorophyll",
+       "kriya": "chamakna",
+       "dikhe": "sateh ke andar chlorophyll energy se chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chhote packeton",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni chhote-chhote packet bankar patti ki or",
+       "tak": "patti ki sateh"
+      },
+      {
+       "shabd": "photon kehte hain",
+       "cheez": "Photon",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTON"
+      },
+      {
+       "shabd": "pigments unhe pakadte",
+       "cheez": "Chlorophyll",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "chlorophyll photon ko pakde, photon gayab, chlorophyll chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [
+      "Kai guna: line koi number nahi deti; screen par number na likho.",
+      "Dono patti ek hi; badalti sirf dhoop."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "subah ki halki dhoop",
+       "cheez": "Subah ki patti",
+       "kriya": "dikhna",
+       "dikhe": "baayein subah ki tirchhi halki dhoop mein patti"
+      },
+      {
+       "shabd": "dopahar ki dhoop",
+       "cheez": "Dopahar ki patti",
+       "kriya": "dikhna",
+       "dikhe": "daayein dopahar ki seedhi tez dhoop mein wahi patti"
+      },
+      {
+       "shabd": "kai guna tez",
+       "cheez": "Photon",
+       "kriya": "ginna",
+       "dikhe": "dono taraf girte photon gine jaayein",
+       "tak": "baayein 3, daayein 15",
+       "chuna": "kai guna ka ek saaf roop, kitab ka number nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [
+      "Yeh sirf andaaza hai; is line par ✕ ya ✓ nahi, jawab aage ke prayog se."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "lagta hai",
+       "cheez": "Soch ka badal",
+       "kriya": "dikhna",
+       "dikhe": "patti ke upar halka soch ka badal"
+      },
+      {
+       "shabd": "dhoop jitni tez",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bharna-khaali",
+       "dikhe": "soch mein dhoop tez hoti jaaye",
+       "tak": "dopahar jitni tez",
+       "se": "subah jitni"
+      },
+      {
+       "shabd": "utna hi tez",
+       "cheez": "Sugar",
+       "kriya": "ginna",
+       "dikhe": "soch mein sugar ke kan dhoop ke saath barabar badhein",
+       "tak": "dhoop dugni par sugar dugni"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [
+      "Jawab abhi nahi; sugar ki ginti beech mein ruk kar khaali jagah chhode."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "energy",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop patti par gire",
+       "tak": "patti"
+      },
+      {
+       "shabd": "tez karte jaayein",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bharna-khaali",
+       "dikhe": "dhoop kadam-kadam tez",
+       "tak": "dopahar se bhi tez",
+       "chuna": "sawaal ki had tak jaana dikhe"
+      },
+      {
+       "shabd": "utni hi tezi se sugar",
+       "cheez": "Sugar",
+       "kriya": "ginna",
+       "dikhe": "sugar ke kan dhoop ke saath badhein, teesre kadam par khaali jagah chamke",
+       "tak": "teesre kadam ki khaali jagah"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [
+      "Jawab abhi na dikhe: bulbule nahi, graph khaali."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "prayog",
+       "cheez": "Hydrilla",
+       "kriya": "dikhna",
+       "dikhe": "gilaas mein Hydrilla, paas mein band lamp"
+      },
+      {
+       "shabd": "ek graph",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "dikhna",
+       "dikhe": "kone mein khaali graph ka kaagaz, koi bindu nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "safar",
+       "cheez": "Safar ki line",
+       "kriya": "dikhna",
+       "dikhe": "baayein se daayein ek raah"
+      },
+      {
+       "shabd": "teen",
+       "cheez": "Pehla padaav",
+       "kriya": "dikhna",
+       "dikhe": "raah par pehla nishaan ubhre"
+      },
+      {
+       "shabd": "padaav",
+       "cheez": "Doosra padaav",
+       "kriya": "dikhna",
+       "dikhe": "doosra nishaan ubhre"
+      },
+      {
+       "shabd": "hain",
+       "cheez": "Teesra padaav",
+       "kriya": "dikhna",
+       "dikhe": "teesra nishaan ubhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Pehle",
+       "cheez": "Pehla padaav",
+       "kriya": "chamakna",
+       "dikhe": "pehla nishaan chamke, label: roshni mein kya badalta"
+      },
+      {
+       "shabd": "badalta kya hai",
+       "cheez": "Pehla padaav",
+       "kriya": "bas dikhana",
+       "dikhe": "label: rang, tezi ya der?"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "lamp ki roshni",
+       "cheez": "Doosra padaav",
+       "kriya": "chamakna",
+       "dikhe": "doosra nishaan chamke, label: lamp wala prayog"
+      },
+      {
+       "shabd": "kadam-kadam tez",
+       "cheez": "Doosra padaav",
+       "kriya": "bas dikhana",
+       "dikhe": "label: lamp kadam-kadam tez"
+      },
+      {
+       "shabd": "graph padhenge",
+       "cheez": "Doosra padaav",
+       "kriya": "bas dikhana",
+       "dikhe": "label: patti ki chaal ka graph"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [
+      "Had se zyada roshni patti ke saath kya karti hai, abhi na dikhe; sirf sawaal."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aakhir mein",
+       "cheez": "Teesra padaav",
+       "kriya": "chamakna",
+       "dikhe": "teesra nishaan chamke, label: had se zyada roshni"
+      },
+      {
+       "shabd": "had se zyada roshni",
+       "cheez": "Teesra padaav",
+       "kriya": "bas dikhana",
+       "dikhe": "label: patti ke saath kya?"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [
+      "Teeno ek hi bulb ki roshni ki baatein hain, teen alag bulb nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek nahi",
+       "cheez": "Bulb",
+       "kriya": "dikhna",
+       "dikhe": "ek bulb jalta"
+      },
+      {
+       "shabd": "teen alag cheezein",
+       "cheez": "Rang ka daila",
+       "kriya": "dikhna",
+       "dikhe": "bulb ke neeche teen daile ubhrein: rang, tezi, samay"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kamre ke bulb",
+       "cheez": "Bulb",
+       "kriya": "dikhna",
+       "dikhe": "ghar ka kamra, chhat se latakta bulb jalta"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [
+      "Dono rang mein bulb utna hi tez rahe; sirf rang badle."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "uska rang",
+       "cheez": "Rang ka daila",
+       "kriya": "ghoomna",
+       "dikhe": "rang ka daila ghoome (saamne se)"
+      },
+      {
+       "shabd": "laal bulb",
+       "cheez": "Bulb",
+       "kriya": "roop badalna",
+       "dikhe": "bulb laal roshni de, kamra laal",
+       "tak": "laal",
+       "se": "safed"
+      },
+      {
+       "shabd": "neela",
+       "cheez": "Bulb",
+       "kriya": "roop badalna",
+       "dikhe": "wahi bulb neeli roshni de, kamra neela",
+       "tak": "neela",
+       "se": "laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [
+      "Rang wahi safed rahe; sirf tezi badle."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "regulator ghuma",
+       "cheez": "Regulator",
+       "kriya": "ghoomna",
+       "dikhe": "deewar par regulator ka knob saamne se ghoome"
+      },
+      {
+       "shabd": "madhdham",
+       "cheez": "Bulb",
+       "kriya": "bharna-khaali",
+       "dikhe": "bulb madhdham",
+       "tak": "halki chamak",
+       "se": "poori chamak"
+      },
+      {
+       "shabd": "tez",
+       "cheez": "Bulb",
+       "kriya": "bharna-khaali",
+       "dikhe": "bulb poora tez",
+       "tak": "poori chamak",
+       "se": "halki chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [
+      "Rang aur tezi wahi rahein; sirf samay badle."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni der jala",
+       "cheez": "Samay ka daila",
+       "kriya": "ghoomna",
+       "dikhe": "samay ka daila ghoome"
+      },
+      {
+       "shabd": "paanch minute",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "ghadi ki suui paanch minute chale",
+       "tak": "5 minute"
+      },
+      {
+       "shabd": "poori raat",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "suiyan tez ghoomein, khidki ke bahar andhera phir subah",
+       "tak": "subah tak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "lehron mein chalti",
+       "cheez": "Roshni ki lehar",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni ki lehar baayein se daayein chale",
+       "tak": "daayein kinare tak"
+      },
+      {
+       "shabd": "rang",
+       "cheez": "Wavelength ki line",
+       "kriya": "dikhna",
+       "dikhe": "lehar ke neeche wavelength ki line, neela se laal"
+      },
+      {
+       "shabd": "wavelength se tay",
+       "cheez": "Roshni ki lehar",
+       "kriya": "naapna",
+       "dikhe": "do choti ke beech naap ki lakeer, label: wavelength"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [
+      "Lehar ki oonchai nahi badalti; sirf choti se choti ki doori."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bulb ka rang badalna",
+       "cheez": "Bulb",
+       "kriya": "roop badalna",
+       "dikhe": "kone mein bulb neela se laal",
+       "tak": "laal",
+       "se": "neela"
+      },
+      {
+       "shabd": "lehar ki lambai badalna",
+       "cheez": "Roshni ki lehar",
+       "kriya": "roop badalna",
+       "dikhe": "usi pal lehar ki choti door-door ho jaayein",
+       "tak": "laal wali lambi wavelength",
+       "se": "neeli wali chhoti wavelength"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {
+      "isi": "roshni ka rang, yaani uski wavelength"
+     },
+     "pal": [
+      {
+       "shabd": "kis rang ki",
+       "cheez": "Roshni ki lehar",
+       "kriya": "dikhna",
+       "dikhe": "neeli, hari aur laal teen lehrein, alag-alag lambai"
+      },
+      {
+       "shabd": "light quality",
+       "cheez": "Roshni ki lehar",
+       "kriya": "dikhna",
+       "dikhe": "label: LIGHT QUALITY"
+      },
+      {
+       "shabd": "quality yaani kism",
+       "cheez": "Wavelength ki line",
+       "kriya": "chamakna",
+       "dikhe": "QUALITY ud kar wavelength ki line par baithe, label: kism"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [
+      "Rang wahi rahe; tezi ki baat sirf photon ki ginti hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tezi",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "patti ke ek hisse par photon ke packet girte",
+       "tak": "patti ki sateh"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [
+      "Har photon utna hi bada rahe; tez roshni mein photon bade nahi, sirf zyada.",
+      "Dono hisse patti ke barabar tukde hon."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Tez roshni",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "patti ke do barabar hisse: baayein madhdham, daayein tez roshni"
+      },
+      {
+       "shabd": "har second",
+       "cheez": "Photon",
+       "kriya": "ginna",
+       "dikhe": "baayein hisse par ek second mein gine-chune photon",
+       "tak": "3 photon",
+       "chuna": "kam, par gine ja sakein"
+      },
+      {
+       "shabd": "zyada photon",
+       "cheez": "Photon",
+       "kriya": "ginna",
+       "dikhe": "daayein hisse par usi second mein zyada photon",
+       "tak": "12 photon",
+       "chuna": "3 ke saamne saaf zyada"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [
+      "Intensity kul roshni nahi: ek jagah, ek samay ki roshni."
+     ],
+     "kise": {
+      "isi": "ek jagah par ek samay mein pahunchi roshni ki maatra"
+     },
+     "pal": [
+      {
+       "shabd": "Ek jagah",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "patti par ek chhota dabba, wahi jagah"
+      },
+      {
+       "shabd": "ek samay",
+       "cheez": "Photon",
+       "kriya": "ginna",
+       "dikhe": "us dabbe mein ek second ke photon gine",
+       "tak": "12 photon",
+       "chuna": "pichhli line ke tez hisse jitne"
+      },
+      {
+       "shabd": "light intensity",
+       "cheez": "Photon",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LIGHT INTENSITY"
+      },
+      {
+       "shabd": "intensity yaani tezi",
+       "cheez": "Photon",
+       "kriya": "chamakna",
+       "dikhe": "INTENSITY ud kar girte photon par baithe, label: tezi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "teesri baat",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "dhoop mein patti, kone mein ghadi"
+      },
+      {
+       "shabd": "roshni kitni der tak",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop rehte ghadi ki suui chale",
+       "tak": "dhoop dhalne tak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "duration of exposure",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: DURATION OF EXPOSURE"
+      },
+      {
+       "shabd": "duration yaani kitni der",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "DURATION ud kar ghadi par baithe, suui chale",
+       "tak": "ghadi ka ek poora chakkar",
+       "chuna": "sirf samay beetna dikhe"
+      },
+      {
+       "shabd": "roshni ke saamne rehna",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "aana-jaana",
+       "dikhe": "EXPOSURE ud kar dhoop mein khadi patti par, dhoop us par gire",
+       "tak": "patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {
+      "teeno": "rang ka daila, regulator aur samay ka daila"
+     },
+     "pal": [
+      {
+       "shabd": "teeno",
+       "cheez": "Rang ka daila",
+       "kriya": "chamakna",
+       "dikhe": "teeno daile ek saath chamkein"
+      },
+      {
+       "shabd": "alag-alag rakhna",
+       "cheez": "Samay ka daila",
+       "kriya": "aana-jaana",
+       "dikhe": "teeno daile ek-doosre ki or khisak kar judne lagein, phir ruk kar wapas",
+       "tak": "beech tak, phir apni jagah"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {
+      "teeno": "light quality, light intensity aur duration of exposure"
+     },
+     "pal": [
+      {
+       "shabd": "Teeno ko alag rakhna",
+       "cheez": "Rang ka daila",
+       "kriya": "dikhna",
+       "dikhe": "teeno daile alag-alag kataar mein"
+      },
+      {
+       "shabd": "alag-alag cheez dete",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "har daile se gamle ki patti tak alag teer: kaunsa photon, kitne photon, kitni der",
+       "tak": "mez ka gamla"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [
+      "Kis patti ne zyada kaam kiya, yeh line nahi kehti; tasveer jeet-haar na dikhaye."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "madhdham roshni poore din",
+       "cheez": "Pehli patti",
+       "kriya": "dikhna",
+       "dikhe": "baayein patti par madhdham roshni"
+      },
+      {
+       "shabd": "poore din",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "ghadi subah se shaam tak",
+       "tak": "shaam"
+      },
+      {
+       "shabd": "tez roshni bas aadha ghanta",
+       "cheez": "Doosri patti",
+       "kriya": "dikhna",
+       "dikhe": "daayein patti par tez roshni, phir andhera"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {
+      "dono": "madhdham poore din wali patti aur tez aadha ghanta wali patti"
+     },
+     "pal": [
+      {
+       "shabd": "Dono mein",
+       "cheez": "Pehli patti",
+       "kriya": "chamakna",
+       "dikhe": "baayein patti din bhar dheemi halki chamak"
+      },
+      {
+       "shabd": "alag hua",
+       "cheez": "Doosri patti",
+       "kriya": "chamakna",
+       "dikhe": "daayein patti thodi der tez chamak, phir band"
+      },
+      {
+       "shabd": "naam nahi likh sakte",
+       "cheez": "Soch ka badal",
+       "kriya": "mitna",
+       "dikhe": "ek patti ka label doosri par chipakne ki koshish kare, ✕ se mite"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "photosynthesis ka factor",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "mez ke gamle ki patti"
+      },
+      {
+       "shabd": "light quality, light intensity aur duration of exposure",
+       "cheez": "Rang ka daila",
+       "kriya": "dikhna",
+       "dikhe": "teen khaane, har ek apne daile ke saath: rang, regulator, samay"
+      },
+      {
+       "shabd": "alag-alag dekhna",
+       "cheez": "Regulator",
+       "kriya": "chamakna",
+       "dikhe": "teeno daile ek ke baad ek alag chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Light quality ka asar",
+       "cheez": "Spectrum ke axes",
+       "kriya": "dikhna",
+       "dikhe": "pichhla dekha graph laute: neeche wavelength, khadi raftaar"
+      },
+      {
+       "shabd": "pehle dekh chuke",
+       "cheez": "Action spectrum ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve tezi se bane, yaad ka pal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [
+      "Hari roshni mein bhi raftaar zero nahi; sirf sabse kam, ghaati zameen tak na gire."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Neeli",
+       "cheez": "Neeli choti",
+       "kriya": "chamakna",
+       "dikhe": "neele hisse ki choti chamke"
+      },
+      {
+       "shabd": "laal",
+       "cheez": "Laal choti",
+       "kriya": "chamakna",
+       "dikhe": "laal hisse ki choti chamke"
+      },
+      {
+       "shabd": "hari mein sabse kam",
+       "cheez": "Hari ghaati",
+       "kriya": "chamakna",
+       "dikhe": "hari ghaati chamke, label: sabse kam"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [
+      "Lamp ka rang aur samay pura prayog bhar wahi rahenge; sirf tezi khuli."
+     ],
+     "kise": {
+      "wahi": "prayog ke shuru wala lamp ka rang aur roshni ka samay"
+     },
+     "pal": [
+      {
+       "shabd": "sirf light intensity badlenge",
+       "cheez": "Regulator",
+       "kriya": "ghoomna",
+       "dikhe": "sirf regulator khula aur ghoome"
+      },
+      {
+       "shabd": "rang aur samay wahi",
+       "cheez": "Rang ka daila",
+       "kriya": "khulna-band",
+       "dikhe": "rang aur samay ke dailon par taala lage"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-1b": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-1b",
+   "baatein": [
+    {
+     "point": "11.10.1-k3",
+     "shart": "Sach jab lamp ka rang, paani, taapmaan aur CO₂ wahi rahein; raftaar = ek minute ke O₂ bulbule, roshni sabse madhdham se kadam-kadam badhti.",
+     "kyun": [
+      {
+       "n": 4,
+       "baat": "Photosynthesis mein paani tootta hai aur O₂ nikalti hai; jitni tez photosynthesis, utni zyada O₂, isliye bulbule rate naapte hain."
+      },
+      {
+       "n": 17,
+       "baat": "Roshni ab kam nahi padti; koi doosri cheez sabse kam pad rahi hai, isliye aur roshni se kuch nahi badhta."
+      }
+     ],
+     "galat": [
+      {
+       "n": 15,
+       "soch": "Bulbule badhna ruk gaya, toh photosynthesis band ho gaya.",
+       "sach": "Counter har minute 20 dikhata rehta hai; bulbule uthte rehte hain, ruka sirf badhna."
+      },
+      {
+       "n": 6,
+       "soch": "Lamp paas laao ya rang badlo, koi farq nahi; bas roshni badhni chahiye.",
+       "sach": "Lamp paas aane par paani bhi garam hota hai; tab pata nahi bulbule roshni se badhe ya garmi se."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "Gilaas ki Hydrilla se sabse zyada bulbule nikaalo, kam se kam roshni mein.",
+      "badle": "lamp ka regulator, ek-ek kadam",
+      "sahi": "jis kadam ke baad bulbule nahi badhte, wahan regulator rukta hai: ginti poori, roshni bachi",
+      "galtiyan": [
+       {
+        "kare": "regulator poora ghuma deta hai",
+        "dikhe": "lamp bahut tez, bijli ka meter tez ghoomta, par counter utna hi",
+        "wajah": "had ke baad roshni badhane se rate nahi badhti"
+       },
+       {
+        "kare": "saath mein lamp ka rang bhi badal deta hai",
+        "dikhe": "counter upar-neeche jhoolta hai, table ki row laal ho jaati hai",
+        "wajah": "ek baar mein ek hi cheez badlo, warna pata nahi kis se badla"
+       }
+      ],
+      "phir": "ab gilaas ka paani thanda hai: bulbule pehle rukenge ya baad mein?",
+      "ganit": {
+       "lakshya": "Bulbulon ke graph par woh point lagao jahan se curve sapaat hoti hai",
+       "badle": "graph par ek point ungli se",
+       "sahi": "point wahan tikta hai jahan curve pehli baar level ho jaati hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "Hydrilla gilaas mein, paas mein lamp; baaki sab wahi; har kadam par regulator thoda ghumao aur ek minute ke bulbule gino."
+      },
+      {
+       "khaana": "table",
+       "kya": "Roshni: madhdham, dugni, teen guni, chaar guni, paanch guni, chhe guni, aath guni. Bulbule ek minute mein: 5, 10, 15, 18, 20, 20, 20."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Bulbule 20 par ruk gaye, toh kya patti ne kaam band kiya? Nahi: har minute 20 bulbule ab bhi nikalte hain, sirf badhna ruka."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k4",
+     "shart": "Kam light intensity par raftaar roshni ke saath linear (shuru se naapo toh dugni roshni, dugni raftaar); zyada intensity par CO₂ aur enzymes raftaar rokte hain.",
+     "kyun": [
+      {
+       "n": 36,
+       "baat": "Is hisse mein baaki factor bharpoor hain aur roshni sabse kam; isliye har thodi roshni seedhi rate mein badalti hai."
+      },
+      {
+       "n": 43,
+       "baat": "Calvin cycle ek minute mein utni hi CO₂ jod sakta hai jitni RuBisCO pakad paaye; bachi ATP aur NADPH intezaar karti hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 26,
+       "soch": "Linear yaani bulbule hamesha roshni ke saath barabar badhenge.",
+       "sach": "Chaar guni par sirf teen zyada bulbule: seedhi line wahin tak hai jahan roshni rokti hai."
+      },
+      {
+       "n": 45,
+       "soch": "Zyada ATP aur NADPH bane toh chakkar tez chalega hi.",
+       "sach": "Darzi ke paas bijli poori, par kapda khatam: machine khaali ghoomti hai, silai nahi hoti."
+      }
+     ],
+     "khel": {
+      "chaal": "pehle socho",
+      "lakshya": "Darzi ki silai tez karni hai: pehle socho kya badhaoge, phir dukaan chalao.",
+      "badle": "bijli ya kapde ka thaan, ek baar mein ek",
+      "sahi": "jo cheez kam pad rahi hai wahi badhane par machine tez silti hai aur kapda tez nikalta hai",
+      "galtiyan": [
+       {
+        "kare": "kapda khatam hone par bhi bijli badhata hai",
+        "dikhe": "machine ki awaaz tez, par suui khaali chalti, koi kapda nahi nikalta",
+        "wajah": "ab rok kapde ki hai, bijli ki nahi"
+       },
+       {
+        "kare": "bijli kam hone par kapde ka aur thaan laata hai",
+        "dikhe": "mez par thaan ka dher lag jaata hai, machine utni hi dheemi",
+        "wajah": "tab rok bijli ki thi"
+       }
+      ],
+      "phir": "ab patti: roshni bharpoor hai, CO₂ kam. Kya badhaoge?",
+      "ganit": {
+       "lakshya": "Bulbulon ke graph par batao kis hisse mein roshni limiting hai",
+       "badle": "graph par roshni ki vertical line",
+       "sahi": "chadhte hisse mein vertical line aage badhte hi point upar jaata hai, sapaat hisse mein nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Roshni kam ho toh CO₂ fixation ki rate incident light ke saath linear badhti hai; roshni zyada ho toh CO₂ aur enzymes limiting ban jaate hain."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Graph: pehle seedhi chadhti line (roshni rokti), phir bend, phir sapaat hissa (CO₂ aur RuBisCO rokte). Meter: pehle roshni laal, baad mein CO₂ laal."
+      },
+      {
+       "khaana": "andar jao",
+       "kya": "Thylakoid roshni se ATP aur NADPH banata hai; stroma ka Calvin cycle unhe CO₂ jodne mein kharch karta hai. Kam roshni par chakkar dheema."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Shabd yaad rakho: incident light = patti par girti roshni; CO₂ fixation = CO₂ ka carbon molecule mein baandhna; linear = line jaisa."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Factor ke meter": [
+     {
+      "naam": "Raftaar ki suui",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Raftaar"
+      }
+     },
+     {
+      "naam": "Roshni ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Roshni"
+      }
+     },
+     {
+      "naam": "CO₂ ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "CO₂"
+      }
+     },
+     {
+      "naam": "Temperature ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "Temperature"
+      }
+     },
+     {
+      "naam": "Enzyme ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "Enzymes"
+      }
+     }
+    ],
+    "Bulbulon ki table": [
+     {
+      "naam": "Bulbulon ki table",
+      "card": "naap.talika",
+      "maan": {
+       "naam": "Roshni | Bulbule",
+       "ikai": "guna | ek minute mein",
+       "p1": "1 | 5",
+       "p2": "2 | 10",
+       "p3": "3 | 15",
+       "p4": "4 | 18",
+       "p5": "5 | 20",
+       "p6": "6 | 20",
+       "p7": "8 | 20"
+      }
+     }
+    ],
+    "Bulbulon ka graph": [
+     {
+      "naam": "Bulbule ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 9,
+       "x_kadam": 1,
+       "y_se": 0,
+       "y_tak": 25,
+       "y_kadam": 5,
+       "x_naam": "Roshni (guna)",
+       "y_naam": "Bulbule ek minute mein"
+      }
+     },
+     {
+      "naam": "Bulbulon ki curve",
+      "card": "naap.vakra",
+      "par": "Bulbule ke axes"
+     },
+     {
+      "naam": "Madhdham ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 1
+     },
+     {
+      "naam": "Dugni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 2
+     },
+     {
+      "naam": "Teen guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 3
+     },
+     {
+      "naam": "Chaar guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 4
+     },
+     {
+      "naam": "Paanch guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 5
+     },
+     {
+      "naam": "Chhe guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 6
+     },
+     {
+      "naam": "Aath guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 8
+     },
+     {
+      "naam": "Pehla paaydan",
+      "card": "naap.tikona",
+      "par": "Bulbule ke axes",
+      "maan": {
+       "x1": 1,
+       "y1": 5,
+       "x2": 2,
+       "y2": 10,
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Doosra paaydan",
+      "card": "naap.tikona",
+      "par": "Bulbule ke axes",
+      "maan": {
+       "x1": 2,
+       "y1": 10,
+       "x2": 3,
+       "y2": 15,
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Roshni ki khadi",
+      "card": "naap.khadi",
+      "par": "Bulbule ke axes",
+      "maan": {
+       "maan": 3,
+       "naam": "Roshni"
+      }
+     }
+    ]
+   },
+   "gati_aur": {
+    "bulbule": {
+     "naam": "ek minute ke bulbule roshni ke saath",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       10
+      ],
+      [
+       3,
+       15
+      ],
+      [
+       4,
+       18
+      ],
+      [
+       5,
+       20
+      ],
+      [
+       6,
+       20
+      ],
+      [
+       8,
+       20
+      ]
+     ],
+     "srot": "kitab"
+    }
+   },
+   "kiska": {
+    "Bulbulon ki curve": "bulbule",
+    "Madhdham ka bindu": "bulbule",
+    "Dugni ka bindu": "bulbule",
+    "Teen guni ka bindu": "bulbule",
+    "Chaar guni ka bindu": "bulbule",
+    "Paanch guni ka bindu": "bulbule",
+    "Chhe guni ka bindu": "bulbule",
+    "Aath guni ka bindu": "bulbule"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "prayog",
+       "cheez": "Gilaas",
+       "kriya": "dikhna",
+       "dikhe": "lab ki mez par paani bhara kaanch ka gilaas"
+      },
+      {
+       "shabd": "school ki lab",
+       "cheez": "Lamp",
+       "kriya": "dikhna",
+       "dikhe": "mez par sada table lamp, abhi band"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Hydrilla",
+       "cheez": "Hydrilla",
+       "kriya": "dikhna",
+       "dikhe": "gilaas ke paani mein Hydrilla ki hari tehni"
+      },
+      {
+       "shabd": "roshni mein",
+       "cheez": "Lamp",
+       "kriya": "chamakna",
+       "dikhe": "lamp jale, roshni tehni par"
+      },
+      {
+       "shabd": "O₂ ke chhote bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "aana-jaana",
+       "dikhe": "pattiyon se chhote bulbule upar uthein",
+       "tak": "paani ki sateh",
+       "se": "pattiyan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Bulbule ek hi minute mein gine jaayein; minute badle toh tulna galat."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Ek minute",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "kone mein ghadi ek minute chale",
+       "tak": "1 minute"
+      },
+      {
+       "shabd": "zyada bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "bulbule gine, counter chadhe",
+       "tak": "pehle 5, phir 10 bulbule",
+       "chuna": "aage ki ginti se mel"
+      },
+      {
+       "shabd": "tez photosynthesis",
+       "cheez": "Hydrilla",
+       "kriya": "chamakna",
+       "dikhe": "zyada bulbulon wali tehni tez chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "O₂ ke saath-saath hi CO₂ judti hai; isliye bulbule raftaar ko naapte hain."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "O₂ ka nikalna",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "aana-jaana",
+       "dikhe": "bulbule sateh tak uth kar phootein",
+       "tak": "paani ki sateh",
+       "se": "pattiyan"
+      },
+      {
+       "shabd": "raftaar ka naap",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "bas dikhana",
+       "dikhe": "label: ek minute ke bulbule = raftaar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Hydrilla ki ek tehni",
+       "cheez": "Hydrilla",
+       "kriya": "aana-jaana",
+       "dikhe": "tehni mez se gilaas ke beech mein rakhi jaaye",
+       "tak": "gilaas",
+       "se": "mez"
+      },
+      {
+       "shabd": "lamp lagao",
+       "cheez": "Lamp",
+       "kriya": "aana-jaana",
+       "dikhe": "lamp gilaas ke bagal khiske",
+       "tak": "gilaas ke bagal",
+       "se": "mez ka kona"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Lamp ki doori bhi wahi rahe; tezi sirf regulator se badle."
+     ],
+     "kise": {
+      "wahi": "prayog ke shuru wala lamp ka rang, gilaas ka paani, taapmaan aur ghuli CO₂"
+     },
+     "pal": [
+      {
+       "shabd": "Lamp ka rang",
+       "cheez": "Lamp",
+       "kriya": "khulna-band",
+       "dikhe": "lamp ke rang par taala"
+      },
+      {
+       "shabd": "paani ka taapmaan",
+       "cheez": "Thermometer",
+       "kriya": "khulna-band",
+       "dikhe": "gilaas mein thermometer, us par taala"
+      },
+      {
+       "shabd": "ghuli CO₂",
+       "cheez": "CO₂",
+       "kriya": "khulna-band",
+       "dikhe": "paani mein CO₂ ke moti, un par taala"
+      },
+      {
+       "shabd": "badlegi sirf lamp ki tezi",
+       "cheez": "Lamp",
+       "kriya": "ghoomna",
+       "dikhe": "sirf lamp ka regulator khule aur saamne se ghoome"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [
+      "Number misaal ke hain, kitab ke nahi; asli lab mein ginti thodi upar-neeche hogi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sabse madhdham",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp sabse halka",
+       "tak": "pehla kadam",
+       "se": "band"
+      },
+      {
+       "shabd": "ek minute",
+       "cheez": "Ghadi",
+       "kriya": "aana-jaana",
+       "dikhe": "ghadi ek minute chale",
+       "tak": "1 minute"
+      },
+      {
+       "shabd": "5 bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "uthte bulbule gine, counter par 5",
+       "tak": "5 bulbule"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dugni",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "regulator ghoome, lamp dugna tez",
+       "tak": "doosra kadam",
+       "se": "pehla kadam"
+      },
+      {
+       "shabd": "10 bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "utne hi minute mein bulbule gine, counter 10",
+       "tak": "10 bulbule"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Teen guni",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp teen guna tez",
+       "tak": "teesra kadam",
+       "se": "doosra kadam"
+      },
+      {
+       "shabd": "15 bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "counter 15",
+       "tak": "15 bulbule"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [
+      "Jawab na dikhe; sirf teen bhari rows aur khaali gaps."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ab tak",
+       "cheez": "Bulbulon ki table",
+       "kriya": "dikhna",
+       "dikhe": "table ki pehli teen rows khulein"
+      },
+      {
+       "shabd": "kya dikha",
+       "cheez": "Bulbulon ki table",
+       "kriya": "chamakna",
+       "dikhe": "bulbule column ki rows ke beech khaali gap chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "barabar badhi",
+       "cheez": "Bulbulon ki table",
+       "kriya": "chamakna",
+       "dikhe": "roshni aur bulbule ke column saath chamkein"
+      },
+      {
+       "shabd": "roshni ka har kadam",
+       "cheez": "Bulbulon ki table",
+       "kriya": "dikhna",
+       "dikhe": "roshni ki rows ke beech label: ek kadam aur"
+      },
+      {
+       "shabd": "paanch bulbule zyada",
+       "cheez": "Bulbulon ki table",
+       "kriya": "dikhna",
+       "dikhe": "bulbule ki rows ke beech dono gaps mein label: +5"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "har kadam par badhe bulbule",
+       "hisaab": "10 − 5",
+       "likho": "5 bulbule",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chaar guni",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp chaar guna tez",
+       "tak": "chautha kadam",
+       "se": "teesra kadam"
+      },
+      {
+       "shabd": "bulbule 18 hue",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "counter 18",
+       "tak": "18 bulbule"
+      },
+      {
+       "shabd": "sirf teen zyada",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "bas dikhana",
+       "dikhe": "counter ke paas label: +3, pichhle +5 se chhota"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "is kadam par badhe bulbule",
+       "hisaab": "18 − 15",
+       "likho": "3 bulbule",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Paanch guni",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp paanch guna tez",
+       "tak": "paanchwa kadam",
+       "se": "chautha kadam"
+      },
+      {
+       "shabd": "20 bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "counter 20",
+       "tak": "20 bulbule"
+      },
+      {
+       "shabd": "chhe guni",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp chhe guna tez",
+       "tak": "chhatha kadam",
+       "se": "paanchwa kadam"
+      },
+      {
+       "shabd": "bhi 20 hi",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "counter phir 20 par ruke, aage na badhe",
+       "tak": "20 bulbule"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aath guna tez",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "lamp bahut tez chamke",
+       "tak": "aathwa kadam",
+       "se": "chhatha kadam"
+      },
+      {
+       "shabd": "20 hi bulbule",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "ginna",
+       "dikhe": "counter phir 20",
+       "tak": "20 bulbule"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [
+      "Bulbule uthte rahein; tasveer band hone ka galat ishaara na de."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "band kar diya",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "bas dikhana",
+       "dikhe": "counter 20 par jama, aage na badhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Nahi",
+       "cheez": "Hydrilla",
+       "kriya": "chamakna",
+       "dikhe": "tehni hari chamke"
+      },
+      {
+       "shabd": "20 bulbule ab bhi",
+       "cheez": "O₂ ka bulbula",
+       "kriya": "aana-jaana",
+       "dikhe": "bulbule lagaataar uthte rahein",
+       "tak": "paani ki sateh",
+       "se": "pattiyan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni badhane",
+       "cheez": "Lamp",
+       "kriya": "bharna-khaali",
+       "dikhe": "regulator aur ghoome",
+       "tak": "aathwa kadam se aage",
+       "chuna": "had ke paar jaana dikhe"
+      },
+      {
+       "shabd": "badhna ruk gaya",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "bas dikhana",
+       "dikhe": "counter ka teer upar jaate-jaate ruke"
+      },
+      {
+       "shabd": "oonchai par tik gayi",
+       "cheez": "Bulbulon ki ginti",
+       "kriya": "dikhna",
+       "dikhe": "counter ke peeche samtal lakeer, label: tiki raftaar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "graph par utaaro",
+       "cheez": "Bulbule ke axes",
+       "kriya": "dikhna",
+       "dikhe": "khaali graph bane"
+      },
+      {
+       "shabd": "letti line par roshni",
+       "cheez": "Bulbule ke axes",
+       "kriya": "chamakna",
+       "dikhe": "neeche ki line chamke, label: roshni (guna)"
+      },
+      {
+       "shabd": "khadi line par bulbule",
+       "cheez": "Bulbule ke axes",
+       "kriya": "chamakna",
+       "dikhe": "khadi line chamke, label: bulbule ek minute mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle bindu",
+       "cheez": "Madhdham ka bindu",
+       "kriya": "dikhna",
+       "dikhe": "table ki pehli row ud kar bindu bane"
+      },
+      {
+       "shabd": "seedhi chadhti line",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve Teen guni ka bindu tak seedhi bane",
+       "tak": "3"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "line mudti",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve Chaar guni ka bindu par mude",
+       "tak": "4"
+      },
+      {
+       "shabd": "sapaat",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve Aath guni ka bindu tak samtal",
+       "tak": "8"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "har hisse",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "curve ke teen hisse baari-baari halke chamkein: chadhta, mod, sapaat"
+      },
+      {
+       "shabd": "ek-ek karke kholte",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "teeno hisson ke paas khaali naam ke dabbe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [
+      "Dugna zero se naapne par hi sach: roshni bhi aur bulbule bhi shuru se gine."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Pehle hisse",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se Teen guni ka bindu tak ka hissa chamke"
+      },
+      {
+       "shabd": "roshni dugni toh bulbule dugne",
+       "cheez": "Dugni ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "Dugni ka bindu chamke, uski oonchai madhdham wale ki dugni"
+      },
+      {
+       "shabd": "teen guni toh bulbule teen gune",
+       "cheez": "Teen guni ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "teesra bindu chamke, oonchai teen guni"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "seedhi ke paaydan",
+       "cheez": "Seedhi",
+       "kriya": "aana-jaana",
+       "dikhe": "kone mein chhoti seedhi, ek gend paaydan-paaydan chadhe",
+       "tak": "teesra paaydan"
+      },
+      {
+       "shabd": "barabar kadam aage",
+       "cheez": "Pehla paaydan",
+       "kriya": "dikhna",
+       "dikhe": "bindu ke beech paaydan: ek kadam aage, utna upar"
+      },
+      {
+       "shabd": "utni hi oonchai upar",
+       "cheez": "Doosra paaydan",
+       "kriya": "chamakna",
+       "dikhe": "doosra paaydan bane, dono ki oonchai saath chamke, barabar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Isliye",
+       "cheez": "Pehla paaydan",
+       "kriya": "chamakna",
+       "dikhe": "paaydanon ke kone ek seedh mein chamkein"
+      },
+      {
+       "shabd": "seedhi line",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "kone jodti seedhi line, shuru se Teen guni ka bindu tak chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Ek cheez barabar kadmon",
+       "cheez": "Bulbulon ki table",
+       "kriya": "chamakna",
+       "dikhe": "roshni column chamke: har row ek kadam"
+      },
+      {
+       "shabd": "doosri bhi barabar",
+       "cheez": "Bulbulon ki table",
+       "kriya": "chamakna",
+       "dikhe": "bulbule column ki pehli teen rows chamkein: har row +5"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "linear relationship",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LINEAR RELATIONSHIP"
+      },
+      {
+       "shabd": "linear yaani line jaisa",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "LINEAR ud kar seedhe hisse par baithe, label: line jaisa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahar se aakar",
+       "cheez": "Roshni ki kiran",
+       "kriya": "aana-jaana",
+       "dikhe": "suraj se kiran aa kar patti par gire",
+       "tak": "patti",
+       "se": "aasmaan aur suraj"
+      },
+      {
+       "shabd": "incident light",
+       "cheez": "Roshni ki kiran",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: INCIDENT LIGHT"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [
+      "Pakka baandhna yaani carbon gas nahi rehta, molecule ka hissa ban jaata hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "hawa ki CO₂",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "hawa se CO₂ RuBisCO tak aaye",
+       "tak": "RuBisCO",
+       "se": "hawa ki taraf"
+      },
+      {
+       "shabd": "molecule mein pakka baandh",
+       "cheez": "RuBP",
+       "kriya": "judna",
+       "dikhe": "RuBisCO par CO₂ RuBP se jude, do PGA ban kar alag hon"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [
+      "Bulbule O₂ ke hain; CO₂ fixation unke saath-saath chalta hai, isliye wahi curve dono ki raftaar dikhati hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam light intensity",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se Teen guni ka bindu tak ka hissa chamke"
+      },
+      {
+       "shabd": "incident light",
+       "cheez": "Bulbule ke axes",
+       "kriya": "chamakna",
+       "dikhe": "neeche ki line par label: incident light"
+      },
+      {
+       "shabd": "CO₂ fixation ki raftaar",
+       "cheez": "Bulbule ke axes",
+       "kriya": "chamakna",
+       "dikhe": "khadi line par label: CO₂ fixation ki raftaar"
+      },
+      {
+       "shabd": "linear relationship",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "bas dikhana",
+       "dikhe": "seedhe hisse par label: linear"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "itni seedhi",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "seedha hissa chamke, uske neeche khaali kaaran ka dabba jhilmilaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Kam roshni mein",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bas dikhana",
+       "dikhe": "raftaar ki suui neeche"
+      },
+      {
+       "shabd": "sabse kam padne wali cheez",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter sabse neeche, laal; baaki bharpoor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light reaction ATP aur NADPH banati",
+       "cheez": "ADP",
+       "kriya": "judna",
+       "dikhe": "thylakoid par ADP se ATP aur NADP⁺ se NADPH bane"
+      },
+      {
+       "shabd": "Calvin cycle unhi se chalta",
+       "cheez": "ATP",
+       "kriya": "aana-jaana",
+       "dikhe": "ATP aur NADPH stroma ke chakkar tak jaayein",
+       "tak": "Calvin cycle",
+       "se": "thylakoid"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {
+      "dono": "ATP aur NADPH"
+     },
+     "pal": [
+      {
+       "shabd": "kam bante",
+       "cheez": "ATP",
+       "kriya": "ginna",
+       "dikhe": "thylakoid ke paas gine-chune ATP",
+       "tak": "2 ATP",
+       "chuna": "kam dikhe par gine ja sakein"
+      },
+      {
+       "shabd": "chakkar dheema ghoomta",
+       "cheez": "Chakkar ka moti",
+       "kriya": "aana-jaana",
+       "dikhe": "moti Calvin cycle par dheere chale",
+       "tak": "ek chakkar",
+       "se": "RuBP station"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Roshni badhao",
+       "cheez": "Roshni ki kiran",
+       "kriya": "bharna-khaali",
+       "dikhe": "thylakoid par kiran tez",
+       "tak": "tez roshni",
+       "se": "halki roshni"
+      },
+      {
+       "shabd": "zyada bante",
+       "cheez": "ATP",
+       "kriya": "ginna",
+       "dikhe": "thylakoid ke paas ATP ka dher",
+       "tak": "8 ATP",
+       "chuna": "2 ke saamne saaf zyada"
+      },
+      {
+       "shabd": "chakkar bhi tez",
+       "cheez": "Chakkar ka moti",
+       "kriya": "aana-jaana",
+       "dikhe": "moti tez ghoome",
+       "tak": "usi samay mein teen chakkar",
+       "chuna": "farq ek nazar mein dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [
+      "Is hisse yaani graph ka chadhta hissa; kone mein woh hissa chamke."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Blackman ke niyam",
+       "cheez": "Temperature ka meter",
+       "kriya": "dikhna",
+       "dikhe": "meter ek kataar mein, har ek par apni minimal value ka nishaan"
+      },
+      {
+       "shabd": "roshni hi apni minimal value ke sabse paas",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ki suui apne nishaan ke sabse paas, laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "limiting factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ke meter par label: limiting factor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "doosra hissa",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "Chaar guni ka bindu se Aath guni ka bindu tak ka hissa chamke"
+      },
+      {
+       "shabd": "roshni aur badhai",
+       "cheez": "Roshni ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line daayein chale",
+       "tak": "Aath guni ka bindu",
+       "se": "Teen guni ka bindu"
+      },
+      {
+       "shabd": "dheere-dheere badhna chhod",
+       "cheez": "Chaar guni ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "bindu ek ke baad ek kam oonche chadhte dikhein, phir barabar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Zyada light intensity",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ka meter upar, hara",
+       "tak": "8",
+       "se": "3",
+       "chuna": "baaki meteron ke barabar bharpoor"
+      },
+      {
+       "shabd": "aur nahi badhti",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bas dikhana",
+       "dikhe": "raftaar ki suui ek jagah atki"
+      },
+      {
+       "shabd": "doosre factors limiting",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ aur enzyme ke meter ab sabse neeche, laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [
+      "Clue hai, jawab nahi: kaunsa factor, yeh na chamke."
+     ],
+     "kise": {
+      "wahi": "jo factor apni zaroorat se sabse peeche ho"
+     },
+     "pal": [
+      {
+       "shabd": "niyam phir yaad",
+       "cheez": "Raftaar ki suui",
+       "kriya": "dikhna",
+       "dikhe": "raftaar ki suui aur meteron ki kataar"
+      },
+      {
+       "shabd": "zaroorat se sabse peeche",
+       "cheez": "Roshni ka meter",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier meteron par chale, kisi par na ruke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni ab bharpoor",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ka meter poora bhar kar hara",
+       "tak": "9",
+       "se": "8",
+       "chuna": "baaki meteron se upar, bharpoor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aur roshni dene",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ka meter aur upar",
+       "tak": "10",
+       "se": "9",
+       "chuna": "meter ki aakhri had"
+      },
+      {
+       "shabd": "raftaar nahi badhti",
+       "cheez": "Raftaar ki suui",
+       "kriya": "aana-jaana",
+       "dikhe": "suui uthne ki koshish kare aur wapas 3 par aaye",
+       "tak": "4",
+       "se": "3",
+       "chuna": "koshish dikhe, badhna nahi"
+      },
+      {
+       "shabd": "rok kaun raha",
+       "cheez": "CO₂ ka meter",
+       "kriya": "bas dikhana",
+       "dikhe": "baaki meter dhundhle, un par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 42,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "koi doosra factor",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ ka meter laal chamke"
+      },
+      {
+       "shabd": "bilkul sahi",
+       "cheez": "Enzyme ka meter",
+       "kriya": "chamakna",
+       "dikhe": "enzyme ka meter bhi laal, ✓"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 43,
+     "ankahi": [
+      "Roshni abhi bharpoor hai; ATP ki kami nahi, chakkar ki apni raftaar had hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Calvin cycle ki apni raftaar",
+       "cheez": "Chakkar ka moti",
+       "kriya": "aana-jaana",
+       "dikhe": "moti ek hi raftaar se ghoome, tez na ho",
+       "tak": "ek chakkar",
+       "se": "RuBP station"
+      },
+      {
+       "shabd": "had ban jaati",
+       "cheez": "ATP",
+       "kriya": "ginna",
+       "dikhe": "chakkar ke paas ATP jama hote jaayein",
+       "tak": "6 ATP",
+       "chuna": "zyada, par chakkar unhe na le paaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 44,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ kitni",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "RuBisCO tak gine-chune CO₂ aayein",
+       "tak": "2 CO₂",
+       "chuna": "kam dikhe"
+      },
+      {
+       "shabd": "RuBisCO jaise enzymes",
+       "cheez": "RuBisCO",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "RuBisCO ek-ek CO₂ pakde aur chhode, apni hi raftaar se"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 45,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "zyada bana bhi de",
+       "cheez": "ATP",
+       "kriya": "ginna",
+       "dikhe": "thylakoid ke paas ATP ka bada dher",
+       "tak": "8 ATP",
+       "chuna": "pichhle dher jitna"
+      },
+      {
+       "shabd": "utna hi kharch",
+       "cheez": "Chakkar ka moti",
+       "kriya": "aana-jaana",
+       "dikhe": "chakkar sirf utne ATP le jitne CO₂ aaye, baaki wahin",
+       "tak": "ek chakkar",
+       "se": "RuBP station"
+      },
+      {
+       "shabd": "CO₂ aur enzymes ki taaqat",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "chakkar mein gine-chune CO₂ aayein",
+       "tak": "2 CO₂",
+       "chuna": "kam dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 46,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bijli poori aate",
+       "cheez": "Silai machine",
+       "kriya": "ghoomna",
+       "dikhe": "machine ka pahiya tez ghoome (saamne se)"
+      },
+      {
+       "shabd": "silai tez hui",
+       "cheez": "Silai ka kapda",
+       "kriya": "aana-jaana",
+       "dikhe": "silta kapda tez aage nikle",
+       "tak": "mez ka kinara",
+       "se": "silai machine"
+      },
+      {
+       "shabd": "kapde ki kami",
+       "cheez": "Kapde ka thaan",
+       "kriya": "bharna-khaali",
+       "dikhe": "thaan khul kar khatam, machine khaali ruke",
+       "tak": "khaali",
+       "se": "poora thaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 47,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam roshni par rok roshni",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "baayein: kam roshni par roshni ka meter laal"
+      },
+      {
+       "shabd": "zyada roshni par rok kisi aur",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "daayein: roshni ka meter hara, CO₂ ka meter laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 48,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Limiting factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "roshni ke meter se label: limiting factor"
+      },
+      {
+       "shabd": "badal gaya",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "label roshni se hat kar CO₂ ke meter par aaye, CO₂ ka meter chamke"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-1c": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-1c",
+   "baatein": [
+    {
+     "point": "11.10.1-k5",
+     "shart": "Grahak (roshni) badhne par plate (rate) barabar badhti hai jab tak haath das plate ki had par na pahunchein, phir tik jaati hai.",
+     "kyun": [
+      {
+       "n": 12,
+       "baat": "Haath ek minute mein das se zyada plate nahi bhar sakte; grahak badhne se haath tez nahi hote, isliye rok haathon ki hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 10,
+       "soch": "Jitne zyada grahak, utni zyada plate, hamesha.",
+       "sach": "Bees grahak aaye, par plate das hi; baaki grahak line mein khade rehte hain."
+      },
+      {
+       "n": 11,
+       "soch": "Plate badhna ruka, matlab thela band ho gaya.",
+       "sach": "Haath ab bhi har minute das plate bhar rahe hain; thela chal raha hai."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "Thele par utne grahak bhejo ki haath vyast rahein aur line na lage.",
+      "badle": "ek minute mein aane wale grahak, slider se",
+      "sahi": "haath lagaataar chalte hain, plate counter apni had par, aur line khaali rehti hai",
+      "galtiyan": [
+       {
+        "kare": "bahut saare grahak bhej deta hai",
+        "dikhe": "plate counter utna hi rehta hai, thele ke bagal lambi line lag jaati hai",
+        "wajah": "haath ki had ke baad grahak badhne se plate nahi badhti"
+       },
+       {
+        "kare": "bahut kam grahak bhejta hai",
+        "dikhe": "golgappe wala haath baandhe khada rehta hai, plate kam banti hain",
+        "wajah": "tab kami grahakon ki hai"
+       }
+      ],
+      "phir": "ab golgappe wale ke saath ek madadgaar aa gaya: had kahan jaayegi?",
+      "ganit": {
+       "lakshya": "Grahak aur plate ke graph par woh point lagao jahan line level hoti hai",
+       "badle": "curve par ek point",
+       "sahi": "point wahan tikta hai jahan chadhti line samtal ho jaati hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "tulna",
+       "kya": "Thela aur patti: grahak = roshni; ek minute ke grahak = light intensity; ek minute ki plate = photosynthesis ki rate; haath aur puriyan = enzymes aur CO₂."
+      },
+      {
+       "khaana": "table",
+       "kya": "Grahak ek minute mein: 2, 4, 6, 10, 20. Plate ek minute mein: 2, 4, 6, 10, 10."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Chhota graph: grahak badhe toh plate saath chadhe; das par haath bhare, line samtal."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k6",
+     "shart": "Poori dhoop ke 10 percent ke baad roshni badhane se rate nahi badhti, isliye khule mein roshni rarely limiting hai, par chhaaya aur ghane jungle mein limiting.",
+     "kyun": [
+      {
+       "n": 24,
+       "baat": "Thodi roshni mein hi light reaction utni ATP aur NADPH bana deti hai jitni Calvin cycle kharch kar sakta hai; baaki roshni ke liye jagah nahi."
+      },
+      {
+       "n": 30,
+       "baat": "Khule mein din ki dhoop is had se kai guna zyada hoti hai, isliye wahan pehle CO₂ ya temperature kam padte hain."
+      }
+     ],
+     "galat": [
+      {
+       "n": 31,
+       "soch": "Rarely limiting yaani roshni kabhi nahi rokti.",
+       "sach": "Ghane jungle ki zameen par chhota paudha: thodi zyada roshni milte hi uski rate badhti hai."
+      },
+      {
+       "n": 21,
+       "soch": "Saturation par patti ka kaam ruk jaata hai.",
+       "sach": "Bhare gilaas mein paani wahi rehta hai, sukhta nahi; patti ka kaam bhi chalta rehta hai, sirf aur nahi badhta."
+      }
+     ],
+     "khel": {
+      "chaal": "chhaanto",
+      "lakshya": "Har paudhe ko sahi khaane mein rakho: uski rate roshni rokti hai ya kuch aur.",
+      "badle": "paudhon ke card (khule khet ki patti, ghane jungle ki zameen ka paudha, chhaaya ka paudha) do khaanon mein",
+      "sahi": "sahi khaane mein paudha tikta hai, aur us par thodi roshni badhao toh suui waisa hi karti hai jaisa khaana kehta hai",
+      "galtiyan": [
+       {
+        "kare": "khule khet ki patti ko 'roshni rokti' mein rakhta hai",
+        "dikhe": "patti par aur dhoop daalne par suui nahi hilti; card khaane se phisal jaata hai",
+        "wajah": "khule mein roshni saturation ki had se kai guna zyada hai"
+       },
+       {
+        "kare": "jungle ki zameen ke paudhe ko 'kuch aur rokta' mein rakhta hai",
+        "dikhe": "ek roshni ka dhabba girte hi uski suui upar chadhti hai; card wapas phisalta hai",
+        "wajah": "wahan roshni 10 percent se bhi kam hai"
+       }
+      ],
+      "phir": "ab ek ped ke neeche chhaaya mein ugi ghaas: kaunse khaane mein?",
+      "ganit": {
+       "lakshya": "Poori dhoop ki patti par saturation ki had lagao",
+       "badle": "patti par ek nishaan khiskana",
+       "sahi": "nishaan das hisson par tikta hai; aage ke hisse patti ko aur nahi bharte"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Patti poori dhoop ke sirf 10 percent par light saturation tak pahunch jaati hai. Isliye shade aur dense forests ko chhodkar prakriti mein roshni rarely limiting factor hai."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Poori dhoop ka patta sau hisson mein; shuru ke das hisse roshan. Wahi had hai jahan patti bhar jaati hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Rarely aur never mein kya farq? Rarely = kabhi-kabhi, jaise jungle ki zameen par; never = kabhi nahi. Kitab rarely kehti hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Number yaad rakho: 10 percent. Jaal: 'roshni kabhi limiting nahi' likhna galat; shade aur dense forest apvaad hain."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Thele ka graph": [
+     {
+      "naam": "Thele ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 22,
+       "x_kadam": 2,
+       "y_se": 0,
+       "y_tak": 12,
+       "y_kadam": 2,
+       "x_naam": "Grahak ek minute mein",
+       "y_naam": "Plate ek minute mein"
+      }
+     },
+     {
+      "naam": "Plate ki curve",
+      "card": "naap.vakra",
+      "par": "Thele ke axes"
+     },
+     {
+      "naam": "Haath bhare ka bindu",
+      "card": "naap.bindu",
+      "par": "Thele ke axes",
+      "kahan": 10
+     }
+    ],
+    "Bulbulon ka graph": [
+     {
+      "naam": "Bulbule ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 9,
+       "x_kadam": 1,
+       "y_se": 0,
+       "y_tak": 25,
+       "y_kadam": 5,
+       "x_naam": "Roshni (guna)",
+       "y_naam": "Bulbule ek minute mein"
+      }
+     },
+     {
+      "naam": "Bulbulon ki curve",
+      "card": "naap.vakra",
+      "par": "Bulbule ke axes"
+     },
+     {
+      "naam": "Paanch guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 5
+     },
+     {
+      "naam": "Aath guni ka bindu",
+      "card": "naap.bindu",
+      "par": "Bulbule ke axes",
+      "kahan": 8
+     },
+     {
+      "naam": "Roshni ki khadi",
+      "card": "naap.khadi",
+      "par": "Bulbule ke axes",
+      "maan": {
+       "maan": 5,
+       "naam": "Roshni"
+      }
+     }
+    ],
+    "Poori dhoop ka patta": [
+     {
+      "naam": "Dhoop ki line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 100,
+       "kadam": 10,
+       "naam": "Poori dhoop ka hissa (%)"
+      }
+     },
+     {
+      "naam": "Poori dhoop",
+      "card": "naap.patti",
+      "par": "Dhoop ki line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 100,
+       "tukde": 10,
+       "naam": "Full sunlight",
+       "ikai": "%"
+      }
+     },
+     {
+      "naam": "Bharne tak ka hissa",
+      "card": "naap.patti",
+      "par": "Dhoop ki line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 10,
+       "tukde": 10,
+       "sirf_naam": 1,
+       "ank": 0
+      }
+     },
+     {
+      "naam": "10 percent ka nishaan",
+      "card": "naap.nishan",
+      "par": "Dhoop ki line",
+      "maan": {
+       "maan": 10,
+       "naam": "10 %",
+       "naam_hat": 1
+      }
+     },
+     {
+      "naam": "Had ki suui",
+      "card": "naap.bindu",
+      "par": "Dhoop ki line",
+      "maan": {
+       "maan": 50,
+       "naam": "Had?"
+      }
+     }
+    ]
+   },
+   "gati_aur": {
+    "plate": {
+     "naam": "ek minute ki plate grahakon ke saath",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       10,
+       10
+      ],
+      [
+       20,
+       10
+      ]
+     ],
+     "srot": "kitab"
+    },
+    "bulbule": {
+     "naam": "ek minute ke bulbule roshni ke saath",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       10
+      ],
+      [
+       3,
+       15
+      ],
+      [
+       4,
+       18
+      ],
+      [
+       5,
+       20
+      ],
+      [
+       6,
+       20
+      ],
+      [
+       8,
+       20
+      ]
+     ],
+     "srot": "kitab"
+    }
+   },
+   "kiska": {
+    "Plate ki curve": "plate",
+    "Haath bhare ka bindu": "plate",
+    "Bulbulon ki curve": "bulbule",
+    "Paanch guni ka bindu": "bulbule",
+    "Aath guni ka bindu": "bulbule"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poore graph",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "pichhla graph: chadhta, mudta, sapaat; phir simat kar kone mein"
+      },
+      {
+       "shabd": "golgappe ke thele",
+       "cheez": "Thela",
+       "kriya": "dikhna",
+       "dikhe": "shaam ka bazaar, roshni mein golgappe ka thela"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "thela lagata",
+       "cheez": "Golgappe wala",
+       "kriya": "aana-jaana",
+       "dikhe": "golgappe wala thela dhakel kar laaye",
+       "tak": "bazaar ka kona"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Das ek minute ki had hai, haathon ki apni; grahak kitne bhi hon."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do haath",
+       "cheez": "Haath",
+       "kriya": "dikhna",
+       "dikhe": "golgappe wale ke do haath paas se"
+      },
+      {
+       "shabd": "zyada se zyada das plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "haath poori tezi se plate bharein, ek minute mein",
+       "tak": "10 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do grahak",
+       "cheez": "Grahak",
+       "kriya": "aana-jaana",
+       "dikhe": "do grahak thele tak aayein",
+       "tak": "thele ke aage",
+       "se": "bazaar"
+      },
+      {
+       "shabd": "do plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "do plate banein",
+       "tak": "2 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Chaar grahak",
+       "cheez": "Grahak",
+       "kriya": "ginna",
+       "dikhe": "thele ke aage chaar grahak",
+       "tak": "4 grahak"
+      },
+      {
+       "shabd": "chaar plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "chaar plate",
+       "tak": "4 plate"
+      },
+      {
+       "shabd": "chhe aaye",
+       "cheez": "Grahak",
+       "kriya": "ginna",
+       "dikhe": "chhe grahak",
+       "tak": "6 grahak"
+      },
+      {
+       "shabd": "chhe plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "chhe plate, dono counter saath chadhe",
+       "tak": "6 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khaali khada",
+       "cheez": "Golgappe wala",
+       "kriya": "dikhna",
+       "dikhe": "do plate ke beech golgappe wala haath baandhe khada"
+      },
+      {
+       "shabd": "kami sirf grahakon",
+       "cheez": "Grahak",
+       "kriya": "bas dikhana",
+       "dikhe": "thele ke aage khaali jagah chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "das grahak",
+       "cheez": "Grahak",
+       "kriya": "ginna",
+       "dikhe": "ek minute mein grahak",
+       "tak": "10 grahak"
+      },
+      {
+       "shabd": "haath poore",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "dono haath lagaataar puri bharein, ek pal bhi khaali nahi"
+      },
+      {
+       "shabd": "bhar gaye",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter 10",
+       "tak": "10 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bees grahak",
+       "cheez": "Grahak",
+       "kriya": "ginna",
+       "dikhe": "grahak counter chadhe",
+       "tak": "20 grahak"
+      },
+      {
+       "shabd": "plate bhi bees",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter 10 se aage jhapke aur 10 par laute",
+       "tak": "10 plate",
+       "se": "10 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Bees grahak",
+       "cheez": "Grahak",
+       "kriya": "dikhna",
+       "dikhe": "thele ke aage bees grahak"
+      },
+      {
+       "shabd": "plate das hi",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter 10",
+       "tak": "10 plate"
+      },
+      {
+       "shabd": "das se tez nahi",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "haath apni poori raftaar par, isse tez nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Baaki grahak",
+       "cheez": "Grahakon ki line",
+       "kriya": "aana-jaana",
+       "dikhe": "bache grahak thele ke bagal line banayein",
+       "tak": "thele ke bagal ki kataar",
+       "se": "thele ke aage"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "line mein khade grahak",
+       "hisaab": "20 − 10",
+       "likho": "10 grahak",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chal raha",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "haath lagaataar plate bharte rahein"
+      },
+      {
+       "shabd": "aur tez nahi",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "har minute 10 hi",
+       "tak": "10 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "rok grahakon ki nahi",
+       "cheez": "Grahakon ki line",
+       "kriya": "bas dikhana",
+       "dikhe": "lambi line par halka ✕ \"rok\""
+      },
+      {
+       "shabd": "haathon ki raftaar",
+       "cheez": "Haath",
+       "kriya": "chamakna",
+       "dikhe": "haath chamkein"
+      },
+      {
+       "shabd": "puriyon ke dher",
+       "cheez": "Puriyon ka dher",
+       "kriya": "bharna-khaali",
+       "dikhe": "dher ghatta jaaye",
+       "tak": "aadha dher",
+       "chuna": "kami ki shuruaat dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {
+      "yahi": "ek minute mein aaye grahakon ki ginti"
+     },
+     "pal": [
+      {
+       "shabd": "grahak hain roshni",
+       "cheez": "Grahak",
+       "kriya": "roop badalna",
+       "dikhe": "har grahak par photon ki chhaaya, label: grahak = roshni",
+       "tak": "photon jaisa"
+      },
+      {
+       "shabd": "ek minute mein kitne grahak",
+       "cheez": "Grahak",
+       "kriya": "ginna",
+       "dikhe": "ghadi ke saath grahak gine",
+       "tak": "10 grahak",
+       "chuna": "pichhli line ki ginti"
+      },
+      {
+       "shabd": "light intensity",
+       "cheez": "Ghadi",
+       "kriya": "bas dikhana",
+       "dikhe": "label: grahak ek minute mein = light intensity"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni plate bani",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate gini",
+       "tak": "10 plate",
+       "chuna": "wahi pichhli ginti"
+      },
+      {
+       "shabd": "photosynthesis ki raftaar",
+       "cheez": "Plate",
+       "kriya": "bas dikhana",
+       "dikhe": "label: plate ek minute mein = raftaar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [
+      "Haath kaam karne waale hain, jaise enzymes; puri kaccha maal hai, jaise CO₂."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Golgappe wale ke haath",
+       "cheez": "Haath",
+       "kriya": "chamakna",
+       "dikhe": "label: haath = Calvin cycle ke enzymes"
+      },
+      {
+       "shabd": "puriyon ka dher",
+       "cheez": "Puriyon ka dher",
+       "kriya": "chamakna",
+       "dikhe": "label: puriyon ka dher = CO₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plate badhna",
+       "cheez": "Plate ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve shuru se chadhe",
+       "tak": "10"
+      },
+      {
+       "shabd": "chadhta hissa",
+       "cheez": "Plate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se Haath bhare ka bindu tak ka hissa chamke, label: chadhta hissa"
+      },
+      {
+       "shabd": "das par tik jaana",
+       "cheez": "Plate ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve aage samtal bane",
+       "tak": "20"
+      },
+      {
+       "shabd": "sapaat hissa",
+       "cheez": "Haath bhare ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "Haath bhare ka bindu ke baad ka hissa chamke, label: sapaat hissa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {
+      "yahi": "golgappe ka thela aur uski jodiyan (grahak = roshni, plate = raftaar, haath = doosre factor)"
+     },
+     "pal": [
+      {
+       "shabd": "thele ko yaad",
+       "cheez": "Thela",
+       "kriya": "dikhna",
+       "dikhe": "thela ek chhote frame mein simat kar kone mein tike"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "mod",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "curve ka mod chamke"
+      },
+      {
+       "shabd": "badhna ruk jaata",
+       "cheez": "Paanch guni ka bindu",
+       "kriya": "dikhna",
+       "dikhe": "Paanch guni ka bindu par khaali naam ka dabba"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poore bhar gaye",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "dono haath poore vyast"
+      },
+      {
+       "shabd": "naye grahak",
+       "cheez": "Grahak",
+       "kriya": "aana-jaana",
+       "dikhe": "naye grahak aa kar line mein judein",
+       "tak": "thele ke bagal ki kataar",
+       "se": "bazaar"
+      },
+      {
+       "shabd": "plate nahi badhi",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "counter 10 par hi",
+       "tak": "10 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {
+      "yahi": "had ke baad aur dene par bhi badhna ruk jaana"
+     },
+     "pal": [
+      {
+       "shabd": "patti ke saath",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "wahi bulbulon ka graph"
+      },
+      {
+       "shabd": "ek had",
+       "cheez": "Paanch guni ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "had wala bindu chamke"
+      },
+      {
+       "shabd": "aur roshni dene",
+       "cheez": "Roshni ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line had se aage chale, curve sapaat",
+       "tak": "Aath guni ka bindu",
+       "se": "Paanch guni ka bindu"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Roshni ki is had",
+       "cheez": "Paanch guni ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "had ka bindu chamke"
+      },
+      {
+       "shabd": "light saturation",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LIGHT SATURATION"
+      },
+      {
+       "shabd": "saturation yaani bhar jaana",
+       "cheez": "Bulbulon ki curve",
+       "kriya": "chamakna",
+       "dikhe": "SATURATION ud kar sapaat hisse par baithe, label: bhar jaana"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "labaalab bhare gilaas",
+       "cheez": "Peene ka gilaas",
+       "kriya": "dikhna",
+       "dikhe": "mez par kinare tak bhara gilaas"
+      },
+      {
+       "shabd": "aur paani daalo",
+       "cheez": "Jag",
+       "kriya": "aana-jaana",
+       "dikhe": "jag jhuk kar paani daale",
+       "tak": "gilaas ka munh"
+      },
+      {
+       "shabd": "paani nahi badhta",
+       "cheez": "Paani",
+       "kriya": "bharna-khaali",
+       "dikhe": "gilaas ka paani kinare par hi",
+       "tak": "gilaas ka munh",
+       "se": "gilaas ka munh"
+      },
+      {
+       "shabd": "bahar girta",
+       "cheez": "Paani",
+       "kriya": "aana-jaana",
+       "dikhe": "paani kinare se bahar mez par",
+       "tak": "mez",
+       "se": "gilaas ka munh"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [
+      "Jawab chhupa rahe; suui beech mein ruk jaaye."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni roshni",
+       "cheez": "Poori dhoop",
+       "kriya": "dikhna",
+       "dikhe": "poori dhoop ki lambi patti"
+      },
+      {
+       "shabd": "poori dhoop par, ya usse bahut pehle",
+       "cheez": "Had ki suui",
+       "kriya": "aana-jaana",
+       "dikhe": "suui kabhi aakhir ki or, kabhi shuru ki or jhoole, beech mein ruke",
+       "tak": "Dhoop ki line ka beech",
+       "chuna": "jawab khula rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahut pehle",
+       "cheez": "Had ki suui",
+       "kriya": "aana-jaana",
+       "dikhe": "suui shuru ki or khiske",
+       "tak": "10 %",
+       "se": "Dhoop ki line ka beech"
+      },
+      {
+       "shabd": "full sunlight",
+       "cheez": "Poori dhoop",
+       "kriya": "chamakna",
+       "dikhe": "poori patti chamke, label: full sunlight"
+      },
+      {
+       "shabd": "sirf 10 percent",
+       "cheez": "Bharne tak ka hissa",
+       "kriya": "chamakna",
+       "dikhe": "shuru ka hissa roshan, label: 10 percent"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sau hisse",
+       "cheez": "Poori dhoop",
+       "kriya": "roop badalna",
+       "dikhe": "patti barabar tukdon mein bate, har tukda das hisse",
+       "tak": "10 tukde",
+       "chuna": "card sau tukde nahi banata; das-das ke tukde sau hisse ginte hain"
+      },
+      {
+       "shabd": "patti das hisse",
+       "cheez": "Bharne tak ka hissa",
+       "kriya": "ginna",
+       "dikhe": "pehle das tukde ek-ek karke roshan",
+       "tak": "10 tukde"
+      },
+      {
+       "shabd": "bhar jaati",
+       "cheez": "Bharne tak ka hissa",
+       "kriya": "chamakna",
+       "dikhe": "das ke baad ke tukde dhundhle, label: bhar gayi"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "patti kitne par bhar jaati",
+       "hisaab": "10 ÷ 100 × 100",
+       "likho": "10 percent",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "full sunlight ke 10 percent",
+       "cheez": "10 percent ka nishaan",
+       "kriya": "chamakna",
+       "dikhe": "nishaan chamke"
+      },
+      {
+       "shabd": "pakki yaad rakho",
+       "cheez": "Bharne tak ka hissa",
+       "kriya": "chamakna",
+       "dikhe": "bade shabd: 10 % PAR SATURATION"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [
+      "Kai guna: kitab number nahi deti; tasveer bas saaf zyada dikhaye."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khule khet",
+       "cheez": "Patti",
+       "kriya": "dikhna",
+       "dikhe": "dopahar ka khula khet, dhoop mein patti"
+      },
+      {
+       "shabd": "din ki dhoop",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ka meter had ke nishaan se kai guna upar",
+       "tak": "had ka 5 guna",
+       "chuna": "kai guna ka ek saaf roop, kitab ka number nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni rokti hogi, ya kuch aur",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni aur CO₂ ke meter baari-baari jhapkein, koi na ruke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni nahi",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter hara"
+      },
+      {
+       "shabd": "kuch aur rokta",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ ka meter laal"
+      },
+      {
+       "shabd": "had se zyada",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bas dikhana",
+       "dikhe": "roshni ka meter had ke nishaan se kaafi upar tika"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam hi hota",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "kai khule khet, har ek mein roshni ka meter hara"
+      },
+      {
+       "shabd": "rarely kehte",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: RARELY"
+      },
+      {
+       "shabd": "shayad hi kabhi",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "ek kone ke khet mein roshni ka meter laal, label: shayad hi kabhi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "rarely ko never",
+       "cheez": "Soch ka badal",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein: RARELY = NEVER"
+      },
+      {
+       "shabd": "aisa nahi",
+       "cheez": "Soch ka badal",
+       "kriya": "tootna",
+       "dikhe": "nahi par soch ka badal toote"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Rarely yaani kabhi-kabhi",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "baayein bahut se khet, sirf ek mein roshni ka meter laal"
+      },
+      {
+       "shabd": "never yaani kabhi nahi",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "daayein khet, kisi mein laal nahi, label: never"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sach mein kam",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "do khaali ghere, dono mein roshni ka meter laal"
+      },
+      {
+       "shabd": "shade, yaani chhaaya",
+       "cheez": "Chhote paudhe",
+       "kriya": "dikhna",
+       "dikhe": "pehle ghere mein bade ped ki chhaaya mein chhota paudha"
+      },
+      {
+       "shabd": "dense forests, yaani ghane jungle",
+       "cheez": "Oonche ped",
+       "kriya": "dikhna",
+       "dikhe": "doosre ghere mein ghana jungle"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "oonche pedon ki pattiyan",
+       "cheez": "Chhatri",
+       "kriya": "dikhna",
+       "dikhe": "oonche ped, upar pattiyon ki ghani chhatri"
+      },
+      {
+       "shabd": "dhoop ka bada hissa",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop chhatri par gire aur wahin ruke",
+       "tak": "chhatri (upar)"
+      },
+      {
+       "shabd": "rok leti",
+       "cheez": "Chhatri",
+       "kriya": "chamakna",
+       "dikhe": "chhatri par roshni chamke, neeche andhera"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "neeche ke chhote paudhon",
+       "cheez": "Chhote paudhe",
+       "kriya": "dikhna",
+       "dikhe": "zameen par chhote paudhe"
+      },
+      {
+       "shabd": "dhoop ka chhota-sa hissa",
+       "cheez": "Roshni ke dhabbe",
+       "kriya": "aana-jaana",
+       "dikhe": "gine-chune dhabbe zameen par",
+       "tak": "zameen (neeche)",
+       "se": "chhatri (upar)"
+      },
+      {
+       "shabd": "10 percent se bhi kam",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "paudhe ka roshni ka meter 10 % ke nishaan se neeche",
+       "tak": "10 % ke nishaan ka aadha",
+       "chuna": "kam saaf dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni hi rokti",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter laal"
+      },
+      {
+       "shabd": "thodi zyada roshni",
+       "cheez": "Roshni ke dhabbe",
+       "kriya": "bharna-khaali",
+       "dikhe": "ek dhabba bada ho kar paudhe par",
+       "tak": "dugna dhabba",
+       "chuna": "thodi zyada roshni"
+      },
+      {
+       "shabd": "raftaar badh jaati",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bharna-khaali",
+       "dikhe": "raftaar ki suui upar",
+       "tak": "ek kadam upar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sunsaan gali",
+       "cheez": "Golgappe wala",
+       "kriya": "dikhna",
+       "dikhe": "sunsaan gali, akela thela, golgappe wala khaali haath"
+      },
+      {
+       "shabd": "har naya grahak",
+       "cheez": "Grahak",
+       "kriya": "aana-jaana",
+       "dikhe": "ek grahak aaye",
+       "tak": "thela",
+       "se": "khaali gali"
+      },
+      {
+       "shabd": "ek plate badhata",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter ek badhe",
+       "tak": "1 plate"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "shade aur dense forests ko chhodkar",
+       "cheez": "Chhote paudhe",
+       "kriya": "dikhna",
+       "dikhe": "kone mein chhaaya aur jungle ke paudhe, roshni laal, alag ghere mein"
+      },
+      {
+       "shabd": "khuli prakriti",
+       "cheez": "Roshni ka meter",
+       "kriya": "dikhna",
+       "dikhe": "khule khet mein roshni ka meter hara"
+      },
+      {
+       "shabd": "rarely limiting",
+       "cheez": "Patti",
+       "kriya": "bas dikhana",
+       "dikhe": "bade shabd: RARELY LIMITING"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-1d": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-1d",
+   "baatein": [
+    {
+     "point": "11.10.1-k7",
+     "shart": "Neeche ki line light intensity (daayein badhti), khadi line rate of photosynthesis (upar badhti); koi number nahi, graph sirf chaal dikhata hai, baaki factor jaise hain waise.",
+     "kyun": [
+      {
+       "n": 13,
+       "baat": "C par patti roshni se bhar chuki hai; ab CO₂ ya temperature sabse kam pad rahe hain, isliye roshni se rate nahi badhti."
+      },
+      {
+       "n": 21,
+       "baat": "Plateau ki oonchai doosre factors tay karte hain; unme se kisi ko badhao toh had upar chali jaati hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 23,
+       "soch": "Plateau dekh kar lagta hai ki photosynthesis band ho gaya.",
+       "sach": "Rate E par tiki hai; jaise golgappe wala har minute das plate banata rehta hai."
+      },
+      {
+       "n": 22,
+       "soch": "D aur E ek hi cheez ke do naam hain.",
+       "sach": "D neeche ki line par roshni ki reading hai, E vertical axis par rate ki; dono alag cheez naapte hain."
+      }
+     ],
+     "khel": {
+      "chaal": "pal chuno",
+      "lakshya": "Golgappe ki shaam mein woh pal chuno jab plate badhna rukta hai.",
+      "badle": "shaam ki ghadi ka slider",
+      "sahi": "us pal ke baad grahak badhte rehte hain par plate counter wahi rehta hai, thela chalta rehta hai",
+      "galtiyan": [
+       {
+        "kare": "woh pal chunta hai jab haath abhi khaali the",
+        "dikhe": "chalane par plate aage bhi badhti rehti hai; chuna pal laal ho jaata hai",
+        "wajah": "tab tak kami grahakon ki thi, yeh A wala hissa hai"
+       },
+       {
+        "kare": "woh pal chunta hai jab plate banna band lagta hai",
+        "dikhe": "thela chalta dikhta hai, plate har minute banti rehti hain",
+        "wajah": "plateau par kaam band nahi hota, sirf badhna rukta hai"
+       }
+      ],
+      "phir": "ab ek madadgaar aa gaya: haath bharne ka pal aage khiskega ya peeche?",
+      "ganit": {
+       "lakshya": "Graph par D aur E khud lagao",
+       "badle": "plateau ke shuru se do dashed lines kheenchna",
+       "sahi": "D horizontal axis par aur E vertical axis par aakar tikte hain"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "chitra",
+       "kya": "BIE ka graph: horizontal axis Light intensity, vertical axis Rate of photosynthesis; A chadhta hissa, B bend, C plateau; dashed lines D (neeche) aur E (baayein)."
+      },
+      {
+       "khaana": "table",
+       "kya": "A: roshni limiting. B: roshni aur doosre factor dono. C: plateau, light saturation. D: saturation wali light intensity. E: plateau wali rate."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: plateau ko 'photosynthesis band' likhna. Rate E par tiki rehti hai. D roshni ki reading, E rate ki."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k8",
+     "shart": "Jahan curve chadh rahi hai wahan roshni rokti hai; jahan sapaat hai wahan koi doosra factor; B par dono thoda-thoda.",
+     "kyun": [
+      {
+       "n": 31,
+       "baat": "A par baaki factor zaroorat se zyada hain, isliye sabse kam roshni hi had baandhti hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 29,
+       "soch": "B par roshni bilkul nahi rokti.",
+       "sach": "B par roshni thodi badhao toh rate thodi badhti hai; isliye wahan roshni ab bhi thoda rokti hai."
+      }
+     ],
+     "khel": {
+      "nahi": "yeh khud ek jaanch hai; graph pehchanne ka khel pichhli baat (A se E) mein hai"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Region A mein light intensity limiting factor hai. C plateau hai: light saturation, rate sthir. D se saturation shuru hota hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Seedha sawaal: kis region mein roshni limiting? Jawab A. Pehchaan: curve chadh rahi = roshni rokti; sapaat = kuch aur."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "C par roshni badhayein toh? Rate nahi badhti; C par CO₂ ya temperature rokte hain, jo aage dekhenge."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Figure 11.10 ka graph": [
+     {
+      "naam": "Figure ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Light intensity",
+       "y_naam": "Rate of photosynthesis",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Rate ki curve",
+      "card": "naap.vakra",
+      "par": "Figure ke axes"
+     },
+     {
+      "naam": "Zyada CO₂ ki curve",
+      "card": "naap.vakra",
+      "par": "Figure ke axes"
+     },
+     {
+      "naam": "A",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 2,
+      "maan": {
+       "naam": "A"
+      }
+     },
+     {
+      "naam": "B",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 5,
+      "maan": {
+       "naam": "B"
+      }
+     },
+     {
+      "naam": "Plateau ka shuru",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 7
+     },
+     {
+      "naam": "C",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 8.5,
+      "maan": {
+       "naam": "C"
+      }
+     },
+     {
+      "naam": "Chalta bindu",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 0
+     },
+     {
+      "naam": "D ki dashed line",
+      "card": "naap.khadi",
+      "par": "Figure ke axes",
+      "maan": {
+       "maan": 7,
+       "uncha": 8
+      }
+     },
+     {
+      "naam": "D",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 7,
+      "maan": {
+       "uncha": 0,
+       "naam": "D"
+      }
+     },
+     {
+      "naam": "E ki dashed line",
+      "card": "naap.leti",
+      "par": "Figure ke axes",
+      "maan": {
+       "maan": 8,
+       "tak": 7
+      }
+     },
+     {
+      "naam": "E",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 0,
+      "maan": {
+       "uncha": 8,
+       "naam": "E"
+      }
+     },
+     {
+      "naam": "Figure ki khadi",
+      "card": "naap.khadi",
+      "par": "Figure ke axes",
+      "maan": {
+       "maan": 0.5,
+       "naam": "Roshni"
+      }
+     },
+     {
+      "naam": "Roshni ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Roshni"
+      }
+     },
+     {
+      "naam": "CO₂ ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "CO₂"
+      }
+     },
+     {
+      "naam": "Temperature ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "Temperature"
+      }
+     },
+     {
+      "naam": "Raftaar ki suui",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Raftaar"
+      }
+     }
+    ]
+   },
+   "gati_aur": {
+    "rate": {
+     "naam": "photosynthesis ki raftaar light intensity ke saath",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1.6
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       3,
+       4.8
+      ],
+      [
+       4,
+       6.2
+      ],
+      [
+       5,
+       7.2
+      ],
+      [
+       6,
+       7.8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8.5,
+       8
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "srot": "shakl"
+    },
+    "rate_co2": {
+     "naam": "zyada CO₂ par raftaar light intensity ke saath",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1.6
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       3,
+       4.8
+      ],
+      [
+       4,
+       6.3
+      ],
+      [
+       5,
+       7.6
+      ],
+      [
+       6,
+       8.6
+      ],
+      [
+       7,
+       9.2
+      ],
+      [
+       8,
+       9.5
+      ],
+      [
+       9,
+       9.6
+      ],
+      [
+       10,
+       9.6
+      ]
+     ],
+     "srot": "shakl"
+    }
+   },
+   "kiska": {
+    "Rate ki curve": "rate",
+    "Zyada CO₂ ki curve": "rate_co2",
+    "A": "rate",
+    "B": "rate",
+    "C": "rate",
+    "Plateau ka shuru": "rate",
+    "Chalta bindu": "rate"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Yeh BIE ka apna graph hai, kitab ki Figure 11.10 se bana; kitab ki photo nahi."
+     ],
+     "kise": {
+      "yahi": "roshni badhne par raftaar ka chadhna, mudna aur tikna"
+     },
+     "pal": [
+      {
+       "shabd": "ek-ek hissa",
+       "cheez": "Figure ke axes",
+       "kriya": "dikhna",
+       "dikhe": "saaf bada graph, A se E tak ke akshar halke"
+      },
+      {
+       "shabd": "chalte hue",
+       "cheez": "Rate ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve shuru se aakhir tak ek baar bane",
+       "tak": "10"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "letti line light intensity",
+       "cheez": "Figure ke axes",
+       "kriya": "chamakna",
+       "dikhe": "neeche ki line chamke, label: Light intensity"
+      },
+      {
+       "shabd": "teer daayein",
+       "cheez": "Figure ke axes",
+       "kriya": "chamakna",
+       "dikhe": "neeche ki line ka daayein sire ka teer chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Daayein chalo",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line baayein se daayein chale",
+       "tak": "C",
+       "se": "A"
+      },
+      {
+       "shabd": "roshni tez",
+       "cheez": "Lamp",
+       "kriya": "chamakna",
+       "dikhe": "kone mein chhota lamp saath-saath tez"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khadi line rate of photosynthesis",
+       "cheez": "Figure ke axes",
+       "kriya": "chamakna",
+       "dikhe": "khadi line chamke, label: Rate of photosynthesis"
+      },
+      {
+       "shabd": "teer upar",
+       "cheez": "Figure ke axes",
+       "kriya": "chamakna",
+       "dikhe": "khadi line ka upar ka teer chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Upar chalo",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu curve par neeche se upar chadhe",
+       "tak": "B",
+       "se": "A"
+      },
+      {
+       "shabd": "raftaar zyada",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone mein raftaar ki suui saath upar",
+       "tak": "aadhe se upar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "koi number ya unit nahi",
+       "cheez": "Figure ke axes",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier dono lines par chale, kahin number nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sirf chaal",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "curve ki shakal chamke"
+      },
+      {
+       "shabd": "exact maan nahi",
+       "cheez": "Figure ke axes",
+       "kriya": "bas dikhana",
+       "dikhe": "✕ \"exact maan\""
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "shuru se chalo",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu shuru se curve par chale",
+       "tak": "A"
+      },
+      {
+       "shabd": "chadhta hissa A",
+       "cheez": "A",
+       "kriya": "dikhna",
+       "dikhe": "chadhte hisse ke paas akshar A"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A par roshni badhao",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line A ke paas daayein chale",
+       "tak": "A",
+       "se": "shuru"
+      },
+      {
+       "shabd": "raftaar seedhi badhti",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu khadi ke saath seedha chadhe",
+       "tak": "A"
+      },
+      {
+       "shabd": "roshni hi limiting factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "kone mein roshni ka meter laal, label: limiting factor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "curve mudne lagti",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "A se Plateau ka shuru tak ka hissa chamke"
+      },
+      {
+       "shabd": "mod B",
+       "cheez": "B",
+       "kriya": "dikhna",
+       "dikhe": "mod par akshar B"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni ab akeli nahi rokti",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter peela"
+      },
+      {
+       "shabd": "doosre factor bhi",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ ka meter bhi peela"
+      },
+      {
+       "shabd": "chadhaai dheemi",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu B par dheere chadhe",
+       "tak": "Plateau ka shuru",
+       "se": "A"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bilkul sapaat",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "Plateau ka shuru ke baad ka hissa chamke"
+      },
+      {
+       "shabd": "hissa C",
+       "cheez": "C",
+       "kriya": "dikhna",
+       "dikhe": "sapaat hisse par akshar C"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {
+      "wahi": "plateau ki raftaar, E ki oonchai"
+     },
+     "pal": [
+      {
+       "shabd": "roshni kitni bhi badhao",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line plateau par daayein chale",
+       "tak": "10",
+       "se": "Plateau ka shuru"
+      },
+      {
+       "shabd": "raftaar wahi",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu khadi ke saath chale, oonchai wahi",
+       "tak": "10",
+       "se": "Plateau ka shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau kehte",
+       "cheez": "Rate ki curve",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PLATEAU"
+      },
+      {
+       "shabd": "pahaad ke upar ki samtal zameen",
+       "cheez": "Pahaad",
+       "kriya": "dikhna",
+       "dikhe": "kone mein pahaad, chadhaai ke baad samtal upar"
+      },
+      {
+       "shabd": "chalte raho",
+       "cheez": "Yatri",
+       "kriya": "aana-jaana",
+       "dikhe": "yatri samtal upar chale, oonchai na badhe",
+       "tak": "samtal ke us paar",
+       "se": "samtal ka shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light saturation",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "C par label: light saturation"
+      },
+      {
+       "shabd": "doosre factor rok",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ aur temperature ke meter laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau shuru",
+       "cheez": "Plateau ka shuru",
+       "kriya": "chamakna",
+       "dikhe": "plateau ke shuru ka bindu chamke"
+      },
+      {
+       "shabd": "dashed line seedhi neeche",
+       "cheez": "D ki dashed line",
+       "kriya": "dikhna",
+       "dikhe": "dashed khadi line neeche ki line tak bane"
+      },
+      {
+       "shabd": "bindu D",
+       "cheez": "D",
+       "kriya": "dikhna",
+       "dikhe": "neeche akshar D"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light intensity",
+       "cheez": "D",
+       "kriya": "chamakna",
+       "dikhe": "D par label: saturation wali light intensity"
+      },
+      {
+       "shabd": "roshni se bhar gayi",
+       "cheez": "Plateau ka shuru",
+       "kriya": "chamakna",
+       "dikhe": "plateau ka shuru aur D ki dashed line saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Isse aage",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line D se aage chale",
+       "tak": "10",
+       "se": "D"
+      },
+      {
+       "shabd": "raftaar nahi badhati",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu plateau par chale, upar na uthe",
+       "tak": "10",
+       "se": "Plateau ka shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dashed line seedhi baayein",
+       "cheez": "E ki dashed line",
+       "kriya": "dikhna",
+       "dikhe": "plateau se dashed leti line khadi line tak bane"
+      },
+      {
+       "shabd": "bindu E",
+       "cheez": "E",
+       "kriya": "dikhna",
+       "dikhe": "khadi line par akshar E"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau wali raftaar",
+       "cheez": "E",
+       "kriya": "chamakna",
+       "dikhe": "E par label: plateau wali raftaar"
+      },
+      {
+       "shabd": "baaki factor jaise hain",
+       "cheez": "CO₂ ka meter",
+       "kriya": "bas dikhana",
+       "dikhe": "kone mein CO₂ aur temperature ke meter apni jagah tike"
+      },
+      {
+       "shabd": "sabse oonchi raftaar",
+       "cheez": "E ki dashed line",
+       "kriya": "chamakna",
+       "dikhe": "label: is haalat mein sabse oonchi raftaar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [
+      "Sirf plateau upar uthta hai; chadhta hissa lagbhag wahi rehta hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ ya temperature badhe",
+       "cheez": "CO₂ ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "CO₂ ka meter upar",
+       "tak": "bharpoor",
+       "se": "aadha"
+      },
+      {
+       "shabd": "plateau aur upar",
+       "cheez": "Zyada CO₂ ki curve",
+       "kriya": "dikhna",
+       "dikhe": "doosri curve bane, plateau oonchi",
+       "tak": "10"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {
+      "dono": "D aur E"
+     },
+     "pal": [
+      {
+       "shabd": "D roshni ki reading",
+       "cheez": "D",
+       "kriya": "chamakna",
+       "dikhe": "D aur neeche ki line saath chamkein"
+      },
+      {
+       "shabd": "E raftaar ki",
+       "cheez": "E",
+       "kriya": "chamakna",
+       "dikhe": "E aur khadi line saath chamkein"
+      },
+      {
+       "shabd": "alag lines",
+       "cheez": "Figure ke axes",
+       "kriya": "chamakna",
+       "dikhe": "dono lines alag rang mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "photosynthesis band",
+       "cheez": "Soch ka badal",
+       "kriya": "dikhna",
+       "dikhe": "plateau ke upar soch ka badal: \"Photosynthesis band\""
+      },
+      {
+       "shabd": "aisa nahi",
+       "cheez": "Soch ka badal",
+       "kriya": "tootna",
+       "dikhe": "nahi par soch ka badal toote"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Raftaar E par tiki",
+       "cheez": "E ki dashed line",
+       "kriya": "chamakna",
+       "dikhe": "E ki dashed line chamke"
+      },
+      {
+       "shabd": "aage badhna ruka",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu plateau par aage chalta rahe, oonchai wahi",
+       "tak": "10",
+       "se": "Plateau ka shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "das plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter 10 par tika",
+       "tak": "10 plate"
+      },
+      {
+       "shabd": "band nahi hua",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "haath lagaataar plate bharte rahein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pakad parakh",
+       "cheez": "Figure ke axes",
+       "kriya": "dikhna",
+       "dikhe": "graph laute, A, B, C dikhein"
+      },
+      {
+       "shabd": "exam mein seedha",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "poori curve ek baar chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A, B ya C",
+       "cheez": "A",
+       "kriya": "chamakna",
+       "dikhe": "A, B aur C baari-baari chamkein, koi na ruke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A hisse par roshni limiting",
+       "cheez": "A",
+       "kriya": "chamakna",
+       "dikhe": "A chamke, kone mein roshni ka meter laal"
+      },
+      {
+       "shabd": "roshni badhate hi",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line A par daayein chale",
+       "tak": "A",
+       "se": "shuru"
+      },
+      {
+       "shabd": "raftaar badhti",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu saath-saath upar",
+       "tak": "A",
+       "se": "shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "B par roshni thodi-si",
+       "cheez": "B",
+       "kriya": "chamakna",
+       "dikhe": "B par roshni ka meter aadha laal"
+      },
+      {
+       "shabd": "C par bilkul nahi",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "C par roshni ka meter hara"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "had kaun baandh",
+       "cheez": "A",
+       "kriya": "chamakna",
+       "dikhe": "A ke upar khaali meter ka dabba jhilmilaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam light intensity",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter laal"
+      },
+      {
+       "shabd": "zaroorat se zyada",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ aur temperature ke meter hare"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "C aur D",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "C aur D par khaali label ke dabbe jhilmilaayein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "C plateau",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "C par label: plateau: light saturation"
+      },
+      {
+       "shabd": "raftaar sthir",
+       "cheez": "Chalta bindu",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu plateau par chale, oonchai wahi",
+       "tak": "10",
+       "se": "Plateau ka shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "saturation shuru",
+       "cheez": "D",
+       "kriya": "chamakna",
+       "dikhe": "D par label: saturation yahan se shuru"
+      },
+      {
+       "shabd": "zyada roshni dene",
+       "cheez": "Figure ki khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line D se aage chale",
+       "tak": "10",
+       "se": "D"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "doosre factor",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ aur temperature ke meter laal"
+      },
+      {
+       "shabd": "agle hisson mein",
+       "cheez": "Temperature ka meter",
+       "kriya": "dikhna",
+       "dikhe": "dono meteron ke aage khaali teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "curve chadh rahi",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se B tak ka hissa chamke, label: roshni rokti"
+      },
+      {
+       "shabd": "sapaat",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "Plateau ka shuru ke baad ka hissa chamke, label: kuch aur"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-1e": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-1e",
+   "baatein": [
+    {
+     "point": "11.10.1-k9",
+     "shart": "Sach jab roshni saturation se bahut aage, ek had paar kar jaaye: tab chlorophyll tootta hai aur raftaar ghatti hai; plateau par raftaar tiki rehti hai, ghatti nahi.",
+     "kyun": [
+      {
+       "n": 4,
+       "baat": "Rang ka molecule jo energy pakadta hai, use kahin aur na bhej paaye toh wahi energy uske apne bandh tod deti hai."
+      },
+      {
+       "n": 6,
+       "baat": "Chlorophyll jitni energy pakadta hai, photosynthesis use utni kharch nahi kar paata; bachi energy oxygen ke saath milkar chlorophyll ko nuksaan karti hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 16,
+       "soch": "Plateau aur rate ka ghatna ek hi baat hai.",
+       "sach": "Plateau par counter har minute utna hi dikhata hai; nuksaan mein counter sach mein neeche girta hai."
+      },
+      {
+       "n": 17,
+       "soch": "A se E wale graph mein bhi aakhir mein rate girti hai.",
+       "sach": "Woh graph C ke plateau par hi khatam hota hai; girta hissa alag haalat ka hai."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "Golgappe ke thele ko ulatne se bachao, par plate sabse zyada banwao.",
+      "badle": "ek minute mein aane wali bheed, slider se",
+      "sahi": "haath lagaataar vyast, plate apni had par, aur bheed thele tak dhakka nahi deti",
+      "galtiyan": [
+       {
+        "kare": "bheed behisaab badha deta hai",
+        "dikhe": "dhakka-mukki mein matka toot-ta hai, thela ulat jaata hai, plate gir jaati hain",
+        "wajah": "had se bahut zyada bheed nuksaan karti hai, jaise had se zyada roshni"
+       },
+       {
+        "kare": "plate tikte hi thela band samajh kar grahak rok deta hai",
+        "dikhe": "haath khaali ho jaate hain, plate counter neeche aata hai",
+        "wajah": "plateau par kaam chalta rehta hai, band nahi hota"
+       }
+      ],
+      "phir": "ab patti par: lamp kitna tez rakhoge ki rate sabse oonchi rahe aur chlorophyll na toote?",
+      "ganit": {
+       "lakshya": "Lambe graph par plateau aur girte hisse ko alag-alag pehchano",
+       "badle": "curve par do nishaan: plateau ka shuru aur girne ki had",
+       "sahi": "pehla nishaan samtal hisse ke shuru par, doosra wahan jahan se curve neeche jaati hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Ek had se zyada incident light chlorophyll ko tod deti hai (breakdown of chlorophyll); isse photosynthesis ghat jaata hai."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "Plateau: rate tiki, kaam chalu, rok doosre factors ki. Nuksaan: rate neeche girti, chlorophyll toot raha."
+      },
+      {
+       "khaana": "andar jao",
+       "kya": "Chloroplast mein bachaav: carotenoids faltu energy ko garmi bana dete hain, aur tez dhoop mein chloroplast cell ki deewar ki taraf khisak jaate hain."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: plateau ko nuksaan likhna. Figure 11.10 plateau par khatam hoti hai; ghatna sirf bahut tez roshni mein."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k10",
+     "shart": "Ghar ke andar roshni saturation ki had se kam, wahan roshni limiting; khule mein din ki dhoop pehle hi saturation par, wahan aur roshni bekaar.",
+     "kyun": [
+      {
+       "n": 25,
+       "baat": "Jungle ki zameen par roshni bahut kam hai, isliye wahan wahi paudhe tikte hain jinki badi patti aur zyada chlorophyll thodi roshni bhi pakad le."
+      }
+     ],
+     "galat": [
+      {
+       "n": 24,
+       "soch": "Har paudhe par bulb lagao, woh tez badhega.",
+       "sach": "Khule bagiche ke paudhe par din mein bulb: suui wahin rehti hai, kyunki dhoop pehle hi saturation par hai."
+      }
+     ],
+     "khel": {
+      "chaal": "faisla lo",
+      "lakshya": "Ghar mein money plant ki aisi jagah chuno ki woh sabse tez badhe.",
+      "badle": "gamle ki jagah: kamre ka andhera corner, kamre ka beech, khidki",
+      "sahi": "khidki ke paas gamla rakhte hi nayi pattiyan jaldi aati hain aur roshni ka meter had tak bhar jaata hai",
+      "galtiyan": [
+       {
+        "kare": "gamla andhere corner mein hi rehne deta hai",
+        "dikhe": "paudha patla aur lamba hota hai, pattiyan dheere aati hain",
+        "wajah": "us corner mein roshni saturation se bahut kam, wahi limiting hai"
+       },
+       {
+        "kare": "khule bagiche ke paudhe par din mein bada bulb lagata hai",
+        "dikhe": "bijli ka meter ghoomta hai par paudhe ki suui nahi hilti",
+        "wajah": "din ki dhoop mein woh pehle hi saturation par hai"
+       }
+      ],
+      "phir": "ab jungle ki zameen: kaunsa paudha tikega, chaudi gehri hari patti wala ya patli halki patti wala?",
+      "ganit": {
+       "nahi": "is baat ka alag graph nahi; wahi A se E wala graph hai, paudha kis hisse par hai bas yeh badalta hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Kamre ke andar roshni limiting factor hai, isliye paudha khidki ke paas tez badhta hai; khule mein dhoop pehle hi saturation par."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Bagiche ke paudhe par din mein bulb jalaane se kya faayda? Koi nahi: suraj ne use pehle se light saturation tak bhar diya hai."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Ghane jungle ki zameen ke paudhe: chaudi, gehri hari pattiyan jo roshni ke chhote dhabbe bhi pakad lein."
+      }
+     ]
+    },
+    {
+     "point": "11.10.1-k11",
+     "shart": "",
+     "kyun": [],
+     "galat": [
+      {
+       "n": 36,
+       "soch": "Dhoop dugni karo, sugar hamesha dugni.",
+       "sach": "Sirf chadhte hisse mein; plateau par sugar wahi, aur bahut tez roshni mein ghatti hai."
+      }
+     ],
+     "khel": {
+      "nahi": "yeh poori kahani ka dohraav hai; har baat ka khel apni jagah par ho chuka"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Roshni ki teen baatein alag: quality, intensity, duration. Kam intensity par rate linear, phir 10 percent par saturation, aur bahut tez roshni mein chlorophyll tootkar rate ghatta."
+      },
+      {
+       "khaana": "kadam",
+       "kya": "Roshni badhao: A mein rate seedha badhe; B par bend; C par plateau (light saturation); had ke bahut baad rate ghate."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Figure 11.10: A chadhta hissa, B bend, C plateau, D saturation wali light intensity, E sabse oonchi rate. Number yaad rakho: 10 percent."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Teen padaav": [
+     {
+      "naam": "Safar ki line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 4,
+       "kadam": 1,
+       "ank": 0,
+       "naam": "Roshni ka safar"
+      }
+     },
+     {
+      "naam": "Pehla padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 0.5,
+       "naam": "Badlaav"
+      }
+     },
+     {
+      "naam": "Doosra padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 2,
+       "naam": "Prayog"
+      }
+     },
+     {
+      "naam": "Teesra padaav",
+      "card": "naap.nishan",
+      "par": "Safar ki line",
+      "maan": {
+       "maan": 3.5,
+       "naam": "Had"
+      }
+     }
+    ],
+    "Figure 11.10 ka graph": [
+     {
+      "naam": "Figure ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Light intensity",
+       "y_naam": "Rate of photosynthesis",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Rate ki curve",
+      "card": "naap.vakra",
+      "par": "Figure ke axes"
+     },
+     {
+      "naam": "B",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 5,
+      "maan": {
+       "naam": "B"
+      }
+     },
+     {
+      "naam": "Plateau ka shuru",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 7
+     },
+     {
+      "naam": "C",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 8.5,
+      "maan": {
+       "naam": "C"
+      }
+     },
+     {
+      "naam": "D ki dashed line",
+      "card": "naap.khadi",
+      "par": "Figure ke axes",
+      "maan": {
+       "maan": 7,
+       "uncha": 8
+      }
+     },
+     {
+      "naam": "D",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 7,
+      "maan": {
+       "uncha": 0,
+       "naam": "D"
+      }
+     },
+     {
+      "naam": "E ki dashed line",
+      "card": "naap.leti",
+      "par": "Figure ke axes",
+      "maan": {
+       "maan": 8,
+       "tak": 7
+      }
+     },
+     {
+      "naam": "E",
+      "card": "naap.bindu",
+      "par": "Figure ke axes",
+      "kahan": 0,
+      "maan": {
+       "uncha": 8,
+       "naam": "E"
+      }
+     },
+     {
+      "naam": "Roshni ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 3,
+       "se": 0,
+       "tak": 10,
+       "naam": "Roshni"
+      }
+     },
+     {
+      "naam": "CO₂ ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": 8,
+       "se": 0,
+       "tak": 10,
+       "naam": "CO₂"
+      }
+     }
+    ],
+    "Poori dhoop ka patta": [
+     {
+      "naam": "Dhoop ki line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 100,
+       "kadam": 10,
+       "naam": "Poori dhoop ka hissa (%)"
+      }
+     },
+     {
+      "naam": "Poori dhoop",
+      "card": "naap.patti",
+      "par": "Dhoop ki line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 100,
+       "tukde": 10,
+       "naam": "Full sunlight",
+       "ikai": "%"
+      }
+     },
+     {
+      "naam": "Bharne tak ka hissa",
+      "card": "naap.patti",
+      "par": "Dhoop ki line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 10,
+       "tukde": 1,
+       "sirf_naam": 1,
+       "ank": 0
+      }
+     },
+     {
+      "naam": "10 percent ka nishaan",
+      "card": "naap.nishan",
+      "par": "Dhoop ki line",
+      "maan": {
+       "maan": 10,
+       "naam": "10 %",
+       "naam_hat": 1
+      }
+     }
+    ],
+    "Had ke baad ka graph": [
+     {
+      "naam": "Lambe axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 14,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Light intensity",
+       "y_naam": "Rate of photosynthesis",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Lambi curve",
+      "card": "naap.vakra",
+      "par": "Lambe axes",
+      "kiska": "girna"
+     },
+     {
+      "naam": "Ghatne ka teer",
+      "card": "naap.teer",
+      "par": "Lambe axes",
+      "kahan": 14,
+      "maan": {
+       "maan": -2,
+       "disha": "neeche",
+       "naam": "ghati"
+      }
+     },
+     {
+      "naam": "Plateau ka bindu",
+      "card": "naap.bindu",
+      "par": "Lambe axes",
+      "kahan": 7
+     },
+     {
+      "naam": "Had ka bindu",
+      "card": "naap.bindu",
+      "par": "Lambe axes",
+      "kahan": 10
+     },
+     {
+      "naam": "Aakhri bindu",
+      "card": "naap.bindu",
+      "par": "Lambe axes",
+      "kahan": 14
+     },
+     {
+      "naam": "Lambi khadi",
+      "card": "naap.khadi",
+      "par": "Lambe axes",
+      "maan": {
+       "maan": 7,
+       "naam": "Roshni"
+      }
+     }
+    ],
+    "Do graph saath": [
+     {
+      "naam": "Chhota plateau graph",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Light intensity",
+       "y_naam": "Rate",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Chhoti plateau curve",
+      "card": "naap.vakra",
+      "par": "Chhota plateau graph"
+     },
+     {
+      "naam": "Chhota girta graph",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 14,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "Light intensity",
+       "y_naam": "Rate",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "Chhoti girti curve",
+      "card": "naap.vakra",
+      "par": "Chhota girta graph",
+      "kiska": "girna"
+     },
+     {
+      "naam": "Girne ka teer",
+      "card": "naap.teer",
+      "par": "Chhota girta graph",
+      "kahan": 13,
+      "maan": {
+       "maan": -2,
+       "disha": "neeche",
+       "naam": "girti"
+      }
+     }
+    ]
+   },
+   "gati_aur": {
+    "rate": {
+     "naam": "photosynthesis ki raftaar light intensity ke saath (plateau tak)",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1.6
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       3,
+       4.8
+      ],
+      [
+       4,
+       6.2
+      ],
+      [
+       5,
+       7.2
+      ],
+      [
+       6,
+       7.8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8.5,
+       8
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "srot": "shakl"
+    },
+    "girna": {
+     "naam": "had se zyada roshni par ghatti raftaar",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1.6
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       3,
+       4.8
+      ],
+      [
+       4,
+       6.2
+      ],
+      [
+       5,
+       7.2
+      ],
+      [
+       6,
+       7.8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8.5,
+       8
+      ],
+      [
+       10,
+       8
+      ],
+      [
+       11,
+       7.6
+      ],
+      [
+       12,
+       6.6
+      ],
+      [
+       13,
+       5.2
+      ],
+      [
+       14,
+       3.8
+      ]
+     ],
+     "srot": "shakl"
+    }
+   },
+   "kiska": {
+    "Rate ki curve": "rate",
+    "B": "rate",
+    "Plateau ka shuru": "rate",
+    "C": "rate",
+    "Chhoti plateau curve": "rate",
+    "Lambi curve": "girna",
+    "Plateau ka bindu": "girna",
+    "Had ka bindu": "girna",
+    "Aakhri bindu": "girna",
+    "Chhoti girti curve": "girna",
+    "Ghatne ka teer": "girna",
+    "Girne ka teer": "girna"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Aage kya hota hai, abhi na dikhe; plateau ke aage curve khaali rahe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau ke baad",
+       "cheez": "Lambi curve",
+       "kriya": "dikhna",
+       "dikhe": "curve chadh kar plateau tak bane",
+       "tak": "10"
+      },
+      {
+       "shabd": "roshni badhate hi jaayein",
+       "cheez": "Lambi khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line plateau ke aage chale",
+       "tak": "Aakhri bindu",
+       "se": "Plateau ka bindu"
+      },
+      {
+       "shabd": "kya hoga",
+       "cheez": "Had ka bindu",
+       "kriya": "bas dikhana",
+       "dikhe": "aage khaali jagah par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle kuch nahi badalta",
+       "cheez": "Lambi curve",
+       "kriya": "chamakna",
+       "dikhe": "Plateau ka bindu se Had ka bindu tak ka samtal hissa chamke"
+      },
+      {
+       "shabd": "ek had",
+       "cheez": "Had ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "Had ka bindu chamke"
+      },
+      {
+       "shabd": "raftaar ghatne lagti",
+       "cheez": "Lambi curve",
+       "kriya": "dikhna",
+       "dikhe": "had ke baad curve neeche bane",
+       "tak": "14"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dhoop mein kai din",
+       "cheez": "Kapda",
+       "kriya": "dikhna",
+       "dikhe": "rassi par gehra neela kapda, upar dhoop"
+      },
+      {
+       "shabd": "rang ud jaata",
+       "cheez": "Kapda",
+       "kriya": "roop badalna",
+       "dikhe": "din badalte kapda halka padta",
+       "tak": "phika neela",
+       "se": "gehra neela"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Tez roshni",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "photon dhaage ke rang ke molecule par gire",
+       "tak": "kapde ka dhaaga",
+       "se": "upar se aate photon"
+      },
+      {
+       "shabd": "tod deti",
+       "cheez": "Kapde ka rang",
+       "kriya": "mitna",
+       "dikhe": "rang ka molecule toot kar bikhre, neela mite"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {
+      "wahi": "chlorophyll"
+     },
+     "pal": [
+      {
+       "shabd": "rang wala molecule",
+       "cheez": "Chlorophyll",
+       "kriya": "dikhna",
+       "dikhe": "hara chlorophyll molecule, beech mein Mg, lambi poonch"
+      },
+      {
+       "shabd": "roshni ki energy pakadta",
+       "cheez": "Chlorophyll",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "chlorophyll photon pakde aur chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Thodi tez roshni se nuksaan nahi; sirf had paar hone par."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Had se zyada roshni",
+       "cheez": "Photon",
+       "kriya": "ginna",
+       "dikhe": "chlorophyll par photon ki baarish",
+       "tak": "12 photon",
+       "chuna": "pakad se saaf zyada"
+      },
+      {
+       "shabd": "faltu energy",
+       "cheez": "Energy ki chingari",
+       "kriya": "aana-jaana",
+       "dikhe": "bachi energy chingari bankar molecule ke chaaron taraf",
+       "tak": "Chlorophyll",
+       "se": "upar se aati roshni"
+      },
+      {
+       "shabd": "todne lagti",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "ek molecule toot kar bikhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "breakdown of chlorophyll",
+       "cheez": "Chlorophyll",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: BREAKDOWN OF CHLOROPHYLL"
+      },
+      {
+       "shabd": "breakdown yaani toot jaana",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "BREAKDOWN ud kar tootte molecule par baithe, molecule bikhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll hi toot",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "do molecule toot kar bikhrein"
+      },
+      {
+       "shabd": "pakad ghat jaati",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "photon bina pakde guzar jaayein",
+       "tak": "thylakoid ki sateh ke paar",
+       "se": "upar se aati roshni"
+      },
+      {
+       "shabd": "photosynthesis bhi ghat",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone mein raftaar ki suui neeche",
+       "tak": "aadhe se neeche",
+       "chuna": "ghatna saaf dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek had se zyada incident light",
+       "cheez": "Lambi khadi",
+       "kriya": "aana-jaana",
+       "dikhe": "khadi line Had ka bindu se aage",
+       "tak": "Aakhri bindu",
+       "se": "Had ka bindu"
+      },
+      {
+       "shabd": "breakdown of chlorophyll",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "kone mein chlorophyll toot kar bikhre"
+      },
+      {
+       "shabd": "photosynthesis ghat",
+       "cheez": "Lambi curve",
+       "kriya": "dikhna",
+       "dikhe": "had ke baad ka hissa khadi ke peeche-peeche neeche banta jaaye",
+       "tak": "14"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "carotenoids",
+       "cheez": "Carotenoid",
+       "kriya": "dikhna",
+       "dikhe": "chlorophyll ke bagal narangi carotenoid"
+      },
+      {
+       "shabd": "faltu energy",
+       "cheez": "Energy ki chingari",
+       "kriya": "aana-jaana",
+       "dikhe": "chingari chlorophyll se carotenoid tak",
+       "tak": "Carotenoid",
+       "se": "Chlorophyll"
+      },
+      {
+       "shabd": "garmi bana kar nikaal",
+       "cheez": "Garmi ki lehar",
+       "kriya": "aana-jaana",
+       "dikhe": "carotenoid se garmi ki lehrein thylakoid ki sateh se upar",
+       "tak": "thylakoid ki sateh ke upar",
+       "se": "Carotenoid"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tez dhoop",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bharna-khaali",
+       "dikhe": "cell par dhoop tez",
+       "tak": "tez dhoop",
+       "se": "halki dhoop"
+      },
+      {
+       "shabd": "side ho jaate",
+       "cheez": "Chloroplast",
+       "kriya": "aana-jaana",
+       "dikhe": "chloroplast saamne ki sateh se cell ki bagal wali deewar par khisakein",
+       "tak": "cell ki bagal wali deewar",
+       "se": "cell ki saamne wali sateh"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek had tak",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "carotenoid se garmi nikle, chlorophyll bacha rahe"
+      },
+      {
+       "shabd": "nuksaan hone lagta",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "roshni aur badhe, phir bhi ek molecule toote"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "behisaab bheed toot padi",
+       "cheez": "Behisaab bheed",
+       "kriya": "aana-jaana",
+       "dikhe": "bheed chaaron taraf se thele par",
+       "tak": "thela",
+       "se": "bheed"
+      },
+      {
+       "shabd": "matka toota",
+       "cheez": "Matka",
+       "kriya": "tootna",
+       "dikhe": "dhakke mein matka toote, paani bikhre"
+      },
+      {
+       "shabd": "thela ulat gaya",
+       "cheez": "Thela",
+       "kriya": "roop badalna",
+       "dikhe": "thela ulta pada",
+       "tak": "ulta thela",
+       "se": "seedha thela"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "das to door",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "ulte thele par mushkil se plate",
+       "tak": "2 plate"
+      },
+      {
+       "shabd": "thela hi chlorophyll",
+       "cheez": "Thela",
+       "kriya": "bas dikhana",
+       "dikhe": "ulte thele par label: thela = chlorophyll"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {
+      "dono": "plateau par tiki raftaar aur had ke baad ghatti raftaar"
+     },
+     "pal": [
+      {
+       "shabd": "plateau aur yeh ghatna",
+       "cheez": "Chhoti plateau curve",
+       "kriya": "dikhna",
+       "dikhe": "baayein plateau wala graph, daayein girta graph"
+      },
+      {
+       "shabd": "ek hi baat",
+       "cheez": "Chhoti girti curve",
+       "kriya": "chamakna",
+       "dikhe": "dono curve baari-baari jhapkein, beech mein '='  par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau par raftaar tiki",
+       "cheez": "Chhoti plateau curve",
+       "kriya": "chamakna",
+       "dikhe": "baayein samtal hissa chamke"
+      },
+      {
+       "shabd": "sach mein neeche",
+       "cheez": "Chhoti girti curve",
+       "kriya": "chamakna",
+       "dikhe": "daayein girta hissa chamke"
+      },
+      {
+       "shabd": "girti",
+       "cheez": "Girne ka teer",
+       "kriya": "dikhna",
+       "dikhe": "girte hisse par neeche ki or teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A se E wala graph",
+       "cheez": "Rate ki curve",
+       "kriya": "dikhna",
+       "dikhe": "Figure 11.10 ka graph, A se E ke akshar"
+      },
+      {
+       "shabd": "plateau tak hi",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "curve C par khatam, aage kuch nahi"
+      },
+      {
+       "shabd": "neeche girta hissa nahi",
+       "cheez": "Figure ke axes",
+       "kriya": "bas dikhana",
+       "dikhe": "C ke aage khaali jagah par ✕ \"girta hissa\""
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plateau ko nuksaan mat samjho",
+       "cheez": "Chhoti plateau curve",
+       "kriya": "chamakna",
+       "dikhe": "label: plateau ≠ nuksaan"
+      },
+      {
+       "shabd": "nuksaan alag haalat",
+       "cheez": "Chhoti girti curve",
+       "kriya": "chamakna",
+       "dikhe": "label: alag haalat: roshni ki had paar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghar mein",
+       "cheez": "Khidki ka money plant",
+       "kriya": "dikhna",
+       "dikhe": "ek ghar ka kamra, khidki se dhoop, do money plant"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kone mein rakha money plant dheere",
+       "cheez": "Kone ka money plant",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone ka paudha dheere badhe",
+       "tak": "do nayi pattiyan",
+       "chuna": "dheema saaf dikhe"
+      },
+      {
+       "shabd": "khidki ke paas wala tez",
+       "cheez": "Khidki ka money plant",
+       "kriya": "bharna-khaali",
+       "dikhe": "usi samay mein khidki wala tez badhe",
+       "tak": "chhe nayi pattiyan",
+       "chuna": "do ke saamne saaf zyada"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kamre ke andar ki roshni",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone ka roshni ka meter thoda sa",
+       "tak": "saturation ke nishaan se neeche"
+      },
+      {
+       "shabd": "bahar ki dhoop",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "dikhna",
+       "dikhe": "khidki ke bahar tez dhoop"
+      },
+      {
+       "shabd": "saturation ki had se bhi kam",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "meter par had ka nishaan, suui usse neeche, laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni hi limiting factor",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "kone ke paudhe ka roshni ka meter laal"
+      },
+      {
+       "shabd": "khidki ki taraf khiskao",
+       "cheez": "Kone ka money plant",
+       "kriya": "aana-jaana",
+       "dikhe": "gamla kone se khidki ke paas",
+       "tak": "khidki",
+       "se": "andhera kona"
+      },
+      {
+       "shabd": "tez badhega",
+       "cheez": "Kone ka money plant",
+       "kriya": "bharna-khaali",
+       "dikhe": "ab nayi pattiyan jaldi",
+       "tak": "chhe nayi pattiyan",
+       "chuna": "khidki wale jitna"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bada bulb jala",
+       "cheez": "Bada bulb",
+       "kriya": "chamakna",
+       "dikhe": "din mein paudhe ke paas bada bulb jale"
+      },
+      {
+       "shabd": "aur tez badhega",
+       "cheez": "Raftaar ki suui",
+       "kriya": "aana-jaana",
+       "dikhe": "suui uthne ki koshish kare, wapas",
+       "tak": "thoda upar, phir wapas",
+       "chuna": "koshish dikhe, badhna nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aur tez nahi",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bas dikhana",
+       "dikhe": "suui wahin tiki"
+      },
+      {
+       "shabd": "pehle hi saturation",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter poora hara, label: pehle hi saturation"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghane jungle ke neeche",
+       "cheez": "Chhote paudhe",
+       "kriya": "dikhna",
+       "dikhe": "jungle ki zameen par chhote paudhe"
+      },
+      {
+       "shabd": "chaudi aur gehri hari",
+       "cheez": "Chhote paudhe",
+       "kriya": "chamakna",
+       "dikhe": "chaudi gehri hari pattiyan chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "thodi roshni",
+       "cheez": "Roshni ke dhabbe",
+       "kriya": "aana-jaana",
+       "dikhe": "ek dhabba patti par gire",
+       "tak": "chaudi patti",
+       "se": "chhatri (upar)"
+      },
+      {
+       "shabd": "zyada se zyada pakad",
+       "cheez": "Chhote paudhe",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "chaudi patti poora dhabba dhak le"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poori kahani",
+       "cheez": "Safar ki line",
+       "kriya": "dikhna",
+       "dikhe": "teeno padaav ki raah wapas"
+      },
+      {
+       "shabd": "ek baar dohra",
+       "cheez": "Pehla padaav",
+       "kriya": "chamakna",
+       "dikhe": "pehla padaav chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light quality yaani rang",
+       "cheez": "Rang ka daila",
+       "kriya": "chamakna",
+       "dikhe": "label: light quality = rang"
+      },
+      {
+       "shabd": "light intensity yaani tezi",
+       "cheez": "Regulator",
+       "kriya": "chamakna",
+       "dikhe": "label: light intensity = tezi"
+      },
+      {
+       "shabd": "duration of exposure yaani kitni der",
+       "cheez": "Samay ka daila",
+       "kriya": "chamakna",
+       "dikhe": "label: duration = kitni der"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {
+      "yahi": "kam roshni par raftaar ka roshni ke saath seedha badhna"
+     },
+     "pal": [
+      {
+       "shabd": "Kam light intensity",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se B tak ka hissa chamke"
+      },
+      {
+       "shabd": "linear relationship",
+       "cheez": "Rate ki curve",
+       "kriya": "bas dikhana",
+       "dikhe": "label: linear"
+      },
+      {
+       "shabd": "roshni rokti",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "roshni ka meter laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {
+      "yahi": "patti ka roshni se bhar jaana"
+     },
+     "pal": [
+      {
+       "shabd": "doosre factors",
+       "cheez": "CO₂ ka meter",
+       "kriya": "chamakna",
+       "dikhe": "CO₂ ka meter laal"
+      },
+      {
+       "shabd": "light saturation",
+       "cheez": "C",
+       "kriya": "chamakna",
+       "dikhe": "C par label: light saturation"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "das hisson",
+       "cheez": "Poori dhoop",
+       "kriya": "roop badalna",
+       "dikhe": "patti das tukdon mein bate",
+       "tak": "10 tukde"
+      },
+      {
+       "shabd": "ek par hi",
+       "cheez": "Bharne tak ka hissa",
+       "kriya": "chamakna",
+       "dikhe": "sirf pehla tukda roshan"
+      },
+      {
+       "shabd": "10 percent",
+       "cheez": "10 percent ka nishaan",
+       "kriya": "chamakna",
+       "dikhe": "nishaan chamke"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "bharne ki had",
+       "hisaab": "1 ÷ 10 × 100",
+       "likho": "10 percent",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {
+      "isi": "light saturation ka poori dhoop ke 10 percent par hi aa jaana"
+     },
+     "pal": [
+      {
+       "shabd": "khuli jagah",
+       "cheez": "Roshni ka meter",
+       "kriya": "chamakna",
+       "dikhe": "khule khet mein roshni ka meter hara"
+      },
+      {
+       "shabd": "rarely",
+       "cheez": "Patti",
+       "kriya": "bas dikhana",
+       "dikhe": "label: rarely"
+      },
+      {
+       "shabd": "chhaaya aur ghane jungle",
+       "cheez": "Chhote paudhe",
+       "kriya": "dikhna",
+       "dikhe": "bagal mein jungle ke paudhe, roshni ka meter laal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A chadhta hissa",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se B tak ka hissa, akshar A"
+      },
+      {
+       "shabd": "B mod, aur C plateau",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "B ka mod, phir C ka samtal hissa"
+      },
+      {
+       "shabd": "D saturation wali light intensity",
+       "cheez": "D",
+       "kriya": "chamakna",
+       "dikhe": "D aur uski dashed line chamke"
+      },
+      {
+       "shabd": "E sabse oonchi raftaar",
+       "cheez": "E",
+       "kriya": "chamakna",
+       "dikhe": "E aur uski dashed line chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll ko tod",
+       "cheez": "Chlorophyll",
+       "kriya": "mitna",
+       "dikhe": "kone mein chlorophyll toot kar bikhre"
+      },
+      {
+       "shabd": "raftaar ulta",
+       "cheez": "Aakhri bindu",
+       "kriya": "chamakna",
+       "dikhe": "Aakhri bindu chamke, label: ulta ghata"
+      },
+      {
+       "shabd": "ghat jaati",
+       "cheez": "Ghatne ka teer",
+       "kriya": "dikhna",
+       "dikhe": "Aakhri bindu par neeche ki or teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [
+      "Jawab khula rahe; sugar dugni hote-hote beech mein ruke."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dhoop dugni",
+       "cheez": "Suraj ki dhoop",
+       "kriya": "bharna-khaali",
+       "dikhe": "dhoop dugni",
+       "tak": "dugni tez",
+       "se": "pehli tezi"
+      },
+      {
+       "shabd": "hamesha dugni sugar",
+       "cheez": "Sugar",
+       "kriya": "ginna",
+       "dikhe": "sugar ke kan dugne hone ki koshish karein, aadhe raaste ruk kar '?'",
+       "tak": "dugne ki aadhi raah",
+       "chuna": "jawab khula rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam roshni mein haan",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "shuru se B tak ka hissa chamke, ✓"
+      },
+      {
+       "shabd": "saturation ke baad",
+       "cheez": "Rate ki curve",
+       "kriya": "chamakna",
+       "dikhe": "Plateau ka shuru ke baad ka hissa chamke, ✕ \"dugni\""
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghatne bhi lagti",
+       "cheez": "Had ka bindu",
+       "kriya": "chamakna",
+       "dikhe": "Had ka bindu chamke, label: yahan se ghatna shuru"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "har naya grahak",
+       "cheez": "Grahak",
+       "kriya": "aana-jaana",
+       "dikhe": "ek grahak thele tak aaye",
+       "tak": "thele ke aage",
+       "se": "bazaar"
+      },
+      {
+       "shabd": "ek plate",
+       "cheez": "Plate",
+       "kriya": "ginna",
+       "dikhe": "plate counter ek badhe",
+       "tak": "1 plate"
+      },
+      {
+       "shabd": "haath bhar jaate",
+       "cheez": "Haath",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "haath poore vyast, plate tiki"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "behisaab bheed",
+       "cheez": "Behisaab bheed",
+       "kriya": "aana-jaana",
+       "dikhe": "bheed thele par toot pade",
+       "tak": "thela",
+       "se": "bheed"
+      },
+      {
+       "shabd": "thela hi ulat",
+       "cheez": "Thela",
+       "kriya": "roop badalna",
+       "dikhe": "thela ulat jaaye",
+       "tak": "ulta thela",
+       "se": "seedha thela"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni bharpoor",
+       "cheez": "Roshni ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone mein roshni ka meter bharpoor, hara",
+       "tak": "bharpoor"
+      },
+      {
+       "shabd": "CO₂ zyada",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "hawa se CO₂ ke zyada moti patti mein",
+       "tak": "patti",
+       "se": "hawa"
+      },
+      {
+       "shabd": "kaise badalti",
+       "cheez": "Raftaar ki suui",
+       "kriya": "bas dikhana",
+       "dikhe": "raftaar ki suui par bada '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aage hum dekhenge",
+       "cheez": "Raftaar ki suui",
+       "kriya": "dikhna",
+       "dikhe": "camera bahar: patti, CO₂ ke moti aur suui par '?' khula"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  }
+ }
+}

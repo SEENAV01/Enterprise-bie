@@ -1,0 +1,374 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 19,
+   "usage": {
+    "input_tokens": 2517473,
+    "output_tokens": 146049
+   },
+   "minutes": 21.6,
+   "problems": 55,
+   "reply": "hed lines ke liye `naap.khadi` / `naap.leti`, mera andaaza hai. Card ki fields ka matlab saaf nahi tha.\n- **Kone ki tasveerein:** graph wali duniyaon mein kuch cheezein hain jo koi card nahi bana sakta (seedhi, pahaad, yatri, lamp). Yeh kone ki chhoti tasveerein hain, jo film maker ke paas jaayengi."
+  },
+  {
+   "round": 1,
+   "turns": 49,
+   "usage": {
+    "input_tokens": 944095,
+    "output_tokens": 13367
+   },
+   "minutes": 1.9,
+   "problems": 35,
+   "reply": "ti ab das tukdon mein hai, har tukda das hisse. Line 25 ka pal bhi isi hisaab se badla, aur wajah \"chuna\" mein likhi hai.\n\nEk baat list se bahar badli: line 3 ka jo naya raasta maine joda tha, usme pehle \"12\" likha tha. Wahi line dobara na atke, isliye use \"ghadi ka shuru → ek minute baad\" kar diya."
+  },
+  {
+   "round": 2,
+   "turns": 39,
+   "usage": {
+    "input_tokens": 1819936,
+    "output_tokens": 8721
+   },
+   "minutes": 1.4,
+   "problems": 0,
+   "reply": "k10 ka doubt note script ki line dohra raha tha. Use apne shabdon mein likha: \"suraj ne use pehle se light saturation tak bhar diya hai.\"\n\nJo list ne nahi kaha, woh nahi chheda: shart mein abhi bhi kuch jagah \"raftaar\" hai (jaise 1e ka k9). Agli jaanch shart ko bhi pakde, toh wahan bhi badal doonga."
+  },
+  {
+   "round": 3,
+   "turns": 31,
+   "usage": {
+    "input_tokens": 2606890,
+    "output_tokens": 11512
+   },
+   "minutes": 1.9,
+   "problems": 6,
+   "reply": "r BIE in naamon ko kosh mein maange, toh wahan jodne padenge.\n- **Kuch card fields mera andaaza hain:** patti ke liye `sirf_naam`/`ank`, nishaan ke liye `naam_hat`, teer ke liye `disha: neeche` aur ulta maan, aur curve par `kiska`. Agar BIE inhe na samjhe, toh agle run mein wahi lines phir dikhengi."
+  }
+ ],
+ "film": "h11-10-1",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "karo_error": {
+  "h11-10-1d": "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+ },
+ "soch": {
+  "h11-10-1a": {
+   "lines": 37,
+   "ankahi": 25,
+   "pal": 97,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 7,
+   "kyun": 4,
+   "galat": 3,
+   "khel": 1,
+   "notes": 6
+  },
+  "h11-10-1b": {
+   "lines": 48,
+   "ankahi": 12,
+   "pal": 113,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  },
+  "h11-10-1c": {
+   "lines": 38,
+   "ankahi": 4,
+   "pal": 95,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  },
+  "h11-10-1d": {
+   "lines": 36,
+   "ankahi": 2,
+   "pal": 75,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 6
+  },
+  "h11-10-1e": {
+   "lines": 41,
+   "ankahi": 3,
+   "pal": 99,
+   "maan": 1,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 10
+  }
+ },
+ "karo": {
+  "h11-10-1a": {
+   "naapne": 14,
+   "bane": 11,
+   "baaki": {
+    "22": [
+     "'lehron mein chalti': Roshni ki lehar is not among this world's things",
+     "'wavelength se tay': Roshni ki lehar is not among this world's things"
+    ],
+    "23": [
+     "'bulb ka rang badalna': Bulb is not among this world's things",
+     "'lehar ki lambai badalna': Roshni ki lehar is not among this world's things",
+     "'bulb ka rang badalna': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "24": [
+     "'kis rang ki': Roshni ki lehar is not among this world's things",
+     "'light quality': Roshni ki lehar is not among this world's things",
+     "'light quality': 'LIGHT QUALITY' is asked for and is written nowhere: say label: and the words"
+    ]
+   }
+  },
+  "h11-10-1b": {
+   "naapne": 24,
+   "bane": 23,
+   "baaki": {
+    "23": [
+     "'seedhi ke paaydan': Seedhi is not among this world's things",
+     "'seedhi ke paaydan': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   }
+  },
+  "h11-10-1c": {
+   "naapne": 8,
+   "bane": 7,
+   "baaki": {
+    "26": [
+     "Bharne tak ka hissa runs over the words '10' of 10 percent ka nishaan",
+     "Bharne tak ka hissa runs over the words '10 %' of 10 percent ka nishaan"
+    ]
+   }
+  },
+  "h11-10-1d": {
+   "naapne": 35,
+   "bane": 0,
+   "baaki": {
+    "1": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "2": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "3": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "4": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "5": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "6": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "7": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "8": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "9": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "10": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "11": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "12": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "13": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "14": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "15": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "16": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "17": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "18": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "19": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "20": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "21": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "22": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "23": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "24": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "26": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "27": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "28": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "29": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "30": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "31": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "32": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "33": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "34": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "35": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "36": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ]
+   }
+  },
+  "h11-10-1e": {
+   "naapne": 15,
+   "bane": 11,
+   "baaki": {
+    "9": [
+     "'breakdown of chlorophyll': Chlorophyll is not among this world's things",
+     "'photosynthesis ghat': a line that goes down is asked for and the one drawn turns on its way: Lambi curve here is girna's motion: say whose it is (kiska) on it in saamaan, or list another line"
+    ],
+    "16": [
+     "Girne ka teer: could not convert string to float: 'neeche'",
+     "'girti': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "31": [
+     "Bharne tak ka hissa runs over the words '10 %' of 10 percent ka nishaan"
+    ],
+    "34": [
+     "'chlorophyll ko tod': Chlorophyll is not among this world's things",
+     "Ghatne ka teer: could not convert string to float: 'neeche'",
+     "'ghat jaati': a teer is asked for and none stands there: list it, with its card"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 200,
+  "happening": 114,
+  "happening_percent": 57.0,
+  "still": 86,
+  "trips": 64,
+  "changes": 5,
+  "worlds": 33,
+  "worlds_flowing": 12,
+  "asks": 17,
+  "asks_by_action": 14,
+  "misaal": 25,
+  "kahani": 0,
+  "prayog": 9,
+  "kriya": {
+   "aana-jaana": 51,
+   "chamakna": 49,
+   "dikhna": 34,
+   "bharna-khaali": 23,
+   "ginna": 17,
+   "roop badalna": 6,
+   "ghoomna": 4,
+   "mitna": 4,
+   "bas dikhana": 3,
+   "pakadna-chhodna": 3,
+   "dhoondhna": 2,
+   "tootna": 2,
+   "judna": 1,
+   "khulna-band": 1
+  },
+  "naye": 7
+ },
+ "problems": [
+  "film-h11-10-1e.txt line 16: 'Girne ka teer' is not in the vastu-kosh",
+  "film-h11-10-1e.txt line 34: 'Ghatne ka teer' is not in the vastu-kosh",
+  "film-h11-10-1e.txt line 16: pal 3: 'Girne ka teer' is not in the vastu-kosh",
+  "film-h11-10-1e.txt line 34: pal 3: 'Ghatne ka teer' is not in the vastu-kosh",
+  "soch-h11-10-1e.json saamaan: Had ke baad ka graph: could not convert string to float: 'neeche'",
+  "soch-h11-10-1e.json saamaan: Do graph saath: could not convert string to float: 'neeche'"
+ ],
+ "rounds": 4,
+ "lines": 200,
+ "films": [
+  "h11-10-1a",
+  "h11-10-1b",
+  "h11-10-1c",
+  "h11-10-1d",
+  "h11-10-1e"
+ ],
+ "usage": {
+  "input_tokens": 7888394,
+  "output_tokens": 179649
+ },
+ "minutes": 27.1,
+ "kachcha": {
+  "h11-10-1a": [
+   14,
+   11
+  ],
+  "h11-10-1b": [
+   24,
+   23
+  ],
+  "h11-10-1c": [
+   8,
+   7
+  ],
+  "h11-10-1e": [
+   15,
+   11
+  ]
+ }
+}

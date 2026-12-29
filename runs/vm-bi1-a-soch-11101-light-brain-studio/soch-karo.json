@@ -1,0 +1,5305 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.10.1",
+ "films": {
+  "h11-10-1a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Factor ke meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Raftaar ki suui",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 3,
+         "se": 0,
+         "tak": 10,
+         "naam": "Raftaar",
+         "dikhe": 0,
+         "size": 0.922
+        },
+        "x": 17.0,
+        "y": 42.24
+       },
+       {
+        "naam": "Roshni ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 3,
+         "se": 0,
+         "tak": 10,
+         "naam": "Roshni",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 20.7,
+        "y": 42.06
+       },
+       {
+        "naam": "CO₂ ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "CO₂",
+         "dikhe": 0,
+         "size": 0.922
+        },
+        "x": 61.0,
+        "y": 42.24
+       },
+       {
+        "naam": "Temperature ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "Temperature",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 42.06
+       },
+       {
+        "naam": "Paani ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "Paani",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 79.3,
+        "y": 42.06
+       }
+      ]
+     },
+     "Teen padaav": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Safar ki line",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 4,
+         "kadam": 1,
+         "ank": 0,
+         "naam": "Roshni ka safar",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Pehla padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 0.5,
+         "naam": "Badlaav",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       },
+       {
+        "naam": "Doosra padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 2,
+         "naam": "Prayog",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       },
+       {
+        "naam": "Teesra padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 3.5,
+         "naam": "Had",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       }
+      ]
+     },
+     "Roshni ki lehar": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Wavelength ki line",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 400,
+         "tak": 700,
+         "kadam": 100,
+         "naam": "Wavelength (nm)",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       }
+      ]
+     },
+     "Action spectrum": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Spectrum ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "Wavelength",
+         "y_naam": "Photosynthesis ki",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 64,
+         "unchai": 30,
+         "x_kadam": 1,
+         "y_kadam": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Action spectrum ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 10.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Spectrum ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           5.0,
+           4.0
+          ],
+          [
+           1.0,
+           8.0,
+           1.5
+          ],
+          [
+           2.0,
+           9.0,
+           0.0
+          ],
+          [
+           3.0,
+           6.5,
+           -2.5
+          ],
+          [
+           4.0,
+           4.0,
+           -1.4285714285714286
+          ],
+          [
+           5.0,
+           3.0,
+           0.0
+          ],
+          [
+           6.0,
+           4.0,
+           1.5
+          ],
+          [
+           7.0,
+           7.0,
+           2.727272727272727
+          ],
+          [
+           8.0,
+           9.5,
+           0.0
+          ],
+          [
+           9.0,
+           6.0,
+           -4.117647058823529
+          ],
+          [
+           10.0,
+           1.0,
+           -5.75
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Neeli choti",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 2.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Spectrum ke axes",
+        "jod": {
+         "uncha": "ty({Neeli choti.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           5.0,
+           4.0
+          ],
+          [
+           1.0,
+           8.0,
+           1.5
+          ],
+          [
+           2.0,
+           9.0,
+           0.0
+          ],
+          [
+           3.0,
+           6.5,
+           -2.5
+          ],
+          [
+           4.0,
+           4.0,
+           -1.4285714285714286
+          ],
+          [
+           5.0,
+           3.0,
+           0.0
+          ],
+          [
+           6.0,
+           4.0,
+           1.5
+          ],
+          [
+           7.0,
+           7.0,
+           2.727272727272727
+          ],
+          [
+           8.0,
+           9.5,
+           0.0
+          ],
+          [
+           9.0,
+           6.0,
+           -4.117647058823529
+          ],
+          [
+           10.0,
+           1.0,
+           -5.75
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Hari ghaati",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 5.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Spectrum ke axes",
+        "jod": {
+         "uncha": "ty({Hari ghaati.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           5.0,
+           4.0
+          ],
+          [
+           1.0,
+           8.0,
+           1.5
+          ],
+          [
+           2.0,
+           9.0,
+           0.0
+          ],
+          [
+           3.0,
+           6.5,
+           -2.5
+          ],
+          [
+           4.0,
+           4.0,
+           -1.4285714285714286
+          ],
+          [
+           5.0,
+           3.0,
+           0.0
+          ],
+          [
+           6.0,
+           4.0,
+           1.5
+          ],
+          [
+           7.0,
+           7.0,
+           2.727272727272727
+          ],
+          [
+           8.0,
+           9.5,
+           0.0
+          ],
+          [
+           9.0,
+           6.0,
+           -4.117647058823529
+          ],
+          [
+           10.0,
+           1.0,
+           -5.75
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Laal choti",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 8.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Spectrum ke axes",
+        "jod": {
+         "uncha": "ty({Laal choti.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           5.0,
+           4.0
+          ],
+          [
+           1.0,
+           8.0,
+           1.5
+          ],
+          [
+           2.0,
+           9.0,
+           0.0
+          ],
+          [
+           3.0,
+           6.5,
+           -2.5
+          ],
+          [
+           4.0,
+           4.0,
+           -1.4285714285714286
+          ],
+          [
+           5.0,
+           3.0,
+           0.0
+          ],
+          [
+           6.0,
+           4.0,
+           1.5
+          ],
+          [
+           7.0,
+           7.0,
+           2.727272727272727
+          ],
+          [
+           8.0,
+           9.5,
+           0.0
+          ],
+          [
+           9.0,
+           6.0,
+           -4.117647058823529
+          ],
+          [
+           10.0,
+           1.0,
+           -5.75
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "lines": {
+     "1": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "roshni, CO₂"
+      },
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "temperature aur paani"
+      },
+      {
+       "badlo": "Paani ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "ek saath"
+      }
+     ],
+     "2": [
+      {
+       "badlo": "Paani ka meter",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "hat_x": 18.3,
+        "hat_y": 0.101,
+        "size": 0.922
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "hat_x": 33.0,
+        "hat_y": 0.101,
+        "size": 0.922
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "ek factor"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "raftaar ki had"
+      },
+      {
+       "likho": "minimal value ke sabse paas",
+       "par": "Roshni ka meter",
+       "shabd": "minimal value ke sabse paas"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Kabhi-kabhi"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "do factor"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "saath mein bhi rokte"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yaad"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yaad"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Yaad rakhein"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "maan": 6.0
+       },
+       "shabd": "usi rokne wale factor"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "maan": 6.0
+       },
+       "shabd": "badhaya jaaye"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aage"
+      },
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aage"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aage"
+      },
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek-ek factor"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "maan": 10.0
+       },
+       "shabd": "akele badhane"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "shuruaat roshni se"
+      }
+     ],
+     "13": [
+      {
+       "badlo": "Safar ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "safar"
+      },
+      {
+       "badlo": "Pehla padaav",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "teen"
+      },
+      {
+       "badlo": "Doosra padaav",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "padaav"
+      },
+      {
+       "badlo": "Teesra padaav",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "hain"
+      }
+     ],
+     "14": [
+      {
+       "badlo": "Pehla padaav",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Pehle"
+      },
+      {
+       "likho": "roshni mein kya badalta",
+       "par": "Pehla padaav",
+       "shabd": "Pehle"
+      },
+      {
+       "likho": "rang",
+       "par": "Pehla padaav",
+       "shabd": "badalta kya hai"
+      }
+     ],
+     "15": [
+      {
+       "badlo": "Pehla padaav",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Phir"
+      },
+      {
+       "badlo": "Doosra padaav",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "lamp ki roshni"
+      },
+      {
+       "likho": "lamp wala prayog",
+       "par": "Doosra padaav",
+       "shabd": "lamp ki roshni"
+      },
+      {
+       "likho": "lamp kadam-kadam tez",
+       "par": "Doosra padaav",
+       "shabd": "kadam-kadam tez"
+      },
+      {
+       "likho": "patti ki chaal ka graph",
+       "par": "Doosra padaav",
+       "shabd": "graph padhenge"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Doosra padaav",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Teesra padaav",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "aakhir mein"
+      },
+      {
+       "likho": "had se zyada roshni",
+       "par": "Teesra padaav",
+       "shabd": "aakhir mein"
+      },
+      {
+       "likho": "patti ke saath kya?",
+       "par": "Teesra padaav",
+       "shabd": "had se zyada roshni"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Wavelength ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "rang"
+      }
+     ],
+     "23": [],
+     "24": [
+      {
+       "badlo": "Wavelength ki line",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "quality yaani kism"
+      },
+      {
+       "likho": "kism",
+       "par": "Wavelength ki line",
+       "shabd": "quality yaani kism"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Spectrum ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Light quality ka asar"
+      },
+      {
+       "badlo": "Action spectrum ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pehle dekh chuke"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "Neeli choti",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Neeli"
+      },
+      {
+       "chamke": "Neeli choti",
+       "shabd": "Neeli"
+      },
+      {
+       "badlo": "Laal choti",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "laal"
+      },
+      {
+       "chamke": "Laal choti",
+       "shabd": "laal"
+      },
+      {
+       "badlo": "Hari ghaati",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "hari mein sabse kam"
+      },
+      {
+       "chamke": "Hari ghaati",
+       "shabd": "hari mein sabse kam"
+      },
+      {
+       "likho": "sabse kam",
+       "par": "Hari ghaati",
+       "shabd": "hari mein sabse kam"
+      }
+     ]
+    }
+   },
+   "bane": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    13,
+    14,
+    15,
+    16,
+    35,
+    36
+   ],
+   "baaki": {
+    "22": [
+     "'lehron mein chalti': Roshni ki lehar is not among this world's things",
+     "'wavelength se tay': Roshni ki lehar is not among this world's things"
+    ],
+    "23": [
+     "'bulb ka rang badalna': Bulb is not among this world's things",
+     "'lehar ki lambai badalna': Roshni ki lehar is not among this world's things",
+     "'bulb ka rang badalna': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ],
+    "24": [
+     "'kis rang ki': Roshni ki lehar is not among this world's things",
+     "'light quality': Roshni ki lehar is not among this world's things",
+     "'light quality': 'LIGHT QUALITY' is asked for and is written nowhere: say label: and the words"
+    ]
+   },
+   "naapne": 14
+  },
+  "h11-10-1b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Factor ke meter": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Raftaar ki suui",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 3,
+         "se": 0,
+         "tak": 10,
+         "naam": "Raftaar",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 20.7,
+        "y": 42.06
+       },
+       {
+        "naam": "Roshni ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 3,
+         "se": 0,
+         "tak": 10,
+         "naam": "Roshni",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 42.06
+       },
+       {
+        "naam": "CO₂ ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "CO₂",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 79.3,
+        "y": 49.08
+       },
+       {
+        "naam": "Temperature ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "Temperature",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 79.3,
+        "y": 42.06
+       },
+       {
+        "naam": "Enzyme ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "Enzymes",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 79.3,
+        "y": 42.06
+       }
+      ]
+     },
+     "Bulbulon ki table": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Bulbulon ki table",
+        "card": "naap.talika",
+        "maan": {
+         "naam": "Roshni | Bulbule",
+         "ikai": "guna | ek minute mein",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "p5": "",
+         "p6": "",
+         "p7": "",
+         "panktiyan": 7,
+         "chaudai": 64,
+         "khaane": 2,
+         "aks": 1.55,
+         "dikhe": 0,
+         "size": 0.961
+        },
+        "x": 50,
+        "y": 51.36
+       }
+      ]
+     },
+     "Bulbulon ka graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Bulbule ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 9,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 25,
+         "y_kadam": 5,
+         "x_naam": "Roshni (guna)",
+         "y_naam": "Bulbule ek minute mein",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.62
+       },
+       {
+        "naam": "Bulbulon ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 8.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Madhdham ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 1.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Madhdham ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Dugni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 2.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Dugni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Teen guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 3.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Teen guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chaar guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 4.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Chaar guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Paanch guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 5.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Paanch guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chhe guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 6.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Chhe guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Aath guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 8.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Aath guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Pehla paaydan",
+        "card": "naap.tikona",
+        "maan": {
+         "x1": 1,
+         "y1": 5,
+         "x2": 2,
+         "y2": 10,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes"
+       },
+       {
+        "naam": "Doosra paaydan",
+        "card": "naap.tikona",
+        "maan": {
+         "x1": 2,
+         "y1": 10,
+         "x2": 3,
+         "y2": 15,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes"
+       },
+       {
+        "naam": "Roshni ki khadi",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 3,
+         "naam": "Roshni",
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "lines": {
+     "31": [
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Kam roshni mein"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "sabse kam padne wali cheez"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Blackman"
+      },
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Blackman ke niyam"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "roshni hi apni minimal value ke sabse paas"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "Temperature ka meter",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "hat_y": 3.949
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "hat_y": 3.949,
+        "roshan": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "limiting factor"
+      },
+      {
+       "likho": "limiting factor",
+       "par": "Roshni ka meter",
+       "shabd": "limiting factor"
+      }
+     ],
+     "38": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Zyada"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "maan": 8.0
+       },
+       "shabd": "Zyada light intensity"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "aur nahi badhti"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "doosre factors limiting"
+      }
+     ],
+     "39": [
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Clue"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Clue"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "niyam phir yaad"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "zaroorat se sabse peeche"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "maan": 9.0
+       },
+       "shabd": "roshni ab bharpoor"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "maan": 10.0
+       },
+       "shabd": "aur roshni dene"
+      },
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "maan": 4.0
+       },
+       "shabd": "raftaar nahi badhti"
+      },
+      {
+       "likho": "?",
+       "par": "CO₂ ka meter",
+       "shabd": "rok kaun raha"
+      }
+     ],
+     "42": [
+      {
+       "badlo": "Raftaar ki suui",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aapne"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "hat_x": -29.3,
+        "hat_y": -3.949
+       },
+       "shabd": "Aapne"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "hat_x": -29.3,
+        "hat_y": 0.0
+       },
+       "shabd": "Aapne"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "koi doosra factor"
+      },
+      {
+       "badlo": "Enzyme ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "bilkul sahi"
+      },
+      {
+       "likho": "✓",
+       "par": "Enzyme ka meter",
+       "shabd": "bilkul sahi"
+      }
+     ],
+     "47": [
+      {
+       "badlo": "Enzyme ka meter",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "hat_x": -7.3,
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "hat_x": -22.0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "kam roshni par rok roshni"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "zyada roshni par rok kisi aur"
+      }
+     ],
+     "48": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Limiting"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Limiting"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "badal gaya"
+      },
+      {
+       "likho": "limiting factor",
+       "par": "Roshni ka meter",
+       "shabd": "Limiting factor"
+      },
+      {
+       "likho": "roshni se hat kar CO₂ ke meter par aaye",
+       "par": "CO₂ ka meter",
+       "shabd": "badal gaya"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "p1": "1 | 5",
+        "p2": "2 | 10",
+        "p3": "3 | 15",
+        "dikhe": 1
+       },
+       "shabd": "ab tak"
+      },
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "roshan_k": 2
+       },
+       "shabd": "kya dikha"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "roshan_p": 0
+       },
+       "shabd": "barabar badhi"
+      },
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "paanch bulbule zyada"
+      },
+      {
+       "likho": "ek kadam aur",
+       "par": "Bulbulon ki table",
+       "shabd": "roshni ka har kadam"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "roshan_k": 1,
+        "roshan_p": 0
+       },
+       "shabd": "Ek cheez barabar kadmon"
+      },
+      {
+       "badlo": "Bulbulon ki table",
+       "maan": {
+        "roshan_k": 2
+       },
+       "shabd": "doosri bhi barabar"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Bulbule ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "graph par utaaro"
+      },
+      {
+       "chamke": "Bulbule ke axes: x axis",
+       "shabd": "letti line par roshni"
+      },
+      {
+       "chamke": "Bulbule ke axes: y axis",
+       "shabd": "khadi line par bulbule"
+      },
+      {
+       "chamke": "Bulbule ke axes: x axis",
+       "shabd": "letti line par roshni"
+      },
+      {
+       "chamke": "Bulbule ke axes: y axis",
+       "shabd": "khadi line par bulbule"
+      }
+     ],
+     "19": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "tak": 3.0
+       },
+       "shabd": "Dekho"
+      },
+      {
+       "badlo": "Madhdham ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pehle bindu"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "seedhi chadhti line"
+      },
+      {
+       "badlo": "Teen guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "seedhi chadhti line"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "tak": 4.0
+       },
+       "shabd": "line mudti"
+      },
+      {
+       "badlo": "Chaar guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "line mudti"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "tak": 8.0
+       },
+       "shabd": "sapaat"
+      },
+      {
+       "badlo": "Aath guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sapaat"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "har hisse"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "Madhdham ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Pehle"
+      },
+      {
+       "badlo": "Aath guni ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Pehle"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Pehle"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "r_tak": 4.0,
+        "roshan": 1
+       },
+       "shabd": "Pehle hisse"
+      },
+      {
+       "badlo": "Dugni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "roshni dugni toh bulbule dugne"
+      },
+      {
+       "chamke": "Dugni ka bindu",
+       "shabd": "roshni dugni toh bulbule dugne"
+      },
+      {
+       "chamke": "Teen guni ka bindu",
+       "shabd": "teen guni toh bulbule teen gune"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Pehla paaydan",
+       "maan": {
+        "dikhe": 1,
+        "naam_kahan": 3
+       },
+       "shabd": "barabar kadam aage"
+      },
+      {
+       "badlo": "Doosra paaydan",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "utni hi oonchai upar"
+      }
+     ],
+     "24": [
+      {
+       "badlo": "Doosra paaydan",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Pehla paaydan",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1,
+        "r_tak": 0
+       },
+       "shabd": "seedhi line"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "Dugni ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Teen guni ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Pehla paaydan",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "linear yaani line jaisa"
+      },
+      {
+       "bada": "LINEAR RELATIONSHIP",
+       "shabd": "linear relationship"
+      },
+      {
+       "likho": "line jaisa",
+       "par": "Bulbulon ki curve: sira",
+       "shabd": "linear yaani line jaisa"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "kam light intensity"
+      },
+      {
+       "badlo": "Teen guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kam light intensity"
+      },
+      {
+       "badlo": "Bulbule ke axes",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "incident light"
+      },
+      {
+       "likho": "incident light",
+       "par": "Bulbule ke axes",
+       "shabd": "incident light"
+      },
+      {
+       "likho": "CO₂ fixation ki raftaar",
+       "par": "Bulbule ke axes",
+       "shabd": "CO₂ fixation ki raftaar"
+      },
+      {
+       "likho": "linear",
+       "par": "Bulbulon ki curve: sira",
+       "shabd": "linear relationship"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Bulbule ke axes",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "itni seedhi"
+      }
+     ],
+     "37": [
+      {
+       "badlo": "Teen guni ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Roshni ki khadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ab"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "r_se": 4.0,
+        "r_tak": 8.0,
+        "roshan": 1
+       },
+       "shabd": "doosra hissa"
+      },
+      {
+       "badlo": "Aath guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "doosra hissa"
+      },
+      {
+       "badlo": "Roshni ki khadi",
+       "maan": {
+        "maan": 8.0
+       },
+       "shabd": "roshni aur badhai"
+      },
+      {
+       "chamke": "Chaar guni ka bindu",
+       "shabd": "dheere-dheere badhna chhod"
+      }
+     ]
+    }
+   },
+   "bane": [
+    10,
+    11,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    29,
+    30,
+    31,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    47,
+    48
+   ],
+   "baaki": {
+    "23": [
+     "'seedhi ke paaydan': Seedhi is not among this world's things",
+     "'seedhi ke paaydan': 'kone mein': a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker"
+    ]
+   },
+   "naapne": 24
+  },
+  "h11-10-1c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Bulbulon ka graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Bulbule ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 9,
+         "x_kadam": 1,
+         "y_se": 0,
+         "y_tak": 25,
+         "y_kadam": 5,
+         "x_naam": "Roshni (guna)",
+         "y_naam": "Bulbule ek minute mein",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 49.49
+       },
+       {
+        "naam": "Bulbulon ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 8.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Paanch guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 5.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Paanch guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Aath guni ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 8.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "jod": {
+         "uncha": "ty({Aath guni ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           5.0
+          ],
+          [
+           1.0,
+           5.0,
+           5.0
+          ],
+          [
+           2.0,
+           10.0,
+           5.0
+          ],
+          [
+           3.0,
+           15.0,
+           3.75
+          ],
+          [
+           4.0,
+           18.0,
+           2.4
+          ],
+          [
+           5.0,
+           20.0,
+           0.0
+          ],
+          [
+           6.0,
+           20.0,
+           0.0
+          ],
+          [
+           8.0,
+           20.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Roshni ki khadi",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 5,
+         "naam": "Roshni",
+         "dikhe": 0
+        },
+        "par": "Bulbule ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -9.0,
+           -9.0,
+           1.0
+          ],
+          [
+           18.0,
+           18.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Thele ka graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Thele ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 22,
+         "x_kadam": 2,
+         "y_se": 0,
+         "y_tak": 12,
+         "y_kadam": 2,
+         "x_naam": "Grahak ek minute mein",
+         "y_naam": "Plate ek minute mein",
+         "chaudai": 64,
+         "unchai": 30,
+         "jaali": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "Plate ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 20.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Thele ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.0
+          ],
+          [
+           2.0,
+           2.0,
+           1.0
+          ],
+          [
+           4.0,
+           4.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           0.0
+          ],
+          [
+           20.0,
+           10.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -22.0,
+           -22.0,
+           1.0
+          ],
+          [
+           44.0,
+           44.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Haath bhare ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 10.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Thele ke axes",
+        "jod": {
+         "uncha": "ty({Haath bhare ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.0
+          ],
+          [
+           2.0,
+           2.0,
+           1.0
+          ],
+          [
+           4.0,
+           4.0,
+           1.0
+          ],
+          [
+           6.0,
+           6.0,
+           1.0
+          ],
+          [
+           10.0,
+           10.0,
+           0.0
+          ],
+          [
+           20.0,
+           10.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -22.0,
+           -22.0,
+           1.0
+          ],
+          [
+           44.0,
+           44.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Poori dhoop ka patta": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Dhoop ki line",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 100,
+         "kadam": 10,
+         "naam": "Poori dhoop ka hissa (%)",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 55.16
+       },
+       {
+        "naam": "Poori dhoop",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 100,
+         "tukde": 10,
+         "naam": "Full sunlight",
+         "ikai": "%",
+         "dikhe": 0,
+         "hat_y": -0.0
+        },
+        "par": "Dhoop ki line"
+       },
+       {
+        "naam": "Bharne tak ka hissa",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 10,
+         "tukde": 10,
+         "sirf_naam": 1,
+         "ank": 0,
+         "dikhe": 0,
+         "hat_y": 0.0
+        },
+        "par": "Dhoop ki line",
+        "dy": -6.4
+       },
+       {
+        "naam": "10 percent ka nishaan",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 10,
+         "naam": "10 %",
+         "naam_hat": 1,
+         "dikhe": 0
+        },
+        "par": "Dhoop ki line"
+       },
+       {
+        "naam": "Had ki suui",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 50,
+         "naam": "Had?",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Dhoop ki line"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "18": [
+      {
+       "badlo": "Bulbule ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "mod"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "mod"
+      },
+      {
+       "badlo": "Paanch guni ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "badhna ruk jaata"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Dekho"
+      },
+      {
+       "badlo": "Roshni ki khadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "dekho"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "patti ke saath"
+      },
+      {
+       "chamke": "Paanch guni ka bindu",
+       "shabd": "ek had"
+      },
+      {
+       "badlo": "Roshni ki khadi",
+       "maan": {
+        "maan": 8.0
+       },
+       "shabd": "aur roshni dene"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Roshni ki khadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Roshni"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Roshni"
+      },
+      {
+       "chamke": "Paanch guni ka bindu",
+       "shabd": "Roshni ki is had"
+      },
+      {
+       "badlo": "Bulbulon ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "saturation yaani bhar jaana"
+      },
+      {
+       "bada": "LIGHT SATURATION",
+       "shabd": "light saturation"
+      },
+      {
+       "likho": "bhar jaana",
+       "par": "Bulbulon ki curve: sira",
+       "shabd": "saturation yaani bhar jaana"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Plate ki curve",
+       "maan": {
+        "tak": 10.0
+       },
+       "shabd": "Grahak"
+      },
+      {
+       "badlo": "Thele ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plate badhna"
+      },
+      {
+       "badlo": "Plate ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plate badhna"
+      },
+      {
+       "badlo": "Plate ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "chadhta hissa"
+      },
+      {
+       "badlo": "Haath bhare ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "chadhta hissa"
+      },
+      {
+       "badlo": "Plate ki curve",
+       "maan": {
+        "tak": 20.0
+       },
+       "shabd": "das par tik jaana"
+      },
+      {
+       "chamke": "Haath bhare ka bindu",
+       "shabd": "sapaat hissa"
+      },
+      {
+       "likho": "chadhta hissa",
+       "par": "Plate ki curve: sira",
+       "shabd": "chadhta hissa"
+      },
+      {
+       "likho": "sapaat hissa",
+       "par": "Haath bhare ka bindu",
+       "shabd": "sapaat hissa"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "sirf_naam": 1
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Dhoop ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kitni roshni"
+      },
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kitni roshni"
+      },
+      {
+       "badlo": "Had ki suui",
+       "maan": {
+        "dikhe": 1,
+        "naam_kahan": 4
+       },
+       "shabd": "poori dhoop par, ya usse bahut pehle"
+      }
+     ],
+     "24": [
+      {
+       "badlo": "Had ki suui",
+       "maan": {
+        "maan": 10.0
+       },
+       "shabd": "bahut pehle"
+      },
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "full sunlight"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "sirf 10 percent"
+      },
+      {
+       "likho": "10 percent",
+       "par": "Bharne tak ka hissa",
+       "shabd": "sirf 10 percent"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Matlab"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Matlab"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "bhar jaati"
+      },
+      {
+       "likho": "bhar gayi",
+       "par": "Bharne tak ka hissa",
+       "shabd": "bhar jaati"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Light"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Light"
+      },
+      {
+       "badlo": "Had ki suui",
+       "maan": {
+        "ank_neeche": 1
+       },
+       "shabd": "Light"
+      },
+      {
+       "badlo": "10 percent ka nishaan",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "full sunlight ke 10 percent"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "pakki yaad rakho"
+      },
+      {
+       "bada": "10 % PAR SATURATION",
+       "shabd": "pakki yaad rakho"
+      }
+     ]
+    }
+   },
+   "bane": [
+    16,
+    18,
+    20,
+    21,
+    23,
+    24,
+    25
+   ],
+   "baaki": {
+    "26": [
+     "Bharne tak ka hissa runs over the words '10' of 10 percent ka nishaan",
+     "Bharne tak ka hissa runs over the words '10 %' of 10 percent ka nishaan"
+    ]
+   },
+   "naapne": 8
+  },
+  "h11-10-1d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {
+    "1": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "2": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "3": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "4": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "5": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "6": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "7": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "8": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "9": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "10": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "11": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "12": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "13": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "14": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "15": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "16": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "17": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "18": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "19": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "20": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "21": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "22": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "23": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "24": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "26": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "27": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "28": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "29": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "30": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "31": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "32": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "33": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "34": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "35": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ],
+    "36": [
+     "code stopped on this world: TypeError: argument of type 'NoneType' is not iterable"
+    ]
+   },
+   "naapne": 35
+  },
+  "h11-10-1e": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Teen padaav": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Safar ki line",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 4,
+         "kadam": 1,
+         "ank": 0,
+         "naam": "Roshni ka safar",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Pehla padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 0.5,
+         "naam": "Badlaav",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       },
+       {
+        "naam": "Doosra padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 2,
+         "naam": "Prayog",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       },
+       {
+        "naam": "Teesra padaav",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 3.5,
+         "naam": "Had",
+         "dikhe": 0
+        },
+        "par": "Safar ki line"
+       }
+      ]
+     },
+     "Poori dhoop ka patta": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Dhoop ki line",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 100,
+         "kadam": 10,
+         "naam": "Poori dhoop ka hissa (%)",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "Poori dhoop",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 100,
+         "tukde": 10,
+         "naam": "Full sunlight",
+         "ikai": "%",
+         "dikhe": 0,
+         "hat_y": -0.0
+        },
+        "par": "Dhoop ki line"
+       },
+       {
+        "naam": "Bharne tak ka hissa",
+        "card": "naap.patti",
+        "maan": {
+         "shuru": 0,
+         "lambai": 10,
+         "tukde": 1,
+         "sirf_naam": 1,
+         "ank": 0,
+         "dikhe": 0,
+         "hat_y": 0.0
+        },
+        "par": "Dhoop ki line",
+        "dy": -6.4
+       },
+       {
+        "naam": "10 percent ka nishaan",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 10,
+         "naam": "10 %",
+         "naam_hat": 1,
+         "dikhe": 0
+        },
+        "par": "Dhoop ki line"
+       }
+      ]
+     },
+     "Figure 11.10 ka graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Figure ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "Light intensity",
+         "y_naam": "Rate of photosynthesis",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 64,
+         "unchai": 30,
+         "x_kadam": 1,
+         "y_kadam": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 36.0
+       },
+       {
+        "naam": "Roshni ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 3,
+         "se": 0,
+         "tak": 10,
+         "naam": "Roshni",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 42.06
+       },
+       {
+        "naam": "CO₂ ka meter",
+        "card": "naap.meter",
+        "maan": {
+         "maan": 8,
+         "se": 0,
+         "tak": 10,
+         "naam": "CO₂",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 83.0,
+        "y": 42.06
+       },
+       {
+        "naam": "Rate ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 10.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "B",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "B",
+         "maan": 5.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "jod": {
+         "uncha": "ty({B.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Plateau ka shuru",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 7.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "jod": {
+         "uncha": "ty({Plateau ka shuru.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "C",
+        "card": "naap.bindu",
+        "maan": {
+         "naam": "C",
+         "maan": 8.5,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "jod": {
+         "uncha": "ty({C.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "D ki dashed line",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 7,
+         "uncha": 8,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "D",
+        "card": "naap.bindu",
+        "maan": {
+         "uncha": 0,
+         "naam": "D",
+         "maan": 7.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "jod": {
+         "uncha": "ty({D.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "E ki dashed line",
+        "card": "naap.leti",
+        "maan": {
+         "maan": 8,
+         "tak": 7,
+         "ank": 0,
+         "naam": "",
+         "ikai": "",
+         "dikhe": 0
+        },
+        "par": "Figure ke axes"
+       },
+       {
+        "naam": "E",
+        "card": "naap.bindu",
+        "maan": {
+         "uncha": 8,
+         "naam": "E",
+         "maan": 0.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Figure ke axes",
+        "jod": {
+         "uncha": "ty({E.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Had ke baad ka graph": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Lambe axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 14,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "Light intensity",
+         "y_naam": "Rate of photosynthesis",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 64,
+         "unchai": 30,
+         "x_kadam": 2,
+         "y_kadam": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 53.49
+       },
+       {
+        "naam": "Lambi curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 14.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Lambe axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ],
+          [
+           11.0,
+           7.6,
+           -0.5714285714285714
+          ],
+          [
+           12.0,
+           6.6,
+           -1.1666666666666667
+          ],
+          [
+           13.0,
+           5.2,
+           -1.4
+          ],
+          [
+           14.0,
+           3.8,
+           -1.4
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Plateau ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 7.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Lambe axes",
+        "jod": {
+         "uncha": "ty({Plateau ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ],
+          [
+           11.0,
+           7.6,
+           -0.5714285714285714
+          ],
+          [
+           12.0,
+           6.6,
+           -1.1666666666666667
+          ],
+          [
+           13.0,
+           5.2,
+           -1.4
+          ],
+          [
+           14.0,
+           3.8,
+           -1.4
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Had ka bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 10.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Lambe axes",
+        "jod": {
+         "uncha": "ty({Had ka bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ],
+          [
+           11.0,
+           7.6,
+           -0.5714285714285714
+          ],
+          [
+           12.0,
+           6.6,
+           -1.1666666666666667
+          ],
+          [
+           13.0,
+           5.2,
+           -1.4
+          ],
+          [
+           14.0,
+           3.8,
+           -1.4
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Aakhri bindu",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 14.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Lambe axes",
+        "jod": {
+         "uncha": "ty({Aakhri bindu.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ],
+          [
+           11.0,
+           7.6,
+           -0.5714285714285714
+          ],
+          [
+           12.0,
+           6.6,
+           -1.1666666666666667
+          ],
+          [
+           13.0,
+           5.2,
+           -1.4
+          ],
+          [
+           14.0,
+           3.8,
+           -1.4
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Lambi khadi",
+        "card": "naap.khadi",
+        "maan": {
+         "maan": 7,
+         "naam": "Roshni",
+         "dikhe": 0
+        },
+        "par": "Lambe axes",
+        "chaal": {
+         "maan": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "Do graph saath": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Chhota plateau graph",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "Light intensity",
+         "y_naam": "Rate",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 38,
+         "unchai": 30,
+         "x_kadam": 1,
+         "y_kadam": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 27.0,
+        "y": 53.49
+       },
+       {
+        "naam": "Chhota girta graph",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 14,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "Light intensity",
+         "y_naam": "Rate",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 38,
+         "unchai": 30,
+         "x_kadam": 2,
+         "y_kadam": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 77.0,
+        "y": 53.49
+       },
+       {
+        "naam": "Chhoti plateau curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 10.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Chhota plateau graph",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Chhoti girti curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 14.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Chhota girta graph",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.0,
+           1.6
+          ],
+          [
+           1.0,
+           1.6,
+           1.6
+          ],
+          [
+           2.0,
+           3.2,
+           1.6
+          ],
+          [
+           3.0,
+           4.8,
+           1.4933333333333334
+          ],
+          [
+           4.0,
+           6.2,
+           1.1666666666666667
+          ],
+          [
+           5.0,
+           7.2,
+           0.75
+          ],
+          [
+           6.0,
+           7.8,
+           0.3
+          ],
+          [
+           7.0,
+           8.0,
+           0.0
+          ],
+          [
+           8.5,
+           8.0,
+           0.0
+          ],
+          [
+           10.0,
+           8.0,
+           0.0
+          ],
+          [
+           11.0,
+           7.6,
+           -0.5714285714285714
+          ],
+          [
+           12.0,
+           6.6,
+           -1.1666666666666667
+          ],
+          [
+           13.0,
+           5.2,
+           -1.4
+          ],
+          [
+           14.0,
+           3.8,
+           -1.4
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -14.0,
+           -14.0,
+           1.0
+          ],
+          [
+           28.0,
+           28.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "lines": {
+     "27": [
+      {
+       "badlo": "Safar ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "poori kahani"
+      },
+      {
+       "badlo": "Pehla padaav",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "ek baar dohra"
+      }
+     ],
+     "31": [
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "sirf_naam": 1
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Dhoop ki line",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "das hisson"
+      },
+      {
+       "badlo": "Poori dhoop",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "das hisson"
+      },
+      {
+       "badlo": "Bharne tak ka hissa",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "ek par hi"
+      },
+      {
+       "badlo": "10 percent ka nishaan",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "10 percent"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Figure ke axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "A se E wala graph"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "A se E wala graph"
+      },
+      {
+       "badlo": "E",
+       "maan": {
+        "dikhe": 1,
+        "naam_kahan": 5
+       },
+       "shabd": "E"
+      },
+      {
+       "badlo": "C",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plateau tak hi"
+      },
+      {
+       "chamke": "C",
+       "shabd": "plateau tak hi"
+      },
+      {
+       "likho": "✕ girta hissa",
+       "par": "C",
+       "shabd": "neeche girta hissa nahi"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "Figure ke axes",
+       "maan": {
+        "hat_x": -13.0,
+        "hat_y": 5.242,
+        "chaudai": 54
+       },
+       "shabd": "Kam"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Kam light intensity"
+      },
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "roshni rokti"
+      },
+      {
+       "likho": "linear",
+       "par": "Rate ki curve: sira",
+       "shabd": "linear relationship"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Roshni ka meter",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Phir"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Phir"
+      },
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "doosre factors"
+      },
+      {
+       "chamke": "C",
+       "shabd": "light saturation"
+      },
+      {
+       "likho": "light saturation",
+       "par": "C",
+       "shabd": "light saturation"
+      }
+     ],
+     "33": [
+      {
+       "badlo": "CO₂ ka meter",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Graph"
+      },
+      {
+       "badlo": "Figure ke axes",
+       "maan": {
+        "hat_x": 0.0,
+        "hat_y": 0.0,
+        "chaudai": 64
+       },
+       "shabd": "Graph"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "A chadhta hissa"
+      },
+      {
+       "badlo": "B",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "B"
+      },
+      {
+       "badlo": "D",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "D saturation wali light intensity"
+      },
+      {
+       "chamke": "D",
+       "shabd": "D saturation wali light intensity"
+      },
+      {
+       "chamke": "E",
+       "shabd": "E sabse oonchi raftaar"
+      }
+     ],
+     "36": [
+      {
+       "badlo": "B",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Patti"
+      },
+      {
+       "badlo": "C",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Patti"
+      },
+      {
+       "badlo": "D",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Patti"
+      },
+      {
+       "badlo": "E",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Patti"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Patti"
+      },
+      {
+       "badlo": "Rate ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "kam roshni mein haan"
+      },
+      {
+       "badlo": "Plateau ka shuru",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "saturation ke baad"
+      },
+      {
+       "likho": "✓",
+       "par": "Rate ki curve: sira",
+       "shabd": "kam roshni mein haan"
+      },
+      {
+       "likho": "✕ dugni",
+       "par": "Rate ki curve: sira",
+       "shabd": "saturation ke baad"
+      }
+     ],
+     "1": [
+      {
+       "badlo": "Lambe axes",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ab"
+      },
+      {
+       "badlo": "Lambi khadi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ab"
+      },
+      {
+       "badlo": "Lambi curve",
+       "maan": {
+        "tak": 10.0
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Lambi curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plateau ke baad"
+      },
+      {
+       "badlo": "Lambi khadi",
+       "maan": {
+        "maan": 14.0
+       },
+       "shabd": "roshni badhate hi jaayein"
+      },
+      {
+       "badlo": "Had ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kya hoga"
+      },
+      {
+       "likho": "?",
+       "par": "Had ka bindu",
+       "shabd": "kya hoga"
+      }
+     ],
+     "2": [
+      {
+       "badlo": "Lambi curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "pehle kuch nahi badalta"
+      },
+      {
+       "badlo": "Plateau ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "pehle kuch nahi badalta"
+      },
+      {
+       "chamke": "Had ka bindu",
+       "shabd": "ek had"
+      },
+      {
+       "badlo": "Lambi curve",
+       "maan": {
+        "tak": 14.0
+       },
+       "shabd": "raftaar ghatne lagti"
+      }
+     ],
+     "9": [
+      {
+       "badlo": "Plateau ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Had ka bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Lambi curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Toh"
+      },
+      {
+       "badlo": "Lambi khadi",
+       "maan": {
+        "maan": 10.0
+       },
+       "shabd": "toh"
+      },
+      {
+       "badlo": "Lambi khadi",
+       "maan": {
+        "maan": 14.0
+       },
+       "shabd": "ek had se zyada incident light"
+      },
+      {
+       "badlo": "Had ka bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek had se zyada incident light"
+      }
+     ],
+     "34": [
+      {
+       "badlo": "Lambi khadi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "Aakhri bindu",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "raftaar ulta"
+      },
+      {
+       "chamke": "Aakhri bindu",
+       "shabd": "raftaar ulta"
+      },
+      {
+       "likho": "ulta ghata",
+       "par": "Aakhri bindu",
+       "shabd": "raftaar ulta"
+      }
+     ],
+     "37": [
+      {
+       "badlo": "Aakhri bindu",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "chamke": "Had ka bindu",
+       "shabd": "ghatne bhi lagti"
+      },
+      {
+       "likho": "yahan se ghatna shuru",
+       "par": "Had ka bindu",
+       "shabd": "ghatne bhi lagti"
+      }
+     ],
+     "15": [
+      {
+       "badlo": "Chhota plateau graph",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plateau aur yeh ghatna"
+      },
+      {
+       "badlo": "Chhoti plateau curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "plateau aur yeh ghatna"
+      },
+      {
+       "badlo": "Chhota girta graph",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek hi baat"
+      },
+      {
+       "badlo": "Chhoti girti curve",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "ek hi baat"
+      },
+      {
+       "likho": "=",
+       "par": "Chhoti girti curve: sira",
+       "shabd": "ek hi baat"
+      },
+      {
+       "likho": "?",
+       "par": "Chhoti girti curve: sira",
+       "shabd": "ek hi baat"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Chhoti girti curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Plateau"
+      },
+      {
+       "badlo": "Chhoti plateau curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "plateau par raftaar tiki"
+      },
+      {
+       "badlo": "Chhoti girti curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "sach mein neeche"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Chhoti plateau curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Chhoti girti curve",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Isliye"
+      },
+      {
+       "badlo": "Chhoti plateau curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "plateau ko nuksaan mat samjho"
+      },
+      {
+       "badlo": "Chhoti girti curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "nuksaan alag haalat"
+      },
+      {
+       "likho": "plateau ≠ nuksaan",
+       "par": "Chhoti plateau curve: sira",
+       "shabd": "plateau ko nuksaan mat samjho"
+      },
+      {
+       "likho": "alag haalat: roshni ki had paar",
+       "par": "Chhoti girti curve: sira",
+       "shabd": "nuksaan alag haalat"
+      }
+     ]
+    }
+   },
+   "bane": [
+    1,
+    2,
+    15,
+    17,
+    18,
+    27,
+    29,
+    30,
+    33,
+    36,
+    37
+   ],
+   "baaki": {
+    "9": [
+     "'breakdown of chlorophyll': Chlorophyll is not among this world's things",
+     "'photosynthesis ghat': a line that goes down is asked for and the one drawn turns on its way: Lambi curve here is girna's motion: say whose it is (kiska) on it in saamaan, or list another line"
+    ],
+    "16": [
+     "Girne ka teer: could not convert string to float: 'neeche'",
+     "'girti': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "31": [
+     "Bharne tak ka hissa runs over the words '10 %' of 10 percent ka nishaan"
+    ],
+    "34": [
+     "'chlorophyll ko tod': Chlorophyll is not among this world's things",
+     "Ghatne ka teer: could not convert string to float: 'neeche'",
+     "'ghat jaati': a teer is asked for and none stands there: list it, with its card"
+    ]
+   },
+   "naapne": 15
+  }
+ }
+}
