@@ -11,7 +11,7 @@ Updated: 29 December 2026, 17:22 (a person who pushes himself along: walking, st
 - **"Aage kaun badhata hai" (four small games, nine steps) is with Navin:** Claude's sample, not BIE output. The two puppets and the two grounds were ordered on the studio machine (job sharir-ang-a, ₹0) and came right the first time.
 - **Limits:** no walking on a slope, no running, no swimming; a jump only from standing.
 - **A fault of ours found on the way:** a game's clock could begin a moment before zero; in three of BIE's games it is now held at zero. In this one it had stopped the game.
-- **#656 is merged; #657** (kinds told apart) is in its gates.
+- **#656 and #657 are merged** (one thing of many pieces; kinds told apart).
 - **Waiting for Navin:** may the studio machine take one new step (draw a slip's picture, find its places, make the game's page)?
 - **With Navin:** "Aage kaun badhata hai", "Dabbe mein kaun", "Dori, awaaz aur samundar", "Kaunsa hissa band hai", "Khel 2.4", "Khel 2.4 chuno", the raw film of 2.4, the Biology Living Book, Astra's seventeenth task. No verdict is in.
 
