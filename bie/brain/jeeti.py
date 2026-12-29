@@ -35,17 +35,25 @@ SAAMAAN = {
     "tanker": ("gaadi-2", 2, 2, 1, 5.9, {"pahiye": [[1054, 357, 62], [1491, 357, 62]], "bed": [940, 1390, 262], "baith": [1520, 236], "dhaka": [1160, 236]}, True),
     "van": ("gaadi-2", 2, 2, 2, 4.3, {"pahiye": [[231, 823, 58], [625, 823, 58]], "bed": [150, 440, 782], "baith": [535, 712], "dhaka": [300, 690]}, True),
     "kaarkhana": ("imaarat-3", 2, 1, 0, 10.4, {"farsh": [118, 556, 716], "takhti": [420, 452], "kaam": [660, 610]}, False),
+    "kaarkhana_khaali": ("imaarat-3", 2, 1, 0, 10.4, {"farsh": [118, 556, 716], "takhti": [420, 452], "mitao": [524, 463, 760, 742, 800]}, False),      # the same hall without its machine, for one that has a machine of its own
     "haat": ("imaarat-3", 2, 1, 1, 5.8, {"taak": [950, 1560, 612]}, True),
     "baada": ("imaarat-4", 2, 1, 0, 7.6, {"farsh": [118, 716, 668]}, True),
     "daftar": ("imaarat-4", 2, 1, 1, 8.6, {"farsh": [1298, 1580, 613], "taak": [935, 1236, 527]}, False),
     "kanastar": ("saamaan-2", 4, 2, 0, 0.5, {}, True),
-    "crate": ("saamaan-2", 4, 2, 1, 0.74, {}, False),
+    "crate": ("crate", 1, 1, 0, 0.84, {}, True),                     # the empty one with six packets in it (``bhara_crate``)
     "gaanth": ("saamaan-2", 4, 2, 2, 0.86, {}, False),
     "thaan": ("saamaan-2", 4, 2, 3, 0.84, {}, False),
     "peti": ("saamaan-2", 4, 2, 4, 0.8, {}, False),
     "daak": ("saamaan-2", 4, 2, 5, 0.66, {}, False),
     "matka": ("saamaan-2", 4, 2, 6, 0.6, {}, False),
     "tokri": ("saamaan-2", 4, 2, 7, 0.78, {}, False),
+    # a machine that is seen at its work: what is poured in above comes out as packets, and these fill a crate (Navin, 29 December 2026: "Machine mein doodh se packet aur packet se crate banne ki process bhi dikhao")
+    "mashine": ("mashine-b", 2, 2, 0, 4.3, {"ulta": True, "wide": 680, "kuppi": [678, 49], "kuppi_kinara": [781, 49], "khidki": [586, 269], "khidki_kinara": [650, 269], "munh": [336, 318], "patta": [34, 325], "laal": [745, 217], "hari": [745, 290]}, True),
+    "crate_khaali": ("mashine-b", 2, 2, 1, 0.84, {}, True),
+    "packet": ("mashine-a", 2, 2, 2, 0.25, {}, False),
+    "packet_leta": ("mashine-b", 2, 2, 2, 0.36, {}, False),
+    "kaagaz_thaila": ("mashine-a", 2, 2, 3, 0.3, {}, False),
+    "potli": ("mashine-b", 2, 2, 3, 0.42, {}, False),
     "dher": ("saamaan", 2, 2, 0, 3.6, {}, False),
     "fasal": ("saamaan", 2, 2, 1, 6.4, {}, True),
     "bori": ("saamaan", 2, 2, 2, 0.78, {}, False),
@@ -129,11 +137,54 @@ def _webp(image, *, wide: int) -> dict:
     return {"png": save.getvalue(), "w": image.width, "h": image.height, "k": k}
 
 
+CRATE_MEIN = [[0.22, 0.34], [0.50, 0.34], [0.78, 0.34], [0.215, 0.62], [0.50, 0.62], [0.785, 0.62]]      # where the foot of each packet stands in a crate, the back row first (shares of the empty crate's picture)
+
+
+def bhara_crate(sheets):
+    """A full crate: six packets in the empty one, as they are seen to come into it."""
+    from PIL import Image
+    crate, packet = (_kaato_ek(n, sheets) for n in ("crate_khaali", "packet"))
+    k = crate.width / SAAMAAN["crate_khaali"][4]
+    p = packet.resize((round(SAAMAAN["packet"][4] * k), round(SAAMAAN["packet"][4] * k * packet.height / packet.width)), Image.LANCZOS)
+    top = max(0, round(p.height - CRATE_MEIN[0][1] * crate.height))
+    out = Image.new("RGBA", (crate.width, crate.height + top), (255, 255, 255, 0))
+    for x, y in CRATE_MEIN:
+        out.alpha_composite(p, (round(x * crate.width - p.width / 2), top + round(y * crate.height - p.height)))
+    out.alpha_composite(crate, (0, top))
+    return out
+
+
+def _kaato_ek(roop: str, sheets):
+    """One thing cut from its sheet, nothing else done to it."""
+    import numpy as np
+    from PIL import Image
+    sheet, cols, rows, n, _, _, holes = SAAMAAN[roop]
+    picture = sheets(sheet)
+    rgb = np.asarray((picture if isinstance(picture, Image.Image) else Image.open(picture)).convert("RGB")).astype(np.int16)
+    return _kaato(_dibba(rgb, cols, rows, n)[2], holes, roop)[0]
+
+
+def _mitao(cut, x0: float, y0: float, x1: float, y1: float, mid: float):
+    """The hall without its machine: the other half of the hall, turned over about ``mid`` / 2, laid where the machine stood, its left edge let into the wall."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(cut).copy()
+    X0, X1, Y0, Y1 = (int(round(v)) for v in (x0, x1, y0, y1))
+    xs = np.arange(X0, X1)
+    other = a[Y0:Y1, np.clip(np.round(mid - xs).astype(int), 0, a.shape[1] - 1)].astype(float)
+    u = np.clip((xs - X0) / 24.0, 0, 1)[None, :, None] * np.clip((np.arange(Y0, Y1) - Y0) / 4.0, 0, 1)[:, None, None]
+    a[Y0:Y1, X0:X1] = np.round(a[Y0:Y1, X0:X1] * (1 - u) + other * u).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
 def cheez(roop: str, sheets) -> dict:
     """One thing: {"png" (bytes), "w", "h", "m": metres wide, its marks as shares of its own size}. ``sheets``: name -> picture."""
     import numpy as np
     from PIL import Image
     sheet, cols, rows, n, metres, marks, holes = SAAMAAN[roop]
+    if roop == "crate":
+        full = bhara_crate(sheets)
+        return {k: v for k, v in _webp(full, wide=150).items() if k != "k"} | {"m": metres}
     picture = sheets(sheet)
     rgb = np.asarray((picture if isinstance(picture, Image.Image) else Image.open(picture)).convert("RGB")).astype(np.int16)
     x, y, box = _dibba(rgb, cols, rows, n)
@@ -143,13 +194,19 @@ def cheez(roop: str, sheets) -> dict:
         n_, a, b, c, d = marks["taar"]
         (px, py, pr), left = marks["pahiye"][0], (x + dx, y + dy)
         cut, wheel = _pahiya(cut, (px - left[0], py - left[1]), pr, n_, (a - left[0], b - left[0], c - left[1], d - left[1]))
-    got = _webp(cut, wide=round(metres * 88) if metres > 1 else 150)
-    X, Y = (lambda v: round((v - x - dx) / cut.width, 4)), (lambda v: round((v - y - dy) / cut.height, 4))
+    if "mitao" in marks:
+        a, b, c, d, mid = marks["mitao"]
+        cut = _mitao(cut, a - x - dx, b - y - dy, c - x - dx, d - y - dy, mid - 2 * (x + dx))
+    ulta = bool(marks.get("ulta"))
+    if ulta:
+        cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
+    got = _webp(cut, wide=marks.get("wide") or (round(metres * 88) if metres > 1 else 150))
+    X, Y = (lambda v: round(1 - (v - x - dx) / cut.width if ulta else (v - x - dx) / cut.width, 4)), (lambda v: round((v - y - dy) / cut.height, 4))
     out = {k: got[k] for k in ("png", "w", "h")} | {"m": metres}
     if wheel is not None:
         out["pahiya"] = _webp(wheel, wide=260)["png"]
     for name, v in marks.items():
-        if name == "taar":
+        if name in ("taar", "ulta", "mitao", "wide"):
             continue
         if name == "pahiye":
             out[name] = [[X(a), Y(b), round(r / cut.width, 4)] for a, b, r in v]
@@ -281,6 +338,11 @@ def naksha(game: dict) -> dict:
         g, q = out["ghar"][at[0]["ghar"]], out["ghar"][at[1]["ghar"]]
         if not h.get("gaadi"):
             out["hissa"][h["id"]] = {"ghar": at[0]["ghar"], "disha": 1}
+            if h.get("mashine"):                                      # it stands in the hall, filled at its left and giving at its right, the way everything goes
+                if g["roop"] != "kaarkhana" or game["cheez"][ghatna._todo(b)[0]]["roop"] != "crate" or h["mashine"].get("banta") != "packet":
+                    raise JeetiError(f"{h['naam']}: BIE keeps one machine that is seen at its work: it stands in a kaarkhana, makes \"packet\" and fills a crate with them")
+                g["roop"] = "kaarkhana_khaali"
+                out["hissa"][h["id"]]["mashine"] = {"x": round(g["x"] - g["m"] / 2 + 3.7, 2), "y": round(g["y"] - 0.38, 2), "kitne": int(h["mashine"].get("kitne") or 6)}
             continue
         roop = h["roop"]
         way, back = PANKTI[q["pankti"]][1:]
@@ -293,14 +355,14 @@ def naksha(game: dict) -> dict:
             brought = any(q_.get("gaadi") and out["jagah"][place(next(iter(q_["deta"])))]["ghar"] == at[0]["ghar"] for q_ in hisse)      # where one unloads before this house another loads at its far side
             A, B = [g["x"] + (3.4 if brought else -1.9) * d, way], [q["x"] - (q["m"] * 0.32 + (2.6 if roop == "bailgaadi" else 0.4)) * d, way]
             raah = [A, B]
-            wapas = [B, [B[0] - 1.6 * d, back], [A[0] + 1.6 * d, back], A]
+            wapas = [B, [B[0] + (0.7 if roop == "bailgaadi" else 0.2) * d, way - 0.5], [B[0] + 0.1 * d, back], [B[0] - 1.6 * d, back], [A[0] + 1.6 * d, back], A]      # it turns once it is off the way out, or its beast would swing into the one behind
         else:                                                        # round the bend at the right
             near, far = PANKTI[1], PANKTI[0]
             A, B = [min(g["x"] + 2.6, W - 4.6), far[1]], [q["x"] + q["m"] / 2 + 0.6, near[1]]
             raah = [A, [W - 4.0, far[1] + 0.5], [W - 1.9, far[1] + 2.4], [W - 1.2, (far[1] + near[1]) / 2], [W - 1.9, near[1] - 2.4], [W - 4.0, near[1] - 0.4], [W - 6.4, near[1]], B]
             wapas = [B, [B[0] + 2.6, near[2]], [W - 6.6, near[2]], [W - 3.9, near[2] - 1.4], [W - 2.7, (far[1] + near[1]) / 2], [W - 3.8, far[1] + 1.3], [W - 6.0, far[2] + 0.1], [A[0], far[2] + 0.1], A]
         two = lambda pts: [[round(x, 2), round(y, 2)] for x, y in pts]
-        out["gaadi"][h["id"]] = {"roop": roop, "kaun": h.get("kaun") or HAANKNE.get(roop) or "mahila", "A": two([A])[0], "B": two([B])[0], "raah": two(raah), "wapas": two(wapas), "disha": [1 if g["pankti"] == 0 else -1, d], "lamba": LAMBAI[roop]}
+        out["gaadi"][h["id"]] = {"roop": roop, "kaun": h.get("kaun") or HAANKNE.get(roop) or "mahila", "A": two([A])[0], "B": two([B])[0], "raah": two(raah), "wapas": two(wapas), "disha": [1 if g["pankti"] == 0 else -1, d], "lamba": LAMBAI[roop], **({"ghoom": 3.0} if roop != "paidal" and g["pankti"] == q["pankti"] == 0 else {})}
     out["saaj"] = _saaj(out)
     out["zameen"] = {"picture": ZAMEEN["picture"], "h": round(W * 9 / 16, 2)}
     return out
@@ -356,6 +418,23 @@ def rakho(sheets, putle: dict, out: Path = GHAR) -> dict:
     return seen
 
 
+def jodo(sheets, roop: list, out: Path = GHAR) -> dict:
+    """Only these things cut and put beside those that are kept already."""
+    kept, seen = json.loads((out / "saamaan.json").read_text(encoding="utf-8")), {}
+    for n in roop:
+        row = {}
+        for k, v in cheez(n, sheets).items():
+            if isinstance(v, bytes):
+                name = f"{n}{'' if k == 'png' else '-' + k}.webp"
+                (out / name).write_bytes(v)
+                seen[name], v = len(v), name
+            row[k] = v
+        kept["cheez"][n] = row
+    kept["cheez"] = {n: kept["cheez"][n] for n in SAAMAAN if n in kept["cheez"]}
+    (out / "saamaan.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
+    return seen
+
+
 def saaman(khel: list, ghar: Path = GHAR) -> dict | None:
     """The kept pictures that the living worlds among these games need: {"cheez": {roop: ...}, "putla": {kaun: ...}, "bail", "chaal", "zameen"}; None when none of them is one."""
     maps = [(g, g["manch"]) for g in khel if g["duniya"] == "jeeti"]
@@ -366,10 +445,12 @@ def saaman(khel: list, ghar: Path = GHAR) -> dict | None:
     for game, m in maps:
         need |= {g[0] for g in m["saaj"]} | {g["roop"] for g in m["ghar"].values()} | {g["roop"] for g in m["gaadi"].values()} | {c["roop"] for c in game["cheez"].values() if c.get("roop")}
         people |= {g["kaun"] for g in m["gaadi"].values()} | ({"mazdoor"} if any(g["roop"] != "paidal" for g in m["gaadi"].values()) else set())
+        if any(h.get("mashine") for h in m["hissa"].values()):
+            need |= {"mashine", "crate_khaali", "packet", "packet_leta"}
         ox = ox or any(g["roop"] == "bailgaadi" for g in m["gaadi"].values())
     if "khet" in need:
         need |= {"fasal", "dher"}
     src = lambda name: "data:image/webp;base64," + base64.b64encode((ghar / name).read_bytes()).decode()
     with_pictures = lambda row: {k: src(v) if isinstance(v, str) and v.endswith(".webp") else v for k, v in row.items()}
     return {"cheez": {n: with_pictures(kept["cheez"][n]) for n in sorted(need - {"khet", "paidal"})}, "putla": {k: {n: with_pictures(p) for n, p in kept["putla"][k].items()} for k in sorted(people)},
-            "bail": {n: with_pictures(p) for n, p in kept["bail"].items()} if ox else None, "chaal": chaal(), "zameen": src(kept["zameen"])}
+            "bail": {n: with_pictures(p) for n, p in kept["bail"].items()} if ox else None, "chaal": chaal(), "zameen": src(kept["zameen"]), **({"crate_mein": CRATE_MEIN} if "mashine" in need else {})}

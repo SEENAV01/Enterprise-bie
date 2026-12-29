@@ -27,8 +27,11 @@ SCHEMA = "bie.ghatna/1"
 DT = 0.05                                       # s: one tick of the diary
 TURN = 1.5                                      # s: a turn of the busiest part, as a child can follow it
 DER = (1.2, 9.0)                                # and of any (one that gives four things in a turn gives them one after another)
-AAGE = (1.0, 3.5)                               # s: the next one moves up when the one before it has gone half its way, within these
+AAGE = (1.0, 4.5)                               # s: the next one moves up when the one before it has gone half its way, within these
 DENA = 0.5                                      # s: from its hands to the place
+BANANA = (3.1, 0.4)                             # s that a machine takes which is seen at its work: for what is poured in and the way to the crate, and for each small piece that comes out
+LAANA = 1.6                                     # s in which a person brings what he takes to where he works
+AARAM = 0.3                                     # and comes back from where he put a thing down
 LE_JAANA = 1.4                                  # and where it can be seen with bare eyes, someone walks there with it
 DHEERE = 1.12                                   # a maker is so much slower than who takes from it: a store is not full before anything is wrong
 AUR = 1.4                                       # s till a store that never ends shows its next one
@@ -74,6 +77,8 @@ def se_parchi(p: dict) -> dict:
             row["paidal"] = True
         if p.get("duniya") == "jeeti" and not h.get("gaadi"):
             row["dena"] = LE_JAANA
+            if isinstance(h.get("mashine"), dict):                    # what it takes becomes small pieces, and so many of these fill what it gives
+                row["mashine"] = {"banta": str(h["mashine"].get("banta") or "packet"), "kitne": int(h["mashine"].get("kitne") or 6), "se": str(h["mashine"].get("se") or "")}
         if h.get("gaadi"):
             g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
             row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
@@ -87,6 +92,14 @@ def se_parchi(p: dict) -> dict:
     top, late = max(even.values(), default=1.0), _peeche(hisse, jagah)
     for row in hisse:
         row["der"] = round(min(DER[1], max(DER[0], TURN * top / even[row["id"]] * DHEERE ** late[row["id"]])) / DT) * DT if row["id"] in even else TURN
+        if row.get("dena") and row["leta"] and row["deta"] and not row.get("mashine"):
+            row["der"] = max(row["der"], round((LAANA + sum(row["deta"].values()) * (row["dena"] + AARAM)) / DT) * DT)
+        if row.get("mashine"):
+            row["der"] = max(row["der"], round((1.3 + BANANA[0] + BANANA[1] * row["mashine"]["kitne"]) / DT) * DT)
+            for g in (g for g in hisse if g.get("gaadi") and any(k in row["leta"] for k in g["deta"])):      # the carts that feed it take as long as it needs for what they bring: no queue before anything is wrong
+                c = g["gaadi"]
+                c["chal"] = max(c["chal"], round(0.5 * (0.92 * c["kitni"] * c["bhaar"] * row["der"] / max(row["leta"].values()) - 2 * c["laad"] * c["bhaar"]), 1))
+                c["aage"] = round(min(AAGE[1], max(AAGE[0], 0.5 * c["chal"])), 2)
     return {"schema": SCHEMA, "samay": "chosen", "jagah": jagah, "hisse": hisse}
 
 
@@ -319,12 +332,15 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             took = [(*uthao(k, i), k) for k, n in h["leta"].items() for _ in range(n)]
             left = [[nag, k, n] for nag, n, k in took]
             whole, hands = tick(slow(h, h["der"])), []
+            ek = tick(slow(h, h["dena"] + AARAM)) if h.get("dena") and not h.get("mashine") else 0      # one pair of hands: it puts away one thing after another, and takes up the next only then
+            baaki = sum(h["deta"].values())
             for k, n in h["deta"].items():
                 for j in range(n):
                     same = next((r for r in left if out.nag[r[0]] == _todo(k)[0]), None)
                     if same:
                         left.remove(same)
-                    hands.append([i + max(1, round(whole * (j + 1) / n)), same[0] if same else naya(_todo(k)[0]), k])
+                    baaki -= 1
+                    hands.append([i + (whole - ek * (baaki + 1) if ek else max(1, round(whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
             e = {"k": "kaam", "f": f, "t0": i * DT, "t1": None, "liya": [[nag, k, n] for nag, n, k in took], "bana": [[nag, k, round(at * DT, 2)] for at, nag, k in hands]}
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
@@ -482,6 +498,27 @@ def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict 
     """The run with one part shut, on until nothing has happened for longer than any part ever had to wait before."""
     waits = waits if waits is not None else _waits(model, tez)
     return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
+
+
+def farq_se(model: dict, run: Diary, ruka: dict, sahi: Diary | None = None) -> dict:
+    """{part that stopped: {"t": from when its standing is owed to what was shut, "g": {which of them: the same}}}. One that waits for its next sack waits in the whole world too; it has
+    stopped only from the moment at which it would have gone on there and does not here. ``sahi``: the whole world's diary, long enough."""
+    sahi = sahi or chalao(model, T=run.T + 60)
+    turn = ("laad", "utaar", "jaana", "lautna", "kaam", "do")
+    def rows(d, f):
+        out = {}
+        for e in d.kaam:
+            if e.get("f") == f and e["k"] in turn:
+                out.setdefault(e.get("g"), []).append((e["t0"], e["t1"]))
+        return out
+    out = {}
+    for f in ruka:
+        here, there = rows(run, f), rows(sahi, f)
+        own = {g: next((t for t, _ in all_[len(here.get(g, [])):] if t >= run.band_se - DT), None) for g, all_ in there.items()}
+        own = {g: round(max(t, max([z for _, z in here.get(g, [])] or [0.0])), 2) for g, t in own.items() if t is not None}
+        if own:
+            out[f] = {"t": min(own.values()), "g": {str(g): t for g, t in own.items() if g is not None}}
+    return out
 
 
 def bekaar(model: dict, run: Diary) -> dict:

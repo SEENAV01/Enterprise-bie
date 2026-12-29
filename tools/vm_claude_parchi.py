@@ -120,6 +120,8 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
  "duniya"?: "jeeti": when it can all be seen with bare eyes (grain from a field to a home), it is played as a living world: carts, lorries and people go about, no picture is
    ordered. Then every place has "roop" and no kahan ("paas": "<another place's key>" when it is a corner of that one), every mover and every thing too, from these alone:
    places {jagahen}; movers {gaadiyan}; things {cheezein}. If any is missing among them, leave duniya out.
+   One part may be a machine that is seen at its work, so that the child sees how the one thing becomes the other: "mashine": {{"banta": "packet", "kitne": 6, "se": "doodh"}} on a part that stands
+   in a "kaarkhana", takes one thing (a can) and gives one "crate": it is poured in, so many packets come out, and they fill the crate. For any other work leave mashine out.
  "sach": [{{"kya": "H⁺@lumen", "hota": "badhta", "ghatta" or "utna hi", "srot"}}],           what the script or the book says has grown or fallen in the end
  "ruke"?: [{{"band": "<a part>", "ruka": ["<parts that stop>"], "chala": ["<parts that go on>"], "srot"}}]}}      only what the script or the book itself says of it
 "ginti"?: {{"do": ["photon@roshni2", "photon@roshni1"], "bane": "NADPH@stroma", "kitne": 1, "jawab": <how many it takes, as the source says>, "srot"}}: for a point that asks HOW MANY of one thing
