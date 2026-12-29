@@ -159,6 +159,9 @@ class SochKaro(unittest.TestCase):
         self.assertEqual(soch_karo.saamaan_problems(dict(form, kiska={"Curve": "gaadi"}, saamaan={W: copy.deepcopy(THINGS)}), tags, MODEL), [])
         self.assertEqual(soch_karo.saamaan_problems(form, {"duniya": [{"naam": "Sadak", "scale": "roz"}], "lines": [{"n": 1, "duniya": "Sadak"}]}, MODEL), [])
         self.assertIn("naap.graph", soch_karo.card_suchi())
+        said = soch_karo.card_suchi()                      # what each field means, and none that code sets (11.10.1's writer had to guess, 29 December 2026)
+        self.assertIn("a ball (0), a wheel (1) or a box (2)", said)
+        self.assertNotRegex(said, r"naam_kahan|naam_hat|dhaaga|roshan")
         table = [{"naam": "Table", "card": "naap.talika", "maan": {"khaane": 5, "panktiyan": 1, "naam": "Δt | t₁ | t₂ | Δx | Δx/Δt", "p1": "2.0 | 3.0 | 5.0 | 7.84 | 3.84"}}]
         wrong = soch_karo.saamaan_problems(dict(form, kiska={"Table": "gaadi"}, saamaan={W: table}), tags, MODEL)
         self.assertIn("r is 3.84, the model gives 3.92", wrong[0])      # the limit's number in the average's box

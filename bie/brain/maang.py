@@ -94,7 +94,9 @@ def kami(p: dict, states: list, written: list) -> list:
         return out
     strobe = any(float(x["maan"].get("chhaap") or 0) and float(x["maan"].get("dikhe", 1) or 0) for w in states for x in w.values())      # "har second ek chhaap": its way with a mark after every equal time stands there
     corner = re.search(r"(?i)\bkone\s+(?:mein|me|ki|ka)\s+(?:\w+\s+)?(gaadi|ghadi|patti)\b", seen)
-    if JHALAK.search(seen) and not (strobe and "chhaap" in JHALAK.search(seen).group(0).lower()) and not (corner and any(stands_(w, KISM.get(corner.group(1).lower(), ())) for w in states)):
+    at_corner = re.search(r"(?i)\bkone\s+(?:mein|me)\s+([^,;]+)", seen)      # "kone mein roshni ka meter laal": a thing of the list that stands there is not a picture nobody listed (11.10.1d, 29 December 2026)
+    listed = bool(at_corner) and any(float(x["maan"].get("dikhe", 1) or 0) and (own := [q for q in re.findall(r"\w{4,}", str(k).lower())]) and all(q in at_corner.group(1).lower() for q in own) for w in states for k, x in w.items())
+    if JHALAK.search(seen) and not (listed and not re.search(r"(?i)\b(?:jhalak|chhaap\w*|camera|inset)\b", seen)) and not (strobe and "chhaap" in JHALAK.search(seen).group(0).lower()) and not (corner and any(stands_(w, KISM.get(corner.group(1).lower(), ())) for w in states)):
         out.append(f"{JHALAK.search(seen).group(0)!r}: a small picture beside, or what a moving thing leaves behind, is not drawn by code: list it as a thing, or leave the line to a maker")
         return out
     stands = lambda w, cards: [k for k, x in w.items() if float(x["maan"].get("dikhe", 1) or 0) and x["card"]["id"] in cards]
@@ -108,7 +110,7 @@ def kami(p: dict, states: list, written: list) -> list:
         word = m.group(1).lower()
         if word in ("dabba", "dabbe", "card") and mine["card"].get("id") == "naap.board" and re.search(r"(?i)\b(?:dabba|dabbe)\b", seen):      # "dabba bane" of an equation: it is boxed by its light
             continue
-        if word == "teer" and ("→" in seen or mine["card"].get("id") == "naap.graph" and re.search(r"(?i)\bax[ei]s\b", seen)):      # the sign itself, or the head an axis has
+        if word == "teer" and ("→" in seen or mine["card"].get("id") == "naap.graph" and re.search(r"(?i)\bax[ei]s\b|\b(?:khadi|letti|neeche\s+ki|baayein\s+ki)\s+line\b", seen)):      # the sign itself, or the head an axis has
             continue
         if not any(stands(w, KISM[word]) for w in states) and not NAHI.search(seen) and not any(word in w for _, w, _ in ginti(seen)):
             out.append(f"a {word} is asked for and none stands there: list it, with its card")
@@ -129,7 +131,7 @@ def kami(p: dict, states: list, written: list) -> list:
     on = states[-1].get(mine["par"] or "") or {"card": {}}
     asked = re.sub(r"(?i)\bt\s*=\s*\d+(?:\.\d+)?\s*s\s+par\b", " ", seen) if on["card"].get("id") == "naap.rekha" else seen      # "t = 2.0 s par" of a thing on its road: it stands where it is then
     lost = [f"{v:g}{' ' + u if u else ''}" for v, u in ank(asked) if not any(abs(abs(v) - q) <= 1e-6 + 0.004 * abs(v) for q in there)]
-    if lost:
+    if lost and not (mine["card"].get("id") == "naap.meter" and not float(mine["maan"].get("ank", 1))):      # a needle between little and much writes no number
         out.append(f"{', '.join(lost)} is asked for and nothing stands there or is written: say it in tak")
     want = likhe(seen)
     if want and not lost:

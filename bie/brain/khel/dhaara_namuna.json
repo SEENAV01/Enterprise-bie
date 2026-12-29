@@ -1,0 +1,100 @@
+{
+ "schema": "bie.dhaara-parchi/1",
+ "point": "namuna",
+ "naam": "Chitthi kaise pahunchti hai",
+ "drishya": "how a letter goes from one house to another, as a clean miniature street seen from the front, left to right: a writer's desk, a red letter box, a sorting room with its front wall cut away, a postman's bag, a home's door",
+ "cheez": {
+  "chitthi": {
+   "nishan": "",
+   "rang": "#f4ead2"
+  }
+ },
+ "jagah": {
+  "mez": {
+   "naam": "Mez",
+   "kahan": "Mez",
+   "roop": "a wide plain wooden desk",
+   "hai": {
+    "chitthi": 18
+   }
+  },
+  "dibba": {
+   "naam": "Dibba",
+   "kahan": "Dibbe ke andar",
+   "roop": "the open inside of a large red letter box",
+   "seat": {
+    "chitthi": 4
+   }
+  },
+  "kamra": {
+   "naam": "Chhantai ka kamra",
+   "kahan": "Chhantai ka kamra",
+   "roop": "a plain light room",
+   "seat": {
+    "chitthi": 5
+   }
+  },
+  "ghar": {
+   "naam": "Ghar",
+   "kahan": "Ghar ka aangan",
+   "roop": "a plain courtyard",
+   "hai": {
+    "chitthi": 0
+   }
+  }
+ },
+ "hisse": [
+  {
+   "naam": "Haath",
+   "kahan": "Dibbe ka munh",
+   "roop": "the slot of the letter box, a thick dark frame",
+   "leta": {
+    "chitthi@mez": 1
+   },
+   "deta": {
+    "chitthi@dibba": 1
+   },
+   "srot": "namuna line 1"
+  },
+  {
+   "naam": "Daak gaadi",
+   "kahan": "Daak gaadi",
+   "roop": "one red postal van",
+   "leta": {
+    "chitthi@dibba": 1
+   },
+   "deta": {
+    "chitthi@kamra": 1
+   },
+   "srot": "namuna line 2"
+  },
+  {
+   "naam": "Daakiya",
+   "kahan": "Daakiya",
+   "roop": "one postman with a bicycle",
+   "leta": {
+    "chitthi@kamra": 1
+   },
+   "deta": {
+    "chitthi@ghar": 1
+   },
+   "srot": "namuna line 3"
+  }
+ ],
+ "sach": [
+  {
+   "kya": "chitthi@ghar",
+   "hota": "badhta",
+   "srot": "namuna line 3"
+  }
+ ],
+ "ruke": [
+  {
+   "band": "Daak gaadi",
+   "ruka": [
+    "Daakiya"
+   ],
+   "srot": "namuna line 4"
+  }
+ ]
+}
