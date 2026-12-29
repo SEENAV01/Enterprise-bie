@@ -296,20 +296,44 @@ def mutants(film: dict, ctx: dict | None = None):
             yield "prerequisite", f"{shot.get('id')}.{j} first names {', '.join(used[:3])}", f, _script_without(ctx, idx)
 
 
+def asli(kind: str, where: str, film: dict, maps: dict) -> bool:
+    """Whether a learner would be taught something wrong by this change (30 December 2026). A road run backwards inside one place shows the same jostling; "ek" is
+    most often an article ("ek fark" is not one difference); and an endless stream of seven dots is no count. Those are still made, and counted apart."""
+    if kind not in ("direction", "quantity"):
+        return True
+    from bie.brain import sach
+    shot_id, j = where.split(" ")[0].rsplit(".", 1)
+    shot = next(s for s in film["shots"] if str(s.get("id")) == shot_id)
+    s = shot["sentences"][int(j)]
+    roman = str(s.get("roman") or "")
+    if kind == "quantity" and "words" in where:
+        return "ek →" not in where or bool(re.search(r"(?i)\b(?:sirf|keval|bas)\s+ek\b|\bek\s+aur\b", roman))
+    m = s["moves"][int(re.search(r"move (\d+)", where)[1])]
+    if kind == "quantity":
+        return not m.get("loop") and bool(re.search(r"(?i)\b(?:bahut|zyada|bheed|jama|kai|saare|dher|itne|ginti|do|teen|chaar|\d+)\b", roman))
+    a, b = m["points"][0], m["points"][-1]
+    areas = {k: v for k, v in (sach._world(maps, shot).get("areas") or {}).items() if isinstance(v, dict) and float(v.get("share") or 0) < 35}
+    at = [{k for k, v in areas.items() if sach._inside(p, v)} for p in (a, b)]
+    return at[0] != at[1] or not at[0] and abs(a[0] - b[0]) + abs(a[1] - b[1]) >= 20
+
+
 def run(per_kind: int | None = None, paths=None) -> dict:
     """Every locked film, every kind of mistake: made, caught, missed, and which check caught it."""
-    report = {"schema": "bie.film-mutation/1", "films": {}, "kinds": {k: {"made": 0, "caught": 0} for k in KINDS}}
+    report = {"schema": "bie.film-mutation/1", "films": {}, "kinds": {k: {"made": 0, "caught": 0, "asli": 0, "asli_caught": 0} for k in KINDS}}
     for path in sorted(paths or PASSED.glob("*.json.gz")):
         kept = load(path)
         original = copy.deepcopy(kept["film"])
         ctx = prepare(kept)
         base = findings(kept["film"], ctx)
-        per = {k: {"made": 0, "caught": 0, "missed": [], "by": {}} for k in KINDS}
+        per = {k: {"made": 0, "caught": 0, "asli": 0, "asli_caught": 0, "missed": [], "by": {}} for k in KINDS}
         for kind, where, film, ctx2 in mutants(kept["film"], ctx):
             if per_kind is not None and per[kind]["made"] >= per_kind:
                 continue
             per[kind]["made"] += 1
             new = findings(film, ctx2 or ctx) - base
+            real = asli(kind, where, kept["film"], ctx["maps"])
+            per[kind]["asli"] += real
+            per[kind]["asli_caught"] += bool(real and new)
             if new:
                 per[kind]["caught"] += 1
                 for x in new:
@@ -323,17 +347,18 @@ def run(per_kind: int | None = None, paths=None) -> dict:
             raise AssertionError(f"{path.name}: the original film changed")
         report["films"][path.name] = {"baseline": len(base), "kinds": per}
         for k in KINDS:
-            report["kinds"][k]["made"] += per[k]["made"]
-            report["kinds"][k]["caught"] += per[k]["caught"]
+            for n in ("made", "caught", "asli", "asli_caught"):
+                report["kinds"][k][n] += per[k][n]
     return report
 
 
 def summary(report: dict) -> str:
-    lines = ["kind            made  caught  rate"]
+    lines = ["kind            made  caught  rate   of the real ones (asli)"]
     for k, v in report["kinds"].items():
         rate = f"{100 * v['caught'] / v['made']:.0f} %" if v["made"] else "-"
         label = "false alarms" if k == "neutral" else ""
-        lines.append(f"{k:15s} {v['made']:5d} {v['caught']:7d}  {rate:>5s} {label}")
+        real = f"{v['asli_caught']} of {v['asli']}" if v["asli"] != v["made"] else ""
+        lines.append(f"{k:15s} {v['made']:5d} {v['caught']:7d}  {rate:>5s} {label or real}")
     return "\n".join(lines)
 
 
