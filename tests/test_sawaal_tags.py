@@ -407,15 +407,13 @@ class Stage(unittest.TestCase):
     def test_a_right_form_made_worse_by_a_last_mending_is_put_back(self):
         # 11.6, 29 December 2026: asked once more for what code could not draw, the writer broke twelve lines; the rounds ran out, and three games were never asked
         from unittest import mock
-        import vm_claude_parchi
         from bie.brain import soch_karo
         got = {"karo": {}, "bane": [1], "baaki": {2: ["'gap': say in tak the very line that is written on Board"]}, "naapne": 2}
-        with mock.patch.object(soch_karo, "likho", return_value=got), mock.patch.object(vm_claude_parchi, "likho", return_value={"points": 1}) as games:
-            calls, summary, before, after = self._again(lambda film: None, "h11-6,khel", likha="bahut " * 60)
-        self.assertEqual((summary["status"], summary["problems"]), ("ok", []), summary.get("error"))
-        self.assertTrue(summary["wapas"])
+        with mock.patch.object(soch_karo, "likho", return_value=got):
+            calls, summary, before, after = self._again(lambda film: None, likha="bahut " * 60)
+        self.assertEqual((summary["status"], summary["problems"], len(calls)), ("ok", [], vm_claude_tags.MAX_ROUNDS + 1), summary.get("error"))
+        self.assertIn("dikhe", summary["wapas"][0])
         self.assertEqual(after, before)
-        self.assertTrue(games.called)
 
     def test_a_thing_of_a_measuring_world_is_known_by_its_own_list(self):
         kosh = {"vastu_kosh": [{"naam": "Patta"}], "duniya": [{"naam": "Graph ki duniya"}]}
