@@ -1,0 +1,16 @@
+{"schema": "bie.banavat-heading/1", "nahi": "",
+"banavat": [
+{"schema": "bie.banavat/1", "cheez": "Chloroplast (grana aur stroma lamellae)", "kahan_se": "Chapter 11, 11.6.2, paragraph p010-i12",
+ "hisse": [
+  {"naam": "Grana", "aur": ["Grana ki membrane"], "kaam": "membrane mein PS I aur PS II dono"},
+  {"naam": "Stroma lamellae", "aur": ["Stroma lamellae ki membrane"], "kaam": "PS II aur NADP reductase nahi; cyclic ki sambhav jagah"},
+  {"naam": "PS I (P 700)", "kaam": "grana aur stroma lamellae dono mein", "andar": "Stroma lamellae"},
+  {"naam": "PS II", "kaam": "sirf grana ki membrane mein", "andar": "Grana"},
+  {"naam": "NADP reductase", "kaam": "NADP⁺ se NADPH; sirf grana mein", "andar": "Grana"}]},
+{"schema": "bie.banavat/1", "cheez": "Photosystem I ka cyclic raasta", "kahan_se": "Chapter 11, Figure 11.6 (p010-i3 se p010-i11)",
+ "hisse": [
+  {"naam": "PS I (P 700)", "aur": ["Chlorophyll P 700"], "kaam": "roshni leta, electron acceptor ko deta, lautta electron leta"},
+  {"naam": "e⁻ acceptor", "kaam": "P 700 se electron leta, transport system ki or bhejta"},
+  {"naam": "Electron kadi", "aur": ["Electron transport system"], "kaam": "acceptor se electron le kar P 700 ko lautata; bagal mein ADP + Pi → ATP"}],
+ "kram": [{"naam": "electron ka gol chakkar", "hisse": ["PS I (P 700)", "e⁻ acceptor", "Electron kadi"]}]}
+]}
