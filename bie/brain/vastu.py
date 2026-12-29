@@ -12,7 +12,8 @@ card by name, so a new thing needs a new file and no new code:
 - ``maan``: the properties code can change, each with a type, a default and limits (as ``saanche.py``'s manifest);
 - ``banao``: what is drawn, in order: line, rect, circle, poly, curve, text, tasveer (a picture of its own from
   ``vastu_card/tasveer/``: a real dial under code's needle) and khulna (one picture of a thing standing open, a stoma, a
-  valve, which code closes and opens by moving its two walls; the way is Astra's route A of 27 December 2026, written
+  valve, which code closes and opens by moving its two walls; "@hissa" in place of a picture's name is a part cut from the very
+  picture the thing stands on, named by its property ``hissa`` and brought by the page; the way is Astra's route A of 27 December 2026, written
   again for BIE's player), every number a small expression of the properties
   ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
 - ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
@@ -224,7 +225,10 @@ def _value(node, env):
 # ---- threads: a number that runs as a model says (bie/brain/saancha/taar.py) -------------------------------------------------
 def taar(knots: list):
     """The number of a thread at any moment: [[t, value, slope], ...]; the cubic between two knots that keeps both values and both
-    slopes; before its start and after its end it stays. Of two knots at one moment (a break) the later one counts."""
+    slopes; before its start and after its end it stays. Of two knots at one moment (a break) the later one counts. A net
+    (``jaali``) is a thread of two numbers: a place along a thing, and the moment."""
+    if isinstance(knots, dict):
+        return jaali(knots)
     K = [[float(x) for x in k] for k in knots]
 
     def at(t: float) -> float:
@@ -240,6 +244,37 @@ def taar(knots: list):
         u = (t - a[0]) / h
         return (2 * u ** 3 - 3 * u * u + 1) * a[1] + (u ** 3 - 2 * u * u + u) * h * a[2] + (3 * u * u - 2 * u ** 3) * b[1] + (u ** 3 - u * u) * h * b[2]
     return at
+
+
+def jaali(K: dict):
+    """A net of numbers, {"x": [from, to], "nx", "t": [from, to], "nt", "k", "v": [whole numbers, moment by moment]}: k × v at any
+    place and moment. Along the thing a smooth line through the four nearest, in time straight between two moments; beyond its
+    edges it stays. What a thing of many pieces is doing (``saancha/jaal.py``) is far too many threads otherwise."""
+    (x0, x1), (t0, t1), nx, nt, k, v = K["x"], K["t"], int(K["nx"]), int(K["nt"]), float(K["k"]), K["v"]
+
+    def at(x: float, t: float = 0.0) -> float:
+        p = max(0.0, min(nx - 1.0, (x - x0) / (x1 - x0) * (nx - 1)))
+        q = max(0.0, min(nt - 1.0, (t - t0) / (t1 - t0) * (nt - 1))) if nt > 1 else 0.0
+        i, j = min(int(p), nx - 2), min(int(q), max(nt - 2, 0))
+        u, w = p - i, q - j
+
+        def row(n):
+            b, c = v[n * nx + i], v[n * nx + i + 1]
+            a, d = v[n * nx + i - 1] if i else 2 * b - c, v[n * nx + i + 2] if i + 2 < nx else 2 * c - b
+            return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)))
+        return k * ((1 - w) * row(j) + (w * row(j + 1) if w else 0.0))
+    return at
+
+
+def _jaali_galat(K: dict) -> str:
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    ends = all(isinstance(K.get(k), list) and len(K[k]) == 2 and all(map(num, K[k])) and K[k][0] < K[k][1] for k in ("x", "t"))
+    sizes = all(isinstance(K.get(k), int) and not isinstance(K.get(k), bool) for k in ("nx", "nt")) and 2 <= K["nx"] <= 200 and 1 <= K["nt"] <= 400
+    if set(K) != {"x", "t", "nx", "nt", "k", "v"} or not ends or not sizes or not num(K["k"]):
+        return "a net has x and t (from, to), nx (2 to 200), nt (1 to 400), k and v"
+    if not isinstance(K["v"], list) or len(K["v"]) != K["nx"] * K["nt"] or len(K["v"]) > 40000 or not all(map(num, K["v"])):
+        return f"a net's v is {K['nx']} × {K['nt']} numbers (40,000 at most)"
+    return ""
 
 
 def mod_(a: list, b: list, h: float) -> list:
@@ -296,6 +331,12 @@ def dhaage(given, naam: str) -> dict:
     for name, knots in (given or {}).items():
         if not re.fullmatch(r"[a-z][a-z0-9_]*", str(name)) or name in FUNCS or name in COMMON:
             raise VastuError(f"{naam}: a thread's name is small letters: {name!r}")
+        if isinstance(knots, dict):
+            said = _jaali_galat(knots)
+            if said:
+                raise VastuError(f"{naam}: the thread {name}: {said}")
+            out[str(name)] = dict(knots)
+            continue
         if not isinstance(knots, list) or not 1 <= len(knots) <= 400 or \
                 any(not isinstance(k, (list, tuple)) or len(k) != 3 or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) for x in k) for k in knots) or \
                 any(b[0] < a[0] for a, b in zip(knots, knots[1:])):
@@ -410,7 +451,7 @@ def card_problems(card: dict) -> list:
     for piece in card.get("banao") or []:
         if len([k for k in piece if k in SHAPES]) != 1:
             out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
-        elif ("tasveer" in piece or "khulna" in piece) and not picture(piece.get("tasveer") or piece["khulna"]):
+        elif ("tasveer" in piece or "khulna" in piece) and not str(piece.get("tasveer")).startswith("@") and not picture(piece.get("tasveer") or piece["khulna"]):
             out.append(f"no picture {(piece.get('tasveer') or piece['khulna'])!r} in vastu_card/tasveer with where it came from")
         elif "khulna" in piece and len(walls(piece["khulna"]).get("openings") or []) != \
                 (len(piece["kitna"]) if isinstance(piece.get("kitna"), list) else 1):
@@ -469,7 +510,7 @@ STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
     env = dict(defaults(card), **props)
     env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
-    env.update({name: float for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
+    env.update({name: (lambda v, *_: float(v)) for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
     env.update(parent or {})
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
         if spec.get("type") == "text":
@@ -533,7 +574,7 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
             if kind in ("line", "rect", "circle"):
                 got["at"] = [value(x, e) for x in piece[kind]]
             elif kind in ("tasveer", "khulna"):
-                got["at"], got["src"] = [value(x, e) for x in piece["box"]], piece[kind]
+                got["at"], got["src"] = [value(x, e) for x in piece["box"]], str(e.get(piece[kind][1:]) or "") if piece[kind].startswith("@") else piece[kind]
                 if kind == "khulna":                     # 1 as open as its picture, 0 closed; one number for each opening
                     ask = piece["kitna"] if isinstance(piece["kitna"], list) else [piece["kitna"]]
                     got["khula"] = [max(0.0, min(1.0, value(x, e))) for x in ask]
@@ -999,7 +1040,7 @@ def cards_of(ids) -> dict:
         if i not in lib:
             continue
         out[i] = {k: lib[i][k] for k in keep if k in lib[i]}
-        mine = {p.get("tasveer") or p.get("khulna") for p in lib[i]["banao"]} - {None}
+        mine = {n for n in (p.get("tasveer") or p.get("khulna") for p in lib[i]["banao"]) if n and not n.startswith("@")}
         if mine:
             out[i]["tasveer"] = {n: "data:image/webp;base64," + base64.b64encode(picture(n).read_bytes()).decode() for n in sorted(mine)}
             open_ones = {p["khulna"] for p in lib[i]["banao"] if "khulna" in p}

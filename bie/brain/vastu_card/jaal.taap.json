@@ -1,0 +1,383 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jaal.taap",
+ "naam": "Taap (how much there is along a thing, as light on it)",
+ "kya": "how hot, how full or how strained each bit of a painted bar is: light laid on the picture, stronger where there is more, so the bar itself stays the picture's own; code writes it from a model of many pieces (jaal_drishya), never a writer",
+ "shabd": [
+  "taap",
+  "garmi"
+ ],
+ "ghar": "tasveer",
+ "taar": [
+  "kh"
+ ],
+ "maan": {
+  "x1": {
+   "type": "number",
+   "default": 10,
+   "min": -20,
+   "max": 120,
+   "kya": "where the thing begins, across"
+  },
+  "y1": {
+   "type": "number",
+   "default": 28,
+   "min": -20,
+   "max": 80,
+   "kya": "where it begins, down"
+  },
+  "x2": {
+   "type": "number",
+   "default": 90,
+   "min": -20,
+   "max": 120,
+   "kya": "where it ends, across"
+  },
+  "y2": {
+   "type": "number",
+   "default": 28,
+   "min": -20,
+   "max": 80,
+   "kya": "where it ends, down"
+  },
+  "u": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "kya": "the moment now"
+  },
+  "h1": {
+   "type": "number",
+   "default": 6,
+   "min": 0.5,
+   "max": 40,
+   "kya": "how wide it is up to the join"
+  },
+  "h2": {
+   "type": "number",
+   "default": 6,
+   "min": 0.5,
+   "max": 40,
+   "kya": "and beyond it"
+  },
+  "jod": {
+   "type": "number",
+   "default": 2,
+   "min": 0,
+   "max": 2,
+   "kya": "where the join is, from 0 to 1; 2: there is none"
+  },
+  "n": {
+   "type": "number",
+   "default": 80,
+   "min": 2,
+   "max": 190,
+   "kya": "how many bits are drawn"
+  },
+  "kam": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000000.0,
+   "max": 1000000000.0,
+   "kya": "the number that gives no light"
+  },
+  "zyada": {
+   "type": "number",
+   "default": 1,
+   "min": -1000000000.0,
+   "max": 1000000000.0,
+   "kya": "the number that gives all of it"
+  },
+  "garam": {
+   "type": "color",
+   "default": "#ff5a1f",
+   "kya": "the light of much"
+  },
+  "thanda": {
+   "type": "color",
+   "default": "#2f7fd0",
+   "kya": "the shade of little"
+  },
+  "thos": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "1: the bar itself is drawn too, 0: it is the picture's own"
+  },
+  "dhatu": {
+   "type": "color",
+   "default": "#98a1a9",
+   "kya": "the colour of what it is made of, when it is drawn"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "what is written on it"
+  },
+  "tez": {
+   "type": "color",
+   "default": "#ffd76a",
+   "kya": "the light of very much, when the bar is drawn"
+  }
+ },
+ "hisaab": {
+  "lamb": "max(0.001, sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)))",
+  "ex": "(x2 - x1) / lamb",
+  "ey": "(y2 - y1) / lamb"
+ },
+ "banao": [
+  {
+   "op": 0.35,
+   "bhara": 1,
+   "rang": "#0b1622",
+   "poly": [
+    [
+     "x1 + ey * h1 * -0.42",
+     "y1 - ex * h1 * -0.42"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 * -0.42",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 * -0.42"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 * -0.72",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 * -0.72"
+    ],
+    [
+     "x1 + ey * h1 * -0.72",
+     "y1 - ex * h1 * -0.72"
+    ]
+   ],
+   "kab": "thos > 0"
+  },
+  {
+   "bhara": 1,
+   "rang": "dhatu",
+   "poly": [
+    [
+     "x1 + ey * h1 / 2",
+     "y1 - ex * h1 / 2"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 / 2",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 / 2"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 / -2",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 / -2"
+    ],
+    [
+     "x1 + ey * h1 / -2",
+     "y1 - ex * h1 / -2"
+    ]
+   ],
+   "kab": "thos > 0"
+  },
+  {
+   "op": 0.5,
+   "bhara": 1,
+   "rang": "white",
+   "poly": [
+    [
+     "x1 + ey * h1 * 0.36",
+     "y1 - ex * h1 * 0.36"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 * 0.36",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 * 0.36"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 * 0.16",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 * 0.16"
+    ],
+    [
+     "x1 + ey * h1 * 0.16",
+     "y1 - ex * h1 * 0.16"
+    ]
+   ],
+   "kab": "thos > 0"
+  },
+  {
+   "op": 0.28,
+   "bhara": 1,
+   "rang": "#0b1622",
+   "poly": [
+    [
+     "x1 + ey * h1 * -0.24",
+     "y1 - ex * h1 * -0.24"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 * -0.24",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 * -0.24"
+    ],
+    [
+     "x1 + (x2 - x1) * min(jod, 1) + ey * h1 / -2",
+     "y1 + (y2 - y1) * min(jod, 1) - ex * h1 / -2"
+    ],
+    [
+     "x1 + ey * h1 / -2",
+     "y1 - ex * h1 / -2"
+    ]
+   ],
+   "kab": "thos > 0"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "s": "(i + 0.5) / n",
+    "a": "i / n",
+    "b": "(i + 1.04) / n",
+    "v": "clamp((kh(s, u) - kam) / (zyada - kam), 0, 1)",
+    "q": "agar(s < jod, h1, h2) / 2"
+   },
+   "op": "0.3 * (1 - v) * (1 - v) * (1 - 0.7 * thos)",
+   "milao": "multiply",
+   "bhara": 1,
+   "rang": "thanda",
+   "poly": [
+    [
+     "x1 + (x2 - x1) * a + ey * q",
+     "y1 + (y2 - y1) * a - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b + ey * q",
+     "y1 + (y2 - y1) * b - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b - ey * q",
+     "y1 + (y2 - y1) * b + ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * a - ey * q",
+     "y1 + (y2 - y1) * a + ex * q"
+    ]
+   ]
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "s": "(i + 0.5) / n",
+    "a": "i / n",
+    "b": "(i + 1.04) / n",
+    "v": "clamp((kh(s, u) - kam) / (zyada - kam), 0, 1)",
+    "q": "agar(s < jod, h1, h2) / 2"
+   },
+   "op": "0.92 * v * (1 - thos)",
+   "milao": "screen",
+   "bhara": 1,
+   "rang": "garam",
+   "poly": [
+    [
+     "x1 + (x2 - x1) * a + ey * q",
+     "y1 + (y2 - y1) * a - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b + ey * q",
+     "y1 + (y2 - y1) * b - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b - ey * q",
+     "y1 + (y2 - y1) * b + ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * a - ey * q",
+     "y1 + (y2 - y1) * a + ex * q"
+    ]
+   ]
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "s": "(i + 0.5) / n",
+    "a": "i / n",
+    "b": "(i + 1.04) / n",
+    "v": "clamp((kh(s, u) - kam) / (zyada - kam), 0, 1)",
+    "q": "agar(s < jod, h1, h2) / 2"
+   },
+   "op": "0.86 * v * thos",
+   "bhara": 1,
+   "rang": "garam",
+   "poly": [
+    [
+     "x1 + (x2 - x1) * a + ey * q",
+     "y1 + (y2 - y1) * a - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b + ey * q",
+     "y1 + (y2 - y1) * b - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b - ey * q",
+     "y1 + (y2 - y1) * b + ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * a - ey * q",
+     "y1 + (y2 - y1) * a + ex * q"
+    ]
+   ]
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "s": "(i + 0.5) / n",
+    "a": "i / n",
+    "b": "(i + 1.04) / n",
+    "v": "clamp((kh(s, u) - kam) / (zyada - kam), 0, 1)",
+    "q": "agar(s < jod, h1, h2) / 2"
+   },
+   "op": "thos * clamp((v - 0.45) * 1.5, 0, 0.8)",
+   "bhara": 1,
+   "rang": "tez",
+   "poly": [
+    [
+     "x1 + (x2 - x1) * a + ey * q",
+     "y1 + (y2 - y1) * a - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b + ey * q",
+     "y1 + (y2 - y1) * b - ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * b - ey * q",
+     "y1 + (y2 - y1) * b + ex * q"
+    ],
+    [
+     "x1 + (x2 - x1) * a - ey * q",
+     "y1 + (y2 - y1) * a + ex * q"
+    ]
+   ]
+  },
+  {
+   "kab": "h1 > 0",
+   "at": [
+    "x1 + (x2 - x1) * 0.5",
+    "y1 + (y2 - y1) * 0.5 + 0.8"
+   ],
+   "text": "{naam}",
+   "size": 2.3,
+   "anchor": "middle",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x1 + (x2 - x1) * 0.5",
+   "y1 + (y2 - y1) * 0.5"
+  ]
+ }
+}

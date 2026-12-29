@@ -1,0 +1,75 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jaal.dhakka",
+ "naam": "Dhakka dene wala (the part of the picture that pushes)",
+ "kya": "what pushes or shakes a thing's end, cut from the picture itself, so that it moves with the end it holds: a hand, a cone, a piston; code writes it from a model of many pieces (jaal_drishya), never a writer",
+ "shabd": [
+  "dhakka",
+  "haath"
+ ],
+ "ghar": "tasveer",
+ "taar": [
+  "ax",
+  "ay"
+ ],
+ "maan": {
+  "hissa": {
+   "type": "text",
+   "default": "",
+   "max": 60,
+   "kya": "which cut part of the picture"
+  },
+  "x": {
+   "type": "number",
+   "default": 0,
+   "min": -60,
+   "max": 120,
+   "kya": "its box's left"
+  },
+  "y": {
+   "type": "number",
+   "default": 0,
+   "min": -60,
+   "max": 80,
+   "kya": "its box's top"
+  },
+  "w": {
+   "type": "number",
+   "default": 20,
+   "min": 0.5,
+   "max": 140,
+   "kya": "its box's width"
+  },
+  "h": {
+   "type": "number",
+   "default": 12,
+   "min": 0.5,
+   "max": 80,
+   "kya": "its box's height"
+  },
+  "u": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "kya": "the moment now"
+  }
+ },
+ "banao": [
+  {
+   "tasveer": "@hissa",
+   "box": [
+    "x + ax(u)",
+    "y + ay(u)",
+    "w",
+    "h"
+   ]
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x + w / 2 + ax(u)",
+   "y + h / 2 + ay(u)"
+  ]
+ }
+}

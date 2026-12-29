@@ -8,7 +8,8 @@ makes the whole game of it, runs it as every kind of player, and sends back in o
 
 Published: ``khel-parchi.json`` (every slip, or why that point's move is not this one, with what is still wrong) and
 ``khel-duniya.html``, the games that passed, playable. A point that is a chain (one part hands on to the next) is answered by another slip
-(``bie.brain.dhaara_parchi``): its model, its asks and the order for its picture are kept in ``khel-dhaara.json``. A point whose move is sorting, joining or drawing a way is not forced
+(``bie.brain.dhaara_parchi``): its model, its asks and the order for its picture are kept in ``khel-dhaara.json``. A push or heat going through one thing (a string,
+the air, a bar) is answered by a third (``bie.brain.jaal_parchi``), kept in ``khel-jaal.json``; he is told of it only when a point speaks of such a thing. A point whose move is sorting, joining or drawing a way is not forced
 into this game; it is named with its move, so that the count says which engine is missing most.
 """
 from __future__ import annotations
@@ -85,7 +86,7 @@ SCENE CARDS (say never where a thing stands or how wide it is; at most one numbe
 {cards}
 
 {dhaara}
-A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
+{jaal}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
 when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
 
 EXAMPLES, of other chapters: one with duniya and graph, one with chunav. Learn how they think, never copy:
@@ -113,6 +114,25 @@ srot: "<teaching point> line <n>", a line that speaks of that very part or thing
 writes one. If the chain in your slip does not do what sach and ruke say, something it takes is missing or a carrier has no seat: mend the chain, not the claim.
 EXAMPLE, of no chapter: {example}
 """
+
+JAAL = """A PUSH OR HEAT GOING THROUGH ONE THING. When the point is how a push goes along a string or through air, water or a rod, or how heat goes along a bar (what makes it
+faster, what comes back, which stuff hands it on), write THIS slip for that teaching point. Code cuts the thing into pieces that pull, push or warm only their neighbours, runs it
+as it is and with ONE thing changed, asks the child before the second run, shows both runs together, and only then says why.
+{{"schema": "bie.jaal-parchi/1", "point", "naam": "<a few words>", "drishya": "<the scene in one English line, seen from the side>", "kya": "dori" | "awaaz" | "garmi",
+ "cheez": {{"naam": "<on the screen>", "lambai": "<with its unit>", "tanaav" and "bhaar" (of the whole thing) for a dori, "kisse" for the others: what it is of, by name (awaaz: {dhwani};
+   garmi: {garmi}; its numbers are BIE's), "chuna": [those of these that no source gives], "srot": "<where the rest is given>", "kahan"?: "<awaaz inside something: the tube's name on the picture>"}},
+ "sire": [<left>, <right>], each {{"kya", "naam": "<what stands there, on the screen>", "roop": "<how it looks, in English>", "kahan"?: "<the part of it that is touched, when not all of it: Bhatti ka munh>", "kitna": "300 °C" for heat}}: left is "dhakka" (heat: "garam"), right
+   "bandha" (held), "khula" (free; heat: nothing leaves), "sokhta" (nothing comes back) or, for heat, "thanda",
+ "dekho"?: {{"<name of one bit>": "beech" | "aakhir"}}, "pehle": "<said before the first run>", "gawaah"?: {{"chaal": "<the wave's speed there, when the source tells it>", "srot"}},
+ "sawaal": [{{"badlo": {{<ONE of dori: tanaav, bhaar, dhakka ("zyada", "kam"), daayan ("khula", "bandha"); awaaz: kisse, dhakka; garmi: kisse, garam>: <its new value>}}, "kya": "<the change, in words
+   that do not tell the answer>", "poochho", "dekho": "raftaar" | "lautna" (what comes back of a dori) | "garmi" (how hot the far place is), "hoga": what the source says happens: "kam", "wahi",
+   "zyada", or "ulta" (what comes back stands the other way than before), "srot": "<the line that says so>", "vikalp": {{two or three of these four: "<the choice in words>"}}, "wajah": "<why, by what
+   one bit does to the next>", "galat": {{each other choice: "<why it is not so>"}}}}]}}
+Two to four asks, each a thing learners get wrong; at least one where nothing changes ("wahi") when the source says so. srot as above. If the run does not do what hoga says, code tells you both.
+EXAMPLE, of no chapter: {example}
+
+"""
+JAAL_KI_BAAT = re.compile(r"(?i)\b(?:lehar\w*|leher\w*|tarang\w*|waves?|pulse\w*|awaa?z\w*|dhwani|sound|goonj|echo|vibrat\w*|kampan|conduct\w*|chaalak\w*|kuchaalak|garmi|ooshma|ushma|heat)\b|लहर|तरंग|आवाज|ध्वनि|ऊष्मा|गर्मी|चालक")
 
 AGAIN = """BIE's code made the games from your slips in {work} and played them. These do not stand yet; the reason is after each:
 {problems}
@@ -148,20 +168,26 @@ def rows_of(thought: dict, points: dict, texts: dict, only=()) -> dict:
 
 def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     from bie.brain import khel_parchi
-    from bie.brain.saancha import gati
+    from bie.brain.saancha import gati, padarth
     example = [json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / f"{n}_namuna.json").read_text(encoding="utf-8")) for n in ("parchi", "chunav")]
     said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
                        for film, them in rows.items() for pid, lines, row in them)
     chain = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "dhaara_namuna.json").read_text(encoding="utf-8"))
-    return TASK.format(dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    jaal = ""
+    if JAAL_KI_BAAT.search(said):                         # a heading with no wave and no heat is not told of it: every word he reads is paid for
+        push = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "jaal_namuna.json").read_text(encoding="utf-8"))
+        jaal = JAAL.format(dhwani=padarth.suchi("dhwani"), garmi=padarth.suchi("garmi"), example=json.dumps(push, ensure_ascii=False, separators=(",", ":")))
+    return TASK.format(jaal=jaal, dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 
 def _one(job: tuple) -> tuple:
-    from bie.brain import dhaara_parchi, khel_parchi
+    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi
     slip, points = job
     try:
+        if slip.get("schema") == jaal_parchi.SCHEMA:
+            return jaal_parchi.bina_tasveer(slip, points)
         if slip.get("schema") == dhaara_parchi.SCHEMA:
             return dhaara_parchi.bina_tasveer(slip, points)
         return khel_parchi.banao(slip, points)
@@ -216,7 +242,7 @@ def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
 def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=()) -> dict:
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
     ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
-    from bie.brain import dhaara_parchi, khel_parchi
+    from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi
     rows = rows_of(thought, points, texts, only)
     if not rows:
         return {"points": 0}
@@ -233,10 +259,12 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
         if "nahi" in x:
             moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
     (work / "khel-parchi.json").write_text(json.dumps({"schema": "bie.khel-parchi-heading/1", "khel": entries, "bane": list(forms), "problems": found}, ensure_ascii=False, indent=1), encoding="utf-8")
-    chains = [f for f in forms.values() if f.get("schema") == dhaara_parchi.SCHEMA]
-    if chains:                                            # a chain waits for its picture: the order, the asks and the slip are kept for the step that draws it
-        (work / "khel-dhaara.json").write_text(json.dumps({"schema": "bie.dhaara-parchi-heading/1", "khel": chains}, ensure_ascii=False, indent=1), encoding="utf-8")
-    worlds = [f for f in forms.values() if f.get("schema") != dhaara_parchi.SCHEMA]
+    aside = {}
+    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
+        aside[name] = [f for f in forms.values() if f.get("schema") == kind.SCHEMA]
+        if aside[name]:
+            (work / f"khel-{name}.json").write_text(json.dumps({"schema": f"bie.{name}-parchi-heading/1", "khel": aside[name]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
-    return {"dhaara": len(chains), "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
+    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}

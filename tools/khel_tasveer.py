@@ -1,0 +1,128 @@
+"""A slip's picture, and its game on it (29 December 2026).
+
+Two of BIE's games need a picture that works, not one that only shows: a chain (``dhaara_parchi``) and a push or heat going through one
+thing (``jaal_parchi``). The writer's slip already orders its own picture (``hukm``), says which places must be found on it (``jagahen``), and
+says whether a picture carries its run (``tasveer_jaanch``). This is the step between: draw, find the places, look whether it works, ask once
+more with the reason when it does not, and make the page.
+
+    python3 tools/khel_tasveer.py RUN_FOLDER OUT_FOLDER --pictures FOLDER --at AT.json      (pictures already drawn, places already pointed at)
+
+``draw`` and ``point`` are given by whoever runs it: on the studio machine Codex draws (``vm_image``) and the film stage's own reader points;
+in a test they are plain functions. The outline round each point is found by BIE's eyes (``aankh.areas``: its colour field, or SAM's cut).
+No AI is called here, and nothing here is wired into a job yet: that changes what the studio machine does, and is Navin's to allow."""
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+BAAR = 2                             # a picture is ordered this many times at the most
+PHIR = "\n\nTHE LAST PICTURE COULD NOT BE USED: {why}. Everything else in this order stands as it is."
+
+
+def slips(folder: Path) -> list:
+    """[(its id, the kind's module, the slip)] of a run's ``khel-dhaara.json`` and ``khel-jaal.json``."""
+    from bie.brain import dhaara_parchi, jaal_parchi
+    out = []
+    for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi)):
+        path = Path(folder) / f"khel-{name}.json"
+        for i, row in enumerate(json.loads(path.read_text(encoding="utf-8")).get("khel") or [] if path.exists() else [], 1):
+            out.append((f"{name}-{i}", kind, row["parchi"]))
+    return out
+
+
+def _haath(kind, slip: dict, world: dict, image) -> tuple:
+    """For a slip whose first end is pushed by something on the picture: that thing cut out, and the picture without it. Only a sure cut (SAM's)
+    is moved: by its colour alone half a hand was found, and the other half stayed behind."""
+    from PIL import Image, ImageDraw
+    from bie.brain import jaal_drishya
+    if not hasattr(kind, "dhakka") or slip.get("kya") != "dori" or (world["areas"].get(kind.jagahen(slip)[0]) or {}).get("by") != "sam":
+        return {}, {}, image
+    import numpy as np
+    poly = jaal_drishya.gher(world, kind.jagahen(slip)[0])
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).polygon([(x * image.width / 100, y * image.height / 100) for x, y in poly], fill=255)
+    how, part, plate = kind.dhakka(slip, image, np.asarray(mask) > 0)
+    return {"dhakka": how}, {how["hissa"]: _uri(part, "PNG")}, plate
+
+
+def _uri(image, kind: str = "JPEG") -> str:
+    box = io.BytesIO()
+    (image if kind == "PNG" else image.convert("RGB").resize((1600, 900))).save(box, kind, **({} if kind == "PNG" else {"quality": 86}))
+    return f"data:image/{kind.lower()};base64," + base64.b64encode(box.getvalue()).decode()
+
+
+def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
+    """One slip: {"khel", "tasveer": its address, "hisse", "baar": times ordered, "problems"}; no khel when no picture carried it."""
+    from PIL import Image
+    from bie.brain import jaal_drishya
+    order, found = kind.hukm(slip), []
+    for baar in range(1, BAAR + 1):
+        path = draw(sid if baar == 1 else f"{sid}-{baar}", order + (PHIR.format(why="; ".join(found[:3])) if found else ""))
+        if not path:
+            found = ["no picture came"]
+            continue
+        image = Image.open(path).convert("RGB")
+        at = {n: p for n, p in (point(path, kind.jagahen(slip)) or {}).items() if n in kind.jagahen(slip) and p}
+        world = {"picture": sid, "at": at, "areas": areas(image, at)}
+        found = kind.tasveer_jaanch(slip, world)
+        if found:
+            continue
+        look, hisse, image = _haath(kind, slip, world, image)
+        if slip.get("kya") == "dori":
+            way = kind.jagah(slip, world)
+            look.update(jaal_drishya.dori_ka_rang(image, way))
+        return {"khel": kind.khel(slip, world, **look), "tasveer": _uri(image), "hisse": hisse, "baar": baar, "problems": [], "world": world}
+    return {"khel": None, "baar": BAAR, "problems": found}
+
+
+def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "") -> dict:
+    """Every slip of a run made into its game; one page for the chains and one for the pushes. The report counts what stood and says what did not."""
+    from bie.brain import dhaara_khel, jaal_khel
+    if areas is None:
+        import numpy as np
+        from bie.brain import aankh
+        areas = lambda image, at: aankh.areas(np.asarray(image), at)
+    out.mkdir(parents=True, exist_ok=True)
+    made, report = {"dhaara": [], "jaal": []}, []
+    for sid, kind, slip in slips(folder):
+        got = ek(sid, kind, slip, draw, point, areas)
+        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"]})
+        if got["khel"]:
+            made[sid.split("-")[0]].append((sid, got))
+            (out / f"{sid}.world.json").write_text(json.dumps(got["world"], ensure_ascii=False, indent=1), encoding="utf-8")
+    pages = {}
+    for name, engine in (("dhaara", dhaara_khel), ("jaal", jaal_khel)):
+        rows = made[name]
+        if rows:
+            more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
+            engine.page([g["khel"] for _, g in rows], {sid: g["tasveer"] for sid, g in rows}, out / f"khel-{name}.html", kicker, **more)
+            pages[name] = f"khel-{name}.html"
+    found = {"schema": "bie.khel-tasveer/1", "slips": len(report), "bane": sum(r["bana"] for r in report), "pages": pages, "khel": report}
+    (out / "khel-tasveer.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
+    return found
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("run")
+    ap.add_argument("out")
+    ap.add_argument("--pictures", required=True, help="a folder with <slip id>.png")
+    ap.add_argument("--at", required=True, help="{slip id: {place's name: [x, y] in percent}}")
+    a = ap.parse_args(argv)
+    at = json.loads(Path(a.at).read_text(encoding="utf-8"))
+    draw = lambda sid, order: next(iter(sorted(Path(a.pictures).glob(f"{sid}.*"))), None)
+    got = banao(Path(a.run), Path(a.out), draw, lambda path, names: at.get(Path(path).stem) or {})
+    print(json.dumps(got, ensure_ascii=False, indent=1))
+    return 0 if got["slips"] and got["bane"] == got["slips"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

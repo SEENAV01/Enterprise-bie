@@ -1,0 +1,70 @@
+"""A slip's picture and its game on it (tools/khel_tasveer.py): drawing and pointing are plain functions here, and so are the eyes."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (str(ROOT), str(ROOT / "tools")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import khel_tasveer as kt  # noqa: E402
+
+from tests.test_dhaara_parchi import PARCHI, WORLD  # noqa: E402
+
+RASSI = json.loads((ROOT / "bie/brain/khel/jaal_namuna.json").read_text(encoding="utf-8"))
+box = lambda a, b, c, d, by="sam": {"poly": [[a, b], [c, b], [c, d], [a, d]], "box": [a, b, c, d], "by": by}
+SAB = {"dhaara-1": WORLD["areas"], "jaal-1": {"Haath": box(0, 46, 18, 58), "Khamba": box(90, 30, 98, 100)}}
+AT = {"dhaara-1": WORLD["at"], "jaal-1": {"Haath": [8, 52], "Khamba": [94, 60]}}
+
+
+class ThePicture(unittest.TestCase):
+    def run_it(self, areas, slips=None, never=()):
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out, orders, last = Path(tmp) / "run", Path(tmp) / "out", [], []
+            run.mkdir()
+            for name, slip in (slips or {"dhaara": PARCHI, "jaal": RASSI}).items():
+                (run / f"khel-{name}.json").write_text(json.dumps({"khel": [{"parchi": slip}]}), encoding="utf-8")
+
+            def draw(sid, order):
+                orders.append((sid, order))
+                last.append(sid)
+                if sid in never:
+                    return None
+                path = Path(tmp) / f"{sid}.png"
+                Image.new("RGB", (320, 180), (190, 180, 160)).save(path)
+                return path
+            got = kt.banao(run, out, draw, lambda path, names: AT[last[-1][:last[-1].index("-") + 2]], areas=lambda image, at: areas(last[-1]))
+            return got, orders, {f.name: f.read_text(encoding="utf-8") for f in out.iterdir()}
+
+    def test_every_slip_gets_its_picture_its_places_and_its_page(self):
+        got, orders, files = self.run_it(lambda sid: SAB[sid])
+        self.assertEqual((got["slips"], got["bane"], sorted(got["pages"])), (2, 2, ["dhaara", "jaal"]))
+        self.assertEqual([len(o) for o in orders], [2, 2])                       # each ordered once
+        self.assertIn('"Haath": "data:image/png', files["khel-jaal.html"])       # the hand was cut and goes with the rope
+        self.assertNotIn("/*__", files["khel-dhaara.html"] + files["khel-jaal.html"])
+        self.assertEqual(json.loads(files["khel-tasveer.json"])["bane"], 2)
+
+    def test_a_picture_that_cannot_work_is_ordered_once_more_with_the_reason_and_then_given_up(self):
+        near = {"Haath": box(0, 46, 18, 58), "Khamba": box(40, 30, 98, 100)}
+        got, orders, files = self.run_it(lambda sid: near if sid == "jaal-1" else SAB["jaal-1"], {"jaal": RASSI})
+        self.assertEqual((got["bane"], got["khel"][0]["baar"]), (1, 2))
+        self.assertIn("COULD NOT BE USED: the open way between Haath and Khamba is 22", orders[1][1])
+        got, orders, files = self.run_it(lambda sid: near, {"jaal": RASSI})
+        self.assertEqual((got["bane"], got["pages"], len(orders)), (0, {}, 2))
+        self.assertIn("needs 45", got["khel"][0]["problems"][0])
+        got, _, _ = self.run_it(lambda sid: SAB["jaal-1"], {"jaal": RASSI}, never=("jaal-1", "jaal-1-2"))
+        self.assertEqual(got["khel"][0]["problems"], ["no picture came"])
+
+    def test_half_a_hand_is_never_moved(self):
+        half = {"Haath": box(0, 46, 18, 58, "grow"), "Khamba": box(90, 30, 98, 100)}
+        got, _, files = self.run_it(lambda sid: half, {"jaal": RASSI})
+        self.assertEqual(got["bane"], 1)
+        self.assertNotIn("jaal.dhakka", files["khel-jaal.html"])
+
+
+if __name__ == "__main__":
+    unittest.main()

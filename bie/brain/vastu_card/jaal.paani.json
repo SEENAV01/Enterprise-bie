@@ -1,0 +1,257 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jaal.paani",
+ "naam": "Paani (water whose top a wave moves)",
+ "kya": "a body of water seen from the side: its top moves by its own number at every place, its foot is the bed under it, and the deeper a bit lies the less it rises; code writes it from a model of many pieces (jaal_drishya), never a writer",
+ "shabd": [
+  "paani",
+  "samundar",
+  "satah"
+ ],
+ "ghar": "tasveer",
+ "taar": [
+  "kh",
+  "tal"
+ ],
+ "maan": {
+  "x1": {
+   "type": "number",
+   "default": 10,
+   "min": -20,
+   "max": 120,
+   "kya": "where the thing begins, across"
+  },
+  "y1": {
+   "type": "number",
+   "default": 28,
+   "min": -20,
+   "max": 80,
+   "kya": "where it begins, down"
+  },
+  "x2": {
+   "type": "number",
+   "default": 90,
+   "min": -20,
+   "max": 120,
+   "kya": "where it ends, across"
+  },
+  "u": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "kya": "the moment now"
+  },
+  "k": {
+   "type": "number",
+   "default": 1,
+   "min": -1000000000.0,
+   "max": 1000000000.0,
+   "kya": "how far on the picture one metre of its rise is"
+  },
+  "rang": {
+   "type": "color",
+   "default": "#2f8fc4",
+   "kya": "its colour"
+  },
+  "gehra": {
+   "type": "color",
+   "default": "#0b3a66",
+   "kya": "its colour far below"
+  },
+  "jhaag": {
+   "type": "color",
+   "default": "#e8f7ff",
+   "kya": "the light along its top"
+  }
+ },
+ "banao": [
+  {
+   "op": 0.8,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 - k * kh(q / 150, u), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 1 - k * kh(q / 150, u) * clamp(1 - 1 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 2.1 - k * kh(q / 150, u) * clamp(1 - 2.1 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 3.3 - k * kh(q / 150, u) * clamp(1 - 3.3 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 4.6 - k * kh(q / 150, u) * clamp(1 - 4.6 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 6 - k * kh(q / 150, u) * clamp(1 - 6 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 7.5 - k * kh(q / 150, u) * clamp(1 - 7.5 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 9.1 - k * kh(q / 150, u) * clamp(1 - 9.1 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 10.8 - k * kh(q / 150, u) * clamp(1 - 10.8 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 12.6 - k * kh(q / 150, u) * clamp(1 - 12.6 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 14.5 - k * kh(q / 150, u) * clamp(1 - 14.5 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 16.5 - k * kh(q / 150, u) * clamp(1 - 16.5 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.105,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 150, (200 - q) / 50, q / 150)",
+    "y": "agar(q > 150, tal((200 - q) / 50), min(y1 + 18.6 - k * kh(q / 150, u) * clamp(1 - 18.6 / max(0.5, tal(q / 150) - y1), 0, 1), tal(q / 150)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * q / 200",
+    "y": "min(y1 - k * kh(q / 200, u), tal(q / 200) - 0.15)"
+   },
+   "mota": 0.34,
+   "rang": "jhaag"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x1 + (x2 - x1) * 0.5",
+   "y1"
+  ]
+ }
+}

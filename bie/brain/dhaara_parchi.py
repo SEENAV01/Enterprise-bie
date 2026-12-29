@@ -407,11 +407,16 @@ def _first(kahan) -> str:
     return dd._hisse(kahan)[0]
 
 
+def jagahen(p: dict) -> list:
+    """The names the eyes must find on the picture: every place and every part that is drawn."""
+    return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))]))
+
+
 def tasveer_jaanch(p: dict, world: dict) -> list:
     """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
     and the things fit. What is said here goes to the picture maker as it is."""
     places, out = dd.jagahen(world), []
-    for name in list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))])):
+    for name in jagahen(p):
         if name not in places:
             out.append(f"{name} was not found in the picture")
     for h in p["hisse"]:
