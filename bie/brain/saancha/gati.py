@@ -188,6 +188,48 @@ def shakl(model: dict, cheez: str) -> tuple:
     return tuple(tuple(x for i, x in enumerate(xs) if not i or x != xs[i - 1]) for xs in (way, bend))
 
 
+def rekha(points: list) -> list:
+    """The pieces of a smooth line through points, [[x, y], ...], by the one rule that never overshoots (Fritsch and Carlson, 1980): where
+    the points rise it rises, where they are level it is level, and it has a highest point only where they have one. A curve of a book
+    (rate against light, a year's rain, a demand) is known by its points, never by a formula."""
+    P = [(num(x), num(y)) for x, y in points]
+    if len(P) < 2 or any(b[0] <= a[0] for a, b in zip(P, P[1:])):
+        raise ValueError("points: at least two [x, y], each x more than the last")
+    h, s = [b[0] - a[0] for a, b in zip(P, P[1:])], [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(P, P[1:])]
+    if len(P) == 2:
+        return [{"t": [str(P[0][0]), str(P[1][0])], "x": [str(P[0][1] - s[0] * P[0][0]), str(s[0])]}]
+
+    def sira(h0, h1, s0, s1):                        # the slope at an end, from its own two stretches
+        m = ((2 * h0 + h1) * s0 - h0 * s1) / (h0 + h1)
+        return Fraction(0) if m * s0 <= 0 else 3 * s0 if s0 * s1 <= 0 and abs(m) > 3 * abs(s0) else m
+    m = [sira(h[0], h[1], s[0], s[1])]
+    for i in range(1, len(P) - 1):
+        a, b, w1, w2 = s[i - 1], s[i], 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+        m.append(Fraction(0) if a * b <= 0 else (w1 + w2) / (w1 / a + w2 / b))
+    m.append(sira(h[-1], h[-2], s[-1], s[-2]))
+    out = []
+    for i, (x0, y0) in enumerate(P[:-1]):
+        c2, c3 = (3 * s[i] - 2 * m[i] - m[i + 1]) / h[i], (m[i] + m[i + 1] - 2 * s[i]) / h[i] ** 2
+        poly = [y0 - m[i] * x0 + c2 * x0 ** 2 - c3 * x0 ** 3, m[i] - 2 * c2 * x0 + 3 * c3 * x0 ** 2, c2 - 3 * c3 * x0, c3]      # in x itself, not in x - x0
+        out.append({"t": [str(x0), str(P[i + 1][0])], "x": [str(q) for q in poly]})
+    return out
+
+
+BINDU_KITNE = (3, 24)                                # how many points a curve is given by
+REKHA_KITNI = 8                                      # how many such curves one film has
+
+
+def _bindu_se(naam: str, g: dict) -> dict:
+    """A curve of the form given by its points: its pieces, or why not."""
+    if set(g) - {"naam", "points", "srot"} or not str(g.get("naam") or "").strip() or not re.fullmatch(r"[a-z][a-z0-9_]{1,30}", naam):
+        raise ValueError("its key in small letters, and naam, points and srot, nothing else")
+    if str(g.get("srot") or "") not in ("kitab", "shakl"):
+        raise ValueError('srot is "kitab" (the points are the book\'s own numbers) or "shakl" (only the shape is known: no number of it is written)')
+    if not isinstance(g["points"], list) or not BINDU_KITNE[0] <= len(g["points"]) <= BINDU_KITNE[1]:
+        raise ValueError(f"points: {BINDU_KITNE[0]} to {BINDU_KITNE[1]} of [along, up]")
+    return rekha(g["points"])
+
+
 def jodo(model: dict | None, aur) -> tuple:
     """The heading's model with the motions a film's form adds to it (``gati_aur``), and what is wrong with them: (model, problems).
 
@@ -195,10 +237,11 @@ def jodo(model: dict | None, aur) -> tuple:
     eight things moves so. The writer drew it himself; BIE refused a curve that is no motion of the model; he then put the ramp's ball
     there, which only rises, and the picture was false. So a form may add a motion when NO motion of the model has its shape. One that
     has is asked for by its name, and its numbers stay the script's own."""
-    if not model or not aur:
+    if not aur:
         return model, []
-    if not isinstance(aur, dict) or len(aur) > AUR_KITNI:
-        return model, [f"gati_aur: an object of at most {AUR_KITNI} motions, by name"]
+    if not isinstance(aur, dict) or len([g for g in aur.values() if not isinstance(g, dict) or "points" not in g]) > AUR_KITNI or len(aur) > REKHA_KITNI:
+        return model, [f"gati_aur: an object of at most {AUR_KITNI} motions, or {REKHA_KITNI} curves with them in all, by name"]
+    bare, model = model, model or {"schema": SCHEMA, "gati": {}, "cheezein": {}}      # a heading with no motion of its own: its curves are all the film's
     out, new, names = [], {}, {}
     known = {m: shakl(model, m) for m in model["gati"] if m not in (model.get("apni") or [])}
     for naam, g in aur.items():
@@ -206,6 +249,15 @@ def jodo(model: dict | None, aur) -> tuple:
         if naam in model["gati"]:
             if naam not in (model.get("apni") or []):
                 out.append(f"{w}: the model has a thing of this name: give the new motion its own")
+            continue
+        if isinstance(g, dict) and "points" in g:
+            try:
+                new[naam], names[naam] = _bindu_se(naam, g), {"naam": str(g["naam"]).strip(), "chhota": str(g["naam"]).strip(), "srot": g["srot"]}
+            except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+                out.append(f"{w}: {exc}")
+            continue
+        if not bare:
+            out.append(f'{w}: this heading has no motion model: give the curve by its points ({{"naam": what it is, "points": [[along, up], ..], "srot": "kitab" or "shakl"}})')
             continue
         try:
             piece = {"t": [num(x) for x in g["t"]], **{q: num(g.get(q, 0)) for q in ("x0", "v0", "a")}}
@@ -221,9 +273,9 @@ def jodo(model: dict | None, aur) -> tuple:
             out.append(f"{w}: {', '.join(like)} of the model goes the same way: say that one in kiska")
             continue
         new[naam], names[naam] = [piece], {"naam": str(g["naam"]).strip(), "chhota": str(g["naam"]).strip()}
-    if new:
-        model = dict(model, gati={**model["gati"], **new}, cheezein={**(model.get("cheezein") or {}), **names}, apni=[*(model.get("apni") or []), *new])
-    return model, out
+    if not new:
+        return bare, out
+    return dict(model, gati={**model["gati"], **new}, cheezein={**(model.get("cheezein") or {}), **names}, apni=[*(model.get("apni") or []), *new]), out
 
 
 def _piece(model: dict, cheez: str, t) -> tuple:

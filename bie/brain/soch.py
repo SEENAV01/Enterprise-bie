@@ -513,6 +513,9 @@ def malik_problems(soch: dict, model: dict | None) -> list:
     used = list(dict.fromkeys(str(p.get("cheez")) for r in rows for p in moments[id(r)] if p.get("cheez")))
     if not isinstance(said, dict):
         return [f"kiska: an object that says whose each thing is, {who}: {', '.join(used)}"]
+    cheezein = (model or {}).get("cheezein") or {}
+    if all((cheezein.get(m) or {}).get("srot") for m in movers):      # no motion here, only curves given by their points: a curve says which it is, nothing else need
+        used = [c for c in used if any(x.get("naam") == c and x.get("card") == "naap.vakra" for xs in (soch.get("saamaan") or {}).values() if isinstance(xs, list) for x in xs if isinstance(x, dict))]
     out, left = [], [c for c in used if not isinstance(said.get(c), str)]
     if left:
         out.append(f"kiska: whose are {', '.join(left)}? each is {who}")

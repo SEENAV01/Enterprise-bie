@@ -81,9 +81,15 @@ def _n(value) -> str:
     return f"({float(value):.10g})"
 
 
+class Dhaaga(list):
+    """A curve that is no single polynomial: its knots, [[x, y, slope], ...] (``saancha/taar.py``)."""
+
+
 def dhalaan(chord: str, poly: list) -> tuple:
     """(the slope between a chord's two ends, the height of its middle) as expressions of the chord's own middle and gap:
     no division, so it is right at gap 0 too, where the chord is the tangent."""
+    if isinstance(poly, Dhaaga):
+        raise ValueError(f"{chord}: a chord or a tangent on a curve given by its points is not drawn by code")
     a, b, c, d = (float(x) for x in (list(poly) + [0, 0, 0, 0])[:4])
     t, g = f"{{{chord}.beech}}", f"{{{chord}.gap}}"
     slope = f"{_n(b)} + {_n(2 * c)} * {t} + {_n(d)} * (3 * {t} * {t} + {g} * {g} / 4)"
@@ -92,7 +98,9 @@ def dhalaan(chord: str, poly: list) -> tuple:
 
 
 def height(x: str, poly: list) -> str:
-    """The curve's height over an expression of x."""
+    """The curve's height over an expression of x; of a thread, by the thing's own copy of it (``ty``)."""
+    if isinstance(poly, Dhaaga):
+        return f"ty({x})"
     a, b, c, d = (float(v) for v in (list(poly) + [0, 0, 0, 0])[:4])
     return f"{_n(a)} + {x} * ({_n(b)} + {x} * ({_n(c)} + {x} * {_n(d)}))"
 
@@ -142,6 +150,8 @@ def poly_of(graph: str, cheezein: list, model: dict | None, naam: str = "") -> l
     """The constants of the curve that is drawn on a graph (of the first one, or of the one named ``naam``: two curves on one graph are two
     motions): its thing's motion, or its own when it is nobody's (a curve that only shows a shape: "curves upward")."""
     curve = next(x for x in cheezein if x.get("par") == graph and x.get("card") == "naap.vakra" and naam in ("", x.get("naam")))
+    if curve.get("dhaaga"):
+        return Dhaaga(curve["dhaaga"])
     if curve.get("apni"):
         return [Fraction(str(v)) for v in curve["apni"]]
     return motion(model, curve["gati"], curve.get("kya") or kya_hai(_axes(graph, cheezein).get("y_naam")))
@@ -150,7 +160,7 @@ def poly_of(graph: str, cheezein: list, model: dict | None, naam: str = "") -> l
 def _kahan(line: list | None, corners: list | None, high: float, axes: dict) -> list:
     """The moments at which a curve, or a line with corners, is at a height, inside the graph."""
     lo, hi, out = float(axes["x_se"]), float(axes["x_tak"]), []
-    at = (lambda t: sum(float(c) * t ** k for k, c in enumerate(line))) if line else (lambda t: float(sum(c * t ** k for k, c in enumerate(_seedha(corners, t))))) if corners else None
+    at = vastu.taar(line) if isinstance(line, Dhaaga) else (lambda t: sum(float(c) * t ** k for k, c in enumerate(line))) if line else (lambda t: float(sum(c * t ** k for k, c in enumerate(_seedha(corners, t))))) if corners else None
     if corners and not line:
         lo, hi = max(lo, corners[0][0]), min(hi, corners[-1][0])
     last = None
@@ -166,24 +176,55 @@ def _kahan(line: list | None, corners: list | None, high: float, axes: dict) -> 
 KONE = 5                                            # the most corners a line of straight pieces has
 
 
+def bindu_ke(cheezein: list, model: dict | None) -> list:
+    """The graphs of curves given by their points (``gati.rekha``), each as high as its curve goes, and with no numbers along it when only the
+    shape is known: a number nobody measured is never on the learner's screen, nor is a level on such a graph told in numbers."""
+    names, out = (model or {}).get("cheezein") or {}, []
+    for x in cheezein:
+        its = [c["gati"] for c in cheezein if c.get("card") == "naap.vakra" and c.get("par") == x.get("naam") and (names.get(c.get("gati")) or {}).get("srot")] if x.get("card") == "naap.graph" else []
+        if its:
+            maan = dict(x.get("maan") or {})
+            lo, hi = float(maan.get("x_se", 0)), float(maan.get("x_tak", 6))
+            seen = [v for g in its for a, b, p in motions(model, g) for i in range(25) for t in [float(a) + (float(b) - float(a)) * i / 24] if lo - 1e-9 <= t <= hi + 1e-9 for v in [float(sum(float(c) * t ** k for k, c in enumerate(p)))]]
+            if seen and max(seen) > float(maan.get("y_tak", 20)):
+                step = tak_kadam(float(maan.get("y_se", 0)), max(seen), 6)
+                maan["y_tak"] = round(math.ceil(max(seen) / step - 1e-9) * step, 10)
+            if all(names[g]["srot"] == "shakl" for g in its):
+                maan.update(ank=0, jaali=0)
+            x = dict(x, maan=maan)
+        out.append(x)
+    bare = {x["naam"] for x in out if x.get("card") == "naap.graph" and (x.get("maan") or {}).get("ank") == 0}
+    return [dict(x, maan=dict(x.get("maan") or {}, ank=0)) if x.get("par") in bare and x.get("card") == "naap.leti" else x for x in out]
+
+
 def seedhe(cheezein: list, model: dict | None) -> list:
     """The things with every curve whose motion comes in several straight pieces (speeding up, then steady) given as the line with
-    corners that it is: no single polynomial draws it, and a whole world stopped on it (2.3's v–t graph of a car, 28 December 2026)."""
+    corners that it is: no single polynomial draws it, and a whole world stopped on it (2.3's v–t graph of a car, 28 December 2026). One
+    that bends on the way, or is given by its points, runs on a thread."""
     out = []
     for x in cheezein:
         if x.get("card") == "naap.vakra" and not x.get("apni") and x.get("gati") in ((model or {}).get("gati") or {}):
             axes = _axes(x.get("par"), cheezein)
-            pieces = motions(model, x["gati"], x.get("kya") or kya_hai(axes.get("y_naam")))
+            by_points = bool(((model.get("cheezein") or {}).get(x["gati"]) or {}).get("srot") in ("kitab", "shakl"))      # its points are the graph's own: no velocity is taken of them
+            kya = "x" if by_points else x.get("kya") or kya_hai(axes.get("y_naam"))
+            pieces = motions(model, x["gati"], kya)
             maan = dict(x.get("maan") or {})
             lo, hi = float(maan.get("se", axes.get("x_se", 0))), float(maan.get("tak", axes.get("x_tak", 1e6)))
             if len(pieces) > 1:
                 points: list = []
                 for p0, p1, poly in pieces:
                     a, b = max(lo, float(p0)), min(hi, float(p1))
-                    if any(float(c) for c in poly[2:]):
-                        raise ValueError(f"{x['naam']}: the motion of {x['gati']} bends and changes its rule on the way: no card draws it in one curve")
+                    if by_points or any(float(c) for c in poly[2:]):
+                        points = []
+                        break
                     if a < b:
                         points += [(t, float(sum(float(c) * t ** k for k, c in enumerate(poly)))) for t in (a, b)]
+                if not points and (by_points or any(float(c) for _, _, p in pieces for c in p[2:])):
+                    from .saancha import taar as taar_
+                    knots = taar_.gati_ki(model, x["gati"], kya)
+                    maan.update(dhaaga=1, se=max(lo, knots[0][0]), tak=min(hi, knots[-1][0]))
+                    out.append(dict(x, maan=maan, dhaaga=knots))
+                    continue
                 kept: list = []
                 for q in points:                          # where two pieces meet is one corner; where they do not, the line jumps
                     if not kept or abs(q[0] - kept[-1][0]) > 1e-9 or abs(q[1] - kept[-1][1]) > 1e-9:
@@ -335,7 +376,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
     """The world of a film's measuring things, every number that follows another tied to it (``jod``), laid out by code.
     ``rows``: the soch's lines, for the range a scale must show. ``upar``: the room kept free at the picture's head (big words).
     ``sirf``: the things that stand by themselves which share the picture now; the others are not there and take no room."""
-    cheezein = seedhe(cheezein, model)
+    cheezein = seedhe(bindu_ke(cheezein, model), model)
     out, poly, chords, owners = [], {}, {}, {x["naam"]: x.get("gati") for x in cheezein}
     kone = {x["par"]: _kone(dict(vastu.defaults(vastu.film_cards()["naap.tukde"]), **(x.get("maan") or {}))) for x in cheezein if x.get("card") == "naap.tukde" and x.get("par")}
     order = {c: k for k, c in enumerate(("naap.graph", "naap.rekha", "naap.vakra", "naap.jeeva"))}
@@ -408,6 +449,16 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 poly[one["naam"]] = its
             if its is None:
                 raise ValueError(f"{one['naam']}: it needs the curve it belongs to on {par}: list that curve too")
+            if isinstance(its, Dhaaga) and one["card"] != "naap.vakra":      # a chord or a tangent stands in one stretch between two points: that stretch is one cubic
+                half = float(maan.get("gap", 2)) / 2
+                mids = [float(maan.get("beech", 0))] + [float(p["tak"]["beech"]) for r in rows for p in r.get("pal") or [] if p.get("cheez") == one["naam"] and isinstance(p.get("tak"), dict) and p["tak"].get("beech") is not None]
+                bits = [p for a, b, p in motions(model, one.get("gati") or next(x["gati"] for x in cheezein if x.get("card") == "naap.vakra" and x.get("par") == par))
+                        if all(float(a) - 1e-9 <= m - half and m + half <= float(b) + 1e-9 for m in mids)]
+                if not bits:
+                    raise ValueError(f"{one['naam']}: a chord or a tangent on a curve given by its points stands between two of them, and stays there")
+                its = poly[one["naam"]] = bits[0]
+            if isinstance(its, Dhaaga):
+                thing["taar"], its = {"ty": list(its)}, []
             maan.update({k: float(v) for k, v in zip("abcd", list(its) + [Fraction(0)] * 4)})
         if one["card"] == "naap.jeeva":
             chords[one["naam"]] = par
@@ -448,6 +499,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 jod = {"shuru": f"{{{follows}.beech}} - {{{follows}.gap}} / 2", "lambai": f"{{{follows}.gap}}"}
         if one["card"] == "naap.kshetra":            # the area under the line that stands there, not one typed beside it (strips under v = 2t lay under a curve that bends, 2.3h)
             level = next((x["naam"] for x in out if x.get("par") == par and x["card"] == "naap.leti"), "")
+            if isinstance(poly.get(par), Dhaaga):
+                raise ValueError(f"{one['naam']}: the area under a curve given by its points is not drawn by code")
             its_line = list(poly.get(par) or (_seedha(kone[par], float(maan.get("se", 0))) if kone.get(par) else []))
             flat = "y0" in maan and "m" in maan and not float(maan["m"]) and not float(maan.get("c") or 0) and any(float(v) for v in its_line[1:])      # given level under a line that is not: a rectangle ("OACD" under AB came out as the whole area, 2.4b line 18)
             if its_line and not flat:
@@ -527,6 +580,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                     at = next((t for t in _kahan(line_, kone.get(par), high_ + float(maan.get("maan", 0)), axes["maan"])), None) if "kahan" not in one else at
                     if at is not None:
                         jod["hat_x"] = f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2"
+        if one["card"] == "naap.leti":
+            maan.setdefault("naam", "")               # a level with no name says none: "average" stood over the most a plant can do
         if one["card"] == "naap.leti" and "ikai" not in maan:      # a level on a v–t graph is written in that axis's unit, not in the card's
             own = next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), {})
             maan["ikai"] = (re.findall(r"\(([^)]{1,8})\)", str(own.get("y_naam") or "")) or [""])[-1] if own else maan.get("ikai", "")
@@ -553,6 +608,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
         maan.setdefault("dikhe", 0)
         if jod:
             thing["jod"] = jod
+        if any("ty(" in str(e) for e in jod.values()) and isinstance(curve, Dhaaga):
+            thing["taar"] = {"ty": list(curve)}
         if one["card"] == "naap.raasta" and "taar" not in one and one.get("gati") in ((model or {}).get("gati") or {}) and any(x["naam"] == par and x["card"] in ("naap.rekha", "naap.graph") for x in out):      # the way of the thing itself, from its motion
             from .saancha import taar as taar_
             knots = taar_.gati_ki(model, one["gati"])

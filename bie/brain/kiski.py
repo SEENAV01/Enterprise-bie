@@ -14,12 +14,13 @@ from __future__ import annotations
 
 import re
 
-from . import soch_film
+from . import soch_film, vastu
 
 VAKRA = ("naap.vakra", "naap.tukde")
 UPAR = re.compile(r"(?i)\bupar\s+(?:ki\s+(?:or|taraf)\s+)?(?:chadh|jaa|uth|ban)\w*|\bchadh(?:t[aie]|e|ne|en|ein)?\b|\bneeche\s+se\s+upar\b")
 NEECHE = re.compile(r"(?i)\bneeche\s+(?:ki\s+(?:or|taraf)\s+)?(?:gir|jaa|aa|utar|jhuk|ban)\w*|\butar(?:t[aie]|e|ne|en|ein|kar)?\b|\bupar\s+se\s+neeche\b")
 LETI = re.compile(r"(?i)\bhorizontal\b|\bleti\b")
+HOTI = re.compile(r"(?i)\b(?:hone|hoti|hota|ho)\s+(?:lag|jaa|ga[yi])\w*|\bban\s+jaa\w*")      # it comes to be so: at its end, not all along
 CHINH = {"plus": 1, "positive": 1, "+": 1, "minus": -1, "negative": -1, "−": -1, "-": -1, "zero": 0, "0": 0}
 A_KA = (re.compile(r"(?i)\b(plus|minus|positive|negative|zero)\s+(?:a\b|acceleration)"), re.compile(r"(?i)\bacceleration\s+(?:bhi\s+|wahi\s+)?(plus|minus|positive|negative|zero)(?!\s+\d)"),
         re.compile(r"(?<![\w₀-₉])a\s*(?:=\s*)?([+−]|0)(?!\s*[\d.])"))
@@ -169,11 +170,14 @@ def _sign(v: float, small: float) -> int:
     return 0 if abs(v) <= small else 1 if v > 0 else -1
 
 
-def _roop(card: str, maan: dict, lo: float, hi: float, kya: str) -> dict:
+def _roop(card: str, maan: dict, lo: float, hi: float, kya: str, dhaaga: list | None = None) -> dict:
     """What the drawn line does between two moments: {"jaati": its way up (1), down (−1), level (0) or None when it turns, "v", "a":
     the signs of the motion it shows, or None where they change or the line does not tell}."""
     many = [lo + (hi - lo) * (i + 0.5) / 12 for i in range(12)]
-    if card == "naap.vakra":
+    if card == "naap.vakra" and dhaaga:
+        f, e = vastu.taar(dhaaga), (hi - lo) / 400
+        y, dy, d2 = ([g(t) for t in many] for g in (f, lambda t: (f(t + e) - f(t - e)) / (2 * e), lambda t: (f(t + e) - 2 * f(t) + f(t - e)) / e ** 2))
+    elif card == "naap.vakra":
         p = [float(maan[k]) for k in "abcd"]
         y, dy, d2 = ([f(t) for t in many] for f in (lambda t: _at(p, t), lambda t: p[1] + 2 * p[2] * t + 3 * p[3] * t * t, lambda t: 2 * p[2] + 6 * p[3] * t))
     else:
@@ -183,6 +187,12 @@ def _roop(card: str, maan: dict, lo: float, hi: float, kya: str) -> dict:
     high = max([abs(v) for v in y] + [1e-9])
     one = lambda vals, small: (lambda s: s.pop() if len(s) == 1 else None)({_sign(v, small) for v in vals})
     out = {"jaati": one(dy, 1e-6 * high), "v": None, "a": None}
+    if card == "naap.vakra" and dhaaga:               # a curve through points that rises and then stays "goes up", and it "comes to be level"
+        steep = max(map(abs, dy)) or 1.0
+        ways = {_sign(v, 0.02 * steep) for v in dy} - {0}
+        if len(ways) == 1 and abs(y[-1] - y[0]) > 0.1 * high:
+            out["jaati"] = ways.pop()
+        out["ruki"] = abs(dy[-1]) < 0.15 * max(abs(vastu.taar(dhaaga)(k[0] + e) - vastu.taar(dhaaga)(k[0] - e)) / (2 * e) for k in dhaaga)
     if kya == "x":
         out.update(v=out["jaati"], a=one(d2, 1e-6 * high) if card == "naap.vakra" else 0)
     elif kya == "v":
@@ -199,14 +209,14 @@ def _chinh(text: str, how: tuple) -> int | None:
 WAY = {1: "goes up", -1: "goes down", 0: "is level", None: "turns on its way"}
 
 
-def ulta(card: str, maan: dict, lo: float, hi: float, kya: str, seen: str, voice: str = "") -> list:
+def ulta(card: str, maan: dict, lo: float, hi: float, kya: str, seen: str, voice: str = "", dhaaga: list | None = None) -> list:
     """How a drawn line is against the words: ``seen`` is what the moment shows, ``voice`` the line as it is said (read for the signs of
     v and a alone: it may speak of another thing's way)."""
     if hi <= lo:
         return []
-    drawn, out = _roop(card, maan, lo, hi, kya), []
+    drawn, out = _roop(card, maan, lo, hi, kya, dhaaga), []
     ways = [w for how, w in ((UPAR, 1), (NEECHE, -1), (LETI, 0)) if how.search(seen)]
-    if len(ways) == 1 and drawn["jaati"] != ways[0]:
+    if len(ways) == 1 and drawn["jaati"] != ways[0] and not (ways[0] == 0 and drawn.get("ruki") and HOTI.search(seen)):
         out.append(f"a line that {WAY[ways[0]]} is asked for and the one drawn {WAY[drawn['jaati']]}")
     for q, how, word in (("a", A_KA, "acceleration"), ("v", V_KA, "velocity")):
         want = _chinh(seen, how)
