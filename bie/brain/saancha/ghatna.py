@@ -29,6 +29,7 @@ TURN = 1.5                                      # s: a turn of the busiest part,
 DER = (1.2, 9.0)                                # and of any (one that gives four things in a turn gives them one after another)
 AAGE = (1.0, 3.5)                               # s: the next one moves up when the one before it has gone half its way, within these
 DENA = 0.5                                      # s: from its hands to the place
+LE_JAANA = 1.4                                  # and where it can be seen with bare eyes, someone walks there with it
 DHEERE = 1.12                                   # a maker is so much slower than who takes from it: a store is not full before anything is wrong
 AUR = 1.4                                       # s till a store that never ends shows its next one
 DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
@@ -71,6 +72,8 @@ def se_parchi(p: dict) -> dict:
             row["kab"] = {"kya": "@".join(_todo(h["kab"]["kya"])), "se": h["kab"]["se"], "itna": float(h["kab"]["itna"])}
         if h.get("roop") == "paidal":
             row["paidal"] = True
+        if p.get("duniya") == "jeeti" and not h.get("gaadi"):
+            row["dena"] = LE_JAANA
         if h.get("gaadi"):
             g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
             row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
@@ -290,8 +293,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                         continue
                     n = slot(key)
                     now["haath"].remove(row)
-                    flying.append((i + tick(DENA), key, n, nag))
-                    out.kaam.append({"k": "do", "f": f, "t0": i * DT, "t1": i * DT + DENA, "nag": nag, "key": key, "slot": n})
+                    flying.append((i + tick(h.get("dena", DENA)), key, n, nag))
+                    out.kaam.append({"k": "do", "f": f, "t0": i * DT, "t1": i * DT + h.get("dena", DENA), "nag": nag, "key": key, "slot": n})
                     moved = True
                 if full:
                     rok(f, i, [w for n, w in enumerate(full) if w not in full[:n]])

@@ -20,7 +20,7 @@ window.MANCH.sukshm = (g, PACK) => {
   // where a thing is, and how much of it is seen
   function kahan(n, K, t) { const s = K.kahan(n, t); if (!s) return null; if (s.k === 'jagah') { const p = spot(s.key, s.slot); return p && {p, a: 1}; } if (s.k === 'aaya' || s.k === 'kharch') { const p = spot(s.key, s.slot), u = (t - s.a) / (s.b - s.a); return p && {p, a: 1 - u}; }
     if (s.k === 'bed') { const v = gaadi(K, s.f, s.g, t); return {p: seatPar(s.f, v.p, s.seat), a: 1, le: 2}; }
-    if (s.k === 'laad' || s.k === 'utaar') { const v = gaadi(K, s.e.f, s.e.g, t), a = spot(s.e.key, s.e.slot), b = seatPar(s.e.f, v.p, s.e.seat), u = ease(window.Kaal.u(s.e, t)); return a && {p: s.k === 'laad' ? mix(a, b, u) : mix(b, a, u), a: 1, le: 2}; }
+    if (s.k === 'laad' || s.k === 'utaar') { const v = gaadi(K, s.e.f, s.e.g, t), a = spot(s.e.key, s.e.slot), b = seatPar(s.e.f, v.p, s.e.seat), u = ease(window.Kaal.haath(s.e, t, .6, .4)); return a && {p: s.k === 'laad' ? mix(a, b, u) : mix(b, a, u), a: 1, le: 2}; }
     const m = beech(s.e.f); if (!m) return null; const r = g.cheez[K.run.nag[n]].r, haath = () => haath2(s, m, r);
     if (s.k === 'le') { const a = spot(...s.se), u = (t - s.a) / .75, h = s.i >= 0 ? haath() : m; return u < 1 ? a && {p: mix(a, h, ease(u)), a: 1, le: 1} : s.i >= 0 ? {p: h, a: 1, le: 1} : {p: m, a: Math.max(0, 1 - (u - 1) / .7)}; }
     if (s.k === 'haath') return {p: haath(), a: Math.min(1, (t - s.a) / .25), le: 1}; if (s.k === 'do') { const b = spot(s.e.key, s.e.slot), was = K.pichhla(n, s); return b && {p: mix(was ? haath2(was, m, r) : m, b, ease((t - s.a) / (s.b - s.a))), a: 1, le: 1}; }

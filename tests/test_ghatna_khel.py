@@ -226,6 +226,23 @@ class ThePage(unittest.TestCase):
             for name in ("ghatna_khel.js", "ghatna_kaal.js", "ghatna_sukshm.js", "ghatna_jeeti.js"):
                 self.assertEqual(subprocess.run(["node", "--check", str(gk.KHEL / name)], capture_output=True).returncode, 0, name)
 
+    def test_what_was_stopped_on_its_way_is_still_in_hand(self):
+        """The diary says the place is empty; so must the eye: a thing being put down when its carrier was stopped is not yet there (29 December 2026, found beside "it is empty")."""
+        if not shutil.which("node"):
+            self.skipTest("no node here")
+        run = ghatna.ruki_duniya(ghatna.se_parchi(ANAJ), "f1")
+        held = [e for e in run.kaam if e.get("ruki") and e["k"] in ("laad", "utaar")]
+        rows = held + [{**e, "k": k, "ruki": [e["t0"] + part * 2, e["t0"] + 60], "t1": e["t0"] + 62.05} for e in run.kaam if e["k"] == "laad" for k in ("laad", "utaar") for part in (0.1, 0.45, 0.9)][:12]
+        self.assertTrue(held or rows)
+        js = "globalThis.window={};" + (gk.KHEL / "ghatna_kaal.js").read_text(encoding="utf-8") + ";const K=window.Kaal;console.log(JSON.stringify(" + json.dumps(rows) + ".map(e=>[e.k,K.haath(e,e.t0),K.haath(e,e.ruki[1]),K.haath(e,e.t1),Array.from({length:40},(_,i)=>K.haath(e,e.t0+(e.t1-e.t0)*i/39)).every((v,i,a)=>!i||v>=a[i-1]-1e-9)])))"
+        got = subprocess.run(["node", "-e", js.replace("window.Kaal = class", "window.Kaal = globalThis.Kaal = class")], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stderr[-400:])
+        for kind, first, stopped, last, onward in json.loads(got.stdout):
+            self.assertAlmostEqual(first, 0)
+            self.assertAlmostEqual(last, 1, places=3)
+            self.assertTrue(onward)                                       # it never goes back
+            self.assertTrue(stopped > 0.499 if kind == "laad" else stopped < 0.501, (kind, stopped))
+
     def test_no_subject_is_known_to_the_code(self):
         root = Path(gk.__file__).parent
         for path in (root / "ghatna_khel.py", root / "saancha" / "ghatna.py", root / "khel" / "ghatna_khel.js", root / "khel" / "ghatna_kaal.js", root / "khel" / "ghatna_sukshm.js"):
