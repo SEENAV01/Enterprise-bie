@@ -12,8 +12,8 @@ As data (``bie.ghatna/1``), made by ``se_parchi`` from the writer's chain slip (
   ``gaadi`` {"kitni": how many of them, "bhaar": how many things one carries, "chal": seconds of its way, "laad": seconds for one thing,
   "rukti": does it wait till it is loaded and unloaded (a cart does, a blood cell does not)}, or one that only drives those (``chalata``: a heart).
 
-No law of nature is in it but these: a thing is somewhere, and only at one place; a part works when all it takes is there and all it gives has
-room; what is shut does nothing. Times are chosen by code and are never told as true (``samay``: chosen); only what does not hang on
+No law of nature is in it but these: a thing is somewhere, and only at one place (or in the hands of one part); a part begins a turn when all it takes is there and what it
+gives has room; it gives one thing after another, and holds what finds no room, so that a place that is said to be full is seen full; what is shut does nothing. Times are chosen by code and are never told as true (``samay``: chosen); only what does not hang on
 them is asked of a child (``pakka``: the same answer when every time is made half as long or twice).
 
 ``kyun`` reads back why a part stopped: what it lacks at the end or what has no room, who should have brought it or taken it, and why that one
@@ -23,12 +23,12 @@ from Astra's seventeenth task (29 December 2026), whose links were mostly cut at
 No AI is asked."""
 from __future__ import annotations
 
-from copy import deepcopy
-
 SCHEMA = "bie.ghatna/1"
 DT = 0.05                                       # s: one tick of the diary
 TURN = 1.5                                      # s: a turn of the busiest part, as a child can follow it
-DER = (1.2, 3.0)                                # and of any
+DER = (1.2, 9.0)                                # and of any (one that gives four things in a turn gives them one after another)
+DENA = 0.5                                      # s: from its hands to the place
+DHEERE = 1.12                                   # a maker is so much slower than who takes from it: a store is not full before anything is wrong
 AUR = 1.4                                       # s till a store that never ends shows its next one
 DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
 CHUP = 9.0                                      # s with nothing new: the world has come to rest
@@ -76,9 +76,9 @@ def se_parchi(p: dict) -> dict:
         if h.get("chalata"):
             row["chalata"] = [by[n] for n in h["chalata"] if n in by]
     even = _barabar(hisse, jagah)
-    top = max(even.values(), default=1.0)
+    top, late = max(even.values(), default=1.0), _peeche(hisse, jagah)
     for row in hisse:
-        row["der"] = round(min(DER[1], max(DER[0], 0.85 * TURN * top / even[row["id"]])) / DT) * DT if row["id"] in even else TURN
+        row["der"] = round(min(DER[1], max(DER[0], TURN * top / even[row["id"]] * DHEERE ** late[row["id"]])) / DT) * DT if row["id"] in even else TURN
     return {"schema": SCHEMA, "samay": "chosen", "jagah": jagah, "hisse": hisse}
 
 
@@ -99,6 +99,19 @@ def _barabar(hisse: list, jagah: dict) -> dict:
     return rate
 
 
+def _peeche(hisse: list, jagah: dict) -> dict:
+    """{part: over how many stores with seats its things go before they are used}: so much further up it stands."""
+    out = {}
+    def far(h, seen):
+        if h["id"] not in out:
+            next_ = [g for k in h["deta"] if _todo(k)[0] in jagah[_todo(k)[1]]["seat"] for g in hisse if k in g["leta"] and g["id"] not in seen]
+            out[h["id"]] = min(4, max([1 + far(g, seen | {h["id"]}) for g in next_] or [0]))
+        return out[h["id"]]
+    for h in hisse:
+        far(h, {h["id"]})
+    return out
+
+
 # ---- the run ---------------------------------------------------------------------------------------------------
 class Diary:
     """What happened: ``kaam`` (events in order), ``ruka`` ({part: [[from, till, why]]}: every wait), ``nag`` ({thing's own number: its kind}),
@@ -117,13 +130,13 @@ class Diary:
         return now
 
     def aakhri(self, f: str) -> float:
-        """When a part last ended a piece of work (0 when it never did any)."""
-        return max([e["t1"] for e in self.kaam if e.get("f") == f and e["k"] != "ruk"] or [0.0])
+        """When a part last took, gave or went (0 when it never did)."""
+        return max([e["t1"] if e["k"] != "kaam" else e["t0"] for e in self.kaam if e.get("f") == f] or [0.0])
 
 
 def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
     """The diary of a world. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
-    "key"}: one thing put there or taken from there by a hand from outside, at that moment; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
+    "key", "kitne"}: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
     the world to be at rest."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     out.band, out.band_se, out.kholo = band, band_se, kholo
@@ -209,7 +222,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
         n = len(slots.get(gate["kya"], {}))
         return {">": n > gate["itna"], ">=": n >= gate["itna"], "<": n < gate["itna"], "<=": n <= gate["itna"]}[gate["se"]]
 
-    busy = {}
+    busy, flying = {}, []
     cars = {h["id"]: [{"g": g, "kahan": "A", "till": tick(0.4 + 1.1 * g), "bed": [], "next": None} for g in range(h["gaadi"]["kitni"])] for h in parts if h.get("gaadi")}
     lines = {f: {"A": [c["g"] for c in rows], "B": []} for f, rows in cars.items()}
     drives = {f: h["id"] for h in parts for f in h.get("chalata") or []}
@@ -218,7 +231,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
 
     while i <= limit:
         moved = False
-        if haath and i == tick(haath["t"]):
+        if haath and i in {tick(haath["t"] + 0.6 * n) for n in range(haath.get("kitne", 1))}:
             key = "@".join(_todo(haath["key"]))
             if haath["kya"] == "do":
                 n, nag = slot(key), naya(_todo(key)[0])
@@ -227,6 +240,10 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
             elif slots.get(key):
                 nag, n = uthao(key, i)
                 out.kaam.append({"k": "haath", "t0": i * DT, "t1": i * DT, "nag": nag, "key": key, "slot": n, "gaya": True})
+            moved = True
+        for row in [r for r in flying if r[0] <= i]:
+            flying.remove(row)
+            rakho(row[1], row[2], row[3], i)
             moved = True
         for row in [r for r in coming if r[0] <= i]:
             coming.remove(row)
@@ -246,14 +263,32 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
                 else:
                     chalu(f, i)
                 continue
-            if f in busy:
-                e, till = busy[f]
-                if i < till:
+            if f in busy:                                            # {"at": when each thing is ready, "e": the turn}
+                now = busy[f]
+                if shut(f, i):                                       # its clock stands, and what it holds it holds
+                    rok(f, i, [["band"]])
+                    now["der"] += 1
+                    now["e"].setdefault("ruki", []).append(round(i * DT, 2))
                     continue
-                for nag, key, n in e["diya"]:
-                    rakho(key, n, nag, i)
+                full = []
+                for row in [r for r in now["haath"] if r[0] + now["der"] <= i]:
+                    _, nag, key = row
+                    if free(key) is not None and free(key) < 1:
+                        full.append(["bhara", key])
+                        continue
+                    n = slot(key)
+                    now["haath"].remove(row)
+                    flying.append((i + tick(DENA), key, n, nag))
+                    out.kaam.append({"k": "do", "f": f, "t0": i * DT, "t1": i * DT + DENA, "nag": nag, "key": key, "slot": n})
+                    moved = True
+                if full:
+                    rok(f, i, [w for n, w in enumerate(full) if w not in full[:n]])
+                elif now["haath"]:
+                    chalu(f, i)
+                if now["haath"] or i < now["till"] + now["der"]:
+                    continue
+                now["e"]["t1"] = i * DT
                 del busy[f]
-                moved = True
             why = []
             if shut(f, i):
                 why = [["band"]]
@@ -261,24 +296,23 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
                 if not khula(h):
                     why.append(["kab", h["kab"]["kya"]])
                 why += [["khaali", k] for k, n in h["leta"].items() if len(slots.get(k, {})) < n]
-                why += [["bhara", k] for k, n in h["deta"].items() if free(k) is not None and free(k) + (h["leta"].get(k) or 0) < n]
+                why += [["bhara", k] for k, n in h["deta"].items() if free(k) is not None and free(k) + (h["leta"].get(k) or 0) < 1]
             if why:
                 rok(f, i, why)
                 continue
             chalu(f, i)
             took = [(*uthao(k, i), k) for k, n in h["leta"].items() for _ in range(n)]
             left = [[nag, k, n] for nag, n, k in took]
-            gave = []
+            whole, hands = tick(slow(h, h["der"])), []
             for k, n in h["deta"].items():
-                for _ in range(n):
+                for j in range(n):
                     same = next((r for r in left if out.nag[r[0]] == _todo(k)[0]), None)
                     if same:
                         left.remove(same)
-                    gave.append([same[0] if same else naya(_todo(k)[0]), k, slot(k)])
-            till = i + tick(slow(h, h["der"]))
-            e = {"k": "kaam", "f": f, "t0": i * DT, "t1": till * DT, "liya": [[nag, k, n] for nag, n, k in took], "diya": gave}
+                    hands.append([i + max(1, round(whole * (j + 1) / n)), same[0] if same else naya(_todo(k)[0]), k])
+            e = {"k": "kaam", "f": f, "t0": i * DT, "t1": None, "liya": [[nag, k, n] for nag, n, k in took], "bana": [[nag, k, round(at * DT, 2)] for at, nag, k in hands]}
             out.kaam.append(e)
-            busy[f] = (e, till)
+            busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
             moved = True
         if moved:
             last = i
@@ -286,6 +320,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
             break
         i += 1
     out.T = min(i, limit) * DT
+    for f, now in busy.items():                                      # a turn that is not over: what it holds, it holds still
+        now["e"]["t1"], now["e"]["haath"] = out.T, [nag for at, nag, _ in now["haath"] if at + now["der"] <= i]
     for rows in out.ruka.values():
         for row in rows:
             if row[1] is None:
@@ -472,48 +508,29 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
         return any(e.get("f") == f and e["t0"] > run.T - DT for e in after.kaam)
     part = next(h for h in model["hisse"] if h["id"] == f)
     if link["wajah"] == "kab":
-        kya = "do" if part["kab"]["se"] in (">", ">=") else "lo"
-        need = 40
+        kya, need = "do" if part["kab"]["se"] in (">", ">=") else "lo", 40
+    elif link["wajah"] == "khaali":                                  # as many as one turn needs, and as many for each other that takes from there
+        kya, need = "do", (1 if part.get("gaadi") else part["leta"][key]) * sum(1 for h in model["hisse"] if key in h["leta"])
     else:
-        kya = "do" if link["wajah"] == "khaali" else "lo"
-        need = (part["leta"] if kya == "do" else part["deta"]).get(key, 1)
-        if part.get("gaadi"):
-            need = 1
-    model2, t = model, run.T
-    for n in range(need):                                            # as many as one turn of it needs
-        after = chalao(model2, band=band, haath={"t": t, "kya": kya, "key": key}, T=t + 14)
-        if any(e.get("f") == f and e["t0"] >= t - DT for e in after.kaam):
-            return True
-        model2 = _jaise(model2, key, 1 if kya == "do" else -1)
-    return False
-
-
-def _jaise(model: dict, key: str, by: int) -> dict:
-    """The same world with one more, or one fewer, of a thing at a place where a turn needs several of them at once."""
-    out = deepcopy(model)
-    thing, place = _todo(key)
-    row = out["jagah"][place]
-    if by > 0 and thing not in row["seat"]:
-        row["hai"][thing] = row["hai"].get(thing, 0) + 1
-    elif by < 0:
-        row["seat"][thing] = row["seat"].get(thing, 0) + 1
-    else:
-        row["hai"][thing] = row["hai"].get(thing, 0) + 1
-    return out
+        kya, need = "lo", 1
+    after = chalao(model, band=band, haath={"t": run.T, "kya": kya, "key": key, "kitne": need}, T=run.T + 12 + 0.6 * need)
+    return any(e.get("f") == f and e["t0"] >= run.T - DT for e in after.kaam)
 
 
 # ---- what must hold in every diary -----------------------------------------------------------------------------
 def sach(run: Diary) -> list:
     """The diary read from outside: nothing is at two places, nothing is lost, no place holds more than its seats, nobody works while shut."""
-    where = {nag: ("at", k, n) for k, row in run.shuru.items() for n, nag in row.items()}
-    born, out = set(where), []
-    rows = []
+    hold, out, rows = {}, [], []
     for e in run.kaam:
         if e["k"] == "kaam":
-            rows += [(e["t0"], 1, "lo", nag, k, n) for nag, k, n in e["liya"]] + [(e["t1"], 0, "do", nag, k, n) for nag, k, n in e["diya"]]
-            gone = {r[0] for r in e["liya"]} - {r[0] for r in e["diya"]}
-            rows += [(e["t0"], 2, "ant", nag, None, None) for nag in gone]
-            born |= {r[0] for r in e["diya"]}
+            rows += [(e["t0"], 1, "lo", nag, k, n) for nag, k, n in e["liya"]]
+            if hold.get(e["f"]):
+                return [f"sach: at {e['t0']:.2f} s {e['f']} begins a turn with {len(hold[e['f']])} things still in its hands"]
+            hold[e["f"]] = {r[0]: r[1] for r in e["bana"]}
+        elif e["k"] == "do":
+            if hold.get(e["f"], {}).pop(e["nag"], None) != e["key"]:
+                return [f"sach: at {e['t0']:.2f} s {e['f']} gives number {e['nag']} to {e['key']}, and never made or took it for there"]
+            rows.append((e["t1"], 0, "do", e["nag"], e["key"], e["slot"]))
         elif e["k"] == "laad":
             rows.append((e["t0"], 1, "lo", e["nag"], e["key"], e["slot"]))
         elif e["k"] == "utaar":
@@ -523,8 +540,8 @@ def sach(run: Diary) -> list:
         elif e["k"] in ("kharch", "haath"):
             rows.append((e["t0"], 1, "lo", e["nag"], e["key"], e["slot"]))
     now = {k: dict(v) for k, v in run.shuru.items()}
-    for t, _, kind, nag, k, n in sorted(rows, key=lambda r: (round(r[0], 6), r[1])):
-        if t > run.T + 1e-6 or kind == "ant":
+    for t, _, kind, nag, k, n in sorted(rows, key=lambda r: (round(r[0], 4), r[1])):
+        if t > run.T + 1e-6:
             continue
         here = now.setdefault(k, {})
         if kind == "lo":
