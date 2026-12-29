@@ -141,6 +141,31 @@ class FromARunsFiles(unittest.TestCase):
             self.assertTrue((out / "film-dhaara-1.html").exists())
 
 
+class InTheFilmPlayer(unittest.TestCase):
+    """A shot of the final film played on the same diary, laid on the voice's own lengths."""
+
+    @classmethod
+    def setUpClass(cls):
+        from bie.brain import studio_film
+        cls.sf = studio_film
+        audio = {("s1", k): {"uri": "data:audio/mp3;base64,", "dur": 4.0 + 0.7 * k} for k in range(len(LINES))}
+        shot = {"id": "s1", "visual": {"type": "photo"}, "sentences": [{"roman": x["bol"], "voice": ""} for x in LINES], "ghatna": {"parchi": parchi(), "world": WORLD, "point": "mill", "pal": [x["pal"] for x in LINES]}}
+        cls.data = studio_film.player_data({"title": "x", "shots": [shot]}, images={"s1": "data:image/png;base64,AA=="}, audio=audio, chapter="1", question={"id": "q", "question": "?"})
+
+    def test_the_words_are_met_at_the_voices_own_pace(self):
+        got = self.data["shots"][0]["ghatna"]
+        self.assertEqual(got["jaanch"], [])
+        self.assertEqual([b["shabd"] for b in got["film"]["baaki"]], ["patang"])
+        end = sum(s["dur"] + (s["after"] if s.get("after") is not None else 0.45) for s in self.data["shots"][0]["sentences"])
+        self.assertAlmostEqual(got["film"]["gaanth"][-1][0], end, delta=1.2)
+
+    def test_the_page_carries_the_stage_only_when_a_shot_needs_it(self):
+        template = Path(self.sf.__file__).with_name("studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("window.GHATNA_FILM = (g, F, PACK)", self.sf.html(self.data, template))
+        plain = {**self.data, "shots": [{k: v for k, v in self.data["shots"][0].items() if k != "ghatna"}]}
+        self.assertNotIn("window.GHATNA_FILM = (g, F, PACK)", self.sf.html(plain, template))
+
+
 class ALivingWorld(unittest.TestCase):
     def test_the_same_code_films_carts_and_a_mill(self):
         from tests.test_ghatna_khel import ANAJ

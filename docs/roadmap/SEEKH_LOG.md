@@ -9164,4 +9164,5 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 - **The same code on a living world** (milk, six lines of Claude's): carts, dairy and shop are filmed, the eye going to each; no line of code was added for it.
 - **Taught:** the world's choice of times is a gift to the film: a slower part makes an emptiness last over four lines. And a line that speaks of what comes of a shut part means the lasting state, not the passing one.
 - **Not an invention:** it is a dope sheet filled by search. New for BIE: a proved run bent to the voice, one world for the film, the game and the reason.
-- **Limits:** no voice yet (a line's length is guessed); one heading of one book; the final player does not take this world yet; Navin has not judged it.
+- **In the final player too:** a shot with `ghatna` is played on the same diary, laid on the voice's own lengths and on the moment the voice says each word (`samay`), with the same drawing code. `film_look` on the 21 lines of k5 (128 s): no fault but four stretches of 3.5 to 6.5 s in which too little moves, the longest under the roller-coaster line, which is not of this world.
+- **Limits:** no voice made yet for it (a line's length is guessed); one heading of one book; no film stage writes such a shot yet; Navin has not judged it.

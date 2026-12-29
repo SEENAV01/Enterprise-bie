@@ -180,6 +180,10 @@ def with_libs(page: str, data: dict) -> str:
     from . import film_bridge
     if film_bridge.needs_bridge(data):            # BIE's toolbox blocks (a graph from its equation ...): Raasta 2a
         code.append(film_bridge.code())
+    kinds = [s["ghatna"]["g"]["duniya"] for s in data.get("shots") or [] if s.get("ghatna")]
+    if kinds:                                     # a chain's world, drawn by its game's own stage
+        from . import ghatna_film
+        code.append(ghatna_film.code(kinds))
     return page.replace(LIB_MARK, "\n".join(code), 1) if LIB_MARK in page else page
 
 

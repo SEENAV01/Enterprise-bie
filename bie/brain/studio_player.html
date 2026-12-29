@@ -1091,7 +1091,7 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
 
-function tick(now){camStep(now);edgeCut(now);stageStep(now);thingsStep(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
+function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thingsStep(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
@@ -1360,6 +1360,17 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
   load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
+// A CHAIN'S WORLD (bie/brain/ghatna_film.py, 29 December 2026): the shot is played on the diary its game is played on. Which moment of the world stands
+// at which second of the voice was worked out when the film was built; the eye's way, the names and the marks too. It lies over the picture, under what is written.
+let GH=null;
+function ghatnaBuild(s){GH=null;const q=s.ghatna;if(!q||!window.GHATNA_FILM)return;const c=el('canvas','mstage'),w=$('world'),first=w.querySelector('svg.wsvg');first?w.insertBefore(c,first):w.appendChild(c);
+  GH={s,c,G:window.GHATNA_FILM(q.g,q.film,{tasveer:{[q.g.manch.tasveer]:s.img||''},saaman:F.ghatna_saaman||{}}),voice:[],k:0,v0:0,start:performance.now(),held:null,last:0,ho:false};
+  let acc=0;s.sentences.forEach(t=>{GH.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});const my=GH;my.G.M.taiyaar.then(()=>{my.ho=true;});}
+function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start=performance.now();GH.held=null;}
+function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
+  if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
+  const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
+  GH.G.paint(C.getContext('2d'),W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;}
 function stageLine(k){if(!MS)return;MS.k=k;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
 // the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
 // the film is stopped
@@ -1873,7 +1884,7 @@ function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage')
   else if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
-  aliveLayer(s);deepLayer(s);worldLayers();thingsBuild(s);if(s.type==='diagram')textLayer();sideLayers(s);MK.fill($('key'),s.key||'');MK.fill($('sc'),s.title||'');recall(i);lastBuilt=i;}
+  aliveLayer(s);deepLayer(s);worldLayers();thingsBuild(s);ghatnaBuild(s);if(s.type==='diagram')textLayer();sideLayers(s);MK.fill($('key'),s.key||'');MK.fill($('sc'),s.title||'');recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 // the place name never runs under the subtitle (job k17: "Mitochondria (cutaway) › Mitochondria (cutaway) paas se" sat
@@ -1950,7 +1961,7 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
 // electrons ran under a question and the term lines; Navin, 9 December 2026: "jaise electron ka flow")
 let HUSH=null;
 function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/350):Math.min(1,(now-HUSH.t)/500);}
-function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;if(MS&&MS.s===s)stageLine(k);labelRound++;retireLabels();
+function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;if(MS&&MS.s===s)stageLine(k);if(GH&&GH.s===s)ghatnaLine(k);labelRound++;retireLabels();
   {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   whyFor(t);MK.fill($('sub'),t.en||t.text);pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);

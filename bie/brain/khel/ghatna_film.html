@@ -19,6 +19,20 @@
 <canvas id="duniya" role="img" aria-label=""></canvas><div id="kicker"></div><div id="kami" hidden></div><div id="line" role="status"></div>
 <div id="patti"><button id="chalao" type="button" aria-label="Chalao">▶</button><input id="samay" type="range" min="0" max="1000" value="0" step="1" aria-label="Film ka samay"></div>
 <script>window.PACK = /*__PACK__*/null;</script>
-<script>/*__STAGE__*/</script>
 <script>/*__JS__*/</script>
+<script>
+(() => {
+  const PACK = window.PACK, F = PACK.film, $ = id => document.getElementById(id), cv = $('duniya'), c = cv.getContext('2d'), G = window.GHATNA_FILM(PACK.khel[0], F, PACK), END = F.lines[F.lines.length - 1].b;
+  let W = 0, H = 0, D = 1, f = 0, play = false, last = performance.now(), line = -1; const t0 = last, low = () => $('line').getBoundingClientRect().top;
+  function paint(now, cut) { G.paint(c, W, H, D, f, play ? f : (now - t0) / 1000, low(), cut ? null : (now - last) / 1000); last = now; $('samay').value = Math.round(f / END * 1000);
+    let n = F.lines.findIndex(x => f < x.b); if (n < 0) n = F.lines.length - 1; if (n !== line) { line = n; const L = F.lines[n], no = F.baaki.filter(b => b.n === L.n && b.point === L.point); $('line').textContent = L.bol; $('kami').hidden = !no.length; $('kami').textContent = no.length ? 'Is duniya mein nahi: ' + no.map(b => b.shabd).join(', ') : ''; } }
+  function naap() { D = Math.min(devicePixelRatio || 1, 1.6); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+  function chalo(on) { if (on && f > END - .05) f = 0; play = on; $('chalao').textContent = play ? '❚❚' : '▶'; $('chalao').setAttribute('aria-label', play ? 'Roko' : 'Chalao'); }
+  let cut = false; function tick(now) { if (play) { f = Math.min(END, f + Math.min(.1, (now - last) / 1000)); if (f >= END) chalo(false); } paint(now, cut); cut = false; requestAnimationFrame(tick); }
+  addEventListener('resize', naap); $('chalao').onclick = cv.onclick = () => chalo(!play); $('samay').oninput = () => { f = $('samay').value / 1000 * END; cut = true; }; addEventListener('keydown', e => { if (e.key === ' ' && e.target === document.body) { e.preventDefault(); chalo(!play); } });
+  $('kicker').textContent = PACK.kicker; cv.setAttribute('aria-label', F.naam); document.title = F.naam;
+  const at = () => G.duniya(f); window.FILM = {END, duniya: G.duniya, jao(x) { f = x; chalo(false); paint(performance.now(), true); return {f, ...at()}; }, kahan(n) { const w = at(), b = G.M.nagBox(n, G.kaal(w.r), w.t); return b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }, dabba: id => { const w = at(); return G.M.box(id, G.kaal(w.r), w.t); }};
+  naap(); G.M.taiyaar.then(() => requestAnimationFrame(tick));
+})();
+</script>
 </body></html>

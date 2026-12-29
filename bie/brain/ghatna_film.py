@@ -335,17 +335,19 @@ def ginti(film: dict) -> dict:
     return {"lines": len(film["lines"]), "poori": poori, "aadhi": sum(any(v) for v in by.values()) - poori, "nahi": sum(not any(v) for v in by.values())}
 
 
-def banao(p: dict, lines: list, *, sec: dict | None = None) -> dict:
-    """The film as data. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken."""
+def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None) -> dict:
+    """The film as data. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
+    the second of its line at which the voice says a word (None: it does not)."""
     p = gk.ek_ling(p)
     model = ghatna.se_parchi(p)
     naam = Naam(p, model)
     known = gawaah(p, model, naam, lines)
-    when, asks = samay(lines, sec), []
+    when, asks = when or samay(lines, sec), []
     for i, line in enumerate(lines):
         a, b = when[i]
         for ask in maang(p, model, naam, line):
-            asks.append({**ask, "n": i, "kab": round(a + ask["u"] * (b - a - 0.4), 2), "ant": b})
+            at = kab(i, ask["shabd"]) if kab else None
+            asks.append({**ask, "n": i, "kab": round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2), "ant": b})
     parts, shut = [[]], None                                         # a part that is shut or opened begins another run
     for i, ask in enumerate(asks):
         if ask["kya"] in ("band", "kholo") and (ask["hissa"] == shut) == (ask["kya"] == "band"):       # it is shut already, or was never shut
@@ -453,15 +455,44 @@ def jaanch(film: dict, model: dict) -> list:
     return out
 
 
-def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
-    """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
+def _khel(p: dict, film: dict, world: dict | None) -> dict:
+    """The game's data with the film's own runs on it: what the stage draws."""
     game = gk.banao(p, kitne=1)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
     game["manch"] = gk.manch(game, world)
+    return {k: v for k, v in game.items() if k != "kadam"}
+
+
+def code(kinds) -> str:
+    """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
+    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
+
+
+def for_player(row: dict, sentences: list) -> dict:
+    """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's]}; ``sentences`` carry their
+    voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
+    when, t = [], 0.0
+    for s in sentences:
+        when.append((round(t, 2), round(t + float(s["dur"]), 2)))
+        t += float(s["dur"]) + float(s.get("after") if s.get("after") is not None else 0.45)
+    p = row["parchi"]
+    lines = [{"point": row.get("point") or p.get("point"), "n": i + 1, "bol": str(s["text"]), "pal": pal or []} for i, (s, pal) in enumerate(zip(sentences, row["pal"]))]
+
+    def kab(i, word):
+        text, long = sentences[i]["text"], float(sentences[i]["dur"])
+        at = str(text).lower().find(str(word or "").lower()) if word else -1
+        return None if at < 0 else min(long - 0.3, text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long)
+    film = banao(p, lines, when=when, kab=kab)
+    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki")}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p)))}
+
+
+def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
+    """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
+    game = _khel(p, film, world)
     lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki")}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
-    fill = {"/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", f"ghatna_{game['duniya']}")), "/*__JS__*/": (KHEL / "ghatna_film.js").read_text(encoding="utf-8"),
-            "/*__PACK__*/null": json.dumps({"khel": [{k: v for k, v in game.items() if k != "kadam"}], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+    fill = {"/*__JS__*/": code([game["duniya"]]),
+            "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:
             raise gk.KhelError(f"the page has no place {mark}")
