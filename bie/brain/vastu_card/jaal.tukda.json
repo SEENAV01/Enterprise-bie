@@ -10,7 +10,8 @@
  "ghar": "tasveer",
  "taar": [
   "ax",
-  "ay"
+  "ay",
+  "an"
  ],
  "maan": {
   "x": {
@@ -100,6 +101,19 @@
    "type": "color",
    "default": "gold",
    "kya": "its colour"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its number is written under its name (1) or not (0)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 8,
+   "kya": "that number's unit"
   }
  },
  "banao": [
@@ -181,6 +195,16 @@
    ],
    "size": "aks",
    "rang": "white"
+  },
+  {
+   "kab": "ank",
+   "text": "{an(u)|0} {ikai}",
+   "at": [
+    "x + nx",
+    "y + ny + aks * 1.25"
+   ],
+   "size": "aks * 1.15",
+   "rang": "rang"
   }
  ],
  "jagah": {

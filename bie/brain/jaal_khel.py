@@ -1,0 +1,163 @@
+"""A game made from one thing of many pieces: change it, guess, run both worlds together, then why (29 December 2026).
+
+The child sees the thing as it is, once. Then one thing about it is changed (the string is pulled tighter, its far end is let free, the
+push is greater), and is asked what will be different. Nothing answers yet, not even "wrong": the changed world runs beside the old one,
+which goes pale, on one clock and one scale, and the child sees. Only after that is it said who was right, and why; to a wrong choice, why
+that very idea fails. (Another AI's fifteenth task told the reason as soon as the child had touched a choice, and offered the run after
+it: there was nothing left to look for.)
+
+Which choice is right is never written: ``jaal.sawaal`` runs both worlds and reads it. A form (``bie.jaal-khel/1``) is:
+``model`` (``saancha/jaal``), ``dikhao`` (``jaal_drishya``, one step), ``naam``, ``pehle`` (what is said of the first run), and ``sawaal``, each
+{"badlo": {path: value}, "kya": "Dori aur kas di", "poochho": the question, "puch": what is read of both runs, "vikalp": {"kam" | "wahi" |
+"zyada" | "ulta": the choice in words}, "wajah": why it is so, "galat": {each other choice: why not}, "roop": how the changed thing looks,
+where that is seen (a heavier string is thicker)}. When it is the speed that is asked, both runs stop as the faster one gets to the far end, so
+that what is left on the screen is the answer.
+
+What code proves before a child sees it: the right answer is among the choices, every wrong one has its own reason, no choice's words nor
+the question tell the answer, and the two runs can be told apart by the eye (or, when nothing changes, lie on each other). No AI is asked."""
+from __future__ import annotations
+
+import json
+from copy import deepcopy
+from pathlib import Path
+
+from . import jaal_drishya as jd
+from . import khel_duniya, vastu
+from .saancha import jaal
+
+KHEL = Path(__file__).resolve().parent / "khel"
+SCHEMA = "bie.jaal-khel/1"
+FARQ = 3.0                           # of 100: at some moment the two runs must be this far apart to be told apart
+FEEKA = {"dori": {"rang": "#8fa5b5", "reshe": "#c3d2dc", "mota": 0.45, "aaraam": 0}, "parat": {"rang": "#8fa5b5"}}      # the world as it was, gone pale
+
+
+class KhelError(ValueError):
+    """No fair ask can be made of this, and why."""
+
+
+def _duniya(form: dict, model: dict, k: float | None, look: dict) -> dict:
+    how = dict(deepcopy(form["dikhao"]), **look)
+    if k:
+        how["bada"] = {"k": k}
+    return jd.drishya(model, how, form.get("world") or {}, jaancho=False)
+
+
+def _tak(form: dict, new: dict, puch: dict) -> dict:
+    """The one step of the two runs: to the end, or, when a speed is asked, to where the faster has all but gone the whole way."""
+    step = dict(form["dikhao"]["kadam"][0])
+    if puch.get("kya") == "raftaar":
+        far = 0.8 * new["hisse"][-1]["tak"]
+        reach = []
+        for m in (form["model"], new):
+            try:
+                reach.append(jaal.nikalo(jaal.chalao(m), {"kya": "pahunch", "kahan": far})["value"])
+            except jaal.Galat:
+                pass
+        if reach:
+            push = max([e.get("der") or 0 for e in new["sire"]])
+            step["tak"] = min(float(step["tak"]), min(reach) + push / 3)
+    return {"kadam": [step]}
+
+
+def _hat(kahan: dict, y: float) -> dict:
+    return {a: [x, h + y] for a, (x, h) in kahan.items()}
+
+
+def _farq(a: dict, b: dict, roop: str) -> float:
+    """How far apart the two runs come, at any moment, on the picture: a line by its bits, a way of bits by where it is crowded most."""
+    p, q = (next(x for x in w["cheezein"] if x["card"] == jd.ROOP[roop]) for w in (a, b))
+    m, n = (vastu.taar(x["taar"]["kh"]) for x in (p, q))
+    U = p["taar"]["kh"]["t"][1]
+    if roop == "parat":
+        way = abs(p["maan"]["x2"] - p["maan"]["x1"])
+        out = 0.0
+        for j in range(61):
+            A, B = ([abs(f(i / 60, U * j / 60)) for i in range(61)] for f in (m, n))
+            if min(max(A), max(B)) > 0.5 * p["taar"]["kh"]["k"] * 9999:
+                out = max(out, abs(A.index(max(A)) - B.index(max(B))) / 60 * way)
+        return out
+    return max(abs(p["maan"]["k"] * m(i / 40, U * j / 60) - q["maan"]["k"] * n(i / 40, U * j / 60)) for i in range(41) for j in range(61))
+
+
+def problems(form: dict) -> list:
+    """Every reason not to give this to a child."""
+    out = [] if form.get("schema") == SCHEMA else [f"schema: {SCHEMA}"]
+    look = form.get("dikhao") or {}
+    if look.get("roop") not in FEEKA:
+        return out + [f"dikhao: roop: a game of two worlds is made of {' or '.join(FEEKA)}, not yet of {look.get('roop')!r}"]
+    if len(look.get("kadam") or []) != 1:
+        return out + ["dikhao: kadam: one step, the whole run"]
+    out += [f"model: {x}" for x in jaal.jaanch(form.get("model") or {})]
+    if out:
+        return out
+    if not form.get("sawaal"):
+        return ["sawaal: at least one change to ask about"]
+    base = _duniya(form, form["model"], None, {})
+    k = next(x for x in base["cheezein"] if x["card"] == jd.ROOP[look["roop"]])["maan"]["k"]
+    for i, q in enumerate(form["sawaal"], 1):
+        who = f"sawaal {i}"
+        gone = [x for x in ("badlo", "kya", "poochho", "puch", "vikalp", "wajah", "galat") if not q.get(x)]
+        if gone:
+            out.append(f"{who}: {', '.join(gone)} missing")
+            continue
+        try:
+            new = jaal.agar(form["model"], q["badlo"])
+            bad = jaal.jaanch(new)
+            if bad:
+                out.append(f"{who}: the changed thing: {bad[0]}")
+                continue
+            sahi = jaal.sawaal(form["model"], q["badlo"], q["puch"])["sahi"]
+        except jaal.Galat as exc:
+            out.append(f"{who}: {exc}")
+            continue
+        if sahi not in q["vikalp"] or len(q["vikalp"]) < 2:
+            out.append(f"{who}: what happens is {sahi!r}, and that is not among the choices ({', '.join(q['vikalp'])})")
+            continue
+        out += [f"{who}: galat: no reason for {x!r} ({q['vikalp'][x]})" for x in q["vikalp"] if x != sahi and not str(q["galat"].get(x) or "").strip()]
+        words = lambda s: {w for w in str(s).lower().replace(",", " ").replace(".", " ").replace("?", " ").split() if len(w) > 3}
+        told = words(q["vikalp"][sahi]) & (words(q["kya"]) - set().union(*[words(v) for x, v in q["vikalp"].items() if x != sahi]))
+        if told:
+            out.append(f"{who}: the change's own words say the answer ({', '.join(sorted(told))})")
+        end = _tak(form, new, q["puch"])
+        gap = _farq(_duniya(form, form["model"], k, end), _duniya(form, new, k, end), look["roop"])
+        if sahi != "wahi" and gap < FARQ:
+            out.append(f"{who}: the two runs are at most {gap:.1f} of 100 apart; the child could not see it")
+    return out
+
+
+def banao(form: dict) -> dict:
+    """The whole game as data. KhelError with every reason when it is not fit for a child."""
+    found = problems(form)
+    if found:
+        raise KhelError("; ".join(found[:6]))
+    look = form["dikhao"]
+    roop, U = look["roop"], float(look["kadam"][0].get("der") or 8)
+    base = _duniya(form, form["model"], None, {})
+    thing = next(x for x in base["cheezein"] if x["card"] == jd.ROOP[roop])
+    k, runs, kadam = thing["maan"]["k"], {"": vastu.for_player({"cheezein": base["cheezein"]})}, [{"kism": "dekho", "bol": str(form.get("pehle") or "")}]
+    for i, q in enumerate(form["sawaal"], 1):
+        new = jaal.agar(form["model"], q["badlo"])
+        apart = {"kahan": _hat(look["kahan"], -100 * (float(look.get("mota") or 12) + 4.5) / vastu.HIGH)} if roop == "parat" else {}       # a way of bits over another is a crowd: the old world stands above
+        end = _tak(form, new, q["puch"])
+        old = _duniya(form, form["model"], k, dict(apart, nishaan={}, **end))["cheezein"]
+        seen = dict(q.get("roop") or {})
+        now = _duniya(form, new, k, dict(end, **dict(seen, nishaan=dict(look.get("nishaan") or {}, **(seen.get("nishaan") or {})))))["cheezein"]
+        old = [dict(x, naam="Pehle", maan=dict(x["maan"], **FEEKA[roop])) for x in old if x["card"] == jd.ROOP[roop]]
+        runs[f"q{i}"] = vastu.for_player({"cheezein": [now[0], *old, *now[1:]]})
+        kadam.append({"kism": "badlo", "run": f"q{i}", "sahi": jaal.sawaal(form["model"], q["badlo"], q["puch"])["sahi"],
+                      **{x: q[x] for x in ("kya", "poochho", "vikalp", "wajah", "galat")}})
+    return {"schema": SCHEMA, "naam": str(form.get("naam") or ""), "tasveer": (form.get("world") or {}).get("picture") or "", "ghadi": jd.GHADI, "U": U, "runs": runs, "kadam": kadam}
+
+
+def page(khel: list, tasveeren: dict, out: Path, kicker: str = "", hisse: dict | None = None) -> dict:
+    """The playable page; ``tasveeren``: {picture id: a data: address}; ``hisse``: {a cut part's name: its address} (``dhakka``)."""
+    ids = {x["card"] for k in khel for run in k["runs"].values() for x in run}
+    html = (KHEL / "khel_duniya.html").read_text(encoding="utf-8")
+    fill = {"/*__ENGINE__*/": khel_duniya.engine_js(), "/*__JS__*/": (KHEL / "jaal_khel.js").read_text(encoding="utf-8"),
+            "/*__PACK__*/null": json.dumps({"khel": khel, "cards": vastu.cards_of(ids), "tasveer": {k["tasveer"]: tasveeren[k["tasveer"]] for k in khel if k["tasveer"]}, "hisse": hisse or {}, "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+    for mark, said in fill.items():
+        if html.count(mark) != 1:
+            raise KhelError(f"the page has no place {mark}")
+        html = html.replace(mark, said)
+    Path(out).write_text(html, encoding="utf-8")
+    return {"kadam": [k["kism"] for g in khel for k in g["kadam"]], "size": len(html)}

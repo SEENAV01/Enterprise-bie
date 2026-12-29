@@ -118,7 +118,7 @@
     "v": "clamp((kh(s, u) - kam) / (zyada - kam), 0, 1)",
     "q": "agar(s < jod, h1, h2) / 2"
    },
-   "op": "0.62 * (1 - v) * (1 - v)",
+   "op": "0.3 * (1 - v) * (1 - v)",
    "milao": "multiply",
    "bhara": 1,
    "rang": "thanda",

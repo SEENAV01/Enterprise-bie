@@ -101,11 +101,11 @@ def jeevit(film: str, title: str, got: dict, tasveer: str) -> dict:
             "lines": [{"n": i, "text": k["bol"], "duniya": name, "ms": k["ms"], "badlo": [dict(b, at=0) for b in k["badlo"]], "nishaan": [], "why": []} for i, k in enumerate(got["kadam"], 1)]}
 
 
-def page(films: list, title: str = "Kachcha film", note: str = "") -> str:
-    """The whole page, with everything it needs in it."""
+def page(films: list, title: str = "Kachcha film", note: str = "", hisse: dict | None = None) -> str:
+    """The whole page, with everything it needs in it; ``hisse``: {a part cut from a picture: its data: address} (``jaal.dhakka``)."""
     from bie.brain import vastu
     ids = sorted({x["card"] for f in films for w in f["duniya"].values() for x in w})
-    data = json.dumps({"vastu": vastu.cards_of(ids), "films": films, "note": note}, ensure_ascii=False).replace("<", "\\u003c")
+    data = json.dumps({"vastu": vastu.cards_of(ids), "films": films, "note": note, "hisse": hisse or {}}, ensure_ascii=False).replace("<", "\\u003c")
     return PAGE.replace("@@TITLE@@", title).replace("@@HIGH@@", str(vastu.HIGH)).replace("@@CODE@@", player_code()).replace("@@DATA@@", data)
 
 
@@ -138,7 +138,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-of
 <footer><button id="prev">Pichhli</button><button id="play">Chalao</button><button id="next">Agli</button><small id="note"></small></footer>
 <script type="application/json" id="data">@@DATA@@</script>
 <script>
-const F=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),wsvg=$('wsvg'),NS='http://www.w3.org/2000/svg';
+const F=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),wsvg=$('wsvg'),NS='http://www.w3.org/2000/svg';window.HISSE=F.hisse||{};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,dreamEvent=()=>{};let si=0;F.shots=[];
 function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function mixHex(a,b,u){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*u).toString(16).padStart(2,'0')).join('');}

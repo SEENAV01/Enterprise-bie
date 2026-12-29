@@ -11,7 +11,10 @@ does: all that is worked out here.
 - ``kahan``: where it is, {"se": [x, y], "tak": [x, y]} in percent of the picture's sides, or the name of a place on the picture's map (its
   length from left to right); ``mota``: how thick or wide there (a rod: one number for each of its stretches); ``tal``: the bed under
   the water, [[x, y], ...] in percent, or a place's name;
-- ``nishaan``: {a nishaan of the model: {"naam": what is written, "rang", "nx", "ny"}}: the bits that are watched;
+- ``nishaan``: {a nishaan of the model: {"naam": what is written, "rang", "nx", "ny", "ank": its unit}}: the bits that are watched; ``ank``
+  writes the number too, and is refused when the number rests on one BIE chose (``jaal.likh_sakte``);
+- ``dhakka``: {"hissa": the name of the part of the picture that pushes the first end, cut out, "box": [x, y, w, h] in percent}: it moves with
+  that end, so the cause is seen in the moment of its effect;
 - ``kadam``: the steps, each {"tak": the model's moment it runs to, "der": seconds on the screen, "bol": the line said, "kahe": {who:
   what it does}}; who is a nishaan or "lehar" (the wave itself), what is one of ``KARE``. Code looks whether it is so: another AI's
   page said a bit went to and fro while it went up and down (its fifteenth task), and said a thing moved that stood (its fourteenth).
@@ -147,9 +150,15 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
             if b > a:
                 bed += [[round(a, 6), round(p, 3), round((q - p) / (b - a), 4)], [round(b, 6), round(q, 3), round((q - p) / (b - a), 4)]]
         taar["tal"] = bed
-    if dikhao.get("rang") and roop != "taap":
-        maan["rang"] = dikhao["rang"]
+    maan.update({x: dikhao[x] for x in (("rang", "reshe") if roop == "dori" else ("rang",)) if dikhao.get(x) and roop != "taap"})
     out.append({"naam": dikhao.get("naam") or model.get("naam") or "Cheez", "card": ROOP[roop], "x": 0, "y": 0, "taar": taar, "maan": maan, "jod": {"u": clock}})
+    if dikhao.get("dhakka"):
+        if roop not in ("dori", "parat"):
+            raise Galat("dhakka: what pushes is shown for a line or a way of bits")
+        d, end = dikhao["dhakka"], lambda u: k * run.u_par(0.0, samay.t(u))
+        way = (ex, ey) if roop == "parat" else (ey, -ex)
+        out.append({"naam": "Dhakka", "card": "jaal.dhakka", "x": 0, "y": 0, "jod": {"u": clock}, "taar": {"ax": _dhaaga(lambda u: way[0] * end(u), samay.U, 30), "ay": _dhaaga(lambda u: way[1] * end(u), samay.U, 30)},
+                    "maan": {"hissa": str(d["hissa"]), "x": float(d["box"][0]), "y": float(d["box"][1]) * vastu.HIGH / 100, "w": float(d["box"][2]), "h": float(d["box"][3]) * vastu.HIGH / 100}})
     marks, chalan = dikhao.get("nishaan") or {}, {}
     for name, how in marks.items():
         if name not in (model.get("nishaan") or {}):
@@ -167,9 +176,14 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
         ax, ay = (lambda u, a=along, b=across: ex * a(u) + ey * b(u)), (lambda u, a=along, b=across: ey * a(u) - ex * b(u))
         chalan[name] = (ax, ay, (lambda u, s=s: field(s, u)) if roop == "taap" else None)
         way = {"dori": (ey, -ex), "parat": (ex, ey)}.get(roop, (0, 0))
-        out.append({"naam": how.get("naam") or name, "card": "jaal.tukda", "x": 0, "y": 0, "jod": {"u": clock}, "taar": {"ax": _dhaaga(ax, samay.U), "ay": _dhaaga(ay, samay.U)},
+        likha = {}
+        if how.get("ank"):
+            if roop != "taap" or not all(jaal.likh_sakte(model, {"kya": "matra", "kahan": name, "t": model["T"] * f}) for f in (0.25, 0.5, 1)):
+                raise Galat(f"nishaan {name}: ank: its number rests on one that was chosen, so it is not written")
+            likha = {"an": _dhaaga(lambda u, s=s: field(s, u), samay.U)}
+        out.append({"naam": how.get("naam") or name, "card": "jaal.tukda", "x": 0, "y": 0, "jod": {"u": clock}, "taar": {"ax": _dhaaga(ax, samay.U), "ay": _dhaaga(ay, samay.U), **likha},
                     "maan": {"x": round(x1 + (x2 - x1) * s, 3), "y": round(y1 + (y2 - y1) * s, 3), "wx": round(way[0], 4), "wy": round(way[1], 4), "peeche": {"paani": float(how.get("peeche", 6))}.get(roop, 0.0),
-                             "naam": str(how.get("naam") or ""), **{k_: how[k_] for k_ in ("rang", "nx", "ny", "aks", "r") if k_ in how}}})
+                             "naam": str(how.get("naam") or ""), **({"ank": 1, "ikai": str(how["ank"])} if likha else {}), **{k_: how[k_] for k_ in ("rang", "nx", "ny", "aks", "r") if k_ in how}}})
     vastu.things({"cheezein": out})
     told = khabar(net, chalan, samay, dikhao, k, (x1, y1, ex, ey, lamb), roop)
     faults = _kahe_galat(dikhao["kadam"], told) if jaancho else []
@@ -179,6 +193,20 @@ def drishya(model: dict, dikhao: dict, world: dict | None = None, *, jaancho: bo
     unit = lamb / L
     return {"tasveer": (world or {}).get("picture"), "cheezein": out, "kadam": kadam, "khabar": told,
             "bada": {} if roop == "taap" else {"across" if roop in ("dori", "paani") else "along": round(k / unit, 1), **({"along": round(aage / unit, 1)} if roop == "paani" else {})}}
+
+
+DORI_RANG = (("#c79a5b", "#f6e2bd"), ("#8e1f2f", "#ffc9a8"), ("#1f5fa8", "#cfe6ff"), ("#f0ece0", "#a89c86"), ("#1d6b3f", "#cdeeb4"))      # a rope and its strands
+
+
+def dori_ka_rang(image, kahan: dict) -> dict:
+    """The rope that stands out most from the picture behind it, along its whole way: a brown one on a brown wall was not seen."""
+    im = image.convert("RGB").resize((200, 112))
+    (x1, y1), (x2, y2) = kahan["se"], kahan["tak"]
+    behind = [im.getpixel((min(199, max(0, round(2 * (x1 + (x2 - x1) * i / 40)))), min(111, max(0, round(1.12 * (y1 + (y2 - y1) * i / 40 + d)))))) for i in range(41) for d in (-12, -4, 4, 12)]
+    look = lambda p: (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2], 0.6 * (p[0] - p[2]), 0.6 * (p[1] - p[0]))
+    far = lambda c: sum(sum((a - b) ** 2 for a, b in zip(look(p), look(tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))))) ** 0.5 for p in behind)
+    rang, reshe = max(DORI_RANG, key=lambda row: far(row[0]))
+    return {"rang": rang, "reshe": reshe}
 
 
 # ---- what each one does, and whether the words say so ----------------------------------------------------------------

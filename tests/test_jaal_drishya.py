@@ -120,6 +120,34 @@ class OnThePicture(unittest.TestCase):
                 jd.drishya(model, look)
             self.assertIn(word, str(caught.exception))
 
+    def test_the_hand_goes_with_the_end_it_holds(self):
+        model, look = dori()
+        look["dhakka"] = {"hissa": "haath", "box": [0, 43, 21, 15]}
+        got = jd.drishya(model, look)
+        for u in (0.0, 1.0, 1.4, 5.0):
+            drawn = painted(got, u)
+            hand, line = drawn["Dhakka"][0], drawn["Dori"][2]["at"]
+            self.assertEqual(hand["src"], "haath")
+            self.assertAlmostEqual(hand["at"][1] - 0.43 * vastu.HIGH, line[1] - 0.5 * vastu.HIGH, delta=0.25)
+        with self.assertRaises(jd.Galat):
+            jd.drishya(rod()[0], dict(rod()[1], dhakka=look["dhakka"]))
+
+    def test_a_number_is_written_only_when_nothing_under_it_was_chosen(self):
+        model, look = rod()
+        look["nishaan"] = {"jod": {"naam": "Jod", "ank": "°C"}}
+        got = jd.drishya(model, look)
+        said = [p["text"] for p in painted(got, 6)["Jod"] if p["kind"] == "text"]
+        self.assertEqual(said, ["Jod", "44 °C"])
+        with self.assertRaises(jd.Galat) as caught:
+            jd.drishya(dict(model, chuna=["hisse.0.garmi_m3"]), look)
+        self.assertIn("chosen", str(caught.exception))
+
+    def test_the_rope_is_not_the_colour_of_the_wall(self):
+        from PIL import Image
+        for wall in ((200, 150, 90), (30, 60, 110), (240, 235, 220), (40, 90, 50), (120, 40, 40)):
+            rang = jd.dori_ka_rang(Image.new("RGB", (400, 225), wall), {"se": [10, 50], "tak": [90, 50]})["rang"]
+            self.assertGreater(sum(abs(a - int(rang[i:i + 2], 16)) for a, i in zip(wall, (1, 3, 5))), 150, (wall, rang))
+
     def test_a_place_is_taken_from_the_pictures_own_map(self):
         model, look = dori()
         world = {"picture": "aangan", "areas": [{"name": "dori ki jagah", "at": [50, 50], "poly": [[10, 48], [90, 48], [90, 52], [10, 52]]}]}

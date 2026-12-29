@@ -12,7 +12,8 @@ card by name, so a new thing needs a new file and no new code:
 - ``maan``: the properties code can change, each with a type, a default and limits (as ``saanche.py``'s manifest);
 - ``banao``: what is drawn, in order: line, rect, circle, poly, curve, text, tasveer (a picture of its own from
   ``vastu_card/tasveer/``: a real dial under code's needle) and khulna (one picture of a thing standing open, a stoma, a
-  valve, which code closes and opens by moving its two walls; the way is Astra's route A of 27 December 2026, written
+  valve, which code closes and opens by moving its two walls; "@hissa" in place of a picture's name is a part cut from the very
+  picture the thing stands on, named by its property ``hissa`` and brought by the page; the way is Astra's route A of 27 December 2026, written
   again for BIE's player), every number a small expression of the properties
   ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
 - ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
@@ -450,7 +451,7 @@ def card_problems(card: dict) -> list:
     for piece in card.get("banao") or []:
         if len([k for k in piece if k in SHAPES]) != 1:
             out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
-        elif ("tasveer" in piece or "khulna" in piece) and not picture(piece.get("tasveer") or piece["khulna"]):
+        elif ("tasveer" in piece or "khulna" in piece) and not str(piece.get("tasveer")).startswith("@") and not picture(piece.get("tasveer") or piece["khulna"]):
             out.append(f"no picture {(piece.get('tasveer') or piece['khulna'])!r} in vastu_card/tasveer with where it came from")
         elif "khulna" in piece and len(walls(piece["khulna"]).get("openings") or []) != \
                 (len(piece["kitna"]) if isinstance(piece.get("kitna"), list) else 1):
@@ -573,7 +574,7 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
             if kind in ("line", "rect", "circle"):
                 got["at"] = [value(x, e) for x in piece[kind]]
             elif kind in ("tasveer", "khulna"):
-                got["at"], got["src"] = [value(x, e) for x in piece["box"]], piece[kind]
+                got["at"], got["src"] = [value(x, e) for x in piece["box"]], str(e.get(piece[kind][1:]) or "") if piece[kind].startswith("@") else piece[kind]
                 if kind == "khulna":                     # 1 as open as its picture, 0 closed; one number for each opening
                     ask = piece["kitna"] if isinstance(piece["kitna"], list) else [piece["kitna"]]
                     got["khula"] = [max(0.0, min(1.0, value(x, e))) for x in ask]
@@ -1039,7 +1040,7 @@ def cards_of(ids) -> dict:
         if i not in lib:
             continue
         out[i] = {k: lib[i][k] for k in keep if k in lib[i]}
-        mine = {p.get("tasveer") or p.get("khulna") for p in lib[i]["banao"]} - {None}
+        mine = {n for n in (p.get("tasveer") or p.get("khulna") for p in lib[i]["banao"]) if n and not n.startswith("@")}
         if mine:
             out[i]["tasveer"] = {n: "data:image/webp;base64," + base64.b64encode(picture(n).read_bytes()).decode() for n in sorted(mine)}
             open_ones = {p["khulna"] for p in lib[i]["banao"] if "khulna" in p}

@@ -1716,7 +1716,7 @@ function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?
   for(let i=0;i<n;i++){const e=Object.assign({},e0);if(D)e[D.i]=i;for(const k in p.mano||{})e[k]=thNum(p.mano[k],e);if('kab' in p&&!thNum(p.kab,e))continue;
     const op=Math.max(0,Math.min(1,thNum(p.op==null?1:p.op,e)));if(op<=0)continue;const kind=THS.find(k=>k in p),g={kind,op,rang:thColour(p.rang||'white',e)};
     if(kind==='poly')g.at=p.poly.flat().map(x=>thNum(x,e));
-    else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind];if(kind==='khulna')g.khula=[].concat(p.kitna).map(x=>Math.max(0,Math.min(1,thNum(x,e))));}
+    else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind][0]==='@'?String(e[p[kind].slice(1)]||''):p[kind];if(kind==='khulna')g.khula=[].concat(p.kitna).map(x=>Math.max(0,Math.min(1,thNum(x,e))));}
     else if(kind==='curve'){const c=p.curve,lo=thNum(c.se,e),hi=thNum(c.tak,e),m=Math.max(2,Math.min(200,Math.trunc(thNum(c.n==null?40:c.n,e))));g.at=[];
       for(let j=0;j<=m;j++){const s=Object.assign({},e,{[c.i||'u']:lo+(hi-lo)*j/m});g.at.push(thNum(c.x,s),thNum(c.y,s));}}
     else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if('tukde' in p){if(/[⟦⟬]/.test(g.text)){g.chinh=thTukde(g.text);g.text=thBina(g.text);}g.tukde=thTukde(g.text);g.roshan=Math.trunc(thNum(p.tukde,e)+.5);g.text=g.tukde.join(' ');g.roshan_rang=thColour(p.roshan_rang||'gold',e);}if(!g.text)continue;}
@@ -1733,7 +1733,7 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
     const a=q.at,c=THC[q.rang]||q.rang,A={};
     if(tag==='line'){A.x1=f(a[0]);A.y1=f(a[1]);A.x2=f(a[2]);A.y2=f(a[3]);}else if(tag==='rect'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.rx=f(q.gol||0);}
     else if(tag==='foreignObject'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));}
-    else if(tag==='image'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.href=(it.C.tasveer||{})[q.src]||'';A.preserveAspectRatio='none';}
+    else if(tag==='image'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.href=(it.C.tasveer||{})[q.src]||(window.HISSE||{})[q.src]||'';A.preserveAspectRatio='none';}
     else if(tag==='circle'){A.cx=f(a[0]);A.cy=f(a[1]);A.r=f(Math.max(0,a[2]));}
     else if(tag==='path'){let d='';for(let i=0;i<a.length;i+=2)d+=(i?'L':'M')+f(a[i])+' '+f(a[i+1]);A.d=d+(q.kind==='poly'?'Z':'');}
     else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const P=q.chinh||q.tukde,w=P.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';P.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);if(!q.chinh){s.textContent=x;return;}
