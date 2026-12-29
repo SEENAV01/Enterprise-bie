@@ -1309,6 +1309,27 @@ def _dhalaan(world: dict, name: str) -> float | None:
     return seen.get("dhalaan")
 
 
+DHALAAN = re.compile(r"(?i)\b(plus|minus|positive|negative|zero)\s+slope\b|\bslope\b((?:(?!\b(?:acceleration|velocity|displacement|a|v)\b)[^.;])*)")      # after "slope", up to where another quantity is spoken of
+DHALAAN_CHINH = re.compile(r"(?i)\b(plus|minus|positive|negative|zero)\b(?!\s+\d)")
+
+
+def dhalaan_ulta(world: dict, row: dict, moments: list, thi: dict) -> list:
+    """A line that says "shuru mein slope minus, phir zero, phir plus" of a tangent that has no such slope anywhere it goes on that line.
+    ``thi``: where each tangent stood when the line began."""
+    out = []
+    for c in dict.fromkeys(p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world and world[p["cheez"]]["card"]["id"] in CHORDS):
+        said = {kiski.CHINH[q.lower()] for p in row["pal"] if p.get("cheez") == c and p.get("kriya") != "mitna" for m in DHALAAN.finditer(f"{p.get('shabd') or ''}; {p.get('dikhe') or ''}") for q in ([m.group(1)] if m.group(1) else DHALAAN_CHINH.findall(m.group(2)))}
+        way = [*([thi[c]] if c in thi else []), *[float(p["tak"]["beech"]) for p in moments if p["cheez"] == c and "beech" in (p.get("tak") or {})]] or [float(world[c]["maan"]["beech"])]
+        if not said:
+            continue
+        lo, hi = min(way), max(way)
+        got = [s for s in (_dhalaan(dict(world, **{c: dict(world[c], maan=dict(world[c]["maan"], beech=lo + (hi - lo) * i / 8))}), c) for i in range(9 if hi > lo else 1)) if s is not None]
+        near = 0.02 * max(map(abs, got), default=0)
+        there = {1 for s in got if s > near} | {-1 for s in got if s < -near} | ({0} if any(abs(s) <= near for s in got) or got and min(got) < 0 < max(got) else set())
+        out += [f"{c}: slope {({1: 'plus', -1: 'minus', 0: 'zero'})[w]} is spoken of and it has none on this line: say whose curve it stands on, or ask for that motion" for w in sorted(said - there)] if got else []
+    return out
+
+
 def jod(world: dict, name: str, one: dict, aur: list) -> str | None:
     """The sum a moment counts up to, as it is written: "+12 − 6 = 6 m", "12 + 6 = 18 m". Its parts are what the moment shows, or the areas
     and bars that stand there; "" when another moment of the line writes it, None when no parts of it come to that number."""
@@ -1647,6 +1668,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
     whole = {k: dict(x["maan"]) for k, x in world.items() if x["card"]["id"] == "naap.graph"}
     for at_row, row in enumerate(rows):
         n, moments, paas_ko, bhare, khaali_ho = int(row["n"]), [], set(), {}, []
+        thi_ = {c: float(x["maan"]["beech"]) for c, x in world.items() if x["card"]["id"] in CHORDS and x["maan"].get("dikhe")}
         why = baaki.setdefault(n, [])
         gone = saaf(world, rows, at_row, list(points))
         gone += [k for k in ek_hi(world, row, gaye) if k not in gone]
@@ -1908,7 +1930,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 most = min(float(on_["x_tak"]), float(now["tak"]) if float(now["tak"]) > float(now[KHINCHE[card]]) else float(on_["x_tak"]))
                 since = float(world[name]["maan"]["tak"]) if world[name]["maan"].get("dikhe") and "tak" in tak and float(world[name]["maan"]["tak"]) < most else float(now[KHINCHE[card]])
                 alone_ = sum(x["card"]["id"] in kiski.VAKRA and x["maan"].get("dikhe", 0) and k != name for k, x in world.items()) == 0 and len({p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world and world[p["cheez"]]["card"]["id"] in kiski.VAKRA}) < 2
-                bad = kiski.ulta(card, now, max(since, float(on_["x_se"])), most, soch_film.kya_hai(on_.get("y_naam")), f"{one.get('dikhe') or ''}, {now.get('naam') or ''}", "" if not alone_ or re.search(r"(?i)\bhiss|\btak\b", str(one.get("dikhe") or "")) and "tak" not in tak else _apna_tukda(texts[n - 1], row.get("pal") or [], word))
+                bad = kiski.ulta(card, now, max(since, float(on_["x_se"])), most, soch_film.kya_hai(on_.get("y_naam")), f"{one.get('dikhe') or ''}, {now.get('naam') or ''}, {word}",      # "curve neeche aata hai" is the line's own way too (2.3e line 9 drew one that only rises)
+                                   "" if not alone_ or re.search(r"(?i)\bhiss|\btak\b", str(one.get("dikhe") or "")) and "tak" not in tak else _apna_tukda(texts[n - 1], row.get("pal") or [], word))
                 why += [f"{word!r}: {q}: {name} here is {owner.get(name) or 'the curve that was typed'}{chr(39) + 's motion' if owner.get(name) else ''}: say whose it is (kiska) on it in saamaan, or list another line" for q in bad]
                 if one.get("kiska") and owner.get(name) != one["kiska"]:
                     why.append(f"{word!r}: {one['kiska']}'s line is meant and {name} here is {owner.get(name) or 'nobody'}'s: list that line too")
@@ -2163,6 +2186,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 vastu.change(world, c, {"maan": gone_[0]})
         moments += ek_pal.saath(world, moments, owner, model, abhi, lambda k, m: vastu.change(world, k, m), lambda v: any(abs(abs(v) - q) < 1e-9 for q in aage) and not any(abs(abs(v) - q) < 1e-9 for q in kahe), str((texts[n - 1].split() or [""])[0]).strip(".,;:?!'’‘"))
         why += [f"{word_!r}: {c} is zero long and nobody says zero: give its value in tak" for word_, c in khaali_ho if not float(world[c]["maan"]["maan"])]
+        why += dhalaan_ulta(world, row, moments, thi_)
         for p in list(moments):                          # a tangent or a point stands on what is drawn of its curve: the curve is drawn as far as it goes
             c = p["cheez"]
             if p["kriya"] == "mitna" or c not in world or world[c]["card"]["id"] not in ("naap.bindu", *CHORDS) or not world[c]["par"] or world[world[c]["par"]]["card"]["id"] != "naap.graph":

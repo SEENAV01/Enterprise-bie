@@ -288,6 +288,27 @@ class AnArrowOnTheScaleOfItsOwnQuantity(unittest.TestCase):
         self.assertEqual([b[1] for b in vastu.boxes(stands[2]) if b[0].split(":")[0] == "Khiskaav" and b[1]], ["−2 m/s"])      # its number alone, not "= −2 m/s" nor "v = −2 m/s"
 
 
+class ACurveGoesAsItIsSaid(unittest.TestCase):
+    """2.3's film e said of a curve "neeche aata hai, phir upar", and of its tangent "shuru mein slope minus": the one drawn only rose, and
+    both lines were counted as done."""
+    AXES = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 5, "y_se": 0, "y_tak": 50, "x_naam": "t (s)", "y_naam": "y (m)"}}
+
+    def drawn(self, whose, word, slope, **axes):
+        curve = {"naam": "Rekha", "card": "naap.vakra", "par": "Axes", "maan": {}}
+        touch = {"naam": "Sparsh", "card": "naap.jeeva", "par": "Axes", "saath": "Rekha", "maan": {"beech": 0.5, "gap": 0}}
+        rows = [(f"Yeh rekha {word} hai", pal(word, "Rekha", seen="rekha bane", tak="2 s")), (f"Is par tangent: {slope}", pal("tangent", "Sparsh", "aana-jaana", "tangent chale", tak="t = 3 s", se="t = 0.5 s"), pal(slope, "Sparsh", "bas dikhana", slope))]
+        return film(rows, [dict(self.AXES, maan=dict(self.AXES["maan"], **axes)), curve, touch], Rekha=whose, Sparsh=whose)[1]
+
+    def test_the_way_of_the_line_and_the_slopes_of_its_tangent(self):
+        self.assertEqual(self.drawn("ball", "upar jaati", "slope plus, phir zero, phir minus"), {})
+        left = self.drawn("ball", "neeche aati", "slope plus")
+        self.assertIn("goes down is asked for", " ".join(left[1]))
+        self.assertNotIn(2, left)
+        left = self.drawn("girti", "neeche aati", "slope minus, phir plus", y_se=-130, y_tak=10)      # what falls only falls
+        self.assertEqual(set(left), {2})
+        self.assertIn("slope plus is spoken of and it has none on this line", " ".join(left[2]))
+
+
 class WordsOfASheet(unittest.TestCase):
     """Ways of saying what is seen that heading 2.4's sheet used and code sent back (29 December 2026)."""
     BOARD = {"naam": "Board", "card": "naap.board", "maan": {"p1": "t = 7 s ya t = −2 s", "p2": "a = −4 m/s²"}}
