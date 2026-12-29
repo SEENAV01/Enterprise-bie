@@ -1,0 +1,2519 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah kaun bharta hai",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k5",
+    "naam": "PS I ki khaali jagah kaun bharta hai",
+    "drishya": "an electron's road in a thylakoid membrane seen from the side, left to right: water in the lumen, Photosystem II with P680, the cytochrome chain, Photosystem I with P700, ferredoxin, NADP+ reductase facing the stroma",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "yellow",
+      "naam": "electron"
+     },
+     "H₂O": {
+      "nishan": "H₂O",
+      "rang": "cyan"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     },
+     "O₂": {
+      "nishan": "O₂",
+      "rang": "white"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "orange"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "green"
+     }
+    },
+    "jagah": {
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the inside space of the thylakoid with water",
+      "hai": {
+       "H₂O": 12,
+       "H⁺": 0,
+       "O₂": 0
+      }
+     },
+     "kadi": {
+      "naam": "Kadi",
+      "kahan": "Cytochrome kadi",
+      "roop": "a row of small carrier beads in the membrane",
+      "seat": {
+       "e⁻": 4
+      },
+      "ling": "f"
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700 ki jagah",
+      "roop": "the reaction centre seat of Photosystem I",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "fd": {
+      "naam": "Ferredoxin",
+      "kahan": "Ferredoxin",
+      "roop": "a small carrier at the stroma side of PS I",
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "the open stroma outside the thylakoid",
+      "hai": {
+       "NADP⁺": 8,
+       "H⁺": 8,
+       "NADPH": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a green protein block with P680 lit by light",
+      "leta": {
+       "H₂O@lumen": 2
+      },
+      "deta": {
+       "e⁻@kadi": 4,
+       "H⁺@lumen": 4,
+       "O₂@lumen": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "Cytochrome kadi",
+      "kahan": "Kadi ka sira",
+      "roop": "the end of the carrier row touching PS I",
+      "leta": {
+       "e⁻@kadi": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k5 line 17"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a green protein block with P700 lit by red light",
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@fd": 1
+      },
+      "srot": "11.6-k5 line 5"
+     },
+     {
+      "naam": "NADP⁺ reductase",
+      "kahan": "NADP⁺ reductase",
+      "roop": "an enzyme on the stroma face of the membrane",
+      "leta": {
+       "e⁻@fd": 2,
+       "NADP⁺@stroma": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "NADPH@stroma": 1
+      },
+      "srot": "kitab: NCERT Class 11 Biology, Photosynthesis in Higher Plants, Z scheme"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "NADPH@stroma",
+      "hota": "badhta",
+      "srot": "kitab: NCERT Class 11 Biology, Photosynthesis in Higher Plants, Z scheme: NADP⁺ is reduced to NADPH"
+     }
+    ],
+    "points": [
+     "11.6-k5",
+     "11.6-k10"
+    ],
+    "ruke": [
+     {
+      "band": "Cytochrome kadi",
+      "ruka": [
+       "PS I"
+      ],
+      "srot": "11.6-k10 line 3"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: an electron's road in a thylakoid membrane seen from the side, left to right: water in the lumen, Photosystem II with P680, the cytochrome chain, Photosystem I with P700, ferredoxin, NADP+ reductase facing the stroma.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lumen: the inside space of the thylakoid with water (room for about 38 small balls, each as wide as a fiftieth of the picture)\n- Cytochrome kadi: a row of small carrier beads in the membrane (room for about 4 small balls, each as wide as a fiftieth of the picture)\n- Stroma: the open stroma outside the thylakoid (room for about 29 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- PS II: a green protein block with P680 lit by light; it stands between and touches Lumen and Cytochrome kadi\n- Kadi ka sira: the end of the carrier row touching PS I; it stands between and touches Cytochrome kadi and P700 ki jagah\n- PS I: a green protein block with P700 lit by red light; it stands between and touches P700 ki jagah and Ferredoxin\n- NADP⁺ reductase: an enzyme on the stroma face of the membrane; it stands between and touches Ferredoxin and Stroma\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- P700 ki jagah: the reaction centre seat of Photosystem I; beside Kadi ka sira and PS I\n- Ferredoxin: a small carrier at the stroma side of PS I; beside PS I and NADP⁺ reductase\nDO NOT paint: e⁻, H₂O, H⁺, O₂, NADP⁺, NADPH, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho",
+     "safar": [
+      {
+       "bol": "PS II ne Lumen se H₂O liya.",
+       "se": 0.0,
+       "tak": 1.1,
+       "der": 2.6,
+       "dekho": [
+        "#1",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        1
+       ]
+      },
+      {
+       "bol": "PS II ne Lumen se H₂O liya.",
+       "se": 1.1,
+       "tak": 2.1,
+       "der": 0.8,
+       "dekho": [
+        "#1",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        1
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Usse electron bana. Woh Kadi mein rakha gaya.",
+       "se": 2.1,
+       "tak": 2.6,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "Cytochrome kadi ne Kadi se electron liya.",
+       "se": 2.6,
+       "tak": 3.7,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "Cytochrome kadi ne Kadi se electron liya.",
+       "se": 3.7,
+       "tak": 4.5,
+       "der": 0.8,
+       "dekho": [
+        "#29",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Cytochrome kadi ne electron P700 ko de diya.",
+       "se": 4.5,
+       "tak": 5.0,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f2"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "PS I ne P700 se electron liya.",
+       "se": 5.0,
+       "tak": 6.1,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "PS I ne P700 se electron liya.",
+       "se": 6.1,
+       "tak": 6.7,
+       "der": 0.8,
+       "dekho": [
+        "#29",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ],
+       "chup": true
+      },
+      {
+       "bol": "PS I ne electron Ferredoxin ko de diya.",
+       "se": 6.7,
+       "tak": 7.2,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "PS I ne electron Ferredoxin ko de diya.",
+       "se": 7.2,
+       "tak": 9.65,
+       "der": 0.8,
+       "dekho": [
+        "#29",
+        "f3"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ],
+       "chup": true
+      },
+      {
+       "bol": "NADP⁺ reductase ne Ferredoxin se electron liya.",
+       "se": 9.65,
+       "tak": 10.75,
+       "der": 2.6,
+       "dekho": [
+        "#29",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ]
+      },
+      {
+       "bol": "NADP⁺ reductase ne Ferredoxin se electron liya.",
+       "se": 10.75,
+       "tak": 12.65,
+       "der": 0.8,
+       "dekho": [
+        "#29",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        29
+       ],
+       "chup": true
+      },
+      {
+       "bol": "Usse NADPH bana. Woh Stroma mein gaya.",
+       "se": 12.65,
+       "tak": 13.15,
+       "der": 2.6,
+       "dekho": [
+        "#49",
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        49
+       ]
+      }
+     ]
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 17.4,
+      "f3": 9.65,
+      "f4": 13.15
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Kadi mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 14.8,
+        "tak": 15.3,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         42
+        ]
+       },
+       {
+        "bol": "Yahan se electron aage le jaane ka kaam Cytochrome kadi ka hai.",
+        "se": 15.3,
+        "tak": 15.3,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": [
+         "@kadi",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Cytochrome kadi band hai.",
+        "se": 15.3,
+        "tak": 15.3,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Kadi mein hi reh gaye.",
+        "se": 15.3,
+        "tak": 15.3,
+        "der": 2.6,
+        "dekho": [
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         32,
+         40,
+         41,
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kahan rakhe?",
+        "se": 17.4,
+        "tak": 17.4,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": [
+         "f1",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         32,
+         40,
+         41,
+         42
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 17.4,
+        "tak": 17.4,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Cytochrome kadi band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur PS II ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 38.85,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@kadi",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "PS I ko electron chahiye. Woh P700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P700 tak electron pahunchane ka kaam Cytochrome kadi ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Cytochrome kadi band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab P700 khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.65,
+        "tak": 9.65,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 9.65,
+        "tak": 9.65,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Cytochrome kadi band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 38.85,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "PS I ko electron chahiye. Woh P700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P700 tak electron pahunchane ka kaam Cytochrome kadi ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Cytochrome kadi band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab P700 khaali hai. Naya electron aa hi nahi raha.",
+        "se": 9.65,
+        "tak": 9.65,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 9.65,
+        "tak": 9.65,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Ferredoxin tak electron nahi aa raha.",
+        "se": 9.65,
+        "tak": 9.65,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@fd"
+        ],
+        "teer": [
+         "f3",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh NADP⁺ reductase ne le liya.",
+        "se": 9.65,
+        "tak": 10.65,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         29,
+         30
+        ]
+       },
+       {
+        "bol": "Ab Ferredoxin khaali hai. Naya electron aa hi nahi raha.",
+        "se": 13.15,
+        "tak": 13.15,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye NADP⁺ reductase ka kaam bhi ruk gaya.",
+        "se": 13.15,
+        "tak": 13.15,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho Cytochrome kadi band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Ferredoxin tak aata rehta, aur NADP⁺ reductase ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 43.0,
+        "der": 9.0,
+        "dekho": [
+         "f2",
+         "@fd",
+         "@p700",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f3",
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f2": [
+       "bhara"
+      ],
+      "f4": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 17.4,
+      "f2": 9.9,
+      "f4": 0.0
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, P700 ne ek electron le liya.",
+        "se": 9.4,
+        "tak": 9.9,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Ab P700 ko yeh PS I ko dena hai.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": [
+         "@p700",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P700 ke paas hi reh gaya.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Ab Cytochrome kadi agla electron kise de?",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         31
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Cytochrome kadi ka kaam bhi ruk gaya.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Udhar PS II abhi chal raha tha. Kadi mein electron aate gaye, aur jagah bhar gayi.",
+        "se": 9.9,
+        "tak": 15.3,
+        "der": 4.5,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Cytochrome kadi ka kaam to ruk chuka hai, isliye electron Kadi mein hi reh gaye.",
+        "se": 15.3,
+        "tak": 15.3,
+        "der": 3.4,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         32,
+         40,
+         41,
+         42
+        ]
+       },
+       {
+        "bol": "Ab PS II agla electron kahan rakhe?",
+        "se": 17.4,
+        "tak": 17.4,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": [
+         "f1",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         32,
+         40,
+         41,
+         42
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS II ka kaam bhi ruk gaya.",
+        "se": 17.4,
+        "tak": 17.4,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur PS II ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 38.85,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@kadi",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, P700 ne ek electron le liya.",
+        "se": 9.4,
+        "tak": 9.9,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Ab P700 ko yeh PS I ko dena hai.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": [
+         "@p700",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P700 ke paas hi reh gaya.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         31
+        ]
+       },
+       {
+        "bol": "Ab Cytochrome kadi agla electron kise de?",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         31
+        ],
+        "sawaal": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Cytochrome kadi ka kaam bhi ruk gaya.",
+        "se": 9.9,
+        "tak": 9.9,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P700 apna electron de deta, uske paas jagah ho jaati, aur Cytochrome kadi ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 38.85,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "NADP⁺ reductase ko electron chahiye. Woh Ferredoxin se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": [
+         "@fd",
+         "f4"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ferredoxin tak electron pahunchane ka kaam PS I ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@fd"
+        ],
+        "teer": [
+         "f3",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Ferredoxin mein sirf 1 electron hai, aur NADP⁺ reductase ko 2 chahiye. Naya electron aa hi nahi raha.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@fd",
+          "kam"
+         ]
+        ],
+        "nag": [
+         29
+        ]
+       },
+       {
+        "bol": "Isliye NADP⁺ reductase ka kaam ruk gaya.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@fd",
+          "kam"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 33.85,
+        "tak": 33.85,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Ferredoxin tak aata rehta, aur NADP⁺ reductase ka kaam chalta rehta.",
+        "se": 33.85,
+        "tak": 38.85,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@fd",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {
+      "f2": {
+       "jagah": "@kadi",
+       "key": "e⁻@kadi",
+       "kaha": "Agar Cytochrome kadi band hota, to Kadi mein electron jam jaate.",
+       "sach": "Asli mein Kadi khaali hai.",
+       "poochho": "To gadbad Kadi se pehle hui, ya uske baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Kadi tak pahunch hi nahi rahe. Matlab gadbad Kadi se pehle hai.",
+       "yahan": [
+        "f1"
+       ]
+      },
+      "f3": {
+       "jagah": "@p700",
+       "key": "e⁻@p700",
+       "kaha": "Agar PS I band hota, to P700 mein electron jam jaate.",
+       "sach": "Asli mein P700 khaali hai.",
+       "poochho": "To gadbad P700 se pehle hui, ya uske baad?",
+       "sahi": "pehle",
+       "wajah": "Electron P700 tak pahunch hi nahi rahe. Matlab gadbad P700 se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      },
+      "f4": {
+       "jagah": "@p700",
+       "key": "e⁻@p700",
+       "kaha": "Agar NADP⁺ reductase band hota, to P700 mein electron jam jaate.",
+       "sach": "Asli mein P700 khaali hai.",
+       "poochho": "To gadbad P700 se pehle hui, ya uske baad?",
+       "sahi": "pehle",
+       "wajah": "Electron P700 tak pahunch hi nahi rahe. Matlab gadbad P700 se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      }
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f2": 12.35,
+      "f3": 14.55,
+      "f4": 18.05
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "Cytochrome kadi ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": [
+         "f1",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Cytochrome kadi ne le liya.",
+        "se": 9.95,
+        "tak": 10.95,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         32
+        ]
+       },
+       {
+        "bol": "Ab Kadi khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome kadi ka kaam ruk gaya.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 34.5,
+        "tak": 34.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Kadi tak aata rehta, aur Cytochrome kadi ka kaam chalta rehta.",
+        "se": 34.5,
+        "tak": 39.5,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Cytochrome kadi ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": [
+         "f1",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Cytochrome kadi ne le liya.",
+        "se": 9.95,
+        "tak": 10.95,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         32
+        ]
+       },
+       {
+        "bol": "Ab Kadi khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome kadi ka kaam ruk gaya.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Cytochrome kadi ka kaam to ruk chuka hai. Isliye P700 tak electron nahi aa raha.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 12.35,
+        "tak": 13.35,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         32
+        ]
+       },
+       {
+        "bol": "Ab P700 khaali hai. Naya electron aa hi nahi raha.",
+        "se": 14.55,
+        "tak": 14.55,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 14.55,
+        "tak": 14.55,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 34.5,
+        "tak": 34.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 34.5,
+        "tak": 41.25,
+        "der": 6.750000000000007,
+        "dekho": [
+         "f1",
+         "@p700",
+         "@kadi",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "Cytochrome kadi ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@kadi"
+        ],
+        "teer": [
+         "f1",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Cytochrome kadi ne le liya.",
+        "se": 9.95,
+        "tak": 10.95,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         32
+        ]
+       },
+       {
+        "bol": "Ab Kadi khaali hai. Naya electron aa hi nahi raha.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome kadi ka kaam ruk gaya.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Cytochrome kadi ka kaam to ruk chuka hai. Isliye P700 tak electron nahi aa raha.",
+        "se": 12.35,
+        "tak": 12.35,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@p700"
+        ],
+        "teer": [
+         "f2",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 12.35,
+        "tak": 13.35,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         32
+        ]
+       },
+       {
+        "bol": "Ab P700 khaali hai. Naya electron aa hi nahi raha.",
+        "se": 14.55,
+        "tak": 14.55,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 14.55,
+        "tak": 14.55,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "PS I ka kaam to ruk chuka hai. Isliye Ferredoxin tak electron nahi aa raha.",
+        "se": 14.55,
+        "tak": 14.55,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@fd"
+        ],
+        "teer": [
+         "f3",
+         "@fd"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh NADP⁺ reductase ne le liya.",
+        "se": 14.55,
+        "tak": 15.55,
+        "der": 3.0,
+        "dekho": [
+         "f4",
+         "@fd"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [
+         31,
+         32
+        ]
+       },
+       {
+        "bol": "Ab Ferredoxin khaali hai. Naya electron aa hi nahi raha.",
+        "se": 18.05,
+        "tak": 18.05,
+        "der": 2.6,
+        "dekho": [
+         "@fd",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye NADP⁺ reductase ka kaam bhi ruk gaya.",
+        "se": 18.05,
+        "tak": 18.05,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@fd",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 34.5,
+        "tak": 34.5,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Ferredoxin tak aata rehta, aur NADP⁺ reductase ka kaam chalta rehta.",
+        "se": 34.5,
+        "tak": 47.2,
+        "der": 9.0,
+        "dekho": [
+         "f1",
+         "@fd",
+         "@p700",
+         "@kadi",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ],
+   "points": [
+    "11.6-k5",
+    "11.6-k10"
+   ]
+  }
+ ]
+}

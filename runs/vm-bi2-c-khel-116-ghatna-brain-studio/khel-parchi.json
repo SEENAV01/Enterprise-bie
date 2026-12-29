@@ -1,0 +1,476 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah kaun bharta hai",
+   "drishya": "an electron's road in a thylakoid membrane seen from the side, left to right: water in the lumen, Photosystem II with P680, the cytochrome chain, Photosystem I with P700, ferredoxin, NADP+ reductase facing the stroma",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "cyan"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "white"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "orange"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "green"
+    }
+   },
+   "jagah": {
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the inside space of the thylakoid with water",
+     "hai": {
+      "H₂O": 12,
+      "H⁺": 0,
+      "O₂": 0
+     }
+    },
+    "kadi": {
+     "naam": "Kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a row of small carrier beads in the membrane",
+     "seat": {
+      "e⁻": 4
+     },
+     "ling": "f"
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700 ki jagah",
+     "roop": "the reaction centre seat of Photosystem I",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "fd": {
+     "naam": "Ferredoxin",
+     "kahan": "Ferredoxin",
+     "roop": "a small carrier at the stroma side of PS I",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the open stroma outside the thylakoid",
+     "hai": {
+      "NADP⁺": 8,
+      "H⁺": 8,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a green protein block with P680 lit by light",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "e⁻@kadi": 4,
+      "H⁺@lumen": 4,
+      "O₂@lumen": 1
+     },
+     "srot": "11.6-k5 line 2"
+    },
+    {
+     "naam": "Cytochrome kadi",
+     "kahan": "Kadi ka sira",
+     "roop": "the end of the carrier row touching PS I",
+     "leta": {
+      "e⁻@kadi": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k5 line 17"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a green protein block with P700 lit by red light",
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@fd": 1
+     },
+     "srot": "11.6-k5 line 5"
+    },
+    {
+     "naam": "NADP⁺ reductase",
+     "kahan": "NADP⁺ reductase",
+     "roop": "an enzyme on the stroma face of the membrane",
+     "leta": {
+      "e⁻@fd": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "kitab: NCERT Class 11 Biology, Photosynthesis in Higher Plants, Z scheme"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "kitab: NCERT Class 11 Biology, Photosynthesis in Higher Plants, Z scheme: NADP⁺ is reduced to NADPH"
+    }
+   ]
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.6-k9",
+   "naam": {
+    "en": "How many photons for NADPH?",
+    "hi": "NADPH ke liye kitne photon?"
+   },
+   "maan": {
+    "n": {
+     "kya": {
+      "en": "NADPH wanted",
+      "hi": "NADPH chahiye"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "badle": [
+      1,
+      8,
+      1
+     ]
+    },
+    "ek": {
+     "kya": {
+      "en": "one push per electron",
+      "hi": "har electron ko ek dhakka"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "hisaab": {
+    "chahiye": "2 * agar(ek, 1, 2) * n"
+   },
+   "halat": {
+    "f": 0
+   },
+   "chaal": [
+    {
+     "id": "roshni",
+     "dar": {
+      "f": "1"
+     }
+    }
+   ],
+   "had": "max(0.01, photon)",
+   "gawaah": [
+    {
+     "kya": "chahiye",
+     "kitna": 4,
+     "kahan": "kitab: NCERT Class 11 Biology, Photosynthesis in Higher Plants: at least four photons per NADPH (two electrons, each excited at PS II and PS I)",
+     "maan": {
+      "photon": 4,
+      "n": 1
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "ek-dhakka",
+     "badlo": {
+      "ek": 1
+     },
+     "kahe": {
+      "en": "You gave each electron one push. Each electron is lifted twice: PS II, then PS I.",
+      "hi": "Tumne har electron ko ek dhakka diya. Har electron do baar uthta hai: PS II, phir PS I."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "mez",
+    "haath": {
+     "naam": "photon",
+     "kya": {
+      "en": "photons sent",
+      "hi": "bheje photon"
+     },
+     "ikai": "",
+     "se": 0,
+     "tak": 40
+    },
+    "lakshya": "f - chahiye",
+    "cheezein": [
+     {
+      "naam": "Ginti",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 40,
+       "kadam": 4,
+       "ank": 1,
+       "naam": "photons"
+      }
+     },
+     {
+      "naam": "Roshni",
+      "card": "naap.bindu",
+      "par": "Ginti",
+      "maan": {
+       "maan": "f",
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Send just enough light to make {n} NADPH.",
+     "hi": "Itni roshni bhejo ki {n} NADPH ban jaayein."
+    },
+    "kam": {
+     "en": "Only {f|~1} photons: an electron stopped halfway.",
+     "hi": "Sirf {f|~1} photon: koi electron beech mein ruk gaya."
+    },
+    "zyada": {
+     "en": "{f|~1} photons: more light than needed.",
+     "hi": "{f|~1} photon: zaroorat se zyada roshni."
+    },
+    "jeet": {
+     "en": "Yes! {n} NADPH need {f|~1} photons: two electrons each, two photons per electron.",
+     "hi": "Haan! {n} NADPH ko {f|~1} photon: har ek ko do electron, har electron ko do photon."
+    },
+    "madad": [
+     {
+      "en": "One NADPH needs two electrons.",
+      "hi": "Ek NADPH ko do electron chahiye."
+     },
+     {
+      "en": "Each electron is pushed at PS II and again at PS I.",
+      "hi": "Har electron ko PS II aur PS I dono par dhakka milta hai."
+     }
+    ]
+   },
+   "graph": {
+    "x": {
+     "naam": {
+      "en": "NADPH",
+      "hi": "NADPH"
+     },
+     "ikai": "",
+     "kis": "n"
+    },
+    "y": {
+     "naam": {
+      "en": "photons",
+      "hi": "photons"
+     },
+     "ikai": "",
+     "kya": "chahiye"
+    },
+    "jaana": [
+     {
+      "x": "1",
+      "y": "4"
+     }
+    ],
+    "kahe": {
+     "en": "Photons for {n} NADPH: mark it.",
+     "hi": "{n} NADPH ke liye kitne photon? Nishaan lagao."
+    },
+    "jeet": {
+     "en": "Yes, {f|~1}. Each NADPH adds four photons.",
+     "hi": "Haan, {f|~1}. Har NADPH par chaar photon badhte hain."
+    },
+    "madad": [
+     {
+      "en": "Two electrons times two pushes.",
+      "hi": "Do electron guna do dhakke."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k10",
+   "naam": "Kadi band to kya rukta hai",
+   "drishya": "an electron's road in a thylakoid membrane seen from the side, left to right: water in the lumen, Photosystem II with P680, the cytochrome chain, Photosystem I with P700, ferredoxin, NADP+ reductase facing the stroma",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "cyan"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "white"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "orange"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "green"
+    }
+   },
+   "jagah": {
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the inside space of the thylakoid with water",
+     "hai": {
+      "H₂O": 12,
+      "H⁺": 0,
+      "O₂": 0
+     }
+    },
+    "kadi": {
+     "naam": "Kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a row of small carrier beads in the membrane",
+     "seat": {
+      "e⁻": 4
+     },
+     "ling": "f"
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700 ki jagah",
+     "roop": "the reaction centre seat of Photosystem I",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "fd": {
+     "naam": "Ferredoxin",
+     "kahan": "Ferredoxin",
+     "roop": "a small carrier at the stroma side of PS I",
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the open stroma outside the thylakoid",
+     "hai": {
+      "NADP⁺": 8,
+      "H⁺": 8,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a green protein block with P680 lit by light",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "e⁻@kadi": 4,
+      "H⁺@lumen": 4,
+      "O₂@lumen": 1
+     },
+     "srot": "11.6-k10 line 1"
+    },
+    {
+     "naam": "Cytochrome kadi",
+     "kahan": "Kadi ka sira",
+     "roop": "the end of the carrier row touching PS I",
+     "leta": {
+      "e⁻@kadi": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k10 line 10"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a green protein block with P700 lit by red light",
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@fd": 1
+     },
+     "srot": "11.6-k10 line 3"
+    },
+    {
+     "naam": "NADP⁺ reductase",
+     "kahan": "NADP⁺ reductase",
+     "roop": "an enzyme on the stroma face of the membrane",
+     "leta": {
+      "e⁻@fd": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6-k10 line 4"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "11.6-k10 line 9"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Cytochrome kadi",
+     "ruka": [
+      "PS I"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.6-k5",
+  "11.6-k10"
+ ],
+ "problems": [
+  "khel-h11-6f.json 11.6-k9: graph: maan: say what photon is while the graph is asked (the hand is not on it there)"
+ ]
+}

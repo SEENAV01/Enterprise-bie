@@ -1,0 +1,268 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6,khel,k5,k9,k10",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi2-b-khel-116-kadi-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6a": {
+   "lines": 42,
+   "ankahi": 4,
+   "pal": 65,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 5
+  },
+  "h11-6b": {
+   "lines": 48,
+   "ankahi": 2,
+   "pal": 67,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-6c": {
+   "lines": 21,
+   "ankahi": 1,
+   "pal": 29,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h11-6d": {
+   "lines": 37,
+   "ankahi": 1,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-6e": {
+   "lines": 28,
+   "ankahi": 0,
+   "pal": 40,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h11-6f": {
+   "lines": 39,
+   "ankahi": 0,
+   "pal": 53,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  }
+ },
+ "karo": {
+  "h11-6a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-6b": {
+   "naapne": 11,
+   "bane": 11,
+   "baaki": {}
+  },
+  "h11-6c": {
+   "naapne": 5,
+   "bane": 5,
+   "baaki": {}
+  },
+  "h11-6d": {
+   "naapne": 14,
+   "bane": 14,
+   "baaki": {}
+  },
+  "h11-6e": {
+   "naapne": 28,
+   "bane": 28,
+   "baaki": {}
+  },
+  "h11-6f": {
+   "naapne": 13,
+   "bane": 11,
+   "baaki": {
+    "26": [
+     "'680 nm': 680 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'700 nm': 700 nm is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 215,
+  "happening": 114,
+  "happening_percent": 53.0,
+  "still": 101,
+  "trips": 92,
+  "changes": 5,
+  "worlds": 14,
+  "worlds_flowing": 4,
+  "asks": 15,
+  "asks_by_action": 11,
+  "misaal": 25,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 80,
+   "chamakna": 54,
+   "dikhna": 36,
+   "bas dikhana": 17,
+   "judna": 6,
+   "roop badalna": 4,
+   "ginna": 3,
+   "naapna": 3,
+   "pakadna-chhodna": 3,
+   "bharna-khaali": 2,
+   "ghoomna": 2,
+   "khulna-band": 2,
+   "mitna": 2,
+   "failna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 215,
+ "films": [
+  "h11-6a",
+  "h11-6b",
+  "h11-6c",
+  "h11-6d",
+  "h11-6e",
+  "h11-6f"
+ ],
+ "khel": {
+  "dhaara": 1,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 3,
+  "bane": 2,
+  "nahi": {},
+  "kadam": 8,
+  "problems": [
+   "khel-h11-6f.json 11.6-k9: graph: maan: say what photon is while the graph is asked (the hand is not on it there)"
+  ],
+  "steps": [
+   {
+    "round": 0,
+    "usage": {
+     "input_tokens": 152320,
+     "output_tokens": 7023
+    },
+    "bane": 0,
+    "problems": 7,
+    "why": [
+     "khel-h11-6c.json 11.6-k5: jagah paani: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula; jagah nadp: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula",
+     "khel-h11-6f.json 11.6-k9: gawaah 1: 11.6-k9 line 10 does not say 1: \"Ek poore NADPH ke liye kam se kam chaar photon lagenge.\"",
+     "khel-h11-6f.json 11.6-k9: duniya: only 1 situations may be given, one after another, without the same answer",
+     "khel-h11-6f.json 11.6-k9: duniya: one remembered place wins 100% of the situations: the answer stands at the same share of the hand's reach",
+     "khel-h11-6f.json 11.6-k9: duniya: situations refused: no place of the hand wins (2); Ginti's word is cut by the edge of duniya (1)",
+     "khel-h11-6f.json 11.6-k9: graph: maan: photon is worked out from n: put that sum in hisaab, so that the curve can be drawn by changing n alone",
+     "khel-h11-6f.json 11.6-k10: jagah paani: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula; jagah nadp: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula"
+    ]
+   },
+   {
+    "round": 1,
+    "usage": {
+     "input_tokens": 303369,
+     "output_tokens": 6443
+    },
+    "bane": 2,
+    "problems": 7,
+    "why": [
+     "khel-h11-6c.json 11.6-k5: sach 1: '11.6-k5 line 19' says nothing of it: 'Isliye PS I baar-baar electron dekar bhi khaali nahi hota: uski bharpaai PS II se aate ele'",
+     "khel-h11-6f.json 11.6-k9: gawaah 1: 11.6-k9 line 10 says 4, this world comes to 8: its law or its numbers are wrong",
+     "khel-h11-6f.json 11.6-k9: gawaah 1: 11.6-k9 line 10 does not say 4: \"Ek poore NADPH ke liye kam se kam chaar photon lagenge.\"",
+     "khel-h11-6f.json 11.6-k9: duniya: only 3 situations may be given, one after another, without the same answer",
+     "khel-h11-6f.json 11.6-k9: duniya: one remembered place wins 67% of the situations: the answer stands at the same share of the hand's reach",
+     "khel-h11-6f.json 11.6-k9: duniya: situations refused: no place of the hand wins (3); Ginti's word is cut by the edge of duniya (2); … of the hand's reach wins; … to … is right for a finger (1)",
+     "khel-h11-6f.json 11.6-k9: graph: 'chahiye': no number is named 'chahiye'"
+    ]
+   },
+   {
+    "round": 2,
+    "usage": {
+     "input_tokens": 136201,
+     "output_tokens": 1815
+    },
+    "bane": 2,
+    "problems": 1,
+    "why": [
+     "khel-h11-6f.json 11.6-k9: graph: maan: say what photon is while the graph is asked (the hand is not on it there)"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 591890,
+  "output_tokens": 15281
+ },
+ "minutes": 2.7,
+ "kachcha": {
+  "h11-6b": [
+   11,
+   11
+  ],
+  "h11-6c": [
+   5,
+   5
+  ],
+  "h11-6d": [
+   14,
+   14
+  ],
+  "h11-6e": [
+   28,
+   28
+  ],
+  "h11-6f": [
+   13,
+   11
+  ]
+ }
+}
