@@ -43,6 +43,18 @@ def tirchha(naam: str, row: dict | None = None) -> str:
     return str((row or {}).get("tirchha") or naam.replace(" ka ", " ke "))
 
 
+def ek_ling(p: dict) -> dict:
+    """The slip with one gender for one noun: where the writer has said that the place "Kadi" is "f", the part "Cytochrome kadi" is so too."""
+    rows = lambda q: [(n if key == "cheez" else r.get("naam") or n, r) for key in ("cheez", "jagah") for n, r in q[key].items() if isinstance(r, dict)] + [(h["naam"], h) for h in q["hisse"]]
+    last = lambda name: (str(name).lower().split() or [""])[-1]
+    said = {last(r.get("naam") or n) for n, r in rows(p) if r.get("ling") == "f"} - {last(r.get("naam") or n) for n, r in rows(p) if r.get("ling") == "m"} - {""}
+    out = {**p, **{key: {n: dict(r) if isinstance(r, dict) else r for n, r in p[key].items()} for key in ("cheez", "jagah")}, "hisse": [dict(h) for h in p["hisse"]]}
+    for n, r in rows(out):
+        if not r.get("ling") and last(r.get("naam") or n) in said:
+            r["ling"] = "f"
+    return out
+
+
 class Bol:
     """The names of a slip, and the words that must agree with them."""
 
@@ -592,7 +604,7 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
     wrong = dp.dekho(p) or dp.santulan(p)
     if wrong:
         raise KhelError("; ".join(wrong[:6]))
-    alive = p.get("duniya") == "jeeti"
+    p, alive = ek_ling(p), p.get("duniya") == "jeeti"
     model = ghatna.se_parchi(p)
     found = ghatna.sach(ghatna.chalao(model, T=40.0)) + ruke_jaanch(p, model)
     if found:

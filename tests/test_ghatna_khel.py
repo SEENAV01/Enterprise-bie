@@ -100,6 +100,15 @@ class TheStringOfWhy(unittest.TestCase):
                 self.assertTrue(all(a["tak"] <= b["se"] + 1e-6 and b["se"] <= b["tak"] for a, b in zip(rows, rows[1:])), (band, f))
                 self.assertTrue(rows[-1]["khula"] and rows[-2]["khula"] and not rows[0].get("khula"))      # and last: had it not been shut
 
+    def test_one_noun_has_one_gender(self):
+        slip = deepcopy(LAMBI)
+        slip["jagah"]["gali"]["ling"] = "f"
+        slip["hisse"][-1]["naam"] = "Peeche ki gali"
+        got = gk.ek_ling(slip)
+        self.assertEqual(got["hisse"][-1]["ling"], "f")
+        self.assertNotIn("ling", slip["hisse"][-1])                       # the writer's own slip stays as he wrote it
+        self.assertNotIn("ling", got["hisse"][0])
+
     def test_what_is_written_by_a_sign_is_said_by_its_name(self):
         slip = json.loads(json.dumps(LAMBI).replace('"aata', '"e\\u207b'))
         self.assertEqual(gk.kahani(slip, ghatna.se_parchi(slip), "f2", "f1")[0]["bol"], "Dekho, Aangan mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.")
