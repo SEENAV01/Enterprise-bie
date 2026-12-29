@@ -1,0 +1,549 @@
+"""Ghatna: a world of separate things, and the diary of all that happens in it (29 December 2026).
+
+Navin on the chain game made from a flow model: "bachche ko kya ho raha hai, yeh kaafi had tak samajh aayega. Lekin kyun ho raha hai, yeh
+abhi adhura": a flow has rates and levels, and no moment at which anything happens. Here every electron and every sack is one thing with a
+name of its own. A part takes it, holds it, gives it on; a cart is loaded, goes, waits before a full godown, is unloaded, comes back. So
+the world has events, and the events are its diary: who took what from where and when, who waited, from when, and for what.
+
+As data (``bie.ghatna/1``), made by ``se_parchi`` from the writer's chain slip (``bie.dhaara-parchi/1``):
+
+- ``jagah``: {id: {"naam", "hai": {thing: how many at first}, "seat": {thing: how many it can hold}, "chhota", "bhare": {thing: it goes on coming when fewer than so many are left}}};
+- ``hisse``: each {"id", "naam", "leta": {"thing@place": n}, "deta": {...}, "der": seconds of one turn, "kab": a gate}, or one that goes:
+  ``gaadi`` {"kitni": how many of them, "bhaar": how many things one carries, "chal": seconds of its way, "laad": seconds for one thing,
+  "rukti": does it wait till it is loaded and unloaded (a cart does, a blood cell does not)}, or one that only drives those (``chalata``: a heart).
+
+No law of nature is in it but these: a thing is somewhere, and only at one place; a part works when all it takes is there and all it gives has
+room; what is shut does nothing. Times are chosen by code and are never told as true (``samay``: chosen); only what does not hang on
+them is asked of a child (``pakka``: the same answer when every time is made half as long or twice).
+
+``kyun`` reads back why a part stopped: what it lacks at the end or what has no room, who should have brought it or taken it, and why that one
+stopped, down to the shut part. A cause is not believed because it reads well: each link is cut at its own place (one thing is given where it
+lacks one, or one seat is emptied where there is none), the world runs on, and the part must go again (``kaato``). The idea of that proof is
+from Astra's seventeenth task (29 December 2026), whose links were mostly cut at the first setting and not at their own place; the engine is BIE's own.
+No AI is asked."""
+from __future__ import annotations
+
+from copy import deepcopy
+
+SCHEMA = "bie.ghatna/1"
+DT = 0.05                                       # s: one tick of the diary
+TURN = 1.5                                      # s: a turn of the busiest part, as a child can follow it
+DER = (1.2, 3.0)                                # and of any
+AUR = 1.4                                       # s till a store that never ends shows its next one
+DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
+CHUP = 9.0                                      # s with nothing new: the world has come to rest
+WARM = 9.0                                      # s that the world runs whole before a part of it is shut
+SABSE = 150.0                                   # s: no run is longer
+
+
+class Galat(ValueError):
+    """This world cannot be, and why."""
+
+
+def _todo(key: str) -> tuple:
+    thing, sep, place = str(key).partition("@")
+    if not sep or not thing.strip() or not place.strip():
+        raise Galat(f"{key!r}: write a thing at a place, \"H⁺@lumen\"")
+    return thing.strip(), place.strip()
+
+
+def _keys(row: dict) -> dict:
+    return {"@".join(_todo(k)): int(n) for k, n in (row or {}).items()}
+
+
+# ---- from the writer's slip ------------------------------------------------------------------------------------
+def se_parchi(p: dict) -> dict:
+    """The world of a chain slip. How often each part turns beside the others is worked out from what they hand on, so that a busy one is not
+    drowned by a slow one; every time is code's choice."""
+    jagah = {}
+    fed = {k for h in p["hisse"] for k in _keys(h.get("deta"))}
+    falls = {"@".join(_todo(s["kya"])) for s in p.get("sach") or [] if s.get("hota") == "ghatta"}
+    for name, row in p["jagah"].items():
+        here = {t: int(n) for t, n in (row.get("hai") or {}).items()}
+        jagah[name] = {"naam": str(row.get("naam") or name), "hai": here, "seat": {t: int(n) for t, n in (row.get("seat") or {}).items()}, "chhota": bool(row.get("chhota")), "dikhe": bool(row.get("kahan")),
+                       "bhare": {t: (max(2, round(0.4 * n)) if f"{t}@{name}" in falls else n) for t, n in sorted(here.items()) if n and f"{t}@{name}" not in fed}}
+    hisse = []
+    for n, h in enumerate(p["hisse"], 1):
+        row = {"id": f"f{n}", "naam": str(h["naam"]), "leta": _keys(h.get("leta")), "deta": _keys(h.get("deta"))}
+        if h.get("kab"):
+            row["kab"] = {"kya": "@".join(_todo(h["kab"]["kya"])), "se": h["kab"]["se"], "itna": float(h["kab"]["itna"])}
+        if h.get("gaadi"):
+            g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
+            row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
+        hisse.append(row)
+    by = {h["naam"]: h["id"] for h in hisse}
+    for row, h in zip(hisse, p["hisse"]):
+        if h.get("chalata"):
+            row["chalata"] = [by[n] for n in h["chalata"] if n in by]
+    even = _barabar(hisse, jagah)
+    top = max(even.values(), default=1.0)
+    for row in hisse:
+        row["der"] = round(min(DER[1], max(DER[0], 0.85 * TURN * top / even[row["id"]])) / DT) * DT if row["id"] in even else TURN
+    return {"schema": SCHEMA, "samay": "chosen", "jagah": jagah, "hisse": hisse}
+
+
+def _barabar(hisse: list, jagah: dict) -> dict:
+    """{part: how often it turns beside the others} when what one gives the next takes: found by handing on, round after round."""
+    work = [h for h in hisse if h["leta"] or h["deta"]]
+    rate = {h["id"]: 1.0 for h in work}
+    for _ in range(40):
+        for h in work:
+            asks = []
+            for k, n in h["leta"].items():
+                makers = [g for g in work if k in g["deta"]]
+                takers = [g for g in work if k in g["leta"]]
+                if makers:
+                    asks.append(sum(rate[g["id"]] * g["deta"][k] for g in makers) / (n * len(takers)))
+            if asks:
+                rate[h["id"]] = 0.5 * rate[h["id"]] + 0.5 * max(1e-3, min(asks))
+    return rate
+
+
+# ---- the run ---------------------------------------------------------------------------------------------------
+class Diary:
+    """What happened: ``kaam`` (events in order), ``ruka`` ({part: [[from, till, why]]}: every wait), ``nag`` ({thing's own number: its kind}),
+    ``T``, ``ginti(key, t)`` how many are at a place at a time, ``kul`` ({key: how many ever came there})."""
+
+    def __init__(self, model):
+        self.model, self.kaam, self.ruka, self.nag, self.T, self.levels, self.kul = model, [], {h["id"]: [] for h in model["hisse"]}, {}, 0.0, {}, {}
+        self.band, self.band_se, self.kholo, self.shuru = None, 0.0, None, {}
+
+    def ginti(self, key: str, t: float | None = None) -> int:
+        now = 0
+        for at, n in self.levels.get(key, []):
+            if t is not None and at > t + 1e-9:
+                break
+            now = n
+        return now
+
+    def aakhri(self, f: str) -> float:
+        """When a part last ended a piece of work (0 when it never did any)."""
+        return max([e["t1"] for e in self.kaam if e.get("f") == f and e["k"] != "ruk"] or [0.0])
+
+
+def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
+    """The diary of a world. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
+    "key"}: one thing put there or taken from there by a hand from outside, at that moment; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
+    the world to be at rest."""
+    out, tick = Diary(model), lambda s: max(1, round(s / DT))
+    out.band, out.band_se, out.kholo = band, band_se, kholo
+    jagah, parts = model["jagah"], model["hisse"]
+    slots = {}                                                       # {key: {slot: its number}}: what stands where
+    kept = {}                                                        # {key: slots promised to one that is coming}
+    coming, number = [], [0]
+    used = {k for h in parts for k in h["leta"]}
+    slow = lambda h, s: s * float((tez or {}).get(h["id"], 1.0))
+
+    def naya(thing):
+        number[0] += 1
+        out.nag[number[0]] = thing
+        return number[0]
+
+    def level(key, i):
+        rows = out.levels.setdefault(key, [])
+        n = len(slots.get(key, {}))
+        if rows and rows[-1][0] == i * DT:
+            rows[-1][1] = n
+        else:
+            rows.append([i * DT, n])
+
+    def free(key):
+        thing, place = _todo(key)
+        most = jagah[place]["seat"].get(thing)
+        return None if most is None else most - len(slots.get(key, {})) - len(kept.get(key, ()))
+
+    def slot(key):
+        """The lowest place that is free, promised to who asks."""
+        here, said = slots.setdefault(key, {}), kept.setdefault(key, set())
+        n = 0
+        while n in here or n in said:
+            n += 1
+        said.add(n)
+        return n
+
+    def rakho(key, n, nag, i):
+        kept[key].discard(n)
+        slots[key][n] = nag
+        out.kul[key] = out.kul.get(key, 0) + 1
+        if key not in used and _todo(key)[0] not in jagah[_todo(key)[1]]["seat"] and len(slots[key]) > DIKHE:       # used up where it came to
+            old = min(slots[key], key=lambda s: slots[key][s])
+            out.kaam.append({"k": "kharch", "t0": i * DT, "t1": i * DT + 0.8, "nag": slots[key].pop(old), "key": key, "slot": old})
+        level(key, i)
+
+    def uthao(key, i):
+        """The one that has been there longest."""
+        here = slots[key]
+        n = min(here, key=lambda s: here[s])
+        nag = here.pop(n)
+        level(key, i)
+        if len(here) + sum(1 for r in coming if r[1] == key) < jagah[_todo(key)[1]].get("bhare", {}).get(_todo(key)[0], 0):
+            coming.append([i + tick(AUR), key, n])
+            kept.setdefault(key, set()).add(n)
+        return nag, n
+
+    for name, row in jagah.items():
+        for thing in sorted({*row["hai"], *row["seat"]}):
+            key = f"{thing}@{name}"
+            slots[key], kept[key] = {}, set()
+            for n in range(row["hai"].get(thing, 0)):
+                slots[key][n] = naya(thing)
+            level(key, 0)
+            out.shuru[key] = dict(slots[key])
+
+    def rok(f, i, why, who=None):
+        rows = out.ruka[f]
+        if rows and rows[-1][1] is None and rows[-1][2] == why and rows[-1][3] == who:
+            return
+        chalu(f, i, who)
+        rows.append([i * DT, None, why, who])
+
+    def chalu(f, i, who=None):
+        for row in out.ruka[f]:
+            if row[1] is None and row[3] == who:
+                row[1] = i * DT
+
+    def khula(h):
+        gate = h.get("kab")
+        if not gate:
+            return True
+        n = len(slots.get(gate["kya"], {}))
+        return {">": n > gate["itna"], ">=": n >= gate["itna"], "<": n < gate["itna"], "<=": n <= gate["itna"]}[gate["se"]]
+
+    busy = {}
+    cars = {h["id"]: [{"g": g, "kahan": "A", "till": tick(0.4 + 1.1 * g), "bed": [], "next": None} for g in range(h["gaadi"]["kitni"])] for h in parts if h.get("gaadi")}
+    lines = {f: {"A": [c["g"] for c in rows], "B": []} for f, rows in cars.items()}
+    drives = {f: h["id"] for h in parts for f in h.get("chalata") or []}
+    limit, i, last = tick(T or SABSE), 0, 0
+    shut = lambda f, i: f == band and i * DT >= band_se and (kholo is None or i * DT < kholo)
+
+    while i <= limit:
+        moved = False
+        if haath and i == tick(haath["t"]):
+            key = "@".join(_todo(haath["key"]))
+            if haath["kya"] == "do":
+                n, nag = slot(key), naya(_todo(key)[0])
+                out.kaam.append({"k": "haath", "t0": i * DT, "t1": i * DT, "nag": nag, "key": key, "slot": n})
+                rakho(key, n, nag, i)
+            elif slots.get(key):
+                nag, n = uthao(key, i)
+                out.kaam.append({"k": "haath", "t0": i * DT, "t1": i * DT, "nag": nag, "key": key, "slot": n, "gaya": True})
+            moved = True
+        for row in [r for r in coming if r[0] <= i]:
+            coming.remove(row)
+            nag = naya(_todo(row[1])[0])
+            out.kaam.append({"k": "aaya", "t0": i * DT, "t1": i * DT + 0.6, "nag": nag, "key": row[1], "slot": row[2]})
+            kept[row[1]].discard(row[2])
+            slots[row[1]][row[2]] = nag
+            level(row[1], i)
+        for h in parts:
+            f = h["id"]
+            if h.get("gaadi"):
+                moved |= _gaadi(h, cars[f], lines[f], i, tick, slow, shut, drives, out, slots, free, slot, rakho, uthao, rok, chalu)
+                continue
+            if h.get("chalata"):
+                if shut(f, i):
+                    rok(f, i, [["band"]])
+                else:
+                    chalu(f, i)
+                continue
+            if f in busy:
+                e, till = busy[f]
+                if i < till:
+                    continue
+                for nag, key, n in e["diya"]:
+                    rakho(key, n, nag, i)
+                del busy[f]
+                moved = True
+            why = []
+            if shut(f, i):
+                why = [["band"]]
+            else:
+                if not khula(h):
+                    why.append(["kab", h["kab"]["kya"]])
+                why += [["khaali", k] for k, n in h["leta"].items() if len(slots.get(k, {})) < n]
+                why += [["bhara", k] for k, n in h["deta"].items() if free(k) is not None and free(k) + (h["leta"].get(k) or 0) < n]
+            if why:
+                rok(f, i, why)
+                continue
+            chalu(f, i)
+            took = [(*uthao(k, i), k) for k, n in h["leta"].items() for _ in range(n)]
+            left = [[nag, k, n] for nag, n, k in took]
+            gave = []
+            for k, n in h["deta"].items():
+                for _ in range(n):
+                    same = next((r for r in left if out.nag[r[0]] == _todo(k)[0]), None)
+                    if same:
+                        left.remove(same)
+                    gave.append([same[0] if same else naya(_todo(k)[0]), k, slot(k)])
+            till = i + tick(slow(h, h["der"]))
+            e = {"k": "kaam", "f": f, "t0": i * DT, "t1": till * DT, "liya": [[nag, k, n] for nag, n, k in took], "diya": gave}
+            out.kaam.append(e)
+            busy[f] = (e, till)
+            moved = True
+        if moved:
+            last = i
+        if T is None and i - last > tick(chup) and i * DT > band_se + chup:
+            break
+        i += 1
+    out.T = min(i, limit) * DT
+    for rows in out.ruka.values():
+        for row in rows:
+            if row[1] is None:
+                row[1] = out.T
+    out.kaam.sort(key=lambda e: e["t0"])
+    return out
+
+
+def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, rakho, uthao, rok, chalu) -> bool:
+    """Those that go: loaded one by one, on their way, before the place (behind the one that waits there), unloaded one by one, and back."""
+    f, g = h["id"], h["gaadi"]
+    (a, _), (b, _) = next(iter(h["leta"].items())), next(iter(h["deta"].items()))
+    driver, moved = drives.get(f), False
+    stood = shut(f, i) or bool(driver and shut(driver, i))
+    for c in cars:
+        who = c["g"]
+        if stood:                                                    # it stands where it is: its clock stands too
+            rok(f, i, [["band"] if shut(f, i) else ["chalak", driver]], who)
+            c["till"] += 1
+            if c.get("e"):
+                c["e"]["t1"] += DT
+                c["e"].setdefault("ruki", []).append(round(i * DT, 2))
+            continue
+        if i < c["till"]:
+            continue
+        if c["next"]:
+            c["next"]()
+            c["next"], c["e"], moved = None, None, True
+        here = line[c["kahan"]] if c["kahan"] in line else []
+        if c["kahan"] in line and who not in here:
+            here.append(who)
+        if here and here[0] != who:                                  # another stands before it
+            rok(f, i, [["qataar", c["kahan"]]], who)
+            continue
+
+        def ab(kind, seconds, then, **more):
+            till = i + tick(slow(h, seconds))
+            e = {"k": kind, "f": f, "g": who, "t0": i * DT, "t1": till * DT, **more}
+            out.kaam.append(e)
+            c["till"], c["next"], c["e"] = till, then, e
+        if c["kahan"] == "A":
+            if len(c["bed"]) < g["bhaar"] and slots.get(a):
+                chalu(f, i, who)
+                nag, n = uthao(a, i)
+                ab("laad", g["laad"], lambda nag=nag: c["bed"].append(nag), nag=nag, key=a, slot=n, seat=len(c["bed"]))
+                moved = True
+            elif len(c["bed"]) < g["bhaar"] and g["rukti"]:
+                rok(f, i, [["khaali", a]], who)
+            else:
+                chalu(f, i, who)
+                here.pop(0)
+                c["kahan"] = "raasta"
+                ab("jaana", g["chal"], lambda: c.update(kahan="B"), bed=list(c["bed"]))
+                moved = True
+        elif c["kahan"] == "B":
+            room = free(b)
+            if c["bed"] and (room is None or room > 0):
+                chalu(f, i, who)
+                n = slot(b)
+                nag = c["bed"].pop()
+                ab("utaar", g["laad"], lambda nag=nag, n=n: rakho(b, n, nag, tick_now(c)), nag=nag, key=b, slot=n, seat=len(c["bed"]))
+                moved = True
+            elif c["bed"] and g["rukti"]:
+                rok(f, i, [["bhara", b]], who)
+            else:
+                chalu(f, i, who)
+                here.pop(0)
+                c["kahan"] = "raasta"
+                ab("lautna", g["chal"], lambda: c.update(kahan="A"), bed=list(c["bed"]))
+                moved = moved or bool(g["rukti"])
+    return moved
+
+
+def tick_now(c) -> int:
+    return c["till"]
+
+
+# ---- who stopped, when, why ------------------------------------------------------------------------------------
+def _lamba(run: Diary, f: str, upto: float | None = None) -> float:
+    """The longest a part ever waited."""
+    rows = {}
+    for a, b, why, who in run.ruka[f]:
+        if why and why[0][0] != "qataar":
+            rows.setdefault(who, []).append((a, b))
+    return max([b - a for them in rows.values() for a, b in _jodo(them)] or [0.0])
+
+
+def _jodo(rows: list) -> list:
+    out = []
+    for a, b in sorted(rows):
+        if out and a <= out[-1][1] + DT * 1.5:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def kaun_ruka(model: dict, band: str, *, tez: dict | None = None) -> dict:
+    """{part: when it ended its last work} of every part that stops for good when one is shut. A part has stopped when it waits at the end, far longer
+    than it ever has to when nothing is shut."""
+    whole = chalao(model, T=60.0, tez=tez)
+    waits = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
+    run = ruki_duniya(model, band, tez=tez, waits=waits)
+    out = {}
+    for h in model["hisse"]:
+        f = h["id"]
+        if f == band or h.get("chalata"):
+            continue
+        rows = [r for r in run.ruka[f] if r[1] >= run.T - 1e-6 and r[2] and r[2][0][0] != "qataar"]
+        kitni = h["gaadi"]["kitni"] if h.get("gaadi") else 1
+        stand = [r for r in run.ruka[f] if r[1] >= run.T - 1e-6]
+        if rows and len({r[3] for r in stand}) >= kitni and run.T - run.aakhri(f) > max(CHUP * 0.7, 1.5 * waits[f]):
+            out[f] = run.aakhri(f)
+    return out
+
+
+def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None) -> Diary:
+    """The run with one part shut, on until nothing has happened for longer than any part ever had to wait before."""
+    if waits is None:
+        whole = chalao(model, T=60.0, tez=tez)
+        waits = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
+    return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
+
+
+def pakka(model: dict, band: str) -> dict:
+    """Who stops, and in what order, as far as it does not hang on the times code has chosen: {"ruka": {part: when}, "pehla": the first to stop, or None when that hangs on them}."""
+    ids = [h["id"] for h in model["hisse"]]
+    base = kaun_ruka(model, band)
+    firsts = {min(base, key=base.get)} if base else set()
+    for n, f in enumerate(ids):
+        for by in (0.55, 1.8):
+            got = kaun_ruka(model, band, tez={f: by})
+            if set(got) != set(base):
+                raise Galat(f"who stops when {band} is shut hangs on how long {f} takes: {sorted(base)} or {sorted(got)}")
+            if got:
+                firsts.add(min(got, key=got.get))
+    return {"ruka": base, "pehla": firsts.pop() if len(firsts) == 1 else None}
+
+
+def ant_ki_wajah(run: Diary, f: str) -> list:
+    """What a part waits for as the run ends."""
+    rows = [r for r in run.ruka[f] if r[1] >= run.T - 1e-6 and r[2] and r[2][0][0] != "qataar"]
+    return rows[0][2] if rows else []
+
+
+def kyun(model: dict, band: str, f: str, run: Diary | None = None, ruka: dict | None = None) -> list:
+    """The way back from a part that stopped to the one that is shut: [{"f", "wajah": "khaali" | "bhara" | "kab" | "chalak", "key", "se": the part this is
+    owed to}], the last with ``se`` the shut one. The shortest such way; each link stands in the diary."""
+    run = run or ruki_duniya(model, band)
+    ruka = ruka if ruka is not None else kaun_ruka(model, band)
+    if f not in ruka:
+        raise Galat(f"{f} does not stop when {band} is shut")
+    dead = set(ruka) | {band}
+
+    def owed(g):
+        out = []
+        for w in ant_ki_wajah(run, g):
+            if w[0] == "chalak":
+                out.append(("chalak", None, w[1]))
+            elif w[0] in ("khaali", "bhara", "kab"):
+                side = "deta" if w[0] == "khaali" else "leta"
+                sides = ("deta", "leta") if w[0] == "kab" else (side,)
+                out += [(w[0], w[1], h["id"]) for h in model["hisse"] for s in sides if w[1] in h.get(s, {}) and h["id"] in dead and h["id"] != g]
+        return out
+    ways, seen = [[(f, None)]], {f}
+    while ways:
+        way = ways.pop(0)
+        for kind, key, who in sorted(owed(way[-1][0]), key=lambda r: r[2] != band):
+            if who == band:
+                return [{"f": a[0], "wajah": b[1][0], "key": b[1][1], "se": b[0]} for a, b in zip(way, way[1:])] + [{"f": way[-1][0], "wajah": kind, "key": key, "se": band}]
+            if who not in seen:
+                seen.add(who)
+                ways.append(way + [(who, (kind, key))])
+    raise Galat(f"{f} stops when {band} is shut, and nothing it lacks leads back to it")
+
+
+def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
+    """Is this link a cause? The world comes to rest with the part shut; then a hand from outside does what the link says is missing, there and
+    nowhere else (gives one where none is, takes one away where there is no room), and the part must work once more. The shut part stays shut."""
+    run = run or ruki_duniya(model, band)
+    f, key = link["f"], link["key"]
+    if link["wajah"] == "chalak":                                    # what drives it: opened again, they go
+        after = chalao(model, band=band, kholo=run.T, T=run.T + 12)
+        return any(e.get("f") == f and e["t0"] > run.T - DT for e in after.kaam)
+    part = next(h for h in model["hisse"] if h["id"] == f)
+    if link["wajah"] == "kab":
+        kya = "do" if part["kab"]["se"] in (">", ">=") else "lo"
+        need = 40
+    else:
+        kya = "do" if link["wajah"] == "khaali" else "lo"
+        need = (part["leta"] if kya == "do" else part["deta"]).get(key, 1)
+        if part.get("gaadi"):
+            need = 1
+    model2, t = model, run.T
+    for n in range(need):                                            # as many as one turn of it needs
+        after = chalao(model2, band=band, haath={"t": t, "kya": kya, "key": key}, T=t + 14)
+        if any(e.get("f") == f and e["t0"] >= t - DT for e in after.kaam):
+            return True
+        model2 = _jaise(model2, key, 1 if kya == "do" else -1)
+    return False
+
+
+def _jaise(model: dict, key: str, by: int) -> dict:
+    """The same world with one more, or one fewer, of a thing at a place where a turn needs several of them at once."""
+    out = deepcopy(model)
+    thing, place = _todo(key)
+    row = out["jagah"][place]
+    if by > 0 and thing not in row["seat"]:
+        row["hai"][thing] = row["hai"].get(thing, 0) + 1
+    elif by < 0:
+        row["seat"][thing] = row["seat"].get(thing, 0) + 1
+    else:
+        row["hai"][thing] = row["hai"].get(thing, 0) + 1
+    return out
+
+
+# ---- what must hold in every diary -----------------------------------------------------------------------------
+def sach(run: Diary) -> list:
+    """The diary read from outside: nothing is at two places, nothing is lost, no place holds more than its seats, nobody works while shut."""
+    where = {nag: ("at", k, n) for k, row in run.shuru.items() for n, nag in row.items()}
+    born, out = set(where), []
+    rows = []
+    for e in run.kaam:
+        if e["k"] == "kaam":
+            rows += [(e["t0"], 1, "lo", nag, k, n) for nag, k, n in e["liya"]] + [(e["t1"], 0, "do", nag, k, n) for nag, k, n in e["diya"]]
+            gone = {r[0] for r in e["liya"]} - {r[0] for r in e["diya"]}
+            rows += [(e["t0"], 2, "ant", nag, None, None) for nag in gone]
+            born |= {r[0] for r in e["diya"]}
+        elif e["k"] == "laad":
+            rows.append((e["t0"], 1, "lo", e["nag"], e["key"], e["slot"]))
+        elif e["k"] == "utaar":
+            rows.append((e["t1"], 0, "do", e["nag"], e["key"], e["slot"]))
+        elif e["k"] == "aaya" or (e["k"] == "haath" and not e.get("gaya")):
+            rows.append((e["t0"], 0, "do", e["nag"], e["key"], e["slot"]))
+        elif e["k"] in ("kharch", "haath"):
+            rows.append((e["t0"], 1, "lo", e["nag"], e["key"], e["slot"]))
+    now = {k: dict(v) for k, v in run.shuru.items()}
+    for t, _, kind, nag, k, n in sorted(rows, key=lambda r: (round(r[0], 6), r[1])):
+        if t > run.T + 1e-6 or kind == "ant":
+            continue
+        here = now.setdefault(k, {})
+        if kind == "lo":
+            if here.get(n) != nag:
+                return [f"sach: at {t:.2f} s number {nag} is taken from {k}, and it is not there"]
+            del here[n]
+        else:
+            if n in here:
+                return [f"sach: at {t:.2f} s two are put on one place of {k}"]
+            if any(nag in row.values() for row in now.values()):
+                return [f"sach: at {t:.2f} s number {nag} is at two places"]
+            here[n] = nag
+        thing, place = _todo(k)
+        most = run.model["jagah"][place]["seat"].get(thing)
+        if most is not None and len(here) > most:
+            return [f"sach: at {t:.2f} s {k} holds {len(here)}, and it has {most} seats"]
+    for k, row in now.items():
+        if len(row) != run.ginti(k, run.T):
+            out.append(f"sach: {k}: the diary says {run.ginti(k, run.T)} at the end, and its events leave {len(row)}")
+    if run.band and any(e.get("f") == run.band and e["t0"] >= run.band_se and e["k"] != "ruk" for e in run.kaam if run.kholo is None):
+        out.append(f"sach: {run.band} is shut and works")
+    return out
