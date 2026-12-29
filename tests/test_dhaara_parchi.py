@@ -141,6 +141,42 @@ class BeforeAnyPicture(unittest.TestCase):
         self.assertRegex(dp.bina_tasveer(self.slip(Khidki="everyone knows"), self.LINES)[1][0], "srot is")
 
 
+class WhatTheWritersFirstChainsTaught(unittest.TestCase):
+    """11.6-k5 and 11.6-k10, 29 December 2026: the first two chain slips by BIE's writer."""
+
+    def test_an_electron_is_never_loose_in_an_open_place(self):
+        slip = deepcopy(PARCHI)
+        slip["cheez"]["e⁻"] = {"nishan": "e⁻", "rang": "yellow"}
+        slip["jagah"]["godaam"]["hai"]["e⁻"] = 4
+        self.assertRegex(dp.bina_tasveer(slip)[1][0], "jagah godaam: e⁻ is never loose")
+        for held in ({"seat": {"e⁻": 4}}, {"khula": "yeh dhaatu ka taar hai"}):
+            ok = deepcopy(slip)
+            ok["jagah"]["godaam"].update(held)
+            self.assertEqual(dp.bina_tasveer(ok)[1], [], held)
+
+    def test_a_short_name_is_a_name(self):
+        slip = deepcopy(PARCHI)
+        slip["hisse"][0].update(naam="PS II", srot="p line 1")
+        slip["ruke"][0]["band"] = "PS II"
+        for r in [*slip["hisse"][1:], *slip["sach"], *slip["ruke"]]:
+            r["srot"] = "kitab: yahan"
+        self.assertEqual(dp.srot_jaanch(slip, {"p": ["Ab PS II ka kaam dekho."]}), [])
+        self.assertRegex(dp.srot_jaanch(slip, {"p": ["Ab PS III ka kaam dekho."]})[0], "says nothing of it")
+
+    def test_the_part_the_source_speaks_of_is_asked_first(self):
+        slip = deepcopy(PARCHI)
+        slip["ruke"] = [{"band": "Phaatak", "ruka": ["Khidki"], "srot": "ours"}]
+        self.assertEqual(next(k["band"] for k in dp.khel(slip, WORLD)["kadam"] if k["kism"] == "rukega"), "f2")
+        self.assertNotEqual(next(k["band"] for k in dp.khel(dict(slip, ruke=[]), WORLD)["kadam"] if k["kism"] == "rukega"), "f2")
+
+    def test_one_chain_for_two_points_is_one_game(self):
+        a, b, c = deepcopy(PARCHI), dict(deepcopy(PARCHI), point="mill-2", naam="Aur naam", ruke=[{"band": "Khidki", "ruka": ["Phaatak"], "srot": "ours"}]), deepcopy(PARCHI)
+        c["point"], c["jagah"]["godaam"]["hai"]["gehu"] = "mill-3", 9
+        got = dp.ek_jaise([a, b, c])
+        self.assertEqual([p.get("points") for p in got], [["mill", "mill-2"], None])
+        self.assertEqual([r["band"] for r in got[0]["ruke"]], ["Chakki", "Khidki"])
+
+
 class TheWriterIsToldOfIt(unittest.TestCase):
     LINES = ["Tum chitthi likhkar dibbe mein daalte ho.", "Daak gaadi dibbe ki chitthi kamre tak laati hai.", "Daakiya chitthi ghar tak pahunchata hai.", "Jis din Daak gaadi nahi aati, us din Daakiya khaali baithta hai."]
 

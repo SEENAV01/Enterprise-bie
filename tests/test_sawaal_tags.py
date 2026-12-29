@@ -352,7 +352,7 @@ class Stage(unittest.TestCase):
             self.assertEqual((parts["h1a"]["lines"], thought["h1a"]["lines"], wrong), (lines, [moment], []))
             self.assertNotIn("id", json.loads((work / "kosh.json").read_text())["vastu_kosh"][0])          # code gives the ids again
 
-    def _again(self, spoil, videos="h11-6"):
+    def _again(self, spoil, videos="h11-6", likha="patta theek dikhe"):
         """One filling made by the stage, spoiled by ``spoil``, then given back to the stage as ``chhaya``."""
         calls = []
         with tempfile.TemporaryDirectory() as tmp:
@@ -370,7 +370,7 @@ class Stage(unittest.TestCase):
                 path = work / "film-h11-6.txt"
                 rows = path.read_text(encoding="utf-8").splitlines()
                 at = next(i for i, row in enumerate(rows) if row.startswith("*"))
-                rows[at] = " | ".join([*rows[at].split(" | ")[:3], "patta theek dikhe"])
+                rows[at] = " | ".join([*rows[at].split(" | ")[:3], likha])
                 path.write_text("\n".join(rows), encoding="utf-8")
                 return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s2", "num_turns": 2}), stderr="")
             args = argparse.Namespace(out=str(Path(tmp) / "out2"), from_run=str(Path(tmp) / "run"), chapter_map="", videos=videos, course="NEET",
@@ -403,6 +403,26 @@ class Stage(unittest.TestCase):
         self.assertIn("These lines it could not draw as you mean them", calls[0])
         self.assertIn("film-h11-6.txt line 2: 'gap': say in tak", calls[0])
         self.assertEqual(summary["karo"], {"h11-6": {"naapne": 2, "bane": 1, "baaki": {2: got["baaki"][2]}}})
+
+    def test_a_right_form_made_worse_by_a_last_mending_is_put_back(self):
+        # 11.6, 29 December 2026: asked once more for what code could not draw, the writer broke twelve lines; the rounds ran out, and three games were never asked
+        from unittest import mock
+        from bie.brain import soch_karo
+        got = {"karo": {}, "bane": [1], "baaki": {2: ["'gap': say in tak the very line that is written on Board"]}, "naapne": 2}
+        with mock.patch.object(soch_karo, "likho", return_value=got):
+            calls, summary, before, after = self._again(lambda film: None, likha="bahut " * 60)
+        self.assertEqual((summary["status"], summary["problems"], len(calls)), ("ok", [], vm_claude_tags.MAX_ROUNDS + 1), summary.get("error"))
+        self.assertIn("dikhe", summary["wapas"][0])
+        self.assertEqual(after, before)
+
+    def test_a_thing_of_a_measuring_world_is_known_by_its_own_list(self):
+        kosh = {"vastu_kosh": [{"naam": "Patta"}], "duniya": [{"naam": "Graph ki duniya"}]}
+        thought = {"f": {"saamaan": {"Graph ki duniya": [{"naam": "Utaar ka teer", "card": "naap.teer"}, {"naam": "Patta", "card": "naap.dabba"}, {"naam": "Bina card", "card": "naap.nahi"}], "Koi aur": [{"naam": "X", "card": "naap.teer"}]}}}
+        got = vm_claude_tags.saamaan_kosh(kosh, thought)
+        self.assertEqual([t["naam"] for t in got["vastu_kosh"]], ["Patta", "Utaar ka teer"])
+        self.assertTrue(all(got["vastu_kosh"][1][k] for k in ("asli_shakal", "rang", "hilte_hisse", "duniya", "scale", "asli_naap")))
+        self.assertEqual(len(kosh["vastu_kosh"]), 1)
+        self.assertIsNone(vm_claude_tags.saamaan_kosh(None, thought))
 
     def test_the_games_are_asked_for_by_a_word_beside_the_films(self):
         from unittest import mock

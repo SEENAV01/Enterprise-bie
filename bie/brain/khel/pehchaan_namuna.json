@@ -1,0 +1,124 @@
+{
+ "schema": "bie.pehchaan/1",
+ "point": "namuna",
+ "naam": "Rasoi ke chaar safed powder",
+ "cheez": "powder",
+ "lakshan": [
+  {
+   "id": "ghulta",
+   "naam": "Paani mein",
+   "poochho": "Paani mein daalo: ghulta hai?",
+   "maan": {
+    "haan": "ghul jaata hai",
+    "nahi": "nahi ghulta"
+   },
+   "shabd": [
+    "ghul"
+   ]
+  },
+  {
+   "id": "swaad",
+   "naam": "Swaad",
+   "poochho": "Zubaan par kaisa lagta hai?",
+   "maan": {
+    "meetha": "meetha",
+    "namkeen": "namkeen",
+    "pheeka": "pheeka"
+   },
+   "shabd": [
+    "swaad",
+    "meetha",
+    "namkeen",
+    "pheeka"
+   ]
+  },
+  {
+   "id": "sirka",
+   "naam": "Nimbu daalo to",
+   "poochho": "Nimbu ka ras daalo: jhaag banta hai?",
+   "maan": {
+    "jhaag": "jhaag banta hai",
+    "shaant": "kuchh nahi hota"
+   },
+   "shabd": [
+    "jhaag"
+   ]
+  }
+ ],
+ "samooh": [
+  {
+   "id": "cheeni",
+   "naam": "Cheeni",
+   "misaal": "pisi hui",
+   "hai": {
+    "ghulta": "haan",
+    "swaad": "meetha",
+    "sirka": "shaant"
+   },
+   "srot": [
+    "namuna line 1"
+   ],
+   "roop": "a small heap of fine white powdered sugar on a dark plate"
+  },
+  {
+   "id": "namak",
+   "naam": "Namak",
+   "misaal": "khaane wala",
+   "hai": {
+    "ghulta": "haan",
+    "swaad": "namkeen",
+    "sirka": "shaant"
+   },
+   "srot": [
+    "namuna line 2"
+   ],
+   "roop": "a small heap of white table salt with tiny cube-like grains on a dark plate"
+  },
+  {
+   "id": "soda",
+   "naam": "Meetha soda",
+   "misaal": "baking soda",
+   "hai": {
+    "ghulta": "haan",
+    "swaad": "namkeen",
+    "sirka": "jhaag"
+   },
+   "srot": [
+    "namuna line 3"
+   ],
+   "roop": "a small heap of very fine soft white baking soda on a dark plate"
+  },
+  {
+   "id": "maida",
+   "naam": "Maida",
+   "misaal": "gehu ka",
+   "hai": {
+    "ghulta": "nahi",
+    "swaad": "pheeka",
+    "sirka": "shaant"
+   },
+   "srot": [
+    "namuna line 4"
+   ],
+   "roop": "a small heap of soft off-white wheat flour on a dark plate"
+  }
+ ],
+ "gawaah": [
+  {
+   "sirf": [
+    "soda"
+   ],
+   "lakshan": "sirka",
+   "maan": "jhaag",
+   "srot": "namuna line 3"
+  },
+  {
+   "sivay": [
+    "maida"
+   ],
+   "lakshan": "ghulta",
+   "maan": "haan",
+   "srot": "namuna line 4"
+  }
+ ]
+}

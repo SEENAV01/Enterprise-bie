@@ -786,6 +786,8 @@ def banao(P: dict, points: dict | None = None) -> tuple:
     if "chunav" in P and hand in _reads(P) and hand not in (P["chunav"].get("maan") or {}):
         return None, [f"chunav: maan: say what {hand} is while he chooses (the hand is not on it there)"]
     if "graph" in P:
+        if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}) and not kd.naam_of(P["graph"]["y"]["kya"]) & {hand, *P["halat"], *(P.get("hisaab") or {})}:
+            P["graph"] = dict(P["graph"], maan=dict(P["graph"].get("maan") or {}, **{hand: P["duniya"]["haath"]["se"]}))      # what is asked does not hang on the hand: it rests where it begins
         if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}):
             return None, [f"graph: maan: say what {hand} is while the graph is asked (the hand is not on it there)"]
         own = (P["graph"].get("maan") or {}).get(kis)
