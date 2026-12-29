@@ -157,6 +157,13 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
         se = now[0] if se is None else max(now[0], se)
         now[0] = max(se, tak if tak is not None else se)
         out.append({"bol": bol, "se": round(se, 2), "tak": round(now[0], 2), "der": der, "dekho": list(dict.fromkeys(dekho)), "teer": teer, "nishan": [list(m) for m in marks], "nag": list(nag), **more})
+    def aur_bhi(link):
+        """What it lacks besides: said once, of the part that is asked of."""
+        for kind, k in (link.get("aur") or []) if link is links[0] else []:
+            w, s2, same = b.ling(k), "@" + ghatna._todo(k)[1], kind == "khaali" and ghatna._todo(k)[0] == ghatna._todo(link["key"])[0]
+            at_ = lambda q: b.me(q) + " ke paas" if b.chhota(q) else b.mein(q)
+            marks.append([s2, kind])
+            beat(f"Aur {at_(k)} bhi jagah nahi hai." if kind == "bhara" else f"Aur {at_(k)} bhi ab {b.cheez(k)} nahi hai: saar{w['e']} {b.bahut(k)} to {at_(link['key'])} hi {'atki' if w['a'] == 'i' else 'atke'} hain." if same else f"Aur {at_(k)} bhi {b.cheez(k)} nahi hai.", dekho=[link["f"], s2], der=3.4)
     chain = links[::-1]                                              # from the shut part outwards, as it happened
     for n, link in enumerate(chain):
         ends, se, key = link["f"], link["se"], link["key"]
@@ -216,9 +223,10 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
                 if len(behind) < 2:
                     marks[-1] = [ends, "ruka"]                         # now all of them stand
             else:
-                beat(f"Ab {g} {w['agla']} {thing} {'kise de' if small else 'kahan rakhe'}?", when, dekho=[ends, s], teer=[ends, s], nag=full, der=3.0, sawaal=True, khaas=ant)
+                beat(f"Ab {gg} ka kaam aage kaise chale?" if link.get("aur") else f"Ab {g} {w['agla']} {thing} {'kise de' if small else 'kahan rakhe'}?", when, dekho=[ends, s], teer=[ends, s], nag=full, der=3.0, sawaal=True, khaas=ant)
                 marks.append([ends, "ruka"])
                 beat(f"Kahin jagah nahi. Isliye {gg} ka kaam bhi ruk gaya.", dekho=[ends], khaas=ant)
+            aur_bhi(link)
         elif link["wajah"] == "khaali":
             e, need = _pichhla(run, ends, key, "lo"), 1 if car else parts[ends]["leta"][key]
             some = e is not None and e["t0"] >= now[0] - 0.05
@@ -239,6 +247,7 @@ def kahani(p: dict, model: dict, band: str, f: str, run=None, ruka: dict | None 
                 continue
             marks.append([ends, "ruka"])
             beat(f"Isliye {g} {'bhi ' if not first else ''}wahin {me['khada']} reh {me['gaya']}." if car else f"Isliye {b.kaam_ka(ends)} {'bhi ' if not first else ''}ruk gaya.", when, dekho=[ends], khaas=ant)
+            aur_bhi(link)
         else:
             more = parts[ends]["kab"]["se"] in (">", ">=")
             beat(f"{g} tabhi chalt{me['a']} hai jab {pm} {many} {'zyada' if more else 'kam'} ho.", dekho=[ends, s], teer=[s, ends])
@@ -399,9 +408,9 @@ def haal(model: dict, band: str, run, ruka: dict) -> dict:
         if f not in ruka:
             out[f] = {"chalega"}
             continue
-        first = ghatna.kyun(model, band, f, run, ruka)[0]["wajah"]
-        kinds = {w[0] for w in ghatna.ant_ki_wajah(run, f)} & {"khaali", "bhara"}
-        out[f] = kinds if first in ("kab", "chalak") and kinds else {first if first in ("khaali", "bhara") else "khaali"}
+        link = ghatna.kyun(model, band, f, run, ruka)[0]
+        first, kinds = link["wajah"], {w[0] for w in ghatna.ant_ki_wajah(run, f)} & {"khaali", "bhara"}
+        out[f] = kinds if (first in ("kab", "chalak") or link.get("aur")) and kinds else {first if first in ("khaali", "bhara") else "khaali"}
     return out
 
 
@@ -608,7 +617,7 @@ def pehle(p: dict, model: dict, runs: dict, ruka: dict, se: dict, sab: list, ban
             if set(stop) != set(ruka[band]):
                 continue
             when = ghatna.farq_se(model, new, stop, ghatna.chalao(model, haath=did, T=new.T + 60))
-            pair = next(((x, y) for x, y in pairs if order(when, x, y) not in (None, order(se[band], x, y)) and all(ghatna.kyun(model, band, f, new, stop)[0]["key"] == first[f]["key"] for f in (x, y))), None)
+            pair = next(((x, y) for x, y in pairs if order(when, x, y) not in (None, order(se[band], x, y)) and all(ghatna.kyun(model, band, f, new, stop)[0]["key"] == first[f]["key"] and not first[f].get("aur") for f in (x, y))), None)
             if not pair:
                 continue
             late = max([v["t"] for v in when.values()] or [0]) + 2.5
