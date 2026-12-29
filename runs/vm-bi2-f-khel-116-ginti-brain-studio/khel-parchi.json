@@ -1,0 +1,649 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah",
+   "drishya": "the thylakoid membrane seen from the side as a clean cutaway, lumen below and stroma above, left to right: a water-splitting cluster, Photosystem II with light falling on it, a sloping chain of cytochrome carriers, Photosystem I with red light falling on it, and the NADP reductase enzyme",
+   "cheez": {
+    "photon": {
+     "nishan": "",
+     "rang": "#ffd84a"
+    },
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#3aa0ff",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "#7fd3ff"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "#bfe8ff"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#c9a0ff"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#7b3fd1"
+    }
+   },
+   "jagah": {
+    "roshni2": {
+     "naam": "Roshni 680",
+     "kahan": "PS II par padti roshni",
+     "roop": "a beam of light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "roshni1": {
+     "naam": "Roshni 700",
+     "kahan": "PS I par padti roshni",
+     "roop": "a beam of red light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the watery space below the membrane",
+     "hai": {
+      "H₂O": 8,
+      "O₂": 0,
+      "H⁺": 0
+     }
+    },
+    "p680": {
+     "naam": "P680",
+     "kahan": "P680",
+     "roop": "a small glowing green centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "acc2": {
+     "naam": "Pehla acceptor",
+     "kahan": "Pehla acceptor",
+     "roop": "a small carrier high on the left",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a small glowing red centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "acc1": {
+     "naam": "Doosra acceptor",
+     "kahan": "Doosra acceptor",
+     "roop": "a small carrier, the highest of all, on the right",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the space above the membrane",
+     "hai": {
+      "NADP⁺": 4,
+      "H⁺": 4,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Paani todne wala",
+     "kahan": "Paani todne wala",
+     "roop": "a small cluster at the lumen edge of PS II",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "O₂@lumen": 1,
+      "H⁺@lumen": 4,
+      "e⁻@p680": 4
+     },
+     "srot": "kitab: water split at PS II gives electrons, H⁺ and O₂"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green protein block in the membrane",
+     "leta": {
+      "photon@roshni2": 1,
+      "e⁻@p680": 1
+     },
+     "deta": {
+      "e⁻@acc2": 1
+     },
+     "srot": "11.6-k9 line 4"
+    },
+    {
+     "naam": "Cytochrome kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a sloping row of brown carriers in the membrane",
+     "leta": {
+      "e⁻@acc2": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k5 line 17"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large red-green protein block in the membrane",
+     "leta": {
+      "photon@roshni1": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@acc1": 1
+     },
+     "srot": "11.6-k5 line 5"
+    },
+    {
+     "naam": "NADP reductase",
+     "kahan": "NADP reductase",
+     "roop": "an enzyme on the stroma side of the membrane",
+     "leta": {
+      "e⁻@acc1": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6-k9 line 7"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "kitab: electrons from PS I reach NADP⁺ and make NADPH"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Cytochrome kadi",
+     "ruka": [
+      "PS I"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k9",
+   "naam": "Ek NADPH, kitne photon",
+   "drishya": "the thylakoid membrane seen from the side as a clean cutaway, lumen below and stroma above, left to right: a water-splitting cluster, Photosystem II with light falling on it, a sloping chain of cytochrome carriers, Photosystem I with red light falling on it, and the NADP reductase enzyme",
+   "cheez": {
+    "photon": {
+     "nishan": "",
+     "rang": "#ffd84a"
+    },
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#3aa0ff",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "#7fd3ff"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "#bfe8ff"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#c9a0ff"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#7b3fd1"
+    }
+   },
+   "jagah": {
+    "roshni2": {
+     "naam": "Roshni 680",
+     "kahan": "PS II par padti roshni",
+     "roop": "a beam of light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "roshni1": {
+     "naam": "Roshni 700",
+     "kahan": "PS I par padti roshni",
+     "roop": "a beam of red light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the watery space below the membrane",
+     "hai": {
+      "H₂O": 8,
+      "O₂": 0,
+      "H⁺": 0
+     }
+    },
+    "p680": {
+     "naam": "P680",
+     "kahan": "P680",
+     "roop": "a small glowing green centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "acc2": {
+     "naam": "Pehla acceptor",
+     "kahan": "Pehla acceptor",
+     "roop": "a small carrier high on the left",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a small glowing red centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "acc1": {
+     "naam": "Doosra acceptor",
+     "kahan": "Doosra acceptor",
+     "roop": "a small carrier, the highest of all, on the right",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the space above the membrane",
+     "hai": {
+      "NADP⁺": 4,
+      "H⁺": 4,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Paani todne wala",
+     "kahan": "Paani todne wala",
+     "roop": "a small cluster at the lumen edge of PS II",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "O₂@lumen": 1,
+      "H⁺@lumen": 4,
+      "e⁻@p680": 4
+     },
+     "srot": "kitab: water split at PS II gives electrons, H⁺ and O₂"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green protein block in the membrane",
+     "leta": {
+      "photon@roshni2": 1,
+      "e⁻@p680": 1
+     },
+     "deta": {
+      "e⁻@acc2": 1
+     },
+     "srot": "11.6-k9 line 4"
+    },
+    {
+     "naam": "Cytochrome kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a sloping row of brown carriers in the membrane",
+     "leta": {
+      "e⁻@acc2": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k9 line 6"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large red-green protein block in the membrane",
+     "leta": {
+      "photon@roshni1": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@acc1": 1
+     },
+     "srot": "11.6-k9 line 5"
+    },
+    {
+     "naam": "NADP reductase",
+     "kahan": "NADP reductase",
+     "roop": "an enzyme on the stroma side of the membrane",
+     "leta": {
+      "e⁻@acc1": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6-k9 line 7"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "11.6-k9 line 10"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Cytochrome kadi",
+     "ruka": [
+      "PS I"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ],
+   "ginti": {
+    "do": [
+     "photon@roshni2",
+     "photon@roshni1"
+    ],
+    "bane": "NADPH@stroma",
+    "kitne": 1,
+    "jawab": 4,
+    "srot": "11.6-k9 line 10"
+   }
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k10",
+   "naam": "Kadi ruki to kya",
+   "drishya": "the thylakoid membrane seen from the side as a clean cutaway, lumen below and stroma above, left to right: a water-splitting cluster, Photosystem II with light falling on it, a sloping chain of cytochrome carriers, Photosystem I with red light falling on it, and the NADP reductase enzyme",
+   "cheez": {
+    "photon": {
+     "nishan": "",
+     "rang": "#ffd84a"
+    },
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#3aa0ff",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "H₂O",
+     "rang": "#7fd3ff"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "#bfe8ff"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#c9a0ff"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#7b3fd1"
+    }
+   },
+   "jagah": {
+    "roshni2": {
+     "naam": "Roshni 680",
+     "kahan": "PS II par padti roshni",
+     "roop": "a beam of light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "roshni1": {
+     "naam": "Roshni 700",
+     "kahan": "PS I par padti roshni",
+     "roop": "a beam of red light falling from above",
+     "hai": {
+      "photon": 1
+     },
+     "ling": "f"
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the watery space below the membrane",
+     "hai": {
+      "H₂O": 8,
+      "O₂": 0,
+      "H⁺": 0
+     }
+    },
+    "p680": {
+     "naam": "P680",
+     "kahan": "P680",
+     "roop": "a small glowing green centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "acc2": {
+     "naam": "Pehla acceptor",
+     "kahan": "Pehla acceptor",
+     "roop": "a small carrier high on the left",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a small glowing red centre",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "acc1": {
+     "naam": "Doosra acceptor",
+     "kahan": "Doosra acceptor",
+     "roop": "a small carrier, the highest of all, on the right",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the space above the membrane",
+     "hai": {
+      "NADP⁺": 4,
+      "H⁺": 4,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Paani todne wala",
+     "kahan": "Paani todne wala",
+     "roop": "a small cluster at the lumen edge of PS II",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "O₂@lumen": 1,
+      "H⁺@lumen": 4,
+      "e⁻@p680": 4
+     },
+     "srot": "kitab: water split at PS II gives electrons, H⁺ and O₂"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large green protein block in the membrane",
+     "leta": {
+      "photon@roshni2": 1,
+      "e⁻@p680": 1
+     },
+     "deta": {
+      "e⁻@acc2": 1
+     },
+     "srot": "11.6-k9 line 4"
+    },
+    {
+     "naam": "Cytochrome kadi",
+     "kahan": "Cytochrome kadi",
+     "roop": "a sloping row of brown carriers in the membrane",
+     "leta": {
+      "e⁻@acc2": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k10 line 10"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large red-green protein block in the membrane",
+     "leta": {
+      "photon@roshni1": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@acc1": 1
+     },
+     "srot": "11.6-k10 line 3"
+    },
+    {
+     "naam": "NADP reductase",
+     "kahan": "NADP reductase",
+     "roop": "an enzyme on the stroma side of the membrane",
+     "leta": {
+      "e⁻@acc1": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6-k10 line 4"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "11.6-k9 line 10"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Cytochrome kadi",
+     "ruka": [
+      "PS I",
+      "NADP reductase"
+     ],
+     "srot": "11.6-k10 line 3"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.6-k5",
+  "11.6-k9",
+  "11.6-k10"
+ ],
+ "problems": []
+}

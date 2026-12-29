@@ -1,0 +1,228 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6,khel,k5,k9,k10",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi2-b-khel-116-kadi-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6a": {
+   "lines": 42,
+   "ankahi": 4,
+   "pal": 65,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 5
+  },
+  "h11-6b": {
+   "lines": 48,
+   "ankahi": 2,
+   "pal": 67,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-6c": {
+   "lines": 21,
+   "ankahi": 1,
+   "pal": 29,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h11-6d": {
+   "lines": 37,
+   "ankahi": 1,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-6e": {
+   "lines": 28,
+   "ankahi": 0,
+   "pal": 40,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 3
+  },
+  "h11-6f": {
+   "lines": 39,
+   "ankahi": 0,
+   "pal": 53,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  }
+ },
+ "karo": {
+  "h11-6a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-6b": {
+   "naapne": 11,
+   "bane": 11,
+   "baaki": {}
+  },
+  "h11-6c": {
+   "naapne": 5,
+   "bane": 5,
+   "baaki": {}
+  },
+  "h11-6d": {
+   "naapne": 14,
+   "bane": 14,
+   "baaki": {}
+  },
+  "h11-6e": {
+   "naapne": 28,
+   "bane": 28,
+   "baaki": {}
+  },
+  "h11-6f": {
+   "naapne": 13,
+   "bane": 11,
+   "baaki": {
+    "26": [
+     "'680 nm': 680 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'700 nm': 700 nm is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 215,
+  "happening": 114,
+  "happening_percent": 53.0,
+  "still": 101,
+  "trips": 92,
+  "changes": 5,
+  "worlds": 14,
+  "worlds_flowing": 4,
+  "asks": 15,
+  "asks_by_action": 11,
+  "misaal": 25,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 80,
+   "chamakna": 54,
+   "dikhna": 36,
+   "bas dikhana": 17,
+   "judna": 6,
+   "roop badalna": 4,
+   "ginna": 3,
+   "naapna": 3,
+   "pakadna-chhodna": 3,
+   "bharna-khaali": 2,
+   "ghoomna": 2,
+   "khulna-band": 2,
+   "mitna": 2,
+   "failna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 215,
+ "films": [
+  "h11-6a",
+  "h11-6b",
+  "h11-6c",
+  "h11-6d",
+  "h11-6e",
+  "h11-6f"
+ ],
+ "khel": {
+  "dhaara": 1,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 3,
+  "bane": 3,
+  "nahi": {},
+  "kadam": 19,
+  "problems": [],
+  "steps": [
+   {
+    "round": 0,
+    "usage": {
+     "input_tokens": 212631,
+     "output_tokens": 10059
+    },
+    "bane": 3,
+    "problems": 0,
+    "why": []
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 212631,
+  "output_tokens": 10059
+ },
+ "minutes": 1.9,
+ "kachcha": {
+  "h11-6b": [
+   11,
+   11
+  ],
+  "h11-6c": [
+   5,
+   5
+  ],
+  "h11-6d": [
+   14,
+   14
+  ],
+  "h11-6e": [
+   28,
+   28
+  ],
+  "h11-6f": [
+   13,
+   11
+  ]
+ }
+}
