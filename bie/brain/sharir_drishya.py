@@ -17,8 +17,8 @@ import io
 from .saancha import sharir
 
 DIBBE = (("sir", "dhad", "baazu", "kalai"), ("jaangh", "pindli", "pair", None))
-PUTLE = {"ladka": ("boy", "short neat black hair", "a plain mustard yellow T-shirt", "plain dark blue trousers", "bright orange canvas shoe with a dark sole"),
-         "ladki": ("girl", "black hair in one short ponytail", "a plain teal green T-shirt", "plain maroon trousers", "bright violet canvas shoe with a dark sole")}
+PUTLE = {"ladka": ("boy", "short neat black hair", "a plain mustard yellow T-shirt", "plain dark blue trousers", "white canvas shoe with an orange stripe"),
+         "ladki": ("girl", "black hair in one short ponytail", "a plain teal green T-shirt", "plain maroon trousers", "white canvas shoe with a pink stripe")}
 # where a part's joints are, as shares of the part's own box from its top: (across, down) of the joint it hangs from and of the one beyond
 JODE = {"sir": ((0.42, 0.97), (0.5, 0.0)), "dhad": ((0.5, 0.92), (0.5, 0.09)), "baazu": ((0.5, 0.16), (0.5, 0.92)), "kalai": ((0.5, 0.07), (0.5, 0.99)),
         "jaangh": ((0.5, 0.13), (0.5, 0.93)), "pindli": ((0.5, 0.08), (0.5, 0.97))}

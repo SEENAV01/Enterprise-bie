@@ -31,9 +31,9 @@ class TheGrounds(unittest.TestCase):
     def test_every_ground_has_its_numbers_its_source_and_its_look(self):
         for name, row in padarth.FARSH.items():
             self.assertTrue(0 <= row["ghisav"] <= row["pakad"] <= 1.0, name)
-            self.assertTrue(row["srot"] and row["roop"] and all(len(x) > 10 for x in row["srot"]), name)
+            self.assertTrue(row["srot"] and len(row["roop"]) == 3 and all(len(x) > 10 for x in row["srot"]), name)
             said = sp.hukm_zameen(name)
-            self.assertIn(row["roop"], said)
+            self.assertTrue(all(x in said for x in row["roop"]), said)
             self.assertIn("three quarters", said)
         self.assertIsNone(padarth.farsh("chaand"))
         with self.assertRaises(sp.ParchiError):
@@ -100,6 +100,33 @@ class TheStage(unittest.TestCase):
             kept = json.loads((work / "khel-sharir.json").read_text(encoding="utf-8"))
             self.assertEqual(kept["khel"][0]["point"], "namuna")
             self.assertFalse((work / "khel-duniya.html").exists())
+
+
+class ThePictures(unittest.TestCase):
+    def test_each_picture_is_ordered_once_for_all_slips_and_a_bad_one_once_more_with_the_reason(self):
+        from PIL import Image, ImageDraw
+        import khel_tasveer
+        from tests.test_sharir_khel import sheet
+        jump = slip("koodta", ask({"zameen": "barf"}, "upar", "wahi"), kaun="ladka")
+        with tempfile.TemporaryDirectory() as d:
+            work, orders = Path(d), []
+            (work / "khel-sharir.json").write_text(json.dumps({"khel": [{"parchi": SANDOOK}, {"parchi": jump}]}, ensure_ascii=False), encoding="utf-8")
+
+            def draw(sid, order):
+                orders.append((sid, order))
+                im = sheet() if sid.startswith("putla") else Image.new("RGB", (1600, 900), (190, 205, 235))
+                if sid.startswith("zameen") and sid != "zameen-barf":                     # the first picture of real ice has no ground on it
+                    ImageDraw.Draw(im).rectangle([0, 670, 1600, 900], fill=(120, 120, 122))
+                im.save(work / f"{sid}.png")
+                return work / f"{sid}.png"
+            got = khel_tasveer.banao(work, work / "out", draw, None, areas=lambda *a: {}, kicker="K")
+            self.assertEqual([(r["bana"], r["baar"]) for r in got["khel"]], [(True, 1), (True, 2)], got)
+            self.assertEqual([s for s, _ in orders], ["putla-ladka", "zameen-sookhi-sadak", "zameen-bilkul-chikni-barf", "zameen-barf", "zameen-barf-2"])
+            self.assertIn("no ground", orders[-1][1])
+            self.assertIn("window.MANCH.sharir", (work / "out" / got["pages"]["sharir"]).read_text(encoding="utf-8"))
+            none = khel_tasveer.banao(work, work / "out2", lambda sid, order: None, None, areas=lambda *a: {})
+            self.assertEqual((none["bane"], none["pages"]), (0, {}))
+            self.assertIn("no picture came", none["khel"][0]["problems"][0])
 
 
 class TheRuns(unittest.TestCase):

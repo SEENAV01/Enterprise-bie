@@ -174,8 +174,6 @@ def hukm_zameen(naam: str) -> str:
     row = padarth.farsh(naam)
     if row is None:
         raise ParchiError(f"no such ground: {naam!r}")
-    return "\n".join([f"One picture, 16:9, real-looking, for a lesson: {row['roop']}, seen from the side at a standing child's eye height, soft even daylight.",
-                      "It is an empty stage: code will put a walking puppet on it. So:",
-                      "- The ground begins at ONE straight, exactly level line that goes from the left edge to the right edge, three quarters of the way down the picture, and from that line it fills everything to the bottom edge, flat, the same all along.",
-                      "- Above that line only what is far away, quiet and a little soft; nothing stands on the ground, and nothing crosses the line.",
-                      "DO NOT paint: people, animals, vehicles, posts, letters, numbers, labels, arrows, frames."])
+    across, close, far = row["roop"]
+    return "\n".join([f"A real photograph, 16:9: the view straight across {across}, the camera low and level at its side. The ground begins at a perfectly straight level line across the whole picture at three quarters of its height; below that line only {close}, close and sharp, down to the bottom edge. Behind it, far and soft: {far}. The middle of the picture is empty and calm.",
+                      "DO NOT paint: people, animals, vehicles, poles, signs, letters, numbers, arrows."])

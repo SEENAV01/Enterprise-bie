@@ -3,7 +3,8 @@
 Two of BIE's games need a picture that works, not one that only shows: a chain (``dhaara_parchi``) and a push or heat going through one
 thing (``jaal_parchi``). The writer's slip already orders its own picture (``hukm``), says which places must be found on it (``jagahen``), and
 says whether a picture carries its run (``tasveer_jaanch``). This is the step between: draw, find the places, look whether it works, ask once
-more with the reason when it does not, and make the page.
+more with the reason when it does not, and make the page. A third, a person who walks, pushes or jumps (``sharir_parchi``), needs no picture of its own:
+two puppets and one picture for each ground serve every slip, so each is drawn once and nothing on it has to be pointed at.
 
     python3 tools/khel_tasveer.py RUN_FOLDER OUT_FOLDER --pictures FOLDER --at AT.json      (pictures already drawn, places already pointed at)
 
@@ -83,6 +84,40 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     return {"khel": None, "baar": BAAR, "problems": found}
 
 
+def sharir_ke(folder: Path, out: Path, draw, kicker: str = "") -> tuple:
+    """The games of ``khel-sharir.json``: (the report's rows, their page). Each picture is ordered once for all of them; a puppet is held to be cut
+    into its parts, a ground to have an edge it begins at."""
+    from bie.brain import sharir_drishya, sharir_khel, sharir_parchi
+    path = Path(folder) / "khel-sharir.json"
+    slips_ = [row["parchi"] for row in json.loads(path.read_text(encoding="utf-8")).get("khel") or []] if path.exists() else []
+    have, lost, times, rows, games = {}, {}, {}, [], []
+    for i, slip in enumerate(slips_, 1):
+        got, found = sharir_parchi.bina_tasveer(slip)
+        for key, order in (got["hukm"] if got else {}).items():
+            why = ""
+            for baar in range(1, BAAR + 1) if key not in have and key not in lost else ():
+                sid, times[key] = key.replace(":", "-").replace(" ", "-") + ("" if baar == 1 else f"-{baar}"), baar
+                drawn = draw(sid, order + (PHIR.format(why=why) if why else ""))
+                try:
+                    if not drawn:
+                        raise sharir_drishya.DrishyaError("no picture came")
+                    have[key] = (sharir_drishya.kaato if key.startswith("putla:") else sharir_drishya.zameen)(str(drawn))
+                    break
+                except sharir_drishya.DrishyaError as exc:
+                    why = str(exc)
+            if key not in have:
+                lost[key] = lost.get(key) or why
+        found = list(found) + [f"{k}: {lost[k]}" for k in (got["hukm"] if got else {}) if k in lost]
+        rows.append({"id": f"sharir-{i}", "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": not found, "baar": max([times.get(k, 0) for k in (got["hukm"] if got else {})] or [0]), "problems": found})
+        if not found:
+            games.append(sharir_khel.banao(sharir_parchi.form(slip)))
+    if not games:
+        return rows, {}
+    pick = lambda kind: {k.partition(":")[2]: v for k, v in have.items() if k.startswith(kind + ":")}
+    sharir_khel.page(games, pick("putla"), pick("zameen"), out / "khel-sharir.html", kicker)
+    return rows, {"sharir": "khel-sharir.html"}
+
+
 def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "") -> dict:
     """Every slip of a run made into its game; one page for the chains and one for the pushes. The report counts what stood and says what did not."""
     from bie.brain import dhaara_khel, jaal_khel
@@ -105,6 +140,8 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
             more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
             engine.page([g["khel"] for _, g in rows], {sid: g["tasveer"] for sid, g in rows}, out / f"khel-{name}.html", kicker, **more)
             pages[name] = f"khel-{name}.html"
+    more, its = sharir_ke(folder, out, draw, kicker)
+    report, pages = report + more, {**pages, **its}
     found = {"schema": "bie.khel-tasveer/1", "slips": len(report), "bane": sum(r["bana"] for r in report), "pages": pages, "khel": report}
     (out / "khel-tasveer.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
     return found
