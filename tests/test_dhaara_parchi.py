@@ -34,6 +34,15 @@ PARCHI = {"schema": dp.SCHEMA, "point": "mill", "naam": "Aata kaise pahunchta ha
           "ruke": [{"band": "Chakki", "ruka": ["Phaatak", "Khidki"], "srot": "ours"}]}
 
 
+class HowMany(unittest.TestCase):
+    def test_a_count_rests_on_a_line_that_speaks_of_it_and_goes_with_the_chain(self):
+        slip = dict(PARCHI, ginti={"do": ["gehu@godaam"], "bane": "aata@gali", "kitne": 1, "jawab": 1, "srot": "9.9-k1 line 1"})
+        self.assertTrue(any(x.startswith("ginti") and "says nothing of it" in x for x in dp.srot_jaanch(slip, {"9.9-k1": ["The river is long."]})))
+        self.assertFalse(any(x.startswith("ginti") for x in dp.srot_jaanch(slip, {"9.9-k1": ["One gehu makes one aata."]})))
+        one, = dp.ek_jaise([dict(PARCHI, point="a"), dict(slip, point="b")])
+        self.assertEqual((one["points"], one["ginti"]["jawab"]), (["a", "b"], 1))
+
+
 class ASlipBecomesARun(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

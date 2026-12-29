@@ -131,6 +131,17 @@ class ASlipWithAFault(unittest.TestCase):
                             (spoiled("gas", duniya__cheezein__0__maan={"sui": 3}), "has no number 'sui'")):
             self.assertTrue(any(words in x for x in quick(slip)[1]), (words, quick(slip)[1]))
 
+    def test_a_count_of_things_on_a_bare_line_is_sent_to_the_chain(self):
+        """BIE's writer asked how many photons an NADPH needs with a dot on a line that could stand at 37.6 (job bi2-c): every check passed it."""
+        bare = spoiled("gas", duniya__haath__ikai="", duniya__cheezein=[{"naam": "Ginti", "card": "naap.rekha", "maan": {"se": 0, "tak": 40}}])
+        self.assertTrue(any("with ginti" in x for x in quick(bare)[1]), quick(bare)[1])
+        self.assertFalse(any("with ginti" in x for name in SLIPS for x in quick(SLIPS[name])[1]))
+
+    def test_what_a_sum_hangs_on_is_followed_down(self):
+        P = {"hisaab": {"chahiye": "2 * har * n", "har": "agar(ek, 1, 2)", "pahuncha": "f + hath"}}
+        self.assertEqual(kp._tak(P, "chahiye + 1"), {"chahiye", "har", "n", "ek"})
+        self.assertIn("hath", kp._tak(P, "pahuncha"))
+
     def test_no_subject_is_named_in_the_code(self):
         text = Path(kp.__file__).read_text(encoding="utf-8").split('from __future__')[1].lower()
         for word in ("pressure", "velocity", "photosynth", "2.4", "stopping"):

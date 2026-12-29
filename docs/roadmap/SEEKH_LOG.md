@@ -9137,3 +9137,11 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 - **Three more rules of the map, from the same picture:** a row of beads is pointed at bead by bead, has one outline round all of them and a seat on each; a seat that lies inside another part (the P700) is reached at that part's edge; the name of a place does not stand on a part.
 - **A picture that has been drawn is not drawn again:** the step may start from an earlier run of its own and only looks once more.
 - **One noun, one gender:** the writer said "f" of the place "Kadi" and nothing of the part "Cytochrome kadi", and the game said "band hi rahega". Code now carries it over.
+
+## 29 December 2026, 21:02 · how many does it take? (`ghatna_ginti`)
+
+- **The problem, found by looking at what every check had passed:** the third slip of job bi2-c, "how many photons for an NADPH?", was refused for one missing word. With that word filled in by code it passed everything: blind players, wrong ideas, the number from the book. Then it was looked at: an empty table, a number line, a blue dot, and "photons sent 37.6". Nothing in it was a photon, an electron or an NADPH.
+- **Hypotheses:** (a) let the line stand at whole numbers only; (b) draw a pile of photons beside it; (c) let the chain of the same heading answer: it already takes one photon to lift one electron and two electrons to make one NADPH. (a) and (b) mend the look. (c) makes the number come out of the world.
+- **Built:** the stores that the outside fills (light) are put into the child's hand. Code sends the things in every order till no new moment of the world comes of it (18 moments for this chain, 0.3 s), finds the fewest, and holds it against the number the source gives. On a chain of 11.6 made from the writer's own slip it finds four, and the reason comes out of the same run: "1 NADPH ke liye NADP⁺ reductase ko 2 electron chahiye. Har electron ke liye 2 photon. Isliye 2 × 2 = 4 photon." One that falls on an empty P700 is seen to do nothing, and is told so.
+- **Not an invention:** it is a search through the states of a small machine. What is new for BIE is that a count, its proof and its game are one thing.
+- **Reach, not yet measured:** counts of this kind stand in the headings on photosynthesis, respiration, the Calvin cycle and in every balanced equation of chemistry.

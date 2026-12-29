@@ -766,6 +766,8 @@ def banao(P: dict, points: dict | None = None) -> tuple:
             form[n] = P[n]
     if "duniya" in P:
         H = P["duniya"]["haath"]
+        if not str(H.get("ikai") or "").strip() and all(x["card"].startswith("naap.") and x["card"] not in ("naap.gaadi", "naap.gola", "naap.dabba") for x in P["duniya"]["cheezein"]):
+            out.append(f"duniya: he sets how many ({H['kya'].get('en')}) and nothing here is one of them: a count on a bare line can be 37.6. Write the chain that makes it, with ginti, or show the things themselves")
         form["maan"].setdefault(H["naam"], {"kya": H["kya"], "ikai": H["ikai"], "shuru": 0})
         form["maan"][H["naam"]] = {q: v for q, v in form["maan"][H["naam"]].items() if q != "badle"}
     if "graph" in P:
@@ -786,7 +788,7 @@ def banao(P: dict, points: dict | None = None) -> tuple:
     if "chunav" in P and hand in _reads(P) and hand not in (P["chunav"].get("maan") or {}):
         return None, [f"chunav: maan: say what {hand} is while he chooses (the hand is not on it there)"]
     if "graph" in P:
-        if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}) and not kd.naam_of(P["graph"]["y"]["kya"]) & {hand, *P["halat"], *(P.get("hisaab") or {})}:
+        if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}) and not _tak(P, P["graph"]["y"]["kya"]) & {hand, *P["halat"]}:
             P["graph"] = dict(P["graph"], maan=dict(P["graph"].get("maan") or {}, **{hand: P["duniya"]["haath"]["se"]}))      # what is asked does not hang on the hand: it rests where it begins
         if hand in _reads(P) and hand not in (P["graph"].get("maan") or {}):
             return None, [f"graph: maan: say what {hand} is while the graph is asked (the hand is not on it there)"]
@@ -830,6 +832,17 @@ def banao(P: dict, points: dict | None = None) -> tuple:
         return None, list(dict.fromkeys(out))
     form["parakh"] = report
     return {n: v for n, v in form.items() if n != "parakh"}, []
+
+
+def _tak(P: dict, kya) -> set:
+    """Every name a sum hangs on, down through the slip's own sums ("chahiye" is 4 * n: it hangs on n and not on the hand)."""
+    seen, todo = set(), list(kd.naam_of(kya))
+    while todo:
+        n = todo.pop()
+        if n not in seen:
+            seen.add(n)
+            todo += list(kd.naam_of((P.get("hisaab") or {})[n])) if n in (P.get("hisaab") or {}) else []
+    return seen
 
 
 def _reads(P: dict) -> set:

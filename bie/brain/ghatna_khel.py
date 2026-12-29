@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import dhaara_drishya as dd
 from . import dhaara_parchi as dp
-from . import hisaab, jeeti
+from . import ghatna_ginti, hisaab, jeeti
 from .saancha import ghatna
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -601,7 +601,7 @@ def kaam(p: dict, model: dict, f: str) -> str:
 
 def banao(p: dict, *, kitne: int = KITNE) -> dict:
     """The whole game as data, with no picture yet. KhelError with every reason when it is not fit for a child."""
-    wrong = dp.dekho(p) or dp.santulan(p)
+    wrong = dp.dekho(p) or dp.santulan(p) or ghatna_ginti.dekho(p)
     if wrong:
         raise KhelError("; ".join(wrong[:6]))
     p, alive = ek_ling(p), p.get("duniya") == "jeeti"
@@ -612,15 +612,22 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
     shown = [h for h in p["hisse"] if h.get("kahan") or alive]
     parts = [h["id"] for h, row in zip(model["hisse"], p["hisse"]) if row in shown]
     kadam, runs, hands = sawaal(p, model, parts, kitne)
+    if p.get("ginti"):                                               # how many does it take? right after the world has been seen whole
+        try:
+            step, more = ghatna_ginti.kadam(p, model, Bol(p, model))
+        except ghatna_ginti.GintiError as exc:
+            raise KhelError(str(exc)) from exc
+        kadam.insert(1, step)
+        hands = {**hands, **more}
     blind = andhe(kadam)
     if blind:
         raise KhelError("; ".join(blind))
-    need = {k["band"] for k in kadam[1:]} | {g for k in kadam if k["kism"] == "pakdo" for g in runs}
+    need = {k["band"] for k in kadam[1:] if k.get("band")} | {g for k in kadam if k["kism"] == "pakdo" for g in runs}
     return {"schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm",
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
             "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der")} for h, row in zip(model["hisse"], p["hisse"])],
-            "poochh": [f for f in parts if f in runs], "kadam": kadam, "runs": {"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:]})}}}
+            "poochh": [f for f in parts if f in runs], "kadam": kadam, "runs": {"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:] if k.get("band")})}}}
 
 
 # ---- the unseen world, on a picture ----------------------------------------------------------------------------

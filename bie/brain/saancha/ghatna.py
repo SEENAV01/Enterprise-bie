@@ -127,7 +127,7 @@ class Diary:
 
     def __init__(self, model):
         self.model, self.kaam, self.ruka, self.nag, self.T, self.levels, self.kul = model, [], {h["id"]: [] for h in model["hisse"]}, {}, 0.0, {}, {}
-        self.band, self.band_se, self.kholo, self.shuru = None, 0.0, None, {}
+        self.band, self.band_se, self.kholo, self.shuru, self.ant = None, 0.0, None, {}, {}      # ant: which seats are taken when it ends
 
     def ginti(self, key: str, t: float | None = None) -> int:
         now = 0
@@ -143,14 +143,15 @@ class Diary:
         return max([end(e) for e in self.kaam if e.get("f") == f] or [0.0])
 
 
-def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
+def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | list | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
     """The diary of a world. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
-    "key", "kitne"}: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
+    "key", "kitne"}, or a list of such: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
     the world to be at rest."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     if band_se is None:
         band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else WARM
     out.band, out.band_se, out.kholo = band, band_se, kholo
+    chhua = [(tick(h["t"] + 0.6 * n), h["kya"], "@".join(_todo(h["key"]))) for h in (haath if isinstance(haath, list) else [haath] if haath else []) for n in range(h.get("kitne", 1))]
     jagah, parts = model["jagah"], model["hisse"]
     slots = {}                                                       # {key: {slot: its number}}: what stands where
     kept = {}                                                        # {key: slots promised to one that is coming}
@@ -243,9 +244,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
 
     while i <= limit:
         moved = False
-        if haath and i in {tick(haath["t"] + 0.6 * n) for n in range(haath.get("kitne", 1))}:
-            key = "@".join(_todo(haath["key"]))
-            if haath["kya"] == "do":
+        for _, kya, key in [h for h in chhua if h[0] == i]:
+            if kya == "do":
                 n, nag = slot(key), naya(_todo(key)[0])
                 out.kaam.append({"k": "haath", "t0": i * DT, "t1": i * DT, "nag": nag, "key": key, "slot": n})
                 rakho(key, n, nag, i)
@@ -335,12 +335,13 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             break
         i += 1
         if not moved:                                                # nothing can change before the next thing falls due: go there at once
-            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *([tick(haath["t"] + 0.6 * n) for n in range(haath.get("kitne", 1))] if haath else [])]
+            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *[h[0] for h in chhua]]
             for now in busy.values():
                 due += [r[0] + now["der"] for r in now["haath"]] + [now["till"] + now["der"]] if "jama" not in now else []
             due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c] + [t for row in lines.values() for t in row["khaali"].values()]
             i = max(i, min([d for d in due if d >= i], default=i))
     out.T = min(i, limit) * DT
+    out.ant = {key: tuple(sorted(here)) for key, here in slots.items()}
     for c in [c for rows in cars.values() for c in rows if "jama" in c and c.get("e")]:
         c["e"]["t1"] += out.T - c["jama"] * DT
         c["e"]["ruki"] = [round(c["jama"] * DT, 2), round(out.T, 2)]

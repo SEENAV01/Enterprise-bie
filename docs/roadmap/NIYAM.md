@@ -152,6 +152,7 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | TG-25 | After a wrong guess the child's world and the real one run beside each other, the same place at the same size at the same moment; the question comes when both stand before him | Claude's choice, waits for Navin's verdict on "Kaunsa hissa band hai" | from Navin's fourth point (TG-20) and Astra's Kaam 18, 29 Dec 2026 |
 | TG-26 | What can be seen with bare eyes does not move by itself: a person, a cart or a machine that is in the picture carries it, and what was stopped on its way is still in hand | Claude's choice, in code (`khel/ghatna_jeeti.js`), waits for the same verdict | from TG-18, found by looking, 29 Dec 2026 |
 | TG-27 | A reason that has been told is then tested by the child's own hand: one thing at one place, the shut part staying shut; what comes of it is a run of the world and nobody's opinion | Claude's choice, waits for Navin's verdict | from Navin's "agar woh nahi rukta toh kya hota" (TG-17) and Astra's Kaam 17 and 18, 29 Dec 2026 |
+| TG-28 | How many of one thing make another is asked with the things themselves: the child says a number, then sends them one by one; never a dot on a number line, and never a part of a photon | Claude's choice, in code (`ghatna_ginti.py`, `khel_parchi.py`), waits for Navin's verdict | found by looking at a slip of BIE's writer that every check had passed, 29 Dec 2026 |
 
 ## 3. Demo verdicts (learning track, not BIE output)
 
