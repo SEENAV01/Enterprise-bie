@@ -33,7 +33,8 @@ AUR = 1.4                                       # s till a store that never ends
 DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
 CHUP = 9.0                                      # s with nothing new: the world has come to rest
 WARM = 9.0                                      # s that the world runs whole before a part of it is shut
-SABSE = 150.0                                   # s: no run is longer
+CHALTE = 45.0                                   # and where carts go to and fro: by then the first ones have been to the end and back
+SABSE = 400.0                                   # s: no run is longer
 
 
 class Galat(ValueError):
@@ -60,13 +61,15 @@ def se_parchi(p: dict) -> dict:
     falls = {"@".join(_todo(s["kya"])) for s in p.get("sach") or [] if s.get("hota") == "ghatta"}
     for name, row in p["jagah"].items():
         here = {t: int(n) for t, n in (row.get("hai") or {}).items()}
-        jagah[name] = {"naam": str(row.get("naam") or name), "hai": here, "seat": {t: int(n) for t, n in (row.get("seat") or {}).items()}, "chhota": bool(row.get("chhota")), "dikhe": bool(row.get("kahan")),
+        jagah[name] = {"naam": str(row.get("naam") or name), "hai": here, "seat": {t: int(n) for t, n in (row.get("seat") or {}).items()}, "chhota": bool(row.get("chhota")), "dikhe": bool(row.get("kahan") or row.get("roop") or row.get("paas")),
                        "bhare": {t: (max(2, round(0.4 * n)) if f"{t}@{name}" in falls else n) for t, n in sorted(here.items()) if n and f"{t}@{name}" not in fed}}
     hisse = []
     for n, h in enumerate(p["hisse"], 1):
         row = {"id": f"f{n}", "naam": str(h["naam"]), "leta": _keys(h.get("leta")), "deta": _keys(h.get("deta"))}
         if h.get("kab"):
             row["kab"] = {"kya": "@".join(_todo(h["kab"]["kya"])), "se": h["kab"]["se"], "itna": float(h["kab"]["itna"])}
+        if h.get("roop") == "paidal":
+            row["paidal"] = True
         if h.get("gaadi"):
             g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
             row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
@@ -134,11 +137,13 @@ class Diary:
         return max([e["t1"] if e["k"] != "kaam" else e["t0"] for e in self.kaam if e.get("f") == f] or [0.0])
 
 
-def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
+def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
     """The diary of a world. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
     "key", "kitne"}: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
     the world to be at rest."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
+    if band_se is None:
+        band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else WARM
     out.band, out.band_se, out.kholo = band, band_se, kholo
     jagah, parts = model["jagah"], model["hisse"]
     slots = {}                                                       # {key: {slot: its number}}: what stands where
@@ -204,14 +209,14 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
             out.shuru[key] = dict(slots[key])
 
     def rok(f, i, why, who=None):
-        rows = out.ruka[f]
-        if rows and rows[-1][1] is None and rows[-1][2] == why and rows[-1][3] == who:
-            return
+        for row in out.ruka[f][-6:]:
+            if row[1] is None and row[3] == who and row[2] == why:
+                return
         chalu(f, i, who)
-        rows.append([i * DT, None, why, who])
+        out.ruka[f].append([i * DT, None, why, who])
 
     def chalu(f, i, who=None):
-        for row in out.ruka[f]:
+        for row in out.ruka[f][-6:]:
             if row[1] is None and row[3] == who:
                 row[1] = i * DT
 
@@ -267,9 +272,12 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
                 now = busy[f]
                 if shut(f, i):                                       # its clock stands, and what it holds it holds
                     rok(f, i, [["band"]])
-                    now["der"] += 1
-                    now["e"].setdefault("ruki", []).append(round(i * DT, 2))
+                    now.setdefault("jama", i)
                     continue
+                if "jama" in now:
+                    now["der"] += i - now["jama"]
+                    now["e"]["ruki"] = [round(now["jama"] * DT, 2), round((i - 1) * DT, 2)]
+                    del now["jama"]
                 full = []
                 for row in [r for r in now["haath"] if r[0] + now["der"] <= i]:
                     _, nag, key = row
@@ -319,8 +327,20 @@ def chalao(model: dict, *, band: str | None = None, band_se: float = WARM, haath
         if T is None and i - last > tick(chup) and i * DT > band_se + chup:
             break
         i += 1
+        if not moved:                                                # nothing can change before the next thing falls due: go there at once
+            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *([tick(haath["t"] + 0.6 * n) for n in range(haath.get("kitne", 1))] if haath else [])]
+            for now in busy.values():
+                due += [r[0] + now["der"] for r in now["haath"]] + [now["till"] + now["der"]] if "jama" not in now else []
+            due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c]
+            i = max(i, min([d for d in due if d >= i], default=i))
     out.T = min(i, limit) * DT
+    for c in [c for rows in cars.values() for c in rows if "jama" in c and c.get("e")]:
+        c["e"]["t1"] += out.T - c["jama"] * DT
+        c["e"]["ruki"] = [round(c["jama"] * DT, 2), round(out.T, 2)]
     for f, now in busy.items():                                      # a turn that is not over: what it holds, it holds still
+        if "jama" in now:
+            now["der"] += round(out.T / DT) - now["jama"]
+            now["e"]["ruki"] = [round(now["jama"] * DT, 2), round(out.T, 2)]
         now["e"]["t1"], now["e"]["haath"] = out.T, [nag for at, nag, _ in now["haath"] if at + now["der"] <= i]
     for rows in out.ruka.values():
         for row in rows:
@@ -340,11 +360,14 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
         who = c["g"]
         if stood:                                                    # it stands where it is: its clock stands too
             rok(f, i, [["band"] if shut(f, i) else ["chalak", driver]], who)
-            c["till"] += 1
-            if c.get("e"):
-                c["e"]["t1"] += DT
-                c["e"].setdefault("ruki", []).append(round(i * DT, 2))
+            c.setdefault("jama", i)
             continue
+        if "jama" in c:
+            c["till"] += i - c["jama"]
+            if c.get("e"):
+                c["e"]["t1"] += (i - c["jama"]) * DT
+                c["e"]["ruki"] = [round(c["jama"] * DT, 2), round((i - 1) * DT, 2)]
+            del c["jama"]
         if i < c["till"]:
             continue
         if c["next"]:
@@ -366,7 +389,7 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
             if len(c["bed"]) < g["bhaar"] and slots.get(a):
                 chalu(f, i, who)
                 nag, n = uthao(a, i)
-                ab("laad", g["laad"], lambda nag=nag: c["bed"].append(nag), nag=nag, key=a, slot=n, seat=len(c["bed"]))
+                ab("laad", g["laad"], lambda c=c, nag=nag: c["bed"].append(nag), nag=nag, key=a, slot=n, seat=len(c["bed"]))
                 moved = True
             elif len(c["bed"]) < g["bhaar"] and g["rukti"]:
                 rok(f, i, [["khaali", a]], who)
@@ -374,7 +397,7 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
                 chalu(f, i, who)
                 here.pop(0)
                 c["kahan"] = "raasta"
-                ab("jaana", g["chal"], lambda: c.update(kahan="B"), bed=list(c["bed"]))
+                ab("jaana", g["chal"], lambda c=c: c.update(kahan="B"), bed=list(c["bed"]))
                 moved = True
         elif c["kahan"] == "B":
             room = free(b)
@@ -382,7 +405,7 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
                 chalu(f, i, who)
                 n = slot(b)
                 nag = c["bed"].pop()
-                ab("utaar", g["laad"], lambda nag=nag, n=n: rakho(b, n, nag, tick_now(c)), nag=nag, key=b, slot=n, seat=len(c["bed"]))
+                ab("utaar", g["laad"], lambda c=c, nag=nag, n=n: rakho(b, n, nag, c["till"]), nag=nag, key=b, slot=n, seat=len(c["bed"]))
                 moved = True
             elif c["bed"] and g["rukti"]:
                 rok(f, i, [["bhara", b]], who)
@@ -390,13 +413,9 @@ def _gaadi(h, cars, line, i, tick, slow, shut, drives, out, slots, free, slot, r
                 chalu(f, i, who)
                 here.pop(0)
                 c["kahan"] = "raasta"
-                ab("lautna", g["chal"], lambda: c.update(kahan="A"), bed=list(c["bed"]))
+                ab("lautna", g["chal"], lambda c=c: c.update(kahan="A"), bed=list(c["bed"]))
                 moved = moved or bool(g["rukti"])
     return moved
-
-
-def tick_now(c) -> int:
-    return c["till"]
 
 
 # ---- who stopped, when, why ------------------------------------------------------------------------------------
@@ -422,8 +441,7 @@ def _jodo(rows: list) -> list:
 def kaun_ruka(model: dict, band: str, *, tez: dict | None = None) -> dict:
     """{part: when it ended its last work} of every part that stops for good when one is shut. A part has stopped when it waits at the end, far longer
     than it ever has to when nothing is shut."""
-    whole = chalao(model, T=60.0, tez=tez)
-    waits = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
+    waits = _waits(model, tez)
     run = ruki_duniya(model, band, tez=tez, waits=waits)
     out = {}
     for h in model["hisse"]:
@@ -438,11 +456,19 @@ def kaun_ruka(model: dict, band: str, *, tez: dict | None = None) -> dict:
     return out
 
 
+def _waits(model: dict, tez: dict | None) -> dict:
+    """{part: the longest it ever waits while nothing is shut}. The same for whatever is shut later, so it is worked out once."""
+    key = tuple(sorted((tez or {}).items()))
+    kept = model.setdefault("_waits", {})
+    if key not in kept:
+        whole = chalao(model, T=120.0 if any(h.get("gaadi") for h in model["hisse"]) else 60.0, tez=tez)
+        kept[key] = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
+    return kept[key]
+
+
 def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None) -> Diary:
     """The run with one part shut, on until nothing has happened for longer than any part ever had to wait before."""
-    if waits is None:
-        whole = chalao(model, T=60.0, tez=tez)
-        waits = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
+    waits = waits if waits is not None else _waits(model, tez)
     return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
 
 
