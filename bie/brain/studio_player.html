@@ -1694,8 +1694,11 @@ function thColour(n,e){return typeof e[n]==='string'?e[n]:n;}
 const thBina=s=>String(s==null?'':s).replace(/[⟦⟧⟬⟭]/g,'');   // a line as it is read, without the marks round a sign that is lit or fades (vastu.bina_chinh)
 function thTukde(s){return String(s==null?'':s).split('|').map(x=>x.trim()).filter(x=>x);}
 // a thread: a model's own answer at any moment, [[t,value,slope],...], the cubic between two knots (vastu.taar, 28 December 2026)
-function thTaar(K){return t=>{let lo=0,hi=K.length;while(hi-lo>1){const m=(lo+hi)>>1;if(K[m][0]<=t+1e-12)lo=m;else hi=m;}const a=K[lo],b=K[lo+1];if(!b||t<=a[0])return a[1];const h=b[0]-a[0],u=(t-a[0])/h;
+function thTaar(K){return K.v?thJaali(K):t=>{let lo=0,hi=K.length;while(hi-lo>1){const m=(lo+hi)>>1;if(K[m][0]<=t+1e-12)lo=m;else hi=m;}const a=K[lo],b=K[lo+1];if(!b||t<=a[0])return a[1];const h=b[0]-a[0],u=(t-a[0])/h;
   return (2*u*u*u-3*u*u+1)*a[1]+(u*u*u-2*u*u+u)*h*a[2]+(3*u*u-2*u*u*u)*b[1]+(u*u*u-u*u)*h*b[2];};}
+// a net: a thread of a place along a thing and the moment (vastu.jaali, 29 December 2026)
+function thJaali(K){const [x0,x1]=K.x,[t0,t1]=K.t,{nx,nt,k,v}=K;return (x,t)=>{const p=Math.max(0,Math.min(nx-1,(x-x0)/(x1-x0)*(nx-1))),q=nt>1?Math.max(0,Math.min(nt-1,((t||0)-t0)/(t1-t0)*(nt-1))):0,i=Math.min(Math.trunc(p),nx-2),j=Math.min(Math.trunc(q),Math.max(nt-2,0)),u=p-i,w=q-j,
+  row=n=>{const b=v[n*nx+i],c=v[n*nx+i+1],a=i?v[n*nx+i-1]:2*b-c,d=i+2<nx?v[n*nx+i+2]:2*c-b;return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)));};return k*((1-w)*row(j)+(w?w*row(j+1):0));};}
 // where between two knots a thread turns (vastu.mod_)
 function thMod(a,b,h){const A=6*(a[1]-b[1])+3*h*(a[2]+b[2]),B=-6*(a[1]-b[1])-4*h*a[2]-2*h*b[2],C=h*a[2],D=B*B-4*A*C;return (Math.abs(A)<1e-9*Math.max(1,Math.abs(B),Math.abs(C))?(B?[-C/B]:[]):D>=0?[-1,1].map(s=>(-B+s*Math.sqrt(D))/(2*A)):[]).filter(u=>u>1e-9&&u<1-1e-9);}
 function thKab(K,v){const at=thTaar(K),out=[],V=K.map(k=>k[1]),near=1e-6*Math.max(1e-9,Math.max(...V)-Math.min(...V)),all=Math.max(1e-9,K[K.length-1][0]-K[0][0]),add=t=>{if(!out.length||t-out[out.length-1]>1e-6*all)out.push(t);};

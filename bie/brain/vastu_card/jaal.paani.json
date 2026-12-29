@@ -1,0 +1,140 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jaal.paani",
+ "naam": "Paani (water whose top a wave moves)",
+ "kya": "a body of water seen from the side: its top moves by its own number at every place, its foot is the bed under it; code writes it from a model of many pieces (jaal_drishya), never a writer",
+ "shabd": [
+  "paani",
+  "samundar",
+  "satah"
+ ],
+ "ghar": "tasveer",
+ "taar": [
+  "kh",
+  "tal"
+ ],
+ "maan": {
+  "x1": {
+   "type": "number",
+   "default": 10,
+   "min": -20,
+   "max": 120,
+   "kya": "where the thing begins, across"
+  },
+  "y1": {
+   "type": "number",
+   "default": 28,
+   "min": -20,
+   "max": 80,
+   "kya": "where it begins, down"
+  },
+  "x2": {
+   "type": "number",
+   "default": 90,
+   "min": -20,
+   "max": 120,
+   "kya": "where it ends, across"
+  },
+  "u": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "kya": "the moment now"
+  },
+  "k": {
+   "type": "number",
+   "default": 1,
+   "min": -1000000000.0,
+   "max": 1000000000.0,
+   "kya": "how far on the picture one metre of its rise is"
+  },
+  "rang": {
+   "type": "color",
+   "default": "#2f8fc4",
+   "kya": "its colour"
+  },
+  "gehra": {
+   "type": "color",
+   "default": "#0b3a66",
+   "kya": "its colour far below"
+  },
+  "jhaag": {
+   "type": "color",
+   "default": "#e8f7ff",
+   "kya": "the light along its top"
+  }
+ },
+ "banao": [
+  {
+   "op": 0.8,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 100, 200 - q, q) / 100",
+    "y": "agar(q > 100, tal((200 - q) / 100), min(y1 - k * kh(q / 100, u), tal(q / 100)))"
+   },
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "op": 0.45,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 100, 200 - q, q) / 100",
+    "y": "agar(q > 100, tal((200 - q) / 100), min(y1 - k * kh(q / 100, u) + 3, tal(q / 100)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.45,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 100, 200 - q, q) / 100",
+    "y": "agar(q > 100, tal((200 - q) / 100), min(y1 - k * kh(q / 100, u) + 8, tal(q / 100)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "op": 0.4,
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * agar(q > 100, 200 - q, q) / 100",
+    "y": "agar(q > 100, tal((200 - q) / 100), min(y1 - k * kh(q / 100, u) + 15, tal(q / 100)))"
+   },
+   "bhara": 1,
+   "rang": "gehra"
+  },
+  {
+   "curve": {
+    "i": "q",
+    "se": "0",
+    "tak": "200",
+    "n": 200,
+    "x": "x1 + (x2 - x1) * q / 200",
+    "y": "y1 - k * kh(q / 200, u)"
+   },
+   "mota": 0.4,
+   "rang": "jhaag"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x1 + (x2 - x1) * 0.5",
+   "y1"
+  ]
+ }
+}

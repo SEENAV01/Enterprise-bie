@@ -224,7 +224,10 @@ def _value(node, env):
 # ---- threads: a number that runs as a model says (bie/brain/saancha/taar.py) -------------------------------------------------
 def taar(knots: list):
     """The number of a thread at any moment: [[t, value, slope], ...]; the cubic between two knots that keeps both values and both
-    slopes; before its start and after its end it stays. Of two knots at one moment (a break) the later one counts."""
+    slopes; before its start and after its end it stays. Of two knots at one moment (a break) the later one counts. A net
+    (``jaali``) is a thread of two numbers: a place along a thing, and the moment."""
+    if isinstance(knots, dict):
+        return jaali(knots)
     K = [[float(x) for x in k] for k in knots]
 
     def at(t: float) -> float:
@@ -240,6 +243,37 @@ def taar(knots: list):
         u = (t - a[0]) / h
         return (2 * u ** 3 - 3 * u * u + 1) * a[1] + (u ** 3 - 2 * u * u + u) * h * a[2] + (3 * u * u - 2 * u ** 3) * b[1] + (u ** 3 - u * u) * h * b[2]
     return at
+
+
+def jaali(K: dict):
+    """A net of numbers, {"x": [from, to], "nx", "t": [from, to], "nt", "k", "v": [whole numbers, moment by moment]}: k × v at any
+    place and moment. Along the thing a smooth line through the four nearest, in time straight between two moments; beyond its
+    edges it stays. What a thing of many pieces is doing (``saancha/jaal.py``) is far too many threads otherwise."""
+    (x0, x1), (t0, t1), nx, nt, k, v = K["x"], K["t"], int(K["nx"]), int(K["nt"]), float(K["k"]), K["v"]
+
+    def at(x: float, t: float = 0.0) -> float:
+        p = max(0.0, min(nx - 1.0, (x - x0) / (x1 - x0) * (nx - 1)))
+        q = max(0.0, min(nt - 1.0, (t - t0) / (t1 - t0) * (nt - 1))) if nt > 1 else 0.0
+        i, j = min(int(p), nx - 2), min(int(q), max(nt - 2, 0))
+        u, w = p - i, q - j
+
+        def row(n):
+            b, c = v[n * nx + i], v[n * nx + i + 1]
+            a, d = v[n * nx + i - 1] if i else 2 * b - c, v[n * nx + i + 2] if i + 2 < nx else 2 * c - b
+            return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)))
+        return k * ((1 - w) * row(j) + (w * row(j + 1) if w else 0.0))
+    return at
+
+
+def _jaali_galat(K: dict) -> str:
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    ends = all(isinstance(K.get(k), list) and len(K[k]) == 2 and all(map(num, K[k])) and K[k][0] < K[k][1] for k in ("x", "t"))
+    sizes = all(isinstance(K.get(k), int) and not isinstance(K.get(k), bool) for k in ("nx", "nt")) and 2 <= K["nx"] <= 200 and 1 <= K["nt"] <= 400
+    if set(K) != {"x", "t", "nx", "nt", "k", "v"} or not ends or not sizes or not num(K["k"]):
+        return "a net has x and t (from, to), nx (2 to 200), nt (1 to 400), k and v"
+    if not isinstance(K["v"], list) or len(K["v"]) != K["nx"] * K["nt"] or len(K["v"]) > 40000 or not all(map(num, K["v"])):
+        return f"a net's v is {K['nx']} × {K['nt']} numbers (40,000 at most)"
+    return ""
 
 
 def mod_(a: list, b: list, h: float) -> list:
@@ -296,6 +330,12 @@ def dhaage(given, naam: str) -> dict:
     for name, knots in (given or {}).items():
         if not re.fullmatch(r"[a-z][a-z0-9_]*", str(name)) or name in FUNCS or name in COMMON:
             raise VastuError(f"{naam}: a thread's name is small letters: {name!r}")
+        if isinstance(knots, dict):
+            said = _jaali_galat(knots)
+            if said:
+                raise VastuError(f"{naam}: the thread {name}: {said}")
+            out[str(name)] = dict(knots)
+            continue
         if not isinstance(knots, list) or not 1 <= len(knots) <= 400 or \
                 any(not isinstance(k, (list, tuple)) or len(k) != 3 or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) for x in k) for k in knots) or \
                 any(b[0] < a[0] for a, b in zip(knots, knots[1:])):
@@ -469,7 +509,7 @@ STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
     env = dict(defaults(card), **props)
     env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
-    env.update({name: float for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
+    env.update({name: (lambda v, *_: float(v)) for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
     env.update(parent or {})
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")
         if spec.get("type") == "text":

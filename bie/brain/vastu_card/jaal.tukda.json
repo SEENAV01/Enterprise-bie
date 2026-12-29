@@ -1,0 +1,192 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jaal.tukda",
+ "naam": "Tukda (one bit that is watched)",
+ "kya": "one bit of a thing, marked: where it is now, where it rests, and the way it has just gone; code writes it from a model of many pieces (jaal_drishya), never a writer",
+ "shabd": [
+  "tukda",
+  "nishaan"
+ ],
+ "ghar": "tasveer",
+ "taar": [
+  "ax",
+  "ay"
+ ],
+ "maan": {
+  "x": {
+   "type": "number",
+   "default": 50,
+   "min": -20,
+   "max": 120,
+   "kya": "where it rests, across"
+  },
+  "y": {
+   "type": "number",
+   "default": 28,
+   "min": -20,
+   "max": 80,
+   "kya": "where it rests, down"
+  },
+  "u": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "kya": "the moment now"
+  },
+  "r": {
+   "type": "number",
+   "default": 1.3,
+   "min": 0.3,
+   "max": 6,
+   "kya": "how big it is"
+  },
+  "peeche": {
+   "type": "number",
+   "default": 1.6,
+   "min": 0,
+   "max": 60,
+   "kya": "how many seconds of its way are seen"
+  },
+  "wx": {
+   "type": "number",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "kya": "the way it can go, across"
+  },
+  "wy": {
+   "type": "number",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "kya": "and down"
+  },
+  "door": {
+   "type": "number",
+   "default": 9,
+   "min": 0,
+   "max": 40,
+   "kya": "how long the line of that way is, each side"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 22,
+   "kya": "its name"
+  },
+  "nx": {
+   "type": "number",
+   "default": 0,
+   "min": -30,
+   "max": 30,
+   "kya": "its name from where it rests, across"
+  },
+  "ny": {
+   "type": "number",
+   "default": -7,
+   "min": -40,
+   "max": 40,
+   "kya": "and down"
+  },
+  "aks": {
+   "type": "number",
+   "default": 2.2,
+   "min": 1,
+   "max": 5,
+   "kya": "how big its name is"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  }
+ },
+ "banao": [
+  {
+   "kab": "abs(wx) + abs(wy) > 0",
+   "op": 0.6,
+   "line": [
+    "x - wx * door",
+    "y - wy * door",
+    "x + wx * door",
+    "y + wy * door"
+   ],
+   "mota": 0.22,
+   "rang": "rang",
+   "tapka": [
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "op": 0.75,
+   "circle": [
+    "x",
+    "y",
+    "r * 0.92"
+   ],
+   "mota": 0.24,
+   "rang": "white"
+  },
+  {
+   "kab": "peeche > 0",
+   "op": 0.75,
+   "curve": {
+    "i": "q",
+    "se": "max(0, u - peeche)",
+    "tak": "u",
+    "n": 60,
+    "x": "x + ax(q)",
+    "y": "y + ay(q)"
+   },
+   "mota": 0.42,
+   "rang": "rang"
+  },
+  {
+   "circle": [
+    "x + ax(u)",
+    "y + ay(u)",
+    "r"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": 0.8
+  },
+  {
+   "circle": [
+    "x + ax(u)",
+    "y + ay(u)",
+    "r"
+   ],
+   "mota": 0.26,
+   "rang": "#0b1622"
+  },
+  {
+   "op": 0.7,
+   "circle": [
+    "x + ax(u) - r * 0.32",
+    "y + ay(u) - r * 0.34",
+    "r * 0.3"
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "kab": "naam_l > 0",
+   "text": "{naam}",
+   "at": [
+    "x + nx",
+    "y + ny"
+   ],
+   "size": "aks",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x + ax(u)",
+   "y + ay(u)"
+  ]
+ }
+}
