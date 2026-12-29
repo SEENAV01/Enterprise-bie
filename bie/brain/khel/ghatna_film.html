@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kachcha film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* BIE: a film of a chain, played on the diary of its game (bie/brain/ghatna_film.py). The world is the whole screen; the line lies under it. */
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:#0d1c2a;color:#15293c;font-family:Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#duniya{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+#line{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 46px);width:max-content;max-width:min(1040px,calc(100vw - 24px));padding:8px 20px 9px;border-radius:14px;background:rgba(9,20,31,.84);color:#fff;font:700 clamp(17px,2.05vw,27px)/1.28 "Baloo 2",Nunito,sans-serif;text-align:center;text-wrap:balance}
+#line i{font-style:normal;color:#ffd75e}
+#kami{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));padding:6px 13px;border-radius:10px;background:rgba(255,250,240,.94);font-size:15px;font-weight:700;max-width:46vw}
+#kicker{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000c;max-width:46vw}
+#patti{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;height:36px}
+#chalao{flex:none;width:44px;height:36px;border:0;border-radius:11px;background:#e2472b;color:#fff;font:800 17px/1 Nunito,sans-serif;cursor:pointer}
+#samay{flex:1;min-width:0;accent-color:#ffcb3d;height:30px;margin:0}
+[hidden]{display:none!important}button:focus-visible,input:focus-visible{outline:3px solid #ffcb3d;outline-offset:2px}
+</style></head><body>
+<canvas id="duniya" role="img" aria-label=""></canvas><div id="kicker"></div><div id="kami" hidden></div><div id="line" role="status"></div>
+<div id="patti"><button id="chalao" type="button" aria-label="Chalao">▶</button><input id="samay" type="range" min="0" max="1000" value="0" step="1" aria-label="Film ka samay"></div>
+<script>window.PACK = /*__PACK__*/null;</script>
+<script>/*__STAGE__*/</script>
+<script>/*__JS__*/</script>
+</body></html>

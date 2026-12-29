@@ -214,6 +214,30 @@ def sharir_ke(folder: Path, out: Path, draw, kicker: str = "") -> tuple:
     return rows, {"sharir": "khel-sharir.html"}
 
 
+def kachchi(folder: Path, out: Path, made: list, kicker: str = "") -> dict:
+    """The film of each chain on the world its game is played on (``ghatna_film``), when the run has the script's lines and what is to be seen on them: {slip: {"page", "lines", "poori", "aadhi", "nahi", "baaki", "jaanch"}}.
+    A film that cannot be made takes nothing from the games: the reason is told."""
+    from bie.brain import ghatna_film, ghatna_khel
+    from bie.brain.saancha import ghatna
+    soch, said, out_ = Path(folder) / "soch.json", Path(folder) / "lines.md", {}
+    if not soch.exists() or not said.exists():
+        return {}
+    form, text, by = json.loads(soch.read_text(encoding="utf-8")), said.read_text(encoding="utf-8"), {sid: slip for sid, _, slip in slips(folder)}
+    for sid, got in made:
+        slip = by[sid]
+        lines = ghatna_film.script(form, text, set(slip.get("points") or [slip.get("point")]))
+        if not lines:
+            continue
+        try:
+            film = ghatna_film.banao(slip, lines)
+            name = f"film-{sid}.html"
+            ghatna_film.page(slip, film, got.get("world"), got.get("tasveer"), out / name, kicker)
+            out_[sid] = {"page": name, **ghatna_film.ginti(film), "baaki": film["baaki"], "jaanch": ghatna_film.jaanch(film, ghatna.se_parchi(ghatna_khel.ek_ling(slip)))}
+        except Exception as exc:
+            out_[sid] = {"page": None, "kyun": f"{type(exc).__name__}: {exc}"[:400]}
+    return out_
+
+
 def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "") -> dict:
     """Every slip of a run made into its game; one page for the chains and one for the pushes. The report counts what stood and says what did not."""
     from bie.brain import ghatna_khel, jaal_khel, pehchaan_khel
@@ -238,9 +262,11 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
             more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
             engine.page([g["khel"] for _, g in rows], {k: v for sid, g in rows for k, v in (g.get("tasveeren") or {sid: g.get("tasveer")}).items() if v}, out / f"khel-{name}.html", kicker, **more)
             pages[name] = f"khel-{name}.html"
+    films = kachchi(folder, out, made["dhaara"], kicker)
+    pages.update({f"film {sid}": r["page"] for sid, r in films.items() if r.get("page")})
     more, its = sharir_ke(folder, out, draw, kicker)
     report, pages = report + more, {**pages, **its}
-    found = {"schema": "bie.khel-tasveer/1", "slips": len(report), "bane": sum(r["bana"] for r in report), "pages": pages, "khel": report}
+    found = {"schema": "bie.khel-tasveer/1", "slips": len(report), "bane": sum(r["bana"] for r in report), "pages": pages, "khel": report, **({"film": films} if films else {})}
     (out / "khel-tasveer.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
     return found
 
