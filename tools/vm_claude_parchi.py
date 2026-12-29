@@ -7,7 +7,8 @@ same world with one thing changed, the words, and a number from outside that the
 makes the whole game of it, runs it as every kind of player, and sends back in one sentence what no player could learn from.
 
 Published: ``khel-parchi.json`` (every slip, or why that point's move is not this one, with what is still wrong) and
-``khel-duniya.html``, the games that passed, playable. A point whose move is sorting, joining or drawing a way is not forced
+``khel-duniya.html``, the games that passed, playable. A point that is a chain (one part hands on to the next) is answered by another slip
+(``bie.brain.dhaara_parchi``): its model, its asks and the order for its picture are kept in ``khel-dhaara.json``. A point whose move is sorting, joining or drawing a way is not forced
 into this game; it is named with its move, so that the count says which engine is missing most.
 """
 from __future__ import annotations
@@ -83,6 +84,7 @@ WHAT MAKES IT A GAME
 SCENE CARDS (say never where a thing stands or how wide it is; at most one number line and three things standing by themselves):
 {cards}
 
+{dhaara}
 A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
 when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
 
@@ -93,6 +95,24 @@ THE TEACHING POINTS, each with its lines and its row of the form:
 {points}
 
 WRITE one file for each film in {work}: {files}; each {{"schema": "bie.khel-parchi-heading/1", "khel": [one entry for each of its teaching points above]}}. Then reply DONE."""
+
+DHAARA = """A CHAIN. When the point is how one thing hands on to the next (a chain of carriers, a road through organs, a cycle, a supply line, a relay of signals), the
+question is not a number but "what stops when this part is shut, and why?" Then write THIS slip instead, for the same teaching point. Code runs the chain, shuts each part,
+asks the child which others will stop, hides a shut part for him to find by what piles up and what runs dry, says why from the chain itself, and orders the picture.
+{{"schema": "bie.dhaara-parchi/1", "point", "naam": "<a few words>", "drishya": "<the scene in one English line: what is seen, from where, what stands left to right>",
+ "cheez": {{"H⁺": {{"nishan": "<what is written on it, or empty>", "rang": "red"}}}},          the kinds of thing, by the name the voice says
+ "jagah": {{"<key>": {{"naam": "<on the screen>", "kahan": "<its name on the picture>", "roop": "<how it looks, in English>", "hai": {{"H⁺": 2}}, "seat": {{"e⁻": 4}}, "chhota": true}}}},
+   where things are: hai is how many are drawn there at the start (0 for what only comes there), seat how many it can hold when it cannot hold any number, chhota for a small
+   carrier; a place without kahan is not drawn (what goes away). All the seats together hold clearly less than the first store gives.
+ "hisse": [{{"naam", "kahan", "roop", "leta": {{"H₂O@lumen": 2}}, "deta": {{"H⁺@lumen": 4}}, "kab"?: {{"kya": "Ca²⁺@cell", "se": ">", "itna": 5}}, "kam_zyada"?: "<why the turn does not balance>", "srot"}}],
+   three to seven parts, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only
+   while something is many (>) or few (<) there. Its picture is one thing with an edge of its own that touches the places it carries between.
+ "sach": [{{"kya": "H⁺@lumen", "hota": "badhta", "ghatta" or "utna hi", "srot"}}],           what the script or the book says has grown or fallen in the end
+ "ruke"?: [{{"band": "<a part>", "ruka": ["<parts that stop>"], "chala": ["<parts that go on>"], "srot"}}]}}      only what the script or the book itself says of it
+srot: "<teaching point> line <n>", a line that speaks of that very part or thing, or "kitab: <where>". No rate, no time, no unit: the book gives none, code sets them and never
+writes one. If the chain in your slip does not do what sach and ruke say, something it takes is missing or a carrier has no seat: mend the chain, not the claim.
+EXAMPLE, of no chapter: {example}
+"""
 
 AGAIN = """BIE's code made the games from your slips in {work} and played them. These do not stand yet; the reason is after each:
 {problems}
@@ -132,15 +152,18 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
     example = [json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / f"{n}_namuna.json").read_text(encoding="utf-8")) for n in ("parchi", "chunav")]
     said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
                        for film, them in rows.items() for pid, lines, row in them)
-    return TASK.format(title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
+    chain = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "dhaara_namuna.json").read_text(encoding="utf-8"))
+    return TASK.format(dhaara=DHAARA.format(example=json.dumps(chain, ensure_ascii=False, separators=(",", ":"))), title=title, work=work, places=", ".join(f'"{n}" ({x["kya"]})' for n, x in khel_parchi.jagahen().items()), cards=cards(), moves=", ".join(f'"{m}"' for m in MOVES),
                        example="\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in example), points=said, files=", ".join(f"khel-{f}.json" for f in rows),
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 
 def _one(job: tuple) -> tuple:
-    from bie.brain import khel_parchi
+    from bie.brain import dhaara_parchi, khel_parchi
     slip, points = job
     try:
+        if slip.get("schema") == dhaara_parchi.SCHEMA:
+            return dhaara_parchi.bina_tasveer(slip, points)
         return khel_parchi.banao(slip, points)
     except Exception as exc:                        # code's own fault is told as such and never costs the writer his other slips
         return None, [f"BIE's code could not read it ({type(exc).__name__}: {str(exc)[:160]}); write it more simply"]
@@ -193,7 +216,7 @@ def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
 def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=()) -> dict:
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
     ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
-    from bie.brain import khel_parchi
+    from bie.brain import dhaara_parchi, khel_parchi
     rows = rows_of(thought, points, texts, only)
     if not rows:
         return {"points": 0}
@@ -210,6 +233,10 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
         if "nahi" in x:
             moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
     (work / "khel-parchi.json").write_text(json.dumps({"schema": "bie.khel-parchi-heading/1", "khel": entries, "bane": list(forms), "problems": found}, ensure_ascii=False, indent=1), encoding="utf-8")
-    if forms:
-        khel_parchi.page(list(forms.values()), work / "khel-duniya.html", kicker="jaanch ka namuna")
-    return {"points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
+    chains = [f for f in forms.values() if f.get("schema") == dhaara_parchi.SCHEMA]
+    if chains:                                            # a chain waits for its picture: the order, the asks and the slip are kept for the step that draws it
+        (work / "khel-dhaara.json").write_text(json.dumps({"schema": "bie.dhaara-parchi-heading/1", "khel": chains}, ensure_ascii=False, indent=1), encoding="utf-8")
+    worlds = [f for f in forms.values() if f.get("schema") != dhaara_parchi.SCHEMA]
+    if worlds:
+        khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
+    return {"dhaara": len(chains), "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}

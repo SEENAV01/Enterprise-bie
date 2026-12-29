@@ -122,20 +122,10 @@ def nateeja(model: dict, dikhao: dict, shut: str) -> str:
     return (". ".join(said) + ". " if said else "") + f"Dono ke beech {_hissa(dikhao, shut)} khada hai." if len(said) == 2 else (". ".join(said) + f". Yeh kaam {_hissa(dikhao, shut)} ka tha." if said else f"Yeh kaam {_hissa(dikhao, shut)} ka tha.")
 
 
-def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
-    """The whole game as data: the runs, the parts, the steps in order. KhelError when no fair ask is in it."""
-    one = dict(deepcopy(dikhao), kadam=[{"tak": model["dt"] * model["steps"], "der": DER}])
-    found = dd.jaanch(model, one, world)
-    if found:
-        raise KhelError("; ".join(found[:4]))
-    places = dd.jagahen(world)
-    parts = [f for f in model["dhaara"] if f in dikhao["kahan"] and places[dd._hisse(dikhao["kahan"][f])[0]].poly]
+def sawaal(model: dict, dikhao: dict, parts: list, kitne: int = 3) -> list:
+    """The steps of the game, in order, from the model alone; the picture is not asked. KhelError when no fair ask is in it."""
     if len(parts) < 3:
-        raise KhelError(f"{len(parts)} parts with an outline; a choice needs three")
-    runs = {"": dd.drishya(model, one, world)}
-    for f in parts:
-        shut, form = dd.band_karo(model, one, f)
-        runs[f] = dd.drishya(shut, form, world)
+        raise KhelError(f"{len(parts)} parts that can be shut; a choice needs three")
     ruka = {f: [g for g in dd.kaun_ruka(model, f)["ruka"] if g in parts] for f in parts}
     slow = {f: [g for g in dd.kaun_ruka(model, f)["dheema"] if g in parts] for f in parts}
     twins, kadam, seen = alag(model, dikhao, parts), [{"kism": "dekho"}], []
@@ -150,6 +140,22 @@ def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
         kadam.append({"kism": "pakdo", "band": f, "sahi": [f], "nateeja": nateeja(model, dikhao, f)})
     if len(kadam) < 3:
         raise KhelError("fewer than two asks whose answer can be seen: the others only slow down when a part is shut (carriers that hold too much beside the store), or two parts look alike when shut")
+    return kadam
+
+
+def banao(model: dict, dikhao: dict, world: dict, *, kitne: int = 3) -> dict:
+    """The whole game as data: the runs, the parts, the steps in order. KhelError when no fair ask is in it."""
+    one = dict(deepcopy(dikhao), kadam=[{"tak": model["dt"] * model["steps"], "der": DER}])
+    found = dd.jaanch(model, one, world)
+    if found:
+        raise KhelError("; ".join(found[:4]))
+    places = dd.jagahen(world)
+    parts = [f for f in model["dhaara"] if f in dikhao["kahan"] and places[dd._hisse(dikhao["kahan"][f])[0]].poly]
+    kadam = sawaal(model, dikhao, parts, kitne)
+    runs = {"": dd.drishya(model, one, world)}
+    for f in parts:
+        shut, form = dd.band_karo(model, one, f)
+        runs[f] = dd.drishya(shut, form, world)
     return {"schema": SCHEMA, "tasveer": world.get("picture"), "runs": {k: vastu.for_player({"cheezein": v["cheezein"]}) for k, v in runs.items()}, "ghadi": dd.GHADI,
             "cheez": [{"naam": n, "nishan": str(c.get("nishan") or ""), "rang": c["rang"]} for n, c in {c["naam"]: c for c in reversed(list(dd._roop(model, dikhao).values()))}.items()][::-1],
             "U": sum(k["ms"] for k in runs[""]["kadam"]) / 1000, "kadam": kadam,

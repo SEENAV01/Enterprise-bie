@@ -5,7 +5,7 @@ four parts of one sac, most of them bookkeeping. What needs a mind is little: wh
 what, how many a carrier can hold, and what the book says comes of it. That is the slip:
 
 - ``cheez``: {"H⁺": {"nishan": "+", "rang": "red"}}: the kinds of thing, by the name the voice says;
-- ``jagah``: {"lumen": {"naam": "Lumen", "kahan": the place's name on the picture's map, "hai": {"H⁺": 2}, "seat": {"e⁻": 4}}}: the places,
+- ``jagah``: {"lumen": {"naam": "Lumen", "kahan": the place's name on the picture's map, "hai": {"H⁺": 2}, "seat": {"e⁻": 4}, "chhota": true for a small carrier}}: the places,
   what is in each at the start (as many as are drawn; 0 for what only comes there), and how many a carrier can hold; no ``kahan``: it is not drawn (what goes away);
 - ``hisse``: [{"naam": "PS II", "kahan": ..., "leta": {"H₂O@lumen": 2}, "deta": {"H⁺@lumen": 4}, "kab": {"kya": "Ca²⁺@cytosol", "se": ">", "itna": 5},
   "bina": ["roshni"], "tez": 1, "srot": where the book says it}]: the parts, each with what it takes and gives in one turn; ``kab`` opens it
@@ -17,7 +17,12 @@ Code makes the model: a carrier's empty seats are things too (a full one takes n
 all it takes, the rates are set so that every part works and the store is most of the way used when the run ends. They are BIE's
 choice, so no number of time or speed is ever written on the screen. Then the slip is held to what does not come from it: each part's turn
 is an equation BIE's ledger can weigh (``hisaab.balance``: atoms and charge), the run must do what ``sach`` and ``ruke`` say, and the
-picture's own checks (``dhaara_drishya.jaanch``) must pass. What no try can mend goes back to the writer in one sentence. No AI is asked."""
+picture's own checks (``dhaara_drishya.jaanch``) must pass. What no try can mend goes back to the writer in one sentence. No AI is asked.
+
+The picture is asked for from the slip too (``hukm``): which places are open and how much each must hold, which parts stand between which places,
+that nothing that moves is painted. A picture made for a film shows a thing; this one has to work, and ``tasveer_jaanch`` says whether it does: every
+place and part found by the eyes, each part touching what it carries between. ``drishya`` (the scene in a line) and each place's and part's ``roop``
+(how it looks) are the writer's."""
 from __future__ import annotations
 
 import re
@@ -227,8 +232,8 @@ def _most(khaane: dict, flows: dict, s: str) -> float:
     return max([4.0] + [f["tak"][s] * 2.0 for f in flows.values() if s in f["tak"]])
 
 
-def banao(p: dict, world: dict) -> tuple:
-    """(model, dikhao) of a slip on a picture's map: ParchiError with what no try could mend."""
+def banao(p: dict, world: dict | None = None) -> tuple:
+    """(model, dikhao) of a slip: ParchiError with what no try could mend. The model needs no picture; ``tasveer_jaanch`` holds it to one."""
     wrong = dekho(p)
     if wrong:
         raise ParchiError("; ".join(wrong[:6]))
@@ -319,6 +324,107 @@ def _kaho(said: str, p: dict, ids: dict, flows: dict) -> str:
         return f"sach: {s['kya']} should have {'grown' if s['hota'] == 'badhta' else 'fallen' if s['hota'] == 'ghatta' else 'stayed'} ({s['srot']}); in this slip's world it does not"
     back = {**{v: k for k, v in ids.items()}, **{f: flow["naam"] for f, flow in flows.items()}}
     return re.sub(r"\b([qkf]\d+)\b", lambda m: str(back.get(m.group(1), m.group(1))), said)
+
+
+def _chhuta(p: dict) -> dict:
+    """{a part's name: the places it stands between, by their names on the picture}, from what it takes and gives."""
+    out = {}
+    for h in p["hisse"]:
+        ends = [p["jagah"][_todo(k)[1]] for k in [*h["leta"], *h["deta"]]]
+        out[h["naam"]] = list(dict.fromkeys(str(e["kahan"]) for e in ends if e.get("kahan")))
+    return out
+
+
+def hukm(p: dict) -> str:
+    """The order for the slip's picture, in plain English for the picture maker: only what the run needs of it, and nothing that code draws."""
+    model, _ = banao(p)
+    run, stocks = dhaara.chalao(model), {n: [s for s, r in model["khaane"].items() if r.get("jagah") == n] for n in p["jagah"]}
+    at_once = {n: max(int(max(sum(z[s] for s in its) for z, _, _ in run.pal)) + 1, sum((p["jagah"][n].get("seat") or {}).values())) for n, its in stocks.items() if its}      # the most that stand there at any moment, or can (when a part is shut)
+    rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota")]
+    small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota")]
+    touch = _chhuta(p)
+    line = lambda name, look: f"- {name}" + (f": {look}" if str(look or "").strip() else "")
+    out = [f"One picture, 16:9, real-looking, for a lesson: {str(p.get('drishya') or p.get('naam') or '').strip()}.",
+           "Small things will be drawn over it by code and will move through it, so it must be a clear stage:",
+           "OPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:"]
+    out += [line(r["kahan"], r.get("roop")) + f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" for n, r in rooms]
+    out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
+    out += [line(_first(h["kahan"]), h.get("roop")) + f"; it stands between and touches {' and '.join(touch[h['naam']])}" for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    if small:
+        out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it:")
+        out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*h['leta'], *h['deta']])))}" for n, r in small]
+    out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. Leave a little empty space above every part for its name.")
+    return "\n".join(out)
+
+
+LINE = re.compile(r"^\s*(\S+)\s+line\s+(\d+)\b")
+
+
+def srot_jaanch(p: dict, points: dict | None) -> list:
+    """Does the line a claim rests on speak of it? ``points``: {a teaching point: its lines}. "<point> line <n>" must be there and carry a word of the
+    part or of a thing it takes or gives; "kitab: <where>" is read against the book by a person."""
+    if points is None:
+        return []
+    out = []
+    def words(*texts):
+        return {w for t in texts for w in re.findall(r"[^\W_]{3,}|[A-Z][A-Za-z]?[⁺⁻₀-₉²³]+", str(t))}
+    rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*h["leta"], *h["deta"]]])) for h in p["hisse"]]
+    rows += [(f"sach {i}", s, words(*_todo(s["kya"]))) for i, s in enumerate(p.get("sach") or [], 1)]
+    rows += [(f"ruke {i}", r, words(r["band"], *(r.get("ruka") or []), *(r.get("chala") or []))) for i, r in enumerate(p.get("ruke") or [], 1)]
+    for where, row, mine in rows:
+        said = str(row.get("srot") or "")
+        found = LINE.match(said)
+        if not found:
+            if not re.match(r"(?i)\s*kitab\s*:\s*\S", said):
+                out.append(f"{where}: srot is \"<teaching point> line <n>\" of the script, or \"kitab: <where>\"")
+            continue
+        lines = points.get(found.group(1)) or []
+        n = int(found.group(2))
+        if not 1 <= n <= len(lines):
+            out.append(f"{where}: {said!r}: no such line")
+        elif not any(w.lower() in str(lines[n - 1]).lower() for w in mine):
+            out.append(f"{where}: {said!r} says nothing of it: {str(lines[n - 1])[:90]!r}")
+    return out
+
+
+def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
+    """({the slip's model, the picture to be ordered, the game's steps}, problems): all that can be made and proved before a picture is drawn."""
+    from . import dhaara_khel
+    try:
+        model, dikhao = banao(p)
+    except ParchiError as exc:
+        return None, [str(exc)]
+    found = srot_jaanch(p, points)
+    parts = [f for f in model["dhaara"] if f in dikhao["kahan"]]
+    try:
+        kadam = dhaara_khel.sawaal(model, dikhao, parts)
+    except dhaara_khel.KhelError as exc:
+        return None, found + [str(exc)]
+    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p), "kadam": kadam}, found
+
+
+def _first(kahan) -> str:
+    return dd._hisse(kahan)[0]
+
+
+def tasveer_jaanch(p: dict, world: dict) -> list:
+    """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
+    and the things fit. What is said here goes to the picture maker as it is."""
+    places, out = dd.jagahen(world), []
+    for name in list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))])):
+        if name not in places:
+            out.append(f"{name} was not found in the picture")
+    for h in p["hisse"]:
+        for name in dd._hisse(h.get("kahan"))[:1]:
+            if name in places and not places[name].poly:
+                out.append(f"{name} has no clear edge of its own")
+    if out:
+        return out
+    try:
+        model, dikhao = banao(p, world)
+        return dd.jaanch(model, dict(dikhao, kadam=[{"tak": T, "der": 13}]), world)
+    except (ParchiError, dd.Galat) as exc:
+        return [str(exc)]
 
 
 def khel(p: dict, world: dict, **more) -> dict:
