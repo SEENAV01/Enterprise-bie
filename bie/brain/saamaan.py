@@ -85,6 +85,9 @@ def khadi_rekha(things: list, kiska: dict, model: dict | None) -> tuple:
     return out, names
 
 
+TARAF = {"upar": (90, 1), "neeche": (90, -1), "daayein": (0, 1), "baayein": (0, -1), "up": (90, 1), "down": (90, -1), "right": (0, 1), "left": (0, -1)}      # an arrow's way in words: the line it lies along, and its sign on it
+
+
 def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
     """One world's list as it was meant: (things, {a name that is gone: the one that stands for it}). What cannot be read is left as
     it is, and the checks say it."""
@@ -102,12 +105,28 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
                 x["par"] = its["par"]
         if x.get("card") == GOLA and "roop" in spec and "roop" not in x["maan"] and DABBA.search(f"{x['naam']} {x['maan'].get('naam') or ''}"):
             x["maan"]["roop"] = 2                        # "Dabba" in a field is a box, not a ball
+        way = TARAF.get(str(x["maan"].get("disha")).strip().lower())
+        if x.get("card") == "naap.teer" and way:         # "disha": "neeche" is along the upright line, and below zero on it
+            x["maan"]["disha"] = way[0]
+            if isinstance(x["maan"].get("maan"), (int, float)):
+                x["maan"]["maan"] = way[1] * abs(x["maan"]["maan"])
         if x.get("card") == "naap.teer" and not {"ikai", "maan"} <= set(x["maan"]) and "ikai" not in x["maan"]:      # an arrow told no unit has no number to write: "F ?" was drawn "F ? = 1 m/s" (2.4d line 26)
+            x["maan"].update(ikai="", ank=0)
+        if x.get("card") == "naap.meter" and not str(x["maan"].get("ikai") or "").strip():      # a meter of no unit measures little and much: "Roshni" read "3 km/h" (11.10.1d, 29 December 2026)
             x["maan"].update(ikai="", ank=0)
         out.append(takhta(x) if x.get("card") == "naap.board" else x)
     out, names = khadi_rekha(out, kiska, model)
     out += gaps(out, kiska, model)
     scales = [x["naam"] for x in out if x.get("card") in SCALES and not x.get("par")]
+    by = {x["naam"]: x for x in out}
+    for x in out:
+        on = (by.get(x.get("par")) or {}).get("maan") or {}
+        if x.get("card") == "naap.nishan" and "ank" in on and not on["ank"]:      # the scale writes no numbers, so its marks have none: "Prayog 2" on the line of a journey (11.10.1a, 29 December 2026)
+            x["maan"]["ank"] = 0
+        if x.get("card") == "naap.tikona" and on.get("x_naam") and not re.match(r"(?i)\s*(?:t|time|samay)\b", str(on["x_naam"])):      # its card's Δt and Δx are a motion's: on another graph it says nothing it was not told
+            x["maan"].setdefault("aage_naam", "")
+            x["maan"].setdefault("upar_naam", "")
+            x["maan"].setdefault("ank", 0)
     for x in out:                                        # a thing that stands on a scale, and there is only one
         if not x.get("par") and (cards.get(str(x.get("card"))) or {}).get("chahiye_par") and len(scales) == 1:
             x["par"] = scales[0]
