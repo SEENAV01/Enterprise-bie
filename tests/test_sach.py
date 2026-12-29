@@ -196,11 +196,12 @@ class MutationTest(unittest.TestCase):
 
     # caught on 17 December 2026 with bie.brain.sach (before it: direction 26, sign 63, labels 1, molecule 5,
     # compartment 11, pointer 3), per locked film
-    FLOORS = {"b2-1163d.json.gz": {"direction": 7, "sign": 64, "labels_swapped": 4, "molecule": 6, "compartment": 12,
-                                   "pointer": 5, "out_of_step": 24, "prerequisite": 4, "words_drift": 28},
-              "k18-1163b.json.gz": {"direction": 25, "sign": 74, "labels_swapped": 2, "molecule": 2,
-                                    "compartment": 11, "pointer": 2, "out_of_step": 25, "prerequisite": 4,
-                                    "quantity": 2, "words_drift": 28}}
+    # raised on 30 December 2026 with bie.brain.raah and bie.brain.kitne (before them: direction 7 and 25, pointer 5 and 2, quantity 1 and 3)
+    FLOORS = {"b2-1163d.json.gz": {"direction": 17, "sign": 64, "labels_swapped": 4, "molecule": 6, "compartment": 12,
+                                   "pointer": 6, "out_of_step": 24, "prerequisite": 4, "quantity": 3, "words_drift": 28},
+              "k18-1163b.json.gz": {"direction": 32, "sign": 74, "labels_swapped": 2, "molecule": 2,
+                                    "compartment": 12, "pointer": 7, "out_of_step": 25, "prerequisite": 4,
+                                    "quantity": 4, "words_drift": 28}}
 
     @classmethod
     def setUpClass(cls):
@@ -213,6 +214,13 @@ class MutationTest(unittest.TestCase):
             kinds = self.report["films"][name]["kinds"]
             for kind, floor in floors.items():
                 self.assertGreaterEqual(kinds[kind]["caught"], floor, (name, kind, kinds[kind]["missed"][:3]))
+
+    def test_what_teaches_nothing_wrong_is_counted_apart(self):
+        kinds = self.report["kinds"]
+        for kind in ("direction", "quantity"):                 # a jostling run back, "ek" the article, an endless stream: made, and not held against the checks
+            self.assertLess(kinds[kind]["asli"], kinds[kind]["made"])
+            self.assertGreater(kinds[kind]["asli_caught"], 0.6 * kinds[kind]["asli"], kind)
+        self.assertEqual(kinds["sign"]["asli"], kinds["sign"]["made"])
 
     def test_few_false_alarms(self):
         neutral = self.report["kinds"]["neutral"]
