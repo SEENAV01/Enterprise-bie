@@ -194,5 +194,33 @@ class Dhaara(unittest.TestCase):
             self.assertIn(word, said)
 
 
+def nali(cl=100, **aur):
+    """A tube and the blood beside it: Na⁺ goes across and Cl⁻ after it."""
+    none = "zero|ek bhi nahi"
+    out = {"schema": dhaara.SCHEMA, "dt": 1, "steps": 200,
+           "khaane": {"na_nali": row("mmol", none, "chuna", why="nali ka Na⁺", shuru=100, charge=1, jagah="nali"), "na_khoon": row("mmol", none, "chuna", why="khoon ka Na⁺", shuru=40, charge=1, jagah="khoon"),
+                      "cl_nali": row("mmol", none, "chuna", why="nali ka Cl⁻", shuru=cl, charge=-1, jagah="nali"), "cl_khoon": row("mmol", none, "chuna", why="khoon ka Cl⁻", shuru=40, charge=-1, jagah="khoon"),
+                      "raah": row("s^-1", "factor|band", "chuna", fix=0.01)},
+           "dhaara": {"na": flow("mmol.s^-1", "raah", "maatra", ["na_nali"], {"na_nali": 1}, {"na_khoon": 1}), "cl": flow("mmol.s^-1", "raah", "maatra", ["cl_nali"], {"cl_nali": 1}, {"cl_khoon": 1})},
+           "bachat": [{"na_nali": 1, "na_khoon": 1}, {"cl_nali": 1, "cl_khoon": 1}], "nateeja": [["end", "na_khoon", ">", "na_nali", 1]]}
+    return dict(out, **aur)
+
+
+class AsMuchPlusAsMinus(unittest.TestCase):
+    def test_a_place_begins_with_both(self):
+        self.assertEqual(dhaara.jaanch(nali()), [])
+        self.assertIn("nali begins with +40", " ".join(dhaara.jaanch(nali(cl=60))))             # kept all along, and wrong all along
+        self.assertEqual(dhaara.jaanch(nali(cl=60, charge_farq={"nali": "yahan jhilli par charge hai"})), [])
+        self.assertIn("is not charged", " ".join(dhaara.jaanch(nali(charge_farq={"nali": "kyun nahi"}))))
+
+    def test_an_ion_without_its_charge_is_asked_for_it(self):
+        model = nali()
+        for name in ("cl_nali", "cl_khoon"):
+            del model["khaane"][name]["charge"]
+        self.assertIn("it is of Cl⁻, an ion", " ".join(dhaara.jaanch(model)))
+        for text, ion in (("andar ka Ca²⁺", True), ("SO₄²⁻ ghola", True), ("chai ka tapman", False), ("DNA − RNA", False)):
+            self.assertEqual(bool(dhaara.ION.search(text)), ion, text)
+
+
 if __name__ == "__main__":
     unittest.main()

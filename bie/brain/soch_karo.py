@@ -301,6 +301,9 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
     if card in KHINCHE:
         axis = (re.findall(r"\(([^)]*)\)", str((world.get(world[naam]["par"]) or {"maan": {}})["maan"].get("x_naam") or "")) or [""])[-1]
         times = [float(v) for v, u in qs if not axis or u == axis]
+        lone = AKELA_ANK.fullmatch(text)
+        if card != "naap.kshetra" and lone and not times and (not lone.group(2) or _wahi_ikai(lone.group(2), axis)):      # "7 hafte" on "samay (hafte)", "40 rupaye" on "daam (₹)", "12" on an axis with no unit: in the axis's own words
+            return {"tak": float(lone.group(1).replace("−", "-"))}
         if other and world[other]["card"]["id"] in ("naap.khadi", "naap.bindu") and world[other]["par"] == world[naam]["par"]:      # "T": as far as the upright line of that name, or as the point ("Point B")
             return {"tak": float(world[other]["maan"]["maan"])}
         if len(times) == 1 and (len(qs) == 1 or axis):  # "v–t line, 5 s tak", "t = 1 s, speed 1 m s⁻¹": it is drawn up to there
@@ -308,6 +311,16 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
         if not qs and card == "naap.vakra" or len(qs) == 2 or re.fullmatch(r"[A-Za-z][₀-₉]?|aakhir|ant|sira", text):      # "curve, 2 s se 6 s", "T": it is drawn, whole
             return {}
     return None
+
+
+AKELA_ANK = re.compile(r"\s*([-−]?\d+(?:\.\d+)?)\s*([^\d\s,;]*?)(?:\s+tak)?\s*")
+RUPAYA = re.compile(r"(?i)₹|rs\.?|rupa\w*|rupee\w*")
+
+
+def _wahi_ikai(said: str, axis: str) -> bool:
+    """Whether a word after a number is its axis's unit, in whatever number or language it stands ("hafta" on "hafte", "rupaye" on "₹")."""
+    a, b = said.strip().lower().rstrip("."), axis.strip().lower().rstrip(".")
+    return bool(a and b) and (a == b or bool(RUPAYA.fullmatch(a) and RUPAYA.fullmatch(b)) or len(min(a, b, key=len)) >= 3 and a[:max(3, min(len(a), len(b)) - 1)] == b[:max(3, min(len(a), len(b)) - 1)])
 
 
 def faasla(world: dict, naam: str, one: dict, model: dict | None, whose: str) -> dict | None:
@@ -378,6 +391,10 @@ def card_suchi() -> str:
     return "\n".join(out)
 
 
+KISKI_CURVE = "a curve draws the motion of its kiska: say whose each curve is"
+BINDU_DO = ": give its points in gati_aur, and name them for it in kiska"
+
+
 def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     """What is missing or wrong in the things a film's measuring worlds are said to hold."""
     from .saancha import gati
@@ -418,7 +435,7 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
                 near = dict(model, gati={whose: model["gati"][whose]}) if model and whose in (model.get("gati") or {}) else model
                 out += [f"saamaan: {w}: {y}" for y in off_the_model({x["naam"]: world[x["naam"]]}, near)]
         except KeyError as exc:
-            out.append(f"saamaan: {w}: " + ("a curve draws the motion of its kiska: say whose each curve is" if exc.args == ("gati",) else f"{exc} is missing"))
+            out.append(f"saamaan: {w}: " + (KISKI_CURVE + ("" if model else BINDU_DO) if exc.args == ("gati",) else f"{exc} is missing"))
         except (TypeError, ValueError, StopIteration, AttributeError) as exc:
             out.append(f"saamaan: {w}: {exc}")
     return out
@@ -596,7 +613,7 @@ def kharab(soch_form: dict, things: list, model: dict | None) -> dict:
         try:
             vastu.things(soch_film.duniya(_things(soch_form, these), model))
         except (KeyError, TypeError, ValueError, StopIteration, AttributeError, IndexError) as exc:
-            return "a curve draws the motion of its kiska: say whose each curve is" if isinstance(exc, KeyError) and exc.args == ("gati",) else f"{exc} is missing" if isinstance(exc, KeyError) else f"{exc}"
+            return KISKI_CURVE if isinstance(exc, KeyError) and exc.args == ("gati",) else f"{exc} is missing" if isinstance(exc, KeyError) else f"{exc}"
         return ""
     def without(these, naam):
         gone = {naam}
@@ -1070,7 +1087,7 @@ def paas_jao(world: dict, rows: list, k: int) -> list:
 
 KONA = re.compile(r"(?i)\b(?:corner|kink|nukil\w*|kona|kone|mod)\b")
 HISSE = re.compile(r"(?i)(?<![\w.₀-₉])(\d+(?:\.\d+)?|[a-z][₀-₉]+|[PQT])\s*(?:s\s+)?se\s+(\d+(?:\.\d+)?|[a-z][₀-₉]+|[PQT])\s*(?:s\s+)?(?:ka|tak\s+ka|wala)\s+hiss\w*")
-IS_PAAR = re.compile(r"(?i)(?<![\w.₀-₉])(\d+(?:\.\d+)?(?=\s*s\b)|[a-z][₀-₉]+)\s*(?:s\s+)?(?:(se)\s+pehle|ke\s+(baad))\b")
+IS_PAAR = re.compile(r"(?<![\w.₀-₉])(\d+(?:\.\d+)?|[a-zA-Z][₀-₉]+|[A-Z])\s*(?:(?!se\b|ke\b)[^\s\d,;]{1,10}\s+)?(?:(se)\s+[Pp]ehle|ke\s+([Bb]aad))\b")
 AADHA = re.compile(r"(?i)\b(baay\w+|pehl\w+|shuru\s+ka|daay\w+|aakhri|doosr\w+)\s+hiss")
 
 
@@ -1093,7 +1110,7 @@ def _hissa(world: dict, naam: str, text: str) -> tuple | None:
         mid = at(one.group(1))
         a, b = (lo, mid) if one.group(2) else (mid, hi)
     elif half:
-        y = (lambda t: sum(float(maan[k]) * t ** i for i, k in enumerate("abcd"))) if not kone else (lambda t: next((p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0]) for p, q in zip(kone, kone[1:]) if p[0] <= t <= q[0] and q[0] > p[0]), 0.0))
+        y = vastu.taar(world[naam]["taar"]["ty"]) if maan.get("dhaaga") else (lambda t: sum(float(maan[k]) * t ** i for i, k in enumerate("abcd"))) if not kone else (lambda t: next((p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0]) for p, q in zip(kone, kone[1:]) if p[0] <= t <= q[0] and q[0] > p[0]), 0.0))
         steps = [lo + (hi - lo) * i / 400 for i in range(401)]
         cut = next((t for s, t in zip(steps, steps[1:]) if y(s) * y(t) < 0 or y(t) == 0 and lo < t < hi), (lo + hi) / 2)      # its two parts are over and under the axis, or its two halves
         own = str(maan.get("naam") or "")
@@ -1933,7 +1950,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 since = float(world[name]["maan"]["tak"]) if world[name]["maan"].get("dikhe") and "tak" in tak and float(world[name]["maan"]["tak"]) < most else float(now[KHINCHE[card]])
                 alone_ = sum(x["card"]["id"] in kiski.VAKRA and x["maan"].get("dikhe", 0) and k != name for k, x in world.items()) == 0 and len({p.get("cheez") for p in row.get("pal") or [] if p.get("cheez") in world and world[p["cheez"]]["card"]["id"] in kiski.VAKRA}) < 2
                 bad = kiski.ulta(card, now, max(since, float(on_["x_se"])), most, soch_film.kya_hai(on_.get("y_naam")), f"{one.get('dikhe') or ''}, {now.get('naam') or ''}, {word}",      # "curve neeche aata hai" is the line's own way too (2.3e line 9 drew one that only rises)
-                                   "" if not alone_ or re.search(r"(?i)\bhiss|\btak\b", str(one.get("dikhe") or "")) and "tak" not in tak else _apna_tukda(texts[n - 1], row.get("pal") or [], word))
+                                   "" if not alone_ or re.search(r"(?i)\bhiss|\btak\b", str(one.get("dikhe") or "")) and "tak" not in tak else _apna_tukda(texts[n - 1], row.get("pal") or [], word), (world[name].get("taar") or {}).get("ty") if now.get("dhaaga") else None)
                 why += [f"{word!r}: {q}: {name} here is {owner.get(name) or 'the curve that was typed'}{chr(39) + 's motion' if owner.get(name) else ''}: say whose it is (kiska) on it in saamaan, or list another line" for q in bad]
                 if one.get("kiska") and owner.get(name) != one["kiska"]:
                     why.append(f"{word!r}: {one['kiska']}'s line is meant and {name} here is {owner.get(name) or 'nobody'}'s: list that line too")

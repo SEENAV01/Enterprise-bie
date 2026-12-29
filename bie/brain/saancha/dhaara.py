@@ -7,6 +7,8 @@ below is greater, or which valve of the heart is open now. A dhaara holds that k
 - ``khaane``: every quantity by its id: a stock that fills and empties (``shuru``), a fixed number (``fix``) or a reading
   worked out from the others (``expr``: prefix lists, ["-", "tea", "room"]). Each says its unit, what kind of measure it is
   (``naap``) and FROM WHERE it is measured (``kahan_se``), and whether its number is the book's, set or chosen (``srot``);
+  A stock of ions also says its ``charge`` and its ``jagah`` (where it is): a place has as much plus as minus when the run begins, or
+  ``charge_farq`` says why not (a resting nerve's skin);
 - ``dhaara``: every flow, from some stocks to others, by one of five laws: ``sthir`` k, ``maatra`` k A, ``antar`` k (A - B),
   ``guna`` k A B, ``sangat`` k A / (A + H); and the condition that opens it (``darwaza``), so a valve obeys pressure, not a clock;
 - ``bachat``: what is never lost; ``nateeja``: what must be true at the start, the end or all along; ``agar``: what if;
@@ -294,13 +296,47 @@ def apna_farq(model: dict) -> list:
     return out
 
 
+ION = re.compile(r"(?<![A-Za-z])(?:[A-Z][a-z]?[₀-₉]*)+[²³⁴]?[⁺⁻]")
+
+
+def charge(model: dict) -> list:
+    """Is there as much plus as minus in every place when the run begins? A sum that is wrong at the start stays wrong in a steady way, and
+    everything that asks "is it kept?" passes it: a kidney's tube with Na⁺ and nowhere its Cl⁻ ran for a whole world (another AI's twelfth
+    task, 28 December 2026: 6 of its 68 silent faults were of this kind)."""
+    out, khaane, there, big = [], model.get("khaane") or {}, Counter(), Counter()
+    fixed = {k: r["fix"] for k, r in khaane.items() if "fix" in r}
+    for name, row in khaane.items():
+        if "shuru" not in row:
+            continue
+        q, where = row.get("charge"), str(row.get("jagah") or "").strip()
+        if q is None:
+            ion = ION.search(f"{row.get('naam') or ''} {row.get('why') or ''}")
+            if ion:
+                out.append(f"khaana {name}: it is of {ion.group(0)}, an ion: say its charge (a whole number, plus or minus) and its jagah")
+            continue
+        if isinstance(q, bool) or not isinstance(q, int) or not where:
+            out.append(f"khaana {name}: charge is a whole number, plus or minus, and jagah the place it is in")
+            continue
+        held = q * _nikaal(row["shuru"], fixed)
+        there[where] += held
+        big[where] += abs(held)
+    told = model.get("charge_farq") or {}
+    for where, total in there.items():
+        off = big[where] and abs(total) > 1e-6 * big[where]
+        if off and not str(told.get(where) or "").strip():
+            out.append(f"charge: {where} begins with {total:+.4g} more than its opposite: write the partner ions, or say in charge_farq why this place is charged")
+        if where in told and not off:
+            out.append(f"charge_farq: {where} is not charged at the start")
+    return out + [f"charge_farq: {w} is no jagah of this model" for w in told if w not in there]
+
+
 def jaanch(model: dict) -> list:
     """Every way this model cannot be true. Empty is not a proof that it is: a number copied wrongly from the book, or a
     measure whose zero was written wrongly in both places, still passes; those are read against the source."""
     out, _ = _dhancha(model)
     if out:
         return out
-    out = apna_farq(model)
+    out = apna_farq(model) + charge(model)
     try:
         run, half = chalao(model, jaancho=False), chalao(model, baarik=2, jaancho=False)
     except (Galat, ZeroDivisionError, OverflowError) as exc:

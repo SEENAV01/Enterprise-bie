@@ -222,7 +222,9 @@ class AMotionTheFilmAdds(unittest.TestCase):
         self.assertEqual(gati.nikalo(got, {"x": "laut_aayi", "t": 3}), 0)
         self.assertNotIn("laut_aayi", m["gati"])                                  # the heading's own model is as it was
         self.assertEqual(gati.jodo(got, self.NAYI), (got, []))                    # asked for twice, it is there once
-        self.assertEqual(gati.jodo(None, self.NAYI), (None, []))
+        none, why = gati.jodo(None, self.NAYI)               # a heading with no motion gives a curve by its points
+        self.assertIsNone(none)
+        self.assertIn("by its points", why[0])
 
     def test_one_it_has_is_asked_for_by_name_and_a_wrong_one_is_told(self):
         m = gati.lao("keph102_2_3")

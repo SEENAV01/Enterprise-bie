@@ -116,7 +116,8 @@ def kami(p: dict, states: list, written: list) -> list:
     texts += [" ".join(str("⁰¹²³⁴⁵⁶⁷⁸⁹".index(c)) for c in t if c in "⁰¹²³⁴⁵⁶⁷⁸⁹") for t in texts]      # "t² ka chhota 2"
     there = [abs(float(v)) for w in states for v, _, _ in naap_aankh.khade(w)] + [abs(float(q.replace("−", "-").replace("+", ""))) for t in texts for q in NUM.findall(t)]
     ends = [q for w in states for k in stands(w, ("naap.vakra",)) for q in (w[k]["maan"]["se"], w[k]["maan"]["tak"])]
-    there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another
+    ends += [q for w in states for k in stands(w, ("naap.vakra",)) if float(w[k]["maan"].get("r_tak") or 0) > float(w[k]["maan"].get("r_se") or 0) for q in (w[k]["maan"]["r_se"], w[k]["maan"]["r_tak"])]
+    there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another, and a part of it glows from one to another
     for w in states:                                     # a bar and a change of place on their own scale: from one number of it to the other ("100 se 140 tak hara teer")
         for k in stands(w, ("naap.teer", "naap.patti")):
             m_, on_ = w[k]["maan"], w.get(w[k]["par"] or "") or {"card": {}, "maan": {}}

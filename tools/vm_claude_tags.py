@@ -195,11 +195,14 @@ film's pal, whose it is: a thing of the model above, or "" when it is nobody's m
 from the motion of the thing you name. Where one name is another thing's on a line, that moment carries its own "kiska"
 ("Gaadi" is one car in the first story and another in the next). Name the thing the line speaks of, never the last one.
 
+"""
+
+SOCH_NAAP = """
 BIE'S CODE DRAWS THE MEASURING WORLDS ITSELF from this form (a world of scale "abstract": a graph, a number line, a table, a board, an
 arrow); no maker comes between. So each soch file also has "saamaan": for every such world of the film, the things that stand there:
 {{"<the world's name>": [{{"naam": a vastu-kosh name (or a helper's own: a road, a triangle), "card": a card below, "par": the graph or number line it stands on, "saath": the
 chord it belongs to, "kahan": "pehla", "beech", "doosra", "slope" or a number, "maan": {{how it stands at the start}}}}]}}. Every name the
-world's pal use that a card can show is in it. A graph and a number line come before what stands on them. A curve needs no numbers (its motion is its kiska's);
+world's pal use that a card can show is in it. A graph and a number line come before what stands on them. {curve}
 a chord needs "beech" and "gap" (a tangent is a chord with gap 0); its two ends are dots with "saath" and "kahan"; its interval a
 naap.patti and its triangle a naap.tikona with "saath". A table is given whole: "naam" is its columns' headings and "ikai" their units,
 parted alike ("naam": "Δt | t₁ | t₂", "ikai": "s | s | s"), and every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when the voice says its
@@ -220,9 +223,8 @@ In these worlds code reads your words exactly: "tak" of a chord or its bar is a 
 another chord's name; of a dot, a car or an arrow a value, a moment ("t = 4 s wali jagah") or a mark's name; of a board the very line
 that is written there; of a table the box, row or column; "100 guna zoom, P" goes nearer to P. In dikhe, "bade shabd X" (at most 24
 letters), "label: X", ✕ and ✓ are written as they are. What dikhe says and tak does not (a line that falls instead of rising) is not
-drawn: give it as a thing of its own. When a line needs a graph of a SHAPE no motion above has (it comes down, has a lowest point and goes up), never put
-another thing's motion there: add yours to the soch file, beside "kiska": "gati_aur": {{"neeche_phir_upar": {{"naam": "what it is", "t": [0, 6], "x0": "4.5",
-"v0": "-3", "a": "1"}}}} (at most three), and name it in kiska. "2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
+drawn: give it as a thing of its own. {shape}
+"2 s ka point" on a curve lights that point of it; taking an arrow's sign away ("sign mit jaaye") writes |v|.
 A figure of three or four small graphs is one world: list every one of its graphs in that world's saamaan, each with its own curve on it. A
 second thing's motion on the same graph is a curve of its own, listed by its own name with its kiska. An arrow, and a small picture in a
 corner, that a line speaks of is a thing of the saamaan too, or it is not drawn. A part of a curve is said in the
@@ -232,6 +234,21 @@ has at most 40 letters. What must be seen together ("dono", a sum, two areas) is
 CARDS:
 {cards}
 """
+
+GATI_CURVE = "A curve needs no numbers (its motion is its kiska's);"
+GATI_SHAPE = """When a line needs a graph of a SHAPE no motion above has (it comes down, has a lowest point and goes up), never put
+another thing's motion there: add yours to the soch file, beside "kiska": "gati_aur": {"neeche_phir_upar": {"naam": "what it is", "t": [0, 6], "x0": "4.5",
+"v0": "-3", "a": "1"}} (at most three), and name it in kiska."""
+
+BINDU_CURVE = "A curve is given by its points (below);"
+BINDU_SHAPE = """A CURVE OF THIS HEADING IS GIVEN BY ITS POINTS (it has no motion model). In the soch file, beside
+"baatein": "gati_aur": {"rate": {"naam": "kaam ki raftaar roshni ke saath", "points": [[0, 0], [10, 7], [20, 10], [30, 10]], "srot": "shakl"}}, its key in
+small letters, 3 to 24 points [along, up] from left to right, at most eight curves; and "kiska": {"Rate ki curve": "rate", "B": "rate"} says which of
+them each curve is, and each dot that stands on it. "srot": "kitab" when the points are the book's or the script's own numbers; "shakl" when only the
+shape is known: then give a graph from 0 to 10 or so, and BIE writes no number along its axes. BIE joins the points smoothly and never above them, so put a
+point at every turn, and two level ones where it stays level. A graph the lines draw by parts ("B tak") is one curve, drawn up to there by its tak ("12", "3 hafte":
+in the axis's own words). Several curves on one graph are several things, each with its own points. A tangent stands at one place of such a curve; no area under it is drawn. A year's
+rain, a price, a class's marks, a dose are given so."""
 
 LIKHA_NAHI = """BIE's code drew the measuring worlds from your form in {work}. These lines it could not draw as you mean them; the reason stands
 after each:
@@ -308,7 +325,8 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     return SOCH.format(lists=f"CHAAL (only these names):\n{rows['chaal']}\n\nKHAANA (only these names):\n{rows['khaana']}",
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
-                       model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model), cards=soch_karo.card_suchi()) if model else "")
+                       model=(SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "") + SOCH_NAAP.format(
+                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE))
 
 
 def banavat_task() -> str:
@@ -546,14 +564,13 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 joined = chhaya.films(kosh, parts)
                 found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined
                           for m in soch.check(t, joined[f], texts[f], points[f], motion)]
-                if motion:
-                    found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in soch_karo.saamaan_problems(t, joined[f], motion)]
+                found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in soch_karo.saamaan_problems(t, joined[f], motion)]
             return [kahan(p, films) for p in found]
 
         def banao() -> list:
             """The measuring worlds drawn by code from the form as it stands, and every line it could not draw, with why."""
             drawn.clear()
-            joined = chhaya.films(kosh, parts) if motion and kosh is not None else {}
+            joined = chhaya.films(kosh, parts) if kosh is not None else {}      # a heading with no motion has graphs, tables and boards too (all of Biology's went to a maker until 29 December 2026)
             for f, t in thought.items():
                 if f in joined:
                     try:
@@ -627,8 +644,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                                                        indent=1), encoding="utf-8")
             summary["soch"] = {f: soch.ginti(t) for f, t in thought.items()}
             (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
-            if motion:
-                left = banao()
+            left = banao()
+            if any(d["naapne"] for d in drawn.values()):
                 summary["karo"] = {f: {"naapne": d["naapne"], "bane": len(d["bane"]), "baaki": d["baaki"]} for f, d in drawn.items()}
                 (work / "soch-karo.json").write_text(json.dumps({"schema": "bie.soch-karo/1", "heading": fill["heading"], "films": drawn},
                                                                ensure_ascii=False, indent=1), encoding="utf-8")
