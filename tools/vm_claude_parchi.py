@@ -116,12 +116,17 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    One that GOES from place to place (a cart, a blood cell) has no kahan but "gaadi": {{"kitni": <1 to 4 of them>, "bhaar": <1 to 6 things on one>, "rukti": <does it wait till it is
    loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
    nothing: "chalata": ["<their naam>"]. "band_nahi": true: never shut itself, only asked how it fares (the families at the end). Name exactly what stops: a heart beats on when the
-   cells take no oxygen.
+   cells take no oxygen. A part and a place never share their word ("Cytochrome kadi" that takes from "Kadi"): the voice says both in one sentence.
  "duniya"?: "jeeti": when it can all be seen with bare eyes (grain from a field to a home), it is played as a living world: carts, lorries and people go about, no picture is
    ordered. Then every place has "roop" and no kahan ("paas": "<another place's key>" when it is a corner of that one), every mover and every thing too, from these alone:
    places {jagahen}; movers {gaadiyan}; things {cheezein}. If any is missing among them, leave duniya out.
  "sach": [{{"kya": "H⁺@lumen", "hota": "badhta", "ghatta" or "utna hi", "srot"}}],           what the script or the book says has grown or fallen in the end
  "ruke"?: [{{"band": "<a part>", "ruka": ["<parts that stop>"], "chala": ["<parts that go on>"], "srot"}}]}}      only what the script or the book itself says of it
+"ginti"?: {{"do": ["photon@roshni2", "photon@roshni1"], "bane": "NADPH@stroma", "kitne": 1, "jawab": <how many it takes, as the source says>, "srot"}}: for a point that asks HOW MANY of one thing
+  make one of another (photons for an NADPH, CO₂ for a glucose, turns of a cycle). The child says a number, then sends them one by one, each to the place of his choice, and the world itself
+  shows how many it takes. do: the stores his hand fills, each with "hai" 1 and no maker, each taken by a part; light that falls where nothing can use it is gone: write "tikta": false on that
+  cheez. Write so many parts that ONE of them does what ONE thing starts (one photon lifts one electron; the part that splits water is another part). Code sends them in every order and
+  refuses the slip when the fewest is not jawab. A how-many point is never a number line: write the chain. When another point has the same chain, write one and the same chain in both slips.
 srot: "<teaching point> line <n>", a line that speaks of that very part or thing, or "kitab: <where>". No rate, no time, no unit: the book gives none, code sets them and never
 writes one. If the chain in your slip does not do what sach and ruke say, something it takes is missing or a carrier has no seat: mend the chain, not the claim.
 EXAMPLE, of no chapter: {example}

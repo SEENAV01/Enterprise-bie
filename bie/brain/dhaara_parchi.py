@@ -15,6 +15,8 @@ what, how many a carrier can hold, and what the book says comes of it. That is t
 - some do not stand between two places but go from one to the other: ``gaadi`` {"kitni": 2, "bhaar": 4, "rukti": false} (a cart, a blood cell; one that does not wait goes on
   empty or full); ``chalata``: ["RBC"]: a part that only drives those (a heart); ``band_nahi``: never shut itself, only asked how it fares (the families at the end);
 - ``duniya``: "jeeti": what can be seen with bare eyes is shown as it is, carts and people going about (``jeeti``), each place and mover with its ``roop`` from BIE's own things;
+- ``ginti``: how many of what comes from outside make one of what comes out (``ghatna_ginti``): the child says a number, then sends them one by one; a thing with
+  ``tikta`` false (light) is gone when nothing takes it;
 - ``ling`` "f", ``bahut`` (the plural), ``tirchha`` (the form before "mein" and "ka"), ``par``: how a name is said.
 
 Code makes the model: a carrier's empty seats are things too (a full one takes no more, so a jam goes back up the chain), a part runs on
@@ -93,6 +95,10 @@ def dekho(p: dict) -> list:
     names = [str(h.get("naam") or "") for h in parts]
     if len(set(names)) < len(names) or "" in names:
         out.append("hisse: each part has its own naam")
+    for name in names:                                               # "Cytochrome kadi ne Kadi se electron liya": who took it, and from whom?
+        same = next((str(r.get("naam") or n) for n, r in places.items() if (r.get("kahan") or r.get("roop") or r.get("paas")) and str(r.get("naam") or n).lower().split() == name.lower().split()[-1:]), None)
+        if same:
+            out.append(f"hissa {name}: a place is called {same!r}: the voice says both in one sentence, and a child cannot tell them apart; call them by two different words")
     for h in parts:
         where = f"hissa {h.get('naam')}"
         drives = h.get("chalata")
@@ -396,6 +402,8 @@ def srot_jaanch(p: dict, points: dict | None) -> list:
     rows = [(f"hissa {h['naam']}", h, words(h["naam"], *[_todo(k)[0] for k in [*(h.get("leta") or {}), *(h.get("deta") or {})]], *(h.get("chalata") or []), *[str((p["cheez"].get(_todo(k)[0]) or {}).get("naam") or "") for k in (h.get("leta") or {})])) for h in p["hisse"]]
     rows += [(f"sach {i}", s, words(*_todo(s["kya"]))) for i, s in enumerate(p.get("sach") or [], 1)]
     rows += [(f"ruke {i}", r, words(r["band"], *(r.get("ruka") or []), *(r.get("chala") or []))) for i, r in enumerate(p.get("ruke") or [], 1)]
+    if isinstance(p.get("ginti"), dict):
+        rows.append(("ginti", p["ginti"], words(*[_todo(k)[0] for k in [*(p["ginti"].get("do") or []), p["ginti"].get("bane") or "?@?"]], *[str((p["cheez"].get(_todo(k)[0]) or {}).get("naam") or "") for k in p["ginti"].get("do") or []])))
     for where, row, mine in rows:
         said = str(row.get("srot") or "")
         found = LINE.match(said)
@@ -424,6 +432,8 @@ def ek_jaise(slips: list) -> list:
             out.append(p)
             continue
         first["points"] = list(dict.fromkeys([*(first.get("points") or [first.get("point")]), p.get("point")]))
+        if p.get("ginti") and not first.get("ginti"):
+            first["ginti"] = p["ginti"]
         first["ruke"] = [*(first.get("ruke") or []), *[r for r in p.get("ruke") or [] if r["band"] not in [q["band"] for q in first.get("ruke") or []]]]
     return out
 

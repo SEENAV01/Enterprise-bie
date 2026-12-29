@@ -75,7 +75,7 @@ window.MANCH.jeeti = (g, PACK) => {
   // ---- where a thing is: at rest, on a cart, in someone's hands, or from one to the other
   const karigarSir = (K, f, t) => { const m = karigar(K, f, t); return [m.p[0], m.p[1] - LAMBA * .955]; };
   const sirPar = (K, f, side, t) => { const m = mazdoor(K, f, side, t); return [m.p[0], m.p[1] - LAMBA * .955]; };
-  function kahan(n, K, t) { const s = K.kahan(n, t); if (!s) return null; const ch = roopKa(K.run.nag[n]);
+  function kahan(n, K, t) { const s = K.kahan(n, t); if (!s) return null; const ch = roopKa(K.run.nag[n]); if (s.k === 'gira') { const p = spot(s.key, s.slot), u = (t - s.a) / (s.b - s.a); return {p: [p[0], p[1] - 2.4 * (1 - u) * (1 - u)], a: Math.min(1, u * 4), key: s.key}; }
     if (s.k === 'jagah') return {p: spot(s.key, s.slot), a: 1, key: s.key}; if (s.k === 'kharch') return {p: spot(s.key, s.slot), a: 1 - (t - s.a) / (s.b - s.a), key: s.key};
     if (s.k === 'bed') { const v = gaadi(K, s.f, s.g, t), A = G.gaadi[s.f]; if (A.roop === 'paidal') return {p: [v.p[0], v.p[1] - .7], a: 0}; const b = bedSpot(A, s.seat); return {p: [v.p[0] + b[0] * v.d, v.p[1] + b[1]], a: 0}; }
     if (s.k === 'laad' || s.k === 'utaar') { const A = G.gaadi[s.e.f], q = spot(s.e.key, s.e.slot), u = A.roop === 'paidal' ? window.Kaal.haath(s.e, t, .9, .2) : window.Kaal.haath(s.e, t); if (A.roop === 'paidal') { const v = gaadi(K, s.e.f, s.e.g, t), hand = [v.p[0] + .1 * v.d, v.p[1] - .3], w = s.k === 'laad' ? ease((u - .3) / .6) : ease((.8 - u) / .6); return {p: mix(q, hand, w), a: 1, key: s.e.key}; }

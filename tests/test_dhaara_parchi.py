@@ -34,6 +34,15 @@ PARCHI = {"schema": dp.SCHEMA, "point": "mill", "naam": "Aata kaise pahunchta ha
           "ruke": [{"band": "Chakki", "ruka": ["Phaatak", "Khidki"], "srot": "ours"}]}
 
 
+class HowMany(unittest.TestCase):
+    def test_a_count_rests_on_a_line_that_speaks_of_it_and_goes_with_the_chain(self):
+        slip = dict(PARCHI, ginti={"do": ["gehu@godaam"], "bane": "aata@gali", "kitne": 1, "jawab": 1, "srot": "9.9-k1 line 1"})
+        self.assertTrue(any(x.startswith("ginti") and "says nothing of it" in x for x in dp.srot_jaanch(slip, {"9.9-k1": ["The river is long."]})))
+        self.assertFalse(any(x.startswith("ginti") for x in dp.srot_jaanch(slip, {"9.9-k1": ["One gehu makes one aata."]})))
+        one, = dp.ek_jaise([dict(PARCHI, point="a"), dict(slip, point="b")])
+        self.assertEqual((one["points"], one["ginti"]["jawab"]), (["a", "b"], 1))
+
+
 class ASlipBecomesARun(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,6 +84,14 @@ class ASlipThatIsWrong(unittest.TestCase):
         self.says(lambda p: p["sach"].append({"kya": "gehu@godaam", "hota": "badhta", "srot": "line 4"}), r"gehu@godaam should have grown \(line 4\)")
         self.says(lambda p: p["ruke"].append({"band": "Khidki", "chala": ["Chakki"], "srot": "x"}), "the book says Chakki goes on when Khidki is shut")
         self.says(lambda p: p.pop("sach"), "a slip that says nothing cannot be caught")
+
+    def test_a_part_does_not_wear_a_places_name(self):
+        """Job bi2-e: "Cytochrome kadi ne Kadi se electron liya": who took it, and from whom?"""
+        self.says(lambda p: p["hisse"][2].update(naam="Lakdi ki dukaan") or p["ruke"][0].update(ruka=["Phaatak", "Lakdi ki dukaan"]), "hissa Lakdi ki dukaan: a place is called 'Dukaan'")
+        slip = deepcopy(PARCHI)                                      # a word that only begins alike is another word
+        slip["hisse"][2].update(naam="Dukaandaar")
+        slip["ruke"][0]["ruka"] = ["Phaatak", "Dukaandaar"]
+        self.assertFalse([x for x in dp.dekho(slip) if "a place is called" in x])
 
     def test_atoms_and_charge_are_weighed(self):
         slip = {"hisse": [{"naam": "x", "leta": {"H₂O@a": 1}, "deta": {"H⁺@a": 4, "e⁻@b": 4}}]}
