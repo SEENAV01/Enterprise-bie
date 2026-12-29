@@ -15,6 +15,7 @@ what, how many a carrier can hold, and what the book says comes of it. That is t
 - some do not stand between two places but go from one to the other: ``gaadi`` {"kitni": 2, "bhaar": 4, "rukti": false} (a cart, a blood cell; one that does not wait goes on
   empty or full); ``chalata``: ["RBC"]: a part that only drives those (a heart); ``band_nahi``: never shut itself, only asked how it fares (the families at the end);
 - ``duniya``: "jeeti": what can be seen with bare eyes is shown as it is, carts and people going about (``jeeti``), each place and mover with its ``roop`` from BIE's own things;
+  ``mashine`` {"banta": "packet", "kitne": 6, "se": "doodh"}: a part that is seen at its work: a can poured in, six packets, a full crate;
 - ``ginti``: how many of what comes from outside make one of what comes out (``ghatna_ginti``): the child says a number, then sends them one by one; a thing with
   ``tikta`` false (light) is gone when nothing takes it;
 - ``ling`` "f", ``bahut`` (the plural), ``tirchha`` (the form before "mein" and "ka"), ``par``: how a name is said.
@@ -115,6 +116,10 @@ def dekho(p: dict) -> list:
             g = h["gaadi"]
             if not isinstance(g, dict) or not all(isinstance(g.get(k, 1), int) and not isinstance(g.get(k, 1), bool) and lo <= g.get(k, 1) <= hi for k, lo, hi in (("kitni", 1, 4), ("bhaar", 1, 6))) or len(h.get("leta") or {}) != 1 or len(h.get("deta") or {}) != 1:
                 out.append(f"{where}: gaadi: {{\"kitni\": 1 to 4 of them, \"bhaar\": 1 to 6 things on one}}, and one thing from one place to one place")
+        if h.get("mashine") is not None:
+            g = h["mashine"]
+            if p.get("duniya") != "jeeti" or h.get("gaadi") or not isinstance(g, dict) or not str(g.get("banta") or "").strip() or not isinstance(g.get("kitne"), int) or isinstance(g.get("kitne"), bool) or not 2 <= g["kitne"] <= 6 or list((h.get("leta") or {}).values()) != [1] or list((h.get("deta") or {}).values()) != [1]:
+                out.append(f"{where}: mashine: in a jeeti world, one that stands: {{\"banta\": what the small pieces are called, \"kitne\": 2 to 6 of them fill what it gives, \"se\": what is in what it takes}}, and it takes one thing and gives one")
         if set(h.get("leta") or {}) & set(h.get("deta") or {}):
             out.append(f"{where}: it takes and gives one thing at one place; write only what is left of it")
         if not str(h.get("srot") or "").strip():

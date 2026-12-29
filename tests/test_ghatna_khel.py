@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
@@ -32,6 +33,122 @@ ANAJ = {"schema": dp.SCHEMA, "point": "anaj", "naam": "Bori ghar tak", "duniya":
                   {"naam": "Mandi ka truck", "roop": "truck", "gaadi": {"kitni": 1, "bhaar": 4, "chal": 4, "laad": 1.4}, "leta": {"bori@mandi": 1}, "deta": {"bori@store": 1}, "srot": "ours"},
                   {"naam": "Parivaar", "roop": "paidal", "gaadi": {"kitni": 3, "bhaar": 1, "chal": 5, "laad": 1}, "leta": {"bori@store": 1}, "deta": {"bori@ghar": 1}, "srot": "ours"}],
         "sach": [{"kya": "bori@ghar", "hota": "badhta", "srot": "ours"}]}
+
+DOODH = {"schema": dp.SCHEMA, "point": "doodh", "naam": "Doodh ghar tak", "duniya": "jeeti", "cheez": {"kan": {"naam": "doodh ka kanastar", "bahut": "kanastar", "roop": "kanastar"}, "crate": {"naam": "crate", "roop": "crate"}},
+         "jagah": {"baada": {"naam": "Baada", "tirchha": "Baade", "roop": "baada", "hai": {"kan": 5}}, "dairy": {"naam": "Dairy", "roop": "kaarkhana", "ling": "f", "hai": {"kan": 1}, "seat": {"kan": 3}},
+                   "maal": {"naam": "Dairy ka chabutra", "tirchha": "Dairy ke chabutre", "par": True, "paas": "dairy", "hai": {"crate": 1}, "seat": {"crate": 3}},
+                   "haat": {"naam": "Doodh ki dukaan", "tirchha": "Doodh ki dukaan", "ling": "f", "roop": "haat", "kahan": "taak", "par": True, "hai": {"crate": 1}, "seat": {"crate": 4}}, "ghar": {"naam": "Ghar", "roop": "ghar", "hai": {"crate": 0}}},
+         "hisse": [{"naam": "Tractor", "roop": "tractor", "gaadi": {"kitni": 2, "bhaar": 2, "chal": 6, "laad": 2.4}, "leta": {"kan@baada": 1}, "deta": {"kan@dairy": 1}, "srot": "ours"},
+                   {"naam": "Dairy ki machine", "tirchha": "Dairy ki machine", "ling": "f", "leta": {"kan@dairy": 1}, "deta": {"crate@maal": 1}, "mashine": {"banta": "packet", "kitne": 6, "se": "doodh"}, "srot": "ours"},
+                   {"naam": "Doodh ki van", "tirchha": "Doodh ki van", "ling": "f", "roop": "van", "gaadi": {"kitni": 1, "bhaar": 3, "chal": 4, "laad": 1.5}, "leta": {"crate@maal": 1}, "deta": {"crate@haat": 1}, "srot": "ours"},
+                   {"naam": "Parivaar", "roop": "paidal", "kaun": "mahila", "band_nahi": True, "gaadi": {"kitni": 3, "bhaar": 1, "chal": 5, "laad": 1}, "leta": {"crate@haat": 1}, "deta": {"crate@ghar": 1}, "srot": "ours"}],
+         "sach": [{"kya": "crate@ghar", "hota": "badhta", "srot": "ours"}]}
+
+
+class WhatIsWrittenIsWhatIsSeen(unittest.TestCase):
+    """Navin's seven wishes and the playtest of 29 December 2026 (rules TG-30 to TG-37)."""
+
+    def events(self, run, f, kind=None):
+        return [e for e in run["kaam"] if e.get("f") == f and (kind is None or e["k"] in kind)]
+
+    def test_loaded_is_not_gone(self):
+        for slip in (ANAJ, DOODH):
+            game = gk.banao(slip, kitne=2)
+            carts = {h["naam"]: h["id"] for h in game["hisse"] if h.get("gaadi") and h["roop"] != "paidal"}
+            tirchhe = {h["naam_ka"]: h["id"] for h in game["hisse"]}
+            for k in [k for k in game["kadam"] if k["kism"] == "haath"]:
+                rest = game["runs"][k["band"]]["T"]
+                self.assertNotIn("ko chalao", k["poochho"])
+                for c in k["chaal"]:
+                    run = game["runs"][c["run"]]
+                    for said in re.split(r"[.!] ?", c["bol"]):
+                        for name, f in carts.items():
+                            if name not in said:
+                                continue
+                            now = [e for e in self.events(run, f) if rest - 0.05 <= e["t0"] < rest + c["tak"]]
+                            if "chal pad" in said or "laut gay" in said:
+                                self.assertTrue([e for e in now if e["k"] in ("jaana", "lautna")], c)
+                            if "abhi khad" in said:
+                                self.assertFalse([e for e in now if e["k"] in ("jaana", "lautna")], c)
+                                self.assertRegex(said, r"\d/\d bhar")
+                        if " chadh" in said and any(n in said for n in tirchhe):
+                            self.assertTrue([e for e in run["kaam"] if e["k"] == "laad" and e["t0"] >= rest - 0.05], c)
+                    self.assertTrue(c["kaho"].endswith(("rakho", "hatao")))
+                self.assertEqual(len({c["kaho"] for c in k["chaal"]}), len(k["chaal"]))      # no two buttons say the same
+
+    def test_one_that_waited_already_stops_when_it_would_have_gone_on(self):
+        for slip in (ANAJ, DOODH, LAMBI):
+            game = gk.banao(slip, kitne=2)
+            model = ghatna.se_parchi(gk.ek_ling(slip))
+            whole = ghatna.chalao(model, T=260)
+            for k in [k for k in game["kadam"] if k.get("se")]:
+                run = game["runs"][k["band"]]
+                for f, row in k["se"].items():
+                    self.assertGreaterEqual(run["T"], row["t"] + 2)            # the page lasts long enough to show it
+                    work = lambda rows: Counter(e.get("g") for e in rows if e.get("f") == f and e["k"] in ("laad", "utaar", "jaana", "lautna", "kaam", "do"))
+                    here, there = work(run["kaam"]), work(e for e in whole.kaam if e["t0"] <= row["t"] + 0.06)
+                    self.assertTrue(any(there[g] > here[g] for g in there), (slip["naam"], k["band"], f))      # by then it has done one thing more in the whole world
+
+    def test_it_goes_on_is_a_right_answer_too(self):
+        """That answer was not right once in fourteen (playtest): of one part it is now asked how it fares with what it still has, and how a while later."""
+        for slip in (ANAJ, DOODH):
+            asked = [k for k in gk.banao(slip, kitne=2)["kadam"] if k["kism"] == "kaise"]
+            self.assertTrue(any(k["abhi"] for k in asked), slip["naam"])
+            for k in [k for k in asked if k["abhi"]]:
+                game, a = gk.banao(slip, kitne=2), k["abhi"]
+                run = game["runs"][k["band"]]
+                self.assertNotIn("chalega", k["haal"][a["f"]])
+                self.assertTrue([e for e in self.events(run, a["f"], ("laad", "utaar", "kaam", "do")) if e["t0"] > run["band_se"]], a)
+                self.assertRegex(a["kaho"], rf"{a['kitne']} ")
+
+    def test_a_maker_stops_making_and_what_it_made_may_still_lie_there(self):
+        by = {h["naam"]: h.get("rukna") for h in gk.banao(DOODH, kitne=1)["hisse"]}
+        self.assertEqual(by, {"Tractor": None, "Dairy ki machine": "Naye crate banna ruka", "Doodh ki van": None, "Parivaar": None})
+
+    def test_a_machine_is_seen_at_its_work(self):
+        self.assertEqual(dp.dekho(DOODH), [])
+        game = gk.banao(DOODH, kitne=1)
+        way = [b["bol"] for b in game["kadam"][0]["safar"] if not b.get("chup")]
+        for said in ("kanastar Dairy ki machine mein daala gaya", "usi doodh ke 6 packet bhare", "Wahi 6 packet crate mein gire", "Bhara crate Dairy ke chabutre par"):
+            self.assertTrue(any(said in w for w in way), (said, way))
+        near = [b for b in game["kadam"][0]["safar"] if b.get("paas")]
+        self.assertEqual([(a["tak"], b["se"]) for a, b in zip(near, near[1:])], [(a["tak"], a["tak"]) for a in near[:-1]])
+        m = gk.manch(game)
+        self.assertEqual(m["ghar"]["dairy"]["roop"], "kaarkhana_khaali")
+        self.assertTrue({"mashine", "crate_khaali", "packet", "packet_leta"} <= set(jeeti.saaman([dict(game, manch=m)])["cheez"]))
+        turn = next(e for e in game["runs"][""]["kaam"] if e["k"] == "kaam" and e["f"] == "f2")
+        self.assertGreaterEqual(turn["t1"] - turn["t0"], 1.3 + sum(ghatna.BANANA) + 5 * ghatna.BANANA[1] - 0.05)      # time enough to be seen
+        for bad in ({"banta": "packet", "kitne": 9}, {"kitne": 6}, "packet"):
+            slip = deepcopy(DOODH)
+            slip["hisse"][1]["mashine"] = bad
+            self.assertIn("mashine", " ".join(dp.dekho(slip)))
+        slip = deepcopy(DOODH)
+        slip["jagah"]["dairy"]["roop"] = "shed"
+        with self.assertRaisesRegex(gk.KhelError, "stands in a kaarkhana"):
+            gk.manch(gk.banao(slip, kitne=1))
+
+    def test_one_pair_of_hands_does_one_thing_at_a_time(self):
+        """A person who puts a thing away has not begun with the next one (found on 30 December 2026: a crate and a can on one head)."""
+        slip = deepcopy(ANAJ)
+        slip["cheez"]["thaila"] = {"naam": "thaila", "bahut": "thaile", "roop": "thaila"}
+        slip["jagah"]["store"] = {"naam": "Dukaan", "roop": "dukaan", "kahan": "taak", "hai": {"thaila": 1}, "seat": {"thaila": 4}}
+        slip["jagah"]["andar"] = {"naam": "Dukaan ka store", "paas": "store", "hai": {"bori": 1}, "seat": {"bori": 2}}
+        slip["jagah"]["ghar"]["hai"] = {"thaila": 0}
+        slip["hisse"][1]["deta"] = {"bori@andar": 1}
+        slip["hisse"].insert(2, {"naam": "Dukaandaar", "leta": {"bori@andar": 1}, "deta": {"thaila@store": 2}, "srot": "ours"})
+        slip["hisse"][3].update({"leta": {"thaila@store": 1}, "deta": {"thaila@ghar": 1}})
+        slip["sach"] = [{"kya": "thaila@ghar", "hota": "badhta", "srot": "ours"}]
+        run = ghatna.chalao(ghatna.se_parchi(slip), T=140)
+        mine = sorted([(e["t0"], e["t0"] + 1.3 if e["k"] == "kaam" else e["t1"]) for e in run.kaam if e.get("f") == "f3"])
+        self.assertGreater(len(mine), 6)
+        self.assertEqual([(a, b) for a, b in zip(mine, mine[1:]) if b[0] < a[1] - 1e-6], [])
+
+    def test_a_beast_turns_only_when_it_is_off_the_way_out(self):
+        m = gk.manch(gk.banao(ANAJ, kitne=1))
+        cart = m["gaadi"]["f1"]
+        self.assertTrue(cart["ghoom"])
+        self.assertLess(cart["wapas"][1][1], cart["B"][1] - 0.4)
+        self.assertGreater(cart["wapas"][1][0], cart["B"][0])
 
 
 class AHandInTheWorld(unittest.TestCase):
