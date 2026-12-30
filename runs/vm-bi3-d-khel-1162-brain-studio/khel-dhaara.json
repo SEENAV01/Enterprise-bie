@@ -1,0 +1,2893 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k4",
+   "naam": "Electron ka gol chakkar",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6.2-k4",
+    "naam": "Electron ka gol chakkar",
+    "drishya": "a stroma lamella membrane seen from the side as a clean band, stroma above and lumen below; left to right PS I with its P 700, the e⁻ acceptor above it, the cytochrome carrier, an ATP synthase",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "yellow",
+      "naam": "electron"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     },
+     "ADP": {
+      "nishan": "",
+      "rang": "#88aaff"
+     },
+     "Pi": {
+      "nishan": "",
+      "rang": "#ffaa55"
+     },
+     "ATP": {
+      "nishan": "",
+      "rang": "#33cc66"
+     }
+    },
+    "jagah": {
+     "p700": {
+      "naam": "P 700",
+      "kahan": "P 700",
+      "roop": "a small green glowing pocket at the base of PS I",
+      "hai": {
+       "e⁻": 2
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "upar": {
+      "naam": "Upar ki seat",
+      "kahan": "Upar ki seat",
+      "roop": "a small dark seat high on the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "beech": {
+      "naam": "Beech ki seat",
+      "kahan": "Beech ki seat",
+      "roop": "a small seat in the middle of the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "the pale watery space above the membrane",
+      "hai": {
+       "H⁺": 6,
+       "ADP": 6,
+       "Pi": 6,
+       "ATP": 0
+      }
+     },
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the narrow space below the membrane",
+      "hai": {
+       "H⁺": 2
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a large green protein complex in the membrane",
+      "bina": [
+       "roshni"
+      ],
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@upar": 1
+      },
+      "srot": "11.6.2-k4 line 9"
+     },
+     {
+      "naam": "e⁻ acceptor",
+      "kahan": "e⁻ acceptor",
+      "roop": "a small iron-sulphur protein on the stroma side",
+      "leta": {
+       "e⁻@upar": 1
+      },
+      "deta": {
+       "e⁻@beech": 1
+      },
+      "srot": "11.6.2-k4 line 12"
+     },
+     {
+      "naam": "Cytochrome",
+      "kahan": "Cytochrome",
+      "roop": "a tall orange protein crossing the membrane",
+      "leta": {
+       "e⁻@beech": 1,
+       "H⁺@stroma": 2
+      },
+      "deta": {
+       "e⁻@p700": 1,
+       "H⁺@lumen": 2
+      },
+      "srot": "11.6.2-k4 line 16"
+     },
+     {
+      "naam": "ATP synthase",
+      "kahan": "ATP synthase",
+      "roop": "a mushroom-shaped protein with a turning ring and stalk",
+      "sirf_dikhao": true,
+      "ghoomta": [
+       "Ring"
+      ],
+      "dwar": "Ring",
+      "leta": {
+       "H⁺@lumen": 1,
+       "ADP@stroma": 1,
+       "Pi@stroma": 1
+      },
+      "deta": {
+       "H⁺@stroma": 1,
+       "ATP@stroma": 1
+      },
+      "srot": "11.6.2-k4 line 23"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "ATP@stroma",
+      "hota": "badhta",
+      "srot": "11.6.2-k4 line 23"
+     }
+    ],
+    "points": [
+     "11.6.2-k4",
+     "11.6.2-k6"
+    ],
+    "ruke": []
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: a stroma lamella membrane seen from the side as a clean band, stroma above and lumen below; left to right PS I with its P 700, the e⁻ acceptor above it, the cytochrome carrier, an ATP synthase.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Stroma: the pale watery space above the membrane (room for about 34 small balls, each as wide as a fiftieth of the picture)\n- Lumen: the narrow space below the membrane (room for about 2 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- PS I: a large green protein complex in the membrane; it stands between and touches P 700 and Upar ki seat\n- e⁻ acceptor: a small iron-sulphur protein on the stroma side; it stands between and touches Upar ki seat and Beech ki seat\n- Cytochrome: a tall orange protein crossing the membrane; it stands between and touches Beech ki seat and Stroma and P 700 and Lumen\n- ATP synthase: a mushroom-shaped protein with a turning ring and stalk; it stands between and touches Lumen and Stroma; Ring: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- P 700: a small green glowing pocket at the base of PS I; beside PS I and Cytochrome\n- Upar ki seat: a small dark seat high on the membrane; beside PS I and e⁻ acceptor\n- Beech ki seat: a small seat in the middle of the membrane; beside e⁻ acceptor and Cytochrome\nDO NOT paint: e⁻, H⁺, ADP, Pi, ATP, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho",
+     "safar": []
+    },
+    {
+     "kism": "andar",
+     "safar": [
+      {
+       "bol": "PS I par light padi. PS I ne electron liya.",
+       "se": 3.75,
+       "tak": 4.55,
+       "der": 4.2,
+       "dekho": [
+        "f1"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [],
+       "paas": true,
+       "raasta": "Paas se dekho: PS I"
+      },
+      {
+       "bol": "Light ki energy se electron uchhla, aur Upar ki seat ne use pakad liya.",
+       "se": 7.45,
+       "tak": 8.05,
+       "der": 3.6,
+       "dekho": [
+        "f1",
+        "@upar"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [
+        2
+       ],
+       "paas": true,
+       "raasta": "Paas se dekho: PS I"
+      },
+      {
+       "bol": "ATP synthase ne H⁺, ADP aur Pi liye.",
+       "se": 1.5,
+       "tak": 2.3,
+       "der": 4.2,
+       "dekho": [
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [],
+       "paas": true,
+       "raasta": "Paas se dekho: ATP synthase"
+      },
+      {
+       "bol": "H⁺ Ring se guzre, aur Ring ghoomi.",
+       "se": 2.3,
+       "tak": 2.3,
+       "der": 4.6,
+       "dekho": [
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [],
+       "paas": true,
+       "raasta": "Paas se dekho: ATP synthase"
+      },
+      {
+       "bol": "Isi ghoomne ki energy se ADP aur Pi jud gaye. Bana: ATP.",
+       "se": 2.13,
+       "tak": 3.0,
+       "der": 5.2,
+       "dekho": [
+        "f4"
+       ],
+       "teer": null,
+       "nishan": [],
+       "nag": [],
+       "paas": true,
+       "raasta": "Paas se dekho: ATP synthase"
+      }
+     ]
+    },
+    {
+     "kism": "kaise",
+     "band": "f1",
+     "abhi": {
+      "f": "f3",
+      "kaho": "P 700 mein 1 jagah khaali hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "PS I band hai. Par P 700 mein abhi 1 jagah khaali hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Cytochrome yeh electron P 700 ko de sakta hai?",
+        "se": 9.1,
+        "tak": 11.1,
+        "der": 3.2,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Cytochrome ne electron P 700 ko de diya. Abhi Cytochrome ka kaam ruka nahi hai.",
+        "se": 11.1,
+        "tak": 11.6,
+        "der": 3.8,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 11.85,
+      "f3": 11.6,
+      "f4": 13.6
+     },
+     "se": {
+      "f2": {
+       "t": 11.85,
+       "g": {}
+      },
+      "f3": {
+       "t": 11.85,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@upar",
+       "se": "f1",
+       "kaho": "e⁻ acceptor ka kaam ruk gaya.",
+       "dekho": "Upar ki seat tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Cytochrome ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "e⁻ acceptor ko electron chahiye. Woh Upar ki seat se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@upar"
+        ],
+        "teer": [
+         "@upar",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Upar ki seat tak electron pahunchane ka kaam PS I ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": [
+         "f1",
+         "@upar"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Upar ki seat tak naya electron aa hi nahi raha.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@upar",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye e⁻ acceptor ka kaam ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@upar",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 22.65,
+        "tak": 22.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Upar ki seat tak aata rehta, aur e⁻ acceptor ka kaam chalta rehta.",
+        "se": 22.65,
+        "tak": 29.35,
+        "der": 6.699999999999999,
+        "dekho": [
+         "f1",
+         "@upar",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 11.1,
+        "tak": 11.6,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh PS I ko dena hai.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         1
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         4,
+         1
+        ]
+       },
+       {
+        "bol": "Ab Cytochrome agla electron kise de?",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         4,
+         1
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Cytochrome ka kaam bhi ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 22.65,
+        "tak": 22.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Cytochrome ka kaam chalta rehta.",
+        "se": 22.65,
+        "tak": 27.65,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "haath",
+     "band": "f1",
+     "kise": "f3",
+     "chaal": [
+      {
+       "key": "e⁻@p700",
+       "kya": "lo",
+       "run": "haath:f1:0",
+       "sahi": true,
+       "hila": [
+        "f3",
+        "f4"
+       ],
+       "tak": 7.0,
+       "bol": "P 700 mein ek jagah bani. Cytochrome ka kaam phir shuru hua!",
+       "kaho": "P 700 se ek electron hatao"
+      },
+      {
+       "key": "e⁻@upar",
+       "kya": "do",
+       "run": "haath:f1:1",
+       "sahi": false,
+       "hila": [
+        "f2"
+       ],
+       "tak": 5.0,
+       "bol": "Upar ki seat mein ek electron rakha. e⁻ acceptor ka kaam phir shuru hua. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Upar ki seat mein ek electron rakho"
+      },
+      {
+       "key": "e⁻@beech",
+       "kya": "lo",
+       "run": "haath:f1:2",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Beech ki seat mein ek jagah bani. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Beech ki seat se ek electron hatao"
+      },
+      {
+       "key": "e⁻@beech",
+       "kya": "do",
+       "run": "haath:f1:3",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Beech ki seat mein ek electron rakha. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Beech ki seat mein ek electron rakho"
+      },
+      {
+       "key": "H⁺@stroma",
+       "kya": "lo",
+       "run": "haath:f1:4",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma se ek H⁺ hataya. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Stroma se ek H⁺ hatao"
+      },
+      {
+       "key": "H⁺@stroma",
+       "kya": "do",
+       "run": "haath:f1:5",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma mein ek H⁺ rakha. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Stroma mein ek H⁺ rakho"
+      },
+      {
+       "key": "H⁺@lumen",
+       "kya": "do",
+       "run": "haath:f1:6",
+       "sahi": false,
+       "hila": [
+        "f4"
+       ],
+       "tak": 5,
+       "bol": "Lumen mein ek H⁺ rakha. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Lumen mein ek H⁺ rakho"
+      },
+      {
+       "key": "ATP@stroma",
+       "kya": "lo",
+       "run": "haath:f1:7",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma se ek ATP hataya. Par Cytochrome ka kaam shuru nahi hua.",
+       "kaho": "Stroma se ek ATP hatao"
+      }
+     ],
+     "poochho": "Bas EK cheez ko haath lagao, aur Cytochrome ka kaam phir shuru karo.",
+     "aur": "PS I band hi rahega. Socho, Cytochrome ko kya chahiye?",
+     "madad": [
+      "Cytochrome ko apna electron rakhne ki jagah chahiye.",
+      "Cytochrome ko apna electron rakhne ki jagah chahiye. Woh P 700 mein milegi."
+     ],
+     "ant": "Par yeh thodi der ka hai: PS I abhi bhi band hai. Asli ilaaj wahin hai.",
+     "ilaaj": "PS I ka kaam phir shuru hua. Ab dekho, baaki bhi chal pade.",
+     "ruka": {
+      "f2": 11.85,
+      "f3": 11.6,
+      "f4": 13.6
+     },
+     "se": {
+      "f2": {
+       "t": 11.85,
+       "g": {}
+      },
+      "f3": {
+       "t": 11.85,
+       "g": {}
+      }
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "abhi": {
+      "f": "f1",
+      "kaho": "Upar ki seat mein 2 jagah khaali hain",
+      "jagah": "@upar",
+      "kitne": 2,
+      "key": "e⁻@upar",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "e⁻ acceptor band hai. Par Upar ki seat mein abhi 2 jagah khaali hain.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya PS I yeh electron Upar ki seat ko de sakta hai?",
+        "se": 9.1,
+        "tak": 11.25,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         3
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! PS I ne electron Upar ki seat ko de diya. Abhi PS I ka kaam ruka nahi hai.",
+        "se": 11.25,
+        "tak": 11.75,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         3
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab 1 jagah aur khaali hai. Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 11.75,
+        "tak": 11.75,
+        "der": 3.8,
+        "dekho": [
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 15.5,
+      "f3": 11.6,
+      "f4": 13.6
+     },
+     "se": {
+      "f1": {
+       "t": 15.5,
+       "g": {}
+      },
+      "f3": {
+       "t": 11.85,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@upar",
+       "se": "f2",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "Upar ki seat mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@beech",
+       "se": "f2",
+       "kaho": "Cytochrome ka kaam ruk gaya.",
+       "dekho": "Beech ki seat tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Upar ki seat ne ek electron le liya.",
+        "se": 15.0,
+        "tak": 15.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Upar ki seat ko yeh e⁻ acceptor ko dena hai.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@upar",
+         "f2"
+        ],
+        "teer": [
+         "@upar",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ]
+       },
+       {
+        "bol": "Lekin e⁻ acceptor band hai.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Upar ki seat ke paas hi reh gaye.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         3,
+         4
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": [
+         "f1",
+         "@upar"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         3,
+         4
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho e⁻ acceptor band na hota.",
+        "se": 24.55,
+        "tak": 24.55,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Upar ki seat apna electron de deta, uske paas jagah ho jaati, aur PS I ka kaam chalta rehta.",
+        "se": 24.55,
+        "tak": 31.3,
+        "der": 6.7500000000000036,
+        "dekho": [
+         "f2",
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Cytochrome ko electron chahiye. Woh Beech ki seat se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Beech ki seat tak electron pahunchane ka kaam e⁻ acceptor ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin e⁻ acceptor band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Beech ki seat mein sirf 1 electron hai, aur Cytochrome ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "kam"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Cytochrome ka kaam ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "kam"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho e⁻ acceptor band na hota.",
+        "se": 24.55,
+        "tak": 24.55,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Beech ki seat tak aata rehta, aur Cytochrome ka kaam chalta rehta.",
+        "se": 24.55,
+        "tak": 30.0,
+        "der": 5.450000000000003,
+        "dekho": [
+         "f2",
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f3",
+     "abhi": {
+      "f": "f1",
+      "kaho": "P 700 mein 1 electron hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "khaali",
+      "seat": 2,
+      "likha": {
+       "ek": "1 electron",
+       "kai": "{n} electron",
+       "nahi": "khaali"
+      },
+      "kahani": [
+       {
+        "bol": "Cytochrome band hai. Par P 700 mein abhi 1 electron hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya PS I yeh electron le sakta hai?",
+        "se": 9.1,
+        "tak": 11.25,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         4
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! PS I ne electron le liya. Abhi PS I ka kaam ruka nahi hai.",
+        "se": 11.25,
+        "tak": 15.0,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         4
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak electron hai, kaam chalega. Khatam hua, tab rukega.",
+        "se": 15.0,
+        "tak": 15.0,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 15.5,
+      "f2": 15.6,
+      "f4": 9.5
+     },
+     "se": {
+      "f1": {
+       "t": 15.5,
+       "g": {}
+      },
+      "f2": {
+       "t": 15.6,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@beech",
+       "se": "f3",
+       "kaho": "e⁻ acceptor ka kaam ruk gaya.",
+       "dekho": "Beech ki seat mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "PS I ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Cytochrome ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Cytochrome band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 11.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Cytochrome band na hota.",
+        "se": 24.65,
+        "tak": 24.65,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 24.65,
+        "tak": 31.6,
+        "der": 6.949999999999999,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Beech ki seat ne ek electron le liya.",
+        "se": 15.1,
+        "tak": 15.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         3
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Beech ki seat ko yeh Cytochrome ko dena hai.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         3
+        ]
+       },
+       {
+        "bol": "Lekin Cytochrome band hai.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Beech ki seat ke paas hi reh gaye.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         2,
+         3
+        ]
+       },
+       {
+        "bol": "Ab e⁻ acceptor agla electron kise de?",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         2,
+         3
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye e⁻ acceptor ka kaam bhi ruk gaya.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Cytochrome band na hota.",
+        "se": 24.65,
+        "tak": 24.65,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Beech ki seat apna electron de deta, uske paas jagah ho jaati, aur e⁻ acceptor ka kaam chalta rehta.",
+        "se": 24.65,
+        "tak": 30.75,
+        "der": 6.100000000000001,
+        "dekho": [
+         "f3",
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {},
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 11.85,
+      "f3": 11.6,
+      "f4": 13.6
+     },
+     "se": {
+      "f2": {
+       "t": 11.85,
+       "g": {}
+      },
+      "f3": {
+       "t": 11.85,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@upar",
+       "se": "f1",
+       "kaho": "e⁻ acceptor ka kaam ruk gaya.",
+       "dekho": "Upar ki seat tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Cytochrome ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "e⁻ acceptor ko electron chahiye. Woh Upar ki seat se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@upar"
+        ],
+        "teer": [
+         "@upar",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Upar ki seat tak electron pahunchane ka kaam PS I ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": [
+         "f1",
+         "@upar"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Upar ki seat tak naya electron aa hi nahi raha.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@upar",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye e⁻ acceptor ka kaam ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@upar",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 22.65,
+        "tak": 22.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Upar ki seat tak aata rehta, aur e⁻ acceptor ka kaam chalta rehta.",
+        "se": 22.65,
+        "tak": 29.35,
+        "der": 6.699999999999999,
+        "dekho": [
+         "f1",
+         "@upar",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 11.1,
+        "tak": 11.6,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh PS I ko dena hai.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         1
+        ]
+       },
+       {
+        "bol": "Lekin PS I band hai.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 11.6,
+        "tak": 11.6,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         4,
+         1
+        ]
+       },
+       {
+        "bol": "Ab Cytochrome agla electron kise de?",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         4,
+         1
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Cytochrome ka kaam bhi ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS I band na hota.",
+        "se": 22.65,
+        "tak": 22.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Cytochrome ka kaam chalta rehta.",
+        "se": 22.65,
+        "tak": 27.65,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f2",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 15.5,
+      "f3": 11.6,
+      "f4": 13.6
+     },
+     "se": {
+      "f1": {
+       "t": 15.5,
+       "g": {}
+      },
+      "f3": {
+       "t": 11.85,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@upar",
+       "se": "f2",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "Upar ki seat mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@beech",
+       "se": "f2",
+       "kaho": "Cytochrome ka kaam ruk gaya.",
+       "dekho": "Beech ki seat tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Upar ki seat ne ek electron le liya.",
+        "se": 15.0,
+        "tak": 15.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Upar ki seat ko yeh e⁻ acceptor ko dena hai.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@upar",
+         "f2"
+        ],
+        "teer": [
+         "@upar",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ]
+       },
+       {
+        "bol": "Lekin e⁻ acceptor band hai.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Upar ki seat ke paas hi reh gaye.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@upar"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         3,
+         4
+        ]
+       },
+       {
+        "bol": "Ab PS I agla electron kise de?",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@upar"
+        ],
+        "teer": [
+         "f1",
+         "@upar"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         3,
+         4
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@upar",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho e⁻ acceptor band na hota.",
+        "se": 24.55,
+        "tak": 24.55,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Upar ki seat apna electron de deta, uske paas jagah ho jaati, aur PS I ka kaam chalta rehta.",
+        "se": 24.55,
+        "tak": 31.3,
+        "der": 6.7500000000000036,
+        "dekho": [
+         "f2",
+         "@upar",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Cytochrome ko electron chahiye. Woh Beech ki seat se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Beech ki seat tak electron pahunchane ka kaam e⁻ acceptor ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin e⁻ acceptor band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Beech ki seat mein sirf 1 electron hai, aur Cytochrome ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "kam"
+         ]
+        ],
+        "nag": [
+         1
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Cytochrome ka kaam ruk gaya.",
+        "se": 11.85,
+        "tak": 11.85,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@beech",
+          "kam"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho e⁻ acceptor band na hota.",
+        "se": 24.55,
+        "tak": 24.55,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Beech ki seat tak aata rehta, aur Cytochrome ka kaam chalta rehta.",
+        "se": 24.55,
+        "tak": 30.0,
+        "der": 5.450000000000003,
+        "dekho": [
+         "f2",
+         "@beech",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f3",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 15.5,
+      "f2": 15.6,
+      "f4": 9.5
+     },
+     "se": {
+      "f1": {
+       "t": 15.5,
+       "g": {}
+      },
+      "f2": {
+       "t": 15.6,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@beech",
+       "se": "f3",
+       "kaho": "e⁻ acceptor ka kaam ruk gaya.",
+       "dekho": "Beech ki seat mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "PS I ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Cytochrome ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Cytochrome band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS I ne le liya.",
+        "se": 11.25,
+        "tak": 12.25,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         4
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye PS I ka kaam ruk gaya.",
+        "se": 15.5,
+        "tak": 15.5,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Cytochrome band na hota.",
+        "se": 24.65,
+        "tak": 24.65,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 24.65,
+        "tak": 31.6,
+        "der": 6.949999999999999,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Beech ki seat ne ek electron le liya.",
+        "se": 15.1,
+        "tak": 15.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         3
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Beech ki seat ko yeh Cytochrome ko dena hai.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "@beech",
+         "f3"
+        ],
+        "teer": [
+         "@beech",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         3
+        ]
+       },
+       {
+        "bol": "Lekin Cytochrome band hai.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Beech ki seat ke paas hi reh gaye.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "@beech"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         2,
+         3
+        ]
+       },
+       {
+        "bol": "Ab e⁻ acceptor agla electron kise de?",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@beech"
+        ],
+        "teer": [
+         "f2",
+         "@beech"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         2,
+         3
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye e⁻ acceptor ka kaam bhi ruk gaya.",
+        "se": 15.6,
+        "tak": 15.6,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@beech",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Cytochrome band na hota.",
+        "se": 24.65,
+        "tak": 24.65,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Beech ki seat apna electron de deta, uske paas jagah ho jaati, aur e⁻ acceptor ka kaam chalta rehta.",
+        "se": 24.65,
+        "tak": 30.75,
+        "der": 6.100000000000001,
+        "dekho": [
+         "f3",
+         "@beech",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ],
+   "points": [
+    "11.6.2-k4",
+    "11.6.2-k6"
+   ]
+  }
+ ]
+}

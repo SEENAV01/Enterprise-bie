@@ -1,0 +1,234 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6-2,khel,k4,k5,k6,k7",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi3-a-soch-1162-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6-2a": {
+   "lines": 42,
+   "ankahi": 13,
+   "pal": 73,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 1,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 6
+  },
+  "h11-6-2b": {
+   "lines": 48,
+   "ankahi": 8,
+   "pal": 77,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-6-2c": {
+   "lines": 30,
+   "ankahi": 4,
+   "pal": 48,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-6-2d": {
+   "lines": 21,
+   "ankahi": 3,
+   "pal": 35,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 2,
+   "notes": 5
+  }
+ },
+ "karo": {
+  "h11-6-2a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-6-2b": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-6-2c": {
+   "naapne": 6,
+   "bane": 0,
+   "baaki": {
+    "22": [
+     "'ek aur haalat': Roshni is not among this world's things"
+    ],
+    "23": [
+     "'lehron mein chalti': Roshni is not among this world's things",
+     "'chot se agli chot': Roshni is not among this world's things",
+     "'chot se agli chot': 'wavelength' is asked for and is written nowhere: say label: and the words"
+    ],
+    "24": [
+     "'P680': PS II is not among this world's things",
+     "'680 nm ki roshni': Roshni is not among this world's things",
+     "'P680': 680 nm is asked for and nothing stands there or is written: say it in tak",
+     "'680 nm ki roshni': 680 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "25": [
+     "'P700, 700 nm tak': PS I (P 700) is not among this world's things",
+     "'pakad leta': Roshni is not among this world's things",
+     "'P700, 700 nm tak': 700 nm is asked for and nothing stands there or is written: say it in tak",
+     "'pakad leta': 700 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "26": [
+     "'680 nm se aage': Roshni is not among this world's things",
+     "'theek se nahi jaagta': PS II is not among this world's things",
+     "'680 nm se aage': 680 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'ulta samajh lete': Galat soch is not among this world's things",
+     "'680 se zyada, yaani lambi': Roshni is not among this world's things",
+     "'ulta samajh lete': 680 is asked for and nothing stands there or is written: say it in tak",
+     "'680 se zyada, yaani lambi': a teer is asked for and none stands there: list it, with its card",
+     "'680 se zyada, yaani lambi': 680 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  },
+  "h11-6-2d": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 141,
+  "happening": 80,
+  "happening_percent": 56.7,
+  "still": 61,
+  "trips": 53,
+  "changes": 4,
+  "worlds": 19,
+  "worlds_flowing": 5,
+  "asks": 8,
+  "asks_by_action": 8,
+  "misaal": 12,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 46,
+   "dikhna": 43,
+   "chamakna": 13,
+   "judna": 7,
+   "ginna": 6,
+   "bas dikhana": 5,
+   "pakadna-chhodna": 5,
+   "khulna-band": 4,
+   "le jaana": 4,
+   "bharna-khaali": 3,
+   "tootna": 3,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 1
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 141,
+ "films": [
+  "h11-6-2a",
+  "h11-6-2b",
+  "h11-6-2c",
+  "h11-6-2d"
+ ],
+ "khel": {
+  "dhaara": 1,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 4,
+  "bane": 2,
+  "nahi": {
+   "chhaantna": 1
+  },
+  "kadam": 18,
+  "problems": [
+   "khel-h11-6-2d.json 11.6.2-k7: gawaah 1: 11.6.2-k7 line 2 does not say 0: \"Aapne socha hoga ki NADPH nahi banega, aur yahi sahi hai.\"",
+   "khel-h11-6-2d.json 11.6.2-k7: chunav: only 3 situations may be given; at least 4 are needed: give the world's numbers badle"
+  ],
+  "steps": [
+   {
+    "round": 0,
+    "usage": {
+     "input_tokens": 249005,
+     "output_tokens": 9651
+    },
+    "bane": 1,
+    "problems": 1,
+    "why": [
+     "khel-h11-6-2d.json is not JSON in the form asked: Expecting ',' delimiter: line 30 column 1 (char 4154)"
+    ]
+   },
+   {
+    "round": 1,
+    "usage": {
+     "input_tokens": 138326,
+     "output_tokens": 406
+    },
+    "bane": 2,
+    "problems": 2,
+    "why": [
+     "khel-h11-6-2d.json 11.6.2-k7: soch 1: 'chunav' is not a field here",
+     "khel-h11-6-2d.json 11.6.2-k7: soch 2: 'chunav' is not a field here"
+    ]
+   },
+   {
+    "round": 2,
+    "usage": {
+     "input_tokens": 147146,
+     "output_tokens": 490
+    },
+    "bane": 2,
+    "problems": 2,
+    "why": [
+     "khel-h11-6-2d.json 11.6.2-k7: gawaah 1: 11.6.2-k7 line 2 does not say 0: \"Aapne socha hoga ki NADPH nahi banega, aur yahi sahi hai.\"",
+     "khel-h11-6-2d.json 11.6.2-k7: chunav: only 3 situations may be given; at least 4 are needed: give the world's numbers badle"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 534477,
+  "output_tokens": 10547
+ },
+ "minutes": 1.9,
+ "kachcha": {
+  "h11-6-2c": [
+   6,
+   0
+  ]
+ }
+}
