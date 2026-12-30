@@ -174,7 +174,8 @@ class InTheFilmPlayer(unittest.TestCase):
 
     def test_the_words_are_met_at_the_voices_own_pace(self):
         got = self.data["shots"][0]["ghatna"]
-        self.assertEqual(got["jaanch"], [])
+        # this film shuts a part, so its world still runs by itself; and it does what a told world never does: between line 2 and the question of line 5 flour came into the yard once more, untold (30 December 2026)
+        self.assertEqual(got["jaanch"], ["line 5 asks, and what answers it has been seen 1 times before"])
         self.assertEqual([b["shabd"] for b in got["film"]["baaki"]], ["patang"])
         end = sum(s["dur"] + (s["after"] if s.get("after") is not None else 0.45) for s in self.data["shots"][0]["sentences"])
         self.assertAlmostEqual(got["film"]["gaanth"][-1][0], end, delta=1.2)
@@ -234,7 +235,8 @@ class ALivingWorld(unittest.TestCase):
 class WhatCannotBe(unittest.TestCase):
     def test_what_never_happens_is_said_and_not_shown(self):
         film = gf.banao(parchi(), [line(1, "Aata gali se wapas godaam mein chala jaata hai.", ("godaam mein", "Aata", "aana-jaana", "Gali", "Godaam", "aata laute"))])
-        self.assertEqual([b["kyun"] for b in film["baaki"]], ["no moment of the world fits here"])
+        self.assertEqual(len(film["baaki"]), 1)
+        self.assertTrue(film["baaki"][0]["kyun"].startswith("no moment of the world fits here"))
 
 
 if __name__ == "__main__":

@@ -65,6 +65,12 @@ class Naam:
             self._add("@" + k, k, r.get("naam"), r.get("kahan"))
         for h, row in zip(model["hisse"], p["hisse"]):
             self._add(h["id"], h["naam"], row.get("kahan") if isinstance(row.get("kahan"), str) else None, *(ROSHNI if "roshni" in (row.get("bina") or []) else ()))
+        by, self.samooh = {h["naam"]: h["id"] for h in model["hisse"]}, {}
+        for k, r in (p.get("samooh") or {}).items():                 # "the electron chain": one name for several parts
+            self.samooh["&" + k] = [by[n] for n in r.get("hisse") or [] if n in by]
+            self._add("&" + k, r.get("naam"), k)
+        if p.get("star"):
+            self._add("%star", p["star"].get("naam"))
 
     def _add(self, id_, *names):
         for n in names:
@@ -78,6 +84,8 @@ class Naam:
             return set()
         if tuple(q) in self.seekha:
             return {self.seekha[tuple(q)]}
+        if any(n == q for id_, n in self.rows if id_[0] == "&") or any(n == q for id_, n in self.rows if id_[0] == "=") and self.samooh:      # its own name: "electron" is the electron, though the "electron kadi" has that word too
+            return {id_ for id_, n in self.rows if n == q}
         fit = [(id_, n) for id_, n in self.rows if set(n) <= set(q) or set(q) <= set(n)]
         head = [(id_, n) for id_, n in fit if q[-1] in n]
         best = max((len(set(n) & set(q)) for _, n in head or fit), default=0)
@@ -123,7 +131,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
     for pal in line["pal"]:
         said = _plain(pal.get("shabd"))
         at = text.find(said) if said else -1
-        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe")}
+        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe"), "naam": pal.get("cheez"), "kriya": pal.get("kriya")}
         what, se, tak = naam.kaun(pal.get("cheez")), naam.kaun(pal.get("se")), naam.kaun(pal.get("tak"))
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
@@ -389,8 +397,8 @@ def ginti(film: dict) -> dict:
     return {"lines": len(film["lines"]), "poori": poori, "aadhi": sum(any(v) for v in by.values()) - poori, "nahi": sum(not any(v) for v in by.values())}
 
 
-def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None, seekha: dict | None = None) -> dict:
-    """The film as data. ``seekha``: the names the whole script has taught ({name: id}), when these lines are only a shot of it. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
+def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None, seekha: dict | None = None, pehle=None) -> dict:
+    """The film as data. ``pehle``: the telling (``ghatna_kahani.Kahani``) of the shot before this one in the same world: this one goes on from how it left the world. ``seekha``: the names the whole script has taught ({name: id}), when these lines are only a shot of it. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
     the second of its line at which the voice says a word (None: it does not)."""
     p = gk.ek_ling(p)
     model = ghatna.se_parchi(p)
@@ -423,6 +431,11 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
             parts.append([i])
         else:
             parts[-1].append(i)
+    from . import ghatna_kahani
+    asks = ghatna_kahani.bolo(p, model, naam, asks, lines)
+    if not ghatna_kahani.laayak(p, model, asks):                     # the world does what the voice tells, when it tells it (30 December 2026)
+        k = ghatna_kahani.Kahani(p, model, asks, when, lines, naam.samooh, pehle)
+        return ghatna_kahani.film_ka(k, p, model, known)
     best, yaad = None, {}
     for world in (model, ghatna.ek_round(model)):                    # a cycle may also be played round by round, so that what one round makes stands together and is counted
         for tez in _tez(world) if world else ():
@@ -525,7 +538,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal"):
             marks += [[f, "ruka"] for f in _andar(model) if f != shut] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
-        named += [x for x in ids if x not in named]
+        named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
         out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
     return out
@@ -533,6 +546,9 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
 
 def jaanch(film: dict, model: dict) -> list:
     """The finished film read back at its own moments, from the diary alone: is what each line asked for true when it is said? What is not, in words."""
+    if film.get("kahani"):
+        from . import ghatna_kahani
+        return ghatna_kahani.jaanch(film)
     out = []
     def world(f):
         rows = film["gaanth"]
@@ -563,18 +579,21 @@ def jaanch(film: dict, model: dict) -> list:
 
 def _khel(p: dict, film: dict, world: dict | None) -> dict:
     """The game's data with the film's own runs on it: what the stage draws."""
-    game = gk.banao(p, kitne=1)
+    game = gk.duniya(p)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
     game["manch"] = gk.manch(game, world)
+    if film.get("kahani"):
+        from . import ghatna_kahani
+        game["kahani"] = ghatna_kahani.dikhao(film["kahani"], film)
     return {k: v for k, v in game.items() if k != "kadam"}
 
 
 def code(kinds) -> str:
     """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
-    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
+    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
 
 
-def for_player(row: dict, sentences: list) -> dict:
+def for_player(row: dict, sentences: list, kahani: dict | None = None) -> dict:
     """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's], and "points", "ns" (each sentence's teaching point and number in the script) and "seekha" (``banao``) where they are known}; ``sentences`` carry their
     voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
     when, t = [], 0.0
@@ -589,14 +608,19 @@ def for_player(row: dict, sentences: list) -> dict:
         text, long = sentences[i]["text"], float(sentences[i]["dur"])
         at = str(text).lower().find(str(word or "").lower()) if word else -1
         return None if at < 0 else min(long - 0.3, text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long)
-    film = banao(p, lines, when=when, kab=kab, seekha=row.get("seekha"))
-    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p)))}
+    kahani = kahani if kahani is not None else {}                    # {a world's name: its telling so far}: the next shot in the same world goes on from how this one leaves it (11.6: a cut to the roller coaster and back)
+    film = banao(p, lines, when=when, kab=kab, seekha=row.get("seekha"), pehle=kahani.get(p.get("naam")))
+    if film.get("kahani"):
+        kahani[p.get("naam")] = film["kahani"]
+    from . import ghatna_kahani
+    mute = ghatna_kahani.teen_pal(film)["kami"] if film.get("kahani") else ghatna_kahani.jawab_pehle(film)      # looked at with the sound off
+    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
 
 
 def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
     """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
     game = _khel(p, film, world)
-    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti") if k in film}
+    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
     fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),
             "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kit": gk.anu([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}

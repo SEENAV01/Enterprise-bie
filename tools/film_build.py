@@ -263,6 +263,7 @@ def build(spec_path: Path) -> dict:
         if wanted else {}
     formula_problems = [f"formula {t!r} could not be drawn: {r.get('error')}" for t, r in rendered.items()
                         if not isinstance(r, str)]
+    from bie.brain import patri
     data = studio_film.player_data(film, images=images, audio=audio, chapter=chapter, question=question,
                                    tint=studio.subject_tint(spec.get("subject") or ""), parts=layers, steps=stepped,
                                    english=english, sounds=vm_studio.film_sounds(), depths=depths, voices=voices,
@@ -280,6 +281,8 @@ def build(spec_path: Path) -> dict:
               "missing": studio_film.missing_pictures(film, images) + studio_film.missing_stages(film, stages), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
+              # a chain's world and a thing on its way, looked at from their own clocks with the sound off (``ghatna_kahani.teen_pal``, ``patri.jaanch``): what a line tells and the eye would not see, and an answer seen before its question
+              "bina_awaaz": {str(sh.get("id")): sh["ghatna"]["jaanch"] if sh.get("ghatna") else patri.jaanch(sh["patri"]) for sh in data["shots"] if sh.get("ghatna") or sh.get("patri")},
               "minutes": round(sum(s["dur"] for sh in data["shots"] for s in sh["sentences"]) / 60, 1),
               "page_mb": round(len(page) / 1e6, 1)}
     (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
