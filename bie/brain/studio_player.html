@@ -1391,11 +1391,11 @@ function ghatnaBuild(s){GH=null;const g=ghatnaTaiyaar(s);if(!g)return;const c=el
   GH={s,c,G:g.G,voice:[],k:0,v0:0,start:performance.now(),held:null,last:0,get ho(){return g.ho;}};
   let acc=0;s.sentences.forEach(t=>{GH.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});}
 function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start=performance.now();GH.held=null;}
-function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
+function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=window.Kaal.saaf.D(),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
   if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
   const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
   const x=C.getContext('2d');if(GH.held!=null&&GH.G.wahi(x,W,H,D,f,H*.8))return;      // the film stands and so does its picture
-  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
+  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;window.Kaal.saaf.dekho(now,playing);}
 // A THING ON ITS WAY (bie/brain/patri.py, 30 December 2026): a car on a roller coaster runs on the rail the picture has, by the law of energy; where it is at which second of the voice was worked
 // out when the film was built. With the motor off a line stands at the height it was let go from: it comes no higher. With the motor on the chain runs, and takes it up.
 let PT=null;

@@ -26,7 +26,7 @@
   // the whole world: in what the words leave free if it is not too small there, or else on the whole screen; what is wider than the screen the eye goes along, and back
   const ghar = () => { const b = M.bounds, bw = b[2] - b[0], bh = b[3] - b[1], f = khaali(), poora = Math.min(W / bw, H / bh), kf = Math.min(f.w / bw, f.h / bh), free = kf > poora * .6, k0 = Math.max(free ? kf : poora, M.kamse || 0), k = bw * k0 > f.w * 1.1 ? Math.max(k0, Math.min(k0 * 1.45, f.h / bh * .96)) : k0, q = free || f.w < W * .7 ? f : {x: W / 2, y: H / 2, w: W, h: H}, wide = q.w / k, v = {k, x: (b[0] + b[2]) / 2 - (q.x - W / 2) / k, y: (b[1] + b[3]) / 2 - (q.y - H / 2) / k};
     if (wide < bw * .9) { const p = (performance.now() - t0) / 1000 / 11 % 2, u = p < 1 ? p : 2 - p, e = u * u * (3 - 2 * u); v.x = b[0] + wide / 2 + (bw - wide) * e - (q.x - W / 2) / k; } return band_karo(v); };
-  function naap() { D = Math.min(window.devicePixelRatio || 1, 1.6); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); if (S) { cam = null; } $('ghumao').hidden = !(H > W * 1.15 && W < 560) || ghumao.nahi; }
+  function naap(saaf) { D = window.Kaal.saaf.D(1.6); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); if (S && saaf !== true) { cam = null; } $('ghumao').hidden = !(H > W * 1.15 && W < 560) || ghumao.nahi; }
   const ghumao = {nahi: false}; $('ghumao').onclick = () => { ghumao.nahi = true; $('ghumao').hidden = true; };
 
   // the answers lie where they hide the least of what stopped: under the picture, or over it where the picture has nothing
@@ -58,7 +58,7 @@
   // A game that lies untouched does little work (31 December 2026): while it waits for him the world breathes at a third of the pictures, after a minute it stands; a touch, a key or a run wakes it at once
   let chhuaKab = performance.now(), nind = 0; const DHEEME = 12000, SOYE = 60000, chupKab = now => play && !play.ruko || drag ? 0 : now - chhuaKab, jagao = () => { chhuaKab = performance.now(); if (nind) { clearTimeout(nind); nind = 0; requestAnimationFrame(tick); } }; for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'resize']) addEventListener(e, jagao, {passive: true, capture: true});
   const aglaTick = q => { if (q < DHEEME) requestAnimationFrame(tick); else nind = setTimeout(() => { nind = 0; requestAnimationFrame(tick); }, q < SOYE ? 50 : 250); };
-  function tick(now) { const q = chupKab(performance.now()), soya = q > SOYE; aglaTick(q);      // first of all: one picture that fails does not stop the ones after it
+  function tick(now) { const q = chupKab(performance.now()), soya = q > SOYE; aglaTick(q); if (window.Kaal.saaf.dekho(now, q < DHEEME)) naap(true);      // first of all: one picture that fails does not stop the ones after it
     if (S && M) { if (play && !play.ruko) { const d = Math.max(0, now - last) / 1000 * (window.TEZ || 1); play.u = Math.min(1, play.u + d / play.der); t = play.se + (play.tak - play.se) * play.u; if (play.u >= 1) { const f = play.then; play = null; if (f) f(); } }
       if (har) har(); if (look.seedhi) seedhiMadad(now); suno(); if (beats && $('bol').lastChild && play) $('bol').style.setProperty('--u', play.u); if (!soya) paint(now); } last = now; }
   // when each part is seen to stand for good. The diary says when it did its last work; a cart that has come up behind another stands before that, and of two carts one stands while
