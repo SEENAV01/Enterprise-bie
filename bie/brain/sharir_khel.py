@@ -20,7 +20,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from . import khel_duniya
+from . import aksar, khel_duniya
 from . import sharir_drishya as sd
 from .saancha import sharir
 
@@ -174,7 +174,7 @@ def page(khel: list, putla: dict, zameen: dict, out: Path, kicker: str = "") -> 
     used = {r["zameen"] for k in khel for run in k["runs"].values() for r in run if r["zameen"]}
     if used - set(zameen):
         raise KhelError(f"no picture for {', '.join(sorted(used - set(zameen)))}")
-    html = (KHEL / "khel_duniya.html").read_text(encoding="utf-8")
+    html = aksar.bharo((KHEL / "khel_duniya.html").read_text(encoding="utf-8"))
     fill = {"/*__ENGINE__*/": khel_duniya.engine_js() + (KHEL / "sharir_manch.js").read_text(encoding="utf-8"), "/*__JS__*/": (KHEL / "jaal_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": khel, "cards": {}, "tasveer": {}, "putla": parts, "zameen": {k: zameen[k] for k in used}, "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():

@@ -16,11 +16,10 @@ does not hang on the times code has chosen; no blind player wins (the same answe
 picked); and where the slip says what the source says of a shut part, the diary agrees. No AI is asked."""
 from __future__ import annotations
 
-import base64
 import json
 from pathlib import Path
 
-from . import dhaara_drishya as dd
+from . import aksar, dhaara_drishya as dd
 from . import dhaara_parchi as dp
 from . import ghatna_ginti, hisaab, jeeti
 from .saancha import ghatna
@@ -1051,18 +1050,12 @@ def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
-def aksar() -> str:
-    """The page's two letter faces, carried in it: a game plays where there is no internet (Navin, 30 December 2026). Nunito and Baloo 2, SIL Open Font License 1.1, cut to the letters used; the
-    licences lie beside them. A sign they do not have (₂, ⁺) comes from the device."""
-    return "".join(f'@font-face{{font-family:"{name}";font-weight:600 800;font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((KHEL / "font" / f"{file}.woff2").read_bytes()).decode()}) format("woff2")}}' for name, file in (("Nunito", "nunito"), ("Baloo 2", "baloo2")))
-
-
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     """The playable page. ``khel``: games of ``banao``, each with its ``manch``; ``tasveeren``: {picture id: its data: address}. The things of a living world are BIE's own (``jeeti.saaman``)."""
     html = (KHEL / "ghatna.html").read_text(encoding="utf-8")
     kinds = list(dict.fromkeys(k["duniya"] for k in khel))
     lean = [dict({x: v for x, v in k.items() if x != "runs"}, runs=k["runs"]) for k in khel]
-    fill = {"/*__FONT__*/": aksar(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
+    fill = {"/*__FONT__*/": aksar.css(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": lean, "tasveer": tasveeren, "saaman": jeeti.saaman(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

@@ -103,7 +103,7 @@ def picture_problems(pictures: dict, film: dict) -> list:
         visual = shot.get("visual") or {}
         # a manch shot draws its own plate and movers (bie/brain/manch.py): every review of jobs ph18 and ph19 named
         # "no picture in pictures.json" for it
-        if (visual.get("same_as") or "").strip() or visual.get("scene3d") or visual.get("type") == "manch":
+        if (visual.get("same_as") or "").strip() or visual.get("scene3d") or visual.get("type") == "manch" or shot.get("ghatna"):      # a chain's shot stands on its game's picture
             continue
         name = shots.get(shot.get("id"))
         if not name:

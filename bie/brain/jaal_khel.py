@@ -24,7 +24,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from . import jaal_drishya as jd
-from . import khel_duniya, vastu
+from . import aksar, khel_duniya, vastu
 from .saancha import jaal
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -183,7 +183,7 @@ def dekhne(got: dict, naam: str, bol: str, ant: str) -> dict:
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "", hisse: dict | None = None) -> dict:
     """The playable page; ``tasveeren``: {picture id: a data: address}; ``hisse``: {a cut part's name: its address} (``dhakka``)."""
     ids = {x["card"] for k in khel for run in k["runs"].values() for x in run}
-    html = (KHEL / "khel_duniya.html").read_text(encoding="utf-8")
+    html = aksar.bharo((KHEL / "khel_duniya.html").read_text(encoding="utf-8"))
     fill = {"/*__ENGINE__*/": khel_duniya.engine_js(), "/*__JS__*/": (KHEL / "jaal_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": khel, "cards": vastu.cards_of(ids), "tasveer": {k["tasveer"]: tasveeren[k["tasveer"]] for k in khel if k["tasveer"]}, "hisse": hisse or {}, "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():

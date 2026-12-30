@@ -1370,7 +1370,7 @@ function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start
 function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
   if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
   const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
-  GH.G.paint(C.getContext('2d'),W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;}
+  GH.G.paint(C.getContext('2d'),W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
 function stageLine(k){if(!MS)return;MS.k=k;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
 // the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
 // the film is stopped

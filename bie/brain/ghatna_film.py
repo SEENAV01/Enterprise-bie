@@ -24,6 +24,7 @@ import math
 import re
 from pathlib import Path
 
+from . import aksar, ginti_film
 from . import ghatna_khel as gk
 from .saancha import ghatna
 from .sawaal import _plain
@@ -55,7 +56,7 @@ class Naam:
     def __init__(self, p: dict, model: dict):
         self.rows, self.seekha, self.p = [], {}, p
         for k, r in p["cheez"].items():
-            self._add("=" + k, k, r.get("naam"))
+            self._add("=" + k, k, r.get("naam"), r.get("bahut"))
         for k, r in p["jagah"].items():
             self._add("@" + k, k, r.get("naam"), r.get("kahan"))
         for h, row in zip(model["hisse"], p["hisse"]):
@@ -131,6 +132,9 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         elif things and pal["kriya"] in KAAM and (se | tak):
             place = lambda ids: {i for i in ids if i[0] != "="}
             a, b = place(se), place(tak)
+            if b and not any(ghatna._todo(k)[0] in {t[1:] for t in things} for h in model["hisse"] for k in h["deta"]):       # it is never brought to a place (light): it has come when the part that works there takes it
+                by = {h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] in {t[1:] for t in things} for k in h["leta"]) and any("@" + ghatna._todo(k)[1] in b for k in [*h["leta"], *h["deta"]])}
+                b = by or b
             if "upar" in _plain(pal.get("tak")).split() and a & b:       # "se P700, tak P700 ke upar": it leaves
                 b = set()
             elif a == b:
@@ -177,7 +181,7 @@ def padaav(run) -> dict:
             out.setdefault(e["nag"], []).append([e["f"], e["t1"], math.inf])
         elif e["k"] in ("do", "utaar", "kharch"):
             end(e["nag"], t)
-        elif e["k"] == "aaya":
+        elif e["k"] == "aaya" or e["k"] == "haath" and not e.get("gaya"):      # come from outside, by itself or by a hand
             out.setdefault(e["nag"], []).append(["@" + ghatna._todo(e["key"])[1], t, math.inf])
     return out
 
@@ -210,6 +214,8 @@ def safar(run, stops: dict, ask: dict, model: dict) -> list:
 
 def haal(run, ask: dict, stops: dict) -> list:
     """Every stretch of time in which a state is true: [(from, till)]."""
+    if ask.get("gin"):                                               # a tally that stands at so many (ginti_film.py)
+        return ginti_film.kab(run.gino, ask["gin"])
     if ask.get("hissa"):
         return [(a, b) for a, b, *_ in run.ruka.get(ask["hissa"], []) if b - a > 0.4]
     rows, out = run.levels.get(ask["key"]) or [[0.0, 0]], []
@@ -254,7 +260,7 @@ def ghadi(model: dict, run, asks: list, f0: float, d0: float, *, beam: int = 80,
         for cost, f, d, knots, got, held, last in paths:
             if held and (ask["n"] > held["n"] + 6):
                 held = None
-            nxt.append((cost + CHHODA, f, d, knots, got, held, last))
+            nxt.append((cost + (CHHODA if not ask.get("gin") else 2 * CHHODA), f, d, knots, got, held, last))      # in lines that count, the count comes first
             if ask["kya"] == "haal":
                 w = max(f + 0.05, ask["kab"])
                 for a, b in cands:
@@ -275,6 +281,8 @@ def ghadi(model: dict, run, asks: list, f0: float, d0: float, *, beam: int = 80,
                 fb, start = max(fb, f + 0.35), max(a, d)
                 fa = max(f + 0.02, fb - min(4.5 if ask.get("kai", 1) == 1 else 9.0, max(1.1, (b - start) / 1.05)))
                 more = (0.0 if a >= d else 0.1 if nag == last else 1.2) + (0.8 if stay < 0.5 else 0.0)     # what is taken on at once is not seen to have come
+                if ask.get("kitna") and getattr(run, "gino", None):
+                    more += ginti_film.bhul(run.gino, ask, b)
                 if ask["same"] and nag != last:
                     more += 5.0 if ask["same"] == "wahi" else 0.7
                 left = held
@@ -335,21 +343,31 @@ def ginti(film: dict) -> dict:
     return {"lines": len(film["lines"]), "poori": poori, "aadhi": sum(any(v) for v in by.values()) - poori, "nahi": sum(not any(v) for v in by.values())}
 
 
-def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None) -> dict:
-    """The film as data. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
+def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None, seekha: dict | None = None) -> dict:
+    """The film as data. ``seekha``: the names the whole script has taught ({name: id}), when these lines are only a shot of it. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
     the second of its line at which the voice says a word (None: it does not)."""
     p = gk.ek_ling(p)
     model = ghatna.se_parchi(p)
     naam = Naam(p, model)
-    known = gawaah(p, model, naam, lines)
-    when, asks = when or samay(lines, sec), []
+    for said, id_ in (seekha or {}).items():
+        naam.seekho(said, id_)
+    known = {**(seekha or {}), **gawaah(p, model, naam, lines)}
+    when, asks, hua = when or samay(lines, sec), [], {}
+    ginte = {i for i, x in enumerate(lines) if x["point"] == ginti_film.bindu(p)}      # the lines that count: they are played on a run in which what is sent comes one by one
+    daur = ginti_film.dauren(p, model) if ginte else []
     for i, line in enumerate(lines):
         a, b = when[i]
-        for ask in maang(p, model, naam, line):
+        for ask in ginti_film.maang(p, model, naam, line, maang(p, model, naam, line), hua) if daur and i in ginte else maang(p, model, naam, line):
             at = kab(i, ask["shabd"]) if kab else None
-            asks.append({**ask, "n": i, "kab": round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2), "ant": b})
-    parts, shut = [[]], None                                         # a part that is shut or opened begins another run
+            word = round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2)
+            asks.append({**ask, "n": i, "kab": word, "ant": b} if not ask.get("ant_tak") else {**ask, "n": i, "kab": round(b - 0.05, 2), "bola": word, "ant": b})
+    parts, shut, gin = [[]], None, None                              # a part that is shut or opened begins another run; so do the lines that count, and those after them
     for i, ask in enumerate(asks):
+        if daur and (ask["n"] in ginte) != bool(gin):
+            gin, shut = ask["n"] in ginte, None
+            if parts[-1] or len(parts) > 1:
+                parts.append([])
+            parts[-1] = Hissa(gin, ask["n"])
         if ask["kya"] in ("band", "kholo") and (ask["hissa"] == shut) == (ask["kya"] == "band"):       # it is shut already, or was never shut
             ask["kya"] = "dekho"
         if ask["kya"] in ("band", "kholo"):
@@ -357,16 +375,16 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
             parts.append([i])
         else:
             parts[-1].append(i)
-    best = None
+    best, yaad = None, {}
     for tez in _tez(model):
-        got = _ek_tez(model, asks, parts, tez, when)
+        got = _ek_tez(model, asks, parts, tez, when, daur, yaad)
         if best is None or got["daam"] < best["daam"] - (0.0 if tez else -1e-9):
             best = got
     names = {}                                                       # the word the voice uses for a thing stands on the screen, not the slip's
     for said, id_ in known.items():
         names.setdefault(id_, said)
     film = {"schema": SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
-            "gaanth": best["gaanth"], "runs": best["runs"], "tez": best["tez"], "daam": round(best["daam"], 2), "seekha": known, "naye_naam": names}
+            "gaanth": best["gaanth"], "runs": best["runs"], **({"ginti": {"run": best["ginti"][0], **ginti_film.patti(p, model, best["ginti"][1], gk.Bol(p, model))}} if best.get("ginti") else {}), "tez": best["tez"], "daam": round(best["daam"], 2), "seekha": known, "naye_naam": names}
     film["nazar"] = nazar(p, model, asks, best["mila"], when)
     film["baaki"] = [{"n": lines[a["n"]]["n"], "point": lines[a["n"]]["point"], "shabd": a["shabd"], "kyun": a.get("kami") or "no moment of the world fits here"}
                      for i, a in enumerate(asks) if a["kya"] == "nahi" or a.get("kami") or a["kya"] in ("safar", "haal") and i not in best["mila"]]
@@ -374,12 +392,43 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
     return film
 
 
-def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list) -> dict:
-    """The film with the parts at one choice of their times: each stretch between two shuttings is one run; a run with a part shut is the same as the one before up to that moment."""
+class Hissa(list):
+    """The asks played on a world that begins anew at a line: one of those that count (``gin``), or the first after them."""
+
+    def __init__(self, gin: bool, line: int):
+        super().__init__()
+        self.gin, self.line = gin, line
+
+
+def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list, daur=(), yaad: dict | None = None) -> dict:
+    """The film with the parts at one choice of their times: each stretch between two shuttings is one run; a run with a part shut is the same as the one before up to that moment.
+    ``daur``: the runs on which the lines that count may be played (``ginti_film.dauren``)."""
     f = d = total = 0.0
-    band, was, knots, runs, mila = None, (None, 0.0), [], {}, {}
+    band, was, knots, runs, mila, ginti_ = None, (None, 0.0), [], {}, {}, None
     for k, group in enumerate(parts):
         long = max(90.0, 0.8 * (when[-1][1] - f) + 45.0)             # of the world, for what is left of the film
+        if isinstance(group, Hissa):                                 # another run from its start: the picture is the same, the world on it begins anew
+            at, name, idx = when[group.line][0], f"r{k}", dict(enumerate(group))
+            if k:
+                knots.append([round(at, 2), round(d + CHAAL * max(0.0, at - f), 3), f"r{k - 1}"])
+            begin, tries = round(at + (0.03 if k else 0.0), 2), []
+            for one in (daur if k not in (yaad or {}) else ()) if group.gin else [None]:      # a run of the count does not hang on the parts' times: it is laid on its lines once
+                run = one["run"] if one else ghatna.chalao(model, tez=tez, T=long)
+                start = 0.0
+                if one:                                              # till the first one falls the chain is seen at work, and does not stand and wait for it
+                    run.gino = one
+                    start = max(one["garm"], one["se"] - CHAAL * max(0.0, next((asks[i]["kab"] for i in group if asks[i].get("kitna")), begin) - begin))
+                tries.append((ghadi(model, run, [asks[i] for i in group], begin, start, khula=not one), run, one))
+            got, run, one = min(tries, key=lambda x: x[0]["daam"]) if tries else yaad[k]
+            if group.gin and yaad is not None:
+                yaad[k] = got, run, one
+            runs[name], band, was = run, None, (None, 0.0)
+            ginti_ = (name, one) if one else ginti_
+            total += got["daam"]
+            knots += [[round(a, 2), round(b, 3), name] for a, b in got["gaanth"]]
+            mila.update({idx[n]: v for n, v in got["mila"].items()})
+            f, d = got["f"], got["d"]
+            continue
         if k:
             head = asks[group[0]]
             at = max(f + 0.05, head["kab"])
@@ -401,7 +450,7 @@ def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list) -> dict
         f, d = got["f"], got["d"]
     end = when[-1][1]
     knots.append([round(end, 2), round(d + CHAAL * max(0.0, end - f), 3), name])
-    return {"daam": total, "gaanth": knots, "runs": runs, "tez": tez, "mila": mila}
+    return {"daam": total, "gaanth": knots, "runs": runs, "tez": tez, "mila": mila, "ginti": ginti_}
 
 
 # ---- where to look -------------------------------------------------------------------------------------------------------
@@ -416,12 +465,12 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
             shut = None
         if shut:
             marks.append([shut, "band"])
-        if ask["kya"] == "haal" and got:
+        if ask["kya"] == "haal" and got and not ask.get("gin"):
             marks.append([ask["hissa"], "ruka"] if ask.get("hissa") else ["@" + ghatna._todo(ask["key"])[1], ask["haal"]])
         ids = [x for x in ask.get("dekho") or [] if x[0] != "="]
         named += [x for x in ids if x not in named]
-        begin = min(ask["kab"], got.get("film_se", 1e9)) - 0.35
-        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"]})
+        begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {})})
     return out
 
 
@@ -469,29 +518,30 @@ def code(kinds) -> str:
 
 
 def for_player(row: dict, sentences: list) -> dict:
-    """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's]}; ``sentences`` carry their
+    """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's], and "points", "ns" (each sentence's teaching point and number in the script) and "seekha" (``banao``) where they are known}; ``sentences`` carry their
     voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
     when, t = [], 0.0
     for s in sentences:
         when.append((round(t, 2), round(t + float(s["dur"]), 2)))
         t += float(s["dur"]) + float(s.get("after") if s.get("after") is not None else 0.45)
     p = row["parchi"]
-    lines = [{"point": row.get("point") or p.get("point"), "n": i + 1, "bol": str(s["text"]), "pal": pal or []} for i, (s, pal) in enumerate(zip(sentences, row["pal"]))]
+    points, ns = row.get("points") or [], row.get("ns") or []
+    lines = [{"point": (points[i] if i < len(points) else None) or row.get("point") or p.get("point"), "n": ns[i] if i < len(ns) else i + 1, "bol": str(s["text"]), "pal": pal or []} for i, (s, pal) in enumerate(zip(sentences, row["pal"]))]
 
     def kab(i, word):
         text, long = sentences[i]["text"], float(sentences[i]["dur"])
         at = str(text).lower().find(str(word or "").lower()) if word else -1
         return None if at < 0 else min(long - 0.3, text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long)
-    film = banao(p, lines, when=when, kab=kab)
-    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki")}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p)))}
+    film = banao(p, lines, when=when, kab=kab, seekha=row.get("seekha"))
+    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p)))}
 
 
 def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
     """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
     game = _khel(p, film, world)
-    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki")}
+    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
-    fill = {"/*__FONT__*/": gk.aksar(), "/*__JS__*/": code([game["duniya"]]),
+    fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),
             "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

@@ -901,7 +901,8 @@ def rewrap(old_html: Path, out_html: Path, *, kicker: str | None = None) -> dict
 
 def _page(form: dict) -> str:
     from .studio_marks import with_marks
-    shell = with_marks((PLAYER / "khel_shell.html").read_text(encoding="utf-8"))
+    from . import aksar
+    shell = aksar.bharo(with_marks((PLAYER / "khel_shell.html").read_text(encoding="utf-8")))
     return (shell.replace("__TITLE__", form["title"].replace("<", "&lt;"))
             .replace("/*__CSS__*/", (PLAYER / "khel.css").read_text(encoding="utf-8"))
             .replace("/*__ART__*/", (PLAYER / "khel_art.js").read_text(encoding="utf-8"))
