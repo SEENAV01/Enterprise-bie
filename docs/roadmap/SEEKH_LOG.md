@@ -9323,6 +9323,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 02:50 · What a heading's picture order still left out (rehearsed on the five films of 11.7.2)
+
+- **How it was seen:** the five films of 11.7.2 were built on this machine from their own forms, on stand-in pictures that hold what the order asked for, before any painter was asked. Most gaps came from the stand-ins; three were the order's.
+- **A thing is asked for only once the picture is there.** That a purse of coins is to be taken and put down as a thing of its own came up only when code looked for it on the finished picture, too late to paint it. The needs are read twice now: once with no picture, once as if every name of the first list had its place (`chitra_suchi.sab_kuchh`).
+- **What BIE draws itself is known by code** (the molecules of its kit, arrows, the words "more" and "less", another world that is only compared with) and stands in the order as never painted; what acts must be painted, or the order goes back. People are asked for in no world of molecules, cells or stars.
+- **A molecule of the kit at the end of a road** stands on plain ground of the picture (NIYAM TG-83).
+- **Who comes next (`sutradhar`):** a heading's shared pictures come before its films; an MP4 only for the films it is asked for (a film is its page; the MP4 was 8 of its 25 minutes).
+- **Measured offline:** of the 42 lines of one film of 11.7.2, nobody was asked for one. **Status:** IMPLEMENTED with tests; the first real order made this way comes with the next heading.
+
 ## 31 December 2026, 02:35 · The forty seconds of film V2 on which little stirred
 
 - **Seen by Claude in bi6-g's film, with the sound off:** lines 8 to 12 (46 to 85 s) say what "greater redox potential" means. The words were right and the picture stood: a thin yellow mark on the axis, two words lit. A learner without the voice saw nothing of "more energy", and nothing of why the electron goes on easily from there.
