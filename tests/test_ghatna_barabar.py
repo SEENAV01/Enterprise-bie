@@ -47,6 +47,12 @@ class HowMuchMayLeave(unittest.TestCase):
         self.assertRegex(said["6"], "^Saare phal bahar gaye")
         self.assertRegex(said["0"], "^Kuchh bahar nahi gaya. .*1 bachta gaya. Dheere-dheere jagah bhar gayi")
 
+    def test_where_the_ledger_knows_the_atoms_they_say_why_just_so_many(self):
+        self.assertEqual(self.step["ganit"], "")                       # nobody knows the atoms of a fruit
+        calvin = __import__("json").loads(__import__("json").dumps(BAGH, ensure_ascii=False).replace("phal", "G3P").replace('"beej', '"RuBP'))
+        model = ghatna.se_parchi(calvin)
+        self.assertEqual(gb.kadam(calvin, model, gk.Bol(calvin, model))[0]["ganit"], "5 G3P mein 5 × 3 = 15 carbon hain, aur 3 RuBP mein bhi 3 × 5 = 15.")
+
     def test_it_is_a_step_of_the_game_with_all_its_worlds(self):
         game = gk.banao(BAGH)
         self.assertEqual([k["kism"] for k in game["kadam"]][:4], ["dekho", "andar", "barabar", "jama"])

@@ -24,7 +24,7 @@ import math
 import re
 from pathlib import Path
 
-from . import aksar, ginti_film
+from . import aksar, anu_ginti, ginti_film
 from . import ghatna_khel as gk
 from .saancha import ghatna
 from .sawaal import _plain
@@ -40,9 +40,12 @@ PAAS = {"beech", "sira", "sire", "kinara", "kinare", "upar", "neeche", "paas", "
 ROSHNI = ("Roshni", "Light", "Kiran", "Dhoop")     # what a part works by and nobody counts (``bina``) is seen at that part: its ray is there when it works
 KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
 BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
+RUKA = re.compile(r"\bruk (?:jaa?\w*|ga\w*)")
 WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
 YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
+SAB = {"chakkar", "cycle"}                      # the whole round ("Chakkar ka teer"): not a thing of the world, but all of it
+NA = re.compile(r"\b(?:na|nahi)\s+(?:ban|ho)\w*")      # "RuBP dobara na bane": who makes it is shut
 
 
 def shabd(name: str) -> list:
@@ -125,6 +128,17 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
         look = sorted(what | se | tak)
+        el = anu_ginti.tatva(pal.get("cheez"))
+        if el and not what:                                          # "Carbon moti": the atoms of the things this line speaks of, counted where they lie or in the hands that hold them
+            spoken = {i[1:] for q in line["pal"] for n in (q.get("cheez"), q.get("tak")) for i in naam.kaun(n) if i[0] == "="} | {i[1:] for i, words in naam.rows if i[0] == "=" and set(words) <= set(text.split())}
+            ek = anu_ginti.har_ek(p, el, spoken) or anu_ginti.har_ek(p, el, set())
+            kul = next((n for n in (anu_ginti.kitna(pal.get("tak")), anu_ginti.kitna(pal.get("shabd"))) if n), None) if pal["kriya"] == "ginna" else None
+            if ek:
+                out.append({**row, "kya": "haal" if kul else "dekho", "haal": "atom", "atom": el, "kul": kul, "ek": ek, "dekho": []})
+                continue
+        if not what and set(shabd(pal.get("cheez"))) & SAB:          # does it stand, or go round? ``banao`` knows whether a part is shut just then
+            out.append({**row, "kya": "haal", "haal": "ruka", "sab": True, "dekho": []} if RUKA.search(see) else {**row, "kya": "dekho", "chale": True, "dekho": []})
+            continue
         if not what:
             out.append({**row, "kya": "nahi" if not (se | tak) else "dekho", "dekho": look, "kami": f"{pal.get('cheez')} is nothing of this world"})
         elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] == "@"}):
@@ -148,8 +162,13 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             same = "wahi" if wahi and naam.kaun(wahi[1]) & things else "yeh" if YEH.search(text) else ""
             adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n)]
             out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})
+        elif pal["kriya"] in ("roop badalna", "judna", "tootna") and (who := _banane_wala(model, things, {i for i in tak if i[0] == "="} | {i for i in naam.kaun(pal.get("dikhe")) if i[0] == "="})):      # one becomes another: the turn of the part that does it is seen
+            out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
         elif pal["kriya"] == "mitna" and things:
             maker = next((h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] == min(things)[1:] for k in h["deta"])), None)
+            if maker and NA.search(said):
+                out.append({**row, "kya": "band", "hissa": maker, "dekho": [maker]})
+                continue
             out.append({**row, "kya": "haal", "hissa": maker, "haal": "ruka", "dekho": [maker]} if maker else {**row, "kya": "dekho", "dekho": look})
         elif {i for i in what if i[0] == "@"} and (KHAALI.search(see) or BHARA.search(see)):
             key = min(i for i in what if i[0] == "@")
@@ -157,6 +176,13 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         else:
             out.append({**row, "kya": "dekho", "dekho": look})
     return out
+
+
+def _banane_wala(model: dict, se: set, ko: set) -> str | None:
+    """The one part that takes such a thing and gives such another."""
+    kind = lambda keys: {"=" + ghatna._todo(k)[0] for k in keys}
+    who = [h["id"] for h in model["hisse"] if kind(h["leta"]) & se and kind(h["deta"]) & (ko - se)]
+    return who[0] if len(who) == 1 else None
 
 
 # ---- the diary, asked ------------------------------------------------------------------------------------------------
@@ -213,10 +239,23 @@ def safar(run, stops: dict, ask: dict, model: dict) -> list:
     return [(out[i][0], out[i + k - 1][1], tuple(r[2] for r in out[i:i + k]), 1.0) for i in range(len(out) - k + 1) if len({r[2] for r in out[i:i + k]}) == k] if k > 1 else out
 
 
+def _andar(model: dict) -> list:
+    """The parts that hand on to another: by them the round goes on, and not by who carries away what comes of it."""
+    used = {k for h in model["hisse"] for k in h["leta"]}
+    return [h["id"] for h in model["hisse"] if set(h["deta"]) & used]
+
+
 def haal(run, ask: dict, stops: dict) -> list:
     """Every stretch of time in which a state is true: [(from, till)]."""
     if ask.get("gin"):                                               # a tally that stands at so many (ginti_film.py)
         return ginti_film.kab(run.gino, ask["gin"])
+    if ask.get("atom"):
+        return anu_ginti.kahan(ask["ek"], run, stops, ask["kul"])
+    if ask.get("badal"):                                             # from the first new thing of a turn on, to the turn's end
+        return [(min(at for _, _, at in e["bana"]), e["t1"] + 0.6) for e in run.kaam if e["k"] == "kaam" and e["f"] == ask["badal"] and e["bana"] and e["t1"] is not None and e["t1"] < run.T - 0.1]
+    if ask.get("sab"):                                               # from when all stand by whom the round goes on
+        last = max([run.aakhri(f) for f in _andar(run.model)] or [run.T]) + 0.3
+        return [(last, run.T)] if run.T - last > 1.0 else []
     if ask.get("hissa"):
         return [(a, b) for a, b, *_ in run.ruka.get(ask["hissa"], []) if b - a > 0.4]
     rows, out = run.levels.get(ask["key"]) or [[0.0, 0]], []
@@ -369,6 +408,8 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
             if parts[-1] or len(parts) > 1:
                 parts.append([])
             parts[-1] = Hissa(gin, ask["n"])
+        if ask.get("sab") and not shut or ask.get("chale") and shut:   # "the round stops" is said of a world in which something is shut; and it goes round again when that is open again
+            ask.update({"kya": "dekho"} if ask.get("sab") else {"kya": "kholo", "hissa": shut, "dekho": [shut]})
         if ask["kya"] in ("band", "kholo") and (ask["hissa"] == shut) == (ask["kya"] == "band"):       # it is shut already, or was never shut
             ask["kya"] = "dekho"
         if ask["kya"] in ("band", "kholo"):
@@ -377,10 +418,11 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
         else:
             parts[-1].append(i)
     best, yaad = None, {}
-    for tez in _tez(model):
-        got = _ek_tez(model, asks, parts, tez, when, daur, yaad)
-        if best is None or got["daam"] < best["daam"] - (0.0 if tez else -1e-9):
-            best = got
+    for world in (model, ghatna.ek_round(model)):                    # a cycle may also be played round by round, so that what one round makes stands together and is counted
+        for tez in _tez(world) if world else ():
+            got = _ek_tez(world, asks, parts, tez, when, daur, yaad)
+            if best is None or got["daam"] < best["daam"] - (0.0 if tez else -1e-9):
+                best = got
     names = {}                                                       # the word the voice uses for a thing stands on the screen, not the slip's
     for said, id_ in known.items():
         names.setdefault(id_, said)
@@ -399,6 +441,14 @@ class Hissa(list):
     def __init__(self, gin: bool, line: int):
         super().__init__()
         self.gin, self.line = gin, line
+
+
+def _atomon(asks: list, run, mila: dict) -> dict:
+    """What has been found, and for a count of atoms which things they are in at that moment."""
+    for i, v in mila.items():
+        if asks[i].get("atom"):
+            v.update(anu_ginti.pal(asks[i]["ek"], run, padaav(run), asks[i]["kul"], v["world"]))
+    return mila
 
 
 def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list, daur=(), yaad: dict | None = None) -> dict:
@@ -427,7 +477,7 @@ def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list, daur=()
             ginti_ = (name, one) if one else ginti_
             total += got["daam"]
             knots += [[round(a, 2), round(b, 3), name] for a, b in got["gaanth"]]
-            mila.update({idx[n]: v for n, v in got["mila"].items()})
+            mila.update(_atomon(asks, run, {idx[n]: v for n, v in got["mila"].items()}))
             f, d = got["f"], got["d"]
             continue
         if k:
@@ -447,7 +497,7 @@ def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list, daur=()
         got = ghadi(model, run, [asks[i] for i in group], f, d, khula=not k)
         total += got["daam"]
         knots += [[round(a, 2), round(b, 3), name] for a, b in got["gaanth"]]
-        mila.update({idx[n]: v for n, v in got["mila"].items()})
+        mila.update(_atomon(asks, run, {idx[n]: v for n, v in got["mila"].items()}))
         f, d = got["f"], got["d"]
     end = when[-1][1]
     knots.append([round(end, 2), round(d + CHAAL * max(0.0, end - f), 3), name])
@@ -466,12 +516,12 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
             shut = None
         if shut:
             marks.append([shut, "band"])
-        if ask["kya"] == "haal" and got and not ask.get("gin"):
-            marks.append([ask["hissa"], "ruka"] if ask.get("hissa") else ["@" + ghatna._todo(ask["key"])[1], ask["haal"]])
-        ids = [x for x in ask.get("dekho") or [] if x[0] != "="]
+        if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal"):
+            marks += [[f, "ruka"] for f in _andar(model) if f != shut] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
+        ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in ids if x not in named]
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
-        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {})})
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
     return out
 
 

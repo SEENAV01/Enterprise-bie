@@ -147,6 +147,9 @@ def species(token: str) -> Term | None:
     t = token.strip().strip(",;")
     if not t or t.lower() in IGNORED:
         return None
+    if t.lower() in CARBONS and t[0].isdigit():                      # "3-PGA": the 3 belongs to the name, it is not how many
+        c = CARBONS[t.lower()]
+        return Term(token, Fraction(1), Counter({"C": c[0], "P": c[1], "CoA": c[2] if len(c) > 2 else 0}), None, CARBON_KNOWS, True, t.lower())
     m = TERM.match(t)
     if not m:
         raise NotAFormula(token)

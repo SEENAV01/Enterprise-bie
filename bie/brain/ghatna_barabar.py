@@ -9,12 +9,14 @@ is over fills the seats till it jams; one number keeps it going. Which one that 
 still running at the end and each of the others has come to rest.
 
 The step (``kism`` "barabar"): ``poochho``; ``vikalp``: the numbers; ``sahi``; ``kul``: how many a round makes; ``raah`` {number: {"run", "tak": till when it is shown, "round": [when each begins],
-"hua": "chala" | "khatam" | "jam", "bol": what came of it and why, "band": the part that stands idle from the start or ""}}; ``gino`` as in ``ghatna_jama``."""
+"hua": "chala" | "khatam" | "jam", "bol": what came of it and why, "band": the part that stands idle from the start or ""}}; ``gino`` as in ``ghatna_jama``; ``ganit``: why just so many must go back, by the atoms, where the ledger knows them ("5 G3P mein 5 × 3 = 15 carbon hain,
+aur 3 RuBP mein bhi 3 × 5 = 15")."""
 from __future__ import annotations
 
 from copy import deepcopy
 from math import gcd
 
+from . import anu_ginti
 from .saancha import ghatna
 
 ROUND = 6                                       # so many rounds of the one that goes on are shown
@@ -98,4 +100,5 @@ def kadam(p: dict, model: dict, bol) -> tuple | None:
         runs[f"barabar:{x}"] = run
     place = lambda q: "@" + ghatna._todo(q)[1]
     return ({"kism": "barabar", "poochho": f"Har round mein {at['kul']} {thing} bant{w['e']} hain. Kitn{w['e']} bahar jaane doge, ki chakkar chalta rahe?", "aur": f"Bahar le jaane wala: {bol.hissa[at['bahar']]}. Wapas banane wala: {bol.hissa[at['wapas']]}.",
-             "vikalp": many, "sahi": at["sahi"], "kul": at["kul"], "bahar": at["bahar"], "wapas": at["wapas"], "gino": [[place(q), q, bol.cheez(q), bol.bahut(q)] for q in (k, R)], "raah": raah}, runs)
+             "vikalp": many, "sahi": at["sahi"], "kul": at["kul"], "bahar": at["bahar"], "wapas": at["wapas"], "gino": [[place(q), q, bol.cheez(q), bol.bahut(q)] for q in (k, R)], "raah": raah,
+             "ganit": anu_ginti.barabar(p, ghatna._todo(k)[0], need, ghatna._todo(R)[0], at["kitna"], lambda t, n: str((p["cheez"].get(t) or {}).get("bahut" if n > 1 else "naam") or (p["cheez"].get(t) or {}).get("naam") or t))}, runs)
