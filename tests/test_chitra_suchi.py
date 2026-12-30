@@ -57,6 +57,19 @@ class TheList(unittest.TestCase):
         self.assertNotIn("Hisaab", said)
         self.assertNotIn("WHAT THEY ARE MADE OF", cs.poochho(got, [], "Chakki", "/w"))
 
+    def test_code_knows_what_bie_draws_itself_and_asks_for_what_will_have_to_move(self):
+        rows = [("Dukaan", ["Sikke"], "aana-jaana", "galla → thaili"), ("Dukaan", ["CO₂", "Sawaal ka nishaan"], "aana-jaana", "zyada wali taraf → galla"), ("Jhilli", ["ATP"], "aana-jaana", "andar → bahar")]
+        shop = form("f3", rows, {"Jhilli": "anu"})
+        shop["vastu_kosh"] = [{"naam": "Sikke", "scale": "roz", "asli_shakal": "a heap of coins"}]
+        lines = [{"roman": "Sikke galle se thaili mein jaate hain."}, {"roman": "CO₂ andar aata hai?"}, {"roman": "ATP bahar aata hai."}]
+        got = cs.maang({"f3": (shop, lines)})
+        self.assertIn("Sikke", got["Dukaan"]["parts"])                              # asked for before the picture is drawn, not found missing in it
+        self.assertLessEqual({"CO₂", "Sawaal ka nishaan"} & {*got["Dukaan"]["names"], *got["Dukaan"]["parts"], *got["Dukaan"]["apna"]}, set(got["Dukaan"]["apna"]))
+        self.assertNotIn("CO₂", got["Dukaan"]["names"])
+        self.assertIn("galla", got["Dukaan"]["names"])
+        self.assertFalse(got["Jhilli"]["people"])                                   # nobody stands among molecules
+        self.assertIn("BIE draws itself, never painted: ", cs.poochho(got, [], "Dukaan", "/w"))
+
     def test_the_answer_is_read_against_the_list(self):
         got = want()
         out, bad = cs.parkho({"pictures": [order("Chakki", world="chakki"), order("Rasoi", prompt="a kitchen"), {"world": "Jungle", "prompt": LAMBA}, order("Chakki")]}, got)
@@ -75,8 +88,7 @@ class TheList(unittest.TestCase):
         self.assertEqual((bad, picture["bie_ke"]), ([], ["Paani"]))
         self.assertNotIn("Paani", picture["need"]["names"])
         self.assertEqual(picture["need"]["kahan"]["nehar"], "the thing in the middle")
-        out, bad = cs.parkho({"pictures": [order("Chakki", bie_ke=())]}, got)
-        self.assertEqual(bad, [])
+        self.assertIn("acts, so it is painted", " ".join(cs.parkho({"pictures": [order("Chakki", bie_ke=("pahiya",))]}, {"Chakki": {**got["Chakki"], "parts": ["pahiya"]}})[1]))
         out, bad = cs.parkho({"pictures": [order("Chakki", kahan={"nehar": "the canal"})]}, got)
         self.assertIn("in neither of its two lists: pahiya", bad[0])
         out, bad = cs.parkho({"pictures": [order("Chakki", kahan={})]}, got)
@@ -102,6 +114,23 @@ class TheList(unittest.TestCase):
         suchi["pictures"][0]["bie_ke"] = []
         got = cs.film_ke(suchi, maps, shots, {"Chakki": {"names": ["nehar", "khet"]}})
         self.assertIn("khet", got["baaki"]["Chakki"])                              # its script was changed after the pictures: asked for afresh
+
+
+class AKitThingStandsOnPlainGround(unittest.TestCase):
+    def test_a_road_from_a_molecule_the_picture_does_not_paint_has_its_start(self):
+        from bie.brain.chhaya_film import Writer
+        shadow = form("f4", [("Jhilli", ["NADPH", "Electron"], "aana-jaana", "NADPH → sira")], {"Jhilli": "anu"})
+        maps = lambda clear: {"worlds": {"Jhilli": {"picture": "p", "type": "cutaway", "at": {"sira": [70, 40]}, "clear": clear}}}
+        said = [{"roman": "NADPH apna electron sire ko deta hai."}]
+        kept = maps([[10, 70], [71, 42], [50, 30], [60, 95]])
+        w = Writer(shadow, kept, said)
+        w.shots()
+        self.assertEqual(w.worlds["jhilli"]["at"]["NADPH"], [50, 30])                # near the other end; not on it, not under the subtitle
+        self.assertEqual(w.gaps, [])
+        self.assertEqual(kept, maps([[10, 70], [71, 42], [50, 30], [60, 95]]))       # the map that was given stays as it was
+        w = Writer(shadow, maps([]), said)
+        w.shots()
+        self.assertIn("has no place 'NADPH'", " ".join(w.gaps))
 
 
 class TheWriterIsAskedOnce(unittest.TestCase):
@@ -151,9 +180,12 @@ class Painter:
 
     def chat(self, *, model, messages, schema=None):
         self.asked += 1
-        names = [x[2:] for x in messages[0]["content"][0]["text"].splitlines() if x.startswith("- ")]
+        said = messages[0]["content"][0]["text"]
+        names = [x[2:] for x in said.splitlines() if x.startswith("- ")]
+        cut = [p for p in said.split("cut out and moved: ")[1].split(". view:")[0].split(", ") if not p.startswith("none")]
         gone = self.blind.pop(0) if self.blind else "nobody"
-        return {"content": json.dumps({"kind": "photo", "places": [{"name": n, "seen": not n.startswith(gone), "ordered": True, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)], "parts": [], "people": [], "levels": [], "flow": [],
+        return {"content": json.dumps({"kind": "photo", "places": [{"name": n, "seen": not n.startswith(gone), "ordered": True, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)],
+                                       "parts": [{"name": p, "seen": True, "ordered": True, "view": "front", "looks": "a thing", "box": [40, 40, 60, 60], "inside": [{"x": x, "y": 50} for x in (45, 50, 55)], "outside": [{"x": 38, "y": 50}]} for p in cut], "people": [], "levels": [], "flow": [],
                                        "clear": [{"x": 50, "y": 10}], "wrong": ""})}
 
 

@@ -251,7 +251,7 @@ canvas.deep,canvas.clipc,canvas.mstage{position:absolute;inset:0;width:100%;heig
 .view-whole .stage,.view-close .stage{--rk:1.78}
 .lookmark{fill:none;stroke:var(--gold);stroke-width:.45;stroke-dasharray:1.4 .8;opacity:.95;transition:opacity .4s}
 .film.cinema .band{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;pointer-events:none;z-index:9;background:none;border:0}
-.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:3.4vh;line-height:1.35;color:#fff}
+.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:3.4vh;line-height:1.35;color:#fff}.film.cinema .sub:empty{visibility:hidden}
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
@@ -1103,6 +1103,12 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
 
+// A film that stands still and that nobody touches rests (31 December 2026): what flows in the picture goes on for a while after the film was stopped, then the page does no work until it
+// is touched, played, or shown another line. While it rests it only looks now and then whether any of that has come.
+const AARAM=20000;let jaga=0,jagaP='',nind=0;const kahanHai=()=>[token,si,ki,playing].join(),jagao=()=>{jaga=performance.now();if(nind){clearTimeout(nind);nind=0;requestAnimationFrame(tick);}};
+['pointerdown','pointermove','keydown','wheel','resize'].forEach(e=>addEventListener(e,jagao,{passive:true}));
+function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.now();}if(playing||performance.now()-jaga<AARAM){requestAnimationFrame(tick);return;}
+  const chauki=()=>{if(kahanHai()!==jagaP)jagao();else nind=setTimeout(chauki,120);};nind=setTimeout(chauki,120);}
 function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thingsStep(now);partsStep(now);patriStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
@@ -1152,7 +1158,7 @@ function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thin
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);requestAnimationFrame(tick);}
+  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);aglaTick();}
 requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
@@ -1388,7 +1394,8 @@ function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start
 function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
   if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
   const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
-  GH.G.paint(C.getContext('2d'),W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
+  const x=C.getContext('2d');if(GH.held!=null&&GH.G.wahi(x,W,H,D,f,H*.8))return;      // the film stands and so does its picture
+  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
 // A THING ON ITS WAY (bie/brain/patri.py, 30 December 2026): a car on a roller coaster runs on the rail the picture has, by the law of energy; where it is at which second of the voice was worked
 // out when the film was built. With the motor off a line stands at the height it was let go from: it comes no higher. With the motor on the chain runs, and takes it up.
 let PT=null;
@@ -1398,16 +1405,21 @@ function patriBuild(s){PT=null;$('world').style.top='';$('stage').style.backgrou
   const dc=path(q.chain[0]*100,q.chain[1]*100),chain=[sv('path',{d:dc,fill:'none',stroke:'#7a5200','stroke-width':.62,'stroke-linecap':'butt','stroke-dasharray':'.9 .9'},g),sv('path',{d:dc,fill:'none',stroke:'#ffd43b','stroke-width':.4,'stroke-linecap':'round','stroke-dasharray':'.55 1.25'},g)];
   const top=q.choti==null?null:q.choti*H,line=top==null?null:sv('line',{x1:at(q.rows[0][1]*100)[0],x2:at(q.choti2*100)[0]+2,y1:top,y2:top,stroke:'#e2472b','stroke-width':.22,'stroke-dasharray':'1 .8',opacity:0},g);
   const naam=document.createElement('div');naam.style.cssText='position:absolute;left:50%;top:4.5%;transform:translateX(-50%);z-index:6;padding:.35em 1em .4em;border-radius:.7em;color:#fff;font:800 clamp(15px,3cqw,34px)/1.15 "Baloo 2",Nunito,sans-serif;opacity:0;transition:opacity .35s,background .25s;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.28)';$('labels').appendChild(naam);
+  // what the peak stands for: a plate in the hill under it, where the hill is wide enough, once the car is up there
+  let mel=null;if(q.mel){mel=document.createElement('div');const[a,b]=q.mel.split(' = '),z=at(q.choti2*100);mel.innerHTML='<div></div><div></div>';mel.children[0].textContent=a;mel.children[1].textContent='= '+b;mel.style.cssText='position:absolute;transform:translate(-50%,0);z-index:6;padding:.3em .7em .35em;border-radius:.6em;background:rgba(255,250,240,.96);border:3px solid #ffcb3d;color:#15293c;text-align:center;font:800 clamp(12px,2.1cqw,24px)/1.2 "Baloo 2",Nunito,sans-serif;opacity:0;transition:opacity .4s;white-space:nowrap';$('labels').appendChild(mel);
+    const wide=mel.offsetWidth/Math.max(1,$('stage').clientWidth)*100+3;let y=z[1]+5;for(let x=q.choti2*100;x>q.chain[0]*100;x-=1){const p=at(x);y=p[1];if((z[0]-p[0])*2>=wide&&y>z[1]+4)break;}mel.style.left=Math.min(98-wide/2,z[0])+'%';mel.style.top=(y/H-5.5)+'%';}
   $('world').style.top='-5.5%';if(s.patri.zameen)$('stage').style.background=s.patri.zameen;
-  const foot=(P.box[3]-(P.box[1]+P.box[3])/2)*H,w=(P.box[2]-P.box[0])*.36;PT={s,q,P,at,foot,w,chain,line,naam,voice:[],k:0,v0:0,start:performance.now(),held:null};
+  // as the picture has it standing on its rail, so it goes along it: how far its middle is from the rail, and how it leans there, are the picture's own (a car painted on a slope leaned twice: job bi6-g)
+  const w=(P.box[2]-P.box[0])*.36,C=[P.c[0],P.c[1]*H];let d0=0,far=1e9;for(let x=0;x<=L[L.length-1];x+=.25){const p=at(x),z=Math.hypot(p[0]-C[0],p[1]-C[1]);if(z<far){far=z;d0=x;}}
+  const A0=at(Math.max(0,d0-w)),B0=at(d0+w),t0=Math.atan2(B0[1]-A0[1],B0[0]-A0[0]),off=[C[0]-(A0[0]+B0[0])/2,C[1]-(A0[1]+B0[1])/2];PT={s,q,P,at,off,t0,w,chain,line,naam,mel,voice:[],k:0,v0:0,start:performance.now(),held:null};
   let acc=0;s.sentences.forEach(t=>{PT.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});}
 function patriLine(k){PT.k=k;PT.v0=PT.voice[k]!=null?PT.voice[k]:PT.v0;PT.start=performance.now();PT.held=null;}
 function patriStep(now){if(!PT||parts[PT.q.part]!==PT.P)return;const q=PT.q,P=PT.P;if(!playing){if(PT.held==null)PT.held=PT.v0+(now-PT.start)/1000;}else if(PT.held!=null){PT.v0=PT.held;PT.start=now;PT.held=null;}
   const next=PT.voice[PT.k+1],f0=PT.held!=null?PT.held:PT.v0+(now-PT.start)/1000,f=next!=null?Math.min(f0,next):f0,W=q.rows;let i=0;while(i<W.length-1&&W[i+1][0]<=f)i++;const a=W[i],b=W[Math.min(i+1,W.length-1)],u=b[0]>a[0]?Math.max(0,Math.min(1,(f-a[0])/(b[0]-a[0]))):0,d=(a[1]+(b[1]-a[1])*u)*100;
   // it stands on two points of the rail, its wheels: so it leans as the rail leans, and never floats
-  const A=PT.at(Math.max(0,d-PT.w)),B=PT.at(d+PT.w),t=Math.atan2(B[1]-A[1],B[0]-A[0]),m=[(A[0]+B[0])/2,(A[1]+B[1])/2];P.to=null;P.now.tx=m[0]+PT.foot*Math.sin(t)-P.c[0];P.now.ty=(m[1]-PT.foot*Math.cos(t))/.5625-P.c[1];P.now.rot=t*180/Math.PI;P.now.op=1;drawPart(P,now);
+  const A=PT.at(Math.max(0,d-PT.w)),B=PT.at(d+PT.w),t=Math.atan2(B[1]-A[1],B[0]-A[0])-PT.t0,m=[(A[0]+B[0])/2,(A[1]+B[1])/2],co=Math.cos(t),si_=Math.sin(t),o=PT.off;P.to=null;P.now.tx=m[0]+o[0]*co-o[1]*si_-P.c[0];P.now.ty=(m[1]+o[0]*si_+o[1]*co)/.5625-P.c[1];P.now.rot=t*180/Math.PI;P.now.op=1;drawPart(P,now);
   const on=q.motor.find(x=>f>=x[0]&&f<x[1]),chala=q.motor.reduce((z,x)=>z+Math.max(0,Math.min(f,x[1])-x[0]),0),say=q.likha.filter(x=>f>=x[0]&&f<x[1]).pop();PT.chain.forEach(c=>{c.setAttribute('stroke-dashoffset',(-chala*q.speed*100).toFixed(2));c.setAttribute('opacity',on?1:.0);});
-  if(PT.line)PT.line.setAttribute('opacity',say&&say[2]==='band'?.9:0);PT.naam.style.opacity=say?1:0;if(say){PT.naam.textContent=say[2]==='band'?'Motor OFF':'Motor ON';PT.naam.style.background=say[2]==='band'?'#b3261e':'#1b7f46';}PT.f=f;}
+  if(PT.line)PT.line.setAttribute('opacity',say&&say[2]==='band'?.9:0);PT.naam.style.opacity=say?1:0;if(say){PT.naam.textContent=say[2]==='band'?'Motor OFF':'Motor ON';PT.naam.style.background=say[2]==='band'?'#b3261e':'#1b7f46';}if(PT.mel)PT.mel.style.opacity=(chala>0||!q.motor.length)&&d>q.choti2*100-3?1:0;PT.f=f;}
 function stageLine(k){if(!MS)return;MS.k=k;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
 // the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
 // the film is stopped

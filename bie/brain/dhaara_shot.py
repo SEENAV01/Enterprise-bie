@@ -22,6 +22,7 @@ DUNIYA = "Dhaara: "
 SCHEMA = "bie.dhaara-shot/1"
 KAM = 2                                              # a chain holds at least this many lines of which something is seen, or it is not gone to
 SAATH = 2                                            # so many lines in a row whose thing is not in the chain's world still stay in it, when the place is the same
+APNI_GALTI = (NameError, TypeError, AttributeError, ImportError)      # what a slip refused by its game never throws: BIE's own code is broken. The film stops there and then, before anybody is asked to draw what the chain's world shows (31 December 2026)
 RAKHO = ("roman", "voice", "key", "english", "kriya", "pause")     # what a line keeps: its words; what it did on another picture is left out
 
 
@@ -56,6 +57,8 @@ def lao(read_json, read_bytes) -> dict:
         world = tasveer = None
         try:
             order = dhaara_parchi.hukm(slip)
+        except APNI_GALTI:
+            raise
         except Exception as exc:                     # a slip its own game refuses is no film's either
             out["nahi"].append({"id": sid, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
             continue
@@ -118,6 +121,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             continue
         try:
             film = ghatna_film.banao(slip, said)
+        except APNI_GALTI:
+            raise
         except Exception as exc:                     # a slip whose film cannot be made takes nothing from the film: its lines keep their pictures
             plan["nahi"].append({"id": k["id"], "kyun": f"{type(exc).__name__}: {exc}"[:300]})
             continue

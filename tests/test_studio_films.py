@@ -304,7 +304,7 @@ class LivingFilm(unittest.TestCase):
         moment after a react, the next picture growing as a box. The player now declutters tags every frame, hands a
         react's product over to the move that carries it on, fans a station's molecules out, and keeps the lens round."""
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        tick = page[page.index("function tick(now)"):page.index("requestAnimationFrame(tick);}")]
+        tick = page[page.index("function tick(now)"):page.index("aglaTick();}")]
         self.assertIn("declutter(now)", tick)
         self.assertIn("g.mtag", page[page.index("function declutter("):])
         self.assertIn("{class:'mtag'}", page[page.index("function molecule("):page.index("function declutter(")])

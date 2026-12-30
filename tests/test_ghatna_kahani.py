@@ -486,6 +486,53 @@ class AJourneyThatTwoLinesTell(unittest.TestCase):
         self.assertGreaterEqual(up[1], when[6][1])
 
 
+class ToldOnceMore(unittest.TestCase):
+    """What film job bi6-g showed (31 December 2026): "whole again" stood written over a seat with a plus, and light fell on a seat that had long lost its electron. Our photocell."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, [
+            line(1, "Is photocell par roshni padti hai aur plate ka electron excite ho jaata hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire"), ("excite", "Electron", "aana-jaana", "Plate", "Plate ke upar", "electron uchhle")),
+            line(2, "Phir collector is electron ko le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron collector par aaye")),
+            line(3, "Roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.", ("Roshni", "Roshni", "chamakna", None, "Photocell", "roshni gire"), ("phir se energy", "energy scale", "bharna-khaali", None, None, "electron upar")),
+            line(4, "Lautne wala electron use phir poora kar deta hai, aur yeh baar-baar chalta rehta hai.", ("phir poora", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar, label: plate poori")),
+            line(5, "Yahi is poore raaste ki kahani hai, shuru se aakhir tak.")])
+        cls.k = cls.film["kahani"]
+
+    def test_the_first_one_comes_while_its_line_is_said_and_its_word_waits_for_it(self):
+        i = next(i for i, a in enumerate(self.k.asks) if a["n"] == 3 and a["kya"] == "safar")
+        came, (a, b) = self.k.mila[i]["pehla"], self.k.when[3]
+        self.assertTrue(a < came <= b, (a, came, b))
+        card = next(r for r in self.film["shabd"] if r[2] == "plate poori")
+        self.assertAlmostEqual(card[0], came, delta=0.02)
+        run = self.film["runs"]["r0"]
+        now = [r[1] for r in gk_.haalat(self.k, run)["patti"]["rows"] if r[0] <= self.k.shuru + card[0] + 0.05][-1]
+        self.assertIn(now, ("aam", "josh"))                                       # it is whole (or lit already) when "whole" stands there, and wears no plus
+        self.assertEqual(ghatna.sach(run), [])
+        x = [q[2] for q in self.k.kram["khula"]]
+        self.assertTrue(len(x) == 1 or x[0] < x[1])                               # quicker only till it is there
+
+    def test_light_told_of_again_shows_the_way_it_once_sent_it(self):
+        (a, b, since, till), = gk_.dikhao(self.k, self.film)["yaad"]
+        self.assertEqual((a, b), ("e⁻@patti", "e⁻@jaal"))
+        s, (x, y) = self.k.shuru, self.k.when[2]
+        self.assertTrue(x - 0.1 <= since - s < till - s <= y + 1.0)
+        self.assertEqual(gk_.dikhao(self.k, {**self.film, "star": None})["yaad"], [])
+
+    def test_a_going_over_that_is_told_once_more_is_shown_as_a_ring_and_not_done_again(self):
+        """Line 19 of the same film: "P700 gave its electron away, so a place is empty in it" was said for six seconds over a picture on which nothing stirred: it had gone long ago, and it cannot go twice."""
+        said = [*LINES[:4], line(5, "Ab socho, plate ne apna ek electron de diya, toh uski ek jagah khaali ho gayi hai, yeh yaad rakho.", ("ek electron de diya", "Electron", "aana-jaana", "Plate", "Collector", "electron plate se collector ki or jaata dikhe"))]
+        film = gf.banao(PARCHI, said)
+        k = film["kahani"]
+        i, ask = next((i, a) for i, a in enumerate(k.asks) if a["n"] == 4 and a["kya"] == "safar")
+        if not k.mila[i].get("pehle_se"):
+            self.skipTest("the world had another electron to send")
+        (a, b, since, till), = gk_.dikhao(k, film)["yaad"]
+        self.assertEqual((a, b), ("e⁻@patti", "e⁻@jaal"))
+        self.assertTrue(k.when[4][0] <= since - k.shuru + 0.21 and till - k.shuru <= k.when[4][1] + 0.01 and till - since > 1.6)
+        first = next(i for i, a in enumerate(k.asks) if a["n"] < 4 and a["kya"] in ("safar", "josh"))
+        self.assertFalse(k.mila[first].get("pehle_se"))                                # and where it goes for the first time it is seen itself, with no ring
+
+
 class WordsForAnEyeWithoutEars(unittest.TestCase):
     """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
     @classmethod
@@ -518,6 +565,17 @@ class WordsForAnEyeWithoutEars(unittest.TestCase):
         self.assertEqual((key, f), ("e⁻@jaal", "f2"))
         self.assertTrue(self.k.when[3][0] < a - self.k.shuru < b - self.k.shuru <= self.k.when[3][1] + 0.01)
         self.assertNotIn("f2", [i for r in self.film["nazar"] if r["n"] == 3 for i in r["naam"]])
+
+    def test_on_from_here_leads_down_the_scale_when_the_scale_is_open(self):
+        """11.6 V2, lines 8 to 12: "from here it is easily handed on" was an arrow in the world only; why it is easy (it stands high, and what takes it lies lower) nobody saw. Beside an open scale the way on leads down from its bar."""
+        said = [*LINES[:4], line(5, "Ab energy scale dekho: collector plate se upar hai, yaani electron ke paas yahan zyada energy hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")),
+                line(6, "Aur yahin se electron aasaani se aage diya ja sakta hai.", ("yahin se", "Collector", "chamakna", None, None, "scale par collector ka nishaan chamke"), ("aasaani se aage", "Aage ka teer", "dikhna", None, None, "collector se aage ki or teer"))]
+        film = gf.banao(PARCHI, said)
+        (at, a, b), = film["star"]["aage"]
+        self.assertEqual(at, "jaal")
+        self.assertTrue(film["kahani"].when[5][0] <= a < b <= film["kahani"].when[5][1] + 0.01)
+        self.assertTrue(any(r[0] - 0.5 <= a <= r[1] for r in film["star"]["kab"]))
+        self.assertEqual(self.film.get("star") and self.film["star"]["aage"], [])      # no scale is looked at in this one: the world's own arrow is enough
 
 
 class TheScaleInOneLook(unittest.TestCase):
@@ -718,6 +776,34 @@ class ThePage(unittest.TestCase):
                     self.assertEqual(hits, [], f"{name} at {size}")
                 tab.close()
             browser.close()
+
+    def test_more_energy_up_here_is_seen_as_more(self):
+        """11.6 V2, line 11, "so here the electron has more energy": it was a yellow mark on the axis and two words. How much stands under each height is a column now, tall for the one, lower and pale for the one it was held against."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        film = gf.banao(PARCHI, [line(1, "Ab energy scale par dekho: plate yahan hai, aur collector usse bhi upar.", ("plate", "Plate", "dikhna", None, None, "scale par plate ka nishaan"), ("collector", "Collector", "dikhna", None, None, "scale par collector ka nishaan")),
+                                 line(2, "Collector is scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai.", ("collector", "Collector", "dikhna", None, None, "scale par collector ka nishaan upar")), line(3, "Yeh plate hai.", ("plate", "Plate", "chamakna"))])
+        (t, till, end, way), = film["star"]["sire"]
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab = browser.new_page(viewport={"width": 1280, "height": 720})
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            look = """x => { FILM.jao(x); const c = document.getElementById('duniya'), k = c.width / innerWidth, g = c.getContext('2d'), rows = PACK.film.star.rows.filter(r => !r[0].endsWith('*')), b = FILM.starNaam().bhara.filter(q => q[4] === 3 && q[3] - q[1] === 8), foot = Math.max(...b.map(q => q[3]));
+                return Object.fromEntries(rows.map(r => { const q = b[PACK.film.star.rows.indexOf(r)], p = g.getImageData((q[0] + q[2]) / 2 * k + 6, (Math.max(q[3], foot - 24) + 10) * k, 1, 1).data; return [r[0], [p[0], p[1], p[2]]]; })); }"""
+            before, now = tab.evaluate(look, way - 0.2), tab.evaluate(look, min(till - 0.5, way + 2.4))
+            browser.close()
+        orange = lambda p: p[0] - p[2]                                            # cream has little of it
+        self.assertLess(orange(before["jaal"]), 40)
+        self.assertGreater(orange(now["jaal"]), 90)
+        self.assertGreater(orange(now["jaal"]), orange(now["patti"]))
 
 
 if __name__ == "__main__":

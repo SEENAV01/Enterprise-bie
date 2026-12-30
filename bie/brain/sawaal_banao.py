@@ -60,7 +60,7 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
         checks = _List()
         if "sawaal" in kaam and not re.search(r"(?i)\bchaal\s+se\b", dek):
             checks.append(("a question waits (its flow pauses, or nothing new sets off)", {"kind": "waits"}))
-        if "exam" in kaam:
+        if "exam" in kaam and not str(r.get("duniya") or "").startswith("Dhaara: "):      # on a chain's own world its card wears the star (``ghatna_kahani.shabd_card``)
             checks.append(("an exam line carries the exam mark", {"kind": "has", "sketch": "icon", "icon": "star"}))
         for q in QUOTED.finditer(dek):
             word = q.group(1).strip()

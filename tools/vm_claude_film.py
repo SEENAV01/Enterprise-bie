@@ -1238,6 +1238,31 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
     return shadow, {"shots": {k: len(v["lines"]) for k, v in plan["shots"].items()}, "unseen": len(plan["baaki"]), **({"nahi": plan["nahi"]} if plan["nahi"] else {})}
 
 
+def chitra_shot(work: Path, film: dict, drawn: dict) -> dict:
+    """The pictures of a film continued (``resume_from``), by the worlds they were drawn for and not by the numbers its shots had then. Code writes the form again, and a shot more or less moves every number after it: in the rehearsal of
+    31 December 2026 the roller coaster was S3 in the run it came from and S2 now, and stood there without its picture. Writes pictures.json and shots.json with today's numbers; returns the pictures."""
+    from bie.brain import chhaya_film
+    was = json.loads((work / "shots.json").read_text(encoding="utf-8")) if (work / "shots.json").exists() else []
+    world = {str(x.get("id")): chhaya_film.norm(x.get("world")) for x in was if isinstance(x, dict)}
+    got = drawn.get("shots") if isinstance(drawn.get("shots"), dict) else {}
+    now = {str(s["id"]): chhaya_film.norm(s.get("place")) for s in film["shots"]}
+    if not got or not world or all(world.get(sid) == now.get(sid) for sid in got):
+        return drawn
+    of = {sid: next((n for n in (sid, *now) if now.get(n) == world.get(sid)), "") for sid in got}      # its old number where that is still its world's
+    keys = lambda row: {of.get(k, k): v for k, v in row.items() if of.get(k, k) in now}
+    drawn = {**drawn, "shots": keys(got), **({"states": keys(drawn["states"])} if isinstance(drawn.get("states"), dict) else {}),
+             **({"depth": [of.get(k, k) for k in drawn["depth"] if of.get(k, k) in now]} if isinstance(drawn.get("depth"), list) else {})}
+    by, n, rows = {chhaya_film.norm(x.get("world")): x for x in was if isinstance(x, dict)}, 0, []
+    for s in film["shots"]:
+        k = len(s.get("sentences") or [])
+        rows.append({"id": s["id"], "world": s.get("place") or "", "same_as": (s.get("visual") or {}).get("same_as") or "", "lines": list(range(n + 1, n + k + 1)),
+                     **{x: v for x, v in (by.get(chhaya_film.norm(s.get("place"))) or {}).items() if x == "by"}})
+        n += k
+    (work / "pictures.json").write_text(json.dumps(drawn, ensure_ascii=False, indent=1), encoding="utf-8")
+    (work / "shots.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    return drawn
+
+
 def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = None, again=()) -> dict:
     """Padav 4: film.json written by BIE's code (``chhaya_film.write``) from the chhaya and the maker's maps, with the
     narrator's Devanagari from voices.json; placed.json from the maps' parts that act; the report keeps the gaps and
@@ -1314,6 +1339,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     if passed is not None:                           # a passed film continued: only the shots its notes name change
         film, kept = chhaya_film.keep_shots(passed, film, again)
     (work / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=1), encoding="utf-8")
+    drawn = chitra_shot(work, film, drawn)
     placed = {}
     for shot in film["shots"]:
         world = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}.get(chhaya_film.norm(shot["place"]))

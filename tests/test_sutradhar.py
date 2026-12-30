@@ -117,6 +117,20 @@ class AWholeChapter(unittest.TestCase):
         self.assertLess(time["ghante"], time["claude"] + time["codex"])          # side by side
         self.assertGreaterEqual(time["ghante"], time["claude"])
 
+    def test_pictures_that_all_the_films_share_are_drawn_before_the_films(self):
+        form = run("a", "tags", "h3-1", summary={"films": ["h3-1a", "h3-1b"], "chitra": {"pictures": 3}}, from_run=RUN("s"))
+        self.assertEqual([(j["stage"], j["from_run"].rsplit("/", 1)[-1]) for j in su.agle(self.CH, self.runs(form))["jobs"] if j["maker"] == "codex"], [("tasveer", RUN("a"))])          # a heading with no game at all
+        drawn = run("p", "tasveer", "", from_run=RUN("a"))
+        got = su.agle({**self.CH, "mp4": ["h3-1b"]}, self.runs(form, drawn))
+        films = [r["job"] for r in got["rows"] if r["kadam"] == "film" and r["video"].startswith("h3-1") and r.get("job")]
+        self.assertEqual([(j["videos"], j["chhaya"].rsplit("/", 1)[-1], j.get("mp4")) for j in films], [("h3-1a", RUN("p"), None), ("h3-1b", RUN("p"), True)])
+
+    def test_a_film_is_its_page_and_an_mp4_only_when_it_is_asked_for(self):
+        self.assertNotIn("mp4", su.FILM)
+        film = {**run("m", "film", "h3-1", minutes=22.4, summary={"times": {"claude: plan": 7.4, "render mp4": 7.1, "mp4": 0.4}})}
+        film["job"] = {**film["job"], **su.FILM, "mp4": True}
+        self.assertEqual(su.minute([film])["film"], 14.9)
+
     def test_how_long_a_step_takes_is_read_from_its_last_good_runs(self):
         film = lambda k, m, status="needs_fix", **how: (lambda r: {**r, "job": {**r["job"], **how}})(run(str(k), "film", "h3-1", status=status, minutes=m))
         took = su.minute([film(1, 90), *[film(k, m, **su.FILM) for k, m in ((2, 20), (3, 22), (4, 30))], film(5, 0.2, "failed", **su.FILM), run("a", "tags", "h3-1", minutes=15, summary={"films": ["h3-1a", "h3-1b", "h3-1c"]})])

@@ -9323,6 +9323,49 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 02:50 · What a heading's picture order still left out (rehearsed on the five films of 11.7.2)
+
+- **How it was seen:** the five films of 11.7.2 were built on this machine from their own forms, on stand-in pictures that hold what the order asked for, before any painter was asked. Most gaps came from the stand-ins; three were the order's.
+- **A thing is asked for only once the picture is there.** That a purse of coins is to be taken and put down as a thing of its own came up only when code looked for it on the finished picture, too late to paint it. The needs are read twice now: once with no picture, once as if every name of the first list had its place (`chitra_suchi.sab_kuchh`).
+- **What BIE draws itself is known by code** (the molecules of its kit, arrows, the words "more" and "less", another world that is only compared with) and stands in the order as never painted; what acts must be painted, or the order goes back. People are asked for in no world of molecules, cells or stars.
+- **A molecule of the kit at the end of a road** stands on plain ground of the picture (NIYAM TG-83).
+- **Who comes next (`sutradhar`):** a heading's shared pictures come before its films; an MP4 only for the films it is asked for (a film is its page; the MP4 was 8 of its 25 minutes).
+- **Measured offline:** of the 42 lines of one film of 11.7.2, nobody was asked for one. **Status:** IMPLEMENTED with tests; the first real order made this way comes with the next heading.
+
+## 31 December 2026, 02:35 · The forty seconds of film V2 on which little stirred
+
+- **Seen by Claude in bi6-g's film, with the sound off:** lines 8 to 12 (46 to 85 s) say what "greater redox potential" means. The words were right and the picture stood: a thin yellow mark on the axis, two words lit. A learner without the voice saw nothing of "more energy", and nothing of why the electron goes on easily from there.
+- **Changed, for every told world with a scale:** the two acceptors are held against each other again while "higher" is explained; "more energy" is a column under each height, tall and strong for the one, lower and pale for the other; "easily on from here" leads down from its bar on the scale, as the arrow does in the world (NIYAM TG-81). That arrow bowed thirteen units to the side however short its way was, and over a short way it was a hook that pointed to nobody: it bows by its length now.
+- **A chain's world is one shot** (TG-82): the first fourteen lines were cut into twelve and two for their length, and a ghost of the second view lay over the first at the cut.
+- **What is told once more is shown once more** (NIYAM TG-79, now for any going over and not only for the light): "P700 gave its electron away" was said for six seconds over a still picture; the hollow ring goes the way the electron went, and the electron stays where it is.
+- **A film continued (`resume_from`) keeps its pictures by their worlds** (`vm_claude_film.chitra_shot`): one shot less moved every number, and the roller coaster, S3 in the run it came from and S2 now, stood in the rehearsal without its picture. The build did say "missing picture: S2"; Claude had read only the line of the gaps. A rehearsal's problems are read whole.
+- **A fault of our own code stops the film before anybody is asked** (`dhaara_shot.APNI_GALTI`): in the rehearsal of this very change two functions had one name; the world was quietly left out, and the molecules' lines were built on the roller coaster's picture. In a job a painter and a maker would have been asked for all of it. A slip that its game refuses is another matter: its lines still keep their own pictures.
+- **Status:** IMPLEMENTED with tests; rehearsed on bi6-g's own files, looked at picture by picture. The next film job shows it.
+
+## 31 December 2026, 02:15 · A page on which nothing moves does no work
+
+- **Seen first in Astra's Kaam 27 and 29** (a demo at 13.9 pictures a second that drew without end), then looked for in our own pages, and it was there too: BIE's film, its notes and its game drew their world again at every tick, though nothing in it moved.
+- **Measured (1480 × 924 at 2×, this machine, no graphics card; main-thread time in 5 s of an open page nobody touches):** notes of 11.6 part c 5.05 s → 0.10 s; the film before it is played 5.05 s → 0.78 s, after twenty seconds 0.02 s; the chain game while it waits 85 % → 26 % after twelve seconds → 3 % after a minute. A played film and a played game are as they were.
+- **Changed:** `ghatna_film.js` `wahi` (is what stands on this canvas that very picture: the same moment and size, the eye at rest, no letters come in since, nobody else's picture on the canvas); the notes and the film ask it before they draw. The film player (`aglaTick`) lets what flows go on for twenty seconds after a stop, then rests; the game breathes at a third of the pictures after twelve seconds and stands after a minute. Each wakes at once at a touch, a key, a run, another line. `tests/test_aaram.py`.
+- **Status:** IMPLEMENTED with tests. Not measured on Navin's tablet or laptop; what is expected there is a cooler tablet and a longer battery, not a faster film.
+
+## 31 December 2026, 01:55 · Film 11.6 V2 comes back from the studio (job bi6-g), and what only its own picture showed
+
+- **Run:** job bi6-g, film 11.6 part c, 30 lines, 24.9 minutes, ₹0; Claude writer, Codex painter. Every place of its form is met (0 gaps).
+- **Measured against V1 (bi5-a):** the plan 3.1 minutes for 7.4, its input 0.45 million tokens for 2.6 million (PR #668's short order); the places of the one picture 8.8 minutes for 2.5: the maker traced a rail in 22 points by hand. That step is what one look (`ek_nazar`, PR #687) takes away. The MP4 again 8 minutes.
+- **What was wrong, seen by Claude before Navin was sent anything:** with the motor off the car flew through the air. The rehearsal had been played on V1's picture; BIE's new one has the car on the first peak and a map that names no chain, so the law of energy was not used and the car was slid from place to place. A rehearsal on an old picture proves the code, not the picture.
+- **Closed, for every such picture:** the climb to a peak higher than the one before is what is pulled, named or not; a car the picture shows up on the peak comes to stand in the dip; it leans as the picture has it (it leaned twice) (`patri`). TG-80.
+- **Closed too:** "P700 poora" stood over a seat with a plus for two seconds into the next line (TG-78); light fell on a seat that had lost its electron when an old event was told again (TG-79); a seat filled and emptied in one moment kept the plus of the one before; the dark plate of the subtitle stood empty while the learner thinks; no exam star in a told world.
+- **Checked** by playing the job's own files again through the whole film stage (`resume_from`, nothing asked): let go 46 % below the picture's top the car turns back at 55 %, lower than where it began, comes to stand in the dip, and is then pulled to the peak at 15 %. The film is made again by BIE from the same run.
+
+## 31 December 2026, 01:50 · A thing to turn, open and cut (Astra's Kaam 29)
+
+- **What it is:** an engine that builds a thing from its measures and joints and lets a child turn, open and cut it. Its own checks were run again here: the same bytes.
+- **The finding that matters, its own:** on twelve questions about a hand pump the best two pictures answered 9, the open and turning model 12, and four well-chosen still pictures 12 as well.
+- **Tried with three things of ours** (a bicycle bell, an eye, a stone arch): looks and cuts right in all three; opened as written in none (every shape but an upright turned one is a box to it, and the bell's hollow dome "struck" the box of a cog inside it), while the screen said that all parts were apart. Of ten faults of meaning (a nut in the air, a cell ten times too large) it named none; of five of form, five.
+- **Navin has it as: half passed.** None of its code is in BIE. **Taken as a way:** which two to four views of a picture answer all that is asked, chosen by counting what is seen; two moments side by side; a cut drawing from measures.
+- **Found in BIE by it:** the film's player, the notes and the games draw a new frame at every tick even when nothing moves. On a phone that is heat for nothing. To be closed.
+
 ## 31 December 2026, 01:00 · A heading's pictures, ordered once for all its films (`chitra_suchi`)
 
 - **Counted first:** the five films of 11.7.2 stand in 21 worlds and use them 39 times; the shop is in all five. Each film ordered its own, so that is 39 pictures, and the shop another shop every time.

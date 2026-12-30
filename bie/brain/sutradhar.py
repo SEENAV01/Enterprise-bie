@@ -134,9 +134,10 @@ def _kami(slip: dict) -> int:
 
 
 def tasveer_chahiye(slip: dict) -> bool:
-    """Does any of its worlds wait for a picture of its own?"""
-    khel = (slip.get("summary") or {}).get("khel") or {}
-    return any(khel.get(k) for k in ("dhaara", "jaal", "pehchaan", "sharir"))
+    """Does any of its worlds wait for a picture of its own, a game's or one that all the heading's films share (``chitra_suchi``)?"""
+    summary = slip.get("summary") or {}
+    khel = summary.get("khel") or {}
+    return any(khel.get(k) for k in ("dhaara", "jaal", "pehchaan", "sharir")) or bool((summary.get("chitra") or {}).get("pictures"))
 
 
 def _job(chapter: dict, step: str, unit: str, taken: set, **more) -> dict:
@@ -185,19 +186,19 @@ def ek(chapter: dict, haal: Haal, unit: str, bindu: list, taken: set) -> list:
         if aage("slip", unit, slip, bad, videos=",".join([unit, "khel", *[b.rsplit("-", 1)[-1] for b in bindu]]), effort="low", chhaya=soch["run"], **base):
             return baaki(("tasveer", "film"), parts)
         last = slip
-        if tasveer_chahiye(slip):
-            pic, bad = haal.tasveer(unit, slip)
-            if aage("tasveer", unit, pic, bad, from_run=slip["run"]):
-                return baaki(("film",), parts)
-            last = pic
+    if tasveer_chahiye(last):
+        pic, bad = haal.tasveer(unit, last)
+        if aage("tasveer", unit, pic, bad, from_run=last["run"]):
+            return baaki(("film",), parts)
+        last = pic
     for v in parts:
-        aage("film", v, *haal.mila("film", v, {"from_run": script, "chhaya": last["run"]}), videos=v, chhaya=last["run"], **FILM, **base)
+        aage("film", v, *haal.mila("film", v, {"from_run": script, "chhaya": last["run"]}), videos=v, chhaya=last["run"], **FILM, **({"mp4": True} if v in (chapter.get("mp4") or ()) else {}), **base)
     return rows
 
 
 def agle(chapter: dict, runs: list, *, bindu=None, taken=(), chal=(), phir=()) -> dict:
     """What can be laid now. ``chapter``: {"naam": a short name for its jobs, "script": the run its script is in, "naksha": the run its map is in, "runs": where the runs lie, "course", "language", "units": its headings
-    in order, "films"?: {unit: its films' names, where they are known before its form is}, "haan": {unit: the last step he has said yes to}}. ``bindu``(run, unit): the teaching points of a form that have a game. ``taken``: job ids that are used. ``chal``: jobs that wait or run now. ``phir``: runs that
+    in order, "films"?: {unit: its films' names, where they are known before its form is}, "haan": {unit: the last step he has said yes to}, "mp4"?: the films of which he wants an MP4 too}. ``bindu``(run, unit): the teaching points of a form that have a game. ``taken``: job ids that are used. ``chal``: jobs that wait or run now. ``phir``: runs that
     came back for a cause that has been mended since: they count as if they had not been.
     {"jobs": those with his yes, one for each belt that is free, "rows": every step still to be done, "poore": the units that are done, "haan_chahiye": the units that could go on and have no yes}."""
     haal, taken = Haal(chapter, runs, phir), {r["job"].get("id") for r in runs} | set(taken) | {j.get("id") for j in chal}
@@ -227,15 +228,16 @@ def agle(chapter: dict, runs: list, *, bindu=None, taken=(), chal=(), phir=()) -
     return {"schema": SCHEMA, "jobs": jobs, "rows": rows, "poore": poore, "haan_chahiye": bina}
 
 
-FILM = {"form": "code", "review": False, "mp4": True}      # how a film is asked for: its lines' form by code, no second look by an AI
+FILM = {"form": "code", "review": False}                 # how a film is asked for: its lines' form by code, no second look by an AI. It is its HTML page; an MP4 only of those that chapter["mp4"] names (7.5 of the 22.4 minutes of job bi5-a)
+MP4 = ("render mp4", "watch for mp4", "watch for tall mp4", "mp4", "tall mp4")
 
 
 def minute(runs: list, last: int = 6) -> dict:
     """How long a step takes, that of the form for each of its films: the middle of its last good runs, else what is written above. A film that was asked for in another way (its form written by an AI, a second look) took
-    three times as long and says nothing of these."""
+    three times as long and says nothing of these. The minutes of its MP4 are not counted: it is asked for one here and there."""
     out = {}
     for step in KADAM:
-        took = [float(r["minutes"]) / (max(1, len((r.get("summary") or {}).get("films") or [])) if step == "soch" else 1) for r in runs if kadam_ka(r["job"]) == step and r["status"] in BANA.get(step, ("ok",)) and r.get("minutes")
+        took = [(float(r["minutes"]) - (sum(((r.get("summary") or {}).get("times") or {}).get(x) or 0 for x in MP4) if step == "film" else 0)) / (max(1, len((r.get("summary") or {}).get("films") or [])) if step == "soch" else 1) for r in runs if kadam_ka(r["job"]) == step and r["status"] in BANA.get(step, ("ok",)) and r.get("minutes")
                 and (step != "soch" or (r.get("summary") or {}).get("films")) and (step != "film" or all(r["job"].get(k) == v for k, v in FILM.items()))]
         out[step] = round(statistics.median(took[-last:]), 1) if took else MINUTE[step]
     return out

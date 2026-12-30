@@ -259,6 +259,11 @@ class ASentenceThatIsTouchedRuns(unittest.TestCase):
             q = tab.evaluate("PANNA.seq[PANNA.at()].q")
             end = next(d["chal"][1] for d in self.pal if d["id"] == q["drishya"])
             self.assertAlmostEqual(tab.evaluate("PANNA.ghatna().f"), end, places=2)      # what came of it stands
+            tab.wait_for_function("!GS.hila", timeout=20000)                             # and the page rests (31 December 2026): nothing is drawn while nothing moves
+            drawn = tab.evaluate("async()=>{const P=CanvasRenderingContext2D.prototype,o=P.clearRect;let n=0;P.clearRect=function(...a){n++;return o.apply(this,a);};await new Promise(r=>setTimeout(r,700));P.clearRect=o;return n;}")
+            self.assertEqual(drawn, 0)
+            tab.locator(".chhu").first.click()
+            tab.wait_for_function("PANNA.ghatna().chal", timeout=2000)
             self.assertEqual(wrong, [])
             browser.close()
 
