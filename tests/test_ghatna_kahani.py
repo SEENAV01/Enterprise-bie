@@ -552,6 +552,17 @@ class WordsForAnEyeWithoutEars(unittest.TestCase):
         self.assertTrue(self.k.when[3][0] < a - self.k.shuru < b - self.k.shuru <= self.k.when[3][1] + 0.01)
         self.assertNotIn("f2", [i for r in self.film["nazar"] if r["n"] == 3 for i in r["naam"]])
 
+    def test_on_from_here_leads_down_the_scale_when_the_scale_is_open(self):
+        """11.6 V2, lines 8 to 12: "from here it is easily handed on" was an arrow in the world only; why it is easy (it stands high, and what takes it lies lower) nobody saw. Beside an open scale the way on leads down from its bar."""
+        said = [*LINES[:4], line(5, "Ab energy scale dekho: collector plate se upar hai, yaani electron ke paas yahan zyada energy hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")),
+                line(6, "Aur yahin se electron aasaani se aage diya ja sakta hai.", ("yahin se", "Collector", "chamakna", None, None, "scale par collector ka nishaan chamke"), ("aasaani se aage", "Aage ka teer", "dikhna", None, None, "collector se aage ki or teer"))]
+        film = gf.banao(PARCHI, said)
+        (at, a, b), = film["star"]["aage"]
+        self.assertEqual(at, "jaal")
+        self.assertTrue(film["kahani"].when[5][0] <= a < b <= film["kahani"].when[5][1] + 0.01)
+        self.assertTrue(any(r[0] - 0.5 <= a <= r[1] for r in film["star"]["kab"]))
+        self.assertEqual(self.film.get("star") and self.film["star"]["aage"], [])      # no scale is looked at in this one: the world's own arrow is enough
+
 
 class TheScaleInOneLook(unittest.TestCase):
     """What is held against what, each by its name; a row of steps by its one name; and nothing on it that nobody has placed."""
@@ -751,6 +762,34 @@ class ThePage(unittest.TestCase):
                     self.assertEqual(hits, [], f"{name} at {size}")
                 tab.close()
             browser.close()
+
+    def test_more_energy_up_here_is_seen_as_more(self):
+        """11.6 V2, line 11, "so here the electron has more energy": it was a yellow mark on the axis and two words. How much stands under each height is a column now, tall for the one, lower and pale for the one it was held against."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        film = gf.banao(PARCHI, [line(1, "Ab energy scale par dekho: plate yahan hai, aur collector usse bhi upar.", ("plate", "Plate", "dikhna", None, None, "scale par plate ka nishaan"), ("collector", "Collector", "dikhna", None, None, "scale par collector ka nishaan")),
+                                 line(2, "Collector is scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai.", ("collector", "Collector", "dikhna", None, None, "scale par collector ka nishaan upar")), line(3, "Yeh plate hai.", ("plate", "Plate", "chamakna"))])
+        (t, till, end, way), = film["star"]["sire"]
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab = browser.new_page(viewport={"width": 1280, "height": 720})
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            look = """x => { FILM.jao(x); const c = document.getElementById('duniya'), k = c.width / innerWidth, g = c.getContext('2d'), rows = PACK.film.star.rows.filter(r => !r[0].endsWith('*')), b = FILM.starNaam().bhara.filter(q => q[4] === 3 && q[3] - q[1] === 8), foot = Math.max(...b.map(q => q[3]));
+                return Object.fromEntries(rows.map(r => { const q = b[PACK.film.star.rows.indexOf(r)], p = g.getImageData((q[0] + q[2]) / 2 * k + 6, (Math.max(q[3], foot - 24) + 10) * k, 1, 1).data; return [r[0], [p[0], p[1], p[2]]]; })); }"""
+            before, now = tab.evaluate(look, way - 0.2), tab.evaluate(look, min(till - 0.5, way + 2.4))
+            browser.close()
+        orange = lambda p: p[0] - p[2]                                            # cream has little of it
+        self.assertLess(orange(before["jaal"]), 40)
+        self.assertGreater(orange(now["jaal"]), 90)
+        self.assertGreater(orange(now["jaal"]), orange(now["patti"]))
 
 
 if __name__ == "__main__":

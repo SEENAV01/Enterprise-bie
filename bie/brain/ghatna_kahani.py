@@ -1022,7 +1022,7 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
                     kab.append([round(at, 2), round(max(k.when[n][1] + 0.4, at + 2.4), 2), [], n, then, list(pata)])
     k.pata = pata
     return {"naam": str(star.get("naam") or ""), "of": star.get("of"), "upar": star.get("upar"), "neeche": star.get("neeche"), "upar_bhi": star.get("upar_bhi"), "neeche_bhi": star.get("neeche_bhi"),
-            "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab, "jode": jode, "sire": sire(k, star, kab)}
+            "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab, "jode": jode, "sire": sire(k, star, kab), "aage": aage_star(k, star, levels, kab)}
 
 
 def utra(k: Kahani, i: int, levels: dict) -> list:
@@ -1041,6 +1041,19 @@ def utra(k: Kahani, i: int, levels: dict) -> list:
         elif x in levels and (not way or levels[x] < levels[way[-1]]):
             way.append(x)
     return way if len(way) > 1 else []
+
+
+def aage_star(k: Kahani, star: dict, levels: dict, kab: list) -> list:
+    """"From here it is easily handed on" (11.6 part c, line 12): in the world an arrow points to who comes next; on the scale the way on leads down from its bar, which is why it is easy. [[id of the height, from, till]]."""
+    out = []
+    for ask in k.asks:
+        if ask["kya"] != "teer":
+            continue
+        thing, _, place = ask["kahan"].partition("@")
+        a, b = ask["kab"] - 0.2, k.when[ask["n"]][1]
+        if thing == star.get("of") and place in levels and any(x - 0.5 <= a <= y for x, y, *_ in kab):
+            out.append([place, round(a, 2), round(b, 2)])
+    return out
 
 
 def sire(k: Kahani, star: dict, kab: list) -> list:

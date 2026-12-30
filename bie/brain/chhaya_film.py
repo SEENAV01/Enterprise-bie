@@ -1284,7 +1284,8 @@ class Writer:
         runs, seen = [], {}
         for row in self.rows:
             if runs and norm(runs[-1]["world"]) == norm(row.get("duniya")) and \
-                    sum(len(self.text(r)) for r in runs[-1]["rows"]) + len(self.text(row)) <= 2 * studio_film.MAX_SHOT_CHARS:
+                    (runs[-1]["world"].startswith(APNI[1]) or          # a chain's world is one place in which things go on happening: it is not cut into itself for its length (the ghost of a second view, bi6-g)
+                     sum(len(self.text(r)) for r in runs[-1]["rows"]) + len(self.text(row)) <= 2 * studio_film.MAX_SHOT_CHARS):
                 runs[-1]["rows"].append(row)
             else:
                 runs.append({"world": str(row.get("duniya") or ""), "rows": [row]})
