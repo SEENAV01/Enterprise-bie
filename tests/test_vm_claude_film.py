@@ -1691,6 +1691,23 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             self.assertEqual(laid["worlds"]["Baandh"]["areas"]["upar"]["poly"], [[10, 20], [30, 20], [30, 40]])
             self.assertFalse((tmp / "out2" / "cards").exists())                     # nothing new for the shelf
 
+    def test_a_picture_goes_with_its_world_when_the_shots_have_new_numbers(self):
+        """31 December 2026, in a rehearsal: the film was continued with one shot less, the roller coaster was S2 and no longer S3, and it stood there without its picture; nothing said so."""
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            was = [{"id": "S1", "world": "Jhilli", "by": "game"}, {"id": "S2", "world": "Jhilli", "by": "game"}, {"id": "S3", "world": "Roller coaster"}, {"id": "S4", "world": "Jhilli", "by": "game"}]
+            (work / "shots.json").write_text(json.dumps(was), encoding="utf-8")
+            drawn = {"pictures": [{"id": "rc"}], "shots": {"S3": "rc"}, "states": {"S3": ["rc", "rc-2"]}, "depth": ["S3"]}
+            (work / "pictures.json").write_text(json.dumps(drawn), encoding="utf-8")
+            film = {"shots": [{"id": i, "place": w, "visual": {}, "sentences": [{}] * n} for i, w, n in (("S1", "Jhilli", 14), ("S2", "roller coaster", 3), ("S3", "Jhilli", 13))]}
+            got = vm_claude_film.chitra_shot(work, film, drawn)
+            self.assertEqual((got["shots"], got["states"], got["depth"]), ({"S2": "rc"}, {"S2": ["rc", "rc-2"]}, ["S2"]))
+            self.assertEqual(json.loads((work / "pictures.json").read_text(encoding="utf-8")), got)
+            rows = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+            self.assertEqual([(r["id"], r["lines"][0], r["lines"][-1], r.get("by")) for r in rows], [("S1", 1, 14, "game"), ("S2", 15, 17, None), ("S3", 18, 30, "game")])
+            self.assertIs(vm_claude_film.chitra_shot(work, film, got), got)            # and once more: they are right now, nothing is moved
+            self.assertIs(vm_claude_film.chitra_shot(work, {"shots": film["shots"][:1]}, {"pictures": [], "shots": {}})["pictures"].__class__, list)
+
     def test_form_again_is_a_resumed_code_film_jobs_field(self):
         good = job(resume_from="https://example.org/run", form="code", chhaya="https://example.org/tags", review=False,
                    form_again="S3,S4,S9")

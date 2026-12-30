@@ -1143,7 +1143,19 @@ def yaad(k: Kahani, film: dict) -> list:
         thing = _todo(seats[n]["key"])[0]
         if now.startswith("@") and now != "@" + n and thing in (k.p["jagah"][now[1:]].get("seat") or {}):
             out.append([seats[n]["key"], f"{thing}@{now[1:]}", round(t, 2), round(k.shuru + row[1], 2)])
-    return out
+    # and so whatever else a line tells of once more: "P700 gave its electron away" was said over a picture on which nothing stirred for six seconds (line 19 of the same film). It went over long ago; the ring goes the way it went
+    for i, ask in enumerate(k.asks):
+        got = k.mila.get(i) or {}
+        se, tak = [x for x in ask.get("se") or [] if x[0] == "@"], [x for x in ask.get("tak") or [] if x[0] == "@"]
+        if ask["kya"] != "safar" or not got.get("pehle_se") or not se or not tak or got.get("chalte"):
+            continue
+        thing, a = ask["cheez"], k.shuru + max(got.get("film", ask["kab"]), ask["kab"]) - 0.2
+        b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
+        homes = [next((p[1:] for p in side if thing in (k.p["jagah"].get(p[1:]) or {}).get("seat", {})), None) for side in (se, tak)]
+        went = any(r[0] == se[0] and r[2] <= a for stops in padaav(run).values() for r in stops) and any(r[0] == tak[0] and r[1] <= a for stops in padaav(run).values() for r in stops)
+        if None not in homes and homes[0] != homes[1] and went and b - a > 1.6 and not any(x < b and a < y for _, _, x, y in out):
+            out.append([f"{thing}@{homes[0]}", f"{thing}@{homes[1]}", round(a, 2), round(b, 2)])
+    return sorted(out, key=lambda r: r[2])
 
 
 def kaha(k: Kahani) -> dict:

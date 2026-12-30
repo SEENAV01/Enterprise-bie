@@ -518,6 +518,20 @@ class ToldOnceMore(unittest.TestCase):
         self.assertTrue(x - 0.1 <= since - s < till - s <= y + 1.0)
         self.assertEqual(gk_.dikhao(self.k, {**self.film, "star": None})["yaad"], [])
 
+    def test_a_going_over_that_is_told_once_more_is_shown_as_a_ring_and_not_done_again(self):
+        """Line 19 of the same film: "P700 gave its electron away, so a place is empty in it" was said for six seconds over a picture on which nothing stirred: it had gone long ago, and it cannot go twice."""
+        said = [*LINES[:4], line(5, "Ab socho, plate ne apna ek electron de diya, toh uski ek jagah khaali ho gayi hai, yeh yaad rakho.", ("ek electron de diya", "Electron", "aana-jaana", "Plate", "Collector", "electron plate se collector ki or jaata dikhe"))]
+        film = gf.banao(PARCHI, said)
+        k = film["kahani"]
+        i, ask = next((i, a) for i, a in enumerate(k.asks) if a["n"] == 4 and a["kya"] == "safar")
+        if not k.mila[i].get("pehle_se"):
+            self.skipTest("the world had another electron to send")
+        (a, b, since, till), = gk_.dikhao(k, film)["yaad"]
+        self.assertEqual((a, b), ("e⁻@patti", "e⁻@jaal"))
+        self.assertTrue(k.when[4][0] <= since - k.shuru + 0.21 and till - k.shuru <= k.when[4][1] + 0.01 and till - since > 1.6)
+        first = next(i for i, a in enumerate(k.asks) if a["n"] < 4 and a["kya"] in ("safar", "josh"))
+        self.assertFalse(k.mila[first].get("pehle_se"))                                # and where it goes for the first time it is seen itself, with no ring
+
 
 class WordsForAnEyeWithoutEars(unittest.TestCase):
     """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
