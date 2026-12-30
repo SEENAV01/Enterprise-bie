@@ -105,6 +105,26 @@ def _uri(image, kind: str = "JPEG", size=(1600, 900)) -> str:
     return f"data:image/{kind.lower()};base64," + base64.b64encode(box.getvalue()).decode()
 
 
+def bina_kinara(image):
+    """The picture without the thin pale line that its maker sometimes leaves along an edge: laid out on a whole screen it is seen."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(image).astype(int)
+    pale = lambda line, inner: line.min(axis=1).mean() > 232 and np.abs(line - inner).mean() > 14
+    h, w = a.shape[:2]
+    cut = [0, 0, w, h]
+    for k in range(1, 5):
+        if pale(a[:, k - 1], a[:, 8]):
+            cut[0] = k + 1
+        if pale(a[k - 1], a[8]):
+            cut[1] = k + 1
+        if pale(a[:, w - k], a[:, w - 9]):
+            cut[2] = w - k - 1
+        if pale(a[h - k], a[h - 9]):
+            cut[3] = h - k - 1
+    return image if cut == [0, 0, w, h] else image.crop(cut).resize((w, h), Image.LANCZOS)
+
+
 def _gher(points: list) -> list:
     """The outline round all these points (their hull), for a thing of several pieces."""
     pts = sorted({(float(x), float(y)) for x, y in points})
@@ -130,7 +150,12 @@ def duniya(sid: str, seen: dict, image, areas, dibbe: dict | None = None) -> dic
     at = {n: list(p[0]) if n in many else list(p) for n, p in seen.items()}
     found = areas(image, {**at, **{f"{n}#{i}": list(q) for n, p in many.items() for i, q in enumerate(p[1:], 1)}}, **({"dibbe": {n: b for n, b in dibbe.items() if n not in many}} if dibbe else {}))
     for n, p in many.items():
-        parts = [found.pop(k) for k in [n, *[f"{n}#{i}" for i in range(1, len(p))]] if k in found]
+        got = {k: found.pop(k, None) for k in [n, *[f"{n}#{i}" for i in range(1, len(p))]]}
+        parts = [a for a in got.values() if a]
+        wide, high = (sorted(a["box"][k + 2] - a["box"][k] for a in parts)[len(parts) // 2] / 2 for k in (0, 1)) if parts else (0, 0)
+        for (x, y), a in zip(p, got.values()):           # a piece that was pointed at and not cut stands where it was pointed at, as large as its like (job bi2-g: the third bead of a chain)
+            if not a and parts and wide * high < 60:
+                parts.append({"poly": [[x - wide, y], [x, y - high], [x + wide, y], [x, y + high]], "box": [x - wide, y - high, x + wide, y + high], "share": 0, "by": ""})
         if parts:
             poly = _gher([q for a in parts for q in a["poly"]])
             xs, ys = [q[0] for q in poly], [q[1] for q in poly]
@@ -151,7 +176,7 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
         if not path:
             found = found or ["no picture came"]         # the first one's fault is still what is wrong
             continue
-        image = Image.open(path).convert("RGB")
+        image = bina_kinara(Image.open(path).convert("RGB"))
         seen = point(path, kind.jagahen(slip)) or {}
         world = duniya(sid, {n: p for n, p in seen.items() if n in kind.jagahen(slip) and p}, image, areas, {n: b for n, b in (seen.get(DIBBE) or {}).items() if n in kind.jagahen(slip)})
         found = kind.tasveer_jaanch(slip, world)

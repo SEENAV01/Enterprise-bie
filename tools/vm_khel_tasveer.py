@@ -30,7 +30,7 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["places"
 POOCHHO = """The picture is attached. For each name below give one point that lies well inside that very thing, far from its edge and on no other thing that stands
 before it: x and y in percent of the picture's width and height, from the top left. seen is false when the thing is not in the picture. For a
 hollow or open thing (a tube, a mouth of a furnace, a room) the point is in its empty inside. more is [] unless the thing is a row or a group of separate
-pieces (beads in a row, two halves with a gap): then one point in the middle of each other piece, five at the most. box is
+pieces (beads in a row, two halves with a gap) or an open place that what stands before it cuts into pieces: then one point in the middle of each other piece, five at the most. box is
 [left, top, right, bottom] in percent: the smallest upright box round the whole of that one thing as it is seen, without what lies on it or beside it; [] for an open place or a
 ground that has no body of its own, and for a row of pieces. Names, each with how it was ordered:
 {names}"""
