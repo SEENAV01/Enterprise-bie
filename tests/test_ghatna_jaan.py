@@ -246,7 +246,7 @@ class TheSlip(unittest.TestCase):
             self.assertEqual(dp.dekho(slip), [])
             naksha = {"picture": "p", "at": {"n": [50, 85], "u": [50, 15], "b": [20, 50], "c": [70, 40], "k": [45, 45], "Pahiya": [70, 60]},
                       "areas": {"n": _box(1, 72, 99, 98), "u": _box(1, 2, 99, 40), "b": _box(14, 38, 26, 74), "c": _box(62, 20, 78, 74), "k": _box(40, 38, 50, 52), "Pahiya": _box(64, 52, 76, 68)}}
-            game = gk.banao(slip, kitne=2)
+            game = gk.banao(slip, kitne=2, seedhi=False)
             game["manch"] = gk.manch(game, naksha)
             wheel = [64, 52 * .5625, 12, 16 * .5625]
             game["manch"]["ghoom"] = {"f2": [{"box": wheel, "n": 6, "phere": 3, "chitra": "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="}]}

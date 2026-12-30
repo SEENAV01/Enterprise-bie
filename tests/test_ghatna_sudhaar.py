@@ -305,7 +305,7 @@ class TwoWays(unittest.TestCase):
     """"Paani tootne wala raasta aur PQ–b6f wala raasta alag dikhao, phir poocho kaunsa ruka": the slip's own two ways."""
     def test_the_tour_goes_with_the_thing_and_the_diary_says_which_way_stops_first(self):
         self.assertEqual(dp.dekho(DO_RAASTE), [])
-        game = gk.banao(DO_RAASTE, kitne=2)
+        game = gk.banao(DO_RAASTE, kitne=2, seedhi=False)
         k = next(k for k in game["kadam"] if k["kism"] == "raaste")
         tour = [b["bol"] for b in game["kadam"][0]["safar"]]
         self.assertEqual(tour[:4], [s for r in DO_RAASTE["raaste"] for s in r["bol"]])

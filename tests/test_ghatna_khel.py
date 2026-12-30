@@ -159,7 +159,7 @@ class AHandInTheWorld(unittest.TestCase):
     """One thing put in or taken out, the shut part staying shut: does the child know what the one that stands is waiting for, and where?"""
 
     def ask(self, slip):
-        got = [k for k in gk.banao(slip, kitne=2)["kadam"] if k["kism"] == "haath"]
+        got = [k for k in gk.banao(slip, kitne=2, seedhi=False)["kadam"] if k["kism"] == "haath"]
         self.assertEqual(len(got), 1, slip["naam"])
         return got[0]
 
@@ -260,7 +260,7 @@ class TheStringOfWhy(unittest.TestCase):
 class TheAsks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.game = gk.banao(LAMBI)
+        cls.game = gk.banao(LAMBI, seedhi=False)
 
     def test_a_closer_look_never_speaks_over_a_clock_that_stands(self):
         """"O₂ se 2 H₂O bane" was said while nothing went on: its seconds were made for a slower turn."""

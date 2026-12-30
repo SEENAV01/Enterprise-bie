@@ -34,7 +34,7 @@ class ARing(unittest.TestCase):
 
     def test_both_answers_are_right_and_the_story_tells_both(self):
         for there, seats in (((1, 1, 1), (2, 2, 2)), ((2, 0, 1), (2, 2, 2)), ((2, 1, 1), (2, 2, 2)), ((2, 1, 1), (2, 2, 3))):
-            game = gk.banao(ring(there, seats), kitne=3)
+            game = gk.banao(ring(there, seats), kitne=3, seedhi=False)
             self.assertEqual(gk.andhe(game["kadam"]), [])
             self.assertGreaterEqual(sum(k["kism"] == "kaise" for k in game["kadam"]), 1)      # there is something to choose
             two = [(k, f) for k in game["kadam"] for f, v in (k.get("haal") or {}).items() if len(v) > 1]

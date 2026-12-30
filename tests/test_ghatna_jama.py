@@ -50,7 +50,7 @@ class ACycleIsAskedOf(unittest.TestCase):
         said = " ".join(b["bol"] for b in self.step["kyun"]["badhega"]["@kyari"])
         self.assertRegex(said, "Kyari mein paudhe Maali se aate hain, aur aage Dhoop le jaati hai. Lekin Dhoop band hai. .*Isliye yahan 12 paudhe jama ho gaye")
         said = " ".join(b["bol"] for b in self.step["kyun"]["ghatega"]["@tokri"])
-        self.assertRegex(said, "Naya beej banane ka kaam Beej nikalne wala ka hai. Use phal chahiye, aur Dhoop band hone se woh ab nahi mil raha")
+        self.assertRegex(said, "Naya beej banane ka kaam Beej nikalne wale ka hai. Use phal chahiye, aur Dhoop band hone se woh ab nahi mil raha")
 
     def test_who_touches_any_two_places_is_not_right_often(self):
         n = len(self.step["jagahen"])
