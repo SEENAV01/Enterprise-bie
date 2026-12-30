@@ -191,5 +191,77 @@ class InTheBrowser(unittest.TestCase):
         self.assertEqual((faults, asked), ([], []))
 
 
+
+class ASentenceThatIsTouchedRuns(unittest.TestCase):
+    """The notes read on a told film's own world (30 December 2026, after Astra's task 25): the world beside the page is the film's, and code says which sentence may be touched. Our own light meter, of no book."""
+
+    @classmethod
+    def setUpClass(cls):
+        from bie.brain import ghatna_film as gf
+        from tests.test_ghatna_kahani import LINES, NAKSHA, PARCHI
+        cls.gf, cls.parchi, cls.naksha = gf, PARCHI, NAKSHA
+        cls.film = gf.banao(PARCHI, LINES)
+        cls.pal = kp.drishya_ghatna(cls.film)
+        cls.baatein = [{"point": "p1", "shart": "Roshni padti rahe.", "notes": [{"khaana": "seedhi baat", "kya": "Photocell mein ek plate aur ek collector hai."}, {"khaana": "doubt", "kya": "Plate khaali kyun nahi rehti? Wahi electron ghoom kar wapas plate par aata hai."}],
+                        "kyun": [{"n": 3, "baat": "Roshni ki energy se plate ka electron excite hota hai."}, {"n": 4, "baat": "Collector excited electron ko apni taraf le leta hai."}],
+                        "galat": [{"n": 4, "soch": "Electron plate par hi rehta hai.", "sach": "Collector use le leta hai."}, {"n": 5, "soch": "Collector plate se neeche hai.", "sach": "Energy scale par collector upar hai."}]}]
+        cls.p = kp.chhune(kp.panna_soch(cls.baatein, cls.pal, heading="p", sawaal="Khaali jagah kaun bharta hai?"))
+        cls.said = {q["text"]: q for r in cls.p["rows"] for q in r["lines"]}
+
+    def test_each_line_has_its_moment_and_only_what_happens_can_run(self):
+        self.assertEqual([d["id"] for d in self.pal], [f"g:{n}" for n in range(1, 10)])
+        runs = {d["id"] for d in self.pal if d["chal"]}
+        self.assertEqual(runs, {"g:3", "g:4", "g:8", "g:9"})          # where the light excites, where it goes over, where it comes back, and again and again
+        for d in self.pal:
+            if d["chal"]:
+                self.assertGreater(d["chal"][1] - d["chal"][0], 2.0)  # how it stood, how it changes, what came of it
+
+    def test_code_says_which_may_be_touched_and_why_the_others_may_not(self):
+        self.assertTrue(self.said["Collector use le leta hai."].get("chhuo"))      # where people go wrong comes first
+        self.assertTrue(self.said["Roshni ki energy se plate ka electron excite hota hai."].get("chhuo"))
+        self.assertEqual(self.said["Collector excited electron ko apni taraf le leta hai."]["kyun_nahi"], "yahi baat doosre vaakya par chalti hai")
+        self.assertEqual(self.said["Electron plate par hi rehta hai."]["kyun_nahi"], "yeh sawaal ya galat soch hai: jawab yahin na khule")
+        self.assertEqual(self.said["Energy scale par collector upar hai."]["kyun_nahi"], "is vaakya mein kuchh badalta nahi")
+        self.assertEqual(self.said["Wahi electron ghoom kar wapas plate par aata hai."]["kyun_nahi"], "is baat ke 2 vaakya pehle se chalte hain")
+        self.assertEqual(sum(bool(q.get("chhuo")) for q in self.said.values()), kp.HADD)
+
+    def test_a_world_that_runs_by_itself_has_no_line_to_touch(self):
+        with self.assertRaises(kp.PannaError):
+            kp.drishya_ghatna({k: v for k, v in self.film.items() if k != "kahani"})
+
+    def test_a_finger_runs_it_and_the_reading_stays_where_it_was(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        text = kp.page(self.p, title="p", ghatna={"parchi": self.parchi, "film": self.film, "world": self.naksha, "tasveer": "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode()})
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            (Path(tmp) / "p.html").write_text(text, encoding="utf-8")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                  # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab, wrong = browser.new_page(viewport={"width": 1280, "height": 800}), []
+            tab.on("pageerror", lambda e: wrong.append(str(e)))
+            tab.goto((Path(tmp) / "p.html").as_uri())
+            tab.wait_for_function("PANNA.ghatna() && PANNA.ghatna().ho")
+            self.assertEqual(tab.locator(".chhu").count(), kp.HADD)
+            tab.locator(".chhu").first.click()
+            here = tab.evaluate("PANNA.at()")
+            tab.wait_for_function("PANNA.ghatna().chal")
+            tab.wait_for_function("!PANNA.ghatna().chal", timeout=20000)
+            self.assertEqual(tab.evaluate("PANNA.at()"), here)
+            q = tab.evaluate("PANNA.seq[PANNA.at()].q")
+            end = next(d["chal"][1] for d in self.pal if d["id"] == q["drishya"])
+            self.assertAlmostEqual(tab.evaluate("PANNA.ghatna().f"), end, places=2)      # what came of it stands
+            self.assertEqual(wrong, [])
+            browser.close()
+
+
 if __name__ == "__main__":
     unittest.main()
