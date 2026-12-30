@@ -155,10 +155,15 @@ def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int
         tries.sort(key=far)
         room = max(60, int(len(tries) * min(1.0, kitne * (3.4 * r) ** 2 * khula / max(place.rakba, 1e-6))))
         tries = tries[:room]
+    start = (near or [(place.x, place.y)])[0]              # the first one nearest to its gates, and each next the farthest from all that lie there
+    apart = [-math.hypot(x - start[0], y - start[1]) for x, y in tries]
     while len(spots) < kitne and tries:
-        x, y = max(tries, key=lambda p: min([math.hypot(p[0] - q[0], p[1] - q[1]) for q in spots] or [-math.hypot(p[0] - (near or [(place.x, place.y)])[0][0], p[1] - (near or [(place.x, place.y)])[0][1])]))
-        if spots and min(math.hypot(x - q[0], y - q[1]) for q in spots) < 2.05 * r:
+        k = max(range(len(tries)), key=apart.__getitem__)
+        if spots and apart[k] < 2.05 * r:
             break
+        x, y = tries[k]
+        new = [math.hypot(p[0] - x, p[1] - y) for p in tries]
+        apart = list(map(min, apart, new)) if spots else new
         spots.append((x, y))
     return spots
 

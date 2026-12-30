@@ -365,7 +365,7 @@ def safar(p: dict, model: dict, run) -> list:
 def andar(p: dict, model: dict, run) -> list:
     """Each part at its work, from near and slowly: the light that falls on it, what it takes in, how that breaks or joins, what is thrown up and who catches it, what turns (Navin, 30 December
     2026: "light padi, electron activate hoke uchhalne ka effect, acceptor ka pakadna, ATPase ka ADP plus Pi ko pakadna, uski dandi ghumate"). Beats as of the tour; only of parts at which
-    something becomes something else, or which light works, or which turn."""
+    something becomes something else, or which light works, or which turn. ``dekho``: "f4%" is the wheel of f4, "f4^" where it does its work."""
     b, rows, out = Bol(p, model), {h["naam"]: h for h in p["hisse"]}, []
     thing, big = lambda k: ghatna._todo(k)[0], lambda s: s[:1].upper() + s[1:]
     said = lambda row: " aur ".join([", ".join(x[:-1]), x[-1]] if len(x := [f"{n} {b.bahut(k)}" if n > 1 else b.cheez(k) for k, n in row]) > 1 else x)
@@ -384,17 +384,17 @@ def andar(p: dict, model: dict, run) -> list:
         e = turns[min(1, len(turns) - 1)]
         fresh = {k for k, _ in new}
         first = min((q[2] for q in e["bana"] if q[1] in fresh), default=e["t1"])
-        at = e["t0"]
-        def beat(bol, se, tak, der, more=(), nag=()):
-            out.append({"bol": bol, "se": round(se, 2), "tak": round(max(se, tak), 2), "der": der, "dekho": [h["id"], *more], "teer": None, "nishan": [], "nag": list(nag), "paas": True, "raasta": f"Paas se dekho: {h['naam']}"})
-        beat((f"{big(b.se(h['id']))} par light padi. " if light else "") + f"{big(b.se(h['id']))} ne {said(list(left.items()))} {'liye' if sum(left.values()) > 1 else b.ling(next(iter(left)))['liya']}.", at, at + 0.8, 4.2)
+        at, liya, ghoomi = e["t0"], *((0.4 * (first - e["t0"]), 0.74 * (first - e["t0"])) if wheel else (0.8, 0.0))      # the same shares as in ghatna_sukshm.js (``chakra``)
+        def beat(bol, se, tak, der, more=(), nag=(), kahan=None):
+            out.append({"bol": bol, "se": round(se, 2), "tak": round(max(se, tak), 2), "der": der, "dekho": [kahan or h["id"], *more], "teer": None, "nishan": [], "nag": list(nag), "paas": True, "raasta": f"Paas se dekho: {h['naam']}"})
+        beat((f"{big(b.se(h['id']))} par light padi. " if light else "") + f"{big(b.se(h['id']))} ne {said(list(left.items()))} {'liye' if sum(left.values()) > 1 else b.ling(next(iter(left)))['liya']}.", at, at + liya, 4.2)
         many, count = sum(n for _, n in gone) > 1, sum(n for _, n in new)
         became = f"{'Bane' if count > 1 else 'Bana' if new and b.ling(new[0][0])['a'] == 'a' else 'Bani'}: {said(new)}." if new else ""
         if wheel:                                                    # first what goes through turns it; by that turning the rest is joined
             goes, part = next((k for k in left if thing(k) in {thing(z) for z in right}), None), wheel[-1]
-            beat(f"{big(b.cheez(goes))} {row.get('dwar') or 'iske andar'} se guzre, aur {part} ghoomi." if goes else f"{big(part)} ghoomi.", at + 0.8, at + 0.42 * (first - at), 4.6)
+            beat(f"{big(b.cheez(goes))} {row.get('dwar') or 'iske andar'} se guzre, aur {part} ghoomi." if goes else f"{big(part)} ghoomi.", at + liya, at + ghoomi, 5.6, kahan=h["id"] + "%")
             if gone and new:
-                beat(f"Isi ghoomne ki energy se {said(gone)} {'jud gaye' if many else 'badal gaya'}. {became}", at + 0.42 * (first - at), first, 5.2)
+                beat(f"Isi ghoomne ki energy se {said(gone)} {'jud gaye' if many else 'badal gaya'}. {became}", at + ghoomi, first, 5.2, kahan=h["id"] + "^")
         elif gone and new:
             end = min(at + 1.95, first - 0.05)
             if row.get("kam_zyada"):                                 # some of its atoms come from what this lesson does not show: it is not said to be all of it

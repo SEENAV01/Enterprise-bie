@@ -197,7 +197,8 @@ window.JAAN = PACK => {
     if (band) return {bhaav: 'so'};
     const w = K.kaam(h.id, t), b = h.boli || {}, r = K.ruk && K.ruk(h.id, t);
     const evs = K.kaamF[h.id] || []; let e = null; for (const x of evs) if (x.t0 <= t) e = x; else break;
-    if (w && !(e && e.ruki && t > e.ruki[0] && t < e.ruki[1])) { const s = window.Kaal.chala(w.e, t); return s < AATE ? {bhaav: 'hairan', kaho: b.liya, se: w.e.t0} : {bhaav: w.u > .72 ? 'khush' : 'josh', kaho: w.u > .72 ? b.diya : s < AATE + JAATE ? b.liya : b.karta || b.liya, se: w.e.t0 + (w.u > .72 ? 9 : s < AATE + JAATE ? 0 : 5)}; }
+    if (w && !(e && e.ruki && t > e.ruki[0] && t < e.ruki[1])) { const s = window.Kaal.chala(w.e, t), was = new Set(w.e.liya.map(q => q[0])), naya = Math.min(...w.e.bana.filter(q => !was.has(q[0])).map(q => q[2] - w.e.t0)), ho = w.u > .72 && (naya === Infinity || s >= naya - .03);      // "ATP taiyaar!" is not said before there is one
+      return s < AATE ? {bhaav: 'hairan', kaho: b.liya, se: w.e.t0} : {bhaav: ho ? 'khush' : 'josh', kaho: ho ? b.diya : s < AATE + JAATE ? b.liya : b.karta || b.liya, se: w.e.t0 + (ho ? 9 : s < AATE + JAATE ? 0 : 5)}; }
     if (r) { if (chup) return {bhaav: 'aam'}; const der = t - r.a, why = (r.why || [])[0], said = why && (b[why[0] === 'bhara' ? 'bhara' : 'khaali'] || {})[why[1]]; return {bhaav: der < 1.1 ? 'aam' : der < 1.9 ? 'hairan' : der > 8 ? 'udaas' : 'pareshan', kaho: der > 1.3 ? said : null, se: r.a, dukh: true}; }
     return e && t < e.t1 + .9 ? {bhaav: 'khush', kaho: b.diya, se: e.t1} : {bhaav: 'aam'};
   }

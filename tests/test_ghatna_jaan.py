@@ -220,6 +220,39 @@ class TheSlip(unittest.TestCase):
         alive["hisse"][1]["ghoomta"] = ["Pahiya"]
         self.assertIn("ghoomta:", said(alive))
 
+    def test_the_wheel_turns_by_what_goes_through_it_while_that_is_said(self):
+        """"Uski wo jo dandi ghumate the H⁺ ke flow hone se, usme ek asli pan lagna": in the page he had then, the clock stood still under "aur dandi ghoomi"."""
+        import tempfile
+        from test_ghatna_sudhaar import _box
+        for kitne in (1, 2):                                          # one by one, and two behind each other
+            slip = {"schema": dp.SCHEMA, "point": "p", "naam": "Chakki", "cheez": {"H⁺": {}, "ADP": {}, "Pi": {}, "ATP": {}, "kaam": {}},
+                    "jagah": {"neeche": {"naam": "Neeche", "kahan": "n", "hai": {"H⁺": 6}}, "upar": {"naam": "Upar", "kahan": "u", "hai": {"H⁺": 4, "ADP": 5, "Pi": 5, "ATP": 0}}, "bahar": {"hai": {"kaam": 0}}},
+                    "hisse": [{"naam": "Bhejne wala", "kahan": "b", "leta": {"H⁺@upar": kitne}, "deta": {"H⁺@neeche": kitne}, "srot": "ours"},
+                              {"naam": "Chakki", "kahan": "c", "ghoomta": ["Pahiya"], "dwar": "Pahiya", "leta": {"H⁺@neeche": kitne, "ADP@upar": 1, "Pi@upar": 1}, "deta": {"H⁺@upar": kitne, "ATP@upar": 1}, "srot": "ours"},
+                              {"naam": "Kharch wala", "kahan": "k", "leta": {"ATP@upar": 1}, "deta": {"kaam@bahar": 1}, "srot": "ours"}],
+                    "sach": [{"kya": "kaam@bahar", "hota": "badhta", "srot": "ours"}], "ruke": [{"band": "Bhejne wala", "ruka": ["Chakki", "Kharch wala"], "srot": "ours"}]}
+            self.assertEqual(dp.dekho(slip), [])
+            naksha = {"picture": "p", "at": {"n": [50, 85], "u": [50, 15], "b": [20, 50], "c": [70, 40], "k": [45, 45], "Pahiya": [70, 60]},
+                      "areas": {"n": _box(1, 72, 99, 98), "u": _box(1, 2, 99, 40), "b": _box(14, 38, 26, 74), "c": _box(62, 20, 78, 74), "k": _box(40, 38, 50, 52), "Pahiya": _box(64, 52, 76, 68)}}
+            game = gk.banao(slip, kitne=2)
+            game["manch"] = gk.manch(game, naksha)
+            wheel = [64, 52 * .5625, 12, 16 * .5625]
+            game["manch"]["ghoom"] = {"f2": [{"box": wheel, "n": 6, "phere": 3, "chitra": "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="}]}
+            with tempfile.TemporaryDirectory() as box:
+                gk.page([game], {"p": "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="}, Path(box) / "k.html", "namuna")
+                text = (Path(box) / "k.html").read_text(encoding="utf-8")
+            beats = [b for k in game["kadam"] if k["kism"] == "andar" for b in k["safar"] if "Chakki" in b["raasta"]]
+            self.assertEqual([b["dekho"][0] for b in beats], ["f2", "f2%", "f2^"])
+            self.assertTrue(beats[0]["tak"] == beats[1]["se"] < beats[1]["tak"] == beats[2]["se"] < beats[2]["tak"], beats)
+            got = node(text, "const T=" + json.dumps([beats[0]["se"], beats[1]["se"], beats[1]["tak"], beats[2]["tak"]]) + """,g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch,O=t=>({now:t,k:12,x:50,y:28,W:1480,H:924,D:1,marks:[],ank:{},bada:1});M.taiyaar.then(()=>{const K=new Kaal(g.runs[''],g),e=K.kaamF.f2.find(e=>e.t0<=T[1]+.01&&e.t1>T[1]),par=e.bana.filter(r=>e.liya.some(q=>q[0]===r[0])).map(r=>r[0]),h=g.hisse.find(h=>h.id==='f2'),bana=Math.min(...e.bana.filter(r=>!par.includes(r[0])).map(r=>r[2])),out={jaldi:0,ghooma:T.map(t=>J.ghooma(e,t)),y:T.slice(1,3).map(t=>par.map(n=>J.kahan(n,K,t).p[1])),kood:0,kaam:J.kaam('f2')};for(let t=e.t0;t<bana-.05;t+=.05)if(w.JAAN(pack).haal(K,h,t).kaho===h.boli.diya)out.jaldi++;let was=null;for(let t=T[1];t<e.t1+1;t+=.005){const p=par.map(n=>{const s=K.kahan(n,t);return s&&(s.e===e||s.k==='do')?J.kahan(n,K,t).p:null});if(was)p.forEach((q,i)=>{if(q&&was[i])out.kood=Math.max(out.kood,Math.hypot(q[0]-was[i][0],q[1]-was[i][1]))});was=p}console.log(JSON.stringify(out))})""")
+            if got is None:
+                self.skipTest("no node here")
+            self.assertEqual([round(v, 1) for v in got["ghooma"]], [0, 0, 1, 1])                         # all of its turning lies in the beat that speaks of it
+            self.assertTrue(all(y > wheel[1] + wheel[3] for y in got["y"][0]) and all(y < wheel[1] for y in got["y"][1]), got["y"])      # before it all are on the one side, after it on the other
+            self.assertLess(got["kood"], 1.5)
+            self.assertEqual(got["jaldi"], 0)                                                             # and nobody says that it is ready before it is there
+            self.assertFalse(wheel[0] < got["kaam"][0] < wheel[0] + wheel[2] and wheel[1] < got["kaam"][1] < wheel[1] + wheel[3])        # what is made is not made in the wheel
+
     def test_an_arrow_of_the_figure_is_no_part(self):
         """BIE's writer's slip of 11.6.2 (job bi3-c) had three parts, and all three were arrows of the book's figure."""
         bad = self.slip()
