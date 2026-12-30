@@ -29,6 +29,7 @@ LO = {"ujala": 1.3, "chalta": 1.5, "": 0.9}     # s till it has what it takes: t
 RAKHE = {"ujala": 0.9, "chalta": 1.7, "": 1.1}  # s that lie between having it and giving it, at the least: excited, on its way, at its work
 THEHRO = 0.35                                   # s between one turn and the next, that they are two
 AAGE_TAK = 7                                    # so many lines ahead it is looked what is still to be told
+SAAF = 0.9                                      # so much of its own time a way needs to be seen step by step
 DER = 0.75                                      # a thing has come this long after its word is begun
 LAMBA = 4.5                                     # s, at the most, that one is on its way
 ROKO = 8.0                                      # what a turn costs more that undoes what a line has said, or does what a coming line is to tell
@@ -91,7 +92,7 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
     shut = list(shut or [])
     for ask in asks:
         group = [i for i in ask.get("dekho") or [] if i in naam.samooh]
-        ask = {**ask, "dekho": khol(ask.get("dekho")), **({"samooh": group} if group else {})}
+        ask = {**ask, "dekho": khol(ask.get("dekho")), **({"samooh": group} if group else {}), **({"ghera": khol(ask["ghera"])} if ask.get("ghera") else {})}
         said, see = _aam(ask.get("shabd")), _aam(f"{ask.get('dikhe') or ''}")
         line = _aam(lines[ask["n"]]["bol"])
         if ask["kya"] == "band":
@@ -290,15 +291,17 @@ class Kahani:
     def chalao(self, T: float):
         return ghatna.chalao(self.model, kram=self.kram, T=max(0.1, T))
 
-    def tay(self, way: list, ant: float, se: float = 0.0) -> list:
+    def tay(self, way: list, ant: float, se: float = 0.0, tak: float = 0.0) -> list:
         """When each turn of a way begins and ends if the last is to be done at ``ant``: [(what, part, begins, done)], never before all that was told is over, nor before ``se``: the line that tells of it has begun (an
-        answer that sets out in the pause after its question is seen before it is said)."""
+        answer that sets out in the pause after its question is seen before it is said). ``tak``: it may be done as late as this, where it would else have to hurry so that one step of it is not seen (an electron that was
+        excited for a fifth of a second, and 3 s of the line still to come)."""
         need = []
         for i, (kya, f) in enumerate(way):
             d = self.dhang[f]
             need.append((LO[d] if kya == "lo" else (RAKHE[d] if i and way[i - 1] == ("lo", f) else RAKHE[d] * 0.8) + UDA[d], THEHRO if kya == "lo" and i else 0.0))
         whole = sum(a + b for a, b in need)
         start = max(self.khali, se, ant - whole)
+        ant = max(ant, min(tak, start + SAAF * whole))
         k = min(1.0, max(0.55, (ant - start) / whole)) if whole else 1.0
         out, t = [], max(start, ant - whole * k)
         for (kya, f), (long, gap) in zip(way, need):
@@ -654,7 +657,11 @@ class Kahani:
         last = self.asks[saath[-1]] if saath else ask
         ant = s + min(last["kab"] + DER, last["ant"] - 0.05)
         begin = s + self.when[ask["n"]][0]
-        rows = self.tay(way, ant, begin)
+        own = {k for h in self.model["hisse"] if h["id"] in {f for _, f in way} for k in [*h["leta"], *h["deta"]]}
+        baad = [q for j, q in enumerate(self.asks) if j > i and j not in saath and q["n"] == last["n"] and q["kya"] in KARTE]
+        aur = ask["kya"] == "atka" or any(q["kya"] != "haal" or q.get("key") not in own for q in baad)      # the line has more to show after this, and needs its time
+        tak = min([last["ant"] - 0.35, *(q["kab"] for q in baad)])      # and what it says has come of it, has come of it when it says so
+        rows = self.tay(way, ant, begin, 0.0 if aur else s + tak)
         if saath and rows:
             words = [s + self.asks[j]["kab"] for j in (i, *saath)]
             f = way[-1][1]
@@ -919,8 +926,10 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
 
 def sajao(p: dict, model: dict) -> dict:
     """What the drawing of such a world needs whatever is played on it (a film or a game): how each part does its turn, its light and its colour, the bodies of those that go."""
-    from . import pind
+    from . import dhaara_parchi, pind
     how, light = dhang(p, model), ujala(p)
+    inner = {n: name for name, places in dhaara_parchi.bheetar(p).items() for n in places}
+    body = {str(row.get("kahan")): h["id"] for h, row in zip(model["hisse"], p["hisse"]) if row.get("kahan")}
     out = {"dhang": how, "pal": {}, "roshni_cheez": sorted(light), "haalat": {}, "ujala": {}, "chalte": {}}
     for h, row in zip(model["hisse"], p["hisse"]):
         f = h["id"]
@@ -933,6 +942,8 @@ def sajao(p: dict, model: dict) -> dict:
             c = row["chalta"] if isinstance(row["chalta"], dict) else {"jagah": row["chalta"]}
             roop = c.get("roop") if c.get("roop") in pind.ROOP else "protein"
             out["chalte"][f] = {"chitra": pind.chitra(roop, str(c.get("rang") or "blue"), h["naam"]), "r": float(c.get("r") or (2.9 if roop == "protein" else 2.5)), "jagah": c.get("jagah")}
+            ends = [next((q for q in h["leta"] if _todo(q)[0] not in light), None), next(iter(h["deta"]), None)]
+            out["chalte"][f]["bheetar"] = [body.get(inner.get(_todo(q)[1])) if q else None for q in ends]      # the seat it takes from, and the one it gives to, lie inside this part (ghatna_khel.ghaat)
     return out
 
 
@@ -941,8 +952,10 @@ def dikhao(k: Kahani, film: dict) -> dict:
     out = sajao(k.p, k.model)
     out.update({"koshish": k.koshish, "pal": k.pal, "haalat": haalat(k, film["runs"]["r0"]), "samooh": {i: {"naam": str(k.p["samooh"][i[1:]].get("naam") or ""), "hisse": ids} for i, ids in k.samooh.items()}})
     out["kaha"] = kaha(k)
-    for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, and while all are at work
-        row["kab"] = [[round(k.shuru + a["kab"] - 0.3, 2), None] for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]][:1] + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
+    for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
+        # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
+        told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]
+        row["kab"] = [[a, round(max(b + 1.5, a + 2.0), 2)] for a, b in told] + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
     return out
 
 

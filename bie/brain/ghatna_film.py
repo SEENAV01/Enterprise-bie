@@ -197,6 +197,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
         look = sorted(what | se | tak)
+        if what and (se | tak) - what:                               # "the chain's far end": the chain is what is spoken of; whence and whither only help to look
+            row["ghera"] = sorted(what)
         el = anu_ginti.tatva(pal.get("cheez"))
         if el and not what:                                          # "Carbon moti": the atoms of the things this line speaks of, counted where they lie or in the hands that hold them
             spoken = {i[1:] for q in line["pal"] for n in (q.get("cheez"), q.get("tak")) for i in naam.kaun(n) if i[0] == "="} | {i[1:] for i, words in naam.rows if i[0] == "=" and set(words) <= set(text.split())}
@@ -606,7 +608,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
-        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"ghera": ask["ghera"]} if ask["kya"] == "dekho" and ask.get("ghera") else {}), **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
     return out
 
 

@@ -19,6 +19,7 @@ picked); and where the slip says what the source says of a shut part, the diary 
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -1203,8 +1204,41 @@ def manch(game: dict, world: dict | None = None) -> dict:
     if any(h.get("roshni") for h in game["hisse"]):                  # the light comes from above, out of what is clear there
         busy = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q] + [tuple(p) for h in out["hisse"].values() for p in h["poly"]]
         out["suraj"] = max(([x, 7.0] for x in range(32, 66, 2)), key=lambda q: min(8.0, min((((q[0] - x) ** 2 + (q[1] - y) ** 2) ** 0.5 for x, y in busy), default=9.0)) - abs(q[0] - 40) * 0.05)
+    if docks := ghaat(game, out):
+        out["ghaat"] = docks
     _naam_rakho(out, game, places)
     return out
+
+
+GHAAT = 0.62                                    # a carrier that has come to a part's wall lies against it: its middle so many of its own half-breadths off it
+
+
+def ghaat(game: dict, out: dict) -> dict:
+    """{a carrier: [where it stands while it takes, while it gives]} for a seat that lies inside another part: the carrier comes to that part's wall from its own side of it and does not go in; what it holds goes the
+    rest of the way (plastocyanin comes to PS I out of the lumen, and only its electron reaches P700). Till 30 December 2026 it was drawn on the seat itself, in the middle of the protein. None: the seat lies open."""
+    docks = {}
+    for f, c in (game.get("kahani", {}).get("chalte") or {}).items():
+        inner = c.get("bheetar") or [None, None]
+        h = next(h for h in game["hisse"] if h["id"] == f)
+        light = set(game["kahani"].get("roshni_cheez") or [])
+        ends = [next((q for q in h["leta"] if ghatna._todo(q)[0] not in light), None), next(iter(h["deta"]), None)]
+        spots = [out["jagah"][ghatna._todo(q)[1]]["spots"][ghatna._todo(q)[0]][0] if q else None for q in ends]
+        water, away = (out["jagah"].get(c.get("jagah")) or {}).get("poly"), float(c["r"]) * GHAAT
+        rows = []
+        for i, who in enumerate(inner):
+            wall = (out["hisse"].get(who) or {}).get("poly") if who else None
+            if not wall or not water or not spots[i]:
+                rows.append(None)
+                continue
+            bodies = [q["poly"] for q in out["hisse"].values()]
+            free = [(x / 2, y / 2) for x in range(3, 198) for y in range(3, int(2 * dd.UNCHAI) - 3) if abs(x / 2 - spots[i][0]) < 26 and dd._andar(water, x / 2, y / 2) and dd._kinara(wall, x / 2, y / 2) >= away and not any(dd._andar(b, x / 2, y / 2) for b in bodies)]
+            sx, sy = spots[i]
+            ox, oy = spots[1 - i] or spots[i]
+            best = min(free, key=lambda q: math.hypot(q[0] - sx, q[1] - sy) + 0.15 * math.hypot(q[0] - ox, q[1] - oy), default=None)
+            rows.append([round(v, 2) for v in best] if best else None)
+        if any(rows):
+            docks[f] = rows
+    return docks
 
 
 PHERE = 3                                       # of its own pattern a wheel goes on by so many in one turn of its work
@@ -1331,6 +1365,12 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
         x, y = out["suraj"]
         boxes.append((x - 4.4, y - 4.4, x + 4.4, y + 4.4))
     dots = [(x, y, max(0.8, 0.7 * _chaudai(t, game["cheez"][t]["r"])[0] if len(_chaudai(t, 1.0)) > 1 else 0), 4 if j["chhota"] or j["seat"].get(t) else 1) for j in out["jagah"].values() for t, q in j["spots"].items() for x, y in q]      # a seat is counted by an eye: a name on it hides what is asked
+    seat = {f"{t}@{n}": q[0] for n, j in out["jagah"].items() for t, q in j["spots"].items() if q and (j["chhota"] or j["seat"].get(t))}
+    for h in game["hisse"]:                                          # nor on the way that a thing goes in the open within its part, nor where a carrier lies against its wall
+        a, b = [next((seat[k] for k in h[w] if k in seat), None) for w in ("leta", "deta")]
+        if a and b and h["id"] in out["hisse"]:
+            dots += [(a[0] + (b[0] - a[0]) * u / 6, a[1] + (b[1] - a[1]) * u / 6, 0.6, 1) for u in range(1, 6)]
+    dots += [(x, y, float(game["kahani"]["chalte"][f]["r"]), 2) for f, ends in (out.get("ghaat") or {}).items() for x, y in filter(None, ends)]
     def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
@@ -1347,7 +1387,13 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     for f, h in out["hisse"].items():
         xs, ys = [p[0] for p in h["poly"]], [p[1] for p in h["poly"]]
         mid = (min(xs) + max(xs)) / 2
-        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2)])
+        def sir(x):                                                  # its own outline's top and foot at x
+            cut = [a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(h["poly"], h["poly"][1:] + h["poly"][:1]) if min(a[0], b[0]) <= x <= max(a[0], b[0]) and a[0] != b[0]]
+            return (min(cut), max(cut)) if cut else (min(ys), max(ys))
+        shoulders = [(mid + u * (max(xs) - min(xs)), sir(mid + u * (max(xs) - min(xs)))) for u in (-0.3, 0.3, -0.42, 0.42)]
+        c = out["hisse"][f]["c"]
+        away = [o["poly"] for g, o in out["hisse"].items() if g != f and not dd._andar(o["poly"], *c)]                                        # its name never lies on another part ("PS I" was read off the ferredoxin on top of it)
+        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2), *((x, top - 1.4) for x, (top, _) in shoulders), *((x, foot + 1.5) for x, (_, foot) in shoulders)], others=away)
     for name, j in out["jagah"].items():
         pts = [p for q in j["spots"].values() for p in q]
         if j["chhota"] or not j["poly"]:

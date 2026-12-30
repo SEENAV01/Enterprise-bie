@@ -436,6 +436,77 @@ class TheScaleInOneLook(unittest.TestCase):
         self.assertIn("Pakadne wala", [r[1] for r in film["star"]["rows"]])
 
 
+class WhatLiesInsideAPart(unittest.TestCase):
+    """The first picture BIE made with its photosystems cut open (job bi6-e, 30 December 2026): the seats lay inside the parts, and a carrier walked through the wall to them, light went over the acceptor to the
+    pigment, and the name of one part lay on the part on top of it."""
+    def setUp(self):
+        self.slip = deepcopy(PARCHI)
+        self.slip["jagah"]["taar"]["roop"] = "a small terminal inside the Ammeter"
+        self.naksha = deepcopy(NAKSHA)
+        self.naksha["areas"].update({"Hawa": _box(0, 0, 100, 27), "Ammeter": _box(60, 28, 30, 24), "Taar": _box(71, 36, 8, 8)})
+        self.naksha["at"].update({"Hawa": [50, 13], "Ammeter": [66, 46], "Taar": [75, 40]})
+        self.game = gk.duniya(self.slip)
+        self.game["manch"] = gk.manch(self.game, self.naksha)
+
+    def test_a_carrier_comes_to_the_wall_and_not_through_it(self):
+        se, ko = self.game["manch"]["ghaat"]["f2"]
+        self.assertIsNone(se)                                                     # the collector lies open: it stands beside it, as before
+        wall, water = self.game["manch"]["hisse"]["f3"]["poly"], self.game["manch"]["jagah"]["hawa"]["poly"]
+        self.assertTrue(gk.dd._andar(water, *ko))
+        self.assertFalse(gk.dd._andar(wall, *ko))
+        self.assertLess(gk.dd._kinara(wall, *ko), self.game["kahani"]["chalte"]["f2"]["r"])      # it touches it
+        self.assertNotIn("ghaat", gk.manch(gk.duniya(PARCHI), NAKSHA))            # a slip that says of no seat that it lies inside
+
+    def test_a_name_lies_on_no_other_part(self):
+        self.naksha["areas"]["Ammeter"], self.naksha["at"]["Ammeter"] = _box(20, 20, 15, 12), [27, 26]
+        self.slip["jagah"]["taar"].pop("roop")
+        there = gk.manch(gk.duniya(self.slip), self.naksha)
+        x, y = there["hisse"]["f1"]["naam_at"]
+        half = (0.95 * len("Photocell") + 1.6) / 2
+        self.assertFalse(20 - half < x < 35 + half and 20 * 0.5625 < y < 32 * 0.5625, (x, y))
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_light_goes_over_no_other_seat_and_a_carrier_waits_before_no_part(self):
+        film = gf.banao(self.slip, LINES)
+        self.game["kahani"] = gk_.dikhao(film["kahani"], film)
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "a.js"
+            f.write_text("const window = globalThis; class Image { set src(v) { this.complete = true; } }; globalThis.Image = Image;\n" + (ROOT / "bie/brain/khel/ghatna_kahani.js").read_text(encoding="utf-8") + "\nconst g = " + json.dumps(self.game) + """;
+                const place = k => k.slice(k.indexOf('@') + 1), thing = k => k.slice(0, k.indexOf('@')), J = g.manch.jagah, spot = (k, i) => { const s = J[place(k)] && J[place(k)].spots[thing(k)]; return s && s.length ? s[i % s.length] : null; };
+                const K = window.KAHANI(g, g.manch, {spot, place, thing, mix: (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], ease: u => u, patti: () => 0, U: 56.25, JN: {}});
+                const r = K.jaanch.raah('f2'); console.log(JSON.stringify({se: K.jaanch.sira('f1'), ko: K.jaanch.seat('f1'), ruka: r.at(r.rest), ant: r.at(1)}));""", encoding="utf-8")
+            got = subprocess.run(["node", str(f)], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stderr[-600:])
+        said = json.loads(got.stdout)
+        jaal = self.game["manch"]["jagah"]["jaal"]["spots"]["e⁻"][0]
+        (x0, y0), (x1, y1) = said["se"], said["ko"]
+        way = [(x0 + (x1 - x0) * u / 40, y0 + (y1 - y0) * u / 40) for u in range(41)]
+        self.assertGreater(min(((x - jaal[0]) ** 2 + (y - jaal[1]) ** 2) ** 0.5 for x, y in way), 4)
+        self.assertEqual([round(v, 1) for v in said["ant"]], [round(v, 1) for v in self.game["manch"]["ghaat"]["f2"][1]])
+        self.assertFalse(any(gk.dd._andar(h["poly"], *said["ruka"]) for h in self.game["manch"]["hisse"].values()))
+
+    def test_light_goes_out_when_its_line_is_over(self):
+        film = gf.banao(PARCHI, LINES)
+        rows = gk_.dikhao(film["kahani"], film)["ujala"]["f1"]["kab"]
+        self.assertTrue(rows and all(b is not None and b > a for a, b in rows))
+        self.assertLess(rows[0][1] - rows[0][0], 9)
+
+    def test_only_what_is_spoken_of_is_outlined(self):
+        lines = [line(1, "Ab lautne ke raaste ke doosre sire par chalo.", ("raaste", "Lautne ka raasta", "chamakna", "Photocell", "Collector", "camera us sire par jaaye")), *LINES[1:]]
+        row = next(r for r in gf.banao(PARCHI, lines)["nazar"] if r["kya"] == "dekho")
+        self.assertEqual(set(row["ghera"]), {"f2", "f3"})
+        self.assertIn("f1", row["dekho"])                                         # it helps to look, and is not lit
+
+    def test_a_way_does_not_hurry_while_its_line_has_time(self):
+        k = gf.banao(PARCHI, LINES)["kahani"]
+        way = [("lo", "f1"), ("de", "f1")]
+        whole = gk_.LO["ujala"] + gk_.RAKHE["ujala"] + gk_.UDA["ujala"]
+        hurried, calm = k.tay(way, k.khali + 1.5), k.tay(way, k.khali + 1.5, 0.0, k.khali + 9)
+        self.assertLess(hurried[-1][3] - hurried[0][2], 0.7 * whole)
+        self.assertGreater(calm[-1][3] - calm[0][2], 0.85 * whole)
+        self.assertLessEqual(k.tay(way, k.khali + 1.5, 0.0, k.khali + 2.2)[-1][3], k.khali + 2.3)      # and never past its line's end
+
+
 class WhatTheSlipMustSay(unittest.TestCase):
     def says(self, change, words):
         p = deepcopy(PARCHI)
