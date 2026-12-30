@@ -263,5 +263,147 @@ class ASentenceThatIsTouchedRuns(unittest.TestCase):
             browser.close()
 
 
+class StepsRunAsOne(unittest.TestCase):
+    """A row of steps (30 December 2026, on BIE's own notes of 11.6): the writer's "P700 gives its electron → an empty place → ... → the place is filled" stood as one dead sentence, and its moments were matched one by one, so
+    the last step was read with the line that first asks who fills it. Our own light meter, of no book."""
+
+    @classmethod
+    def setUpClass(cls):
+        from bie.brain import ghatna_film as gf
+        from tests.test_ghatna_kahani import LINES, NAKSHA, PARCHI
+        cls.parchi, cls.naksha = PARCHI, NAKSHA
+        cls.film = gf.banao(PARCHI, LINES)
+        cls.pal = kp.drishya_ghatna(cls.film)
+        cls.baatein = [{"point": "p1", "notes": [{"khaana": "seedhi baat", "kya": "Roshni ki energy lekar plate ka electron excite hota hai, aur collector use le leta hai."},
+                                                 {"khaana": "kadam", "kya": "Plate ka electron excite → collector electron le leta hai → plate ki jagah khaali → electron ghoom kar wapas; yeh baar-baar."},
+                                                 {"khaana": "doubt", "kya": "Electron kahan se energy lata hai?"}],
+                        "kyun": [{"n": 4, "baat": "Collector electron ko kheench leta hai, isliye woh plate par nahi rukta."}], "galat": [{"n": 5, "soch": "Collector neeche hai.", "sach": "Dono mein collector hi oonchai par baitha hai."}]}]
+        cls.p = kp.chhune(kp.panna_soch(cls.baatein, cls.pal, heading="p"))
+        cls.row = next(r for r in cls.p["rows"] if r["kism"] == "kadam")
+
+    def test_each_step_has_its_own_moment_in_the_films_order(self):
+        self.assertEqual([q["text"] for q in self.row["lines"]], ["Plate ka electron excite", "collector electron le leta hai", "plate ki jagah khaali", "electron ghoom kar wapas"])
+        self.assertEqual([q["drishya"] for q in self.row["lines"]], ["g:3", "g:4", "g:6", "g:8"])
+        self.assertEqual(self.row["baad"], "yeh baar-baar.")
+        self.assertEqual(kp.kadmon("Bas ek baat; doosri baat."), (["Bas ek baat"], "doosri baat."))
+
+    def test_they_run_one_after_the_other_and_a_state_is_stood_at(self):
+        chal = {d["id"]: d["chal"] for d in self.pal}
+        run = self.row["chalo"]
+        self.assertEqual([x["i"] for x in run], [0, 1, 2, 3])
+        self.assertEqual((run[0]["chal"], run[3]["chal"]), (chal["g:3"], chal["g:8"]))
+        self.assertEqual(run[2], {"i": 2, "ruk": next(d["aaram"] for d in self.pal if d["id"] == "g:6")})
+        self.assertGreaterEqual(run[1]["chal"][0], run[0]["chal"][1])                       # nothing runs twice
+
+    def test_what_happens_between_two_steps_runs_with_the_first(self):
+        r = {"kism": "kadam", "lines": [dict(self.row["lines"][0]), dict(self.row["lines"][3])]}
+        kp.kadam_chal(r, {d["id"]: d for d in self.pal})
+        self.assertEqual([x["i"] for x in r["chalo"]], [0, 0, 1])                           # the collector takes it, though no step says so
+
+    def test_a_sentence_of_two_happenings_runs_both(self):
+        main = self.p["rows"][0]["lines"][0]
+        chal = {d["id"]: d["chal"] for d in self.pal}
+        self.assertEqual(main["chal"], [chal["g:3"][0], chal["g:4"][1]])
+        self.assertTrue(main["chhuo"])                                                      # what the point teaches comes first
+        why = next(q for r in self.p["rows"] if r["kism"] == "kyun" for q in r["lines"])
+        self.assertFalse(why.get("chhuo"))
+        self.assertIn(why["kyun_nahi"], ("yahi baat kadam mein chalti hai", "yahi baat doosre vaakya par chalti hai"))
+
+    def test_the_writers_own_line_teaches_the_next_sentence(self):
+        got = kp.chuno(["Collector hi oonchai par baitha hai."], self.pal, "g:1", sikhaya={"g:5": ["Dono mein collector hi oonchai par baitha hai."]})[0]
+        self.assertEqual(got["drishya"], "g:5")
+        self.assertNotEqual(kp.chuno(["Dono mein hi oonchai par baitha hai."], self.pal, "g:1")[0]["drishya"], "g:5")
+
+    def test_one_touch_runs_them_all_and_lights_each(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        text = kp.page(self.p, title="p", ghatna={"parchi": self.parchi, "film": self.film, "world": self.naksha, "tasveer": "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode()})
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            (Path(tmp) / "p.html").write_text(text, encoding="utf-8")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                  # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab, wrong = browser.new_page(viewport={"width": 1280, "height": 800}), []
+            tab.on("pageerror", lambda e: wrong.append(str(e)))
+            tab.goto((Path(tmp) / "p.html").as_uri())
+            tab.wait_for_function("PANNA.ghatna() && PANNA.ghatna().ho")
+            tab.evaluate("() => { window.LIT = []; setInterval(() => { const b = document.querySelector('.kadam .ab'), x = b && b.textContent; if (x && LIT[LIT.length - 1] !== x) LIT.push(x); }, 30); }")
+            tab.locator(".sab").click()
+            tab.wait_for_function("document.querySelector('.sab.chal')")
+            tab.wait_for_function("!document.querySelector('.sab.chal')", timeout=40000)
+            self.assertEqual([x[1:] for x in tab.evaluate("LIT")], [q["text"] for q in self.row["lines"]])
+            self.assertAlmostEqual(tab.evaluate("PANNA.ghatna().f"), self.row["chalo"][-1]["chal"][1], places=2)
+            tab.locator(".kadam button").first.click()                # and one goes on reading from any of them
+            self.assertEqual(tab.evaluate("[PANNA.ghatna().chal, PANNA.seq[PANNA.at()].q.text]"), [False, "Plate ka electron excite"])
+            self.assertEqual(wrong, [])
+            browser.close()
+
+
+class AFilmBringsItsNotes(unittest.TestCase):
+    """The film stage makes the notes' page beside the film (30 December 2026): the film's form, its pictures and the boxes of its lines' form are all there, and nothing is asked. Our light meter, with a swing between."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tests.test_ghatna_kahani import LINES, NAKSHA, PARCHI
+        said = lambda rows: [{"roman": x["bol"]} for x in rows]
+        chain = lambda sid, a, b: {"id": sid, "place": "Dhaara: Roshni se current", "sentences": said(LINES[a:b]), "visual": {"type": "photo"},
+                                   "ghatna": {"parchi": PARCHI, "world": NAKSHA, "point": "p1", "pal": [x["pal"] for x in LINES[a:b]], "points": ["p1"] * (b - a), "ns": [], "seekha": {}}}
+        cls.film = {"shots": [chain("S1", 0, 5), {"id": "S2", "place": "Jhoola", "title": "Jhoola", "visual": {"type": "photo"}, "sentences": [{"roman": "Jhoole ko dekho: neeche aakar woh phir upar jaata hai."}]}, chain("S3", 5, 9)]}
+        cls.maps = {"worlds": {"Jhoola": {"picture": "jhoola", "at": {"Jhoola": [50, 40], "Raasta": [[20, 30], [50, 70], [80, 30]]}}}}
+        cls.soch = {"films": {"f1": {"baatein": [{"point": "p1", "notes": [{"khaana": "seedhi baat", "kya": "Collector excited electron ko le leta hai."}, {"khaana": "kadam", "kya": "Plate ka electron excite → collector use leta hai → plate ki jagah khaali."}],
+                                                  "kyun": [{"n": 6, "baat": "Neeche aakar bhi speed bachi rehti hai."}, {"n": 9, "baat": "Yahi electron laut kar plate bharta hai."}], "galat": []}]}}}
+
+    def uri(self, shot):
+        return "data:image/jpeg;base64," + ("SlVMQQ==" if shot["id"] == "S2" else "UExBVEU=")
+
+    def test_each_line_of_the_film_is_known_by_its_own_number(self):
+        html, said = kp.film_ka(self.film, self.soch, "f1", self.uri, heading="2.1 Roshni", maps=self.maps)
+        data = json.loads(html.split('<script type="application/json" id="data">')[1].split("</script>")[0].replace("\\u003c", "<"))
+        by = {q["text"]: q["drishya"] for r in data["panna"]["rows"] for q in r["lines"]}
+        self.assertEqual(by["Neeche aakar bhi speed bachi rehti hai."], "jhoola")            # line 6 is the swing's
+        self.assertEqual(by["Yahi electron laut kar plate bharta hai."], "g:9")                # and what comes after it keeps the film's own count
+        self.assertEqual([d["id"] for d in data["panna"]["drishya"]], [*(f"g:{n}" for n in range(1, 6)), "jhoola", *(f"g:{n}" for n in range(7, 11))])
+        self.assertEqual(data["panna"]["rows"][0]["lines"][0]["text"], "Is khaali jagah ko kaun bharta hoga?")      # what the film asks is what the page is about
+        self.assertEqual((said["kadam"], said["kami"]), (1, []))
+        self.assertGreaterEqual(said["chhune"], 1)
+        self.assertIn("SlVMQQ==", html)
+
+    def test_a_way_on_a_picture_has_the_box_of_its_points(self):
+        way = next(h for h in kp.hisse_of_map(self.maps["worlds"]["Jhoola"]) if h["naam"] == "Raasta")
+        self.assertEqual(way["box"], [18, 27, 82, 73])
+
+    def test_a_film_whose_form_holds_no_notes_says_so(self):
+        with self.assertRaisesRegex(kp.PannaError, "no notes"):
+            kp.film_ka(self.film, {"films": {}}, "f1", self.uri)
+
+    def test_the_job_lays_it_beside_the_film_and_is_not_stopped_by_it(self):
+        import vm_claude_film as vf
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            work, out = Path(tmp) / "work", Path(tmp) / "out"
+            (work / "pictures").mkdir(parents=True)
+            out.mkdir()
+            for name in ("dhaara-1", "jhoola"):
+                Image.new("RGB", (160, 90), (120, 140, 130)).save(work / "pictures" / f"{name}.png")
+            (work / "film.json").write_text(json.dumps(self.film), encoding="utf-8")
+            (work / "maps.json").write_text(json.dumps(self.maps), encoding="utf-8")
+            (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {"S2": "jhoola"}}), encoding="utf-8")
+            plan = {"khel": [{"id": "dhaara-1"}], "shots": {"Dhaara: Roshni se current": {"id": "dhaara-1"}}, "soch": self.soch}
+            (work / "dhaara.json").write_text(json.dumps(plan), encoding="utf-8")
+            said = vf.notes_page(work, out, {"heading": {"section": "2.1", "title": "Roshni"}}, "f1")
+            self.assertEqual(said.get("kadam"), 1, said)
+            self.assertIn("2.1 Roshni", (out / "panna.html").read_text(encoding="utf-8"))
+            (work / "dhaara.json").write_text(json.dumps({**plan, "soch": {"films": {}}}), encoding="utf-8")
+            self.assertIn("no notes", vf.notes_page(work, out, {}, "f1")["nahi"])
+
+
 if __name__ == "__main__":
     unittest.main()

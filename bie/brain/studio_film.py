@@ -1873,6 +1873,7 @@ def parts_problems(film: dict) -> list:
         carriers = {str(m.get("by") or "") for s in sentences for m in s.get("moves") or []} - {""}
         carriers |= {str(a.get("with_part") or "") for a in acted} - {""}     # the hands that go along with a push
         hidden = {str(p.get("id") or "") for p in parts if p.get("hide")}      # a painted part a card stands for
+        hidden |= {str((shot.get("patri") or {}).get("part") or "")} - {""}    # it runs by energy
         for pid in names:
             if not any(a.get("part") == pid for a in acted) and pid not in carriers | hidden:
                 out.append(f"{sid}: part {pid!r} is listed but nothing happens to it; act on it or leave it out")
@@ -1916,7 +1917,7 @@ def parts_problems(film: dict) -> list:
                             _spoken_words(names[pid]) & _spoken_words(f"{s.get('roman') or ''} {s.get('voice') or ''}")
                             for s in sentences[:k - 1])):
                     out.append(f"{where}: part {names[pid]!r} {do}s here but the line does not name it (dikhaya = bola)")
-            if parts and TOUCHING.search(sentence.get("roman") or "") and not acts and not moves(sentence) \
+            if parts and TOUCHING.search(sentence.get("roman") or "") and not acts and not moves(sentence) and not shot.get("patri") \
                     and sentence.get("part") not in ("hook", "recap"):
                 out.append(f"{where}: the line says a part {TOUCHING.search(sentence.get('roman')).group(0)!r} but nothing "
                            "moves; show it on the part (acts)")
@@ -4679,6 +4680,7 @@ def acted_parts(shot: dict) -> list:
     acted |= {m.get("by") for s in shot.get("sentences") or [] for m in s.get("moves") or [] if m.get("by")}   # E3 carriers
     acted |= {a.get("with_part") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("with_part")}
     acted |= {p.get("id") for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("hide")}
+    acted |= {(shot.get("patri") or {}).get("part")} - {None}      # a car that runs by energy has no act of a line, and is cut all the same (bie/brain/patri.py)
     if (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
         return []
     return [p for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in acted]

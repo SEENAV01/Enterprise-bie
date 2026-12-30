@@ -594,6 +594,22 @@ class FromChhaya(ChhayaRuns, unittest.TestCase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
+    def test_a_run_of_one_part_of_a_heading_does_not_say_where_the_others_are_cut(self):
+        """Job bi6-f, 30 December 2026: its chhaya's run held part c alone; the cuts were read off it as if it were the whole, the heading became one film, and part c was not found."""
+        said = {1: ["Membrane mein ek bada protein baitha hai.", "Us par laal roshni padti hai."], 2: ["Electron uchhal kar acceptor tak jaata hai.", "Wahan se woh kadi mein utarta hai."],
+                3: ["Paani lumen mein tootta hai.", "Usse oxygen bahar nikalti hai."], 4: ["Proton andar jama hote jaate hain.", "Unke dabaav se ATP banta hai."]}
+        script = {"parts": [{"section": "11.6", "points": [{"id": f"k{i}", "says": said[i]} for i in range(1, 5)]}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            files = {"h11-6a": said[1] + said[2], "h11-6b": said[3] + said[4]}
+            for name, lines in files.items():
+                (run / f"tags-{name}.json").write_text(json.dumps({"lines": [{"n": n, "says": x} for n, x in enumerate(lines, 1)]}), encoding="utf-8")
+            with mock.patch("vm_studio.read_json", lambda base, name: json.loads((Path(base) / name).read_text(encoding="utf-8"))):
+                (run / "SUMMARY.json").write_text(json.dumps({"films": ["h11-6a", "h11-6b"]}), encoding="utf-8")
+                self.assertEqual(vm_claude_film.planned_cuts(tmp, "h11-6b", script)[0], {"11.6": ["k1", "k3"]})      # the whole heading: its cuts stand
+                (run / "SUMMARY.json").write_text(json.dumps({"films": ["h11-6b"]}), encoding="utf-8")
+                self.assertEqual(vm_claude_film.planned_cuts(tmp, "h11-6b", script), ({}, []))
+
     def test_the_golden_chhaya_is_held_from_a_maker_of_its_own_film_once(self):
         import vm_claude_tags
         own = ROOT / "bie" / "brain" / "namuna_tags" / "11.6.3a.json"
