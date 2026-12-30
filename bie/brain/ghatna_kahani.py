@@ -29,6 +29,7 @@ LO = {"ujala": 1.3, "chalta": 1.5, "": 0.9}     # s till it has what it takes: t
 RAKHE = {"ujala": 0.9, "chalta": 1.7, "": 1.1}  # s that lie between having it and giving it, at the least: excited, on its way, at its work
 THEHRO = 0.35                                   # s between one turn and the next, that they are two
 AAGE_TAK = 7                                    # so many lines ahead it is looked what is still to be told
+JODO = 3.0                                      # s: light that is told of again so soon has gone on falling
 SAAF = 0.9                                      # so much of its own time a way needs to be seen step by step
 DER = 0.75                                      # a thing has come this long after its word is begun
 LAMBA = 4.5                                     # s, at the most, that one is on its way
@@ -978,7 +979,13 @@ def dikhao(k: Kahani, film: dict) -> dict:
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
         told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]
         told += [(round(k.shuru + k.when[a["n"]][0], 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a.get("hissa") == f and a["kya"] in ("josh", "safar") and ROSHNI.search(_aam(k.lines[a["n"]]["bol"]))]      # "as light falls, its electron leaps up"
-        row["kab"] = [[a, round(max(b + 1.5, a + 2.0), 2)] for a, b in told] + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
+        spans = []
+        for a, b in sorted((a, round(max(b + 1.5, a + 2.0), 2)) for a, b in told):      # told of in this line and in the next, it does not go out and come again in between
+            if spans and a - spans[-1][1] < JODO:
+                spans[-1][1] = max(spans[-1][1], b)
+            else:
+                spans.append([a, b])
+        row["kab"] = spans + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
     return out
 
 

@@ -504,6 +504,9 @@ class WhatLiesInsideAPart(unittest.TestCase):
         k = again["kahani"]
         begin, end = (k.shuru + v for v in k.when[2])
         self.assertTrue(any(x <= begin + 0.1 and y >= end for x, y in gk_.dikhao(k, again)["ujala"]["f1"]["kab"]))      # and while a line says that it falls, it falls
+        film = gf.banao(PARCHI, NothingBeforeItsLine.LINES)
+        first = gk_.dikhao(film["kahani"], film)["ujala"]["f1"]["kab"][0]
+        self.assertGreaterEqual(first[1], film["kahani"].shuru + film["kahani"].when[1][1])      # told of in two lines one after the other: once, and not twice with a gap
 
     def test_only_what_is_spoken_of_is_outlined(self):
         lines = [line(1, "Ab lautne ke raaste ke doosre sire par chalo.", ("raaste", "Lautne ka raasta", "chamakna", "Photocell", "Collector", "camera us sire par jaaye")), *LINES[1:]]
