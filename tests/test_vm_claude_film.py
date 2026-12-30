@@ -1405,13 +1405,18 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             self.assertIn("--resume", place2)                                     # as before when not asked
             self.assertNotIn("place_fresh", plain)
 
-    def _khel_ki(self, tmp, others):
-        """A film whose lines stand on its game's own world, but for ``others`` of them at its start."""
+    def _khel_ki(self, tmp, others, shabd=False):
+        """A film whose lines stand on its game's own world, but for ``others`` of them at its start. ``shabd``: the form's run has asked for the words and the English of its lines."""
         run_dir, n = self._script_run(tmp)
-        self._tags_run(tmp, n, lines=[
+        tags = self._tags_run(tmp, n, lines=[
             {"n": i, "kaam": ["dava"], "shape": "kram", "duniya": "Baandh" if i <= others else "Dhaara: Gaon", "cheezein": ["Paani"],
              "kriya": "aana-jaana", "shabd": "x", "raasta": "upar → neeche", "badlaav": "", "dekhna": "paani neeche bahe", "kahin": "dropped"}
             for i in range(1, n + 1)])
+        if shabd:
+            from bie.brain import bolo_kosh, studio_script
+            read = lambda name: json.loads((run_dir / name).read_text(encoding="utf-8"))
+            said = [x["roman"] for x in studio_script.film_questions(read("script.json"), read("chapter_map.json"), wanted=["h11-6"])["questions"][0]["teacher_lines"]]
+            (tags / "shabd.json").write_text(json.dumps({"bolo": {w: "शब्द" for w in bolo_kosh.anjaan(said)}, "english": {x: "E" for x in said}}, ensure_ascii=False), encoding="utf-8")
         summary, said = self._run(tmp, tmp / "out")
         self.assertIsNone(summary["error"], summary)
         return n, summary, said, json.loads((tmp / "out" / "shots.json").read_text(encoding="utf-8"))
@@ -1441,6 +1446,23 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                 self.assertIn(part, plan)
             self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])  # there is no picture whose places could be read
             self.assertEqual(summary["khel_ka"], {"lines": n, "pictures_left": 0})
+
+    def test_a_film_whose_words_are_known_too_asks_for_nothing(self):
+        # 31 December 2026: the plan was 7.4 of the 22.4 minutes of job bi5-a; its voice is code's, its English was asked with the form
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 0, shabd=True)
+            self.assertEqual(summary["own_voices"], {"lines": n, "english": n, "of": n, "words": []})
+            self.assertFalse([c for c in said["cmds"] if c[0] == "claude" and ("Step 1 of 3" in c[2] or "Step 2 of 3" in c[2])])
+            self.assertIn("none asked", summary["plan"])
+            voices = json.loads((Path(tmp) / "out" / "voices.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(voices), n)
+            self.assertTrue(all(any("\u0900" <= c <= "\u097f" for c in v) for v in voices.values()))
+
+    def test_with_a_picture_left_to_ask_for_the_known_words_are_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 1, shabd=True)
+            self.assertIn("keep them, add only the lines it lacks", said["cmds"][0][2])
+            self.assertNotIn("plan", summary)
 
     def test_a_film_with_more_lines_elsewhere_is_planned_as_before(self):
         shots = [{"id": "S1", "world": "a", "same_as": "", "lines": [1, 2, 3]}, {"id": "S2", "world": "Dhaara: b", "same_as": "", "lines": [4, 5], "by": "game"}]

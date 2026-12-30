@@ -1,0 +1,103 @@
+"""The voice text of a line by code (bie/brain/bolo_kosh.py), and what is asked once for a heading. The lines are our own."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+import vm_claude_film  # noqa: E402
+import vm_claude_tags  # noqa: E402
+from bie.brain import bolo_kosh as bk  # noqa: E402
+from bie.brain import studio_voice  # noqa: E402
+
+PAIRS = [("Kisaan ki bori bhaari hai.", "किसान की बोरी भारी है।"), ("Dekho ki bori khaali hai.", "देखो कि बोरी खाली है।"), ("Dekho ki mill band hai.", "देखो कि मिल बंद है।"),
+         ("Dekho ki aata kahan hai.", "देखो कि आटा कहाँ है।"), ("Mill ki awaaz tez hai.", "मिल की आवाज़ तेज़ है।"), ("Bori ka weight 5 kg hai.", "बोरी का वेट पाँच किलो है।"),
+         ("Aata 5 kg hai.", "आटा पाँच किलो है।"), ("Kisaan ki mill hai.", "किसान की मिल है।"), ("Bori ki keemat kya hai?", "बोरी की क़ीमत क्या है?")] * 8
+
+
+class TheListIsReadOffLinesThatAreThere(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.said = bk.seekho(PAIRS)
+
+    def test_the_two_lines_are_laid_beside_each_other_by_sound(self):
+        row = bk.milao(bk.shabd("H₂O ka pH 7.0 hai"), bk.NAGARI.findall("एच टू ओ का पी एच सात पॉइंट ज़ीरो है"))
+        self.assertEqual([(" ".join(a), " ".join(b)) for a, b in row], [("H₂O", "एच टू ओ"), ("ka", "का"), ("pH", "पी एच"), ("7.0", "सात पॉइंट ज़ीरो"), ("hai", "है")])
+
+    def test_a_word_is_said_as_most_have_written_it_and_otherwise_beside_its_neighbour(self):
+        self.assertEqual(bk.bolo("Mill ki bori bhaari hai.", said=self.said), ("मिल की बोरी भारी है।", []))
+        self.assertEqual(bk.bolo("Dekho ki bori kahan hai?", said=self.said), ("देखो कि बोरी कहाँ है?", []))
+
+    def test_what_nobody_knows_is_named_and_not_guessed(self):
+        text, miss = bk.bolo("Kisaan ki zanzibar bori.", said=self.said)
+        self.assertEqual((text, miss), ("किसान की zanzibar बोरी।", ["zanzibar"]))
+        self.assertEqual(bk.bolo("Kisaan ki zanzibar bori.", {"Zanzibar": "ज़ांज़ीबार"}, self.said)[0], "किसान की ज़ांज़ीबार बोरी।")
+
+    def test_numbers_signs_and_what_the_voice_spells_by_itself(self):
+        self.assertEqual([bk.ank(x) for x in ("24", "0.05", "3,600", "2.5")], ["चौबीस", "ज़ीरो पॉइंट ज़ीरो फ़ाइव", "तीन हज़ार छह सौ", "टू पॉइंट फ़ाइव"])
+        self.assertEqual(bk.bolo("Bori = 5 kg hai", said=self.said)[0], "बोरी बराबर पाँच किलो है")
+        text, miss = bk.bolo("P700 ka CO₂ hai, fructose-6-phosphate nahi.")
+        self.assertEqual((text, miss), ("P700 का CO₂ है, फ़्रक्टोज़-सिक्स-फ़ॉस्फ़ेट नहीं।", []))
+        self.assertEqual(studio_voice.unsaid(text), [])                           # nothing is left that the voice cannot say
+        self.assertEqual(bk.bolo("Ise C¹⁴ kehte hain.")[1], ["C¹⁴"])                # a sign the voice would pass over in silence is asked for, like a word
+        self.assertEqual(bk.bolo("Ise C¹⁴ kehte hain.", {"C¹⁴": "सी फ़ोर्टीन"}), ("इसे सी फ़ोर्टीन कहते हैं।", []))
+        self.assertEqual(bk.bolo("Bori kg/5 hai, bhaari/khaali.", said=self.said)[0], "बोरी किलो बटा पाँच है, भारी या खाली।")
+
+
+class BiesOwnList(unittest.TestCase):
+    def test_it_holds_the_words_every_chapter_says(self):
+        lines = ["Ab socho, yeh kaam kaun karta hai?", "Is energy se ek electron excite ho jaata hai.", "Gaadi 20 m chalti hai, yaani speed kam ho gayi."]
+        self.assertEqual([bk.bolo(x)[1] for x in lines], [[], [], []])
+        self.assertEqual(bk.bolo(lines[1])[0], "इस एनर्जी से एक इलेक्ट्रॉन एक्साइट हो जाता है।")
+        self.assertIn("मीटर", bk.bolo(lines[2])[0])                               # "m" after a number is a metre, not a letter
+        self.assertTrue(all(bk.SHUDDH.fullmatch(v) for v in bk.kosh()["shabd"].values()))
+
+
+class AskedOnceForAHeading(unittest.TestCase):
+    LINES = ["Kisaan ki zanzibar gaadi kahan hai?", "Zanzibar door hai.", "Gaadi yahan hai."]
+
+    def test_the_words_and_the_english_are_asked_in_one_message(self):
+        task, words, rows = bk.poochho(self.LINES, "T", "/w", {self.LINES[2]: "The sack is here."})
+        self.assertEqual((list(words), rows), (["zanzibar"], {"1": self.LINES[0], "2": self.LINES[1]}))
+        self.assertIn("- zanzibar: " + self.LINES[0], task)
+        self.assertIn("/w/shabd.json", task)
+        self.assertNotIn(self.LINES[2], task)
+        self.assertEqual(bk.poochho(self.LINES[2:], "T", "/w", {self.LINES[2]: "The sack is here."}), ("", {}, {}))
+
+    def test_a_wrong_answer_is_told_and_the_right_ones_are_kept(self):
+        _, words, rows = bk.poochho(self.LINES, "T", "/w")
+        got, bad = bk.parkho({"bolo": {"zanzibar": "Zanzibar"}, "english": {"1": "Where is the sack?", "2": "वह दूर है"}}, words, rows)
+        self.assertEqual((got, len(bad)), ({"bolo": {}, "english": {self.LINES[0]: "Where is the sack?"}}, 3))
+        self.assertEqual(bk.parkho("no", words, rows)[0], {"bolo": {}, "english": {}})
+
+    def test_the_stage_asks_mends_once_and_the_film_asks_for_nothing_more(self):
+        question = {"teacher_lines": [{"roman": x} for x in self.LINES]}
+        with tempfile.TemporaryDirectory() as tmp:
+            work, asked = Path(tmp), []
+
+            def ask(task, sitting):
+                asked.append((task, sitting))
+                good = len(asked) > 1
+                (work / "shabd.json").write_text(json.dumps({"bolo": {"zanzibar": "ज़ांज़ीबार" if good else ""}, "english": {str(n): "A line." for n in range(1, 4)}}), encoding="utf-8")
+                return "s1", {}
+            got = vm_claude_tags.shabd_kaam(ask, work, "T", [question], {})
+            self.assertEqual((got, [s for _, s in asked]), ({"words": 1, "english": 3, "calls": 2}, ["", "s1"]))
+            self.assertIn("'zanzibar': missing", asked[1][0])
+            run = work / "run"
+            run.mkdir()
+            (work / "shabd.json").rename(run / "shabd.json")
+            film = work / "film"
+            film.mkdir()
+            self.assertEqual(vm_claude_film.own_voices(question, film, str(run)), {"lines": 3, "english": 3, "of": 3, "words": []})
+            voices = json.loads((film / "voices.json").read_text(encoding="utf-8"))
+            self.assertEqual(voices[self.LINES[1]], "ज़ांज़ीबार दूर है।")
+            again = vm_claude_tags.shabd_kaam(ask, work, "T", [question], json.loads((run / "shabd.json").read_text(encoding="utf-8")))
+            self.assertEqual((again["calls"], len(asked), (work / "shabd.json").exists()), (0, 2, True))      # what an earlier run was told is not asked again, and goes on
+            self.assertEqual(vm_claude_film.own_voices(question, film, ""), {"lines": 3, "english": 3, "of": 3, "words": ["zanzibar"]})      # what stands is kept
+
+
+if __name__ == "__main__":
+    unittest.main()

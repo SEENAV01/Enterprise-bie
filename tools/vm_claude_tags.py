@@ -50,7 +50,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "shabd.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
@@ -502,6 +502,30 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
     return held
 
 
+def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> dict:
+    """shabd.json: how the words BIE's voice list lacks are said, and the English of the lines whose script has none, asked once for all the films of the heading. ``before``: what an earlier run of it was told."""
+    from bie.brain import bolo_kosh
+    lines = [x for q in questions for x in line_texts(q) if x]
+    have = {"bolo": dict(before.get("bolo") or {}), "english": {k: v for k, v in (before.get("english") or {}).items() if k in lines}}
+    own = {str(x.get("roman")): x["english"] for q in questions for x in q.get("teacher_lines") or [] if isinstance(x, dict) and x.get("english")}
+    task, words, rows = bolo_kosh.poochho(lines, title, work, {**own, **have["english"]}, have["bolo"])
+    out, sitting, bad = {"words": len(words), "english": len(rows), "calls": 0}, "", []
+    while task and out["calls"] < 2:
+        (work / "shabd.json").unlink(missing_ok=True) if not out["calls"] else None
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        got, bad = bolo_kosh.parkho(read_json(work / "shabd.json", "shabd.json")[0], words, rows)
+        if not bad:
+            break
+        task = bolo_kosh.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60]))
+    if out["calls"]:
+        have["bolo"].update(got["bolo"])
+        have["english"].update(got["english"])
+    if have["bolo"] or have["english"]:
+        (work / "shabd.json").write_text(json.dumps({"schema": "bie.shabd-heading/1", **have}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, **({"baaki": bad[:40]} if bad else {})}
+
+
 def run_tags(args, *, run=None, binary: str = "") -> dict:
     import subprocess
     import vm_claude
@@ -681,9 +705,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
                        lines=n_all, films=films)
-        if khel and thought and not problems:
-            import vm_claude_parchi
-
+        if thought and not problems:
             def ask(words: str, sitting: str) -> tuple:
                 cmd = command(words, work, binary=binary, env=env, session=sitting, hold=hold, model=model, effort=effort)
                 try:
@@ -694,8 +716,15 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 for k in usage:
                     usage[k] += got[k]
                 return str(result.get("session_id") or sitting), got
+        if khel and thought and not problems:
+            import vm_claude_parchi
             summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only,
                                                      script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
+        if thought and not problems:
+            try:                                          # what the voice and the subtitles of these films want: asked here once for the heading, so that no film asks for it again (31 December 2026)
+                summary["shabd"] = shabd_kaam(ask, work, fill["title"], questions, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
+            except (Exception, SystemExit) as exc:       # the plan's limit too: the form stands, and the films' maker is asked then, as before
+                summary["shabd"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why

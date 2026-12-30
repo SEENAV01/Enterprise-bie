@@ -151,7 +151,8 @@ PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": ".
 3. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
    subtitle under the film, rule F-1). When it is already there, the script's writer wrote it with the line: keep it, add
    only a line it lacks, and read it beside lines.md before anything else: it says plainly what each line means.
-4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.
+4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line. When it is already
+   there, BIE's code wrote those lines word by word as its makers have written these words before: keep them, add only the lines it lacks.
 Reply in one line: the pictures and the lines you noted.
 """
 # A film most of whose lines BIE's own game world already shows (bie/brain/dhaara_shot.py): the maker is asked only for what is left. Job bi5-a (30 December
@@ -175,6 +176,7 @@ PLAN_KHEL_FORM = """- pictures.json: {{"pictures": [{{"id": "...", "prompt": "..
 PLAN_KHEL_WORDS = """- english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line of lines.md (the subtitle under the film).
   When it is already there, the script's writer wrote it: keep it, add only a line it lacks.
 - voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line of lines.md.
+  When it is already there, BIE's code wrote those lines: keep them, add only the lines it lacks.
 - plan.md: "none"; or, when reading a line shows you a science fault in the line itself, that line and why, in one sentence.
 Reply in one line.
 """
@@ -422,6 +424,32 @@ def own_english(question: dict, work: Path) -> int:
         have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         path.write_text(json.dumps({**(have if isinstance(have, dict) else {}), **own}, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(own)
+
+
+def own_voices(question: dict, work: Path, source: str = "") -> dict:
+    """The lines' voice text by code (``bolo_kosh``), and the English that the form's run asked its writer for (``shabd.json``), put where the plan would have written them: {"lines": how many have a voice, "english": how
+    many have their English, "of": all, "words": the words nobody knows}. What stands there already is kept."""
+    import vm_studio
+    from bie.brain import bolo_kosh
+    got = (vm_studio.maybe_json(source, "shabd.json") or vm_studio.maybe_json(source, "slips/shabd.json") or {}) if source else {}
+    lines = [str(x.get("roman") or "") for x in question.get("teacher_lines") or []]
+
+    def add(name: str, new: dict) -> dict:
+        path = work / name
+        have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        have = {**new, **(have if isinstance(have, dict) else {})}
+        if have:
+            path.write_text(json.dumps(have, ensure_ascii=False, indent=1), encoding="utf-8")
+        return have
+    said, words = {}, {}
+    for line in lines:
+        text, miss = bolo_kosh.bolo(line, got.get("bolo"))
+        if miss:
+            words.update({w.lower(): None for w in miss})
+        elif line:
+            said[line] = text
+    voices, english = add("voices.json", said), add("english.json", {k: v for k, v in (got.get("english") or {}).items() if k in lines})
+    return {"lines": sum(bool(voices.get(x)) for x in lines), "english": sum(bool(english.get(x)) for x in lines), "of": len(lines), "words": list(words)[:60]}
 
 
 def reworded(work: Path, question: dict) -> list:
@@ -1634,6 +1662,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 
         summary["own_english"] = own_english(question, work)
+        if form == "code" and "plan" not in done:
+            summary["own_voices"] = own_voices(question, work, chhaya_from)
         left = baaki_kaam(json.loads((work / "shots.json").read_text(encoding="utf-8"))) if form == "code" and (work / "shots.json").exists() else {}
         if "plan" in done and form == "code" and brain == "claude" and not again:
             new = reworded(work, question)               # the script's words changed after the plan (rule S-21)
@@ -1659,7 +1689,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if lost:                                     # the chhaya's word went with the old wording
                 task += ("\nThe script's lines were reworded after the chhaya was made. These no longer say their shabd; give the "
                          "word of the new line in fixes.json: " + "; ".join(f"line {x['n']} ({x['shabd']!r})" for x in lost) + ".\n")
-            step("plan", task, golden)
+            own = summary.get("own_voices") or {}
+            if left and not left["shots"] and not lost and own.get("of") and own["lines"] == own["english"] == own["of"]:      # its game shows it, code says it: nothing is left to ask
+                summary["plan"] = "none asked: the game's world shows every line, and code has its voice and its English"
+            else:
+                step("plan", task, golden)
             done.append("plan")
             own_english(question, work)                  # the writer's own English stands, whatever the plan wrote
         if form == "code":
