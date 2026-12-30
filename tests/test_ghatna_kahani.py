@@ -486,6 +486,39 @@ class AJourneyThatTwoLinesTell(unittest.TestCase):
         self.assertGreaterEqual(up[1], when[6][1])
 
 
+class ToldOnceMore(unittest.TestCase):
+    """What film job bi6-g showed (31 December 2026): "whole again" stood written over a seat with a plus, and light fell on a seat that had long lost its electron. Our photocell."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, [
+            line(1, "Is photocell par roshni padti hai aur plate ka electron excite ho jaata hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire"), ("excite", "Electron", "aana-jaana", "Plate", "Plate ke upar", "electron uchhle")),
+            line(2, "Phir collector is electron ko le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron collector par aaye")),
+            line(3, "Roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.", ("Roshni", "Roshni", "chamakna", None, "Photocell", "roshni gire"), ("phir se energy", "energy scale", "bharna-khaali", None, None, "electron upar")),
+            line(4, "Lautne wala electron use phir poora kar deta hai, aur yeh baar-baar chalta rehta hai.", ("phir poora", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar, label: plate poori")),
+            line(5, "Yahi is poore raaste ki kahani hai, shuru se aakhir tak.")])
+        cls.k = cls.film["kahani"]
+
+    def test_the_first_one_comes_while_its_line_is_said_and_its_word_waits_for_it(self):
+        i = next(i for i, a in enumerate(self.k.asks) if a["n"] == 3 and a["kya"] == "safar")
+        came, (a, b) = self.k.mila[i]["pehla"], self.k.when[3]
+        self.assertTrue(a < came <= b, (a, came, b))
+        card = next(r for r in self.film["shabd"] if r[2] == "plate poori")
+        self.assertAlmostEqual(card[0], came, delta=0.02)
+        run = self.film["runs"]["r0"]
+        now = [r[1] for r in gk_.haalat(self.k, run)["patti"]["rows"] if r[0] <= self.k.shuru + card[0] + 0.05][-1]
+        self.assertIn(now, ("aam", "josh"))                                       # it is whole (or lit already) when "whole" stands there, and wears no plus
+        self.assertEqual(ghatna.sach(run), [])
+        x = [q[2] for q in self.k.kram["khula"]]
+        self.assertTrue(len(x) == 1 or x[0] < x[1])                               # quicker only till it is there
+
+    def test_light_told_of_again_shows_the_way_it_once_sent_it(self):
+        (a, b, since, till), = gk_.dikhao(self.k, self.film)["yaad"]
+        self.assertEqual((a, b), ("e⁻@patti", "e⁻@jaal"))
+        s, (x, y) = self.k.shuru, self.k.when[2]
+        self.assertTrue(x - 0.1 <= since - s < till - s <= y + 1.0)
+        self.assertEqual(gk_.dikhao(self.k, {**self.film, "star": None})["yaad"], [])
+
+
 class WordsForAnEyeWithoutEars(unittest.TestCase):
     """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
     @classmethod

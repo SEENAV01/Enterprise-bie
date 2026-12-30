@@ -746,19 +746,34 @@ class Kahani:
         a, b = max(self.khali, s + ask["kab"] - 0.6), s + max(ask["ant"], ask["kab"] + 5.0, min(agla - 3.0, ask["kab"] + 16.0))
         se, tak = self._b(ask)
         self.chhodo(a)
-        for x in (1.0, 0.85, 0.7, 0.6, 0.5, 0.42, 0.35):
-            kram = {**self.kram, "khula": [*self.kram.get("khula", []), (round(a, 2), round(b, 2), x)]}
+        def din(khula: list) -> tuple:
+            kram = {**self.kram, "khula": [*self.kram.get("khula", []), *khula]}
             run = ghatna.chalao(self.model, kram=kram, T=b + 1.0)
-            came = [e for e in run.kaam if e["k"] == "do" and a < e["t1"] <= b + 0.6 and _todo(e["key"])[0] == ask["cheez"] and "@" + _todo(e["key"])[1] in tak]
+            return kram, [e for e in run.kaam if e["k"] == "do" and a < e["t1"] <= b + 0.6 and _todo(e["key"])[0] == ask["cheez"] and "@" + _todo(e["key"])[1] in tak]
+        for x in (1.0, 0.85, 0.7, 0.6, 0.5, 0.42, 0.35):
+            kram, came = din([(round(a, 2), round(b, 2), x)])
             if len(came) >= ask["kai"] or x <= 0.6 and len(came) >= 2:      # twice, that an eye can follow, is better than three times in a flurry
                 break
+        # "the electron that comes from PS II makes it whole again, and so it goes on and on": the first one comes while that is said. It came two seconds into the next line, and "whole" stood written over a seat with a plus (job
+        # bi6-g). All set out as the line begins, and go quicker till that first one is there; then on as before
+        ant = s + ask["ant"] - 0.3
+        if ask.get("se") and came and came[0]["t1"] > ant:
+            a = min(a, max(self.khali, s + self.when[ask["n"]][0]))
+            for y in (z for z in (0.85, 0.7, 0.6, 0.5) if z <= x):
+                _, jald = din([(round(a, 2), round(b, 2), y)])
+                if jald and jald[0]["t1"] <= ant:
+                    till = round(jald[0]["t1"] + 0.3, 2)
+                    k2, c2 = din([(round(a, 2), till, y), (till, round(b, 2), x)])
+                    if c2 and c2[0]["t1"] <= ant and len(c2) >= min(2, len(came)):
+                        kram, came = k2, c2
+                    break
         self.kram = kram
         self.ghatna.append({"kya": "sab", "f": None, "a": round(a, 2), "b": round(b, 2), "n": ask["n"], "ask": i, "akhri": True})
         self.khali = b + 0.8
         self.akhri, self.hua, self.chalti = None, [], i              # all of it went at once: a journey told of after this is shown by itself
         if len(came) < min(2, ask["kai"]):                           # twice is again; a long round does not go three times into one line
             self.kami.append((i, f"it comes {len(came)} times while the line is spoken, and {ask['kai']} are told of"))
-        self.mila[i] = {"world": round(came[-1]["t1"], 2) if came else round(b, 2), "se": round(a, 2), "film": round((came[-1]["t1"] if came else b) - s, 2), "film_se": round(a - s, 2), "nag": tuple(dict.fromkeys(e["nag"] for e in came))[-3:]}
+        self.mila[i] = {"world": round(came[-1]["t1"], 2) if came else round(b, 2), "se": round(a, 2), "film": round((came[-1]["t1"] if came else b) - s, 2), "film_se": round(a - s, 2), "nag": tuple(dict.fromkeys(e["nag"] for e in came))[-3:], **({"pehla": round(came[0]["t1"] - s, 2)} if came else {})}
 
     # -- the film
     def film(self) -> dict:
@@ -796,24 +811,30 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
     return film
 
 
+EXAM = re.compile(r"\bexam\b")
+
+
 def shabd_card(k: Kahani, film: dict, names: dict) -> list:
-    """The words that the writer wants seen with a line and that are no thing of the picture, each a card from its word to its line's end (NIYAM G3: "a word is a card, not a pin"): [[from, till, words]]. For an ear that is shut:
+    """The words that the writer wants seen with a line and that are no thing of the picture, each a card from its word to its line's end (NIYAM G3: "a word is a card, not a pin"): [[from, till, words, "exam" when its line is on the exam]]. For an ear that is shut:
     "greater = higher on this scale" was only spoken. Left out: a name that the picture bears already, a gain or loss (the seat wears its sign), what the scale itself writes, and a line that asks (its question has its own card)."""
     star = k.p.get("star") or {}
     out, here = [], {_aam(n) for n in [*names.values(), *film["seekha"], *(h["naam"] for h in k.model["hisse"]), *(str(j.get("naam") or "") for j in k.p["jagah"].values())]} | {re.sub(r"\s*\(.*?\)", "", _aam(h["naam"])).strip() for h in k.model["hisse"]}
     ends = [set(_aam(star.get(x)).split()) for x in ("upar", "upar_bhi", "neeche", "neeche_bhi") if star.get(x)]
     likhe = {r[3] for r in (film.get("star") or {}).get("kab") or [] if len(r) > 6}
-    for ask in k.asks:
+    for i, ask in enumerate(k.asks):
         a, b = k.when[ask["n"]]
         m = LIKHA.search(str(ask.get("dikhe") or ""))
         said = m.group(1).strip(" .,") if m else ""
         if not said or CHARGE_LIKHA.search(said) or _aam(said) in here or any(set(_aam(said).split()) <= e for e in ends) or SAWAAL.search(_aam(k.lines[ask["n"]]["bol"])) or ask["n"] in likhe and ask["kya"] == "star":
             continue
         t = round(max(a, ask["kab"] - 0.15), 2)
+        if (pehla := (k.mila.get(i) or {}).get("pehla")) is not None and pehla > t:      # what is told of again and again: "whole" stands there when it is whole, and not before
+            t = round(pehla, 2)
+            b = max(b, t + 1.6)
         if out and out[-1][1] > t:                                   # one at a time, each long enough to be read
             t = round(max(t, min(out[-1][0] + 1.6, b - 1.2)), 2)
             out[-1][1] = t
-        out.append([t, round(max(b, t + 1.4), 2), said])
+        out.append([t, round(max(b, t + 1.4), 2), said, *(["exam"] if EXAM.search(_aam(k.lines[ask["n"]]["bol"])) else [])])      # what an exam asks for in these words wears the exam's star, as in every film
     return [r for r in out if r[1] - r[0] > 0.6]
 
 
@@ -933,6 +954,7 @@ def haalat(k: Kahani, run) -> dict:
             told = next((q for q in k.pal.get(e["f"], []) if abs(q[0] - e["t0"]) < 0.11), None)
             de = min(at for _, _, at in e["bana"])
             aaya = told[1] if told else e["t0"] + 0.3 * (de - e["t0"])
+            likho(t, n + 1)                                          # it is there when its turn begins: one that comes in that very moment never stood in the count, and its seat kept the plus of the one before
             if mine[e["f"]] == "ujala":                              # it is excited when the light has come, and has lost it when it leaves
                 likho(aaya, n + 1, josh=True)
                 if de < run.T:
@@ -1073,6 +1095,7 @@ def dikhao(k: Kahani, film: dict) -> dict:
     out["kaha"] = kaha(k)
     out["teer"] = [[a["kahan"], a["hissa"], round(k.shuru + a["kab"] - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for a in k.asks if a["kya"] == "teer"]
     out["khaali"] = [[a["key"], round(max(k.mila[i]["world"], k.shuru + a["kab"]) - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for i, a in enumerate(k.asks) if a["kya"] == "haal" and a.get("haal") == "khaali" and a.get("key") and i in k.mila]      # the empty place that the voice speaks of just now is what the eye should be at
+    out["yaad"] = yaad(k, film)
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
         told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]
@@ -1084,6 +1107,29 @@ def dikhao(k: Kahani, film: dict) -> dict:
             else:
                 spans.append([a, b])
         row["kab"] = spans + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
+    return out
+
+
+def yaad(k: Kahani, film: dict) -> list:
+    """"The light on PS I does just this: it gives the electron energy again": told of once more when it is long done. On the scale a hollow ring rises; in the world light fell on a seat that had lost its electron (job bi6-g). There too a
+    hollow ring now goes, from the seat that the light lifted it from to where that electron sits: [[the seat's key, the key of the place where it is now, from, till]], by the same clock as the scale's ring."""
+    out, run, star = [], film["runs"]["r0"], film.get("star") or {}
+    lifted = [str(r[0]).rstrip("*") for r in star.get("rows") or [] if str(r[0]).endswith("*")]
+    seats = haalat(k, run) if lifted else {}
+    from .ghatna_film import padaav
+    for row in star.get("kab") or []:
+        if row[4] != "chadh" or not lifted or lifted[-1] not in seats:
+            continue
+        n, t = lifted[-1], k.shuru + row[0]
+        if next((r[1] for r in reversed(seats[n]["rows"]) if r[0] <= t + 0.2), "") != "kam":      # it is there, and the light lifts it now: that is seen itself
+            continue
+        gone = [(max(r[2] for r in stops if r[0] == "@" + n), stops) for nag, stops in padaav(run).items() if any(r[0] == "@" + n and r[2] <= t for r in stops)]
+        if not gone:
+            continue
+        now = next((r[0] for r in reversed(max(gone, key=lambda q: q[0])[1]) if r[1] <= t), "")
+        thing = _todo(seats[n]["key"])[0]
+        if now.startswith("@") and now != "@" + n and thing in (k.p["jagah"][now[1:]].get("seat") or {}):
+            out.append([seats[n]["key"], f"{thing}@{now[1:]}", round(t, 2), round(k.shuru + row[1], 2)])
     return out
 
 

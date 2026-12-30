@@ -216,8 +216,8 @@ def daud(raah: Raah, s0: float, T: float, *, v0: float = 0.0, g: float = 0.35, m
 
 
 # ---- what the lines do with it -----------------------------------------------------------------------------------------
-def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
-    """What is done when, from the lines' own words. ``lines``: [{"bol", "a", "b", "kab": function(word) -> its second or None}]; ``ghar``: where the thing stands in the picture; ``chain``: (from, to) of the way that
+def kaho(raah: Raah, lines: list, ghar: float, chain: tuple, neeche: float | None = None) -> dict:
+    """What is done when, from the lines' own words. ``lines``: [{"bol", "a", "b", "kab": function(word) -> its second or None}]; ``ghar``: where the thing stands in the picture; ``neeche``: where it comes to stand when nothing pulls it (there, or in the dip when the picture has it up on the first peak); ``chain``: (from, to) of the way that
     the second pull has. {"rows": [[t, s]], "motor": [[from, till]], "likha": [[from, till, "band" | "chalu"]], "choti": the height it was let go from, or None}."""
     end = lines[-1]["b"] + 0.4
     def word(rx, after=-1.0, before=1e9):
@@ -232,6 +232,9 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
     on = word(CHALU, after=off["a"] + 1.0 if off else -1.0)
     peak = next((raah.L[i] for i in raah.chotiyan if raah.L[i] < ghar - 0.05), None)      # the peak it came down from: where the way begins on it, its beginning
     peak = 0.0 if peak is None and ghar > 0.05 and raah.at(0.0)[1] < raah.at(ghar)[1] - 0.05 else peak
+    neeche = ghar if neeche is None else neeche
+    if neeche > ghar + 0.05:                                         # it stands on the first peak, or just past it: there it is let go
+        peak = ghar - 0.012
     speed = 0.0
     out = {"rows": [], "motor": [], "likha": [], "choti": None}
     rows, t0, s = [], 0.0, ghar
@@ -241,8 +244,8 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
         begin = max(0.2, min(begin, most - 3.0))
         best = None
         for g in (0.09, 0.11, 0.14, 0.18, 0.23, 0.3, 0.4, 0.55, 0.75, 1.0):      # the clock of the run: its turning point is to come on the word; it may wait a little on the peak, and crawls only when it must
-            run = daud(raah, peak + 0.012, min(end, on or end) - begin, g=g, tham=ghar)
-            top = next((r[0] for p, r in zip(run, run[1:]) if p[1] > ghar + 0.02 and p[2] > 0 >= r[2]), None)
+            run = daud(raah, peak + 0.012, min(end, on or end) - begin, g=g, tham=neeche)
+            top = next((r[0] for p, r in zip(run, run[1:]) if p[1] > neeche + 0.02 and p[2] > 0 >= r[2]), None)
             if top is None:
                 continue
             wait = min(3.2, max(0.0, most - begin - top))
@@ -251,7 +254,7 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
                 best = (dam, g, run, wait)
         pehli = next((x for x in lines if x["b"] <= off["a"] + 1e-6 and UTAR.search(x["bol"].lower())), None)      # a line of its own tells that it comes down
         if best and pehli:
-            rows += _do_baat(raah, peak + 0.012, ghar, word(UTAR, after=pehli["a"] - 0.01) or pehli["a"], pehli["b"], word(BAND, after=off["a"] - 0.01) or off["a"], most, off["b"], min(end, on or end))
+            rows += _do_baat(raah, peak + 0.012, neeche, word(UTAR, after=pehli["a"] - 0.01) or pehli["a"], pehli["b"], word(BAND, after=off["a"] - 0.01) or off["a"], most, off["b"], min(end, on or end))
             out["choti"], s = raah.at(peak)[1] / H * 100, rows[-1][1]
             out["likha"].append([round(max(0.0, off["a"] - 0.2), 2), round((on or end) - 0.1, 2), "band"])
             t0 = rows[-1][0]
@@ -322,18 +325,37 @@ def pehchano(world: dict, lines: list) -> dict | None:
     part = next((p for p in world.get("parts") or [] if JAATA.search(f"{p.get('name')} {p.get('id')}".replace("_", " ")) and not CHAIN.search(str(p.get("name"))) and len(p.get("box") or []) == 4), None)
     pulls = [(n, v) for n, v in at.items() if isinstance(v, list) and len(v) >= 3 and isinstance(v[0], (list, tuple)) and CHAIN.search(n)]
     points = tarteeb(at, f"{(part or {}).get('name') or ''}")
-    if not part or not pulls or len(points) < 8 or not any(CHAIN.search(str(x)) or CHOTI.search(str(x)) for x in lines):
+    if not part or len(points) < 8 or not any(CHAIN.search(str(x)) or CHOTI.search(str(x)) for x in lines):
+        return None
+    if not pulls and (way := _chadhai(points)) and any(CHAIN.search(str(x)) for x in lines):
+        pulls = [(next((n for n in at if CHAIN.search(n)), "chain"), way)]
+    if not pulls:
         return None
     name, chain = max(pulls, key=lambda q: max(p[0] for p in q[1]))
     return {"part": part["id"], "points": points, "chain": sorted(([float(a), float(b)] for a, b in chain), key=lambda q: q[0]), "chain_naam": name,
             "box": part["box"], **({"khamba": at[k]} if (k := next((k for k in at if re.search(r"(?i)oonchai|height|unchai", k) and not isinstance(at[k][0], list)), None)) else {})}
 
 
+def _chadhai(points: list) -> list:
+    """The way's climb to a peak higher than the one before it, from the dip between them: what a pull is needed for. The map of 11.6's second roller coaster (job bi6-g, 31 December 2026) had the whole rail in 22 points and its chain by no
+    name; the car was then slid from place to place, through the air. [] when the way has no such climb."""
+    high = min(range(len(points)), key=lambda i: points[i][1])
+    if high < 3:
+        return []
+    dip = max(range(high), key=lambda i: points[i][1])
+    if dip < 1 or min(p[1] for p in points[:dip]) <= points[high][1] + 2 or points[dip][1] - points[high][1] < 8 or high - dip < 2:
+        return []
+    return points[dip:high + 1]
+
+
 def taiyaar(form: dict, picture=None) -> dict:
     """The form with the way found on its picture: {"part", "raah": [[x, y], ...], "ghar": s of the thing where it stands, "chain": [s from, s to], ...}. The way under the thing itself is hidden by it: it is drawn through."""
     points = rail(picture, form["points"])
+    if points[-1][1] <= min(q[1] for q in points) + 0.3:             # the map's way ends on the peak: a peak goes down on its other side as it came up, or the car would stand up there as on the slope
+        x, back = points[-1][0], [q for q in points[:-1] if points[-1][0] - q[0] < 6][::-1]
+        points = points + [[2 * x - q[0], q[1]] for q in back]
     b = form["box"]
-    foot = ((b[0] + b[2]) / 2, b[3])
+    foot = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)                    # square to the way from its middle: of a car that leans on a slope the lowest point is not where it stands
     raah = Raah(points)
     ghar = raah.paas(*foot)
     half = (b[2] - b[0]) / 200 + 0.012                               # where the thing stands the picture shows the thing and no rail: an even bend from the one side of it to the other
@@ -353,8 +375,14 @@ def taiyaar(form: dict, picture=None) -> dict:
     top = [i for i in raah.chotiyan if raah.L[i] > ghar]
     s0 = max(ghar, raah.paas(*form["chain"][0]))
     s1 = raah.L[top[0]] if top else raah.paas(*form["chain"][-1])
-    return {**{k: form[k] for k in ("part", "box", "chain_naam", "khamba") if k in form}, "raah": [[round(x, 2), round(y, 2)] for x, y in points], "ghar": round(ghar, 4),
-            "chain": [round(s0, 4), round(max(s0, min(s1, raah.paas(*form["chain"][-1]) + 0.01)), 4)], "choti2": round(s1, 4)}
+    # where it comes to stand when nothing pulls it: where the picture has it, if that is low; one that the picture shows up on the first peak comes to stand in the dip, at the foot of the second hill
+    dip = max((i for i in range(len(points)) if raah.L[i] < s1), key=lambda i: points[i][1], default=None)
+    neeche = ghar
+    if dip is not None and raah.L[dip] > ghar + 0.05:
+        first = min(points[i][1] for i in range(dip + 1))
+        neeche = ghar if raah.at(ghar)[1] / H * 100 > first + 0.6 * (points[dip][1] - first) else raah.L[dip] + 0.01
+    return {**{k: form[k] for k in ("part", "box", "chain_naam", "khamba") if k in form}, "raah": [[round(x, 2), round(y, 2)] for x, y in points], "ghar": round(ghar, 4), "neeche": round(neeche, 4),
+            "chain": [round(max(s0, neeche), 4), round(max(s0, min(s1, raah.paas(*form["chain"][-1]) + 0.01)), 4)], "choti2": round(s1, 4)}
 
 
 def for_player(form: dict, sentences: list) -> dict:
@@ -367,7 +395,7 @@ def for_player(form: dict, sentences: list) -> dict:
             return None if at < 0 else a + min(long - 0.2, text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long)
         lines.append({"bol": str(text), "a": t, "b": t + long, "kab": kab})
         t += long + float(s.get("after") if s.get("after") is not None else 0.45)
-    got = kaho(raah, lines, form["ghar"], (form["chain"][0], form["choti2"]))
+    got = kaho(raah, lines, form["ghar"], (form["chain"][0], form["choti2"]), form.get("neeche"))
     return {**form, **got, "L": [round(x, 4) for x in raah.L]}
 
 
@@ -382,7 +410,7 @@ def jaanch(form: dict) -> list:
         free = [s for t, s in rows if a <= t <= b]
         if free and max(free) > form["choti2"] - 0.02:
             out.append("with the motor off it gets over the higher peak")
-        if free and max(free) < form["ghar"] + 0.03:
+        if free and max(free) < form.get("neeche", form["ghar"]) + 0.03:
             out.append("with the motor off it does not climb the second hill at all, so nothing is seen to come back")
     if form["motor"] and rows[-1][1] < form["chain"][1] - 0.03:
         out.append("with the motor on it does not come to the second peak")
@@ -417,6 +445,9 @@ def apply(film: dict, maps: dict, picture) -> list:
         if path:
             form["zameen"] = zameen(path)
         its = next(p for p in world["parts"] if p["id"] == form["part"])
+        # what the peak stands for in the lesson ("doosri choti = PS I ka acceptor"): a plate in the hill under the peak, once it has been pulled up there
+        peak = Raah(form["raah"]).at(form["choti2"])
+        form["mel"] = next((str(p.get("label")) for s in shot.get("sentences") or [] for p in s.get("pins") or [] if " = " in str(p.get("label")) and math.hypot(float(p.get("x", 0)) / 100 - peak[0], float(p.get("y", 0)) / 100 * H - peak[1]) < 0.06), "")
         shot["patri"] = form
         visual = shot.setdefault("visual", {})
         visual["parts"] = [p for p in visual.get("parts") or [] if p.get("id") == form["part"]] or [{"id": its["id"], "name": its.get("name") or "", "looks": its.get("looks") or "", "seen": "side", "state": 0}]
