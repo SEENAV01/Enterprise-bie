@@ -1203,6 +1203,10 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         film = dhaara_shot.apply(film, chains)
         report["dhaara"] = {"shots": list(dhaara_shot.shot_pictures(film, chains)), "baaki": chains.get("baaki") or []}
         report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)
+    from bie.brain import patri                      # a car on its rails runs by the law of energy, and is not slid along a line (30 December 2026)
+    run = patri.apply(film, maps, lambda w: next((p for p in (work / "pictures" / f"{w.get('picture')}{end}" for end in (".png", ".jpg", ".jpeg", ".webp")) if p.exists()), None))
+    if run:
+        report["patri"] = run
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
     # covered by a shot; job b1 covered none, as code never said)
     points = question.get("points") or []

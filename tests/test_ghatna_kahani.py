@@ -1,0 +1,205 @@
+"""A told world (bie/brain/ghatna_kahani.py): it does what the voice tells, when it tells it, and nothing else. The slip is our own light meter (a metal plate that light takes an electron from), and a
+grain chain; no lesson of BIE's stands here."""
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+from bie.brain import dhaara_parchi as dp
+from bie.brain import ghatna_film as gf
+from bie.brain import ghatna_kahani as gk_
+from bie.brain import ghatna_khel as gk
+from bie.brain.saancha import ghatna
+
+ROOT = Path(__file__).resolve().parents[1]
+# light on a metal plate throws its electron to a collector; a small runner takes it from there to a wire's end, whose electron fills the plate again
+PARCHI = {"schema": dp.SCHEMA, "point": "p1", "naam": "Roshni se current", "drishya": "a plate, a collector and a wire's end on a bench",
+          "cheez": {"photon": {"nishan": "", "rang": "yellow", "roshni": True}, "e⁻": {"nishan": "e⁻", "rang": "blue", "naam": "electron"}},
+          "jagah": {"dhoop": {"naam": "400 nm roshni", "nm": 400, "hai": {"photon": 1}, "ling": "f"}, "hawa": {"naam": "Hawa", "kahan": "Hawa"},
+                    "patti": {"naam": "Plate", "kahan": "Plate", "hai": {"e⁻": 1}, "seat": {"e⁻": 1}, "chhota": True},
+                    "jaal": {"naam": "Collector", "kahan": "Collector", "hai": {"e⁻": 0}, "seat": {"e⁻": 1}, "chhota": True},
+                    "taar": {"naam": "Taar", "kahan": "Taar", "hai": {"e⁻": 0}, "seat": {"e⁻": 1}, "chhota": True}},
+          "hisse": [{"naam": "Photocell", "kahan": "Photocell", "leta": {"photon@dhoop": 1, "e⁻@patti": 1}, "deta": {"e⁻@jaal": 1}, "srot": "p1 line 2"},
+                    {"naam": "Harkara", "chalta": {"jagah": "hawa", "roop": "protein", "rang": "green"}, "leta": {"e⁻@jaal": 1}, "deta": {"e⁻@taar": 1}, "srot": "ours"},
+                    {"naam": "Ammeter", "kahan": "Ammeter", "leta": {"e⁻@taar": 1}, "deta": {"e⁻@patti": 1}, "srot": "ours"}],
+          "samooh": {"raasta": {"naam": "Lautne ka raasta", "hisse": ["Harkara", "Ammeter"]}},
+          "star": {"naam": "energy scale", "of": "e⁻", "upar": "zyada energy", "neeche": "kam energy", "girta": True, "srot": "ours", "kahan": {"patti": 1, "patti*": 9, "jaal": 7, "Harkara": 6, "taar": 4}},
+          "sach": [{"kya": "e⁻@patti", "hota": "utna hi", "srot": "ours"}]}
+
+
+def line(n, bol, *pal):
+    return {"point": "p1", "n": n, "bol": bol, "pal": [dict(zip(("shabd", "cheez", "kriya", "se", "tak", "dikhe"), p)) for p in pal]}
+
+
+LINES = [line(1, "Yeh photocell hai, jiski plate par abhi roshni nahi hai.", ("photocell", "Photocell", "chamakna", None, None, "photocell chamke")),
+         line(2, "Ab is photocell par roshni padti hai, neeli aur tez.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni photocell par gire")),
+         line(3, "Plate ka electron yeh energy lekar excite ho jaata hai.", ("excite", "Electron", "aana-jaana", "Plate", "Plate ke upar", "electron uchhle")),
+         line(4, "Phir collector is electron ko le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron collector par aaye")),
+         line(5, "Ab energy scale dekho: collector plate se kaafi upar hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")),
+         line(6, "Plate ka apna electron ja chuka hai, toh uski jagah khaali hai.", ("ja chuka", "Electron", "aana-jaana", "Plate", "Collector", "electron chala jaaye"), ("khaali", "Plate", "chamakna", None, None, "khaali jagah chamke")),
+         line(7, "Ruko, pehle khud socho: is khaali jagah ko kaun bharta hoga?", ("socho", "Plate", "chamakna", None, None, "khaali jagah chamke")),
+         line(8, "Aapne socha hoga ki wahi electron ghoom kar wapas aata hai; aao dekhte hain.", ("electron", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye")),
+         line(9, "Roshni rahe toh plate baar-baar electron deti hai, aur har baar bhar jaati hai.", ("baar-baar", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar"))]
+
+
+class ToldAndNothingElse(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, LINES)
+        cls.k = cls.film["kahani"]
+        cls.asks = {(a["n"] + 1, a["kya"]): (a, cls.k.mila.get(i)) for i, a in enumerate(cls.film["asks"])}
+
+    def test_the_slip_stands(self):
+        self.assertEqual(dp.dekho(PARCHI) + dp.santulan(PARCHI), [])
+
+    def test_every_line_is_met_and_nothing_happens_that_no_line_tells(self):
+        self.assertEqual(self.film["baaki"], [])
+        self.assertEqual(gf.jaanch(self.film, self.k.model), [])
+        look = gk_.teen_pal(self.film)
+        self.assertEqual((look["kami"], look["faaltu"], look["jawab_pehle"]), ([], [], []))
+        self.assertEqual(ghatna.sach(self.film["runs"]["r0"]), [])
+        self.assertEqual({g["n"] + 1 for g in self.k.ghatna}, {3, 4, 8, 9})       # the lines that tell of a happening, and no other
+
+    def test_it_is_excited_before_it_leaves_and_each_state_has_its_name(self):
+        rows = gk_.haalat(self.k, self.film["runs"]["r0"])
+        plate = [(r[1], r[2]) for r in rows["patti"]["rows"]][:4]
+        self.assertEqual(plate, [("aam", "Plate"), ("josh", "Plate*"), ("kam", "Plate⁺"), ("aam", "Plate")])
+        self.assertEqual([r[2] for r in rows["jaal"]["rows"]][:2], ["Collector", "Collector⁻"])
+        when = {r[1]: r[0] - self.k.shuru for r in rows["patti"]["rows"][:4]}
+        self.assertLess(self.k.when[2][0], when["josh"])                         # line 3 excites it, line 4 takes it
+        self.assertLess(when["josh"], self.k.when[2][1] + 0.4)
+        self.assertGreater(when["kam"], self.k.when[2][1])
+
+    def test_what_has_been_seen_is_not_made_to_happen_again(self):
+        self.assertTrue(self.asks[(6, "safar")][1]["pehle_se"])                  # "has gone"
+        self.assertTrue(self.asks[(6, "haal")][1]["pehle_se"])
+        self.assertTrue(self.asks[(7, "haal")][1]["pehle_se"])
+
+    def test_a_question_on_what_a_line_has_told_is_no_spoiler(self):
+        early = deepcopy(LINES)
+        early.insert(5, line(10, "Dekho, electron wapas plate par aa jaata hai.", ("wapas", "Electron", "aana-jaana", "Collector", "Plate", "electron plate par aaye")))
+        early[6] = line(6, "Phir se roshni padi, aur plate ka electron phir se chala gaya.", ("chala gaya", "Electron", "aana-jaana", "Plate", "Collector", "electron phir jaaye"))
+        got = gk_.jawab_pehle(gf.banao(PARCHI, early))
+        self.assertEqual(got, [])
+
+    def test_the_old_clock_is_caught_too(self):
+        was = gk_.laayak
+        try:
+            gk_.laayak = lambda *a: "as before"                                   # the world that runs by itself (11.6, film V1)
+            film = gf.banao(PARCHI, LINES)
+        finally:
+            gk_.laayak = was
+        self.assertNotIn("kahani", film)
+        self.assertIn("line 7 asks, and what answers it has been seen", gk_.jawab_pehle(film)[0])
+
+    def test_again_and_again_is_a_stretch_in_which_all_work(self):
+        ask, got = self.asks[(9, "safar")]
+        self.assertGreaterEqual(len(got["nag"]), 1)
+        self.assertEqual([g["kya"] for g in self.k.ghatna if g["n"] == 8], ["sab"])
+        self.assertEqual(self.k.kami, [])
+
+    def test_the_scale_is_read_off_beside_the_world(self):
+        star = self.film["star"]
+        high = {r[0]: r[2] for r in star["rows"]}
+        self.assertEqual((high["patti"], high["patti*"]), (0.0, 1.0))
+        self.assertIn("f2", high)                                                 # a part stands on it by its own id
+        self.assertEqual(len(star["kab"]), 1)
+        self.assertEqual(set(star["kab"][0][2]), {"patti", "jaal"})
+
+    def test_the_eye_holds_still_while_it_happens(self):
+        rows = self.film["nazar"]
+        for g in self.k.ghatna:
+            if g["kya"] == "sab":
+                continue
+            a, b = g["a"] - self.k.shuru, g["b"] - self.k.shuru
+            self.assertEqual(len({json.dumps(r["aankh"]) for r in rows if a + 0.05 < r["a"] < b - 0.05} | {json.dumps([r for r in rows if r["a"] <= a + 0.05][-1]["aankh"])}), 1)
+
+
+class AShotGoesOnFromTheOneBefore(unittest.TestCase):
+    def test_a_cut_away_and_back_leaves_the_world_as_it_was(self):
+        one = gf.banao(PARCHI, LINES[:5])
+        two = gf.banao(PARCHI, LINES[5:], pehle=one["kahani"])
+        self.assertEqual(two["baaki"], [])
+        self.assertEqual(gk_.teen_pal(two)["kami"], [])
+        run = two["runs"]["r0"]
+        self.assertEqual(run.ginti("e⁻@patti", two["kahani"].shuru + 0.1), 0)       # what the first shot has thrown is still gone when the second begins
+        self.assertGreater(two["kahani"].shuru, one["kahani"].shuru + one["lines"][-1]["b"])
+
+    def test_the_player_hands_the_telling_on(self):
+        from tests.test_dhaara_parchi import _box
+        said = lambda rows: [{"text": x["bol"], "dur": 4.0, "after": 0.5} for x in rows]
+        world = {"picture": "p", "at": {}, "areas": {"Hawa": _box(2, 6, 98, 30), "Photocell": _box(8, 35, 34, 85), "Plate": _box(12, 60, 18, 72), "Collector": _box(26, 40, 32, 52), "Taar": _box(56, 60, 62, 72), "Ammeter": _box(60, 35, 90, 85)}}
+        world["at"] = {k: [(v["poly"][0][0] + v["poly"][2][0]) / 2, (v["poly"][0][1] + v["poly"][2][1]) / 2] for k, v in world["areas"].items()}
+        kahani = {}
+        a = gf.for_player({"parchi": PARCHI, "world": world, "point": "p1", "pal": [x["pal"] for x in LINES[:5]]}, said(LINES[:5]), kahani)
+        b = gf.for_player({"parchi": PARCHI, "world": world, "point": "p1", "pal": [x["pal"] for x in LINES[5:]]}, said(LINES[5:]), kahani)
+        self.assertGreater(b["film"]["gaanth"][0][1], a["film"]["gaanth"][-1][1])
+        self.assertEqual(a["g"]["kahani"]["ujala"]["f1"]["nm"], 400)
+        self.assertTrue(a["g"]["kahani"]["chalte"]["f2"]["chitra"].startswith("data:image/png"))
+        json.dumps([a, b])                                                        # all of it is data for a page
+        self.assertEqual(a["jaanch"] + b["jaanch"], [])
+
+
+class WhatTheSlipMustSay(unittest.TestCase):
+    def says(self, change, words):
+        p = deepcopy(PARCHI)
+        change(p)
+        self.assertRegex("; ".join(dp.dekho(p)), words)
+
+    def test_it_is_told_in_its_own_words(self):
+        empty = deepcopy(PARCHI)
+        empty["jagah"]["patti"]["hai"] = {"e⁻": 0}
+        self.assertRegex("; ".join(dp.pehle_se(empty)), "before any light falls patti already has the e⁻")
+        self.assertEqual((dp.pehle_se(PARCHI), dp.dekho(empty)), ([], []))         # asked of what is written from now on; what was written before is played as it is
+        painted = deepcopy(PARCHI)
+        painted["jagah"]["dhoop"]["kahan"] = "Dhoop"
+        self.assertRegex("; ".join(dp.pehle_se(painted)), "code draws the light")
+        self.says(lambda p: p["jagah"]["hawa"].update(nm=400), "jagah hawa: nm")
+        self.says(lambda p: p["hisse"][1].update(kahan="Harkara"), "hissa Harkara: chalta")
+        self.says(lambda p: p["hisse"][1]["chalta"].update(roop="ghoda"), "hissa Harkara: chalta")
+        self.says(lambda p: p["samooh"]["raasta"].update(hisse=["Harkara", "Koi"]), "samooh raasta")
+        self.says(lambda p: p["star"]["kahan"].pop("patti*"), 'give its height then too, as "patti\\*"')
+        self.says(lambda p: p["star"]["kahan"].update(jaal=2), "brings e⁻ from jaal \\(2\\) up to taar \\(4\\)|up to")
+        self.says(lambda p: p["star"].update(rang="lal"), "star: code does not know 'rang'")
+
+    def test_a_price_may_rise(self):
+        p = deepcopy(PARCHI)
+        p["star"].pop("girta")
+        p["star"]["kahan"]["taar"] = 50
+        self.assertEqual(dp.dekho(p), [])
+
+    def test_the_picture_leaves_room_for_those_that_go_and_has_no_light(self):
+        said = dp.hukm(PARCHI)
+        self.assertIn("Harkara, drawn by code, goes through Hawa", said)
+        self.assertIn("DO NOT paint: photon, e⁻, Harkara, any beam or glow", said)
+        self.assertNotIn("roshni", said)
+
+
+class LightHasItsColour(unittest.TestCase):
+    def test_from_its_wavelength(self):
+        r, g, b = gk_.rang_nm(680)
+        self.assertGreater(r, 180)
+        self.assertEqual((g, b), (0, 0))                                          # 680 nm is red (film V1 had it yellow)
+        r, g, b = gk_.rang_nm(700)
+        self.assertEqual((g, b), (0, 0))
+        r, g, b = gk_.rang_nm(580)
+        self.assertGreater(min(r, g), 200)
+        self.assertGreater(gk_.rang_nm(450)[2], 200)
+        self.assertEqual(len(set(gk_.rang_nm(1200))), 2)                          # what no eye sees has no colour
+
+
+@unittest.skipUnless(shutil.which("node"), "needs node")
+class ThePage(unittest.TestCase):
+    def test_the_films_own_code_reads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "a.js"
+            f.write_text("const window={};\n" + gf.code(["sukshm"]), encoding="utf-8")
+            got = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+            self.assertEqual(got.returncode, 0, got.stderr[-600:])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,6 +12,10 @@ what, how many a carrier can hold, and what the book says comes of it. That is t
   only while some other thing is many or few; ``tez``: twice or half as fast as the rest, when the book says so;
 - ``sach``: [{"kya": "H⁺@lumen", "hota": "badhta" | "ghatta" | "utna hi", "srot": "..."}]: what the book says is so when it has run;
 - ``ruke``: [{"band": "PS I", "ruka": ["FNR"], "chala": [], "srot": "..."}]: what the book says stops, or goes on, when a part is shut (when it says).
+- ``chalta`` {"jagah": the open place it goes through, "roop": "protein" | "anu" | "gola" | "thaali" | "goli", "rang"}: a small body that itself carries one thing from one place to the next (a carrier in a membrane, a
+  porter): code draws it and it is seen to come, take, go, give and return; a part's ``kahan`` is only for what stands still. ``samooh`` {"kadi": {"naam", "hisse": [names]}}: one name for several parts together;
+- ``star`` {"naam", "of", "upar", "neeche", "kahan": {a place or part: a height}, "srot"}: a scale the lines speak of (energy, a price, a pressure; ``girta`` where a thing comes down it by itself): it is shown beside the world as a graph, with the same thing on it;
+  ``nm`` on a place of light: its wavelength, from which code has its colour;
 - some do not stand between two places but go from one to the other: ``gaadi`` {"kitni": 2, "bhaar": 4, "rukti": false} (a cart, a blood cell; one that does not wait goes on
   empty or full); ``chalata``: ["RBC"]: a part that only drives those (a heart); ``band_nahi``: never shut itself, only asked how it fares (the families at the end);
 - ``duniya``: "jeeti": what can be seen with bare eyes is shown as it is, carts and people going about (``jeeti``), each place and mover with its ``roop`` from BIE's own things;
@@ -46,6 +50,7 @@ KHARCH = 0.72                        # how much of the store that runs out first
 BACHE = (0.2, 0.42)                  # and how much of it may be left: the least and the most
 TRY = 40
 TEER = re.compile(r"(?i)\b(teer|teeron|arrows?)\b")      # the book's figure shows a step by an arrow; a world has no arrows in it (job bi3-c: "Mudi teer" took an electron)
+ANDAR = re.compile(r"(?i)\binside\b|\bwithin\b")
 HOTA = ("badhta", "ghatta", "utna hi")
 SUPER = {"⁺": 1, "⁻": -1}
 
@@ -53,10 +58,11 @@ SUPER = {"⁺": 1, "⁻": -1}
 # What code reads of a slip. A word it does not know was left out in silence, and the world that then ran was not the one meant (Kaam 22's caravan: "most", how much one can carry, was dropped, and 128 of
 # its 132 wins were none).
 KHAANE = {
-    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya",
-    "cheez": "naam nishan rang bahut ling tirchha roop tikta",
-    "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula",
-    "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun",
+    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star",
+    "cheez": "naam nishan rang bahut ling tirchha roop tikta roshni",
+    "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula nm",
+    "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun chalta nm",
+    "chalta": "jagah roop rang r", "star": "naam of upar neeche upar_bhi neeche_bhi kahan srot girta", "samooh": "naam hisse",
     "gaadi": "kitni bhaar rukti laad chal", "mashine": "banta kitne se", "kab": "kya se itna",
     "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
 }
@@ -66,8 +72,8 @@ KHAANE = {k: frozenset(v.split()) for k, v in KHAANE.items()}
 def anjaan(p: dict) -> list:
     """Every word of the slip that nobody reads."""
     rows = [("the slip", "upar", p), *((f"{w} {n}", w, r) for w in ("cheez", "jagah") for n, r in (p.get(w) or {}).items()),
-            *((f"hissa {h.get('naam')}", "hissa", h) for h in p.get("hisse") or []), *((f"hissa {h.get('naam')}: {w}", w, h.get(w)) for h in p.get("hisse") or [] for w in ("gaadi", "mashine", "kab")),
-            *((f"{w} {i}", w, r) for w in ("sach", "ruke", "raaste") if isinstance(p.get(w), list) for i, r in enumerate(p[w], 1)), ("ginti", "ginti", p.get("ginti"))]
+            *((f"hissa {h.get('naam')}", "hissa", h) for h in p.get("hisse") or []), *((f"hissa {h.get('naam')}: {w}", w, h.get(w)) for h in p.get("hisse") or [] for w in ("gaadi", "mashine", "kab", "chalta")),
+            *((f"{w} {i}", w, r) for w in ("sach", "ruke", "raaste") if isinstance(p.get(w), list) for i, r in enumerate(p[w], 1)), ("ginti", "ginti", p.get("ginti")), ("star", "star", p.get("star")), *((f"samooh {n}", "samooh", r) for n, r in (p.get("samooh") or {}).items())]
     return [f"{where}: code does not know {', '.join(map(repr, odd))} and would leave it out in silence, so the world would not be the one you mean; say it with the words of the form ({', '.join(sorted(KHAANE[kind]))}), "
             "or, when the point hangs on it and no word of the form tells it, do not write a chain for this point"
             for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind])] if odd]
@@ -165,6 +171,7 @@ def dekho(p: dict) -> list:
             known(h["kab"].get("kya"), where)
             if h["kab"].get("se") not in dhaara.ULTA or not isinstance(h["kab"].get("itna"), (int, float)):
                 out.append(f"{where}: kab: {{\"kya\": a thing at a place, \"se\": > or <, \"itna\": how many}}")
+    out += _chalte(p, known) + _star(p)
     for i, s in enumerate(p.get("sach") or [], 1):
         known(s.get("kya"), f"sach {i}")
         if s.get("hota") not in HOTA:
@@ -187,6 +194,75 @@ def dekho(p: dict) -> list:
         for n in [r.get("band"), *(r.get("ruka") or []), *(r.get("chala") or [])]:
             if n not in names:
                 out.append(f"ruke {i}: {n!r} is no hissa")
+    return out
+
+
+def _chalte(p: dict, known=None) -> list:
+    """What a part that goes with its load, a light and a name for several parts must say."""
+    from . import ghatna_kahani, pind
+    out, names, light = [], [h.get("naam") for h in p["hisse"]], ghatna_kahani.ujala(p)
+    split = lambda side: [_todo(k) for k in side or {} if "@" in str(k)]
+    for h in p["hisse"]:
+        where, c = f"hissa {h.get('naam')}", h.get("chalta")
+        if c is not None:
+            leta, deta = split(h.get("leta")), split(h.get("deta"))
+            if not isinstance(c, dict) or c.get("jagah") not in p["jagah"] or c.get("roop") not in pind.ROOP or h.get("kahan") or h.get("gaadi") or h.get("mashine") or p.get("duniya") == "jeeti" \
+                    or len(leta) != 1 or len(deta) != 1 or leta[0][0] != deta[0][0]:
+                out.append(f"{where}: chalta: {{\"jagah\": the open place it moves through, \"roop\": {' or '.join(pind.ROOP)}, \"rang\": its colour}}, on a small body that itself goes from one place to another with ONE thing (the same in leta and deta); it has no kahan, for code draws it")
+    for name, row in p["jagah"].items():
+        nm = row.get("nm")
+        if nm is not None and (isinstance(nm, bool) or not isinstance(nm, (int, float)) or not 100 <= nm <= 3000 or not set(row.get("hai") or {}) & light):
+            out.append(f"jagah {name}: nm: the wavelength in nanometres of the light that is there; code paints its colour from it")
+    for k, row in (p.get("samooh") or {}).items():
+        if not isinstance(row, dict) or not str(row.get("naam") or "").strip() or len(row.get("hisse") or []) < 2 or any(n not in names for n in row.get("hisse") or []):
+            out.append(f"samooh {k}: {{\"naam\": what the voice calls several parts together, \"hisse\": [two or more of the parts' names]}}")
+    return out
+
+
+def pehle_se(p: dict) -> list:
+    """What light throws on is there before the light comes, and light itself is not painted: asked of a slip when it is written (one written before 30 December 2026 is played as it is)."""
+    from . import ghatna_kahani
+    light, out = ghatna_kahani.ujala(p), []
+    for name, row in p["jagah"].items():
+        if set(row.get("hai") or {}) and set(row.get("hai") or {}) <= light and row.get("kahan"):
+            out.append(f"jagah {name}: only light is there: no kahan and no roop, for code draws the light, and a beam painted into the picture burns when no light should fall")
+    for h in p["hisse"]:
+        takes = [(_todo(k), n) for k, n in (h.get("leta") or {}).items()]
+        if not any(t in light for (t, _), _ in takes) and "roshni" not in (h.get("bina") or []):
+            continue
+        for (t, place), need in takes:
+            row = p["jagah"].get(place) or {}
+            if t not in light and t in (row.get("seat") or {}) and int((row.get("hai") or {}).get(t, 0)) < need:
+                out.append(f"hissa {h['naam']}: before any light falls {place} already has the {t} that light will throw on: give it in hai ({need}), or a child sees an empty place that is filled from nowhere (11.6: P700 stood empty from the first second)")
+    return out
+
+
+def _star(p: dict) -> list:
+    """The scale of a slip: on which height a thing stands at each of its stops. A thing comes down by itself; it goes up only where something lifts it (light: the place then has a second height, written with a star)."""
+    from . import ghatna_kahani
+    star, out = p.get("star"), []
+    if star is None:
+        return out
+    names, light, at = [h.get("naam") for h in p["hisse"]], ghatna_kahani.ujala(p), star.get("kahan") if isinstance(star, dict) else None
+    if not isinstance(at, dict) or star.get("of") not in p["cheez"] or not all(str(star.get(k) or "").strip() for k in ("naam", "upar", "neeche", "srot")) or len(at) < 3:
+        return ["star: {\"naam\": what the voice calls the scale, \"of\": the thing that stands on it, \"upar\", \"neeche\": what its two ends mean, \"kahan\": {a place or a part: a number for its height}, \"srot\"}"]
+    for k, v in at.items():
+        if k.rstrip("*") not in p["jagah"] and k not in names or isinstance(v, bool) or not isinstance(v, (int, float)):
+            out.append(f"star: {k!r}: a place or a part of this slip, and a number")
+    if out:
+        return out
+    for h in p["hisse"]:
+        takes = [_todo(k)[1] for k in h.get("leta") or {} if "@" in str(k) and _todo(k)[0] == star["of"]]
+        gives = [_todo(k)[1] for k in h.get("deta") or {} if "@" in str(k) and _todo(k)[0] == star["of"]]
+        lit = any("@" in str(k) and _todo(k)[0] in light for k in h.get("leta") or {}) or "roshni" in (h.get("bina") or [])
+        for a in takes:
+            for b in gives:
+                if a not in at or b not in at:
+                    continue
+                if lit and f"{a}*" not in at:
+                    out.append(f"star: light lifts the {star['of']} of {a}: give its height then too, as \"{a}*\"")
+                elif star.get("girta") and at[b] > (at.get(f"{a}*") if lit else at[a]) + 1e-9:
+                    out.append(f"star: {h['naam']} brings {star['of']} from {a} ({at[a]}) up to {b} ({at[b]}): a thing goes up only where something lifts it; look at the book's figure again")
     return out
 
 
@@ -416,7 +492,7 @@ def hukm(p: dict, game: dict | None = None) -> str:
     if p.get("duniya") == "jeeti":                       # its things are BIE's own, and code lays it out
         return ""
     at_once: dict = {}
-    for key, n in ghatna_khel._jagahen(game or ghatna_khel.banao(p)).items():      # the most that stand there at any moment of any run, or can
+    for key, n in ghatna_khel._jagahen(game or ghatna_khel.duniya(p)).items():      # the most that stand there at any moment of any run, or can
         at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + n
     for h in p["hisse"]:
         for key in [*h["leta"], *h["deta"]] if h.get("gaadi") else []:       # those that go stand there too, each as wide as three things
@@ -428,15 +504,18 @@ def hukm(p: dict, game: dict | None = None) -> str:
     out = [f"One picture, 16:9, real-looking, for a lesson: {str(p.get('drishya') or p.get('naam') or '').strip()}.",
            "Small things will be drawn over it by code and will move through it, so it must be a clear stage:",
            "OPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:"]
-    out += [line(r["kahan"], r.get("roop")) + f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" for n, r in rooms]
+    out += [line(r["kahan"], r.get("roop")) + (f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" if at_once.get(n) else " (nothing in it)") for n, r in rooms]
+    going = [h for h in p["hisse"] if h.get("chalta")]
+    if going:
+        out.append("Between the parts there is only the open ground: nothing joins them (" + "; ".join(f"{h['naam']}, drawn by code, goes through {str((p['jagah'].get((h['chalta'] or {}).get('jagah')) or {}).get('kahan') or (h['chalta'] or {}).get('jagah'))}" for h in going) + "). Leave a clear gap there, about a seventh of the picture wide.")
     out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
     out += [line(_first(h["kahan"]), h.get("roop")) + f"; it stands between and touches {' and '.join(touch[h['naam']])}" + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
     movers = {h["naam"]: h for h in p["hisse"] if h.get("gaadi")}
     out += [line(_first(h["kahan"]), h.get("roop")) + f"; {', '.join(h['chalata'])} (drawn by code) will pass through it from {' to '.join(dict.fromkeys(q for n in h['chalata'] for q in touch[n]))}, so it joins them" for h in p["hisse"] if h.get("kahan") and h.get("chalata") and all(n in movers for n in h["chalata"])]
     if small:
-        out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it:")
-        out += [line(r["kahan"], r.get("roop")) + f"; beside {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*(h.get('leta') or {}), *(h.get('deta') or {})])))}" for n, r in small]
-    out.append("DO NOT paint: " + ", ".join(p["cheez"]) + ", any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
+        out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it" + (", or inside one where its line says so" if any(ANDAR.search(str(r.get("roop") or "")) for _, r in small) else "") + ":")
+        out += [line(r["kahan"], r.get("roop")) + f"; {'an eye finds it there at once, a body of its own; it belongs to' if ANDAR.search(str(r.get('roop') or '')) else 'beside'} {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*(h.get('leta') or {}), *(h.get('deta') or {})])))}" for n, r in small]
+    out.append("DO NOT paint: " + ", ".join([*p["cheez"], *[h["naam"] for h in p["hisse"] if h.get("chalta")]]) + ", any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
     return "\n".join(out)
 
 
@@ -498,7 +577,7 @@ def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
     wrong = dekho(p)
     if wrong:
         return None, wrong[:6]
-    found = srot_jaanch(p, points)
+    found = srot_jaanch(p, points) + pehle_se(p)
     try:
         game = ghatna_khel.banao(p)
         if game["duniya"] == "jeeti":

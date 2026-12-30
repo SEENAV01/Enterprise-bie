@@ -1,0 +1,130 @@
+"""A thing on a way that goes up and down (bie/brain/patri.py): it runs by energy on the way that the picture has. The picture is drawn here by code; no book's picture stands here."""
+import math
+import unittest
+
+from bie.brain import patri
+
+
+def oonchai(x):
+    """Our own hill road, in percent: a first peak at 25, a dip at 50, a second, higher peak at 78."""
+    return 80 - 34 * math.exp(-((x - 25) / 8.5) ** 2) - 58 * math.exp(-((x - 78) / 9.0) ** 2)
+
+
+def tasveer(size=(1600, 900)):
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", size, (206, 206, 210))
+    d = ImageDraw.Draw(im)
+    pts = [(x / 4 / 100 * size[0], oonchai(x / 4) / 100 * size[1]) for x in range(20, 391)]
+    for off, colour in ((-5, (246, 246, 248)), (0, (120, 124, 130)), (5, (246, 246, 248))):
+        d.line([(x, y + off) for x, y in pts], fill=colour, width=4)
+    for x in range(12, 96, 6):                       # posts, that the way must not run down
+        d.line([(x / 100 * size[0], oonchai(x) / 100 * size[1] + 8), (x / 100 * size[0], 0.88 * size[1])], fill=(250, 250, 250), width=8)
+    return im
+
+
+def world(off=1.1):
+    """The map as eyes give it: a little beside the truth."""
+    q = lambda x: [x + off * 0.6, round(oonchai(x) + off, 1)]
+    return {"at": {"Pehli choti": q(25), "Pehli utaar": [q(x) for x in (29, 34, 39, 44)], "Motor chain": [q(x) for x in (59, 63, 67, 71, 74)], "Doosri choti": q(78), "Doosri utaar": [q(x) for x in (82, 86, 90)], "Gaadi": [50, oonchai(50) - 3],
+                   "Oonchai khamba": [5, 40]}, "parts": [{"id": "gaadi_1", "name": "Gaadi", "box": [46.5, oonchai(50) - 7, 53.5, oonchai(50)]}, {"id": "chain", "name": "Motor chain", "box": [57, 20, 76, 80]}], "picture": "p"}
+
+
+LINES = ["Gaadi pehli choti se utar kar neeche aa rahi hai.", "Doosri motor band ho, toh woh doosri chadhai par thoda chadh kar wapas laut aati hai.",
+         "Ab motor chalu karo: chain gaadi ko kheench kar doosri, aur bhi oonchi choti tak le jaati hai."]
+
+
+class TheWay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.form = patri.taiyaar(patri.pehchano(world(), LINES), tasveer())
+        cls.raah = patri.Raah(cls.form["raah"])
+
+    def test_it_is_found_in_the_picture_and_not_only_on_the_map(self):
+        far = [abs(y - oonchai(x)) for x, y in self.form["raah"] if 27 < x < 45 or 57 < x < 76]
+        near_x = [min(math.hypot(x - u / 5, (y - oonchai(u / 5)) * patri.H) for u in range(100, 460)) for x, y in self.form["raah"] if 27 < x < 88]
+        self.assertLess(sum(near_x) / len(near_x), 0.45)                          # the map stood 0.9 beside it
+        self.assertLess(max(near_x), 1.1)
+        self.assertTrue(far)
+
+    def test_its_peaks_and_where_the_thing_stands(self):
+        self.assertEqual(len(self.raah.chotiyan), 1 if self.form["raah"][0][0] > 24 else 2)
+        x, _ = self.raah.at(self.form["ghar"])
+        self.assertAlmostEqual(x * 100, 50, delta=1.5)
+        self.assertGreater(self.form["choti2"], self.form["chain"][0])
+
+    def test_no_picture_leaves_the_maps_own_line(self):
+        form = patri.taiyaar(patri.pehchano(world(), LINES), None)
+        self.assertGreater(len(form["raah"]), 50)
+
+    def test_what_is_no_such_world_is_left_alone(self):
+        w = world()
+        self.assertIsNone(patri.pehchano({**w, "at": {k: v for k, v in w["at"].items() if k != "Motor chain"}}, LINES))
+        self.assertIsNone(patri.pehchano({**w, "parts": w["parts"][1:]}, LINES))
+        self.assertIsNone(patri.pehchano(w, ["Yeh ek khet hai."]))
+
+
+class TheRun(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        w = world()
+        w["at"]["Shuru"], w["at"]["Chadhai"] = [8.6, oonchai(8)], [[x, oonchai(x)] for x in (12, 16, 19, 22)]
+        cls.form = patri.taiyaar(patri.pehchano(w, LINES), tasveer())
+        cls.out = patri.for_player(cls.form, [{"text": x, "dur": 0.307 * len(x.split()) + 1.44, "after": 0.45} for x in LINES])
+        cls.raah = patri.Raah(cls.form["raah"])
+
+    def test_let_go_it_comes_no_higher_than_it_was(self):
+        """The law of energy: what is let go at a height does not climb above it by itself."""
+        s0 = self.raah.L[self.raah.chotiyan[0]] + 0.01
+        for g in (0.12, 0.4, 1.0):
+            run = patri.daud(self.raah, s0, 12.0, g=g)
+            high = min(self.raah.at(s)[1] for _, s, _ in run)
+            self.assertGreaterEqual(high, self.raah.at(s0)[1] - 0.004, g)
+            self.assertGreater(max(s for _, s, _ in run), self.form["ghar"] + 0.05)      # and yet it does climb the next hill
+
+    def test_off_it_comes_back_on_it_comes_up(self):
+        self.assertEqual(patri.jaanch(self.out), [])
+        self.assertEqual([k[2] for k in self.out["likha"]], ["band", "chalu"])
+        band, chalu = self.out["likha"]
+        free = [(t, s) for t, s in self.out["rows"] if band[0] <= t <= band[1]]
+        most = max(free, key=lambda r: r[1])
+        self.assertGreater(most[1], self.form["ghar"] + 0.05)
+        self.assertLess(most[1], self.form["choti2"] - 0.05)
+        self.assertLess(abs(free[-1][1] - self.form["ghar"]), 0.08)               # it has come back into the dip
+        self.assertAlmostEqual(self.out["rows"][-1][1], self.form["choti2"], delta=0.01)
+        long = [0.307 * len(x.split()) + 1.44 for x in LINES]
+        word = long[0] + 0.45 + long[1] * LINES[1].lower().find("thoda") / len(LINES[1])
+        self.assertAlmostEqual(most[0], word, delta=1.0)                          # it turns on the word that says so
+
+    def test_a_leap_and_a_car_that_floats_over_the_peak_are_caught(self):
+        rows = [list(r) for r in self.out["rows"]]
+        rows[40][1] += 0.4
+        self.assertTrue(any("leaps" in x for x in patri.jaanch({**self.out, "rows": rows})))
+        band = self.out["likha"][0]
+        over = [[t, self.form["choti2"] if band[0] < t < band[1] else s] for t, s in self.out["rows"]]
+        self.assertTrue(any("gets over the higher peak" in x for x in patri.jaanch({**self.out, "rows": over})))
+
+    def test_one_line_of_the_pull_alone(self):
+        """As film V1's script had it: only that the second chain takes it higher."""
+        got = patri.for_player(self.form, [{"text": "Yahi doosri chain hai, jo gaadi ko aur bhi oonchi choti tak le jaati hai.", "dur": 6.0}])
+        self.assertEqual([k[2] for k in got["likha"]], ["chalu"])
+        self.assertAlmostEqual(got["rows"][-1][1], self.form["choti2"], delta=0.01)
+
+
+class TheShot(unittest.TestCase):
+    def test_what_the_maker_had_it_do_is_left_out(self):
+        film = {"shots": [{"id": "S1", "place": "Mele ka jhoola", "dive": {"x": 1}, "visual": {"parts": [{"id": "gaadi_1"}, {"id": "chain"}]},
+                           "sentences": [{"roman": x, "acts": [{"part": "chain", "do": "push"}], "names": [{"on": "x"}], "zoom": {"x": 60, "y": 50, "scale": 1.4}} for x in LINES]},
+                          {"id": "S2", "place": "Kahin aur", "sentences": [{"roman": "x", "acts": [1]}]}]}
+        got = patri.apply(film, {"worlds": {"Mele ka jhoola": world()}}, lambda w: None)
+        self.assertEqual(got, ["S1"])
+        s = film["shots"][0]
+        self.assertEqual([p["id"] for p in s["visual"]["parts"]], ["gaadi_1"])
+        self.assertEqual((s["sentences"][0]["acts"], s["sentences"][0]["zoom"]["scale"], s["whole"]), ([], 1.0, True))
+        self.assertEqual(film["shots"][1]["sentences"][0]["acts"], [1])
+        from bie.brain import studio_film
+        need = studio_film.part_requests(s, {"gaadi_1": {"box": [46, 60, 54, 72]}})
+        self.assertTrue(all(r["moves"] for r in need))                            # the picture is cleaned under it
+
+
+if __name__ == "__main__":
+    unittest.main()

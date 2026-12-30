@@ -1017,6 +1017,16 @@ def boli(p: dict, model: dict, f: str) -> dict:
     return out
 
 
+def duniya(p: dict) -> dict:
+    """The world of a slip as data for the stage, with no asks: what a film stands on. A chain too short for a game (two parts to shut) can still be told."""
+    wrong = dp.dekho(p) or dp.santulan(p)
+    if wrong:
+        raise KhelError("; ".join(wrong[:6]))
+    p = ek_ling(p)
+    model = ghatna.se_parchi(p)
+    return _likho(p, model, kadam=[], runs={"": diary(ghatna.chalao(model, T=SAFAR))}, poochh=[], badli={})
+
+
 def banao(p: dict, *, kitne: int = KITNE, seedhi: bool = True) -> dict:
     """The whole game as data, with no picture yet. KhelError with every reason when it is not fit for a child. ``seedhi``: where it can be, the world is opened step by step by the child's own hand
     (ghatna_seedhi.py), and few asks come after it; without it all of it is shown at once, as before 30 December 2026."""
@@ -1071,11 +1081,21 @@ def banao(p: dict, *, kitne: int = KITNE, seedhi: bool = True) -> dict:
         raise KhelError("; ".join(blind))
     need = {k["band"] for k in kadam[1:] if k.get("band")} | {g for k in kadam if k["kism"] == "pakdo" for g in runs}
     badli = kadam[0].pop("badli", {})
-    return {"schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm", **({"dheere": 1} if model.get("ek_ek") else {}),
+    return _likho(p, model, kadam=kadam, badli=badli, poochh=[f for f in parts if f in runs],
+                  runs={"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:] if k.get("band")} | set(badli))}})
+
+
+def _likho(p: dict, model: dict, *, kadam: list, runs: dict, poochh: list, badli: dict) -> dict:
+    """A world and what is asked of it, as the page reads it."""
+    alive, sajavat = p.get("duniya") == "jeeti", {}
+    if any(h.get("chalta") for h in p["hisse"]):                     # some parts go themselves: they have bodies of their own (ghatna_kahani.js)
+        from . import ghatna_kahani
+        sajavat = {"kahani": ghatna_kahani.sajao(p, model)}
+    return {**sajavat, "schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm", **({"dheere": 1} if model.get("ek_ek") else {}),
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
             "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
-            "poochh": [f for f in parts if f in runs], "kadam": kadam, "badli": badli, "runs": {"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:] if k.get("band")} | set(badli))}}}
+            "poochh": poochh, "kadam": kadam, "badli": badli, "runs": runs}
 
 
 # ---- the unseen world, on a picture ----------------------------------------------------------------------------
@@ -1086,6 +1106,9 @@ def _jagahen(game: dict) -> dict:
         for rows in ([[n, k, s] for n, k, s in run["shuru"]], *[e.get("liya", []) for e in run["kaam"]], [[e["nag"], e["key"], e["slot"]] for e in run["kaam"] if "slot" in e]):
             for _, k, slot in rows:
                 most[k] = max(most.get(k, 0), slot + 1)
+    for name, row in game["jagah"].items():                          # a seat stands there though nobody comes to it in these runs
+        for thing, n in row["seat"].items():
+            most.setdefault(f"{thing}@{name}", n)
     return most
 
 
@@ -1296,7 +1319,7 @@ def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     html = (KHEL / "ghatna.html").read_text(encoding="utf-8")
     kinds = list(dict.fromkeys(k["duniya"] for k in khel))
     lean = [dict({x: v for x, v in k.items() if x != "runs"}, runs=k["runs"]) for k in khel]
-    fill = {"/*__FONT__*/": aksar.css(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", "ghatna_jaan", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
+    fill = {"/*__FONT__*/": aksar.css(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
             "/*__PACK__*/null": json.dumps({"khel": lean, "tasveer": tasveeren, "saaman": jeeti.saaman(khel), "kit": anu(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

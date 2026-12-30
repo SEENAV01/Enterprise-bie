@@ -767,7 +767,7 @@ def _library_part(question: dict) -> str:
 
 def _on_manch(shot: dict) -> bool:
     """A manch shot's lines happen on its stage: the movers go as the gati model says on every line. So do a chain's (``ghatna``): its world runs under every line (dhaara_shot.py)."""
-    return bool(shot.get("ghatna")) or (shot.get("visual") or {}).get("type") == "manch" and bool((shot.get("visual") or {}).get("manch"))
+    return bool(shot.get("ghatna") or shot.get("patri")) or (shot.get("visual") or {}).get("type") == "manch" and bool((shot.get("visual") or {}).get("manch"))
 
 
 def manch_problems(scene: dict, lines: int) -> list:
@@ -2900,9 +2900,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     line from BIE's autodub, shown under the film while the voice stays Hinglish (Navin, 29 November 2026: "neeche jo
     subtitles likhe aa rahe hai wo english mein ho")."""
     take_molecules(film)
-    from . import ghatna_film
+    from . import ghatna_film, patri
     from .studio_voice import gaps
-    shots, lines = [], []
+    shots, lines, kahani = [], [], {}
     steps = steps or {}         # E2: {shot id: [picture data URI per state]}, the first the shot's own picture
     for shot in film.get("shots") or []:
         dive = shot.get("dive") or {}
@@ -3084,7 +3084,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
                       # a chain's world: the diary of its game, bent to this voice (bie/brain/ghatna_film.py)
-                      **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences)} if shot.get("ghatna") else {}),
+                      **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences, kahani)} if shot.get("ghatna") else {}),
+                      # a thing that runs on a way of the picture by the law of energy (bie/brain/patri.py)
+                      **({"patri": patri.for_player(shot["patri"], sentences)} if shot.get("patri") else {}),
                       **({"whole": True} if shot.get("whole") else {}),
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
@@ -4770,7 +4772,7 @@ def part_requests(shot: dict, pointed: dict) -> list:
         # own PQ stayed at home beside the carried one (film A of 11.6.3c, line 42: two PQs)
         carries = any(m.get("by") == part.get("id") for s in shot.get("sentences") or [] for m in s.get("moves") or [])
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
-                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries or bool(part.get("hide")),
+                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries or bool(part.get("hide")) or (shot.get("patri") or {}).get("part") == part.get("id"),
                     "molecule": _molecule_part(part),
                     **({"disc": True} if got.get("disc") else {}),
                     "state": max(0, int(part.get("state") or 0))})
