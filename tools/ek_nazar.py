@@ -15,9 +15,9 @@ _SPOT = {"type": "object", "additionalProperties": False, "required": ["x", "y"]
 _LIST = {"type": "array", "items": _SPOT}
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["kind", "places", "parts", "people", "levels", "flow", "clear", "wrong"], "properties": {
     "kind": {"type": "string", "enum": ["photo", "cutaway"]},
-    "places": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "points"], "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "points": _LIST}}},
-    "parts": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "view", "looks", "box", "inside", "outside"], "properties": {
-        "name": {"type": "string"}, "seen": {"type": "boolean"}, "view": {"type": "string", "enum": ["front", "side", ""]}, "looks": {"type": "string"}, "box": {"type": "array", "items": {"type": "number"}}, "inside": _LIST, "outside": _LIST}}},
+    "places": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "ordered", "points"], "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "ordered": {"type": "boolean"}, "points": _LIST}}},
+    "parts": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "ordered", "view", "looks", "box", "inside", "outside"], "properties": {
+        "name": {"type": "string"}, "seen": {"type": "boolean"}, "ordered": {"type": "boolean"}, "view": {"type": "string", "enum": ["front", "side", ""]}, "looks": {"type": "string"}, "box": {"type": "array", "items": {"type": "number"}}, "inside": _LIST, "outside": _LIST}}},
     "people": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["face", "mouth", "voice"], "properties": {"face": _SPOT, "mouth": _SPOT, "voice": {"type": "string", "enum": ["man", "woman"]}}}},
     "levels": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "y"], "properties": {"name": {"type": "string"}, "y": {"type": "number"}}}},
     "flow": _LIST, "clear": _LIST, "wrong": {"type": "string"}}}
@@ -26,10 +26,11 @@ A film is made on it: BIE's code moves things from place to place in it, lights 
 of the picture's width (x) and height (y), from the top left.
 places: for each name below its points. A thing or a space: ONE point well inside it (a balloon: its middle, not its knot; a space: where it is widest; a membrane or a skin: on it), on nothing else that stands before it. A way, a slope, a
 road, a chain, a row: four to eight points along its middle, in the order in which one goes along it, every bend and every piece of it. A name that says what is done there ("get off at the middle station") is the spot where it is done.
-seen is false only when nothing in the picture can be meant.
+seen is false only when nothing in the picture can be meant. ordered: does the order ask for it to be painted, in these or in other words (the names are Hindi in Latin letters or English)? The list also holds what BIE's code draws itself
+(arrows, counts, small things that move, words such as "more" and "less"): for those both are false. name: exactly as it stands here, up to the "=".
 {names}
 parts: for each of these the picture's own thing is cut out and moved: {parts}. view: is it seen from the front or the side. looks: what it looks like, in one English line. box: [left, top, right, bottom], the smallest upright box round
-the whole of it. inside: five points on it, spread over all of it. outside: six points close round it that are not on it.
+the whole of it. inside: five points on it, spread over all of it. outside: six points close round it that are not on it. seen and ordered as above.
 people: {people}
 levels: {levels}
 flow: {flow}
@@ -47,8 +48,8 @@ def seedha(need: dict, grid: bool = False) -> str:
 
 
 def poochho(need: dict, order: str) -> str:
-    parts = [str(p) for p in need.get("parts") or []]
-    return POOCHHO.format(order=" ".join(str(order).split())[:1800], names="\n".join(f"- {n}" for n in need.get("names") or []), parts=", ".join(parts) if parts else "none, so parts is []",
+    parts, kahan = [str(p) for p in need.get("parts") or []], need.get("kahan") or {}
+    return POOCHHO.format(order=" ".join(str(order).split())[:1800], names="\n".join(f"- {n}" + (f" = {kahan[n]}" if kahan.get(n) else "") for n in need.get("names") or []), parts=", ".join(parts) if parts else "none, so parts is []",
                           people="for each person whose face is seen: the middle of the face, the mouth, man or woman" if need.get("people") else "none is needed, so people is []",
                           levels="the two levels of water (or of what fills the thing): what each is of, and its height y" if need.get("levels") else "none is needed, so levels is []",
                           flow=f"\"{need['flow']}\": four to eight points along the way it takes through the picture, in order" if need.get("flow") else "nothing flows, so flow is []")
@@ -59,18 +60,22 @@ def _spots(rows) -> list:
 
 
 def padho(got: dict, need: dict, picture: str) -> tuple:
-    """(the world's map as ``maps.json`` holds it, [what does not hold in the answer])."""
+    """(the world's map as ``maps.json`` holds it, [what does not hold in the answer]). A name that is not in the picture is a fault only when the picture was to hold it: the lists of a film's form are full of what BIE's code draws itself
+    ("more", an arrow, a count), and the film's form says afterwards which of its names have no place."""
     got, bad = got if isinstance(got, dict) else {}, []
+    naam = lambda row: str(row.get("name") or "").split(" = ")[0].strip()
+    apna = {key: {naam(r) for r in got.get(key) or [] if not r.get("seen") and r.get("ordered") is False} for key in ("places", "parts")}
     at, names, parts = {}, [str(n) for n in need.get("names") or []], [str(p) for p in need.get("parts") or []]
     for row in got.get("places") or []:
         spots = _spots(row.get("points"))
-        if row.get("seen") and row.get("name") in names and spots:
-            at[row["name"]] = spots if len(spots) > 1 else spots[0]
-    bad += [f"{n}: not found in the picture" for n in names if n not in at]
+        if row.get("seen") and naam(row) in names and spots:
+            at[naam(row)] = spots if len(spots) > 1 else spots[0]
+    bad += [f"{n}: not found in the picture" for n in names if n not in at and n not in apna["places"]]
+    bad += [] if at or not names else ["none of its names is in the picture"]
     out = {"picture": picture, "type": got.get("kind") if got.get("kind") in ("photo", "cutaway") else "cutaway", "at": at}
     cut = []
     for row in got.get("parts") or []:
-        name, box = row.get("name"), row.get("box") or []
+        name, box = naam(row), row.get("box") or []
         if name not in parts or not row.get("seen"):
             continue
         ins, outs = _spots(row.get("inside")), _spots(row.get("outside"))
@@ -81,13 +86,14 @@ def padho(got: dict, need: dict, picture: str) -> tuple:
             continue
         cut.append({"id": "".join(c if c.isascii() and c.isalnum() else "_" for c in str(name).lower()).strip("_") or f"hissa_{len(cut) + 1}", "name": name, "seen": row.get("view") or "", "looks": str(row.get("looks") or name)[:300],
                     "box": [round(float(v), 1) for v in box], "inside": within, "outside": [q for q in outs if q not in within]})
-    bad += [f"part {p}: not found in the picture" for p in parts if p not in [c["name"] for c in cut]]
+    bad += [f"part {p}: not found in the picture" for p in parts if p not in [c["name"] for c in cut] and p not in apna["parts"]]
     if cut:
         out["parts"] = cut
     out["clear"] = [q for q in _spots(got.get("clear")) if not any(c["box"][0] <= q[0] <= c["box"][2] and c["box"][1] <= q[1] <= c["box"][3] for c in cut)]
     if need.get("people"):
-        out["people"] = [{"face": _spots([p.get("face")])[0], "mouth": _spots([p.get("mouth")])[0], "voice": p["voice"]} for p in got.get("people") or [] if _spots([p.get("face")]) and _spots([p.get("mouth")]) and p.get("voice") in ("man", "woman")]
-        bad += [] if out["people"] else ["people: no face that could speak"]
+        people = [{"face": _spots([p.get("face")])[0], "mouth": _spots([p.get("mouth")])[0], "voice": p["voice"]} for p in got.get("people") or [] if _spots([p.get("face")]) and _spots([p.get("mouth")]) and p.get("voice") in ("man", "woman")]
+        if people:                                                   # a form may ask for faces in a world that has nobody in it (beads that are counted): then there are none
+            out["people"] = people
     if need.get("levels"):
         out["levels"] = {str(r["name"]): round(float(r["y"]), 1) for r in got.get("levels") or [] if r.get("name") and isinstance(r.get("y"), (int, float)) and 0 <= r["y"] <= 100}
         bad += [] if len(out["levels"]) > 1 else ["levels: two are needed"]

@@ -546,7 +546,7 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
         films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines) if plan["khel"] else shadow, lines)
         kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
     want = chitra_suchi.maang(films)
-    kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= set((p.get("need") or {}).get("names") or [])]
+    kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= {*((p.get("need") or {}).get("names") or []), *(p.get("bie_ke") or [])}]
     left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept}}.items())[:chitra_suchi.SABSE - len(kept)])
     from bie.brain.saancha import banavat
     made = banavat.mere(read_json(work / "banavat.json", "banavat.json")[0], [dict(d, jagahen=d.get("jagahen") or left[d["naam"]]["names"]) for s, _ in films.values() for d in s.get("duniya") or [] if d.get("naam") in left])

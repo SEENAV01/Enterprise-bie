@@ -21,8 +21,9 @@ heading: one picture serves them all). Write the order for each. An image model 
 HOW A PICTURE IS ORDERED
 - English, 60 to 160 words, 16:9. What is seen, from where, the light; then where each name of its list stands, in percent of the width and height ("the shop's counter in the middle at 50 % across and 60 % down"), each clearly
   apart, whole and in view. A name that is hidden or left out cannot be shown later. A name that says what is done there is the place where it is done.
-- No text, letters, numbers, labels, arrows or logos in any picture: what is an arrow, a count, a card, a cross or a word in the list is BIE's own; leave plain room for it where it belongs and do not have it painted.
-- What small things move (a molecule, an ion, an electron, a coin, a bead) is BIE's own too and is not painted where it starts. Nothing stands in front of a thing that acts ("acts": it is cut out and moved).
+- No text, letters, numbers, labels, arrows or logos in any picture. The lists were made by code from the lines and hold more than a picture can: an arrow, a count, a card, a cross, a word ("more", "less"), a stage of a process that
+  has no place of its own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke".
+- The small things that move (a molecule, an ion, an electron, a coin, a bead) are BIE's own too and are not painted where they start; also "bie_ke". Nothing stands in front of a thing that acts ("acts": it is cut out and moved).
 - A world of molecules, membranes, organelles, cells: a photoreal structural-biology cutaway, each part in its true shape and its own colour, matte natural surfaces, soft light; never a model, a toy, a museum piece, glossy or simple
   shapes. A closer look into another world shows that one thing of it, large.
 - An everyday place, a story, an analogy: the real thing at its real size in a real place, as a photograph ("photoreal photograph of ..."); what goes on inside a thing in an analogy may be cut open like a clean museum cutaway. People
@@ -35,8 +36,9 @@ THE THINGS, their true shape and colour:
 THE WORLDS:
 {duniya}
 
-Write {work}/chitra.json: {{"pictures": [{{"world": "<the world, as written here>", "prompt": "<the order>"}}]}}, one for each world. When a world cannot be a picture at all (it is only a table, a sum, a sheet of paper with writing), give
-{{"world": "...", "nahi": "<why, a few words>"}}. Then reply DONE."""
+Write {work}/chitra.json: {{"pictures": [{{"world": "<the world, as written here>", "prompt": "<the order>", "kahan": {{"<a name of its list>": "<what it is in this picture and where, 4 to 12 English words>"}}, "bie_ke": ["<a name of its
+list that is not painted>"]}}]}}, one for each world. Every name of its "holds" and "acts" stands in one of the two, written as here. When a world cannot be a picture at all (it is only a table, a sum, beads that are counted, a sheet of
+paper with writing), give {{"world": "...", "nahi": "<why, a few words>"}}. Then reply DONE."""
 PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, change nothing else, then reply DONE:
 {problems}"""
 
@@ -96,7 +98,8 @@ def poochho(want: dict, kosh: list, title: str, work, bani=()) -> str:
 
 
 def parkho(got, want: dict) -> tuple:
-    """({"schema", "pictures": [{"id", "world", "prompt", "films", "need"}], "nahi": {world: why}}, [what is wrong in the answer])."""
+    """({"schema", "pictures": [{"id", "world", "prompt", "films", "need", "bie_ke"}], "nahi": {world: why}}, [what is wrong in the answer]). ``need``: what the picture is to hold, each name with what it is there; ``bie_ke``: the names that
+    are not painted (BIE draws them, or nothing of them can be seen)."""
     out, bad, seen = {"schema": SCHEMA, "pictures": [], "nahi": {}}, [], set()
     rows = got.get("pictures") if isinstance(got, dict) else None
     for row in rows if isinstance(rows, list) else []:
@@ -116,8 +119,19 @@ def parkho(got, want: dict) -> tuple:
         if not 25 <= n <= 320:
             bad.append(f"{world}: the order has {n} words; 60 to 160 are asked for")
             continue
-        out["pictures"].append({"id": pid(world, {p["id"] for p in out["pictures"]}), "world": world, "prompt": prompt, "films": want[world]["films"],
-                                "need": {k: want[world][k] for k in ("names", "parts", "people", "levels", "air", "flow", "dive_from", "turn_after")}})
+        said = {norm(k): " ".join(str(v).split())[:160] for k, v in (row.get("kahan") if isinstance(row.get("kahan"), dict) else {}).items()}
+        apne = {norm(x) for x in row.get("bie_ke") or [] if isinstance(x, str)}
+        asked = list(dict.fromkeys([*want[world]["names"], *want[world]["parts"]]))
+        lost = [x for x in asked if norm(x) not in said and norm(x) not in apne]
+        if lost:
+            bad.append(f"{world}: in neither of its two lists: {', '.join(lost)}")
+        if not any(said.get(norm(x)) for x in asked):
+            bad.append(f"{world}: nothing of its list is in the picture")
+            continue
+        here = lambda names: [x for x in names if said.get(norm(x))]
+        out["pictures"].append({"id": pid(world, {p["id"] for p in out["pictures"]}), "world": world, "prompt": prompt, "films": want[world]["films"], "bie_ke": [x for x in asked if not said.get(norm(x))],
+                                "need": {**{k: want[world][k] for k in ("people", "levels", "air", "flow", "dive_from", "turn_after")}, "names": here(want[world]["names"]), "parts": here(want[world]["parts"]),
+                                         "kahan": {x: said[norm(x)] for x in here(asked)}}})
     bad += [f"{w}: not ordered" for w in want if w not in seen]
     return out, bad
 
@@ -132,7 +146,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict) -> dict:
         if not p or not there:
             out["baaki"][world] = "it was not ordered with the heading" if not p else "its picture was not drawn, or its places were not found"
             continue
-        lost = [n for n in need.get("names") or [] if norm(n) not in {norm(x) for x in there.get("at") or {}}]
+        lost = [n for n in need.get("names") or [] if norm(n) not in {norm(x) for x in [*(there.get("at") or {}), *(p.get("bie_ke") or [])]}]
         if lost:                                                     # a name of a later form
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue

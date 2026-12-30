@@ -38,12 +38,27 @@ class WhatIsReadOfTheAnswer(unittest.TestCase):
         self.assertIn("two mills", wrong(wrong="two mills are drawn"))
         self.assertTrue(fj.padho("no answer", NEED, "gaon")[1])
 
+    def test_what_the_order_did_not_ask_for_is_no_fault(self):
+        # a form's list is made by code from the lines: "zyada", an arrow and the small things that BIE moves stand in it too
+        need = {**NEED, "names": [*NEED["names"], "zyada", "Teer"], "parts": ["Chakki", "Teer"], "kahan": {"Nadi": "the river on the left"}}
+        row = lambda n, ordered: {"name": n, "seen": False, "ordered": ordered, "points": []}
+        part = {"name": "Teer", "seen": False, "ordered": False, "view": "", "looks": "", "box": [], "inside": [], "outside": []}
+        got, bad = fj.padho({**GOOD, "places": [*GOOD["places"], row("zyada", False), row("Teer", False)], "parts": [*GOOD["parts"], part]}, need, "gaon")
+        self.assertEqual((bad, sorted(got["at"])), ([], ["Chakki", "Khet", "Nadi"]))
+        self.assertIn("Teer: not found", fj.padho({**GOOD, "places": [*GOOD["places"], row("zyada", False), row("Teer", True)], "parts": [*GOOD["parts"], part]}, need, "gaon")[1][0])
+        self.assertIn("none of its names", fj.padho({**GOOD, "parts": [], "places": [row(n, False) for n in NEED["names"]]}, {**NEED, "parts": []}, "gaon")[1][0])
+        self.assertIn("- Nadi = the river on the left\n", fj.poochho(need, "x"))
+        named = [{**GOOD["places"][1], "name": "Nadi = the river on the left"}, *GOOD["places"][::2]]
+        self.assertEqual(fj.padho({**GOOD, "places": named}, NEED, "gaon")[1], [])
+
     def test_people_levels_and_a_closer_look(self):
         need = {**NEED, "people": True, "levels": True}
         talk = {"people": [{"face": {"x": 30, "y": 30}, "mouth": {"x": 30, "y": 33}, "voice": "woman"}], "levels": [{"name": "nadi", "y": 80}, {"name": "kuan", "y": 60}]}
         got, bad = fj.padho({**GOOD, **talk}, need, "gaon")
         self.assertEqual((bad, got["people"], got["levels"]), ([], [{"face": [30.0, 30.0], "mouth": [30.0, 33.0], "voice": "woman"}], {"nadi": 80.0, "kuan": 60.0}))
-        self.assertEqual(len(fj.padho(GOOD, need, "gaon")[1]), 2)
+        got, bad = fj.padho(GOOD, need, "gaon")                      # nobody is in it: then nobody speaks from it
+        self.assertEqual((bad, "people" in got), (["levels: two are needed"], False))
+        got = fj.padho({**GOOD, **talk}, need, "gaon")[0]
         self.assertEqual(fj.andar_se("Chakki paas se", {"dive_from": "Gaon"}, {"Gaon": got}), {"from": {"world": "Gaon", "at": [50.0, 40.0]}})
         self.assertEqual(fj.andar_se("Beej paas se", {"dive_from": "Gaon"}, {"Gaon": got}), {})
 
