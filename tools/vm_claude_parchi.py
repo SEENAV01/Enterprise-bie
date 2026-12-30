@@ -123,7 +123,8 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    the same H⁺ on the other side and one ATP.
    What light throws on is there BEFORE the light: a photosystem's own centre has its electron from the first ("hai" as many as one turn takes; one body with one electron has "seat" 1), its acceptor has none. Then
    code shows and names each state by itself (P700, P700*, P700⁺; acceptor⁻); you write no state. A place where only light is ("photon") has "nm": its wavelength (code has the colour from it) and no kahan and no roop:
-   code draws the light. The first acceptor of a photosystem sits INSIDE it (say so in its roop), not beside it.
+   code draws the light. What stands inside a part (its reaction centre, its first acceptor; the seat of an enzyme) has a roop that says so by that
+   part's own name ("a pair of pigments inside PS I, low down"): the picture then shows that part CUT OPEN, with it in its place, and the child sees what happens within.
    A SMALL CARRIER THAT ITSELF GOES from the one part to the next (plastoquinone in the membrane, plastocyanin along its lumen side, a messenger, a porter) is a part with no kahan and no roop but "chalta": {{"jagah": "<the key of
    the open place it goes through>", "roop": "protein", "anu" (a small molecule with a tail), "gola", "thaali" or "goli", "rang": "blue"}}, one thing from one seat to the next seat, the same in leta and deta. A row of carriers is
    never one long part that a thing slides down: write each carrier that hands on, the standing ones with a picture, the going ones with chalta, and a seat (1) where each gives to the next. "sirf_dikhao": true: it is seen at its work, and never shut or asked of (one that is not of the point's chain, but without which what gathers is never used). "band_nahi": true: never shut itself, only asked how it fares (the families at the end). Name exactly what stops: a heart beats on when the

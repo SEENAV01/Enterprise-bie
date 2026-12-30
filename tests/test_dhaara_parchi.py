@@ -120,6 +120,21 @@ class ThePictureIsAskedForFromTheSlip(unittest.TestCase):
         self.assertIn("beside Chakki and Phaatak", said)                      # the yard is a small carrier here
         self.assertIn("DO NOT paint: gehu, aata", said)
 
+    def test_a_part_with_something_inside_it_is_cut_open(self):
+        from tests.test_ghatna_kahani import PARCHI as DIYA
+        slip = deepcopy(DIYA)
+        self.assertEqual(dp.bheetar(slip), {})
+        slip["jagah"]["patti"]["roop"], slip["jagah"]["jaal"]["roop"] = "a bent metal plate inside the Photocell, on the left", "a thin rod in the Photocell"
+        slip["jagah"]["taar"]["roop"] = "a wire's end in the open, beside the Ammeter"
+        self.assertEqual(dp.bheetar(slip), {"Photocell": ["patti", "jaal"]})
+        order = dp.hukm(slip)
+        self.assertIn("Photocell IS CUT OPEN on the side towards us", order)
+        self.assertIn("Plate (a bent metal plate inside the Photocell, on the left; room for 1 small ball as", order)
+        self.assertIn("- Photocell; Plate and Collector are inside it (see below)", order)
+        self.assertIn("- Taar: a wire's end in the open, beside the Ammeter; beside Ammeter", order)
+        self.assertNotIn("- Plate", order)
+        self.assertNotIn("CUT OPEN", dp.hukm(DIYA))
+
     def test_a_picture_that_would_not_carry_the_run_is_sent_back_with_the_reason(self):
         self.assertEqual(dp.tasveer_jaanch(PARCHI, WORLD), [])
         gone = deepcopy(WORLD)

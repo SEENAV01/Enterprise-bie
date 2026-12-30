@@ -9323,6 +9323,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 30 December 2026, 18:55 · A part with something inside it is ordered cut open (`dhaara_parchi.bheetar`)
+
+- **The problem.** Navin at 11:55, of the demo of 26 November: there the photo-real picture itself was cut away and the mechanism was seen in it; BIE's chain games show closed lumps between which things go. The order for the picture asked for every part "whole", and for what sits inside one as an "open place, plain and even in its own colour" or as a small thing beside it. So the picture maker could not draw an inside, though the slip's own words had it ("the acceptor molecule sitting inside PS I, above P700").
+- **Changed.** Code reads from a place's own words that it stands inside a part, by that part's name; the order then says that this part is cut open towards us, its shape whole all round, with those things in it, each a body of its own. The slip's writer is told to say it by name.
+- **Not yet:** no picture has been drawn from such an order; whether the eyes find a seat inside a cut-open part as well as on its face is what the next picture job shows.
+
 ## 30 December 2026, 18:41 · She stood with her back to the crate she took (`ghatna_jeeti.js`)
 
 - **The problem, seen by Navin at 11:55 in the milk game and by no check of ours:** "mahila muh aur hath dusri side kiye khadi hai jabki packet uske peechhe hai". The workers of the world had been given a true way of lifting (go up to it, down on the knees, both hands, back with it) on the morning of the same day; those who come on foot had kept the old one: they stood where their way ended, looked the way they had come, held their arms out, and the crate slid to them through the air.

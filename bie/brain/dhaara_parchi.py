@@ -51,6 +51,24 @@ BACHE = (0.2, 0.42)                  # and how much of it may be left: the least
 TRY = 40
 TEER = re.compile(r"(?i)\b(teer|teeron|arrows?)\b")      # the book's figure shows a step by an arrow; a world has no arrows in it (job bi3-c: "Mudi teer" took an electron)
 ANDAR = re.compile(r"(?i)\binside\b|\bwithin\b")
+BHEETAR = re.compile(r"(?i)\b(?:inside|within|(?:in|at) the (?:middle|heart|centre|center|core|foot|top|bottom) of|deep in)\b")      # what stands in a part itself, when that part's own name follows
+
+
+def bheetar(p: dict) -> dict:
+    """{a part's name on the picture: the places that stand inside it}: a place whose own words say that it is in a part that takes from it or gives to it."""
+    out: dict = {}
+    for n, r in p["jagah"].items():
+        said = str(r.get("roop") or "")
+        if not r.get("kahan"):
+            continue
+        m = BHEETAR.search(said)
+        for h in p["hisse"]:
+            name = _first(h["kahan"]) if h.get("kahan") else ""
+            near = any(_todo(k)[1] == n for k in [*(h.get("leta") or {}), *(h.get("deta") or {})] if "@" in str(k))
+            if name and near and (m and re.search(rf"(?i)(?<!\w){re.escape(name)}(?!\w)", said[m.start():]) or re.search(rf"(?i)\bin (?:the )?{re.escape(name)}(?!\w)", said)):
+                out.setdefault(name, []).append(n)
+                break
+    return out
 HOTA = ("badhta", "ghatta", "utna hi")
 SUPER = {"⁺": 1, "⁻": -1}
 
@@ -491,6 +509,11 @@ def _chhuta(p: dict) -> dict:
     return out
 
 
+def _chhuta_ka(touch: list, andar: list) -> str:
+    out, bahar = f"; {' and '.join(andar)} {'are' if len(andar) > 1 else 'is'} inside it (see below)" if andar else "", [n for n in touch if n not in andar]
+    return out + (f"; it stands between and touches {' and '.join(bahar)}" if bahar and not andar else f"; it touches {' and '.join(bahar)}" if bahar else "")
+
+
 def hukm(p: dict, game: dict | None = None) -> str:
     """The order for the slip's picture ("" for a living world, which needs none), in plain English for the picture maker: only what the run needs of it, and nothing that code draws."""
     from . import ghatna_khel
@@ -502,8 +525,10 @@ def hukm(p: dict, game: dict | None = None) -> str:
     for h in p["hisse"]:
         for key in [*h["leta"], *h["deta"]] if h.get("gaadi") else []:       # those that go stand there too, each as wide as three things
             at_once[_todo(key)[1]] = at_once.get(_todo(key)[1], 0) + 6
-    rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota")]
-    small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota")]
+    inner = bheetar(p)
+    held = {n for them in inner.values() for n in them}
+    rooms = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and not r.get("chhota") and n not in held]
+    small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota") and n not in held]
     touch = _chhuta(p)
     line = lambda name, look: f"- {name}" + (f": {look}" if str(look or "").strip() else "")
     out = [f"One picture, 16:9, real-looking, for a lesson: {str(p.get('drishya') or p.get('naam') or '').strip()}.",
@@ -514,7 +539,10 @@ def hukm(p: dict, game: dict | None = None) -> str:
     if going:
         out.append("Between the parts there is only the open ground: nothing joins them (" + "; ".join(f"{h['naam']}, drawn by code, goes through {str((p['jagah'].get((h['chalta'] or {}).get('jagah')) or {}).get('kahan') or (h['chalta'] or {}).get('jagah'))}" for h in going) + "). Leave a clear gap there, about a seventh of the picture wide.")
     out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
-    out += [line(_first(h["kahan"]), h.get("roop")) + f"; it stands between and touches {' and '.join(touch[h['naam']])}" + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    out += [line(_first(h["kahan"]), h.get("roop")) + _chhuta_ka(touch[h["naam"]], [p["jagah"][n]["kahan"] for n in inner.get(_first(h["kahan"]), [])]) + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    for name, them in inner.items():                                  # Navin, 30 December 2026, 11:55, of the demo of 26 November: there the photo-real picture itself was cut away, and the mechanism seen in it
+        out.append(f"{name} IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, with plain ground of {name} between them: "
+                   + "; ".join(f"{p['jagah'][n]['kahan']} ({p['jagah'][n]['roop']}; room for {max(1, at_once.get(n, 1))} small ball{'s' if at_once.get(n, 1) > 1 else ''} as wide as a fiftieth of the picture)" for n in them) + ".")
     movers = {h["naam"]: h for h in p["hisse"] if h.get("gaadi")}
     out += [line(_first(h["kahan"]), h.get("roop")) + f"; {', '.join(h['chalata'])} (drawn by code) will pass through it from {' to '.join(dict.fromkeys(q for n in h['chalata'] for q in touch[n]))}, so it joins them" for h in p["hisse"] if h.get("kahan") and h.get("chalata") and all(n in movers for n in h["chalata"])]
     if small:
