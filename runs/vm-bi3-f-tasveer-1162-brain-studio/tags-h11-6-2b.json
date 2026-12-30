@@ -1,0 +1,1616 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-6-2b",
+ "heading": "11.6.2",
+ "vastu_kosh": [
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola e⁻",
+   "rang": "neela",
+   "hilte_hisse": "raaste par chalta hai, uchhalta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa",
+   "id": "kan.electron"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "H₂O: ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "toot-ta hai",
+   "duniya": "PS II paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O",
+   "sutra": "H2O",
+   "id": "anu.water"
+  },
+  {
+   "naam": "H⁺",
+   "asli_shakal": "akela proton, chhota gola, upar plus",
+   "rang": "laal",
+   "hilte_hisse": "chalta hai",
+   "duniya": "PS II paas se",
+   "scale": "kan",
+   "asli_naap": "atom se lagbhag 1 lakh guna chhota",
+   "id": "kan.h-plus"
+  },
+  {
+   "naam": "O₂",
+   "asli_shakal": "do O atom jude, bulbule mein",
+   "rang": "halka aasmani",
+   "hilte_hisse": "bulbula ban kar upar uthta hai",
+   "duniya": "PS II paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O=O",
+   "sutra": "O2",
+   "id": "anu.oxygen"
+  },
+  {
+   "naam": "PS II",
+   "asli_shakal": "bada protein complex, asli structural shakal",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm",
+   "id": "koshika.photosystem-ii"
+  },
+  {
+   "naam": "Electron kadi",
+   "asli_shakal": "PQ, b6f aur PC: carriers ki kadi (figure mein Electron transport system)",
+   "rang": "amber, peela, cyan",
+   "hilte_hisse": "electron haath-dar-haath aage dete",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "har carrier 1-10 nm",
+   "id": "anu.electron-kadi"
+  },
+  {
+   "naam": "PS I (P 700)",
+   "asli_shakal": "bada protein complex, beech mein reaction centre P 700",
+   "rang": "neela-hara",
+   "hilte_hisse": "reaction centre chamakta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm",
+   "id": "koshika.photosystem-i"
+  },
+  {
+   "naam": "e⁻ acceptor",
+   "asli_shakal": "PS I ke upar ka chhota molecule jo electron pakadta",
+   "rang": "halka neela",
+   "hilte_hisse": "electron pakadta aur aage deta",
+   "duniya": "Cyclic figure",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "id": "anu.e-acceptor"
+  },
+  {
+   "naam": "NADP reductase",
+   "asli_shakal": "enzyme protein, membrane ke stroma wale muh par",
+   "rang": "jamuni-bhoora",
+   "hilte_hisse": "NADP⁺ ko pakadta hai",
+   "duniya": "Grana ki membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5 nm",
+   "id": "koshika.nadp-reductase"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "molecule",
+   "rang": "halka baingani",
+   "hilte_hisse": "electron lekar judta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@H]([C@H](OP(=O)(O)O)[C@@H]2O)n2cnc3c(N)ncnc32)[C@@H](O)[C@H]1O",
+   "sutra": "C21H29N7O17P3",
+   "id": "anu.nadp-plus"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "molecule",
+   "rang": "gehra baingani",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@H]([C@H](OP(=O)(O)O)[C@@H]2O)n2cnc3c(N)ncnc32)[C@@H](O)[C@H]1O",
+   "sutra": "C21H30N7O17P3",
+   "id": "anu.nadph"
+  },
+  {
+   "naam": "ADP",
+   "asli_shakal": "adenosine ke saath do phosphate, teesre ki khaali jagah",
+   "rang": "halka sunehra",
+   "hilte_hisse": "Pᵢ se judta hai",
+   "duniya": "ATP ka molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O",
+   "sutra": "C10H15N5O10P2",
+   "id": "anu.adp"
+  },
+  {
+   "naam": "Pᵢ",
+   "asli_shakal": "ek akela phosphate group",
+   "rang": "narangi",
+   "hilte_hisse": "judne ki koshish karta hai, judta hai",
+   "duniya": "ATP ka molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "OP(=O)(O)O",
+   "sutra": "H3PO4",
+   "id": "anu.phosphate"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "adenosine ke saath teen phosphate ki poonch",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "cell mein chalta hai",
+   "duniya": "ATP ka molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O",
+   "sutra": "C10H16N5O13P3",
+   "id": "anu.atp"
+  },
+  {
+   "naam": "Phosphate",
+   "asli_shakal": "ATP ya ADP ki poonch ka ek phosphate group",
+   "rang": "narangi",
+   "hilte_hisse": "gina jaata hai",
+   "duniya": "ATP ka molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "id": "anu.phosphate"
+  },
+  {
+   "naam": "Glucose",
+   "asli_shakal": "chhe kone wala chhalla, OH ke saath",
+   "rang": "safed-gulabi",
+   "hilte_hisse": "electron deta hai",
+   "duniya": "Jeev ka kaam",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "sutra": "C6H12O6",
+   "id": "anu.glucose"
+  },
+  {
+   "naam": "Dene wala molecule",
+   "asli_shakal": "saadharan molecule ka gola-model",
+   "rang": "halka hara",
+   "hilte_hisse": "electron chhodta hai",
+   "duniya": "Electron ka len-den",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "id": "anu.dene-wala-molecule"
+  },
+  {
+   "naam": "Lene wala molecule",
+   "asli_shakal": "saadharan molecule ka gola-model",
+   "rang": "halka narangi",
+   "hilte_hisse": "electron pakadta hai",
+   "duniya": "Electron ka len-den",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "id": "anu.lene-wala-molecule"
+  },
+  {
+   "naam": "Atom",
+   "asli_shakal": "molecule ke gole",
+   "rang": "kaala C, laal O, safed H",
+   "hilte_hisse": "nahi",
+   "duniya": "Molecule ke bonds",
+   "scale": "kan",
+   "asli_naap": "lagbhag 0.1 nm",
+   "id": "kan.atom"
+  },
+  {
+   "naam": "Chemical bond",
+   "asli_shakal": "atomon ke beech ki lakeer",
+   "rang": "chandi",
+   "hilte_hisse": "kaanpta hai, khulta hai",
+   "duniya": "Molecule ke bonds",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.1-0.15 nm",
+   "id": "anu.chemical-bond"
+  },
+  {
+   "naam": "Energy ki chingari",
+   "asli_shakal": "chhoti chamakti chingari",
+   "rang": "safed-peeli",
+   "hilte_hisse": "chalti hai",
+   "duniya": "Jeev ka kaam",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.energy-ki-chingari"
+  },
+  {
+   "naam": "Roshni",
+   "asli_shakal": "upar se aati kiran; figure mein dashed peeli teer; lehar",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai, lehar ki tarah chalti",
+   "duniya": "Thylakoid membrane",
+   "scale": "abstract",
+   "asli_naap": "wavelength 680-700 nm",
+   "id": "abstract.roshni"
+  },
+  {
+   "naam": "Membrane",
+   "asli_shakal": "do-parat lipid jhilli",
+   "rang": "gulabi",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-7 nm moti",
+   "id": "koshika.membrane"
+  },
+  {
+   "naam": "Insaan",
+   "asli_shakal": "ek bachcha",
+   "rang": "twacha ke rang, neeli kameez",
+   "hilte_hisse": "saans leta, chalta",
+   "duniya": "Jeev ka kaam",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.4 m",
+   "id": "roz.insaan"
+  },
+  {
+   "naam": "Cell",
+   "asli_shakal": "gol koshika, andar organelles",
+   "rang": "halka peela",
+   "hilte_hisse": "kone chamakte",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 10-100 µm",
+   "id": "koshika.cell"
+  },
+  {
+   "naam": "Mitochondria",
+   "asli_shakal": "capsule jaisa organelle, andar tahein",
+   "rang": "laal-bhoora",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 1-2 µm",
+   "id": "koshika.mitochondrion"
+  },
+  {
+   "naam": "Chloroplast",
+   "asli_shakal": "lens jaisa organelle, andar thylakoid ke dher",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm",
+   "id": "koshika.chloroplast"
+  },
+  {
+   "naam": "Cytoplasm",
+   "asli_shakal": "cell ka bhara hua ghol",
+   "rang": "halka peela, paardarshi",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "poori cell",
+   "id": "koshika.cytoplasm"
+  },
+  {
+   "naam": "Thylakoid",
+   "asli_shakal": "chapti thaili, sikke jaisi",
+   "rang": "hara",
+   "hilte_hisse": "dher mein lagti hai",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.5 µm chaudi",
+   "id": "koshika.thylakoid"
+  },
+  {
+   "naam": "Grana",
+   "asli_shakal": "thylakoid ke dher",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.5 µm",
+   "id": "koshika.grana"
+  },
+  {
+   "naam": "Stroma lamellae",
+   "asli_shakal": "do dheron ko jodti patli, bina dher wali membrane",
+   "rang": "halka hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "membrane jitni patli, kuch µm lambi",
+   "id": "koshika.stroma-lamellae"
+  },
+  {
+   "naam": "Photosystem I bracket",
+   "asli_shakal": "figure ke upar ka bracket, label Photosystem I",
+   "rang": "kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Cyclic figure",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.photosystem-i-bracket"
+  },
+  {
+   "naam": "Gulel",
+   "asli_shakal": "lakdi ki Y aur rubber ki patti",
+   "rang": "bhoori lakdi, kaali rubber",
+   "hilte_hisse": "rubber khinchti aur chhootti",
+   "duniya": "Gulel",
+   "scale": "roz",
+   "asli_naap": "lagbhag 20 cm",
+   "id": "roz.gulel"
+  },
+  {
+   "naam": "Haath",
+   "asli_shakal": "insaan ke haath",
+   "rang": "twacha ke rang",
+   "hilte_hisse": "kheenchte, pakadte, chhodte",
+   "duniya": "Gulel",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.haath"
+  },
+  {
+   "naam": "Kankad",
+   "asli_shakal": "chhota gol pathar",
+   "rang": "dhoosar",
+   "hilte_hisse": "udta hai",
+   "duniya": "Gulel",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2 cm",
+   "id": "roz.kankad"
+  },
+  {
+   "naam": "Battery",
+   "asli_shakal": "phone ki battery, upar bharne ka star",
+   "rang": "dhoosar dabba, hara star",
+   "hilte_hisse": "star chadhta-girta",
+   "duniya": "Battery",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6 cm",
+   "id": "roz.battery"
+  },
+  {
+   "naam": "Solar charger",
+   "asli_shakal": "chhota solar panel, taar se phone",
+   "rang": "gehra neela panel",
+   "hilte_hisse": "nahi",
+   "duniya": "Solar charger",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.solar-charger"
+  },
+  {
+   "naam": "Phone",
+   "asli_shakal": "smartphone, screen par battery ka nishaan",
+   "rang": "kaala",
+   "hilte_hisse": "battery ka star chadhta",
+   "duniya": "Solar charger",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.phone"
+  },
+  {
+   "naam": "Khiladi",
+   "asli_shakal": "track par daudte relay khiladi",
+   "rang": "laal jersey",
+   "hilte_hisse": "daudte, haath badhaate",
+   "duniya": "Relay daud",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.khiladi"
+  },
+  {
+   "naam": "Baton",
+   "asli_shakal": "chhoti nali jaisi dandi",
+   "rang": "neela (electron ka rang)",
+   "hilte_hisse": "haath se haath jaata",
+   "duniya": "Relay daud",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.baton"
+  },
+  {
+   "naam": "Sikke",
+   "asli_shakal": "ek ke upar ek rakhe sikke",
+   "rang": "chandi",
+   "hilte_hisse": "dher banta",
+   "duniya": "Chloroplast",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2.5 cm",
+   "id": "roz.sikke"
+  },
+  {
+   "naam": "Imaraten",
+   "asli_shakal": "do oonchi imaraten, beech mein dhaka galiyara",
+   "rang": "eent laal",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "roz",
+   "asli_naap": "dasiyon metre",
+   "id": "roz.imaraten"
+  },
+  {
+   "naam": "Galat soch",
+   "asli_shakal": "soch ka badal, andar likha hua",
+   "rang": "dhoosar",
+   "hilte_hisse": "toot jaata hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.galat-soch"
+  },
+  {
+   "naam": "Patti",
+   "asli_shakal": "hari patti",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Patti par roshni",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 8 cm",
+   "id": "sharir.patti"
+  },
+  {
+   "naam": "Wavelength ki rekha",
+   "asli_shakal": "a number line, lying or standing up (khadi 1: a height, a depth, a level)",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Wavelength",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.wavelength-ki-rekha"
+  },
+  {
+   "naam": "P680",
+   "asli_shakal": "a mark that stands at a value (a limit, a target) and does not move",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Wavelength",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.p680"
+  },
+  {
+   "naam": "P700",
+   "asli_shakal": "a mark that stands at a value (a limit, a target) and does not move",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Wavelength",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.p700"
+  },
+  {
+   "naam": "Zyada wavelength ka teer",
+   "asli_shakal": "an arrow as long as its value, in its own direction: a velocity, a displacement, a force",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Wavelength",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.zyada-wavelength-ka-teer"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Thylakoid membrane",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "thylakoid membrane",
+    "lumen (neeche)",
+    "Paani",
+    "PS II",
+    "electron kadi",
+    "PS I (P 700)",
+    "NADP⁺",
+    "band phaatak"
+   ],
+   "cheezon_ki_jagah": "Membrane bagal se: upar stroma, beech gulabi membrane, neeche lumen; baayein se paani, PS II, kadi, PS I, daayein NADP⁺; stroma mein ATP aur NADPH ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "Z scheme ke din (film a, b) electron paani se NADP⁺ ki or behte rahein; band phaatak ke baad electron PS I aur kadi ke beech ghoomte rahein"
+  },
+  {
+   "naam": "PS II paas se",
+   "scale": "anu",
+   "jagahen": [
+    "paani",
+    "PS II",
+    "lumen",
+    "bahar"
+   ],
+   "cheezon_ki_jagah": "PS II paas se: neeche lumen mein paani ke molecule, upar PS II; O₂ ke bulbule upar uthne ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Jeev ka kaam",
+   "scale": "roz",
+   "jagahen": [
+    "bachcha",
+    "khaane ki thali",
+    "raasta"
+   ],
+   "cheezon_ki_jagah": "Asli jaisi photo: beech mein bachcha, baayein khaane ki thali, daayein chalne ka raasta; chhote kone mein molecule ki jhalak.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Electron ka len-den",
+   "scale": "anu",
+   "jagahen": [
+    "dene wala molecule",
+    "lene wala molecule"
+   ],
+   "cheezon_ki_jagah": "Do molecule aamne-saamne: baayein dene wala, daayein lene wala; beech mein electron ka raasta.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Molecule ke bonds",
+   "scale": "anu",
+   "jagahen": [
+    "atom",
+    "bond",
+    "kaam ki jagah"
+   ],
+   "cheezon_ki_jagah": "Ek molecule ka gola-dandi model beech mein; daayein ek chhota pahiya jahan energy kaam karti.",
+   "misaal_ka_mel": "bond ki khinchi lakeer = gulel ki khinchi rubber",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "ATP ka molecule",
+   "scale": "anu",
+   "jagahen": [
+    "adenosine",
+    "phosphate ki poonch",
+    "khaali jagah"
+   ],
+   "cheezon_ki_jagah": "ATP bagal se: baayein adenosine, daayein phosphate ki poonch; uske bagal ADP aur akela Pᵢ.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Cell ka naksha",
+   "scale": "koshika",
+   "jagahen": [
+    "cytoplasm",
+    "mitochondria",
+    "chloroplast",
+    "cell ka beech",
+    "cell ka kona"
+   ],
+   "cheezon_ki_jagah": "Paudhe ki cell aadhi kati, upar se: baayein mitochondria, daayein chloroplast, beech cytoplasm.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Gulel",
+   "scale": "roz",
+   "jagahen": [
+    "haath",
+    "gulel",
+    "nishana"
+   ],
+   "cheezon_ki_jagah": "Bagal se: baayein haath mein gulel, rubber peeche ki or; daayein door nishana.",
+   "misaal_ka_mel": "khinchi rubber = bond mein band energy; chhodna = reaction; udta kankad = kaam",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Battery",
+   "scale": "roz",
+   "jagahen": [
+    "bhari battery",
+    "khaali battery"
+   ],
+   "cheezon_ki_jagah": "Do batteriyan saath: baayein bhari (ATP ke bagal), daayein khaali hoti (ADP ke bagal).",
+   "misaal_ka_mel": "bhari battery = ATP; khaali battery = ADP; charging = phosphate jodna",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Solar charger",
+   "scale": "roz",
+   "jagahen": [
+    "dhoop",
+    "solar panel",
+    "phone"
+   ],
+   "cheezon_ki_jagah": "Khidki ki dhoop mein panel, taar se phone; kone mein chloroplast par roshni ki chhoti jhalak.",
+   "misaal_ka_mel": "dhoop = roshni; panel = chloroplast; phone ki battery bharna = ADP se ATP",
+   "peeche_chalti": "dhoop panel par girti rahe"
+  },
+  {
+   "naam": "Relay daud",
+   "scale": "roz",
+   "jagahen": [
+    "shuru ki line",
+    "khiladiyon ki jagah",
+    "finish line"
+   ],
+   "cheezon_ki_jagah": "Seedha track bagal se: baayein shuru (paani), beech khiladi (carriers), daayein finish line (NADP⁺).",
+   "misaal_ka_mel": "baton = electron; khiladi = carriers; finish line = NADP⁺; shuru = paani",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Relay gol track",
+   "scale": "roz",
+   "jagahen": [
+    "pehla khiladi",
+    "gol track",
+    "finish line"
+   ],
+   "cheezon_ki_jagah": "Gol track upar se: pehla khiladi neeche (P 700), baaki track par; bagal mein band finish line.",
+   "misaal_ka_mel": "baton = electron; pehla khiladi = P 700; gol track = cyclic raasta",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Cyclic figure",
+   "scale": "anu",
+   "jagahen": [
+    "Photosystem I bracket",
+    "PS I (P 700)",
+    "e⁻ acceptor",
+    "Electron kadi",
+    "ADP + Pi → ATP",
+    "PS II ki khaali jagah",
+    "NADP⁺ ki khaali jagah"
+   ],
+   "cheezon_ki_jagah": "Figure 11.6 jaisa: upar bracket, neeche P 700, upar e⁻ acceptor, beech-baayein electron transport system, uske bagal ADP + Pi → ATP ki mudi teer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "line 40 ke baad electron P 700 → acceptor → kadi → P 700 ghoomta rahe"
+  },
+  {
+   "naam": "Chloroplast",
+   "scale": "koshika",
+   "jagahen": [
+    "bahari jhilli",
+    "grana",
+    "stroma lamellae",
+    "stroma"
+   ],
+   "cheezon_ki_jagah": "Chloroplast aadha kata, camera bahar: andar grana ke dher, unhe jodti stroma lamellae; kone mein misaal ki jagah.",
+   "misaal_ka_mel": "sikkon ka dher = granum; imaraton ke beech galiyara = stroma lamellae",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Grana ki membrane",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "membrane",
+    "lumen (neeche)",
+    "PS II",
+    "electron kadi",
+    "PS I (P 700)",
+    "NADP reductase"
+   ],
+   "cheezon_ki_jagah": "Grana ki membrane bagal se: PS II, kadi, PS I aur stroma ki taraf NADP reductase.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Stroma lamellae ki membrane",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "membrane",
+    "lumen (neeche)",
+    "PS II ki khaali jagah",
+    "PS I (P 700)",
+    "e⁻ acceptor",
+    "electron kadi",
+    "NADP reductase ki khaali jagah"
+   ],
+   "cheezon_ki_jagah": "Stroma lamellae ki membrane bagal se: baayein PS II ki khaali jagah, beech PS I aur acceptor, kadi; daayein NADP reductase ki khaali jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "electron P 700 → acceptor → kadi → P 700 ghoomta rahe"
+  },
+  {
+   "naam": "Wavelength",
+   "scale": "abstract",
+   "jagahen": [
+    "wavelength ki rekha",
+    "680 nm",
+    "700 nm"
+   ],
+   "cheezon_ki_jagah": "Upar roshni ki lehar, neeche wavelength ki rekha nm mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Patti par roshni",
+   "scale": "sharir",
+   "jagahen": [
+    "roshni ka lamp",
+    "patti"
+   ],
+   "cheezon_ki_jagah": "Upar lamp, neeche ek patti; kone mein patti ke andar ki membrane ki jhalak.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Dono raaste",
+   "scale": "anu",
+   "jagahen": [
+    "baayein non-cyclic",
+    "daayein cyclic",
+    "Paani",
+    "PS II",
+    "PS I (P 700)",
+    "NADP⁺",
+    "ADP"
+   ],
+   "cheezon_ki_jagah": "Split screen: baayein seedha raasta paani se NADP⁺, daayein gol raasta PS I aur kadi; dono ke neeche nateeje ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "baayein electron seedha behte, daayein gol ghoomte rahein"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Z scheme",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "membrane par Z scheme ka poora raasta; label: Z scheme"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "banawat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PS II",
+    "PS I (P 700)",
+    "Roshni"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "roshni padti",
+   "raasta": "stroma (upar) → PS II aur PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "baayein PS II chamke; aage PS I chamke; dono par ek saath roshni gire"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron kadi",
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "aage deti",
+   "raasta": "PS II → electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "PQ, b6f, PC ek ke baad ek chamkein; electron carrier se carrier aage"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron kadi",
+    "Electron"
+   ],
+   "kriya": "le jaana",
+   "shabd": "le jaana, ek chain mein",
+   "raasta": "PS II → electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "bade shabd: ELECTRON TRANSPORT; \"TRANSPORT\" ude electron par; carriers use chain mein aage le jaayein"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Relay daud",
+   "cheezein": [
+    "Khiladi",
+    "Baton"
+   ],
+   "kriya": "dikhna",
+   "shabd": "relay daud",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "seedhe track par khiladi apni-apni jagah, pehle ke haath mein baton"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Relay daud",
+   "cheezein": [
+    "Baton",
+    "Khiladi"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "agle khiladi ke haath",
+   "raasta": "shuru ki line → khiladiyon ki jagah → aakhri khiladi",
+   "badlaav": "",
+   "dekhna": "baton ek haath se agle haath mein jaaye; baton khiladi-dar-khiladi aage"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Relay daud",
+   "cheezein": [
+    "Baton",
+    "Khiladi"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "baton hai electron",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baton ek neela electron ban jaaye; khiladi carriers ki kadi ban jaayein"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Roshni",
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "do jagah",
+   "raasta": "stroma (upar) → PS II aur PS I (P 700) → upar wala acceptor",
+   "badlaav": "",
+   "dekhna": "roshni ki do kiranen; dono jagah electron upar uchhle"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "Paani"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "paani se chalta",
+   "raasta": "Paani → PS II",
+   "badlaav": "",
+   "dekhna": "paani se electron nikal kar PS II mein aaye"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "NADP⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "PS II aur PS I se hokar",
+   "raasta": "PS II → electron kadi → PS I (P 700) → NADP⁺",
+   "badlaav": "",
+   "dekhna": "electron PS II, kadi aur PS I se guzre; electron NADP⁺ tak pahunche"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "NADP⁺",
+    "NADPH",
+    "Electron"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "electron le leta",
+   "raasta": "",
+   "badlaav": "NADP⁺ ab NADPH",
+   "dekhna": "NADP⁺ electron pakad le; NADP⁺ NADPH ban jaaye",
+   "hisaab": {
+    "pehle": {
+     "NADP⁺": 1
+    },
+    "baad": {
+     "NADPH": 1
+    }
+   }
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Relay daud",
+   "cheezein": [
+    "Baton"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "wahin ruk gaya",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baton finish line par thehra rahe; shuru ki line ki or khaali track par ✕"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "ATP",
+    "NADPH"
+   ],
+   "kriya": "ginna",
+   "shabd": "do cheezein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "stroma mein ATP aur NADPH ubhrein"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "Paani",
+    "O₂",
+    "H⁺",
+    "Electron"
+   ],
+   "kriya": "tootna",
+   "shabd": "paani tootne se",
+   "raasta": "",
+   "badlaav": "paani toota, O₂ nikli",
+   "dekhna": "PS II ke paas paani toote, O₂ bulbula ban kar upar uthe",
+   "hisaab": {
+    "pehle": {
+     "Paani": 2
+    },
+    "baad": {
+     "O₂": 1,
+     "H⁺": 4,
+     "Electron": 4
+    }
+   }
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "NADPH"
+   ],
+   "kriya": "dikhna",
+   "shabd": "NADPH + H⁺",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "NADPH ke bagal label: NADPH + H⁺"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "sutra",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "H⁺",
+    "NADPH"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ek H⁺ bhi",
+   "raasta": "stroma (upar) → NADPH ke bagal",
+   "badlaav": "",
+   "dekhna": "ek H⁺ aakar NADPH ke bagal khada ho"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "Paani"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "seedhe raaste par aage",
+   "raasta": "Paani → PS II → electron kadi → PS I (P 700) → NADP⁺",
+   "badlaav": "",
+   "dekhna": "electron paani se NADP⁺ tak seedha; shuru ki jagah khaali; wapsi ke raaste par ✕"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "gol nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "seedha teer chamke; uske paas dhundhla gol nishaan, ✕"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "ATP"
+   ],
+   "kriya": "dikhna",
+   "shabd": "non-cyclic photo-phosphorylation",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd: NON-CYCLIC; label: photo-phosphorylation"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Cyclic yaani gol chakkar",
+   "raasta": "chakkar ka shuru → wahi shuru",
+   "badlaav": "",
+   "dekhna": "kone mein ek electron gol ghoom kar shuru par laute; label: cyclic; doosra electron seedha aage; label: non-cyclic"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "yaad",
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "NADPH",
+    "ATP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "pehle PS II, phir PS I",
+   "raasta": "PS II → electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "electron PS II se kadi hokar PS I; stroma mein ATP aur NADPH saath-saath"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "exam"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PS I (P 700)",
+    "PS II"
+   ],
+   "kriya": "chamakna",
+   "shabd": "naam PS I",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "PS I ka label chamke; PS II par label: kaam mein 1; PS I par label: kaam mein 2"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "kyun",
+    "exam"
+   ],
+   "shape": "samay",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PS I (P 700)",
+    "PS II"
+   ],
+   "kriya": "dikhna",
+   "shabd": "pehle khoja gaya",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "timeline patti par pehle PS I ka nishaan, baad mein PS II; label: I = pehle khoja"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "banawat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "PS I (P 700)"
+   ],
+   "kriya": "dikhna",
+   "shabd": "is figure",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "Figure 11.6 jaisa dhancha, abhi bina label"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bilkul alag raasta",
+   "raasta": "PS I (P 700) → e⁻ acceptor",
+   "badlaav": "",
+   "dekhna": "electron ek mude raaste par chalna shuru kare, Z scheme jaisa nahi"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Photosystem I bracket"
+   ],
+   "kriya": "dikhna",
+   "shabd": "sabse upar ka bracket",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sabse upar bracket; label: Photosystem I"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Photosystem I bracket"
+   ],
+   "kriya": "chamakna",
+   "shabd": "sirf PS I ka kaam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bracket ke neeche ka hissa chamke; PS II kahin nahi; label: PSI"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "PS I (P 700)"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Chlorophyll P 700",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neeche label: Chlorophyll P 700"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "PS I (P 700)",
+    "Roshni"
+   ],
+   "kriya": "chamakna",
+   "shabd": "reaction centre",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "P 700 ka beech chamke; label: reaction centre; P 700 ki or lambi lehar; label: lagbhag 700 nm"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Roshni"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Dashed teer",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "peeli dashed teer; label: Light"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Roshni"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "seedhe P 700 par",
+   "raasta": "Light ki dashed teer → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "roshni dashed teer ke saath P 700 tak"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "PS I (P 700)",
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "energy lekar uchhalta",
+   "raasta": "PS I (P 700) → P 700 ke thoda upar",
+   "badlaav": "",
+   "dekhna": "P 700 chamke; electron P 700 se upar uchhle"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "seedhe upar e⁻ acceptor",
+   "raasta": "PS I (P 700) → e⁻ acceptor",
+   "badlaav": "",
+   "dekhna": "seedhi gulabi teer ke saath electron acceptor tak"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "dikhna",
+   "shabd": "e⁻",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "electron par label: e⁻"
+  },
+  {
+   "n": 35,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "e⁻ acceptor",
+    "Electron"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "sabse pehle pakadta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "acceptor uchhle electron ko pakad le; label: e⁻ acceptor"
+  },
+  {
+   "n": 36,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron",
+    "Electron kadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "mudi hui teer neeche",
+   "raasta": "e⁻ acceptor → Electron kadi",
+   "badlaav": "",
+   "dekhna": "mudi gulabi teer ke saath electron neeche; label: Electron transport system"
+  },
+  {
+   "n": 37,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron kadi"
+   ],
+   "kriya": "chamakna",
+   "shabd": "wahi kadi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "transport system ke andar PQ, b6f, PC ki kadi chamke"
+  },
+  {
+   "n": 38,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kahan jaati hai",
+   "raasta": "Electron kadi → kadi ke aage, phir wapas kadi",
+   "badlaav": "",
+   "dekhna": "electron kadi ke aage nikle, ruk kar kadi par laut aaye"
+  },
+  {
+   "n": 39,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "chakkar",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron",
+    "PS I (P 700)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "wapas P 700 par",
+   "raasta": "Electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "teer bane aur electron P 700 par laute; shuru ki jagah chamke"
+  },
+  {
+   "n": 40,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "chakkar",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "gol chakkar",
+   "raasta": "PS I (P 700) → e⁻ acceptor → Electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "electron poora chakkar lagaye, har jagah par ruke"
+  },
+  {
+   "n": 41,
+   "kaam": [
+    "naya shabd",
+    "kyun"
+   ],
+   "shape": "chakkar",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "dikhna",
+   "shabd": "cyclic",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "electron ek chakkar aur; bade shabd: CYCLIC, gol teer ke beech"
+  },
+  {
+   "n": 42,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Relay gol track",
+   "cheezein": [
+    "Baton",
+    "Khiladi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Relay wali daud",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "relay ke khiladi aur baton, ab gol track par"
+  },
+  {
+   "n": 43,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Relay gol track",
+   "cheezein": [
+    "Baton",
+    "Khiladi"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "haath badalta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baton khiladi se khiladi aage; aakhri khiladi finish line ki or na mude; finish line par ✕"
+  },
+  {
+   "n": 44,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "chakkar",
+   "duniya": "Relay gol track",
+   "cheezein": [
+    "Baton",
+    "Khiladi"
+   ],
+   "kriya": "le jaana",
+   "shabd": "gol track par ghoom kar",
+   "raasta": "pehla khiladi → gol track → pehla khiladi",
+   "badlaav": "",
+   "dekhna": "baton gol track par ghoom kar pehle khiladi tak; pehla khiladi chamke, baton uske haath mein"
+  },
+  {
+   "n": 45,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "ADP",
+    "Pᵢ",
+    "ATP"
+   ],
+   "kriya": "judna",
+   "shabd": "ADP + Pi se ATP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "kadi ke paas mudi kaali teer; label: ADP + Pi; ADP aur Pᵢ judkar ATP bane",
+   "hisaab": {
+    "pehle": {
+     "ADP": 1,
+     "Pᵢ": 1
+    },
+    "baad": {
+     "ATP": 1
+    }
+   }
+  },
+  {
+   "n": 46,
+   "kaam": [
+    "matlab",
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "Electron",
+    "ADP",
+    "Pᵢ",
+    "ATP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "is chakkar ke saath",
+   "raasta": "PS I (P 700) → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "electron chakkar lagaye; usi pal kadi ke paas ADP aur Pᵢ judkar ATP",
+   "hisaab": {
+    "pehle": {
+     "ADP": 1,
+     "Pᵢ": 1
+    },
+    "baad": {
+     "ATP": 1
+    }
+   }
+  },
+  {
+   "n": 47,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "chakkar",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "ATP",
+    "Roshni",
+    "Electron",
+    "ADP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "roshni se",
+   "raasta": "PS I (P 700) → e⁻ acceptor → Electron kadi → PS I (P 700)",
+   "badlaav": "",
+   "dekhna": "bade shabd: CYCLIC; label: photophosphorylation; roshni P 700 par gire; electron chakkar lagaye; ADP aur Pᵢ judkar ATP",
+   "hisaab": {
+    "pehle": {
+     "ADP": 1,
+     "Pᵢ": 1
+    },
+    "baad": {
+     "ATP": 1
+    }
+   }
+  },
+  {
+   "n": 48,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Cyclic figure",
+   "cheezein": [
+    "PS II",
+    "NADP⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "na PS II",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "PS II ki khaali jagah, dhundhli rooprekha par ✕; NADP⁺ wale raaste ki khaali jagah par ✕"
+  }
+ ]
+}

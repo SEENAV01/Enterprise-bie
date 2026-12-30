@@ -1,0 +1,63 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tasveer",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "films": [
+  "h11-6-2a",
+  "h11-6-2b",
+  "h11-6-2c",
+  "h11-6-2d"
+ ],
+ "orders": [
+  {
+   "id": "dhaara-1",
+   "baar": 1,
+   "not_seen": [],
+   "kept": true
+  }
+ ],
+ "slips": 1,
+ "bane": 1,
+ "pictures": 0,
+ "problems": [],
+ "model": "gpt-6.1-sol",
+ "film": {
+  "dhaara-1": {
+   "page": "film-dhaara-1.html",
+   "lines": 32,
+   "poori": 23,
+   "aadhi": 2,
+   "nahi": 7,
+   "jaanch": []
+  }
+ },
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "minutes": 0.9
+}
