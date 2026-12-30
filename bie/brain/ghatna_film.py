@@ -491,7 +491,7 @@ def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path
     game = _khel(p, film, world)
     lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki")}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
-    fill = {"/*__JS__*/": code([game["duniya"]]),
+    fill = {"/*__FONT__*/": gk.aksar(), "/*__JS__*/": code([game["duniya"]]),
             "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

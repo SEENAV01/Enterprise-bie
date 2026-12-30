@@ -80,9 +80,10 @@ class WhatIsWrittenIsWhatIsSeen(unittest.TestCase):
         for slip in (ANAJ, DOODH, LAMBI):
             game = gk.banao(slip, kitne=2)
             model = ghatna.se_parchi(gk.ek_ling(slip))
-            whole = ghatna.chalao(model, T=260)
             for k in [k for k in game["kadam"] if k.get("se")]:
-                run = game["runs"][k["band"]]
+                run = game["runs"][k.get("run") or k["band"]]
+                hand = [{"t": e["t0"], "kya": "lo" if e.get("gaya") else "do", "key": e["key"]} for e in run["kaam"] if e["k"] == "haath"]      # what was changed in it beforehand
+                whole = ghatna.chalao(model, T=260, haath=hand)
                 for f, row in k["se"].items():
                     self.assertGreaterEqual(run["T"], row["t"] + 2)            # the page lasts long enough to show it
                     work = lambda rows: Counter(e.get("g") for e in rows if e.get("f") == f and e["k"] in ("laad", "utaar", "jaana", "lautna", "kaam", "do"))
