@@ -58,7 +58,7 @@ SUPER = {"⁺": 1, "⁻": -1}
 # What code reads of a slip. A word it does not know was left out in silence, and the world that then ran was not the one meant (Kaam 22's caravan: "most", how much one can carry, was dropped, and 128 of
 # its 132 wins were none).
 KHAANE = {
-    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star",
+    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star bolte",
     "cheez": "naam nishan rang bahut ling tirchha roop tikta roshni",
     "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula nm",
     "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun chalta nm",
@@ -172,6 +172,9 @@ def dekho(p: dict) -> list:
             if h["kab"].get("se") not in dhaara.ULTA or not isinstance(h["kab"].get("itna"), (int, float)):
                 out.append(f"{where}: kab: {{\"kya\": a thing at a place, \"se\": > or <, \"itna\": how many}}")
     out += _chalte(p, known) + _star(p)
+    if p.get("bolte") is not None:
+        ok = set(places) | set(things) | {str(h.get("naam")) for h in parts} | set(p.get("samooh") or {}) | ({"star"} if p.get("star") else set())
+        out += ["bolte: {\"<a name of the film's form>\": the key of a place, a part's naam, a samooh's key, a thing, \"star\", or null}"] if not isinstance(p["bolte"], dict) else [f"bolte {n!r}: {w!r} is no place, part, row or thing of this slip" for n, w in p["bolte"].items() if w is not None and w not in ok]
     for i, s in enumerate(p.get("sach") or [], 1):
         known(s.get("kya"), f"sach {i}")
         if s.get("hota") not in HOTA:
@@ -563,16 +566,19 @@ def ek_jaise(slips: list) -> list:
             out.append(p)
             continue
         first["points"] = list(dict.fromkeys([*(first.get("points") or [first.get("point")]), p.get("point")]))
+        if p.get("bolte"):                                           # what either film calls them
+            first["bolte"] = {**p["bolte"], **{k: v for k, v in (first.get("bolte") or {}).items() if v is not None or k not in p["bolte"]}}
         if p.get("ginti") and not first.get("ginti"):
             first["ginti"] = p["ginti"]
         first["ruke"] = [*(first.get("ruke") or []), *[r for r in p.get("ruke") or [] if r["band"] not in [q["band"] for q in first.get("ruke") or []]]]
     return out
 
 
-def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
+def bina_tasveer(p: dict, points: dict | None = None, film: list | None = None) -> tuple:
     """({the slip, the picture to be ordered, the game's steps}, problems): all that can be made and proved before a picture is drawn. The game is of separate things
     (``ghatna_khel``): who stops, when, why. (Till 29 December 2026 it was made from the model of flows, in which nothing ever happens at a moment; Navin's
-    verdict: "lekin kyun ho raha hai, yeh abhi adhura".)"""
+    verdict: "lekin kyun ho raha hai, yeh abhi adhura".) ``film``: the lines of its teaching point, each with what is to be seen on which word: the film is told on this very world, so what it would lack is said
+    too, and a world in which there is no fair game still stands for its film ("khel_nahi": why there is none)."""
     from . import ghatna_khel
     wrong = dekho(p)
     if wrong:
@@ -582,9 +588,16 @@ def bina_tasveer(p: dict, points: dict | None = None) -> tuple:
         game = ghatna_khel.banao(p)
         if game["duniya"] == "jeeti":
             ghatna_khel.manch(game)
+    except ghatna_khel.NahiKhel as exc:
+        if not film:
+            return None, found + [str(exc)]
+        game = {"kadam": [], "nahi": str(exc)}
     except ghatna_khel.KhelError as exc:
         return None, found + [str(exc)]
-    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p, game), "kadam": game["kadam"]}, found
+    if film:
+        from . import ghatna_film
+        found += ghatna_film.film_kami(p, film)
+    return {"schema": SCHEMA, "point": str(p.get("point") or ""), "naam": str(p.get("naam") or ""), "parchi": p, "hukm": hukm(p, None if game.get("nahi") else game), "kadam": game["kadam"], **({"khel_nahi": game["nahi"]} if game.get("nahi") else {})}, found
 
 
 def _first(kahan) -> str:

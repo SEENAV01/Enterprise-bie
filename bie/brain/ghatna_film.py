@@ -71,6 +71,8 @@ class Naam:
             self._add("&" + k, r.get("naam"), k)
         if p.get("star"):
             self._add("%star", p["star"].get("naam"))
+        for said, what in (p.get("bolte") or {}).items():            # what the film's form calls it, told by the writer of the slip, and guessed by nobody
+            self.seekha[tuple(shabd(said))] = bolte_id(p, by, what)
 
     def _add(self, id_, *names):
         for n in names:
@@ -83,7 +85,7 @@ class Naam:
         if not q:
             return set()
         if tuple(q) in self.seekha:
-            return {self.seekha[tuple(q)]}
+            return {self.seekha[tuple(q)]} - {None}
         if any(n == q for id_, n in self.rows if id_[0] == "&") or any(n == q for id_, n in self.rows if id_[0] == "=") and self.samooh:      # its own name: "electron" is the electron, though the "electron kadi" has that word too
             return {id_ for id_, n in self.rows if n == q}
         fit = [(id_, n) for id_, n in self.rows if set(n) <= set(q) or set(q) <= set(n)]
@@ -97,10 +99,51 @@ class Naam:
     def apna(self, name: str | None) -> bool:
         """Is it the thing itself, and not only something of it ("PS II wala acceptor" is not PS II)?"""
         q = shabd(name or "")
-        return bool(q) and (tuple(q) in self.seekha or any(q[-1] in n for _, n in self.rows))
+        return bool(q) and (self.seekha.get(tuple(q)) is not None or any(q[-1] in n for _, n in self.rows))
 
     def seekho(self, name: str, id_: str) -> None:
         self.seekha[tuple(shabd(name))] = id_
+
+
+def bolte_id(p: dict, by: dict, what) -> str | None:
+    """The id of what the slip's "bolte" names: a part by its naam, a place or a row of parts by its key, a thing, or "star"; None: it is nothing of this world."""
+    if what is None:
+        return None
+    return by.get(what) or ("@" + what if what in p["jagah"] else "&" + what if what in (p.get("samooh") or {}) else "=" + what if what in p["cheez"] else "%star" if what == "star" else None)
+
+
+def film_kami(p: dict, lines: list) -> list:
+    """What a film of these lines (each with what is to be seen on which word) would lack on this slip's world, in words for its writer: names the world does not know, on lines of which it shows something, and what no turn of
+    its parts brings about. The slip's "bolte" answers a name: whose it is, or null when it is no thing of the chain (a meter, an arrow)."""
+    if not any(x.get("pal") for x in lines):
+        return []
+    film, bolte = banao(p, lines), {tuple(shabd(k)) for k in p.get("bolte") or {}}
+    seen = {}
+    for i, a in enumerate(film["asks"]):
+        seen.setdefault(a["n"], []).append(a["kya"] not in ("nahi",) and not (a["kya"] == "dekho" and not a.get("dekho") and a.get("kami")))
+    mine = {n for n, v in seen.items() if any(v)}
+    if len(mine) < min(3, len(lines)):
+        return [f"the film's lines speak of other things: of {len(lines)} lines this world shows something on {len(mine)}"]
+    names, out = {}, []
+    q_ = gk.ek_ling(p)
+    model = ghatna.se_parchi(q_)
+    naam = Naam(q_, model)
+    apne = {tuple(n) for _, n in naam.rows}
+    for i, x in enumerate(lines):
+        for pal in x.get("pal") or [] if i in mine else []:
+            what = naam.kaun(pal.get("cheez"))
+            for n in (pal.get("cheez"), *((pal.get("se"), pal.get("tak")) if {i[0] for i in what} & {"=", "f"} and pal.get("kriya") in KAAM else ())):
+                q = tuple(shabd(n or ""))
+                if q and q not in bolte and q not in apne and re.search(r"[^\W\d]", str(n)):
+                    names.setdefault(n, []).append(x["n"])
+    if names:                                                        # a name that is only like one of this world's is asked too: "PS II ka acceptor" would be taken for the one acceptor there is
+        kiska = {i: n for i, n in [*((h["id"], h["naam"]) for h in model["hisse"]), *(("@" + k, r.get("naam") or k) for k, r in p["jagah"].items()), *(("&" + k, r.get("naam") or k) for k, r in (p.get("samooh") or {}).items()), *(("=" + k, r.get("naam") or k) for k, r in p["cheez"].items())]}
+        said = [f"{n!r} (line {', '.join(map(str, dict.fromkeys(at)))}{'; code would take it for ' + kiska.get(g, g) if (g := next(iter(sorted(naam.kaun(n))), None)) else ''})" for n, at in names.items()]
+        out.append("bolte: the film's lines speak of these, and the slip does not say whose names they are: " + "; ".join(said) + ". A thing of the chain that this world has not got gets its place or part first; what is no thing of the chain (a meter, an arrow, a label) is null")
+    for b in film["baaki"]:
+        if "nothing of this world" not in b["kyun"]:
+            out.append(f"the film's line {b['n']} ({b['shabd']!r}): {b['kyun']}")
+    return out
 
 
 def gawaah(p: dict, model: dict, naam: Naam, lines: list) -> dict:
@@ -176,6 +219,9 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})
         elif pal["kriya"] in ("roop badalna", "judna", "tootna") and (who := _banane_wala(model, things, {i for i in tak if i[0] == "="} | {i for i in naam.kaun(pal.get("dikhe")) if i[0] == "="})):      # one becomes another: the turn of the part that does it is seen
             out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
+        elif pal["kriya"] == "mitna" and {i for i in what if i[0] == "@"} and KHAALI.search(_plain(pal.get("cheez"))):      # "the empty place goes out": it is filled
+            key = min(i for i in what if i[0] == "@")
+            out.append({**row, "kya": "haal", "key": f"{seats[key]}@{key[1:]}", "haal": "bhara", "dekho": [key]})
         elif pal["kriya"] == "mitna" and things:
             maker = next((h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] == min(things)[1:] for k in h["deta"])), None)
             if maker and NA.search(said):

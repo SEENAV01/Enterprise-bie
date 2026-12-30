@@ -46,6 +46,25 @@ class TheRun(unittest.TestCase):
         for t in (0, 2, 7.3, 16):
             self.assertAlmostEqual(kd.pal(d, run, t)["T"], 20 + 70 * (60 / 70) ** (t / 2), places=4)
 
+    ROLL = {"schema": "bie.duniya/1", "had": 2.2, "halat": {"x": 0, "v": 1.0}, "chaal": [{"id": "kheench", "dar": {"x": "v"}, "tak": "t - 0.5"}, {"id": "dheema", "dar": {"x": "v", "v": -0.8}, "tak": "-v", "phir": {"v": 0}}, {"id": "ruka", "dar": {}}]}
+
+    def test_time_that_runs_out_ends_no_stage(self):
+        """A car that still rolls when the world's time is over is not at rest: what jumps at a stage's end jumps only where the stage has ended (Astra's task 25 found 76 of 180 such readings wrong)."""
+        for T in (0.4, 0.8, 1.2, 1.7, 2.2):
+            got = kd.chalao(dict(self.ROLL, had=T), {})["ant"]
+            self.assertAlmostEqual(got["v"], max(0.0, 1 - 0.8 * max(0.0, T - 0.5)), places=9)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed here")
+    def test_and_so_on_the_page(self):
+        js = kd.engine_js() + (ROOT / "bie/brain/khel/khel_duniya.js").read_text(encoding="utf-8").replace("if (typeof module !== 'undefined') module.exports = Duniya;", "")
+        run = "console.log(JSON.stringify([0.8,1.7,2.2].map(T=>Duniya.chalao(Object.assign(" + json.dumps(self.ROLL) + ",{had:T}),{}).ant.v)))"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.js"
+            path.write_text("const module = undefined;\n" + js + run, encoding="utf-8")
+            got = json.loads(subprocess.run(["node", str(path)], capture_output=True, text=True, timeout=60, check=True).stdout)
+        for v, true in zip(got, (0.76, 0.04, 0.0)):
+            self.assertAlmostEqual(v, true, places=9)
+
     def test_a_graph_is_the_world_run_at_each_value(self):
         d, k = step("brake", 1)
         line = kd.rekhaen(d, k, kd.maan_of(d, k))["doori"]

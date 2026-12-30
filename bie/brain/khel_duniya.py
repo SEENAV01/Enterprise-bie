@@ -179,7 +179,7 @@ def chalao(d: dict, maan: dict) -> dict:
             knot(f, env)
         if done:
             break
-        if p.get("phir"):
+        if p.get("phir") and (end is None or end(env) >= 0):      # where the time ran out in the middle of a stage nothing jumps: a car that still rolls was called at rest (found by Astra's task 25)
             env.update({n: _num(x, env) for n, x in p["phir"].items()})
         seen.append([p.get("id", ""), env["t"]])
     for n in names:                                 # it stays where it ended

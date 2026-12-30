@@ -137,6 +137,18 @@ class ThePicture(unittest.TestCase):
         self.assertIn("MANCH.jeeti", files["khel-dhaara.html"])
         self.assertEqual(kt.hukm("dhaara-1", dhaara_parchi, ANAJ), [])
 
+    def test_a_world_with_no_fair_game_has_its_picture_and_no_game(self):
+        from tests.test_ghatna_kahani import NAKSHA, PARCHI as DIYA
+        there = {**NAKSHA["areas"], "Photocell": box(10, 30, 45, 58), "Taar": box(55, 50, 63, 60), "Ammeter": box(14, 60, 66, 75)}
+        was, AT["dhaara-1"] = AT["dhaara-1"], {**NAKSHA["at"], "Taar": [59, 55], "Ammeter": [40, 67]}
+        try:
+            got, orders, files = self.run_it(lambda sid: there, {"dhaara": DIYA})
+        finally:
+            AT["dhaara-1"] = was
+        self.assertEqual((got["bane"], got["pages"], got["khel"][0]["phir"], len(orders)), (1, {}, [], 1))
+        self.assertIn("a choice needs three", got["khel"][0]["sirf_film"])
+        self.assertIn("Photocell", files["dhaara-1.world.json"])
+
     def test_half_a_hand_is_never_moved(self):
         half = {"Haath": box(0, 46, 18, 58, "grow"), "Khamba": box(90, 30, 98, 100)}
         got, _, files = self.run_it(lambda sid: half, {"jaal": RASSI})

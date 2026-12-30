@@ -10,11 +10,13 @@ film's own moment that says the same (the film's pictures and its spoken lines a
 the part the sentence names, by code: ``chuno``. On the page the picture fills the screen, stays while the text is read, goes
 near the part that is being read about, lights it and names it. Nothing is asked of an AI, and no new picture is made.
 
-A moment (``drishya``) is of one of two kinds, and the page treats both alike:
+A moment (``drishya``) is of one of three kinds, and the page treats them alike:
 
 - ``tasveer``: a film's picture with its named parts (``at``/``areas`` of the film stage's world map, ``bie.world-map/1``);
 - ``card``: a line of a film whose things are drawn by code (``vastu.py``), as they stand when that line has been said, moving
-  as the film moves them (``tools/kachcha_film.scenes``).
+  as the film moves them (``tools/kachcha_film.scenes``);
+- ``ghatna``: a line of a film told on a chain's own world (``ghatna_kahani``), as that world stands when the line has been said. Where something happens on that line the sentence may be touched (``chhune``): the world
+  goes from how it stood to what came of it, there where one reads, and the reading goes on from that sentence (30 December 2026, after Astra's task 25). Which may be touched code says, and why the others may not.
 
 ``problems`` says what a reader would miss: a sentence with no picture of its own, a picture that is never seen, words that
 are the script's own, a word a student does not say. The match is a match of words, not of meaning: a person or a second
@@ -95,6 +97,57 @@ def drishya_soch(films: list, points: dict | None = None) -> list:
     return [{"id": f"{f['film']}:{line['n']}", "kind": "card", "film": i, "line": j, "lines": [line["text"]], "naam": f["title"], "hisse": [],
              **({"point": points[f["film"]][line["n"] - 1]} if (points or {}).get(f["film"]) else {})}
             for i, f in enumerate(films) for j, line in enumerate(f["lines"]) if not line["why"]]
+
+
+def drishya_ghatna(film: dict, naam: str = "", point: str = "", ank: str = "g") -> list:
+    """The moments of a film told on its world (``ghatna_film.banao`` with a ``kahani``): one a line. "aaram": the film's second at which it is read with; "chal": [from, till] of what happens on this line, with a moment before
+    and after it, or None where nothing does."""
+    k = film.get("kahani")
+    if not k:
+        raise PannaError("this film's world runs by itself: no line of it has a happening of its own")
+    s, end, out = k.shuru, k.when[-1][1], []
+    saath = {}                                                       # {a line: the lines whose journey it tells too}: three lines on one journey have that one happening
+    for i, m in k.mila.items():
+        if "saath" in m:
+            saath.setdefault(k.asks[i]["n"], set()).add(k.asks[m["saath"]]["n"])
+    for i, line in enumerate(film["lines"]):
+        mine = [g for g in k.ghatna[k.pehle_ke:] if not g.get("pehle") and (g["n"] == i or g["n"] in saath.get(i, ()) and not any(h["n"] == i for h in k.ghatna))]
+        a, b = (min(g["a"] for g in mine) - s, max(g["b"] for g in mine) - s) if mine else (0.0, 0.0)
+        out.append({"id": f"{ank}:{line['n']}", "kind": "ghatna", "line": i, "lines": [line["bol"]], "naam": naam or film.get("naam") or "", "hisse": [], "aaram": round(min(end, max(line["b"], b)), 2),
+                    "chal": [round(max(0.0, a - 1.0), 2), round(min(end + 1.0, b + 1.3), 2)] if mine else None, **({"point": point or line.get("point")} if point or line.get("point") else {})})
+    return out
+
+
+HADD = 2                                            # so many sentences of one teaching point may be touched: each touch stops the reading
+
+
+def chhune(p: dict, hadd: int = HADD) -> dict:
+    """Which sentences of a page may be touched, by code: each line gets "chhuo" True, or "kyun_nahi": nothing happens in it; the same happening has a sentence already; there are ``hadd`` for this teaching point. First comes
+    where people go wrong, then the reason of a thing, then the rest in the order read: there a hand is worth the stop."""
+    known, rows, taken, kul = {d["id"]: d for d in p["drishya"]}, [], set(), Counter()
+    for i, r in enumerate(p["rows"]):
+        for j, q in enumerate(r["lines"]):
+            d = known.get(q["drishya"]) or {}
+            q.pop("chhuo", None)
+            q.pop("kyun_nahi", None)
+            if d.get("kind") != "ghatna":
+                continue
+            if not d["chal"] or q["kyun"] in ("pichhla", "chhota"):
+                q["kyun_nahi"] = "is vaakya mein kuchh badalta nahi"
+            elif r["kism"] in ("shuru", "jaanch") or r["kism"] == "galat" and j == 0 or "?" in q["text"]:
+                q["kyun_nahi"] = "yeh sawaal ya galat soch hai: jawab yahin na khule"
+            else:
+                rows.append(({"galat": 0, "kyun": 1}.get(r["kism"], 2), i, j, r.get("point") or "", tuple(d["chal"]), q))
+    for _, _, _, point, chal, q in sorted(rows, key=lambda x: x[:3]):
+        if chal in taken:
+            q["kyun_nahi"] = "yahi baat doosre vaakya par chalti hai"
+        elif kul[point] >= hadd:
+            q["kyun_nahi"] = f"is baat ke {hadd} vaakya pehle se chalte hain"
+        else:
+            taken.add(chal)
+            kul[point] += 1
+            q["chhuo"] = True
+    return p
 
 
 # ---- which moment a sentence is read with -----------------------------------------------------------------------------------
@@ -204,9 +257,12 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     texts = [t for b in baatein for t in [b.get("shart") or "", *[x["kya"] for x in b.get("notes") or []], *[x["baat"] for x in b.get("kyun") or []], *[y for x in b.get("galat") or [] for y in (x["soch"], x["sach"])]] if t]
     idf, now, rows = tol([t for d in drishya for t in d["lines"]] + texts), drishya[0]["id"], []
 
-    def add(kism, title, lines, **more):
+    def add(kism, title, lines, n=None, **more):
         nonlocal now
         got = chuno([jawab_of(t) for t in lines] if kism == "table" else lines, drishya, now, idf, more.get("point") or "")
+        own = next((d["id"] for d in drishya if d["kind"] == "ghatna" and n is not None and d["id"].endswith(f":{n}")), None)
+        if own:                                                      # the writer has said which line of the film this belongs to
+            got = [{**g, "drishya": own, "kyun": "likhne wale ne line batayi"} for g in got]
         got = [{**g, "text": t} for g, t in zip(got, lines)]
         now = got[-1]["drishya"] if got else now
         rows.append({"kism": kism, "naam": title, "lines": got, **more})
@@ -217,9 +273,9 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
             table = x["khaana"] == "table" and "|" in x["kya"]
             add("table" if table else "card", x["khaana"], [x["kya"]] if table else tukde(x["kya"]), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
         for x in b.get("kyun") or []:
-            add("kyun", "Aisa kyun?", tukde(x["baat"]), point=b["point"])
+            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"])
         for x in b.get("galat") or []:
-            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], point=b["point"])
+            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"])
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 
@@ -295,8 +351,8 @@ def ghar(p: dict, banavat: dict, kiska: dict) -> dict:
     return out
 
 
-def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None) -> str:
-    """The whole page, offline. ``tasveeren``: {picture's name: its data address or file's address}; ``films`` and ``code``
+def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None, ghatna: dict | None = None) -> str:
+    """The whole page, offline. ``ghatna``: for moments of kind ``ghatna``, {"parchi", "film", "world", "tasveer": the picture's data address}. ``tasveeren``: {picture's name: its data address or file's address}; ``films`` and ``code``
     (``tools/kachcha_film``'s scenes and the film player's drawing) when moments of kind ``card`` are among them.
     ``banavat`` and ``kiska`` (see ``ghar``) let the reader go inside a lit part and come back to the same sentence."""
     from . import vastu
@@ -308,9 +364,19 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
     if any(d["kind"] == "card" for d in p["drishya"]) and not (films and code):
         raise PannaError("a line drawn by code needs the film's scenes and the player's drawing")
     ids = sorted({x["card"] for f in films or [] for w in f["duniya"].values() for x in w})
-    data = {"ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}}
+    if any(d["kind"] == "ghatna" for d in p["drishya"]):
+        if not ghatna:
+            raise PannaError("a line told on a chain's world needs that world: the slip, its film, the picture and its map")
+        from . import ghatna_film as gf
+        game = gf._khel(ghatna["parchi"], ghatna["film"], ghatna.get("world"))
+        chain = {"khel": game, "film": {k: ghatna["film"][k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in ghatna["film"]}, "saaman": gf.gk.jeeti.saaman([game]), "kit": gf.gk.anu([game]),
+                 "tasveer": {game["manch"]["tasveer"]: ghatna.get("tasveer") or ""} if game["manch"].get("tasveer") else {}}
+        stage = gf.code([game["duniya"]])
+    else:
+        chain, stage = None, ""
+    data = {"ghatna": chain, "ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}}
     html = (HERE / "kitab_panna.html").read_text(encoding="utf-8")
-    fill = {"@@TITLE@@": title, "@@NOTE@@": note, "@@CODE@@": code or "let TH=null;function thingsStep(){}function thingsBuild(){}function thingsSet(){}",
+    fill = {"@@TITLE@@": title, "@@NOTE@@": note, "@@GHATNA@@": stage, "@@CODE@@": code or "let TH=null;function thingsStep(){}function thingsBuild(){}function thingsSet(){}",
             "@@DATA@@": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}
     for mark, said in fill.items():
         if html.count(mark) != 1:

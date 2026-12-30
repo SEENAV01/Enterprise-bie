@@ -280,6 +280,85 @@ class OneEventALine(unittest.TestCase):
         self.assertEqual(gk_.dikhao(self.k, self.film)["samooh"]["&raasta"], {"naam": "Lautne ka raasta", "hisse": ["f2", "f3"]})
 
 
+class TheSlipIsWrittenForItsFilm(unittest.TestCase):
+    """The film of a teaching point is told on the slip's own world (30 December 2026): BIE's first slip for 11.6's film left out what the film speaks of, and the gate of the game threw it away."""
+    BOLTE = {"Roshni": "photon", "Plate ke upar": "patti"}
+
+    def test_a_name_that_code_would_only_guess_is_asked(self):
+        found = gf.film_kami(PARCHI, LINES)
+        self.assertEqual(len(found), 1)
+        self.assertIn("'Roshni' (line 2; code would take it for 400 nm roshni)", found[0])
+        self.assertEqual(gf.film_kami({**PARCHI, "bolte": self.BOLTE}, LINES), [])
+
+    def test_a_thing_that_is_like_one_of_this_world_is_not_taken_for_it(self):
+        more = LINES[:4] + [line(5, "Doosri plate bhi ek electron bhejti hai.", ("bhejti", "Electron", "aana-jaana", "Doosri plate", "Plate", "electron aaye"))] + LINES[5:]
+        found = gf.film_kami({**PARCHI, "bolte": self.BOLTE}, more)
+        self.assertIn("'Doosri plate' (line 5; code would take it for Plate)", found[0])
+
+    def test_what_the_slip_says_a_name_is_goes_before_any_guess(self):
+        slip = {**PARCHI, "bolte": {"Electron daata": "taar", "Meter": None}}
+        naam = gf.Naam(gk.ek_ling(slip), ghatna.se_parchi(gk.ek_ling(slip)))
+        self.assertEqual((naam.kaun("Electron daata"), naam.kaun("Meter")), ({"@taar"}, set()))
+        self.assertEqual((naam.apna("Electron daata"), naam.apna("Meter")), (True, False))
+
+    def test_a_name_is_of_the_slip_or_null(self):
+        self.assertEqual(dp.dekho({**PARCHI, "bolte": {**self.BOLTE, "Ghadi": None, "Scale": "star", "Raasta": "raasta"}}), [])
+        self.assertIn("bolte 'Roshni': 'chaand' is no place", dp.dekho({**PARCHI, "bolte": {"Roshni": "chaand"}})[0])
+        self.assertIn("bolte: {", dp.dekho({**PARCHI, "bolte": ["Roshni"]})[0])
+
+    def test_a_world_with_no_fair_game_still_stands_for_its_film(self):
+        slip = {**PARCHI, "bolte": self.BOLTE}
+        form, why = dp.bina_tasveer(slip)
+        self.assertEqual((form, why), (None, ["2 parts that can be shut; a choice needs three"]))
+        form, why = dp.bina_tasveer(slip, None, LINES)
+        self.assertEqual((why, form["kadam"], form["khel_nahi"]), ([], [], "2 parts that can be shut; a choice needs three"))
+        self.assertIn("Photocell", form["hukm"])
+
+    def test_what_no_turn_brings_about_is_told(self):
+        back = [*LINES[:4], line(5, "Ab taar ka electron hawa mein ud jaata hai.", ("ud", "Electron", "aana-jaana", "Taar", "Hawa", "electron hawa mein jaaye")), *LINES[5:]]
+        self.assertTrue(any("the film's line 5 ('ud')" in x for x in gf.film_kami({**PARCHI, "bolte": self.BOLTE}, back)))
+
+    def test_lines_of_other_things_ask_nothing_of_it(self):
+        other = [line(n, "Ghoda daudta hai.", ("ghoda", "Ghoda", "chamakna", None, None, "ghoda")) for n in range(1, 6)]
+        self.assertIn("speak of other things", gf.film_kami(PARCHI, other)[0])
+        self.assertEqual(gf.film_kami(PARCHI, [{"point": "p1", "n": 1, "bol": "x", "pal": []}]), [])
+
+
+class TheWordsOfAnotherForm(unittest.TestCase):
+    """The same events, called in other words by the form (as BIE wrote 11.6's second film)."""
+    LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
+             line(2, "Roshni ki energy is plate tak pahunchti hai.", ("energy", "Roshni", "aana-jaana", None, "Plate", "roshni plate tak aaye")),
+             line(3, "Is energy se plate ka ek electron excite ho jaata hai.", ("excite", "Electron", "roop badalna", None, None, "electron excite hokar chamke")),
+             line(4, "Collector yeh electron le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron aaye")),
+             line(5, "Ab energy scale kholo.", ("energy scale", "energy scale", "dikhna", None, None, "scale khule")),
+             line(6, "Is par plate neeche hai.", ("plate", "Plate", "dikhna", None, None, "plate ka nishaan neeche")),
+             line(7, "Lautne ke raaste se naya electron aata hai, aur khaali jagah bhar jaati hai.", ("naya electron", "Electron", "aana-jaana", "Taar", "Plate", "electron plate tak aaye"),
+                  ("bhar", "Plate ki khaali jagah", "mitna", None, None, "khaali jagah mite")),
+             line(8, "Ab plate phir se taiyaar hai.", ("plate", "Plate", "chamakna"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.LINES)
+        cls.k = cls.film["kahani"]
+
+    def test_each_is_met(self):
+        self.assertEqual((self.film["baaki"], gf.jaanch(self.film, self.k.model), gk_.teen_pal(self.film)["kami"]), ([], [], []))
+
+    def test_it_changes_by_being_excited(self):
+        self.assertIn((3, "josh"), [(a["n"] + 1, a["kya"]) for a in self.film["asks"]])
+        when = next(r[0] for r in gk_.haalat(self.k, self.film["runs"]["r0"])["patti"]["rows"] if r[1] == "josh") - self.k.shuru
+        self.assertGreater(when, self.k.when[2][0])
+        self.assertLess(when, self.k.when[2][1] + 0.4)
+
+    def test_a_mark_on_the_scale_just_opened(self):
+        self.assertEqual([a["kya"] for a in self.film["asks"] if a["n"] == 5], ["star"])
+        self.assertEqual(next(a["kis"] for a in self.film["asks"] if a["n"] == 5), ["patti"])
+
+    def test_the_empty_place_goes_by_being_filled(self):
+        ask = next(a for a in self.film["asks"] if a["n"] == 6 and a["kya"] == "haal")
+        self.assertEqual((ask["haal"], ask["key"]), ("bhara", "e⁻@patti"))
+
+
 class WhatTheSlipMustSay(unittest.TestCase):
     def says(self, change, words):
         p = deepcopy(PARCHI)

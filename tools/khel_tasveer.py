@@ -258,7 +258,7 @@ def duniya(sid: str, seen: dict, image, areas, dibbe: dict | None = None, lights
 def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     """One slip: {"khel", "tasveer": its address, "hisse", "baar": times ordered, "problems"}; no khel when no picture carried it."""
     from PIL import Image
-    from bie.brain import jaal_drishya
+    from bie.brain import ghatna_khel, jaal_drishya
     order, found, world = kind.hukm(slip), [], None
     if not order:
         return {"khel": kind.khel(slip), "tasveer": None, "hisse": {}, "baar": 0, "problems": []}
@@ -280,7 +280,11 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
         if slip.get("kya") == "dori":
             way = kind.jagah(slip, world)
             look.update(jaal_drishya.dori_ka_rang(image, way))
-        return {"khel": kind.khel(slip, world, **look), "tasveer": _uri(image), "hisse": hisse, "baar": baar, "problems": [], "world": world}
+        done = {"tasveer": _uri(image), "hisse": hisse, "baar": baar, "problems": [], "world": world}
+        try:
+            return {"khel": kind.khel(slip, world, **look), **done}
+        except ghatna_khel.NahiKhel as exc:                   # the world stands and is found on its picture: a film is told on it, though no fair game is in it
+            return {"khel": None, "sirf_film": str(exc), **done}
     return {"khel": None, "baar": BAAR, "problems": found, "world": world}
 
 
@@ -372,15 +376,15 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
     made, report = {"dhaara": [], "jaal": [], "pehchaan": []}, []
     for sid, kind, slip in slips(folder):
         got = chaar(sid, kind, slip, draw, point) if hasattr(kind, "chauthai") else ek(sid, kind, slip, draw, point, areas)
-        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"]), "baar": got["baar"], "problems": got["problems"], "aankh": sorted({a.get("by") or "" for a in ((got.get("world") or {}).get("areas") or {}).values()}),
-                       "phir": got.get("phir", [sid] if not got["khel"] else [])})
-        if got["khel"]:
+        report.append({"id": sid, "point": str(slip.get("point") or ""), "naam": str(slip.get("naam") or ""), "bana": bool(got["khel"] or got.get("sirf_film")), "baar": got["baar"], "problems": got["problems"], **({"sirf_film": got["sirf_film"]} if got.get("sirf_film") else {}), "aankh": sorted({a.get("by") or "" for a in ((got.get("world") or {}).get("areas") or {}).values()}),
+                       "phir": got.get("phir", [sid] if not (got["khel"] or got.get("sirf_film")) else [])})
+        if got["khel"] or got.get("sirf_film"):
             made[sid.split("-")[0]].append((sid, got))
         if got.get("world"):
             (out / f"{sid}.world.json").write_text(json.dumps(got["world"], ensure_ascii=False, indent=1), encoding="utf-8")
     pages = {}
     for name, engine in (("dhaara", ghatna_khel), ("jaal", jaal_khel), ("pehchaan", pehchaan_khel)):
-        rows = made[name]
+        rows = [(sid, g) for sid, g in made[name] if g["khel"]]
         if rows:
             more = {"hisse": {k: v for _, g in rows for k, v in g["hisse"].items()}} if name == "jaal" else {}
             engine.page([g["khel"] for _, g in rows], {k: v for sid, g in rows for k, v in (g.get("tasveeren") or {sid: g.get("tasveer")}).items() if v}, out / f"khel-{name}.html", kicker, **more)

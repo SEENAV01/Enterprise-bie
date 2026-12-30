@@ -33,7 +33,7 @@ const Duniya = (() => {
           break; }
         env = nxt; knot(f, env); }
       if (done) break;
-      if (p.phir) { const to = {}; for (const n in p.phir) to[n] = thNum(p.phir[n], env); Object.assign(env, to); }
+      if (p.phir && (!has || thNum(p.tak, env) >= 0)) { const to = {}; for (const n in p.phir) to[n] = thNum(p.phir[n], env); Object.assign(env, to); }
       ghatna.push([p.id || '', env.t]); }
     for (const n of names) taar[n].push([env.t, env[n], 0]);
     return {T: env.t, taar, ant: env, ghatna}; }

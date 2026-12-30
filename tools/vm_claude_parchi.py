@@ -145,6 +145,9 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
   the measure: redox potential zyada negative>", "kahan": {{"<a place's key or a part's naam>": <its height, a number; only the order counts>, "p700*": <the height to which light lifts it>}}, "girta"?: true (a thing comes down this scale by itself, as energy and pressure do; a price does not), "srot"}}: when the lines say that something stands
   higher or lower on a scale. Code shows it as a graph beside the picture, with the same thing on both, so height in the picture never has to stand for energy. Write them in the order in which the thing comes to
   them. With girta it stands lower from one to the next, and higher only where light lifts it (an excited centre stands higher than the acceptor that takes from it).
+"bolte": {{"<a name from the point's "film speaks of" list>": "<the key of a place, a part's naam, a samooh's key, a thing, or star>"}}: THE FILM of the point is told on this very world: what its lines name must be in it, each in its order,
+  also what stands before and behind the point's own part: who sends the thing here, each one it passes, who takes it on, and what this one is held against on the scale. Answer every name of the list:
+  whose name it is here ("the empty place of X" is X's own place), or null when it is no thing of the chain (a meter, an arrow, a label, a thing of the misaal).
 "ginti"?: {{"do": ["photon@roshni2", "photon@roshni1"], "bane": "NADPH@stroma", "kitne": 1, "jawab": <how many it takes, as the source says>, "srot"}}: for a point that asks HOW MANY of one thing
   make one of another (photons for an NADPH, CO₂ for a glucose, turns of a cycle). The child says a number, then sends them one by one, each to the place of his choice, and the world itself
   shows how many it takes. do: the stores his hand fills, each with "hai" 1 and no maker, each taken by a part; light that falls where nothing can use it is gone: write "tikta": false on that
@@ -235,11 +238,11 @@ def rows_of(thought: dict, points: dict, texts: dict, only=()) -> dict:
     return out
 
 
-def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
+def task(rows: dict, title: str, work: Path, model: dict | None, films: dict | None = None) -> str:
     from bie.brain import ghatna_khel, jeeti, khel_parchi
     from bie.brain.saancha import gati, padarth
     example = [json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / f"{n}_namuna.json").read_text(encoding="utf-8")) for n in ("parchi", "chunav")]
-    said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+    said = "\n\n".join(f"[{pid}] ({film})\n" + "\n".join(f"  line {n}: {t}" for n, t in enumerate(lines, 1)) + "\n  form: " + json.dumps(row, ensure_ascii=False, separators=(",", ":")) + (f"\n  film speaks of: {', '.join(names)}" if (names := film_naam((films or {}).get(pid) or [])) else "")
                        for film, them in rows.items() for pid, lines, row in them)
     chain = json.loads((Path(khel_parchi.__file__).resolve().parent / "khel" / "dhaara_namuna.json").read_text(encoding="utf-8"))
     jaal = ""
@@ -259,9 +262,30 @@ def task(rows: dict, title: str, work: Path, model: dict | None) -> str:
                        model=f"\nTHE HEADING'S MOTIONS, held and checked by BIE (a gawaah may ask them: \"model: ...\"):\n" + "\n".join(f"  {x}" for x in gati.sutr(model)) + "\n" if model else "")
 
 
+def film_lines(thought: dict, points: dict, texts: dict) -> dict:
+    """{teaching point: its film's lines [{"point", "n", "bol", "pal"}]}: what is to be seen on which word (the line form), numbered as the slip's srot numbers them, within the point."""
+    out: dict = {}
+    for film, form in thought.items():
+        pal = {x.get("n"): x.get("pal") or [] for x in form.get("lines") or []}
+        for n, (pid, text) in enumerate(zip(points.get(film) or [], texts.get(film) or []), 1):
+            rows = out.setdefault(pid, [])
+            rows.append({"point": pid, "n": len(rows) + 1, "bol": text, "pal": pal.get(n, [])})
+    return out
+
+
+def film_naam(lines: list) -> list:
+    """The names these lines speak of, each once, in their order: what the slip's "bolte" answers."""
+    from bie.brain.ghatna_film import KAAM
+    out = []
+    for x in lines:
+        for p in x["pal"]:
+            out += [n for n in (p.get("cheez"), *((p.get("se"), p.get("tak")) if p.get("kriya") in KAAM else ())) if n and re.search(r"[^\W\d]", str(n)) and n not in out]
+    return out
+
+
 def _one(job: tuple) -> tuple:
     from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, pehchaan_khel, sharir_parchi
-    slip, points = job
+    slip, points, film = job
     try:
         if slip.get("schema") == pehchaan_khel.ph.SCHEMA:
             return pehchaan_khel.bina_tasveer(slip, points)
@@ -270,13 +294,13 @@ def _one(job: tuple) -> tuple:
         if slip.get("schema") == jaal_parchi.SCHEMA:
             return jaal_parchi.bina_tasveer(slip, points)
         if slip.get("schema") == dhaara_parchi.SCHEMA:
-            return dhaara_parchi.bina_tasveer(slip, points)
+            return dhaara_parchi.bina_tasveer(slip, points, film)
         return khel_parchi.banao(slip, points)
     except Exception as exc:                        # code's own fault is told as such and never costs the writer his other slips
         return None, [f"BIE's code could not read it ({type(exc).__name__}: {str(exc)[:160]}); write it more simply"]
 
 
-def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
+def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None = None) -> tuple:
     """(entries of every film in order, {point: form}, problems) of what stands in the work folder. ``done`` keeps what was
     already made, by its text, so that a second round costs only what was changed."""
     entries, found, todo = [], [], []
@@ -306,7 +330,7 @@ def parkho(work: Path, rows: dict, points: dict, done: dict) -> tuple:
                 todo.append((key, x))
     if todo:
         with ProcessPoolExecutor(max_workers=max(1, min(4, os.cpu_count() or 1))) as pool:
-            for (key, _), got in zip(todo, pool.map(_one, [(x, points) for _, x in todo])):
+            for (key, _), got in zip(todo, pool.map(_one, [(x, points, [y for p in x.get("points") or [x.get("point")] for y in (films or {}).get(p) or []]) for _, x in todo])):
                 done[key] = got
     forms = {}
     for x in entries:
@@ -329,10 +353,11 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     if not rows:
         return {"points": 0}
     session, done, steps, entries, forms, found = "", {}, [], [], {}, []
+    films = film_lines(thought, points, texts)
     for turn in range(ROUNDS):
-        words = task(rows, title, work, model) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in found[:80]))
+        words = task(rows, title, work, model, films) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in found[:80]))
         session, used = ask(words, session)
-        entries, forms, found = parkho(work, rows, script_points, done)
+        entries, forms, found = parkho(work, rows, script_points, done, films)
         steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(found), "why": found[:40]})      # what was sent back is what BIE learns from
         if not found:
             break
@@ -345,7 +370,7 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     for name, kind in (("dhaara", dhaara_parchi), ("jaal", jaal_parchi), ("pehchaan", pehchaan), ("sharir", sharir_parchi)):      # these wait for a picture: the order, the asks and the slip are kept for the step that draws it
         aside[name] = [f for f in forms.values() if f.get("schema") == kind.SCHEMA]
         if name == "dhaara" and len(aside[name]) > 1:     # one chain for two points is one game and one picture
-            aside[name] = [dict(dhaara_parchi.bina_tasveer(p)[0], points=p.get("points") or [p.get("point")]) for p in dhaara_parchi.ek_jaise([f["parchi"] for f in aside[name]])]
+            aside[name] = [dict(dhaara_parchi.bina_tasveer(p, None, [x for q in p.get("points") or [p.get("point")] for x in films.get(q) or []])[0], points=p.get("points") or [p.get("point")]) for p in dhaara_parchi.ek_jaise([f["parchi"] for f in aside[name]])]
         if aside[name]:
             (work / f"khel-{name}.json").write_text(json.dumps({"schema": f"bie.{name}-parchi-heading/1", "khel": aside[name]}, ensure_ascii=False, indent=1), encoding="utf-8")
     worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA, sharir_parchi.SCHEMA)]
