@@ -163,7 +163,8 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
     drawn_for_films = chitra(args.from_run, client, model, out, summary, getattr(args, "course", "") or "")
     if not slips and not persons and drawn_for_films is not None:
-        summary.update(status="ok" if not drawn_for_films["baaki"] else "needs_fix", slips=0, bane=0, pictures=drawn_for_films["drawn"], problems=[f"{w}: {why}" for w, why in drawn_for_films["baaki"].items()], model=model)
+        came = drawn_for_films["ordered"] > len(drawn_for_films["baaki"])          # a picture that did not come right is asked for by its film; only when none did has this step failed
+        summary.update(status="ok" if came else "needs_fix", slips=0, bane=0, pictures=drawn_for_films["drawn"], problems=[f"{w}: {why}" for w, why in drawn_for_films["baaki"].items()], model=model)
         return
     if not slips and not persons:
         raise RuntimeError("the run has no slip that asks for a picture (khel-dhaara.json, khel-jaal.json, khel-pehchaan.json, khel-sharir.json)")
