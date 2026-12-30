@@ -58,8 +58,6 @@ def laayak(p: dict, model: dict, asks: list, pehle: bool = False) -> str:
     """Why this film cannot be told so ("" when it can): where carts go and where things are counted, the world goes by its own clock (``ghatna_film``). ``pehle``: a part was shut in the shot before this one, and is so still."""
     if any(h.get("gaadi") or h.get("chalata") or h.get("mashine") for h in model["hisse"]):
         return "carts go in this world"
-    if any(h.get("baant") for h in model["hisse"]):
-        return "a round that shares what it makes"
     if p.get("duniya") == "jeeti":
         return "people walk in this world"
     shut = pehle or next((True for a in asks if a["kya"] == "band"), False)
@@ -142,6 +140,12 @@ def ab(run) -> Haal:
     """How a run stands when it ends."""
     from .ghatna_film import padaav
     raah = {n: tuple(r[0] for r in rows) for n, rows in padaav(run).items()}
+    for e in run.kaam:                                               # what was made comes from where that lay of which it was made ("the five come back to the field as seed")
+        if e["k"] == "kaam":
+            took, se = {n for n, _, _ in e["liya"]}, tuple(sorted({"@" + _todo(k)[1] for _, k, _ in e["liya"]}))
+            for n, _, _ in e["bana"]:
+                if n in raah and n not in took and raah[n][:1] == (e["f"],):
+                    raah[n] = (*se, *raah[n])
     lage = {k: tuple(sorted(v.values())) for k, v in run.ab["jagah"].items()}
     for n, k in run.ab["raaste"]:
         lage[k] = tuple(sorted((*lage.get(k, ()), n)))
@@ -198,7 +202,7 @@ def aage(model: dict, h: Haal, band=()) -> list:
                 else:
                     same = 2 * 10 ** 6 + len(kya)
                     kya = {**kya, same: _todo(k)[0]}
-                    raah[same] = (f,)
+                    raah[same] = (*sorted({"@" + _todo(q)[1] for q in part["leta"]}), f)
                 haath.append((same, k))
         out.append(("lo", f, Haal(lage, {**h.haath, f: tuple(haath)}, raah, kya)))
     return out
@@ -649,7 +653,7 @@ class Kahani:
             kram = {**self.kram, "khula": [*self.kram.get("khula", []), (round(a, 2), round(b, 2), x)]}
             run = ghatna.chalao(self.model, kram=kram, T=b + 1.0)
             came = [e for e in run.kaam if e["k"] == "do" and a < e["t1"] <= b + 0.6 and _todo(e["key"])[0] == ask["cheez"] and "@" + _todo(e["key"])[1] in tak]
-            if len(came) >= ask["kai"]:
+            if len(came) >= ask["kai"] or x <= 0.6 and len(came) >= 2:      # twice, that an eye can follow, is better than three times in a flurry
                 break
         self.kram = kram
         self.ghatna.append({"kya": "sab", "f": None, "a": round(a, 2), "b": round(b, 2), "n": ask["n"], "ask": i, "akhri": True})

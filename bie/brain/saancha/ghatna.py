@@ -499,7 +499,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                     rukna.append(taiyaar[f] + tick(h["thahar"]))
                     continue
                 del taiyaar[f]
-            if h.get("baant") and (till := ruk_jao(h, i)):
+            if h.get("baant") and not (mera and mera[0] != "khud") and (till := ruk_jao(h, i)):      # one that is told to take does
                 rukna.append(till)
                 continue
             bari[f] += 1

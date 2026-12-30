@@ -17,6 +17,7 @@ from bie.brain import ghatna_film as gf
 from bie.brain import ghatna_kahani as gk_
 from bie.brain import ghatna_khel as gk
 from bie.brain.saancha import ghatna
+from tests.test_ghatna import BEEJ
 
 ROOT = Path(__file__).resolve().parents[1]
 # light on a metal plate throws its electron to a collector; a small runner takes it from there to a wire's end, whose electron fills the plate again
@@ -212,6 +213,22 @@ class OneOfThemIsShut(unittest.TestCase):
         self.assertEqual(film["kahani"].band(), ["f2", "f3"])
         after = gf.banao(PARCHI, [line(2, "Isliye plate khaali reh jaati hai.", ("khaali", "Plate", "chamakna", None, None, "plate khaali"))], pehle=film["kahani"])      # the next shot finds it shut
         self.assertEqual((after["baaki"], after["kahani"].band()), ([], ["f2", "f3"]))
+
+
+class ARoundThatGivesSomethingAway(unittest.TestCase):
+    """Of six grains one is sold and five are sown again (our own Calvin cycle, tests/test_ghatna.py): each share on its own line, and what is made comes from where that lay of which it was made."""
+    def test_each_share_on_its_line(self):
+        p = deepcopy(BEEJ)
+        p.update(schema=dp.SCHEMA, naam="Beej ka chakkar")
+        p["cheez"]["beej"]["naam"], p["cheez"]["daana"]["naam"] = "beej", "daana"
+        film = gf.banao(p, [line(1, "In paanch beejon se fasal hoti hai, aur khalihan mein chhah daane aate hain.", ("chhah daane", "Daana", "aana-jaana", "Fasal", "Khalihan", "chhah daane khalihan mein")),
+                            line(2, "Inme se sirf ek daana haat mein bikta hai.", ("ek daana", "Daana", "aana-jaana", "Khalihan", "Haat", "ek daana haat tak")),
+                            line(3, "Baaki paanch daane beej ban kar wapas khet mein aa jaate hain.", ("wapas khet", "Beej", "aana-jaana", "Khalihan", "Khet", "paanch beej khet mein")),
+                            line(4, "Yahi chakkar baar-baar chalta hai, aur har baar ek daana haat jaata hai.", ("baar-baar", "Daana", "aana-jaana", "Khalihan", "Haat", "baar-baar"))])
+        k = film["kahani"]
+        self.assertEqual((film["baaki"], gf.jaanch(film, k.model), gk_.teen_pal(film)["kami"]), ([], [], []))
+        self.assertEqual([(g["f"], g["n"] + 1) for g in k.ghatna if g["kya"] == "de"], [("f2", 1), ("f1", 2), ("f3", 3)])
+        self.assertEqual(ghatna.sach(film["runs"]["r0"]), [])
 
 
 class OneEventALine(unittest.TestCase):
