@@ -860,8 +860,18 @@ def dikhao(k: Kahani, film: dict) -> dict:
     """All that the told world's own drawing needs, as data for the page."""
     out = sajao(k.p, k.model)
     out.update({"koshish": k.koshish, "pal": k.pal, "haalat": haalat(k, film["runs"]["r0"]), "samooh": {i: {"naam": str(k.p["samooh"][i[1:]].get("naam") or ""), "hisse": ids} for i, ids in k.samooh.items()}})
+    out["kaha"] = kaha(k)
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, and while all are at work
         row["kab"] = [[round(k.shuru + a["kab"] - 0.3, 2), None] for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]][:1] + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
+    return out
+
+
+def kaha(k: Kahani) -> dict:
+    """{a thing: the film's second from which the voice has spoken of it}: what no line has named yet stands back in the picture ("molecules hi molecules dikh rahe hai bas", Navin, 30 December 2026)."""
+    out = {}
+    for a in k.asks:
+        for t in {a.get("cheez"), *(i[1:] for i in a.get("dekho") or [] if i[0] == "=")} - {None}:
+            out.setdefault(t, max(0.0, round(a["kab"] - 0.4, 2)))
     return out
 
 

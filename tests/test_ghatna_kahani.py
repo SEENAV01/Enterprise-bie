@@ -121,6 +121,14 @@ class ToldAndNothingElse(unittest.TestCase):
         self.assertEqual(len(star["kab"]), 1)
         self.assertEqual(set(star["kab"][0][2]), {"patti", "jaal"})
 
+    def test_what_no_line_has_named_yet_stands_back(self):
+        got = gk_.dikhao(self.k, self.film)["kaha"]
+        first = next(a["kab"] for a in self.film["asks"] if a.get("cheez") == "e⁻")
+        self.assertAlmostEqual(got["e⁻"], first - 0.4, places=1)
+        more = {**PARCHI, "cheez": {**PARCHI["cheez"], "dhool": {"nishan": "", "rang": "white"}}, "jagah": {**PARCHI["jagah"], "mez": {"naam": "Mez", "kahan": "Mez", "hai": {"dhool": 3}}}}
+        film = gf.banao(more, LINES)
+        self.assertNotIn("dhool", gk_.dikhao(film["kahani"], film)["kaha"])
+
     def test_the_eye_holds_still_while_it_happens(self):
         rows = self.film["nazar"]
         for g in self.k.ghatna:
