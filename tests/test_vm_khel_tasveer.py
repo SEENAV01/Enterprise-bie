@@ -91,6 +91,15 @@ class TheStep(unittest.TestCase):
             Image.new("RGB", (32, 18)).save(path)
             self.assertEqual(vk.point(client, "m", path, {"Haath": "", "Khamba": ""}), {"Haath": [[9.0, 52.0], [14.0, 52.0]], "Khamba": [90.0, 50.0]})
 
+    def test_a_box_goes_with_the_point_of_a_thing_that_has_a_body(self):
+        client = Client([{"name": "Bhatti", "seen": True, "x": 20, "y": 50, "more": [], "box": [8, 30, 33.04, 76]}, {"name": "Aangan", "seen": True, "x": 50, "y": 90, "more": [], "box": []},
+                         {"name": "Moti", "seen": True, "x": 40, "y": 40, "more": [{"x": 45, "y": 40}], "box": [38, 38, 47, 42]}, {"name": "Chhat", "seen": True, "x": 70, "y": 10, "more": [], "box": [10, 5, 60, 20]}])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.png"
+            Image.new("RGB", (32, 18)).save(path)
+            got = vk.point(client, "m", path, {"Bhatti": "", "Aangan": "", "Moti": "", "Chhat": ""})
+        self.assertEqual(got["#dibbe"], {"Bhatti": [8.0, 30.0, 33.0, 76.0]})      # not of a ground, not of a row, not one its own point lies outside of
+
     def test_a_picture_drawn_before_is_only_looked_at_again(self):
         client = Client([{"name": "Haath", "seen": True, "x": 9, "y": 52}])
         with tempfile.TemporaryDirectory() as tmp:

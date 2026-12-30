@@ -209,6 +209,10 @@ MORE_WHOLE = 0.1                  # SAM's cut must be this much more solid than 
 RIM = 0.25                        # a SAM cut covering more of the frame's rim than this is the ground
 
 
+DIBBA_SA = 0.6                  # a cut out of a box has a box of its own that is this much the same (their overlap over their union)
+DIBBA_BHARA = (0.35, 0.96)      # and fills so much of it: a chain of beads fills less, a piece of plain ground all
+
+
 def _point(value) -> list | None:
     """A named place's single point, or None for a place the map names with several points (ETS's four proteins)."""
     if isinstance(value, (list, tuple)) and len(value) == 2 and all(isinstance(v, (int, float)) for v in value):
@@ -342,10 +346,51 @@ def sam_or_grow(grown, cut, score: float):
     return (grown, "grow") if good_grow else (None, "")
 
 
-def areas(rgb: np.ndarray, at: dict, cutter=None) -> dict:
+def dibbe_se(small: np.ndarray, box, mask=None):
+    """A thing's field from the box round it (percent of the frame), a little widened: what outside the box is like is known, so what is not like it inside is the thing (OpenCV's GrabCut). For a large
+    body of many shades, of which a point tells only one (job bi2-g's PS II, green with a yellow light on it). ``mask``: a cut made some other way, held to the same test: it fills
+    its box as a thing does, and reaches to its sides. None when it is no such thing (a chain of beads, a plain ground)."""
+    import cv2
+    h, w = small.shape[:2]
+    x0, y0, x1, y1 = (float(v) for v in box)
+    a, b, c, d = (int(round(v)) for v in (x0 * w / 100, y0 * h / 100, x1 * w / 100, y1 * h / 100))
+    if c - a < 8 or d - b < 8 or (c - a) * (d - b) > 0.6 * w * h:
+        return None
+    if mask is None:
+        more = lambda v, k: int(round(v * k))
+        l, t, r, u = max(0, a - more(c - a, 0.06)), max(0, b - more(d - b, 0.06)), min(w, c + more(c - a, 0.06)), min(h, d + more(d - b, 0.06))
+        pad = more(max(c - a, d - b), 0.4)
+        X0, Y0, X1, Y1 = max(0, l - pad), max(0, t - pad), min(w, r + pad), min(h, u + pad)
+        seed = np.full((h, w), cv2.GC_BGD, np.uint8)
+        seed[t:u, l:r] = cv2.GC_PR_FGD
+        cv2.ellipse(seed, ((a + c) // 2, (b + d) // 2), (max(2, (c - a) // 5), max(2, (d - b) // 5)), 0, 0, 360, int(cv2.GC_FGD), -1)
+        part, back, front = seed[Y0:Y1, X0:X1].copy(), np.zeros((1, 65)), np.zeros((1, 65))
+        try:
+            cv2.setRNGSeed(1)
+            cv2.grabCut(np.ascontiguousarray(small[Y0:Y1, X0:X1]), part, None, back, front, 5, cv2.GC_INIT_WITH_MASK)
+        except cv2.error:
+            return None
+        got = ((part == cv2.GC_FGD) | (part == cv2.GC_PR_FGD)).astype(np.uint8)
+        got = cv2.morphologyEx(cv2.morphologyEx(got, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        mask = np.zeros((h, w), bool)
+        mask[Y0:Y1, X0:X1] = got > 0
+    n, marks, stats, _ = cv2.connectedComponentsWithStats(np.asarray(mask, np.uint8), connectivity=4)
+    if n < 2:
+        return None
+    k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    px, py, pw, ph, area = (int(v) for v in stats[k])
+    over = max(0, min(px + pw, c) - max(px, a)) * max(0, min(py + ph, d) - max(py, b))
+    if over / (pw * ph + (c - a) * (d - b) - over) < DIBBA_SA or not DIBBA_BHARA[0] <= area / ((c - a) * (d - b)) <= DIBBA_BHARA[1]:
+        return None
+    return marks == k
+
+
+def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> dict:
     """Each named place's area in a picture: {name: {"poly": [[x, y], ...], "box": [x0, y0, x1, y1], "share": percent,
     "by": "grow" | "sam"}}, in percent of the frame; a place that is neither a field of its own colour nor a sure cut has
-    none. Empty when OpenCV is missing. ``cutter``: a SAM cutter (``look``, ``mask``); by default BIE's, where it runs."""
+    none. Empty when OpenCV is missing. ``cutter``: a SAM cutter (``look``, ``mask``); by default BIE's, where it runs.
+    ``dibbe``: {name: [x0, y0, x1, y1]}, the box round a thing where the look gave one: what a point alone did not find whole is
+    cut out of its box ("dibba")."""
     try:
         import cv2
     except ImportError:
@@ -385,6 +430,18 @@ def areas(rgb: np.ndarray, at: dict, cutter=None) -> dict:
             except Exception:
                 cut = None
         best, by = sam_or_grow(best, cut, score)
+        box = (dibbe or {}).get(name)
+        if box and (best is None or by == "grow" and best.mean() < 0.62 * (box[2] - box[0]) * (box[3] - box[1]) / 1e4):      # a colour field that is only a part of the thing
+            whole = None
+            if sam is not None:
+                try:
+                    full, score = sam.mask([p], [], list(box))
+                    whole = dibbe_se(small, box, cv2.resize(np.asarray(full, np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0) if score >= SAM_LEAST else None
+                except Exception:
+                    whole = None
+            whole = dibbe_se(small, box) if whole is None else whole
+            if whole is not None:
+                best, by = whole, "dibba"
         if best is None:
             continue
         c = _outline(best, w)

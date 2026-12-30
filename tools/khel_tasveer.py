@@ -120,12 +120,15 @@ def _gher(points: list) -> list:
     return [list(p) for p in side(pts) + side(pts[::-1])]
 
 
-def duniya(sid: str, seen: dict, image, areas) -> dict:
+DIBBE = "#dibbe"                     # beside the names' points: {name: the box round it}, where the look gave one
+
+
+def duniya(sid: str, seen: dict, image, areas, dibbe: dict | None = None) -> dict:
     """The picture's map from what was pointed at: a name with one point has the outline round it; one with several (a row of beads) the outline
     round all its pieces."""
     many = {n: p for n, p in seen.items() if p and isinstance(p[0], (list, tuple))}
     at = {n: list(p[0]) if n in many else list(p) for n, p in seen.items()}
-    found = areas(image, {**at, **{f"{n}#{i}": list(q) for n, p in many.items() for i, q in enumerate(p[1:], 1)}})
+    found = areas(image, {**at, **{f"{n}#{i}": list(q) for n, p in many.items() for i, q in enumerate(p[1:], 1)}}, **({"dibbe": {n: b for n, b in dibbe.items() if n not in many}} if dibbe else {}))
     for n, p in many.items():
         parts = [found.pop(k) for k in [n, *[f"{n}#{i}" for i in range(1, len(p))]] if k in found]
         if parts:
@@ -149,7 +152,8 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
             found = found or ["no picture came"]         # the first one's fault is still what is wrong
             continue
         image = Image.open(path).convert("RGB")
-        world = duniya(sid, {n: p for n, p in (point(path, kind.jagahen(slip)) or {}).items() if n in kind.jagahen(slip) and p}, image, areas)
+        seen = point(path, kind.jagahen(slip)) or {}
+        world = duniya(sid, {n: p for n, p in seen.items() if n in kind.jagahen(slip) and p}, image, areas, {n: b for n, b in (seen.get(DIBBE) or {}).items() if n in kind.jagahen(slip)})
         found = kind.tasveer_jaanch(slip, world)
         if found:
             continue
@@ -246,7 +250,7 @@ def banao(folder: Path, out: Path, draw, point, *, areas=None, kicker: str = "")
     if areas is None:
         import numpy as np
         from bie.brain import aankh
-        areas = lambda image, at: aankh.areas(np.asarray(image), at)
+        areas = lambda image, at, dibbe=None: aankh.areas(np.asarray(image), at, dibbe=dibbe)
     out.mkdir(parents=True, exist_ok=True)
     made, report = {"dhaara": [], "jaal": [], "pehchaan": []}, []
     for sid, kind, slip in slips(folder):

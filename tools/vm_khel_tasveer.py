@@ -23,13 +23,16 @@ import khel_tasveer  # noqa: E402
 
 SABSE = 8
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["places"], "properties": {"places": {"type": "array", "items": {
-    "type": "object", "additionalProperties": False, "required": ["name", "seen", "x", "y", "more"],
+    "type": "object", "additionalProperties": False, "required": ["name", "seen", "x", "y", "more", "box"],
     "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "x": {"type": "number"}, "y": {"type": "number"}, "more": {"type": "array", "items": {
-        "type": "object", "additionalProperties": False, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}}}}}}}
+        "type": "object", "additionalProperties": False, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}},
+        "box": {"type": "array", "items": {"type": "number"}}}}}}}
 POOCHHO = """The picture is attached. For each name below give one point that lies well inside that very thing, far from its edge and on no other thing that stands
 before it: x and y in percent of the picture's width and height, from the top left. seen is false when the thing is not in the picture. For a
 hollow or open thing (a tube, a mouth of a furnace, a room) the point is in its empty inside. more is [] unless the thing is a row or a group of separate
-pieces (beads in a row, two halves with a gap): then one point in the middle of each other piece, five at the most. Names, each with how it was ordered:
+pieces (beads in a row, two halves with a gap): then one point in the middle of each other piece, five at the most. box is
+[left, top, right, bottom] in percent: the smallest upright box round the whole of that one thing as it is seen, without what lies on it or beside it; [] for an open place or a
+ground that has no body of its own, and for a row of pieces. Names, each with how it was ordered:
 {names}"""
 
 
@@ -47,6 +50,9 @@ def point(client, model: str, path: Path, names: dict) -> dict:
         if first:
             rest = [q for q in map(spot, (r.get("more") or [])[:5]) if q and q != first]
             out[str(r["name"])] = [first, *rest] if rest else first
+            box = r.get("box") or []
+            if len(box) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in box) and box[0] < first[0] < box[2] and box[1] < first[1] < box[3] and not rest:
+                out.setdefault(khel_tasveer.DIBBE, {})[str(r["name"])] = [round(float(v), 1) for v in box]
     return out
 
 

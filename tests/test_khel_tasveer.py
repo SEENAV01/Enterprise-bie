@@ -33,6 +33,11 @@ class TheMap(unittest.TestCase):
         self.assertEqual((got["areas"]["Kadi"]["box"], got["areas"]["Kadi"]["mid"]), ([18.0, 35.0, 52.0, 47.0], [[20.0, 40.0], [30.0, 40.0], [50.0, 42.0]]))
         self.assertEqual(got["areas"]["Pool"]["box"], [48, 75, 52, 85])
 
+    def test_the_boxes_go_to_the_eyes(self):
+        got = []
+        kt.duniya("dhaara-1", {"Pool": [50, 80], "Kadi": [[20, 40], [30, 40]]}, None, lambda image, at, dibbe=None: got.append(dibbe) or {}, {"Pool": [40, 70, 60, 90], "Kadi": [18, 38, 32, 42]})
+        self.assertEqual(got, [{"Pool": [40, 70, 60, 90]}])              # a row of pieces is found piece by piece
+
 
 class ThePicture(unittest.TestCase):
     def run_it(self, areas, slips=None, never=()):
