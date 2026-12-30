@@ -183,6 +183,22 @@ pic(1,1);G.badla(1);const thehra=[pic(1,1),pic(1,2.5)],kuchh_nahi=G.badla(1);pic
             self.skipTest("no node here")
         self.assertEqual(got, [False, 0, 1])                             # it jostles where it stands, which is no going; then something goes
 
+    def test_the_films_own_code_is_all_it_needs(self):
+        """The raw film and the player carry this code and no other: a piece that the stage has come to need must be in it (30 December 2026: the stage's new faces and molecules were not)."""
+        from tests.test_ghatna_sudhaar import DOODH, RAHAT, RAHAT_NAKSHA, node
+        for slip, world, kind, said in ((RAHAT, RAHAT_NAKSHA, "sukshm", ("Nala pahaad se paani lekar kuaan bharta hai.", ("kuaan", "paani", "aana-jaana", "Pahaad", "Kuaan", "paani aaye"))),
+                                        (DOODH, None, "jeeti", ("Tractor kanastar lekar dairy jaata hai.", ("tractor", "kanastar", "aana-jaana", "Baada", "Dairy", "kanastar aaye")))):
+            film = gf.banao(slip, [line(1, *said, point=slip["point"])])
+            with tempfile.TemporaryDirectory() as tmp:
+                gf.page(slip, film, dict(world) if world else None, "data:image/gif;base64,", Path(tmp) / "f.html")
+                text = (Path(tmp) / "f.html").read_text(encoding="utf-8")
+            self.assertIn(gf.code([kind]), text)
+            got = node(text, "for(const k of ['JAAN','MANCH','Kaal','GHATNA_FILM'])delete w[k];vm.runInContext(" + json.dumps(gf.code([kind])) + """,w);const G=w.GHATNA_FILM(pack.khel[0],pack.film,pack);G.M.taiyaar.then(()=>{
+let n=0;const said=[];for(let f=0;f<4;f+=.25){sab=[];G.paint(ctx,1280,720,1,f,f,600,null);n+=sab.length;said.push(...sab.filter(s=>/^fillText .*(!|\\.\\.\\.) /.test(s)))}console.log(JSON.stringify([n>500,said]))});""")
+            if got is None:
+                self.skipTest("no node here")
+            self.assertEqual(got, [True, []], kind)                      # and nobody in the picture speaks while the voice does
+
 
 class ALivingWorld(unittest.TestCase):
     def test_the_same_code_films_carts_and_a_mill(self):

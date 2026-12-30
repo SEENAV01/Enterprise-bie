@@ -1364,7 +1364,7 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
 // at which second of the voice was worked out when the film was built; the eye's way, the names and the marks too. It lies over the picture, under what is written.
 let GH=null;
 function ghatnaBuild(s){GH=null;const q=s.ghatna;if(!q||!window.GHATNA_FILM)return;const c=el('canvas','mstage'),w=$('world'),first=w.querySelector('svg.wsvg');first?w.insertBefore(c,first):w.appendChild(c);
-  GH={s,c,G:window.GHATNA_FILM(q.g,q.film,{tasveer:{[q.g.manch.tasveer]:s.img||''},saaman:F.ghatna_saaman||{}}),voice:[],k:0,v0:0,start:performance.now(),held:null,last:0,ho:false};
+  GH={s,c,G:window.GHATNA_FILM(q.g,q.film,{tasveer:{[q.g.manch.tasveer]:s.img||''},saaman:F.ghatna_saaman||{},kit:F.ghatna_kit||{}}),voice:[],k:0,v0:0,start:performance.now(),held:null,last:0,ho:false};
   let acc=0;s.sentences.forEach(t=>{GH.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});const my=GH;my.G.M.taiyaar.then(()=>{my.ho=true;});}
 function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start=performance.now();GH.held=null;}
 function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
