@@ -9323,6 +9323,23 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 01:55 · Film 11.6 V2 comes back from the studio (job bi6-g), and what only its own picture showed
+
+- **Run:** job bi6-g, film 11.6 part c, 30 lines, 24.9 minutes, ₹0; Claude writer, Codex painter. Every place of its form is met (0 gaps).
+- **Measured against V1 (bi5-a):** the plan 3.1 minutes for 7.4, its input 0.45 million tokens for 2.6 million (PR #668's short order); the places of the one picture 8.8 minutes for 2.5: the maker traced a rail in 22 points by hand. That step is what one look (`ek_nazar`, PR #687) takes away. The MP4 again 8 minutes.
+- **What was wrong, seen by Claude before Navin was sent anything:** with the motor off the car flew through the air. The rehearsal had been played on V1's picture; BIE's new one has the car on the first peak and a map that names no chain, so the law of energy was not used and the car was slid from place to place. A rehearsal on an old picture proves the code, not the picture.
+- **Closed, for every such picture:** the climb to a peak higher than the one before is what is pulled, named or not; a car the picture shows up on the peak comes to stand in the dip; it leans as the picture has it (it leaned twice) (`patri`). TG-80.
+- **Closed too:** "P700 poora" stood over a seat with a plus for two seconds into the next line (TG-78); light fell on a seat that had lost its electron when an old event was told again (TG-79); a seat filled and emptied in one moment kept the plus of the one before; the dark plate of the subtitle stood empty while the learner thinks; no exam star in a told world.
+- **Checked** by playing the job's own files again through the whole film stage (`resume_from`, nothing asked): let go 46 % below the picture's top the car turns back at 55 %, lower than where it began, comes to stand in the dip, and is then pulled to the peak at 15 %. The film is made again by BIE from the same run.
+
+## 31 December 2026, 01:50 · A thing to turn, open and cut (Astra's Kaam 29)
+
+- **What it is:** an engine that builds a thing from its measures and joints and lets a child turn, open and cut it. Its own checks were run again here: the same bytes.
+- **The finding that matters, its own:** on twelve questions about a hand pump the best two pictures answered 9, the open and turning model 12, and four well-chosen still pictures 12 as well.
+- **Tried with three things of ours** (a bicycle bell, an eye, a stone arch): looks and cuts right in all three; opened as written in none (every shape but an upright turned one is a box to it, and the bell's hollow dome "struck" the box of a cog inside it), while the screen said that all parts were apart. Of ten faults of meaning (a nut in the air, a cell ten times too large) it named none; of five of form, five.
+- **Navin has it as: half passed.** None of its code is in BIE. **Taken as a way:** which two to four views of a picture answer all that is asked, chosen by counting what is seen; two moments side by side; a cut drawing from measures.
+- **Found in BIE by it:** the film's player, the notes and the games draw a new frame at every tick even when nothing moves. On a phone that is heat for nothing. To be closed.
+
 ## 31 December 2026, 00:05 · Who comes next, by code; and how long a chapter really takes (`sutradhar`)
 
 - **The problem.** Every job of the studio was written by hand: which script is the newest, which form came of it, whether its worlds want a picture, which run the film is to read. Navin, 3 December: "one button ko kitab dun to kaam lagatar hota hi rahe" (register 3.6).
