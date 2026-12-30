@@ -146,8 +146,8 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
   higher or lower on a scale. Code shows it as a graph beside the picture, with the same thing on both, so height in the picture never has to stand for energy. Write them in the order in which the thing comes to
   them. With girta it stands lower from one to the next, and higher only where light lifts it (an excited centre stands higher than the acceptor that takes from it).
 "bolte": {{"<a name from the point's "film speaks of" list>": "<the key of a place, a part's naam, a samooh's key, a thing, or star>"}}: THE FILM of the point is told on this very world: what its lines name must be in it, each in its order,
-  also what stands before and behind the point's own part (the other photosystem that sends the electron, the acceptor that is held against this one on the scale, each carrier of the row, the next one that takes it on). Answer every name of the list: whose name it is
-  here (the empty seat of P700 is P700's own place), or null when it is no thing of the chain (a meter, an arrow, a label, a car of the misaal).
+  also what stands before and behind the point's own part: who sends the thing here, each one it passes, who takes it on, and what this one is held against on the scale. Answer every name of the list:
+  whose name it is here ("the empty place of X" is X's own place), or null when it is no thing of the chain (a meter, an arrow, a label, a thing of the misaal).
 "ginti"?: {{"do": ["photon@roshni2", "photon@roshni1"], "bane": "NADPH@stroma", "kitne": 1, "jawab": <how many it takes, as the source says>, "srot"}}: for a point that asks HOW MANY of one thing
   make one of another (photons for an NADPH, CO₂ for a glucose, turns of a cycle). The child says a number, then sends them one by one, each to the place of his choice, and the world itself
   shows how many it takes. do: the stores his hand fills, each with "hai" 1 and no maker, each taken by a part; light that falls where nothing can use it is gone: write "tikta": false on that
