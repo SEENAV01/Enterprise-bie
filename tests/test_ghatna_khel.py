@@ -144,12 +144,15 @@ class WhatIsWrittenIsWhatIsSeen(unittest.TestCase):
         self.assertGreater(len(mine), 6)
         self.assertEqual([(a, b) for a, b in zip(mine, mine[1:]) if b[0] < a[1] - 1e-6], [])
 
-    def test_a_beast_turns_only_when_it_is_off_the_way_out(self):
+    def test_who_comes_back_turns_about_in_a_round(self):
+        """On past the end of its way, over to the way back, and at home the same again: nothing turns on one spot (Navin, 30 December 2026: "tempo truck proper tarike se mudte dikhte")."""
         m = gk.manch(gk.banao(ANAJ, kitne=1))
-        cart = m["gaadi"]["f1"]
-        self.assertTrue(cart["ghoom"])
-        self.assertLess(cart["wapas"][1][1], cart["B"][1] - 0.4)
-        self.assertGreater(cart["wapas"][1][0], cart["B"][0])
+        for f in ("f1", "f2"):
+            way, A, B = m["gaadi"][f]["wapas"], m["gaadi"][f]["A"], m["gaadi"][f]["B"]
+            self.assertGreater(max(x for x, _ in way), B[0] + 1.5, f)
+            self.assertLess(min(x for x, _ in way), A[0] - 1.5, f)
+            self.assertEqual(way[1][1], B[1], f)                      # it leaves the way it looks, and comes in the way it will stand
+            self.assertEqual(way[-2][1], A[1], f)
 
 
 class AHandInTheWorld(unittest.TestCase):
@@ -263,7 +266,7 @@ class TheAsks(unittest.TestCase):
         model = ghatna.se_parchi(LAMBI)
         self.assertEqual(self.game["kadam"][0]["kism"], "dekho")
         self.assertEqual(gk.andhe(self.game["kadam"]), [])
-        for k in [k for k in self.game["kadam"][1:] if k["kism"] != "haath"]:
+        for k in [k for k in self.game["kadam"][1:] if k["kism"] not in ("haath", "andar")]:
             stopped = set(ghatna.kaun_ruka(model, k["band"]))
             self.assertEqual({f for f, v in k["haal"].items() if v != ["chalega"]}, stopped)
             self.assertEqual(set(k["kahani"]), stopped)
@@ -385,7 +388,9 @@ class ALivingWorld(unittest.TestCase):
 
     def test_the_kept_things_are_whole(self):
         kept = json.loads((jeeti.GHAR / "saamaan.json").read_text(encoding="utf-8"))
-        files = {v for rows in (kept["cheez"], kept["bail"], *kept["putla"].values()) for row in rows.values() for v in row.values() if isinstance(v, str)} | {kept["zameen"]}
+        def pictures(row):
+            return {v for v in row.values() if isinstance(v, str) and v.endswith(".webp")} | {q for v in row.values() if isinstance(v, dict) for q in pictures(v)}
+        files = pictures(kept)
         self.assertEqual(files, {p.name for p in jeeti.GHAR.glob("*.webp")})
         self.assertTrue(all((jeeti.GHAR / f).read_bytes()[8:12] == b"WEBP" for f in files))
         self.assertEqual(set(jeeti.SAAMAAN), set(kept["cheez"]))
@@ -394,7 +399,7 @@ class ALivingWorld(unittest.TestCase):
         for roop in set(jeeti.LAMBAI) - {"paidal"}:
             row = kept["cheez"][roop]
             self.assertTrue(all(0 < v < 1 for wheel in row["pahiye"] for v in wheel) and row["bed"][0] < row["bed"][1], roop)
-        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 1_600_000)
+        self.assertLess(sum((jeeti.GHAR / f).stat().st_size for f in files), 2_100_000)
 
     def test_he_walks_the_walk_of_bies_own_body(self):
         walk = jeeti.chaal()
@@ -430,7 +435,7 @@ class ThePage(unittest.TestCase):
         held = [e for e in run.kaam if e.get("ruki") and e["k"] in ("laad", "utaar")]
         rows = held + [{**e, "k": k, "ruki": [e["t0"] + part * 2, e["t0"] + 60], "t1": e["t0"] + 62.05} for e in run.kaam if e["k"] == "laad" for k in ("laad", "utaar") for part in (0.1, 0.45, 0.9)][:12]
         self.assertTrue(held or rows)
-        js = "globalThis.window={};" + (gk.KHEL / "ghatna_kaal.js").read_text(encoding="utf-8") + ";const K=window.Kaal;console.log(JSON.stringify(" + json.dumps(rows) + ".map(e=>[e.k,K.haath(e,e.t0),K.haath(e,e.ruki[1]),K.haath(e,e.t1),Array.from({length:40},(_,i)=>K.haath(e,e.t0+(e.t1-e.t0)*i/39)).every((v,i,a)=>!i||v>=a[i-1]-1e-9)])))"
+        js = "globalThis.window={};" + (gk.KHEL / "ghatna_kaal.js").read_text(encoding="utf-8") + ";const K=window.Kaal;console.log(JSON.stringify(" + json.dumps(rows) + ".map(e=>[e.k,K.haath(e,e.t0),K.haath(e,e.ruki[1],.5,.5),K.haath(e,e.t1),Array.from({length:40},(_,i)=>K.haath(e,e.t0+(e.t1-e.t0)*i/39)).every((v,i,a)=>!i||v>=a[i-1]-1e-9)])))"
         got = subprocess.run(["node", "-e", js.replace("window.Kaal = class", "window.Kaal = globalThis.Kaal = class")], capture_output=True, text=True)
         self.assertEqual(got.returncode, 0, got.stderr[-400:])
         for kind, first, stopped, last, onward in json.loads(got.stdout):

@@ -514,7 +514,7 @@ def _khel(p: dict, film: dict, world: dict | None) -> dict:
 
 def code(kinds) -> str:
     """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
-    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
+    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
 
 
 def for_player(row: dict, sentences: list) -> dict:
@@ -542,7 +542,7 @@ def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path
     lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
     fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),
-            "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+            "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kit": gk.anu([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:
             raise gk.KhelError(f"the page has no place {mark}")

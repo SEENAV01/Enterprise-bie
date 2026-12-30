@@ -31,6 +31,12 @@ def cards() -> dict:
     return {c["picture"]: c for c in (json.loads(Path(f).read_text(encoding="utf-8")) for f in sorted(glob.glob(str(CARDS / "*.json"))))}
 
 
+class Nahi:
+    """No cutter: what the eyes do without SAM."""
+    def look(self, image):
+        raise RuntimeError("none here")
+
+
 class TheModel(unittest.TestCase):
     def test_the_face_model_is_the_pinned_file(self):
         self.assertEqual(hashlib.sha256(aankh.YUNET.read_bytes()).hexdigest(), aankh.YUNET_SHA256)
@@ -261,6 +267,29 @@ class TheEyesFindAreas(unittest.TestCase):
         self.assertGreaterEqual(water["box"][0], 24)                  # and none of the metal round it (the old rule
         self.assertLessEqual(water["box"][2], 76)                     # took it: 43 %, box 20-80)
         self.assertLessEqual(water["box"][3], 84)
+
+    def test_a_body_of_many_shades_is_cut_out_of_its_box(self):
+        """Job bi2-g: a point told only one of its shades, and the picture of a good game was sent back."""
+        if not has_cv2():
+            return
+        rng = np.random.default_rng(3)
+        picture = np.zeros((360, 640, 3), np.uint8)
+        picture[:] = (190, 226, 190)
+        picture[200:] = (150, 205, 250)
+        picture[150:240, ::4] = (225, 205, 120)                         # a striped wall behind it
+        yy, xx = np.mgrid[0:360, 0:640]
+        body = ((xx - 200) / 90) ** 2 + ((yy - 190) / 100) ** 2 < 1
+        shade = rng.integers(0, 3, (12, 22)).repeat(30, 0).repeat(30, 1)[:360, :640]
+        colours = np.array([[20, 120, 30], [70, 190, 40], [170, 210, 40]], np.uint8)
+        picture[body] = colours[shade][body]
+        at, box = {"Bhatti": [200 / 6.4, 190 / 3.6]}, [110 / 6.4, 90 / 3.6, 290 / 6.4, 290 / 3.6]
+        alone, boxed = aankh.areas(picture, at, cutter=Nahi()), aankh.areas(picture, at, cutter=Nahi(), dibbe={"Bhatti": box})
+        self.assertLess(alone.get("Bhatti", {"share": 0})["share"], 0.4 * body.mean() * 100)
+        self.assertEqual(boxed["Bhatti"]["by"], "dibba")
+        self.assertAlmostEqual(boxed["Bhatti"]["share"], body.mean() * 100, delta=0.12 * body.mean() * 100)
+        ground = aankh.areas(picture, {"Aasman": [80, 10]}, cutter=Nahi(), dibbe={"Aasman": [60, 2, 95, 40]})
+        self.assertNotEqual(ground.get("Aasman", {}).get("by"), "dibba")      # a plain ground is no body: its own colour finds it
+        self.assertIsNone(aankh.dibbe_se(picture, [60, 2, 95, 40]))
 
     def test_an_older_card_gets_its_areas_made_again(self):
         old = aankh.card(FIX / "aankh" / "mito-640.jpg", "mito", "Mitochondria", {"at": {"Intermembrane space": [84, 73]}})

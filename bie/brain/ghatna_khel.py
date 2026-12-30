@@ -38,6 +38,9 @@ class KhelError(ValueError):
     """No fair game can be made of this, and why."""
 
 
+SAADA = str.maketrans("⁺⁻₀₁₂₃₄₅₆₇₈₉", "+-0123456789")
+
+
 def tirchha(naam: str, row: dict | None = None) -> str:
     """A name before a word like "mein" or "ka": its own " ka " bends, and nothing else of it unless the slip says how."""
     return str((row or {}).get("tirchha") or naam.replace(" ka ", " ke "))
@@ -356,6 +359,58 @@ def safar(p: dict, model: dict, run) -> list:
             new = b.cheez(key) != was
             said = f"{pakka} {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and pakka else f"{gg} ne {thing} {b.me(key)} ko de {w['di']}." if b.chhota(key) else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} rakh{w['a']} {w['gaya']}." if new and has(key) else f"Usse {thing} ban{w['a']}, jo bahar chal{w['a']} {w['gaya']}." if new and not model["jagah"][ghatna._todo(key)[1]]["dikhe"] else f"Usse {thing} ban{w['a']}. Woh {b.mein(key)} {w['gaya']}." if new else f"{gg} ne {thing} {b.mein(key)} {'rakh' if has(key) else 'chhod'} {w['di']}."
             beat(said, e["t0"], e["t1"], nag, 2.6, f)
+    return out
+
+
+def andar(p: dict, model: dict, run) -> list:
+    """Each part at its work, from near and slowly: the light that falls on it, what it takes in, how that breaks or joins, what is thrown up and who catches it, what turns (Navin, 30 December
+    2026: "light padi, electron activate hoke uchhalne ka effect, acceptor ka pakadna, ATPase ka ADP plus Pi ko pakadna, uski dandi ghumate"). Beats as of the tour; only of parts at which
+    something becomes something else, or which light works, or which turn."""
+    b, rows, out = Bol(p, model), {h["naam"]: h for h in p["hisse"]}, []
+    thing, big = lambda k: ghatna._todo(k)[0], lambda s: s[:1].upper() + s[1:]
+    said = lambda row: " aur ".join([", ".join(x[:-1]), x[-1]] if len(x := [f"{n} {b.bahut(k)}" if n > 1 else b.cheez(k) for k, n in row]) > 1 else x)
+    for h in model["hisse"]:
+        row = rows[h["naam"]]
+        if h.get("gaadi") or h.get("chalata") or b.paar(h["id"]) or not row.get("kahan"):
+            continue
+        left, right = h["leta"], h["deta"]
+        gone, new = [(k, n) for k, n in left.items() if thing(k) not in {thing(z) for z in right}], [(k, n) for k, n in right.items() if thing(k) not in {thing(z) for z in left}]
+        light, wheel = "roshni" in (row.get("bina") or []), row.get("ghoomta")
+        if not (gone and new or light or wheel):
+            continue
+        turns = [e for e in run.kaam if e["k"] == "kaam" and e["f"] == h["id"] and e["t1"] and e["t1"] < run.T - 0.5 and not e.get("ruki")]
+        if not turns:
+            continue
+        e = turns[min(1, len(turns) - 1)]
+        fresh = {k for k, _ in new}
+        first = min((q[2] for q in e["bana"] if q[1] in fresh), default=e["t1"])
+        at = e["t0"]
+        def beat(bol, se, tak, der, more=(), nag=()):
+            out.append({"bol": bol, "se": round(se, 2), "tak": round(max(se, tak), 2), "der": der, "dekho": [h["id"], *more], "teer": None, "nishan": [], "nag": list(nag), "paas": True, "raasta": f"Paas se dekho: {h['naam']}"})
+        beat((f"{big(b.se(h['id']))} par light padi. " if light else "") + f"{big(b.se(h['id']))} ne {said(list(left.items()))} {'liye' if sum(left.values()) > 1 else b.ling(next(iter(left)))['liya']}.", at, at + 0.8, 4.2)
+        many, count = sum(n for _, n in gone) > 1, sum(n for _, n in new)
+        became = f"{'Bane' if count > 1 else 'Bana' if new and b.ling(new[0][0])['a'] == 'a' else 'Bani'}: {said(new)}." if new else ""
+        if wheel:                                                    # first what goes through turns it; by that turning the rest is joined
+            goes, part = next((k for k in left if thing(k) in {thing(z) for z in right}), None), wheel[-1]
+            beat(f"{big(b.cheez(goes))} {row.get('dwar') or 'iske andar'} se guzre, aur {part} ghoomi." if goes else f"{big(part)} ghoomi.", at + 0.8, at + 0.42 * (first - at), 4.6)
+            if gone and new:
+                beat(f"Isi ghoomne ki energy se {said(gone)} {'jud gaye' if many else 'badal gaya'}. {became}", at + 0.42 * (first - at), first, 5.2)
+        elif gone and new:
+            end = min(at + 1.95, first - 0.05)
+            if row.get("kam_zyada"):                                 # some of its atoms come from what this lesson does not show: it is not said to be all of it
+                beat(f"{big(said(gone))} se {said(new)} {'bane' if count > 1 else 'bana'}.", at + 0.8, end, 5.2)
+            else:
+                broke = count + sum(right[k] for k in right if k not in fresh) > sum(left.values()) or len(right) > len(left)
+                beat(f"{big(said(gone))} {'toot gaye' if broke and many else 'toot gaya' if broke else 'jud gaye' if many else 'badal gaya'}. {became}", at + 0.8, end, 5.2)
+        seat = next((k for k in right if b.chhota(k)), None)
+        if light and seat:
+            q = next(q for q in e["bana"] if q[1] == seat)
+            beat(f"Light ki energy se {b.cheez(seat)} uchhla, aur {b.jagah(seat)} ne use pakad liya.", q[2] - 0.05, q[2] + 0.55, 3.6, [f"@{ghatna._todo(seat)[1]}"], [q[0]])
+        elif not wheel and right:
+            k = (new or list(right.items()))[-1][0]
+            q = next(q for q in e["bana"] if q[1] == k)
+            if model["jagah"][ghatna._todo(k)[1]]["dikhe"]:
+                beat(f"{big(b.cheez(k))} {b.mein(k)} {b.ling(k)['gaya']}.", q[2] - 0.05, q[2] + 0.55, 3.0, [f"#{q[0]}"], [q[0]])
     return out
 
 
@@ -886,6 +941,42 @@ def kaam(p: dict, model: dict, f: str) -> str:
     return f"{h['naam']}: " + "; ".join(said) + "."
 
 
+def boli(p: dict, model: dict, f: str) -> dict:
+    """What a part says of itself, in the first person: when it has got what it works on, while it changes it, when it gives, and when it waits (for want of what, or because which place is
+    full). The page lets it speak only where that does not answer what is asked (Navin, 30 December 2026: characters should "bolte aur express karte" as people do)."""
+    b, h = Bol(p, model), next(x for x in model["hisse"] if x["id"] == f)
+    if h.get("chalata"):
+        return {}
+    me, thing, row = b.hling(f), lambda k: ghatna._todo(k)[0], p["hisse"][int(f[1:]) - 1]
+    if p.get("duniya") == "jeeti":                                   # it is a person who speaks, not the cart
+        me = LING["f" if (row.get("kaun") or jeeti.HAANKNE.get(row.get("roop")) or ("mahila" if row.get("roop") == "paidal" else "mazdoor")) == "mahila" else "m"]
+    left, right = h["leta"], h["deta"]
+    big = lambda s: s[:1].upper() + s[1:]
+    n_ = lambda k, n: big(f"{n} {b.bahut(k)}" if n > 1 else b.cheez(k))
+    got = lambda k, n: f"{n_(k, n)} mil gay{b.ling(k)['e'] if n > 1 else b.ling(k)['a']}!"
+    out = {"khaali": {k: f"Mujhe {b.cheez(k)} nahi mil rah{b.ling(k)['a']}..." for k in left}, "bhara": {k: f"{big(b.mein(k))} jagah nahi. Ise kahan rakhun?" for k in right}}
+    if b.paar(f):
+        k, z = next(iter(left)), next(iter(right))
+        return {"liya": f"{b.cheez(k)} mere paar khud nikal jaat{b.ling(k)['a']} hai.", "diya": f"Us taraf {b.kam(f)[:-4]} hai na!", "khaali": {k: f"Is taraf naya {b.cheez(k)} aa hi nahi raha..."}, "bhara": {z: f"Dono taraf {b.cheez(z)} barabar. Ab kaun jaaye?"}}
+    key = max(left, key=lambda k: (thing(k) not in {thing(z) for z in right}, left[k])) if left else None
+    if key:
+        out["liya"] = got(key, left[key])
+    naya = [k for k in right if thing(k) not in {thing(z) for z in left}]
+    gaya = [k for k in left if thing(k) not in {thing(z) for z in right}]
+    if naya and gaya:
+        out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{big(b.cheez(naya[-1]))} bana rah{me['a']} hun!"
+    if h.get("gaadi") and left and right:                            # one that carries: it says where it goes, that it has come, and that it goes back empty
+        k, z = next(iter(left)), next(iter(right))
+        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
+        return out
+    if h.get("mashine") and "karta" in out:
+        out["karta"] = f"Machine {h['mashine'].get('banta')} bana rahi hai!"
+    last = next((k for k in right if b.chhota(k)), None) or (naya[-1] if naya else next(iter(right), None))
+    if last:
+        out["diya"] = f"Lo {b.jagah(last)}, {b.cheez(last)} sambhalo!" if b.chhota(last) else f"{big(b.cheez(last))} taiyaar!" if naya else f"{big(b.cheez(last))} {b.mein(last)} chhod {b.ling(last)['di']}!"
+    return out
+
+
 def banao(p: dict, *, kitne: int = KITNE) -> dict:
     """The whole game as data, with no picture yet. KhelError with every reason when it is not fit for a child."""
     wrong = dp.dekho(p) or dp.santulan(p) or ghatna_ginti.dekho(p)
@@ -897,7 +988,7 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
     if found:
         raise KhelError("; ".join(found[:4]))
     shown = [h for h in p["hisse"] if h.get("kahan") or alive]
-    parts = [h["id"] for h, row in zip(model["hisse"], p["hisse"]) if row in shown]
+    parts = [h["id"] for h, row in zip(model["hisse"], p["hisse"]) if row in shown and not row.get("sirf_dikhao")]      # one that is only shown is never shut
     kadam, runs, hands = sawaal(p, model, parts, kitne)
     if p.get("ginti"):                                               # how many does it take? right after the world has been seen whole
         try:
@@ -906,6 +997,8 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
             raise KhelError(str(exc)) from exc
         kadam.insert(1, step)
         hands = {**hands, **more}
+    if not alive and (near := andar(p, model, ghatna.chalao(model, T=SAFAR))):
+        kadam.insert(1, {"kism": "andar", "safar": near})
     blind = andhe(kadam)
     if blind:
         raise KhelError("; ".join(blind))
@@ -914,7 +1007,7 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
     return {"schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm",
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
-            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
+            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
             "poochh": [f for f in parts if f in runs], "kadam": kadam, "badli": badli, "runs": {"": diary(ghatna.chalao(model, T=SAFAR)), **{f: diary(runs[f]) for f in sorted(need)}, **{n: diary(r) for n, r in hands.items()}, **{"khula:" + f: diary(khuli(model, f, runs[f])) for f in sorted({k["band"] for k in kadam[1:] if k.get("band")} | set(badli))}}}
 
 
@@ -982,13 +1075,50 @@ def manch(game: dict, world: dict | None = None) -> dict:
         out["jagah"][name] = {"spots": spots, "poly": r2(spot.poly) if spot.poly else None, "seat": row["seat"], "naam": row["naam"], "chhota": row["chhota"]}
     for f, q in parts.items():
         out["hisse"][f] = {"poly": r2(q.poly), "c": r2([q.beech()])[0]}
+        me = next(h for h in game["hisse"] if h["id"] == f)
+        if me.get("dwar"):                                           # what only goes through it goes by its own door (the ring of an ATP synthase); what is changed is changed at its middle
+            if me["dwar"] not in places:
+                raise KhelError(f"not found on the picture's map: {me['dwar']}")
+            out["hisse"][f]["dwar"] = r2([places[me["dwar"]].beech()])[0]
+    if any(h.get("roshni") for h in game["hisse"]):                  # the light comes from above, out of what is clear there
+        busy = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q] + [tuple(p) for h in out["hisse"].values() for p in h["poly"]]
+        out["suraj"] = max(([x, 7.0] for x in range(32, 66, 2)), key=lambda q: min(8.0, min((((q[0] - x) ** 2 + (q[1] - y) ** 2) ** 0.5 for x, y in busy), default=9.0)) - abs(q[0] - 40) * 0.05)
     _naam_rakho(out, game, places)
+    return out
+
+
+PHERE = 3                                       # of its own pattern a wheel goes on by so many in one turn of its work
+
+
+def ghoomte(game: dict, world: dict, picture) -> dict:
+    """The parts of a picture that turn while their owner works (a slip's ``ghoomta``: names on the picture's map, seen from the side), each as a strip of frames cut out of the picture itself
+    (``part_spin``): {part: [{"box": where it lies, "n": frames, "phere", "chitra"}]}."""
+    from PIL import Image, ImageDraw
+    from . import part_spin
+    out, whole = {}, None
+    for h in game["hisse"]:
+        for name in h.get("ghoomta") or []:
+            poly = ((world.get("areas") or {}).get(name) or {}).get("poly")
+            if not poly:                                             # not found on this picture: it stays still
+                continue
+            whole = whole or (picture if isinstance(picture, Image.Image) else Image.open(picture)).convert("RGB")
+            pts = [(x * whole.width / 100, y * whole.height / 100) for x, y in poly]
+            x0, y0, x1, y1 = (int(f(q[i] for q in pts)) + (f is max) for f, i in ((min, 0), (min, 1), (max, 0), (max, 1)))
+            cut, edge = whole.crop((x0, y0, x1, y1)).convert("RGBA"), Image.new("L", ((x1 - x0) * 4, (y1 - y0) * 4), 0)
+            ImageDraw.Draw(edge).polygon([((x - x0) * 4, (y - y0) * 4) for x, y in pts], fill=255)
+            cut.putalpha(edge.resize(cut.size))
+            got = part_spin.spin_layer(cut, seen="side")
+            if got:
+                out.setdefault(h["id"], []).append({"box": [round(v, 3) for v in (x0 * 100 / whole.width, y0 * dd.UNCHAI / whole.height, (x1 - x0) * 100 / whole.width, (y1 - y0) * dd.UNCHAI / whole.height)], "n": got["n"], "phere": PHERE, "chitra": got["frames"]})
     return out
 
 
 def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     """A place for every name: on or just over its own thing, off the seats, off each other (checked for a screen where a letter is 1.3 of the picture's hundred high)."""
     boxes, high = [], 2.3
+    if out.get("suraj"):
+        x, y = out["suraj"]
+        boxes.append((x - 4.4, y - 4.4, x + 4.4, y + 4.4))
     dots = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q]
     def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
@@ -1050,13 +1180,36 @@ def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
+def anu_naam() -> list:
+    """The molecules BIE keeps, each by the name one writes it with (what the slip's writer is told)."""
+    kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"]
+    said = {"H+": "H⁺", "e-": "e⁻", "HCO3-": "HCO₃⁻"}
+    return [said.get(n) or m.get("tag") or n[:1].upper() + n[1:] for n, m in kit.items() if len(n) > 1]
+
+
+def _anu(naam: str, molecules: dict) -> str | None:
+    """A thing's molecule in the kit: by its formula, or by its name however it is written."""
+    k = str(naam).translate(SAADA)
+    return k if k in molecules else next((n for n, m in molecules.items() if k.lower() in (n.lower(), str(m.get("tag") or "").translate(SAADA).lower())), None)
+
+
+def anu(khel: list) -> dict:
+    """The molecules of BIE's kit that these games have, with the elements they are made of: the page draws them as they are, and not as a disc with a name on it."""
+    kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))
+    kaun = {t: n for k in khel if k["duniya"] == "sukshm" for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
+    names = set(kaun.values())
+    mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
+    used = {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())
+    return {"naam": kaun, "molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
+
+
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:
     """The playable page. ``khel``: games of ``banao``, each with its ``manch``; ``tasveeren``: {picture id: its data: address}. The things of a living world are BIE's own (``jeeti.saaman``)."""
     html = (KHEL / "ghatna.html").read_text(encoding="utf-8")
     kinds = list(dict.fromkeys(k["duniya"] for k in khel))
     lean = [dict({x: v for x, v in k.items() if x != "runs"}, runs=k["runs"]) for k in khel]
-    fill = {"/*__FONT__*/": aksar.css(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
-            "/*__PACK__*/null": json.dumps({"khel": lean, "tasveer": tasveeren, "saaman": jeeti.saaman(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+    fill = {"/*__FONT__*/": aksar.css(), "/*__STAGE__*/": "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ["ghatna_kaal", "ghatna_jaan", *[f"ghatna_{k}" for k in kinds]]), "/*__JS__*/": (KHEL / "ghatna_khel.js").read_text(encoding="utf-8"),
+            "/*__PACK__*/null": json.dumps({"khel": lean, "tasveer": tasveeren, "saaman": jeeti.saaman(khel), "kit": anu(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
     for mark, said in fill.items():
         if html.count(mark) != 1:
             raise KhelError(f"the page has no place {mark}")

@@ -1,0 +1,189 @@
+"""The life in the chain game's worlds (Navin, 30 December 2026: people who speak and feel, a sack lifted with the hands, a tempo that turns as a real one does; real molecules, broken and joined
+before his eyes; a judge): bie/brain/khel/ghatna_jaan.js, ghatna_jeeti.js, ghatna_sukshm.js, bie/brain/jeeti.py and ghatna_khel.py. The chains are our own."""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (str(ROOT), str(ROOT / "tests")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from bie.brain import dhaara_parchi as dp  # noqa: E402
+from bie.brain import ghatna_khel as gk  # noqa: E402
+from bie.brain import jeeti  # noqa: E402
+from test_ghatna_sudhaar import ANAJ, DOODH, node, page  # noqa: E402
+
+NAAPO = """const out={kooda:[],haath:[],beech:[],mude:[]};Promise.all(pack.khel.map(g=>{const M=w.MANCH[g.duniya](g,pack),J=M.jaanch;return M.taiyaar.then(()=>{for(const r of ['',...Object.keys(g.runs).filter(k=>/^f/.test(k)).slice(0,2)]){const K=new Kaal(g.runs[r],g),was={},door=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),dekho=(k,p,max,t)=>{if(was[k]&&p&&door(p,was[k])>max)out.kooda.push([g.naam,r,k,+t.toFixed(2),+door(p,was[k]).toFixed(2)]);was[k]=p};J.kam();const go=Object.keys(g.manch.gaadi).filter(f=>g.manch.gaadi[f].roop!=='paidal');
+for(let t=0,n=0;t<Math.min(K.T,60);t+=.05,n++){for(const x of K.nags){const q=J.kahan(x,K,t);dekho('cheez '+x,q&&q.p,.8,t)}
+for(const f of go){const V=K.gaadi[f].map((_,i)=>J.gaadi(K,f,i,t));V.forEach((v,i)=>{const k=f+'#'+i;dekho(k,v.p,.7,t);if(was['th'+k]!=null){const a=v.th-was['th'+k],d=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));if(d>1)out.mude.push([g.naam,r,k,+t.toFixed(2),+d.toFixed(2)])}was['th'+k]=v.th});
+for(const s of 'AB'){const m=J.mazdoor(K,f,s,t);dekho('mazdoor '+f+s,m.p,.45,t);for(const f2 of go)K.gaadi[f2].forEach((_,i)=>{const v=J.gaadi(K,f2,i,t);if(v.kya==='lautna'&&v.chal&&Math.abs(v.p[0]-m.p[0])<1.5&&Math.abs(v.p[1]-m.p[1])<.3)out.beech.push([g.naam,r,f+s,f2,+t.toFixed(2)])})}}
+for(const f in g.manch.hissa)for(const ff of J.kaamgar(f))dekho('karigar '+ff,J.karigar(K,ff,t).p,.6,t);
+if(n%5===0){M.draw(ctx,K,t,{now:t,k:40,x:20,y:10,W:1480,H:924,D:1,marks:[],ank:{},bada:1});sab=[];const q=J.kam();if(q>.09)out.haath.push([g.naam,r,+t.toFixed(2),+q.toFixed(3)])}}}})})).then(()=>console.log(JSON.stringify(out)))"""
+
+
+class HeWorksAsAManDoes(unittest.TestCase):
+    """"Yeh bori hatho se real admi ki tarah uthate dikhte"."""
+    @classmethod
+    def setUpClass(cls):
+        cls.games, text = page([DOODH, ANAJ])
+        cls.got = node(text, NAAPO)
+
+    def setUp(self):
+        if self.got is None:
+            self.skipTest("no node here")
+
+    def test_nothing_and_nobody_leaps(self):
+        self.assertEqual(self.got["kooda"][:6], [])
+
+    def test_both_hands_are_on_what_is_held(self):
+        self.assertEqual(self.got["haath"][:6], [])
+
+    def test_a_cart_turns_and_does_not_flip(self):
+        self.assertEqual(self.got["mude"][:6], [])
+
+    def test_nobody_stands_where_one_that_comes_back_goes(self):
+        self.assertEqual(self.got["beech"][:6], [])
+
+    def test_there_is_time_to_lift_a_sack(self):
+        """However short the slip's own time is: nobody runs with a sack."""
+        slip = deepcopy(ANAJ)
+        for h in slip["hisse"]:
+            if h.get("gaadi"):
+                h["gaadi"]["laad"] = 0.5
+        game = gk.banao(slip, kitne=1)
+        on = [e["t1"] - e["t0"] for e in game["runs"][""]["kaam"] if e["k"] == "laad" and next(h for h in game["hisse"] if h["id"] == e["f"]).get("roop") != "paidal"]
+        self.assertTrue(on)
+        self.assertGreaterEqual(min(on), 2.95)
+
+
+class HeadsAndSides(unittest.TestCase):
+    def test_eight_heads_hang_from_one_neck_and_are_one_size(self):
+        from PIL import Image, ImageDraw
+        sheet = Image.new("RGB", (1600, 900), "white")
+        d = ImageDraw.Draw(sheet)
+        for n in range(8):
+            x, y, big = 400 * (n % 4), 450 * (n // 4), 1 + 0.04 * (n % 3)      # none is drawn at quite the same size and place
+            cx = x + 190 + 6 * (n % 2)
+            d.ellipse([cx - 110 * big, y + 40, cx + 110 * big, y + 40 + 260 * big], fill=(190, 120, 70))
+            d.rectangle([cx - 60 * big, y + 40 + 200 * big, cx + 20 * big, y + 40 + 330 * big], fill=(190, 120, 70))
+        got = jeeti.chehre(sheet)
+        self.assertEqual(tuple(got), jeeti.CHEHRE)
+        self.assertEqual({q["h"] for q in got.values()}, {200})
+        self.assertLess(max(abs(q["a"][0] - got["aam"]["a"][0]) for q in got.values()), 3)
+        self.assertLess(max(abs(q["w"] - got["aam"]["w"]) for q in got.values()), 5)
+
+    def test_every_mover_is_kept_from_three_more_sides_at_its_own_size(self):
+        kept = json.loads((jeeti.GHAR / "saamaan.json").read_text(encoding="utf-8"))
+        for roop in set(jeeti.LAMBAI) - {"paidal"}:
+            q = kept["cheez"][roop]
+            whole = q.get("lamba") or q["m"]
+            self.assertEqual(set(q["mod"]), {"paas", "aage", "door"}, roop)
+            self.assertTrue(q["mod"]["aage"]["m"] < q["mod"]["paas"]["m"] < whole * 1.08 and q["mod"]["door"]["m"] < whole * 1.08, roop)      # turned, it is seen shorter
+            high = lambda v: v["m"] * v["h"] / v["w"]
+            self.assertLess(max(map(high, q["mod"].values())) / min(map(high, q["mod"].values())), 1.18, roop)
+            self.assertEqual("baith" in q["mod"]["paas"], roop != "bailgaadi")      # on the ox cart's sheet he who drives is drawn himself
+        for kaun, parts in kept["putla"].items():
+            self.assertEqual(set(parts["chehre"]), set(jeeti.CHEHRE) - {"aam"}, kaun)
+            self.assertTrue(all(q["h"] == parts["sir"]["h"] for q in parts["chehre"].values()), kaun)
+
+
+class WhatTheySay(unittest.TestCase):
+    def test_a_cart_does_not_speak_he_who_drives_it_does(self):
+        game = gk.banao(ANAJ, kitne=1)
+        by = {h["naam"]: h["boli"] for h in game["hisse"]}
+        cart = by["Bailgaadi"]
+        self.assertIn("raha hun", cart["lautna"])                        # "Bailgaadi" is feminine; the farmer on it is not
+        self.assertIn("nahi mil rah", next(iter(cart["khaali"].values())))
+        for said in (s for b in by.values() for v in b.values() for s in (v.values() if isinstance(v, dict) else [v])):
+            self.assertTrue(said[0].isupper() and said[-1] in ".!?…", said)
+
+    def test_one_speaks_at_a_time_is_let_finish_and_is_silent_while_the_child_is_asked(self):
+        _, text = page([DOODH])
+        got = node(text, """const J=w.JAAN(pack),q=J.bolnewala(),o={},m=(id,kaho,se,dikhe=true)=>({id,f:id,kaho,se,nag:[],dikhe:()=>dikhe}),r=[];
+r.push(q.chuno(1,o,[m('a','ek',1),m('b','do',0)],0).id);r.push(q.chuno(1,o,[m('a','ek',1),m('b','do',5)],1).id);r.push(q.chuno(1,o,[m('a','ek',1),m('b','do',5)],2).id);r.push(q.chuno(1,o,[m('a','ek',9,false),m('b',null,5)],3.2));q.chup();r.push(q.chuno(1,o,[m('a',null,1)],4));
+const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack);M.taiyaar.then(()=>{const n=maun=>{let k=0;const K=new Kaal(g.runs[''],g);for(let t=0;t<30;t+=.5){sab=[];M.draw(ctx,K,t,{now:t,k:40,x:20,y:10,W:1480,H:924,D:1,marks:[],ank:{},bada:1,maun});k+=sab.some(s=>/^fillText .*(!|\\?|\\.\\.\\.) /.test(s))}return k};console.log(JSON.stringify([...r,n(false),n(true)]))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertEqual(got[:3], ["a", "a", "b"])
+        self.assertEqual(got[3:5], [None, None])
+        self.assertGreater(got[5], 15)
+        self.assertEqual(got[6], 0)
+
+    def test_why_he_stands_is_not_said_while_that_is_what_is_asked(self):
+        _, text = page([DOODH])
+        got = node(text, """const J=w.JAAN(pack),g=pack.khel[0],b=Object.keys(g.runs).find(k=>/^f/.test(k)),K=new Kaal(g.runs[b],g),out=[];for(const h of g.hisse)if(h.id!==b)for(let t=K.run.band_se;t<K.T;t+=.4)for(const chup of [false,true]){const q=h.gaadi?J.haalGaadi(K,h,0,t,false,chup):J.haal(K,h,t,false,chup);if(q.dukh)out.push([chup,q.bhaav,q.kaho||''])}console.log(JSON.stringify(out))""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertTrue(any(q[2] and q[1] in ("pareshan", "udaas") for q in got))
+        self.assertFalse([q for q in got if q[0]])
+
+
+class RealMolecules(unittest.TestCase):
+    KHEL = [{"duniya": "sukshm", "cheez": {"H₂O": {}, "O₂": {}, "H⁺": {}, "e⁻": {}, "Glucose": {}, "NADP⁺": {}, "aata": {}}}]
+
+    def test_a_thing_is_known_by_its_formula_or_its_name(self):
+        got = gk.anu(self.KHEL)
+        self.assertEqual(got["naam"], {"H₂O": "H2O", "O₂": "O2", "H⁺": "H+", "e⁻": "e-", "Glucose": "glucose", "NADP⁺": "NADP+"})
+        self.assertEqual(set(got["molecules"]), set(got["naam"].values()))
+        self.assertEqual({n: gk.anu([{"duniya": "sukshm", "cheez": {n: {}}}])["naam"].get(n) is not None for n in gk.anu_naam()}, {n: True for n in gk.anu_naam()})      # all that the writer is told of
+
+    def test_the_atoms_that_go_in_are_the_atoms_that_come_out(self):
+        _, text = page([DOODH])
+        got = node(text, "pack.kit=" + json.dumps(gk.anu(self.KHEL)) + """;w.JAAN.ek=null;const J=w.JAAN(pack),q=(id,i)=>({id,p:[i*4,i],r:1,i}),se=[q('H2O',0),q('H2O',1)],ko=[q('H+',2),q('H+',3),q('H+',4),q('H+',5),q('e-',6),q('e-',7),q('e-',8),q('e-',9),q('O2',10)],n=u=>{sab=[];J.badle(ctx,se,ko,u,1,40);return sab.filter(s=>s.startsWith('drawImage')).length};console.log(JSON.stringify([n(.05),n(.3),n(.6),n(.7),J.kit('H₂O'),J.kit('photon'),J.kit('aata')]))""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertEqual(got[:4], [6, 6, 6, 6])                          # two waters: four of hydrogen, two of oxygen, at every moment
+        self.assertEqual(got[4:], ["H2O", "photon", None])
+
+
+class TheSlip(unittest.TestCase):
+    def slip(self, **more):
+        slip = deepcopy(DOODH)
+        slip.pop("duniya", None)
+        slip["hisse"][1].update(more)
+        return slip
+
+    def test_light_and_what_turns_are_said_in_their_own_words(self):
+        said = lambda slip: " ".join(dp.dekho(slip))
+        self.assertIn("bina:", said(self.slip(bina=["bijli"])))
+        self.assertNotIn("bina:", said(self.slip(bina=["roshni"])))
+        self.assertIn("ghoomta:", said(self.slip(ghoomta="Pahiya")))
+        self.assertNotIn("ghoomta:", said(self.slip(ghoomta=["Pahiya"])))
+        alive = deepcopy(DOODH)
+        alive["hisse"][1]["ghoomta"] = ["Pahiya"]
+        self.assertIn("ghoomta:", said(alive))
+
+    def test_an_arrow_of_the_figure_is_no_part(self):
+        """BIE's writer's slip of 11.6.2 (job bi3-c) had three parts, and all three were arrows of the book's figure."""
+        bad = self.slip()
+        bad["hisse"][0].update(naam="Mudi teer", roop="a curved arrow from the trough down to the wheel")
+        self.assertIn("never an arrow", " ".join(dp.dekho(bad)))
+        self.assertNotIn("never an arrow", " ".join(dp.dekho(self.slip())))
+        narrow = self.slip()
+        narrow["hisse"][0]["roop"] = "a narrow gate"
+        self.assertNotIn("never an arrow", " ".join(dp.dekho(narrow)))
+
+    def test_the_writer_is_told_what_is_drawn_as_it_is(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import vm_claude_parchi
+        for word in ("{anu}", '"ghoomta"', '"bina"', '"sirf_dikhao"', '"dwar"', '"kaun"'):
+            self.assertIn(word, vm_claude_parchi.DHAARA)
+
+
+class TheJudge(unittest.TestCase):
+    def test_every_answer_is_judged_and_no_sound_comes_before_a_touch(self):
+        js = (gk.KHEL / "ghatna_khel.js").read_text(encoding="utf-8")
+        for kism in ("'kaise'", "'haath'", "'pehle'", "'ginti'", "'pakdo'", "'farq'"):
+            i = js.index("log.push({kism: " + ("S.dobara ? 'dobara' : " if kism == "'kaise'" else "") + kism)
+            self.assertIn("nyaay(", js[i:i + 1100], kism)
+        self.assertIn("addEventListener('pointerdown', () => JN.awaaz.chalu()", js)
+        self.assertIn("#nyaay", (gk.KHEL / "ghatna.html").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

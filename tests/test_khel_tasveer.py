@@ -30,8 +30,24 @@ class TheMap(unittest.TestCase):
         got = kt.duniya("dhaara-1", {"Pool": [50, 80], "Kadi": [[20, 40], [30, 40], [40, 40], [50, 42]]}, None, areas)
         self.assertEqual(sorted(asked), ["Kadi", "Kadi#1", "Kadi#2", "Kadi#3", "Pool"])
         self.assertEqual((got["at"], sorted(got["areas"])), ({"Pool": [50, 80], "Kadi": [20, 40]}, ["Kadi", "Pool"]))
-        self.assertEqual((got["areas"]["Kadi"]["box"], got["areas"]["Kadi"]["mid"]), ([18.0, 35.0, 52.0, 47.0], [[20.0, 40.0], [30.0, 40.0], [50.0, 42.0]]))
+        self.assertEqual((got["areas"]["Kadi"]["box"], got["areas"]["Kadi"]["mid"]), ([18.0, 35.0, 52.0, 47.0], [[20.0, 40.0], [30.0, 40.0], [40.0, 40.0], [50.0, 42.0]]))      # the third was pointed at and not cut: it stands where it was pointed at
         self.assertEqual(got["areas"]["Pool"]["box"], [48, 75, 52, 85])
+
+    def test_a_pale_line_along_an_edge_is_cut_off(self):
+        from PIL import Image, ImageDraw
+        whole = Image.new("RGB", (160, 90), (60, 140, 70))
+        self.assertIs(kt.bina_kinara(whole), whole)
+        lined = whole.copy()
+        ImageDraw.Draw(lined).line([(0, 89), (159, 89)], fill="white")
+        got = kt.bina_kinara(lined)
+        self.assertEqual((got.size, got.getpixel((80, 89))), ((160, 90), (60, 140, 70)))
+        snow = Image.new("RGB", (160, 90), (246, 248, 250))              # a pale picture is no line
+        self.assertIs(kt.bina_kinara(snow), snow)
+
+    def test_the_boxes_go_to_the_eyes(self):
+        got = []
+        kt.duniya("dhaara-1", {"Pool": [50, 80], "Kadi": [[20, 40], [30, 40]]}, None, lambda image, at, dibbe=None: got.append(dibbe) or {}, {"Pool": [40, 70, 60, 90], "Kadi": [18, 38, 32, 42]})
+        self.assertEqual(got, [{"Pool": [40, 70, 60, 90]}])              # a row of pieces is found piece by piece
 
 
 class ThePicture(unittest.TestCase):
