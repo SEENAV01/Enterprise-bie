@@ -79,6 +79,8 @@ KARTE = ("safar", "haal", "josh", "urja", "chale", "atka")      # the asks that 
 STAR = re.compile(r"\b(?:scale|graph|level|star|paimana)\b")
 ATAK = re.compile(r"\b(?:atak\w*|takra\w*|koshish|laut\w*|thehr\w*|ruk(?:e|ta|ti|te)?|ruk (?:jaa?\w*|ga\w*))\b")      # it would go on, and does not get through
 NISHAAN = re.compile(r"\bnishaa?n\w*\b")                        # a mark: on the scale, when the scale has just been looked at
+TEER = re.compile(r"\bteer\b")                                  # an arrow that says "on from here"
+LIKHA = re.compile(r"(?i)\b(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,46})")      # the words that the writer wants seen
 ENERGY = re.compile(r"\b(?:energy|urja|potential|voltage|keemat|qeemat|dabav|pressure)\b")
 JOSH = re.compile(r"\b(?:excit\w*|uttejit|josh\w*|energy (?:le|li|pa|pee)\w*)\b")
 
@@ -128,6 +130,12 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
             here = set(line.split())
             ask.update({"kya": "star", "kis": [k for k, w in called.items() if w and w <= here] or [i[1:] for i in ask["dekho"] if i[0] == "@" and i[1:] in levels]})
             ask.pop("kami", None)
+        if ask["kya"] == "nahi" and TEER.search(f"{_aam(ask.get('naam'))} {see}"):      # "from here it is easily given on": an arrow from the place just spoken of to the one that takes from there
+            at = next((i for q in reversed(out[-6:]) for i in reversed(q["dekho"]) if i[0] == "@" and i[1:] in p["jagah"]), None)
+            who = next((h["id"] for h in model["hisse"] for k in h["leta"] if at and _todo(k)[1] == at[1:]), None)
+            if who:
+                ask.update({"kya": "teer", "kahan": next(k for h in model["hisse"] if h["id"] == who for k in h["leta"] if _todo(k)[1] == at[1:]), "hissa": who, "dekho": [at]})      # (who takes it is not said, so it is not named)
+                ask.pop("kami", None)
         ask["dekho"] = [i for i in ask["dekho"] if i[0] != "%" and not (i[0] == "@" and i[1:] in p["jagah"] and set(p["jagah"][i[1:]].get("hai") or {}) and set(p["jagah"][i[1:]]["hai"]) <= light)]
         out.append(ask)
     return out
@@ -784,7 +792,29 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
             if (known_as := names.get("@" + r[0].rstrip("*")) or names.get(r[0])):
                 r[1] = known_as + ("*" if r[0].endswith("*") else "")
         film["star"] = star
+    film["shabd"] = shabd_card(k, film, names)
     return film
+
+
+def shabd_card(k: Kahani, film: dict, names: dict) -> list:
+    """The words that the writer wants seen with a line and that are no thing of the picture, each a card from its word to its line's end (NIYAM G3: "a word is a card, not a pin"): [[from, till, words]]. For an ear that is shut:
+    "greater = higher on this scale" was only spoken. Left out: a name that the picture bears already, a gain or loss (the seat wears its sign), what the scale itself writes, and a line that asks (its question has its own card)."""
+    star = k.p.get("star") or {}
+    out, here = [], {_aam(n) for n in [*names.values(), *film["seekha"], *(h["naam"] for h in k.model["hisse"]), *(str(j.get("naam") or "") for j in k.p["jagah"].values())]} | {re.sub(r"\s*\(.*?\)", "", _aam(h["naam"])).strip() for h in k.model["hisse"]}
+    ends = [set(_aam(star.get(x)).split()) for x in ("upar", "upar_bhi", "neeche", "neeche_bhi") if star.get(x)]
+    likhe = {r[3] for r in (film.get("star") or {}).get("kab") or [] if len(r) > 6}
+    for ask in k.asks:
+        a, b = k.when[ask["n"]]
+        m = LIKHA.search(str(ask.get("dikhe") or ""))
+        said = m.group(1).strip(" .,") if m else ""
+        if not said or CHARGE_LIKHA.search(said) or _aam(said) in here or any(set(_aam(said).split()) <= e for e in ends) or SAWAAL.search(_aam(k.lines[ask["n"]]["bol"])) or ask["n"] in likhe and ask["kya"] == "star":
+            continue
+        t = round(max(a, ask["kab"] - 0.15), 2)
+        if out and out[-1][1] > t:                                   # one at a time, each long enough to be read
+            t = round(max(t, min(out[-1][0] + 1.6, b - 1.2)), 2)
+            out[-1][1] = t
+        out.append([t, round(max(b, t + 1.4), 2), said])
+    return [r for r in out if r[1] - r[0] > 0.6]
 
 
 def nazar(k: Kahani, rows: list) -> list:
@@ -831,6 +861,7 @@ def nazar(k: Kahani, rows: list) -> list:
     return out
 
 
+CHARGE_LIKHA = re.compile(r"^[+−-]?\s*\d*\s*(?:e⁻|e-|H⁺|H\+|charge)\s*$|^[+−-]\s*\d")
 SAWAAL = re.compile(r"\b(?:socho|sochiye|batao|bataiye|kaun|kyun|kahan|kaise|kya)\b.*\b(?:hoga|hogi|honge|socho|sochiye|bharta|bharega|batao)\b")
 
 
@@ -1040,6 +1071,7 @@ def dikhao(k: Kahani, film: dict) -> dict:
     out = sajao(k.p, k.model)
     out.update({"koshish": k.koshish, "pal": k.pal, "haalat": haalat(k, film["runs"]["r0"]), "samooh": {i: {"naam": str(k.p["samooh"][i[1:]].get("naam") or ""), "hisse": ids} for i, ids in k.samooh.items()}})
     out["kaha"] = kaha(k)
+    out["teer"] = [[a["kahan"], a["hissa"], round(k.shuru + a["kab"] - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for a in k.asks if a["kya"] == "teer"]
     out["khaali"] = [[a["key"], round(max(k.mila[i]["world"], k.shuru + a["kab"]) - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for i, a in enumerate(k.asks) if a["kya"] == "haal" and a.get("haal") == "khaali" and a.get("key") and i in k.mila]      # the empty place that the voice speaks of just now is what the eye should be at
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)

@@ -486,6 +486,40 @@ class AJourneyThatTwoLinesTell(unittest.TestCase):
         self.assertGreaterEqual(up[1], when[6][1])
 
 
+class WordsForAnEyeWithoutEars(unittest.TestCase):
+    """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, [
+            line(1, "Is photocell par roshni padti hai, aur yahi roshni dhakka deti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire, label: roshni = dhakka")),
+            line(2, "Plate ka electron excite hokar collector par jaata hai.", ("electron", "Electron", "aana-jaana", "Plate", "Collector", "electron jaaye, label: Collector")),
+            line(3, "Ab plate par ek electron kam hai, aur yahi uska haal hai.", ("ek electron kam", "Plate", "ginna", None, None, "plate par label: −1 e⁻"), ("haal", "Plate", "dikhna", None, None, "label: plate ka naya haal")),
+            line(4, "Collector ke paas yeh electron hai, aur yahin se woh aasaani se aage diya ja sakta hai.", ("Collector", "Collector", "chamakna", None, None, "collector chamke"), ("aasaani se aage", "Aage ka teer", "dikhna", None, None, "collector se aage ki or teer, label: aasaani se aage")),
+            line(5, "Ruko, pehle khud socho: plate ko kaun bharega?", ("kaun", "Plate", "chamakna", None, None, "khaali jagah chamke, label: kaun?"))])
+        cls.k = cls.film["kahani"]
+
+    def test_a_word_that_is_no_thing_of_the_picture_is_a_card_with_its_line(self):
+        self.assertEqual([r[2] for r in self.film["shabd"]], ["roshni = dhakka", "plate ka naya haal", "aasaani se aage"])      # not a name that stands there, not a sign that the seat wears, not on the film's own question
+        for (a, b, _), n in zip(self.film["shabd"], (0, 2, 3)):
+            self.assertTrue(self.k.when[n][0] <= a < b and b - a >= 1.39)
+            self.assertLess(b, self.k.when[n][1] + 1.4)
+
+    def test_two_of_one_line_are_read_one_after_the_other(self):
+        film = gf.banao(PARCHI, [line(1, "Photocell par neeli roshni padti hai aur plate ko energy milti hai, dekho.", ("neeli", "Roshni", "dikhna", None, "Photocell", "label: neeli = tez"), ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire, label: 400 nm"))])
+        one, two = film["shabd"]
+        self.assertGreaterEqual(one[1] - one[0], 1.59)
+        self.assertEqual(one[1], two[0])
+
+    def test_on_from_here_points_to_who_takes_it_and_names_nobody(self):
+        ask = next(a for a in self.film["asks"] if a["kya"] == "teer")
+        self.assertEqual((ask["kahan"], ask["hissa"], ask["dekho"]), ("e⁻@jaal", "f2", ["@jaal"]))
+        self.assertEqual(self.film["baaki"], [])
+        (key, f, a, b), = gk_.dikhao(self.k, self.film)["teer"]
+        self.assertEqual((key, f), ("e⁻@jaal", "f2"))
+        self.assertTrue(self.k.when[3][0] < a - self.k.shuru < b - self.k.shuru <= self.k.when[3][1] + 0.01)
+        self.assertNotIn("f2", [i for r in self.film["nazar"] if r["n"] == 3 for i in r["naam"]])
+
+
 class TheScaleInOneLook(unittest.TestCase):
     """What is held against what, each by its name; a row of steps by its one name; and nothing on it that nobody has placed."""
     def test_two_of_one_line_are_seen_together_and_then_keep_a_small_name(self):
