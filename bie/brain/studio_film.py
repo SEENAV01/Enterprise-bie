@@ -845,10 +845,10 @@ def same_as_problems(film: dict) -> list:
 
 
 def drawn_elsewhere(shot: dict) -> bool:
-    """The shot's picture is not drawn from its own image_prompt: a kept picture (``library``) or an earlier shot's
-    (``same_as``)."""
+    """The shot's picture is not drawn from its own image_prompt: a kept picture (``library``), an earlier shot's
+    (``same_as``), or that of its game's world (``ghatna``), drawn and judged before the film."""
     visual = shot.get("visual") or {}
-    return bool(str(visual.get("library") or "").strip() or str(visual.get("same_as") or "").strip())
+    return bool(shot.get("ghatna")) or bool(str(visual.get("library") or "").strip() or str(visual.get("same_as") or "").strip())
 
 
 def library_problems(film: dict, question: dict) -> list:

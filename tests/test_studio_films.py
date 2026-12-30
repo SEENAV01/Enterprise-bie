@@ -3338,6 +3338,7 @@ class OnePicturePerPlace(unittest.TestCase):
         self.assertIn("s3: same_as 's9' is not an earlier shot of this film", studio_film.same_as_problems(made))
         self.assertTrue(studio_film.drawn_elsewhere(self.again()["shots"][2]))
         self.assertFalse(studio_film.drawn_elsewhere(film()["shots"][0]))
+        self.assertTrue(studio_film.drawn_elsewhere({**film()["shots"][0], "ghatna": {"parchi": {}}}))
 
     def test_the_stage_draws_the_place_once(self):
         with tempfile.TemporaryDirectory() as folder:

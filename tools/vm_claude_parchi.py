@@ -38,6 +38,8 @@ situations without end. Work nothing out by hand and test nothing yourself: befo
 the screen and as each wrong idea; none of them may win. You write only what needs a mind.
 When what he must say is no amount but HOW IT IS (plus or minus, which way it flows, which law holds here), the step is "chunav": he chooses, and the
 world AS HE SAID IT IS runs, with the true one beside it, faint. He is not told "wrong"; he sees what his words mean.
+He is never asked for what a number on the card already says ("the tap is shut": "does water come?"). And what comes of it when one step of a round, a road or a row of carriers
+stops is neither a number nor chunav: it is A CHAIN, below, where the round itself is seen to stop.
 
 A SLIP (JSON; every field with ? may be left out):
 {{"schema": "bie.khel-parchi/1", "point": "<teaching point>", "naam": {{"en", "hi"}},

@@ -1311,7 +1311,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             Image.new("RGB", (160, 90), (200, 40, 40)).save(png)
             self.assertEqual(vm_claude_film._jpeg(png), aankh.jpeg_bytes(png))
 
-    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again="", place_fresh=False):
+    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again="", place_fresh=False, client=None):
         """One film run with stand-ins: the maker plans and maps two worlds, the pictures are plain, the eyes run here."""
         from bie.brain import aankh
         run_dir, n = self._script_run(tmp) if not (tmp / "run").exists() else (tmp / "run", None)
@@ -1383,9 +1383,84 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                                   language="Hinglish", chhaya=str(tags_dir), form="code", resume_from=resume, redo="",
                                   no_review=no_review, form_again=form_again, place_fresh=place_fresh)
         summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
-                                          look=fake_look, python=str(venv / "python"),
+                                          look=fake_look, python=str(venv / "python"), client=client,
                                           measure_pair=lambda a, b: {"jump": 4.0, "face": None})
         return summary, said
+
+    def test_the_eyes_that_drew_a_picture_place_it_and_the_maker_only_what_is_left(self):
+        # 31 December 2026: a session of the maker for the points of one picture was 2.5 minutes and three million tokens (job bi5-a)
+        asked = []
+
+        class Eyes:
+            def __init__(self, blind=""):
+                self.blind = blind
+
+            def chat(self, model, messages, schema):
+                said = messages[0]["content"][0]["text"]
+                asked.append(said)
+                names = [x[2:] for x in said.splitlines() if x.startswith("- ")]
+                return {"content": json.dumps({"kind": "cutaway", "places": [{"name": n, "seen": n != self.blind, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)],
+                                               "parts": [], "flow": [{"x": 10, "y": 50}, {"x": 90, "y": 50}], "clear": [{"x": 50, "y": 10}], "wrong": ""}), "usage": {"input_tokens": 9, "output_tokens": 1}}
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, said = self._run(Path(tmp), Path(tmp) / "out", client=Eyes())
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual((summary["jagah"]["worlds"], summary["jagah"]["baaki"], len(asked)), (2, {}, 2))
+            self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, said = self._run(Path(tmp), Path(tmp) / "out", client=Eyes("ATP synthase"))
+            self.assertIn("ATP synthase: not found", summary["jagah"]["baaki"]["Membrane"])
+            self.assertEqual(len([c for c in said["cmds"] if "Step 2 of 3" in c[2]]), 1)
+            needs = json.loads((Path(tmp) / "out" / "needs.json").read_text(encoding="utf-8"))
+            maps = json.loads((Path(tmp) / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual((sorted(needs), sorted(maps)), (["Baandh", "Membrane"], ["Baandh", "Membrane"]))
+
+    def _ghar(self, tmp, worlds, names=("upar", "neeche", "Paani")):
+        """The tags run's folder with the pictures its heading had drawn once for all its films (bie/brain/chitra_suchi.py)."""
+        from PIL import Image
+        run_dir, n = self._script_run(tmp)
+        tags = self._tags_run(tmp, n)
+        at = {"Baandh": {x: [20 + 30 * k, 40] for k, x in enumerate(names)}, "Membrane": {x: [60, 50] for x in ("ATP synthase", "upar", "neeche")}}
+        (tags / "chitra").mkdir()
+        for w in worlds:
+            Image.new("RGB", (1600, 900), (120, 150, 90)).save(tags / "chitra" / f"ghar-{w.lower()}.jpg")
+        (tags / "chitra.json").write_text(json.dumps({"pictures": [{"id": f"ghar-{w.lower()}", "world": w, "prompt": "p " * 40} for w in worlds]}), encoding="utf-8")
+        (tags / "chitra-maps.json").write_text(json.dumps({"worlds": {w: {"picture": f"ghar-{w.lower()}", "type": "cutaway", "at": at[w], "clear": [[50, 10]]} for w in worlds}}), encoding="utf-8")
+        return n
+
+    def test_a_film_whose_heading_has_its_pictures_asks_for_none(self):
+        # 31 December 2026: the five films of 11.7.2 stood in 21 worlds and would have had 39 pictures drawn
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self._ghar(tmp, ("Baandh", "Membrane"))
+            summary, said = self._run(tmp, tmp / "out")
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual(summary["ghar"], {"worlds": 2, "baaki": {}})
+            plan = said["cmds"][0][2]
+            self.assertIn("were drawn once for all the films of this heading", plan)
+            self.assertNotIn("pictures.json", plan)
+            self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])
+            self.assertEqual((summary["pictures"]["wanted"], summary["pictures"]["made"]), (0, 0))
+            shown = json.loads((tmp / "out" / "pictures.json").read_text(encoding="utf-8"))
+            self.assertEqual(sorted(p["id"] for p in shown["pictures"]), ["ghar-baandh", "ghar-membrane"])
+            self.assertEqual(set(shown["shots"].values()), {"ghar-baandh", "ghar-membrane"})
+            self.assertEqual(sorted(p.name for p in (tmp / "out" / "pictures").glob("ghar-*")), ["ghar-baandh.jpg", "ghar-membrane.jpg"])
+            maps = json.loads((tmp / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual(maps["Baandh"]["at"]["upar"], [20, 40])
+
+    def test_a_world_whose_picture_lacks_a_name_is_still_the_makers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self._ghar(tmp, ("Baandh", "Membrane"), names=("upar", "Paani"))
+            summary, said = self._run(tmp, tmp / "out")
+            self.assertIsNone(summary["error"], summary)
+            self.assertIn("neeche", summary["ghar"]["baaki"]["Baandh"])
+            plan, place = said["cmds"][0][2], next(c[2] for c in said["cmds"] if "Step 2 of 3" in c[2])
+            self.assertIn('world "Baandh"', plan)
+            self.assertNotIn('world "Membrane"', plan)
+            self.assertIn("ghar-... pictures are placed already", place)
+            maps = json.loads((tmp / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual((maps["Baandh"]["picture"], sorted(maps)), ("dam", ["Baandh", "Membrane"]))
+            self.assertEqual(sorted(json.loads((tmp / "out" / "needs.json").read_text(encoding="utf-8"))), ["Baandh", "Membrane"])
 
     def test_place_fresh_runs_the_place_step_in_a_session_of_its_own(self):
         # job t1b (19 December 2026): the place step began each call with the plan's 206 thousand tokens
@@ -1405,13 +1480,18 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             self.assertIn("--resume", place2)                                     # as before when not asked
             self.assertNotIn("place_fresh", plain)
 
-    def _khel_ki(self, tmp, others):
-        """A film whose lines stand on its game's own world, but for ``others`` of them at its start."""
+    def _khel_ki(self, tmp, others, shabd=False):
+        """A film whose lines stand on its game's own world, but for ``others`` of them at its start. ``shabd``: the form's run has asked for the words and the English of its lines."""
         run_dir, n = self._script_run(tmp)
-        self._tags_run(tmp, n, lines=[
+        tags = self._tags_run(tmp, n, lines=[
             {"n": i, "kaam": ["dava"], "shape": "kram", "duniya": "Baandh" if i <= others else "Dhaara: Gaon", "cheezein": ["Paani"],
              "kriya": "aana-jaana", "shabd": "x", "raasta": "upar → neeche", "badlaav": "", "dekhna": "paani neeche bahe", "kahin": "dropped"}
             for i in range(1, n + 1)])
+        if shabd:
+            from bie.brain import bolo_kosh, studio_script
+            read = lambda name: json.loads((run_dir / name).read_text(encoding="utf-8"))
+            said = [x["roman"] for x in studio_script.film_questions(read("script.json"), read("chapter_map.json"), wanted=["h11-6"])["questions"][0]["teacher_lines"]]
+            (tags / "shabd.json").write_text(json.dumps({"bolo": {w: "शब्द" for w in bolo_kosh.anjaan(said)}, "english": {x: "E" for x in said}}, ensure_ascii=False), encoding="utf-8")
         summary, said = self._run(tmp, tmp / "out")
         self.assertIsNone(summary["error"], summary)
         return n, summary, said, json.loads((tmp / "out" / "shots.json").read_text(encoding="utf-8"))
@@ -1441,6 +1521,23 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                 self.assertIn(part, plan)
             self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])  # there is no picture whose places could be read
             self.assertEqual(summary["khel_ka"], {"lines": n, "pictures_left": 0})
+
+    def test_a_film_whose_words_are_known_too_asks_for_nothing(self):
+        # 31 December 2026: the plan was 7.4 of the 22.4 minutes of job bi5-a; its voice is code's, its English was asked with the form
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 0, shabd=True)
+            self.assertEqual(summary["own_voices"], {"lines": n, "english": n, "of": n, "words": []})
+            self.assertFalse([c for c in said["cmds"] if c[0] == "claude" and ("Step 1 of 3" in c[2] or "Step 2 of 3" in c[2])])
+            self.assertIn("none asked", summary["plan"])
+            voices = json.loads((Path(tmp) / "out" / "voices.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(voices), n)
+            self.assertTrue(all(any("\u0900" <= c <= "\u097f" for c in v) for v in voices.values()))
+
+    def test_with_a_picture_left_to_ask_for_the_known_words_are_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 1, shabd=True)
+            self.assertIn("keep them, add only the lines it lacks", said["cmds"][0][2])
+            self.assertNotIn("plan", summary)
 
     def test_a_film_with_more_lines_elsewhere_is_planned_as_before(self):
         shots = [{"id": "S1", "world": "a", "same_as": "", "lines": [1, 2, 3]}, {"id": "S2", "world": "Dhaara: b", "same_as": "", "lines": [4, 5], "by": "game"}]
