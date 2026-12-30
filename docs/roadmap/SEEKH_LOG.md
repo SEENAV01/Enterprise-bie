@@ -9258,3 +9258,16 @@ What was tried. Jobs bi2-h (11.6) and bi3-e (11.6.2): BIE's writer's slip, BIE's
 Film of 11.6.2 (draft by code): lines seen whole 18 → 23 of 32, because "Roshni" is now looked for at the part that works by it.
 
 Measured. The same two pictures: games made 0 → 2. Steps played: 9 + 9 by three kinds of children at 1480 × 924 and 844 × 390, no dead end, no error, nothing on another. What is not proved: the studio's run with SAM on the mended code; a real tablet; a child.
+
+## 30 December 2026, 09:40 · The wheel that did not turn
+
+Navin (05:16): "uski wo jo dandi ghumate the h plus ke flow hone se usme ek asli pan lagna". The page he was given an hour later had the turning ring, and the closer look said "H⁺ CF₀ se guzre, aur dandi ghoomi". Looked at frame by frame, the clock stood still under that very sentence: the beat's times were fixed for a turn of three seconds, and that turn gave its first thing after 0.75 s. No test and no play had seen it: nothing was wrong on the screen, only nothing happened.
+
+- What goes through a wheel now comes in at the one side, rides round with it and leaves at the other, one behind another; by that, and in that time, the wheel turns; what is made is made after it, in the body and not in the wheel. The world's diary, the closer look and the picture have the same shares of the turn (0.4 and 0.74).
+- The closer look goes to the wheel, and then to where the thing is made ("f4%", "f4^"), and lays no name over it.
+- "ATP taiyaar!" was said while it was still ADP: now not before there is one.
+- The same fault stood in one more beat ("O₂ se 2 H₂O bane", the oxygen world), found by asking every beat of four games for its seconds: the times are now shares of the turn there too.
+- Placing very many things on a picture is quicker (the test's world: 22 s to 5 s; no difference on the four games), the same places on 48 compared cases.
+
+Learned: a sentence that says that something moves must be checked against the picture for movement in its own seconds. This is held by tests for the wheel and for every beat of the closer look in the test's worlds.
+

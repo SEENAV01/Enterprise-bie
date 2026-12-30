@@ -30,6 +30,8 @@ DER = (1.2, 9.0)                                # and of any (one that gives fou
 AAGE = (1.0, 4.5)                               # s: the next one moves up when the one before it has gone half its way, within these
 DENA = 0.5                                      # s: from its hands to the place
 BANANA = (3.1, 0.4)                             # s that a machine takes which is seen at its work: for what is poured in and the way to the crate, and for each small piece that comes out
+CHAKKAR = 0.7                                   # a part with a wheel (an ATP synthase): so much of its turn goes by, for what goes through and for the turning, before it gives anything
+PEHLI = (1.0, 0.6)                              # and one that makes something else of what it takes gives the first of it after so many seconds, or so much of a short turn: before that nothing can be seen to change
 LAANA = 1.6                                     # s in which a person brings what he takes to where he works
 AARAM = 0.3                                     # and comes back from where he put a thing down
 LE_JAANA = 1.4                                  # and where it can be seen with bare eyes, someone walks there with it
@@ -77,6 +79,8 @@ def se_parchi(p: dict) -> dict:
             row["kab"] = {"kya": "@".join(_todo(h["kab"]["kya"])), "se": h["kab"]["se"], "itna": float(h["kab"]["itna"])}
         if h.get("roop") == "paidal":
             row["paidal"] = True
+        if h.get("ghoomta"):
+            row["chakkar"] = True
         if p.get("duniya") == "jeeti" and not h.get("gaadi"):
             row["dena"] = LE_JAANA
             if isinstance(h.get("mashine"), dict):                    # what it takes becomes small pieces, and so many of these fill what it gives
@@ -336,14 +340,15 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             whole, hands = tick(slow(h, h["der"])), []
             ek = tick(slow(h, h["dena"] + AARAM)) if h.get("dena") and not h.get("mashine") else 0      # one pair of hands: it puts away one thing after another, and takes up the next only then
             ghar = tick(slow(h, WAPAS)) if ek and h["leta"] else 0          # and after the last of them there is time for the way back
-            baaki = sum(h["deta"].values())
+            baaki = kul = sum(h["deta"].values())
+            pehli = min(tick(slow(h, PEHLI[0])), PEHLI[1] * whole) if h["leta"] and not ek and not h.get("mashine") else 0
             for k, n in h["deta"].items():
                 for j in range(n):
                     same = next((r for r in left if out.nag[r[0]] == _todo(k)[0]), None)
                     if same:
                         left.remove(same)
                     baaki -= 1
-                    hands.append([i + (whole - ghar - ek * (baaki + 1) if ek else max(1, round(whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
+                    hands.append([i + (whole - ghar - ek * (baaki + 1) if ek else max(1, round(whole * (CHAKKAR + (1 - CHAKKAR) * (kul - baaki) / kul))) if h.get("chakkar") else max(1, round(pehli + (whole - pehli) * j / (n - 1) if n > 1 and not same and pehli > whole / n else whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
             e = {"k": "kaam", "f": f, "t0": i * DT, "t1": None, "liya": [[nag, k, n] for nag, n, k in took], "bana": [[nag, k, round(at * DT, 2)] for at, nag, k in hands]}
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
