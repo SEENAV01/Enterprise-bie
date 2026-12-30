@@ -410,6 +410,76 @@ class NothingBeforeItsLine(unittest.TestCase):
         self.assertIn("line 7 asks, and what answers it has been seen", " ".join(gk_.jawab_pehle(film)))
 
 
+class AJourneyThatTwoLinesTell(unittest.TestCase):
+    """The rehearsal of 11.6 V2 (30 December 2026): "the last one goes to PS I itself", then "who fills the empty place?", then "it comes to P700 with the electron". The carrier went all the way on the first line, stood at the
+    door through the question, and the line that tells of its coming had nothing to show. And a line that says what the electron has given away on its way was spoken for 7 s over a world in which nothing stirred. Our photocell."""
+    LINES = [*NothingBeforeItsLine.LINES[:5],
+             line(6, "Harkara khud chal kar taar ki taraf jaata hai.", ("khud", "Harkara", "aana-jaana", None, "Taar", "harkara chale")),
+             line(7, "Ruko, pehle khud socho: plate ki khaali jagah kaun bharta hoga?", ("khaali jagah", "Plate", "chamakna", None, None, "khaali jagah chamke")),
+             line(8, "Harkara electron lekar taar tak aata hai.", ("taar tak aata", "Harkara", "le jaana", None, "Taar", "harkara taar tak aaye")),
+             line(9, "Wahan woh electron taar ko de deta hai.", ("deta", "Electron", "aana-jaana", "Harkara", "Taar", "electron taar par")), line(10, "Bas, itna hi.")]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.LINES)
+        cls.k = cls.film["kahani"]
+
+    def test_each_line_sees_its_own_part_of_it(self):
+        self.assertEqual((self.film["baaki"], gk_.teen_pal(self.film)["kami"], gf.jaanch(self.film, self.k.model)), ([], [], []))
+        go = [(g["n"] + 1, g["a"] - self.k.shuru, g["b"] - self.k.shuru) for g in self.k.ghatna if g["kya"] == "chale"]
+        self.assertEqual([n for n, _, _ in go], [6, 8])
+        for n, a, b in go:
+            self.assertTrue(self.k.when[n - 1][0] <= a < b <= self.k.when[n - 1][1])
+        row = self.k.pal["f2"][-1]
+        self.assertEqual((row[2], row[5], row[3]), (round(go[0][1] + self.k.shuru, 2), [round(go[0][2] + self.k.shuru, 2), round(go[1][1] + self.k.shuru, 2), gk_.BEECH], round(go[1][2] + self.k.shuru, 2)))
+
+    def test_it_stays_in_the_frame_while_it_waits(self):
+        rows = [r for r in self.film["nazar"] if r["n"] == 6]
+        self.assertTrue(rows and all(r["bhi"] == ["f2"] and "f2" not in r["aankh"] for r in rows))          # seen, and not pointed at: that would answer the question
+
+    def test_one_that_waits_on_its_way_comes_to_the_door_before_it_gives(self):
+        film = gf.banao(PARCHI, [*self.LINES[:6], self.LINES[7], self.LINES[6], line(9, "Phir plate baar-baar electron deti hai, aur har baar bhar jaati hai.", ("baar-baar", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar"))])
+        for q in film["kahani"].pal["f2"]:
+            self.assertIsNotNone(q[3])
+            if len(q) > 5:
+                self.assertTrue(q[2] < q[5][0] <= q[5][1] < q[3])
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_on_the_screen_it_goes_a_part_of_the_way_waits_and_arrives(self):
+        game = gk.duniya(PARCHI)
+        game["manch"] = gk.manch(game, NAKSHA)
+        game["kahani"] = gk_.dikhao(self.k, self.film)
+        turns = [{k: e[k] for k in ("t0", "t1", "f", "liya", "bana")} for e in self.film["runs"]["r0"].kaam if e["k"] == "kaam" and e["f"] == "f2"]
+        row = self.k.pal["f2"][-1]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "a.js"
+            f.write_text("const window = globalThis; class Image { set src(v) { this.complete = true; } }; globalThis.Image = Image;\n" + (ROOT / "bie/brain/khel/ghatna_kahani.js").read_text(encoding="utf-8") + "\nconst g = " + json.dumps(game) + ", T = " + json.dumps(turns) + ", at = " + json.dumps([row[2] - 0.1, row[5][0] + 0.1, row[5][1] - 0.1, row[3] + 0.1]) + """;
+                const place = k => k.slice(k.indexOf('@') + 1), thing = k => k.slice(0, k.indexOf('@')), J = g.manch.jagah, spot = (k, i) => { const s = J[place(k)] && J[place(k)].spots[thing(k)]; return s && s.length ? s[i % s.length] : null; };
+                const K = window.KAHANI(g, g.manch, {spot, place, thing, mix: (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], ease: u => u, patti: () => 0, U: 56.25, JN: {}});
+                console.log(JSON.stringify(at.map(t => K.jaanch.kitna({kaamF: {f2: T}}, 'f2', t))));""", encoding="utf-8")
+            got = subprocess.run(["node", str(f)], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stderr[-600:])
+        x = json.loads(got.stdout)
+        self.assertLess(x[0], 0.5)
+        self.assertGreater(x[1], x[0] + 0.15)
+        self.assertAlmostEqual(x[1], x[2], places=3)
+        self.assertLess(x[2], 0.85)
+        self.assertAlmostEqual(x[3], 1.0, places=2)
+
+    def test_what_it_has_given_away_comes_down_on_the_scale_and_no_farther_than_it_has_gone(self):
+        film = gf.banao(PARCHI, [*self.LINES[:5], line(6, "Lautne ke raaste mein ek se agle tak jaate hue electron apni energy ka ek hissa de chuka hota hai.", ("ek se agle", "Electron", "aana-jaana", "Collector", "Harkara", "electron chale"),
+                                                       ("energy ka ek hissa", "energy scale", "bharna-khaali", None, None, "scale par thoda neeche")),
+                                 line(7, "Ab aage badhne ke liye use roshni se dobara energy chahiye.", ("roshni se dobara", "Roshni", "chamakna", None, "Photocell", "roshni gire"))])
+        (down, up), when = film["star"]["kab"][-2:], film["kahani"].when
+        asks = {(a["n"] + 1, a["kya"]): a for a in film["asks"]}
+        self.assertEqual((down[4], down[6][0], down[6][1]), ("utar", ["jaal", "f2"], "energy ka ek hissa"))       # not to the wire's end, where it has not come yet
+        self.assertLess(down[0], asks[(6, "star")]["kab"] - 0.4 + 1e-6)                                          # it is looked at from the word that tells of the going
+        self.assertEqual((up[4], up[3]), ("chadh", 6))                                                           # and the next line lifts it, when the light falls
+        self.assertGreaterEqual(up[0], asks[(7, "roshni")]["kab"])
+        self.assertAlmostEqual(down[1], up[0])
+        self.assertGreaterEqual(up[1], when[6][1])
+
+
 class TheScaleInOneLook(unittest.TestCase):
     """What is held against what, each by its name; a row of steps by its one name; and nothing on it that nobody has placed."""
     def test_two_of_one_line_are_seen_together_and_then_keep_a_small_name(self):

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import copy
 import heapq
+import math
 import re
 
 from .saancha import ghatna
@@ -33,6 +34,7 @@ JODO = 3.0                                      # s: light that is told of again
 SAAF = 0.9                                      # so much of its own time a way needs to be seen step by step
 DER = 0.75                                      # a thing has come this long after its word is begun
 LAMBA = 4.5                                     # s, at the most, that one is on its way
+BEECH = 0.66                                    # so far on its way a carrier stops when a later line tells the end of the same journey
 ROKO = 8.0                                      # what a turn costs more that undoes what a line has said, or does what a coming line is to tell
 TAIYAARI = 3.0                                  # s of the world before the film begins, after what had to be done before
 PEHLE, HOTE, BAAD = 0.7, 0.5, 0.9               # s that an eye needs: for how it stood, for its happening, for what came of it
@@ -280,6 +282,7 @@ class Kahani:
         self.hua = list(pehle.hua) if pehle else []                  # the numbers of the things whose journeys were told last
         self.pehle_ke = len(self.ghatna)
         self.koshish = list(pehle.koshish) if pehle else []           # [[a place's key, the part before which it is held up, from, till]]
+        self.pata = list(pehle.pata) if pehle else []                # what has been named on the scale, in this shot's lines and in those before it
         self.peechha = None                                          # the thing that is followed while all are at work
         self.chalti = None                                           # the ask in whose stretch all work by themselves, while nothing has been told singly since
         self.banao(bool(pehle))
@@ -320,11 +323,21 @@ class Kahani:
                 self.pal.setdefault(f, []).append([round(a, 2), round(a + 0.8 * (b - a), 2), None, None])
             elif self.kram[f][-1][1] is None:                        # (one that has been told to give and still holds some gives it as soon as there is room)
                 self.kram[f][-1][1] = round(max(self.kram[f][-1][0] + 0.1, b - UDA[d]), 2)
-                if self.pal[f][-1][2] is None:                       # (else it stands at the door already)
-                    self.pal[f][-1][2:4] = [round(min(a, b - UDA[d] - 0.3), 2), round(b - UDA[d] - 0.15, 2)]
+                self.dwar_tak(f, a, b - UDA[d] - 0.15)
             self.ghatna.append({"kya": kya, "f": f, "a": round(a, 2), "b": round(b, 2), "n": n, "ask": i, "akhri": j == len(rows) - 1})
         if rows:
             self.khali = max(self.khali, rows[-1][3] + (THEHRO if n is None else BAAD + 0.05))      # what came of it stands a moment before anything else goes on
+
+    def dwar_tak(self, f: str, a: float, b: float) -> None:
+        """It is at the door by ``b``, having set out at ``a``: unless it stands there already; one that waits on its way goes on."""
+        row = self.pal[f][-1]
+        if row[3] is not None:
+            return
+        row[3] = round(b, 2)
+        if row[2] is None:
+            row[2] = round(min(a, b - 0.15), 2)
+        else:
+            row[5][1] = round(max(row[5][0], min(a, b - 0.6)), 2)
 
     # -- a line's ask
     def uttejit(self, i: int, done: set) -> None:
@@ -422,7 +435,7 @@ class Kahani:
             if so and (dam_so <= dam_naya or got is None):           # it has been seen: the voice looks back at it
                 nag = max(here & set(self.hua) or here, default=None) if ask["kya"] == "safar" else None
                 self.mila[i] = {"film": round(ask["kab"], 2), "world": round(said, 2), "pehle_se": True, **({"nag": (nag,)} if nag is not None else {})}      # which one it is, is seen
-                if ask["kya"] == "chale" and self.dhang[ask["hissa"]] == "chalta" and self.pal.get(ask["hissa"]) and self.pal[ask["hissa"]][-1][2] is None:
+                if ask["kya"] == "chale" and self.dhang[ask["hissa"]] == "chalta" and self.pal.get(ask["hissa"]) and self.pal[ask["hissa"]][-1][3] is None:
                     self.pahunche(i, ask)
                 continue
             if got is None:
@@ -439,12 +452,30 @@ class Kahani:
             done |= set(saath)
             first = False
 
+    def aadha(self, i: int) -> bool:
+        """Does a later line tell the end of the very journey that ask ``i`` begins ("the last one goes to PS I itself"; who fills the empty place?; "it comes to P700 with the electron")? Then this line sees it on its way, and that
+        one sees it arrive: standing at the door through the question it would be the answer, and the line that tells of its coming would have nothing to show (the rehearsal of 11.6 V2, 30 December 2026)."""
+        me = self.asks[i]
+        for q in self.asks[i + 1:]:
+            if q["n"] > me["n"] + AAGE_TAK or q["kya"] in ("safar", "josh", "urja", "atka", "band", "kholo"):
+                return False
+            if q["kya"] == "chale" and q["hissa"] == me["hissa"] and q["n"] > me["n"]:
+                return True
+        return False
+
     def pahunche(self, i: int, ask: dict) -> None:
-        """One that has its load is told to go: it goes with it to the door, and stands there till a line tells that it gives."""
+        """One that has its load is told to go: it goes with it to the door, and stands there till a line tells that it gives; or, when a later line tells how it comes there (``aadha``), it goes a part of the way and waits for it."""
         s, f = self.shuru, ask["hissa"]
         a = max(self.khali, s + ask["kab"] - 0.3)
-        b = max(a + 1.2, min(a + LAMBA, s + ask["ant"] - 0.1))
-        self.pal[f][-1][2:4] = [round(a, 2), round(b, 2)]
+        row = self.pal[f][-1]
+        b = max(a + 1.2, min(a + LAMBA * (1.0 if row[2] is None else 0.6), s + ask["ant"] - 0.1))
+        if row[2] is not None:                                       # the second part of its way
+            row[3], row[5][1] = round(b, 2), round(a, 2)
+        elif self.aadha(i):
+            row += [None] * (5 - len(row)) + [[round(b, 2), None, BEECH]]      # the sixth: from when it waits on its way, till when, and where
+            row[2] = round(a, 2)
+        else:
+            row[2:4] = [round(a, 2), round(b, 2)]
         self.ghatna.append({"kya": "chale", "f": f, "a": round(a, 2), "b": round(b, 2), "n": ask["n"], "ask": i, "akhri": True})
         self.mila[i] = {"world": round(b, 2), "se": round(a, 2), "film": round(b - s, 2), "film_se": round(a - s, 2)}
         self.khali = max(self.khali, b + BAAD)
@@ -455,7 +486,7 @@ class Kahani:
         for f, rows in self.kram.items():
             if f not in ("khula", "band") and rows and rows[-1][1] is None:
                 rows[-1][1] = round(a + 0.8, 2)
-                self.pal[f][-1][2:4] = [round(a, 2), round(a + 0.7, 2)]
+                self.dwar_tak(f, a, a + 0.7)
 
     def roko_hissa(self, i: int, ask: dict) -> None:
         """A part is shut on its word: from now on it begins nothing. That alone is seen: what comes of it waits for the line that tells of it."""
@@ -679,7 +710,8 @@ class Kahani:
                 self.likho(rows, ask["n"], i)
                 if len(words) > 2:                                   # and there it stands till its word
                     self.pal[f][-1][3] = round(min(self.pal[f][-1][3], words[-2] + DER), 2)
-                self.pal[f][-1][2] = round(max(a, self.pal[f][-1][3] - LAMBA), 2)      # it sets out in time, and does not creep for a quarter of a minute
+                if len(self.pal[f][-1]) < 6:
+                    self.pal[f][-1][2] = round(max(a, self.pal[f][-1][3] - LAMBA), 2)      # it sets out in time, and does not creep for a quarter of a minute
             else:                                                    # over several parts: each its share of the lines
                 k = (ant - max(self.khali, begin, words[0] - 0.4)) / max(0.1, rows[-1][3] - rows[0][2])
                 a0 = max(self.khali, begin, words[0] - 0.4)
@@ -783,9 +815,12 @@ def nazar(k: Kahani, rows: list) -> list:
     seen = {n: of(n) for n in range(len(k.lines))}
     wears = {"@" + n for n, row in k.p["jagah"].items() if row.get("chhota") and list((row.get("seat") or {}).values()) == [1] and CHARGE.get(next(iter(row["seat"])))}
     begun = {}
+    ruke = [(f, q[5][0] - k.shuru, (q[5][1] if q[5][1] is not None else math.inf) - k.shuru) for f, turns in k.pal.items() for q in turns if len(q) > 5]      # one that waits on its way for the line that tells of its coming stays in the frame (it stood behind the written line while the question was asked)
     for row in rows:
         n = row["n"]
         last = seen[n] or last
+        if ab_tak := [f for f, x, y in ruke if f not in last and x < k.when[n][1] - 0.5 and y > k.when[n][0] + 0.5]:
+            row = {**row, "bhi": ab_tak}
         row = {**row, "aankh": last, "nishan": [m for m in row["nishan"] if m[0] not in wears], "sawaal": bool(SAWAAL.search(_aam(k.lines[n]["bol"])))}
         if n not in begun:                                           # it is where it is needed before the word comes
             begun[n] = True
@@ -899,7 +934,7 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
         levels = {i: v for i, v in levels.items() if i.rstrip("*") not in gone}
     low, high = min(levels.values()), max(levels.values())
     name = lambda i: (str(k.p["jagah"][i.rstrip("*")].get("naam")) + ("*" if i.endswith("*") else "")) if i.rstrip("*") in k.p["jagah"] else next((h["naam"] for h in k.model["hisse"] if h["id"] == i), i)
-    kab, pata = [], []
+    kab, pata = [], list(k.pata)
     # the row of steps that is one thing to the learner (a chain of carriers): the parts on the scale, and the seats that one of them fills and another empties
     jode = []
     for g, ids in k.samooh.items():
@@ -914,15 +949,45 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
             line = _aam(k.lines[ask["n"]]["bol"])
             bhav = "utar" if UTAAR.search(line) else "chadh" if CHADHAO.search(line) else ""
             since = max(a, min(ask["kab"] - 0.4, b - 3.4))           # what is looked at for a moment only is not seen
+            way = utra(k, i, levels) if bhav == "utar" else []       # "going from one to the next it has given a part of its energy": the scale is looked at from the word on that tells of the going, and what came down is seen to
+            if way:
+                since = max(a, min([since, *(q["kab"] - 0.4 for j, q in enumerate(k.asks) if j < i and q["n"] == ask["n"] and q["kya"] == "safar" and k.mila.get(j, {}).get("pehle_se"))]))
             if kab and kab[-1][3] >= ask["n"] - 1 and kab[-1][1] < since:      # it stays open from one line that looks at it to the next: a graph that shuts and opens again takes the eye
                 kab[-1][1] = round(since, 2)
             kis = [x for x in ask.get("kis") or [] if x in levels]
             if kab and kab[-1][3] == ask["n"] and kis:               # "PS II's is here, and PS I's is higher still": in one line the second is held against the first, and the first keeps its name
                 kis = [*[x for x in kab[-1][2] if x not in kis], *kis][-2:]
             pata += [x for x in kis if x not in pata]
-            kab.append([round(since, 2), round(b + 0.4, 2), kis, ask["n"], bhav, [x for x in pata if x not in kis]])      # the last: what has been named on it before keeps a small name
+            kab.append([round(since, 2), round(b + 0.4, 2), kis, ask["n"], bhav, [x for x in pata if x not in kis], *([[way, str(ask.get("shabd") or ""), round(ask["kab"], 2)]] if way else [])])      # the sixth: what has been named on it before keeps a small name; the seventh: what came down, from which height to which, and the voice's words for it
+            n = ask["n"] + 1                                         # and the next line says that it needs energy again, or loses more: the scale stays, and shows that
+            if bhav and n < len(k.lines) and not any(q["n"] == n and q["kya"] == "star" for q in k.asks):
+                line = _aam(k.lines[n]["bol"])
+                then = "utar" if UTAAR.search(line) else "chadh" if CHADHAO.search(line) else ""
+                if then and then != bhav and ENERGY.search(line):
+                    at = max([k.when[n][0], *(q["kab"] for q in k.asks if q["n"] == n and q["kya"] in ("roshni", "urja"))]) + 0.2      # it is lifted when the light falls, and not before
+                    kab[-1][1] = round(at, 2)
+                    kab.append([round(at, 2), round(max(k.when[n][1] + 0.4, at + 2.4), 2), [], n, then, list(pata)])
+    k.pata = pata
     return {"naam": str(star.get("naam") or ""), "of": star.get("of"), "upar": star.get("upar"), "neeche": star.get("neeche"), "upar_bhi": star.get("upar_bhi"), "neeche_bhi": star.get("neeche_bhi"),
             "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab, "jode": jode, "sire": sire(k, star, kab)}
+
+
+def utra(k: Kahani, i: int, levels: dict) -> list:
+    """The heights of the scale that the thing told of has come down by, from where it was lifted last to where it stands just now, each a place of the slip: never farther than it has gone (the rehearsal's ring went on to a
+    seat that the electron had not come to). [] when it has come down by no step that is on the scale."""
+    ask, of = k.asks[i], (k.p.get("star") or {}).get("of")
+    back = next((k.mila[j]["nag"][0] for j in range(i - 1, -1, -1) if k.asks[j]["n"] == ask["n"] and k.asks[j]["kya"] == "safar" and k.mila.get(j, {}).get("nag")), k.hua[-1] if k.hua else None)
+    h = ab(k.chalao(k.shuru + k.when[ask["n"]][1]))
+    if back is None or h.kya.get(back) != of:
+        return []
+    way = []
+    for x in h.raah.get(back, ()):
+        x = x.lstrip("@")
+        if x + "*" in levels:
+            way = []
+        elif x in levels and (not way or levels[x] < levels[way[-1]]):
+            way.append(x)
+    return way if len(way) > 1 else []
 
 
 def sire(k: Kahani, star: dict, kab: list) -> list:

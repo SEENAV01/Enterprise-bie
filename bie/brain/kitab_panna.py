@@ -44,6 +44,9 @@ socho sochte tab tak taraf tha thi the to toh tum tumhara tumne un unhe unhone u
 CHHOTA = 2                                          # a sentence of fewer telling words goes with the one before it
 SAAF = 0.3                                          # a question whose picture is sure
 APNA = 0.06                                         # so much is given to a line of the same teaching point
+HISSA = 0.2                                         # a line beside the chosen one says this share of a sentence that is still unsaid: it is told too
+MUKHYA = "seedhi baat"                              # the box that states what a teaching point teaches
+WAHI = 0.15                                         # so much worse is a step's moment when it is the step before's as well
 PAAS = 0.17                                         # a sentence and a film line share this much of what they say: one moment
 SPLIT = re.compile(r"(?<=[.!?;])\s+|(?<=—)\s*")
 KHAANE = ("shuru", "card", "baat", "yaad", "jaanch")
@@ -118,29 +121,44 @@ def drishya_ghatna(film: dict, naam: str = "", point: str = "", ank: str = "g") 
     return out
 
 
+BEECH_KE = 2                                        # so many happenings that no step names are run with the step before them
 HADD = 2                                            # so many sentences of one teaching point may be touched: each touch stops the reading
 
 
 def chhune(p: dict, hadd: int = HADD) -> dict:
     """Which sentences of a page may be touched, by code: each line gets "chhuo" True, or "kyun_nahi": nothing happens in it; the same happening has a sentence already; there are ``hadd`` for this teaching point. First comes
-    where people go wrong, then the reason of a thing, then the rest in the order read: there a hand is worth the stop."""
-    known, rows, taken, kul = {d["id"]: d for d in p["drishya"]}, [], set(), Counter()
+    the plain statement of what the point teaches, then where people go wrong, then the reason of a thing, then the rest in the order read: there a hand is worth the stop. A row of steps runs as one, step after step
+    (``kadam_chal``), and is no sentence of its own: what it runs is not offered once more under a reason."""
+    known, rows, taken, kul, main, steps = {d["id"]: d for d in p["drishya"]}, [], set(), Counter(), set(), []
     for i, r in enumerate(p["rows"]):
+        if r["kism"] == "kadam":
+            kadam_chal(r, known)
+            steps += [tuple(x["chal"]) for x in r.get("chalo") or [] if x.get("chal")]
+            continue
         for j, q in enumerate(r["lines"]):
             d = known.get(q["drishya"]) or {}
             q.pop("chhuo", None)
             q.pop("kyun_nahi", None)
             if d.get("kind") != "ghatna":
                 continue
-            if not d["chal"] or q["kyun"] in ("pichhla", "chhota"):
+            chal = q.get("chal") or d["chal"]
+            if not chal or q["kyun"] in ("pichhla", "chhota"):
                 q["kyun_nahi"] = "is vaakya mein kuchh badalta nahi"
             elif r["kism"] in ("shuru", "jaanch") or r["kism"] == "galat" and j == 0 or "?" in q["text"]:
                 q["kyun_nahi"] = "yeh sawaal ya galat soch hai: jawab yahin na khule"
             else:
-                rows.append(({"galat": 0, "kyun": 1}.get(r["kism"], 2), i, j, r.get("point") or "", tuple(d["chal"]), q))
-    for _, _, _, point, chal, q in sorted(rows, key=lambda x: x[:3]):
-        if chal in taken:
+                point, first = r.get("point") or "", r["naam"] == MUKHYA and r.get("point") not in main
+                if first:
+                    main.add(point)
+                rows.append((0 if first else {"galat": 1, "kyun": 2}.get(r["kism"], 3), i, j, point, tuple(chal), q))
+
+    def there(a, those):
+        return any(min(a[1], b[1]) - max(a[0], b[0]) >= 0.8 * (a[1] - a[0]) for b in those)
+    for rank, _, _, point, chal, q in sorted(rows, key=lambda x: x[:3]):
+        if there(chal, taken):
             q["kyun_nahi"] = "yahi baat doosre vaakya par chalti hai"
+        elif rank > 1 and there(chal, steps):
+            q["kyun_nahi"] = "yahi baat kadam mein chalti hai"
         elif kul[point] >= hadd:
             q["kyun_nahi"] = f"is baat ke {hadd} vaakya pehle se chalte hain"
         else:
@@ -148,6 +166,32 @@ def chhune(p: dict, hadd: int = HADD) -> dict:
             kul[point] += 1
             q["chhuo"] = True
     return p
+
+
+def kadam_chal(r: dict, known: dict) -> None:
+    """How a row of steps runs: "chalo", its stretches in their order, {"i": the step, "chal": [from, till]} where something happens and {"i", "ruk": the second to stand at} where a state is what the step says. What the film's
+    lines between two steps make happen (``BEECH_KE`` of them at the most) belongs to the step before: the world does not jump from the light to the empty seat. Two steps that are one happening run it once. None when
+    fewer than two stretches happen: then the row is read, not run."""
+    r.pop("chalo", None)
+    row = [d for d in known.values() if d.get("kind") == "ghatna"]
+    at = [None if (known.get(q["drishya"]) or {}).get("kind") != "ghatna" or q["kyun"] in ("pichhla", "chhota") else row.index(known[q["drishya"]]) for q in r["lines"]]
+    out, till = [], -1.0
+    for i, (q, j) in enumerate(zip(r["lines"], at)):
+        if j is None:
+            continue
+        nxt = next((x for x in at[i + 1:] if x is not None), None)
+        more = [d["chal"] for d in row[j + 1:nxt] if d["chal"]] if nxt is not None else []
+        own = q.get("chal") or row[j]["chal"]
+        here = 0
+        for a, b in [*([own] if own else []), *(more if len(more) <= BEECH_KE else [])]:
+            a = max(a, till)
+            if b - a > 0.8:
+                out.append({"i": i, "chal": [round(a, 2), b]})
+                till, here = b, here + 1
+        if not here and not own:
+            out.append({"i": i, "ruk": row[j]["aaram"]})
+    if sum("chal" in x for x in out) >= 2:
+        r["chalo"] = out
 
 
 # ---- which moment a sentence is read with -----------------------------------------------------------------------------------
@@ -186,27 +230,87 @@ def alag(names: list, hisse: list) -> list:
     return [a for a in names if not any(holds(a, b) for b in names)]
 
 
-def chuno(lines: list, drishya: list, pehla: str = "", idf=None, point: str = "", chhota: int = CHHOTA) -> list:
+def naap(text_words: list, d: dict, read: list, idf, point: str = "", before: str = "") -> tuple:
+    """How well one moment goes with a sentence: (score, the best line's share, [(weight, part named)])."""
+    line = max((milta(text_words, t, idf) for t in read), default=0.0)
+    named = [(v, n) for v, n in sorted(((bole(h, text_words, idf), h["naam"]) for h in d["hisse"]), reverse=True) if v > 0]
+    total = sum(map(idf, set(text_words))) or 1.0
+    return line + 0.8 * min(1.0, sum(v for v, _ in named[:3]) / total) + (0.03 if d["id"] == before else 0.0) + (APNA if line and point and d.get("point") == point else 0.0), line, named
+
+
+def saath(words: list, d: dict, drishya: list, read: dict, idf) -> dict:
+    """A sentence of a page often holds what the film tells in two or three lines ("light excites it and it gives its electron away"). The lines beside the chosen one that say what is still unsaid of it (``HISSA`` of the
+    sentence each, and something happens on them) belong to it: {"chal": from the first's beginning to the last's end, "aaram": how it stands after the last}; {} when one line is all."""
+    if d["kind"] != "ghatna" or not d["chal"]:
+        return {}
+    row = [x for x in drishya if x["kind"] == "ghatna"]
+    j = a = b = row.index(d)
+    left, whole = set(words) - {w for t in read[d["id"]] for w in t}, sum(map(idf, set(words))) or 1.0
+    for way in (1, -1):
+        k = j + way
+        while 0 <= k < len(row) and row[k]["chal"]:
+            more = left & {w for t in read[row[k]["id"]] for w in t}
+            if sum(map(idf, more)) < HISSA * whole:
+                break
+            left, a, b, k = left - more, min(a, k), max(b, k), k + way
+    return {"chal": [row[a]["chal"][0], row[b]["chal"][1]], "aaram": row[b]["aaram"]} if a != b else {}
+
+
+def kadam(steps: list, drishya: list, pehla: str, idf, read: dict, point: str = "") -> list:
+    """The moments of steps that follow one another: each step's moment is the step before it's or a later one, and the whole row is matched at once, so "the place is filled" is not read with the line that first asks who fills it."""
+    words = [tokens(t) for t in steps]
+    got = [[naap(w, d, read[d["id"]], idf, point) for d in drishya] for w in words]
+    best, back = [0.0] * len(drishya), []
+    for row in got:
+        so, frm, top = [], [], 0                                     # top: the best moment before this one for the step before
+        for j in range(len(drishya)):
+            own = row[j][0] if row[j][0] >= PAAS else 0.0
+            stay = best[j] - (WAHI if own and back else 0.0)         # two steps are two things: the same moment again only when no other says it nearly as well
+            if j and best[j - 1] > best[top] + 1e-9:
+                top = j - 1
+            came = top if j and best[top] >= stay - 1e-9 else j
+            so.append((best[came] if came != j else stay) + own)
+            frm.append(came)
+        best = so
+        back.append(frm)
+    j, way = max(range(len(drishya)), key=lambda j: (round(best[j], 9), -j)), []
+    for frm in reversed(back):
+        way.append(j)
+        j = frm[j]
+    out, before = [], pehla
+    for text, w, row, j in zip(steps, words, got, reversed(way)):
+        score, line, named = row[j]
+        if score >= PAAS:
+            before = drishya[j]["id"]
+            out.append({"text": text, "drishya": before, "hisse": alag([n for _, n in named], drishya[j]["hisse"])[:2], "kyun": "film ki line" if line >= PAAS else "hisse ka naam" if named else "usi baat ki line", "kitna": round(score, 3), **saath(w, drishya[j], drishya, read, idf)})
+        else:
+            out.append({"text": text, "drishya": before, "hisse": [], "kyun": "pichhla", "kitna": round(score, 3)})
+    return out
+
+
+def padho(drishya: list, sikhaya: dict | None = None) -> dict:
+    """What each moment says, in telling words: its film's own lines, and the sentences its writer has tied to it (``sikhaya``: {moment: [sentences]}): where the writer has said once which line a reason belongs to,
+    another sentence of the same reason is not left to chance."""
+    return {d["id"]: [tokens(t) for t in [*d["lines"], *(sikhaya or {}).get(d["id"], ())]] for d in drishya}
+
+
+def chuno(lines: list, drishya: list, pehla: str = "", idf=None, point: str = "", chhota: int = CHHOTA, sikhaya: dict | None = None) -> list:
     """For each sentence the moment it is read with: [{"text", "drishya", "hisse": [names], "kyun", "kitna"}]. The film's own
     line of the same meaning decides; the parts a sentence names add to a picture that holds them; a sentence that finds
     neither keeps the picture before it (``kyun``: "pichhla"), so nothing changes for no reason, and so does a word or two
     ("Nahi;"). ``point``: the teaching point the sentences belong to; its own lines are looked at first."""
     idf = idf or tol([t for d in drishya for t in d["lines"]] + lines)
-    read = {d["id"]: [tokens(t) for t in d["lines"]] for d in drishya}
+    read = padho(drishya, sikhaya)
     out, before = [], pehla
     for text in lines:
         words, best = tokens(text), None
         for d in drishya if len(set(words)) >= chhota or not before else ():
-            line = max((milta(words, t, idf) for t in read[d["id"]]), default=0.0)
-            named = sorted(((bole(h, words, idf), h["naam"]) for h in d["hisse"]), reverse=True)
-            named = [(v, n) for v, n in named if v > 0]
-            total = sum(map(idf, set(words))) or 1.0
-            score = line + 0.8 * min(1.0, sum(v for v, _ in named[:3]) / total) + (0.03 if d["id"] == before else 0.0) + (APNA if line and point and d.get("point") == point else 0.0)
+            score, line, named = naap(words, d, read[d["id"]], idf, point, before)
             if best is None or score > best[0] + 1e-9:
                 best = (score, line, named, d)
         if best and best[0] >= PAAS:
             _, line, named, d = best
-            out.append({"text": text, "drishya": d["id"], "hisse": alag([n for _, n in named], d["hisse"])[:2], "kyun": "film ki line" if line >= PAAS else "hisse ka naam" if named else "usi baat ki line", "kitna": round(best[0], 3)})
+            out.append({"text": text, "drishya": d["id"], "hisse": alag([n for _, n in named], d["hisse"])[:2], "kyun": "film ki line" if line >= PAAS else "hisse ka naam" if named else "usi baat ki line", "kitna": round(best[0], 3), **saath(words, d, drishya, read, idf)})
             before = d["id"]
         else:
             out.append({"text": text, "drishya": before, "hisse": [], "kyun": "chhota" if best is None else "pichhla", "kitna": round(best[0], 3) if best else 0.0})
@@ -249,6 +353,13 @@ def jawab_of(table: str) -> str:
     return ", ".join(re.split(r"→|\|", row)[-1].strip() for row in table.split(":", 1)[-1].split(";") if row.strip())
 
 
+def kadmon(text: str) -> tuple:
+    """The steps of a line written with arrows, and what is said after the last one ("again and again")."""
+    first, *rest = [t for t in re.split(r"(?<=[.!?;])\s+", str(text or "").strip()) if t] if str(text or "").strip() else [""]
+    steps = [t.strip(" ;.") for t in first.split("→") if t.strip(" ;.")]
+    return steps, " ".join(rest).strip()
+
+
 def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str = "", naam: dict | None = None) -> dict:
     """The page of one part from the line form (``bie.chhaya-soch/1``), with no notes written again: each teaching point's
     condition, its boxes, its reason and the wrong thought it clears are already there (NIYAM TG-10)."""
@@ -257,12 +368,20 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     texts = [t for b in baatein for t in [b.get("shart") or "", *[x["kya"] for x in b.get("notes") or []], *[x["baat"] for x in b.get("kyun") or []], *[y for x in b.get("galat") or [] for y in (x["soch"], x["sach"])]] if t]
     idf, now, rows = tol([t for d in drishya for t in d["lines"]] + texts), drishya[0]["id"], []
 
+    def its(n):
+        return next((d["id"] for d in drishya if d["kind"] == "ghatna" and n is not None and d["id"].endswith(f":{n}")), None)
+    sikhaya: dict = {}
+    for b in baatein:
+        for n, said in [(x.get("n"), x["baat"]) for x in b.get("kyun") or []] + [(x.get("n"), x["sach"]) for x in b.get("galat") or []]:
+            if its(n):
+                sikhaya.setdefault(its(n), []).append(said)
+
     def add(kism, title, lines, n=None, **more):
         nonlocal now
-        got = chuno([jawab_of(t) for t in lines] if kism == "table" else lines, drishya, now, idf, more.get("point") or "")
-        own = next((d["id"] for d in drishya if d["kind"] == "ghatna" and n is not None and d["id"].endswith(f":{n}")), None)
+        got = kadam(lines, drishya, now, idf, padho(drishya, sikhaya), more.get("point") or "") if kism == "kadam" else chuno([jawab_of(t) for t in lines] if kism == "table" else lines, drishya, now, idf, more.get("point") or "", sikhaya=sikhaya)
+        own = its(n)
         if own:                                                      # the writer has said which line of the film this belongs to
-            got = [{**g, "drishya": own, "kyun": "likhne wale ne line batayi"} for g in got]
+            got = [{**{k: v for k, v in g.items() if k not in ("chal", "aaram")}, "drishya": own, "kyun": "likhne wale ne line batayi"} for g in got]
         got = [{**g, "text": t} for g, t in zip(got, lines)]
         now = got[-1]["drishya"] if got else now
         rows.append({"kism": kism, "naam": title, "lines": got, **more})
@@ -270,8 +389,8 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
         add("shuru", sawaal, [sawaal])
     for b in baatein:
         for i, x in enumerate(b.get("notes") or []):
-            table = x["khaana"] == "table" and "|" in x["kya"]
-            add("table" if table else "card", x["khaana"], [x["kya"]] if table else tukde(x["kya"]), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
+            table, steps, after = x["khaana"] == "table" and "|" in x["kya"], *kadmon(x["kya"])
+            add("table" if table else "kadam" if len(steps) > 2 else "card", x["khaana"], [x["kya"]] if table else steps if len(steps) > 2 else tukde(x["kya"]), **({"baad": after} if after and len(steps) > 2 and not table else {}), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
         for x in b.get("kyun") or []:
             add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"])
         for x in b.get("galat") or []:
