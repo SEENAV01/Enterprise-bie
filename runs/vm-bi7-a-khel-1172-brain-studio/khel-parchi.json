@@ -1,0 +1,367 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.7.2-k1",
+   "naam": {
+    "en": "Keep the shop open all week",
+    "hi": "Dukaan poore hafte khuli rakho"
+   },
+   "maan": {
+    "P": {
+     "kya": {
+      "en": "money needed each morning",
+      "hi": "har subah ki poonji"
+     },
+     "ikai": "₹",
+     "shuru": 15,
+     "badle": [
+      8,
+      20,
+      1
+     ]
+    },
+    "E": {
+     "kya": {
+      "en": "earning each day",
+      "hi": "roz ki kamaai"
+     },
+     "ikai": "₹",
+     "shuru": 3,
+     "badle": [
+      2,
+      5,
+      1
+     ]
+    },
+    "stock": {
+     "kya": {
+      "en": "stock of money at the start",
+      "hi": "shuru ka stock"
+     },
+     "ikai": "",
+     "shuru": 1
+    },
+    "bhool": {
+     "kya": {
+      "en": "earning stays in the bag",
+      "hi": "kamaai thaili mein"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "thaili": "P * stock",
+    "ghar": 0
+   },
+   "chaal": [
+    {
+     "id": "din",
+     "dar": {
+      "thaili": "agar(thaili > 0, wapas + bhool * E - P, 0)",
+      "ghar": "agar(thaili > 0, P + E - wapas, 0)"
+     }
+    }
+   ],
+   "ruko": [
+    {
+     "id": "band",
+     "jab": "0 - thaili"
+    }
+   ],
+   "had": "7",
+   "gawaah": [
+    {
+     "kya": "thaili",
+     "kitna": 15,
+     "kahan": "model: a shop needs ₹15 each morning and earns ₹3 a day; if ₹15 goes back to the bag every evening, how much is in the bag after 7 days?",
+     "maan": {
+      "P": 15,
+      "E": 3,
+      "wapas": 15
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "bada-stock",
+     "badlo": {
+      "stock": 5
+     },
+     "kahe": {
+      "en": "You took a huge stock. It lasts longer, but still falls every day.",
+      "hi": "Tumne bada stock maana. Woh der tak chalta hai, par roz ghatta hi hai."
+     }
+    },
+    {
+     "id": "kamaai-thaili-mein",
+     "badlo": {
+      "bhool": 1
+     },
+     "kahe": {
+      "en": "You took the earning to stay in the bag by itself. Only coins put back are there.",
+      "hi": "Tumne socha kamaai apne aap thaili mein rehti hai. Thaili mein sirf wapas rakhe sikke hote hain."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "dukaan",
+    "haath": {
+     "naam": "wapas",
+     "kya": {
+      "en": "coins back to bag",
+      "hi": "thaili mein wapas"
+     },
+     "ikai": "₹",
+     "se": 0,
+     "tak": 25
+    },
+    "lakshya": "thaili - P",
+    "nahi": "band",
+    "cheezein": [
+     {
+      "naam": "Paisa",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "thaili",
+       "b": "ghar",
+       "naam1": "bag",
+       "naam2": "home",
+       "kul": 0,
+       "se": 0,
+       "tak": 100,
+       "ikai": "₹",
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Each evening, choose how many coins go back into the bag.",
+     "hi": "Har shaam chuno, kitne sikke thaili mein wapas jaayein."
+    },
+    "kam": {
+     "en": "The bag fell to ₹{thaili|~1}; the shop is dying.",
+     "hi": "Thaili ₹{thaili|~1} reh gayi; dukaan band hone wali."
+    },
+    "zyada": {
+     "en": "Bag grew to ₹{thaili|~1}, only ₹{ghar|~1} went home.",
+     "hi": "Thaili ₹{thaili|~1} ho gayi, ghar sirf ₹{ghar|~1} gaya."
+    },
+    "jeet": {
+     "en": "₹{P} back daily: bag stays ₹{thaili|~1}, ₹{ghar|~1} reached home.",
+     "hi": "Roz ₹{P} wapas: thaili ₹{thaili|~1}, ghar ₹{ghar|~1} pahuncha."
+    },
+    "madad": [
+     {
+      "en": "Watch the bag each morning.",
+      "hi": "Har subah thaili dekho."
+     },
+     {
+      "en": "Tomorrow needs as much as today used.",
+      "hi": "Kal utna chahiye jitna aaj laga."
+     },
+     {
+      "en": "Only the earning may go home.",
+      "hi": "Ghar sirf kamaai ja sakti hai."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.7.2-k5",
+   "naam": {
+    "en": "Will the cycle keep catching CO₂?",
+    "hi": "Kya chakkar CO₂ pakadta rahega?"
+   },
+   "maan": {
+    "R0": {
+     "kya": {
+      "en": "RuBP at start",
+      "hi": "shuru mein RuBP"
+     },
+     "ikai": "",
+     "shuru": 4
+    },
+    "regen": {
+     "kya": {
+      "en": "regeneration",
+      "hi": "regeneration"
+     },
+     "ikai": "",
+     "shuru": 0,
+     "badle": [
+      0,
+      1,
+      0.5
+     ],
+     "shabd": {
+      "1": {
+       "en": "on",
+       "hi": "chalu"
+      },
+      "0.5": {
+       "en": "half",
+       "hi": "aadha"
+      },
+      "0": {
+       "en": "shut",
+       "hi": "band"
+      }
+     }
+    },
+    "atp": {
+     "kya": {
+      "en": "ATP",
+      "hi": "ATP"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "shabd": {
+      "1": {
+       "en": "full",
+       "hi": "bhara"
+      },
+      "0": {
+       "en": "none",
+       "hi": "khaali"
+      }
+     }
+    },
+    "chalta": {
+     "kya": {
+      "en": "RuBP made back",
+      "hi": "RuBP wapas banta"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "R": "R0",
+    "C": 0
+   },
+   "chaal": [
+    {
+     "id": "chakkar",
+     "dar": {
+      "R": "agar(R > 0, chalta - 1, 0)",
+      "C": "agar(R > 0, 1, 0)"
+     }
+    }
+   ],
+   "had": "8",
+   "gawaah": [
+    {
+     "kya": "C",
+     "kitna": 4,
+     "kahan": "model: with regeneration shut, how many CO₂ are caught from 4 RuBP before the cycle stops?",
+     "maan": {
+      "regen": 0,
+      "atp": 1,
+      "chalta": 0
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "atp-kaafi",
+     "badlo": {
+      "chalta": "atp"
+     },
+     "jab": "atp * (regen < 1)",
+     "kahe": {
+      "en": "You took full ATP to be enough. Without RuBP made back, nothing catches CO₂.",
+      "hi": "Tumne socha ATP bhara hai to kaafi. RuBP wapas na bane to CO₂ koi nahi pakadta."
+     }
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "chunna": [
+     {
+      "naam": "chalta",
+      "kya": {
+       "en": "RuBP here",
+       "hi": "Yahan RuBP"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "is made back fully",
+         "hi": "poora wapas banta hai"
+        }
+       },
+       {
+        "maan": 0.5,
+        "kahe": {
+         "en": "is made back half",
+         "hi": "aadha wapas banta hai"
+        }
+       },
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "is not made back",
+         "hi": "wapas nahi banta"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "chalta": "regen * atp"
+    },
+    "cheezein": [
+     {
+      "naam": "Dher",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "R",
+       "b": "C",
+       "naam1": "RuBP",
+       "naam2": "CO₂ caught",
+       "kul": 0,
+       "se": 0,
+       "tak": 10,
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Regeneration is {regen}, ATP is {atp}. Say what happens to RuBP.",
+     "hi": "Regeneration {regen} hai, ATP {atp} hai. Bolo RuBP ka kya hota hai."
+    },
+    "jeet": {
+     "en": "Yes! {C|~1} CO₂ caught; RuBP left: {R|~1}.",
+     "hi": "Haan! {C|~1} CO₂ pakde gaye; RuBP bacha: {R|~1}."
+    },
+    "madad": [
+     {
+      "en": "Who catches each CO₂?",
+      "hi": "Har CO₂ ko kaun pakadta hai?"
+     },
+     {
+      "en": "Making RuBP back needs regeneration and ATP both.",
+      "hi": "RuBP wapas banane ko regeneration aur ATP dono chahiye."
+     }
+    ]
+   }
+  },
+  {
+   "point": "11.7.2-k6",
+   "nahi": "jodna",
+   "kyun": "whole triose molecules shared between back and out; carbon balancing, no amount on a line"
+  }
+ ],
+ "bane": [
+  "11.7.2-k5"
+ ],
+ "problems": [
+  "khel-h11-7-2a.json 11.7.2-k1: duniya: a number written on the screen wins 100%",
+  "khel-h11-7-2a.json 11.7.2-k1: duniya: situations refused: the wrong ideas bada-stock and kamaai-thaili-mein give one answer here (1)"
+ ]
+}
