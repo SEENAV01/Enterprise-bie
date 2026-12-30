@@ -967,7 +967,7 @@ def boli(p: dict, model: dict, f: str) -> dict:
         out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{big(b.cheez(naya[-1]))} bana rah{me['a']} hun!"
     if h.get("gaadi") and left and right:                            # one that carries: it says where it goes, that it has come, and that it goes back empty
         k, z = next(iter(left)), next(iter(right))
-        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
+        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if p.get("duniya") == "jeeti" and row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
         return out
     if h.get("mashine") and "karta" in out:
         out["karta"] = f"Machine {h['mashine'].get('banta')} bana rahi hai!"

@@ -102,6 +102,20 @@ class WhatTheySay(unittest.TestCase):
         for said in (s for b in by.values() for v in b.values() for s in (v.values() if isinstance(v, dict) else [v])):
             self.assertTrue(said[0].isupper() and said[-1] in ".!?…", said)
 
+    def test_one_that_goes_in_the_unseen_world_speaks_too_and_has_no_cart(self):
+        """The red blood cell of the oxygen world had no face and no word (found on 30 December 2026 beside the others that had)."""
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA
+        games, text = page([RAHAT], [RAHAT_NAKSHA])
+        goer = next(h for h in games[0]["hisse"] if h.get("gaadi"))
+        self.assertIn("chal sakt", goer["boli"]["band"])
+        self.assertIn("chalte hain", goer["boli"]["jaana"])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack);M.taiyaar.then(()=>{const K=new Kaal(g.runs[''],g),f=g.hisse.find(h=>h.gaadi).id,out=[];for(const bechehra of [false,true]){let said=0,n=0;for(let t=0;t<20;t+=.5){sab=[];M.draw(ctx,K,t,{now:t,k:12,x:50,y:28,W:1480,H:924,D:1,marks:[],ank:{},bada:1,kiski:[f],maun:bechehra,bechehra});n+=sab.length;said+=sab.some(s=>/^fillText .*(chalte|laut)/.test(s))}out.push([said,n])}console.log(JSON.stringify(out))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertGreater(got[0][0], 3)
+        self.assertEqual(got[1][0], 0)
+        self.assertGreater(got[0][1], got[1][1])                         # with faces more is drawn than without
+
     def test_one_speaks_at_a_time_is_let_finish_and_is_silent_while_the_child_is_asked(self):
         _, text = page([DOODH])
         got = node(text, """const J=w.JAAN(pack),q=J.bolnewala(),o={},m=(id,kaho,se,dikhe=true)=>({id,f:id,kaho,se,nag:[],dikhe:()=>dikhe}),r=[];
