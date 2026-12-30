@@ -22,10 +22,11 @@ window.Kaal = class {
   static chala(e, t) { const p = e.ruki ? e.ruki[0] : Infinity, all = Kaal.tham(e); return Math.max(0, Math.min(e.t1 - e.t0 - all, t - e.t0 - (t <= p ? 0 : Math.min(t - p, all)))); }
   static baad(e, s) { return e.t0 + s + (e.ruki && e.t0 + s > e.ruki[0] ? Kaal.tham(e) : 0); }
   static u(e, t) { return Math.max(0, Math.min(1, Kaal.chala(e, t) / Math.max(.01, e.t1 - e.t0 - Kaal.tham(e)))); }
-  // the same for a picture: what was stopped on its way is still in hand. A thing taken up has left its place, one brought has not come to it, as the diary counts them
-  static haath(e, t, uthi = .5, rakhi = .5) { const u = Kaal.u(e, t); if (!e.ruki) return u; const r = Kaal.u(e, e.ruki[0]), q = e.k === 'laad' ? Math.max(r, uthi) : e.k === 'utaar' ? Math.min(r, rakhi) : r; return u <= r ? (r > 0 ? u * q / r : q) : q + (u - r) * (1 - q) / Math.max(1e-6, 1 - r); }
+  // the same for a picture. What was stopped as it was being taken up is taken up all the same (``uthi``: the share of the turn at which it leaves its place), in the half second after the stop and never
+  // before it: a hand that hurries beforehand would tell which part will be shut. What is being laid down lies there only when the turn is over (``rakhi``), as the diary counts it
+  static haath(e, t, uthi = .5, rakhi = 1) { const u = Kaal.u(e, t); if (!e.ruki) return u; const r = Kaal.u(e, e.ruki[0]), q = e.k === 'laad' ? Math.max(r, uthi) : Math.min(r, rakhi); if (t <= e.ruki[0] || q === r) return u; const w = Math.min(1, (t - e.ruki[0]) / .5); return u <= r + 1e-9 ? r + (q - r) * w * w * (3 - 2 * w) : q + (u - r) * (1 - q) / Math.max(1e-6, 1 - r); }
   // how far a thing is on its way from its place into a worker's hands (``der``: s that this takes). One that was stopped as it was being taken has left its place, for the diary counts it no more there
-  static le(e, t, der, uthi = .6) { const u = Math.min(1, Kaal.chala(e, t) / der); if (!e.ruki) return u; const r = Math.min(1, Kaal.chala(e, e.ruki[0]) / der); return r >= uthi || r >= 1 ? u : u <= r ? (r > 0 ? u * uthi / r : uthi) : uthi + (u - r) * (1 - uthi) / (1 - r); }
+  static le(e, t, der, uthi = .6) { const u = Math.min(1, Kaal.chala(e, t) / der); if (!e.ruki) return u; const r = Math.min(1, Kaal.chala(e, e.ruki[0]) / der); if (r >= uthi || r >= 1 || t <= e.ruki[0]) return u; const w = Math.min(1, (t - e.ruki[0]) / .5); return u <= r + 1e-9 ? r + (uthi - r) * w * w * (3 - 2 * w) : uthi + (u - r) * (1 - uthi) / (1 - r); }
   kahan(n, t) { const s = this.seg[n]; for (let i = s.length - 1; i >= 0; i--) if (t >= s[i].a) return t < s[i].b ? s[i] : null; return null; }
   pichhla(n, s) { const q = this.seg[n], i = q.indexOf(s); return i > 0 && q[i - 1].i >= 0 ? q[i - 1] : null; }
   kaam(f, t) { const r = this.kaamF[f] || []; for (let i = r.length - 1; i >= 0; i--) if (r[i].t0 <= t) return t < r[i].t1 || r[i].haath && r[i].t1 >= this.T - .01 ? {e: r[i], u: Kaal.u(r[i], t)} : null; return null; }

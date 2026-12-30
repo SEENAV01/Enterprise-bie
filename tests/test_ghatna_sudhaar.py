@@ -70,7 +70,7 @@ def node(text: str, body: str):
         return None
     with tempfile.TemporaryDirectory() as box:
         Path(box, "khel.html").write_text(text, encoding="utf-8")
-        js = MANCH % json.dumps([str(gk.KHEL / f"{n}.js") for n in ("ghatna_kaal", "ghatna_jeeti", "ghatna_sukshm")]) + body
+        js = MANCH % json.dumps([str(gk.KHEL / f"{n}.js") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_jeeti", "ghatna_sukshm")]) + body
         Path(box, "chalao.js").write_text(js.replace("process.argv[1]", "process.argv[2]"), encoding="utf-8")
         got = subprocess.run(["node", str(Path(box, "chalao.js")), str(Path(box, "khel.html"))], capture_output=True, text=True)
     if got.returncode:
@@ -106,12 +106,19 @@ for(const n of [f,'khula:'+f]){const K=new Kaal(g.runs[n],g),S=K.run.band_se,s=(
             self.assertAlmostEqual(s, rows[1]["baad"][-1] + gone, places=4)
 
     def test_nothing_that_is_drawn_tells_beforehand_which_part_will_be_shut(self):
-        rows = self.ask("""const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack);M.taiyaar.then(()=>{const bands=Object.keys(g.runs).filter(n=>g.runs[n].band&&!n.includes(':')),S=g.runs[bands[0]].band_se,out=[];
+        games, text = page([DOODH, ANAJ, RAHAT], [None, None, RAHAT_NAKSHA])
+        for i, g in enumerate(games):
+            self.nothing_is_told(text, i, g["naam"])
+
+    def nothing_is_told(self, text, i, naam):
+        rows = node(text, f"const g=pack.khel[{i}]," + """M=w.MANCH[g.duniya](g,pack);M.taiyaar.then(()=>{const bands=Object.keys(g.runs).filter(n=>g.runs[n].band&&!n.includes(':')),S=g.runs[bands[0]].band_se,out=[];
 for(let t=S-14;t<S-.03;t+=.7){const pics=[...bands,...bands].map(n=>{sab=[];M.draw(ctx,new Kaal(g.runs[n],g),t,{now:3,k:40,x:M.bounds[2]/2,y:10,W:1480,H:924,D:1,marks:[],ank:{},bada:1});return sab.join('|')}).slice(bands.length);out.push([t,pics[0].length,pics.every(p=>p===pics[0])])}console.log(JSON.stringify(out))});""")
+        if rows is None:
+            self.skipTest("no node here")
         self.assertGreater(len(rows), 15)
         for t, size, same in rows:
             self.assertGreater(size, 2000)
-            self.assertTrue(same, t)
+            self.assertTrue(same, (naam, t))
 
     def test_both_hands_reach_the_can_as_long_as_it_pours(self):
         rows = self.ask("""const g=pack.khel[0],f=g.hisse.find(h=>h.mashine).id,M=w.MANCH[g.duniya](g,pack);const [a,b,c]=M.bharna,out=[];for(let s=a;s<=a+b+c;s+=.02)out.push([s,...M.pakad(f,s,'kanastar')]);console.log(JSON.stringify(out));""")
@@ -327,7 +334,7 @@ class TheLastAsk(unittest.TestCase):
         self.assertNotEqual(first(asked, a) < first(asked, b), first(k, a) < first(k, b))      # the order he may remember is wrong here
         self.assertGreaterEqual(abs(first(k, a) - first(k, b)), 4.0)
         self.assertTrue(set(k["kahan"].values()) <= set(k["jagahen"]))
-        self.assertIn("rakh diya", k["badla"])                                           # he is told what was changed
+        self.assertRegex(k["badla"], "(rakh|hata) diya")                                 # he is told what was changed
         self.assertTrue(all(k["kahani"][f] for f in k["kaun"]))
         self.assertIn("Rukaawat ek", k["jawab"])
 
@@ -338,7 +345,8 @@ class TheLastAsk(unittest.TestCase):
         before = lambda r: [e for e in r["kaam"] if e["t0"] < r["band_se"] - 0.01]
         self.assertEqual([(e["k"], e.get("f"), e["t0"]) for e in before(first)], [(e["k"], e.get("f"), e["t0"]) for e in before(opened)])
         plain = ghatna.ruki_duniya(model, k["band"])
-        self.assertNotEqual(len(first["nag"]), len(plain.nag))
+        self.assertTrue([e for e in first["kaam"] if e["k"] == "haath"])
+        self.assertFalse([e for e in plain.kaam if e["k"] == "haath"])
 
 
 class ThePageStandsAlone(unittest.TestCase):

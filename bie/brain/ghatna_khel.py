@@ -947,7 +947,9 @@ def boli(p: dict, model: dict, f: str) -> dict:
     b, h = Bol(p, model), next(x for x in model["hisse"] if x["id"] == f)
     if h.get("chalata"):
         return {}
-    me, thing = b.hling(f), lambda k: ghatna._todo(k)[0]
+    me, thing, row = b.hling(f), lambda k: ghatna._todo(k)[0], p["hisse"][int(f[1:]) - 1]
+    if p.get("duniya") == "jeeti":                                   # it is a person who speaks, not the cart
+        me = LING["f" if (row.get("kaun") or jeeti.HAANKNE.get(row.get("roop")) or ("mahila" if row.get("roop") == "paidal" else "mazdoor")) == "mahila" else "m"]
     left, right = h["leta"], h["deta"]
     big = lambda s: s[:1].upper() + s[1:]
     n_ = lambda k, n: big(f"{n} {b.bahut(k)}" if n > 1 else b.cheez(k))
@@ -962,10 +964,16 @@ def boli(p: dict, model: dict, f: str) -> dict:
     naya = [k for k in right if thing(k) not in {thing(z) for z in left}]
     gaya = [k for k in left if thing(k) not in {thing(z) for z in right}]
     if naya and gaya:
-        out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{b.cheez(naya[-1])} bana rah{me['a']} hun!"
+        out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{big(b.cheez(naya[-1]))} bana rah{me['a']} hun!"
+    if h.get("gaadi") and left and right:                            # one that carries: it says where it goes, that it has come, and that it goes back empty
+        k, z = next(iter(left)), next(iter(right))
+        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
+        return out
+    if h.get("mashine") and "karta" in out:
+        out["karta"] = f"Machine {h['mashine'].get('banta')} bana rahi hai!"
     last = next((k for k in right if b.chhota(k)), None) or (naya[-1] if naya else next(iter(right), None))
     if last:
-        out["diya"] = f"Lo {b.jagah(last)}, {b.cheez(last)} sambhalo!" if b.chhota(last) else f"{big(b.cheez(last))} taiyaar!" if naya else f"{big(b.cheez(last))} {b.mein(last)} chhod diy{b.ling(last)['a']}!"
+        out["diya"] = f"Lo {b.jagah(last)}, {b.cheez(last)} sambhalo!" if b.chhota(last) else f"{big(b.cheez(last))} taiyaar!" if naya else f"{big(b.cheez(last))} {b.mein(last)} chhod {b.ling(last)['di']}!"
     return out
 
 
@@ -1091,9 +1099,9 @@ def ghoomte(game: dict, world: dict, picture) -> dict:
     for h in game["hisse"]:
         for name in h.get("ghoomta") or []:
             poly = ((world.get("areas") or {}).get(name) or {}).get("poly")
-            if not poly:
-                raise KhelError(f"what turns has no edge on the picture's map: {name}")
-            whole = whole or Image.open(picture).convert("RGB")
+            if not poly:                                             # not found on this picture: it stays still
+                continue
+            whole = whole or (picture if isinstance(picture, Image.Image) else Image.open(picture)).convert("RGB")
             pts = [(x * whole.width / 100, y * whole.height / 100) for x, y in poly]
             x0, y0, x1, y1 = (int(f(q[i] for q in pts)) + (f is max) for f, i in ((min, 0), (min, 1), (max, 0), (max, 1)))
             cut, edge = whole.crop((x0, y0, x1, y1)).convert("RGBA"), Image.new("L", ((x1 - x0) * 4, (y1 - y0) * 4), 0)
@@ -1172,13 +1180,27 @@ def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
+def anu_naam() -> list:
+    """The molecules BIE keeps, each by the name one writes it with (what the slip's writer is told)."""
+    kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"]
+    said = {"H+": "H⁺", "e-": "e⁻", "HCO3-": "HCO₃⁻"}
+    return [said.get(n) or m.get("tag") or n[:1].upper() + n[1:] for n, m in kit.items() if len(n) > 1]
+
+
+def _anu(naam: str, molecules: dict) -> str | None:
+    """A thing's molecule in the kit: by its formula, or by its name however it is written."""
+    k = str(naam).translate(SAADA)
+    return k if k in molecules else next((n for n, m in molecules.items() if k.lower() in (n.lower(), str(m.get("tag") or "").translate(SAADA).lower())), None)
+
+
 def anu(khel: list) -> dict:
     """The molecules of BIE's kit that these games have, with the elements they are made of: the page draws them as they are, and not as a disc with a name on it."""
     kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))
-    names = {str(t).translate(SAADA) for k in khel if k["duniya"] == "sukshm" for t in k["cheez"]} & set(kit["molecules"])
+    kaun = {t: n for k in khel if k["duniya"] == "sukshm" for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
+    names = set(kaun.values())
     mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
     used = {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())
-    return {"molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
+    return {"naam": kaun, "molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
 
 
 def page(khel: list, tasveeren: dict, out: Path, kicker: str = "") -> dict:

@@ -39,7 +39,7 @@ class TheCount(unittest.TestCase):
 
     def test_the_world_itself_says_how_many(self):
         self.assertEqual((self.taar["kam"], sorted(self.taar["raah"])), (4, [0, 0, 1, 1]))
-        self.assertEqual((self.step["sahi"], self.game["kadam"][1]["kism"]), (4, "ginti"))         # right after the world has been seen
+        self.assertEqual((self.step["sahi"], self.game["kadam"][2]["kism"]), (4, "ginti"))         # right after the world has been seen, whole and from near
         self.assertEqual(self.step["ant"], ["1 roti ke liye Tava ko 2 aata chahiye.", "Har aata ke liye 2 dhakke: 1 Chakki ka hattha + 1 Chhalni ka hattha.", "Isliye 2 × 2 = 4 dhakke."])
 
     def test_every_order_is_a_way_through_real_runs(self):

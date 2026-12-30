@@ -3,6 +3,7 @@
 // (bie/brain/molecule_kit.json) as lit balls that turn in space, one molecule becoming another atom by atom, faces that feel, words in the first person, light,
 // sparks and sounds. Nothing is decided here: who works, who waits and for what is read from the diary (ghatna_kaal.js).
 window.JAAN = PACK => {
+  if (window.JAAN.ek && window.JAAN.ek.PACK === PACK) return window.JAAN.ek;      // one for a page: one voice, one judge
   const KIT = PACK.kit || {}, MOL = KIT.molecules || {}, EL = KIT.elements || {}, TAU = Math.PI * 2;
   const ease = u => (u = Math.max(0, Math.min(1, u)), u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2), kas = u => Math.max(0, Math.min(1, u)), mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
   const naya = (w, h) => { const q = document.createElement('canvas'); q.width = w; q.height = h; return q; };
@@ -66,7 +67,7 @@ window.JAAN = PACK => {
     return BADE[m.name] = q;
   }
 
-  const NAAM = {'⁺': '+', '⁻': '-', '₂': '2', '₃': '3', '₄': '4', '₆': '6'}, kit = name => { const k = String(name).replace(/[⁺⁻₂₃₄₆]/g, x => NAAM[x]); return MOL[k] ? k : null; };
+  const kit = name => { const k = (KIT.naam || {})[name]; return MOL[k] ? k : /^photon/i.test(name) ? 'photon' : null; };
   const naap = (id, r) => { const m = anu(id); return !m || !m.a.length ? r : m.a.length === 1 ? r : m.chhota ? r * 1.3 : r * Math.min(3, 1.6 + m.a.length * .034); };
 
   // the electron: a small thing full of energy, never a ball of matter; the proton: a hydrogen that has lost its electron
@@ -78,6 +79,11 @@ window.JAAN = PACK => {
     c.fillStyle = b; c.beginPath(); c.arc(p[0], p[1], r * .82, 0, TAU); c.fill(); c.lineWidth = r * .1; c.strokeStyle = 'rgba(8,24,70,.8)'; c.stroke();
     c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = r * .2; c.beginPath(); c.moveTo(p[0] - r * .34, p[1]); c.lineTo(p[0] + r * .34, p[1]); c.stroke(); c.globalAlpha = 1;
   }
+  // one packet of light: a short wave that glows
+  function photon(c, p, r, a, now, i) {
+    c.save(); c.translate(p[0], p[1]); const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 2); g.addColorStop(0, 'rgba(255,240,130,.9)'); g.addColorStop(1, 'rgba(255,214,60,0)'); c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 2, 0, TAU); c.fill(); c.rotate(.5 * Math.sin(now * .8 + i)); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [col, w] of [['#b36b00', .5], ['#fff3a0', .26]]) { c.strokeStyle = col; c.lineWidth = r * w; c.beginPath(); for (let n = 0; n <= 22; n++) { const x = (n / 22 * 2 - 1) * r * 1.25, y = Math.sin(n * .86 - now * 7) * r * .62 * Math.sin(Math.PI * n / 22); n ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } c.restore(); c.globalAlpha = 1;
+  }
   function proton(c, p, r, a) {
     c.globalAlpha = a; c.drawImage(gend('H'), p[0] - r, p[1] - r, 2 * r, 2 * r);
     c.fillStyle = '#c2261a'; c.font = `900 ${r * 1.02}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('H', p[0] - r * .16, p[1] + r * .1); c.font = `900 ${r * .84}px Nunito,sans-serif`; c.fillText('+', p[0] + r * .42, p[1] - r * .3); c.globalAlpha = 1;
@@ -87,6 +93,7 @@ window.JAAN = PACK => {
     if (!id) return false;
     if (id === 'e-') { electron(c, p, r, a, now, o.josh); return true; }
     if (id === 'H+') { proton(c, p, r * .92, a); return true; }
+    if (id === 'photon') { photon(c, p, r, a, now, i || 0); return true; }
     const m = anu(id); if (!m || !m.a.length) return false;
     const R = naap(id, r);
     if (m.chhota) { c.globalAlpha = a * .24; c.fillStyle = '#0a1622'; c.beginPath(); c.ellipse(p[0] + R * .1, p[1] + R * .22, R * .84, R * .66, 0, 0, TAU); c.fill(); c.globalAlpha = 1; }      // it hangs a little before what is behind it
@@ -168,18 +175,19 @@ window.JAAN = PACK => {
   const LINES = {};
   function lines(c, s, max) { const k = s + max; if (LINES[k]) return LINES[k]; const out = ['']; for (const w of s.split(' ')) { const q = out[out.length - 1]; q && (q + ' ' + w).length > max ? out.push(w) : out[out.length - 1] = q ? q + ' ' + w : w; } c.font = '800 100px "Baloo 2",Nunito,sans-serif'; return LINES[k] = {out, w: Math.max(...out.map(x => c.measureText(x).width)) / 100}; }
   if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in LINES) delete LINES[k]; });
-  function bolo(c, o, x, y, bade, s, rang, room, u = 1) {
-    const k = 1 / o.k, h = 16.5 * k * (o.bada || 1), L = lines(c, s, o.W < 620 ? 20 : 25), w = L.w * h + h * 1.5, H = L.out.length * h * 1.12 + h * .8, X0 = o.x - o.W / 2 * k + w / 2 + 6 * k, X1 = o.x + o.W / 2 * k - w / 2 - 6 * k, Y0 = o.y - o.H / 2 * k + H / 2 + 6 * k, Y1 = o.y + o.H / 2 * k - H / 2 - 6 * k;
+  function bolo(c, o, x, y, bade, s, rang, room, u = 1, kiska = null, yaad = {}) {      // ``kiska``: his own face, shown large beside his words where he himself is small; ``yaad``: on which side of him they were written, for they stay there as long as they can
+    const k = 1 / o.k, h = 16.5 * k * (o.bada || 1), L = lines(c, s, o.W < 620 ? 20 : 25), mukh = kiska ? h * 3.3 : 0, w = L.w * h + h * 1.5 + mukh, H = Math.max(L.out.length * h * 1.12 + h * .8, kiska ? h * 3 : 0), X0 = o.x - o.W / 2 * k + w / 2 + 6 * k, X1 = o.x + o.W / 2 * k - w / 2 - 6 * k, Y0 = o.y - o.H / 2 * k + H / 2 + 6 * k, Y1 = o.y + o.H / 2 * k - H / 2 - 6 * k;
     if (x < X0 - w * .8 || x > X1 + w * .8) return null;
     const tail = 13 * k, tries = [[0, -1], [.5, -1], [-.5, -1], [1.1, -.35], [-1.1, -.35], [0, 1], [.5, 1], [-.5, 1]].map(([a, b]) => [Math.max(X0, Math.min(X1, x + a * (w * .62 + bade[0]))), Math.max(Y0, Math.min(Y1, y + b * (H / 2 + tail + bade[1])))]);
     const dhak = ([X, Y]) => (room || []).reduce((n, b) => n + Math.max(0, Math.min(X + w / 2, b[0] + b[2] / 2) - Math.max(X - w / 2, b[0] - b[2] / 2)) * Math.max(0, Math.min(Y + H / 2, b[1] + (b[3] || h) / 2) - Math.max(Y - H / 2, b[1] - (b[3] || h) / 2)), Math.max(0, w / 2 - Math.abs(X - x)) * Math.max(0, H / 2 + bade[1] * .8 - Math.abs(Y - y)) * 1.6);
-    let best = tries[0], d = 1e18; tries.forEach((q, i) => { const v = dhak(q) + i * h * h * .3; if (v < d - 1e-6) { d = v; best = q; } }); const [X, Y] = best;
+    let n = 0, d = 1e18; const kimat = tries.map((q, i) => dhak(q) + i * h * h * .3); kimat.forEach((v, i) => { if (v < d - 1e-6) { d = v; n = i; } }); if (yaad.taraf != null && kimat[yaad.taraf] < d + w * H * .45) n = yaad.taraf; yaad.taraf = n; const [X, Y] = tries[n];
     c.save(); const z = ease(u); c.translate(x + (X - x) * z, y + (Y - y) * z); c.scale(.4 + .6 * z, .4 + .6 * z); c.globalAlpha = kas(u * 2);
     const dx = x - X, dy = y - Y, up = Math.abs(dy) * w > Math.abs(dx) * H, r = h * .62; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, r);
     c.shadowColor = 'rgba(6,18,30,.35)'; c.shadowBlur = 12; c.shadowOffsetY = 3; c.fillStyle = '#fffdf6'; c.fill(); c.shadowColor = 'transparent'; c.lineWidth = 3 * k; c.strokeStyle = rang; c.stroke();
     const px = up ? Math.max(-w / 2 + r + h * .3, Math.min(w / 2 - r - h * .3, dx * .5)) : Math.sign(dx) * w / 2, py = up ? Math.sign(dy) * H / 2 : Math.max(-H / 2 + r, Math.min(H / 2 - r, dy * .5)), t = h * .34, q = [px + (up ? (dx - px) * .35 : Math.sign(dx) * tail), py + (up ? Math.sign(dy) * tail : (dy - py) * .35)];
     c.fillStyle = '#fffdf6'; c.beginPath(); up ? (c.moveTo(px - t, py), c.lineTo(...q), c.lineTo(px + t, py)) : (c.moveTo(px, py - t), c.lineTo(...q), c.lineTo(px, py + t)); c.stroke(); c.fill(); c.fillRect(up ? px - t + 1.5 * k : px - Math.sign(dx) * 3 * k - (dx < 0 ? 0 : 0) - 1.6 * k, up ? py - Math.sign(dy) * 3 * k - 1.6 * k : py - t + 1.5 * k, up ? 2 * t - 3 * k : 3.2 * k, up ? 3.2 * k : 2 * t - 3 * k);
-    c.fillStyle = '#15293c'; c.font = `800 ${h}px "Baloo 2",Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; L.out.forEach((s, i) => c.fillText(s, 0, (i - (L.out.length - 1) / 2) * h * 1.12 + h * .06)); c.restore();
+    c.fillStyle = '#15293c'; c.font = `800 ${h}px "Baloo 2",Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; L.out.forEach((s, i) => c.fillText(s, mukh / 2 - h * .1, (i - (L.out.length - 1) / 2) * h * 1.12 + h * .06));
+    if (kiska) { const m = h * 3.5, mw = m * kiska.w / kiska.h, X_ = -w / 2 + mukh / 2 + h * .15; c.save(); c.beginPath(); c.roundRect(-w / 2 + 1.5 * k, -H / 2 - h * 1.4, mukh + h * .2, H + h * 1.4 - 1.5 * k, r); c.clip(); c.drawImage(kiska.im, X_ - mw / 2, H / 2 - m, mw, m); c.restore(); } c.restore();
     const box = [X, Y, w, H]; if (room) room.push(box); return box;
   }
 
@@ -194,12 +202,31 @@ window.JAAN = PACK => {
     return e && t < e.t1 + .9 ? {bhaav: 'khush', kaho: b.diya, se: e.t1} : {bhaav: 'aam'};
   }
 
+  // the same of one that carries (a cart and he who drives it, or one on foot): loaded, on its way, giving, coming back empty, or standing
+  function haalGaadi(K, h, i, t, band, chup) {
+    const b = h.boli || {}, v = K.gaadiPar(h.id, i, t), e = v.e, s = e ? t - e.t0 : 0; if (band) return {bhaav: 'udaas', kaho: b.band, se: K.run.band_se};
+    if (e && e.k === 'jaana') return {bhaav: 'khush', kaho: s < 3 ? b.jaana : null, se: e.t0};
+    if (e && e.k === 'lautna') return {bhaav: 'aam', kaho: s > .8 && s < 3.6 ? b.lautna : null, se: e.t0 + .8};
+    if (e && (e.k === 'laad' || e.k === 'utaar')) return {bhaav: v.u > .6 ? 'khush' : 'aam', kaho: e.seat ? null : e.k === 'laad' ? v.u > .5 ? b.liya : null : s < 2.6 ? b.diya : null, se: e.t0};
+    const r = v.q ? null : K.ruk(h.id, t, i); if (!r) return {bhaav: 'aam'}; if (chup) return {bhaav: 'aam'};
+    const der = t - Math.max(r.a, v.se || 0), why = (r.why || [])[0], said = why && (b[why[0] === 'bhara' ? 'bhara' : 'khaali'] || {})[why[1]]; return {bhaav: der < 1 ? 'aam' : der < 1.8 ? 'hairan' : der > 9 ? 'udaas' : 'pareshan', kaho: der > 1.2 ? said : null, se: r.a, dukh: true};
+  }
+
+  // ---- one at a time speaks: he whose turn it is, or the one who has just begun to wait; and he is let finish. ``sab``: [{id, f, kaho, se, nag: [...], dikhe()}]
+  const BOLE = 1.7;
+  function bolnewala() {
+    let ab = null; return {chup() { ab = null; }, chuno(K, o, sab, now) {
+      let q = sab.filter(x => x.kaho && x.dikhe()); if (o.nag && o.nag.size) { const m = q.filter(x => (x.nag || []).some(n => n != null && (o.nag.has(n) || o.nag.has(+n)))); if (m.length) q = m; } if (o.kiski) q = q.filter(x => o.kiski.includes(x.f)); q.sort((a, b) => b.se - a.se);
+      if (ab && (ab.K !== K || now < ab.a || o.kiski && !o.kiski.includes(ab.f) || !sab.some(x => x.id === ab.id && x.dikhe()) || !sab.some(x => x.id === ab.id && x.kaho) && now - ab.a > .9)) ab = null;
+      if (q.length && (!ab || now - ab.a > BOLE)) { const p = q[0]; if (!ab || ab.id !== p.id || ab.kaho !== p.kaho) ab = {id: p.id, f: p.f, kaho: p.kaho, a: now, K}; } return ab; }};
+  }
+
   // ---- sounds, made on the spot. They begin with the first touch, and can be shut
   let AC = null, chup = false; const awaaz = {
     chalu() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } }, get band() { return chup; }, set band(v) { chup = v; },
     sur(f, d, kism = 'sine', g = .09, f1 = f, se = 0) { if (!AC || chup || AC.state !== 'running') return; const t = AC.currentTime + se, o = AC.createOscillator(), a = AC.createGain(); o.type = kism; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .012); a.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(a).connect(AC.destination); o.start(t); o.stop(t + d + .05); },
     shor(d, g = .1, f = 1200, se = 0) { if (!AC || chup || AC.state !== 'running') return; const n = Math.floor(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(), q = AC.createBiquadFilter(), a = AC.createGain(); s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; a.gain.value = g; s.connect(q).connect(a).connect(AC.destination); s.start(AC.currentTime + se); },
-    baja(k) { const A = awaaz; ({liya: () => A.sur(520, .11, 'sine', .06, 760), diya: () => A.sur(700, .12, 'sine', .05, 420), toot: () => { A.shor(.14, .16, 2400); A.sur(240, .12, 'triangle', .06, 90); }, bana: () => { A.sur(660, .14, 'sine', .07); A.sur(990, .22, 'sine', .06, 990, .09); }, ruka: () => { A.sur(220, .3, 'triangle', .09, 120); }, kiran: () => A.sur(300, .35, 'sine', .035, 1500),
+    baja(k) { const A = awaaz; ({liya: () => A.sur(520, .11, 'sine', .06, 760), diya: () => A.sur(700, .12, 'sine', .05, 420), toot: () => { A.shor(.14, .16, 2400); A.sur(240, .12, 'triangle', .06, 90); }, bana: () => { A.sur(660, .14, 'sine', .07); A.sur(990, .22, 'sine', .06, 990, .09); }, ruka: () => { A.sur(220, .3, 'triangle', .09, 120); }, motor: () => { A.sur(62, .7, 'sawtooth', .05, 118); A.shor(.5, .05, 180); }, ghanti: () => [0, .16, .34].forEach(s => A.sur(1480, .22, 'sine', .03, 1470, s)), kiran: () => A.sur(300, .35, 'sine', .035, 1500),
       dhap: () => { A.shor(.12, .22, 260); A.sur(110, .14, 'sine', .12, 60); }, sahi: () => [523, 659, 784, 1047].forEach((f, i) => A.sur(f, .22, 'triangle', .08, f, i * .09)), galat: () => { A.sur(330, .22, 'triangle', .09, 300); A.sur(247, .4, 'triangle', .09, 200, .2); }, hathauda: () => { A.shor(.09, .4, 900); A.sur(180, .1, 'square', .05, 90); }, tap: () => A.sur(440, .05, 'sine', .04, 520)}[k] || (() => {}))(); }
   };
 
@@ -214,5 +241,5 @@ window.JAAN = PACK => {
       x.fillStyle = '#d99a68'; x.strokeStyle = '#8f5d38'; x.lineWidth = 3; x.beginPath(); x.ellipse(112, 98, 48, 54, 0, 0, TAU); x.fill(); x.stroke(); x.fillStyle = '#f4f1ea'; x.strokeStyle = '#c9c2b4'; for (const [X, Y, r] of [[112, 42, 30], [80, 50, 24], [144, 50, 24], [60, 76, 19], [164, 76, 19], [55, 104, 16], [169, 104, 16], [57, 130, 14], [167, 130, 14]]) { x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.stroke(); }
       chehra(x, 112, 92, 1.12, ok ? 'khush' : s < .3 ? 'aam' : 'udaas', s, 2); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#7a4a22'; x.beginPath(); x.roundRect(176, 208, 76, 16, 6); x.fill(); x.save(); x.translate(262, 150); x.rotate(-g - .2); x.fillStyle = '#a5672f'; x.fillRect(-58, -5, 76, 10); x.fillStyle = '#7a4a22'; x.beginPath(); x.roundRect(-84, -24, 34, 48, 6); x.fill(); x.fillStyle = '#e4b04a'; x.fillRect(-73, -24, 6, 48); x.restore(); requestAnimationFrame(frame); }; requestAnimationFrame(frame);
   }
-  return {anu, kit, naap, cheez: cheez0, badle, chamak, suraj, kiran, chehra, bolo, haal, awaaz, faisla, likho, ease, mix};
+  return window.JAAN.ek = {PACK, anu, kit, naap, cheez: cheez0, badle, chamak, suraj, kiran, chehra, bolo, haal, haalGaadi, bolnewala, awaaz, faisla, likho, ease, mix};
 };

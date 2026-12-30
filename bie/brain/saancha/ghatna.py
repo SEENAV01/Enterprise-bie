@@ -33,6 +33,8 @@ BANANA = (3.1, 0.4)                             # s that a machine takes which i
 LAANA = 1.6                                     # s in which a person brings what he takes to where he works
 AARAM = 0.3                                     # and comes back from where he put a thing down
 LE_JAANA = 1.4                                  # and where it can be seen with bare eyes, someone walks there with it
+WAPAS = 1.1                                     # and goes back for the next: seen with bare eyes, nobody leaps from the counter to the heap
+UTHANA = (3.0, 1.4)                             # s, at the least, in which a man takes a sack up, carries it a few steps in his arms and lays it on a cart; and in which one on foot takes a bag (Navin, 30 December 2026: "yeh bori hatho se real admi ki tarah uthate dikhte")
 DHEERE = 1.12                                   # a maker is so much slower than who takes from it: a store is not full before anything is wrong
 AUR = 1.4                                       # s till a store that never ends shows its next one
 DIKHE = 12                                      # as many of a kind are kept where nobody takes them on: the older ones have been used
@@ -81,7 +83,7 @@ def se_parchi(p: dict) -> dict:
                 row["mashine"] = {"banta": str(h["mashine"].get("banta") or "packet"), "kitne": int(h["mashine"].get("kitne") or 6), "se": str(h["mashine"].get("se") or "")}
         if h.get("gaadi"):
             g = h["gaadi"] if isinstance(h["gaadi"], dict) else {}
-            row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": float(g.get("laad") or 0.8), "rukti": bool(g.get("rukti", True))}
+            row["gaadi"] = {"kitni": int(g.get("kitni") or 2), "bhaar": int(g.get("bhaar") or 2), "chal": float(g.get("chal") or 3.2), "laad": max(float(g.get("laad") or 0.8), UTHANA[h.get("roop") == "paidal"] if p.get("duniya") == "jeeti" else 0.0), "rukti": bool(g.get("rukti", True))}
             row["gaadi"]["aage"] = round(min(AAGE[1], max(AAGE[0], 0.5 * row["gaadi"]["chal"])), 2)
         hisse.append(row)
     by = {h["naam"]: h["id"] for h in hisse}
@@ -93,7 +95,7 @@ def se_parchi(p: dict) -> dict:
     for row in hisse:
         row["der"] = round(min(DER[1], max(DER[0], TURN * top / even[row["id"]] * DHEERE ** late[row["id"]])) / DT) * DT if row["id"] in even else TURN
         if row.get("dena") and row["leta"] and row["deta"] and not row.get("mashine"):
-            row["der"] = max(row["der"], round((LAANA + sum(row["deta"].values()) * (row["dena"] + AARAM)) / DT) * DT)
+            row["der"] = max(row["der"], round((LAANA + sum(row["deta"].values()) * (row["dena"] + AARAM) + WAPAS) / DT) * DT)
         if row.get("mashine"):
             row["der"] = max(row["der"], round((1.3 + BANANA[0] + BANANA[1] * row["mashine"]["kitne"]) / DT) * DT)
             for g in (g for g in hisse if g.get("gaadi") and any(k in row["leta"] for k in g["deta"])):      # the carts that feed it take as long as it needs for what they bring: no queue before anything is wrong
@@ -333,6 +335,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             left = [[nag, k, n] for nag, n, k in took]
             whole, hands = tick(slow(h, h["der"])), []
             ek = tick(slow(h, h["dena"] + AARAM)) if h.get("dena") and not h.get("mashine") else 0      # one pair of hands: it puts away one thing after another, and takes up the next only then
+            ghar = tick(slow(h, WAPAS)) if ek and h["leta"] else 0          # and after the last of them there is time for the way back
             baaki = sum(h["deta"].values())
             for k, n in h["deta"].items():
                 for j in range(n):
@@ -340,7 +343,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                     if same:
                         left.remove(same)
                     baaki -= 1
-                    hands.append([i + (whole - ek * (baaki + 1) if ek else max(1, round(whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
+                    hands.append([i + (whole - ghar - ek * (baaki + 1) if ek else max(1, round(whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
             e = {"k": "kaam", "f": f, "t0": i * DT, "t1": None, "liya": [[nag, k, n] for nag, n, k in took], "bana": [[nag, k, round(at * DT, 2)] for at, nag, k in hands]}
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0}
