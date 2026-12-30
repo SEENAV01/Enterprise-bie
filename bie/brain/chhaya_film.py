@@ -1206,6 +1206,26 @@ class Writer:
         self.shot_pins: list = []          # the names standing on the shot's picture, kept in the camera's view
         uses = [r for r in self.rows if {"niyam", "misaal"} & set(self.kaam(r)) and not self.is_last(r)]
         self.use_n = int(uses[-1].get("n") or 0) if uses else 0
+        self.khade_karo()
+
+    def khade_karo(self) -> None:
+        """A road that starts or ends at a thing of BIE's kit which the picture, rightly, does not paint ("NADPH → COOH sira"): the thing stands on plain ground of that picture, on the free spot nearest to the other end of its road. Until
+        31 December 2026 such a line had no road at all (three lines of 11.7.2's five films)."""
+        for row in self.rows:
+            key = norm(row.get("duniya"))
+            world = self.worlds.get(key)
+            free = [p for p in (world or {}).get("clear") or [] if isinstance(p, list) and len(p) == 2]
+            for stretch in re.split(r"[;|]", str(row.get("raasta") or "")) if free else []:
+                stops = [re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", n).strip() for n in re.split(r"→|->", re.sub(r"^[\w ]{1,16}:\s*", "", stretch.strip()))]
+                stops = [n for n in stops if n]
+                there = [p for n in stops for p in find(world, n)[:1]]
+                for n in stops if len(stops) > 1 and there else []:
+                    if not actor(n) or OUTWARD.match(n) or find(world, n):
+                        continue
+                    taken = [q for v in (world.get("at") or {}).values() for q in points_of(v)]
+                    spots = [p for p in free if all(math.hypot(p[0] - q[0], p[1] - q[1]) >= 8 for q in taken) and p[1] <= 80]
+                    if spots:
+                        world = self.worlds[key] = dict(world, at={**(world.get("at") or {}), n: min(spots, key=lambda p: math.hypot(p[0] - there[0][0], p[1] - there[0][1]))})
 
     def world(self, name) -> dict:
         self.here = str(name or "")

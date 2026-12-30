@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import re
 
-from .chhaya_film import APNI, measuring, needs, norm
+from .chhaya_film import APNI, Writer, actor, measuring, needs, norm
 
 SCHEMA = "bie.chitra-suchi/1"
 SABSE = 24                                       # pictures of one heading at the most
 PEHCHAAN = re.compile(r"[^a-z0-9]+")
+SHABD = re.compile(r"(?i)^(?:kam|zyada|phir|wapas)(?:\s+wali\s+taraf)?$|\bteer\b|\bnishaan\b")      # what stands in a form's list and is a word or a sign: BIE's own to draw
 
 POOCHHO = """You are BIE's writer. The form of what is to be seen in the films of heading {title} is written. Below are the {kitne} worlds of it that need a picture, each with what the picture must hold (over all the films of the
 heading: one picture serves them all). Write the order for each. An image model draws it from your words alone; BIE's code then moves things in it, lights them and writes every word. Open no other file.
@@ -21,9 +22,9 @@ heading: one picture serves them all). Write the order for each. An image model 
 HOW A PICTURE IS ORDERED
 - English, 60 to 160 words, 16:9. What is seen, from where, the light; then where each name of its list stands, in percent of the width and height ("the shop's counter in the middle at 50 % across and 60 % down"), each clearly
   apart, whole and in view. A name that is hidden or left out cannot be shown later. A name that says what is done there is the place where it is done.
-- No text, letters, numbers, labels, arrows or logos in any picture. The lists were made by code from the lines and hold more than a picture can: an arrow, a count, a card, a cross, a word ("more", "less"), a stage of a process that
-  has no place of its own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke".
-- The small things that move (a molecule, an ion, an electron, a coin, a bead) are BIE's own too and are not painted where they start; also "bie_ke". Nothing stands in front of a thing that acts ("acts": it is cut out and moved).
+- No text, letters, numbers, labels, arrows or logos in any picture. "holds" was made by code from the lines and may still name what a picture cannot hold: a count, a card, a cross, a word, a stage of a process that has no place of its
+  own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke". So with every molecule, ion and electron that moves.
+- What "acts" is cut out of the picture and moved, and BIE has no drawing of it: it is always painted, whole, by itself, with plain ground all round it, at the place where it is before it moves; nothing stands in front of it.
 - A world of molecules, membranes, organelles, cells: a photoreal structural-biology cutaway, each part in its true shape and its own colour, matte natural surfaces, soft light; never a model, a toy, a museum piece, glossy or simple
   shapes. A closer look into another world shows that one thing of it, large.
 - An everyday place, a story, an analogy: the real thing at its real size in a real place, as a photograph ("photoreal photograph of ..."); what goes on inside a thing in an analogy may be cut open like a clean museum cutaway. People
@@ -37,33 +38,58 @@ THE WORLDS:
 {duniya}
 
 Write {work}/chitra.json: {{"pictures": [{{"world": "<the world, as written here>", "prompt": "<the order>", "kahan": {{"<a name of its list>": "<what it is in this picture and where, 4 to 12 English words>"}}, "bie_ke": ["<a name of its
-list that is not painted>"]}}]}}, one for each world. Every name of its "holds" and "acts" stands in one of the two, written as here. When a world cannot be a picture at all (it is only a table, a sum, beads that are counted, a sheet of
+list that is not painted>"]}}]}}, one for each world. Every name of its "holds" stands in one of the two, every name of its "acts" in "kahan", written as here. When a world cannot be a picture at all (it is only a table, a sum, beads that are counted, a sheet of
 paper with writing), give {{"world": "...", "nahi": "<why, a few words>"}}. Then reply DONE."""
 PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, change nothing else, then reply DONE:
 {problems}"""
 
 
+KOI_NAHI = ("kan", "anu", "koshika", "dharti", "antariksh", "abstract")      # the sizes of world in which nobody stands
+
+
+def sab_kuchh(shadow: dict, lines: list) -> dict:
+    """What the worlds of a form need, read twice: once with no picture, as ``needs`` does, and once more as if every name of that first list had its place. A line asks for some things only then: that the purse of coins in the shop is to
+    be a thing of its own, which can be taken and put, was asked for only once the picture was there, too late ("its road is drawn": 11.7.2, 31 December 2026)."""
+    want = needs(shadow, lines)["worlds"]
+    for _ in range(3):
+        grid = lambda names: {n: [10 + (i * 37) % 80, 15 + (i * 23) % 65] for i, n in enumerate(names)}
+        w = Writer(shadow, {"worlds": {k: {"picture": "p", "type": "cutaway", "at": grid(dict.fromkeys([*x["names"], *x["parts"]])), "clear": [[50, 8]]} for k, x in want.items()}}, lines)
+        w.shots()
+        more = {k: {key: [x for x in (w.wants.get(k) or {}).get(key) or [] if x and norm(x) not in {norm(y) for y in want[k][key]}] for key in ("names", "parts")} for k in want}
+        if not any(x for row in more.values() for x in row.values()):
+            break
+        want = {k: {**x, **{key: [*x[key], *more[k][key]] for key in ("names", "parts")}} for k, x in want.items()}
+    return want
+
+
 def maang(films: dict) -> dict:
-    """{world: {"films", "names", "parts", "people", "levels", "air", "flow", "dive_from", "turn_after", "jagah", "bol": some of its lines}} over the films of a heading. ``films``: {film: (its chhaya with the lines that a game or the
+    """{world: {"films", "names", "parts", "people", "levels", "air", "flow", "dive_from", "turn_after", "jagah", "bol": some of its lines, "apna": the names that BIE draws itself}} over the films of a heading. ``films``: {film: (its chhaya with the lines that a game or the
     photo look shows moved to their own worlds, [{"roman"}])}."""
     out: dict = {}
     for film, (shadow, lines) in films.items():
-        got = needs(shadow, lines)["worlds"]
+        got = sab_kuchh(shadow, lines)
         own = {norm(x) for x in measuring(shadow)}
         rows = {norm(d.get("naam")): d for d in shadow.get("duniya") or []}
         for world, need in got.items():
             if norm(world) in own or str(world).startswith(APNI):
                 continue
             to = next((w for w in out if norm(w) == norm(world)), world)
-            row = out.setdefault(to, {"films": [], "names": [], "parts": [], "people": False, "levels": False, "air": False, "flow": "", "dive_from": "", "turn_after": "", "jagah": "", "bol": []})
+            row = out.setdefault(to, {"films": [], "names": [], "parts": [], "people": False, "levels": False, "air": False, "flow": "", "dive_from": "", "turn_after": "", "jagah": "", "bol": [], "apna": [], "_jagahen": []})
             row["films"].append(film)
             for key in ("names", "parts"):
                 row[key] += [x for x in need.get(key) or [] if norm(x) not in {norm(y) for y in row[key]}]
             for key in ("people", "levels", "air", "flow", "dive_from", "turn_after"):
                 row[key] = row[key] or need.get(key) or row[key]
             here = rows.get(norm(world)) or {}
+            row["people"] = row["people"] and str(here.get("scale")) not in KOI_NAHI
+            row["_jagahen"] += [norm(x) for x in here.get("jagahen") or []]
             row["jagah"] = row["jagah"] or "; ".join(x for x in (", ".join(map(str, here.get("jagahen") or [])), str(here.get("cheezon_ki_jagah") or ""), str(here.get("misaal_ka_mel") or "")) if x)
             row["bol"] += [str(lines[int(r["n"]) - 1]["roman"]) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) and 0 < int(r.get("n") or 0) <= len(lines)]
+    for world, row in out.items():                                    # what code knows to be BIE's own: a molecule of its kit, a word, a sign, another world; a place the form itself names in this world is none of these
+        places, others = set(row.pop("_jagahen")), {norm(w) for w in out if w != world}
+        apna = lambda n: norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
+        row["apna"] = list(dict.fromkeys(n for n in [*row["names"], *row["parts"]] if apna(n)))
+        row["names"], row["parts"] = [n for n in row["names"] if not apna(n)], [n for n in row["parts"] if not apna(n)]
     return out
 
 
@@ -83,7 +109,7 @@ def poochho(want: dict, kosh: list, title: str, work, bani=()) -> str:
     rows = []
     for world, w in want.items():
         more = [f"  holds: {', '.join(w['names']) or 'nothing by name'}"]
-        for key, said in (("parts", "acts"), ("flow", "goes on behind the lines"), ("dive_from", "is a closer look into"), ("jagah", "how it lies")):
+        for key, said in (("parts", "acts"), ("apna", "BIE draws itself, never painted"), ("flow", "goes on behind the lines"), ("dive_from", "is a closer look into"), ("jagah", "how it lies")):
             if w[key]:
                 more.append(f"  {said}: {', '.join(w[key]) if isinstance(w[key], list) else w[key]}")
         if w["people"]:
@@ -125,11 +151,14 @@ def parkho(got, want: dict) -> tuple:
         lost = [x for x in asked if norm(x) not in said and norm(x) not in apne]
         if lost:
             bad.append(f"{world}: in neither of its two lists: {', '.join(lost)}")
+        unpainted = [x for x in want[world]["parts"] if norm(x) in apne]
+        if unpainted:
+            bad.append(f"{world}: {', '.join(unpainted)} acts, so it is painted: BIE has no drawing of it")
         if not any(said.get(norm(x)) for x in asked):
             bad.append(f"{world}: nothing of its list is in the picture")
             continue
         here = lambda names: [x for x in names if said.get(norm(x))]
-        out["pictures"].append({"id": pid(world, {p["id"] for p in out["pictures"]}), "world": world, "prompt": prompt, "films": want[world]["films"], "bie_ke": [x for x in asked if not said.get(norm(x))],
+        out["pictures"].append({"id": pid(world, {p["id"] for p in out["pictures"]}), "world": world, "prompt": prompt, "films": want[world]["films"], "bie_ke": [*(want[world].get("apna") or []), *[x for x in asked if not said.get(norm(x))]],
                                 "need": {**{k: want[world][k] for k in ("people", "levels", "air", "flow", "dive_from", "turn_after")}, "names": here(want[world]["names"]), "parts": here(want[world]["parts"]),
                                          "kahan": {x: said[norm(x)] for x in here(asked)}}})
     bad += [f"{w}: not ordered" for w in want if w not in seen]
