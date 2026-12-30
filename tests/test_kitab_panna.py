@@ -347,5 +347,63 @@ class StepsRunAsOne(unittest.TestCase):
             browser.close()
 
 
+class AFilmBringsItsNotes(unittest.TestCase):
+    """The film stage makes the notes' page beside the film (30 December 2026): the film's form, its pictures and the boxes of its lines' form are all there, and nothing is asked. Our light meter, with a swing between."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tests.test_ghatna_kahani import LINES, NAKSHA, PARCHI
+        said = lambda rows: [{"roman": x["bol"]} for x in rows]
+        chain = lambda sid, a, b: {"id": sid, "place": "Dhaara: Roshni se current", "sentences": said(LINES[a:b]), "visual": {"type": "photo"},
+                                   "ghatna": {"parchi": PARCHI, "world": NAKSHA, "point": "p1", "pal": [x["pal"] for x in LINES[a:b]], "points": ["p1"] * (b - a), "ns": [], "seekha": {}}}
+        cls.film = {"shots": [chain("S1", 0, 5), {"id": "S2", "place": "Jhoola", "title": "Jhoola", "visual": {"type": "photo"}, "sentences": [{"roman": "Jhoole ko dekho: neeche aakar woh phir upar jaata hai."}]}, chain("S3", 5, 9)]}
+        cls.maps = {"worlds": {"Jhoola": {"picture": "jhoola", "at": {"Jhoola": [50, 40], "Raasta": [[20, 30], [50, 70], [80, 30]]}}}}
+        cls.soch = {"films": {"f1": {"baatein": [{"point": "p1", "notes": [{"khaana": "seedhi baat", "kya": "Collector excited electron ko le leta hai."}, {"khaana": "kadam", "kya": "Plate ka electron excite → collector use leta hai → plate ki jagah khaali."}],
+                                                  "kyun": [{"n": 6, "baat": "Neeche aakar bhi speed bachi rehti hai."}, {"n": 9, "baat": "Yahi electron laut kar plate bharta hai."}], "galat": []}]}}}
+
+    def uri(self, shot):
+        return "data:image/jpeg;base64," + ("SlVMQQ==" if shot["id"] == "S2" else "UExBVEU=")
+
+    def test_each_line_of_the_film_is_known_by_its_own_number(self):
+        html, said = kp.film_ka(self.film, self.soch, "f1", self.uri, heading="2.1 Roshni", maps=self.maps)
+        data = json.loads(html.split('<script type="application/json" id="data">')[1].split("</script>")[0].replace("\\u003c", "<"))
+        by = {q["text"]: q["drishya"] for r in data["panna"]["rows"] for q in r["lines"]}
+        self.assertEqual(by["Neeche aakar bhi speed bachi rehti hai."], "jhoola")            # line 6 is the swing's
+        self.assertEqual(by["Yahi electron laut kar plate bharta hai."], "g:9")                # and what comes after it keeps the film's own count
+        self.assertEqual([d["id"] for d in data["panna"]["drishya"]], [*(f"g:{n}" for n in range(1, 6)), "jhoola", *(f"g:{n}" for n in range(7, 11))])
+        self.assertEqual(data["panna"]["rows"][0]["lines"][0]["text"], "Is khaali jagah ko kaun bharta hoga?")      # what the film asks is what the page is about
+        self.assertEqual((said["kadam"], said["kami"]), (1, []))
+        self.assertGreaterEqual(said["chhune"], 1)
+        self.assertIn("SlVMQQ==", html)
+
+    def test_a_way_on_a_picture_has_the_box_of_its_points(self):
+        way = next(h for h in kp.hisse_of_map(self.maps["worlds"]["Jhoola"]) if h["naam"] == "Raasta")
+        self.assertEqual(way["box"], [18, 27, 82, 73])
+
+    def test_a_film_whose_form_holds_no_notes_says_so(self):
+        with self.assertRaisesRegex(kp.PannaError, "no notes"):
+            kp.film_ka(self.film, {"films": {}}, "f1", self.uri)
+
+    def test_the_job_lays_it_beside_the_film_and_is_not_stopped_by_it(self):
+        import vm_claude_film as vf
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            work, out = Path(tmp) / "work", Path(tmp) / "out"
+            (work / "pictures").mkdir(parents=True)
+            out.mkdir()
+            for name in ("dhaara-1", "jhoola"):
+                Image.new("RGB", (160, 90), (120, 140, 130)).save(work / "pictures" / f"{name}.png")
+            (work / "film.json").write_text(json.dumps(self.film), encoding="utf-8")
+            (work / "maps.json").write_text(json.dumps(self.maps), encoding="utf-8")
+            (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {"S2": "jhoola"}}), encoding="utf-8")
+            plan = {"khel": [{"id": "dhaara-1"}], "shots": {"Dhaara: Roshni se current": {"id": "dhaara-1"}}, "soch": self.soch}
+            (work / "dhaara.json").write_text(json.dumps(plan), encoding="utf-8")
+            said = vf.notes_page(work, out, {"heading": {"section": "2.1", "title": "Roshni"}}, "f1")
+            self.assertEqual(said.get("kadam"), 1, said)
+            self.assertIn("2.1 Roshni", (out / "panna.html").read_text(encoding="utf-8"))
+            (work / "dhaara.json").write_text(json.dumps({**plan, "soch": {"films": {}}}), encoding="utf-8")
+            self.assertIn("no notes", vf.notes_page(work, out, {}, "f1")["nahi"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -73,25 +73,33 @@ def drishya_film(film: dict, pictures: dict, hisse: dict) -> list:
     """The moments of a film of pictures: one for each picture, with every line spoken over it and the parts named in it.
     ``pictures``: {shot: picture's name}; ``hisse``: {picture: [{"naam", "box" or "at", "aur": other names, "insaan": a person,
     who is named and not lit}]}."""
-    out, by = [], {}
+    out, by, n = [], {}, 0
     for shot in film.get("shots") or []:
+        numbers, n = [(n + j + 1, q["roman"]) for j, q in enumerate(shot.get("sentences") or []) if q.get("roman")], n + len(shot.get("sentences") or [])      # the lines of the film by their numbers: the writer's notes name them so
         name = pictures.get(shot["id"]) or pictures.get((shot.get("visual") or {}).get("same_as") or "")
         if not name:
             continue
         if name not in by:
-            by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
+            by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "ns": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
             for h in hisse.get(name) or []:
                 box = h.get("box") or [h["at"][0] - 6, h["at"][1] - 9, h["at"][0] + 6, h["at"][1] + 9]
                 by[name]["hisse"].append({"naam": h["naam"], "box": [round(max(-6, min(106, float(v))), 2) for v in box], "aur": list(h.get("aur") or []), **({"insaan": True} if h.get("insaan") else {})})
             out.append(by[name])
-        by[name]["lines"] += [q["roman"] for q in shot.get("sentences") or [] if q.get("roman")]
+        by[name]["lines"] += [q for _, q in numbers]
+        by[name]["ns"] += [x for x, _ in numbers]
     return out
 
 
 def hisse_of_map(world: dict) -> list:
-    """The parts of a film stage's own map of a picture (``maps.json``): each named place, with its outline's box where one was cut."""
-    areas = world.get("areas") or {}
-    return [{"naam": n, "at": at, **({"box": areas[n]["box"]} if (areas.get(n) or {}).get("box") else {})} for n, at in (world.get("at") or {}).items()]
+    """The parts of a film stage's own map of a picture (``maps.json``): each named place, with its outline's box where one was cut, or the box of its points where it is a way (a rail, a slope)."""
+    areas, out = world.get("areas") or {}, []
+    for n, at in (world.get("at") or {}).items():
+        box = (areas.get(n) or {}).get("box")
+        if at and isinstance(at[0], (list, tuple)):
+            xs, ys = [q[0] for q in at], [q[1] for q in at]
+            at, box = [sum(xs) / len(xs), sum(ys) / len(ys)], box or [min(xs) - 2, min(ys) - 3, max(xs) + 2, max(ys) + 3]
+        out.append({"naam": n, "at": at, **({"box": box} if box else {})})
+    return out
 
 
 def drishya_soch(films: list, points: dict | None = None) -> list:
@@ -369,7 +377,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     idf, now, rows = tol([t for d in drishya for t in d["lines"]] + texts), drishya[0]["id"], []
 
     def its(n):
-        return next((d["id"] for d in drishya if d["kind"] == "ghatna" and n is not None and d["id"].endswith(f":{n}")), None)
+        return next((d["id"] for d in drishya if n is not None and (d["kind"] == "ghatna" and d["id"].endswith(f":{n}") or n in d.get("ns", ()))), None)
     sikhaya: dict = {}
     for b in baatein:
         for n, said in [(x.get("n"), x["baat"]) for x in b.get("kyun") or []] + [(x.get("n"), x["sach"]) for x in b.get("galat") or []]:
@@ -396,6 +404,45 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
         for x in b.get("galat") or []:
             add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"])
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
+
+
+def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "") -> tuple:
+    """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
+    ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
+    A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here."""
+    from . import ghatna_film as gf, ghatna_kahani as gkh
+    baatein = ((soch.get("films") or {}).get(film_id) or {}).get("baatein") or []
+    if not any(b.get("notes") for b in baatein):
+        raise PannaError("the form of this film's lines holds no notes")
+    chains, n, order, pics, hisse, data = {}, 0, {}, {}, {}, {}
+    worlds = {str(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
+    for shot in film.get("shots") or []:
+        said, g = shot.get("sentences") or [], shot.get("ghatna")
+        if g:
+            row = chains.setdefault(str(shot.get("place") or shot["id"]), {"g": g, "shot": shot, "lines": [], "seekha": g.get("seekha") or {}})
+            row["lines"] += [{"point": (g.get("points") or [None] * len(said))[j] or g.get("point"), "n": n + j + 1, "bol": str(q["roman"]), "pal": g["pal"][j]} for j, q in enumerate(said)]
+        elif (uri := tasveer(shot)):
+            world = worlds.get(str(shot.get("place") or "")) or {}
+            pics[shot["id"]] = name = str(world.get("picture") or shot["id"])
+            data[name], hisse[name], order[name] = uri, hisse_of_map(world), min(order.get(name, n + 1), n + 1)
+        n += len(said)
+    moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse)], None
+    if chains:
+        row = max(chains.values(), key=lambda x: len(x["lines"]))
+        told = gf.banao(row["g"]["parchi"], row["lines"], seekha=row["seekha"])
+        if told.get("kahani"):
+            naam = str(row["g"]["parchi"].get("naam") or "")
+            moments += [(x["n"], d) for x, d in zip(row["lines"], drishya_ghatna(told, naam))]
+            stage = {"parchi": row["g"]["parchi"], "film": told, "world": row["g"].get("world"), "tasveer": tasveer(row["shot"])}
+    if not moments:
+        raise PannaError("no picture of this film is known to this page")
+    drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
+    lines = [str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]
+    asked = next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), "")
+    asked = re.split(r"[:;]\s+", asked)[-1].strip()                  # "Stop, think first: who fills this place?": what is asked is the page's own question
+    p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=asked[:1].upper() + asked[1:] or heading))
+    said = {"vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
+    return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note), said
 
 
 def shuru(p: dict) -> dict:

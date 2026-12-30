@@ -1350,6 +1350,33 @@ def lay_things(work: Path) -> dict:
     return {"worlds": laid, **({"refused": refused} if refused else {})}
 
 
+def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str = "") -> dict:
+    """The film's notes as a page of the Living Book (``kitab_panna.film_ka``), beside the film: from the film's own form, its own pictures and the boxes the form of its lines already holds. No AI is asked. Returns what the
+    summary says of it; what stands in its way is said there and never stops the run."""
+    import base64
+    from bie.brain import dhaara_shot, kitab_panna
+    try:
+        film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+        plan = json.loads((work / "dhaara.json").read_text(encoding="utf-8")) if (work / "dhaara.json").exists() else {}
+        form = plan.get("soch")
+        if not form and source:
+            import vm_studio
+            form = vm_studio.read_json(source, "soch.json")
+        drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+        of = {**(drawn.get("shots") or {}), **dhaara_shot.shot_pictures(film, plan)}
+        maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {}
+
+        def address(shot: dict) -> str:
+            f = work / "pictures" / f"{of.get(str(shot.get('id'))) or ''}.png"
+            return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if f.is_file() else ""
+        head = question.get("heading") or {}
+        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps)
+        (out / "panna.html").write_text(html, encoding="utf-8")
+        return said
+    except Exception as exc:
+        return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
+
+
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     """Frames of every line from the film's MP4: one a second, two a second on lines that move; 640 px wide."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -1840,6 +1867,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # every screen (Navin, 9 December 2026): the same film for a phone held upright, beside it
             if page.with_name("tall.html").is_file():
                 shutil.copyfile(page.with_name("tall.html"), out / "tall.html")
+            if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
+                with timed(summary, "notes page"):
+                    summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file():
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock
