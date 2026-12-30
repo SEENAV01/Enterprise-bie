@@ -50,6 +50,29 @@ HOTA = ("badhta", "ghatta", "utna hi")
 SUPER = {"⁺": 1, "⁻": -1}
 
 
+# What code reads of a slip. A word it does not know was left out in silence, and the world that then ran was not the one meant (Kaam 22's caravan: "most", how much one can carry, was dropped, and 128 of
+# its 132 wins were none).
+KHAANE = {
+    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya",
+    "cheez": "naam nishan rang bahut ling tirchha roop tikta",
+    "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula",
+    "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun",
+    "gaadi": "kitni bhaar rukti laad chal", "mashine": "banta kitne se", "kab": "kya se itna",
+    "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
+}
+KHAANE = {k: frozenset(v.split()) for k, v in KHAANE.items()}
+
+
+def anjaan(p: dict) -> list:
+    """Every word of the slip that nobody reads."""
+    rows = [("the slip", "upar", p), *((f"{w} {n}", w, r) for w in ("cheez", "jagah") for n, r in (p.get(w) or {}).items()),
+            *((f"hissa {h.get('naam')}", "hissa", h) for h in p.get("hisse") or []), *((f"hissa {h.get('naam')}: {w}", w, h.get(w)) for h in p.get("hisse") or [] for w in ("gaadi", "mashine", "kab")),
+            *((f"{w} {i}", w, r) for w in ("sach", "ruke", "raaste") if isinstance(p.get(w), list) for i, r in enumerate(p[w], 1)), ("ginti", "ginti", p.get("ginti"))]
+    return [f"{where}: code does not know {', '.join(map(repr, odd))} and would leave it out in silence, so the world would not be the one you mean; say it with the words of the form ({', '.join(sorted(KHAANE[kind]))}), "
+            "or, when the point hangs on it and no word of the form tells it, do not write a chain for this point"
+            for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind])] if odd]
+
+
 class ParchiError(ValueError):
     """The slip cannot be made into a run, and why, in the slip's own words."""
 
@@ -74,6 +97,7 @@ def dekho(p: dict) -> list:
     things, places, parts = p.get("cheez") or {}, p.get("jagah") or {}, p.get("hisse") or []
     if len(parts) < 2 or not things or not places:
         return ["cheez, jagah and at least two hisse"]
+    out += anjaan(p)
 
     def known(key, where):
         try:

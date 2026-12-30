@@ -138,6 +138,18 @@ for(const film of [false,true]){const K=new Kaal(g.runs[''],g);for(let t=2;t<20;
         from bie.brain import dhaara_drishya as dd
         self.assertTrue(all(dd._andar(poly, x + a * size, y + b * size) for a, b in ((-27, -14), (27, -14), (0, 22), (0, 0))))      # the face is on its body
 
+    def test_his_words_hide_nobodys_face_and_not_the_seat_they_are_said_to(self):
+        """BIE's own game of 11.6.2: "Lo Upar ki seat, electron sambhalo!" was written over that very seat; on a phone lying down most of what was said in 11.6 lay over somebody's face."""
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA
+        _, text = page([RAHAT], [RAHAT_NAKSHA])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch,out=[],s=(a,b)=>Math.max(0,Math.min(a[0]+a[2]/2,b[0]+b[2]/2)-Math.max(a[0]-a[2]/2,b[0]-b[2]/2))*Math.max(0,Math.min(a[1]+a[3]/2,b[1]+b[3]/2)-Math.max(a[1]-a[3]/2,b[1]-b[3]/2))/(b[2]*b[3]);
+M.taiyaar.then(()=>{let now=1;for(const [k,W,H] of [[14,1480,924],[7,800,390]]){const K=new Kaal(g.runs[''],g);for(let t=0;t<K.T;t+=.2){now+=.2;M.draw(ctx,K,t,{now,k,x:50,y:30,W,H,D:1,marks:[],ank:{},bada:1});const q=J.bola();if(q)out.push([W,q.f,Math.max(0,...J.chehre(q.f).map(b=>s(q.box,b)))])}}console.log(JSON.stringify(out))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertEqual({r[0] for r in got}, {1480, 800})
+        self.assertGreater(len(got), 100)
+        self.assertLess(max(r[2] for r in got), 0.5, [r for r in got if r[2] >= 0.5][:3])       # 1.0 before: a whole face
+
     def test_what_someone_has_begun_to_take_up_is_in_his_hands_while_the_child_counts(self):
         """The milk game: "Dairy mein 3 jagah khaali hain", and a can still stood on one of the three, for the man at the machine had that moment begun to take it."""
         _, text = page([DOODH, ANAJ])

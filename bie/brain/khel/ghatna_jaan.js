@@ -171,7 +171,7 @@ window.JAAN = PACK => {
     c.restore();
   }
 
-  // ---- what one says, at his own mouth: over him, or under him or beside him where the words of the page lie. ``room`` is what is taken; its own place is added to it
+  // ---- what one says, at his own mouth: over him, or under him or beside him where the words of the page lie. ``room`` is what is taken ([x, y, w, h], and for a face or a name how much it weighs: half of a small one hidden is as bad as half of a large one); its own place is added to it
   const LINES = {};
   function lines(c, s, max) { const k = s + max; if (LINES[k]) return LINES[k]; const out = ['']; for (const w of s.split(' ')) { const q = out[out.length - 1]; q && (q + ' ' + w).length > max ? out.push(w) : out[out.length - 1] = q ? q + ' ' + w : w; } c.font = '800 100px "Baloo 2",Nunito,sans-serif'; return LINES[k] = {out, w: Math.max(...out.map(x => c.measureText(x).width)) / 100}; }
   if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in LINES) delete LINES[k]; });
@@ -179,7 +179,7 @@ window.JAAN = PACK => {
     const k = 1 / o.k, h = 16.5 * k * (o.bada || 1), L = lines(c, s, o.W < 620 ? 20 : 25), mukh = kiska ? h * 3.3 : 0, w = L.w * h + h * 1.5 + mukh, H = Math.max(L.out.length * h * 1.12 + h * .8, kiska ? h * 3 : 0), X0 = o.x - o.W / 2 * k + w / 2 + 6 * k, X1 = o.x + o.W / 2 * k - w / 2 - 6 * k, Y0 = o.y - o.H / 2 * k + H / 2 + 6 * k, Y1 = o.y + o.H / 2 * k - H / 2 - 6 * k;
     if (x < X0 - w * .8 || x > X1 + w * .8) return null;
     const tail = 13 * k, tries = [[0, -1], [.5, -1], [-.5, -1], [1.1, -.35], [-1.1, -.35], [0, 1], [.5, 1], [-.5, 1]].map(([a, b]) => [Math.max(X0, Math.min(X1, x + a * (w * .62 + bade[0]))), Math.max(Y0, Math.min(Y1, y + b * (H / 2 + tail + bade[1])))]);
-    const dhak = ([X, Y]) => (room || []).reduce((n, b) => n + Math.max(0, Math.min(X + w / 2, b[0] + b[2] / 2) - Math.max(X - w / 2, b[0] - b[2] / 2)) * Math.max(0, Math.min(Y + H / 2, b[1] + (b[3] || h) / 2) - Math.max(Y - H / 2, b[1] - (b[3] || h) / 2)), Math.max(0, w / 2 - Math.abs(X - x)) * Math.max(0, H / 2 + bade[1] * .8 - Math.abs(Y - y)) * 1.6);
+    const apna = [x, y, 2 * bade[1], 2 * bade[1], 1], dhak = ([X, Y]) => [...(room || []), apna].reduce((n, b) => n + Math.max(0, Math.min(X + w / 2, b[0] + b[2] / 2) - Math.max(X - w / 2, b[0] - b[2] / 2)) * Math.max(0, Math.min(Y + H / 2, b[1] + (b[3] || h) / 2) - Math.max(Y - H / 2, b[1] - (b[3] || h) / 2)) * (b[4] ? b[4] * w * H / (b[2] * b[3]) : 1), 0);
     let n = 0, d = 1e18; const kimat = tries.map((q, i) => dhak(q) + i * h * h * .3); kimat.forEach((v, i) => { if (v < d - 1e-6) { d = v; n = i; } }); if (yaad.taraf != null && kimat[yaad.taraf] < d + w * H * .45) n = yaad.taraf; yaad.taraf = n; const [X, Y] = tries[n];
     c.save(); const z = ease(u); c.translate(x + (X - x) * z, y + (Y - y) * z); c.scale(.4 + .6 * z, .4 + .6 * z); c.globalAlpha = kas(u * 2);
     const dx = x - X, dy = y - Y, up = Math.abs(dy) * w > Math.abs(dx) * H, r = h * .62; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, r);

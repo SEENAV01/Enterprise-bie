@@ -139,6 +139,8 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
   refuses the slip when the fewest is not jawab. A how-many point is never a number line: write the chain. When another point has the same chain, write one and the same chain in both slips.
 srot: "<teaching point> line <n>", a line that speaks of that very part or thing, or "kitab: <where>". No rate, no time, no unit: the book gives none, code sets them and never
 writes one. If the chain in your slip does not do what sach and ruke say, something it takes is missing or a carrier has no seat: mend the chain, not the claim.
+Use only the words written here: a word code does not know sends the slip back, for it would be left out and the world would be another than you mean. When the point hangs on something no word here tells
+(what one knows and another does not, who may do what, that nothing may ever run out), write no chain for it.
 EXAMPLE, of no chapter: {example}
 """
 
