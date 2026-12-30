@@ -1,18 +1,23 @@
 """A told world (bie/brain/ghatna_kahani.py): it does what the voice tells, when it tells it, and nothing else. The slip is our own light meter (a metal plate that light takes an electron from), and a
 grain chain; no lesson of BIE's stands here."""
+import base64
 import json
 import shutil
 import subprocess
 import tempfile
 import unittest
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image
 
 from bie.brain import dhaara_parchi as dp
 from bie.brain import ghatna_film as gf
 from bie.brain import ghatna_kahani as gk_
 from bie.brain import ghatna_khel as gk
 from bie.brain.saancha import ghatna
+from tests.test_ghatna import BEEJ
 
 ROOT = Path(__file__).resolve().parents[1]
 # light on a metal plate throws its electron to a collector; a small runner takes it from there to a wire's end, whose electron fills the plate again
@@ -43,6 +48,14 @@ LINES = [line(1, "Yeh photocell hai, jiski plate par abhi roshni nahi hai.", ("p
          line(7, "Ruko, pehle khud socho: is khaali jagah ko kaun bharta hoga?", ("socho", "Plate", "chamakna", None, None, "khaali jagah chamke")),
          line(8, "Aapne socha hoga ki wahi electron ghoom kar wapas aata hai; aao dekhte hain.", ("electron", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye")),
          line(9, "Roshni rahe toh plate baar-baar electron deti hai, aur har baar bhar jaati hai.", ("baar-baar", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar"))]
+
+
+def _box(x, y, w, h):
+    return {"poly": [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], "box": [x, y, x + w, y + h]}
+
+
+NAKSHA = {"picture": "p1", "areas": {"Hawa": _box(0, 0, 100, 20), "Photocell": _box(10, 30, 35, 40), "Plate": _box(14, 40, 8, 20), "Collector": _box(34, 40, 8, 20), "Taar": _box(55, 45, 8, 10), "Ammeter": _box(70, 35, 20, 25)}}
+NAKSHA["at"] = {n: [(a["box"][0] + a["box"][2]) / 2, (a["box"][1] + a["box"][3]) / 2] for n, a in NAKSHA["areas"].items()}
 
 
 class ToldAndNothingElse(unittest.TestCase):
@@ -109,6 +122,14 @@ class ToldAndNothingElse(unittest.TestCase):
         self.assertEqual(len(star["kab"]), 1)
         self.assertEqual(set(star["kab"][0][2]), {"patti", "jaal"})
 
+    def test_what_no_line_has_named_yet_stands_back(self):
+        got = gk_.dikhao(self.k, self.film)["kaha"]
+        first = next(a["kab"] for a in self.film["asks"] if a.get("cheez") == "e⁻")
+        self.assertAlmostEqual(got["e⁻"], first - 0.4, places=1)
+        more = {**PARCHI, "cheez": {**PARCHI["cheez"], "dhool": {"nishan": "", "rang": "white"}}, "jagah": {**PARCHI["jagah"], "mez": {"naam": "Mez", "kahan": "Mez", "hai": {"dhool": 3}}}}
+        film = gf.banao(more, LINES)
+        self.assertNotIn("dhool", gk_.dikhao(film["kahani"], film)["kaha"])
+
     def test_the_eye_holds_still_while_it_happens(self):
         rows = self.film["nazar"]
         for g in self.k.ghatna:
@@ -143,6 +164,73 @@ class AShotGoesOnFromTheOneBefore(unittest.TestCase):
         self.assertEqual(a["jaanch"] + b["jaanch"], [])
 
 
+
+class OneOfThemIsShut(unittest.TestCase):
+    """"If the link stops, what then?": the part is seen shut on its word, what would go on strives and is held up, what comes of it waits for the line that tells of it, and when it is opened all go on."""
+    AGAR = [line(1, "Socho: agar Harkara band ho jaaye, aur electron taar tak na pahunche, toh plate ka kya hoga?", ("band ho", "Harkara", "khulna-band", None, None, "Harkara par laal rok"),
+                 ("na pahunche", "Electron", "aana-jaana", None, "Taar", "electron aage jaane ki koshish kare aur atak jaaye"), ("kya hoga", "Plate", "chamakna", None, None, "plate ki jagah khaali?")),
+            line(2, "Tab plate ki khaali jagah bharne wala koi nahi rahega.", ("khaali jagah", "Plate", "chamakna", None, None, "plate khaali hi chamke")),
+            line(3, "Harkara phir se chale, toh plate phir bharti hai.", ("phir se chale", "Harkara", "khulna-band", None, None, "Harkara khul jaaye"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.AGAR)
+        cls.k = cls.film["kahani"]
+        cls.got = [(a["n"] + 1, a["kya"], cls.k.mila.get(i)) for i, a in enumerate(cls.film["asks"])]
+
+    def test_it_is_told_and_all_of_it_is_met(self):
+        self.assertEqual([g[:2] for g in self.got], [(1, "band"), (1, "atka"), (1, "dekho"), (2, "haal"), (3, "kholo")])      # what is asked is not shown
+        self.assertEqual((self.film["baaki"], gf.jaanch(self.film, self.k.model), gk_.teen_pal(self.film)["kami"]), ([], [], []))
+
+    def test_what_comes_of_it_waits_for_the_line_that_tells_it(self):
+        film = gf.banao(PARCHI, [line(1, "Socho, agar Ammeter band ho jaaye toh taar par kya hoga?", ("band ho", "Ammeter", "khulna-band", None, None, "Ammeter par rok")),
+                                 line(2, "Tab electron taar par aakar wahin padaa rehta hai, taar ki jagah bhari rehti hai.", ("bhari", "Taar", "chamakna", None, None, "taar bhara chamke"))])
+        k = film["kahani"]
+        self.assertEqual((film["baaki"], gf.jaanch(film, k.model), gk_.teen_pal(film)["kami"]), ([], [], []))
+        self.assertGreaterEqual(k.mila[1]["film_se"], film["lines"][0]["b"])
+        self.assertLessEqual(k.mila[1]["film"], film["lines"][1]["b"])
+        self.assertFalse([e for e in film["runs"]["r0"].kaam if e["k"] == "kaam" and e["t0"] < k.shuru + film["lines"][0]["b"]])
+        ends = self.film["lines"][0]["b"]                             # and where the electron has to be brought before the shut door, that alone happens
+        run = self.film["runs"]["r0"]
+        moved = [e for e in run.kaam if e["k"] == "kaam" and self.k.shuru < e["t0"] < self.k.shuru + ends]
+        self.assertEqual({e["f"] for e in moved}, {"f1"})             # only the one that brings the electron before the shut door
+
+    def test_who_is_shut_begins_nothing_and_then_goes_on(self):
+        (f, a, b), = self.k.kram["band"]
+        turns = [e["t0"] for e in self.film["runs"]["r0"].kaam if e["k"] == "kaam" and e["f"] == f]
+        self.assertFalse([t for t in turns if a <= t < b])
+        self.assertTrue([t for t in turns if t >= b])
+
+    def test_it_strives_before_the_door(self):
+        (key, f, a, b), = gk_.dikhao(self.k, self.film)["koshish"]
+        self.assertEqual((key, f), ("e⁻@jaal", "f2"))
+        self.assertGreater(b - a, 1.5)
+
+    def test_a_name_for_several_shuts_them_all_and_says_so_once(self):
+        film = gf.banao(PARCHI, [line(1, "Lautne ka raasta band ho gaya.", ("band", "Lautne ka raasta", "khulna-band", None, None, "poora raasta band"))])
+        self.assertEqual([r[0] for r in film["kahani"].kram["band"]], ["f2", "f3"])
+        self.assertEqual(film["nazar"][-1]["nishan"], [["f2", "band", ""], ["f3", "band", "band"]])
+        self.assertEqual(film["kahani"].band(), ["f2", "f3"])
+        after = gf.banao(PARCHI, [line(2, "Isliye plate khaali reh jaati hai.", ("khaali", "Plate", "chamakna", None, None, "plate khaali"))], pehle=film["kahani"])      # the next shot finds it shut
+        self.assertEqual((after["baaki"], after["kahani"].band()), ([], ["f2", "f3"]))
+
+
+class ARoundThatGivesSomethingAway(unittest.TestCase):
+    """Of six grains one is sold and five are sown again (our own Calvin cycle, tests/test_ghatna.py): each share on its own line, and what is made comes from where that lay of which it was made."""
+    def test_each_share_on_its_line(self):
+        p = deepcopy(BEEJ)
+        p.update(schema=dp.SCHEMA, naam="Beej ka chakkar")
+        p["cheez"]["beej"]["naam"], p["cheez"]["daana"]["naam"] = "beej", "daana"
+        film = gf.banao(p, [line(1, "In paanch beejon se fasal hoti hai, aur khalihan mein chhah daane aate hain.", ("chhah daane", "Daana", "aana-jaana", "Fasal", "Khalihan", "chhah daane khalihan mein")),
+                            line(2, "Inme se sirf ek daana haat mein bikta hai.", ("ek daana", "Daana", "aana-jaana", "Khalihan", "Haat", "ek daana haat tak")),
+                            line(3, "Baaki paanch daane beej ban kar wapas khet mein aa jaate hain.", ("wapas khet", "Beej", "aana-jaana", "Khalihan", "Khet", "paanch beej khet mein")),
+                            line(4, "Yahi chakkar baar-baar chalta hai, aur har baar ek daana haat jaata hai.", ("baar-baar", "Daana", "aana-jaana", "Khalihan", "Haat", "baar-baar"))])
+        k = film["kahani"]
+        self.assertEqual((film["baaki"], gf.jaanch(film, k.model), gk_.teen_pal(film)["kami"]), ([], [], []))
+        self.assertEqual([(g["f"], g["n"] + 1) for g in k.ghatna if g["kya"] == "de"], [("f2", 1), ("f1", 2), ("f3", 3)])
+        self.assertEqual(ghatna.sach(film["runs"]["r0"]), [])
+
+
 class OneEventALine(unittest.TestCase):
     """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
     LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
@@ -174,6 +262,15 @@ class OneEventALine(unittest.TestCase):
 
     def test_the_scale_shows_what_comes_down_and_what_is_lifted(self):
         self.assertEqual([r[4] for r in self.film["star"]["kab"]], ["utar", "chadh"])
+
+    def test_the_scale_stays_open_from_line_to_line_and_long_enough_to_be_seen(self):
+        film = gf.banao(PARCHI, [line(1, "Yeh plate hai, aur yeh collector.", ("plate", "Plate", "chamakna", None, None, "plate chamke")),
+                                 line(2, "Ab energy scale dekho: collector plate se kaafi upar hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")),
+                                 line(3, "Aur dhyan rakho, is lambe vaakya ke bilkul ant mein hi phir se dekho energy scale.", ("energy scale", "energy scale", "dikhna", None, None, "scale")),
+                                 line(4, "Yeh plate hai.", ("plate", "Plate", "chamakna", None, None, "plate chamke"))])
+        kab = film["star"]["kab"]
+        self.assertGreaterEqual(kab[0][1], kab[1][0])
+        self.assertGreaterEqual(kab[1][1] - kab[1][0], 3.4)
 
     def test_several_parts_called_by_one_name_bear_that_name(self):
         by = {r["n"] + 1: r["naam"] for r in self.film["nazar"]}
@@ -239,6 +336,34 @@ class ThePage(unittest.TestCase):
             f.write_text("const window={};\n" + gf.code(["sukshm"]), encoding="utf-8")
             got = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
             self.assertEqual(got.returncode, 0, got.stderr[-600:])
+
+    def test_the_names_on_the_scale_lie_on_nothing_that_is_drawn(self):
+        """Film V1 (Navin, 30 December 2026: "label occlusion ... verify karo"): a name on the scale stands free of the bars, of what stands on them and of the arrows, and the two heights that light joins bear their names always."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        film = gf.banao(PARCHI, LINES)
+        ask = next(a for a in film["asks"] if a["kya"] == "star")
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            for size in ({"width": 1280, "height": 720}, {"width": 900, "height": 506}):
+                tab = browser.new_page(viewport=size)
+                tab.goto((Path(tmp) / "f.html").as_uri())
+                tab.evaluate("x => { FILM.jao(x); }", ask["kab"] + 2)
+                got = tab.evaluate("FILM.starNaam()")
+                self.assertEqual({n[0] for n in got["naam"]}, {"Plate", "Collector"})
+                for name, x1, y1, x2, y2, _ in got["naam"]:
+                    hits = [b for b in got["bhara"] if min(x2, b[2]) - max(x1, b[0]) > 3 and min(y2, b[3]) - max(y1, b[1]) > 3]
+                    self.assertEqual(hits, [], f"{name} at {size}")
+                tab.close()
+            browser.close()
 
 
 if __name__ == "__main__":

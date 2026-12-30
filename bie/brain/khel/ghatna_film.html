@@ -30,7 +30,7 @@
   let cut = false; function tick(now) { if (play) { f = Math.min(END, f + Math.min(.1, (now - last) / 1000)); if (f >= END) chalo(false); } paint(now, cut); cut = false; requestAnimationFrame(tick); }
   addEventListener('resize', naap); $('chalao').onclick = cv.onclick = () => chalo(!play); $('samay').oninput = () => { f = $('samay').value / 1000 * END; cut = true; }; addEventListener('keydown', e => { if (e.key === ' ' && e.target === document.body) { e.preventDefault(); chalo(!play); } });
   $('kicker').textContent = PACK.kicker; cv.setAttribute('aria-label', F.naam); document.title = F.naam;
-  const at = () => G.duniya(f); window.FILM = {END, duniya: G.duniya, jao(x) { f = x; chalo(false); paint(performance.now(), true); return {f, ...at()}; }, kahan(n) { const w = at(), b = G.M.nagBox(n, G.kaal(w.r), w.t); return b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }, dabba: id => { const w = at(); return G.M.box(id, G.kaal(w.r), w.t); }};
+  const at = () => G.duniya(f); window.FILM = {END, duniya: G.duniya, jao(x) { f = x; chalo(false); paint(performance.now(), true); return {f, ...at()}; }, kahan(n) { const w = at(), b = G.M.nagBox(n, G.kaal(w.r), w.t); return b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }, starNaam: () => G.starNaam(), dabba: id => { const w = at(); return G.M.box(id, G.kaal(w.r), w.t); }};
   naap(); G.M.taiyaar.then(() => requestAnimationFrame(tick));
 })();
 </script>

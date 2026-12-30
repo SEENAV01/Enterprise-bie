@@ -4,8 +4,10 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from unittest import mock
 
 from bie.brain import ghatna_film as gf
+from bie.brain import ghatna_kahani
 from bie.brain import ghatna_khel as gk
 from bie.brain.saancha import ghatna
 from tests.test_dhaara_parchi import PARCHI, WORLD
@@ -38,8 +40,15 @@ class TheWorldWaitsForTheWord(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.p = parchi()
-        cls.film = gf.banao(cls.p, LINES)
+        with mock.patch.object(ghatna_kahani, "laayak", return_value="counted"):       # the clock of a world that goes by itself: where things are counted and where carts go (tests/test_ghatna_kahani.py has the told one)
+            cls.film = gf.banao(cls.p, LINES)
         cls.model = ghatna.se_parchi(gk.ek_ling(cls.p))
+
+    def test_the_told_world_meets_the_same_lines_and_keeps_the_answer(self):
+        told = gf.banao(self.p, LINES)
+        self.assertEqual([b["shabd"] for b in told["baaki"]], ["patang"])
+        self.assertEqual((gf.jaanch(told, self.model), ghatna_kahani.teen_pal(told)["kami"]), ([], []))
+        self.assertGreater(told["mila"][8]["film_se"], told["mila"][7]["film"])       # what comes to the yard after the gate is shut is another sack than the one before
 
     def of(self, n):
         return [(a, self.film["mila"].get(i)) for i, a in enumerate(self.film["asks"]) if a["n"] == n - 1]
@@ -174,8 +183,8 @@ class InTheFilmPlayer(unittest.TestCase):
 
     def test_the_words_are_met_at_the_voices_own_pace(self):
         got = self.data["shots"][0]["ghatna"]
-        # this film shuts a part, so its world still runs by itself; and it does what a told world never does: between line 2 and the question of line 5 flour came into the yard once more, untold (30 December 2026)
-        self.assertEqual(got["jaanch"], ["line 5 asks, and what answers it has been seen 1 times before"])
+        # while this world ran by itself, flour came into the yard once more between line 2 and the question of line 5, untold; since a told world may shut a part it does not (30 December 2026)
+        self.assertEqual(got["jaanch"], [])
         self.assertEqual([b["shabd"] for b in got["film"]["baaki"]], ["patang"])
         end = sum(s["dur"] + (s["after"] if s.get("after") is not None else 0.45) for s in self.data["shots"][0]["sentences"])
         self.assertAlmostEqual(got["film"]["gaanth"][-1][0], end, delta=1.2)

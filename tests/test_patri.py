@@ -95,6 +95,26 @@ class TheRun(unittest.TestCase):
         word = long[0] + 0.45 + long[1] * LINES[1].lower().find("thoda") / len(LINES[1])
         self.assertAlmostEqual(most[0], word, delta=1.0)                          # it turns on the word that says so
 
+    def test_a_run_told_by_two_lines_is_one_run(self):
+        """"It has come down from the first peak" is a line of its own: it is down when that is said, and climbs only when the next line has told that the motor is off."""
+        lines = ["Ise ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai.", "Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.", LINES[2]]
+        dur = [0.078 * len(x) for x in lines]
+        for form in (self.form, patri.taiyaar(patri.pehchano(world(), lines), tasveer())):      # and where the way begins on the first peak
+            out = patri.for_player(form, [{"text": x, "dur": d, "after": 0.45} for x, d in zip(lines, dur)])
+            self.assertEqual(patri.jaanch(out), [])
+            at = lambda t: next(s for (a, s), b in zip(out["rows"], out["rows"][1:] + [[1e9, 0]]) if a <= t < b[0])
+            utar = dur[0] * lines[0].find("utar") / len(lines[0])
+            self.assertAlmostEqual(at(utar - 0.3), at(0.0), delta=0.004)          # it stands on the peak till its word
+            self.assertAlmostEqual(at(dur[0] + 0.05), form["ghar"], delta=0.02)
+            band = dur[0] + 0.45 + dur[1] * lines[1].find("band") / len(lines[1])
+            self.assertLess(at(band) - form["ghar"], 0.06)
+            thoda = dur[0] + 0.45 + dur[1] * lines[1].find("thoda") / len(lines[1])
+            free = [(t, s) for t, s in out["rows"] if t < dur[0] + 0.45 + dur[1]]
+            most = max(free, key=lambda r: r[1])
+            self.assertAlmostEqual(most[0], thoda, delta=0.35)
+            self.assertGreater(most[1], form["ghar"] + 0.05)
+            self.assertLess(abs(free[-1][1] - form["ghar"]), 0.08)
+
     def test_a_leap_and_a_car_that_floats_over_the_peak_are_caught(self):
         rows = [list(r) for r in self.out["rows"]]
         rows[40][1] += 0.4
