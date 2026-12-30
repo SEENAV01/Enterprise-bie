@@ -1,0 +1,8018 @@
+{
+ "title": "THE ELECTRON TRANSPORT",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Dhaara: PS II se PS I tak electron",
+   "key": "Ab kadi ke doosre sire par chalo, jahan PS I baitha hai.",
+   "covers": [],
+   "place": "Dhaara: PS II se PS I tak electron",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "One picture, 16:9, real-looking, for a lesson: a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Thylakoid membrane: a wide pale lipid band (nothing in it)\n- Lumen: the watery space below the membrane (room for about 38 small balls, each as wide as a fiftieth of the picture)\nBetween the parts there is only the open ground: nothing joins them (PQ, drawn by code, goes through Thylakoid membrane; PC, drawn by code, goes through Lumen). Leave a clear gap there, about a seventh of the picture wide.\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Water splitting complex: a small manganese cluster on the lumen side of PS II; it stands between and touches Lumen and P680\n- PS II: a large photosystem complex spanning the membrane, its first acceptor inside it; P680 and PS II ka acceptor are inside it (see below)\n- Cytochrome b6f: a large protein complex spanning the membrane; it stands between and touches b6f ki seat and b6f ka lumen sira\n- PS I: a large photosystem complex spanning the membrane, its acceptor inside it; P700 and PS I ka acceptor are inside it (see below)\n- Ferredoxin: a small iron-sulphur protein on the stroma side of PS I; it stands between and touches PS I ka acceptor\nPS II IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, within its outline and never beside it, with plain ground of PS II between them: P680 (the reaction centre pigment pair inside PS II; room for 4 small balls as wide as a fiftieth of the picture); PS II ka acceptor (the first electron acceptor sitting inside PS II, near its stroma side; room for 1 small ball as wide as a fiftieth of the picture).\nPS I IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, within its outline and never beside it, with plain ground of PS I between them: P700 (the reaction centre pigment pair inside PS I; room for 1 small ball as wide as a fiftieth of the picture); PS I ka acceptor (the acceptor molecule sitting inside PS I, near its stroma side; room for 1 small ball as wide as a fiftieth of the picture).\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- b6f ki seat: a small binding pocket on the stroma face of cytochrome b6f; beside Cytochrome b6f\n- b6f ka lumen sira: a small pocket on the lumen face of cytochrome b6f; beside Cytochrome b6f\nDO NOT paint: e⁻, H₂O, O₂, H⁺, PQ, PC, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it."
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab kadi ke doosre sire par chalo, jahan PS I baitha hai.",
+     "voice": "अब कड़ी के दूसरे सिरे पर चलो, जहाँ पीएस वन बैठा है।"
+    },
+    {
+     "roman": "PS II ka electron abhi kadi mein ek molecule se agle molecule tak aage badh hi raha hota hai.",
+     "voice": "पीएस टू का इलेक्ट्रॉन अभी कड़ी में एक मॉलिक्यूल से अगले मॉलिक्यूल तक आगे बढ़ ही रहा होता है।"
+    },
+    {
+     "roman": "Theek usi waqt PS I par bhi roshni padti hai.",
+     "voice": "ठीक उसी वक़्त पीएस वन पर भी रोशनी पड़ती है।"
+    },
+    {
+     "roman": "PS I ke reaction centre, yaani P700, tak 700 nm wavelength wali laal roshni ki energy pahunchti hai.",
+     "voice": "पीएस वन के रिएक्शन सेंटर, यानी पी सात सौ, तक सात सौ नैनोमीटर वेवलेंथ वाली लाल रोशनी की एनर्जी पहुँचती है।"
+    },
+    {
+     "roman": "Is energy se P700 ka ek electron excite ho jaata hai.",
+     "voice": "इस एनर्जी से पी सात सौ का एक इलेक्ट्रॉन एक्साइट हो जाता है।"
+    },
+    {
+     "roman": "PS I ke andar hi baitha ek doosra acceptor molecule yeh excited electron le leta hai.",
+     "voice": "पीएस वन के अंदर ही बैठा एक दूसरा एक्सेप्टर मॉलिक्यूल यह एक्साइटेड इलेक्ट्रॉन ले लेता है।"
+    },
+    {
+     "roman": "Ab acceptor ke paas ek electron zyada hai, aur P700 ke paas ek electron kam.",
+     "voice": "अब एक्सेप्टर के पास एक इलेक्ट्रॉन ज़्यादा है, और पी सात सौ के पास एक इलेक्ट्रॉन कम।"
+    },
+    {
+     "roman": "Ab redox potential scale par dekho: PS II wala acceptor yahan hai, aur PS I wala acceptor usse bhi upar.",
+     "voice": "अब रेडॉक्स पोटेंशियल स्केल पर देखो: पीएस टू वाला एक्सेप्टर यहाँ है, और पीएस वन वाला एक्सेप्टर उससे भी ऊपर।"
+    },
+    {
+     "roman": "Exam ke liye is acceptor ko naam se nahi, in shabdon se pehchano: greater redox potential wala acceptor.",
+     "voice": "एग्ज़ाम के लिए इस एक्सेप्टर को नाम से नहीं, इन शब्दों से पहचानो: ग्रेटर रेडॉक्स पोटेंशियल वाला एक्सेप्टर।"
+    },
+    {
+     "roman": "Yahan greater ka matlab bada number nahi hai: iska matlab hai is scale par upar, aur is scale par upar matlab zyada negative redox potential.",
+     "voice": "यहाँ ग्रेटर का मतलब बड़ा नंबर नहीं है: इसका मतलब है इस स्केल पर ऊपर, और इस स्केल पर ऊपर मतलब ज़्यादा नेगेटिव रेडॉक्स पोटेंशियल।"
+    },
+    {
+     "roman": "Yeh acceptor scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai.",
+     "voice": "यह एक्सेप्टर स्केल पर ऊपर है, इसलिए यहाँ इलेक्ट्रॉन के पास ज़्यादा एनर्जी होती है।"
+    },
+    {
+     "roman": "Aur yahin se electron aasaani se aage diya ja sakta hai.",
+     "voice": "और यहीं से इलेक्ट्रॉन आसानी से आगे दिया जा सकता है।"
+    },
+    {
+     "roman": "Yeh doosra dhakka isliye zaroori hai, kyunki kadi mein ek molecule se agle molecule tak jaate hue electron apni energy ka ek hissa de chuka hota hai.",
+     "voice": "यह दूसरा धक्का इसलिए ज़रूरी है, क्योंकि कड़ी में एक मॉलिक्यूल से अगले मॉलिक्यूल तक जाते हुए इलेक्ट्रॉन अपनी एनर्जी का एक हिस्सा दे चुका होता है।"
+    },
+    {
+     "roman": "Ab aage badhne ke liye use roshni se dobara energy chahiye.",
+     "voice": "अब आगे बढ़ने के लिए उसे रोशनी से दोबारा एनर्जी चाहिए।"
+    }
+   ],
+   "ghatna": {
+    "parchi": {
+     "schema": "bie.dhaara-parchi/1",
+     "point": "11.6-k5",
+     "naam": "PS II se PS I tak electron",
+     "drishya": "a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I",
+     "cheez": {
+      "e⁻": {
+       "nishan": "",
+       "rang": "#ffd23f",
+       "naam": "electron"
+      },
+      "H₂O": {
+       "nishan": "",
+       "rang": "#7fc8f8"
+      },
+      "O₂": {
+       "nishan": "",
+       "rang": "#e63946"
+      },
+      "H⁺": {
+       "nishan": "",
+       "rang": "red"
+      }
+     },
+     "jagah": {
+      "p680": {
+       "naam": "P680",
+       "kahan": "P680",
+       "roop": "the reaction centre pigment pair inside PS II",
+       "hai": {
+        "e⁻": 1
+       },
+       "seat": {
+        "e⁻": 4
+       },
+       "chhota": true
+      },
+      "ps2acc": {
+       "naam": "Pehla acceptor",
+       "kahan": "PS II ka acceptor",
+       "roop": "the first electron acceptor sitting inside PS II, near its stroma side",
+       "hai": {
+        "e⁻": 0
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "jhilli": {
+       "naam": "Membrane",
+       "kahan": "Thylakoid membrane",
+       "roop": "a wide pale lipid band",
+       "hai": {}
+      },
+      "lumen": {
+       "naam": "Lumen",
+       "kahan": "Lumen",
+       "roop": "the watery space below the membrane",
+       "hai": {
+        "H₂O": 12,
+        "O₂": 0,
+        "H⁺": 0
+       }
+      },
+      "b6f": {
+       "naam": "Beech ki seat",
+       "kahan": "b6f ki seat",
+       "roop": "a small binding pocket on the stroma face of cytochrome b6f",
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "b6fpaas": {
+       "naam": "Lumen wali seat",
+       "kahan": "b6f ka lumen sira",
+       "roop": "a small pocket on the lumen face of cytochrome b6f",
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "p700": {
+       "naam": "P700",
+       "kahan": "P700",
+       "roop": "the reaction centre pigment pair inside PS I",
+       "hai": {
+        "e⁻": 1
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "ps1acc": {
+       "naam": "Doosra acceptor",
+       "kahan": "PS I ka acceptor",
+       "roop": "the acceptor molecule sitting inside PS I, near its stroma side",
+       "hai": {
+        "e⁻": 0
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "aage": {
+       "naam": "Aage",
+       "hai": {
+        "e⁻": 0
+       }
+      }
+     },
+     "hisse": [
+      {
+       "naam": "Paani todne wala hissa",
+       "kahan": "Water splitting complex",
+       "roop": "a small manganese cluster on the lumen side of PS II",
+       "leta": {
+        "H₂O@lumen": 2
+       },
+       "deta": {
+        "O₂@lumen": 1,
+        "H⁺@lumen": 4,
+        "e⁻@p680": 4
+       },
+       "srot": "kitab: NCERT XI 13.6 splitting of water"
+      },
+      {
+       "naam": "PS II",
+       "kahan": "PS II",
+       "roop": "a large photosystem complex spanning the membrane, its first acceptor inside it",
+       "bina": [
+        "roshni"
+       ],
+       "nm": 680,
+       "leta": {
+        "e⁻@p680": 1
+       },
+       "deta": {
+        "e⁻@ps2acc": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "PQ",
+       "chalta": {
+        "jagah": "jhilli",
+        "roop": "anu",
+        "rang": "orange"
+       },
+       "leta": {
+        "e⁻@ps2acc": 1
+       },
+       "deta": {
+        "e⁻@b6f": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "Cytochrome b6f",
+       "kahan": "Cytochrome b6f",
+       "roop": "a large protein complex spanning the membrane",
+       "leta": {
+        "e⁻@b6f": 1
+       },
+       "deta": {
+        "e⁻@b6fpaas": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "PC",
+       "chalta": {
+        "jagah": "lumen",
+        "roop": "protein",
+        "rang": "blue"
+       },
+       "leta": {
+        "e⁻@b6fpaas": 1
+       },
+       "deta": {
+        "e⁻@p700": 1
+       },
+       "srot": "11.6-k5 line 25"
+      },
+      {
+       "naam": "PS I",
+       "kahan": "PS I",
+       "roop": "a large photosystem complex spanning the membrane, its acceptor inside it",
+       "bina": [
+        "roshni"
+       ],
+       "nm": 700,
+       "leta": {
+        "e⁻@p700": 1
+       },
+       "deta": {
+        "e⁻@ps1acc": 1
+       },
+       "srot": "11.6-k5 line 6"
+      },
+      {
+       "naam": "Ferredoxin",
+       "kahan": "Ferredoxin",
+       "roop": "a small iron-sulphur protein on the stroma side of PS I",
+       "sirf_dikhao": true,
+       "leta": {
+        "e⁻@ps1acc": 1
+       },
+       "deta": {
+        "e⁻@aage": 1
+       },
+       "srot": "11.6-k5 line 12"
+      }
+     ],
+     "samooh": {
+      "kadi": {
+       "naam": "Electron kadi",
+       "hisse": [
+        "PQ",
+        "Cytochrome b6f",
+        "PC"
+       ]
+      }
+     },
+     "star": {
+      "naam": "redox potential scale",
+      "of": "e⁻",
+      "upar": "zyada energy",
+      "neeche": "kam energy",
+      "upar_bhi": "redox potential zyada negative",
+      "neeche_bhi": "redox potential kam negative",
+      "kahan": {
+       "p680": 0.5,
+       "p680*": 3.5,
+       "ps2acc": 3,
+       "b6f": 2,
+       "b6fpaas": 1.5,
+       "p700": 0,
+       "p700*": 5,
+       "ps1acc": 4
+      },
+      "girta": true,
+      "srot": "11.6-k5 line 8"
+     },
+     "sach": [
+      {
+       "kya": "H₂O@lumen",
+       "hota": "ghatta",
+       "srot": "kitab: NCERT XI 13.6 splitting of water"
+      },
+      {
+       "kya": "e⁻@p700",
+       "hota": "utna hi",
+       "srot": "11.6-k5 line 28"
+      }
+     ],
+     "bolte": {
+      "Electron kadi": "kadi",
+      "PS I (P 700)": "PS I",
+      "Electron": "e⁻",
+      "PQ": "PQ",
+      "Cytochrome b6f": "Cytochrome b6f",
+      "PC": "PC",
+      "Laal roshni 700 nm": "PS I",
+      "stroma (upar)": null,
+      "P700": "p700",
+      "PS I ke pigment": "p700",
+      "PS I ka acceptor": "ps1acc",
+      "Redox axis": "star",
+      "PS II ka acceptor": "ps2acc",
+      "Aage ka teer": null,
+      "Energy meter": null,
+      "poora": null,
+      "ek-tihaai": null,
+      "Roller coaster ki patri": null,
+      "Roller coaster gaadi": null,
+      "pehli choti": null,
+      "doosri pahadi": null,
+      "Doosri motor": null,
+      "doosri pahadi ka ek-chauthaai": null,
+      "beech ki ghaati": null,
+      "doosri choti": null,
+      "Khaali jagah": "p700",
+      "lumen ki taraf (PC aane ki jagah)": "lumen",
+      "PS II": "PS II"
+     }
+    },
+    "world": {
+     "picture": "dhaara-1",
+     "at": {
+      "P680": [
+       11.2,
+       55.2
+      ],
+      "PS II ka acceptor": [
+       15.0,
+       37.2
+      ],
+      "Thylakoid membrane": [
+       32.7,
+       49.6
+      ],
+      "Lumen": [
+       50.0,
+       86.0
+      ],
+      "b6f ki seat": [
+       56.4,
+       30.6
+      ],
+      "b6f ka lumen sira": [
+       52.1,
+       70.5
+      ],
+      "P700": [
+       85.3,
+       55.3
+      ],
+      "PS I ka acceptor": [
+       86.2,
+       37.4
+      ],
+      "Water splitting complex": [
+       13.1,
+       70.3
+      ],
+      "PS II": [
+       14.5,
+       44.2
+      ],
+      "Cytochrome b6f": [
+       48.9,
+       47.7
+      ],
+      "PS I": [
+       84.6,
+       45.6
+      ],
+      "Ferredoxin": [
+       85.7,
+       22.1
+      ]
+     },
+     "areas": {
+      "PS II ka acceptor": {
+       "poly": [
+        [
+         14.7,
+         33.1
+        ],
+        [
+         14.5,
+         33.3
+        ],
+        [
+         14.4,
+         33.3
+        ],
+        [
+         13.9,
+         34.2
+        ],
+        [
+         13.8,
+         34.2
+        ],
+        [
+         13.6,
+         34.4
+        ],
+        [
+         13.1,
+         34.4
+        ],
+        [
+         12.8,
+         35.0
+        ],
+        [
+         12.8,
+         35.3
+        ],
+        [
+         12.7,
+         35.6
+        ],
+        [
+         12.7,
+         36.4
+        ],
+        [
+         12.3,
+         37.2
+        ],
+        [
+         12.3,
+         38.1
+        ],
+        [
+         12.5,
+         38.3
+        ],
+        [
+         12.5,
+         38.9
+        ],
+        [
+         13.0,
+         39.2
+        ],
+        [
+         13.4,
+         40.0
+        ],
+        [
+         13.4,
+         40.3
+        ],
+        [
+         13.6,
+         40.6
+        ],
+        [
+         13.8,
+         40.6
+        ],
+        [
+         14.5,
+         41.4
+        ],
+        [
+         15.0,
+         41.4
+        ],
+        [
+         16.1,
+         40.3
+        ],
+        [
+         16.6,
+         40.3
+        ],
+        [
+         17.0,
+         39.7
+        ],
+        [
+         17.0,
+         39.4
+        ],
+        [
+         17.2,
+         39.2
+        ],
+        [
+         17.2,
+         38.6
+        ],
+        [
+         17.7,
+         37.8
+        ],
+        [
+         17.7,
+         36.4
+        ],
+        [
+         16.7,
+         35.0
+        ],
+        [
+         16.7,
+         34.4
+        ],
+        [
+         16.2,
+         33.6
+        ],
+        [
+         15.6,
+         33.6
+        ],
+        [
+         15.2,
+         33.1
+        ]
+       ],
+       "box": [
+        12.3,
+        33.1,
+        17.7,
+        41.4
+       ],
+       "share": 0.3,
+       "by": "sam"
+      },
+      "Lumen": {
+       "poly": [
+        [
+         99.8,
+         64.4
+        ],
+        [
+         96.6,
+         64.4
+        ],
+        [
+         94.1,
+         72.8
+        ],
+        [
+         87.7,
+         78.1
+        ],
+        [
+         84.1,
+         70.8
+        ],
+        [
+         76.4,
+         71.1
+        ],
+        [
+         71.7,
+         63.9
+        ],
+        [
+         58.0,
+         63.6
+        ],
+        [
+         52.2,
+         77.2
+        ],
+        [
+         44.8,
+         73.6
+        ],
+        [
+         38.0,
+         64.2
+        ],
+        [
+         34.1,
+         63.9
+        ],
+        [
+         27.2,
+         68.1
+        ],
+        [
+         22.5,
+         66.9
+        ],
+        [
+         17.0,
+         78.3
+        ],
+        [
+         11.9,
+         80.6
+        ],
+        [
+         3.8,
+         70.0
+        ],
+        [
+         4.4,
+         64.4
+        ],
+        [
+         1.1,
+         64.7
+        ],
+        [
+         0.0,
+         99.7
+        ],
+        [
+         99.8,
+         99.7
+        ]
+       ],
+       "box": [
+        0.0,
+        63.6,
+        99.8,
+        99.7
+       ],
+       "share": 29.7,
+       "by": "grow"
+      },
+      "b6f ki seat": {
+       "poly": [
+        [
+         53.1,
+         29.7
+        ],
+        [
+         53.1,
+         30.3
+        ],
+        [
+         53.0,
+         30.6
+        ],
+        [
+         53.0,
+         31.7
+        ],
+        [
+         53.1,
+         31.9
+        ],
+        [
+         53.1,
+         32.8
+        ],
+        [
+         53.3,
+         33.3
+        ],
+        [
+         53.6,
+         33.9
+        ],
+        [
+         54.1,
+         34.2
+        ],
+        [
+         55.0,
+         35.8
+        ],
+        [
+         55.3,
+         36.1
+        ],
+        [
+         56.9,
+         36.1
+        ],
+        [
+         57.0,
+         35.8
+        ],
+        [
+         57.5,
+         35.8
+        ],
+        [
+         58.1,
+         35.3
+        ],
+        [
+         58.1,
+         35.0
+        ],
+        [
+         58.6,
+         34.2
+        ],
+        [
+         58.6,
+         33.3
+        ],
+        [
+         58.9,
+         32.5
+        ],
+        [
+         58.9,
+         30.8
+        ],
+        [
+         58.6,
+         30.3
+        ],
+        [
+         58.6,
+         30.0
+        ],
+        [
+         58.4,
+         30.0
+        ],
+        [
+         58.1,
+         29.4
+        ],
+        [
+         57.7,
+         29.4
+        ],
+        [
+         57.2,
+         28.9
+        ],
+        [
+         56.9,
+         28.9
+        ],
+        [
+         56.7,
+         28.6
+        ],
+        [
+         56.2,
+         28.6
+        ],
+        [
+         56.1,
+         28.3
+        ],
+        [
+         55.6,
+         28.3
+        ],
+        [
+         55.2,
+         28.9
+        ],
+        [
+         54.4,
+         28.3
+        ],
+        [
+         54.2,
+         28.6
+        ],
+        [
+         53.8,
+         28.6
+        ]
+       ],
+       "box": [
+        53.0,
+        28.3,
+        58.9,
+        36.1
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "b6f ka lumen sira": {
+       "poly": [
+        [
+         54.5,
+         65.8
+        ],
+        [
+         54.4,
+         65.8
+        ],
+        [
+         54.1,
+         65.3
+        ],
+        [
+         53.9,
+         65.3
+        ],
+        [
+         53.3,
+         66.1
+        ],
+        [
+         53.0,
+         65.8
+        ],
+        [
+         52.3,
+         65.8
+        ],
+        [
+         52.2,
+         65.6
+        ],
+        [
+         51.6,
+         65.6
+        ],
+        [
+         51.4,
+         65.8
+        ],
+        [
+         50.8,
+         65.8
+        ],
+        [
+         50.6,
+         66.1
+        ],
+        [
+         50.3,
+         66.1
+        ],
+        [
+         50.0,
+         66.4
+        ],
+        [
+         49.1,
+         68.1
+        ],
+        [
+         49.1,
+         68.9
+        ],
+        [
+         48.9,
+         69.2
+        ],
+        [
+         48.9,
+         70.8
+        ],
+        [
+         49.1,
+         71.1
+        ],
+        [
+         49.1,
+         71.9
+        ],
+        [
+         49.8,
+         73.1
+        ],
+        [
+         51.2,
+         73.1
+        ],
+        [
+         52.0,
+         72.2
+        ],
+        [
+         53.8,
+         72.2
+        ],
+        [
+         53.9,
+         71.9
+        ],
+        [
+         54.2,
+         71.9
+        ],
+        [
+         54.5,
+         71.4
+        ],
+        [
+         54.7,
+         71.4
+        ],
+        [
+         55.0,
+         70.6
+        ],
+        [
+         55.0,
+         68.3
+        ],
+        [
+         54.8,
+         68.1
+        ],
+        [
+         54.8,
+         67.5
+        ],
+        [
+         54.5,
+         66.9
+        ]
+       ],
+       "box": [
+        48.9,
+        65.3,
+        55.0,
+        73.1
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "P700": {
+       "poly": [
+        [
+         84.1,
+         49.2
+        ],
+        [
+         82.8,
+         50.0
+        ],
+        [
+         82.7,
+         50.3
+        ],
+        [
+         82.7,
+         51.1
+        ],
+        [
+         82.2,
+         51.9
+        ],
+        [
+         81.2,
+         52.5
+        ],
+        [
+         81.1,
+         53.6
+        ],
+        [
+         81.6,
+         55.0
+        ],
+        [
+         81.4,
+         56.7
+        ],
+        [
+         82.2,
+         58.1
+        ],
+        [
+         82.0,
+         59.4
+        ],
+        [
+         82.3,
+         60.3
+        ],
+        [
+         82.7,
+         60.6
+        ],
+        [
+         83.9,
+         60.3
+        ],
+        [
+         84.7,
+         61.4
+        ],
+        [
+         85.6,
+         61.4
+        ],
+        [
+         87.0,
+         59.7
+        ],
+        [
+         88.3,
+         59.2
+        ],
+        [
+         88.9,
+         57.8
+        ],
+        [
+         88.9,
+         56.1
+        ],
+        [
+         88.3,
+         55.0
+        ],
+        [
+         88.3,
+         53.3
+        ],
+        [
+         88.1,
+         52.8
+        ],
+        [
+         87.5,
+         52.2
+        ],
+        [
+         87.0,
+         51.4
+        ],
+        [
+         86.7,
+         50.3
+        ],
+        [
+         86.4,
+         50.0
+        ],
+        [
+         85.2,
+         50.3
+        ]
+       ],
+       "box": [
+        81.1,
+        49.2,
+        88.9,
+        61.4
+       ],
+       "share": 0.7,
+       "by": "sam"
+      },
+      "PS I ka acceptor": {
+       "poly": [
+        [
+         83.3,
+         35.3
+        ],
+        [
+         83.1,
+         35.8
+        ],
+        [
+         83.1,
+         36.4
+        ],
+        [
+         83.0,
+         36.7
+        ],
+        [
+         83.0,
+         37.2
+        ],
+        [
+         83.3,
+         37.8
+        ],
+        [
+         83.3,
+         38.1
+        ],
+        [
+         83.4,
+         38.3
+        ],
+        [
+         83.8,
+         38.3
+        ],
+        [
+         84.1,
+         38.6
+        ],
+        [
+         85.2,
+         40.6
+        ],
+        [
+         86.1,
+         41.4
+        ],
+        [
+         86.4,
+         41.1
+        ],
+        [
+         86.7,
+         41.1
+        ],
+        [
+         87.2,
+         40.6
+        ],
+        [
+         88.4,
+         40.6
+        ],
+        [
+         89.4,
+         38.3
+        ],
+        [
+         89.4,
+         37.5
+        ],
+        [
+         89.2,
+         36.9
+        ],
+        [
+         88.9,
+         36.4
+        ],
+        [
+         88.6,
+         36.4
+        ],
+        [
+         88.3,
+         36.1
+        ],
+        [
+         87.8,
+         35.3
+        ],
+        [
+         87.7,
+         34.4
+        ],
+        [
+         87.2,
+         34.2
+        ],
+        [
+         86.6,
+         33.1
+        ],
+        [
+         86.1,
+         33.1
+        ],
+        [
+         85.9,
+         33.3
+        ],
+        [
+         85.3,
+         33.3
+        ],
+        [
+         84.4,
+         34.4
+        ],
+        [
+         83.8,
+         34.4
+        ]
+       ],
+       "box": [
+        83.0,
+        33.1,
+        89.4,
+        41.4
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "Water splitting complex": {
+       "poly": [
+        [
+         9.2,
+         68.3
+        ],
+        [
+         9.1,
+         74.2
+        ],
+        [
+         9.5,
+         75.0
+        ],
+        [
+         10.0,
+         75.3
+        ],
+        [
+         10.9,
+         74.7
+        ],
+        [
+         11.9,
+         76.4
+        ],
+        [
+         12.8,
+         76.4
+        ],
+        [
+         13.4,
+         75.6
+        ],
+        [
+         14.1,
+         75.8
+        ],
+        [
+         14.8,
+         75.8
+        ],
+        [
+         15.0,
+         75.6
+        ],
+        [
+         16.6,
+         75.8
+        ],
+        [
+         17.0,
+         75.0
+        ],
+        [
+         17.0,
+         74.2
+        ],
+        [
+         17.3,
+         73.3
+        ],
+        [
+         17.3,
+         71.9
+        ],
+        [
+         16.9,
+         70.8
+        ],
+        [
+         16.9,
+         69.2
+        ],
+        [
+         16.6,
+         68.6
+        ],
+        [
+         16.6,
+         66.9
+        ],
+        [
+         16.2,
+         66.1
+        ],
+        [
+         15.6,
+         66.1
+        ],
+        [
+         15.0,
+         66.7
+        ],
+        [
+         13.8,
+         65.0
+        ],
+        [
+         13.0,
+         63.3
+        ],
+        [
+         12.3,
+         63.3
+        ],
+        [
+         11.6,
+         64.2
+        ],
+        [
+         11.4,
+         65.0
+        ],
+        [
+         11.6,
+         66.4
+        ],
+        [
+         11.1,
+         67.5
+        ],
+        [
+         10.8,
+         67.8
+        ],
+        [
+         9.5,
+         67.5
+        ]
+       ],
+       "box": [
+        9.1,
+        63.3,
+        17.3,
+        76.4
+       ],
+       "share": 0.8,
+       "by": "sam"
+      },
+      "PS II": {
+       "poly": [
+        [
+         16.2,
+         18.9
+        ],
+        [
+         13.9,
+         19.7
+        ],
+        [
+         12.5,
+         23.6
+        ],
+        [
+         10.0,
+         21.9
+        ],
+        [
+         7.5,
+         25.0
+        ],
+        [
+         5.6,
+         25.0
+        ],
+        [
+         2.8,
+         29.2
+        ],
+        [
+         2.2,
+         31.9
+        ],
+        [
+         2.3,
+         36.4
+        ],
+        [
+         3.4,
+         38.9
+        ],
+        [
+         3.9,
+         43.3
+        ],
+        [
+         3.1,
+         46.4
+        ],
+        [
+         3.8,
+         49.7
+        ],
+        [
+         3.8,
+         55.8
+        ],
+        [
+         3.1,
+         57.2
+        ],
+        [
+         3.6,
+         62.2
+        ],
+        [
+         5.3,
+         65.6
+        ],
+        [
+         5.9,
+         69.2
+        ],
+        [
+         8.8,
+         71.1
+        ],
+        [
+         9.7,
+         75.0
+        ],
+        [
+         12.3,
+         76.1
+        ],
+        [
+         16.7,
+         75.6
+        ],
+        [
+         17.3,
+         72.5
+        ],
+        [
+         19.2,
+         69.2
+        ],
+        [
+         22.7,
+         65.6
+        ],
+        [
+         25.2,
+         58.3
+        ],
+        [
+         23.8,
+         52.2
+        ],
+        [
+         24.4,
+         48.6
+        ],
+        [
+         23.4,
+         44.4
+        ],
+        [
+         25.2,
+         38.6
+        ],
+        [
+         25.6,
+         30.3
+        ],
+        [
+         24.7,
+         27.2
+        ],
+        [
+         22.7,
+         25.0
+        ],
+        [
+         20.8,
+         25.8
+        ],
+        [
+         18.6,
+         24.7
+        ]
+       ],
+       "box": [
+        2.2,
+        18.9,
+        25.6,
+        76.1
+       ],
+       "share": 10.1,
+       "by": "sam"
+      },
+      "Cytochrome b6f": {
+       "poly": [
+        [
+         54.5,
+         23.1
+        ],
+        [
+         49.5,
+         25.0
+        ],
+        [
+         48.4,
+         27.2
+        ],
+        [
+         46.7,
+         26.7
+        ],
+        [
+         45.2,
+         28.3
+        ],
+        [
+         43.1,
+         26.9
+        ],
+        [
+         40.9,
+         30.6
+        ],
+        [
+         40.9,
+         35.0
+        ],
+        [
+         42.8,
+         40.3
+        ],
+        [
+         43.4,
+         44.7
+        ],
+        [
+         43.0,
+         48.1
+        ],
+        [
+         42.0,
+         49.4
+        ],
+        [
+         41.9,
+         51.9
+        ],
+        [
+         40.6,
+         55.0
+        ],
+        [
+         41.1,
+         60.3
+        ],
+        [
+         40.3,
+         63.3
+        ],
+        [
+         42.7,
+         69.2
+        ],
+        [
+         44.2,
+         70.6
+        ],
+        [
+         45.5,
+         73.3
+        ],
+        [
+         48.4,
+         71.7
+        ],
+        [
+         50.0,
+         73.1
+        ],
+        [
+         53.8,
+         72.2
+        ],
+        [
+         57.7,
+         63.9
+        ],
+        [
+         58.3,
+         57.2
+        ],
+        [
+         57.3,
+         55.3
+        ],
+        [
+         56.9,
+         48.1
+        ],
+        [
+         57.8,
+         44.7
+        ],
+        [
+         57.5,
+         40.0
+        ],
+        [
+         58.6,
+         37.2
+        ],
+        [
+         58.9,
+         30.8
+        ],
+        [
+         56.1,
+         27.8
+        ],
+        [
+         56.6,
+         25.6
+        ]
+       ],
+       "box": [
+        40.3,
+        23.1,
+        58.9,
+        73.3
+       ],
+       "share": 7.3,
+       "by": "dibba"
+      },
+      "PS I": {
+       "poly": [
+        [
+         75.3,
+         27.5
+        ],
+        [
+         72.5,
+         36.1
+        ],
+        [
+         74.2,
+         41.9
+        ],
+        [
+         73.8,
+         45.3
+        ],
+        [
+         74.8,
+         48.3
+        ],
+        [
+         73.6,
+         53.9
+        ],
+        [
+         73.8,
+         60.8
+        ],
+        [
+         72.5,
+         63.6
+        ],
+        [
+         73.9,
+         68.3
+        ],
+        [
+         77.2,
+         70.0
+        ],
+        [
+         78.9,
+         68.9
+        ],
+        [
+         82.0,
+         71.1
+        ],
+        [
+         83.9,
+         70.0
+        ],
+        [
+         85.6,
+         72.2
+        ],
+        [
+         90.0,
+         71.9
+        ],
+        [
+         94.4,
+         63.6
+        ],
+        [
+         93.9,
+         60.0
+        ],
+        [
+         94.7,
+         57.5
+        ],
+        [
+         93.8,
+         55.3
+        ],
+        [
+         93.6,
+         47.5
+        ],
+        [
+         95.0,
+         43.9
+        ],
+        [
+         95.2,
+         40.8
+        ],
+        [
+         94.4,
+         38.1
+        ],
+        [
+         95.3,
+         35.8
+        ],
+        [
+         95.3,
+         31.4
+        ],
+        [
+         92.3,
+         25.8
+        ],
+        [
+         88.8,
+         26.4
+        ],
+        [
+         85.8,
+         30.8
+        ],
+        [
+         81.4,
+         25.8
+        ],
+        [
+         80.0,
+         26.4
+        ],
+        [
+         78.6,
+         25.3
+        ]
+       ],
+       "box": [
+        72.5,
+        25.3,
+        95.3,
+        72.2
+       ],
+       "share": 8.1,
+       "by": "sam"
+      },
+      "Ferredoxin": {
+       "poly": [
+        [
+         84.2,
+         16.1
+        ],
+        [
+         83.0,
+         17.8
+        ],
+        [
+         82.7,
+         17.5
+        ],
+        [
+         82.2,
+         17.8
+        ],
+        [
+         81.4,
+         19.4
+        ],
+        [
+         81.4,
+         20.6
+        ],
+        [
+         81.9,
+         21.4
+        ],
+        [
+         81.7,
+         23.1
+        ],
+        [
+         82.7,
+         24.4
+        ],
+        [
+         83.0,
+         27.8
+        ],
+        [
+         84.4,
+         28.6
+        ],
+        [
+         85.2,
+         30.0
+        ],
+        [
+         86.1,
+         30.0
+        ],
+        [
+         86.9,
+         29.4
+        ],
+        [
+         87.3,
+         28.6
+        ],
+        [
+         87.3,
+         27.8
+        ],
+        [
+         88.0,
+         26.7
+        ],
+        [
+         88.9,
+         26.1
+        ],
+        [
+         89.4,
+         25.3
+        ],
+        [
+         89.4,
+         24.4
+        ],
+        [
+         89.7,
+         23.9
+        ],
+        [
+         90.0,
+         22.2
+        ],
+        [
+         89.7,
+         21.7
+        ],
+        [
+         89.5,
+         20.3
+        ],
+        [
+         89.2,
+         19.7
+        ],
+        [
+         88.4,
+         19.7
+        ],
+        [
+         87.7,
+         18.6
+        ],
+        [
+         87.7,
+         16.7
+        ],
+        [
+         87.0,
+         16.1
+        ],
+        [
+         86.6,
+         16.1
+        ],
+        [
+         86.1,
+         16.7
+        ],
+        [
+         85.5,
+         16.7
+        ],
+        [
+         85.0,
+         16.1
+        ]
+       ],
+       "box": [
+        81.4,
+        16.1,
+        90.0,
+        30.0
+       ],
+       "share": 0.8,
+       "by": "sam"
+      },
+      "P680": {
+       "poly": [
+        [
+         19.4,
+         49.2
+        ],
+        [
+         18.3,
+         47.2
+        ],
+        [
+         17.6,
+         47.2
+        ],
+        [
+         15.2,
+         50.0
+        ],
+        [
+         13.5,
+         51.0
+        ],
+        [
+         11.9,
+         48.6
+        ],
+        [
+         11.1,
+         48.6
+        ],
+        [
+         10.0,
+         50.3
+        ],
+        [
+         9.9,
+         52.0
+        ],
+        [
+         7.8,
+         56.9
+        ],
+        [
+         9.8,
+         61.7
+        ],
+        [
+         10.8,
+         62.8
+        ],
+        [
+         12.2,
+         62.2
+        ],
+        [
+         13.0,
+         60.8
+        ],
+        [
+         14.2,
+         60.1
+        ],
+        [
+         16.1,
+         60.7
+        ],
+        [
+         16.9,
+         61.9
+        ],
+        [
+         17.8,
+         62.2
+        ],
+        [
+         19.8,
+         57.2
+        ],
+        [
+         19.5,
+         55.1
+        ],
+        [
+         20.0,
+         52.4
+        ],
+        [
+         19.4,
+         51.3
+        ]
+       ],
+       "box": [
+        7.8,
+        47.2,
+        20.0,
+        62.8
+       ],
+       "share": 2.6,
+       "by": "sam",
+       "mid": [
+        [
+         13.9,
+         55.0
+        ],
+        [
+         13.9,
+         55.0
+        ]
+       ]
+      },
+      "Thylakoid membrane": {
+       "poly": [
+        [
+         0.0,
+         35.3
+        ],
+        [
+         1.1,
+         35.0
+        ],
+        [
+         97.5,
+         34.4
+        ],
+        [
+         99.8,
+         35.0
+        ],
+        [
+         99.8,
+         63.9
+        ],
+        [
+         97.0,
+         64.2
+        ],
+        [
+         0.3,
+         64.7
+        ],
+        [
+         0.0,
+         64.4
+        ]
+       ],
+       "box": [
+        0.0,
+        34.4,
+        99.8,
+        64.7
+       ],
+       "share": 17.4,
+       "by": "grow",
+       "mid": [
+        [
+         2.0,
+         49.9
+        ],
+        [
+         33.3,
+         49.5
+        ],
+        [
+         33.7,
+         51.5
+        ],
+        [
+         96.8,
+         49.3
+        ]
+       ]
+      }
+     }
+    },
+    "point": "11.6-k5",
+    "pal": [
+     [
+      {
+       "shabd": "kadi ke doosre sire",
+       "cheez": "Electron kadi",
+       "kriya": "dhoondhna",
+       "dikhe": "camera kadi ke saath chal kar uske doosre sire par aaye",
+       "tak": "PS I (P 700)",
+       "se": "PS II"
+      },
+      {
+       "shabd": "PS I baitha",
+       "cheez": "PS I (P 700)",
+       "kriya": "chamakna",
+       "dikhe": "PS I ka ghera chamke, label: PS I"
+      }
+     ],
+     [
+      {
+       "shabd": "ek molecule se agle",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "PS II ka electron PQ se b6f par kood kar aage badhe",
+       "tak": "Cytochrome b6f",
+       "se": "PQ"
+      }
+     ],
+     [
+      {
+       "shabd": "usi waqt",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "kadi mein electron aage badhta rahe, label: usi waqt",
+       "tak": "PC",
+       "se": "Cytochrome b6f"
+      },
+      {
+       "shabd": "roshni padti",
+       "cheez": "Laal roshni 700 nm",
+       "kriya": "aana-jaana",
+       "dikhe": "upar se laal kiran PS I par gire",
+       "tak": "PS I (P 700)",
+       "se": "stroma (upar)"
+      }
+     ],
+     [
+      {
+       "shabd": "P700",
+       "cheez": "P700",
+       "kriya": "dikhna",
+       "dikhe": "PS I ke beech P700, label: P700 = reaction centre"
+      },
+      {
+       "shabd": "700 nm",
+       "cheez": "Laal roshni 700 nm",
+       "kriya": "dikhna",
+       "dikhe": "laal lehar par label: 700 nm"
+      },
+      {
+       "shabd": "pahunchti",
+       "cheez": "Laal roshni 700 nm",
+       "kriya": "aana-jaana",
+       "dikhe": "energy ki chamak PS I ke pigmenton se hokar P700 tak",
+       "tak": "P700",
+       "se": "PS I ke pigment"
+      }
+     ],
+     [
+      {
+       "shabd": "energy se",
+       "cheez": "P700",
+       "kriya": "chamakna",
+       "dikhe": "P700 chamke"
+      },
+      {
+       "shabd": "excite",
+       "cheez": "Electron",
+       "kriya": "roop badalna",
+       "dikhe": "P700 ka ek electron tez chamak kar oonchi kaksha mein uchhle",
+       "tak": "oonchi kaksha"
+      }
+     ],
+     [
+      {
+       "shabd": "andar hi baitha",
+       "cheez": "PS I ka acceptor",
+       "kriya": "dikhna",
+       "dikhe": "PS I ke andar acceptor, label: doosra acceptor"
+      },
+      {
+       "shabd": "le leta",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "excited electron P700 se acceptor par jaaye",
+       "tak": "PS I ka acceptor",
+       "se": "P700"
+      }
+     ],
+     [
+      {
+       "shabd": "ek electron zyada",
+       "cheez": "PS I ka acceptor",
+       "kriya": "ginna",
+       "dikhe": "acceptor par label: +1 e⁻",
+       "tak": "+1 e⁻"
+      },
+      {
+       "shabd": "ek electron kam",
+       "cheez": "P700",
+       "kriya": "ginna",
+       "dikhe": "P700 par label: −1 e⁻",
+       "tak": "−1 e⁻"
+      }
+     ],
+     [
+      {
+       "shabd": "redox potential scale",
+       "cheez": "Redox axis",
+       "kriya": "dikhna",
+       "dikhe": "bagal mein khadi scale, label: redox potential scale"
+      },
+      {
+       "shabd": "PS II wala",
+       "cheez": "PS II ka acceptor",
+       "kriya": "dikhna",
+       "dikhe": "PS II acceptor ka nishaan scale par"
+      },
+      {
+       "shabd": "usse bhi upar",
+       "cheez": "PS I ka acceptor",
+       "kriya": "dikhna",
+       "dikhe": "PS I acceptor ka nishaan, PS II wale se upar"
+      }
+     ],
+     [
+      {
+       "shabd": "naam se nahi",
+       "cheez": "PS I ka acceptor",
+       "kriya": "bas dikhana",
+       "dikhe": "PS I acceptor ke nishaan par label: greater redox potential wala acceptor"
+      }
+     ],
+     [
+      {
+       "shabd": "bada number nahi",
+       "cheez": "PS I ka acceptor",
+       "kriya": "bas dikhana",
+       "dikhe": "label: greater = bada number ✕"
+      },
+      {
+       "shabd": "scale par upar",
+       "cheez": "PS I ka acceptor",
+       "kriya": "chamakna",
+       "dikhe": "nishaan chamke, label: greater = scale par upar"
+      },
+      {
+       "shabd": "zyada negative",
+       "cheez": "Redox axis",
+       "kriya": "chamakna",
+       "dikhe": "scale ka upar wala sira chamke, label: zyada negative"
+      }
+     ],
+     [
+      {
+       "shabd": "scale par upar",
+       "cheez": "PS I ka acceptor",
+       "kriya": "chamakna",
+       "dikhe": "acceptor ka nishaan chamke"
+      },
+      {
+       "shabd": "zyada energy",
+       "cheez": "Electron",
+       "kriya": "dikhna",
+       "dikhe": "nishaan par electron, label: zyada energy"
+      }
+     ],
+     [
+      {
+       "shabd": "yahin se",
+       "cheez": "Electron",
+       "kriya": "chamakna",
+       "dikhe": "PS I acceptor ke nishaan par electron chamke"
+      },
+      {
+       "shabd": "aasaani se aage",
+       "cheez": "Aage ka teer",
+       "kriya": "dikhna",
+       "dikhe": "acceptor se aage ki or chhota teer, label: aasaani se aage"
+      }
+     ],
+     [
+      {
+       "shabd": "doosra dhakka",
+       "cheez": "PS I (P 700)",
+       "kriya": "chamakna",
+       "dikhe": "PS I chamke, label: doosra dhakka"
+      },
+      {
+       "shabd": "ek molecule se agle",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron PQ → b6f → PC kood-kood kar chale",
+       "tak": "PC",
+       "se": "PQ"
+      },
+      {
+       "shabd": "energy ka ek hissa",
+       "cheez": "Energy meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "har molecule par meter thoda ghate, label: energy ka ek hissa diya",
+       "tak": "ek-tihaai",
+       "se": "poora",
+       "chuna": "teen kadam, har kadam saaf dikhe"
+      }
+     ],
+     [
+      {
+       "shabd": "aage badhne",
+       "cheez": "Electron",
+       "kriya": "dikhna",
+       "dikhe": "PS I ke paas kam meter wala electron"
+      },
+      {
+       "shabd": "dobara energy",
+       "cheez": "Laal roshni 700 nm",
+       "kriya": "chamakna",
+       "dikhe": "PS I par laal roshni chamke, label: roshni se dobara energy"
+      }
+     ]
+    ],
+    "points": [
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5"
+    ],
+    "ns": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "seekha": {}
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Roller coaster",
+   "key": "Ise roller coaster ke ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai.",
+   "covers": [],
+   "place": "Roller coaster",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp: a model roller coaster seen straight from the side, so the up-and-down shape of its whole track reads as one clean line from left to right. Roller coaster ki patri (the track): one continuous white-metal twin-rail track running from x 3 to x 97, held on thin white support columns that stand only below it, on a long flat pale-grey base along the bottom edge (y 92 to 100). Along it, from left to right: from a low start at the far left (x 3, y 70) the track climbs to pehli choti (the first peak), a rounded crest at x 12, y 38; then utaar (the drop), a steep smooth slope down from x 15 to x 40, its middle at x 30, y 58; then beech ki ghaati (the valley), the lowest point of the track, a gentle rounded dip at x 45, y 78; then doosri pahadi (the second hill), one long straight steep climb from x 51, y 76 up to x 77, y 20, its middle at x 64, y 48; then doosri choti (the second peak), a rounded crest at x 80, y 14, clearly higher than the first peak; then a short slope down to the far right edge (x 97, y 48). Gaadi, the Roller coaster gaadi (the car): one small empty red roller coaster car with a rounded front, about 7 % of the picture wide, its wheels on the rails just past the first peak at the head of the drop, at x 21, y 39, its nose tilted a little down. Doosri motor (the second motor): a squat bronze-brown metal motor housing standing on the base below the foot of the second hill at x 57, y 85, its front cut open so its large round toothed drive wheel shows face-on, perfectly round, its axle pointing straight at the camera, about 10 % of the picture high; a black roller chain loops from this wheel up to the foot of the climb and runs along the centre of the track up the whole second hill to just below the second peak. Each of these is clearly apart from the others and fully in view. Nothing stands in front of the track, the car, the chain or the drive wheel: the support columns are thin and only below the track, and nothing crosses the car's path. Clear open light-grey background above the drop and the valley (x 26 to 58, y 4 to 48), above the second peak (x 70 to 92, y 2 to 9) and on both sides of the motor (x 46 to 52 and x 63 to 72, y 78 to 92). Only these two hills: no loops, no twists, no tunnels, no station, no other cars. No people, no figurines, no riders, no trees, no buildings. No text, no letters, no numbers, no labels, no arrows, no signs, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Roller coaster gaadi",
+      "looks": "a small red roller coaster car with a black seat and grey wheels on the rails, just past the first peak at the head of the drop, its nose tilted down",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ise roller coaster ke ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai.",
+     "voice": "इसे रोलर कोस्टर के एक प्रयोग से देखो: गाड़ी पहली चोटी से उतर कर दूसरी पहाड़ी के पास आई है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": []
+    },
+    {
+     "roman": "Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.",
+     "voice": "अगर दूसरी मोटर बंद हो, तो गाड़ी इस ऊँची पहाड़ी पर थोड़ा चढ़ कर वापस लौट आती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": []
+    },
+    {
+     "roman": "Ab doosri motor chalu karo: uski chain gaadi ko kheench kar doosri choti tak le jaati hai, jo pehli se bhi oonchi hai.",
+     "voice": "अब दूसरी मोटर चालू करो: उसकी चेन गाड़ी को खींच कर दूसरी चोटी तक ले जाती है, जो पहली से भी ऊँची है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak17",
+       "kind": "sparkle",
+       "points": [
+        [
+         80.7,
+         14.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kheench"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": []
+    }
+   ],
+   "patri": {
+    "part": "gaadi",
+    "box": [
+     17.8,
+     37.3,
+     24.3,
+     48.0
+    ],
+    "chain_naam": "Doosri motor",
+    "raah": [
+     [
+      13.33,
+      40.83
+     ],
+     [
+      13.44,
+      40.93
+     ],
+     [
+      13.56,
+      40.97
+     ],
+     [
+      13.67,
+      41.0
+     ],
+     [
+      13.78,
+      41.03
+     ],
+     [
+      13.89,
+      41.05
+     ],
+     [
+      14.0,
+      41.08
+     ],
+     [
+      14.11,
+      41.11
+     ],
+     [
+      14.22,
+      41.14
+     ],
+     [
+      14.33,
+      41.17
+     ],
+     [
+      14.44,
+      41.2
+     ],
+     [
+      14.56,
+      41.22
+     ],
+     [
+      14.67,
+      41.25
+     ],
+     [
+      14.78,
+      41.28
+     ],
+     [
+      14.89,
+      41.31
+     ],
+     [
+      15.0,
+      41.34
+     ],
+     [
+      15.11,
+      41.38
+     ],
+     [
+      15.22,
+      41.42
+     ],
+     [
+      15.33,
+      41.46
+     ],
+     [
+      15.44,
+      41.5
+     ],
+     [
+      15.56,
+      41.54
+     ],
+     [
+      15.67,
+      41.59
+     ],
+     [
+      15.78,
+      41.63
+     ],
+     [
+      15.89,
+      41.69
+     ],
+     [
+      16.0,
+      41.74
+     ],
+     [
+      16.11,
+      41.81
+     ],
+     [
+      16.22,
+      41.88
+     ],
+     [
+      16.33,
+      41.95
+     ],
+     [
+      16.44,
+      42.03
+     ],
+     [
+      16.56,
+      42.11
+     ],
+     [
+      16.67,
+      42.19
+     ],
+     [
+      16.78,
+      42.28
+     ],
+     [
+      16.89,
+      42.38
+     ],
+     [
+      17.0,
+      42.48
+     ],
+     [
+      17.11,
+      42.58
+     ],
+     [
+      17.22,
+      42.69
+     ],
+     [
+      17.33,
+      42.8
+     ],
+     [
+      17.44,
+      42.92
+     ],
+     [
+      17.56,
+      43.04
+     ],
+     [
+      17.67,
+      43.16
+     ],
+     [
+      17.78,
+      43.29
+     ],
+     [
+      17.89,
+      43.42
+     ],
+     [
+      18.0,
+      43.55
+     ],
+     [
+      18.11,
+      43.69
+     ],
+     [
+      18.22,
+      43.83
+     ],
+     [
+      18.33,
+      43.97
+     ],
+     [
+      18.44,
+      44.12
+     ],
+     [
+      18.56,
+      44.27
+     ],
+     [
+      18.67,
+      44.42
+     ],
+     [
+      18.78,
+      44.58
+     ],
+     [
+      18.89,
+      44.73
+     ],
+     [
+      19.0,
+      44.89
+     ],
+     [
+      19.11,
+      45.06
+     ],
+     [
+      19.22,
+      45.22
+     ],
+     [
+      19.33,
+      45.39
+     ],
+     [
+      19.44,
+      45.56
+     ],
+     [
+      19.56,
+      45.73
+     ],
+     [
+      19.67,
+      45.91
+     ],
+     [
+      19.78,
+      46.09
+     ],
+     [
+      19.89,
+      46.26
+     ],
+     [
+      20.0,
+      46.44
+     ],
+     [
+      20.11,
+      46.63
+     ],
+     [
+      20.22,
+      46.81
+     ],
+     [
+      20.33,
+      47.0
+     ],
+     [
+      20.44,
+      47.18
+     ],
+     [
+      20.56,
+      47.37
+     ],
+     [
+      20.67,
+      47.56
+     ],
+     [
+      20.78,
+      47.75
+     ],
+     [
+      20.89,
+      47.94
+     ],
+     [
+      21.0,
+      48.13
+     ],
+     [
+      21.11,
+      48.33
+     ],
+     [
+      21.22,
+      48.52
+     ],
+     [
+      21.33,
+      48.72
+     ],
+     [
+      21.44,
+      48.91
+     ],
+     [
+      21.56,
+      49.11
+     ],
+     [
+      21.67,
+      49.31
+     ],
+     [
+      21.78,
+      49.5
+     ],
+     [
+      21.89,
+      49.7
+     ],
+     [
+      22.0,
+      49.9
+     ],
+     [
+      22.11,
+      50.1
+     ],
+     [
+      22.22,
+      50.29
+     ],
+     [
+      22.33,
+      50.49
+     ],
+     [
+      22.44,
+      50.69
+     ],
+     [
+      22.56,
+      50.89
+     ],
+     [
+      22.67,
+      51.08
+     ],
+     [
+      22.78,
+      51.28
+     ],
+     [
+      22.89,
+      51.48
+     ],
+     [
+      23.0,
+      51.68
+     ],
+     [
+      23.11,
+      51.87
+     ],
+     [
+      23.22,
+      52.07
+     ],
+     [
+      23.33,
+      52.27
+     ],
+     [
+      23.44,
+      52.47
+     ],
+     [
+      23.56,
+      52.66
+     ],
+     [
+      23.67,
+      52.86
+     ],
+     [
+      23.78,
+      53.06
+     ],
+     [
+      23.89,
+      53.25
+     ],
+     [
+      24.0,
+      53.45
+     ],
+     [
+      24.11,
+      53.65
+     ],
+     [
+      24.22,
+      53.85
+     ],
+     [
+      24.33,
+      54.04
+     ],
+     [
+      24.44,
+      54.24
+     ],
+     [
+      24.56,
+      54.44
+     ],
+     [
+      24.67,
+      54.64
+     ],
+     [
+      24.78,
+      54.83
+     ],
+     [
+      24.89,
+      55.03
+     ],
+     [
+      25.0,
+      55.23
+     ],
+     [
+      25.11,
+      55.42
+     ],
+     [
+      25.22,
+      55.62
+     ],
+     [
+      25.33,
+      55.82
+     ],
+     [
+      25.44,
+      56.02
+     ],
+     [
+      25.56,
+      56.21
+     ],
+     [
+      25.66,
+      56.41
+     ],
+     [
+      25.77,
+      56.61
+     ],
+     [
+      25.88,
+      56.8
+     ],
+     [
+      25.97,
+      57.0
+     ],
+     [
+      26.07,
+      57.2
+     ],
+     [
+      26.15,
+      57.4
+     ],
+     [
+      26.24,
+      57.59
+     ],
+     [
+      26.32,
+      57.79
+     ],
+     [
+      26.4,
+      57.99
+     ],
+     [
+      26.49,
+      58.19
+     ],
+     [
+      26.58,
+      58.38
+     ],
+     [
+      26.68,
+      58.58
+     ],
+     [
+      26.78,
+      58.78
+     ],
+     [
+      26.88,
+      58.97
+     ],
+     [
+      26.98,
+      59.17
+     ],
+     [
+      27.08,
+      59.37
+     ],
+     [
+      27.17,
+      59.57
+     ],
+     [
+      27.27,
+      59.76
+     ],
+     [
+      27.37,
+      59.96
+     ],
+     [
+      27.46,
+      60.16
+     ],
+     [
+      27.57,
+      60.36
+     ],
+     [
+      27.67,
+      60.55
+     ],
+     [
+      27.78,
+      60.75
+     ],
+     [
+      27.88,
+      60.95
+     ],
+     [
+      27.98,
+      61.14
+     ],
+     [
+      28.08,
+      61.34
+     ],
+     [
+      28.17,
+      61.54
+     ],
+     [
+      28.25,
+      61.74
+     ],
+     [
+      28.33,
+      61.93
+     ],
+     [
+      28.41,
+      62.13
+     ],
+     [
+      28.5,
+      62.33
+     ],
+     [
+      28.59,
+      62.52
+     ],
+     [
+      28.68,
+      62.72
+     ],
+     [
+      28.78,
+      62.92
+     ],
+     [
+      28.89,
+      63.12
+     ],
+     [
+      29.0,
+      63.31
+     ],
+     [
+      29.11,
+      63.51
+     ],
+     [
+      29.22,
+      63.71
+     ],
+     [
+      29.33,
+      63.91
+     ],
+     [
+      29.44,
+      64.1
+     ],
+     [
+      29.56,
+      64.3
+     ],
+     [
+      29.67,
+      64.5
+     ],
+     [
+      29.78,
+      64.69
+     ],
+     [
+      29.89,
+      64.89
+     ],
+     [
+      30.0,
+      65.09
+     ],
+     [
+      30.11,
+      65.29
+     ],
+     [
+      30.22,
+      65.48
+     ],
+     [
+      30.33,
+      65.68
+     ],
+     [
+      30.44,
+      65.88
+     ],
+     [
+      30.56,
+      66.07
+     ],
+     [
+      30.67,
+      66.27
+     ],
+     [
+      30.78,
+      66.47
+     ],
+     [
+      30.89,
+      66.67
+     ],
+     [
+      31.0,
+      66.86
+     ],
+     [
+      31.11,
+      67.06
+     ],
+     [
+      31.22,
+      67.26
+     ],
+     [
+      31.33,
+      67.46
+     ],
+     [
+      31.44,
+      67.65
+     ],
+     [
+      31.56,
+      67.85
+     ],
+     [
+      31.67,
+      68.05
+     ],
+     [
+      31.78,
+      68.24
+     ],
+     [
+      31.89,
+      68.44
+     ],
+     [
+      32.0,
+      68.64
+     ],
+     [
+      32.11,
+      68.84
+     ],
+     [
+      32.22,
+      69.03
+     ],
+     [
+      32.33,
+      69.23
+     ],
+     [
+      32.44,
+      69.43
+     ],
+     [
+      32.56,
+      69.63
+     ],
+     [
+      32.67,
+      69.82
+     ],
+     [
+      32.78,
+      70.02
+     ],
+     [
+      32.89,
+      70.22
+     ],
+     [
+      33.0,
+      70.41
+     ],
+     [
+      33.11,
+      70.61
+     ],
+     [
+      33.22,
+      70.81
+     ],
+     [
+      33.33,
+      71.01
+     ],
+     [
+      33.44,
+      71.2
+     ],
+     [
+      33.56,
+      71.4
+     ],
+     [
+      33.67,
+      71.6
+     ],
+     [
+      33.78,
+      71.79
+     ],
+     [
+      33.89,
+      71.99
+     ],
+     [
+      34.0,
+      72.19
+     ],
+     [
+      34.11,
+      72.39
+     ],
+     [
+      34.22,
+      72.58
+     ],
+     [
+      34.33,
+      72.78
+     ],
+     [
+      34.44,
+      72.98
+     ],
+     [
+      34.56,
+      73.18
+     ],
+     [
+      34.67,
+      73.37
+     ],
+     [
+      34.78,
+      73.57
+     ],
+     [
+      34.89,
+      73.77
+     ],
+     [
+      35.0,
+      73.96
+     ],
+     [
+      35.11,
+      74.16
+     ],
+     [
+      35.22,
+      74.35
+     ],
+     [
+      35.33,
+      74.54
+     ],
+     [
+      35.44,
+      74.72
+     ],
+     [
+      35.56,
+      74.88
+     ],
+     [
+      35.67,
+      75.02
+     ],
+     [
+      35.78,
+      75.15
+     ],
+     [
+      35.89,
+      75.25
+     ],
+     [
+      36.0,
+      75.35
+     ],
+     [
+      36.11,
+      75.44
+     ],
+     [
+      36.22,
+      75.54
+     ],
+     [
+      36.33,
+      75.67
+     ],
+     [
+      36.44,
+      75.81
+     ],
+     [
+      36.56,
+      75.97
+     ],
+     [
+      36.67,
+      76.15
+     ],
+     [
+      36.78,
+      76.34
+     ],
+     [
+      36.89,
+      76.53
+     ],
+     [
+      37.0,
+      76.73
+     ],
+     [
+      37.11,
+      76.92
+     ],
+     [
+      37.22,
+      77.11
+     ],
+     [
+      37.33,
+      77.3
+     ],
+     [
+      37.44,
+      77.47
+     ],
+     [
+      37.56,
+      77.64
+     ],
+     [
+      37.67,
+      77.79
+     ],
+     [
+      37.78,
+      77.92
+     ],
+     [
+      37.89,
+      78.04
+     ],
+     [
+      38.0,
+      78.13
+     ],
+     [
+      38.11,
+      78.2
+     ],
+     [
+      38.22,
+      78.24
+     ],
+     [
+      38.33,
+      78.27
+     ],
+     [
+      38.44,
+      78.29
+     ],
+     [
+      38.56,
+      78.3
+     ],
+     [
+      38.67,
+      78.31
+     ],
+     [
+      38.78,
+      78.31
+     ],
+     [
+      38.89,
+      78.33
+     ],
+     [
+      39.0,
+      78.35
+     ],
+     [
+      39.11,
+      78.39
+     ],
+     [
+      39.22,
+      78.43
+     ],
+     [
+      39.33,
+      78.5
+     ],
+     [
+      39.44,
+      78.57
+     ],
+     [
+      39.56,
+      78.66
+     ],
+     [
+      39.67,
+      78.74
+     ],
+     [
+      39.78,
+      78.83
+     ],
+     [
+      39.89,
+      78.92
+     ],
+     [
+      40.0,
+      79.0
+     ],
+     [
+      40.11,
+      79.08
+     ],
+     [
+      40.22,
+      79.16
+     ],
+     [
+      40.33,
+      79.24
+     ],
+     [
+      40.44,
+      79.32
+     ],
+     [
+      40.56,
+      79.39
+     ],
+     [
+      40.67,
+      79.47
+     ],
+     [
+      40.78,
+      79.53
+     ],
+     [
+      40.89,
+      79.59
+     ],
+     [
+      41.0,
+      79.63
+     ],
+     [
+      41.11,
+      79.66
+     ],
+     [
+      41.22,
+      79.67
+     ],
+     [
+      41.33,
+      79.68
+     ],
+     [
+      41.44,
+      79.68
+     ],
+     [
+      41.56,
+      79.68
+     ],
+     [
+      41.67,
+      79.69
+     ],
+     [
+      41.78,
+      79.69
+     ],
+     [
+      41.89,
+      79.69
+     ],
+     [
+      42.0,
+      79.7
+     ],
+     [
+      42.11,
+      79.72
+     ],
+     [
+      42.22,
+      79.74
+     ],
+     [
+      42.33,
+      79.77
+     ],
+     [
+      42.44,
+      79.8
+     ],
+     [
+      42.56,
+      79.82
+     ],
+     [
+      42.67,
+      79.85
+     ],
+     [
+      42.78,
+      79.86
+     ],
+     [
+      42.89,
+      79.87
+     ],
+     [
+      43.0,
+      79.88
+     ],
+     [
+      43.11,
+      79.88
+     ],
+     [
+      43.22,
+      79.88
+     ],
+     [
+      43.33,
+      79.88
+     ],
+     [
+      43.44,
+      79.88
+     ],
+     [
+      43.56,
+      79.88
+     ],
+     [
+      43.67,
+      79.88
+     ],
+     [
+      43.78,
+      79.88
+     ],
+     [
+      43.89,
+      79.88
+     ],
+     [
+      44.0,
+      79.88
+     ],
+     [
+      44.11,
+      79.88
+     ],
+     [
+      44.22,
+      79.87
+     ],
+     [
+      44.33,
+      79.86
+     ],
+     [
+      44.44,
+      79.85
+     ],
+     [
+      44.56,
+      79.82
+     ],
+     [
+      44.67,
+      79.8
+     ],
+     [
+      44.78,
+      79.77
+     ],
+     [
+      44.89,
+      79.74
+     ],
+     [
+      45.0,
+      79.72
+     ],
+     [
+      45.11,
+      79.7
+     ],
+     [
+      45.22,
+      79.69
+     ],
+     [
+      45.33,
+      79.69
+     ],
+     [
+      45.44,
+      79.68
+     ],
+     [
+      45.56,
+      79.68
+     ],
+     [
+      45.67,
+      79.68
+     ],
+     [
+      45.78,
+      79.66
+     ],
+     [
+      45.89,
+      79.65
+     ],
+     [
+      46.0,
+      79.62
+     ],
+     [
+      46.11,
+      79.59
+     ],
+     [
+      46.22,
+      79.55
+     ],
+     [
+      46.33,
+      79.5
+     ],
+     [
+      46.44,
+      79.44
+     ],
+     [
+      46.56,
+      79.38
+     ],
+     [
+      46.67,
+      79.32
+     ],
+     [
+      46.78,
+      79.25
+     ],
+     [
+      46.89,
+      79.18
+     ],
+     [
+      47.0,
+      79.11
+     ],
+     [
+      47.11,
+      79.05
+     ],
+     [
+      47.22,
+      79.0
+     ],
+     [
+      47.33,
+      78.95
+     ],
+     [
+      47.44,
+      78.9
+     ],
+     [
+      47.56,
+      78.85
+     ],
+     [
+      47.67,
+      78.78
+     ],
+     [
+      47.78,
+      78.7
+     ],
+     [
+      47.89,
+      78.59
+     ],
+     [
+      48.0,
+      78.48
+     ],
+     [
+      48.11,
+      78.35
+     ],
+     [
+      48.22,
+      78.22
+     ],
+     [
+      48.33,
+      78.1
+     ],
+     [
+      48.44,
+      77.97
+     ],
+     [
+      48.56,
+      77.86
+     ],
+     [
+      48.67,
+      77.74
+     ],
+     [
+      48.78,
+      77.62
+     ],
+     [
+      48.89,
+      77.51
+     ],
+     [
+      49.0,
+      77.39
+     ],
+     [
+      49.11,
+      77.28
+     ],
+     [
+      49.22,
+      77.18
+     ],
+     [
+      49.33,
+      77.1
+     ],
+     [
+      49.44,
+      77.03
+     ],
+     [
+      49.56,
+      76.98
+     ],
+     [
+      49.67,
+      76.95
+     ],
+     [
+      49.78,
+      76.93
+     ],
+     [
+      49.89,
+      76.91
+     ],
+     [
+      50.0,
+      76.88
+     ],
+     [
+      50.11,
+      76.86
+     ],
+     [
+      50.22,
+      76.82
+     ],
+     [
+      50.33,
+      76.77
+     ],
+     [
+      50.44,
+      76.72
+     ],
+     [
+      50.56,
+      76.66
+     ],
+     [
+      50.67,
+      76.6
+     ],
+     [
+      50.78,
+      76.53
+     ],
+     [
+      50.89,
+      76.47
+     ],
+     [
+      51.0,
+      76.41
+     ],
+     [
+      51.11,
+      76.34
+     ],
+     [
+      51.22,
+      76.26
+     ],
+     [
+      51.33,
+      76.18
+     ],
+     [
+      51.44,
+      76.07
+     ],
+     [
+      51.56,
+      75.96
+     ],
+     [
+      51.67,
+      75.82
+     ],
+     [
+      51.78,
+      75.67
+     ],
+     [
+      51.89,
+      75.5
+     ],
+     [
+      52.0,
+      75.32
+     ],
+     [
+      52.11,
+      75.14
+     ],
+     [
+      52.22,
+      74.95
+     ],
+     [
+      52.33,
+      74.75
+     ],
+     [
+      52.44,
+      74.56
+     ],
+     [
+      52.56,
+      74.36
+     ],
+     [
+      52.67,
+      74.17
+     ],
+     [
+      52.78,
+      73.98
+     ],
+     [
+      52.89,
+      73.8
+     ],
+     [
+      53.0,
+      73.63
+     ],
+     [
+      53.11,
+      73.47
+     ],
+     [
+      53.22,
+      73.31
+     ],
+     [
+      53.33,
+      73.15
+     ],
+     [
+      53.44,
+      73.0
+     ],
+     [
+      53.56,
+      72.85
+     ],
+     [
+      53.67,
+      72.69
+     ],
+     [
+      53.78,
+      72.52
+     ],
+     [
+      53.89,
+      72.35
+     ],
+     [
+      54.0,
+      72.17
+     ],
+     [
+      54.11,
+      71.98
+     ],
+     [
+      54.22,
+      71.79
+     ],
+     [
+      54.33,
+      71.6
+     ],
+     [
+      54.44,
+      71.4
+     ],
+     [
+      54.56,
+      71.2
+     ],
+     [
+      54.67,
+      71.01
+     ],
+     [
+      54.78,
+      70.81
+     ],
+     [
+      54.88,
+      70.61
+     ],
+     [
+      54.99,
+      70.41
+     ],
+     [
+      55.09,
+      70.22
+     ],
+     [
+      55.19,
+      70.02
+     ],
+     [
+      55.29,
+      69.82
+     ],
+     [
+      55.38,
+      69.63
+     ],
+     [
+      55.47,
+      69.43
+     ],
+     [
+      55.56,
+      69.23
+     ],
+     [
+      55.66,
+      69.03
+     ],
+     [
+      55.75,
+      68.84
+     ],
+     [
+      55.84,
+      68.64
+     ],
+     [
+      55.93,
+      68.44
+     ],
+     [
+      56.02,
+      68.24
+     ],
+     [
+      56.11,
+      68.05
+     ],
+     [
+      56.2,
+      67.85
+     ],
+     [
+      56.29,
+      67.65
+     ],
+     [
+      56.38,
+      67.46
+     ],
+     [
+      56.48,
+      67.27
+     ],
+     [
+      56.58,
+      67.08
+     ],
+     [
+      56.68,
+      66.9
+     ],
+     [
+      56.78,
+      66.72
+     ],
+     [
+      56.89,
+      66.55
+     ],
+     [
+      57.0,
+      66.38
+     ],
+     [
+      57.11,
+      66.21
+     ],
+     [
+      57.22,
+      66.04
+     ],
+     [
+      57.32,
+      65.86
+     ],
+     [
+      57.42,
+      65.67
+     ],
+     [
+      57.52,
+      65.48
+     ],
+     [
+      57.62,
+      65.29
+     ],
+     [
+      57.71,
+      65.09
+     ],
+     [
+      57.8,
+      64.89
+     ],
+     [
+      57.89,
+      64.69
+     ],
+     [
+      57.98,
+      64.5
+     ],
+     [
+      58.07,
+      64.3
+     ],
+     [
+      58.15,
+      64.1
+     ],
+     [
+      58.24,
+      63.91
+     ],
+     [
+      58.33,
+      63.71
+     ],
+     [
+      58.41,
+      63.51
+     ],
+     [
+      58.49,
+      63.31
+     ],
+     [
+      58.57,
+      63.12
+     ],
+     [
+      58.65,
+      62.92
+     ],
+     [
+      58.73,
+      62.72
+     ],
+     [
+      58.82,
+      62.52
+     ],
+     [
+      58.9,
+      62.33
+     ],
+     [
+      58.99,
+      62.13
+     ],
+     [
+      59.08,
+      61.93
+     ],
+     [
+      59.17,
+      61.74
+     ],
+     [
+      59.26,
+      61.54
+     ],
+     [
+      59.35,
+      61.34
+     ],
+     [
+      59.43,
+      61.14
+     ],
+     [
+      59.52,
+      60.95
+     ],
+     [
+      59.6,
+      60.75
+     ],
+     [
+      59.69,
+      60.55
+     ],
+     [
+      59.78,
+      60.36
+     ],
+     [
+      59.87,
+      60.16
+     ],
+     [
+      59.96,
+      59.96
+     ],
+     [
+      60.04,
+      59.76
+     ],
+     [
+      60.13,
+      59.57
+     ],
+     [
+      60.22,
+      59.37
+     ],
+     [
+      60.3,
+      59.17
+     ],
+     [
+      60.38,
+      58.97
+     ],
+     [
+      60.46,
+      58.78
+     ],
+     [
+      60.54,
+      58.58
+     ],
+     [
+      60.62,
+      58.38
+     ],
+     [
+      60.7,
+      58.19
+     ],
+     [
+      60.78,
+      57.99
+     ],
+     [
+      60.86,
+      57.79
+     ],
+     [
+      60.94,
+      57.59
+     ],
+     [
+      61.02,
+      57.4
+     ],
+     [
+      61.09,
+      57.2
+     ],
+     [
+      61.17,
+      57.0
+     ],
+     [
+      61.25,
+      56.8
+     ],
+     [
+      61.34,
+      56.61
+     ],
+     [
+      61.42,
+      56.41
+     ],
+     [
+      61.51,
+      56.21
+     ],
+     [
+      61.61,
+      56.02
+     ],
+     [
+      61.7,
+      55.82
+     ],
+     [
+      61.8,
+      55.62
+     ],
+     [
+      61.89,
+      55.42
+     ],
+     [
+      61.99,
+      55.23
+     ],
+     [
+      62.09,
+      55.03
+     ],
+     [
+      62.18,
+      54.83
+     ],
+     [
+      62.27,
+      54.64
+     ],
+     [
+      62.35,
+      54.44
+     ],
+     [
+      62.43,
+      54.24
+     ],
+     [
+      62.51,
+      54.04
+     ],
+     [
+      62.59,
+      53.85
+     ],
+     [
+      62.67,
+      53.65
+     ],
+     [
+      62.75,
+      53.45
+     ],
+     [
+      62.83,
+      53.25
+     ],
+     [
+      62.91,
+      53.06
+     ],
+     [
+      62.98,
+      52.86
+     ],
+     [
+      63.06,
+      52.66
+     ],
+     [
+      63.14,
+      52.47
+     ],
+     [
+      63.22,
+      52.27
+     ],
+     [
+      63.3,
+      52.07
+     ],
+     [
+      63.38,
+      51.87
+     ],
+     [
+      63.46,
+      51.68
+     ],
+     [
+      63.54,
+      51.48
+     ],
+     [
+      63.62,
+      51.28
+     ],
+     [
+      63.7,
+      51.08
+     ],
+     [
+      63.78,
+      50.89
+     ],
+     [
+      63.87,
+      50.69
+     ],
+     [
+      63.95,
+      50.49
+     ],
+     [
+      64.04,
+      50.3
+     ],
+     [
+      64.12,
+      50.1
+     ],
+     [
+      64.2,
+      49.9
+     ],
+     [
+      64.28,
+      49.7
+     ],
+     [
+      64.35,
+      49.51
+     ],
+     [
+      64.43,
+      49.31
+     ],
+     [
+      64.51,
+      49.11
+     ],
+     [
+      64.59,
+      48.92
+     ],
+     [
+      64.67,
+      48.72
+     ],
+     [
+      64.75,
+      48.52
+     ],
+     [
+      64.83,
+      48.32
+     ],
+     [
+      64.91,
+      48.13
+     ],
+     [
+      64.99,
+      47.93
+     ],
+     [
+      65.07,
+      47.73
+     ],
+     [
+      65.15,
+      47.53
+     ],
+     [
+      65.24,
+      47.34
+     ],
+     [
+      65.33,
+      47.14
+     ],
+     [
+      65.42,
+      46.94
+     ],
+     [
+      65.51,
+      46.75
+     ],
+     [
+      65.6,
+      46.55
+     ],
+     [
+      65.68,
+      46.35
+     ],
+     [
+      65.76,
+      46.15
+     ],
+     [
+      65.85,
+      45.96
+     ],
+     [
+      65.93,
+      45.76
+     ],
+     [
+      66.02,
+      45.56
+     ],
+     [
+      66.11,
+      45.36
+     ],
+     [
+      66.21,
+      45.17
+     ],
+     [
+      66.3,
+      44.97
+     ],
+     [
+      66.4,
+      44.77
+     ],
+     [
+      66.49,
+      44.58
+     ],
+     [
+      66.58,
+      44.38
+     ],
+     [
+      66.66,
+      44.18
+     ],
+     [
+      66.75,
+      43.98
+     ],
+     [
+      66.83,
+      43.79
+     ],
+     [
+      66.92,
+      43.59
+     ],
+     [
+      67.0,
+      43.39
+     ],
+     [
+      67.07,
+      43.2
+     ],
+     [
+      67.15,
+      43.0
+     ],
+     [
+      67.23,
+      42.8
+     ],
+     [
+      67.31,
+      42.6
+     ],
+     [
+      67.39,
+      42.41
+     ],
+     [
+      67.47,
+      42.21
+     ],
+     [
+      67.56,
+      42.01
+     ],
+     [
+      67.65,
+      41.81
+     ],
+     [
+      67.74,
+      41.62
+     ],
+     [
+      67.83,
+      41.42
+     ],
+     [
+      67.92,
+      41.22
+     ],
+     [
+      68.01,
+      41.03
+     ],
+     [
+      68.1,
+      40.83
+     ],
+     [
+      68.19,
+      40.63
+     ],
+     [
+      68.27,
+      40.43
+     ],
+     [
+      68.34,
+      40.24
+     ],
+     [
+      68.41,
+      40.04
+     ],
+     [
+      68.48,
+      39.84
+     ],
+     [
+      68.54,
+      39.64
+     ],
+     [
+      68.61,
+      39.45
+     ],
+     [
+      68.68,
+      39.25
+     ],
+     [
+      68.76,
+      39.05
+     ],
+     [
+      68.85,
+      38.86
+     ],
+     [
+      68.94,
+      38.66
+     ],
+     [
+      69.03,
+      38.46
+     ],
+     [
+      69.12,
+      38.26
+     ],
+     [
+      69.21,
+      38.07
+     ],
+     [
+      69.29,
+      37.87
+     ],
+     [
+      69.38,
+      37.67
+     ],
+     [
+      69.46,
+      37.48
+     ],
+     [
+      69.54,
+      37.28
+     ],
+     [
+      69.62,
+      37.08
+     ],
+     [
+      69.7,
+      36.88
+     ],
+     [
+      69.79,
+      36.69
+     ],
+     [
+      69.88,
+      36.49
+     ],
+     [
+      69.96,
+      36.29
+     ],
+     [
+      70.05,
+      36.09
+     ],
+     [
+      70.13,
+      35.9
+     ],
+     [
+      70.21,
+      35.7
+     ],
+     [
+      70.29,
+      35.5
+     ],
+     [
+      70.37,
+      35.31
+     ],
+     [
+      70.46,
+      35.11
+     ],
+     [
+      70.55,
+      34.91
+     ],
+     [
+      70.64,
+      34.71
+     ],
+     [
+      70.73,
+      34.52
+     ],
+     [
+      70.81,
+      34.32
+     ],
+     [
+      70.9,
+      34.12
+     ],
+     [
+      70.98,
+      33.93
+     ],
+     [
+      71.06,
+      33.73
+     ],
+     [
+      71.14,
+      33.53
+     ],
+     [
+      71.22,
+      33.33
+     ],
+     [
+      71.3,
+      33.14
+     ],
+     [
+      71.37,
+      32.94
+     ],
+     [
+      71.45,
+      32.74
+     ],
+     [
+      71.52,
+      32.54
+     ],
+     [
+      71.6,
+      32.35
+     ],
+     [
+      71.68,
+      32.15
+     ],
+     [
+      71.77,
+      31.95
+     ],
+     [
+      71.85,
+      31.76
+     ],
+     [
+      71.94,
+      31.56
+     ],
+     [
+      72.03,
+      31.36
+     ],
+     [
+      72.12,
+      31.16
+     ],
+     [
+      72.21,
+      30.97
+     ],
+     [
+      72.29,
+      30.77
+     ],
+     [
+      72.38,
+      30.57
+     ],
+     [
+      72.46,
+      30.37
+     ],
+     [
+      72.54,
+      30.18
+     ],
+     [
+      72.62,
+      29.98
+     ],
+     [
+      72.71,
+      29.78
+     ],
+     [
+      72.79,
+      29.59
+     ],
+     [
+      72.88,
+      29.39
+     ],
+     [
+      72.97,
+      29.19
+     ],
+     [
+      73.06,
+      28.99
+     ],
+     [
+      73.15,
+      28.8
+     ],
+     [
+      73.23,
+      28.6
+     ],
+     [
+      73.32,
+      28.4
+     ],
+     [
+      73.41,
+      28.21
+     ],
+     [
+      73.49,
+      28.01
+     ],
+     [
+      73.58,
+      27.81
+     ],
+     [
+      73.67,
+      27.61
+     ],
+     [
+      73.76,
+      27.42
+     ],
+     [
+      73.84,
+      27.22
+     ],
+     [
+      73.92,
+      27.02
+     ],
+     [
+      74.0,
+      26.82
+     ],
+     [
+      74.08,
+      26.63
+     ],
+     [
+      74.16,
+      26.43
+     ],
+     [
+      74.24,
+      26.23
+     ],
+     [
+      74.32,
+      26.04
+     ],
+     [
+      74.41,
+      25.84
+     ],
+     [
+      74.49,
+      25.64
+     ],
+     [
+      74.57,
+      25.44
+     ],
+     [
+      74.65,
+      25.25
+     ],
+     [
+      74.73,
+      25.05
+     ],
+     [
+      74.81,
+      24.85
+     ],
+     [
+      74.89,
+      24.65
+     ],
+     [
+      74.98,
+      24.46
+     ],
+     [
+      75.07,
+      24.26
+     ],
+     [
+      75.16,
+      24.06
+     ],
+     [
+      75.24,
+      23.87
+     ],
+     [
+      75.33,
+      23.67
+     ],
+     [
+      75.42,
+      23.47
+     ],
+     [
+      75.51,
+      23.27
+     ],
+     [
+      75.6,
+      23.08
+     ],
+     [
+      75.69,
+      22.88
+     ],
+     [
+      75.79,
+      22.68
+     ],
+     [
+      75.88,
+      22.49
+     ],
+     [
+      75.97,
+      22.29
+     ],
+     [
+      76.07,
+      22.09
+     ],
+     [
+      76.16,
+      21.89
+     ],
+     [
+      76.26,
+      21.7
+     ],
+     [
+      76.35,
+      21.5
+     ],
+     [
+      76.46,
+      21.3
+     ],
+     [
+      76.56,
+      21.1
+     ],
+     [
+      76.67,
+      20.91
+     ],
+     [
+      76.78,
+      20.71
+     ],
+     [
+      76.89,
+      20.51
+     ],
+     [
+      77.0,
+      20.32
+     ],
+     [
+      77.11,
+      20.12
+     ],
+     [
+      77.22,
+      19.92
+     ],
+     [
+      77.33,
+      19.72
+     ],
+     [
+      77.44,
+      19.53
+     ],
+     [
+      77.56,
+      19.33
+     ],
+     [
+      77.67,
+      19.13
+     ],
+     [
+      77.78,
+      18.93
+     ],
+     [
+      77.89,
+      18.74
+     ],
+     [
+      78.0,
+      18.54
+     ],
+     [
+      78.11,
+      18.34
+     ],
+     [
+      78.22,
+      18.15
+     ],
+     [
+      78.33,
+      17.96
+     ],
+     [
+      78.44,
+      17.77
+     ],
+     [
+      78.56,
+      17.59
+     ],
+     [
+      78.67,
+      17.42
+     ],
+     [
+      78.78,
+      17.25
+     ],
+     [
+      78.89,
+      17.09
+     ],
+     [
+      79.0,
+      16.93
+     ],
+     [
+      79.11,
+      16.77
+     ],
+     [
+      79.22,
+      16.63
+     ],
+     [
+      79.33,
+      16.48
+     ],
+     [
+      79.44,
+      16.35
+     ],
+     [
+      79.56,
+      16.21
+     ],
+     [
+      79.67,
+      16.09
+     ],
+     [
+      79.78,
+      15.96
+     ],
+     [
+      79.89,
+      15.85
+     ],
+     [
+      80.0,
+      15.74
+     ],
+     [
+      80.11,
+      15.63
+     ],
+     [
+      80.22,
+      15.53
+     ],
+     [
+      80.33,
+      15.43
+     ],
+     [
+      80.44,
+      15.32
+     ],
+     [
+      80.56,
+      15.23
+     ],
+     [
+      80.67,
+      15.19
+     ],
+     [
+      80.78,
+      15.23
+     ],
+     [
+      80.89,
+      15.32
+     ],
+     [
+      81.0,
+      15.43
+     ],
+     [
+      81.11,
+      15.53
+     ],
+     [
+      81.22,
+      15.63
+     ],
+     [
+      81.33,
+      15.74
+     ],
+     [
+      81.44,
+      15.85
+     ],
+     [
+      81.56,
+      15.96
+     ],
+     [
+      81.67,
+      16.09
+     ],
+     [
+      81.78,
+      16.21
+     ],
+     [
+      81.89,
+      16.35
+     ],
+     [
+      82.0,
+      16.48
+     ],
+     [
+      82.11,
+      16.63
+     ],
+     [
+      82.22,
+      16.77
+     ],
+     [
+      82.33,
+      16.93
+     ],
+     [
+      82.44,
+      17.09
+     ],
+     [
+      82.56,
+      17.25
+     ],
+     [
+      82.67,
+      17.42
+     ],
+     [
+      82.78,
+      17.59
+     ],
+     [
+      82.89,
+      17.77
+     ],
+     [
+      83.0,
+      17.96
+     ],
+     [
+      83.11,
+      18.15
+     ],
+     [
+      83.22,
+      18.34
+     ],
+     [
+      83.33,
+      18.54
+     ],
+     [
+      83.44,
+      18.74
+     ],
+     [
+      83.56,
+      18.93
+     ],
+     [
+      83.67,
+      19.13
+     ],
+     [
+      83.78,
+      19.33
+     ],
+     [
+      83.89,
+      19.53
+     ],
+     [
+      84.0,
+      19.72
+     ],
+     [
+      84.11,
+      19.92
+     ],
+     [
+      84.22,
+      20.12
+     ],
+     [
+      84.33,
+      20.32
+     ],
+     [
+      84.44,
+      20.51
+     ],
+     [
+      84.56,
+      20.71
+     ],
+     [
+      84.66,
+      20.91
+     ],
+     [
+      84.77,
+      21.1
+     ],
+     [
+      84.88,
+      21.3
+     ],
+     [
+      84.98,
+      21.5
+     ],
+     [
+      85.08,
+      21.7
+     ],
+     [
+      85.17,
+      21.89
+     ],
+     [
+      85.27,
+      22.09
+     ],
+     [
+      85.36,
+      22.29
+     ],
+     [
+      85.45,
+      22.49
+     ],
+     [
+      85.55,
+      22.68
+     ],
+     [
+      85.64,
+      22.88
+     ],
+     [
+      85.73,
+      23.08
+     ],
+     [
+      85.82,
+      23.27
+     ],
+     [
+      85.91,
+      23.47
+     ],
+     [
+      86.0,
+      23.67
+     ],
+     [
+      86.09,
+      23.87
+     ],
+     [
+      86.18,
+      24.06
+     ],
+     [
+      86.27,
+      24.26
+     ],
+     [
+      86.35,
+      24.46
+     ],
+     [
+      86.44,
+      24.65
+     ],
+     [
+      86.52,
+      24.85
+     ],
+     [
+      86.61,
+      25.05
+     ]
+    ],
+    "ghar": 0.0696,
+    "neeche": 0.3944,
+    "chain": [
+     0.3944,
+     0.9225
+    ],
+    "choti2": 0.9225,
+    "zameen": "#c6c5c7",
+    "mel": "doosri choti = PS I ka acceptor"
+   },
+   "whole": true
+  },
+  {
+   "id": "S3",
+   "title": "Dhaara: PS II se PS I tak electron",
+   "key": "PS I par roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.",
+   "covers": [],
+   "place": "Dhaara: PS II se PS I tak electron",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "One picture, 16:9, real-looking, for a lesson: a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Thylakoid membrane: a wide pale lipid band (nothing in it)\n- Lumen: the watery space below the membrane (room for about 38 small balls, each as wide as a fiftieth of the picture)\nBetween the parts there is only the open ground: nothing joins them (PQ, drawn by code, goes through Thylakoid membrane; PC, drawn by code, goes through Lumen). Leave a clear gap there, about a seventh of the picture wide.\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Water splitting complex: a small manganese cluster on the lumen side of PS II; it stands between and touches Lumen and P680\n- PS II: a large photosystem complex spanning the membrane, its first acceptor inside it; P680 and PS II ka acceptor are inside it (see below)\n- Cytochrome b6f: a large protein complex spanning the membrane; it stands between and touches b6f ki seat and b6f ka lumen sira\n- PS I: a large photosystem complex spanning the membrane, its acceptor inside it; P700 and PS I ka acceptor are inside it (see below)\n- Ferredoxin: a small iron-sulphur protein on the stroma side of PS I; it stands between and touches PS I ka acceptor\nPS II IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, within its outline and never beside it, with plain ground of PS II between them: P680 (the reaction centre pigment pair inside PS II; room for 4 small balls as wide as a fiftieth of the picture); PS II ka acceptor (the first electron acceptor sitting inside PS II, near its stroma side; room for 1 small ball as wide as a fiftieth of the picture).\nPS I IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, within its outline and never beside it, with plain ground of PS I between them: P700 (the reaction centre pigment pair inside PS I; room for 1 small ball as wide as a fiftieth of the picture); PS I ka acceptor (the acceptor molecule sitting inside PS I, near its stroma side; room for 1 small ball as wide as a fiftieth of the picture).\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- b6f ki seat: a small binding pocket on the stroma face of cytochrome b6f; beside Cytochrome b6f\n- b6f ka lumen sira: a small pocket on the lumen face of cytochrome b6f; beside Cytochrome b6f\nDO NOT paint: e⁻, H₂O, O₂, H⁺, PQ, PC, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it."
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "PS I par roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.",
+     "voice": "पीएस वन पर रोशनी यही काम करती है: वो इलेक्ट्रॉन को फिर से एनर्जी देती है।"
+    },
+    {
+     "roman": "Ab socho, P700 ne apna ek electron de diya, toh P700 mein ek electron ki jagah khaali ho gayi.",
+     "voice": "अब सोचो, पी सात सौ ने अपना एक इलेक्ट्रॉन दे दिया, तो पी सात सौ में एक इलेक्ट्रॉन की जगह ख़ाली हो गई।"
+    },
+    {
+     "roman": "Ek clue par dhyan do: PS II ka electron kadi mein PS I ki taraf aage badh raha hai.",
+     "voice": "एक क्लू पर ध्यान दो: पीएस टू का इलेक्ट्रॉन कड़ी में पीएस वन की तरफ़ आगे बढ़ रहा है।"
+    },
+    {
+     "roman": "Aur kadi ka aakhri molecule khud PS I tak jaata hai; yeh kadi koi fixed wire nahi hai.",
+     "voice": "और कड़ी का आख़िरी मॉलिक्यूल ख़ुद पीएस वन तक जाता है; यह कड़ी कोई फ़िक्स्ड वायर नहीं है।"
+    },
+    {
+     "roman": "Ruko, pehle khud socho: PS I ki yeh khaali jagah kaun bharta hoga?",
+     "voice": "रुको, पहले ख़ुद सोचो: पीएस वन की यह ख़ाली जगह कौन भरता होगा?"
+    },
+    {
+     "roman": "Aapne socha hoga ki PS II se aaya electron hi use bharta hai; ab dekho kya hota hai, aur apna jawab usse milao.",
+     "voice": "आपने सोचा होगा कि पीएस टू से आया इलेक्ट्रॉन ही उसे भरता है; अब देखो क्या होता है, और अपना जवाब उससे मिलाओ।"
+    },
+    {
+     "roman": "Kadi ka aakhri molecule plastocyanin hai, jise chhote mein PC kehte hain.",
+     "voice": "कड़ी का आख़िरी मॉलिक्यूल प्लास्टोसायनिन है, जिसे छोटे में पीसी कहते हैं।"
+    },
+    {
+     "roman": "PC, PS II wala electron lekar P700 tak aata hai, jo PS I ke reaction centre ka pigment hai.",
+     "voice": "पीसी, पीएस टू वाला इलेक्ट्रॉन लेकर पी सात सौ तक आता है, जो पीएस वन के रिएक्शन सेंटर का पिगमेंट है।"
+    },
+    {
+     "roman": "Wahi electron P700 ki khaali jagah bhar deta hai.",
+     "voice": "वही इलेक्ट्रॉन पी सात सौ की ख़ाली जगह भर देता है।"
+    },
+    {
+     "roman": "Toh P700 ek electron deta hai, aur uske paas ek electron kam ho jaata hai.",
+     "voice": "तो पी सात सौ एक इलेक्ट्रॉन देता है, और उसके पास एक इलेक्ट्रॉन कम हो जाता है।"
+    },
+    {
+     "roman": "PS II se aaya electron use phir poora kar deta hai, aur yeh baar-baar chalta rehta hai.",
+     "voice": "पीएस टू से आया इलेक्ट्रॉन उसे फिर पूरा कर देता है, और यह बार-बार चलता रहता है।"
+    },
+    {
+     "roman": "Yahi woh jod hai jo pichhli film ne khula chhoda tha: dono photosystem electron ke ek hi safar se jude hain.",
+     "voice": "यही वो जोड़ है जो पिछली फ़िल्म ने खुला छोड़ा था: दोनों फ़ोटोसिस्टम इलेक्ट्रॉन के एक ही सफ़र से जुड़े हैं।"
+    },
+    {
+     "roman": "Pehle PS II, phir kadi, phir PS I; dono ek line mein, ek ke baad ek kaam karte hain.",
+     "voice": "पहले पीएस टू, फिर कड़ी, फिर पीएस वन; दोनों एक लाइन में, एक के बाद एक काम करते हैं।"
+    }
+   ],
+   "ghatna": {
+    "parchi": {
+     "schema": "bie.dhaara-parchi/1",
+     "point": "11.6-k5",
+     "naam": "PS II se PS I tak electron",
+     "drishya": "a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I",
+     "cheez": {
+      "e⁻": {
+       "nishan": "",
+       "rang": "#ffd23f",
+       "naam": "electron"
+      },
+      "H₂O": {
+       "nishan": "",
+       "rang": "#7fc8f8"
+      },
+      "O₂": {
+       "nishan": "",
+       "rang": "#e63946"
+      },
+      "H⁺": {
+       "nishan": "",
+       "rang": "red"
+      }
+     },
+     "jagah": {
+      "p680": {
+       "naam": "P680",
+       "kahan": "P680",
+       "roop": "the reaction centre pigment pair inside PS II",
+       "hai": {
+        "e⁻": 1
+       },
+       "seat": {
+        "e⁻": 4
+       },
+       "chhota": true
+      },
+      "ps2acc": {
+       "naam": "Pehla acceptor",
+       "kahan": "PS II ka acceptor",
+       "roop": "the first electron acceptor sitting inside PS II, near its stroma side",
+       "hai": {
+        "e⁻": 0
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "jhilli": {
+       "naam": "Membrane",
+       "kahan": "Thylakoid membrane",
+       "roop": "a wide pale lipid band",
+       "hai": {}
+      },
+      "lumen": {
+       "naam": "Lumen",
+       "kahan": "Lumen",
+       "roop": "the watery space below the membrane",
+       "hai": {
+        "H₂O": 12,
+        "O₂": 0,
+        "H⁺": 0
+       }
+      },
+      "b6f": {
+       "naam": "Beech ki seat",
+       "kahan": "b6f ki seat",
+       "roop": "a small binding pocket on the stroma face of cytochrome b6f",
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "b6fpaas": {
+       "naam": "Lumen wali seat",
+       "kahan": "b6f ka lumen sira",
+       "roop": "a small pocket on the lumen face of cytochrome b6f",
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "p700": {
+       "naam": "P700",
+       "kahan": "P700",
+       "roop": "the reaction centre pigment pair inside PS I",
+       "hai": {
+        "e⁻": 1
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "ps1acc": {
+       "naam": "Doosra acceptor",
+       "kahan": "PS I ka acceptor",
+       "roop": "the acceptor molecule sitting inside PS I, near its stroma side",
+       "hai": {
+        "e⁻": 0
+       },
+       "seat": {
+        "e⁻": 1
+       },
+       "chhota": true
+      },
+      "aage": {
+       "naam": "Aage",
+       "hai": {
+        "e⁻": 0
+       }
+      }
+     },
+     "hisse": [
+      {
+       "naam": "Paani todne wala hissa",
+       "kahan": "Water splitting complex",
+       "roop": "a small manganese cluster on the lumen side of PS II",
+       "leta": {
+        "H₂O@lumen": 2
+       },
+       "deta": {
+        "O₂@lumen": 1,
+        "H⁺@lumen": 4,
+        "e⁻@p680": 4
+       },
+       "srot": "kitab: NCERT XI 13.6 splitting of water"
+      },
+      {
+       "naam": "PS II",
+       "kahan": "PS II",
+       "roop": "a large photosystem complex spanning the membrane, its first acceptor inside it",
+       "bina": [
+        "roshni"
+       ],
+       "nm": 680,
+       "leta": {
+        "e⁻@p680": 1
+       },
+       "deta": {
+        "e⁻@ps2acc": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "PQ",
+       "chalta": {
+        "jagah": "jhilli",
+        "roop": "anu",
+        "rang": "orange"
+       },
+       "leta": {
+        "e⁻@ps2acc": 1
+       },
+       "deta": {
+        "e⁻@b6f": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "Cytochrome b6f",
+       "kahan": "Cytochrome b6f",
+       "roop": "a large protein complex spanning the membrane",
+       "leta": {
+        "e⁻@b6f": 1
+       },
+       "deta": {
+        "e⁻@b6fpaas": 1
+       },
+       "srot": "11.6-k5 line 2"
+      },
+      {
+       "naam": "PC",
+       "chalta": {
+        "jagah": "lumen",
+        "roop": "protein",
+        "rang": "blue"
+       },
+       "leta": {
+        "e⁻@b6fpaas": 1
+       },
+       "deta": {
+        "e⁻@p700": 1
+       },
+       "srot": "11.6-k5 line 25"
+      },
+      {
+       "naam": "PS I",
+       "kahan": "PS I",
+       "roop": "a large photosystem complex spanning the membrane, its acceptor inside it",
+       "bina": [
+        "roshni"
+       ],
+       "nm": 700,
+       "leta": {
+        "e⁻@p700": 1
+       },
+       "deta": {
+        "e⁻@ps1acc": 1
+       },
+       "srot": "11.6-k5 line 6"
+      },
+      {
+       "naam": "Ferredoxin",
+       "kahan": "Ferredoxin",
+       "roop": "a small iron-sulphur protein on the stroma side of PS I",
+       "sirf_dikhao": true,
+       "leta": {
+        "e⁻@ps1acc": 1
+       },
+       "deta": {
+        "e⁻@aage": 1
+       },
+       "srot": "11.6-k5 line 12"
+      }
+     ],
+     "samooh": {
+      "kadi": {
+       "naam": "Electron kadi",
+       "hisse": [
+        "PQ",
+        "Cytochrome b6f",
+        "PC"
+       ]
+      }
+     },
+     "star": {
+      "naam": "redox potential scale",
+      "of": "e⁻",
+      "upar": "zyada energy",
+      "neeche": "kam energy",
+      "upar_bhi": "redox potential zyada negative",
+      "neeche_bhi": "redox potential kam negative",
+      "kahan": {
+       "p680": 0.5,
+       "p680*": 3.5,
+       "ps2acc": 3,
+       "b6f": 2,
+       "b6fpaas": 1.5,
+       "p700": 0,
+       "p700*": 5,
+       "ps1acc": 4
+      },
+      "girta": true,
+      "srot": "11.6-k5 line 8"
+     },
+     "sach": [
+      {
+       "kya": "H₂O@lumen",
+       "hota": "ghatta",
+       "srot": "kitab: NCERT XI 13.6 splitting of water"
+      },
+      {
+       "kya": "e⁻@p700",
+       "hota": "utna hi",
+       "srot": "11.6-k5 line 28"
+      }
+     ],
+     "bolte": {
+      "Electron kadi": "kadi",
+      "PS I (P 700)": "PS I",
+      "Electron": "e⁻",
+      "PQ": "PQ",
+      "Cytochrome b6f": "Cytochrome b6f",
+      "PC": "PC",
+      "Laal roshni 700 nm": "PS I",
+      "stroma (upar)": null,
+      "P700": "p700",
+      "PS I ke pigment": "p700",
+      "PS I ka acceptor": "ps1acc",
+      "Redox axis": "star",
+      "PS II ka acceptor": "ps2acc",
+      "Aage ka teer": null,
+      "Energy meter": null,
+      "poora": null,
+      "ek-tihaai": null,
+      "Roller coaster ki patri": null,
+      "Roller coaster gaadi": null,
+      "pehli choti": null,
+      "doosri pahadi": null,
+      "Doosri motor": null,
+      "doosri pahadi ka ek-chauthaai": null,
+      "beech ki ghaati": null,
+      "doosri choti": null,
+      "Khaali jagah": "p700",
+      "lumen ki taraf (PC aane ki jagah)": "lumen",
+      "PS II": "PS II"
+     }
+    },
+    "world": {
+     "picture": "dhaara-1",
+     "at": {
+      "P680": [
+       11.2,
+       55.2
+      ],
+      "PS II ka acceptor": [
+       15.0,
+       37.2
+      ],
+      "Thylakoid membrane": [
+       32.7,
+       49.6
+      ],
+      "Lumen": [
+       50.0,
+       86.0
+      ],
+      "b6f ki seat": [
+       56.4,
+       30.6
+      ],
+      "b6f ka lumen sira": [
+       52.1,
+       70.5
+      ],
+      "P700": [
+       85.3,
+       55.3
+      ],
+      "PS I ka acceptor": [
+       86.2,
+       37.4
+      ],
+      "Water splitting complex": [
+       13.1,
+       70.3
+      ],
+      "PS II": [
+       14.5,
+       44.2
+      ],
+      "Cytochrome b6f": [
+       48.9,
+       47.7
+      ],
+      "PS I": [
+       84.6,
+       45.6
+      ],
+      "Ferredoxin": [
+       85.7,
+       22.1
+      ]
+     },
+     "areas": {
+      "PS II ka acceptor": {
+       "poly": [
+        [
+         14.7,
+         33.1
+        ],
+        [
+         14.5,
+         33.3
+        ],
+        [
+         14.4,
+         33.3
+        ],
+        [
+         13.9,
+         34.2
+        ],
+        [
+         13.8,
+         34.2
+        ],
+        [
+         13.6,
+         34.4
+        ],
+        [
+         13.1,
+         34.4
+        ],
+        [
+         12.8,
+         35.0
+        ],
+        [
+         12.8,
+         35.3
+        ],
+        [
+         12.7,
+         35.6
+        ],
+        [
+         12.7,
+         36.4
+        ],
+        [
+         12.3,
+         37.2
+        ],
+        [
+         12.3,
+         38.1
+        ],
+        [
+         12.5,
+         38.3
+        ],
+        [
+         12.5,
+         38.9
+        ],
+        [
+         13.0,
+         39.2
+        ],
+        [
+         13.4,
+         40.0
+        ],
+        [
+         13.4,
+         40.3
+        ],
+        [
+         13.6,
+         40.6
+        ],
+        [
+         13.8,
+         40.6
+        ],
+        [
+         14.5,
+         41.4
+        ],
+        [
+         15.0,
+         41.4
+        ],
+        [
+         16.1,
+         40.3
+        ],
+        [
+         16.6,
+         40.3
+        ],
+        [
+         17.0,
+         39.7
+        ],
+        [
+         17.0,
+         39.4
+        ],
+        [
+         17.2,
+         39.2
+        ],
+        [
+         17.2,
+         38.6
+        ],
+        [
+         17.7,
+         37.8
+        ],
+        [
+         17.7,
+         36.4
+        ],
+        [
+         16.7,
+         35.0
+        ],
+        [
+         16.7,
+         34.4
+        ],
+        [
+         16.2,
+         33.6
+        ],
+        [
+         15.6,
+         33.6
+        ],
+        [
+         15.2,
+         33.1
+        ]
+       ],
+       "box": [
+        12.3,
+        33.1,
+        17.7,
+        41.4
+       ],
+       "share": 0.3,
+       "by": "sam"
+      },
+      "Lumen": {
+       "poly": [
+        [
+         99.8,
+         64.4
+        ],
+        [
+         96.6,
+         64.4
+        ],
+        [
+         94.1,
+         72.8
+        ],
+        [
+         87.7,
+         78.1
+        ],
+        [
+         84.1,
+         70.8
+        ],
+        [
+         76.4,
+         71.1
+        ],
+        [
+         71.7,
+         63.9
+        ],
+        [
+         58.0,
+         63.6
+        ],
+        [
+         52.2,
+         77.2
+        ],
+        [
+         44.8,
+         73.6
+        ],
+        [
+         38.0,
+         64.2
+        ],
+        [
+         34.1,
+         63.9
+        ],
+        [
+         27.2,
+         68.1
+        ],
+        [
+         22.5,
+         66.9
+        ],
+        [
+         17.0,
+         78.3
+        ],
+        [
+         11.9,
+         80.6
+        ],
+        [
+         3.8,
+         70.0
+        ],
+        [
+         4.4,
+         64.4
+        ],
+        [
+         1.1,
+         64.7
+        ],
+        [
+         0.0,
+         99.7
+        ],
+        [
+         99.8,
+         99.7
+        ]
+       ],
+       "box": [
+        0.0,
+        63.6,
+        99.8,
+        99.7
+       ],
+       "share": 29.7,
+       "by": "grow"
+      },
+      "b6f ki seat": {
+       "poly": [
+        [
+         53.1,
+         29.7
+        ],
+        [
+         53.1,
+         30.3
+        ],
+        [
+         53.0,
+         30.6
+        ],
+        [
+         53.0,
+         31.7
+        ],
+        [
+         53.1,
+         31.9
+        ],
+        [
+         53.1,
+         32.8
+        ],
+        [
+         53.3,
+         33.3
+        ],
+        [
+         53.6,
+         33.9
+        ],
+        [
+         54.1,
+         34.2
+        ],
+        [
+         55.0,
+         35.8
+        ],
+        [
+         55.3,
+         36.1
+        ],
+        [
+         56.9,
+         36.1
+        ],
+        [
+         57.0,
+         35.8
+        ],
+        [
+         57.5,
+         35.8
+        ],
+        [
+         58.1,
+         35.3
+        ],
+        [
+         58.1,
+         35.0
+        ],
+        [
+         58.6,
+         34.2
+        ],
+        [
+         58.6,
+         33.3
+        ],
+        [
+         58.9,
+         32.5
+        ],
+        [
+         58.9,
+         30.8
+        ],
+        [
+         58.6,
+         30.3
+        ],
+        [
+         58.6,
+         30.0
+        ],
+        [
+         58.4,
+         30.0
+        ],
+        [
+         58.1,
+         29.4
+        ],
+        [
+         57.7,
+         29.4
+        ],
+        [
+         57.2,
+         28.9
+        ],
+        [
+         56.9,
+         28.9
+        ],
+        [
+         56.7,
+         28.6
+        ],
+        [
+         56.2,
+         28.6
+        ],
+        [
+         56.1,
+         28.3
+        ],
+        [
+         55.6,
+         28.3
+        ],
+        [
+         55.2,
+         28.9
+        ],
+        [
+         54.4,
+         28.3
+        ],
+        [
+         54.2,
+         28.6
+        ],
+        [
+         53.8,
+         28.6
+        ]
+       ],
+       "box": [
+        53.0,
+        28.3,
+        58.9,
+        36.1
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "b6f ka lumen sira": {
+       "poly": [
+        [
+         54.5,
+         65.8
+        ],
+        [
+         54.4,
+         65.8
+        ],
+        [
+         54.1,
+         65.3
+        ],
+        [
+         53.9,
+         65.3
+        ],
+        [
+         53.3,
+         66.1
+        ],
+        [
+         53.0,
+         65.8
+        ],
+        [
+         52.3,
+         65.8
+        ],
+        [
+         52.2,
+         65.6
+        ],
+        [
+         51.6,
+         65.6
+        ],
+        [
+         51.4,
+         65.8
+        ],
+        [
+         50.8,
+         65.8
+        ],
+        [
+         50.6,
+         66.1
+        ],
+        [
+         50.3,
+         66.1
+        ],
+        [
+         50.0,
+         66.4
+        ],
+        [
+         49.1,
+         68.1
+        ],
+        [
+         49.1,
+         68.9
+        ],
+        [
+         48.9,
+         69.2
+        ],
+        [
+         48.9,
+         70.8
+        ],
+        [
+         49.1,
+         71.1
+        ],
+        [
+         49.1,
+         71.9
+        ],
+        [
+         49.8,
+         73.1
+        ],
+        [
+         51.2,
+         73.1
+        ],
+        [
+         52.0,
+         72.2
+        ],
+        [
+         53.8,
+         72.2
+        ],
+        [
+         53.9,
+         71.9
+        ],
+        [
+         54.2,
+         71.9
+        ],
+        [
+         54.5,
+         71.4
+        ],
+        [
+         54.7,
+         71.4
+        ],
+        [
+         55.0,
+         70.6
+        ],
+        [
+         55.0,
+         68.3
+        ],
+        [
+         54.8,
+         68.1
+        ],
+        [
+         54.8,
+         67.5
+        ],
+        [
+         54.5,
+         66.9
+        ]
+       ],
+       "box": [
+        48.9,
+        65.3,
+        55.0,
+        73.1
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "P700": {
+       "poly": [
+        [
+         84.1,
+         49.2
+        ],
+        [
+         82.8,
+         50.0
+        ],
+        [
+         82.7,
+         50.3
+        ],
+        [
+         82.7,
+         51.1
+        ],
+        [
+         82.2,
+         51.9
+        ],
+        [
+         81.2,
+         52.5
+        ],
+        [
+         81.1,
+         53.6
+        ],
+        [
+         81.6,
+         55.0
+        ],
+        [
+         81.4,
+         56.7
+        ],
+        [
+         82.2,
+         58.1
+        ],
+        [
+         82.0,
+         59.4
+        ],
+        [
+         82.3,
+         60.3
+        ],
+        [
+         82.7,
+         60.6
+        ],
+        [
+         83.9,
+         60.3
+        ],
+        [
+         84.7,
+         61.4
+        ],
+        [
+         85.6,
+         61.4
+        ],
+        [
+         87.0,
+         59.7
+        ],
+        [
+         88.3,
+         59.2
+        ],
+        [
+         88.9,
+         57.8
+        ],
+        [
+         88.9,
+         56.1
+        ],
+        [
+         88.3,
+         55.0
+        ],
+        [
+         88.3,
+         53.3
+        ],
+        [
+         88.1,
+         52.8
+        ],
+        [
+         87.5,
+         52.2
+        ],
+        [
+         87.0,
+         51.4
+        ],
+        [
+         86.7,
+         50.3
+        ],
+        [
+         86.4,
+         50.0
+        ],
+        [
+         85.2,
+         50.3
+        ]
+       ],
+       "box": [
+        81.1,
+        49.2,
+        88.9,
+        61.4
+       ],
+       "share": 0.7,
+       "by": "sam"
+      },
+      "PS I ka acceptor": {
+       "poly": [
+        [
+         83.3,
+         35.3
+        ],
+        [
+         83.1,
+         35.8
+        ],
+        [
+         83.1,
+         36.4
+        ],
+        [
+         83.0,
+         36.7
+        ],
+        [
+         83.0,
+         37.2
+        ],
+        [
+         83.3,
+         37.8
+        ],
+        [
+         83.3,
+         38.1
+        ],
+        [
+         83.4,
+         38.3
+        ],
+        [
+         83.8,
+         38.3
+        ],
+        [
+         84.1,
+         38.6
+        ],
+        [
+         85.2,
+         40.6
+        ],
+        [
+         86.1,
+         41.4
+        ],
+        [
+         86.4,
+         41.1
+        ],
+        [
+         86.7,
+         41.1
+        ],
+        [
+         87.2,
+         40.6
+        ],
+        [
+         88.4,
+         40.6
+        ],
+        [
+         89.4,
+         38.3
+        ],
+        [
+         89.4,
+         37.5
+        ],
+        [
+         89.2,
+         36.9
+        ],
+        [
+         88.9,
+         36.4
+        ],
+        [
+         88.6,
+         36.4
+        ],
+        [
+         88.3,
+         36.1
+        ],
+        [
+         87.8,
+         35.3
+        ],
+        [
+         87.7,
+         34.4
+        ],
+        [
+         87.2,
+         34.2
+        ],
+        [
+         86.6,
+         33.1
+        ],
+        [
+         86.1,
+         33.1
+        ],
+        [
+         85.9,
+         33.3
+        ],
+        [
+         85.3,
+         33.3
+        ],
+        [
+         84.4,
+         34.4
+        ],
+        [
+         83.8,
+         34.4
+        ]
+       ],
+       "box": [
+        83.0,
+        33.1,
+        89.4,
+        41.4
+       ],
+       "share": 0.4,
+       "by": "sam"
+      },
+      "Water splitting complex": {
+       "poly": [
+        [
+         9.2,
+         68.3
+        ],
+        [
+         9.1,
+         74.2
+        ],
+        [
+         9.5,
+         75.0
+        ],
+        [
+         10.0,
+         75.3
+        ],
+        [
+         10.9,
+         74.7
+        ],
+        [
+         11.9,
+         76.4
+        ],
+        [
+         12.8,
+         76.4
+        ],
+        [
+         13.4,
+         75.6
+        ],
+        [
+         14.1,
+         75.8
+        ],
+        [
+         14.8,
+         75.8
+        ],
+        [
+         15.0,
+         75.6
+        ],
+        [
+         16.6,
+         75.8
+        ],
+        [
+         17.0,
+         75.0
+        ],
+        [
+         17.0,
+         74.2
+        ],
+        [
+         17.3,
+         73.3
+        ],
+        [
+         17.3,
+         71.9
+        ],
+        [
+         16.9,
+         70.8
+        ],
+        [
+         16.9,
+         69.2
+        ],
+        [
+         16.6,
+         68.6
+        ],
+        [
+         16.6,
+         66.9
+        ],
+        [
+         16.2,
+         66.1
+        ],
+        [
+         15.6,
+         66.1
+        ],
+        [
+         15.0,
+         66.7
+        ],
+        [
+         13.8,
+         65.0
+        ],
+        [
+         13.0,
+         63.3
+        ],
+        [
+         12.3,
+         63.3
+        ],
+        [
+         11.6,
+         64.2
+        ],
+        [
+         11.4,
+         65.0
+        ],
+        [
+         11.6,
+         66.4
+        ],
+        [
+         11.1,
+         67.5
+        ],
+        [
+         10.8,
+         67.8
+        ],
+        [
+         9.5,
+         67.5
+        ]
+       ],
+       "box": [
+        9.1,
+        63.3,
+        17.3,
+        76.4
+       ],
+       "share": 0.8,
+       "by": "sam"
+      },
+      "PS II": {
+       "poly": [
+        [
+         16.2,
+         18.9
+        ],
+        [
+         13.9,
+         19.7
+        ],
+        [
+         12.5,
+         23.6
+        ],
+        [
+         10.0,
+         21.9
+        ],
+        [
+         7.5,
+         25.0
+        ],
+        [
+         5.6,
+         25.0
+        ],
+        [
+         2.8,
+         29.2
+        ],
+        [
+         2.2,
+         31.9
+        ],
+        [
+         2.3,
+         36.4
+        ],
+        [
+         3.4,
+         38.9
+        ],
+        [
+         3.9,
+         43.3
+        ],
+        [
+         3.1,
+         46.4
+        ],
+        [
+         3.8,
+         49.7
+        ],
+        [
+         3.8,
+         55.8
+        ],
+        [
+         3.1,
+         57.2
+        ],
+        [
+         3.6,
+         62.2
+        ],
+        [
+         5.3,
+         65.6
+        ],
+        [
+         5.9,
+         69.2
+        ],
+        [
+         8.8,
+         71.1
+        ],
+        [
+         9.7,
+         75.0
+        ],
+        [
+         12.3,
+         76.1
+        ],
+        [
+         16.7,
+         75.6
+        ],
+        [
+         17.3,
+         72.5
+        ],
+        [
+         19.2,
+         69.2
+        ],
+        [
+         22.7,
+         65.6
+        ],
+        [
+         25.2,
+         58.3
+        ],
+        [
+         23.8,
+         52.2
+        ],
+        [
+         24.4,
+         48.6
+        ],
+        [
+         23.4,
+         44.4
+        ],
+        [
+         25.2,
+         38.6
+        ],
+        [
+         25.6,
+         30.3
+        ],
+        [
+         24.7,
+         27.2
+        ],
+        [
+         22.7,
+         25.0
+        ],
+        [
+         20.8,
+         25.8
+        ],
+        [
+         18.6,
+         24.7
+        ]
+       ],
+       "box": [
+        2.2,
+        18.9,
+        25.6,
+        76.1
+       ],
+       "share": 10.1,
+       "by": "sam"
+      },
+      "Cytochrome b6f": {
+       "poly": [
+        [
+         54.5,
+         23.1
+        ],
+        [
+         49.5,
+         25.0
+        ],
+        [
+         48.4,
+         27.2
+        ],
+        [
+         46.7,
+         26.7
+        ],
+        [
+         45.2,
+         28.3
+        ],
+        [
+         43.1,
+         26.9
+        ],
+        [
+         40.9,
+         30.6
+        ],
+        [
+         40.9,
+         35.0
+        ],
+        [
+         42.8,
+         40.3
+        ],
+        [
+         43.4,
+         44.7
+        ],
+        [
+         43.0,
+         48.1
+        ],
+        [
+         42.0,
+         49.4
+        ],
+        [
+         41.9,
+         51.9
+        ],
+        [
+         40.6,
+         55.0
+        ],
+        [
+         41.1,
+         60.3
+        ],
+        [
+         40.3,
+         63.3
+        ],
+        [
+         42.7,
+         69.2
+        ],
+        [
+         44.2,
+         70.6
+        ],
+        [
+         45.5,
+         73.3
+        ],
+        [
+         48.4,
+         71.7
+        ],
+        [
+         50.0,
+         73.1
+        ],
+        [
+         53.8,
+         72.2
+        ],
+        [
+         57.7,
+         63.9
+        ],
+        [
+         58.3,
+         57.2
+        ],
+        [
+         57.3,
+         55.3
+        ],
+        [
+         56.9,
+         48.1
+        ],
+        [
+         57.8,
+         44.7
+        ],
+        [
+         57.5,
+         40.0
+        ],
+        [
+         58.6,
+         37.2
+        ],
+        [
+         58.9,
+         30.8
+        ],
+        [
+         56.1,
+         27.8
+        ],
+        [
+         56.6,
+         25.6
+        ]
+       ],
+       "box": [
+        40.3,
+        23.1,
+        58.9,
+        73.3
+       ],
+       "share": 7.3,
+       "by": "dibba"
+      },
+      "PS I": {
+       "poly": [
+        [
+         75.3,
+         27.5
+        ],
+        [
+         72.5,
+         36.1
+        ],
+        [
+         74.2,
+         41.9
+        ],
+        [
+         73.8,
+         45.3
+        ],
+        [
+         74.8,
+         48.3
+        ],
+        [
+         73.6,
+         53.9
+        ],
+        [
+         73.8,
+         60.8
+        ],
+        [
+         72.5,
+         63.6
+        ],
+        [
+         73.9,
+         68.3
+        ],
+        [
+         77.2,
+         70.0
+        ],
+        [
+         78.9,
+         68.9
+        ],
+        [
+         82.0,
+         71.1
+        ],
+        [
+         83.9,
+         70.0
+        ],
+        [
+         85.6,
+         72.2
+        ],
+        [
+         90.0,
+         71.9
+        ],
+        [
+         94.4,
+         63.6
+        ],
+        [
+         93.9,
+         60.0
+        ],
+        [
+         94.7,
+         57.5
+        ],
+        [
+         93.8,
+         55.3
+        ],
+        [
+         93.6,
+         47.5
+        ],
+        [
+         95.0,
+         43.9
+        ],
+        [
+         95.2,
+         40.8
+        ],
+        [
+         94.4,
+         38.1
+        ],
+        [
+         95.3,
+         35.8
+        ],
+        [
+         95.3,
+         31.4
+        ],
+        [
+         92.3,
+         25.8
+        ],
+        [
+         88.8,
+         26.4
+        ],
+        [
+         85.8,
+         30.8
+        ],
+        [
+         81.4,
+         25.8
+        ],
+        [
+         80.0,
+         26.4
+        ],
+        [
+         78.6,
+         25.3
+        ]
+       ],
+       "box": [
+        72.5,
+        25.3,
+        95.3,
+        72.2
+       ],
+       "share": 8.1,
+       "by": "sam"
+      },
+      "Ferredoxin": {
+       "poly": [
+        [
+         84.2,
+         16.1
+        ],
+        [
+         83.0,
+         17.8
+        ],
+        [
+         82.7,
+         17.5
+        ],
+        [
+         82.2,
+         17.8
+        ],
+        [
+         81.4,
+         19.4
+        ],
+        [
+         81.4,
+         20.6
+        ],
+        [
+         81.9,
+         21.4
+        ],
+        [
+         81.7,
+         23.1
+        ],
+        [
+         82.7,
+         24.4
+        ],
+        [
+         83.0,
+         27.8
+        ],
+        [
+         84.4,
+         28.6
+        ],
+        [
+         85.2,
+         30.0
+        ],
+        [
+         86.1,
+         30.0
+        ],
+        [
+         86.9,
+         29.4
+        ],
+        [
+         87.3,
+         28.6
+        ],
+        [
+         87.3,
+         27.8
+        ],
+        [
+         88.0,
+         26.7
+        ],
+        [
+         88.9,
+         26.1
+        ],
+        [
+         89.4,
+         25.3
+        ],
+        [
+         89.4,
+         24.4
+        ],
+        [
+         89.7,
+         23.9
+        ],
+        [
+         90.0,
+         22.2
+        ],
+        [
+         89.7,
+         21.7
+        ],
+        [
+         89.5,
+         20.3
+        ],
+        [
+         89.2,
+         19.7
+        ],
+        [
+         88.4,
+         19.7
+        ],
+        [
+         87.7,
+         18.6
+        ],
+        [
+         87.7,
+         16.7
+        ],
+        [
+         87.0,
+         16.1
+        ],
+        [
+         86.6,
+         16.1
+        ],
+        [
+         86.1,
+         16.7
+        ],
+        [
+         85.5,
+         16.7
+        ],
+        [
+         85.0,
+         16.1
+        ]
+       ],
+       "box": [
+        81.4,
+        16.1,
+        90.0,
+        30.0
+       ],
+       "share": 0.8,
+       "by": "sam"
+      },
+      "P680": {
+       "poly": [
+        [
+         19.4,
+         49.2
+        ],
+        [
+         18.3,
+         47.2
+        ],
+        [
+         17.6,
+         47.2
+        ],
+        [
+         15.2,
+         50.0
+        ],
+        [
+         13.5,
+         51.0
+        ],
+        [
+         11.9,
+         48.6
+        ],
+        [
+         11.1,
+         48.6
+        ],
+        [
+         10.0,
+         50.3
+        ],
+        [
+         9.9,
+         52.0
+        ],
+        [
+         7.8,
+         56.9
+        ],
+        [
+         9.8,
+         61.7
+        ],
+        [
+         10.8,
+         62.8
+        ],
+        [
+         12.2,
+         62.2
+        ],
+        [
+         13.0,
+         60.8
+        ],
+        [
+         14.2,
+         60.1
+        ],
+        [
+         16.1,
+         60.7
+        ],
+        [
+         16.9,
+         61.9
+        ],
+        [
+         17.8,
+         62.2
+        ],
+        [
+         19.8,
+         57.2
+        ],
+        [
+         19.5,
+         55.1
+        ],
+        [
+         20.0,
+         52.4
+        ],
+        [
+         19.4,
+         51.3
+        ]
+       ],
+       "box": [
+        7.8,
+        47.2,
+        20.0,
+        62.8
+       ],
+       "share": 2.6,
+       "by": "sam",
+       "mid": [
+        [
+         13.9,
+         55.0
+        ],
+        [
+         13.9,
+         55.0
+        ]
+       ]
+      },
+      "Thylakoid membrane": {
+       "poly": [
+        [
+         0.0,
+         35.3
+        ],
+        [
+         1.1,
+         35.0
+        ],
+        [
+         97.5,
+         34.4
+        ],
+        [
+         99.8,
+         35.0
+        ],
+        [
+         99.8,
+         63.9
+        ],
+        [
+         97.0,
+         64.2
+        ],
+        [
+         0.3,
+         64.7
+        ],
+        [
+         0.0,
+         64.4
+        ]
+       ],
+       "box": [
+        0.0,
+        34.4,
+        99.8,
+        64.7
+       ],
+       "share": 17.4,
+       "by": "grow",
+       "mid": [
+        [
+         2.0,
+         49.9
+        ],
+        [
+         33.3,
+         49.5
+        ],
+        [
+         33.7,
+         51.5
+        ],
+        [
+         96.8,
+         49.3
+        ]
+       ]
+      }
+     }
+    },
+    "point": "11.6-k5",
+    "pal": [
+     [
+      {
+       "shabd": "PS I par roshni",
+       "cheez": "Laal roshni 700 nm",
+       "kriya": "chamakna",
+       "dikhe": "kone mein motor aur PS I par roshni saath chamkein, label: roshni = doosri motor"
+      },
+      {
+       "shabd": "phir se energy",
+       "cheez": "Energy meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "electron ka meter phir bhar jaaye",
+       "tak": "poora",
+       "se": "ek-tihaai"
+      }
+     ],
+     [
+      {
+       "shabd": "ek electron de diya",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron P700 se acceptor ki or jaata dikhe",
+       "tak": "PS I ka acceptor",
+       "se": "P700"
+      },
+      {
+       "shabd": "jagah khaali",
+       "cheez": "Khaali jagah",
+       "kriya": "chamakna",
+       "dikhe": "P700 mein khaali ghera chamke"
+      }
+     ],
+     [
+      {
+       "shabd": "clue",
+       "cheez": "Electron",
+       "kriya": "chamakna",
+       "dikhe": "kadi mein PS II ka electron chamke, label: clue"
+      },
+      {
+       "shabd": "PS I ki taraf",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron b6f se PC par aage badhe",
+       "tak": "PC",
+       "se": "Cytochrome b6f"
+      }
+     ],
+     [
+      {
+       "shabd": "khud PS I tak",
+       "cheez": "PC",
+       "kriya": "aana-jaana",
+       "dikhe": "PC apni jagah se hil kar lumen mein tair kar PS I tak jaaye",
+       "tak": "PS I (P 700)",
+       "se": "Cytochrome b6f"
+      },
+      {
+       "shabd": "fixed wire nahi",
+       "cheez": "Electron kadi",
+       "kriya": "bas dikhana",
+       "dikhe": "label: koi fixed wire nahi"
+      }
+     ],
+     [
+      {
+       "shabd": "khaali jagah",
+       "cheez": "Khaali jagah",
+       "kriya": "chamakna",
+       "dikhe": "P700 ki khaali jagah dheeme-dheeme chamakti rahe, khaali"
+      }
+     ],
+     [
+      {
+       "shabd": "Aapne socha hoga",
+       "cheez": "Electron",
+       "kriya": "dikhna",
+       "dikhe": "kadi ka electron khaali jagah ke paas dhundhla dikhe"
+      },
+      {
+       "shabd": "jawab usse milao",
+       "cheez": "Khaali jagah",
+       "kriya": "bas dikhana",
+       "dikhe": "label: apna jawab milao"
+      }
+     ],
+     [
+      {
+       "shabd": "aakhri molecule",
+       "cheez": "PC",
+       "kriya": "chamakna",
+       "dikhe": "kadi ka aakhri molecule chamke"
+      },
+      {
+       "shabd": "plastocyanin",
+       "cheez": "PC",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PLASTOCYANIN"
+      },
+      {
+       "shabd": "PC",
+       "cheez": "PC",
+       "kriya": "dikhna",
+       "dikhe": "label: PC"
+      }
+     ],
+     [
+      {
+       "shabd": "PS II wala electron",
+       "cheez": "Electron",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "PC par PS II ka electron baitha dikhe"
+      },
+      {
+       "shabd": "P700 tak aata",
+       "cheez": "PC",
+       "kriya": "le jaana",
+       "dikhe": "PC electron lekar P700 ke paas aaye",
+       "tak": "P700",
+       "se": "lumen ki taraf (PC aane ki jagah)"
+      },
+      {
+       "shabd": "reaction centre ka pigment",
+       "cheez": "P700",
+       "kriya": "bas dikhana",
+       "dikhe": "label: P700 = PS I ke reaction centre ka pigment"
+      }
+     ],
+     [
+      {
+       "shabd": "Wahi electron",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron PC se utar kar P700 ki khaali jagah mein baith jaaye",
+       "tak": "Khaali jagah",
+       "se": "PC"
+      },
+      {
+       "shabd": "bhar deta",
+       "cheez": "Khaali jagah",
+       "kriya": "mitna",
+       "dikhe": "khaali ghera bujh jaaye, PC khaali; label: bharpaai"
+      }
+     ],
+     [
+      {
+       "shabd": "ek electron deta",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "P700 se electron acceptor par jaaye",
+       "tak": "PS I ka acceptor",
+       "se": "P700"
+      },
+      {
+       "shabd": "ek electron kam",
+       "cheez": "P700",
+       "kriya": "ginna",
+       "dikhe": "P700 par label: −1 e⁻",
+       "tak": "−1 e⁻"
+      }
+     ],
+     [
+      {
+       "shabd": "phir poora",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "PS II ka electron PC se P700 mein aaye, label: P700 poora",
+       "tak": "P700",
+       "se": "PC"
+      },
+      {
+       "shabd": "baar-baar",
+       "cheez": "P700",
+       "kriya": "ginna",
+       "dikhe": "chakra chale: −1 e⁻ → electron aaye → poora",
+       "tak": "3 chakkar",
+       "chuna": "teen baar se dohraav saaf, film lambi nahi"
+      }
+     ],
+     [
+      {
+       "shabd": "pichhli film",
+       "cheez": "PS II",
+       "kriya": "bas dikhana",
+       "dikhe": "PS II aur PS I ke beech khula ? wala nishaan"
+      },
+      {
+       "shabd": "ek hi safar",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "ek electron PS II se kadi hokar PS I tak, ? mit jaaye",
+       "tak": "PS I (P 700)",
+       "se": "PS II"
+      }
+     ],
+     [
+      {
+       "shabd": "Pehle PS II",
+       "cheez": "PS II",
+       "kriya": "chamakna",
+       "dikhe": "PS II chamke"
+      },
+      {
+       "shabd": "phir kadi",
+       "cheez": "Electron kadi",
+       "kriya": "chamakna",
+       "dikhe": "kadi chamke"
+      },
+      {
+       "shabd": "phir PS I",
+       "cheez": "PS I (P 700)",
+       "kriya": "chamakna",
+       "dikhe": "PS I chamke"
+      },
+      {
+       "shabd": "ek line mein",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron teeno par ek line mein chale, upar label: dono photosystem jude",
+       "tak": "PS I (P 700)",
+       "se": "PS II"
+      }
+     ]
+    ],
+    "points": [
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5",
+     "11.6-k5"
+    ],
+    "ns": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "seekha": {}
+   }
+  }
+ ],
+ "cheezein": {
+  "anu.electron-kadi": {
+   "names": [
+    "Electron kadi"
+   ],
+   "lines": [
+    1,
+    2,
+    21,
+    30
+   ]
+  },
+  "koshika.photosystem-i": {
+   "names": [
+    "PS I (P 700)"
+   ],
+   "lines": [
+    1,
+    3,
+    13,
+    30
+   ]
+  },
+  "kan.electron": {
+   "names": [
+    "Electron"
+   ],
+   "lines": [
+    2,
+    3,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    19,
+    20,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  "abstract.laal-roshni-700-nm": {
+   "names": [
+    "Laal roshni 700 nm"
+   ],
+   "lines": [
+    3,
+    4,
+    14,
+    18
+   ]
+  },
+  "anu.p700": {
+   "names": [
+    "P700"
+   ],
+   "lines": [
+    4,
+    5,
+    7,
+    25,
+    27,
+    28
+   ]
+  },
+  "anu.ps-i-ka-acceptor": {
+   "names": [
+    "PS I ka acceptor"
+   ],
+   "lines": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "abstract.redox-axis": {
+   "names": [
+    "Redox axis"
+   ],
+   "lines": [
+    8,
+    10
+   ]
+  },
+  "anu.ps-ii-ka-acceptor": {
+   "names": [
+    "PS II ka acceptor"
+   ],
+   "lines": [
+    8
+   ]
+  },
+  "abstract.aage-ka-teer": {
+   "names": [
+    "Aage ka teer"
+   ],
+   "lines": [
+    12
+   ]
+  },
+  "abstract.energy-meter": {
+   "names": [
+    "Energy meter"
+   ],
+   "lines": [
+    13,
+    18
+   ]
+  },
+  "roz.roller-coaster-ki-patri": {
+   "names": [
+    "Roller coaster ki patri"
+   ],
+   "lines": [
+    15,
+    17
+   ]
+  },
+  "roz.roller-coaster-gaadi": {
+   "names": [
+    "Roller coaster gaadi"
+   ],
+   "lines": [
+    15,
+    16,
+    17
+   ]
+  },
+  "roz.doosri-motor": {
+   "names": [
+    "Doosri motor"
+   ],
+   "lines": [
+    16,
+    17
+   ]
+  },
+  "abstract.khaali-jagah": {
+   "names": [
+    "Khaali jagah"
+   ],
+   "lines": [
+    19,
+    22,
+    23,
+    26
+   ]
+  },
+  "koshika.plastocyanin": {
+   "names": [
+    "PC"
+   ],
+   "lines": [
+    21,
+    24,
+    25
+   ]
+  },
+  "koshika.photosystem-ii": {
+   "names": [
+    "PS II"
+   ],
+   "lines": [
+    29,
+    30
+   ]
+  }
+ }
+}

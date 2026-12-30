@@ -1,0 +1,166 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-e-tasveer-116c-brain-studio",
+  "lines": 30,
+  "worlds": 4,
+  "things": 16
+ },
+ "dhaara": {
+  "shots": {
+   "Dhaara: PS II se PS I tak electron": 27
+  },
+  "unseen": 8
+ },
+ "form": {
+  "by": "code",
+  "shots": 3,
+  "worlds": 1,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 3,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "PS I",
+   "Thylakoid membrane"
+  ],
+  "dekha": 0,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-g-film-116c-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "pictures": {
+  "wanted": 1,
+  "made": 1,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 1,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.18,
+  "code: form": 0.01,
+  "build 1": 1.89,
+  "look 1": 1.83,
+  "notes page": 0.02,
+  "render mp4": 7.61,
+  "mp4": 0.39
+ },
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 68
+ },
+ "first_build": {
+  "problems": [
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S2: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.4
+ },
+ "first_look": {
+  "problems": 14
+ },
+ "session_steps": 0,
+ "panna": {
+  "vaakya": 24,
+  "chhune": 2,
+  "kadam": 1,
+  "kami": [
+   "pictures of the film that no sentence is read with: roller-coaster"
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S2: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "line 2 (S1): the screen stays still for 3.5 s",
+  "line 4 (S1): the screen stays still for 4.5 s",
+  "line 6 (S1): the screen stays still for 4.5 s",
+  "line 7 (S1): the screen stays still for 3.5 s",
+  "line 8 (S1): the screen stays still for 5.0 s",
+  "line 9 (S1): the screen stays still for 5.5 s",
+  "line 10 (S1): the screen stays still for 8.0 s",
+  "line 11 (S1): the screen stays still for 6.0 s",
+  "line 13 (S1): the screen stays still for 8.5 s",
+  "line 15 (S2): the screen stays still for 7.0 s",
+  "line 16 (S2): the screen stays still for 6.5 s",
+  "line 17 (S2): the screen stays still for 4.0 s",
+  "line 19 (S3): the screen stays still for 6.0 s",
+  "line 23 (S3): the screen stays still for 6.0 s"
+ ],
+ "film": "h11-6c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 17
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "dhaara-1",
+   "roller-coaster"
+  ],
+  "ids": {
+   "dhaara-1": "7b5ce2295711d299b326c6a41987a540cbc9151a",
+   "roller-coaster": "36db8ce32a81e250ff656191215a9b98f8d383e6"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 12.3
+}
