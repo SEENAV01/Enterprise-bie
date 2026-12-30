@@ -955,6 +955,7 @@ def dikhao(k: Kahani, film: dict) -> dict:
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
         told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]
+        told += [(round(k.shuru + k.when[a["n"]][0], 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a.get("hissa") == f and a["kya"] in ("josh", "safar") and ROSHNI.search(_aam(k.lines[a["n"]]["bol"]))]      # "as light falls, its electron leaps up"
         row["kab"] = [[a, round(max(b + 1.5, a + 2.0), 2)] for a, b in told] + [[g["a"], round(g["b"] + 0.6, 2)] for g in k.ghatna if g["kya"] == "sab"]
     return out
 

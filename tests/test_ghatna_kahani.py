@@ -490,6 +490,10 @@ class WhatLiesInsideAPart(unittest.TestCase):
         rows = gk_.dikhao(film["kahani"], film)["ujala"]["f1"]["kab"]
         self.assertTrue(rows and all(b is not None and b > a for a, b in rows))
         self.assertLess(rows[0][1] - rows[0][0], 9)
+        again = gf.banao(PARCHI, [*LINES[:2], line(3, "Roshni padte hi plate ka electron excite ho jaata hai.", ("excite", "Electron", "aana-jaana", "Plate", "Plate ke upar", "electron uchhle")), *LINES[3:]])
+        k = again["kahani"]
+        begin, end = (k.shuru + v for v in k.when[2])
+        self.assertTrue(any(x <= begin + 0.1 and y >= end for x, y in gk_.dikhao(k, again)["ujala"]["f1"]["kab"]))      # and while a line says that it falls, it falls
 
     def test_only_what_is_spoken_of_is_outlined(self):
         lines = [line(1, "Ab lautne ke raaste ke doosre sire par chalo.", ("raaste", "Lautne ka raasta", "chamakna", "Photocell", "Collector", "camera us sire par jaaye")), *LINES[1:]]
