@@ -1,0 +1,121 @@
+"""Where everything is in a film's pictures, by one look each (31 December 2026).
+
+Until now the film's maker opened a session for it: he read every picture beside its ruled copy and wrote maps.json, 2.5 minutes and three million tokens for the one picture of job bi5-a, 8 minutes for the seven of kf2. The games
+have done the same by one question to the eyes that drew the picture since 29 December (``vm_khel_tasveer``: twenty seconds a picture). This is that question for a film's world: the names it must hold, the ways things go along,
+the parts that act, what flows, and where words may stand. BIE's own eyes then find every outline from these points, as before (``bie/brain/aankh.py``).
+
+What it does not take on goes to the maker as before, and says why: people whose mouths speak, frames of a grid, a world that is a closer look into another or is turned to line up with one, water levels, air. So does a picture in
+which a name was not found, or whose answer does not hold together: ``padho`` reads it against itself (a way has points in order; a part's points lie in its box; words stand on no part)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+_SPOT = {"type": "object", "additionalProperties": False, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+_LIST = {"type": "array", "items": _SPOT}
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["kind", "places", "parts", "flow", "clear", "wrong"], "properties": {
+    "kind": {"type": "string", "enum": ["photo", "cutaway"]},
+    "places": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "points"], "properties": {"name": {"type": "string"}, "seen": {"type": "boolean"}, "points": _LIST}}},
+    "parts": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "seen", "view", "looks", "box", "inside", "outside"], "properties": {
+        "name": {"type": "string"}, "seen": {"type": "boolean"}, "view": {"type": "string", "enum": ["front", "side", ""]}, "looks": {"type": "string"}, "box": {"type": "array", "items": {"type": "number"}}, "inside": _LIST, "outside": _LIST}}},
+    "flow": _LIST, "clear": _LIST, "wrong": {"type": "string"}}}
+POOCHHO = """The picture is attached. It was drawn from this order: {order}
+A film is made on it: BIE's code moves things from place to place in it, lights them and writes names beside them, so every point must lie where the thing really is in THIS picture, not where the order wanted it. All numbers are percent
+of the picture's width (x) and height (y), from the top left.
+places: for each name below its points. A thing or a space: ONE point well inside it (a balloon: its middle, not its knot; a space: where it is widest; a membrane or a skin: on it), on nothing else that stands before it. A way, a slope, a
+road, a chain, a row: four to eight points along its middle, in the order in which one goes along it, every bend and every piece of it. A name that says what is done there ("get off at the middle station") is the spot where it is done.
+seen is false only when nothing in the picture can be meant.
+{names}
+parts: for each of these the picture's own thing is cut out and moved: {parts}. view: is it seen from the front or the side. looks: what it looks like, in one English line. box: [left, top, right, bottom], the smallest upright box round
+the whole of it. inside: five points on it, spread over all of it. outside: six points close round it that are not on it.
+flow: {flow}
+clear: three empty spots for a word, far from each other, on no thing named above.
+kind: photo when it looks like a real place, cutaway when it shows the inside of something.
+wrong: one short line when the picture shows something false for its order (a thing that is missing, doubled or in the wrong place), else empty."""
+
+
+def seedha(need: dict, grid: bool = False) -> str:
+    """"" when one look is enough for this world, else why not."""
+    for key, why in (("people", "its people speak"), ("levels", "water levels"), ("air", "a smell fills the air"), ("dive_from", "a closer look into another world"), ("turn_after", "it is turned to line up with an analogy")):
+        if need.get(key):
+            return why
+    return "frames of a grid" if grid else ""
+
+
+def poochho(need: dict, order: str) -> str:
+    parts = [str(p) for p in need.get("parts") or []]
+    return POOCHHO.format(order=" ".join(str(order).split())[:1800], names="\n".join(f"- {n}" for n in need.get("names") or []), parts=", ".join(parts) if parts else "none, so parts is []",
+                          flow=f"\"{need['flow']}\": four to eight points along the way it takes through the picture, in order" if need.get("flow") else "nothing flows, so flow is []")
+
+
+def _spots(rows) -> list:
+    return [[round(float(q["x"]), 1), round(float(q["y"]), 1)] for q in rows or [] if isinstance(q, dict) and all(isinstance(q.get(k), (int, float)) and 0 <= q[k] <= 100 for k in "xy")]
+
+
+def padho(got: dict, need: dict, picture: str) -> tuple:
+    """(the world's map as ``maps.json`` holds it, [what does not hold in the answer])."""
+    got, bad = got if isinstance(got, dict) else {}, []
+    at, names, parts = {}, [str(n) for n in need.get("names") or []], [str(p) for p in need.get("parts") or []]
+    for row in got.get("places") or []:
+        spots = _spots(row.get("points"))
+        if row.get("seen") and row.get("name") in names and spots:
+            at[row["name"]] = spots if len(spots) > 1 else spots[0]
+    bad += [f"{n}: not found in the picture" for n in names if n not in at]
+    out = {"picture": picture, "type": got.get("kind") if got.get("kind") in ("photo", "cutaway") else "cutaway", "at": at}
+    cut = []
+    for row in got.get("parts") or []:
+        name, box = row.get("name"), row.get("box") or []
+        if name not in parts or not row.get("seen"):
+            continue
+        ins, outs = _spots(row.get("inside")), _spots(row.get("outside"))
+        ok = len(box) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in box) and box[0] < box[2] and box[1] < box[3]
+        within = [q for q in ins if ok and box[0] <= q[0] <= box[2] and box[1] <= q[1] <= box[3]]
+        if not ok or len(within) < 3:
+            bad.append(f"part {name}: " + ("its box is none" if not ok else "its points do not lie in its box"))
+            continue
+        cut.append({"id": "".join(c if c.isascii() and c.isalnum() else "_" for c in str(name).lower()).strip("_") or f"hissa_{len(cut) + 1}", "name": name, "seen": row.get("view") or "", "looks": str(row.get("looks") or name)[:300],
+                    "box": [round(float(v), 1) for v in box], "inside": within, "outside": [q for q in outs if q not in within]})
+    bad += [f"part {p}: not found in the picture" for p in parts if p not in [c["name"] for c in cut]]
+    if cut:
+        out["parts"] = cut
+    out["clear"] = [q for q in _spots(got.get("clear")) if not any(c["box"][0] <= q[0] <= c["box"][2] and c["box"][1] <= q[1] <= c["box"][3] for c in cut)]
+    if need.get("flow"):
+        road = _spots(got.get("flow"))
+        if len(road) < 2:
+            bad.append("flow: no way for it")
+        else:
+            out["flow"] = {"what": str(need["flow"]), "points": road}
+    if str(got.get("wrong") or "").strip():
+        bad.append("the picture itself: " + str(got["wrong"]).strip()[:200])
+    return out, bad
+
+
+def dekho(client, model: str, work: Path, *, needs: dict, pictures: dict) -> dict:
+    """{"worlds": {world: its map}, "baaki": {world: why the maker is asked}, "usage"} for every world of needs.json. ``pictures``: pictures.json, with the shots' pictures; which shot stands in which world says shots.json."""
+    import vm_studio
+    from bie.brain.studio import parse
+    shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+    asked = {str(p["id"]): p for p in pictures.get("pictures") or []}
+    of = {}
+    for shot in shots:
+        pid = str((pictures.get("shots") or {}).get(shot["id"]) or "")
+        if pid and shot.get("world") in needs:
+            of.setdefault(shot["world"], pid)
+    out, left, usage = {}, {}, {"input_tokens": 0, "output_tokens": 0}
+    for world, need in needs.items():
+        pid = of.get(world, "")
+        row = asked.get(pid) or {}
+        path = next((p for ext in ("jpg", "png") for p in [work / "pictures" / f"{pid}.{ext}"] if pid and p.exists()), None)
+        why = seedha(need, bool(row.get("grid")) or pid not in asked) or ("" if path else "it has no picture")
+        if why:
+            left[world] = why
+            continue
+        reply = client.chat(model=model, messages=[{"role": "user", "content": [{"type": "text", "text": poochho(need, row.get("prompt") or "")}, vm_studio.vision_part(path)]}], schema=SCHEMA)
+        for k in usage:
+            usage[k] += int((reply.get("usage") or {}).get(k) or 0)
+        found, bad = padho(parse(reply.get("content", "")) or {}, need, pid)
+        if bad:
+            left[world] = "; ".join(bad)[:400]
+        else:
+            out[world] = found
+    return {"worlds": out, "baaki": left, "usage": usage}

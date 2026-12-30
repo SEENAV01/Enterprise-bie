@@ -1730,12 +1730,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             ruler(work)
         dekhe: dict = {}                                     # the worlds that one look has placed, while the maker places the others
         if form == "code" and "place" not in done and client is not None and not again:      # one look at each picture by the eyes that drew it; what that cannot do is the maker's, as before
-            import film_jagah
+            import ek_nazar
             from bie.model_gateway.live.codex_client import DEFAULT_MODEL as EYES
             all_needs = json.loads((work / "needs.json").read_text(encoding="utf-8"))
             try:
                 with timed(summary, "codex: place"):
-                    seen = film_jagah.dekho(client, EYES, work, needs=all_needs, pictures=pictures)
+                    seen = ek_nazar.dekho(client, EYES, work, needs=all_needs, pictures=pictures)
                 summary["jagah"] = {"worlds": len(seen["worlds"]), "baaki": seen["baaki"], "usage": seen["usage"]}
                 dekhe = seen["worlds"]
             except Exception as exc:                         # the eyes did not answer: the maker is asked

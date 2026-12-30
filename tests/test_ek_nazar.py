@@ -1,4 +1,4 @@
-"""A film picture's places by one look (tools/film_jagah.py): the question, what is read of the answer, and what stays the maker's. The client is a stand-in; no picture is looked at."""
+"""A film picture's places by one look (tools/ek_nazar.py): the question, what is read of the answer, and what stays the maker's. The client is a stand-in; no picture is looked at."""
 import json
 import sys
 import tempfile
@@ -10,7 +10,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
-import film_jagah as fj  # noqa: E402
+import ek_nazar as fj  # noqa: E402
 
 NEED = {"names": ["Chakki", "Nadi", "Khet"], "people": False, "parts": ["Chakki"], "levels": False, "air": False, "flow": "paani nadi mein neeche bahe", "dive_from": "", "turn_after": ""}
 P = lambda *q: [{"x": x, "y": y} for x, y in q]
