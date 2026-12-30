@@ -262,6 +262,18 @@ class TheAsks(unittest.TestCase):
     def setUpClass(cls):
         cls.game = gk.banao(LAMBI)
 
+    def test_a_closer_look_never_speaks_over_a_clock_that_stands(self):
+        """"O₂ se 2 H₂O bane" was said while nothing went on: its seconds were made for a slower turn."""
+        seen = 0
+        for many in (1, 2, 4):
+            slip = deepcopy(LAMBI)
+            slip["hisse"][-1]["deta"] = {"roti@ghar": many}                # of four things in a turn the first comes early
+            model = ghatna.se_parchi(slip)
+            for b in gk.andar(slip, model, ghatna.chalao(model, T=60)):
+                self.assertGreaterEqual(b["tak"] - b["se"], 0.25, b["bol"])
+                seen += 1
+        self.assertGreaterEqual(seen, 6)
+
     def test_no_answer_for_all_wins_and_every_answer_is_the_diarys(self):
         model = ghatna.se_parchi(LAMBI)
         self.assertEqual(self.game["kadam"][0]["kism"], "dekho")

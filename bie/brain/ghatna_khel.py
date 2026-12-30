@@ -384,7 +384,7 @@ def andar(p: dict, model: dict, run) -> list:
         e = turns[min(1, len(turns) - 1)]
         fresh = {k for k, _ in new}
         first = min((q[2] for q in e["bana"] if q[1] in fresh), default=e["t1"])
-        at, liya, ghoomi = e["t0"], *((0.4 * (first - e["t0"]), 0.74 * (first - e["t0"])) if wheel else (0.8, 0.0))      # the same shares as in ghatna_sukshm.js (``chakra``)
+        at, liya, ghoomi = e["t0"], *((0.4 * (first - e["t0"]), 0.74 * (first - e["t0"])) if wheel else (min(0.8, 0.4 * (first - e["t0"])) if gone and new else 0.8, 0.0))      # the same shares as in ghatna_sukshm.js (``chakra``, ``badal``)
         def beat(bol, se, tak, der, more=(), nag=(), kahan=None):
             out.append({"bol": bol, "se": round(se, 2), "tak": round(max(se, tak), 2), "der": der, "dekho": [kahan or h["id"], *more], "teer": None, "nishan": [], "nag": list(nag), "paas": True, "raasta": f"Paas se dekho: {h['naam']}"})
         beat((f"{big(b.se(h['id']))} par light padi. " if light else "") + f"{big(b.se(h['id']))} ne {said(list(left.items()))} {'liye' if sum(left.values()) > 1 else b.ling(next(iter(left)))['liya']}.", at, at + liya, 4.2)
@@ -398,10 +398,10 @@ def andar(p: dict, model: dict, run) -> list:
         elif gone and new:
             end = min(at + 1.95, first - 0.05)
             if row.get("kam_zyada"):                                 # some of its atoms come from what this lesson does not show: it is not said to be all of it
-                beat(f"{big(said(gone))} se {said(new)} {'bane' if count > 1 else 'bana'}.", at + 0.8, end, 5.2)
+                beat(f"{big(said(gone))} se {said(new)} {'bane' if count > 1 else 'bana'}.", at + liya, end, 5.2)
             else:
                 broke = count + sum(right[k] for k in right if k not in fresh) > sum(left.values()) or len(right) > len(left)
-                beat(f"{big(said(gone))} {'toot gaye' if broke and many else 'toot gaya' if broke else 'jud gaye' if many else 'badal gaya'}. {became}", at + 0.8, end, 5.2)
+                beat(f"{big(said(gone))} {'toot gaye' if broke and many else 'toot gaya' if broke else 'jud gaye' if many else 'badal gaya'}. {became}", at + liya, end, 5.2)
         seat = next((k for k in right if b.chhota(k)), None)
         if light and seat:
             q = next(q for q in e["bana"] if q[1] == seat)

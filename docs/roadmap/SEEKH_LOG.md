@@ -9266,7 +9266,8 @@ Navin (05:16): "uski wo jo dandi ghumate the h plus ke flow hone se usme ek asli
 - What goes through a wheel now comes in at the one side, rides round with it and leaves at the other, one behind another; by that, and in that time, the wheel turns; what is made is made after it, in the body and not in the wheel. The world's diary, the closer look and the picture have the same shares of the turn (0.4 and 0.74).
 - The closer look goes to the wheel, and then to where the thing is made ("f4%", "f4^"), and lays no name over it.
 - "ATP taiyaar!" was said while it was still ADP: now not before there is one.
-- Placing the things of a picture is eight times quicker (the same places, compared on 48 cases).
+- The same fault stood in one more beat ("O₂ se 2 H₂O bane", the oxygen world), found by asking every beat of four games for its seconds: the times are now shares of the turn there too.
+- Placing very many things on a picture is quicker (the test's world: 22 s to 5 s; no difference on the four games), the same places on 48 compared cases.
 
-Learned: a sentence that says that something moves must be checked against the picture for movement in its own seconds. This is held by a test for the wheel; for every other beat of the closer look it is still to be made a check of code.
+Learned: a sentence that says that something moves must be checked against the picture for movement in its own seconds. This is held by tests for the wheel and for every beat of the closer look in the test's worlds.
 
