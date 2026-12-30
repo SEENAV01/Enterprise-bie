@@ -1136,13 +1136,13 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     if out.get("suraj"):
         x, y = out["suraj"]
         boxes.append((x - 4.4, y - 4.4, x + 4.4, y + 4.4))
-    dots = [(x, y, max(0.8, 0.7 * _chaudai(t, game["cheez"][t]["r"])[0] if len(_chaudai(t, 1.0)) > 1 else 0)) for j in out["jagah"].values() for t, q in j["spots"].items() for x, y in q]
+    dots = [(x, y, max(0.8, 0.7 * _chaudai(t, game["cheez"][t]["r"])[0] if len(_chaudai(t, 1.0)) > 1 else 0), 4 if j["chhota"] or j["seat"].get(t) else 1) for j in out["jagah"].values() for t, q in j["spots"].items() for x, y in q]      # a seat is counted by an eye: a name on it hides what is asked
     def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
             box = (x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
             off = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in boxes)
-            on = sum(1 for a, b, r in dots if box[0] - r < a < box[2] + r and box[1] - r < b < box[3] + r)
+            on = sum(w for a, b, r, w in dots if box[0] - r < a < box[2] + r and box[1] - r < b < box[3] + r)
             out_ = max(0, 0.5 - box[0]) + max(0, box[2] - 99.5) + max(0, 0.5 - box[1]) + max(0, box[3] - dd.UNCHAI + 0.5)
             wrong = sum(1 for poly in others for q in ((x, y), box[:2], box[2:], (box[0], box[3]), (box[2], box[1])) if dd._andar(poly, *q))      # a name on another thing names that thing
             return 12 * off + 9 * on + 40 * out_ + 8 * wrong + (4 if y < 8 and not low else 0)

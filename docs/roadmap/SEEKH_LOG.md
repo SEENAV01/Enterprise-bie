@@ -9252,8 +9252,9 @@ What was tried. Jobs bi2-h (11.6) and bi3-e (11.6.2): BIE's writer's slip, BIE's
 | fourteen NADPH in a heap | room was kept for the thing's `r`, while a big molecule is drawn three times that | the drawn width is kept free where the whole place has it for all, less where not; the title's strip stays clear |
 | a face hanging in the air over the chain | the face was put at the outline's middle height | the nearest place where the whole face is on the body and off its name |
 | a pale line at the top, grey bars on another picture | only a nearly white line was cut off | a line lighter than the rest, or a plain bar up to 6 % high; what was pointed at moves with the picture |
+| "P680 mein 4 jagah khaali", and an electron on one of the four | a part's work place lay on another's seat; and what a part had just taken still lay where it was, for the clock stands at that very moment | the work place is found off every seat and off the face; while the clock stands for a question, what is taken goes on till it is seen to have left, what is brought waits on its way (the passed Paudha game had it too: PQ) |
+| a name plate over the seats that are to be counted | a seat weighed as much as a molecule that floats by | four times as much |
 
 Film of 11.6.2 (draft by code): lines seen whole 18 → 23 of 32, because "Roshni" is now looked for at the part that works by it.
 
-Measured. The same two pictures: games made 0 → 2. Steps played: 9 + 9, no dead end, no error, nothing on another (one kind of child at 1480 × 924; the rest after the studio's own run). What is not proved: the studio's run with SAM on the mended code; a real tablet; a child.
-
+Measured. The same two pictures: games made 0 → 2. Steps played: 9 + 9 by three kinds of children at 1480 × 924 and 844 × 390, no dead end, no error, nothing on another. What is not proved: the studio's run with SAM on the mended code; a real tablet; a child.

@@ -116,6 +116,28 @@ class WhatTheySay(unittest.TestCase):
         self.assertEqual(got[1][0], 0)
         self.assertGreater(got[0][1], got[1][1])                         # with faces more is drawn than without
 
+    def test_what_is_counted_while_the_clock_stands_is_what_is_seen(self):
+        """BIE's own game of 11.6: "P680 mein 4 jagah khaali", and an electron lay on one of the four: PS II was at work with it just there; and what a part had that moment taken still lay on its seat."""
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA, _box
+        naksha = deepcopy(RAHAT_NAKSHA)
+        naksha["areas"]["h"], naksha["areas"]["a"], naksha["at"]["a"] = _box(13, 10, 33, 50), _box(20, 25, 26, 35), [23, 30]      # the well lies on the channel
+        naksha["areas"]["f"] = {"poly": [[80, 10], [86, 10], [96, 34], [96, 50], [90, 50], [80, 20]]}                              # a slanting root: the middle of its box is in the air
+        games, text = page([RAHAT], [naksha])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch,O=(now,more)=>({now,k:12,x:50,y:28,W:1480,H:924,D:1,marks:[],ank:{},bada:1,maun:true,...more});M.taiyaar.then(()=>{const door=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),out={kaam:g.hisse.filter(h=>h.kahan).map(h=>[h.id,Math.min(...J.seaten.map(p=>door(p,J.kaam(h.id))))]),muh:Object.fromEntries(g.hisse.filter(h=>h.kahan).map(h=>[h.id,[J.muh(h.id).x,J.muh(h.id).y,J.muh(h.id).s]])),le:[],film:[]};
+for(const film of [false,true]){const K=new Kaal(g.runs[''],g);for(let t=2;t<20;t+=.05){const now=n=>{for(const x of K.nags){const s=K.kahan(x,t);if(s&&s.k==='le'&&t-s.a<.12&&s.se){const p=J.kahan(x,K,t),a=g.manch.jagah[s.se[0].split('@').pop()].spots[s.se[0].split('@')[0]][s.se[1]];if(p)out[film?'film':'le'].push([n,+t.toFixed(2),x,+door(p.p,a).toFixed(2),+(J.kaam(s.e.f)?door(J.kaam(s.e.f),a):9).toFixed(2)])}}};M.draw(ctx,K,t,O(t*9,{bechehra:film}));now(0);for(let q=.1;q<1;q+=.1)M.draw(ctx,K,t,O(t*9+q,{bechehra:film}));now(1);}}console.log(JSON.stringify(out))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertTrue(got["kaam"] and all(d >= 2.29 for _, d in got["kaam"]), got["kaam"])
+        held, begun = [r for r in got["le"] if r[0] == 1], [r for r in got["le"] if r[0] == 0]
+        self.assertGreater(len(held), 5)
+        self.assertTrue(all(r[3] > 0.45 * r[4] for r in held), held[:4])          # it has left its place ...
+        self.assertTrue(any(r[3] < 0.2 * r[4] for r in begun))                    # ... where it still was a second ago, on the same moment of the diary
+        self.assertEqual([r[3] for r in got["film"] if r[0] == 1], [r[3] for r in got["film"] if r[0] == 0])      # a film's picture hangs on its moment alone
+        poly = games[0]["manch"]["hisse"][next(h["id"] for h in games[0]["hisse"] if h["naam"] == "Jad")]["poly"]
+        x, y, size = got["muh"][next(h["id"] for h in games[0]["hisse"] if h["naam"] == "Jad")]
+        from bie.brain import dhaara_drishya as dd
+        self.assertTrue(all(dd._andar(poly, x + a * size, y + b * size) for a, b in ((-27, -14), (27, -14), (0, 22), (0, 0))))      # the face is on its body
+
     def test_one_speaks_at_a_time_is_let_finish_and_is_silent_while_the_child_is_asked(self):
         _, text = page([DOODH])
         got = node(text, """const J=w.JAAN(pack),q=J.bolnewala(),o={},m=(id,kaho,se,dikhe=true)=>({id,f:id,kaho,se,nag:[],dikhe:()=>dikhe}),r=[];
