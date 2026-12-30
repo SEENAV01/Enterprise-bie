@@ -55,7 +55,8 @@ class HowMuchMayLeave(unittest.TestCase):
 
     def test_it_is_a_step_of_the_game_with_all_its_worlds(self):
         game = gk.banao(BAGH)
-        self.assertEqual([k["kism"] for k in game["kadam"]][:4], ["dekho", "andar", "barabar", "jama"])
+        self.assertEqual([k["kism"] for k in game["kadam"]][:3], ["seedhi", "barabar", "jama"])
+        self.assertEqual([k["kism"] for k in gk.banao(BAGH, seedhi=False)["kadam"]][:4], ["dekho", "andar", "barabar", "jama"])
         for r in self.step["raah"].values():
             self.assertIn(r["run"], game["runs"])
             self.assertLessEqual(r["tak"], game["runs"][r["run"]]["T"] + 1e-6)

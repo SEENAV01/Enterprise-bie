@@ -17,6 +17,10 @@ NIRBHAR = (0.55, 1.8)                           # each part once nearly twice as
 LAMBA = 60.0                                    # s of the whole world by which its daily state is known
 
 
+def _lamba(model: dict) -> float:
+    return LAMBA * (4 if model.get("ek_ek") else 1)                  # where one works at a time a round of the whole takes so much longer
+
+
 def _roz(whole, key: str, se: float) -> tuple:
     """(the most, the mean) of a place while nothing is shut, once it runs."""
     rows, most, area = whole.levels.get(key, []), 0, 0.0
@@ -53,9 +57,11 @@ def sach(model: dict, band: str, run, whole) -> tuple | None:
     for h in model["hisse"]:
         for by in NIRBHAR:
             tez = {h["id"]: by}
-            a, b = _kahan(model, ghatna.ruki_duniya(model, band, tez=tez), ghatna.chalao(model, T=run.band_se + LAMBA * max(1.0, by), tez=tez))
+            a, b = _kahan(model, ghatna.ruki_duniya(model, band, tez=tez), ghatna.chalao(model, T=run.band_se + _lamba(model) * max(1.0, by), tez=tez))
             if set(a) != set(grown) or set(b) != set(gone):
                 return None
+    if any(run.ginti(k, run.T) <= run.ginti(k, run.band_se) for k in grown):      # it was as full when it was shut: he is to see it grow
+        return None
     return grown, gone
 
 
@@ -112,7 +118,7 @@ def kadam(p: dict, model: dict, band: str, run, ruka: dict, bol) -> dict | None:
     """The step for one shut part, or None when there is no fair ask in it."""
     if any(h.get("gaadi") or h.get("paidal") for h in model["hisse"]):       # those that go carry things about: what is on them is at no place
         return None
-    got = sach(model, band, run, ghatna.chalao(model, T=run.band_se + LAMBA))
+    got = sach(model, band, run, ghatna.chalao(model, T=run.band_se + _lamba(model)))
     if not got:
         return None
     grown, gone = got
@@ -121,6 +127,8 @@ def kadam(p: dict, model: dict, band: str, run, ruka: dict, bol) -> dict | None:
     seen = [k for k in run.levels if model["jagah"][ghatna._todo(k)[1]]["dikhe"] and k in inner]
     list_ = lambda ks: " aur ".join(dict.fromkeys(bol.bahut(k) for k in ks))
     B = bol.hissa[band]
+    if {bol.bahut(k) for k in grown} & {bol.bahut(k) for k in gone}:      # the same thing here and there: only with its place does the sentence say anything
+        list_ = lambda ks: " aur ".join(f"{bol.mein(k)} {bol.bahut(k)}" for k in ks)
     return {"kism": "jama", "band": band, "poochho": [f"{B} band hai. Ab sabse zyada kahan jama hoga?", "Aur kahan bilkul khatam ho jaayega?"], "badhega": sorted({at(k) for k in grown}), "ghatega": sorted({at(k) for k in gone}),
             "jagahen": ["@" + n for n, r in model["jagah"].items() if r["dikhe"]], "gino": [[at(k), k, bol.cheez(k), bol.bahut(k)] for k in seen], "tak": round(run.T - 0.1, 2), "kyun": _kyun(model, band, run, ruka, bol, grown, gone),
             "jawab": f"{B} band hone par {list_(grown)} jama {'hue' if len(grown) > 1 or bol.ling(next(iter(grown)))['a'] == 'a' else 'hui'}, aur {list_(gone)} khatam ho {'gaye' if len(gone) > 1 or bol.ling(gone[0])['a'] == 'a' else 'gayi'}."}

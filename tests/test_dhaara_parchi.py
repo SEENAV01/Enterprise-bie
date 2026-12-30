@@ -147,7 +147,7 @@ class BeforeAnyPicture(unittest.TestCase):
         got, found = dp.bina_tasveer(self.slip(), self.LINES)
         self.assertEqual(found, [])
         self.assertIn("OPEN PLACES", got["hukm"])
-        self.assertEqual([k["kism"] for k in got["kadam"]][:3], ["dekho", "andar", "kaise"])      # seen whole, seen from near, asked
+        self.assertEqual([k["kism"] for k in got["kadam"]], ["seedhi", "kaise", "pakdo"])      # set going part by part by the child, then asked
 
     def test_a_line_that_says_nothing_of_it_is_no_witness(self):
         self.assertRegex(dp.bina_tasveer(self.slip(Khidki="mill line 4"), self.LINES)[1][0], "hissa Khidki: 'mill line 4' says nothing of it")

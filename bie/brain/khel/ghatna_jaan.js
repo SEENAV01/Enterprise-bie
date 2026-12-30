@@ -107,7 +107,7 @@ window.JAAN = PACK => {
     if (o.tatva && m.a.some(q => q.el === o.tatva)) { const at = ghuma(m, ...(m.chhota ? chaal(i, 0) : [0, 0, 0])), s = R * (m.chhota ? 1.1 : 1) / m.R; atomon(c, p, s, at, m.b, a * .42); ginoAtom(c, m, p, s, at, o.tatva, a, r, o.k); return true; }
     if (m.chhota) atomon(c, p, R / m.R, ghuma(m, ...chaal(i, o.sthir ? 0 : now)), m.b, a);
     else { c.save(); c.translate(p[0], p[1]); c.rotate(.16 * Math.sin(now * .6 + i)); c.globalAlpha = a; c.drawImage(bada(m), -R, -R, 2 * R, 2 * R); c.restore(); c.globalAlpha = 1; }
-    if ((o.naam || !m.chhota) && m.tag) likho(c, m.tag, p[0], p[1] + (m.chhota ? R + r * .5 : R * .62), Math.min(r * .92, o.k ? 19 / o.k : 1e9), a);      // a big one is known by its name, not by its atoms
+    if ((o.naam || !m.chhota) && m.tag && !o.bina) likho(c, m.tag, p[0], p[1] + (m.chhota ? R + r * .5 : R * .62), Math.min(r * .92, o.k ? 19 / o.k : 1e9), a);      // a big one is known by its name, not by its atoms
     return true;
   }
   function likho(c, s, x, y, h, a) { c.globalAlpha = a; c.font = `900 ${h}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = h * .34; c.strokeStyle = 'rgba(255,250,240,.94)'; c.strokeText(s, x, y); c.fillStyle = '#15293c'; c.fillText(s, x, y); c.globalAlpha = 1; }
@@ -241,9 +241,10 @@ window.JAAN = PACK => {
 
   // ---- the judge: what the child has said is judged before his eyes, with a face and a hammer (Navin named it among what was missed)
   let nyaay = null;
-  function faisla(ok, kaha) {
+  // ``saada``: in a calm world only the word itself, aside from what is looked at (Navin, 30 December 2026, 11:55: "jaruri nhi tha ki judge hathoda maarta hi dikhe")
+  function faisla(ok, kaha, saada) {
     if (typeof document === 'undefined') return; if (!nyaay) { nyaay = document.createElement('div'); nyaay.id = 'nyaay'; nyaay.setAttribute('role', 'status'); document.body.appendChild(nyaay); }
-    nyaay.className = ''; nyaay.textContent = ''; const q = naya(300, 250), b = document.createElement('b'); b.textContent = kaha || (ok ? 'Sahi!' : 'Dobara socho'); nyaay.append(q, b); void nyaay.offsetWidth; nyaay.className = 'dikho ' + (ok ? 'sahi' : 'galat'); const t0 = performance.now(), x = q.getContext('2d'), T = window.TEZ ? 120 : 1700; let baja = false; awaaz.baja('hathauda');
+    nyaay.className = ''; nyaay.textContent = ''; const q = naya(300, 250), b = document.createElement('b'); b.textContent = kaha || (ok ? 'Sahi!' : 'Dobara socho'); if (saada) { nyaay.append(b); void nyaay.offsetWidth; nyaay.className = 'dikho saada ' + (ok ? 'sahi' : 'galat'); awaaz.baja(ok ? 'sahi' : 'galat'); return; } nyaay.append(q, b); void nyaay.offsetWidth; nyaay.className = 'dikho ' + (ok ? 'sahi' : 'galat'); const t0 = performance.now(), x = q.getContext('2d'), T = window.TEZ ? 120 : 1700; let baja = false; awaaz.baja('hathauda');
     const frame = now => { const s = (now - t0) / 1000; if (now - t0 > T || !nyaay.isConnected) { nyaay.className = ''; return; } x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 300, 250); const u = kas(s / .22), g = s < .22 ? -1.15 + 1.45 * u * u : .3 - .5 * Math.abs(Math.sin((s - .22) * 9)) * Math.exp(-(s - .22) * 6);
       if (s > .2 && !baja) { baja = true; awaaz.baja(ok ? 'sahi' : 'galat'); } if (s > .2 && s < .75) chamak(x, [212, 196], 46, (s - .2) / .55, ok ? '#ffd43b' : '#ff8a70', 12); const hop = ok && s > .25 ? -9 * Math.abs(Math.sin((s - .25) * 8)) * Math.exp(-(s - .25) * 1.4) : 0; x.translate(0, hop);
       x.fillStyle = '#23303d'; x.beginPath(); x.moveTo(42, 240); x.quadraticCurveTo(48, 158, 112, 150); x.quadraticCurveTo(178, 158, 184, 240); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(96, 150); x.lineTo(128, 150); x.lineTo(121, 190); x.lineTo(112, 178); x.lineTo(103, 190); x.fill();      // the gown and the bands

@@ -44,6 +44,7 @@ CHUP = 9.0                                      # s with nothing new: the world 
 WARM = 9.0                                      # s that the world runs whole before a part of it is shut
 CHALTE = 45.0                                   # and where carts go to and fro: by then the first ones have been to the end and back
 THAHAR = 1.4                                    # s for which what one round has made stands there together before it is taken on (``ek_round``): it is to be counted
+THEHRO = 0.6                                    # s for which what the last one gave is seen to lie there before the next one takes it, where only one works at a time
 BAARI = 6.0                                     # s for which one who has had his share leaves what is there to another who needs more of it at once (less than CHUP: the last ones are not left lying)
 SABSE = 400.0                                   # s: no run is longer
 
@@ -256,11 +257,12 @@ class Diary:
         return max([end(e) for e in self.kaam if e.get("f") == f] or [0.0])
 
 
-def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | list | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP) -> Diary:
-    """The diary of a world. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
+def chalao(model: dict, *, band: str | None = None, band_se: float | None = None, haath: dict | list | None = None, kholo: float | None = None, T: float | None = None, tez: dict | None = None, chup: float = CHUP, ek_ek: str | bool | None = None) -> Diary:
+    """The diary of a world. ``ek_ek``: only one part is at work at any moment (an id: the first turn is that one's), so that an eye that sees it for the first time has one thing to follow; the model's own ``ek_ek`` where nothing is said. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
     "key", "kitne"}, or a list of such: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
     the world to be at rest."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
+    ek_ek = model.get("ek_ek", False) if ek_ek is None else ek_ek
     if band_se is None:
         band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else model.get("warm", WARM)
     out.band, out.band_se, out.kholo, out.haath = band, band_se, kholo, list(haath) if isinstance(haath, list) else [haath] if haath else []
@@ -274,6 +276,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     used = {k for h in parts for k in h["leta"]}
     by = {h["id"]: h for h in parts}
     slow = lambda h, s: s * float((tez or {}).get(h["id"], 1.0))
+    shaant = [0]                                                     # when the last one had done and all it gave had come (``ek_ek``)
 
     def naya(thing):
         number[0] += 1
@@ -292,6 +295,10 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
         thing, place = _todo(key)
         most = jagah[place]["seat"].get(thing)
         return None if most is None else most - len(slots.get(key, {})) - len(kept.get(key, ()))
+
+    def atka(f, now, i):
+        """Has it nothing to do but wait: shut, or all it still holds is ready and has no room?"""
+        return shut(f, i) or bool(now["haath"]) and i >= now["till"] + now["der"] and all(r[0] + now["der"] <= i and free(r[2]) is not None and free(r[2]) < 1 for r in now["haath"])
 
     def slot(key):
         """The lowest place that is free, promised to who asks."""
@@ -319,7 +326,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
         nag = here.pop(n)
         level(key, i)
         if len(here) + sum(1 for r in coming if r[1] == key) < jagah[_todo(key)[1]].get("bhare", {}).get(_todo(key)[0], 0):
-            coming.append([i + tick(AUR), key, n])
+            coming.append([i + tick(AUR) + (tick(0.7) * sum(r[0] > i for r in coming) if ek_ek else 0), key, n])      # one after another there too
             kept.setdefault(key, set()).add(n)
         return nag, n
 
@@ -370,6 +377,9 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
 
     while i <= limit:
         moved, rukna = False, []
+        kaam_mein = ek_ek and any(not atka(f, now, i) for f, now in busy.items())      # one that stands with what he cannot put down, or is shut, keeps nobody waiting
+        if ek_ek and (kaam_mein or flying):
+            shaant[0] = i + tick(THEHRO)
         for _, kya, key in [h for h in chhua if h[0] == i]:
             if kya == "do":
                 n, nag = slot(key), naya(_todo(key)[0])
@@ -390,6 +400,19 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             kept[row[1]].discard(row[2])
             slots[row[1]][row[2]] = nag
             level(row[1], i)
+        # only one at a time: he who has had the fewest turns; of those, who takes what has just been made, so that one thing leads to the next. Before he begins, what has come is seen to lie there
+        abhi = None
+        if ek_ek and not kaam_mein and not flying and i < shaant[0]:
+            rukna.append(shaant[0])
+        elif ek_ek and not kaam_mein and not flying:
+            jagah_hai = lambda h, all_: all(free(k) is None or free(k) + (h["leta"].get(k) or 0) >= (n if all_ else 1) for k, n in h["deta"].items())
+            can = [h for h in parts if h["id"] not in busy and not h.get("gaadi") and not h.get("chalata") and not shut(h["id"], i) and khula(h) and all(len(slots.get(k, {})) >= n for k, n in h["leta"].items()) and jagah_hai(h, False)]
+            can = [h for h in can if jagah_hai(h, True)] or can      # first those who have room for all they give: another would stand there with the rest of it in his hands
+            baaki = [h for h in parts if h not in can and not h.get("gaadi")]
+            can = [h for h in can if not any(bari[o["id"]] < bari[h["id"]] and set(o["leta"]) & set(h["leta"]) for o in baaki)] or can      # one who has had more turns does not eat up what another is still gathering
+            diya = by[out.kaam[-1]["f"]]["deta"] if out.kaam and out.kaam[-1].get("f") in by else {}
+            ankhula = lambda h: 0 if bari[h["id"]] else sum(any(k in o["deta"] and not bari[o["id"]] for o in parts if o is not h) for k in h["leta"])      # so many of its things come from one who has not been seen at work yet, though some of them lie there
+            abhi = min(can, key=lambda h: (not sum(bari.values()) and h["id"] != ek_ek, bari[h["id"]], ankhula(h), not set(h["leta"]) & set(diya)), default={}).get("id")
         for h in parts:
             f = h["id"]
             if h.get("gaadi"):
@@ -430,6 +453,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                     continue
                 now["e"]["t1"] = i * DT
                 del busy[f]
+                moved = True if ek_ek else moved
             why = []
             if shut(f, i):
                 why = [["band"]]
@@ -442,6 +466,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                 rok(f, i, why)
                 continue
             chalu(f, i)
+            if ek_ek and f != abhi:                                  # it could: it is another's turn
+                continue
             if h.get("thahar"):
                 if i < taiyaar.setdefault(f, i) + tick(h["thahar"]):
                     rukna.append(taiyaar[f] + tick(h["thahar"]))
@@ -617,7 +643,7 @@ def _waits(model: dict, tez: dict | None) -> dict:
     key = tuple(sorted((tez or {}).items()))
     kept = model.setdefault("_waits", {})
     if key not in kept:
-        whole = chalao(model, T=120.0 if any(h.get("gaadi") for h in model["hisse"]) else 60.0, tez=tez)
+        whole = chalao(model, T=240.0 if model.get("ek_ek") else 120.0 if any(h.get("gaadi") for h in model["hisse"]) else 60.0, tez=tez)
         kept[key] = {h["id"]: _lamba(whole, h["id"]) for h in model["hisse"]}
     return kept[key]
 
@@ -723,9 +749,9 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
     nowhere else (gives one where none is, takes one away where there is no room), and the part must work once more. The shut part stays shut. A part that lacks two things
     at once (``aur``) must go again when it has both, and must not when it has only the others: then the one named is a cause too."""
     run = run or ruki_duniya(model, band)
-    f, key = link["f"], link["key"]
+    f, key, phir_se = link["f"], link["key"], 12 + (sum(h["der"] for h in model["hisse"]) * 2 if model.get("ek_ek") else 0)      # where one works after another its turn comes later
     if link["wajah"] == "chalak":                                    # what drives it: opened again, they go
-        after = chalao(model, band=band, kholo=run.T, T=run.T + 12, haath=run.haath)
+        after = chalao(model, band=band, kholo=run.T, T=run.T + phir_se, haath=run.haath)
         return any(e.get("f") == f and e["t0"] > run.T - DT for e in after.kaam)
     part = next(h for h in model["hisse"] if h["id"] == f)
     if link["wajah"] == "kab":
@@ -733,16 +759,16 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
     elif link["wajah"] == "khaali":                                  # as many as one turn needs, and as many for each other that takes from there
         kya, need = "do", (1 if part.get("gaadi") else part["leta"][key]) * sum(1 for h in model["hisse"] if key in h["leta"])
     else:
-        kya, need = "lo", 1
+        kya, need = "lo", part["deta"].get(key, 1) if model.get("ek_ek") else 1      # where one works at a time, he who has room for all of it goes before one who has room for a part of it
     mere = ("laad", "utaar") if part.get("gaadi") and not part["gaadi"]["rukti"] else ("laad", "utaar", "jaana", "kaam", "do")
 
     def phir(hands):
-        after = chalao(model, band=band, haath=[*run.haath, *hands], T=run.T + 12 + 0.6 * sum(q["kitne"] for q in hands))
+        after = chalao(model, band=band, haath=[*run.haath, *hands], T=run.T + phir_se + 0.6 * sum(q["kitne"] for q in hands))
         return any(e.get("f") == f and e["k"] in mere and e["t0"] >= run.T - DT for e in after.kaam)
     this = {"t": run.T, "kya": kya, "key": key, "kitne": need}
     if phir([this]):
         return True
-    more = [{"t": run.T, "kya": "do" if kind == "khaali" else "lo", "key": k, "kitne": part["leta"][k] if kind == "khaali" and not part.get("gaadi") else 1} for kind, k in link.get("aur") or []]
+    more = [{"t": run.T, "kya": "do" if kind == "khaali" else "lo", "key": k, "kitne": part["leta"][k] * (sum(1 for h in model["hisse"] if k in h["leta"]) if model.get("ek_ek") else 1) if kind == "khaali" and not part.get("gaadi") else part["deta"].get(k, 1) if model.get("ek_ek") else 1} for kind, k in link.get("aur") or []]
     return bool(more) and phir([this, *more]) and not phir(more)
 
 
