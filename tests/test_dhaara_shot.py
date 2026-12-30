@@ -56,6 +56,18 @@ class WhichLinesGoThere(unittest.TestCase):
         self.assertEqual((lao(run_(bad))["khel"], len(lao(run_(bad))["nahi"])), ([], 1))
         self.assertEqual(lao({})["khel"], [])
 
+    def test_code_that_is_broken_stops_the_film_and_asks_nobody(self):
+        """31 December 2026, in a rehearsal: two functions of one name, and the film of 11.6 was built without its world, with the molecules' lines on the roller coaster. In a job a painter and a maker would have been asked for all of it."""
+        from unittest import mock
+        from bie.brain import ghatna_film
+        lines = [{"roman": x["bol"]} for x in SAB]
+        with mock.patch.object(ghatna_film, "banao", side_effect=TypeError("aage() missing 1 required positional argument")), self.assertRaises(TypeError):
+            dhaara_shot.on_stage(chhaya(), lao(run_()), lines)
+        with mock.patch.object(ghatna_film, "banao", side_effect=ValueError("the slip says two things of one seat")):
+            plan = lao(run_())
+            dhaara_shot.on_stage(chhaya(), plan, lines)
+            self.assertEqual((plan["shots"], len(plan["nahi"])), ({}, 1))
+
     def test_the_lines_it_can_show_go_to_its_world_and_the_others_keep_their_picture(self):
         plan = lao(run_())
         out = dhaara_shot.on_stage(chhaya(), plan, [{"roman": x["bol"]} for x in SAB])
@@ -71,6 +83,14 @@ class WhichLinesGoThere(unittest.TestCase):
         plan = lao(run_())
         out = dhaara_shot.on_stage(there, plan, [{"roman": x["bol"]} for x in SAB])
         self.assertEqual([r["duniya"] for r in out["lines"]], [NAAM] * 6 + ["Aasmaan"] + [NAAM] * 2 + ["Mela"])
+
+    def test_its_world_is_not_cut_into_itself_for_its_length(self):
+        """bi6-g: twelve lines and two more of one membrane were two shots, and between them a ghost of the second view lay over the first. A picture that stands is cut after a while; a world in which things go on happening is not."""
+        from bie.brain import chhaya_film
+        said = [{"roman": f"Yeh chakki ki baat number {i} hai, " + "aur isse aata banta hai, " * 4} for i in range(20)]
+        cut = lambda world: len(chhaya_film.Writer({"duniya": [{"naam": world}], "lines": [{"n": i, "duniya": world, "kriya": "dikhna"} for i in range(1, 21)]}, {"worlds": {}}, said).shots())
+        self.assertEqual(cut(NAAM), 1)
+        self.assertGreater(cut("Gaon"), 1)
 
     def test_a_film_without_its_lines_is_left_as_it_is(self):
         plan = lao(run_())

@@ -130,14 +130,50 @@ class TheRun(unittest.TestCase):
         self.assertAlmostEqual(got["rows"][-1][1], self.form["choti2"], delta=0.01)
 
 
+class AMapThatNamesNoChain(unittest.TestCase):
+    """Job bi6-g (31 December 2026): BIE's own picture had the car on the first peak, its map the whole way in 22 points from peak to peak, and the chain by no name. The car was slid from place to place, through the air."""
+    LINES = ["Ise ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai.", "Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.", LINES[2]]
+
+    def world(self, gaadi=29):
+        q = lambda x: [x, round(oonchai(x), 1)]
+        return {"picture": "p", "at": {"Patri": [q(x) for x in range(25, 79, 2)] + [q(78)], "Pehli choti": q(25), "Doosri choti": q(78), "Ghaati": q(50), "Doosri motor": [58, 84], "Gaadi": [gaadi, oonchai(gaadi) - 4]},
+                "parts": [{"id": "gaadi_1", "name": "Gaadi", "box": [gaadi - 3, oonchai(gaadi) - 7, gaadi + 3, oonchai(gaadi)]}]}
+
+    def test_the_climb_to_the_higher_peak_is_what_is_pulled(self):
+        form = patri.taiyaar(patri.pehchano(self.world(), self.LINES), tasveer())
+        raah = patri.Raah(form["raah"])
+        self.assertAlmostEqual(raah.at(form["chain"][0])[0] * 100, 50, delta=4)
+        self.assertAlmostEqual(raah.at(form["chain"][1])[0] * 100, 78, delta=2)
+        self.assertLess(form["ghar"], form["neeche"] - 0.1)                       # it stands up there in the picture, and comes to stand in the dip
+        self.assertIsNone(patri.pehchano(self.world(), ["Gaadi choti par khadi hai."]))      # nobody speaks of a pull
+
+    def test_it_is_let_go_climbs_a_little_comes_back_and_is_pulled_up(self):
+        form = patri.taiyaar(patri.pehchano(self.world(), self.LINES), tasveer())
+        out = patri.for_player(form, [{"text": x, "dur": 0.078 * len(x), "after": 0.45} for x in self.LINES])
+        self.assertEqual((patri.jaanch(out), [k[2] for k in out["likha"]]), ([], ["band", "chalu"]))
+        raah, (a, b, _) = patri.Raah(form["raah"]), out["likha"][0]
+        self.assertAlmostEqual(out["rows"][0][1], form["ghar"], delta=0.02)
+        free = [(t, s) for t, s in out["rows"] if a <= t <= b]
+        most = max(free, key=lambda r: r[1])
+        self.assertGreater(most[1], form["neeche"] + 0.05)
+        self.assertGreater(raah.at(most[1])[1], raah.at(form["ghar"])[1] - 0.004)      # no higher than it was let go from
+        self.assertLess(abs(free[-1][1] - form["neeche"]), 0.09)
+        self.assertAlmostEqual(out["rows"][-1][1], form["choti2"], delta=0.01)
+
+    def test_one_that_stands_low_stays_where_it_is(self):
+        form = patri.taiyaar(patri.pehchano(self.world(50), self.LINES), tasveer())
+        self.assertEqual(form["neeche"], form["ghar"])
+
+
 class TheShot(unittest.TestCase):
     def test_what_the_maker_had_it_do_is_left_out(self):
         film = {"shots": [{"id": "S1", "place": "Mele ka jhoola", "dive": {"x": 1}, "visual": {"type": "cutaway", "parts": [{"id": "gaadi_1"}, {"id": "chain"}]},
-                           "sentences": [{"roman": x, "acts": [{"part": "chain", "do": "push"}], "names": [{"on": "x"}], "zoom": {"x": 60, "y": 50, "scale": 1.4}} for x in LINES]},
+                           "sentences": [{"roman": x, "acts": [{"part": "chain", "do": "push"}], "names": [{"on": "x"}], "pins": [{"label": "doosri choti = uska ghar", "x": 78, "y": oonchai(78) - 4}], "zoom": {"x": 60, "y": 50, "scale": 1.4}} for x in LINES]},
                           {"id": "S2", "place": "Kahin aur", "sentences": [{"roman": "x", "acts": [1]}]}]}
         got = patri.apply(film, {"worlds": {"Mele ka jhoola": world()}}, lambda w: None)
         self.assertEqual(got, ["S1"])
         s = film["shots"][0]
+        self.assertEqual((s["patri"]["mel"], s["sentences"][0]["pins"]), ("doosri choti = uska ghar", []))      # what the peak stands for is said when it is up there
         self.assertEqual([p["id"] for p in s["visual"]["parts"]], ["gaadi_1"])
         self.assertEqual((s["sentences"][0]["acts"], s["sentences"][0]["zoom"]["scale"], s["whole"]), ([], 1.0, True))
         self.assertEqual(film["shots"][1]["sentences"][0]["acts"], [1])
