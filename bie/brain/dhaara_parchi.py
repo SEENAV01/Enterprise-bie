@@ -79,7 +79,7 @@ KHAANE = {
     "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star bolte",
     "cheez": "naam nishan rang bahut ling tirchha roop tikta roshni",
     "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula nm",
-    "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun chalta nm",
+    "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta khulta sirf_dikhao dwar kam_zyada kaun chalta nm",
     "chalta": "jagah roop rang r", "star": "naam of upar neeche upar_bhi neeche_bhi kahan srot girta", "samooh": "naam hisse",
     "gaadi": "kitni bhaar rukti laad chal roop rang", "mashine": "banta kitne se", "kab": "kya se itna",
     "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
@@ -183,6 +183,8 @@ def dekho(p: dict) -> list:
             out.append(f"{where}: bina: [\"roshni\"], what it cannot work without and nobody counts; everything else it takes stands in leta")
         if h.get("ghoomta") is not None and (not isinstance(h["ghoomta"], list) or not all(isinstance(n, str) and n.strip() for n in h["ghoomta"]) or p.get("duniya") == "jeeti" or h.get("gaadi")):
             out.append(f"{where}: ghoomta: the names of those pieces of it on the picture that turn while it works, seen from their side")
+        if h.get("khulta") is not None and (not isinstance(h["khulta"], list) or not 1 <= len(h["khulta"]) <= 8 or not all(isinstance(n, str) and n.strip() for n in h["khulta"]) or p.get("duniya") == "jeeti" or h.get("gaadi") or h.get("chalta")):
+            out.append(f"{where}: khulta: the names of those pieces of it on the picture that open to let a thing through and close behind it (the two leaves of a valve, the gate of a channel; three or more: the petals of a ring, seen from above)")
         if set(h.get("leta") or {}) & set(h.get("deta") or {}):
             out.append(f"{where}: it takes and gives one thing at one place; write only what is left of it")
         if not str(h.get("srot") or "").strip():
@@ -539,7 +541,7 @@ def hukm(p: dict, game: dict | None = None) -> str:
     if going:
         out.append("Between the parts there is only the open ground: nothing joins them (" + "; ".join(f"{h['naam']}, drawn by code, goes through {str((p['jagah'].get((h['chalta'] or {}).get('jagah')) or {}).get('kahan') or (h['chalta'] or {}).get('jagah'))}" for h in going) + "). Leave a clear gap there, about a seventh of the picture wide.")
     out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
-    out += [line(_first(h["kahan"]), h.get("roop")) + _chhuta_ka(touch[h["naam"]], [p["jagah"][n]["kahan"] for n in inner.get(_first(h["kahan"]), [])]) + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
+    out += [line(_first(h["kahan"]), h.get("roop")) + _chhuta_ka(touch[h["naam"]], [p["jagah"][n]["kahan"] for n in inner.get(_first(h["kahan"]), [])]) + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") + (f"; {', '.join(map(str, h['khulta']))}: {'the petals of a ring, seen from straight above' if len(h['khulta']) > 2 else 'shut'}, each whole, with a clear edge of its own and nothing lying on it (code will open {'them' if len(h['khulta']) > 1 else 'it'})" if h.get("khulta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
     for name, them in inner.items():                                  # Navin, 30 December 2026, 11:55, of the demo of 26 November: there the photo-real picture itself was cut away, and the mechanism seen in it
         out.append(f"{name} IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, with plain ground of {name} between them: "
                    + "; ".join(f"{p['jagah'][n]['kahan']} ({p['jagah'][n]['roop']}; room for {max(1, at_once.get(n, 1))} small ball{'s' if at_once.get(n, 1) > 1 else ''} as wide as a fiftieth of the picture)" for n in them) + ".")
@@ -638,7 +640,7 @@ def jagahen(p: dict) -> list:
     """The names the eyes must find on the picture: every place and every part that is drawn."""
     if p.get("duniya") == "jeeti":
         return []
-    return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))] + [str(n) for h in p["hisse"] for n in h.get("ghoomta") or []]))
+    return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))] + [str(n) for h in p["hisse"] for n in [*(h.get("ghoomta") or []), *(h.get("khulta") or [])]]))
 
 
 def tasveer_jaanch(p: dict, world: dict) -> list:
@@ -648,7 +650,7 @@ def tasveer_jaanch(p: dict, world: dict) -> list:
         from . import ghatna_khel
         return ghatna_khel.tasveer_jaanch(p)
     places, out = dd.jagahen(world), []
-    chhote = {n for h in p["hisse"] for n in h.get("ghoomta") or []} - {q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))}      # a piece that would turn and is not found stays still: that sends no picture back
+    chhote = {n for h in p["hisse"] for n in [*(h.get("ghoomta") or []), *(h.get("khulta") or [])]} - {q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))}      # a piece that would turn or open and is not found stays still: that sends no picture back
     for name in jagahen(p):
         if name not in places and name not in chhote:
             out.append(f"{name} was not found in the picture")
@@ -663,10 +665,9 @@ def tasveer_jaanch(p: dict, world: dict) -> list:
 
 
 def khel(p: dict, world: dict | None = None, picture=None, **more) -> dict:
-    """The slip's game, with where everything of it stands; with its ``picture`` (a path or an image) what turns in it is cut out and turned."""
+    """The slip's game, with where everything of it stands; with its ``picture`` (a path or an image) what turns or opens in it is cut out and moved."""
     from . import ghatna_khel
     game = ghatna_khel.banao(p, **more)
     there = ghatna_khel.manch(game, world)
-    if picture is not None and world and any(h.get("ghoomta") for h in game["hisse"]):
-        there["ghoom"] = ghatna_khel.ghoomte(game, world, picture)
+    there.update(ghatna_khel.hilte(game, there, world, picture))
     return dict(game, manch=there)

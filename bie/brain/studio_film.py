@@ -3084,7 +3084,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
                       # a chain's world: the diary of its game, bent to this voice (bie/brain/ghatna_film.py)
-                      **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences, kahani)} if shot.get("ghatna") else {}),
+                      **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences, kahani, images.get(shot.get("id")) or None)} if shot.get("ghatna") else {}),
                       # a thing that runs on a way of the picture by the law of energy (bie/brain/patri.py)
                       **({"patri": patri.for_player(shot["patri"], sentences)} if shot.get("patri") else {}),
                       **({"whole": True} if shot.get("whole") else {}),

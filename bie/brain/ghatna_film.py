@@ -627,11 +627,12 @@ def jaanch(film: dict, model: dict) -> list:
     return out
 
 
-def _khel(p: dict, film: dict, world: dict | None) -> dict:
-    """The game's data with the film's own runs on it: what the stage draws."""
+def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
+    """The game's data with the film's own runs on it: what the stage draws. With its picture, what turns or opens in it does so in the film too (till 30 December 2026 a wheel turned in the game and stood in the film)."""
     game = gk.duniya(p)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
     game["manch"] = gk.manch(game, world)
+    game["manch"].update(gk.hilte(game, game["manch"], world, tasveer))
     if film.get("kahani"):
         from . import ghatna_kahani
         game["kahani"] = ghatna_kahani.dikhao(film["kahani"], film)
@@ -643,7 +644,7 @@ def code(kinds) -> str:
     return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
 
 
-def for_player(row: dict, sentences: list, kahani: dict | None = None) -> dict:
+def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=None) -> dict:
     """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's], and "points", "ns" (each sentence's teaching point and number in the script) and "seekha" (``banao``) where they are known}; ``sentences`` carry their
     voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
     when, t = [], 0.0
@@ -664,12 +665,12 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None) -> dict:
         kahani[p.get("naam")] = film["kahani"]
     from . import ghatna_kahani
     mute = ghatna_kahani.teen_pal(film)["kami"] if film.get("kahani") else ghatna_kahani.jawab_pehle(film)      # looked at with the sound off
-    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
+    return {"g": _khel(p, film, row.get("world"), tasveer), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
 
 
 def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
     """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
-    game = _khel(p, film, world)
+    game = _khel(p, film, world, tasveer)
     lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
     fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),

@@ -120,7 +120,8 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    loaded or has room to unload? a cart does; a blood cell goes on, empty or full>, "roop"?: "thaali" (a red cell's disc, unsaid) | "protein" | "gola" | "goli", "rang"?: its colour}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
    nothing: "chalata": ["<their naam>"]. "bina"?: ["roshni"]: it works by light (a photosystem): the sun's light is then seen falling on it and its electron leaping ("nm"?: its wavelength, when the lines say it). "ghoomta"?: ["<the name on the picture of a
    piece of it>"]: what of it turns while it works (the ring and the stalk of ATP synthase, a pump's wheel), and "dwar"?: "<the piece through which a thing only passes>": an ATP synthase takes H⁺ and ADP and Pi in one turn and gives
-   the same H⁺ on the other side and one ATP.
+   the same H⁺ on the other side and one ATP. "khulta"?: ["<piece>", ...]: what of it OPENS to let the thing through and closes behind it (the two leaves of a valve, the gate of a channel, a guard cell); three or more
+   are the petals of a ring seen from straight above. The picture shows them shut; code opens each at its own hinge, in the very turn.
    What light throws on is there BEFORE the light: a photosystem's own centre has its electron from the first ("hai" as many as one turn takes; one body with one electron has "seat" 1), its acceptor has none. Then
    code shows and names each state by itself (P700, P700*, P700⁺; acceptor⁻); you write no state. A place where only light is ("photon") has "nm": its wavelength (code has the colour from it) and no kahan and no roop:
    code draws the light. What stands inside a part (its reaction centre, its first acceptor; the seat of an enzyme) has a roop that says so by that
