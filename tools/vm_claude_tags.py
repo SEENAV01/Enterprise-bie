@@ -50,7 +50,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "shabd.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "shabd.json", "chitra.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
@@ -526,6 +526,49 @@ def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> di
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
+def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script: dict, course: str, before: dict) -> dict:
+    """chitra.json: the pictures of the heading, ordered once for all its films (bie/brain/chitra_suchi.py). The lines are first put where the film stage will put them: a thin space in its close-up, a scene of the photo look and a
+    chain's lines in their own worlds, which need no picture from here. ``before``: the orders of an earlier run of this form; a world that needs nothing new keeps its own."""
+    import copy
+    from bie.brain import chhaya_film, chitra_suchi, dhaara_shot, manch
+    slips = read_json(work / "khel-dhaara.json", "khel-dhaara.json")[0] or {}
+    films, kosh = {}, []
+    for q in questions:
+        lines = [{"roman": x} for x in line_texts(q)]
+        shadow = chhaya_film.close_ups(copy.deepcopy(tags[q["id"]]))
+        try:
+            staged = manch.plan(q, script, course)
+            shadow = manch.on_stage(shadow, staged) if staged.get("scenes") else shadow
+        except Exception:                                # the photo look has nothing to say of this heading
+            pass
+        plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}} for i, row in enumerate(slips.get("khel") or [], 1)], "nahi": [],
+                "soch": read_json(work / "soch.json", "soch.json")[0], "lines_md": (work / "lines.md").read_text(encoding="utf-8") if (work / "lines.md").exists() else ""}
+        films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines) if plan["khel"] else shadow, lines)
+        kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
+    want = chitra_suchi.maang(films)
+    kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= set((p.get("need") or {}).get("names") or [])]
+    left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept}}.items())[:chitra_suchi.SABSE - len(kept)])
+    out, sitting, bad, got = {"worlds": len(want), "kept": len(kept), "asked": len(left), "calls": 0}, "", [], {"pictures": [], "nahi": {}}
+    task = chitra_suchi.poochho(left, kosh, title, work) if left else ""
+    while task and out["calls"] < 2:
+        (work / "chitra.json").unlink(missing_ok=True) if not out["calls"] else None
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        got, bad = chitra_suchi.parkho(read_json(work / "chitra.json", "chitra.json")[0], left)
+        if not bad:
+            break
+        task = chitra_suchi.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:40]))
+    taken = {p["id"] for p in kept}
+    for p in got["pictures"]:
+        p["id"] = p["id"] if p["id"] not in taken else chitra_suchi.pid(p["world"], taken)
+        taken.add(p["id"])
+    pictures = [*kept, *got["pictures"]]
+    (work / "chitra.json").unlink(missing_ok=True)
+    if pictures:
+        (work / "chitra.json").write_text(json.dumps({"schema": chitra_suchi.SCHEMA, "pictures": pictures, "nahi": got["nahi"]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "pictures": len(pictures), **({"nahi": got["nahi"]} if got["nahi"] else {}), **({"baaki": bad[:40]} if bad else {})}
+
+
 def run_tags(args, *, run=None, binary: str = "") -> dict:
     import subprocess
     import vm_claude
@@ -725,6 +768,12 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 summary["shabd"] = shabd_kaam(ask, work, fill["title"], questions, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
             except (Exception, SystemExit) as exc:       # the plan's limit too: the form stands, and the films' maker is asked then, as before
                 summary["shabd"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        if thought and not problems and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
+            try:
+                summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
+                                                (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {})
+            except (Exception, SystemExit) as exc:       # each film orders its own then, as before
+                summary["chitra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why

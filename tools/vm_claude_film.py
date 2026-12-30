@@ -426,6 +426,34 @@ def own_english(question: dict, work: Path) -> int:
     return len(own)
 
 
+def heading_pictures(work: Path, source: str) -> dict:
+    """The pictures that the heading had drawn once for all its films (tools/vm_khel_tasveer.py, ``chitra``), put where this film's maker would have had them made: {"worlds": how many, "baaki": {world: why it is still asked
+    for}}; {} when its run has none."""
+    import vm_studio
+    from bie.brain import chitra_suchi
+    suchi, maps = vm_studio.maybe_json(source, "chitra.json"), vm_studio.maybe_json(source, "chitra-maps.json")
+    if not suchi or not maps:
+        return {}
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8"))
+    shots = read("shots.json")
+    got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"))
+    (work / "pictures").mkdir(parents=True, exist_ok=True)
+    for p in list(got["pictures"]):
+        try:
+            data = vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg")
+            from PIL import Image
+            import io
+            Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{p['id']}.png")
+        except Exception as exc:                          # not to be had: asked for as before
+            world = next(w for w, m in got["worlds"].items() if m.get("picture") == p["id"])
+            got["baaki"][world] = f"its picture could not be read: {type(exc).__name__}"
+            got["pictures"].remove(p)
+            got["worlds"].pop(world)
+            got["shots"] = {k: v for k, v in got["shots"].items() if v != p["id"]}
+    (work / "chitra-film.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"worlds": len(got["worlds"]), "baaki": got["baaki"]}
+
+
 def own_voices(question: dict, work: Path, source: str = "") -> dict:
     """The lines' voice text by code (``bolo_kosh``), and the English that the form's run asked its writer for (``shabd.json``), put where the plan would have written them: {"lines": how many have a voice, "english": how
     many have their English, "of": all, "words": the words nobody knows}. What stands there already is kept."""
