@@ -222,8 +222,9 @@ def _point(value) -> list | None:
     return None
 
 
-def _outline(mask: np.ndarray, w: int):
-    """The outline of one grown field as an OpenCV contour of at most AREA_POINTS points, or None."""
+def _outline(mask: np.ndarray, w: int, as_it_is: bool = False):
+    """The outline of one grown field as an OpenCV contour of at most AREA_POINTS points, or None. ``as_it_is``: a body cut out whole keeps its own bumps; it is not drawn as the round
+    thing it is near to (job bi2-h: a ring stood round a protein, and off it)."""
     import cv2
     m = mask.astype(np.uint8)
     found, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -239,7 +240,7 @@ def _outline(mask: np.ndarray, w: int):
         return None
     c = max(found, key=cv2.contourArea)
     hull = cv2.convexHull(c)
-    if cv2.contourArea(hull) > 0 and cv2.contourArea(c) / cv2.contourArea(hull) >= AREA_ROUND:
+    if cv2.contourArea(hull) > 0 and cv2.contourArea(c) / cv2.contourArea(hull) >= AREA_ROUND and not as_it_is:
         c = hull
         hx, hy = hull[:, 0, 0], hull[:, 0, 1]
         cut_by_frame = hx.min() <= 1 or hy.min() <= 1 or hx.max() >= m.shape[1] - 2 or hy.max() >= m.shape[0] - 2
@@ -385,6 +386,17 @@ def dibbe_se(small: np.ndarray, box, mask=None):
     return marks == k
 
 
+def _ek_dibba(mask: np.ndarray, box) -> float:
+    """How far a field's own box and the box given for its thing (percent of the frame) are the same: their overlap over their union."""
+    ys, xs = np.where(mask)
+    if not len(xs):
+        return 0.0
+    h, w = mask.shape[:2]
+    a, b = (xs.min() * 100 / w, ys.min() * 100 / h, (xs.max() + 1) * 100 / w, (ys.max() + 1) * 100 / h), [float(v) for v in box]
+    over = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    return over / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - over)
+
+
 def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> dict:
     """Each named place's area in a picture: {name: {"poly": [[x, y], ...], "box": [x0, y0, x1, y1], "share": percent,
     "by": "grow" | "sam"}}, in percent of the frame; a place that is neither a field of its own colour nor a sure cut has
@@ -431,7 +443,7 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
                 cut = None
         best, by = sam_or_grow(best, cut, score)
         box = (dibbe or {}).get(name)
-        if box and (best is None or by == "grow" and best.mean() < 0.62 * (box[2] - box[0]) * (box[3] - box[1]) / 1e4):      # a colour field that is only a part of the thing
+        if box and (best is None or by == "grow" and best.mean() < 0.62 * (box[2] - box[0]) * (box[3] - box[1]) / 1e4 or by == "sam" and _ek_dibba(best, box) < DIBBA_SA):      # a field, or a cut, that is only a part of the thing (job bi3-e: the head of an ATP synthase, without its stalk and ring)
             whole = None
             if sam is not None:
                 try:
@@ -444,7 +456,7 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
                 best, by = whole, "dibba"
         if best is None:
             continue
-        c = _outline(best, w)
+        c = _outline(best, w, by == "dibba")
         if c is None:
             continue
         poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c]

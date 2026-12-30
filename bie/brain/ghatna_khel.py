@@ -967,7 +967,7 @@ def boli(p: dict, model: dict, f: str) -> dict:
         out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{big(b.cheez(naya[-1]))} bana rah{me['a']} hun!"
     if h.get("gaadi") and left and right:                            # one that carries: it says where it goes, that it has come, and that it goes back empty
         k, z = next(iter(left)), next(iter(right))
-        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
+        out.update({"jaana": f"Chalo, {b.jagah(z)} chalte hain!", "diya": f"Lo {b.jagah(z)}, {b.cheez(z)} pahunch gay{b.ling(z)['a']}!", "lautna": f"Khaali laut rah{me['a']} hun, {'nayi' if b.ling(k)['a'] == 'i' else 'naya'} {b.cheez(k)} lene.", "band": "Meri gaadi band ho gayi!" if p.get("duniya") == "jeeti" and row.get("roop") != "paidal" else "Main ab nahi chal sakt" + me["a"] + "."})
         return out
     if h.get("mashine") and "karta" in out:
         out["karta"] = f"Machine {h['mashine'].get('banta')} bana rahi hai!"
@@ -1022,6 +1022,16 @@ def _jagahen(game: dict) -> dict:
     return most
 
 
+def _chaudai(thing: str, r: float, kit: dict = {}) -> list:
+    """The room to leave round one of a thing, the most first: a big molecule is drawn wider than its ``r`` (``naap`` in ghatna_jaan.js) and has its name under it, and two that lie
+    on each other are neither seen nor counted (job bi2-h: fourteen NADPH in a heap)."""
+    if not kit:
+        kit.update(json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"])
+    n = sum(q[0] == "a" for q in (kit.get(_anu(thing, kit)) or {}).get("parts") or [])
+    wide = r * min(3.0, 1.6 + 0.034 * n)
+    return [r] if n <= 7 else [0.86 * wide, 0.7 * wide, 0.55 * wide, r]
+
+
 def manch(game: dict, world: dict | None = None) -> dict:
     """Where everything of a game stands on a picture (``at`` and ``areas``, as the eyes give them), or in a living world, which code lays out itself. KhelError with what the picture lacks."""
     if game["duniya"] == "jeeti":
@@ -1058,20 +1068,27 @@ def manch(game: dict, world: dict | None = None) -> dict:
             continue
         spot, keys = places[row["kahan"]], sorted((k for k in most if ghatna._todo(k)[1] == name), key=lambda k: -game["cheez"][ghatna._todo(k)[0]]["r"])
         near = [q.beech() for h, q in parts.items() if any(k in (next(x for x in game["hisse"] if x["id"] == h)[side]) for k in keys for side in ("leta", "deta"))]
-        spots, taken = {}, full.setdefault(row["kahan"], [])
-        for k in keys:
-            thing = ghatna._todo(k)[0]
-            seats, size = row["seat"].get(thing), game["cheez"][thing]["r"]
-            need = max(most[k], seats or 0)
-            mid = [(x, y * dd.UNCHAI / 100) for x, y in ((world.get("areas") or {}).get(row["kahan"]) or {}).get("mid") or []] if seats and len(keys) == 1 else []
-            if mid and need <= 2 * len(mid):                         # a row of beads: a seat on each bead, and not between them
-                got = [(x + (0 if need <= len(mid) else (-1.3 if i < len(mid) else 1.3) * size), y) for i, (x, y) in ((i, mid[i % len(mid)]) for i in range(need))]
-            else:
-                got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(taken), taken)
-            if len(got) < min(need, (seats or 6)):
+        taken, chaude = full.setdefault(row["kahan"], []), {k: _chaudai(ghatna._todo(k)[0], game["cheez"][ghatna._todo(k)[0]]["r"]) for k in keys}
+        for tang in range(max(map(len, chaude.values()), default=1)):        # big molecules get their full room where the whole place has it for all that lies there; else less
+            spots, here, kam = {}, list(taken), []
+            for k in sorted(keys, key=lambda k: -chaude[k][min(tang, len(chaude[k]) - 1)]):
+                thing, size = ghatna._todo(k)[0], chaude[k][min(tang, len(chaude[k]) - 1)]
+                seats = row["seat"].get(thing)
+                need = max(most[k], seats or 0)
+                mid = [(x, y * dd.UNCHAI / 100) for x, y in ((world.get("areas") or {}).get(row["kahan"]) or {}).get("mid") or []] if seats and len(keys) == 1 else []
+                if mid and need <= 2 * len(mid):                         # a row of beads: a seat on each bead, and not between them
+                    got = [(x + (0 if need <= len(mid) else (-1.3 if i < len(mid) else 1.3) * size), y) for i, (x, y) in ((i, mid[i % len(mid)]) for i in range(need))]
+                else:
+                    got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(here), here, upar=UPAR, khula=3.0 if len(chaude[k]) == 1 else 0.9)
+                kam += [(len(got) < min(need, (seats or 6)), need, thing)] if len(got) < need else []
+                here += [(x, y, size) for x, y in got]
+                spots[thing] = r2(got)
+            if not kam:
+                break
+        for never, need, thing in kam if keys else []:
+            if never:
                 raise KhelError(f"{row['kahan']} is too small on this picture for {need} {thing}")
-            taken += [(x, y, size) for x, y in got]
-            spots[thing] = r2(got)
+        taken[:] = here if keys else taken
         out["jagah"][name] = {"spots": spots, "poly": r2(spot.poly) if spot.poly else None, "seat": row["seat"], "naam": row["naam"], "chhota": row["chhota"]}
     for f, q in parts.items():
         out["hisse"][f] = {"poly": r2(q.poly), "c": r2([q.beech()])[0]}
@@ -1119,13 +1136,13 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     if out.get("suraj"):
         x, y = out["suraj"]
         boxes.append((x - 4.4, y - 4.4, x + 4.4, y + 4.4))
-    dots = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q]
+    dots = [(x, y, max(0.8, 0.7 * _chaudai(t, game["cheez"][t]["r"])[0] if len(_chaudai(t, 1.0)) > 1 else 0)) for j in out["jagah"].values() for t, q in j["spots"].items() for x, y in q]
     def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
             box = (x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
             off = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in boxes)
-            on = sum(1 for a, b in dots if box[0] - 0.8 < a < box[2] + 0.8 and box[1] - 0.8 < b < box[3] + 0.8)
+            on = sum(1 for a, b, r in dots if box[0] - r < a < box[2] + r and box[1] - r < b < box[3] + r)
             out_ = max(0, 0.5 - box[0]) + max(0, box[2] - 99.5) + max(0, 0.5 - box[1]) + max(0, box[3] - dd.UNCHAI + 0.5)
             wrong = sum(1 for poly in others for q in ((x, y), box[:2], box[2:], (box[0], box[3]), (box[2], box[1])) if dd._andar(poly, *q))      # a name on another thing names that thing
             return 12 * off + 9 * on + 40 * out_ + 8 * wrong + (4 if y < 8 and not low else 0)
@@ -1151,6 +1168,7 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
         j["naam_at"] = put(j["naam"], tries, others=away)
 
 
+UPAR = 5.0                                      # of the picture's height, at its top: the title and the steps stand there
 PAAS = 6.0                                      # of the picture's hundred: a part stands by the places it carries between, or a thing would leap across
 
 

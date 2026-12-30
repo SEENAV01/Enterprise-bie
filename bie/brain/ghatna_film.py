@@ -37,6 +37,7 @@ DER = 0.9                                       # a thing has come this long aft
 KAAM = {"aana-jaana", "le jaana", "bharna-khaali", "pakadna-chhodna", "judna"}      # the kriya in which a thing goes somewhere
 CHHOTE = {"ki", "ka", "ke", "ko", "se", "par", "mein", "tak", "ek", "woh", "yeh", "wala", "wali", "wale", "aur", "apna", "apni", "apne", "hi", "bhi"}
 PAAS = {"beech", "sira", "sire", "kinara", "kinare", "upar", "neeche", "paas", "jagah", "taraf", "or", "andar", "bahar", "ghera", "ghere", "sab", "pura", "poora", "poori"}     # where at a thing, not which
+ROSHNI = ("Roshni", "Light", "Kiran", "Dhoop")     # what a part works by and nobody counts (``bina``) is seen at that part: its ray is there when it works
 KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
 BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
 WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
@@ -60,7 +61,7 @@ class Naam:
         for k, r in p["jagah"].items():
             self._add("@" + k, k, r.get("naam"), r.get("kahan"))
         for h, row in zip(model["hisse"], p["hisse"]):
-            self._add(h["id"], h["naam"], row.get("kahan") if isinstance(row.get("kahan"), str) else None)
+            self._add(h["id"], h["naam"], row.get("kahan") if isinstance(row.get("kahan"), str) else None, *(ROSHNI if "roshni" in (row.get("bina") or []) else ()))
 
     def _add(self, id_, *names):
         for n in names:

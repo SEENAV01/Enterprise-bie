@@ -125,10 +125,11 @@ def jagahen(world: dict) -> dict:
     return {n: Jagah(n, p, (areas.get(n) or {}).get("poly")) for n, p in (world.get("at") or {}).items()}
 
 
-def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int, bhare: list = ()) -> list:
+def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int, bhare: list = (), upar: float = 0.0, khula: float = 3.0) -> list:
     """``kitne`` spots inside a place, apart from each other, off every smaller part that stands in it, off what is there already
     (``bhare``: other kinds' spots (x, y, r) and names' boxes (x0, y0, x1, y1)), near the parts its things come through. A small
-    thing (a carrier, or a point alone) carries what it has on it and round it."""
+    thing (a carrier, or a point alone) carries what it has on it and round it. ``upar``: so much of the picture's top is left clear, where the place has room below it; ``khula``: how much
+    wider than their own room they may lie."""
     if place.rakba < CHHOTI:
         spots, ring, (cx, cy) = [], 0, place.beech()
         while len(spots) < kitne:                         # one in the middle, the rest round it, ring after ring: what piles up is seen to pile up
@@ -140,7 +141,7 @@ def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int
     dice, spots = random.Random(seed), []
     xs, ys = [p[0] for p in place.poly], [p[1] for p in place.poly]
     off = r + 0.8
-    box = max(min(xs), off), min(max(xs), 100 - off), max(min(ys), off), min(max(ys), UNCHAI - off)
+    box = max(min(xs), off), min(max(xs), 100 - off), max(min(ys), off, upar + r if max(ys) > upar + 6 * r else 0.0), min(max(ys), UNCHAI - off)
     clear = lambda x, y: all(math.hypot(x - q[0], y - q[1]) > r + q[2] + 0.2 if len(q) == 3 else math.hypot(max(q[0] - x, 0, x - q[2]), max(q[1] - y, 0, y - q[3])) > r for q in bhare)
     tries = []
     for _ in range(4000):
@@ -152,7 +153,7 @@ def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int
     if near and tries:                                    # a wide place (all the liquid round a cell): only the part near its gates
         far = lambda p: min(math.hypot(p[0] - q[0], p[1] - q[1]) for q in near)
         tries.sort(key=far)
-        room = max(60, int(len(tries) * min(1.0, kitne * (3.4 * r) ** 2 * 3 / max(place.rakba, 1e-6))))
+        room = max(60, int(len(tries) * min(1.0, kitne * (3.4 * r) ** 2 * khula / max(place.rakba, 1e-6))))
         tries = tries[:room]
     while len(spots) < kitne and tries:
         x, y = max(tries, key=lambda p: min([math.hypot(p[0] - q[0], p[1] - q[1]) for q in spots] or [-math.hypot(p[0] - (near or [(place.x, place.y)])[0][0], p[1] - (near or [(place.x, place.y)])[0][1])]))

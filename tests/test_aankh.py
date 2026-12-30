@@ -429,6 +429,44 @@ class TheOutlineIsClean(unittest.TestCase):
         finally:
             os.environ.pop("BIE_SAM", None)
 
+    def test_a_cut_that_is_only_the_head_of_a_thing_is_made_again_from_its_box(self):
+        if not has_cv2():
+            return
+        import numpy as np
+        from bie.brain import aankh
+        rgb, yy, xx = np.full((360, 640, 3), 230, np.uint8), *np.mgrid[0:360, 0:640]
+        head = ((xx - 320) / 100) ** 2 + ((yy - 90) / 60) ** 2 < 1
+        whole = head | (abs(xx - 320) < 45) & (yy >= 90) & (yy < 320)
+        rgb[whole] = (120, 90, 180)
+
+        class Cutter:
+            def look(self, image):
+                pass
+
+            def mask(self, inside, outside, box):
+                return (whole if box else head), 0.95
+
+        at, box = {"Machine": [50, 25]}, [220 / 6.4, 30 / 3.6, 420 / 6.4, 320 / 3.6]
+        self.assertAlmostEqual(aankh._ek_dibba(whole, box), 1.0, delta=0.03)
+        self.assertLess(aankh._ek_dibba(head, box), aankh.DIBBA_SA)
+        got = aankh.areas(rgb, at, cutter=Cutter(), dibbe={"Machine": box})["Machine"]
+        self.assertEqual(got["by"], "dibba")
+        self.assertAlmostEqual(got["share"], whole.mean() * 100, delta=0.6)
+        self.assertEqual(aankh.areas(rgb, at, cutter=Cutter(), dibbe={"Machine": [220 / 6.4, 30 / 3.6, 420 / 6.4, 150 / 3.6]})["Machine"]["by"], "sam")      # its own box: it is whole
+
+    def test_a_body_out_of_its_box_keeps_its_bumps(self):
+        if not has_cv2():
+            return
+        import numpy as np
+        from bie.brain import aankh
+        yy, xx = np.mgrid[0:360, 0:640]
+        turn = np.arctan2(yy - 180, xx - 320)
+        body = np.hypot(xx - 320, yy - 180) < 100 + 7 * np.sin(9 * turn)
+        round_, own = aankh._outline(body, 640), aankh._outline(body, 640, True)
+        off = lambda c: max(abs(float(np.hypot(q[0][0] - 320, q[0][1] - 180)) - 100 - 7 * float(np.sin(9 * np.arctan2(q[0][1] - 180, q[0][0] - 320)))) for q in c)
+        self.assertGreater(off(round_), 5)
+        self.assertLess(off(own), 5)
+
     def test_a_long_wavy_band_keeps_its_whole_outline(self):
         import numpy as np
         from bie.brain import aankh

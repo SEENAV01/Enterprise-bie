@@ -102,6 +102,20 @@ class WhatTheySay(unittest.TestCase):
         for said in (s for b in by.values() for v in b.values() for s in (v.values() if isinstance(v, dict) else [v])):
             self.assertTrue(said[0].isupper() and said[-1] in ".!?…", said)
 
+    def test_one_that_goes_in_the_unseen_world_speaks_too_and_has_no_cart(self):
+        """The red blood cell of the oxygen world had no face and no word (found on 30 December 2026 beside the others that had)."""
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA
+        games, text = page([RAHAT], [RAHAT_NAKSHA])
+        goer = next(h for h in games[0]["hisse"] if h.get("gaadi"))
+        self.assertIn("chal sakt", goer["boli"]["band"])
+        self.assertIn("chalte hain", goer["boli"]["jaana"])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack);M.taiyaar.then(()=>{const K=new Kaal(g.runs[''],g),f=g.hisse.find(h=>h.gaadi).id,out=[];for(const bechehra of [false,true]){let said=0,n=0;for(let t=0;t<20;t+=.5){sab=[];M.draw(ctx,K,t,{now:t,k:12,x:50,y:28,W:1480,H:924,D:1,marks:[],ank:{},bada:1,kiski:[f],maun:bechehra,bechehra});n+=sab.length;said+=sab.some(s=>/^fillText .*(chalte|laut)/.test(s))}out.push([said,n])}console.log(JSON.stringify(out))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertGreater(got[0][0], 3)
+        self.assertEqual(got[1][0], 0)
+        self.assertGreater(got[0][1], got[1][1])                         # with faces more is drawn than without
+
     def test_one_speaks_at_a_time_is_let_finish_and_is_silent_while_the_child_is_asked(self):
         _, text = page([DOODH])
         got = node(text, """const J=w.JAAN(pack),q=J.bolnewala(),o={},m=(id,kaho,se,dikhe=true)=>({id,f:id,kaho,se,nag:[],dikhe:()=>dikhe}),r=[];
@@ -131,6 +145,18 @@ class RealMolecules(unittest.TestCase):
         self.assertEqual(got["naam"], {"H₂O": "H2O", "O₂": "O2", "H⁺": "H+", "e⁻": "e-", "Glucose": "glucose", "NADP⁺": "NADP+"})
         self.assertEqual(set(got["molecules"]), set(got["naam"].values()))
         self.assertEqual({n: gk.anu([{"duniya": "sukshm", "cheez": {n: {}}}])["naam"].get(n) is not None for n in gk.anu_naam()}, {n: True for n in gk.anu_naam()})      # all that the writer is told of
+
+    def test_big_molecules_do_not_lie_on_each_other_nor_under_the_title(self):
+        from bie.brain import dhaara_drishya as dd
+        self.assertEqual((gk._chaudai("aata", 1.2), gk._chaudai("H₂O", 1.2)), ([1.2], [1.2]))
+        wide = gk._chaudai("NADPH", 0.9)
+        self.assertTrue(wide[0] > 2 * 0.9 and wide[-1] == 0.9 and wide == sorted(wide, reverse=True), wide)
+        world = {"at": {"Kamra": [50, 20], "Darwaza": [85, 50]}, "areas": {"Kamra": {"poly": [[0, 0], [100, 0], [100, 45], [0, 45]]}, "Darwaza": {"poly": [[80, 40], [90, 40], [90, 60], [80, 60]]}}}
+        places = dd.jagahen(world)
+        got = dd._khaali(places["Kamra"], places, 14, wide[0], [places["Darwaza"].beech()], 7, [], upar=gk.UPAR)
+        self.assertEqual(len(got), 14)
+        self.assertGreaterEqual(min(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 for i, a in enumerate(got) for b in got[:i]), 2 * wide[0])
+        self.assertGreaterEqual(min(y for _, y in got), gk.UPAR + wide[0])
 
     def test_the_atoms_that_go_in_are_the_atoms_that_come_out(self):
         _, text = page([DOODH])
