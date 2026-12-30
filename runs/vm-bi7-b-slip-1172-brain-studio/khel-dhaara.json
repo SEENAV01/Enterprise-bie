@@ -1,0 +1,246 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.7.2-k5",
+   "naam": "RuBP ka chakkar",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.7.2-k5",
+    "naam": "RuBP ka chakkar",
+    "drishya": "the Calvin cycle in the stroma of a chloroplast, seen from the front, left to right: air with CO₂, the RuBP station, RuBisCO, the 3-PGA place, the reduction enzymes beside the thylakoid, the triose phosphate place, the regeneration enzymes, and the way out",
+    "cheez": {
+     "RuBP": {
+      "nishan": "RuBP",
+      "rang": "green"
+     },
+     "CO₂": {
+      "nishan": "",
+      "rang": "grey"
+     },
+     "H₂O": {
+      "nishan": "",
+      "rang": "cyan"
+     },
+     "3-PGA": {
+      "nishan": "PGA",
+      "rang": "orange"
+     },
+     "ATP": {
+      "nishan": "ATP",
+      "rang": "yellow"
+     },
+     "ADP": {
+      "nishan": "ADP",
+      "rang": "#b0a060"
+     },
+     "Pi": {
+      "nishan": "Pᵢ",
+      "rang": "#c08040"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "purple"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#9080b0"
+     },
+     "H⁺": {
+      "nishan": "",
+      "rang": "red"
+     },
+     "G3P": {
+      "nishan": "triose",
+      "rang": "#e0c040",
+      "naam": "triose phosphate"
+     }
+    },
+    "jagah": {
+     "hawa": {
+      "naam": "Hawa",
+      "kahan": "Hawa",
+      "roop": "the open air above the leaf",
+      "hai": {
+       "CO₂": 40
+      }
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma ka ras",
+      "roop": "a plain pale green fluid",
+      "hai": {
+       "H₂O": 30,
+       "H⁺": 30
+      }
+     },
+     "thylakoid": {
+      "naam": "Thylakoid",
+      "kahan": "Thylakoid",
+      "roop": "a stack of flat green discs",
+      "hai": {
+       "ATP": 40,
+       "NADPH": 30,
+       "ADP": 0,
+       "Pi": 0,
+       "NADP⁺": 0
+      }
+     },
+     "rubp": {
+      "naam": "RuBP ka station",
+      "kahan": "RuBP ka station",
+      "roop": "a round green stand",
+      "hai": {
+       "RuBP": 6
+      }
+     },
+     "pga": {
+      "naam": "3-PGA ki jagah",
+      "kahan": "3-PGA ki jagah",
+      "roop": "a plain orange tray",
+      "hai": {
+       "3-PGA": 4
+      }
+     },
+     "triose": {
+      "naam": "Triose phosphate ki jagah",
+      "kahan": "Triose phosphate ki jagah",
+      "roop": "a plain yellow tray",
+      "hai": {
+       "G3P": 5
+      }
+     },
+     "bahar": {
+      "naam": "Bahar",
+      "kahan": "Bahar ka raasta",
+      "roop": "an opening to the cell outside",
+      "hai": {
+       "G3P": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "RuBisCO",
+      "kahan": "RuBisCO",
+      "roop": "a large round green enzyme with a pocket",
+      "leta": {
+       "RuBP@rubp": 1,
+       "CO₂@hawa": 1,
+       "H₂O@stroma": 1
+      },
+      "deta": {
+       "3-PGA@pga": 2
+      },
+      "srot": "11.7.2-k5 line 8"
+     },
+     {
+      "naam": "Reduction ke enzyme",
+      "kahan": "Reduction ke enzyme",
+      "roop": "a pair of orange enzymes side by side",
+      "leta": {
+       "3-PGA@pga": 1,
+       "ATP@thylakoid": 1,
+       "NADPH@thylakoid": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "G3P@triose": 1,
+       "ADP@thylakoid": 1,
+       "Pi@thylakoid": 1,
+       "NADP⁺@thylakoid": 1
+      },
+      "srot": "11.7.2-k5 line 5"
+     },
+     {
+      "naam": "Regeneration ke enzyme",
+      "kahan": "Regeneration ke enzyme",
+      "roop": "a ring of small blue enzymes",
+      "leta": {
+       "G3P@triose": 5,
+       "ATP@thylakoid": 3,
+       "H₂O@stroma": 2
+      },
+      "deta": {
+       "RuBP@rubp": 3,
+       "ADP@thylakoid": 3,
+       "Pi@thylakoid": 2
+      },
+      "srot": "11.7.2-k5 line 6"
+     },
+     {
+      "naam": "Triose ka darwaza",
+      "kahan": "Triose ka darwaza",
+      "roop": "a small door in the chloroplast envelope",
+      "leta": {
+       "G3P@triose": 1
+      },
+      "deta": {
+       "G3P@bahar": 1
+      },
+      "band_nahi": true,
+      "srot": "11.7.2-k6 line 10"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "G3P@bahar",
+      "hota": "badhta",
+      "srot": "11.7.2-k6 line 10"
+     },
+     {
+      "kya": "RuBP@rubp",
+      "hota": "utna hi",
+      "srot": "11.7.2-k6 line 9"
+     }
+    ],
+    "ruke": [
+     {
+      "band": "Regeneration ke enzyme",
+      "ruka": [
+       "RuBisCO"
+      ],
+      "chala": [],
+      "srot": "11.7.2-k5 line 13"
+     }
+    ],
+    "galat": [
+     {
+      "n": 34,
+      "band": "Regeneration ke enzyme"
+     }
+    ],
+    "bolte": {
+     "RuBP": "RuBP",
+     "CO₂": "CO₂",
+     "bahar se aane ka raasta": "hawa",
+     "carboxylation": "RuBisCO",
+     "Triose phosphate": "G3P",
+     "Carbon moti": null,
+     "reduction": "Reduction ke enzyme",
+     "regeneration": "Regeneration ke enzyme",
+     "Electron": null,
+     "PS II": null,
+     "primary acceptor": null,
+     "ATP": "ATP",
+     "stroma": "stroma",
+     "Pᵢ": "Pi",
+     "paanchva carbon": null,
+     "Chakkar ka teer": null,
+     "RuBP ka station": "rubp",
+     "phir wapas": "Regeneration ke enzyme",
+     "RuBP ka station, phir wapas": "rubp",
+     "poora dher": "rubp",
+     "Poonji ke sikke": null,
+     "thaili": null,
+     "ghar": null,
+     "Shutter": null
+    }
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: the Calvin cycle in the stroma of a chloroplast, seen from the front, left to right: air with CO₂, the RuBP station, RuBisCO, the 3-PGA place, the reduction enzymes beside the thylakoid, the triose phosphate place, the regeneration enzymes, and the way out.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Hawa: the open air above the leaf (room for about 40 small balls, each as wide as a fiftieth of the picture)\n- Stroma ka ras: a plain pale green fluid (room for about 60 small balls, each as wide as a fiftieth of the picture)\n- Thylakoid: a stack of flat green discs (room for about 109 small balls, each as wide as a fiftieth of the picture)\n- RuBP ka station: a round green stand (room for about 6 small balls, each as wide as a fiftieth of the picture)\n- 3-PGA ki jagah: a plain orange tray (room for about 4 small balls, each as wide as a fiftieth of the picture)\n- Triose phosphate ki jagah: a plain yellow tray (room for about 5 small balls, each as wide as a fiftieth of the picture)\n- Bahar ka raasta: an opening to the cell outside (room for about 13 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- RuBisCO: a large round green enzyme with a pocket; it stands between and touches RuBP ka station and Hawa and Stroma ka ras and 3-PGA ki jagah\n- Reduction ke enzyme: a pair of orange enzymes side by side; it stands between and touches 3-PGA ki jagah and Thylakoid and Stroma ka ras and Triose phosphate ki jagah\n- Regeneration ke enzyme: a ring of small blue enzymes; it stands between and touches Triose phosphate ki jagah and Thylakoid and Stroma ka ras and RuBP ka station\n- Triose ka darwaza: a small door in the chloroplast envelope; it stands between and touches Triose phosphate ki jagah and Bahar ka raasta\nDO NOT paint: RuBP, CO₂, H₂O, 3-PGA, ATP, ADP, Pi, NADPH, NADP⁺, H⁺, G3P, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [],
+   "khel_nahi": "fewer than two fair asks: who stops when f1 is shut hangs on how long f4 takes: ['f2', 'f3', 'f4'] or ['f2', 'f3']; who stops when f3 is shut hangs on how long f4 takes: ['f1', 'f2', 'f4'] or ['f1', 'f2']"
+  }
+ ]
+}

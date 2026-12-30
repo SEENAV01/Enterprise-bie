@@ -1,0 +1,557 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-stroma-ka-chakkar",
+   "world": "Stroma ka chakkar",
+   "prompt": "Photoreal structural-biology cutaway inside a chloroplast, 16:9, seen face-on into the stroma: a thick pale green-yellow fluid filling the frame, matte natural surfaces, soft diffuse light from above. In the stroma lies a wide empty circular track of clear fluid, about 60 % of the height across, with four plain open stations on it: the top station at 50 % across and 18 % down; the right station at 75 % across and 50 % down, where one large dark green RuBisCO protein complex of eight large and eight small subunits with a central pocket sits; the bottom station at 50 % across and 82 % down; the left station at 25 % across and 50 % down. A clear open lane of fluid runs in from the top edge to the top station, and another leads out from the bottom station to the bottom edge. In the bottom-left corner, at 8 % across and 90 % down, the edge of a stack of flat dark green thylakoid sacs. The ring and stations are empty: no molecules, no arrows, no text, letters, numbers, labels or logos.",
+   "films": [
+    "h11-7-2a",
+    "h11-7-2b",
+    "h11-7-2c",
+    "h11-7-2d",
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "3-PGA",
+    "ATP",
+    "Chakkar ka teer",
+    "CO₂",
+    "Do paudhe",
+    "Hari patti",
+    "kam",
+    "kam wali taraf",
+    "Kamaai ke sikke",
+    "Moti ki ginti",
+    "RuBP",
+    "Sawaal ka nishaan",
+    "Thaili",
+    "Triose phosphate",
+    "zyada",
+    "zyada wali taraf",
+    "Molecule",
+    "Dukaan ka bill",
+    "Glucose",
+    "NADPH",
+    "ADP",
+    "chhe carbon ka molecule",
+    "NADP⁺",
+    "Starch",
+    "Sucrose"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "chakkar ka teer ghadi ki disha mein ghoomta rahe, jab tak line use rokne ko na kahe",
+    "dive_from": "",
+    "turn_after": "Dukaan",
+    "names": [
+     "bahar ka raasta",
+     "bahar se aane ka raasta",
+     "carboxylation",
+     "reduction",
+     "regeneration",
+     "RuBP ka station",
+     "stroma",
+     "Thylakoid membrane",
+     "RuBisCO"
+    ],
+    "parts": [],
+    "kahan": {
+     "bahar ka raasta": "open fluid lane from bottom station to bottom edge",
+     "bahar se aane ka raasta": "open fluid lane from top edge to top station",
+     "carboxylation": "right station with RuBisCO, 75 % across, 50 % down",
+     "reduction": "empty bottom station, 50 % across, 82 % down",
+     "regeneration": "empty left station, 25 % across, 50 % down",
+     "RuBP ka station": "empty top station of the ring, 50 % across, 18 % down",
+     "stroma": "pale green-yellow fluid filling the whole frame",
+     "Thylakoid membrane": "edge of thylakoid stack, bottom-left corner",
+     "RuBisCO": "dark green protein complex at the right station"
+    }
+   }
+  },
+  {
+   "id": "ghar-hari-patti",
+   "world": "Hari patti",
+   "prompt": "Photoreal macro photograph, 16:9, of one fresh green leaf in bright sunlight, seen from slightly above, against soft out-of-focus garden greenery. Warm sunlight from the upper left, gentle shadows. The leaf lies diagonally across the lower middle, its centre at 50 % across and 62 % down, whole and in view with its tip at 85 % across, its veins and tiny stomata pores visible on the surface. The upper third of the frame, from 0 to 35 % down, is clear open air with soft blurred sky, plain and empty. Just above the leaf surface, at 50 % across and 45 % down, a thin band of clear air close to the leaf. The leaf's middle, around 45 % across and 65 % down, shows a slightly translucent area where the inner green tissue glows faintly through. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2a",
+    "h11-7-2b"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "Stroma ka chakkar",
+    "kam",
+    "kam wali taraf",
+    "RuBisCO",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "hawa se CO₂ patti mein aata rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "hawa",
+     "patti ke andar",
+     "Patti",
+     "patti ke paas"
+    ],
+    "parts": [],
+    "kahan": {
+     "hawa": "open clear air, upper third of frame",
+     "patti ke andar": "translucent inner tissue, 45 % across, 65 % down",
+     "Patti": "whole green leaf, centre 50 % across, 62 % down",
+     "patti ke paas": "thin air band just above leaf, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-calvin-ki-prayogshala",
+   "world": "Calvin ki prayogshala",
+   "prompt": "Photoreal photograph of a 1950s chemistry laboratory, 16:9, eye-level view, warm tungsten light from overhead lamps, wooden benches, glass bottles on shelves. In the middle, at 50 % across and 70 % down, a long wooden table; on it at 50 % across and 58 % down a flat upright glass vessel filled with bright green algae suspension, lit from behind by a lamp. Behind, filling 20 % to 45 % down across the back wall, a wide plain blackboard, completely clean and empty; its left half around 30 % across and its right half around 70 % across are blank. Two generic scientists in white 1950s lab coats stand at the table, one at 22 % across and 55 % down, one at 80 % across and 55 % down, faces visible toward the camera, mouths free; space at 38 % across and 55 % down is left open beside the table. No text, writing, letters, numbers, labels, arrows or logos anywhere.",
+   "films": [
+    "h11-7-2a"
+   ],
+   "bie_ke": [
+    "3-PGA",
+    "Chakkar ka teer",
+    "CO₂",
+    "Melvin Calvin"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "algae ki nali",
+     "board ka aakhri molecule",
+     "board ka pehla molecule",
+     "Calvin ke saathi",
+     "mez"
+    ],
+    "parts": [],
+    "kahan": {
+     "algae ki nali": "flat glass vessel of green algae, 50 % across, 58 % down",
+     "board ka aakhri molecule": "blank right half of blackboard, 70 % across",
+     "board ka pehla molecule": "blank left half of blackboard, 30 % across",
+     "Calvin ke saathi": "two lab-coated scientists at 22 % and 80 % across",
+     "mez": "long wooden lab table, 50 % across, 70 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-nobel-samaroh",
+   "world": "Nobel samaroh",
+   "prompt": "Photoreal photograph of a formal 1961 award ceremony in a grand concert hall, 16:9, seen from the middle of the hall toward the stage, warm stage lights from above, deep blue and gold decor, flowers along the stage edge. The stage fills the upper middle, centred at 50 % across and 40 % down, with a clear open space at its centre, 50 % across and 38 % down, left empty for a person to stand. Beside it, on a small lectern at 64 % across and 42 % down, an open dark blue case holds one round plain gold medal, whole and in view, its face smooth with no writing. Generic audience in dark formal suits and gowns, seen from behind and in profile, fills the lower part of the frame from 70 % to 100 % down, all faces generic. No text, letters, numbers, labels, banners with writing, arrows or logos.",
+   "films": [
+    "h11-7-2a"
+   ],
+   "bie_ke": [
+    "Melvin Calvin"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Nobel medal"
+    ],
+    "parts": [],
+    "kahan": {
+     "Nobel medal": "gold medal in open case on lectern, 64 % across, 42 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-dukaan",
+   "world": "Dukaan",
+   "prompt": "Photoreal photograph of a small Indian kirana shop seen from the street front, 16:9, evening, warm bulb light inside. A grey iron rolling shutter rolled up along the top, from 0 to 12 % down. Behind, shelves of packets and jars fill the back wall at 50 % across and 35 % down. In the middle a generic shopkeeper in a plain white kurta stands behind the counter at 50 % across and 50 % down, face visible, mouth free; in front of him on the counter at 50 % across and 68 % down a wooden cash box (galla), lid open and empty. On the left counter at 18 % across and 68 % down a brown cloth money pouch lies open and empty. A generic customer in everyday clothes stands at the right front at 80 % across and 60 % down. A narrow lane leads away to a house doorway at the right edge, 93 % across, 45 % down. No text, signs, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2a",
+    "h11-7-2b",
+    "h11-7-2c",
+    "h11-7-2d",
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "bijli-mazdoori ka bill",
+    "Dukaan ka bill",
+    "kamaai",
+    "Kamaai ke sikke",
+    "naya rupaya",
+    "poonji",
+    "Poonji ke sikke",
+    "Naya rupaya"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Dukaandar",
+     "galla",
+     "ghar",
+     "grahak",
+     "maal ka khaana",
+     "thaili",
+     "Shutter"
+    ],
+    "parts": [],
+    "kahan": {
+     "Dukaandar": "shopkeeper in white kurta, 50 % across, 50 % down",
+     "galla": "empty wooden cash box, 50 % across, 68 % down",
+     "ghar": "house doorway down lane, right edge, 45 % down",
+     "grahak": "customer at right front, 80 % across, 60 % down",
+     "maal ka khaana": "shelves of goods on back wall, 35 % down",
+     "thaili": "empty brown cloth pouch, 18 % across, 68 % down",
+     "Shutter": "grey iron rolling shutter along top edge"
+    }
+   }
+  },
+  {
+   "id": "ghar-chloroplast",
+   "world": "Chloroplast",
+   "prompt": "Photoreal structural-biology cutaway of one chloroplast, 16:9, lens-shaped, cut open in half and seen from the side, filling most of the frame, centre at 50 % across and 52 % down, against a dark soft cell interior. Soft diffuse light from above, matte natural surfaces. Its double outer envelope of two thin membranes runs around the whole edge, clearly visible at the top at 50 % across and 15 % down. Inside, stacks of flat dark green thylakoid sacs (grana) joined by thin lamellae sit across the middle, a main stack at 50 % across and 52 % down and others at 30 % and 70 % across. All around them a thick pale green-yellow stroma fluid fills the space, with open fluid at 50 % across and 80 % down. The upper area above the chloroplast is plain and dark. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2a"
+   ],
+   "bie_ke": [
+    "ATP",
+    "CO₂",
+    "NADPH",
+    "Roshni",
+    "Stroma ka chakkar",
+    "Triose phosphate"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bahari jhilli",
+     "Chloroplast",
+     "stroma",
+     "Stroma ka ras",
+     "Thylakoid"
+    ],
+    "parts": [],
+    "kahan": {
+     "bahari jhilli": "double outer envelope, top edge 15 % down",
+     "Chloroplast": "whole half-cut lens-shaped organelle, centre of frame",
+     "stroma": "pale fluid around stacks, 50 % across, 80 % down",
+     "Stroma ka ras": "thick green-yellow fluid filling the inside",
+     "Thylakoid": "dark green grana stacks, 30, 50, 70 % across"
+    }
+   }
+  },
+  {
+   "id": "ghar-do-paudhe",
+   "world": "Do paudhe",
+   "prompt": "Photoreal photograph, 16:9, of two crop plants growing side by side in a sunny Indian field, eye level, soft morning sunlight, brown soil. On the left at 25 % across and 45 % down, a green wheat plant with slender leaves and a grain ear, whole from soil to tip. On the right at 75 % across and 40 % down, a taller deep green maize plant with broad leaves, whole from soil to tip. Between and below them, from 35 % to 65 % across and 70 % to 95 % down, the plain soil is left open and empty. Background a soft blurred field and pale sky. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2a",
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "3-pga",
+    "Calvin chakkar",
+    "Carbon moti",
+    "chakkar",
+    "Chloroplast",
+    "CO₂",
+    "Galat soch",
+    "oxaloacetic acid",
+    "Sawaal ka nishaan",
+    "sirf C₃ paudhe",
+    "Stroma ka chakkar",
+    "Dukaan",
+    "teer isi chakkar"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "C₃ paudha",
+     "C₄ paudha",
+     "dono paudhon"
+    ],
+    "parts": [],
+    "kahan": {
+     "C₃ paudha": "wheat plant on the left, 25 % across",
+     "C₄ paudha": "maize plant on the right, 75 % across",
+     "dono paudhon": "both plants standing side by side in field"
+    }
+   }
+  },
+  {
+   "id": "ghar-rubisco-paas-se",
+   "world": "RuBisCO paas se",
+   "prompt": "Photoreal structural-biology close view, 16:9, of a single RuBisCO enzyme floating in the stroma of a chloroplast. Soft diffuse light from the upper left, matte natural protein surface. The RuBisCO complex, deep green, made of eight large and eight small subunits packed into a rounded barrel, sits large in the middle at 52 % across and 52 % down, whole and in view, taking about half the frame height. Its active-site pocket faces the viewer, a clear open hollow at 52 % across and 48 % down. All around, the pale green-yellow stroma fluid; the left side from 0 to 30 % across and the upper area from 0 to 25 % down are open, empty fluid. Nothing in front of the enzyme. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2b"
+   ],
+   "bie_ke": [
+    "3-PGA",
+    "Carboxyl group",
+    "Chhe carbon ka molecule",
+    "CO₂",
+    "Hari patti",
+    "kam",
+    "kam wali taraf",
+    "Molecule",
+    "O₂",
+    "RuBP",
+    "Stroma ka chakkar",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Hari patti",
+    "turn_after": "",
+    "names": [
+     "RuBisCO",
+     "RuBisCO ki jeb",
+     "stroma"
+    ],
+    "parts": [
+     "RuBisCO"
+    ],
+    "kahan": {
+     "RuBisCO": "deep green protein complex, 52 % across, 52 % down",
+     "RuBisCO ki jeb": "open active-site pocket facing viewer, 48 % down",
+     "stroma": "pale green-yellow fluid all around, open left and top"
+    }
+   }
+  },
+  {
+   "id": "ghar-thylakoid-membrane",
+   "world": "Thylakoid membrane",
+   "prompt": "Photoreal structural-biology cutaway of a thylakoid membrane seen from the side, 16:9, soft diffuse light, matte natural surfaces. A dark green lipid bilayer runs horizontally across the middle at 55 % down. Above it, pale green-yellow stroma fluid fills 0 to 45 % down; below it, the watery lumen fills 65 to 100 % down. Embedded in the membrane from left to right, each apart: PS II large green complex at 15 % across; small PQ within the membrane at 28 %; cytochrome b6f complex at 40 %; on the lumen side beneath, small blue PC protein at 50 % across, 68 % down; PS I complex at 62 %; on the stroma side above PS I, Fd at 68 % across, 40 % down and FNR at 76 % across, 38 % down; ATP synthase at 90 % across, CF₀ in the membrane, CF₁ knob in the stroma at 35 % down. Open stroma at 80 % across, 20 % down. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2d",
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "ATP",
+    "Roshni",
+    "ADP",
+    "Electron",
+    "NADP⁺",
+    "Stroma ka chakkar"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Tarazu",
+    "names": [
+     "stroma (upar)",
+     "thylakoid membrane",
+     "electron kadi",
+     "PS I",
+     "PS II"
+    ],
+    "parts": [],
+    "kahan": {
+     "stroma (upar)": "pale fluid above membrane, 0-45 % down",
+     "thylakoid membrane": "horizontal green bilayer at 55 % down",
+     "electron kadi": "PQ, cytochrome b6f, PC between 28-50 % across",
+     "PS I": "complex in membrane, 62 % across",
+     "PS II": "green complex in membrane, 15 % across"
+    }
+   }
+  },
+  {
+   "id": "ghar-rasoi-aur-khet",
+   "world": "Rasoi aur khet",
+   "prompt": "Photoreal photograph, 16:9, split naturally between outdoors and indoors: on the left half, a sunny Indian sugarcane field with tall green-yellow canes; in front at 22 % across and 55 % down one cut sugarcane stalk lies whole on a cloth, its cut end showing juicy fibres. On the right half, a simple Indian home kitchen table in soft window light: a steel bowl of white sugar at 60 % across and 65 % down, a bowl of white cooked rice at 75 % across and 65 % down, and a wide steel parat of light brown-white wheat flour at 90 % across and 68 % down, each apart and whole. Warm daylight. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Aata",
+     "Chawal",
+     "Cheeni ki katori",
+     "Ganna"
+    ],
+    "parts": [],
+    "kahan": {
+     "Aata": "steel parat of flour, 90 % across",
+     "Chawal": "bowl of cooked rice, 75 % across",
+     "Cheeni ki katori": "steel bowl of sugar, 60 % across",
+     "Ganna": "cut sugarcane stalk, 22 % across, 55 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-paudha-aur-aaloo",
+   "world": "Paudha aur aaloo",
+   "prompt": "Photoreal photograph of a potato plant in a clean museum-style cutaway, 16:9, seen from the side, half above ground and half below. Bright sunlight from the upper left on the leaves. Above ground, green compound leaves spread at 50 % across and 18 % down in the sun. A green stem rises from the soil through the middle at 50 % across and 42 % down. The soil line runs across at 55 % down; below it the brown soil is cut open like a clean cross-section, showing fine roots at 40 % across and 70 % down, and two potato tubers attached by thin stolons: one whole with brown skin at 62 % across and 78 % down, one cut open showing pale yellow-white flesh at 30 % across and 82 % down. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2d"
+   ],
+   "bie_ke": [
+    "Starch",
+    "Sucrose"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "patti se sucrose tane ke raaste neeche behti rahe (lines 31-36)",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Aaloo",
+     "jad",
+     "patti",
+     "tana"
+    ],
+    "parts": [],
+    "kahan": {
+     "Aaloo": "two tubers under soil, 62 % and 30 % across",
+     "jad": "fine roots below soil, 40 % across, 70 % down",
+     "patti": "green leaves in sun, 50 % across, 18 % down",
+     "tana": "green stem through middle, 42 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-iodine-wala-prayog",
+   "world": "Iodine wala prayog",
+   "prompt": "Photoreal photograph, 16:9, of a school botany experiment on a white lab bench, soft even daylight, seen from above at a slight angle. On the left, at 27 % across and 50 % down, a fresh green leaf still on its potted plant, with a clear glass tube slipped over its middle part, holding a little white absorbent powder inside; the leaf part inside the tube sits at 27 % across and 50 % down, the leaf parts outside at 15 % and 38 % across. On the right, at 73 % across and 50 % down, the same leaf after iodine test on a white dish: its middle band brown, the rest blue-black. Both whole and apart. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Iodine wali patti",
+     "Tube"
+    ],
+    "parts": [],
+    "kahan": {
+     "Iodine wali patti": "iodine-stained leaf on dish, 73 % across",
+     "Tube": "glass tube over leaf middle, 27 % across, 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-dhalaan",
+   "world": "Dhalaan",
+   "prompt": "Photoreal photograph, 16:9, of a smooth brown clay slope seen from the side, soft daylight from the upper left, a pale sky behind. The slope runs from a flat top ledge at the upper left, at 20 % across and 22 % down, smoothly down to a flat open floor at the lower right, at 80 % across and 82 % down. The surface is clean, even and slick, with no rocks or plants. The top ledge and the bottom floor are both plain and empty, with clear room on each. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "ludhakna",
+    "RuBisCO",
+    "RuBP",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "dhalaan ke neeche CO₂",
+     "dhalaan ke upar"
+    ],
+    "parts": [],
+    "kahan": {
+     "dhalaan ke neeche CO₂": "empty floor at bottom, 80 % across, 82 % down",
+     "dhalaan ke upar": "flat top ledge, 20 % across, 22 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-tarazu",
+   "world": "Tarazu",
+   "prompt": "Photoreal photograph, 16:9, of a traditional brass two-pan balance scale on a plain wooden table, eye level, soft warm side light, plain warm grey wall behind. The scale stands in the middle at 50 % across, its central pillar and beam at 50 % across and 30 % down, beam level. The left pan hangs on chains at 25 % across and 62 % down, the right pan at 75 % across and 62 % down, both empty, whole and clearly apart. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-7-2e"
+   ],
+   "bie_ke": [
+    "ATP",
+    "gol raaste ka ATP",
+    "kam",
+    "kam wali taraf",
+    "NADPH",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "ATP ka palda",
+     "NADPH ka palda",
+     "palde",
+     "Tarazu"
+    ],
+    "parts": [],
+    "kahan": {
+     "ATP ka palda": "left pan, 25 % across, 62 % down",
+     "NADPH ka palda": "right pan, 75 % across, 62 % down",
+     "palde": "two hanging empty pans, 62 % down",
+     "Tarazu": "brass balance scale, centre 50 % across"
+    }
+   }
+  }
+ ],
+ "nahi": {
+  "Moti ki ginti": "beads that are counted on a plain counter; all BIE's own",
+  "Molecule paas se": "one molecule's atoms with its name parts; all BIE's own"
+ }
+}
