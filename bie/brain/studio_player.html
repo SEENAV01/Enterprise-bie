@@ -1103,6 +1103,12 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
 
+// A film that stands still and that nobody touches rests (31 December 2026): what flows in the picture goes on for a while after the film was stopped, then the page does no work until it
+// is touched, played, or shown another line. While it rests it only looks now and then whether any of that has come.
+const AARAM=20000;let jaga=0,jagaP='',nind=0;const kahanHai=()=>[token,si,ki,playing].join(),jagao=()=>{jaga=performance.now();if(nind){clearTimeout(nind);nind=0;requestAnimationFrame(tick);}};
+['pointerdown','pointermove','keydown','wheel','resize'].forEach(e=>addEventListener(e,jagao,{passive:true}));
+function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.now();}if(playing||performance.now()-jaga<AARAM){requestAnimationFrame(tick);return;}
+  const chauki=()=>{if(kahanHai()!==jagaP)jagao();else nind=setTimeout(chauki,120);};nind=setTimeout(chauki,120);}
 function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thingsStep(now);partsStep(now);patriStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
@@ -1152,7 +1158,7 @@ function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thin
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);requestAnimationFrame(tick);}
+  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);aglaTick();}
 requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
@@ -1388,7 +1394,8 @@ function ghatnaLine(k){GH.k=k;GH.v0=GH.voice[k]!=null?GH.voice[k]:GH.v0;GH.start
 function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('world').clientWidth,H=$('world').clientHeight,D=Math.min(2,window.devicePixelRatio||1),C=GH.c;if(!W||!H)return;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D);}
   if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
   const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
-  GH.G.paint(C.getContext('2d'),W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
+  const x=C.getContext('2d');if(GH.held!=null&&GH.G.wahi(x,W,H,D,f,H*.8))return;      // the film stands and so does its picture
+  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;}
 // A THING ON ITS WAY (bie/brain/patri.py, 30 December 2026): a car on a roller coaster runs on the rail the picture has, by the law of energy; where it is at which second of the voice was worked
 // out when the film was built. With the motor off a line stands at the height it was let go from: it comes no higher. With the motor on the chain runs, and takes it up.
 let PT=null;

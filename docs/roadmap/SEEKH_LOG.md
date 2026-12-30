@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 02:15 · A page on which nothing moves does no work
+
+- **Seen first in Astra's Kaam 27 and 29** (a demo at 13.9 pictures a second that drew without end), then looked for in our own pages, and it was there too: BIE's film, its notes and its game drew their world again at every tick, though nothing in it moved.
+- **Measured (1480 × 924 at 2×, this machine, no graphics card; main-thread time in 5 s of an open page nobody touches):** notes of 11.6 part c 5.05 s → 0.10 s; the film before it is played 5.05 s → 0.78 s, after twenty seconds 0.02 s; the chain game while it waits 85 % → 26 % after twelve seconds → 3 % after a minute. A played film and a played game are as they were.
+- **Changed:** `ghatna_film.js` `wahi` (is what stands on this canvas that very picture: the same moment and size, the eye at rest, no letters come in since, nobody else's picture on the canvas); the notes and the film ask it before they draw. The film player (`aglaTick`) lets what flows go on for twenty seconds after a stop, then rests; the game breathes at a third of the pictures after twelve seconds and stands after a minute. Each wakes at once at a touch, a key, a run, another line. `tests/test_aaram.py`.
+- **Status:** IMPLEMENTED with tests. Not measured on Navin's tablet or laptop; what is expected there is a cooler tablet and a longer battery, not a faster film.
+
 ## 31 December 2026, 01:55 · Film 11.6 V2 comes back from the studio (job bi6-g), and what only its own picture showed
 
 - **Run:** job bi6-g, film 11.6 part c, 30 lines, 24.9 minutes, ₹0; Claude writer, Codex painter. Every place of its form is met (0 gaps).
