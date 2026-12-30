@@ -230,7 +230,8 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
         return None
     off = next((x for x in lines if BAND.search(x["bol"].lower())), None)
     on = word(CHALU, after=off["a"] + 1.0 if off else -1.0)
-    peak = next((raah.L[i] for i in raah.chotiyan if raah.L[i] < ghar - 0.05), None)      # the peak it came down from
+    peak = next((raah.L[i] for i in raah.chotiyan if raah.L[i] < ghar - 0.05), None)      # the peak it came down from: where the way begins on it, its beginning
+    peak = 0.0 if peak is None and ghar > 0.05 and raah.at(0.0)[1] < raah.at(ghar)[1] - 0.05 else peak
     speed = 0.0
     out = {"rows": [], "motor": [], "likha": [], "choti": None}
     rows, t0, s = [], 0.0, ghar
@@ -248,7 +249,13 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
             dam = abs(begin + wait + top - most) + 0.3 * wait + 12 * max(0.0, 0.16 - g)
             if best is None or dam < best[0]:
                 best = (dam, g, run, wait)
-        if best:
+        pehli = next((x for x in lines if x["b"] <= off["a"] + 1e-6 and UTAR.search(x["bol"].lower())), None)      # a line of its own tells that it comes down
+        if best and pehli:
+            rows += _do_baat(raah, peak + 0.012, ghar, word(UTAR, after=pehli["a"] - 0.01) or pehli["a"], pehli["b"], word(BAND, after=off["a"] - 0.01) or off["a"], most, off["b"], min(end, on or end))
+            out["choti"], s = raah.at(peak)[1] / H * 100, rows[-1][1]
+            out["likha"].append([round(max(0.0, off["a"] - 0.2), 2), round((on or end) - 0.1, 2), "band"])
+            t0 = rows[-1][0]
+        elif best:
             start, begin = peak + 0.012, begin + best[3]
             rows += [[0.0, start], [round(begin, 3), start]] + [[round(begin + t, 3), q] for t, q, _ in best[2][1:] if begin + t <= min(end, on or end)]
             out["choti"], out["g"], s = raah.at(peak)[1] / H * 100, best[1], best[2][-1][1]
@@ -275,6 +282,37 @@ def kaho(raah: Raah, lines: list, ghar: float, chain: tuple) -> dict:
         out["likha"].append([round(on - 0.1, 2), round(end, 2), "chalu"])
     out["rows"] = [[t, round(q, 5)] for t, q in rows] or [[0.0, round(ghar, 5)]]
     out["speed"] = round(speed, 4)
+    return out
+
+
+def _do_baat(raah: Raah, s0: float, ghar: float, utar: float, aaya: float, band: float, most: float, wapas: float, end: float) -> list:
+    """One run told by two lines: it comes down while the first is said ("utar kar doosri pahadi ke paas aayi hai") and is there when that ends; while the voice turns to the next it goes on in slow motion; it climbs
+    from the word that the motor is off, its turning point comes on its own word, and it is back when the line ends. The way and the speeds are those of the one free run; only its clock is slower or quicker. [[t, s], ...]."""
+    run = daud(raah, s0, 60.0, g=0.18, tham=ghar)
+    neeche = next((r[0] for r in run if r[1] >= ghar), None)
+    top = next((p[0] for p, r in zip(run, run[1:]) if p[1] > ghar + 0.02 and p[2] > 0 >= r[2]), None)
+    if neeche is None or top is None:
+        return [[0.0, s0]]
+    aaya = max(aaya, utar + 1.6)
+    band = max(band, aaya)
+    dheere = min((band - aaya) * 0.12, 0.3 * (top - neeche))         # so far it has gone on in slow motion
+    most = max(most, band + 1.2)
+    knots = [(0.0, utar), (neeche, aaya), (neeche + dheere, band), (top, most)]
+    back = next((r[0] for r in run if r[0] > top and r[1] <= ghar + 0.02), None)
+    last = (most - band) / (top - neeche - dheere)
+    if back:
+        last = min(last, max(0.4 * last, (wapas - most) / (back - top)))
+    knots.append((60.0, most + (60.0 - top) * last))
+    out, j = [[0.0, s0]], 0
+    for t, s, _ in run:
+        while j < len(knots) - 2 and t > knots[j + 1][0]:
+            j += 1
+        (a, x), (b, y) = knots[j], knots[j + 1]
+        at = x + (y - x) * ((t - a) / (b - a) if b > a else 1.0)
+        if at > end:
+            break
+        if at > out[-1][0] + 1e-4:
+            out.append([round(at, 3), s])
     return out
 
 
