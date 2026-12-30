@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 00:55 · Does the game still say what the book said (Astra's Kaam 28), tried with sentences of our own
+
+- **What it is:** a checker that takes one claim of the book and looks for it in the script, the film's lines and the game, and says for each: taught, wrong, missing, not sure. Its files and results were run again here: the same bytes.
+- **Tried with 84 cells of ours that Astra has not seen** (three small units, one fault put in by hand in each kind): not one wrong or missing claim was passed as taught (0 of 48), 8 of 9 changed ones were named. But of 36 right ones only 23 were recognised; the rest went to "not sure", one was called changed. A false sentence *added* to a true one was not seen at all. So its silence is no proof, and what it is sure of is.
+- **Navin has it as: half passed.** Nothing of its code or of its results is in BIE.
+- **Taken as a way, for a check of BIE's own:** code passes only what it is sure of; the rest goes to a second reader, one line and one claim at a time, who is not told what is expected; only what that reader doubts too goes to a person. And it is asked in both directions: from the book to what was made (is anything lost?) and from what was made to the book (is anything there that the book does not say?). The second direction is the one that catches an added false sentence.
+- **Found by it in BIE's own work:** the older game of 11.7.2 never brings back the 18 ADP and the 12 NADP⁺ that the cycle gives back, though the book counts them. To be put right when 11.7.2's points are written again.
+
 ## 31 December 2026, 00:40 · What the voice says of a line, by code (`bolo_kosh`)
 
 - **The problem, counted the hour before:** a film takes 22 minutes, 7.4 of them its plan; when the lines stand on a game's world the plan has little left to think of but to write every line once more in Devanagari for the voice and once in English for the subtitle, film after film: 4,398 lines in Chapter 11 alone.
