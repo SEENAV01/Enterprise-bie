@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 04:35 · Will it run on a phone (Astra's Kaam 30), and what of it BIE needs
+
+- **What came:** one tooth to turn, open and cut, shown four ways: a few still pictures, a strip of pictures, flat drawing, 3D. Checked here by running it, not by its report: the seals hold, its nine tests pass again, nothing is drawn while nobody touches it, without 3D it falls back to the flat one, ten minutes give 60 frames a second at the start and at the end. Its own whole-page test failed on this slower machine at its own limit; measured by hand the first picture stands in 0.4 seconds. A pass in the lab; no real tablet has been tried.
+- **Its most useful finding is against itself:** a few still pictures answered 11 of 12 questions, exactly as many as 3D. So the ladder of BIE is by need: a still picture first, then a strip, then flat motion, and 3D only for what those cannot answer.
+- **Its speed idea, tried on BIE's game before it was taken:** Astra keeps what stands still as a ready layer (52.9 ms to 0.36 ms for his drawing, which blurs by filter). BIE's game page was profiled as it runs: BIE's own code takes under 3 ms of a frame, and its picture is laid in one stroke. There is no such cost here to save, so nothing was built. What did cost, a page that draws while nobody watches, was closed the same night (PR #690).
+- **Left open:** a page that measures itself on the learner's own tablet; and code that counts what is visible from each side and picks the two to four pictures worth showing.
+
 ## 31 December 2026, 03:00 · A whole heading's slips and its picture order, from the machine (job bi7-b, 11.7.2)
 
 - **Run:** job bi7-b, stage `tags`, named by the sutradhar; heading 11.7.2, all 13 points, five films' lines; Claude writer, 8.9 minutes, 1.43 million tokens in and 54 thousand out, ₹0.
