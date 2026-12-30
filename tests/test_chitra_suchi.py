@@ -162,6 +162,14 @@ class TheWriterIsAskedOnce(unittest.TestCase):
         # the same form again: nothing new to order, nobody is asked
         out, again = self.go([], before=suchi)
         self.assertEqual((out["calls"], out["kept"], again["pictures"]), (0, 2, suchi["pictures"]))
+        # an order of before in which something that will have to move was left out of the picture: that one is ordered again, and only that one
+        old = json.loads(json.dumps(suchi))
+        shop = next(p for p in old["pictures"] if p["world"] == "Chakki")
+        acts = want()["Chakki"]["parts"] or want()["Chakki"]["names"][:1]
+        for key in ("names", "parts"):
+            shop["need"][key] = [x for x in shop["need"][key] if x not in acts]
+        out, again = self.go([{"pictures": [order("Chakki")]}], before=old)
+        self.assertEqual((out["calls"], out["kept"], out["asked"], sorted(p["world"] for p in again["pictures"])), (1, 1, 1, ["Chakki", "Rasoi"]))
 
     def test_what_is_still_wrong_is_told_and_the_rest_stands(self):
         half = {"pictures": [order("Chakki")]}
@@ -210,6 +218,13 @@ class DrawnOnce(unittest.TestCase):
             vk.run(types.SimpleNamespace(from_run=str(out), course=""), painter, "m", more, summary)         # the next run of this step, from that one
             self.assertEqual((summary["chitra"]["kept"], painter.orders, painter.asked), (2, [], 0))
             self.assertTrue((more / "chitra" / "ghar-rasoi.jpg").exists())
+            anew = json.loads((more / "chitra.json").read_text(encoding="utf-8")) if (more / "chitra.json").exists() else json.loads(json.dumps(suchi))
+            anew["pictures"][0]["prompt"] += " A second wheel leans on the wall."
+            (more / "chitra.json").write_text(json.dumps(anew), encoding="utf-8")
+            painter, summary, last = Painter(), {}, Path(tmp) / "last"
+            last.mkdir()
+            vk.run(types.SimpleNamespace(from_run=str(more), course=""), painter, "m", last, summary)        # one is ordered anew: it alone is drawn anew
+            self.assertEqual((summary["chitra"]["kept"], summary["chitra"]["drawn"]), (1, 1))
 
     def test_a_picture_that_never_comes_right_is_left_to_the_film(self):
         suchi = cs.parkho({"pictures": [order("Rasoi")]}, {"Rasoi": want()["Rasoi"]})[0]

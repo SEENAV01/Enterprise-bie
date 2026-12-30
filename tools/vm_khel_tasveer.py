@@ -9,6 +9,7 @@ look points at the places the slip names; BIE's eyes find each place's outline i
 ``SABSE`` pictures a job. No writer is called, nothing is billed in rupees, and nothing new is installed."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -111,9 +112,14 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
     book = rang_kunji.book_of(course)
     key = rang_kunji.book_key(book) if book else {}
     worlds, said = {}, {"ordered": len(suchi["pictures"]), "kept": 0, "drawn": 0, "baaki": {}}
+    needs = {q["world"]: q["need"] for q in suchi["pictures"]}
+
+    def naksha():
+        (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], worlds)} for w, m in worlds.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
     for p in suchi["pictures"]:
         world, target = p["world"], folder / f"{p['id']}.jpg"
-        if before.get(world, {}).get("picture") == p["id"]:
+        hukm = hashlib.sha1(p["prompt"].encode()).hexdigest()[:12]
+        if before.get(world, {}).get("picture") == p["id"] and before[world].get("hukm", hukm) == hukm:      # ordered anew, it is drawn anew
             try:
                 target.write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
                 worlds[world] = before[world]
@@ -131,14 +137,14 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 png.unlink()
                 found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
                 if not bad:
-                    worlds[world] = found
+                    worlds[world] = {**found, "hukm": hukm}
                     break
         except Exception as exc:                         # one picture that does not come keeps nobody waiting
             bad = [f"{type(exc).__name__}: {str(exc)[:160]}"]
         if bad:
             said["baaki"][world] = "; ".join(bad)[:300]
-        needs = {q["world"]: q["need"] for q in suchi["pictures"]}
-        (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], worlds)} for w, m in worlds.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")      # after each: a job that is cut off leaves what it has made
+        naksha()                                         # after each: a job that is cut off leaves what it has made
+    naksha()                                             # and when all were there already: a film asks this run for its places too
     summary["chitra"] = said
     return said
 

@@ -1633,6 +1633,36 @@ class SeenOnTheFrames(unittest.TestCase):
         self.assertFalse([x for x in b["sentences"] if x.get("unsketch")])
 
 
+
+class AnArrowThatGoesItself(unittest.TestCase):
+    """"Chakkar ka teer" was a thing BIE could not move (nine lines of the forms there are, 31 December 2026): the arrow is what goes. Our own round: the sea, a cloud, a hill and a river."""
+    ROWS = [("samudra → badal → pahaad → nadi → samudra", ["Paani"]), ("samudra → samudra", ["Chakkar ka teer"]), ("badal → pahaad", ["Baarish ka teer"]), ("gaon → gaon", ["Chakkar ka teer"])]
+    AT = {"samudra": [20, 70], "badal": [30, 20], "pahaad": [75, 25], "nadi": [70, 70], "gaon": [50, 45]}
+
+    def lines(self, rows=None):
+        rows = rows or self.ROWS
+        form = {"film": "f", "vastu_kosh": [], "duniya": [{"naam": "Ghaati", "scale": "roz", "jagahen": list(self.AT)}],
+                "lines": [{"n": n, "kaam": ["dava"], "shape": "kram", "duniya": "Ghaati", "cheezein": things, "kriya": "aana-jaana", "shabd": "ghoomta", "raasta": way, "badlaav": "", "dekhna": "teer raasta chale"} for n, (way, things) in enumerate(rows, 1)]}
+        w = chhaya_film.Writer(form, {"worlds": {"Ghaati": {"picture": "p", "type": "cutaway", "at": self.AT, "clear": [[50, 8]]}}}, [{"roman": "Yeh chakkar aise hi ghoomta rehta hai."}] * len(rows))
+        return [s for sh in w.shots() for s in sh["sentences"]], w.gaps
+
+    def test_a_road_is_drawn_and_a_round_goes_through_its_stations(self):
+        said, gaps = self.lines()
+        teer = lambda k: [x for x in said[k].get("sketch") or [] if x["kind"] == "arrow"]
+        ring = teer(1)
+        self.assertEqual([x["points"][0] for x in ring], [[20, 70], [30, 20], [75, 25], [70, 70]])              # from the sea round to the sea, by the road that line 1 leads through
+        self.assertEqual(ring[-1]["points"][-1], [20, 70])
+        mid = [48.75, 46.25]
+        for x in ring:                                                                                        # it bows outwards: a round is seen
+            a, m, b = x["points"]
+            far = lambda p: ((p[0] - mid[0]) ** 2 + (p[1] - mid[1]) ** 2) ** .5
+            self.assertGreater(far(m), far([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]))
+        self.assertEqual([x["points"] for x in teer(2)], [[[30, 20], [75, 25]]])                               # and a road that does not come back is straight
+        self.assertEqual({x["on"] for x in ring}, {"ghoomta"})
+        self.assertFalse([g for g in gaps if g.startswith(("line 2:", "line 3:"))])
+        self.assertTrue([g for g in gaps if g.startswith("line 4:")])                                          # nobody has said how it goes round the village: that is told, and nothing is made up
+
+
 if __name__ == "__main__":
     unittest.main()
 

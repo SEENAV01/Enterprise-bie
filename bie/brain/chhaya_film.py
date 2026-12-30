@@ -3422,6 +3422,8 @@ class Writer:
             elif first and stretches:
                 who, grain = first, "drop" if liquid else "bead"
                 pushed_from = list(self.find(world, first)[0])
+        if not who and self.teer_raah(s, row, world, on_word(text, str(row.get("shabd") or "")) or ""):
+            return
         if not who:
             self.gaps.append(f"line {row.get('n')}: aana-jaana, but none of {row.get('cheezein')} is a thing BIE can move")
             return
@@ -5385,6 +5387,48 @@ class Writer:
             s["sketch"].append(sk(sid, "arrow", [[x1, y0], [tip, y]], "gold", word))
             s["sketch"].append(sk(sid, "text", [[_clip(tip + (5 if scale < 1 else 10) * way, 8, 92), y]], "gold", word, q))
         s["board"]["add"] += questions[:3]
+
+    def teer_raah(self, s: dict, row: dict, world: dict, word: str) -> bool:
+        """What goes along the road of this line is the arrow itself ("Chakkar ka teer: carboxylation → reduction"; "samudra → samudra"): it is drawn leg by leg. A road that comes back to where it began is a round: when the line names no
+        more of it, its stations are those that the other lines of this picture lead through, and every leg bows outwards, so that a round is seen and not a road there and back (11.7.2, 31 December 2026)."""
+        things = [str(c) for c in row.get("cheezein") or []]
+        if not things or not re.search(r"(?i)\bteer\b", things[0]):
+            return False
+        legs = lambda way: [[re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", x).strip() for x in re.split(r"→|->", re.sub(r"^[\w ]{1,16}:\s*", "", st.strip())) if x.strip()] for st in re.split(r"[;|]", str(way or "")) if st.strip()]
+        drawn = 0
+        for names in legs(row.get("raasta")):
+            ring = len(names) > 1 and norm(names[0]) == norm(names[-1])
+            if ring and len({norm(x) for x in names}) < 3:
+                aage = {}
+                for r in self.rows:
+                    if norm(r.get("duniya")) == norm(row.get("duniya")):
+                        for way in legs(r.get("raasta")):
+                            for a, b in zip(way, way[1:]):
+                                if norm(a) != norm(b) and self.find(world, a) and self.find(world, b):
+                                    aage.setdefault(norm(a), b)
+                got, at = [names[0]], norm(names[0])
+                while at in aage and norm(aage[at]) not in {norm(x) for x in got}:
+                    got.append(aage[at])
+                    at = norm(aage[at])
+                if len(got) < 3 or norm(aage.get(at, "")) != norm(names[0]):
+                    continue                             # nobody has said how it goes round
+                names = [*got, names[0]]
+            pts = [self.find(world, x)[0] for x in names if self.find(world, x)]
+            if len(pts) < 2:
+                continue
+            mid = centre(pts[:-1]) if ring else None
+            for k, (a, b) in enumerate(zip(pts, pts[1:])):
+                if math.hypot(a[0] - b[0], a[1] - b[1]) < 4:
+                    continue
+                way = [a, b]
+                if mid:                                  # on the round that goes through the two, as far out as they lie
+                    m = [(a[0] + b[0]) / 2 - mid[0], (a[1] + b[1]) / 2 - mid[1]]
+                    far, now = (math.hypot(a[0] - mid[0], a[1] - mid[1]) + math.hypot(b[0] - mid[0], b[1] - mid[1])) / 2, math.hypot(*m)
+                    if now > 1:
+                        way = [a, [mid[0] + m[0] / now * far, mid[1] + m[1] / now * far], b]
+                s["sketch"].append(sk(f"teer{row.get('n')}{'abcdefgh'[min(k, 7)]}", "arrow", [[_clip(p[0], 3, 97), _clip(p[1], 4, 82)] for p in way], "gold", word, hand=True))
+                drawn += 1
+        return drawn > 0
 
     def teer(self, s: dict, row: dict, world: dict, word: str, t: str, dek: str) -> None:
         """An arrow the dekhna asks for, between the ends it names: zyada → kam when its words say so ("teer 'zyada →
