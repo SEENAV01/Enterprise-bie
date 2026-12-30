@@ -9323,6 +9323,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 30 December 2026, 22:40 · A film job that stopped in its first second (job bi6-f), and a dry run before the next
+
+- **What happened.** The film job of 11.6 V2 stopped at once: "videos: 'h11-6c' names 0 films". Its form comes from a run that made part c alone, and the film stage read from that run where the whole heading is cut (`planned_cuts`): the heading became one film. Nothing was spent.
+- **Changed:** a run that does not hold a heading's parts from the first one on says nothing of its cuts (test).
+- **Learnt:** the film stage can be run on the workspace up to its first question to a maker, with its runs read from disk and the machine's tools taken as given. It takes six seconds and shows which lines the world carries (27 of 30), which are left (the roller coaster's three) and the very task the maker is given. From now on that is done before a film job is sent.
+
 ## 30 December 2026, 21:20 · The first picture of a world cut open, and what the telling did wrong on it (job bi6-e)
 
 - **What the run gave (3 minutes, one picture, plan only).** From BIE's own slip, BIE's own order: PS II and PS I cut open like a fruit, the pigment pair and the acceptor inside each, cytochrome b6f with its two pockets, the water-splitting cluster below, ferredoxin above. No label, no beam, no arrow painted. The eyes found every place at the first look; nothing was sent back. This is the first time that a word of the slip ("inside PS I") opened a part in the picture (`dhaara_parchi.bheetar`, this evening).

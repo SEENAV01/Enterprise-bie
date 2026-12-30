@@ -773,6 +773,8 @@ def planned_cuts(source: str, film_id: str, script: dict) -> tuple:
             mine = [i for i in ids if re.fullmatch(re.escape(studio_script.film_id(section)) + "[a-z]?", i)]
             if film_id not in mine:
                 continue
+            if mine != [studio_script.film_id(section)] and [i[-1] for i in mine] != list("abcdefghijklmnopqrstuvwxyz"[:len(mine)]):
+                continue                                 # a run that made one part of a heading (h11-6c alone) knows nothing of where the others are cut (job bi6-f: the heading became one film, and part c was not found)
             films = [vm_studio.read_json(source, f"tags-{i}.json").get("lines") or [] for i in mine]
             points = [(str(p.get("id")), studio_script.sentences(p)) for p in part.get("points") or []
                       if studio_script.sentences(p)]
