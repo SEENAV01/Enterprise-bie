@@ -307,15 +307,33 @@ def _one(job: tuple) -> tuple:
         return None, [f"BIE's code could not read it ({type(exc).__name__}: {str(exc)[:160]}); write it more simply"]
 
 
-def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None = None) -> tuple:
+def rakhe(before: dict, thought: dict, texts: dict, now: dict, lines: dict) -> dict:
+    """{teaching point: its slip} of an earlier run that still stand (31 December 2026: one picture of heading 11.7.2 was to be ordered again, and all its thirteen slips would have been written, and paid for, a second time with it). ``before``: that run's
+    khel-parchi.json; ``thought`` and ``texts``: the form and the film lines it was written from; ``now`` and ``lines``: today's. A slip stands when BIE made its game, or when it was honestly told that its move is another one, and nothing under it has
+    changed: the lines of its film and the row of its point. The rest is asked for."""
+    made, out = set(before.get("bane") or []), {}
+    given = {str(x.get("point")): x for x in before.get("khel") or [] if isinstance(x, dict)}
+    for film, form in now.items():
+        then = {str(b.get("point")): b for b in (thought.get(film) or {}).get("baatein") or []}
+        if not texts.get(film) or texts[film] != lines.get(film):
+            continue
+        for b in form.get("baatein") or []:
+            pid = str(b.get("point") or "")
+            x, old = given.get(pid), then.get(pid) or {}
+            if x and (pid in made or x.get("nahi") in MOVES) and all(b.get(k) == old.get(k) for k in ("shart", "kyun", "galat", "khel")):
+                out[pid] = x
+    return out
+
+
+def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None = None, kept: dict | None = None) -> tuple:
     """(entries of every film in order, {point: form}, problems) of what stands in the work folder. ``done`` keeps what was
-    already made, by its text, so that a second round costs only what was changed."""
-    entries, found, todo = [], [], []
+    already made, by its text, so that a second round costs only what was changed. ``kept``: the slips of an earlier run that stand (``rakhe``)."""
+    entries, found, todo, kept = [], [], [], kept or {}
     for film, them in rows.items():
         path, want = work / f"khel-{film}.json", [pid for pid, _, _ in them]
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            given = {str(x.get("point")): x for x in data.get("khel") or [] if isinstance(x, dict)}
+            data = json.loads(path.read_text(encoding="utf-8")) if not all(pid in kept for pid in want) else {}
+            given = {**{str(x.get("point")): x for x in data.get("khel") or [] if isinstance(x, dict)}, **kept}
         except FileNotFoundError:
             found.append(f"khel-{film}.json was not written")
             continue
@@ -351,9 +369,9 @@ def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None 
     return entries, forms, found
 
 
-def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=()) -> dict:
+def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=(), kept: dict | None = None) -> dict:
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
-    ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary."""
+    ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary. ``kept``: slips of an earlier run that stand (``rakhe``): made again by code, asked of nobody."""
     from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, sharir_parchi
     from bie.brain.saancha import pehchaan
     rows = rows_of(thought, points, texts, only)
@@ -361,12 +379,18 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
         return {"points": 0}
     session, done, steps, entries, forms, found = "", {}, [], [], {}, []
     films = film_lines(thought, points, texts)
-    for turn in range(ROUNDS):
-        words = task(rows, title, work, model, films) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in found[:80]))
+    kept = {pid: x for pid, x in (kept or {}).items() if any(pid == q for them in rows.values() for q, _, _ in them)}
+    mine = {film: left for film, them in rows.items() if (left := [row for row in them if row[0] not in kept])}      # what is asked for now
+    told = tuple(f"{pid}:" for pid in kept)                # what is still said against a slip that stands was said then too: it sends nobody back to the desk
+    if kept:
+        entries, forms, found = parkho(work, {f: [row for row in them if row[0] in kept] for f, them in rows.items()}, script_points, done, films, kept)
+    for turn in range(ROUNDS if mine else 0):
+        words = task(mine, title, work, model, films) if not turn else AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in wrong[:80]))
         session, used = ask(words, session)
-        entries, forms, found = parkho(work, rows, script_points, done, films)
-        steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(found), "why": found[:40]})      # what was sent back is what BIE learns from
-        if not found:
+        entries, forms, found = parkho(work, rows, script_points, done, films, kept)
+        wrong = [p for p in found if p.partition(" ")[2].partition(" ")[0] not in told]
+        steps.append({"round": turn, "usage": used, "bane": len(forms), "problems": len(wrong), "why": wrong[:40]})      # what was sent back is what BIE learns from
+        if not wrong:
             break
     moves: dict = {}
     for x in entries:
@@ -383,4 +407,4 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA, sharir_parchi.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
-    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
+    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "rakhe": len(kept), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}

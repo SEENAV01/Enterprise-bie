@@ -548,7 +548,8 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     want = chitra_suchi.maang(films)
     kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= {*((p.get("need") or {}).get("names") or []), *(p.get("bie_ke") or [])}
             and set(want[p["world"]]["parts"]) <= {*((p.get("need") or {}).get("names") or []), *((p.get("need") or {}).get("parts") or [])}]      # what acts is painted in it, or it is ordered again (the shop of 11.7.2 whose coins were to be moved, 31 December 2026)
-    left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept}}.items())[:chitra_suchi.SABSE - len(kept)])
+    bina = {w: why for w, why in (before.get("nahi") or {}).items() if w in want and not want[w]["parts"]}      # told then that it cannot be a picture (beads that are counted): it still cannot, while nothing of it has to be painted
+    left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept} and w not in bina}.items())[:chitra_suchi.SABSE - len(kept)])
     from bie.brain.saancha import banavat
     made = banavat.mere(read_json(work / "banavat.json", "banavat.json")[0], [dict(d, jagahen=d.get("jagahen") or left[d["naam"]]["names"]) for s, _ in films.values() for d in s.get("duniya") or [] if d.get("naam") in left])
     out, sitting, bad, got = {"worlds": len(want), "kept": len(kept), "asked": len(left), "calls": 0}, "", [], {"pictures": [], "nahi": {}}
@@ -565,11 +566,11 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     for p in got["pictures"]:
         p["id"] = p["id"] if p["id"] not in taken else chitra_suchi.pid(p["world"], taken)
         taken.add(p["id"])
-    pictures = [*kept, *got["pictures"]]
+    pictures, bina = [*kept, *got["pictures"]], {**bina, **got["nahi"]}
     (work / "chitra.json").unlink(missing_ok=True)
     if pictures:
-        (work / "chitra.json").write_text(json.dumps({"schema": chitra_suchi.SCHEMA, "pictures": pictures, "nahi": got["nahi"]}, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {**out, "pictures": len(pictures), **({"nahi": got["nahi"]} if got["nahi"] else {}), **({"baaki": bad[:40]} if bad else {})}
+        (work / "chitra.json").write_text(json.dumps({"schema": chitra_suchi.SCHEMA, "pictures": pictures, "nahi": bina}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "pictures": len(pictures), **({"nahi": bina} if bina else {}), **({"baaki": bad[:40]} if bad else {})}
 
 
 def run_tags(args, *, run=None, binary: str = "") -> dict:
@@ -764,7 +765,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 return str(result.get("session_id") or sitting), got
         if khel and thought and not problems:
             import vm_claude_parchi
-            summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only,
+            kept = {}
+            if getattr(args, "chhaya", "") and (slips := vm_studio.maybe_json(args.chhaya, "khel-parchi.json")):      # a run gone on from one that has slips: what stands of them is asked of nobody
+                old = {f: [str((x.get("roman") if isinstance(x, dict) else x) or "") for x in row.get("lines") or []] for f, row in ((vm_studio.maybe_json(args.chhaya, "chhaya.json") or {}).get("films") or {}).items()}
+                kept = vm_claude_parchi.rakhe(slips, (vm_studio.maybe_json(args.chhaya, "soch.json") or {}).get("films") or {}, old, thought, texts)
+            summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only, kept=kept,
                                                      script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
         if thought and not problems:
             try:                                          # what the voice and the subtitles of these films want: asked here once for the heading, so that no film asks for it again (31 December 2026)

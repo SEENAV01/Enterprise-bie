@@ -551,6 +551,37 @@ class TheStage(unittest.TestCase):
         self.assertIn("4.2-k3", kept["bane"])
         self.assertIn("The best price", page)
 
+    def test_slips_of_an_earlier_run_that_stand_are_asked_of_nobody(self):
+        """31 December 2026: one picture of a heading was to be ordered again, and all its slips would have been written and paid for with it."""
+        points, texts = {"h4-2": ["4.2-k3", "4.2-k4", "4.2-k5"]}, {"h4-2": ["Price badhega toh kam log lenge.", "b", "c"]}
+        before = {"khel": [SLIPS["dukaan"], {"point": "4.2-k4", "nahi": "chhaantna", "kyun": "do tokri"}], "bane": ["4.2-k3"]}
+
+        def go(kept):
+            asked = []
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+
+                def ask(words, sitting):
+                    asked.append(words)
+                    (work / "khel-h4-2.json").write_text(json.dumps({"khel": [{"point": "4.2-k4", "nahi": "jodna", "kyun": "tukde"}]}), encoding="utf-8")
+                    return "s1", {"input_tokens": 1, "output_tokens": 1}
+                got = stage.likho(ask, work, title="4.2 Demand", thought={"h4-2": self.form}, points=points, texts=texts, script_points={}, model=None, kept=kept)
+                return got, asked, json.loads((work / "khel-parchi.json").read_text(encoding="utf-8")), (work / "khel-duniya.html").exists()
+        stands = stage.rakhe(before, {"h4-2": self.form}, texts, {"h4-2": self.form}, texts)
+        self.assertEqual(sorted(stands), ["4.2-k3", "4.2-k4"])
+        got, asked, slips, page = go(stands)
+        self.assertEqual((asked, got["steps"], got["rakhe"], got["bane"], got["nahi"], page), ([], [], 2, 1, {"chhaantna": 1}, True))
+        self.assertEqual([x["point"] for x in slips["khel"]], ["4.2-k3", "4.2-k4"])
+        changed = json.loads(json.dumps(self.form))              # the row of one point was written anew: that one alone is asked for again, and stands in its place
+        changed["baatein"][1]["khel"]["lakshya"] = "Naya lakshya"
+        got, asked, slips, _ = go(stage.rakhe(before, {"h4-2": self.form}, texts, {"h4-2": changed}, texts))
+        self.assertEqual((len(asked), got["rakhe"], got["bane"], got["nahi"]), (1, 1, 1, {"jodna": 1}))
+        self.assertIn("[4.2-k4]", asked[0])
+        self.assertNotIn("[4.2-k3]", asked[0])
+        self.assertEqual([x["point"] for x in slips["khel"]], ["4.2-k3", "4.2-k4"])
+        self.assertEqual(stage.rakhe(before, {"h4-2": self.form}, texts, {"h4-2": self.form}, {"h4-2": ["Another line.", "b", "c"]}), {})      # another script
+        self.assertEqual(sorted(stage.rakhe(dict(before, bane=[]), {"h4-2": self.form}, texts, {"h4-2": self.form}, texts)), ["4.2-k4"])      # what never became a game is tried again
+
     def test_the_example_the_writer_learns_from_stands(self):
         slip = json.loads((ROOT / "bie/brain/khel/parchi_namuna.json").read_text(encoding="utf-8"))
         self.assertEqual(quick(slip)[1], [])
