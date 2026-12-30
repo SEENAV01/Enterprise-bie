@@ -396,7 +396,8 @@ def for_player(form: dict, sentences: list) -> dict:
         lines.append({"bol": str(text), "a": t, "b": t + long, "kab": kab})
         t += long + float(s.get("after") if s.get("after") is not None else 0.45)
     got = kaho(raah, lines, form["ghar"], (form["chain"][0], form["choti2"]), form.get("neeche"))
-    return {**form, **got, "L": [round(x, 4) for x in raah.L]}
+    naam = [[n, x, y, round(at, 2), round(r["b"] + 0.3, 2)] for n, x, y in form.get("naam") or [] for r in lines[:1] if (at := r["kab"](n)) is not None]
+    return {**form, **got, "naam": naam, "L": [round(x, 4) for x in raah.L]}
 
 
 def jaanch(form: dict) -> list:
@@ -448,6 +449,10 @@ def apply(film: dict, maps: dict, picture) -> list:
         # what the peak stands for in the lesson ("doosri choti = PS I ka acceptor"): a plate in the hill under the peak, once it has been pulled up there
         peak = Raah(form["raah"]).at(form["choti2"])
         form["mel"] = next((str(p.get("label")) for s in shot.get("sentences") or [] for p in s.get("pins") or [] if " = " in str(p.get("label")) and math.hypot(float(p.get("x", 0)) / 100 - peak[0], float(p.get("y", 0)) / 100 * H - peak[1]) < 0.06), "")
+        # the first peak bears its name when the voice says it (the second one has what it stands for)
+        top = min((p for p in form["raah"] if p[0] < Raah(form["raah"]).at(form["ghar"])[0] * 100 + 8), key=lambda p: p[1])
+        form["naam"] = [[str(n), round(top[0], 2), round(top[1], 2)] for n, p in (world.get("at") or {}).items() if p and not isinstance(p[0], (list, tuple)) and math.hypot(p[0] - top[0], (p[1] - top[1]) * H) < 3
+                        and norm(n) not in (norm(its.get("name")), norm(its["id"])) and any(norm(n) in norm(x) for x in said)][:1]
         shot["patri"] = form
         visual = shot.setdefault("visual", {})
         visual["parts"] = [p for p in visual.get("parts") or [] if p.get("id") == form["part"]] or [{"id": its["id"], "name": its.get("name") or "", "looks": its.get("looks") or "", "seen": "side", "state": 0}]

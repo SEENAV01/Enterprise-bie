@@ -683,13 +683,13 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=N
         kahani[p.get("naam")] = film["kahani"]
     from . import ghatna_kahani
     mute = ghatna_kahani.teen_pal(film)["kami"] if film.get("kahani") else ghatna_kahani.jawab_pehle(film)      # looked at with the sound off
-    return {"g": _khel(p, film, row.get("world"), tasveer), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star", "shabd") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
+    return {"g": _khel(p, film, row.get("world"), tasveer), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star", "shabd", "bole") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
 
 
 def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
     """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
     game = _khel(p, film, world, tasveer)
-    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti", "star", "shabd") if k in film}
+    lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti", "star", "shabd", "bole") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
     fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),
             "/*__PACK__*/null": json.dumps({"khel": [game], "film": lean, "tasveer": {game["manch"]["tasveer"]: tasveer} if game["manch"].get("tasveer") else {}, "saaman": gk.jeeti.saaman([game]), "kit": gk.anu([game]), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
