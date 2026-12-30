@@ -1,12 +1,16 @@
 """A told world (bie/brain/ghatna_kahani.py): it does what the voice tells, when it tells it, and nothing else. The slip is our own light meter (a metal plate that light takes an electron from), and a
 grain chain; no lesson of BIE's stands here."""
+import base64
 import json
 import shutil
 import subprocess
 import tempfile
 import unittest
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image
 
 from bie.brain import dhaara_parchi as dp
 from bie.brain import ghatna_film as gf
@@ -43,6 +47,14 @@ LINES = [line(1, "Yeh photocell hai, jiski plate par abhi roshni nahi hai.", ("p
          line(7, "Ruko, pehle khud socho: is khaali jagah ko kaun bharta hoga?", ("socho", "Plate", "chamakna", None, None, "khaali jagah chamke")),
          line(8, "Aapne socha hoga ki wahi electron ghoom kar wapas aata hai; aao dekhte hain.", ("electron", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye")),
          line(9, "Roshni rahe toh plate baar-baar electron deti hai, aur har baar bhar jaati hai.", ("baar-baar", "Electron", "aana-jaana", "Collector", "Plate", "electron plate tak aaye, baar-baar"))]
+
+
+def _box(x, y, w, h):
+    return {"poly": [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], "box": [x, y, x + w, y + h]}
+
+
+NAKSHA = {"picture": "p1", "areas": {"Hawa": _box(0, 0, 100, 20), "Photocell": _box(10, 30, 35, 40), "Plate": _box(14, 40, 8, 20), "Collector": _box(34, 40, 8, 20), "Taar": _box(55, 45, 8, 10), "Ammeter": _box(70, 35, 20, 25)}}
+NAKSHA["at"] = {n: [(a["box"][0] + a["box"][2]) / 2, (a["box"][1] + a["box"][3]) / 2] for n, a in NAKSHA["areas"].items()}
 
 
 class ToldAndNothingElse(unittest.TestCase):
@@ -239,6 +251,34 @@ class ThePage(unittest.TestCase):
             f.write_text("const window={};\n" + gf.code(["sukshm"]), encoding="utf-8")
             got = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
             self.assertEqual(got.returncode, 0, got.stderr[-600:])
+
+    def test_the_names_on_the_scale_lie_on_nothing_that_is_drawn(self):
+        """Film V1 (Navin, 30 December 2026: "label occlusion ... verify karo"): a name on the scale stands free of the bars, of what stands on them and of the arrows, and the two heights that light joins bear their names always."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        film = gf.banao(PARCHI, LINES)
+        ask = next(a for a in film["asks"] if a["kya"] == "star")
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            for size in ({"width": 1280, "height": 720}, {"width": 900, "height": 506}):
+                tab = browser.new_page(viewport=size)
+                tab.goto((Path(tmp) / "f.html").as_uri())
+                tab.evaluate("x => { FILM.jao(x); }", ask["kab"] + 2)
+                got = tab.evaluate("FILM.starNaam()")
+                self.assertEqual({n[0] for n in got["naam"]}, {"Plate", "Collector"})
+                for name, x1, y1, x2, y2, _ in got["naam"]:
+                    hits = [b for b in got["bhara"] if min(x2, b[2]) - max(x1, b[0]) > 3 and min(y2, b[3]) - max(y1, b[1]) > 3]
+                    self.assertEqual(hits, [], f"{name} at {size}")
+                tab.close()
+            browser.close()
 
 
 if __name__ == "__main__":
