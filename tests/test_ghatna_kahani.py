@@ -246,6 +246,15 @@ class OneEventALine(unittest.TestCase):
     def test_the_scale_shows_what_comes_down_and_what_is_lifted(self):
         self.assertEqual([r[4] for r in self.film["star"]["kab"]], ["utar", "chadh"])
 
+    def test_the_scale_stays_open_from_line_to_line_and_long_enough_to_be_seen(self):
+        film = gf.banao(PARCHI, [line(1, "Yeh plate hai, aur yeh collector.", ("plate", "Plate", "chamakna", None, None, "plate chamke")),
+                                 line(2, "Ab energy scale dekho: collector plate se kaafi upar hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")),
+                                 line(3, "Aur dhyan rakho, is lambe vaakya ke bilkul ant mein hi phir se dekho energy scale.", ("energy scale", "energy scale", "dikhna", None, None, "scale")),
+                                 line(4, "Yeh plate hai.", ("plate", "Plate", "chamakna", None, None, "plate chamke"))])
+        kab = film["star"]["kab"]
+        self.assertGreaterEqual(kab[0][1], kab[1][0])
+        self.assertGreaterEqual(kab[1][1] - kab[1][0], 3.4)
+
     def test_several_parts_called_by_one_name_bear_that_name(self):
         by = {r["n"] + 1: r["naam"] for r in self.film["nazar"]}
         self.assertIn("&raasta", by[7])

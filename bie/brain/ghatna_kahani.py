@@ -832,9 +832,10 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
             a, b = k.when[ask["n"]]
             line = _aam(k.lines[ask["n"]]["bol"])
             bhav = "utar" if UTAAR.search(line) else "chadh" if CHADHAO.search(line) else ""
-            if kab and kab[-1][3] >= ask["n"] - 1 and kab[-1][1] < ask["kab"] - 0.4:      # it stays open from one line that looks at it to the next: a graph that shuts and opens again takes the eye
-                kab[-1][1] = round(ask["kab"] - 0.4, 2)
-            kab.append([round(ask["kab"] - 0.4, 2), round(b + 0.4, 2), [x for x in ask.get("kis") or [] if x in levels], ask["n"], bhav])
+            since = max(a, min(ask["kab"] - 0.4, b - 3.4))           # what is looked at for a moment only is not seen
+            if kab and kab[-1][3] >= ask["n"] - 1 and kab[-1][1] < since:      # it stays open from one line that looks at it to the next: a graph that shuts and opens again takes the eye
+                kab[-1][1] = round(since, 2)
+            kab.append([round(since, 2), round(b + 0.4, 2), [x for x in ask.get("kis") or [] if x in levels], ask["n"], bhav])
     return {"naam": str(star.get("naam") or ""), "of": star.get("of"), "upar": star.get("upar"), "neeche": star.get("neeche"), "upar_bhi": star.get("upar_bhi"), "neeche_bhi": star.get("neeche_bhi"),
             "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab}
 
