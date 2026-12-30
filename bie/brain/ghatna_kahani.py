@@ -1040,6 +1040,7 @@ def dikhao(k: Kahani, film: dict) -> dict:
     out = sajao(k.p, k.model)
     out.update({"koshish": k.koshish, "pal": k.pal, "haalat": haalat(k, film["runs"]["r0"]), "samooh": {i: {"naam": str(k.p["samooh"][i[1:]].get("naam") or ""), "hisse": ids} for i, ids in k.samooh.items()}})
     out["kaha"] = kaha(k)
+    out["khaali"] = [[a["key"], round(max(k.mila[i]["world"], k.shuru + a["kab"]) - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for i, a in enumerate(k.asks) if a["kya"] == "haal" and a.get("haal") == "khaali" and a.get("key") and i in k.mila]      # the empty place that the voice speaks of just now is what the eye should be at
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
         told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]

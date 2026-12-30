@@ -91,6 +91,12 @@ class ToldAndNothingElse(unittest.TestCase):
         self.assertTrue(self.asks[(6, "haal")][1]["pehle_se"])
         self.assertTrue(self.asks[(7, "haal")][1]["pehle_se"])
 
+    def test_the_empty_place_that_is_spoken_of_is_pointed_at(self):
+        rows = gk_.dikhao(self.k, self.film)["khaali"]
+        when = [(a - self.k.shuru, b - self.k.shuru) for _, a, b in rows]
+        self.assertEqual({k for k, _, _ in rows}, {"e⁻@patti"})
+        self.assertTrue(any(self.k.when[5][0] < a < b <= self.k.when[5][1] + 0.01 for a, b in when))      # on the line that calls it empty
+
     def test_a_question_on_what_a_line_has_told_is_no_spoiler(self):
         early = deepcopy(LINES)
         early.insert(5, line(10, "Dekho, electron wapas plate par aa jaata hai.", ("wapas", "Electron", "aana-jaana", "Collector", "Plate", "electron plate par aaye")))
