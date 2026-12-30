@@ -1,0 +1,27 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-a-script-116-k5-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "bi6-b-script-116-k5",
+ "videos": "h11-6",
+ "fresh": true,
+ "fixes": {
+  "h11-6": {
+   "finding": "The rest of the same corrections of point 11.6-k5 (Navin, 30 December 2026: \"Har narrated kriya ke liye visual mein initial state, actual process aur changed state dikhao\"; \"Electron transport chain ko solid downhill road ki tarah mat dikhao\"; \"Roller coaster ko actual working experiment banao: Motor OFF vs Motor ON\"). Your last job changed the lines that stood alone; these five were named by half of their text and so were left. Each sentence tells ONE event, for the film shows it on that very word. Read them with the lines you wrote before and after them.\n(1) \"neeche utar\" is heard as a road that goes down in the membrane. Say: PS II's electron is still going on in the kadi, from one carrier to the next. Then the second sentence as it is: \"Theek usi waqt PS I par bhi roshni padti hai.\"\n(2) too strong: excited P700 is higher still than this acceptor. No \"sabse\": because this acceptor stands higher on the scale, the electron there has more energy, and it can be given on easily from there. One or two short sentences.\n(3) First the reason, without \"neeche\": going from carrier to carrier in the kadi the electron has given up a part of its energy, so to go on it needs a second push of light. Then the misaal as an EXPERIMENT, one short sentence for each thing that happens, in this order: the roller coaster's car has come down from the first peak (say \"pehli choti se utar kar\"); with the second motor OFF (\"motor band ho\") it climbs a little (\"thoda chadh kar\") up the second, higher hill and comes back (\"wapas laut aati hai\"); now the second motor ON (\"motor chalu karo\"): its chain pulls the car up to the second, still higher peak. Then the join in one sentence: at PS I light does this work, it gives the electron energy again. Nothing else of the misaal.\n(4) The clue: PS II's electron is going on in the kadi towards PS I; and the last carrier of the kadi goes to PS I itself, it is no fixed wire.\n(5) First: the last carrier (plastocyanin, that is PC, as heading 11.6.3 calls it) takes that electron and comes with it to P700, the pigment at PS I's reaction centre. Then the second sentence as it is: \"Wahi electron P700 ki khaali jagah bhar deta hai.\"\nShort spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). Update the point's screen to match: the roller coaster with its motor off and then on.",
+   "lines": [
+    "PS II ka electron abhi kadi mein neeche utar hi raha hota hai. Theek usi waqt PS I par bhi roshni padti hai.",
+    "Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai. Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.",
+    "Yeh doosra dhakka isliye zaroori hai, kyunki kadi se utar kar electron neeche aa chuka hota hai. Roller coaster mein yahi doosri chain hai, jo gaadi ko pehle se bhi oonchi choti tak le jaati hai.",
+    "Ek clue par dhyan do: PS II ka electron kadi par neeche aa raha hai. Aur yeh kadi seedhe PS I tak jaati hai.",
+    "Kadi PS II wale electron ko PS I ke pigments tak pahunchati hai. Wahi electron P700 ki khaali jagah bhar deta hai."
+   ]
+  }
+ },
+ "note": "The five lines of 11.6-k5 that job bi6-a left, named whole this time. Claude plan, no API key, Rs 0."
+}
