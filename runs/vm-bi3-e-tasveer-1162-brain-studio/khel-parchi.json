@@ -1,0 +1,484 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k4",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean band, stroma above and lumen below; left to right PS I with its P 700, the e⁻ acceptor above it, the cytochrome carrier, an ATP synthase",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "ADP": {
+     "nishan": "",
+     "rang": "#88aaff"
+    },
+    "Pi": {
+     "nishan": "",
+     "rang": "#ffaa55"
+    },
+    "ATP": {
+     "nishan": "",
+     "rang": "#33cc66"
+    }
+   },
+   "jagah": {
+    "p700": {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a small green glowing pocket at the base of PS I",
+     "hai": {
+      "e⁻": 2
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "upar": {
+     "naam": "Upar ki seat",
+     "kahan": "Upar ki seat",
+     "roop": "a small dark seat high on the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "beech": {
+     "naam": "Beech ki seat",
+     "kahan": "Beech ki seat",
+     "roop": "a small seat in the middle of the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the pale watery space above the membrane",
+     "hai": {
+      "H⁺": 6,
+      "ADP": 6,
+      "Pi": 6,
+      "ATP": 0
+     }
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the narrow space below the membrane",
+     "hai": {
+      "H⁺": 2
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large green protein complex in the membrane",
+     "bina": [
+      "roshni"
+     ],
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@upar": 1
+     },
+     "srot": "11.6.2-k4 line 9"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small iron-sulphur protein on the stroma side",
+     "leta": {
+      "e⁻@upar": 1
+     },
+     "deta": {
+      "e⁻@beech": 1
+     },
+     "srot": "11.6.2-k4 line 12"
+    },
+    {
+     "naam": "Cytochrome",
+     "kahan": "Cytochrome",
+     "roop": "a tall orange protein crossing the membrane",
+     "leta": {
+      "e⁻@beech": 1,
+      "H⁺@stroma": 2
+     },
+     "deta": {
+      "e⁻@p700": 1,
+      "H⁺@lumen": 2
+     },
+     "srot": "11.6.2-k4 line 16"
+    },
+    {
+     "naam": "ATP synthase",
+     "kahan": "ATP synthase",
+     "roop": "a mushroom-shaped protein with a turning ring and stalk",
+     "sirf_dikhao": true,
+     "ghoomta": [
+      "Ring"
+     ],
+     "dwar": "Ring",
+     "leta": {
+      "H⁺@lumen": 1,
+      "ADP@stroma": 1,
+      "Pi@stroma": 1
+     },
+     "deta": {
+      "H⁺@stroma": 1,
+      "ATP@stroma": 1
+     },
+     "srot": "11.6.2-k4 line 23"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k4 line 23"
+    }
+   ]
+  },
+  {
+   "point": "11.6.2-k5",
+   "nahi": "chhaantna",
+   "kyun": "PS I, PS II aur enzyme ko sahi membrane mein lagana chhaantna hai"
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k6",
+   "naam": "Ek electron ka safar",
+   "drishya": "a stroma lamella membrane seen from the side as a clean band, stroma above and lumen below; left to right PS I with its P 700, the e⁻ acceptor above it, the cytochrome carrier, an ATP synthase",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "ADP": {
+     "nishan": "",
+     "rang": "#88aaff"
+    },
+    "Pi": {
+     "nishan": "",
+     "rang": "#ffaa55"
+    },
+    "ATP": {
+     "nishan": "",
+     "rang": "#33cc66"
+    }
+   },
+   "jagah": {
+    "p700": {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a small green glowing pocket at the base of PS I",
+     "hai": {
+      "e⁻": 2
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "upar": {
+     "naam": "Upar ki seat",
+     "kahan": "Upar ki seat",
+     "roop": "a small dark seat high on the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "beech": {
+     "naam": "Beech ki seat",
+     "kahan": "Beech ki seat",
+     "roop": "a small seat in the middle of the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the pale watery space above the membrane",
+     "hai": {
+      "H⁺": 6,
+      "ADP": 6,
+      "Pi": 6,
+      "ATP": 0
+     }
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the narrow space below the membrane",
+     "hai": {
+      "H⁺": 2
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large green protein complex in the membrane",
+     "bina": [
+      "roshni"
+     ],
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@upar": 1
+     },
+     "srot": "11.6.2-k6 line 2"
+    },
+    {
+     "naam": "e⁻ acceptor",
+     "kahan": "e⁻ acceptor",
+     "roop": "a small iron-sulphur protein on the stroma side",
+     "leta": {
+      "e⁻@upar": 1
+     },
+     "deta": {
+      "e⁻@beech": 1
+     },
+     "srot": "11.6.2-k6 line 3"
+    },
+    {
+     "naam": "Cytochrome",
+     "kahan": "Cytochrome",
+     "roop": "a tall orange protein crossing the membrane",
+     "leta": {
+      "e⁻@beech": 1,
+      "H⁺@stroma": 2
+     },
+     "deta": {
+      "e⁻@p700": 1,
+      "H⁺@lumen": 2
+     },
+     "srot": "11.6.2-k6 line 5"
+    },
+    {
+     "naam": "ATP synthase",
+     "kahan": "ATP synthase",
+     "roop": "a mushroom-shaped protein with a turning ring and stalk",
+     "sirf_dikhao": true,
+     "ghoomta": [
+      "Ring"
+     ],
+     "dwar": "Ring",
+     "leta": {
+      "H⁺@lumen": 1,
+      "ADP@stroma": 1,
+      "Pi@stroma": 1
+     },
+     "deta": {
+      "H⁺@stroma": 1,
+      "ATP@stroma": 1
+     },
+     "srot": "11.6.2-k6 line 6"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k6 line 6"
+    }
+   ]
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.6.2-k7",
+   "naam": {
+    "en": "What does this light make?",
+    "hi": "Yeh roshni kya banayegi?"
+   },
+   "maan": {
+    "lamba": {
+     "kya": {
+      "en": "wavelength of the lamp",
+      "hi": "lamp ki wavelength"
+     },
+     "ikai": "nm",
+     "shuru": 700,
+     "badle": [
+      680,
+      700,
+      20
+     ]
+    },
+    "bane": {
+     "kya": {
+      "en": "what is made",
+      "hi": "kya banta hai"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "A": 0,
+    "N": 0
+   },
+   "chaal": [
+    {
+     "id": "roshni",
+     "dar": {
+      "A": "agar(bane < 2, 1, 0)",
+      "N": "agar(bane == 1, 1, 0)"
+     }
+    }
+   ],
+   "had": "5",
+   "gawaah": [
+    {
+     "kya": "N",
+     "kitna": 0,
+     "kahan": "11.6.2-k7 line 2",
+     "maan": {
+      "lamba": 700,
+      "bane": 0
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "nadph-banega",
+     "badlo": {
+      "bane": 1
+     },
+     "jab": "lamba > 690",
+     "kahan": "chunav",
+     "kahe": {
+      "en": "You took it that NADPH is made. At {lamba} nm PS II does not wake, so none.",
+      "hi": "Tumne socha NADPH banega. {lamba} nm par PS II nahi jaagta, NADPH nahi banta."
+     }
+    },
+    {
+     "id": "kuch-nahi",
+     "badlo": {
+      "bane": 2
+     },
+     "kahan": "chunav",
+     "kahe": {
+      "en": "You took it that nothing is made. Light always makes ATP here.",
+      "hi": "Tumne socha kuch nahi banega. Roshni se ATP to har haal mein banta hai."
+     }
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "chunna": [
+     {
+      "naam": "bane",
+      "kya": {
+       "en": "This light makes",
+       "hi": "Is roshni se banta hai"
+      },
+      "vikalp": [
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "only ATP",
+         "hi": "sirf ATP"
+        }
+       },
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "ATP and NADPH",
+         "hi": "ATP aur NADPH"
+        }
+       },
+       {
+        "maan": 2,
+        "kahe": {
+         "en": "nothing",
+         "hi": "kuch nahi"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "bane": "agar(lamba > 690, 0, 1)"
+    },
+    "cheezein": [
+     {
+      "naam": "Bana",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "A",
+       "b": "N",
+       "naam1": "ATP",
+       "naam2": "NADPH",
+       "kul": 0,
+       "se": 0,
+       "tak": 6,
+       "ikai": "",
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "A leaf gets only {lamba} nm light. Say what it makes.",
+     "hi": "Patti par sirf {lamba} nm roshni padi. Bolo kya banega."
+    },
+    "jeet": {
+     "en": "Yes! At {lamba} nm: ATP {A|~1}, NADPH {N|~1}.",
+     "hi": "Haan! {lamba} nm par: ATP {A|~1}, NADPH {N|~1}."
+    },
+    "madad": [
+     {
+      "en": "Which photosystem wakes in this light?",
+      "hi": "Is roshni mein kaunsa photosystem jaagta hai?"
+     },
+     {
+      "en": "PS II needs about 680 nm; above 680, only PS I runs.",
+      "hi": "PS II ko lagbhag 680 nm chahiye; 680 se zyada par sirf PS I chalta hai."
+     }
+    ]
+   }
+  }
+ ],
+ "bane": [
+  "11.6.2-k4",
+  "11.6.2-k6"
+ ],
+ "problems": [
+  "khel-h11-6-2d.json 11.6.2-k7: gawaah 1: 11.6.2-k7 line 2 does not say 0: \"Aapne socha hoga ki NADPH nahi banega, aur yahi sahi hai.\"",
+  "khel-h11-6-2d.json 11.6.2-k7: chunav: only 3 situations may be given; at least 4 are needed: give the world's numbers badle"
+ ]
+}

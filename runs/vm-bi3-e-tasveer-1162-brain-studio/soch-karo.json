@@ -1,0 +1,152 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.6.2",
+ "films": {
+  "h11-6-2a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-6-2b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-6-2c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Wavelength": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Wavelength ki rekha",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 600,
+         "tak": 750,
+         "kadam": 50,
+         "ank": 1,
+         "naam": "wavelength (nm)",
+         "khadi": 0,
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       },
+       {
+        "naam": "P680",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 680,
+         "naam": "P680 (PS II)",
+         "ank": 1,
+         "dikhe": 0,
+         "lamba": 10.6
+        },
+        "par": "Wavelength ki rekha"
+       },
+       {
+        "naam": "P700",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 700,
+         "naam": "P700 (PS I)",
+         "ank": 1,
+         "dikhe": 0,
+         "lamba": 10.6
+        },
+        "par": "Wavelength ki rekha"
+       },
+       {
+        "naam": "Zyada wavelength ka teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 50,
+         "disha": 0,
+         "naam": "680 se zyada = lambi",
+         "ikai": "nm",
+         "ank": 0,
+         "se_par": 680,
+         "dikhe": 0
+        },
+        "par": "Wavelength ki rekha",
+        "dy": -6,
+        "jod": {
+         "hat_x": "({Zyada wavelength ka teer.se_par} - {Wavelength ki rekha.se}) / ({Wavelength ki rekha.tak} - {Wavelength ki rekha.se}) * {Wavelength ki rekha.chaudai} - {Wavelength ki rekha.chaudai} / 2",
+         "per": "clamp({Wavelength ki rekha.chaudai} / ({Wavelength ki rekha.tak} - {Wavelength ki rekha.se}), 0.000001, 100)"
+        }
+       }
+      ]
+     }
+    },
+    "lines": {
+     "22": [],
+     "23": [],
+     "24": [],
+     "25": [],
+     "26": [],
+     "28": []
+    }
+   },
+   "bane": [],
+   "baaki": {
+    "22": [
+     "'ek aur haalat': Roshni is not among this world's things"
+    ],
+    "23": [
+     "'lehron mein chalti': Roshni is not among this world's things",
+     "'chot se agli chot': Roshni is not among this world's things",
+     "'chot se agli chot': 'wavelength' is asked for and is written nowhere: say label: and the words"
+    ],
+    "24": [
+     "'P680': PS II is not among this world's things",
+     "'680 nm ki roshni': Roshni is not among this world's things",
+     "'P680': 680 nm is asked for and nothing stands there or is written: say it in tak",
+     "'680 nm ki roshni': 680 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "25": [
+     "'P700, 700 nm tak': PS I (P 700) is not among this world's things",
+     "'pakad leta': Roshni is not among this world's things",
+     "'P700, 700 nm tak': 700 nm is asked for and nothing stands there or is written: say it in tak",
+     "'pakad leta': 700 nm is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "26": [
+     "'680 nm se aage': Roshni is not among this world's things",
+     "'theek se nahi jaagta': PS II is not among this world's things",
+     "'680 nm se aage': 680 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "28": [
+     "'ulta samajh lete': Galat soch is not among this world's things",
+     "'680 se zyada, yaani lambi': Roshni is not among this world's things",
+     "'ulta samajh lete': 680 is asked for and nothing stands there or is written: say it in tak",
+     "'680 se zyada, yaani lambi': a teer is asked for and none stands there: list it, with its card",
+     "'680 se zyada, yaani lambi': 680 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   },
+   "naapne": 6
+  },
+  "h11-6-2d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  }
+ }
+}
