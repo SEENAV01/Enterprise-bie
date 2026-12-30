@@ -1414,6 +1414,54 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             maps = json.loads((Path(tmp) / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
             self.assertEqual((sorted(needs), sorted(maps)), (["Baandh", "Membrane"], ["Baandh", "Membrane"]))
 
+    def _ghar(self, tmp, worlds, names=("upar", "neeche", "Paani")):
+        """The tags run's folder with the pictures its heading had drawn once for all its films (bie/brain/chitra_suchi.py)."""
+        from PIL import Image
+        run_dir, n = self._script_run(tmp)
+        tags = self._tags_run(tmp, n)
+        at = {"Baandh": {x: [20 + 30 * k, 40] for k, x in enumerate(names)}, "Membrane": {x: [60, 50] for x in ("ATP synthase", "upar", "neeche")}}
+        (tags / "chitra").mkdir()
+        for w in worlds:
+            Image.new("RGB", (1600, 900), (120, 150, 90)).save(tags / "chitra" / f"ghar-{w.lower()}.jpg")
+        (tags / "chitra.json").write_text(json.dumps({"pictures": [{"id": f"ghar-{w.lower()}", "world": w, "prompt": "p " * 40} for w in worlds]}), encoding="utf-8")
+        (tags / "chitra-maps.json").write_text(json.dumps({"worlds": {w: {"picture": f"ghar-{w.lower()}", "type": "cutaway", "at": at[w], "clear": [[50, 10]]} for w in worlds}}), encoding="utf-8")
+        return n
+
+    def test_a_film_whose_heading_has_its_pictures_asks_for_none(self):
+        # 31 December 2026: the five films of 11.7.2 stood in 21 worlds and would have had 39 pictures drawn
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self._ghar(tmp, ("Baandh", "Membrane"))
+            summary, said = self._run(tmp, tmp / "out")
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual(summary["ghar"], {"worlds": 2, "baaki": {}})
+            plan = said["cmds"][0][2]
+            self.assertIn("were drawn once for all the films of this heading", plan)
+            self.assertNotIn("pictures.json", plan)
+            self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])
+            self.assertEqual((summary["pictures"]["wanted"], summary["pictures"]["made"]), (0, 0))
+            shown = json.loads((tmp / "out" / "pictures.json").read_text(encoding="utf-8"))
+            self.assertEqual(sorted(p["id"] for p in shown["pictures"]), ["ghar-baandh", "ghar-membrane"])
+            self.assertEqual(set(shown["shots"].values()), {"ghar-baandh", "ghar-membrane"})
+            self.assertEqual(sorted(p.name for p in (tmp / "out" / "pictures").glob("ghar-*")), ["ghar-baandh.jpg", "ghar-membrane.jpg"])
+            maps = json.loads((tmp / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual(maps["Baandh"]["at"]["upar"], [20, 40])
+
+    def test_a_world_whose_picture_lacks_a_name_is_still_the_makers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self._ghar(tmp, ("Baandh", "Membrane"), names=("upar", "Paani"))
+            summary, said = self._run(tmp, tmp / "out")
+            self.assertIsNone(summary["error"], summary)
+            self.assertIn("neeche", summary["ghar"]["baaki"]["Baandh"])
+            plan, place = said["cmds"][0][2], next(c[2] for c in said["cmds"] if "Step 2 of 3" in c[2])
+            self.assertIn('world "Baandh"', plan)
+            self.assertNotIn('world "Membrane"', plan)
+            self.assertIn("ghar-... pictures are placed already", place)
+            maps = json.loads((tmp / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual((maps["Baandh"]["picture"], sorted(maps)), ("dam", ["Baandh", "Membrane"]))
+            self.assertEqual(sorted(json.loads((tmp / "out" / "needs.json").read_text(encoding="utf-8"))), ["Baandh", "Membrane"])
+
     def test_place_fresh_runs_the_place_step_in_a_session_of_its_own(self):
         # job t1b (19 December 2026): the place step began each call with the plan's 206 thousand tokens
         with tempfile.TemporaryDirectory() as tmp:

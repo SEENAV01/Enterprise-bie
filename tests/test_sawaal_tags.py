@@ -195,6 +195,9 @@ class Stage(unittest.TestCase):
         quiet = mock.patch.object(vm_claude_tags, "shabd_kaam", return_value={})      # the voice's words are asked after the form (tests/test_bolo_kosh.py): these tests count the form's calls
         self.shabd = quiet.start()
         self.addCleanup(quiet.stop)
+        plain = mock.patch.object(vm_claude_tags, "chitra_kaam", return_value={})     # and the films' pictures (tests/test_chitra_suchi.py)
+        self.chitra = plain.start()
+        self.addCleanup(plain.stop)
 
     def test_the_job_form(self):
         good = {"job": codex_vm.JOB_SCHEMA, "id": "tg1-tags-1163a", "section": "studio", "stage": "tags",

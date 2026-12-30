@@ -548,8 +548,10 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     want = chitra_suchi.maang(films)
     kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= set((p.get("need") or {}).get("names") or [])]
     left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept}}.items())[:chitra_suchi.SABSE - len(kept)])
+    from bie.brain.saancha import banavat
+    made = banavat.mere(read_json(work / "banavat.json", "banavat.json")[0], [dict(d, jagahen=d.get("jagahen") or left[d["naam"]]["names"]) for s, _ in films.values() for d in s.get("duniya") or [] if d.get("naam") in left])
     out, sitting, bad, got = {"worlds": len(want), "kept": len(kept), "asked": len(left), "calls": 0}, "", [], {"pictures": [], "nahi": {}}
-    task = chitra_suchi.poochho(left, kosh, title, work) if left else ""
+    task = chitra_suchi.poochho(left, kosh, title, work, [banavat.bolo(b) for b in made]) if left else ""
     while task and out["calls"] < 2:
         (work / "chitra.json").unlink(missing_ok=True) if not out["calls"] else None
         sitting, _ = ask(task, sitting)

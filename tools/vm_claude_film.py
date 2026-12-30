@@ -159,11 +159,16 @@ Reply in one line: the pictures and the lines you noted.
 # 2026) had one picture to ask for and used the whole plan message: 24 calls and 2.6 million tokens of input, 17 of them looking up in BIE's code whether the
 # lines of the game's world were its to plan; its fixes for those lines could not reach them (what they show is worked out from the game's diary).
 PLAN_KHEL = """This job makes the film of {film} ({title}). Course: {course}. Language: {language}.{hold} Its {n} lines, in order, are in {work}/lines.md.
-BIE's code already shows {shown} of them: they are played on the world of the heading's own game, which was made, checked and played before this job
+{bana}
+Step 1 of 3. {left}Write, inside {work}:
+"""
+PLAN_KHEL_GAMES = """BIE's code already shows {shown} of them: they are played on the world of the heading's own game, which was made, checked and played before this job
 (the shots with "by": "game" in {work}/shots.json: {games}). Nothing is asked of you for those shots: no picture, no fix, no check. Do not open
 dhaara.json, BIE's code or its docs to see how they are made.
-
-Step 1 of 3. {left}Write, inside {work}:
+"""
+# The pictures that the heading ordered once for all its films (bie/brain/chitra_suchi.py) are there already, with where everything stands in them.
+PLAN_KHEL_GHAR = """The pictures of {ghar} were drawn once for all the films of this heading, and where everything stands in them is known: nothing is asked of you for those
+shots, no picture, no point, no check.
 """
 PLAN_KHEL_PICTURE = """What is left is {shots}. {work}/needs.json says what the picture of each of their worlds must hold, and
 {work}/chhaya.json (only the rows of lines {lines}, and their world) what those lines show. Read, for how a picture is asked for, sections 2 and 5 of
@@ -232,15 +237,16 @@ map again as in step 2 (maps.json, flips.json); no further redraw. Reply in one 
 KHEL_KA = "game"                 # shots.json, "by": the shot is played on the world of the heading's own game
 
 
-def baaki_kaam(shots: list) -> dict:
-    """What is left to a maker when the film has shots on its game's own world: {"games": their ids, "shown": how many lines they hold, "shots": the other shots that need
-    a picture}. Nothing when no shot is on a game's world, or when the others hold more lines than it does (the film is then planned as any other)."""
+def baaki_kaam(shots: list, ghar=()) -> dict:
+    """What is left to a maker when the film has shots on its game's own world, or in worlds whose picture the heading has had drawn (``ghar``, the worlds): {"games": the first ones' ids, "ghar": the second ones' ids, "shown": how
+    many lines the games hold, "shots": the other shots that need a picture}. Nothing when there is neither, or when a film with games only has more lines outside them (it is then planned as any other)."""
     lines = lambda rows: sum(len(x.get("lines") or []) for x in rows)
     games = [x for x in shots if x.get("by") == KHEL_KA]
-    others = [x for x in shots if x.get("by") != KHEL_KA]
-    if not games or lines(others) > lines(games):
+    housed = [x for x in shots if x.get("by") not in (KHEL_KA, "cards") and x.get("world") in ghar]
+    others = [x for x in shots if x not in games and x not in housed]
+    if not housed and (not games or lines(others) > lines(games)):
         return {}
-    return {"games": [x["id"] for x in games], "shown": lines(games), "lines": [n for x in others for n in x.get("lines") or []],
+    return {"games": [x["id"] for x in games], "ghar": [x["id"] for x in housed], "shown": lines(games), "lines": [n for x in others for n in x.get("lines") or []],
             "shots": [x for x in others if not x.get("same_as") and x.get("by") != "cards"]}
 
 
@@ -251,8 +257,9 @@ def plan_task(fill: dict, chhaya: bool, form: str = "", left: dict | None = None
     if chhaya and form == "code" and left:
         said = PLAN_KHEL_PICTURE.format(work=fill["work"], lines=", ".join(map(str, left["lines"])), shots="; ".join(
             f"shot {x['id']} (lines {', '.join(map(str, x['lines']))}, world \"{x['world']}\")" for x in left["shots"])) if left["shots"] else ""
-        return (PLAN_KHEL + (PLAN_KHEL_FORM if said else "") + PLAN_KHEL_WORDS).format(
-            **{**fill, "left": said, "games": ", ".join(left["games"]), "shown": left["shown"]})
+        bana = (PLAN_KHEL_GAMES.format(work=fill["work"], games=", ".join(left["games"]), shown=left["shown"]) if left["games"] else "") + (
+            PLAN_KHEL_GHAR.format(ghar="shots " + ", ".join(left["ghar"])) if left.get("ghar") else "")
+        return (PLAN_KHEL + (PLAN_KHEL_FORM if said else "") + PLAN_KHEL_WORDS).format(**{**fill, "left": said, "bana": bana})
     if chhaya and form == "code":
         return (PLAN_HEAD + PLAN_CHHAYA_CODE + PLAN_FORM_CODE).format(**fill)
     if not chhaya:
@@ -452,6 +459,19 @@ def heading_pictures(work: Path, source: str) -> dict:
             got["shots"] = {k: v for k, v in got["shots"].items() if v != p["id"]}
     (work / "chitra-film.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"worlds": len(got["worlds"]), "baaki": got["baaki"]}
+
+
+def ghar_milao(work: Path, pictures: dict, report: dict) -> dict:
+    """pictures.json with the heading's own pictures beside those that were drawn now, and the same in ``report``; as it was when the heading has none."""
+    path = work / "chitra-film.json"
+    if not path.exists():
+        return pictures
+    got = json.loads(path.read_text(encoding="utf-8"))
+    ids = {p["id"] for p in got["pictures"]}
+    out = {**pictures, "pictures": [p for p in pictures.get("pictures") or [] if p.get("id") not in ids] + got["pictures"], "shots": {**(pictures.get("shots") or {}), **got["shots"]}}
+    (work / "pictures.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    report["made"].update({i: [f"{i}.png"] for i in ids})
+    return out
 
 
 def own_voices(question: dict, work: Path, source: str = "") -> dict:
@@ -1692,7 +1712,13 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         summary["own_english"] = own_english(question, work)
         if form == "code" and "plan" not in done:
             summary["own_voices"] = own_voices(question, work, chhaya_from)
-        left = baaki_kaam(json.loads((work / "shots.json").read_text(encoding="utf-8"))) if form == "code" and (work / "shots.json").exists() else {}
+        ghar: dict = {}                                  # the worlds whose picture the heading has had drawn once for all its films, with their maps
+        if form == "code" and chhaya_from and not again and not {"plan", "pictures", "place"} & set(done):
+            got = heading_pictures(work, chhaya_from)
+            if got:
+                summary["ghar"] = got
+                ghar = json.loads((work / "chitra-film.json").read_text(encoding="utf-8"))["worlds"]
+        left = baaki_kaam(json.loads((work / "shots.json").read_text(encoding="utf-8")), ghar) if form == "code" and (work / "shots.json").exists() else {}
         if "plan" in done and form == "code" and brain == "claude" and not again:
             new = reworded(work, question)               # the script's words changed after the plan (rule S-21)
             if new:
@@ -1709,7 +1735,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 summary["khel_ka"] = {"lines": left["shown"], "pictures_left": len(left["shots"])}
                 if not left["shots"]:                    # every other shot is code's too: no picture is asked for and none is read
                     (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {}}), encoding="utf-8")
-                    (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {}}), encoding="utf-8")
+                    (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": ghar}, ensure_ascii=False, indent=1), encoding="utf-8")
                     done.append("place")
             if made_of and not (left and not left["shots"]):   # told before a picture is asked for; the step that reads the places is not told
                 task += MADE_OF.format(work=fill["work"], parts="\n".join(banavat.bolo(b) for b in made_of))
@@ -1719,9 +1745,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                          "word of the new line in fixes.json: " + "; ".join(f"line {x['n']} ({x['shabd']!r})" for x in lost) + ".\n")
             own = summary.get("own_voices") or {}
             if left and not left["shots"] and not lost and own.get("of") and own["lines"] == own["english"] == own["of"]:      # its game shows it, code says it: nothing is left to ask
-                summary["plan"] = "none asked: the game's world shows every line, and code has its voice and its English"
+                summary["plan"] = "none asked: every shot has its world already (its game's, or a picture of its heading's), and code has each line's voice and its English"
             else:
                 step("plan", task, golden)
+                if left and not left["shots"]:           # a picture nobody asked him for is not drawn
+                    (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {}}), encoding="utf-8")
             done.append("plan")
             own_english(question, work)                  # the writer's own English stands, whatever the plan wrote
         if form == "code":
@@ -1745,30 +1773,36 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
             with timed(summary, "pairs measured"):
                 pairs = measure(drawn["made"], work / "pictures", measure_pair, python)
-            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs,
-                      "room": room(drawn["made"], work / "pictures")}
+            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs}
+            pictures = ghar_milao(work, pictures, report)
+            report["room"] = room(report["made"], work / "pictures")
             (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
             ruler(work)
-            summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
+            summary["pictures"] = {"wanted": len(wanted), "made": len([p for p in wanted if p["id"] in drawn["made"]]), "failed": drawn["failed"]}
             done.append("pictures")
         else:
             report = json.loads((work / "pictures-report.json").read_text(encoding="utf-8"))
             summary["pictures"] = {"wanted": len(wanted), "made": len(report.get("made") or {}),
                                    "failed": report.get("failed") or [], "taken_back": True}
             ruler(work)
-        dekhe: dict = {}                                     # the worlds that one look has placed, while the maker places the others
-        if form == "code" and "place" not in done and client is not None and not again:      # one look at each picture by the eyes that drew it; what that cannot do is the maker's, as before
+        dekhe: dict = dict(ghar)                             # the worlds that are placed already (the heading's own), then those that one look places too, while the maker places the others
+        if form == "code" and "place" not in done and not again and (client is not None or dekhe):      # one look at each picture by the eyes that drew it; what that cannot do is the maker's, as before
             import ek_nazar
             from bie.model_gateway.live.codex_client import DEFAULT_MODEL as EYES
             all_needs = json.loads((work / "needs.json").read_text(encoding="utf-8"))
-            try:
-                with timed(summary, "codex: place"):
-                    seen = ek_nazar.dekho(client, EYES, work, needs=all_needs, pictures=pictures)
-                summary["jagah"] = {"worlds": len(seen["worlds"]), "baaki": seen["baaki"], "usage": seen["usage"]}
-                dekhe = seen["worlds"]
-            except Exception as exc:                         # the eyes did not answer: the maker is asked
-                summary["jagah"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-            if dekhe and not seen["baaki"]:
+            rest = {k: v for k, v in all_needs.items() if k not in dekhe}
+            baaki = dict.fromkeys(rest, "not looked at")
+            if rest and client is not None:
+                try:
+                    with timed(summary, "codex: place"):
+                        seen = ek_nazar.dekho(client, EYES, work, needs=rest, pictures=pictures)
+                    baaki, dekhe = seen["baaki"], {**dekhe, **seen["worlds"]}
+                    for k in seen["worlds"]:                 # a closer look into a world of the heading's
+                        dekhe[k] = {**ek_nazar.andar_se(k, rest[k], dekhe), **dekhe[k]}
+                    summary["jagah"] = {"worlds": len(seen["worlds"]), "baaki": baaki, "usage": seen["usage"]}
+                except Exception as exc:                     # the eyes did not answer: the maker is asked
+                    summary["jagah"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            if dekhe and not baaki:
                 (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": dekhe}, ensure_ascii=False, indent=1), encoding="utf-8")
                 done.append("place")
                 dekhe = {}
@@ -1778,7 +1812,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             place_task = (PLACE_CODE if form == "code" else PLACE).format(**fill)
             if left:                                      # the game's own pictures are read already (its world says where everything is)
                 place_task = place_task.replace("Look at every picture (read the image files).",
-                                                "Look at the picture of each world of needs.json (read the image files); the dhaara-<n> pictures are the game's, not yours to read.")
+                                                "Look at the picture of each world of needs.json (read the image files); " + (
+                                                    "the dhaara-<n> pictures are the game's, not yours to read." if left["games"] else "the ghar-... pictures are placed already, not yours to read."))
             if (getattr(args, "place_fresh", False) or left) and brain == "claude" and session:
                 session = ""                                  # a new session for placing; its task says where the plan is
                 summary["place_fresh"] = True

@@ -31,7 +31,7 @@ HOW A PICTURE IS ORDERED
 
 THE THINGS, their true shape and colour:
 {cheezein}
-
+{bani}
 THE WORLDS:
 {duniya}
 
@@ -68,13 +68,14 @@ def maang(films: dict) -> dict:
 def pid(world: str, taken=()) -> str:
     """The picture's name for a world."""
     base = PEHCHAAN.sub("-", str(world).lower().translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))).strip("-")[:30].strip("-") or "chitra"
-    name, n = f"c-{base}", 2
+    name, n = f"ghar-{base}", 2
     while name in taken:
-        name, n = f"c-{base}-{n}", n + 1
+        name, n = f"ghar-{base}-{n}", n + 1
     return name
 
 
-def poochho(want: dict, kosh: list, title: str, work) -> str:
+def poochho(want: dict, kosh: list, title: str, work, bani=()) -> str:
+    """The question for the orders. ``bani``: what the things are made of, in words (``saancha.banavat.bolo``)."""
     used = " ".join(norm(x) for w in want.values() for x in [*w["names"], *w["parts"]])
     things = [t for t in kosh or [] if isinstance(t, dict) and norm(t.get("naam")) and norm(t["naam"]) in used]
     rows = []
@@ -89,7 +90,8 @@ def poochho(want: dict, kosh: list, title: str, work) -> str:
             more.append("  two levels of water (or of what fills it) are to be seen")
         more.append(f"  some of its lines: {' / '.join(w['bol'][:4])}")
         rows.append(f"- {world}\n" + "\n".join(more))
-    return POOCHHO.format(title=title, kitne=len(want), work=work, duniya="\n".join(rows),
+    made = "\nWHAT THEY ARE MADE OF (from the book, checked; BIE holds the drawn picture to it). Every picture that shows one keeps this, and its order says so with each part's place:\n" + "\n".join(bani) + "\n" if bani else ""
+    return POOCHHO.format(title=title, kitne=len(want), work=work, duniya="\n".join(rows), bani=made,
                           cheezein="\n".join(f"- {t['naam']}: {t.get('asli_shakal') or ''}" + (f"; colour {t['rang']}" if t.get("rang") else "") for t in things) or "- none")
 
 
@@ -100,7 +102,7 @@ def parkho(got, want: dict) -> tuple:
     for row in rows if isinstance(rows, list) else []:
         world = next((w for w in want if isinstance(row, dict) and norm(w) == norm(row.get("world"))), None)
         if world is None:
-            bad.append(f"{row.get('world') if isinstance(row, dict) else row!r}: no world of the list")
+            bad.append(f"{str(row.get('world') if isinstance(row, dict) else row)[:60]}: no world of the list")
             continue
         if world in seen:
             bad.append(f"{world}: ordered twice")
