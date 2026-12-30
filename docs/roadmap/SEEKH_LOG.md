@@ -9327,7 +9327,8 @@ Learned: a sentence that says that something moves must be checked against the p
 
 - **What happened.** The film job of 11.6 V2 stopped at once: "videos: 'h11-6c' names 0 films". Its form comes from a run that made part c alone, and the film stage read from that run where the whole heading is cut (`planned_cuts`): the heading became one film. Nothing was spent.
 - **Changed:** a run that does not hold a heading's parts from the first one on says nothing of its cuts (test).
-- **Learnt:** the film stage can be run on the workspace up to its first question to a maker, with its runs read from disk and the machine's tools taken as given. It takes six seconds and shows which lines the world carries (27 of 30), which are left (the roller coaster's three) and the very task the maker is given. From now on that is done before a film job is sent.
+- **Learnt:** the film stage can be run whole on the workspace, with its runs read from disk, V1's roller coaster picture for the one the maker will draw, and nothing asked of any AI: five minutes, and the film plays with its voice. From now on that is done before a film job is sent.
+- **And the first such run found what would have spoilt the film:** the roller coaster's car stood still. A car that runs by the law of energy (`patri`) has no act of a line, and only what a line acts on was cut out of the picture. The test that should have caught it asked "are all of these moved?" of an empty list. Cut now, and the test names the part. Seen after it: Motor OFF, the car comes up to the height it was let go from at the most and rolls back; Motor ON, the chain takes it over the higher peak.
 
 ## 30 December 2026, 21:20 · The first picture of a world cut open, and what the telling did wrong on it (job bi6-e)
 

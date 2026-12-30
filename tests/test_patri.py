@@ -132,7 +132,7 @@ class TheRun(unittest.TestCase):
 
 class TheShot(unittest.TestCase):
     def test_what_the_maker_had_it_do_is_left_out(self):
-        film = {"shots": [{"id": "S1", "place": "Mele ka jhoola", "dive": {"x": 1}, "visual": {"parts": [{"id": "gaadi_1"}, {"id": "chain"}]},
+        film = {"shots": [{"id": "S1", "place": "Mele ka jhoola", "dive": {"x": 1}, "visual": {"type": "cutaway", "parts": [{"id": "gaadi_1"}, {"id": "chain"}]},
                            "sentences": [{"roman": x, "acts": [{"part": "chain", "do": "push"}], "names": [{"on": "x"}], "zoom": {"x": 60, "y": 50, "scale": 1.4}} for x in LINES]},
                           {"id": "S2", "place": "Kahin aur", "sentences": [{"roman": "x", "acts": [1]}]}]}
         got = patri.apply(film, {"worlds": {"Mele ka jhoola": world()}}, lambda w: None)
@@ -143,7 +143,7 @@ class TheShot(unittest.TestCase):
         self.assertEqual(film["shots"][1]["sentences"][0]["acts"], [1])
         from bie.brain import studio_film
         need = studio_film.part_requests(s, {"gaadi_1": {"box": [46, 60, 54, 72]}})
-        self.assertTrue(all(r["moves"] for r in need))                            # the picture is cleaned under it
+        self.assertEqual([(r["id"], r["moves"]) for r in need], [("gaadi_1", True)])      # it is cut, though no line acts on it, and the picture is cleaned under it (the dry run of job bi6-f: nothing was cut, and the car stood still)
 
 
 if __name__ == "__main__":
