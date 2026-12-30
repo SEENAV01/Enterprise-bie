@@ -158,6 +158,16 @@ class TheSlip(unittest.TestCase):
         alive["hisse"][1]["ghoomta"] = ["Pahiya"]
         self.assertIn("ghoomta:", said(alive))
 
+    def test_an_arrow_of_the_figure_is_no_part(self):
+        """BIE's writer's slip of 11.6.2 (job bi3-c) had three parts, and all three were arrows of the book's figure."""
+        bad = self.slip()
+        bad["hisse"][0].update(naam="Mudi teer", roop="a curved arrow from the trough down to the wheel")
+        self.assertIn("never an arrow", " ".join(dp.dekho(bad)))
+        self.assertNotIn("never an arrow", " ".join(dp.dekho(self.slip())))
+        narrow = self.slip()
+        narrow["hisse"][0]["roop"] = "a narrow gate"
+        self.assertNotIn("never an arrow", " ".join(dp.dekho(narrow)))
+
     def test_the_writer_is_told_what_is_drawn_as_it_is(self):
         sys.path.insert(0, str(ROOT / "tools"))
         import vm_claude_parchi

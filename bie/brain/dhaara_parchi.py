@@ -45,6 +45,7 @@ T, STEPS = 30.0, 600                 # the model's own seconds; nobody is told o
 KHARCH = 0.72                        # how much of the store that runs out first is used when the run ends, about
 BACHE = (0.2, 0.42)                  # and how much of it may be left: the least and the most
 TRY = 40
+TEER = re.compile(r"(?i)\b(teer|teeron|arrows?)\b")      # the book's figure shows a step by an arrow; a world has no arrows in it (job bi3-c: "Mudi teer" took an electron)
 HOTA = ("badhta", "ghatta", "utna hi")
 SUPER = {"⁺": 1, "⁻": -1}
 
@@ -126,6 +127,8 @@ def dekho(p: dict) -> list:
             g = h["mashine"]
             if p.get("duniya") != "jeeti" or h.get("gaadi") or not isinstance(g, dict) or not str(g.get("banta") or "").strip() or not isinstance(g.get("kitne"), int) or isinstance(g.get("kitne"), bool) or not 2 <= g["kitne"] <= 6 or list((h.get("leta") or {}).values()) != [1] or list((h.get("deta") or {}).values()) != [1]:
                 out.append(f"{where}: mashine: in a jeeti world, one that stands: {{\"banta\": what the small pieces are called, \"kitne\": 2 to 6 of them fill what it gives, \"se\": what is in what it takes}}, and it takes one thing and gives one")
+        if TEER.search(f"{h.get('naam') or ''} {h.get('roop') or ''}"):
+            out.append(f"{where}: a part is the thing that does the work (a carrier, an enzyme, a cart, a worker), never an arrow of the book's figure: name who takes and gives there, and draw him")
         if h.get("bina") is not None and (not isinstance(h["bina"], list) or set(map(str, h["bina"])) - {"roshni"} or h.get("gaadi")):
             out.append(f"{where}: bina: [\"roshni\"], what it cannot work without and nobody counts; everything else it takes stands in leta")
         if h.get("ghoomta") is not None and (not isinstance(h["ghoomta"], list) or not all(isinstance(n, str) and n.strip() for n in h["ghoomta"]) or p.get("duniya") == "jeeti" or h.get("gaadi")):

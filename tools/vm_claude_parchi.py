@@ -112,7 +112,7 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    what goes round stands in its places from the first (hai), more of it than any one place can hold, on different places; then a shut part jams it before and leaves it empty after, and there is something to ask. "par"?: true when one says "counter par" and
    not "mein"; "tirchha"? the name before mein, se and ka when more of it bends than its " ka " ("Dukaan ka store" is bent by code), "ling"? for a place and a part too.
  "hisse": [{{"naam", "kahan", "roop", "leta": {{"H₂O@lumen": 2}}, "deta": {{"H⁺@lumen": 4}}, "kab"?: {{"kya": "Ca²⁺@cell", "se": ">", "itna": 5}}, "kam_zyada"?: "<why the turn does not balance>", "srot"}}],
-   three to seven parts, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only
+   three to seven parts, each a THING that does the work (a protein, a carrier, a person), never an arrow or a step of the book's figure, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only
    while something is many (>) or few (<) there. Its picture is one thing with an edge of its own that touches the places it carries between.
    One that GOES from place to place (a cart, a blood cell) has no kahan but "gaadi": {{"kitni": <1 to 4 of them>, "bhaar": <1 to 6 things on one>, "rukti": <does it wait till it is
    loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
