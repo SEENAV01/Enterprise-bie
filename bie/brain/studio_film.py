@@ -2037,7 +2037,8 @@ def teaching_problems(film: dict, question: dict) -> list:
             if visual.get("type") not in ("photo", "manch") and not (visual.get("type") == "cutaway" and CUTAWAY_INSIDE.search(
                     visual.get("image_prompt") or "")):
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
-            pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
+            pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []] + \
+                [str((shot.get("patri") or {}).get("mel") or "")]       # what runs by energy writes it under its peak itself (bie/brain/patri.py)
             # an aside that stands for something maps it; a story or an everyday example told in an aside has nothing to
             # map (code marks it ``analogy: false`` from its world's misaal_ka_mel; a form without the mark is judged as
             # an analogy, as before)
@@ -2410,9 +2411,12 @@ def book_problems(film: dict, question: dict) -> list:
             out.append(f"book line B{line['n']} is listed in teaches, but none of its key words is spoken there: "
                        f"{line['text'][:120]}")
     if lines or parts:
+        # a heading cut into several films is one lesson (NIYAM TG-84): what must be known first stands in its first film, where it is used next in its last
+        head = question.get("heading") or {}
+        number, films = int(head.get("film") or 1), int(head.get("films") or 1)
         for part, what in (("prerequisite", "what the learner must know first"),
                            ("use", "where this concept is used next and the effect of what happened")):
-            if part not in parts:
+            if part not in parts and (number <= 1 if part == "prerequisite" else number >= films):
                 out.append(f"no sentence is a {part} ({what}); every film has at least one")
     return out
 
