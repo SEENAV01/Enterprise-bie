@@ -1,4 +1,4 @@
-"""bie/brain/bolo_kosh.json, made from the voices BIE's own makers have written: python tools/bolo_kosh_banao.py <folder of voices.json files> [<folder> ...]"""
+"""bie/brain/bolo_kosh.json, made from the voices BIE's own makers have written: python tools/bolo_kosh_banao.py <folder with voices.json and shabd.json files> [<folder> ...]"""
 from __future__ import annotations
 
 import json
@@ -16,6 +16,8 @@ def pairs(folders: list) -> list:
     for folder in folders:
         for file in sorted(Path(folder).rglob("*.json")):
             data = json.loads(file.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and str(data.get("schema") or "").startswith("bie.shabd-heading/"):      # the words a heading's writer was asked for: each is a line of one word
+                data = {w: v for w, v in (data.get("bolo") or {}).items()}
             for line, voice in data.items() if isinstance(data, dict) else ():
                 if isinstance(voice, str) and bolo_kosh.NAGARI.search(voice):
                     seen[(line.strip(), voice.strip())] = None

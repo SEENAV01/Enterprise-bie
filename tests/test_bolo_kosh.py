@@ -99,5 +99,16 @@ class AskedOnceForAHeading(unittest.TestCase):
             self.assertEqual(vm_claude_film.own_voices(question, film, ""), {"lines": 3, "english": 3, "of": 3, "words": ["zanzibar"]})      # what stands is kept
 
 
+class TheListGrows(unittest.TestCase):
+    def test_what_a_heading_was_told_goes_into_the_list(self):
+        import bolo_kosh_banao
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a").mkdir()
+            (Path(tmp) / "a" / "voices.json").write_text(json.dumps(dict(PAIRS[:3])), encoding="utf-8")
+            (Path(tmp) / "a" / "shabd.json").write_text(json.dumps({"schema": "bie.shabd-heading/1", "bolo": {"zanzibar": "ज़ांज़ीबार"}, "english": {"Bori hai.": "It is a sack."}}), encoding="utf-8")
+            said = bk.seekho(bolo_kosh_banao.pairs([tmp]))
+        self.assertEqual((said["shabd"]["zanzibar"], said["shabd"]["bori"]), ("ज़ांज़ीबार", "बोरी"))
+
+
 if __name__ == "__main__":
     unittest.main()
