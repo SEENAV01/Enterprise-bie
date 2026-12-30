@@ -1311,7 +1311,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             Image.new("RGB", (160, 90), (200, 40, 40)).save(png)
             self.assertEqual(vm_claude_film._jpeg(png), aankh.jpeg_bytes(png))
 
-    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again="", place_fresh=False):
+    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again="", place_fresh=False, client=None):
         """One film run with stand-ins: the maker plans and maps two worlds, the pictures are plain, the eyes run here."""
         from bie.brain import aankh
         run_dir, n = self._script_run(tmp) if not (tmp / "run").exists() else (tmp / "run", None)
@@ -1383,9 +1383,36 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                                   language="Hinglish", chhaya=str(tags_dir), form="code", resume_from=resume, redo="",
                                   no_review=no_review, form_again=form_again, place_fresh=place_fresh)
         summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
-                                          look=fake_look, python=str(venv / "python"),
+                                          look=fake_look, python=str(venv / "python"), client=client,
                                           measure_pair=lambda a, b: {"jump": 4.0, "face": None})
         return summary, said
+
+    def test_the_eyes_that_drew_a_picture_place_it_and_the_maker_only_what_is_left(self):
+        # 31 December 2026: a session of the maker for the points of one picture was 2.5 minutes and three million tokens (job bi5-a)
+        asked = []
+
+        class Eyes:
+            def __init__(self, blind=""):
+                self.blind = blind
+
+            def chat(self, model, messages, schema):
+                said = messages[0]["content"][0]["text"]
+                asked.append(said)
+                names = [x[2:] for x in said.splitlines() if x.startswith("- ")]
+                return {"content": json.dumps({"kind": "cutaway", "places": [{"name": n, "seen": n != self.blind, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)],
+                                               "parts": [], "flow": [{"x": 10, "y": 50}, {"x": 90, "y": 50}], "clear": [{"x": 50, "y": 10}], "wrong": ""}), "usage": {"input_tokens": 9, "output_tokens": 1}}
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, said = self._run(Path(tmp), Path(tmp) / "out", client=Eyes())
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual((summary["jagah"]["worlds"], summary["jagah"]["baaki"], len(asked)), (2, {}, 2))
+            self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, said = self._run(Path(tmp), Path(tmp) / "out", client=Eyes("ATP synthase"))
+            self.assertIn("ATP synthase: not found", summary["jagah"]["baaki"]["Membrane"])
+            self.assertEqual(len([c for c in said["cmds"] if "Step 2 of 3" in c[2]]), 1)
+            needs = json.loads((Path(tmp) / "out" / "needs.json").read_text(encoding="utf-8"))
+            maps = json.loads((Path(tmp) / "out" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual((sorted(needs), sorted(maps)), (["Baandh", "Membrane"], ["Baandh", "Membrane"]))
 
     def test_place_fresh_runs_the_place_step_in_a_session_of_its_own(self):
         # job t1b (19 December 2026): the place step began each call with the plan's 206 thousand tokens

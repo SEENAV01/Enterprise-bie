@@ -1728,6 +1728,24 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             summary["pictures"] = {"wanted": len(wanted), "made": len(report.get("made") or {}),
                                    "failed": report.get("failed") or [], "taken_back": True}
             ruler(work)
+        dekhe: dict = {}                                     # the worlds that one look has placed, while the maker places the others
+        if form == "code" and "place" not in done and client is not None and not again:      # one look at each picture by the eyes that drew it; what that cannot do is the maker's, as before
+            import film_jagah
+            from bie.model_gateway.live.codex_client import DEFAULT_MODEL as EYES
+            all_needs = json.loads((work / "needs.json").read_text(encoding="utf-8"))
+            try:
+                with timed(summary, "codex: place"):
+                    seen = film_jagah.dekho(client, EYES, work, needs=all_needs, pictures=pictures)
+                summary["jagah"] = {"worlds": len(seen["worlds"]), "baaki": seen["baaki"], "usage": seen["usage"]}
+                dekhe = seen["worlds"]
+            except Exception as exc:                         # the eyes did not answer: the maker is asked
+                summary["jagah"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            if dekhe and not seen["baaki"]:
+                (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": dekhe}, ensure_ascii=False, indent=1), encoding="utf-8")
+                done.append("place")
+                dekhe = {}
+            elif dekhe:                                      # he is asked only for the worlds that are left
+                (work / "needs.json").write_text(json.dumps({k: v for k, v in all_needs.items() if k not in dekhe}, ensure_ascii=False, indent=1), encoding="utf-8")
         if "place" not in done:
             place_task = (PLACE_CODE if form == "code" else PLACE).format(**fill)
             if left:                                      # the game's own pictures are read already (its world says where everything is)
@@ -1739,6 +1757,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 place_task = PLACE_FRESH.format(**fill) + place_task
             step("place", place_task, placing(work, brain))
             done.append("place")
+            if dekhe:
+                (work / "needs.json").write_text(json.dumps(all_needs, ensure_ascii=False, indent=1), encoding="utf-8")
+                his = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {"schema": "bie.world-map/1"}
+                his["worlds"] = {**dekhe, **(his.get("worlds") or {})}
+                (work / "maps.json").write_text(json.dumps(his, ensure_ascii=False, indent=1), encoding="utf-8")
         redraw = work / "redraw.json"
         if redraw.exists() and "place again" not in done:
             again = (json.loads(redraw.read_text(encoding="utf-8")).get("pictures") or [])[:MAX_REDRAW]
