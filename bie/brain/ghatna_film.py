@@ -112,6 +112,21 @@ def bolte_id(p: dict, by: dict, what) -> str | None:
     return by.get(what) or ("@" + what if what in p["jagah"] else "&" + what if what in (p.get("samooh") or {}) else "=" + what if what in p["cheez"] else "%star" if what == "star" else None)
 
 
+def film_ke_naam(p: dict, model: dict) -> dict:
+    """{id: the name it bears in the film}: what the film's own form calls a place or a part of the world, where the slip has another word for it ("Doosra acceptor" is the "PS I ka acceptor" of the lines). From the slip's
+    "bolte" alone, so that it is the same in every shot."""
+    by, said, out = {h["naam"]: h["id"] for h in model["hisse"]}, {}, {}
+    for n, what in (p.get("bolte") or {}).items():
+        if (id_ := bolte_id(p, by, what)) and id_[0] in "@f":
+            said.setdefault(id_, []).append(n)
+    for id_, names in said.items():
+        own = str((p["jagah"].get(id_[1:]) or {}).get("naam") or id_[1:]) if id_[0] == "@" else next(h["naam"] for h in model["hisse"] if h["id"] == id_)
+        fit = [n for n in names if len(n) <= 22 and "(" not in n and not KHAALI.search(_plain(n))]
+        if fit and shabd(own) not in [shabd(n) for n in names] and not (id_[0] == "f" and set(shabd(own)) <= {w for n in names for w in shabd(n)}):
+            out[id_] = fit[0]
+    return out
+
+
 def film_kami(p: dict, lines: list) -> list:
     """What a film of these lines (each with what is to be seen on which word) would lack on this slip's world, in words for its writer: names the world does not know, on lines of which it shows something, and what no turn of
     its parts brings about. The slip's "bolte" answers a name: whose it is, or null when it is no thing of the chain (a meter, an arrow)."""
@@ -182,6 +197,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
         look = sorted(what | se | tak)
+        if what and (se | tak) - what:                               # "the chain's far end": the chain is what is spoken of; whence and whither only help to look
+            row["ghera"] = sorted(what)
         el = anu_ginti.tatva(pal.get("cheez"))
         if el and not what:                                          # "Carbon moti": the atoms of the things this line speaks of, counted where they lie or in the hands that hold them
             spoken = {i[1:] for q in line["pal"] for n in (q.get("cheez"), q.get("tak")) for i in naam.kaun(n) if i[0] == "="} | {i[1:] for i, words in naam.rows if i[0] == "=" and set(words) <= set(text.split())}
@@ -496,6 +513,7 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
     names = {}                                                       # the word the voice uses for a thing stands on the screen, not the slip's
     for said, id_ in known.items():
         names.setdefault(id_, said)
+    names = {**names, **film_ke_naam(p, model)}
     film = {"schema": SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
             "gaanth": best["gaanth"], "runs": best["runs"], **({"ginti": {"run": best["ginti"][0], **ginti_film.patti(p, model, best["ginti"][1], gk.Bol(p, model))}} if best.get("ginti") else {}), "tez": best["tez"], "daam": round(best["daam"], 2), "seekha": known, "naye_naam": names}
     film["nazar"] = nazar(p, model, asks, best["mila"], when)
@@ -590,7 +608,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
-        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"ghera": ask["ghera"]} if ask["kya"] == "dekho" and ask.get("ghera") else {}), **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
     return out
 
 
@@ -627,11 +645,12 @@ def jaanch(film: dict, model: dict) -> list:
     return out
 
 
-def _khel(p: dict, film: dict, world: dict | None) -> dict:
-    """The game's data with the film's own runs on it: what the stage draws."""
+def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
+    """The game's data with the film's own runs on it: what the stage draws. With its picture, what turns or opens in it does so in the film too (till 30 December 2026 a wheel turned in the game and stood in the film)."""
     game = gk.duniya(p)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
     game["manch"] = gk.manch(game, world)
+    game["manch"].update(gk.hilte(game, game["manch"], world, tasveer))
     if film.get("kahani"):
         from . import ghatna_kahani
         game["kahani"] = ghatna_kahani.dikhao(film["kahani"], film)
@@ -643,7 +662,7 @@ def code(kinds) -> str:
     return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
 
 
-def for_player(row: dict, sentences: list, kahani: dict | None = None) -> dict:
+def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=None) -> dict:
     """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's], and "points", "ns" (each sentence's teaching point and number in the script) and "seekha" (``banao``) where they are known}; ``sentences`` carry their
     voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
     when, t = [], 0.0
@@ -664,12 +683,12 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None) -> dict:
         kahani[p.get("naam")] = film["kahani"]
     from . import ghatna_kahani
     mute = ghatna_kahani.teen_pal(film)["kami"] if film.get("kahani") else ghatna_kahani.jawab_pehle(film)      # looked at with the sound off
-    return {"g": _khel(p, film, row.get("world")), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
+    return {"g": _khel(p, film, row.get("world"), tasveer), "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}, "jaanch": jaanch(film, ghatna.se_parchi(gk.ek_ling(p))) + mute}
 
 
 def page(p: dict, film: dict, world: dict | None, tasveer: str | None, out: Path, kicker: str = "") -> dict:
     """The film as a page that plays, with no voice yet: the game's own picture, stage and things. ``world``: the picture's map; ``tasveer``: the picture as a data: address."""
-    game = _khel(p, film, world)
+    game = _khel(p, film, world, tasveer)
     lean = {k: film[k] for k in ("naam", "lines", "gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in film}
     html = (KHEL / "ghatna_film.html").read_text(encoding="utf-8")
     fill = {"/*__FONT__*/": aksar.css(), "/*__JS__*/": code([game["duniya"]]),

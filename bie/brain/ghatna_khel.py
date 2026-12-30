@@ -19,6 +19,7 @@ picked); and where the slip says what the source says of a shut part, the diary 
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -405,6 +406,9 @@ def ek_kaam(p: dict, model: dict, h: dict, e: dict, light: bool = False) -> list
         beat(f"{big(b.cheez(goes))} {row.get('dwar') or 'iske andar'} se guzr{'e' if left[goes] > 1 else b.ling(goes)['a']}, aur {part} ghoomi." if goes else f"{big(part)} ghoomi.", at + liya, at + ghoomi, 5.6, kahan=h["id"] + "%")
         if gone and new:
             beat(f"Isi ghoomne ki energy se {said(gone)} {'jud gaye' if many else 'badal gaya'}. {became}", at + ghoomi, first, 5.2, kahan=h["id"] + "^")
+    elif row.get("khulta") and (goes := next((k for k in left if thing(k) in {thing(z) for z in right}), None)):      # the way opens, the thing goes through, the way shuts behind it
+        till = min((q[2] for q in e["bana"]), default=e["t1"])
+        beat(f"Raasta khula, {b.cheez(goes)} guzr{'e' if left[goes] > 1 else b.ling(goes)['a']}, aur raasta phir band ho gaya.", at + 0.2 * (till - at), till + 0.3, 5.2)
     elif gone and new:
         end = min(at + 1.95, first - 0.05)
         if row.get("kam_zyada"):                                 # some of its atoms come from what this lesson does not show: it is not said to be all of it
@@ -438,7 +442,7 @@ def andar(p: dict, model: dict, run) -> list:
         left, right = h["leta"], h["deta"]
         gone, new = [(k, n) for k, n in left.items() if thing(k) not in {thing(z) for z in right}], [(k, n) for k, n in right.items() if thing(k) not in {thing(z) for z in left}]
         light, wheel = "roshni" in (row.get("bina") or []), row.get("ghoomta")
-        if not (gone and new or light or wheel):
+        if not (gone and new or light or wheel or row.get("khulta")):
             continue
         turns = [e for e in run.kaam if e["k"] == "kaam" and e["f"] == h["id"] and e["t1"] and e["t1"] < run.T - 0.5 and not e.get("ruki")]
         if not turns:
@@ -1098,7 +1102,7 @@ def _likho(p: dict, model: dict, *, kadam: list, runs: dict, poochh: list, badli
     return {**sajavat, "schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm", **({"dheere": 1} if model.get("ek_ek") else {}),
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
-            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi") and (h["gaadi"] if alive else {**h["gaadi"], "pind": [row["gaadi"].get("roop") or "thaali", row["gaadi"].get("rang") or "red"] if isinstance(row.get("gaadi"), dict) else ["thaali", "red"]}), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
+            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta", "khulta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi") and (h["gaadi"] if alive else {**h["gaadi"], "pind": [row["gaadi"].get("roop") or "thaali", row["gaadi"].get("rang") or "red"] if isinstance(row.get("gaadi"), dict) else ["thaali", "red"]}), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
             "poochh": poochh, "kadam": kadam, "badli": badli, "runs": runs}
 
 
@@ -1195,11 +1199,46 @@ def manch(game: dict, world: dict | None = None) -> dict:
             if me["dwar"] not in places:
                 raise KhelError(f"not found on the picture's map: {me['dwar']}")
             out["hisse"][f]["dwar"] = r2([places[me["dwar"]].beech()])[0]
+        elif len(leaves := [places[n].beech() for n in me.get("khulta") or [] if n in places]) > 1:      # and through a valve it goes between the leaves
+            out["hisse"][f]["dwar"] = r2([(sum(x for x, _ in leaves) / len(leaves), sum(y for _, y in leaves) / len(leaves))])[0]
     if any(h.get("roshni") for h in game["hisse"]):                  # the light comes from above, out of what is clear there
         busy = [(x, y) for j in out["jagah"].values() for q in j["spots"].values() for x, y in q] + [tuple(p) for h in out["hisse"].values() for p in h["poly"]]
         out["suraj"] = max(([x, 7.0] for x in range(32, 66, 2)), key=lambda q: min(8.0, min((((q[0] - x) ** 2 + (q[1] - y) ** 2) ** 0.5 for x, y in busy), default=9.0)) - abs(q[0] - 40) * 0.05)
+    if docks := ghaat(game, out):
+        out["ghaat"] = docks
     _naam_rakho(out, game, places)
     return out
+
+
+GHAAT = 0.62                                    # a carrier that has come to a part's wall lies against it: its middle so many of its own half-breadths off it
+
+
+def ghaat(game: dict, out: dict) -> dict:
+    """{a carrier: [where it stands while it takes, while it gives]} for a seat that lies inside another part: the carrier comes to that part's wall from its own side of it and does not go in; what it holds goes the
+    rest of the way (plastocyanin comes to PS I out of the lumen, and only its electron reaches P700). Till 30 December 2026 it was drawn on the seat itself, in the middle of the protein. None: the seat lies open."""
+    docks = {}
+    for f, c in (game.get("kahani", {}).get("chalte") or {}).items():
+        inner = c.get("bheetar") or [None, None]
+        h = next(h for h in game["hisse"] if h["id"] == f)
+        light = set(game["kahani"].get("roshni_cheez") or [])
+        ends = [next((q for q in h["leta"] if ghatna._todo(q)[0] not in light), None), next(iter(h["deta"]), None)]
+        spots = [out["jagah"][ghatna._todo(q)[1]]["spots"][ghatna._todo(q)[0]][0] if q else None for q in ends]
+        water, away = (out["jagah"].get(c.get("jagah")) or {}).get("poly"), float(c["r"]) * GHAAT
+        rows = []
+        for i, who in enumerate(inner):
+            wall = (out["hisse"].get(who) or {}).get("poly") if who else None
+            if not wall or not water or not spots[i]:
+                rows.append(None)
+                continue
+            bodies = [q["poly"] for q in out["hisse"].values()]
+            free = [(x / 2, y / 2) for x in range(3, 198) for y in range(3, int(2 * dd.UNCHAI) - 3) if abs(x / 2 - spots[i][0]) < 26 and dd._andar(water, x / 2, y / 2) and dd._kinara(wall, x / 2, y / 2) >= away and not any(dd._andar(b, x / 2, y / 2) for b in bodies)]
+            sx, sy = spots[i]
+            ox, oy = spots[1 - i] or spots[i]
+            best = min(free, key=lambda q: math.hypot(q[0] - sx, q[1] - sy) + 0.15 * math.hypot(q[0] - ox, q[1] - oy), default=None)
+            rows.append([round(v, 2) for v in best] if best else None)
+        if any(rows):
+            docks[f] = rows
+    return docks
 
 
 PHERE = 3                                       # of its own pattern a wheel goes on by so many in one turn of its work
@@ -1228,6 +1267,97 @@ def ghoomte(game: dict, world: dict, picture) -> dict:
     return out
 
 
+KHULE = 58                                      # degrees by which a leaf swings when it is open
+PANKHUDI = 0.16                                 # of the ring's own size: so far a petal of a ring goes out when it is open
+
+
+def _tasveer(picture):
+    """The picture as an image: an image, a path, or a data: address."""
+    from PIL import Image
+    if isinstance(picture, Image.Image):
+        return picture.convert("RGB")
+    if isinstance(picture, str) and picture.startswith("data:"):
+        import base64
+        import io
+        return Image.open(io.BytesIO(base64.b64decode(picture.split(",", 1)[1]))).convert("RGB")
+    return Image.open(picture).convert("RGB")
+
+
+def khulte(game: dict, world: dict, there: dict, picture) -> dict:
+    """The pieces of a part that open while something goes through it and close behind it (a slip's ``khulta``): the leaves of a valve, the gate of a channel, the petals of a ring seen from above (Navin, 30 December
+    2026, 11:55, of the demo of 26 November: "dandi ghumi top view se pankhudi khulti hai band hoti hai"). Each is cut out of the picture itself, and what lies behind it is filled in. One or two are leaves: each swings
+    about the end that is away from the opening, the way the thing goes. Three or more are a ring: each goes out from the middle, one after another. {part: [{"box", "chitra", "neeche", "kabza", "kon"} | {..., "hat", "i", "n"}]}."""
+    import base64
+    import io
+    from PIL import Image, ImageDraw, ImageFilter
+    todo = [(h, [n for n in h.get("khulta") or [] if ((world.get("areas") or {}).get(n) or {}).get("poly")]) for h in game["hisse"]]
+    todo = [(h, names) for h, names in todo if names]
+    if not todo:
+        return {}
+    import numpy as np
+    from . import picture_parts
+    image = _tasveer(picture)
+    W, H = image.size
+    def mask(name):
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon([(x * W / 100, y * H / 100) for x, y in world["areas"][name]["poly"]], fill=255)
+        return np.asarray(m) > 0
+    masks = {n: mask(n) for _, names in todo for n in names}
+    behind = picture_parts.plate(image, list(masks.values()), grow=max(2, round(W * 0.003)), shade=0.8)      # what an open leaf shows is a little darker than what lies about it
+    scale = lambda x, y: (x * 100 / W, y * dd.UNCHAI / H)
+    def png(im):
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    def beech(key):
+        spots = (there["jagah"].get(ghatna._todo(key)[1]) or {}).get("spots", {}).get(ghatna._todo(key)[0])
+        return np.mean(spots, axis=0) if spots else None
+    out = {}
+    for h, names in todo:
+        ends = [next((q for k in h[side] if (q := beech(k)) is not None), None) for side in ("leta", "deta")]
+        way = ends[1] - ends[0] if ends[0] is not None and ends[1] is not None else np.array([1.0, 0.0])
+        way = way / (np.hypot(*way) or 1)
+        pts = {}
+        for n in names:
+            y, x = np.nonzero(masks[n])
+            pts[n] = np.stack([x * 100 / W, y * dd.UNCHAI / H], axis=1)
+        mid = np.mean([p.mean(axis=0) for p in pts.values()], axis=0)
+        ring = max(np.hypot(*(p.mean(axis=0) - mid)) for p in pts.values())
+        for i, n in enumerate(names):
+            p, centre = pts[n], pts[n].mean(axis=0)
+            pad = max(3, round(W * 0.006))
+            x0, y0, x1, y1 = max(0, int(p[:, 0].min() * W / 100) - pad), max(0, int(p[:, 1].min() * H / dd.UNCHAI) - pad), min(W, int(p[:, 0].max() * W / 100) + pad + 1), min(H, int(p[:, 1].max() * H / dd.UNCHAI) + pad + 1)
+            edge = Image.fromarray((masks[n][y0:y1, x0:x1] * 255).astype("uint8"), "L")
+            cut = image.crop((x0, y0, x1, y1)).convert("RGBA")
+            cut.putalpha(edge)
+            under = behind.crop((x0, y0, x1, y1)).convert("RGBA")                             # only where it lay itself: what stands beside it is not painted over
+            under.putalpha(edge.filter(ImageFilter.MaxFilter(2 * max(1, pad // 2) + 1)).filter(ImageFilter.GaussianBlur(1)))
+            row = {"box": [round(float(v), 3) for v in (*scale(x0, y0), *scale(x1 - x0, y1 - y0))], "chitra": png(cut), "neeche": png(under)}
+            if len(names) >= 3:
+                away = (centre - mid) / (np.hypot(*(centre - mid)) or 1)
+                row.update(hat=[round(float(v), 3) for v in away * 2 * ring * PANKHUDI], i=i, n=len(names))
+            else:
+                axis = np.linalg.eigh(np.cov((p - centre).T))[1][:, 1]                    # its long way
+                along = (p - centre) @ axis
+                tips = [centre + axis * along.min(), centre + axis * along.max()]
+                opening = mid if len(names) == 2 else ends[0] + way * float(np.clip((centre - ends[0]) @ way, 0, 1e9)) if ends[0] is not None else mid
+                gap = [float(np.hypot(*(t - opening))) for t in tips]
+                hinge, free = (tips[0], tips[1]) if gap[0] > gap[1] + 0.3 or abs(gap[0] - gap[1]) <= 0.3 and tips[0][1] <= tips[1][1] else (tips[1], tips[0])
+                arm = free - hinge
+                turn = 1 if arm[0] * way[1] - arm[1] * way[0] >= 0 else -1                 # the way the thing goes pushes it open
+                row.update(kabza=[round(float(v), 3) for v in hinge], kon=turn * KHULE)
+            out.setdefault(h["id"], []).append(row)
+    return out
+
+
+def hilte(game: dict, there: dict, world: dict | None, picture) -> dict:
+    """What of a picture moves by itself while its owner works: what turns (``ghoom``) and what opens (``khul``)."""
+    if picture is None or not world or not any(h.get("ghoomta") or h.get("khulta") for h in game["hisse"]):
+        return {}
+    image = _tasveer(picture)
+    return {k: v for k, v in (("ghoom", ghoomte(game, world, image)), ("khul", khulte(game, world, there, image))) if v}
+
+
 def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     """A place for every name: on or just over its own thing, off the seats, off each other (checked for a screen where a letter is 1.3 of the picture's hundred high)."""
     boxes, high = [], 2.3
@@ -1235,6 +1365,12 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
         x, y = out["suraj"]
         boxes.append((x - 4.4, y - 4.4, x + 4.4, y + 4.4))
     dots = [(x, y, max(0.8, 0.7 * _chaudai(t, game["cheez"][t]["r"])[0] if len(_chaudai(t, 1.0)) > 1 else 0), 4 if j["chhota"] or j["seat"].get(t) else 1) for j in out["jagah"].values() for t, q in j["spots"].items() for x, y in q]      # a seat is counted by an eye: a name on it hides what is asked
+    seat = {f"{t}@{n}": q[0] for n, j in out["jagah"].items() for t, q in j["spots"].items() if q and (j["chhota"] or j["seat"].get(t))}
+    for h in game["hisse"]:                                          # nor on the way that a thing goes in the open within its part, nor where a carrier lies against its wall
+        a, b = [next((seat[k] for k in h[w] if k in seat), None) for w in ("leta", "deta")]
+        if a and b and h["id"] in out["hisse"]:
+            dots += [(a[0] + (b[0] - a[0]) * u / 6, a[1] + (b[1] - a[1]) * u / 6, 0.6, 1) for u in range(1, 6)]
+    dots += [(x, y, float(game["kahani"]["chalte"][f]["r"]), 2) for f, ends in (out.get("ghaat") or {}).items() for x, y in filter(None, ends)]
     def put(text, tries, low=False, others=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
@@ -1251,7 +1387,13 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
     for f, h in out["hisse"].items():
         xs, ys = [p[0] for p in h["poly"]], [p[1] for p in h["poly"]]
         mid = (min(xs) + max(xs)) / 2
-        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2)])
+        def sir(x):                                                  # its own outline's top and foot at x
+            cut = [a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(h["poly"], h["poly"][1:] + h["poly"][:1]) if min(a[0], b[0]) <= x <= max(a[0], b[0]) and a[0] != b[0]]
+            return (min(cut), max(cut)) if cut else (min(ys), max(ys))
+        shoulders = [(mid + u * (max(xs) - min(xs)), sir(mid + u * (max(xs) - min(xs)))) for u in (-0.3, 0.3, -0.42, 0.42)]
+        c = out["hisse"][f]["c"]
+        away = [o["poly"] for g, o in out["hisse"].items() if g != f and not dd._andar(o["poly"], *c)]                                        # its name never lies on another part ("PS I" was read off the ferredoxin on top of it)
+        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2), *((x, top - 1.4) for x, (top, _) in shoulders), *((x, foot + 1.5) for x, (_, foot) in shoulders)], others=away)
     for name, j in out["jagah"].items():
         pts = [p for q in j["spots"].values() for p in q]
         if j["chhota"] or not j["poly"]:

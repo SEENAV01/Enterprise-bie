@@ -134,6 +134,8 @@ class ThePictureIsAskedForFromTheSlip(unittest.TestCase):
         self.assertIn("- Taar: a wire's end in the open, beside the Ammeter; beside Ammeter", order)
         self.assertNotIn("- Plate", order)
         self.assertNotIn("CUT OPEN", dp.hukm(DIYA))
+        slip["drishya"] = "a glass bulb on a bench, a plate and a rod in it, red 700 nm light falling on the plate"      # the light is code's: painted too, there are two of them (11.6's first film)
+        self.assertIn("for a lesson: a glass bulb on a bench, a plate and a rod in it.", dp.hukm(slip))
 
     def test_a_picture_that_would_not_carry_the_run_is_sent_back_with_the_reason(self):
         self.assertEqual(dp.tasveer_jaanch(PARCHI, WORLD), [])

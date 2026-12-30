@@ -368,7 +368,7 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
         if not ghatna:
             raise PannaError("a line told on a chain's world needs that world: the slip, its film, the picture and its map")
         from . import ghatna_film as gf
-        game = gf._khel(ghatna["parchi"], ghatna["film"], ghatna.get("world"))
+        game = gf._khel(ghatna["parchi"], ghatna["film"], ghatna.get("world"), ghatna.get("tasveer") or None)
         chain = {"khel": game, "film": {k: ghatna["film"][k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in ghatna["film"]}, "saaman": gf.gk.jeeti.saaman([game]), "kit": gf.gk.anu([game]),
                  "tasveer": {game["manch"]["tasveer"]: ghatna.get("tasveer") or ""} if game["manch"].get("tasveer") else {}}
         stage = gf.code([game["duniya"]])

@@ -275,7 +275,7 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
         if found:
             continue
         look, hisse, image = _haath(kind, slip, world, image)
-        if any(h.get("ghoomta") for h in slip.get("hisse") or [] if isinstance(h, dict)):
+        if any(h.get("ghoomta") or h.get("khulta") for h in slip.get("hisse") or [] if isinstance(h, dict)):
             look["picture"] = image
         if slip.get("kya") == "dori":
             way = kind.jagah(slip, world)

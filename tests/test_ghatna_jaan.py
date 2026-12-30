@@ -276,6 +276,91 @@ class ThingsHaveWeight(unittest.TestCase):
         self.assertIn("gaadi: roop is one of", dp.dekho(slip)[0])
 
 
+class WhatOpens(unittest.TestCase):
+    """What of a part opens for the thing that goes through and shuts behind it (Navin, 30 December 2026, 11:55, of the demo of 26 November: "top view se pankhudi khulti hai band hoti hai"). A valve of two leaves and a
+    ring of three petals, our own, drawn here."""
+    SLIP = {"schema": dp.SCHEMA, "point": "v1", "naam": "Paani ek taraf", "drishya": "a pipe with a valve, and a wheel of three petals", "cheez": {"paani": {"rang": "blue", "bahut": "paani"}},
+            "jagah": {"upar": {"kahan": "Upar", "hai": {"paani": 6}}, "beech": {"kahan": "Beech", "hai": {"paani": 0}}, "neeche": {"kahan": "Neeche", "hai": {"paani": 0}}},
+            "hisse": [{"naam": "Valve", "kahan": "Valve", "leta": {"paani@upar": 1}, "deta": {"paani@beech": 1}, "khulta": ["Patta 1", "Patta 2"], "srot": "kitab: ours"},
+                      {"naam": "Phool", "kahan": "Phool", "leta": {"paani@beech": 1}, "deta": {"paani@neeche": 1}, "khulta": ["Pankhudi 1", "Pankhudi 2", "Pankhudi 3"], "srot": "kitab: ours"}],
+            "sach": [{"kya": "paani@neeche", "hota": "badhta", "srot": "kitab: ours"}]}
+
+    @classmethod
+    def setUpClass(cls):
+        import math
+
+        from PIL import Image, ImageDraw
+        cls.image = Image.new("RGB", (800, 450), (214, 190, 170))
+        d, areas = ImageDraw.Draw(cls.image), {}
+        def poly(name, pts, fill):
+            d.polygon(pts, fill=fill)
+            q = [[x / 8, y / 4.5] for x, y in pts]
+            xs, ys = [p[0] for p in q], [p[1] for p in q]
+            areas[name] = {"poly": q, "box": [min(xs), min(ys), max(xs), max(ys)]}
+        rect = lambda name, x0, y0, x1, y1, fill: poly(name, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fill)
+        rect("Upar", 40, 90, 260, 360, (150, 200, 235))
+        rect("Valve", 260, 165, 340, 285, (170, 80, 80))
+        rect("Beech", 340, 90, 480, 360, (150, 200, 235))
+        rect("Neeche", 631, 90, 760, 360, (150, 200, 235))
+        rect("Patta 1", 292, 192, 306, 225, (245, 220, 190))
+        rect("Patta 2", 292, 226, 306, 259, (245, 220, 190))
+        poly("Phool", [(555 + 72 * math.cos(a / 12 * math.pi), 225 + 72 * math.sin(a / 12 * math.pi)) for a in range(24)], (90, 120, 60))
+        for i in range(3):
+            b = i * 2 * math.pi / 3 - math.pi / 2
+            poly(f"Pankhudi {i + 1}", [(555 + 9 * math.cos(b), 225 + 9 * math.sin(b))] + [(555 + 59 * math.cos(b + t), 225 + 59 * math.sin(b + t)) for t in (-0.92, -0.45, 0, 0.45, 0.92)], (235, 170, 70))
+        cls.world = {"picture": "p", "areas": areas, "at": {n: [(a["box"][0] + a["box"][2]) / 2, (a["box"][1] + a["box"][3]) / 2] for n, a in areas.items()}}
+        cls.game = gk.duniya(cls.SLIP)
+        cls.there = gk.manch(cls.game, cls.world)
+        cls.khul = gk.hilte(cls.game, cls.there, cls.world, cls.image)["khul"]
+
+    def test_a_leaf_swings_the_way_the_thing_goes_about_its_outer_end(self):
+        up, low = self.khul["f1"]
+        self.assertLess(up["kabza"][1], self.there["hisse"]["f1"]["dwar"][1])
+        self.assertGreater(low["kabza"][1], self.there["hisse"]["f1"]["dwar"][1])
+        self.assertEqual((up["kon"] < 0, low["kon"] > 0), (True, True))         # hung from above it turns against the clock, from below with it: both to the right, as the water goes
+
+    def test_petals_go_outward_one_after_another(self):
+        rows = self.khul["f2"]
+        self.assertEqual([(r["i"], r["n"]) for r in rows], [(0, 3), (1, 3), (2, 3)])
+        self.assertLess(rows[0]["hat"][1], -0.3)
+        self.assertGreater(rows[1]["hat"][0], 0.3)
+        self.assertLess(rows[2]["hat"][0], -0.3)
+
+    def test_it_is_open_when_the_thing_goes_through_and_shut_between(self):
+        game = dict(self.game, manch={**self.there, "khul": self.khul}, kadam=[])
+        text = "<script>window.PACK = " + json.dumps({"khel": [game], "tasveer": {"p": "data:,"}, "kit": gk.anu([game]), "saaman": {}}).replace("</", "<\\/") + ";</script>"
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch;M.taiyaar.then(()=>{const K=new Kaal(g.runs[''],g),out=[];for(let t=0;t<9;t+=.05){const n=K.nags.find(n=>{const s=K.kahan(n,t);return s&&s.k!=='jagah'&&s.e&&s.e.f==='f1'}),q=n!=null&&J.kahan(n,K,t);out.push([+t.toFixed(2),J.khula(K,'f1',t)[0],Math.max(...J.khula(K,'f2',t)),q?Math.hypot(q.p[0]-g.manch.hisse.f1.dwar[0],q.p[1]-g.manch.hisse.f1.dwar[1]):99])}
+        sab=[];M.draw(ctx,K,1.0,{now:1,k:10,x:50,y:28,W:1000,H:562,D:1,marks:[],ank:{},bada:1,maun:true});console.log(JSON.stringify({out,ghuma:sab.filter(s=>s.startsWith('rotate')).length}))});""")
+        if got is None:
+            self.skipTest("no node here")
+        valve = [r[1] for r in got["out"]]
+        self.assertLess(min(valve[20:]), 0.35)                            # it shuts between one and the next
+        self.assertGreater(max(valve), 0.99)
+        self.assertGreater(min(r[1] for r in got["out"] if r[3] < 0.6 and 0.6 < r[0] < 1.5), 0.5)      # what is between the leaves has them open
+        self.assertGreater(max(r[2] for r in got["out"]), 0.9)
+        self.assertGreaterEqual(got["ghuma"], 2)
+
+    def test_the_slip_and_its_order(self):
+        self.assertEqual(dp.dekho(self.SLIP), [])
+        self.assertTrue({"Patta 1", "Pankhudi 3"} <= set(dp.jagahen(self.SLIP)))
+        order = dp.hukm(self.SLIP)
+        self.assertIn("Patta 1, Patta 2: shut, each whole", order)
+        self.assertIn("the petals of a ring, seen from straight above", order)
+        wrong = deepcopy(self.SLIP)
+        wrong["hisse"][0]["khulta"] = "Patta 1"
+        self.assertIn("khulta: the names of those pieces", dp.dekho(wrong)[0])
+        self.assertIn("Raasta khula, paani guzra, aur raasta phir band ho gaya.", [b["bol"] for b in gk.andar(self.SLIP, gk.ghatna.se_parchi(self.SLIP), gk.ghatna.chalao(gk.ghatna.se_parchi(self.SLIP), T=12.0))])
+        gone = {**self.world, "areas": {k: v for k, v in self.world["areas"].items() if not k.startswith("P") or k == "Phool"}, "at": self.world["at"]}
+        self.assertEqual(gk.hilte(self.game, self.there, gone, self.image), {})            # not found: it stays shut, and that sends no picture back
+
+    def test_a_film_moves_it_too(self):
+        from bie.brain import ghatna_film as gf
+        lines = [{"point": "v1", "n": n, "bol": b, "pal": p} for n, b, p in ((1, "Yeh valve hai.", [{"shabd": "valve", "cheez": "Valve", "kriya": "chamakna"}]), (2, "Paani beech ki tanki mein aata hai.", [{"shabd": "aata", "cheez": "paani", "kriya": "aana-jaana", "se": "Upar", "tak": "Beech"}]))]
+        film = gf.banao(self.SLIP, lines)
+        self.assertIn("khul", gf._khel(self.SLIP, film, self.world, self.image)["manch"])
+        self.assertNotIn("khul", gf._khel(self.SLIP, film, self.world)["manch"])
+
+
 class TheSlip(unittest.TestCase):
     def slip(self, **more):
         slip = deepcopy(DOODH)
