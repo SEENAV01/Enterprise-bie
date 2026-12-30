@@ -8,6 +8,8 @@ and its diary (``saancha/ghatna``) code makes, for any subject:
   for what it has made. So "all of them" is no answer, and the reason is thought of before the run and not after it;
 - ``pakdo``: a part is shut and nobody says which. A wrong guess is not judged: its own world is run, and then the child is asked a question that he can answer
   from what he sees ("there it would have piled up here; here it is empty: is the fault before this place or after it?");
+- ``barabar``: in a cycle that gives something away in every round: how much may leave, so that it goes on? (``ghatna_barabar``);
+- ``jama``: in a cycle, where in the end every part stops: one is shut; where will it gather, and what will run out? (``ghatna_jama``);
 - after each, the ``kahani``: why one part stopped, as a string of events of the diary, each sentence with its own event ("PC ne ek electron le liya", "Isliye electron PC ke paas hi reh gaya",
   "Ab b6f agla electron kise de?"), and last what would have been, with the shut part opened again.
 
@@ -21,7 +23,7 @@ from pathlib import Path
 
 from . import aksar, dhaara_drishya as dd
 from . import dhaara_parchi as dp
-from . import ghatna_ginti, hisaab, jeeti
+from . import ghatna_barabar, ghatna_ginti, ghatna_jama, hisaab, jeeti
 from .saancha import ghatna
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -562,6 +564,9 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
     mixed = [f for f in runs if not any(all(state in v for v in ways[f]["haal"].values()) for state in HAAL)]      # nobody wins by one answer for all
     for f in sorted(mixed, key=lambda f: (f not in first, -len({tuple(v) for v in ways[f]["haal"].values()}), parts.index(f)))[:kitne]:
         kadam.append({"kism": "kaise", "band": f, "abhi": abhi(p, model, f, runs[f], ruka[f], sab, "bhara" if sum(k["kism"] == "kaise" for k in kadam) % 2 else "khaali")})
+    if len(kadam) == 1:                                              # a cycle: in the end every part stops, and what parts the shut worlds is where things gather and what runs out
+        asks = (ghatna_jama.kadam(p, model, f, runs[f], ruka[f], Bol(p, model)) for f in sorted(runs, key=lambda f: (f not in first, parts.index(f))))
+        kadam += [k for k in asks if k][:2]
     twins = _judwa(model, runs)
     hidden = [f for f in runs if ways[f]["kahani"] and not twins[f]]
     asked = {k.get("band") for k in kadam}
@@ -1005,6 +1010,9 @@ def banao(p: dict, *, kitne: int = KITNE) -> dict:
             raise KhelError(str(exc)) from exc
         kadam.insert(1, step)
         hands = {**hands, **more}
+    if (got := ghatna_barabar.kadam(p, model, Bol(p, model))):       # a cycle that gives something away: how much may leave, so that it goes on?
+        kadam.insert(1, got[0])
+        hands = {**hands, **got[1]}
     if not alive and (near := andar(p, model, ghatna.chalao(model, T=SAFAR))):
         kadam.insert(1, {"kism": "andar", "safar": near})
     blind = andhe(kadam)
