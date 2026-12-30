@@ -1389,6 +1389,49 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             self.assertIn("--resume", place2)                                     # as before when not asked
             self.assertNotIn("place_fresh", plain)
 
+    def _khel_ki(self, tmp, others):
+        """A film whose lines stand on its game's own world, but for ``others`` of them at its start."""
+        run_dir, n = self._script_run(tmp)
+        self._tags_run(tmp, n, lines=[
+            {"n": i, "kaam": ["dava"], "shape": "kram", "duniya": "Baandh" if i <= others else "Dhaara: Gaon", "cheezein": ["Paani"],
+             "kriya": "aana-jaana", "shabd": "x", "raasta": "upar → neeche", "badlaav": "", "dekhna": "paani neeche bahe", "kahin": "dropped"}
+            for i in range(1, n + 1)])
+        summary, said = self._run(tmp, tmp / "out")
+        self.assertIsNone(summary["error"], summary)
+        return n, summary, said, json.loads((tmp / "out" / "shots.json").read_text(encoding="utf-8"))
+
+    def test_a_film_its_game_already_shows_asks_only_for_what_is_left(self):
+        # job bi5-a (30 December 2026): one picture to ask for, and 24 calls to find out whose the other 20 lines were
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 1)
+            self.assertEqual([x.get("by") for x in shots], [None, "game"])
+            plan, place = said["cmds"][0][2], next(c for c in said["cmds"] if "Step 2 of 3" in c[2])
+            self.assertIn(f"already shows {n - 1} of them", plan)
+            self.assertIn('shot S1 (lines 1, world "Baandh")', plan)
+            self.assertIn("pictures.json", plan)
+            for gone in ("fixes.json: {", "read .claude/skills/bie-scene-planner/SKILL.md and the files it names", "film_check"):
+                self.assertNotIn(gone, plan)
+            self.assertLess(len(plan), len(vm_claude_film.PLAN_CHHAYA_CODE + vm_claude_film.PLAN_FORM_CODE))
+            self.assertNotIn("--resume", place)                                   # placing one picture needs nothing of the plan's session
+            self.assertIn("are the game's, not yours to read", place[2])
+            self.assertEqual(summary["khel_ka"], {"lines": n - 1, "pictures_left": 1})
+
+    def test_a_film_wholly_on_its_games_world_asks_for_words_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n, summary, said, shots = self._khel_ki(Path(tmp), 0)
+            plan = said["cmds"][0][2]
+            self.assertNotIn("pictures.json", plan)
+            for part in ("english.json", "voices.json"):
+                self.assertIn(part, plan)
+            self.assertFalse([c for c in said["cmds"] if "Step 2 of 3" in c[2]])  # there is no picture whose places could be read
+            self.assertEqual(summary["khel_ka"], {"lines": n, "pictures_left": 0})
+
+    def test_a_film_with_more_lines_elsewhere_is_planned_as_before(self):
+        shots = [{"id": "S1", "world": "a", "same_as": "", "lines": [1, 2, 3]}, {"id": "S2", "world": "Dhaara: b", "same_as": "", "lines": [4, 5], "by": "game"}]
+        self.assertEqual(vm_claude_film.baaki_kaam(shots), {})
+        self.assertEqual(vm_claude_film.baaki_kaam([x for x in shots if x["id"] == "S1"]), {})
+        self.assertEqual(vm_claude_film.baaki_kaam([dict(shots[0], lines=[1], by="cards"), shots[1]])["shots"], [])
+
     def test_the_job_field_place_fresh_is_for_a_claude_film(self):
         out = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code", place_fresh=True))
         self.assertIn("--place-fresh", codex_vm.argv(out, Path("/tmp/out"), python="py"))

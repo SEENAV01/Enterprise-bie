@@ -141,7 +141,7 @@ Step 1 of 3. Write, all inside {work}:
 """
 PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as and
-   without "by": "cards" (BIE's code draws those itself).
+   without "by": "cards" or "game" (BIE's code shows those itself).
    Prompts as the skill says (no text in a picture, generic people, a grid of four story frames where only heads move a
    little), and each prompt says where every name of its world in needs.json sits, in percent of the picture, each
    clearly apart and in view (a hidden name cannot be shown). Nothing stands in front of a thing a line moves (a pillar,
@@ -153,6 +153,30 @@ PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": ".
    only a line it lacks, and read it beside lines.md before anything else: it says plainly what each line means.
 4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.
 Reply in one line: the pictures and the lines you noted.
+"""
+# A film most of whose lines BIE's own game world already shows (bie/brain/dhaara_shot.py): the maker is asked only for what is left. Job bi5-a (30 December
+# 2026) had one picture to ask for and used the whole plan message: 24 calls and 2.6 million tokens of input, 17 of them looking up in BIE's code whether the
+# lines of the game's world were its to plan; its fixes for those lines could not reach them (what they show is worked out from the game's diary).
+PLAN_KHEL = """This job makes the film of {film} ({title}). Course: {course}. Language: {language}.{hold} Its {n} lines, in order, are in {work}/lines.md.
+BIE's code already shows {shown} of them: they are played on the world of the heading's own game, which was made, checked and played before this job
+(the shots with "by": "game" in {work}/shots.json: {games}). Nothing is asked of you for those shots: no picture, no fix, no check. Do not open
+dhaara.json, BIE's code or its docs to see how they are made.
+
+Step 1 of 3. {left}Write, inside {work}:
+"""
+PLAN_KHEL_PICTURE = """What is left is {shots}. {work}/needs.json says what the picture of each of their worlds must hold, and
+{work}/chhaya.json (only the rows of lines {lines}, and their world) what those lines show. Read, for how a picture is asked for, sections 2 and 5 of
+.claude/skills/bie-scene-planner/SKILL.md and one or two prompts of its references/golden-prompts.md that are nearest to yours; nothing else of the skill.
+"""
+PLAN_KHEL_FORM = """- pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"}}}}, one picture for each shot
+  that is left. No text in a picture; each prompt says where every name of its world in needs.json sits, in percent of the picture, each clearly apart
+  and in view; nothing stands in front of a thing a line moves.{no3d}
+"""
+PLAN_KHEL_WORDS = """- english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line of lines.md (the subtitle under the film).
+  When it is already there, the script's writer wrote it: keep it, add only a line it lacks.
+- voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line of lines.md.
+- plan.md: "none"; or, when reading a line shows you a science fault in the line itself, that line and why, in one sentence.
+Reply in one line.
 """
 MADE_OF = """
 WHAT THE THINGS OF THIS FILM ARE MADE OF (from the book, checked by BIE; also in {work}/banavat.json). Every picture that shows them keeps
@@ -203,9 +227,30 @@ map again as in step 2 (maps.json, flips.json); no further redraw. Reply in one 
 """
 
 
-def plan_task(fill: dict, chhaya: bool, form: str = "") -> str:
+KHEL_KA = "game"                 # shots.json, "by": the shot is played on the world of the heading's own game
+
+
+def baaki_kaam(shots: list) -> dict:
+    """What is left to a maker when the film has shots on its game's own world: {"games": their ids, "shown": how many lines they hold, "shots": the other shots that need
+    a picture}. Nothing when no shot is on a game's world, or when the others hold more lines than it does (the film is then planned as any other)."""
+    lines = lambda rows: sum(len(x.get("lines") or []) for x in rows)
+    games = [x for x in shots if x.get("by") == KHEL_KA]
+    others = [x for x in shots if x.get("by") != KHEL_KA]
+    if not games or lines(others) > lines(games):
+        return {}
+    return {"games": [x["id"] for x in games], "shown": lines(games), "lines": [n for x in others for n in x.get("lines") or []],
+            "shots": [x for x in others if not x.get("same_as") and x.get("by") != "cards"]}
+
+
+def plan_task(fill: dict, chhaya: bool, form: str = "", left: dict | None = None) -> str:
     """Step 1's message: the scene plan from the script, or, with a chhaya, the film from it (only the changes planned);
-    with form "code", only the pictures, the English and the voices (code writes the form)."""
+    with form "code", only the pictures, the English and the voices (code writes the form). ``left`` (``baaki_kaam``): the film's game shows
+    the rest already."""
+    if chhaya and form == "code" and left:
+        said = PLAN_KHEL_PICTURE.format(work=fill["work"], lines=", ".join(map(str, left["lines"])), shots="; ".join(
+            f"shot {x['id']} (lines {', '.join(map(str, x['lines']))}, world \"{x['world']}\")" for x in left["shots"])) if left["shots"] else ""
+        return (PLAN_KHEL + (PLAN_KHEL_FORM if said else "") + PLAN_KHEL_WORDS).format(
+            **{**fill, "left": said, "games": ", ".join(left["games"]), "shown": left["shown"]})
     if chhaya and form == "code":
         return (PLAN_HEAD + PLAN_CHHAYA_CODE + PLAN_FORM_CODE).format(**fill)
     if not chhaya:
@@ -856,6 +901,9 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     """Each picture drawn by Codex (``vm_image.run``) into ``folder``; grids split into their four frames. Returns the
     files made {picture id: [file names]} and the pictures that failed."""
     import grid_split
+    if not pictures:                                     # a film whose every shot is code's asks for none
+        folder.mkdir(parents=True, exist_ok=True)
+        return {"made": {}, "failed": []}
     if image_run is None:
         import vm_image
         image_run = vm_image.run
@@ -1420,6 +1468,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 gone = {chhaya_film.norm(x) for x in by_cards}
                 outline["worlds"] = {k: v for k, v in outline["worlds"].items() if chhaya_film.norm(k) not in gone}
                 outline["shots"] = [dict(x, by="cards") if chhaya_film.norm(x.get("world")) in gone else x for x in outline["shots"]]
+            from bie.brain import dhaara_shot
+            outline["shots"] = [dict(x, by=KHEL_KA) if str(x.get("world") or "").startswith(dhaara_shot.DUNIYA) else x for x in outline["shots"]]
             (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")
             (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
             summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
@@ -1551,6 +1601,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 
         summary["own_english"] = own_english(question, work)
+        left = baaki_kaam(json.loads((work / "shots.json").read_text(encoding="utf-8"))) if form == "code" and (work / "shots.json").exists() else {}
         if "plan" in done and form == "code" and brain == "claude" and not again:
             new = reworded(work, question)               # the script's words changed after the plan (rule S-21)
             if new:
@@ -1562,8 +1613,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if "plan" not in done:
             golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
                                                    for p in film_brain.golden_pictures(hold)]
-            task = plan_task(fill, bool(chhaya_from), form)
-            if made_of:                                  # told before a picture is asked for; the step that reads the places is not told
+            task = plan_task(fill, bool(chhaya_from), form, left)
+            if left:
+                summary["khel_ka"] = {"lines": left["shown"], "pictures_left": len(left["shots"])}
+                if not left["shots"]:                    # every other shot is code's too: no picture is asked for and none is read
+                    (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {}}), encoding="utf-8")
+                    (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {}}), encoding="utf-8")
+                    done.append("place")
+            if made_of and not (left and not left["shots"]):   # told before a picture is asked for; the step that reads the places is not told
                 task += MADE_OF.format(work=fill["work"], parts="\n".join(banavat.bolo(b) for b in made_of))
             lost = [x for x in reworded(work, question) if x["shabd"]] if carried and form == "code" else []
             if lost:                                     # the chhaya's word went with the old wording
@@ -1606,7 +1663,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             ruler(work)
         if "place" not in done:
             place_task = (PLACE_CODE if form == "code" else PLACE).format(**fill)
-            if getattr(args, "place_fresh", False) and brain == "claude" and session:
+            if left:                                      # the game's own pictures are read already (its world says where everything is)
+                place_task = place_task.replace("Look at every picture (read the image files).",
+                                                "Look at the picture of each world of needs.json (read the image files); the dhaara-<n> pictures are the game's, not yours to read.")
+            if (getattr(args, "place_fresh", False) or left) and brain == "claude" and session:
                 session = ""                                  # a new session for placing; its task says where the plan is
                 summary["place_fresh"] = True
                 place_task = PLACE_FRESH.format(**fill) + place_task
