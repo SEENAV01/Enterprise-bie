@@ -875,6 +875,14 @@ def ruke_jaanch(p: dict, model: dict) -> list:
         ok = {"badhta": b > a, "ghatta": b < a, "utna hi": abs(b - a) <= 1}[s["hota"]]
         if not ok:
             out.append(f"sach {i}: {key} should have {'grown' if s['hota'] == 'badhta' else 'fallen' if s['hota'] == 'ghatta' else 'stayed'} ({s['srot']}); it goes from {a} to {b}")
+    whole = run if long > 60 else ghatna.chalao(model, T=60.0)
+    did = {e["f"] for e in whole.kaam if e.get("f")}
+    for h in model["hisse"]:                                          # the world runs, and one that belongs to it does nothing: what is told of it later would be empty
+        if h["id"] not in did and not h.get("chalata"):
+            why = [w[1] for w in ghatna.ant_ki_wajah(whole, h["id"]) if len(w) > 1][:1]
+            eats = [g["naam"] for g in model["hisse"] if why and why[0] in g["leta"] and g is not h]
+            out.append(f"{h['naam']} does not work once in this slip's world" + (f": it waits for {why[0]}" if why else "") + (f", and {', '.join(eats)} takes it away before there is enough" if eats else "")
+                       + ". In a cycle, write what goes back and what leaves so that one round makes good what it has used")
     return out
 
 

@@ -109,7 +109,9 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
  "jagah": {{"<key>": {{"naam": "<on the screen>", "kahan": "<its name on the picture>", "roop": "<how it looks, in English>", "hai": {{"H⁺": 2}}, "seat": {{"e⁻": 4}}, "chhota": true}}}},
    where things are: hai is how many are drawn there at the start (0 for what only comes there), seat how many it can hold when it cannot hold any number, chhota for a small
    carrier; a place without kahan is not drawn (what goes away). All the seats together hold clearly less than the first store gives. A CYCLE that comes back to its start has no store:
-   what goes round stands in its places from the first (hai), more of it than any one place can hold, on different places; then a shut part jams it before and leaves it empty after, and there is something to ask. "par"?: true when one says "counter par" and
+   what goes round stands in its places from the first (hai), more of it than any one place can hold, on different places; then a shut part jams it before and leaves it empty after, and there is something to ask. When something leaves the
+   cycle or comes into it in every round, write the turns so that one round makes good what it has used (five grains sown, six come up: five kept as seed, one sold): code works out from them whose how much
+   is, and sends the slip back when a part of the cycle would never get its share. "par"?: true when one says "counter par" and
    not "mein"; "tirchha"? the name before mein, se and ka when more of it bends than its " ka " ("Dukaan ka store" is bent by code), "ling"? for a place and a part too.
  "hisse": [{{"naam", "kahan", "roop", "leta": {{"H₂O@lumen": 2}}, "deta": {{"H⁺@lumen": 4}}, "kab"?: {{"kya": "Ca²⁺@cell", "se": ">", "itna": 5}}, "kam_zyada"?: "<why the turn does not balance>", "srot"}}],
    three to seven parts, each a THING that does the work (a protein, a carrier, a person), never an arrow or a step of the book's figure, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only

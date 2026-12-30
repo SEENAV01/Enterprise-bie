@@ -43,6 +43,7 @@ DIKHE = 12                                      # as many of a kind are kept whe
 CHUP = 9.0                                      # s with nothing new: the world has come to rest
 WARM = 9.0                                      # s that the world runs whole before a part of it is shut
 CHALTE = 45.0                                   # and where carts go to and fro: by then the first ones have been to the end and back
+BAARI = 6.0                                     # s for which one who has had his share leaves what is there to another who needs more of it at once (less than CHUP: the last ones are not left lying)
 SABSE = 400.0                                   # s: no run is longer
 
 
@@ -94,7 +95,8 @@ def se_parchi(p: dict) -> dict:
     for row, h in zip(hisse, p["hisse"]):
         if h.get("chalata"):
             row["chalata"] = [by[n] for n in h["chalata"] if n in by]
-    even = _barabar(hisse, jagah)
+    even, share = _barabar(hisse, jagah), _baant(hisse)
+    even.update({f: float(n) for f, n in share.items()})
     top, late = max(even.values(), default=1.0), _peeche(hisse, jagah)
     for row in hisse:
         row["der"] = round(min(DER[1], max(DER[0], TURN * top / even[row["id"]] * DHEERE ** late[row["id"]])) / DT) * DT if row["id"] in even else TURN
@@ -106,7 +108,72 @@ def se_parchi(p: dict) -> dict:
                 c = g["gaadi"]
                 c["chal"] = max(c["chal"], round(0.5 * (0.92 * c["kitni"] * c["bhaar"] * row["der"] / max(row["leta"].values()) - 2 * c["laad"] * c["bhaar"]), 1))
                 c["aage"] = round(min(AAGE[1], max(AAGE[0], 0.5 * c["chal"])), 2)
-    return {"schema": SCHEMA, "samay": "chosen", "jagah": jagah, "hisse": hisse}
+    model = {"schema": SCHEMA, "samay": "chosen", "jagah": jagah, "hisse": hisse}
+    if share:                                                         # a round that goes back to its start is long: nothing is shut before every part of it has been seen at its work
+        whole = chalao(model, T=60.0)
+        first = [next((e["t1"] for e in whole.kaam if e["k"] == "kaam" and e["f"] == f and e["t1"] is not None), 0.0) for f in share]
+        if max(first) + 1.0 > WARM:
+            model["warm"] = round(max(first) + 1.0, 2)
+    return model
+
+
+def _baant(hisse: list) -> dict:
+    """Where two parts take one thing from one place, how much of it is whose? What a cycle needs to go on says it: of six trioses five must go back or the next round is smaller, so one may leave. {part:
+    its turns in one round of the whole}, for each such web of parts in which everything that is made is taken again and only one way to share does that; and on each part that shares: ``baant`` {key: [the
+    others who take there]}, ``baari`` its turns in a round. (Our own Calvin cycle, 30 December 2026: who took one at a time took them all, the five never gathered, and no check saw that a part of the
+    cycle had not worked once.) Where nothing goes round, or it can be shared in more than one way, who comes first is served first, as before."""
+    work = {h["id"]: h for h in hisse if h["leta"] and h["deta"]}
+    inner = sorted({k for h in work.values() for k in h["deta"]} & {k for h in work.values() for k in h["leta"]})
+    web, out = {f: {f} for f in work}, {}
+    for k in inner:
+        one = set().union(*(web[f] for f, h in work.items() if k in h["leta"] or k in h["deta"]))
+        for f in one:
+            web[f] = one
+    for one in {id(w): w for w in web.values()}.values():
+        ids = [f for f in work if f in one]
+        both = {k: who for k in inner if len(who := [f for f in ids if k in work[f]["leta"]]) > 1}
+        if not both or any(work[f].get("gaadi") for f in ids):
+            continue
+        turns = _ek_hal([[work[f]["deta"].get(k, 0) - work[f]["leta"].get(k, 0) for f in ids] for k in inner if any(k in work[f]["leta"] or k in work[f]["deta"] for f in ids)])
+        if turns is None or max(turns) > 40:
+            continue
+        out.update(zip(ids, turns))
+        for k, who in both.items():
+            for f in who:
+                work[f].setdefault("baant", {})[k] = [g for g in who if g != f]
+        for f, n in zip(ids, turns):
+            if work[f].get("baant"):
+                work[f]["baari"] = n
+    return out
+
+
+def _ek_hal(rows: list) -> list | None:
+    """The one way, in smallest whole numbers, in which every row comes to nothing with every number above nothing; None when there is none, or more than one."""
+    from fractions import Fraction
+    from math import gcd, lcm
+    m, n, lead = [[Fraction(x) for x in r] for r in rows], len(rows[0]), []
+    for c in range(n):
+        at = next((r for r in range(len(lead), len(m)) if m[r][c]), None)
+        if at is None:
+            continue
+        r = len(lead)
+        m[r], m[at] = m[at], m[r]
+        m[r] = [x / m[r][c] for x in m[r]]
+        for q in range(len(m)):
+            if q != r and m[q][c]:
+                m[q] = [x - m[q][c] * y for x, y in zip(m[q], m[r])]
+        lead.append(c)
+    loose = [c for c in range(n) if c not in lead]
+    if len(loose) != 1:
+        return None
+    x = [Fraction(0)] * n
+    x[loose[0]] = Fraction(1)
+    for r, c in enumerate(lead):
+        x[c] = -m[r][loose[0]]
+    if min(x) <= 0:
+        return None
+    whole = [int(v * lcm(*(v.denominator for v in x))) for v in x]
+    return [v // gcd(*whole) for v in whole]
 
 
 def _barabar(hisse: list, jagah: dict) -> dict:
@@ -168,14 +235,16 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     the world to be at rest."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     if band_se is None:
-        band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else WARM
+        band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else model.get("warm", WARM)
     out.band, out.band_se, out.kholo, out.haath = band, band_se, kholo, list(haath) if isinstance(haath, list) else [haath] if haath else []
     chhua = [(tick(h["t"] + 0.6 * n), h["kya"], "@".join(_todo(h["key"]))) for h in (haath if isinstance(haath, list) else [haath] if haath else []) for n in range(h.get("kitne", 1))]
     jagah, parts = model["jagah"], model["hisse"]
     slots = {}                                                       # {key: {slot: its number}}: what stands where
     kept = {}                                                        # {key: slots promised to one that is coming}
     coming, number = [], [0]
+    nayi, bari = {}, {h["id"]: 0 for h in parts}                     # when the last one came to a place; how many turns each has begun
     used = {k for h in parts for k in h["leta"]}
+    by = {h["id"]: h for h in parts}
     slow = lambda h, s: s * float((tez or {}).get(h["id"], 1.0))
 
     def naya(thing):
@@ -209,6 +278,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
         kept[key].discard(n)
         slots[key][n] = nag
         out.kul[key] = out.kul.get(key, 0) + 1
+        nayi[key] = i
         if key not in used and _todo(key)[0] not in jagah[_todo(key)[1]]["seat"] and len(slots[key]) > DIKHE:       # used up where it came to
             old = min(slots[key], key=lambda s: slots[key][s])
             out.kaam.append({"k": "kharch", "t0": i * DT, "t1": i * DT + 0.8, "nag": slots[key].pop(old), "key": key, "slot": old})
@@ -246,6 +316,15 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             if row[1] is None and row[3] == who:
                 row[1] = i * DT
 
+    def ruk_jao(h, i):
+        """Is this one ahead of its share of what another takes there too, and that one waits for nothing but it? Then it leaves it, as long as new ones come."""
+        for k, others in h["baant"].items():
+            for g in (by[n] for n in others):
+                if bari[h["id"]] * g["baari"] > bari[g["id"]] * h["baari"] and g["id"] not in busy and not shut(g["id"], i) and khula(g) and i - nayi.get(k, 0) < tick(BAARI) \
+                        and all(len(slots.get(q, {})) >= n for q, n in g["leta"].items() if q != k) and all(free(q) is None or free(q) + (g["leta"].get(q) or 0) >= 1 for q in g["deta"]):
+                    return nayi.get(k, 0) + tick(BAARI)
+        return None
+
     def khula(h):
         gate = h.get("kab")
         if not gate:
@@ -262,7 +341,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     shut = lambda f, i: f == band and i * DT >= band_se and (kholo is None or i * DT < kholo)
 
     while i <= limit:
-        moved = False
+        moved, rukna = False, []
         for _, kya, key in [h for h in chhua if h[0] == i]:
             if kya == "do":
                 n, nag = slot(key), naya(_todo(key)[0])
@@ -335,6 +414,10 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                 rok(f, i, why)
                 continue
             chalu(f, i)
+            if h.get("baant") and (till := ruk_jao(h, i)):
+                rukna.append(till)
+                continue
+            bari[f] += 1
             took = [(*uthao(k, i), k) for k, n in h["leta"].items() for _ in range(n)]
             left = [[nag, k, n] for nag, n, k in took]
             whole, hands = tick(slow(h, h["der"])), []
@@ -359,7 +442,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             break
         i += 1
         if not moved:                                                # nothing can change before the next thing falls due: go there at once
-            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *[h[0] for h in chhua]]
+            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *[h[0] for h in chhua], *rukna]
             for now in busy.values():
                 due += [r[0] + now["der"] for r in now["haath"]] + [now["till"] + now["der"]] if "jama" not in now else []
             due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c] + [t for row in lines.values() for t in row["khaali"].values()]
