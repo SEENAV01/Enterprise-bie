@@ -1,0 +1,197 @@
+"""A heading's pictures, ordered once for all its films (bie/brain/chitra_suchi.py): gathered over the films, asked for once, drawn and placed in the step that draws the games' pictures. The writer, the painter and the eyes are plain
+objects here; the worlds are a mill and a kitchen, of no chapter."""
+import json
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (str(ROOT), str(ROOT / "tools")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import vm_claude_tags  # noqa: E402
+import vm_khel_tasveer as vk  # noqa: E402
+from bie.brain import chitra_suchi as cs  # noqa: E402
+
+
+def form(film, rows, scales=None):
+    """A film's form: rows of (world, things, what happens, the way)."""
+    worlds = list(dict.fromkeys(r[0] for r in rows))
+    return {"schema": "bie.line-tags/1", "film": film, "vastu_kosh": [{"naam": "Paani", "asli_shakal": "running water", "rang": "clear blue"}, {"naam": "Pahiya", "asli_shakal": "a wooden mill wheel", "rang": "brown"}],
+            "duniya": [{"naam": w, "scale": (scales or {}).get(w, "roz"), "jagahen": [], "misaal_ka_mel": ""} for w in worlds],
+            "lines": [{"n": n, "kaam": ["dava"], "shape": "kram", "duniya": w, "cheezein": things, "kriya": kriya, "shabd": "x", "raasta": way, "badlaav": "", "dekhna": "dikhe"} for n, (w, things, kriya, way) in enumerate(rows, 1)]}
+
+
+ONE = form("f1", [("Chakki", ["Paani"], "aana-jaana", "nehar → pahiya"), ("Rasoi", ["Paani"], "aana-jaana", "matka → gilaas"), ("Hisaab", ["Paani"], "ginti", "")], {"Hisaab": "abstract"})
+TWO = form("f2", [("Chakki", ["Paani"], "aana-jaana", "pahiya → khet"), ("Dhaara: Gaon", ["Paani"], "aana-jaana", "a → b")])
+LINES = {"f1": [{"roman": "Nehar ka paani pahiye par aata hai."}, {"roman": "Matke se gilaas mein."}, {"roman": "Teen gilaas."}], "f2": [{"roman": "Phir paani khet mein jaata hai."}, {"roman": "Gaon chala."}]}
+LAMBA = "A photoreal photograph of a small village mill at soft morning light, seen from the side, the canal on the left at 15 % across and 60 % down, the wheel in the middle, the field on the right, each clearly apart and whole in view"
+
+
+def order(of, bie_ke=("Paani",), **more):
+    """A full answer for a world: every name of its list told where it is, but for those that BIE draws itself."""
+    names = [x for x in dict.fromkeys([*want()[of]["names"], *want()[of]["parts"]]) if x not in bie_ke]
+    return {"world": of, "prompt": LAMBA, "kahan": {n: "the thing in the middle" for n in names}, "bie_ke": list(bie_ke), **more}
+
+
+def want():
+    return cs.maang({"f1": (ONE, LINES["f1"]), "f2": (TWO, LINES["f2"])})
+
+
+class TheList(unittest.TestCase):
+    def test_a_world_of_two_films_is_one_picture_with_what_both_need(self):
+        got = want()
+        self.assertEqual(sorted(got), ["Chakki", "Rasoi"])                        # not the counting world, not the game's own
+        self.assertEqual(got["Chakki"]["films"], ["f1", "f2"])
+        self.assertLessEqual({"nehar", "pahiya", "khet"}, set(got["Chakki"]["names"]))
+        self.assertEqual(len(got["Chakki"]["names"]), len(set(got["Chakki"]["names"])))
+        self.assertEqual(got["Chakki"]["bol"], [LINES["f1"][0]["roman"], LINES["f2"][0]["roman"]])
+        said = cs.poochho(got, ONE["vastu_kosh"], "Chakki", "/w", ["Pahiya (book, figure 2):", "- dhuri lies inside pahiya"])
+        self.assertIn("the 2 worlds of it that need a picture", said)
+        self.assertIn("- Chakki\n  holds: nehar", said)
+        self.assertIn("- dhuri lies inside pahiya", said)
+        self.assertNotIn("Hisaab", said)
+        self.assertNotIn("WHAT THEY ARE MADE OF", cs.poochho(got, [], "Chakki", "/w"))
+
+    def test_the_answer_is_read_against_the_list(self):
+        got = want()
+        out, bad = cs.parkho({"pictures": [order("Chakki", world="chakki"), order("Rasoi", prompt="a kitchen"), {"world": "Jungle", "prompt": LAMBA}, order("Chakki")]}, got)
+        self.assertEqual([p["id"] for p in out["pictures"]], ["ghar-chakki"])
+        self.assertEqual(out["pictures"][0]["films"], ["f1", "f2"])
+        self.assertEqual(sorted(b.split(":")[0] for b in bad), ["Chakki", "Jungle", "Rasoi"])
+        out, bad = cs.parkho({"pictures": [order("Chakki"), {"world": "Rasoi", "nahi": "only a sum"}]}, got)
+        self.assertEqual((bad, out["nahi"]), ([], {"Rasoi": "only a sum"}))
+        self.assertEqual(cs.parkho("nothing", got)[1], ["Chakki: not ordered", "Rasoi: not ordered"])
+
+    def test_each_name_is_in_the_picture_or_bies_own(self):
+        # the lists of 11.7.2 held "more", "less", a question mark and every small molecule beside what a picture can hold (31 December 2026)
+        got = {"Chakki": want()["Chakki"]}
+        out, bad = cs.parkho({"pictures": [order("Chakki")]}, got)
+        picture = out["pictures"][0]
+        self.assertEqual((bad, picture["bie_ke"]), ([], ["Paani"]))
+        self.assertNotIn("Paani", picture["need"]["names"])
+        self.assertEqual(picture["need"]["kahan"]["nehar"], "the thing in the middle")
+        out, bad = cs.parkho({"pictures": [order("Chakki", bie_ke=())]}, got)
+        self.assertEqual(bad, [])
+        out, bad = cs.parkho({"pictures": [order("Chakki", kahan={"nehar": "the canal"})]}, got)
+        self.assertIn("in neither of its two lists: pahiya", bad[0])
+        out, bad = cs.parkho({"pictures": [order("Chakki", kahan={})]}, got)
+        self.assertEqual(out["pictures"], [])                                       # a picture of nothing that the lines speak of
+
+    def test_two_worlds_never_share_a_picture_name(self):
+        self.assertEqual(cs.pid("CO₂ ki dukaan"), "ghar-co2-ki-dukaan")
+        self.assertEqual(cs.pid("CO2 ki dukaan", {"ghar-co2-ki-dukaan"}), "ghar-co2-ki-dukaan-2")
+        self.assertEqual(cs.pid("चक्की"), "ghar-chitra")
+
+    def test_a_film_takes_only_a_picture_that_holds_all_it_names(self):
+        suchi = {"pictures": [{"id": "ghar-chakki", "world": "Chakki", "prompt": "p"}, {"id": "ghar-rasoi", "world": "Rasoi", "prompt": "q"}]}
+        maps = {"worlds": {"Chakki": {"picture": "ghar-chakki", "at": {"Nehar": [1, 2], "pahiya": [3, 4]}}}}
+        shots = [{"id": "S1", "world": "Chakki", "same_as": ""}, {"id": "S2", "world": "Rasoi", "same_as": ""}, {"id": "S3", "world": "Chakki", "same_as": "S1"}]
+        got = cs.film_ke(suchi, maps, shots, {"Chakki": {"names": ["nehar"]}, "Rasoi": {"names": []}, "Jungle": {"names": []}})
+        self.assertEqual((got["shots"], sorted(got["worlds"])), ({"S1": "ghar-chakki"}, ["Chakki"]))
+        self.assertIn("not drawn", got["baaki"]["Rasoi"])
+        self.assertIn("not ordered", got["baaki"]["Jungle"])
+        got = cs.film_ke(suchi, maps, shots, {"Chakki": {"names": ["nehar", "khet"]}})
+        self.assertEqual((got["pictures"], got["shots"]), ([], {}))
+        suchi["pictures"][0]["bie_ke"] = ["khet"]                                   # a name that BIE draws itself is no reason
+        self.assertEqual(cs.film_ke(suchi, maps, shots, {"Chakki": {"names": ["nehar", "khet"]}})["baaki"], {})
+        suchi["pictures"][0]["bie_ke"] = []
+        got = cs.film_ke(suchi, maps, shots, {"Chakki": {"names": ["nehar", "khet"]}})
+        self.assertIn("khet", got["baaki"]["Chakki"])                              # its script was changed after the pictures: asked for afresh
+
+
+class TheWriterIsAskedOnce(unittest.TestCase):
+    def ask(self, answers):
+        self.told = []
+
+        def ask(task, sitting):
+            self.told.append((task, sitting))
+            (self.work / "chitra.json").write_text(json.dumps(answers.pop(0)), encoding="utf-8")
+            return "one", {}
+        return ask
+
+    def go(self, answers, before=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.work = Path(tmp)
+            (self.work / "banavat.json").write_text("{}", encoding="utf-8")
+            questions = [{"id": k, "teacher_lines": v} for k, v in LINES.items()]
+            out = vm_claude_tags.chitra_kaam(self.ask(answers), self.work, "Chakki", questions, {"f1": ONE, "f2": TWO}, {}, "", before or {})
+            path = self.work / "chitra.json"
+            return out, json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    def test_one_question_for_all_the_films_and_one_more_for_what_is_wrong(self):
+        good = {"pictures": [order("Chakki"), order("Rasoi")]}
+        out, suchi = self.go([{"pictures": good["pictures"][:1]}, good])
+        self.assertEqual((out["worlds"], out["asked"], out["calls"], out["pictures"]), (2, 2, 2, 2))
+        self.assertIn("Rasoi: not ordered", self.told[1][0])
+        self.assertEqual(self.told[1][1], "one")                                    # in the same sitting
+        self.assertNotIn("baaki", out)
+        # the same form again: nothing new to order, nobody is asked
+        out, again = self.go([], before=suchi)
+        self.assertEqual((out["calls"], out["kept"], again["pictures"]), (0, 2, suchi["pictures"]))
+
+    def test_what_is_still_wrong_is_told_and_the_rest_stands(self):
+        half = {"pictures": [order("Chakki")]}
+        out, suchi = self.go([half, half])
+        self.assertEqual(([p["world"] for p in suchi["pictures"]], out["baaki"]), (["Chakki"], ["Rasoi: not ordered"]))
+
+
+class Painter:
+    """Draws plain grounds, and sees every name but those of ``blind`` (the first time only)."""
+    def __init__(self, blind=()):
+        self.blind, self.orders, self.asked = list(blind), [], 0
+
+    def generate_image(self, prompt, target, reference=None):
+        self.orders.append(prompt)
+        Image.new("RGB", (320, 180), (190, 180, 160)).save(target)
+
+    def chat(self, *, model, messages, schema=None):
+        self.asked += 1
+        names = [x[2:] for x in messages[0]["content"][0]["text"].splitlines() if x.startswith("- ")]
+        gone = self.blind.pop(0) if self.blind else "nobody"
+        return {"content": json.dumps({"kind": "photo", "places": [{"name": n, "seen": not n.startswith(gone), "ordered": True, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)], "parts": [], "people": [], "levels": [], "flow": [],
+                                       "clear": [{"x": 50, "y": 10}], "wrong": ""})}
+
+
+class DrawnOnce(unittest.TestCase):
+    def test_drawn_and_placed_once_the_wrong_one_again_and_the_good_one_kept(self):
+        suchi, bad = cs.parkho({"pictures": [order("Chakki"), order("Rasoi")]}, want())
+        self.assertEqual(bad, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out, more = (Path(tmp) / x for x in ("run", "out", "more"))
+            for f in (run, out, more):
+                f.mkdir()
+            (run / "chitra.json").write_text(json.dumps(suchi), encoding="utf-8")
+            painter, summary = Painter(["pahiya"]), {}
+            vk.run(types.SimpleNamespace(from_run=str(run), course=""), painter, "m", out, summary)          # no game wants a picture: the films' do
+            self.assertEqual((summary["status"], summary["chitra"]["drawn"], summary["chitra"]["baaki"]), ("ok", 3, {}))
+            self.assertIn("COULD NOT BE USED: pahiya: not found", painter.orders[1])
+            maps = json.loads((out / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"]
+            self.assertEqual(sorted(maps), ["Chakki", "Rasoi"])
+            self.assertEqual(maps["Chakki"]["picture"], "ghar-chakki")
+            self.assertEqual(sorted(p.name for p in (out / "chitra").iterdir()), ["ghar-chakki.jpg", "ghar-rasoi.jpg"])
+            painter, summary = Painter(), {}
+            vk.run(types.SimpleNamespace(from_run=str(out), course=""), painter, "m", more, summary)         # the next run of this step, from that one
+            self.assertEqual((summary["chitra"]["kept"], painter.orders, painter.asked), (2, [], 0))
+            self.assertTrue((more / "chitra" / "ghar-rasoi.jpg").exists())
+
+    def test_a_picture_that_never_comes_right_is_left_to_the_film(self):
+        suchi = cs.parkho({"pictures": [order("Rasoi")]}, {"Rasoi": want()["Rasoi"]})[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out = Path(tmp) / "run", Path(tmp) / "out"
+            run.mkdir()
+            out.mkdir()
+            (run / "chitra.json").write_text(json.dumps(suchi), encoding="utf-8")
+            summary = {}
+            vk.run(types.SimpleNamespace(from_run=str(run), course=""), Painter(["matka", "matka"]), "m", out, summary)
+            self.assertEqual(summary["status"], "needs_fix")
+            self.assertIn("matka", summary["chitra"]["baaki"]["Rasoi"])
+            self.assertEqual(json.loads((out / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"], {})
+
+
+if __name__ == "__main__":
+    unittest.main()

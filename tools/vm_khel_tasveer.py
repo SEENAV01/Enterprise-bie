@@ -95,6 +95,54 @@ def aage(source: str, out: Path, summary: dict) -> None:
         summary["films"] = films
 
 
+def chitra(source: str, client, model: str, out: Path, summary: dict, course: str = "") -> dict | None:
+    """The heading's own pictures (``chitra.json``: bie/brain/chitra_suchi.py), drawn once for all its films, and where everything is in each, by one look (``ek_nazar``): ``chitra/<id>.jpg`` and ``chitra-maps.json``, which a film job
+    reads instead of asking for its own. A picture in which something is missing or wrong is drawn once more with the reason; one that an earlier run of this step has drawn and placed is kept as it is. None when nothing is ordered."""
+    import ek_nazar
+    import vm_studio
+    from PIL import Image
+    from bie.brain import rang_kunji
+    from vm_claude_film import JPEG_QUALITY, science_look
+    suchi = vm_studio.maybe_json(source, "chitra.json") or {}
+    if not suchi.get("pictures"):
+        return None
+    before, folder = (vm_studio.maybe_json(source, "chitra-maps.json") or {}).get("worlds") or {}, out / "chitra"
+    folder.mkdir(parents=True, exist_ok=True)
+    book = rang_kunji.book_of(course)
+    key = rang_kunji.book_key(book) if book else {}
+    worlds, said = {}, {"ordered": len(suchi["pictures"]), "kept": 0, "drawn": 0, "baaki": {}}
+    for p in suchi["pictures"]:
+        world, target = p["world"], folder / f"{p['id']}.jpg"
+        if before.get(world, {}).get("picture") == p["id"]:
+            try:
+                target.write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
+                worlds[world] = before[world]
+                said["kept"] += 1
+                continue
+            except Exception:                            # its picture is not there: drawn again
+                pass
+        order, bad = science_look(rang_kunji.fix_prompt(p["prompt"], key)[0] if key else p["prompt"]), []
+        try:
+            for baar in range(2):
+                png = folder / f"{p['id']}.png"
+                vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(bad)[:600]) if bad else ""), png)
+                said["drawn"] += 1
+                Image.open(png).convert("RGB").save(target, "JPEG", quality=JPEG_QUALITY)
+                png.unlink()
+                found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
+                if not bad:
+                    worlds[world] = found
+                    break
+        except Exception as exc:                         # one picture that does not come keeps nobody waiting
+            bad = [f"{type(exc).__name__}: {str(exc)[:160]}"]
+        if bad:
+            said["baaki"][world] = "; ".join(bad)[:300]
+        needs = {q["world"]: q["need"] for q in suchi["pictures"]}
+        (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], worlds)} for w, m in worlds.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")      # after each: a job that is cut off leaves what it has made
+    summary["chitra"] = said
+    return said
+
+
 def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> None:
     import vm_studio
     source, pictures, at_path = out / "slips", out / "pictures", out / "at.json"
@@ -113,6 +161,10 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
                 continue
     aage(args.from_run, out, summary)
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
+    drawn_for_films = chitra(args.from_run, client, model, out, summary, getattr(args, "course", "") or "")
+    if not slips and not persons and drawn_for_films is not None:
+        summary.update(status="ok" if not drawn_for_films["baaki"] else "needs_fix", slips=0, bane=0, pictures=drawn_for_films["drawn"], problems=[f"{w}: {why}" for w, why in drawn_for_films["baaki"].items()], model=model)
+        return
     if not slips and not persons:
         raise RuntimeError("the run has no slip that asks for a picture (khel-dhaara.json, khel-jaal.json, khel-pehchaan.json, khel-sharir.json)")
     if look is None:

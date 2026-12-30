@@ -190,6 +190,15 @@ class FilmDid(unittest.TestCase):
 
 
 class Stage(unittest.TestCase):
+    def setUp(self):
+        from unittest import mock
+        quiet = mock.patch.object(vm_claude_tags, "shabd_kaam", return_value={})      # the voice's words are asked after the form (tests/test_bolo_kosh.py): these tests count the form's calls
+        self.shabd = quiet.start()
+        self.addCleanup(quiet.stop)
+        plain = mock.patch.object(vm_claude_tags, "chitra_kaam", return_value={})     # and the films' pictures (tests/test_chitra_suchi.py)
+        self.chitra = plain.start()
+        self.addCleanup(plain.stop)
+
     def test_the_job_form(self):
         good = {"job": codex_vm.JOB_SCHEMA, "id": "tg1-tags-1163a", "section": "studio", "stage": "tags",
                 "maker": "claude", "from_run": "https://example.org/run", "videos": "h11-6-3a"}
@@ -302,6 +311,7 @@ class Stage(unittest.TestCase):
             summary, calls, cmds, out = self._made(tmp)
             self.assertEqual(summary["status"], "ok", summary.get("error"))
             self.assertEqual(summary["rounds"], 2)
+            self.assertEqual((self.shabd.call_count, summary["shabd"]), (1, {}))      # and once, when the form is right, what the voice and the subtitles want
             self.assertIn("samjhaana", calls[0])                          # the lists are in the message
             self.assertIn("do not look for other files", calls[0])
             # job ch3 (6 December 2026): six films at once put Mitchell's story in one world and showed "the experiments

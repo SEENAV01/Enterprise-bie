@@ -491,7 +491,6 @@ passed scripts reused, only v9 again. 5.2 minutes, Gemini ₹6.87 (cap ₹50).
 Status: the scripts are IMPLEMENTED BIE output (passed BIE's code checks and its independent checker); nothing is ACCEPTED
 until Navin's teaching-quality verdict.
 
-
 ## Entry 7 · Navin's verdict on the scripts → the teaching soul (Task 045d), 24 October 2026
 
 **Run:** the tissue chapter's finished script step (job 3 and its resumes, `vm-t045c-tissue-lesson-v9-brain-lesson`,
@@ -803,7 +802,6 @@ unmerged; Part C stays stopped.
   lighting and depth, detail, scientific correctness, overall class), saved with its reasons; advice only, Navin's eye decides.
 
 Measured effect: in the one-shot report (look scores per route, render seconds per frame, ₹), then Navin's verdict.
-
 
 ## Entry 14 · Task 046 one-shot test: one shot, two routes, 26 October 2026
 
@@ -2261,7 +2259,6 @@ director run.
   (2 rounds each), physics 157k tokens, chemistry 95k tokens, ₹0. The task044 lane 381 tests and the document
   intelligence suite 96 tests pass.
 
-
 ## Entry · Navin's verdict on the first Photosynthesis films, and living films, 20 November 2026
 
 - **Run:** Navin watched the three VM films of `studio-photosynthesis-films1` (q03, q14, q19) and the biology PYQ re-run
@@ -2398,7 +2395,6 @@ director run.
   (before 8), shot numbers on screen none (before 6 buttons), ₹0 both. The repeated "shown but not spoken" labels are
   the next first-try loss to move from AI to code (for example, the player could speak-check a label against the
   sentence before the maker writes it, or the maker could be shown the rule with the kit tags it uses).
-
 
 ## Entry · the Q14 remake with labels placed by looking, 20 November 2026
 
@@ -2794,7 +2790,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   pages show summary, exercises and checkpoints. IMPLEMENTED (`tests/test_studio_script.py`). Measured after the final
   round, which waits for Navin's teacher videos, their transcripts and his Gemini notes.
 
-
 ## Entry · Four Chapter 11 teachers, studied in full: how the script and naksha teach, 22 November 2026
 
 - **Input (private, never in the repo):** Navin's four YouTube teacher videos of NCERT Chapter 11 (10.5 hours, 1,15,679
@@ -3000,7 +2995,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on the ATP top-view demo picture with six parts: model load 3.7 s, 4.3 s for the picture, all six cut
   (areas 0.3–5.5 %, SAM scores 0.77–0.97); the act engine played four sentences in Chromium without errors. Offline tests
   21 new; every passed film still passes. Quality, first-try pass rate and rounds wait for the first VM run with parts.
-
 
 ## Entry · The first moving-parts runs and the two 11.6.3b films, 23 November 2026
 
@@ -3563,7 +3557,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured before:** no Claude job had run on the VM. **After:** the first copy's test (does it answer from the chat's
   memory; its tokens beside the 320k this chat held), then c3 (11.7.2): BIE's problems, voice measures, minutes, the
   plan usage it took, and Navin's reading beside the gold standard.
-
 
 ## Entry · BIE's packet for the Claude writer, and `--needs`, 27 November 2026
 
@@ -7294,7 +7287,6 @@ Research record (register form, in proportion).
   (Chapter 12, both writers, blind); a test mode that withholds the heading's earlier version is to be built before any
   further rewrite test.
 
-
 ## 20 December 2026: a later heading's terms are judged by the book's own text (PR `writer-check-later-terms`)
 
 - **Problem.** In the Chapter 12 writer test (six jobs, three headings written alone from a blank script), both writers'
@@ -7823,7 +7815,6 @@ verdict on the page "Amino acid ka hissa".
 - **Limits:** one heading, a practice one; no film, game or notes has used this model yet, so it stays IMPLEMENTED with
   one live run.
 
-
 ## 24 December 2026: Physics Chapter 2 begins; two writers on 2.1, blind (research register)
 
 - **Problem:** the first chapter of the chapter-by-chapter way (Navin, 09:57 and 13:57) is Physics, Motion in a Straight
@@ -8017,7 +8008,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on the four films' forms 3, 0, 2 and 1 lines. The larger gap was on the screen, not in the form (parts
   the form moved stood still when their cut failed); that is the 2D stage's work (moving things drawn by code).
 
-
 ## 26 December 2026, night: the photo-look manch (NIYAM PH-3), what each run taught
 
 - **Runs:** picture jobs manch-k6-a, -b, -c, -d (plate and trains), manch-pul-a (bridge span), manch-sadak-a, -b (road,
@@ -8063,7 +8053,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on job ph13d's own inputs through BIE's code form: gaps 34 → 1, BIE's film problems 17 → 0; the film
   suites and the passed-output suites pass.
 - **Not proved yet:** the fixed film made again on the VM; Navin's verdict on the manch's look.
-
 
 ## 26 December 2026, morning: BIE's own gati models, and what jobs ph16 and ph17 taught
 
@@ -9354,6 +9343,37 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Tried with three things of ours** (a bicycle bell, an eye, a stone arch): looks and cuts right in all three; opened as written in none (every shape but an upright turned one is a box to it, and the bell's hollow dome "struck" the box of a cog inside it), while the screen said that all parts were apart. Of ten faults of meaning (a nut in the air, a cell ten times too large) it named none; of five of form, five.
 - **Navin has it as: half passed.** None of its code is in BIE. **Taken as a way:** which two to four views of a picture answer all that is asked, chosen by counting what is seen; two moments side by side; a cut drawing from measures.
 - **Found in BIE by it:** the film's player, the notes and the games draw a new frame at every tick even when nothing moves. On a phone that is heat for nothing. To be closed.
+
+## 31 December 2026, 01:00 · A heading's pictures, ordered once for all its films (`chitra_suchi`)
+
+- **Counted first:** the five films of 11.7.2 stand in 21 worlds and use them 39 times; the shop is in all five. Each film ordered its own, so that is 39 pictures, and the shop another shop every time.
+- **Built:** when a heading's form is written, code gathers what each world must hold over all its films and its writer orders each picture once: 16 for 11.7.2, the other five being counts and games that BIE draws itself. The step that draws the games' pictures draws these too, finds where everything stands in each by one look, draws a wrong one once more with the reason, and keeps a good one for the next run. A film takes them. Where all its worlds are there and its words are known, nobody is asked for anything: no plan, no picture, no places.
+- **Found on the way, before it cost anything:** the question that 11.7.2's writer would have got was written out and read. The lists, made by code from the lines, held "zyada", "kam", a question mark, an arrow and every small molecule beside what a picture can hold; the eyes would have said "not found" of them and every such picture would have gone back to the maker. Now the order says of each name what it is in the picture and where (the eyes are told it too), or that it is BIE's own to draw; and a name the order never asked for is no fault of the picture. The same goes for a film that orders its own (`ek_nazar`).
+- **Not yet:** no picture has been made this way on the studio machine. With stand-ins only.
+
+## 31 December 2026, 00:55 · Does the game still say what the book said (Astra's Kaam 28), tried with sentences of our own
+
+- **What it is:** a checker that takes one claim of the book and looks for it in the script, the film's lines and the game, and says for each: taught, wrong, missing, not sure. Its files and results were run again here: the same bytes.
+- **Tried with 84 cells of ours that Astra has not seen** (three small units, one fault put in by hand in each kind): not one wrong or missing claim was passed as taught (0 of 48), 8 of 9 changed ones were named. But of 36 right ones only 23 were recognised; the rest went to "not sure", one was called changed. A false sentence *added* to a true one was not seen at all. So its silence is no proof, and what it is sure of is.
+- **Navin has it as: half passed.** Nothing of its code or of its results is in BIE.
+- **Taken as a way, for a check of BIE's own:** code passes only what it is sure of; the rest goes to a second reader, one line and one claim at a time, who is not told what is expected; only what that reader doubts too goes to a person. And it is asked in both directions: from the book to what was made (is anything lost?) and from what was made to the book (is anything there that the book does not say?). The second direction is the one that catches an added false sentence.
+- **Found by it in BIE's own work:** the older game of 11.7.2 never brings back the 18 ADP and the 12 NADP⁺ that the cycle gives back, though the book counts them. To be put right when 11.7.2's points are written again.
+
+## 31 December 2026, 00:40 · What the voice says of a line, by code (`bolo_kosh`)
+
+- **The problem, counted the hour before:** a film takes 22 minutes, 7.4 of them its plan; when the lines stand on a game's world the plan has little left to think of but to write every line once more in Devanagari for the voice and once in English for the subtitle, film after film: 4,398 lines in Chapter 11 alone.
+- **What was there already:** 96 film runs, 1,122 different lines, each with the voice text its maker wrote. Laid beside their Roman lines word by word, by sound (an alignment by dynamic programming, textbook), they give a list of 1,740 words. BIE's own is only what it is read off and how it is used: a word beside its neighbour ("ki" कि or की; "m" after a number is a metre), numbers and signs by rule, formulas left to the voice, and what the list does not hold is named and never guessed.
+- **Measured, each time on a film the list had not seen** (five films, three chapters): 2 to 6 % of its words are not in the list; of the lines without such a word 74 of 87 are said with the same sounds as the maker's own, and in the other 13 nothing wrong was found by eye: "6" said छह for सिक्स, CO₂ by its name for "सी ओ टू". Spelling rules alone (what BIE had for unknown words) got two of three English words of a new chapter wrong ("velocity" as वेलोकित्य), so they are not used for it.
+- **Built:** the form's step asks its writer once for a whole heading for the words the list lacks and for the English of the lines (`shabd.json`); a film takes both. A film whose every line stands on its game's world, with its words known, asks nobody for anything (its plan step is gone). Where a picture is still to be asked for the plan stays, with the voices there already.
+- **The places in a picture, by one look** (`tools/ek_nazar.py`): the maker opened a session to write where everything stands in the drawn picture (2.5 minutes, three million tokens for one picture). The games have asked the eyes that drew the picture, in one question, since 29 December; the films do so now too. The answer is read against itself (nothing missing, a part's points in its box, a way in order); what does not hold, and what one look cannot say (speaking people, frames of a grid, a closer look into another world), goes to the maker as before, and only that. With stand-ins only so far.
+- **Not yet:** measured on the studio machine; the words a heading is told are not yet put back into the list by themselves; for the whole of Chapter 11, 1,898 different words are still unknown to it.
+
+## 31 December 2026, 00:50 · The first game of the Calvin cycle's round, and a child who only turns the words round (job bi7-a)
+
+- **What came:** of three points of 11.7.2 BIE's writer made one game, with two bars: "Regeneration is shut. What happens to RuBP?", and the right choice was "it is not made again". BIE's checks had passed it.
+- **Looked at by Claude, two faults of the code:** the question is answered by the card itself (in every situation the choice is the very number that is shown, in other words); and the bars stood under "(J)", the card's own unit, since the slip had said none.
+- **Closed for every such game:** a step in which what is to be said always equals a number the child is shown is sent back; a unit nobody said is not shown. BIE's two passed games of this kind (11.6.2, points 5 and 7) still pass. The rule is the one taken from Kaam 27: who only reads the screen must not get it.
+- **And the order to the writer:** what comes of it when a step of a round stops is a chain's question, never two bars. The three points are written again after this is merged.
 
 ## 31 December 2026, 00:05 · Who comes next, by code; and how long a chapter really takes (`sutradhar`)
 

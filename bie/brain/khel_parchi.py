@@ -253,6 +253,14 @@ def _khade(step: str, lib: dict, things: list, line: dict | None, place: dict, e
 RANG = ("blue", "gold", "purple", "green")             # a dot's own colour: white is lost on a wall and in the sky
 
 
+def _bina_ikai(x: dict) -> dict:
+    """A thing whose unit its writer did not say has none: a card's own "J" under heaps of RuBP is wrong (job bi7-a, 30 December 2026)."""
+    spec = vastu.properties(vastu.cards().get(x["card"]) or {})
+    if (spec.get("ikai") or {}).get("default"):
+        x.setdefault("maan", {}).setdefault("ikai", "")
+    return x
+
+
 def _naap_ki(naam: str, ikai: str, sab: set) -> bool:
     """Whether a line with this name can hold a number of this unit: a speed marked on a road's metres is a false picture. A line that
     names no unit of this world is taken as fit."""
@@ -383,7 +391,7 @@ def _scene(form: dict, P: dict, near: float = 0.04) -> dict:
     lo, hi = kd.pahunch(k, first, form)
     run = kd.chalao(form, dict(first, **{H["naam"]: (lo + hi) / 2}))
     envs = [dict(kd.pal(form, run, u * run["T"]), s=u, chala=float(u > 0), pakka=float(u == 1), **{H["naam"]: (lo + hi) / 2}) for u in (0.0, 0.5, 1.0)]
-    things, names = [deepcopy(x) for x in D["cheezein"]], {x["naam"] for x in D["cheezein"]}
+    things, names = [_bina_ikai(deepcopy(x)) for x in D["cheezein"]], {x["naam"] for x in D["cheezein"]}
     lines = [x for x in things if x["card"] == "naap.rekha" and "par" not in x and not soch_film.khadi(x)]
     if len(lines) > 1:
         raise ParchiError("duniya: one number line at most; the scene has one way along")
@@ -537,7 +545,7 @@ def _chunav(form: dict, P: dict) -> dict:
             seen = [dict(kd.pal(form, run, u * run["T"]), s=u, chala=float(u > 0), pakka=float(u == 1)) for u in (0.0, 0.25, 0.5, 0.75, 1.0)]
             every += seen
             true += seen if pick == right else []
-    things, names = [deepcopy(x) for x in D["cheezein"]], {x["naam"] for x in D["cheezein"]}
+    things, names = [_bina_ikai(deepcopy(x)) for x in D["cheezein"]], {x["naam"] for x in D["cheezein"]}
     _saaf(things, there, form, _chalte(form, chosen))
     for x in things:                               # what waits till he has chosen is hidden by code; an arrow is no nought meanwhile
         if x["card"] == "naap.teer" and isinstance(x["maan"].get("maan"), str):
