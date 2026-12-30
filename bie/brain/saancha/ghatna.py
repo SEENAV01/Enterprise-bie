@@ -411,7 +411,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             baaki = [h for h in parts if h not in can and not h.get("gaadi")]
             can = [h for h in can if not any(bari[o["id"]] < bari[h["id"]] and set(o["leta"]) & set(h["leta"]) for o in baaki)] or can      # one who has had more turns does not eat up what another is still gathering
             diya = by[out.kaam[-1]["f"]]["deta"] if out.kaam and out.kaam[-1].get("f") in by else {}
-            abhi = min(can, key=lambda h: (not sum(bari.values()) and h["id"] != ek_ek, bari[h["id"]], not set(h["leta"]) & set(diya)), default={}).get("id")
+            ankhula = lambda h: 0 if bari[h["id"]] else sum(any(k in o["deta"] and not bari[o["id"]] for o in parts if o is not h) for k in h["leta"])      # so many of its things come from one who has not been seen at work yet, though some of them lie there
+            abhi = min(can, key=lambda h: (not sum(bari.values()) and h["id"] != ek_ek, bari[h["id"]], ankhula(h), not set(h["leta"]) & set(diya)), default={}).get("id")
         for h in parts:
             f = h["id"]
             if h.get("gaadi"):

@@ -165,7 +165,7 @@ class AHandInTheWorld(unittest.TestCase):
 
     def test_every_try_is_a_run_of_the_world_and_few_of_them_help(self):
         for slip in (ANAJ, LAMBI):
-            game = gk.banao(slip, kitne=2)
+            game = gk.banao(slip, kitne=2, seedhi=False)
             k = self.ask(slip)
             self.assertIn(k["kise"], k["ruka"])
             self.assertLessEqual(3 * sum(c["sahi"] for c in k["chaal"]), len(k["chaal"]))

@@ -96,6 +96,17 @@ class EkEkKadam(unittest.TestCase):
             self.assertTrue(stop)
             self.assertTrue(all(ghatna.kaato(quiet, f, link, run) for g in stop for link in ghatna.kyun(quiet, f, g, run, stop)), f)
 
+    def test_he_who_gives_is_seen_before_he_who_takes(self):
+        """The potter's yard, its parts written down in no order and something lying ready at every place: the order is still from the clay on, and nobody is opened before there is what he works on."""
+        place = lambda hai, seat=None: {"naam": "", "hai": hai, "seat": seat or {}, "bhare": {}}
+        part = lambda i, leta, deta: {"id": i, "naam": i, "leta": leta, "deta": deta, "der": 2.0}
+        yard = {"jagah": {"gaddha": place({"mitti": 9}), "chaak_ke_paas": place({"mitti": 0}, {"mitti": 3}), "dhoop": place({"kachcha": 1}, {"kachcha": 4}), "bhatti": place({"sookha": 1}, {"sookha": 4}), "haat": place({"pakka": 1}), "galla": place({"paisa": 0})},
+                "hisse": [part("bechna", {"pakka@haat": 1}, {"paisa@galla": 1}), part("pakana", {"sookha@bhatti": 1}, {"pakka@haat": 1}), part("sukhana", {"kachcha@dhoop": 1}, {"sookha@bhatti": 1}),
+                          part("chaak", {"mitti@chaak_ke_paas": 1}, {"kachcha@dhoop": 1}), part("khodna", {"mitti@gaddha": 1}, {"mitti@chaak_ke_paas": 1})]}
+        run = ghatna.chalao(yard, T=60.0, ek_ek=True)
+        self.assertEqual(list(dict.fromkeys(e["f"] for e in run.kaam if e["k"] == "kaam")), ["khodna", "chaak", "sukhana", "pakana", "bechna"])
+        self.assertEqual(ghatna.sach(run), [])
+
     def test_the_same_thing_on_both_sides_is_named_with_its_place(self):
         slip = deepcopy(_B)
         for thing in ("paudha", "beej"):
