@@ -1,0 +1,267 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Roller coaster": {
+   "picture": "roller-coaster",
+   "type": "cutaway",
+   "at": {
+    "oonchai": [
+     8.4,
+     50.0
+    ],
+    "shuru": [
+     11.5,
+     80.3
+    ],
+    "do chain": [
+     [
+      20.5,
+      62.0
+     ],
+     [
+      61.6,
+      50.0
+     ]
+    ],
+    "choti": [
+     29.8,
+     45.0
+    ],
+    "pehli choti": [
+     29.8,
+     45.0
+    ],
+    "pehli utaar": [
+     [
+      32.5,
+      46.5
+     ],
+     [
+      36.0,
+      56.0
+     ],
+     [
+      40.0,
+      67.5
+     ],
+     [
+      44.0,
+      75.0
+     ],
+     [
+      48.5,
+      77.8
+     ]
+    ],
+    "gaadi": [
+     49.2,
+     73.8
+    ],
+    "Roller coaster gaadi": [
+     49.2,
+     73.8
+    ],
+    "Motor chain": [
+     [
+      55.0,
+      69.6
+     ],
+     [
+      58.9,
+      60.0
+     ],
+     [
+      61.6,
+      50.0
+     ],
+     [
+      65.2,
+      40.0
+     ],
+     [
+      68.2,
+      30.0
+     ],
+     [
+      70.2,
+      22.8
+     ]
+    ],
+    "doosri choti": [
+     72.3,
+     19.5
+    ],
+    "doosri utaar": [
+     [
+      74.5,
+      22.0
+     ],
+     [
+      77.5,
+      32.0
+     ],
+     [
+      80.0,
+      45.0
+     ],
+     [
+      82.5,
+      57.0
+     ],
+     [
+      85.0,
+      62.5
+     ]
+    ],
+    "station": [
+     90.5,
+     58.0
+    ],
+    "Station": [
+     90.5,
+     58.0
+    ]
+   },
+   "clear": [
+    [
+     24.0,
+     18.0
+    ],
+    [
+     45.0,
+     28.0
+    ],
+    [
+     88.0,
+     28.0
+    ]
+   ],
+   "parts": [
+    {
+     "id": "coaster_gaadi",
+     "name": "Roller coaster gaadi",
+     "seen": "side",
+     "looks": "a small open bright-blue roller-coaster car with two empty seats, seen from the side, resting on the rails in the low dip at the foot of the second chain lift",
+     "box": [
+      45.5,
+      70.0,
+      53.0,
+      77.8
+     ],
+     "inside": [
+      [
+       49.0,
+       74.0
+      ],
+      [
+       47.6,
+       72.0
+      ],
+      [
+       50.4,
+       72.0
+      ],
+      [
+       51.8,
+       74.5
+      ],
+      [
+       47.3,
+       76.2
+      ]
+     ],
+     "outside": [
+      [
+       49.0,
+       78.8
+      ],
+      [
+       43.8,
+       75.5
+      ],
+      [
+       47.5,
+       81.0
+      ],
+      [
+       49.0,
+       67.5
+      ],
+      [
+       55.6,
+       78.6
+      ],
+      [
+       54.5,
+       72.0
+      ]
+     ]
+    },
+    {
+     "id": "motor_chain",
+     "name": "Motor chain",
+     "seen": "side",
+     "looks": "the golden metal lift chain running up the middle of the second climb, from the dip to just below the second peak",
+     "box": [
+      53.0,
+      20.5,
+      71.5,
+      74.5
+     ],
+     "inside": [
+      [
+       55.0,
+       69.6
+      ],
+      [
+       58.9,
+       60.0
+      ],
+      [
+       61.6,
+       50.0
+      ],
+      [
+       65.2,
+       40.0
+      ],
+      [
+       68.2,
+       30.0
+      ],
+      [
+       70.2,
+       22.8
+      ]
+     ],
+     "outside": [
+      [
+       57.0,
+       45.0
+      ],
+      [
+       65.0,
+       62.0
+      ],
+      [
+       50.0,
+       73.5
+      ],
+      [
+       55.6,
+       79.0
+      ],
+      [
+       72.5,
+       19.0
+      ],
+      [
+       62.0,
+       30.0
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

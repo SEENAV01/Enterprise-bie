@@ -1,0 +1,88 @@
+{
+ "gaps": [],
+ "shots": 3,
+ "lines": 21,
+ "jagah": [],
+ "dhaara": {
+  "shots": [
+   "S1",
+   "S3"
+  ],
+  "baaki": [
+   {
+    "n": 8,
+    "shabd": "sabse zyada negative",
+    "kyun": "Redox patti is nothing of this world",
+    "chain par": true
+   },
+   {
+    "n": 11,
+    "shabd": "doosri chain",
+    "kyun": "Motor chain is nothing of this world",
+    "chain par": false
+   },
+   {
+    "n": 11,
+    "shabd": "oonchi choti",
+    "kyun": "Roller coaster gaadi is nothing of this world",
+    "chain par": false
+   }
+  ]
+ },
+ "banavat": {
+  "dekha": 0,
+  "shak": []
+ },
+ "raftaar": {
+  "drishya_second": 44.7,
+  "sabse_lamba": 63.5
+ },
+ "raah": {
+  "raaste": 0,
+  "andekha": 0
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 3 shots; this long film needs 5 to 13",
+   "S1 sentence 1: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 2: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 3: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 4: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 5: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 6: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 7: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 8: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 9: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 10: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 1: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 2: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 3: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 4: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 5: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 6: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 7: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 8: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 9: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 10: zoom.scale must be 1.0 to 2.2",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "S2: an aside is an everyday picture, a photo of the analogy's own thing"
+  ]
+ },
+ "fixes": [
+  "line 6 dekhna: 'patti par doosra acceptor PS II ke acceptor se upar' -> 'membrane ke bagal mein khadi Redox patti ubhre (upar: zyada negative, zyada energy; neeche: kam); patti par PS II ke acceptor ka nishaan neeche, doosre acceptor ka nishaan usse upar, har nishaan patli lakeer se membrane mein apne acceptor se juda; membrane mein dono acceptor apni jagah hi rahen'",
+  "line 8 dekhna: 'upar ke sire par label: sabse zyada negative; wahan baitha electron sabse tez chamke' -> 'patti ke upar ke sire par label: sabse zyada negative; doosre acceptor par baitha electron sabse tez chamke'",
+  "line 10 dekhna: 'patti par upar ka doosra acceptor chamke; kadi ke sire par electron patti par neeche khada' -> 'doosra dhakka par PS I par padti laal roshni chamke aur P700 se doosre acceptor tak upar ka teer; neeche aa chuka par kadi ke beech utra PS II ka electron dikhe, patti par uska nishaan doosre acceptor ke nishaan se bahut neeche'",
+  "line 10 cheezein: ['Doosra acceptor', 'Electron'] -> ['Roshni', 'Doosra acceptor', 'Electron', 'Redox patti']",
+  "line 12 dekhna: 'P700 ka electron upar chala jaaye; P700 par khaali jagah ka ghera chamke' -> 'chala gaya par doosre acceptor par baitha wahi electron chamke, P700 se usse tak patli dashed lakeer; khaali par P700 par khaali jagah ka ghera chamke'",
+  "line 16 raasta: 'kadi → P700' -> ''",
+  "line 16 dekhna: 'kadi ka electron aage badh kar P700 ki or chale; ✓' -> 'PS II se aaya par kadi ke beech thama PS II ka electron chamke aur usse P700 ki khaali jagah tak chhota teer; sahi socha par ✓'",
+  "line 17 raasta: 'Electron kadi → PS I' -> 'kadi ka beech → PS I'"
+ ],
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 33
+ }
+}

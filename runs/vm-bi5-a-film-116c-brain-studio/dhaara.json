@@ -1,0 +1,7249 @@
+{
+ "schema": "bie.dhaara-shot/1",
+ "khel": [
+  {
+   "id": "dhaara-1",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k5",
+    "naam": "PS I ki khaali jagah",
+    "drishya": "the thylakoid membrane seen from the side as a clean cutaway, lumen below and stroma above, left to right: a water-splitting cluster, Photosystem II with light falling on it, a sloping chain of cytochrome carriers, Photosystem I with red light falling on it, and the NADP reductase enzyme",
+    "cheez": {
+     "photon": {
+      "nishan": "",
+      "rang": "#ffd84a"
+     },
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "#3aa0ff",
+      "naam": "electron"
+     },
+     "H₂O": {
+      "nishan": "H₂O",
+      "rang": "#7fd3ff"
+     },
+     "O₂": {
+      "nishan": "O₂",
+      "rang": "#bfe8ff"
+     },
+     "H⁺": {
+      "nishan": "H⁺",
+      "rang": "red"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#c9a0ff"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "#7b3fd1"
+     }
+    },
+    "jagah": {
+     "roshni2": {
+      "naam": "Roshni 680",
+      "kahan": "PS II par padti roshni",
+      "roop": "a beam of light falling from above",
+      "hai": {
+       "photon": 1
+      },
+      "ling": "f"
+     },
+     "roshni1": {
+      "naam": "Roshni 700",
+      "kahan": "PS I par padti roshni",
+      "roop": "a beam of red light falling from above",
+      "hai": {
+       "photon": 1
+      },
+      "ling": "f"
+     },
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the watery space below the membrane",
+      "hai": {
+       "H₂O": 8,
+       "O₂": 0,
+       "H⁺": 0
+      }
+     },
+     "p680": {
+      "naam": "P680",
+      "kahan": "P680",
+      "roop": "a small glowing green centre",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 4
+      },
+      "chhota": true
+     },
+     "acc2": {
+      "naam": "Pehla acceptor",
+      "kahan": "Pehla acceptor",
+      "roop": "a small carrier high on the left",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700",
+      "roop": "a small glowing red centre",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "acc1": {
+      "naam": "Doosra acceptor",
+      "kahan": "Doosra acceptor",
+      "roop": "a small carrier, the highest of all, on the right",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "the space above the membrane",
+      "hai": {
+       "NADP⁺": 4,
+       "H⁺": 4,
+       "NADPH": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Paani todne wala",
+      "kahan": "Paani todne wala",
+      "roop": "a small cluster at the lumen edge of PS II",
+      "leta": {
+       "H₂O@lumen": 2
+      },
+      "deta": {
+       "O₂@lumen": 1,
+       "H⁺@lumen": 4,
+       "e⁻@p680": 4
+      },
+      "srot": "kitab: water split at PS II gives electrons, H⁺ and O₂"
+     },
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large green protein block in the membrane",
+      "leta": {
+       "photon@roshni2": 1,
+       "e⁻@p680": 1
+      },
+      "deta": {
+       "e⁻@acc2": 1
+      },
+      "srot": "11.6-k9 line 4"
+     },
+     {
+      "naam": "Cytochrome kadi",
+      "kahan": "Cytochrome kadi",
+      "roop": "a sloping row of brown carriers in the membrane",
+      "leta": {
+       "e⁻@acc2": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k5 line 17"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a large red-green protein block in the membrane",
+      "leta": {
+       "photon@roshni1": 1,
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@acc1": 1
+      },
+      "srot": "11.6-k5 line 5"
+     },
+     {
+      "naam": "NADP reductase",
+      "kahan": "NADP reductase",
+      "roop": "an enzyme on the stroma side of the membrane",
+      "leta": {
+       "e⁻@acc1": 2,
+       "NADP⁺@stroma": 1,
+       "H⁺@stroma": 1
+      },
+      "deta": {
+       "NADPH@stroma": 1
+      },
+      "srot": "11.6-k9 line 7"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "NADPH@stroma",
+      "hota": "badhta",
+      "srot": "kitab: electrons from PS I reach NADP⁺ and make NADPH"
+     }
+    ],
+    "ruke": [
+     {
+      "band": "Cytochrome kadi",
+      "ruka": [
+       "PS I"
+      ],
+      "srot": "11.6-k10 line 3"
+     }
+    ],
+    "points": [
+     "11.6-k5",
+     "11.6-k9",
+     "11.6-k10"
+    ],
+    "ginti": {
+     "do": [
+      "photon@roshni2",
+      "photon@roshni1"
+     ],
+     "bane": "NADPH@stroma",
+     "kitne": 1,
+     "jawab": 4,
+     "srot": "11.6-k9 line 10"
+    }
+   },
+   "world": {
+    "picture": "dhaara-1",
+    "at": {
+     "PS II par padti roshni": [
+      17.7,
+      15.8
+     ],
+     "PS I par padti roshni": [
+      67.2,
+      16.8
+     ],
+     "Lumen": [
+      50.0,
+      86.0
+     ],
+     "P680": [
+      18.5,
+      62.3
+     ],
+     "Pehla acceptor": [
+      28.7,
+      42.5
+     ],
+     "P700": [
+      59.0,
+      60.9
+     ],
+     "Doosra acceptor": [
+      78.3,
+      40.3
+     ],
+     "Stroma": [
+      42.0,
+      19.8
+     ],
+     "Paani todne wala": [
+      16.8,
+      71.6
+     ],
+     "PS II": [
+      15.3,
+      50.4
+     ],
+     "Cytochrome kadi": [
+      33.4,
+      48.2
+     ],
+     "PS I": [
+      66.6,
+      50.7
+     ],
+     "NADP reductase": [
+      89.3,
+      41.8
+     ]
+    },
+    "areas": {
+     "PS II par padti roshni": {
+      "poly": [
+       [
+        20.0,
+        0.0
+       ],
+       [
+        20.3,
+        1.1
+       ],
+       [
+        21.1,
+        19.2
+       ],
+       [
+        21.4,
+        34.2
+       ],
+       [
+        20.6,
+        36.4
+       ],
+       [
+        14.8,
+        35.3
+       ],
+       [
+        13.3,
+        33.9
+       ],
+       [
+        13.3,
+        30.0
+       ],
+       [
+        15.3,
+        0.8
+       ],
+       [
+        15.6,
+        0.0
+       ]
+      ],
+      "box": [
+       13.3,
+       0.0,
+       21.4,
+       36.4
+      ],
+      "share": 2.4,
+      "by": "sam"
+     },
+     "PS I par padti roshni": {
+      "poly": [
+       [
+        69.2,
+        0.0
+       ],
+       [
+        70.6,
+        33.3
+       ],
+       [
+        70.5,
+        35.6
+       ],
+       [
+        67.3,
+        38.1
+       ],
+       [
+        63.1,
+        37.5
+       ],
+       [
+        65.2,
+        0.0
+       ]
+      ],
+      "box": [
+       63.1,
+       0.0,
+       70.6,
+       38.1
+      ],
+      "share": 2.3,
+      "by": "sam"
+     },
+     "Lumen": {
+      "poly": [
+       [
+        0.0,
+        68.9
+       ],
+       [
+        45.2,
+        67.2
+       ],
+       [
+        99.2,
+        69.4
+       ],
+       [
+        99.8,
+        99.7
+       ],
+       [
+        0.0,
+        99.7
+       ]
+      ],
+      "box": [
+       0.0,
+       67.2,
+       99.8,
+       99.7
+      ],
+      "share": 29.6,
+      "by": "grow"
+     },
+     "P680": {
+      "poly": [
+       [
+        17.5,
+        65.3
+       ],
+       [
+        17.2,
+        65.0
+       ],
+       [
+        16.9,
+        64.4
+       ],
+       [
+        16.7,
+        64.2
+       ],
+       [
+        16.4,
+        63.6
+       ],
+       [
+        16.2,
+        63.1
+       ],
+       [
+        16.2,
+        62.5
+       ],
+       [
+        16.1,
+        61.9
+       ],
+       [
+        16.1,
+        61.4
+       ],
+       [
+        16.2,
+        60.8
+       ],
+       [
+        16.2,
+        60.3
+       ],
+       [
+        16.4,
+        60.0
+       ],
+       [
+        16.7,
+        59.4
+       ],
+       [
+        16.9,
+        59.2
+       ],
+       [
+        17.2,
+        58.9
+       ],
+       [
+        17.5,
+        58.9
+       ],
+       [
+        17.8,
+        58.6
+       ],
+       [
+        18.3,
+        58.6
+       ],
+       [
+        18.6,
+        58.6
+       ],
+       [
+        18.9,
+        58.9
+       ],
+       [
+        19.2,
+        59.2
+       ],
+       [
+        19.5,
+        59.4
+       ],
+       [
+        19.8,
+        59.7
+       ],
+       [
+        20.0,
+        60.3
+       ],
+       [
+        20.3,
+        60.8
+       ],
+       [
+        20.5,
+        61.4
+       ],
+       [
+        20.5,
+        61.9
+       ],
+       [
+        20.6,
+        62.5
+       ],
+       [
+        20.6,
+        63.1
+       ],
+       [
+        20.5,
+        63.6
+       ],
+       [
+        20.5,
+        63.9
+       ],
+       [
+        20.3,
+        64.4
+       ],
+       [
+        20.0,
+        65.0
+       ],
+       [
+        19.8,
+        65.3
+       ],
+       [
+        19.5,
+        65.6
+       ],
+       [
+        19.2,
+        65.6
+       ],
+       [
+        18.9,
+        65.8
+       ],
+       [
+        18.6,
+        65.8
+       ],
+       [
+        18.1,
+        65.6
+       ],
+       [
+        17.8,
+        65.6
+       ]
+      ],
+      "box": [
+       16.1,
+       58.6,
+       20.6,
+       65.8
+      ],
+      "share": 0.2,
+      "by": "sam"
+     },
+     "Pehla acceptor": {
+      "poly": [
+       [
+        30.0,
+        39.4
+       ],
+       [
+        31.1,
+        41.4
+       ],
+       [
+        31.2,
+        41.9
+       ],
+       [
+        31.2,
+        43.3
+       ],
+       [
+        29.2,
+        46.4
+       ],
+       [
+        28.9,
+        46.7
+       ],
+       [
+        28.6,
+        46.7
+       ],
+       [
+        27.5,
+        46.1
+       ],
+       [
+        26.6,
+        44.4
+       ],
+       [
+        26.7,
+        40.0
+       ],
+       [
+        26.9,
+        39.4
+       ],
+       [
+        27.0,
+        39.2
+       ],
+       [
+        27.7,
+        38.9
+       ],
+       [
+        29.7,
+        39.2
+       ]
+      ],
+      "box": [
+       26.6,
+       38.9,
+       31.2,
+       46.7
+      ],
+      "share": 0.3,
+      "by": "sam"
+     },
+     "P700": {
+      "poly": [
+       [
+        60.6,
+        61.9
+       ],
+       [
+        60.5,
+        62.5
+       ],
+       [
+        60.3,
+        63.1
+       ],
+       [
+        60.2,
+        63.3
+       ],
+       [
+        59.8,
+        63.9
+       ],
+       [
+        59.7,
+        64.2
+       ],
+       [
+        59.4,
+        64.2
+       ],
+       [
+        59.1,
+        64.4
+       ],
+       [
+        58.8,
+        64.4
+       ],
+       [
+        58.6,
+        64.4
+       ],
+       [
+        58.3,
+        64.2
+       ],
+       [
+        58.0,
+        63.9
+       ],
+       [
+        57.8,
+        63.6
+       ],
+       [
+        57.7,
+        63.3
+       ],
+       [
+        57.5,
+        62.8
+       ],
+       [
+        57.3,
+        62.5
+       ],
+       [
+        57.2,
+        61.9
+       ],
+       [
+        57.2,
+        61.4
+       ],
+       [
+        57.2,
+        60.8
+       ],
+       [
+        57.3,
+        60.3
+       ],
+       [
+        57.3,
+        59.7
+       ],
+       [
+        57.5,
+        59.2
+       ],
+       [
+        57.7,
+        58.6
+       ],
+       [
+        58.0,
+        58.3
+       ],
+       [
+        58.1,
+        58.1
+       ],
+       [
+        58.4,
+        57.8
+       ],
+       [
+        58.8,
+        57.5
+       ],
+       [
+        58.9,
+        57.5
+       ],
+       [
+        59.2,
+        57.2
+       ],
+       [
+        59.5,
+        57.5
+       ],
+       [
+        59.8,
+        57.5
+       ],
+       [
+        60.0,
+        57.8
+       ],
+       [
+        60.3,
+        58.1
+       ],
+       [
+        60.5,
+        58.3
+       ],
+       [
+        60.6,
+        58.9
+       ],
+       [
+        60.8,
+        59.4
+       ],
+       [
+        60.8,
+        60.0
+       ],
+       [
+        60.8,
+        60.6
+       ],
+       [
+        60.8,
+        61.1
+       ],
+       [
+        60.8,
+        61.7
+       ]
+      ],
+      "box": [
+       57.2,
+       57.2,
+       60.8,
+       64.4
+      ],
+      "share": 0.2,
+      "by": "sam"
+     },
+     "Doosra acceptor": {
+      "poly": [
+       [
+        75.3,
+        40.8
+       ],
+       [
+        75.3,
+        41.7
+       ],
+       [
+        75.6,
+        42.2
+       ],
+       [
+        75.9,
+        42.2
+       ],
+       [
+        76.6,
+        42.8
+       ],
+       [
+        77.0,
+        43.6
+       ],
+       [
+        77.0,
+        44.7
+       ],
+       [
+        77.2,
+        45.0
+       ],
+       [
+        77.3,
+        44.7
+       ],
+       [
+        77.7,
+        44.7
+       ],
+       [
+        78.3,
+        43.6
+       ],
+       [
+        78.6,
+        43.3
+       ],
+       [
+        80.8,
+        43.3
+       ],
+       [
+        81.1,
+        42.8
+       ],
+       [
+        81.1,
+        41.7
+       ],
+       [
+        80.6,
+        40.8
+       ],
+       [
+        80.5,
+        40.3
+       ],
+       [
+        80.5,
+        38.6
+       ],
+       [
+        80.3,
+        38.3
+       ],
+       [
+        80.3,
+        37.8
+       ],
+       [
+        79.8,
+        36.9
+       ],
+       [
+        79.5,
+        36.7
+       ],
+       [
+        77.7,
+        36.7
+       ],
+       [
+        77.3,
+        37.2
+       ],
+       [
+        77.2,
+        37.2
+       ],
+       [
+        77.2,
+        37.5
+       ],
+       [
+        76.2,
+        39.2
+       ],
+       [
+        75.8,
+        39.4
+       ],
+       [
+        75.8,
+        39.7
+       ]
+      ],
+      "box": [
+       75.3,
+       36.7,
+       81.1,
+       45.0
+      ],
+      "share": 0.3,
+      "by": "sam"
+     },
+     "Stroma": {
+      "poly": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        99.8,
+        0.0
+       ],
+       [
+        99.8,
+        26.4
+       ],
+       [
+        59.1,
+        41.4
+       ],
+       [
+        31.6,
+        42.2
+       ],
+       [
+        0.0,
+        42.8
+       ]
+      ],
+      "box": [
+       0.0,
+       0.0,
+       99.8,
+       42.8
+      ],
+      "share": 31.0,
+      "by": "grow"
+     },
+     "Paani todne wala": {
+      "poly": [
+       [
+        10.8,
+        70.6
+       ],
+       [
+        10.8,
+        71.4
+       ],
+       [
+        11.6,
+        72.5
+       ],
+       [
+        11.6,
+        74.4
+       ],
+       [
+        11.9,
+        75.0
+       ],
+       [
+        13.9,
+        75.6
+       ],
+       [
+        14.4,
+        77.2
+       ],
+       [
+        14.8,
+        77.8
+       ],
+       [
+        15.3,
+        77.8
+       ],
+       [
+        16.4,
+        76.4
+       ],
+       [
+        17.5,
+        77.8
+       ],
+       [
+        18.3,
+        77.8
+       ],
+       [
+        19.4,
+        76.1
+       ],
+       [
+        20.0,
+        76.7
+       ],
+       [
+        20.6,
+        76.4
+       ],
+       [
+        21.1,
+        75.6
+       ],
+       [
+        21.1,
+        74.7
+       ],
+       [
+        22.7,
+        72.8
+       ],
+       [
+        22.7,
+        70.8
+       ],
+       [
+        21.1,
+        69.2
+       ],
+       [
+        21.1,
+        68.1
+       ],
+       [
+        21.4,
+        67.2
+       ],
+       [
+        21.2,
+        65.8
+       ],
+       [
+        20.5,
+        65.6
+       ],
+       [
+        19.8,
+        66.4
+       ],
+       [
+        18.4,
+        65.8
+       ],
+       [
+        17.8,
+        66.7
+       ],
+       [
+        17.0,
+        65.6
+       ],
+       [
+        17.0,
+        64.4
+       ],
+       [
+        16.7,
+        63.9
+       ],
+       [
+        16.1,
+        63.9
+       ],
+       [
+        15.8,
+        65.6
+       ],
+       [
+        15.0,
+        66.7
+       ],
+       [
+        14.1,
+        66.1
+       ],
+       [
+        13.1,
+        66.1
+       ],
+       [
+        12.8,
+        67.2
+       ],
+       [
+        12.8,
+        68.3
+       ],
+       [
+        12.3,
+        69.2
+       ],
+       [
+        11.2,
+        69.7
+       ]
+      ],
+      "box": [
+       10.8,
+       63.9,
+       22.7,
+       77.8
+      ],
+      "share": 1.1,
+      "by": "dibba"
+     },
+     "PS II": {
+      "poly": [
+       [
+        11.9,
+        35.8
+       ],
+       [
+        11.2,
+        38.3
+       ],
+       [
+        9.2,
+        41.9
+       ],
+       [
+        6.6,
+        43.9
+       ],
+       [
+        5.8,
+        46.1
+       ],
+       [
+        5.9,
+        49.4
+       ],
+       [
+        7.5,
+        53.6
+       ],
+       [
+        7.5,
+        62.8
+       ],
+       [
+        9.5,
+        64.2
+       ],
+       [
+        10.0,
+        66.1
+       ],
+       [
+        11.9,
+        68.6
+       ],
+       [
+        13.0,
+        65.8
+       ],
+       [
+        15.3,
+        65.8
+       ],
+       [
+        16.2,
+        63.3
+       ],
+       [
+        17.2,
+        63.9
+       ],
+       [
+        17.8,
+        65.8
+       ],
+       [
+        20.9,
+        65.0
+       ],
+       [
+        21.9,
+        66.4
+       ],
+       [
+        21.7,
+        69.2
+       ],
+       [
+        23.3,
+        70.6
+       ],
+       [
+        24.7,
+        68.6
+       ],
+       [
+        25.6,
+        64.7
+       ],
+       [
+        27.5,
+        63.3
+       ],
+       [
+        28.1,
+        61.1
+       ],
+       [
+        27.0,
+        53.1
+       ],
+       [
+        28.0,
+        51.1
+       ],
+       [
+        28.6,
+        47.5
+       ],
+       [
+        26.4,
+        44.7
+       ],
+       [
+        26.7,
+        38.9
+       ],
+       [
+        22.8,
+        35.8
+       ],
+       [
+        21.9,
+        36.1
+       ],
+       [
+        20.8,
+        38.1
+       ],
+       [
+        17.5,
+        35.6
+       ],
+       [
+        16.1,
+        36.7
+       ],
+       [
+        14.4,
+        36.4
+       ],
+       [
+        13.1,
+        35.0
+       ]
+      ],
+      "box": [
+       5.8,
+       35.0,
+       28.6,
+       70.6
+      ],
+      "share": 5.8,
+      "by": "dibba"
+     },
+     "PS I": {
+      "poly": [
+       [
+        74.2,
+        65.6
+       ],
+       [
+        73.0,
+        67.8
+       ],
+       [
+        71.6,
+        69.4
+       ],
+       [
+        70.0,
+        71.1
+       ],
+       [
+        68.6,
+        72.2
+       ],
+       [
+        66.9,
+        72.8
+       ],
+       [
+        65.3,
+        73.1
+       ],
+       [
+        63.7,
+        72.8
+       ],
+       [
+        62.3,
+        71.9
+       ],
+       [
+        60.9,
+        70.8
+       ],
+       [
+        59.7,
+        69.2
+       ],
+       [
+        58.8,
+        67.2
+       ],
+       [
+        57.8,
+        65.0
+       ],
+       [
+        57.2,
+        62.5
+       ],
+       [
+        56.9,
+        60.0
+       ],
+       [
+        56.7,
+        56.9
+       ],
+       [
+        56.9,
+        54.2
+       ],
+       [
+        57.2,
+        51.4
+       ],
+       [
+        57.8,
+        48.3
+       ],
+       [
+        58.8,
+        45.8
+       ],
+       [
+        59.7,
+        43.3
+       ],
+       [
+        60.9,
+        41.1
+       ],
+       [
+        62.3,
+        39.2
+       ],
+       [
+        63.9,
+        37.8
+       ],
+       [
+        65.3,
+        36.7
+       ],
+       [
+        67.0,
+        36.1
+       ],
+       [
+        68.6,
+        35.8
+       ],
+       [
+        70.2,
+        36.1
+       ],
+       [
+        71.6,
+        36.9
+       ],
+       [
+        73.0,
+        38.1
+       ],
+       [
+        74.2,
+        39.7
+       ],
+       [
+        75.2,
+        41.4
+       ],
+       [
+        76.1,
+        43.9
+       ],
+       [
+        76.7,
+        46.4
+       ],
+       [
+        77.0,
+        48.9
+       ],
+       [
+        77.2,
+        51.7
+       ],
+       [
+        77.0,
+        54.7
+       ],
+       [
+        76.7,
+        57.5
+       ],
+       [
+        76.1,
+        60.3
+       ],
+       [
+        75.2,
+        63.1
+       ]
+      ],
+      "box": [
+       56.7,
+       35.8,
+       77.2,
+       73.1
+      ],
+      "share": 5.4,
+      "by": "sam"
+     },
+     "NADP reductase": {
+      "poly": [
+       [
+        91.6,
+        26.4
+       ],
+       [
+        89.8,
+        26.9
+       ],
+       [
+        89.1,
+        28.3
+       ],
+       [
+        87.8,
+        27.8
+       ],
+       [
+        86.4,
+        29.2
+       ],
+       [
+        84.7,
+        29.4
+       ],
+       [
+        83.9,
+        31.9
+       ],
+       [
+        82.7,
+        32.2
+       ],
+       [
+        81.4,
+        33.9
+       ],
+       [
+        81.2,
+        36.4
+       ],
+       [
+        80.5,
+        37.5
+       ],
+       [
+        81.2,
+        43.1
+       ],
+       [
+        83.1,
+        44.7
+       ],
+       [
+        83.8,
+        46.9
+       ],
+       [
+        85.0,
+        48.6
+       ],
+       [
+        85.3,
+        54.2
+       ],
+       [
+        87.0,
+        56.4
+       ],
+       [
+        90.3,
+        56.4
+       ],
+       [
+        91.2,
+        55.3
+       ],
+       [
+        91.7,
+        53.6
+       ],
+       [
+        91.6,
+        50.8
+       ],
+       [
+        92.7,
+        46.4
+       ],
+       [
+        94.1,
+        43.6
+       ],
+       [
+        94.7,
+        43.1
+       ],
+       [
+        95.5,
+        43.3
+       ],
+       [
+        95.6,
+        41.1
+       ],
+       [
+        97.3,
+        38.1
+       ],
+       [
+        97.3,
+        35.3
+       ],
+       [
+        96.9,
+        32.8
+       ],
+       [
+        95.6,
+        31.1
+       ],
+       [
+        94.5,
+        30.8
+       ],
+       [
+        93.3,
+        27.5
+       ]
+      ],
+      "box": [
+       80.5,
+       26.4,
+       97.3,
+       56.4
+      ],
+      "share": 3.2,
+      "by": "sam"
+     },
+     "Cytochrome kadi": {
+      "poly": [
+       [
+        28.9,
+        47.2
+       ],
+       [
+        29.3,
+        50.3
+       ],
+       [
+        30.0,
+        51.4
+       ],
+       [
+        31.8,
+        51.6
+       ],
+       [
+        34.2,
+        54.7
+       ],
+       [
+        35.7,
+        54.4
+       ],
+       [
+        36.9,
+        55.6
+       ],
+       [
+        38.9,
+        55.6
+       ],
+       [
+        40.4,
+        58.1
+       ],
+       [
+        40.9,
+        60.0
+       ],
+       [
+        41.6,
+        60.3
+       ],
+       [
+        44.8,
+        59.4
+       ],
+       [
+        45.8,
+        61.7
+       ],
+       [
+        48.6,
+        63.9
+       ],
+       [
+        50.2,
+        64.4
+       ],
+       [
+        51.1,
+        63.8
+       ],
+       [
+        52.8,
+        65.0
+       ],
+       [
+        54.2,
+        65.1
+       ],
+       [
+        55.2,
+        66.4
+       ],
+       [
+        57.0,
+        66.1
+       ],
+       [
+        57.7,
+        65.3
+       ],
+       [
+        57.7,
+        62.8
+       ],
+       [
+        57.0,
+        60.8
+       ],
+       [
+        57.1,
+        59.9
+       ],
+       [
+        58.1,
+        57.8
+       ],
+       [
+        58.1,
+        56.7
+       ],
+       [
+        57.7,
+        56.1
+       ],
+       [
+        56.1,
+        56.6
+       ],
+       [
+        55.3,
+        55.8
+       ],
+       [
+        53.6,
+        55.3
+       ],
+       [
+        52.2,
+        57.1
+       ],
+       [
+        51.8,
+        56.6
+       ],
+       [
+        51.4,
+        54.4
+       ],
+       [
+        50.8,
+        53.2
+       ],
+       [
+        48.9,
+        51.3
+       ],
+       [
+        47.9,
+        51.1
+       ],
+       [
+        46.2,
+        53.3
+       ],
+       [
+        45.4,
+        53.1
+       ],
+       [
+        44.4,
+        51.6
+       ],
+       [
+        44.4,
+        49.4
+       ],
+       [
+        43.6,
+        48.3
+       ],
+       [
+        41.2,
+        48.9
+       ],
+       [
+        39.8,
+        48.1
+       ],
+       [
+        38.8,
+        49.3
+       ],
+       [
+        38.3,
+        49.3
+       ],
+       [
+        35.9,
+        44.0
+       ],
+       [
+        34.8,
+        42.8
+       ],
+       [
+        33.8,
+        43.6
+       ],
+       [
+        31.7,
+        43.1
+       ],
+       [
+        30.5,
+        44.2
+       ]
+      ],
+      "box": [
+       28.9,
+       42.8,
+       58.1,
+       66.4
+      ],
+      "share": 2.8,
+      "by": "sam",
+      "mid": [
+       [
+        33.6,
+        48.8
+       ],
+       [
+        41.0,
+        54.2
+       ],
+       [
+        48.3,
+        57.8
+       ],
+       [
+        54.8,
+        60.9
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "nahi": [],
+ "soch": {
+  "schema": "bie.soch-heading/1",
+  "heading": "11.6",
+  "motion": "",
+  "films": {
+   "h11-6a": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6a",
+    "saamaan": {},
+    "baatein": [
+     {
+      "point": "11.6-k1",
+      "shart": "Tab tak sach jab tak photosystem par roshni pade; uchhaal reaction centre ki haalat se naapa jaata hai, upar = zyada energy.",
+      "kyun": [
+       {
+        "n": 9,
+        "baat": "Har photosystem baar-baar electron deta hai, isliye kahin se uski bharpaai honi chahiye; yahi film ka sawaal hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 5,
+        "soch": "Roshni ki energy seedhe sugar ya ATP mein chali jaati hai.",
+        "sach": "Pehla kaam sirf itna: reaction centre ka ek electron uthkar acceptor molecule tak jaata hai."
+       }
+      ],
+      "khel": {
+       "nahi": "yeh yaad aur aage ka naksha hai; khel agle points mein"
+      },
+      "notes": [
+       {
+        "khaana": "seedhi baat",
+        "kya": "Pigments roshni jama karke reaction centre ko dete hain; wahan se ek electron uchhal kar primary acceptor par jaata hai (PS II: P680, PS I: P700)."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "Photosystem itne electron dekar khaali kyun nahi hota? Jawab safar ke teen padaav mein milega."
+       }
+      ]
+     },
+     {
+      "point": "11.6-k2",
+      "shart": "Orbit nucleus se jitna door, utni zyada energy; electron ko upar ki haalat tak roshni hi le jaati hai.",
+      "kyun": [
+       {
+        "n": 32,
+        "baat": "Excited electron mein zyada energy hai; aisi haalat tikti nahi, isliye paas ka acceptor use le leta hai."
+       },
+       {
+        "n": 37,
+        "baat": "Acceptor sirf beech ka haath hai; electron transport system ki or dena hi uska kaam hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 20,
+        "soch": "PS II naam mein do hai, isliye kaam mein bhi doosra aata hoga.",
+        "sach": "Naam khoj ke kram se pade; electron pehle PS II se nikalta hai, phir PS I tak."
+       },
+       {
+        "n": 36,
+        "soch": "Primary acceptor electron ko rakh leta hai.",
+        "sach": "Acceptor turant electron aage de deta hai, warna agla electron aa hi na sake."
+       }
+      ],
+      "khel": {
+       "chaal": "pehle socho",
+       "lakshya": "Khushkhabri sunkar bachcha kitna ooncha uchhlega, pehle andaza lagao.",
+       "badle": "khabar kitni badi hai (chhoti, badi)",
+       "sahi": "badi khabar par bachcha oonchi seedhi tak uchhalta hai, chhoti par neechi tak",
+       "galtiyan": [
+        {
+         "kare": "bina khabar ke bachche ko oonchi seedhi par rakhta hai",
+         "dikhe": "bachcha wahan tik nahi paata, neeche gir aata hai",
+         "wajah": "oonchi haalat ke liye energy chahiye"
+        },
+        {
+         "kare": "bachcha uchhal kar wahin hawa mein rukne deta hai",
+         "dikhe": "bachcha thodi der mein neeche aata hai, paas khada dost use thaam leta hai",
+         "wajah": "excited haalat tikti nahi; acceptor use pakad leta hai"
+        }
+       ],
+       "phir": "ab bachche ki jagah electron: roshni na mile to kya woh bahar ke orbit mein jaayega?",
+       "ganit": {
+        "lakshya": "Atom ke orbit par electron ko energy ke hisaab se sahi ghere mein rakho.",
+        "badle": "electron ko di gayi energy",
+        "sahi": "zyada energy par electron bahar ke orbit mein, kam par andar ke orbit mein"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "kadam",
+        "kya": "Red light (680 nm) P680 par → ek electron excited → bahar ke orbit mein → primary acceptor pakadta hai → electron transport system ko deta hai."
+       },
+       {
+        "khaana": "chitra",
+        "kya": "Atom: beech nucleus, ghere orbit; bahar ka orbit zyada energy wala."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Jaal: PS II ko doosra kadam samajhna. Kaam mein PS II pehle, naam khoj ke kram se."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "sainkdon pigment",
+        "cheez": "Pigment",
+        "kriya": "chamakna",
+        "dikhe": "photosystem ke ghere mein bahut se pigment roshni se chamkein"
+       },
+       {
+        "shabd": "batorte",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "energy ke teer pigment se pigment hote beech ki or chalein",
+        "tak": "Reaction centre"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek hi jagah",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "saare teer ek hi jagah aakar milein",
+        "tak": "Reaction centre",
+        "se": "bahari pigment"
+       },
+       {
+        "shabd": "reaction centre",
+        "cheez": "Reaction centre",
+        "kriya": "chamakna",
+        "dikhe": "beech ka reaction centre tez chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "uchhalta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "reaction centre se electron upar uchhle",
+        "tak": "Primary acceptor",
+        "se": "Reaction centre"
+       },
+       {
+        "shabd": "pakad leta",
+        "cheez": "Primary acceptor",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "acceptor electron ko pakad le"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II mein P680",
+        "cheez": "P680",
+        "kriya": "chamakna",
+        "dikhe": "PS II ke beech chamak, label: P680"
+       },
+       {
+        "shabd": "PS I mein P700",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "PS I ke beech chamak, label: P700"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {
+       "yahi": "reaction centre ke electron ko uthakar doosre molecule tak pahunchana"
+      },
+      "pal": [
+       {
+        "shabd": "asli kaam",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "roshni PS II ke reaction centre par gire",
+        "tak": "P680"
+       },
+       {
+        "shabd": "doosre molecule tak",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron uthkar doosre molecule par jaaye",
+        "tak": "Primary acceptor",
+        "se": "P680"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [
+       "Raasta abhi nahi dikhana; sirf khula teer aur '?'."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kis raaste",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron acceptor se aage badhe, aage ka raasta dhundhla '?'",
+        "tak": "acceptor ke thoda aage",
+        "se": "Primary acceptor"
+       },
+       {
+        "shabd": "bandhe",
+        "cheez": "PS I",
+        "kriya": "chamakna",
+        "dikhe": "PS II aur PS I ke beech ki khaali jagah par '?'"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ajeeb baat",
+        "cheez": "Membrane",
+        "kriya": "bas dikhana",
+        "dikhe": "camera membrane par thame, roshni girti rahe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [
+       "Din bhar ka matlab baar-baar; line koi ginti nahi deti."
+      ],
+      "kise": {
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "din bhar",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "dhoop baar-baar dono photosystem par gire",
+        "tak": "PS II aur PS I"
+       },
+       {
+        "shabd": "chhod dete",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "har baar dono se ek-ek electron nikal kar chala jaaye",
+        "tak": "stroma (upar)",
+        "se": "PS II aur PS I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "jaate kahan",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "nikla electron ek mod par ruke, aage raasta khaali",
+        "tak": "acceptor ke thoda aage"
+       },
+       {
+        "shabd": "khaali kyun nahi",
+        "cheez": "PS II",
+        "kriya": "chamakna",
+        "dikhe": "photosystem bhara hi chamakta rahe, koi khaali jagah na dikhe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {
+       "yahi": "electron kahan jaate aur photosystem khaali kyun nahi hote, yeh do sawaal"
+      },
+      "pal": [
+       {
+        "shabd": "aaj ka sawaal",
+        "cheez": "PS I",
+        "kriya": "bas dikhana",
+        "dikhe": "dono photosystem ke upar: \"Electron kahan?\" aur \"Khaali kyun nahi?\""
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "teen padaav",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "membrane par teen padaav wala raasta ubhre, electron pehle padaav tak aaye",
+        "tak": "PS II"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II",
+        "cheez": "PS II",
+        "kriya": "chamakna",
+        "dikhe": "pehla padaav PS II chamke, label: pehla padaav"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "upar uchhaalti",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "roshni gire, electron PS II se upar uchhle",
+        "tak": "Primary acceptor",
+        "se": "PS II"
+       },
+       {
+        "shabd": "pakad leta",
+        "cheez": "Primary acceptor",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "acceptor electron ko pakad le"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "neeche utar kar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron kadi par molecule-molecule neeche utre",
+        "tak": "PS I",
+        "se": "Primary acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosri baar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS I par roshni gire, electron phir upar uchhle",
+        "tak": "Doosra acceptor",
+        "se": "PS I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "phir neeche",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron doosre acceptor se neeche utre",
+        "tak": "stroma ki or",
+        "se": "Doosra acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [
+       "Molecule ka naam abhi nahi khulta; uspar '?' hi rahe."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khaas molecule",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron ek molecule tak pahunche jis par '?'",
+        "tak": "NADP⁺"
+       },
+       {
+        "shabd": "ruk jaata",
+        "cheez": "Electron",
+        "kriya": "bas dikhana",
+        "dikhe": "electron wahin tika rahe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do baar",
+        "cheez": "Roshni",
+        "kriya": "chamakna",
+        "dikhe": "raaste ki dono chadhai par roshni ka chinh chamke"
+       },
+       {
+        "shabd": "kyun",
+        "cheez": "Electron",
+        "kriya": "bas dikhana",
+        "dikhe": "dono chadhai ke beech bada '?' khula rahe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehle padaav",
+        "cheez": "PS II",
+        "kriya": "chamakna",
+        "dikhe": "camera PS II par aaye, uska ghera chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [
+       "Naam ka \"II\" kaam ka kram nahi batata."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehle aata",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron ka teer pehle PS II se nikle, phir PS I tak",
+        "tak": "PS I",
+        "se": "PS II"
+       },
+       {
+        "shabd": "number do",
+        "cheez": "PS II",
+        "kriya": "chamakna",
+        "dikhe": "PS II ke naam ka II chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khoj ke kram",
+        "cheez": "PS I",
+        "kriya": "dikhna",
+        "dikhe": "do label: \"pehle khoja: PS I\", \"baad mein: PS II\""
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "P680",
+        "cheez": "P680",
+        "kriya": "dikhna",
+        "dikhe": "PS II ke beech ek molecule par label: P680"
+       },
+       {
+        "shabd": "chlorophyll a",
+        "cheez": "P680",
+        "kriya": "chamakna",
+        "dikhe": "label ke neeche: chlorophyll a"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "680 nm",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "laal kiran P680 par gire, label: 680 nm",
+        "tak": "P680"
+       },
+       {
+        "shabd": "sokhta",
+        "cheez": "P680",
+        "kriya": "chamakna",
+        "dikhe": "kiran mit jaaye aur P680 chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "jaati kahan",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "P680 ki chamak bahar nikalne ki koshish kare aur laut aaye",
+        "tak": "P680 ka kinara, phir wapas"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "seedhe",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "chamak seedhe ek electron tak jaaye",
+        "tak": "Electron",
+        "se": "P680"
+       },
+       {
+        "shabd": "ek electron",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "wahi electron chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "nucleus",
+        "cheez": "Nucleus",
+        "kriya": "dikhna",
+        "dikhe": "atom ke beech nucleus"
+       },
+       {
+        "shabd": "ghoomte",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron nucleus ke chaaron taraf ghere par chale",
+        "tak": "ek poora chakkar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "raaste par",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron apne ghere par chale, ghera chamke",
+        "tak": "ek poora chakkar"
+       },
+       {
+        "shabd": "orbit",
+        "cheez": "Orbit",
+        "kriya": "dikhna",
+        "dikhe": "ghere par bade shabd: ORBIT"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "jitna door",
+        "cheez": "Orbit",
+        "kriya": "dikhna",
+        "dikhe": "andar wala aur bahar wala ghera saath, ek hi nucleus se naape"
+       },
+       {
+        "shabd": "zyada energy",
+        "cheez": "Orbit",
+        "kriya": "chamakna",
+        "dikhe": "bahar wala ghera tez chamke, label: zyada energy"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 29,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "energy milte hi",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "roshni ki chingari electron tak aaye",
+        "tak": "Electron"
+       },
+       {
+        "shabd": "kood jaata",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron andar wale ghere se bahar wale ghere par koode",
+        "tak": "bahar wala orbit",
+        "se": "andar wala orbit"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 30,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "achhi khabar",
+        "cheez": "Uchhalta bachcha",
+        "kriya": "dikhna",
+        "dikhe": "bachcha phone par khabar sune, chehra khile"
+       },
+       {
+        "shabd": "uchhal",
+        "cheez": "Uchhalta bachcha",
+        "kriya": "aana-jaana",
+        "dikhe": "bachcha khushi se upar uchhle",
+        "tak": "zameen se haath bhar upar",
+        "se": "zameen",
+        "chuna": "asli uchhaal jitna"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 31,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "uchhli hui",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "bahar wale ghere par electron tez chamke"
+       },
+       {
+        "shabd": "excited",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd: EXCITED = UTTEJIT"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 32,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "tik nahi paata",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "excited electron P680 par kaanpe aur kinare ki or khisake",
+        "tak": "P680 ka kinara"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 33,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pakad leta",
+        "cheez": "Primary acceptor",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "paas ka molecule electron ko turant pakad le"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 34,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "le leta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron ek molecule se doosre par jaaye",
+        "tak": "Primary acceptor",
+        "se": "P680"
+       },
+       {
+        "shabd": "electron acceptor",
+        "cheez": "Primary acceptor",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd: ELECTRON ACCEPTOR; ACCEPT = LENA"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 35,
+      "ankahi": [],
+      "kise": {
+       "isi": "PS II ka pehla acceptor, jisne P680 ka electron pakda"
+      },
+      "pal": [
+       {
+        "shabd": "primary acceptor",
+        "cheez": "Primary acceptor",
+        "kriya": "dikhna",
+        "dikhe": "label: primary acceptor = sabse pehle lene wala"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 36,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "rakh leta",
+        "cheez": "Primary acceptor",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "acceptor electron ko kas kar pakde rahe, aage ka raasta dhundhla"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 37,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "nahi rakhta",
+        "cheez": "Primary acceptor",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "acceptor ki pakad khule, electron chhoot jaaye"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 38,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "turant aage",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron acceptor se ek dhundhle dabbe mein jaaye",
+        "tak": "Electron kadi",
+        "se": "Primary acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 39,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "transport",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "bade shabd TRANSPORT; electron ek jagah se doosri jagah jaaye",
+        "tak": "Electron kadi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 40,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "system",
+        "cheez": "Electron kadi",
+        "kriya": "dikhna",
+        "dikhe": "dhundhla dabba kai hisson mein khule; bade shabd: SYSTEM = INTEZAAM"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 41,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "electron transport system",
+        "cheez": "Electron kadi",
+        "kriya": "dikhna",
+        "dikhe": "dabbe par bade shabd: ELECTRON TRANSPORT SYSTEM"
+       },
+       {
+        "shabd": "aage pahunchata",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron dabbe ke andar aage badhe",
+        "tak": "electron kadi ka doosra sira"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 42,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kin molecules",
+        "cheez": "Electron kadi",
+        "kriya": "bas dikhana",
+        "dikhe": "dabbe ke hisson par '?', camera bahar, sawaal khula"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   },
+   "h11-6b": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6b",
+    "saamaan": {
+     "Redox scale": [
+      {
+       "naam": "Redox patti",
+       "card": "naap.rekha",
+       "maan": {
+        "se": 0,
+        "tak": 10,
+        "kadam": 1,
+        "ank": 0,
+        "naam": "redox potential scale",
+        "khadi": 1,
+        "zameen": 0
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Redox patti",
+       "maan": {
+        "maan": 8,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      }
+     ]
+    },
+    "baatein": [
+     {
+      "point": "11.6-k3",
+      "shart": "Misaal mein oonchai = electron ki energy; upar zyada, neeche kam.",
+      "kyun": [
+       {
+        "n": 10,
+        "baat": "Utaar ke baad gaadi neeche hai aur station upar; neeche se upar jaane ke liye bahar ka zor chahiye."
+       }
+      ],
+      "galat": [
+       {
+        "n": 17,
+        "soch": "Har padaav par electron badal kar naya ho jaata hai.",
+        "sach": "Ek hi gaadi poori patri chalti hai; sirf uski oonchai badalti hai."
+       }
+      ],
+      "khel": {
+       "chaal": "khud badlo",
+       "lakshya": "Mele ki gaadi ko oonche station tak pahunchao.",
+       "badle": "kaunsi chain chalu hai (pehli, doosri, dono)",
+       "sahi": "dono chain chalu hon to gaadi do choti paar karke station par rukti hai",
+       "galtiyan": [
+        {
+         "kare": "sirf pehli chain chalata hai",
+         "dikhe": "gaadi utaar ke neeche aakar station ki chadhai par wapas lud jaati hai",
+         "wajah": "neeche aane ke baad doosre zor ke bina oonchai nahi milti"
+        },
+        {
+         "kare": "koi chain nahi chalata",
+         "dikhe": "gaadi shuru par hi khadi rehti hai",
+         "wajah": "gaadi apne aap upar nahi chadhti"
+        }
+       ],
+       "phir": "ab gaadi ki jagah electron: PS I par roshni na pade to kya woh station tak jaayega?",
+       "ganit": {
+        "lakshya": "Energy ki oonchai ki patti par gaadi ka har padaav sahi oonchai par lagao.",
+        "badle": "har padaav ki oonchai",
+        "sahi": "upar, neeche, aur oonchi upar, neeche: do chadhai do utaar"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "tulna",
+        "kya": "Gaadi = electron, do chain = roshni ke do dhakke, choti = acceptor, lambi utaar = kadi, station = khaas molecule."
+       },
+       {
+        "khaana": "seedhi baat",
+        "kya": "Electron ki oonchai hi uski energy hai; ek hi electron poora safar karta hai."
+       }
+      ]
+     },
+     {
+      "point": "11.6-k4",
+      "shart": "Redox scale par upar = electron ki zyada energy (redox potential zyada negative); electron apne aap upar se neeche jaata hai.",
+      "kyun": [
+       {
+        "n": 29,
+        "baat": "Dheeli pakad ka matlab electron ko chhodna aasaan, yaani usme zyada energy bachi hai."
+       },
+       {
+        "n": 38,
+        "baat": "Oonchi energy se neechi energy par aane mein jo fark hai, wahi energy bahar nikalti hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 41,
+        "soch": "Energy dete-dete electron khatam ho jaata hai.",
+        "sach": "Wahi electron kadi ke doosre sire par PS I tak pahunchta hai; sirf energy kam hui."
+       },
+       {
+        "n": 37,
+        "soch": "Electron neeche se upar khud chadh sakta hai.",
+        "sach": "Patti par neeche wala electron bina roshni upar nahi jaata; utaar hi apne aap hota hai."
+       }
+      ],
+      "khel": {
+       "chaal": "jodo",
+       "lakshya": "Pahadi ki seedhiyon par gend ko bina dhakke neeche tak pahunchao.",
+       "badle": "seedhiyon (molecules) ka kram, kaun upar kaun neeche",
+       "sahi": "oonchi seedhi se neechi ki or kram ho to gend har seedhi par rukti hui neeche tak jaati hai",
+       "galtiyan": [
+        {
+         "kare": "beech mein ek oonchi seedhi laga deta hai",
+         "dikhe": "gend us seedhi ke aage atak jaati hai",
+         "wajah": "neeche se upar apne aap nahi jaaya jaata"
+        },
+        {
+         "kare": "socha gend har seedhi par chhoti hoti jaaye",
+         "dikhe": "gend poori ki poori neeche pahunchti hai, sirf uski chamak ghatti hai",
+         "wajah": "electron kharch nahi hota, energy kharch hoti hai"
+        }
+       ],
+       "phir": "ab seedhiyon ki jagah cytochromes: kasi pakad wala molecule upar rakho to electron aage jaayega?",
+       "ganit": {
+        "lakshya": "Redox potential scale par molecules ko sahi oonchai par lagao.",
+        "badle": "har molecule ki jagah patti par",
+        "sahi": "zyada negative redox potential wale upar, electron upar se neeche utarta hai"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "seedhi baat",
+        "kya": "Cytochromes (Fe wale rangeen proteins) electron aage dete hain; redox scale par electron downhill jaata hai aur energy chhodta hai."
+       },
+       {
+        "khaana": "chitra",
+        "kya": "Khadi patti: upar dheeli pakad, zyada energy, zyada negative; neeche kasi pakad."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "Kya electron chain mein use ho jaate hain? Nahi, sirf unki energy ka hissa nikalta hai."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Oxidation = electron nikalna, reduction = electron milna; redox = dono saath."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "roller coaster",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "dikhna",
+        "dikhe": "mele ka roller coaster bagal se, gaadi shuru par khadi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "oonchi chadhai",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi dheere-dheere pehli chadhai chadhe",
+        "tak": "pehli choti",
+        "se": "shuru"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [
+       "Gaadi mein apni motor nahi; zor chain ka hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "motor wali chain",
+        "cheez": "Motor chain",
+        "kriya": "ghoomna",
+        "dikhe": "chain tak-tak ghoome aur gaadi ko kheenche"
+       },
+       {
+        "shabd": "upar nahi ja sakti",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "chain ruke to gaadi peeche khisake, chain chale to chadhe",
+        "tak": "pehli choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "apne aap",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi choti se bina chain neeche utre",
+        "tak": "pehli utaar",
+        "se": "pehli choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek ke baad ek mod",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi mod-mod paar karti neeche badhe",
+        "tak": "pehli utaar ka aakhri mod"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [
+       "Dono choti ek hi zameen se naapi dikhein, taaki doosri ki oonchai saaf zyada lage."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosri chain",
+        "cheez": "Motor chain",
+        "kriya": "ghoomna",
+        "dikhe": "neeche doosri chain chalne lage"
+       },
+       {
+        "shabd": "pehle se bhi oonchi",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi doosri choti tak chadhe, pehli choti bagal mein neechi",
+        "tak": "doosri choti",
+        "se": "pehli utaar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosri utaar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi doosri choti se neeche utre",
+        "tak": "doosri utaar",
+        "se": "doosri choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "oonche platform",
+        "cheez": "Station",
+        "kriya": "dikhna",
+        "dikhe": "oonche platform wala station saamne aaye"
+       },
+       {
+        "shabd": "ruk jaati",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi platform par aakar ruke",
+        "tak": "Station"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "apne aap kyun nahi",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "pehli utaar ke neeche se gaadi station ki or chadhne ki koshish kare aur wapas lude",
+        "tak": "station ke aadhe tak, phir wapas"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "neeche aa chuki",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "naapna",
+        "dikhe": "neeche khadi gaadi aur oonche station ke beech oonchai ka naap chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {
+       "yahi": "upar chadhne ka zor"
+      },
+      "pal": [
+       {
+        "shabd": "phir zor",
+        "cheez": "Motor chain",
+        "kriya": "ghoomna",
+        "dikhe": "doosri chain chal pade"
+       },
+       {
+        "shabd": "doosri chain",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "chain gaadi ko upar kheenche",
+        "tak": "doosri choti",
+        "se": "pehli utaar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "electron",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "roop badalna",
+        "dikhe": "gaadi par neela e⁻ ka label lage",
+        "tak": "gaadi par label: electron"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {
+       "dono": "pehli aur doosri motor chain"
+      },
+      "pal": [
+       {
+        "shabd": "do dhakke",
+        "cheez": "Motor chain",
+        "kriya": "chamakna",
+        "dikhe": "dono chain chamkein, labels: PS II par pehla, PS I par doosra"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "har choti",
+        "cheez": "Patri",
+        "kriya": "chamakna",
+        "dikhe": "dono choti chamkein, label: electron acceptor"
+       },
+       {
+        "shabd": "pakad leta",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "bas dikhana",
+        "dikhe": "choti par pahunchi gaadi ko pakad thaame"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehli lambi utaar",
+        "cheez": "Patri",
+        "kriya": "chamakna",
+        "dikhe": "pehli utaar chamke, label: kadi, PS II → PS I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "station",
+        "cheez": "Station",
+        "kriya": "chamakna",
+        "dikhe": "station par label: khaas molecule ?"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [],
+      "kise": {
+       "wahi": "roller coaster ki ek hi gaadi"
+      },
+      "pal": [
+       {
+        "shabd": "wahi rehti",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "ek hi gaadi poore raaste chale, rang-roop na badle",
+        "tak": "Station",
+        "se": "shuru"
+       },
+       {
+        "shabd": "oonchai",
+        "cheez": "Patri",
+        "kriya": "naapna",
+        "dikhe": "bagal ki khadi patti par gaadi ki oonchai upar-neeche ho"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {
+       "yahi": "gaadi ki oonchai"
+      },
+      "pal": [
+       {
+        "shabd": "energy",
+        "cheez": "Patri",
+        "kriya": "naapna",
+        "dikhe": "khadi patti par label: oonchai = energy"
+       },
+       {
+        "shabd": "upar matlab",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "chamakna",
+        "dikhe": "choti par gaadi tez chamke: zyada; neeche dhundhli: kam"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "jaata kahan",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron acceptor se nikle, aage ka raasta dhundhla, ruk jaaye",
+        "tak": "acceptor ke thoda aage",
+        "se": "Primary acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kadi",
+        "cheez": "Electron kadi",
+        "kriya": "dikhna",
+        "dikhe": "zanjeer jaisi molecules ki kadi"
+       },
+       {
+        "shabd": "khaas proteins",
+        "cheez": "Cytochrome",
+        "kriya": "chamakna",
+        "dikhe": "kadi mein kuch protein chamkein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "lete hain",
+        "cheez": "Cytochrome",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "ek protein electron ko pakde"
+       },
+       {
+        "shabd": "agle ko",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron agle protein par jaaye",
+        "tak": "agla Cytochrome"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [],
+      "kise": {
+       "wahi": "protein ke beech ka iron atom"
+      },
+      "pal": [
+       {
+        "shabd": "loha",
+        "cheez": "Iron atom",
+        "kriya": "dikhna",
+        "dikhe": "protein ke beech Fe atom bada, label: Fe"
+       },
+       {
+        "shabd": "leta aur aage",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron Fe par aaye aur aage nikle",
+        "tak": "agla Cytochrome"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "cytochromes",
+        "cheez": "Cytochrome",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd: CYTOCHROMES"
+       },
+       {
+        "shabd": "cyto",
+        "cheez": "Cytochrome",
+        "kriya": "chamakna",
+        "dikhe": "shabd toote: CYTO = cell, CHROME = rang; proteins rangeen chamkein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "cytochromes wala",
+        "cheez": "Electron kadi",
+        "kriya": "dikhna",
+        "dikhe": "kadi par label: cytochromes wala electron transport system"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kis disha",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron kadi ke sire par hile, disha ka teer '?'",
+        "tak": "pehla Cytochrome"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "nikal jaaye",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "ek molecule se electron nikle, label: oxidation",
+        "tak": "kadi ke upar ki khaali jagah",
+        "se": "Cytochrome"
+       },
+       {
+        "shabd": "mil jaaye",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "doosre molecule par electron aaye, label: reduction",
+        "tak": "agla Cytochrome"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "alag zor",
+        "cheez": "Cytochrome",
+        "kriya": "khulna-band",
+        "dikhe": "har molecule ke electron ke chaaron taraf alag kasaav ka ghera"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kas kar",
+        "cheez": "Cytochrome",
+        "kriya": "khulna-band",
+        "dikhe": "ek molecule ka ghera kas jaaye"
+       },
+       {
+        "shabd": "aasaani se",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "doosre molecule se electron aasaani se nikal jaaye",
+        "tak": "kadi ke upar ki khaali jagah"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 29,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "dheela",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "dheeli pakad wale molecule ka electron patti par upar baithe",
+        "tak": "9"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 30,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kas kar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "kasi pakad wale molecule ka electron patti par neeche",
+        "tak": "2"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 31,
+      "ankahi": [],
+      "kise": {
+       "dono": "reduction aur oxidation"
+      },
+      "pal": [
+       {
+        "shabd": "maap",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "khadi patti par label: kitni aasaani se de ya le"
+       },
+       {
+        "shabd": "redox potential",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd REDOX POTENTIAL, toote: REDuction + OXidation"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 32,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "line mein khada",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "molecules ke nishaan patti par upar-neeche lag jaayein"
+       },
+       {
+        "shabd": "utna upar",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "sabse upar wale nishaan ka electron sabse tez chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 33,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "zyada negative",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "patti ke upar ke sire par label: zyada negative"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 34,
+      "ankahi": [],
+      "kise": {
+       "yahi": "molecules ki upar-neeche khadi line"
+      },
+      "pal": [
+       {
+        "shabd": "redox potential scale",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "patti par bade shabd: REDOX POTENTIAL SCALE"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 35,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aasaani se chhod",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "upar ke nishaan chamkein, label: aasaani se chhodte"
+       },
+       {
+        "shabd": "oonchi energy",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "wahan ka electron tez chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 36,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kas kar",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "neeche ke nishaan, label: kas kar pakadte"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 37,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "apne aap",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron nishaan-nishaan neeche utre",
+        "tak": "2",
+        "se": "9"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 38,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "energy nikalti",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "har kadam par electron se halki chamak nikle"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 39,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron patti par neeche utre",
+        "tak": "2"
+       },
+       {
+        "shabd": "down",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd DOWNHILL; DOWN = neeche, HILL = pahadi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 40,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehli utaar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi chain roke bina utre, chain khadi",
+        "tak": "pehli utaar",
+        "se": "pehli choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 41,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kharch",
+        "cheez": "Electron",
+        "kriya": "mitna",
+        "dikhe": "soch ke badal mein electron dhundhla hokar mitne lage"
+       },
+       {
+        "shabd": "aisa nahi",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "electron phir poora saaf chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 42,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kharch nahi",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "wahi electron kadi se poora guzar jaaye",
+        "tak": "kadi ka doosra sira"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 43,
+      "ankahi": [],
+      "kise": {
+       "wahi": "kadi mein aaya wahi ek electron"
+      },
+      "pal": [
+       {
+        "shabd": "wahi electron",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "ek hi electron molecule se molecule badhe",
+        "tak": "agla Cytochrome"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 44,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "zanjeer",
+        "cheez": "Electron kadi",
+        "kriya": "dikhna",
+        "dikhe": "kone mein lohe ki zanjeer"
+       },
+       {
+        "shabd": "banti",
+        "cheez": "Electron kadi",
+        "kriya": "judna",
+        "dikhe": "kadiyon ki tarah molecule ek-ek jud kar kadi banein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 45,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "thodi energy",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "electron se chhoti chamak nikle, electron wahin bacha"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 46,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "oonchai khoti",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi utre, bagal ki oonchai patti ghate",
+        "tak": "pehli utaar",
+        "se": "pehli choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 47,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "le kahan",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron kadi ke sire tak aaye, aage dhundhla, ruke",
+        "tak": "kadi ka doosra sira"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 48,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS I ke pigments",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron kadi se seedhe PS I ke pigment tak",
+        "tak": "PS I",
+        "se": "Electron kadi"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   },
+   "h11-6c": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6c",
+    "saamaan": {
+     "Redox scale": [
+      {
+       "naam": "Redox patti",
+       "card": "naap.rekha",
+       "maan": {
+        "se": 0,
+        "tak": 10,
+        "kadam": 1,
+        "ank": 0,
+        "naam": "redox potential scale",
+        "khadi": 1,
+        "zameen": 0
+       }
+      },
+      {
+       "naam": "Primary acceptor",
+       "card": "naap.nishan",
+       "par": "Redox patti",
+       "maan": {
+        "maan": 7,
+        "naam": "PS II ka acceptor",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Doosra acceptor",
+       "card": "naap.nishan",
+       "par": "Redox patti",
+       "maan": {
+        "maan": 9,
+        "naam": "greater redox potential wala acceptor",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Redox patti",
+       "maan": {
+        "maan": 3,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      }
+     ]
+    },
+    "baatein": [
+     {
+      "point": "11.6-k5",
+      "shart": "Tab tak sach jab tak kadi khuli ho aur PS II ko roshni milti rahe.",
+      "kyun": [
+       {
+        "n": 10,
+        "baat": "Kadi par utar kar electron ki energy kam ho gayi; NADP⁺ tak jaane ke liye use phir upar chadhna hai."
+       },
+       {
+        "n": 19,
+        "baat": "Har electron jo P700 chhodta hai, uski jagah PS II se aaya electron le leta hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 12,
+        "soch": "P700 ka electron chala gaya to PS I hamesha ke liye khaali ho jaata hai.",
+        "sach": "Kadi se aaya PS II ka electron turant khaali jagah mein baith jaata hai."
+       },
+       {
+        "n": 6,
+        "soch": "Doosra acceptor PS II wale acceptor se neeche hoga, kyunki electron neeche aa chuka.",
+        "sach": "Scale par doosra acceptor sabse upar hai, sabse zyada negative."
+       }
+      ],
+      "khel": {
+       "chaal": "raasta chalao",
+       "lakshya": "Do dukaanon ki kursiyaan khaali na rehne do: aane wale grahak ko sahi kursi bhejo.",
+       "badle": "aaye grahak ko kis kursi par bhejna",
+       "sahi": "pehli dukaan se aaya grahak doosri dukaan ki khaali kursi par baithta hai, kaam chalta rehta hai",
+       "galtiyan": [
+        {
+         "kare": "grahak ko wapas pehli dukaan bhejta hai",
+         "dikhe": "doosri dukaan ki kursi khaali, wahan ka kaam ruk jaata hai",
+         "wajah": "bharpaai doosri jagah ki karni thi"
+        },
+        {
+         "kare": "kisi ko nahi bhejta",
+         "dikhe": "doosri dukaan ek baar kaam karke band ho jaati hai",
+         "wajah": "bina bharpaai PS I ek baar ke baad khaali"
+        }
+       ],
+       "phir": "ab dukaanon ki jagah PS II aur PS I: kadi se aaya electron kis khaali jagah mein jaayega?",
+       "ganit": {
+        "nahi": "is baat ka formula nahi; scale par jagah pichhli film ke khel mein aa chuki"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "kadam",
+        "kya": "PS I par 700 nm red light → P700 ka electron sabse oonche acceptor par → P700 khaali → kadi se aaya PS II ka electron bharta hai."
+       },
+       {
+        "khaana": "seedhi baat",
+        "kya": "Dono photosystem ek hi electron ke safar se jude hain: PS II → kadi → PS I."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "PS I khaali kyun nahi hota? Kyunki PS II se electron lagaataar aate rehte hain."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosre sire",
+        "cheez": "PS I",
+        "kriya": "chamakna",
+        "dikhe": "camera kadi ke doosre sire par, PS I ka ghera chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "utar hi raha",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron kadi par neeche aata jaaye",
+        "tak": "kadi ka beech",
+        "se": "Electron kadi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [
+       "Dono kaam ek hi pal mein: kadi ka electron rukta nahi."
+      ],
+      "kise": {
+       "usi": "jis pal PS II ka electron kadi par utar raha hai"
+      },
+      "pal": [
+       {
+        "shabd": "usi waqt",
+        "cheez": "Roshni",
+        "kriya": "aana-jaana",
+        "dikhe": "usi pal PS I par roshni gire, label: usi waqt",
+        "tak": "PS I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "P700",
+        "cheez": "P700",
+        "kriya": "dikhna",
+        "dikhe": "PS I ke beech label: P700"
+       },
+       {
+        "shabd": "excite",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "700 nm ki laal roshni paakar P700 ka electron uchhle",
+        "tak": "P700 ke upar",
+        "se": "P700"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosre acceptor",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "excited electron doosre acceptor ke paas jaaye",
+        "tak": "Doosra acceptor",
+        "se": "P700"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "oonchi jagah",
+        "cheez": "Doosra acceptor",
+        "kriya": "dikhna",
+        "dikhe": "patti par doosra acceptor PS II ke acceptor se upar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "greater redox potential",
+        "cheez": "Doosra acceptor",
+        "kriya": "dikhna",
+        "dikhe": "label: greater redox potential wala acceptor"
+       },
+       {
+        "shabd": "sabse upar",
+        "cheez": "Doosra acceptor",
+        "kriya": "chamakna",
+        "dikhe": "patti ke sabse upar wala nishaan chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "sabse zyada negative",
+        "cheez": "Redox patti",
+        "kriya": "dikhna",
+        "dikhe": "upar ke sire par label: sabse zyada negative"
+       },
+       {
+        "shabd": "sabse zyada energy",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "wahan baitha electron sabse tez chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aage dene",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron acceptor se aage nikalne ko tayyar khisake",
+        "tak": "Doosra acceptor ka kinara"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosra dhakka",
+        "cheez": "Doosra acceptor",
+        "kriya": "chamakna",
+        "dikhe": "patti par upar ka doosra acceptor chamke"
+       },
+       {
+        "shabd": "neeche aa chuka",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "kadi ke sire par electron patti par neeche khada"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {
+       "yahi": "PS I par roshni ka doosra dhakka"
+      },
+      "pal": [
+       {
+        "shabd": "doosri chain",
+        "cheez": "Motor chain",
+        "kriya": "ghoomna",
+        "dikhe": "doosri chain chale"
+       },
+       {
+        "shabd": "oonchi choti",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi pehli se oonchi choti tak chadhe",
+        "tak": "doosri choti",
+        "se": "pehli utaar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "chala gaya",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 ka electron upar chala jaaye",
+        "tak": "Doosra acceptor",
+        "se": "P700"
+       },
+       {
+        "shabd": "khaali",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "P700 par khaali jagah ka ghera chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "clue",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron kadi par neeche aaye, chhota teer PS I ki or",
+        "tak": "kadi ka beech"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "seedhe PS I tak",
+        "cheez": "Electron kadi",
+        "kriya": "chamakna",
+        "dikhe": "kadi PS I tak chamakti jaaye"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehle khud socho",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "khaali jagah chamke; kadi ka electron aadhe raaste thame"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II se aaya",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "kadi ka electron aage badh kar P700 ki or chale",
+        "tak": "P700",
+        "se": "kadi ka beech"
+       },
+       {
+        "shabd": "sahi socha",
+        "cheez": "P700",
+        "kriya": "bas dikhana",
+        "dikhe": "✓"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pahunchati",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "kadi electron ko PS I ke pigment tak le aaye",
+        "tak": "PS I",
+        "se": "Electron kadi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {
+       "wahi": "kadi se aaya PS II ka electron"
+      },
+      "pal": [
+       {
+        "shabd": "khaali jagah bhar",
+        "cheez": "Electron",
+        "kriya": "bharna-khaali",
+        "dikhe": "electron P700 ki khaali jagah mein baithe",
+        "tak": "P700 ki khaali jagah bhari"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "baar-baar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 se electron jaaye, PS II se naya aakar jagah bhare, aisa baar-baar",
+        "tak": "P700",
+        "se": "PS II",
+        "chuna": "teen baar, baar-baar dikhe"
+       },
+       {
+        "shabd": "bharpaai",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "label: bharpaai"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [],
+      "kise": {
+       "yahi": "PS II se PS I tak electron ka safar",
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "jod",
+        "cheez": "Electron kadi",
+        "kriya": "chamakna",
+        "dikhe": "PS II se PS I tak kadi chamke, label: dono photosystem jude"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "pehle PS II",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron PS II se kadi hote PS I tak chale, har naam apne shabd par chamke",
+        "tak": "PS I",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   },
+   "h11-6d": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6d",
+    "saamaan": {
+     "Z scheme": [
+      {
+       "naam": "Graph ke axes",
+       "card": "naap.graph",
+       "maan": {
+        "x_se": 0,
+        "x_tak": 5,
+        "y_se": 0,
+        "y_tak": 10,
+        "x_naam": "safar",
+        "y_naam": "energy",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Z lakeer",
+       "card": "naap.vakra",
+       "par": "Graph ke axes",
+       "maan": {
+        "se": 0,
+        "tak": 5,
+        "naam": "Z"
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Graph ke axes",
+       "maan": {
+        "maan": 0,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Light",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Light"
+       }
+      },
+      {
+       "naam": "PS II",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "PS II"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS II)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "Electron transport system",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Electron transport system"
+       }
+      },
+      {
+       "naam": "PS I",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "PS I"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS I)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "NADP⁺",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADP⁺"
+       }
+      },
+      {
+       "naam": "NADPH",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADPH"
+       }
+      }
+     ]
+    },
+    "gati_aur": {
+     "zscheme": {
+      "naam": "electron ki energy safar ke saath",
+      "points": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      "srot": "shakl"
+     }
+    },
+    "kiska": {
+     "Z lakeer": "zscheme",
+     "Electron": "zscheme"
+    },
+    "baatein": [
+     {
+      "point": "11.6-k6",
+      "shart": "NADP⁺ khaali haalat, NADPH bhari; electron milna reduction hai.",
+      "kyun": [
+       {
+        "n": 8,
+        "baat": "Reduction ka matlab hi electron milna hai, isliye electron judte hi NADP⁺ reduce kehlata hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 12,
+        "soch": "NADPH khaali aur NADP⁺ bhara hai.",
+        "sach": "Plus wala NADP⁺ electron ka intezaar karta hai; H ke saath NADPH bhari haalat hai."
+       },
+       {
+        "n": 9,
+        "soch": "Ek electron se hi NADPH ban jaata hai.",
+        "sach": "Ek electron par thaila aadha bhara rehta hai; do lagte hain."
+       }
+      ],
+      "khel": {
+       "chaal": "barabar karo",
+       "lakshya": "Bazaar ke thaile ko poora bharo, na kam na zyada.",
+       "badle": "thaile mein kitne saamaan ke packet daale",
+       "sahi": "do packet par thaila bhar kar band hota hai aur ghar chala jaata hai",
+       "galtiyan": [
+        {
+         "kare": "ek hi packet daalta hai",
+         "dikhe": "thaila aadha latka rehta hai, band nahi hota",
+         "wajah": "NADP⁺ ko do electron chahiye"
+        },
+        {
+         "kare": "bhare thaile ko khaali wala naam deta hai",
+         "dikhe": "dukaandaar bhara thaila phir bharne lagta hai, saamaan gir jaata hai",
+         "wajah": "NADPH bhara hai, NADP⁺ khaali"
+        }
+       ],
+       "phir": "ab thaile ki jagah NADP⁺: kitne electron aayein to woh NADPH banega?",
+       "ganit": {
+        "lakshya": "NADP⁺, electrons aur H⁺ ki equation barabar karo.",
+        "badle": "electrons aur H⁺ ki ginti",
+        "sahi": "NADP⁺ + 2e⁻ + H⁺ → NADPH"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "seedhi baat",
+        "kya": "PS I ke acceptor se electron downhill NADP⁺ tak; do electron use reduce karke NADPH banate hain, jo stroma mein sugar ke kaam aata hai."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Jaal: NADP⁺ aur NADPH ke naam ulat dena. Khaali = NADP⁺, bhara = NADPH."
+       }
+      ]
+     },
+     {
+      "point": "11.6-k7",
+      "shart": "Z energy ka graph hai: upar = zyada energy (redox potential zyada negative), baayein se daayein = safar ka kram.",
+      "kyun": [
+       {
+        "n": 31,
+        "baat": "Roshni do jagah electron ko upar uthati hai, aur har baar uske baad utaar aata hai; isse do chadhai do utaar ka aakaar banta hai."
+       },
+       {
+        "n": 19,
+        "baat": "Do hydrogen ke hisse aate hain par NADPH mein ek hi H judta hai, isliye doosra H⁺ alag likha jaata hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 34,
+        "soch": "Electron membrane mein Z ke aakaar mein chalta hai.",
+        "sach": "Membrane mein carriers aas-paas baithe hain; Z sirf energy ke graph par banta hai."
+       },
+       {
+        "n": 21,
+        "soch": "Electron khud bhi upar chadh sakta hai.",
+        "sach": "Roshni band karo to electron chadhai par nahi jaata, wapas gir aata hai."
+       }
+      ],
+      "khel": {
+       "chaal": "jodo",
+       "lakshya": "Roller coaster ki patri ke tukde sahi kram mein jodo, taaki gaadi station tak jaaye.",
+       "badle": "patri ke chaar tukde: chadhai, utaar, chadhai, utaar",
+       "sahi": "sahi kram par gaadi do choti paar karke oonche station par rukti hai",
+       "galtiyan": [
+        {
+         "kare": "do chadhai pehle, phir dono utaar lagata hai",
+         "dikhe": "gaadi pehli choti ke baad aage nahi chadh paati, beech mein ruk jaati hai",
+         "wajah": "har chadhai alag dhakke se hai, PS II aur PS I par"
+        },
+        {
+         "kare": "aakhri utaar hata deta hai",
+         "dikhe": "gaadi sabse oonchi choti par ruki rehti hai, station tak nahi aati",
+         "wajah": "NADP⁺ tak downhill jaana zaroori hai"
+        }
+       ],
+       "phir": "ab tukdon ki jagah naam: PS II, acceptor, kadi, PS I, acceptor, NADP⁺ ko kram mein lagao.",
+       "ganit": {
+        "lakshya": "Energy ke graph par carriers ko sahi oonchai par rakho aur Z banao.",
+        "badle": "har carrier ki oonchai",
+        "sahi": "lakeer upar, neeche, upar, neeche jaati hai aur Z ka aakaar banta hai"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "kadam",
+        "kya": "PS II → e⁻ acceptor (uphill) → electron transport chain (downhill) → PS I → doosra acceptor (uphill) → NADP⁺ (downhill) → NADPH + H⁺."
+       },
+       {
+        "khaana": "chitra",
+        "kya": "Energy graph par Z: do chadhai roshni se, do utaar apne aap."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "Kya membrane mein raasta Z jaisa hai? Nahi, Z sirf redox scale par carriers rakhne se banta hai."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Z scheme aksar khaali dabbon ke saath aata hai; kram pakka karo."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kidhar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron doosre acceptor se nikle, do taraf mude aur ruk jaaye",
+        "tak": "acceptor ke thoda aage",
+        "se": "Doosra acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron doosre acceptor se apne aap neeche utre",
+        "tak": "NADP⁺ ki or",
+        "se": "Doosra acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosri utaar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi doosri utaar se aakhri station tak jaaye",
+        "tak": "Station",
+        "se": "doosri choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khaas molecule",
+        "cheez": "NADP⁺",
+        "kriya": "dikhna",
+        "dikhe": "station ki jagah stroma mein ek molecule ubhre"
+       },
+       {
+        "shabd": "khaali baitha",
+        "cheez": "NADP⁺",
+        "kriya": "chamakna",
+        "dikhe": "molecule ki khaali jagah chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khaali thaila",
+        "cheez": "Khaali thaila",
+        "kriya": "dikhna",
+        "dikhe": "bazaar jaate haath mein khaali thaila latke"
+       },
+       {
+        "shabd": "intezaar",
+        "cheez": "Khaali thaila",
+        "kriya": "bas dikhana",
+        "dikhe": "thaila khula, andar khaali"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "NADP⁺",
+        "cheez": "NADP⁺",
+        "kriya": "dikhna",
+        "dikhe": "molecule par label: NADP⁺ = khaali thaila"
+       },
+       {
+        "shabd": "bharne lagta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron aakar NADP⁺ par baithe",
+        "tak": "NADP⁺",
+        "se": "Doosra acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "electron milna",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron NADP⁺ tak aaye, label: electron milna = reduction",
+        "tak": "NADP⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [],
+      "kise": {
+       "yahi": "electron judne se NADP⁺ ka reduce hona"
+      },
+      "pal": [
+       {
+        "shabd": "judte hi",
+        "cheez": "NADP⁺",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "NADP⁺ aaye electron ko pakad le"
+       },
+       {
+        "shabd": "reduce",
+        "cheez": "NADP⁺",
+        "kriya": "chamakna",
+        "dikhe": "label: NADP⁺ reduce hua"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do electron",
+        "cheez": "Electron",
+        "kriya": "ginna",
+        "dikhe": "do electron ek-ek karke NADP⁺ par gine jaayein",
+        "tak": "2 electron"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {
+       "yahi": "electron paaya wahi NADP⁺ molecule"
+      },
+      "pal": [
+       {
+        "shabd": "NADPH ban",
+        "cheez": "NADP⁺",
+        "kriya": "judna",
+        "dikhe": "NADP⁺ bhar kar NADPH bane; label: energy-rich = energy se bhara"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "stroma mein",
+        "cheez": "NADPH",
+        "kriya": "aana-jaana",
+        "dikhe": "NADPH membrane ki stroma wali taraf jaaye",
+        "tak": "stroma (upar)"
+       },
+       {
+        "shabd": "sugar banti",
+        "cheez": "CO₂",
+        "kriya": "judna",
+        "dikhe": "stroma mein CO₂ jud kar sugar ke moti banein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khaali thaila",
+        "cheez": "Khaali thaila",
+        "kriya": "dikhna",
+        "dikhe": "khaali thaila, label: NADP⁺"
+       },
+       {
+        "shabd": "bhara thaila",
+        "cheez": "Bhara thaila",
+        "kriya": "dikhna",
+        "dikhe": "bagal mein bhara thaila, label: NADPH"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {
+       "dono": "NADP⁺ aur NADPH"
+      },
+      "pal": [
+       {
+        "shabd": "mat badalna",
+        "cheez": "Bhara thaila",
+        "kriya": "bas dikhana",
+        "dikhe": "dono thailon par ulte label lagein, ulte par laal ✕"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "station par ruk",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi station par aakar ruke",
+        "tak": "Station"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "proton",
+        "cheez": "Hydrogen atom",
+        "kriya": "dikhna",
+        "dikhe": "akela hydrogen atom: beech proton, label: proton"
+       },
+       {
+        "shabd": "ek electron",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "bahar ka ek electron chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "nikal jaaye",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron ud kar chala jaaye",
+        "tak": "atom ke bahar",
+        "se": "Hydrogen atom"
+       },
+       {
+        "shabd": "H⁺",
+        "cheez": "H⁺",
+        "kriya": "dikhna",
+        "dikhe": "bacha proton, label: H⁺, + = positive charge"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "NADPH + H⁺",
+        "cheez": "NADPH",
+        "kriya": "dikhna",
+        "dikhe": "bhare NADPH ke paas label: NADPH + H⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do electron aur do H⁺",
+        "cheez": "H⁺",
+        "kriya": "ginna",
+        "dikhe": "NADP⁺ ke paas do electron aur do H⁺ gine jaayein",
+        "tak": "2 H⁺ aur 2 electron"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "NADPH banta",
+        "cheez": "NADP⁺",
+        "kriya": "judna",
+        "dikhe": "do electron aur ek H⁺ NADP⁺ se judein, NADPH bane"
+       },
+       {
+        "shabd": "saath mein",
+        "cheez": "H⁺",
+        "kriya": "dikhna",
+        "dikhe": "bacha ek H⁺ bagal mein: NADPH + H⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "shuru se aakhir",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "camera bahar, electron PS II se NADP⁺ tak poora raasta chale",
+        "tak": "NADP⁺",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kabhi upar nahi chadhta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "bina roshni electron chadhne ki koshish kare aur wapas gire",
+        "tak": "0.5",
+        "chuna": "chadhai ka aadha, phir wapas"
+       },
+       {
+        "shabd": "energy chahiye",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "roshni chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "upar chadhaya",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "roshni ke saath electron PS II se acceptor tak chadhe",
+        "tak": "1",
+        "se": "0"
+       },
+       {
+        "shabd": "uphill",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd UPHILL; UP = upar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "neeche PS I",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron dabbe se neeche PS I tak aaye",
+        "tak": "3",
+        "se": "1"
+       },
+       {
+        "shabd": "doosre acceptor",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "phir chamak ke saath upar chadhe",
+        "tak": "4"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron doosre acceptor se neeche utre",
+        "tak": "5",
+        "se": "4"
+       },
+       {
+        "shabd": "NADPH + H⁺",
+        "cheez": "NADPH",
+        "kriya": "dikhna",
+        "dikhe": "label: NADPH + H⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "carrier",
+        "cheez": "Electron transport system",
+        "kriya": "dikhna",
+        "dikhe": "raaste ke molecule chamkein; bade shabd: CARRIER = DHONA"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "cycle ke peeche",
+        "cheez": "Cycle carrier",
+        "kriya": "aana-jaana",
+        "dikhe": "cycle chale, carrier par bandha saamaan saath jaaye",
+        "tak": "sadak ke aage"
+       },
+       {
+        "shabd": "electron dhote",
+        "cheez": "Cycle carrier",
+        "kriya": "bas dikhana",
+        "dikhe": "saamaan par chhota e⁻ label"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "unki jagah rakho",
+        "cheez": "Electron transport system",
+        "kriya": "dikhna",
+        "dikhe": "carriers energy ki oonchai par apni jagah lagein"
+       },
+       {
+        "shabd": "lakeer kheencho",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "carriers ko jodti lakeer banne lage",
+        "tak": "5"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehle upar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron lakeer par upar, neeche, upar, neeche chale",
+        "tak": "5",
+        "se": "0"
+       },
+       {
+        "shabd": "aakhir mein neeche",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "lakeer poori ho",
+        "tak": "5"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 29,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "karvat lita",
+        "cheez": "Z lakeer",
+        "kriya": "roop badalna",
+        "dikhe": "lakeer karvat le aur akshar Z ban jaaye",
+        "tak": "Z akshar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 30,
+      "ankahi": [],
+      "kise": {
+       "isi": "lakeer ka karvat par Z jaisa aakaar"
+      },
+      "pal": [
+       {
+        "shabd": "Z scheme",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd: Z SCHEME; SCHEME = KHAAKA"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 31,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do baar",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "Z ki dono chadhai par roshni chamke"
+       },
+       {
+        "shabd": "upar uthta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron dono chadhai chadhe",
+        "tak": "4",
+        "se": "0"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 32,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I par roshni se hui dono chadhai"
+      },
+      "pal": [
+       {
+        "shabd": "neeche utarta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "har chadhai ke baad electron neeche utre",
+        "tak": "5",
+        "se": "4"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 33,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "patri jaisa",
+        "cheez": "Patri",
+        "kriya": "chamakna",
+        "dikhe": "patri chamke, kone mein usi aakaar ki Z lakeer"
+       },
+       {
+        "shabd": "station tak",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi do chadhai aur do utaar par chale",
+        "tak": "Station",
+        "se": "shuru"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 34,
+      "ankahi": [
+       "Membrane mein carriers aas-paas baithe hain; Z sirf energy ke chitra ka aakaar hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "sach mein Z",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "soch ke badal mein electron membrane ke andar Z banata chale",
+        "tak": "NADP⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 35,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "energy ka chitra",
+        "cheez": "Z lakeer",
+        "kriya": "chamakna",
+        "dikhe": "Z lakeer energy ke graph par chamke"
+       },
+       {
+        "shabd": "raasta nahi",
+        "cheez": "Z lakeer",
+        "kriya": "bas dikhana",
+        "dikhe": "lakeer ke paas label: energy ka chitra, membrane ka raasta nahi ✕"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 36,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "adhoora",
+        "cheez": "Z lakeer",
+        "kriya": "mitna",
+        "dikhe": "Z ke kuch naam mit jaayein, khaali dabbe bachein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 37,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kram pakka",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron raaste par chale, har naam apne shabd par chamke",
+        "tak": "5",
+        "se": "0"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   },
+   "h11-6e": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6e",
+    "saamaan": {
+     "Z scheme": [
+      {
+       "naam": "Graph ke axes",
+       "card": "naap.graph",
+       "maan": {
+        "x_se": 0,
+        "x_tak": 5,
+        "y_se": 0,
+        "y_tak": 10,
+        "x_naam": "safar",
+        "y_naam": "energy",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Z lakeer",
+       "card": "naap.vakra",
+       "par": "Graph ke axes",
+       "maan": {
+        "se": 0,
+        "tak": 5,
+        "naam": "Z scheme of light reaction"
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Graph ke axes",
+       "maan": {
+        "maan": 0,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Bracket PS II",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Photosystem II"
+       }
+      },
+      {
+       "naam": "Bracket PS I",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Photosystem I"
+       }
+      },
+      {
+       "naam": "Light",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Light"
+       }
+      },
+      {
+       "naam": "LHC",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "LHC"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS II)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "Electron transport system",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Electron transport system"
+       }
+      },
+      {
+       "naam": "ADP + iP → ATP",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "ADP + iP → ATP"
+       }
+      },
+      {
+       "naam": "PS I",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "PS I"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS I)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "NADP⁺",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADP⁺"
+       }
+      },
+      {
+       "naam": "NADPH",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADPH"
+       }
+      },
+      {
+       "naam": "H₂O → 2e⁻ + 2H⁺ + [O]",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "H₂O → 2e⁻ + 2H⁺ + [O]"
+       }
+      },
+      {
+       "naam": "Paani",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "H₂O"
+       }
+      },
+      {
+       "naam": "O₂",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "O₂"
+       }
+      },
+      {
+       "naam": "Light ka teer PS II",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 3,
+        "disha": 225,
+        "naam": "dashed teer",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Light ka teer PS I",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 3,
+        "disha": 315,
+        "naam": "dashed teer",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Pehli chadhai ka teer",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 5,
+        "disha": 90,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Utaar ka teer",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 4,
+        "disha": 300,
+        "naam": "downhill",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Doosri chadhai ka teer",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 6,
+        "disha": 90,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "NADP⁺ ka mudi teer",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 3,
+        "disha": 315,
+        "naam": "NADP⁺ → NADPH",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Paani ka teer",
+       "card": "naap.teer",
+       "maan": {
+        "maan": 2,
+        "disha": 90,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      }
+     ]
+    },
+    "gati_aur": {
+     "zscheme": {
+      "naam": "electron ki energy safar ke saath",
+      "points": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      "srot": "shakl"
+     }
+    },
+    "kiska": {
+     "Z lakeer": "zscheme",
+     "Electron": "zscheme"
+    },
+    "baatein": [
+     {
+      "point": "11.6-k8",
+      "shart": "Figure mein upar = zyada energy; bhare teer electron ka raasta, dashed teer roshni ka.",
+      "kyun": [
+       {
+        "n": 25,
+        "baat": "PS II jo electron deta hai, uski jagah paani ke tootne se aaya electron bharta hai."
+       },
+       {
+        "n": 27,
+        "baat": "Har paani se ek O ka hissa aata hai; do aise hisse milkar O₂ banate hain."
+       }
+      ],
+      "galat": [
+       {
+        "n": 15,
+        "soch": "Electron ATP mein chala jaata hai.",
+        "sach": "Electron PS I tak pahunchta hai; ATP banna utaar ke saath juda alag kaam hai."
+       },
+       {
+        "n": 26,
+        "soch": "[O] ka matlab har paani se ek O₂ gas.",
+        "sach": "[O] ek paani ka hissa hai; do paani tootein tab ek O₂."
+       }
+      ],
+      "khel": {
+       "chaal": "jagah dikhao",
+       "lakshya": "Shehar ke naqshe par bus ke stop sahi jagah lagao, taaki bus station tak jaaye.",
+       "badle": "har stop ka naam kahan lagana",
+       "sahi": "sahi jagah par bus har stop chhoo kar aakhri station par rukti hai",
+       "galtiyan": [
+        {
+         "kare": "aakhri station ko pehle stop ki jagah lagata hai",
+         "dikhe": "bus shuru mein hi ruk jaati hai, baaki stop khaali",
+         "wajah": "NADP⁺ safar ke ant mein hai"
+        },
+        {
+         "kare": "paani ka stop PS I ke neeche lagata hai",
+         "dikhe": "PS II ka stop khaali rehta hai, bus wahan aage nahi badhti",
+         "wajah": "paani PS II ki khaali jagah bharta hai"
+        }
+       ],
+       "phir": "ab bus ki jagah Figure 11.5: khaali dabbon mein Light, LHC, e⁻ acceptor, Electron transport system, NADP⁺ lagao.",
+       "ganit": {
+        "lakshya": "Z scheme ke graph par har label sahi oonchai aur jagah par lagao.",
+        "badle": "label ki jagah",
+        "sahi": "PS I ka acceptor sabse upar, NADP⁺ uske neeche, paani PS II ke neeche"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "chitra",
+        "kya": "Figure 11.5: Light → LHC; PS II → acceptor → Electron transport system (ATP) → PS I → acceptor → NADPH; neeche H₂O."
+       },
+       {
+        "khaana": "khud chalao",
+        "kya": "Figure ke dabbe khaali karke padhne wala khud naam lagaye."
+       },
+       {
+        "khaana": "exam",
+        "kya": "[O] hisaab ka chinh hai; do paani tootne par ek O₂."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "is figure",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "BIE ka apna Z scheme figure saamne aaye"
+       },
+       {
+        "shabd": "Z scheme of light reaction",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "upar naam: Z scheme of light reaction"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "baayein ka bracket",
+        "cheez": "Bracket PS II",
+        "kriya": "chamakna",
+        "dikhe": "baayein ka bracket chamke, label: Photosystem II"
+       },
+       {
+        "shabd": "daayein",
+        "cheez": "Bracket PS I",
+        "kriya": "chamakna",
+        "dikhe": "daayein ka bracket chamke, label: Photosystem I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "uske acceptor",
+        "cheez": "e⁻ acceptor (PS II)",
+        "kriya": "chamakna",
+        "dikhe": "har bracket ke andar uska acceptor chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "Light",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "peela gola chamke, label: Light"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I ke LHC jhund"
+      },
+      "pal": [
+       {
+        "shabd": "dashed teer",
+        "cheez": "Light",
+        "kriya": "dikhna",
+        "dikhe": "Light se dono jhundon tak dashed teer bane"
+       },
+       {
+        "shabd": "LHC",
+        "cheez": "LHC",
+        "kriya": "chamakna",
+        "dikhe": "dono jhund chamkein, label: LHC"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [],
+      "kise": {
+       "wahi": "pichhli film ke roshni batorne wale pigment jhund"
+      },
+      "pal": [
+       {
+        "shabd": "batorne wale",
+        "cheez": "LHC",
+        "kriya": "chamakna",
+        "dikhe": "LHC chamkein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {
+       "dono": "Photosystem II aur Photosystem I"
+      },
+      "pal": [
+       {
+        "shabd": "dono photosystem",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "Light ke dono dashed teer saath chamkein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II ke LHC",
+        "cheez": "LHC",
+        "kriya": "chamakna",
+        "dikhe": "PS II ka LHC chamke, electron wahan khada"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "seedha upar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron upar jaaye",
+        "tak": "1",
+        "se": "0"
+       },
+       {
+        "shabd": "e⁻ acceptor",
+        "cheez": "e⁻ acceptor (PS II)",
+        "kriya": "chamakna",
+        "dikhe": "acceptor chamke, label: e⁻ acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "e⁻",
+        "cheez": "e⁻ acceptor (PS II)",
+        "kriya": "dikhna",
+        "dikhe": "label: e = electron; ⁻ = negative charge"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehli chadhai",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "pehli chadhai ka teer chamke, electron upar jaaye",
+        "tak": "1",
+        "se": "0"
+       },
+       {
+        "shabd": "pakda",
+        "cheez": "e⁻ acceptor (PS II)",
+        "kriya": "chamakna",
+        "dikhe": "acceptor par electron tika"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "neeche chalo",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron Z lakeer par neeche utre",
+        "tak": "2",
+        "se": "1"
+       },
+       {
+        "shabd": "dabbe se",
+        "cheez": "Electron transport system",
+        "kriya": "chamakna",
+        "dikhe": "Electron transport system ka dabba chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "Electron transport system",
+        "cheez": "Electron transport system",
+        "kriya": "chamakna",
+        "dikhe": "dabba chamke, label: Electron transport system"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {
+       "yahi": "Electron transport system ka dabba"
+      },
+      "pal": [
+       {
+        "shabd": "cytochromes wali kadi",
+        "cheez": "Electron transport system",
+        "kriya": "dikhna",
+        "dikhe": "dabbe par label: cytochromes wali kadi"
+       },
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "utaar ka teer chamke, electron utre",
+        "tak": "3",
+        "se": "2"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "mudi hui teer",
+        "cheez": "ADP + iP → ATP",
+        "kriya": "chamakna",
+        "dikhe": "dabbe ke upar mudi teer chamke: ADP + iP → ATP"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "utaar ke saath",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron utre aur usi pal ADP + iP → ATP ka dabba chamke",
+        "tak": "3",
+        "se": "1"
+       },
+       {
+        "shabd": "ATP banne",
+        "cheez": "ADP + iP → ATP",
+        "kriya": "chamakna",
+        "dikhe": "ATP chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aage hum dekhenge",
+        "cheez": "ADP + iP → ATP",
+        "kriya": "bas dikhana",
+        "dikhe": "label: aage"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS I ke LHC",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron PS I ke LHC tak",
+        "tak": "3",
+        "se": "2"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosra teer",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "doosri chadhai ka teer chamke, electron upar jaaye",
+        "tak": "4",
+        "se": "3"
+       },
+       {
+        "shabd": "doosre e⁻ acceptor",
+        "cheez": "e⁻ acceptor (PS I)",
+        "kriya": "chamakna",
+        "dikhe": "doosra acceptor chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "mudi hui teer",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron Z lakeer par NADP⁺ ke dabbe ki or jaaye",
+        "tak": "5",
+        "se": "4"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {
+       "yahi": "NADP⁺ tak jaati mudi teer"
+      },
+      "pal": [
+       {
+        "shabd": "NADPH",
+        "cheez": "NADPH",
+        "kriya": "chamakna",
+        "dikhe": "teer ka sira NADPH par chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [],
+      "kise": {
+       "yahi": "mudi teer ka NADP⁺/NADPH wala sira"
+      },
+      "pal": [
+       {
+        "shabd": "station",
+        "cheez": "NADP⁺",
+        "kriya": "chamakna",
+        "dikhe": "NADP⁺ chamke"
+       },
+       {
+        "shabd": "NADPH ban gaya",
+        "cheez": "NADPH",
+        "kriya": "dikhna",
+        "dikhe": "label: NADPH"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "H₂O",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "chamakna",
+        "dikhe": "PS II ke neeche H₂O chamke"
+       },
+       {
+        "shabd": "2e⁻ + 2H⁺ + [O]",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "chamakna",
+        "dikhe": "teer ke sire par 2e⁻ + 2H⁺ + [O] chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II ke LHC",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "chamakna",
+        "dikhe": "H₂O ka dabba chamke, label: e⁻ PS II ke LHC tak"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "rishta paani se",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "chamakna",
+        "dikhe": "H₂O ka dabba aur PS II ka LHC saath chamkein"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "[O]",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "dikhna",
+        "dikhe": "label: [O] = ek paani ke hisse ki oxygen"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do paani",
+        "cheez": "Paani",
+        "kriya": "tootna",
+        "dikhe": "do paani ke molecule tootein"
+       },
+       {
+        "shabd": "O₂ gas",
+        "cheez": "O₂",
+        "kriya": "judna",
+        "dikhe": "do oxygen judkar ek O₂ bane, label: O₂"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "abhi bas pehchaan",
+        "cheez": "H₂O → 2e⁻ + 2H⁺ + [O]",
+        "kriya": "bas dikhana",
+        "dikhe": "label: aage"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   },
+   "h11-6f": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6f",
+    "saamaan": {
+     "Z scheme": [
+      {
+       "naam": "Graph ke axes",
+       "card": "naap.graph",
+       "maan": {
+        "x_se": 0,
+        "x_tak": 5,
+        "y_se": 0,
+        "y_tak": 10,
+        "x_naam": "safar",
+        "y_naam": "energy",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Z lakeer",
+       "card": "naap.vakra",
+       "par": "Graph ke axes",
+       "maan": {
+        "se": 0,
+        "tak": 5,
+        "naam": "Z scheme"
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Graph ke axes",
+       "maan": {
+        "maan": 0,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Light",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "Light"
+       }
+      },
+      {
+       "naam": "PS II",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "PS II (P680)"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS II)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "PS I",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "PS I (P700)"
+       }
+      },
+      {
+       "naam": "e⁻ acceptor (PS I)",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "e⁻ acceptor"
+       }
+      },
+      {
+       "naam": "NADP⁺",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADP⁺"
+       }
+      },
+      {
+       "naam": "NADPH",
+       "card": "naap.dabba",
+       "maan": {
+        "naam": "NADPH"
+       }
+      }
+     ],
+     "Ginti board": [
+      {
+       "naam": "Ginti board",
+       "card": "naap.board",
+       "maan": {
+        "panktiyan": 5,
+        "naam": "ek NADPH ki ginti",
+        "p1": "ek NADPH = ?",
+        "p2": "2 electron",
+        "p3": "1 electron = 2 photon (1 PS II + 1 PS I)",
+        "p4": "ek NADPH = kitne photon?",
+        "p5": "2 × 2 = 4 photon"
+       }
+      }
+     ]
+    },
+    "gati_aur": {
+     "zscheme": {
+      "naam": "electron ki energy safar ke saath",
+      "points": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      "srot": "shakl"
+     }
+    },
+    "kiska": {
+     "Z lakeer": "zscheme",
+     "Electron": "zscheme"
+    },
+    "baatein": [
+     {
+      "point": "11.6-k9",
+      "shart": "Har electron ko do dhakke chahiye (PS II aur PS I); yeh kam se kam ki ginti hai.",
+      "kyun": [
+       {
+        "n": 11,
+        "baat": "NADPH ke liye do electron, aur har ek ko dono photosystem par ek-ek photon; isliye 2 × 2."
+       }
+      ],
+      "galat": [
+       {
+        "n": 10,
+        "soch": "Ek NADPH ke liye do photon kaafi hain, kyunki do electron chahiye.",
+        "sach": "Har electron do baar uthta hai; do electron ko chaar dhakke."
+       },
+       {
+        "n": 13,
+        "soch": "Ginti mein electron kharch ho gaye.",
+        "sach": "Dono electron NADP⁺ tak saabut pahunchte hain."
+       }
+      ],
+      "khel": {
+       "chaal": "barabar karo",
+       "lakshya": "Do roller coaster gaadiyon ko station tak bhejne ke chain-dhakke barabar karo.",
+       "badle": "har gaadi ko diye chain-dhakke",
+       "sahi": "har gaadi ko poore dhakke milte hain aur dono station par pahunchti hain",
+       "galtiyan": [
+        {
+         "kare": "har gaadi ko ek hi dhakka deta hai",
+         "dikhe": "gaadiyaan pehli utaar ke baad neeche ruk jaati hain",
+         "wajah": "doosri chadhai ke liye doosra dhakka chahiye"
+        },
+        {
+         "kare": "saare dhakke ek gaadi ko de deta hai",
+         "dikhe": "ek gaadi station par, doosri shuru par khadi",
+         "wajah": "dono electron ko apne-apne dhakke chahiye"
+        }
+       ],
+       "phir": "ab gaadiyon ki jagah electron: do NADPH ke liye kitne photon?",
+       "ganit": {
+        "lakshya": "Board par photon ki ginti likho.",
+        "badle": "electrons ki ginti",
+        "sahi": "photon = electrons × 2"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "kadam",
+        "kya": "1 NADPH = 2 electron; 1 electron = 2 photon (PS II + PS I); kul 4 photon, 2 har photosystem par."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Jaal: sirf electron gin kar 2 photon likh dena."
+       }
+      ]
+     },
+     {
+      "point": "11.6-k10",
+      "shart": "Tab sach jab beech ki kadi band ho aur roshni padti rahe.",
+      "kyun": [
+       {
+        "n": 21,
+        "baat": "Pakdi gayi energy aage nahi ja paati, isliye woh oxygen ko nuksaan karne wale roop mein badal deti hai."
+       },
+       {
+        "n": 22,
+        "baat": "Membrane jalne se photosystem toot jaate hain, aur sugar ke bina paudha nahi jee sakta."
+       }
+      ],
+      "galat": [
+       {
+        "n": 22,
+        "soch": "Roshni mil rahi hai to paudha sugar banata rahega.",
+        "sach": "Kadi band ho to roshni hote hue bhi NADPH nahi banta; roshni ulta nuksaan karti hai."
+       }
+      ],
+      "khel": {
+       "chaal": "rok kar dekho",
+       "lakshya": "Khet ke kharpatwar par dawai daalo aur dekho uske andar kya rukta hai.",
+       "badle": "kis jagah rok lagani hai (PS II, kadi, PS I)",
+       "sahi": "kadi par rok lagate hi P700 khaali, NADPH band, patti murjhaati",
+       "galtiyan": [
+        {
+         "kare": "rok NADP⁺ ke baad lagata hai",
+         "dikhe": "NADPH bante rehte hain, kharpatwar hara rehta hai",
+         "wajah": "weed-killer kadi par electron rokti hai"
+        },
+        {
+         "kare": "socha roshni band karne jaisa asar hoga",
+         "dikhe": "roshni padti rehti hai, laal chingaariyaan uthti hain, membrane jalti hai",
+         "wajah": "ruki energy nuksaan karne wali oxygen banati hai"
+        }
+       ],
+       "phir": "ab rok PS I ke baad lagao: P700 phir bhi bharega?",
+       "ganit": {
+        "nahi": "is baat ka formula ya graph nahi"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "seedhi baat",
+        "kya": "Kadi ruke to PS I bhar nahi paata, NADPH aur sugar band; kuch weed-killer yahi karte hain."
+       },
+       {
+        "khaana": "kadam",
+        "kya": "Rok → P700 khaali → NADP⁺ tak electron nahi → NADPH nahi → sugar nahi; ruki energy se nuksaan karne wali oxygen → membrane jali → paudha mara."
+       }
+      ]
+     },
+     {
+      "point": "11.6-k11",
+      "shart": "Tab tak sach jab tak dono photosystem par roshni pade aur kadi khuli ho; oonchai redox scale par, upar = zyada energy.",
+      "kyun": [
+       {
+        "n": 33,
+        "baat": "PS II ka chhoda electron PS I ki kami bharta hai; PS II ki kami paani se judti hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 37,
+        "soch": "Har padaav par naya electron hai.",
+        "sach": "Wahi electron do baar uthta, do baar utarta hai."
+       }
+      ],
+      "khel": {
+       "nahi": "yeh poore safar ki dohraai hai; khel pichhle points mein ho chuke"
+      },
+      "notes": [
+       {
+        "khaana": "samay patti",
+        "kya": "P680 (680 nm) → acceptor → cytochromes kadi → P700 (700 nm) → oonchi acceptor → NADP⁺ → NADPH + H⁺."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "Paani apne electron kaise deta hai? Yeh agla topic khol dega."
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kitni roshni",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par pehli pankti: ek NADPH = ?"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do electron",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par: 2 electron"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "pehle electron",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "PS II ke P680 par ek electron chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek photon",
+        "cheez": "Photon",
+        "kriya": "aana-jaana",
+        "dikhe": "ek photon PS II par gire",
+        "tak": "P680"
+       },
+       {
+        "shabd": "acceptor tak",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P680 ka electron uchhal kar acceptor tak",
+        "tak": "Primary acceptor",
+        "se": "P680"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [],
+      "kise": {
+       "usi": "jis pal PS II par photon pada"
+      },
+      "pal": [
+       {
+        "shabd": "ek aur packet",
+        "cheez": "Photon",
+        "kriya": "aana-jaana",
+        "dikhe": "usi pal doosra photon P700 par gire",
+        "tak": "P700"
+       },
+       {
+        "shabd": "apne acceptor",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 ka electron doosre acceptor par",
+        "tak": "Doosra acceptor",
+        "se": "P700"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kadi se utar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II wala electron kadi se utre",
+        "tak": "P700",
+        "se": "Primary acceptor"
+       },
+       {
+        "shabd": "khaali jagah bhar",
+        "cheez": "Electron",
+        "kriya": "bharna-khaali",
+        "dikhe": "electron P700 ki khaali jagah mein baithe",
+        "tak": "P700 ki khaali jagah bhari"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 wala electron neeche NADP⁺ tak",
+        "tak": "NADP⁺",
+        "se": "Doosra acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do photon",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par: 1 electron = 2 photon (1 PS II + 1 PS I)"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kul kitne",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par label: ek NADPH = kitne photon?",
+        "tak": "ek NADPH = kitne photon?"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "chaar photon",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par: 4 photon"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do electron",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "board par pehle: 2 electron"
+       },
+       {
+        "shabd": "do photon",
+        "cheez": "Ginti board",
+        "kriya": "dikhna",
+        "dikhe": "phir: 2 × 2 = 4",
+        "tak": "2 × 2 = 4 photon"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "do photon PS II",
+        "cheez": "Photon",
+        "kriya": "ginna",
+        "dikhe": "PS II par photon gire aur gine jaayein",
+        "tak": "2 photon PS II par"
+       },
+       {
+        "shabd": "do PS I par",
+        "cheez": "Photon",
+        "kriya": "ginna",
+        "dikhe": "PS I par photon gire aur gine jaayein",
+        "tak": "2 photon PS I par"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {
+       "dono": "pehla electron aur doosra electron"
+      },
+      "pal": [
+       {
+        "shabd": "kharch nahi",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "dono electron poora raasta chalein, saaf chamakte",
+        "tak": "NADP⁺",
+        "se": "PS II"
+       },
+       {
+        "shabd": "upar-neeche",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "raaste par unki chamak badhe-ghate"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [],
+      "kise": {
+       "dono": "pehli gaadi aur doosri gaadi"
+      },
+      "pal": [
+       {
+        "shabd": "do gaadiyaan",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "do gaadiyaan ek ke baad ek, do-do chadhai chadh kar station tak",
+        "tak": "Station",
+        "se": "shuru"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ruk jaaye",
+        "cheez": "Electron kadi",
+        "kriya": "khulna-band",
+        "dikhe": "beech ki kadi par laal rok lage"
+       },
+       {
+        "shabd": "kya hoga",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron kadi par jaane ki koshish kare aur atak jaaye",
+        "tak": "kadi ka beech"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "koi nahi",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "P700 ki khaali jagah khaali hi chamakti rahe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek-do baar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 se electron nikle, phir koi na nikle",
+        "tak": "Doosra acceptor",
+        "se": "P700",
+        "chuna": "\"ek-do baar\" jaisa line kehti"
+       },
+       {
+        "shabd": "band",
+        "cheez": "NADP⁺",
+        "kriya": "bas dikhana",
+        "dikhe": "NADP⁺ tak jaata teer dhundhla aur band"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "NADPH banna ruk",
+        "cheez": "NADPH",
+        "kriya": "mitna",
+        "dikhe": "NADPH ki jagah khaali rahe"
+       },
+       {
+        "shabd": "sugar",
+        "cheez": "Sugar",
+        "kriya": "mitna",
+        "dikhe": "stroma mein sugar ke moti banna thame"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {
+       "yahi": "kadi mein electron ka raasta rokna"
+      },
+      "pal": [
+       {
+        "shabd": "weed-killer",
+        "cheez": "Weed-killer",
+        "kriya": "failna",
+        "dikhe": "kharpatwar par dawai ka chhidkaav faile; label: weed-killer"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "sugar banna ruk",
+        "cheez": "Electron kadi",
+        "kriya": "khulna-band",
+        "dikhe": "patti ke andar kadi par rok; sugar ke moti na banein"
+       },
+       {
+        "shabd": "aage nahi",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "roshni se uchhla electron rok tak aaye aur ruk jaaye",
+        "tak": "kadi ka beech"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {
+       "wahi": "kadi par ruki hui roshni ki energy"
+      },
+      "pal": [
+       {
+        "shabd": "nuksaan karne wale oxygen",
+        "cheez": "Zehreeli oxygen",
+        "kriya": "failna",
+        "dikhe": "ruki energy se laal chingaariyaan uthein, label: nuksaan karne wali oxygen"
+       },
+       {
+        "shabd": "jala dete",
+        "cheez": "Membrane",
+        "kriya": "roop badalna",
+        "dikhe": "membrane par bhoore jale dhabbe",
+        "tak": "membrane par jale dhabbe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "roshni mein khada",
+        "cheez": "Kharpatwar",
+        "kriya": "roop badalna",
+        "dikhe": "dhoop mein khada kharpatwar murjha kar gire",
+        "tak": "murjhaya kharpatwar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "ek-doosre par tike",
+        "cheez": "PS I",
+        "kriya": "chamakna",
+        "dikhe": "dono photosystem chamkein, label: ek-doosre par tike"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "beech ki kadi",
+        "cheez": "Electron kadi",
+        "kriya": "chamakna",
+        "dikhe": "beech ki kadi dono ko jodti chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "shuru se aakhir",
+        "cheez": "Z lakeer",
+        "kriya": "dikhna",
+        "dikhe": "Z ki poori lakeer saamne aaye",
+        "tak": "5"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "680 nm",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "PS II par roshni, label: P680, 680 nm"
+       },
+       {
+        "shabd": "acceptor tak",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron acceptor tak chadhe",
+        "tak": "1",
+        "se": "0"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "downhill",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron neeche utre; label: kharch nahi",
+        "tak": "3",
+        "se": "1"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "700 nm",
+        "cheez": "Light",
+        "kriya": "chamakna",
+        "dikhe": "PS I par roshni, label: P700, 700 nm"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 29,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aur bhi oonche",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron doosre, aur oonche acceptor tak",
+        "tak": "4",
+        "se": "3"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 30,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "reduce",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron neeche utre",
+        "tak": "5",
+        "se": "4"
+       },
+       {
+        "shabd": "NADPH + H⁺",
+        "cheez": "NADPH",
+        "kriya": "judna",
+        "dikhe": "NADP⁺ se electron jud kar NADPH bane, label: NADPH + H⁺"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 31,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "Z jaisa",
+        "cheez": "Z lakeer",
+        "kriya": "chamakna",
+        "dikhe": "carriers scale par, lakeer ka Z aakaar chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 32,
+      "ankahi": [],
+      "kise": {
+       "wahi": "film ke shuru ka sawaal: electron kahan jaate hain, photosystem khaali kyun nahi hote"
+      },
+      "pal": [
+       {
+        "shabd": "wahi sawaal",
+        "cheez": "PS II",
+        "kriya": "bas dikhana",
+        "dikhe": "shuru ke do sawaal laut aayein: \"electron kahan?\", \"khaali kyun nahi?\""
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 33,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kami poori",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "ek ka chhoda electron doosre ki khaali jagah mein jaaye",
+        "tak": "P700",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 34,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS I ko milta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron PS I tak",
+        "tak": "PS I",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 35,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ruk jaata",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS I ka electron NADP⁺ par ruke",
+        "tak": "NADP⁺",
+        "se": "PS I"
+       },
+       {
+        "shabd": "stroma",
+        "cheez": "NADPH",
+        "kriya": "aana-jaana",
+        "dikhe": "NADPH stroma ki or jaaye",
+        "tak": "stroma (upar)"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 36,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "paani se",
+        "cheez": "Paani",
+        "kriya": "dikhna",
+        "dikhe": "PS II ki khaali jagah ke neeche paani ki boond"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 37,
+      "ankahi": [],
+      "kise": {
+       "yahi": "electron ka do baar upar uthna aur do baar neeche utarna",
+       "wahi": "shuru wali ek hi roller coaster gaadi"
+      },
+      "pal": [
+       {
+        "shabd": "wahi rahi",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "wahi gaadi do baar upar kheenchi jaaye, do baar utre",
+        "tak": "Station",
+        "se": "shuru"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 38,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "chhodta kaise",
+        "cheez": "Paani",
+        "kriya": "bas dikhana",
+        "dikhe": "paani ki boond par bada '?'"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 39,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aage hum dekhenge",
+        "cheez": "Paani",
+        "kriya": "bas dikhana",
+        "dikhe": "camera bahar; boond par '?' khula rahe"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   }
+  }
+ },
+ "lines_md": "== h11-6a: THE ELECTRON TRANSPORT (42 lines) ==\n1. [11.6-k1] Pichhli film mein humne dekha ki har photosystem ke sainkdon pigment milkar roshni batorte hain.\n   (overview · screen: Pichhli film ki yaad: ek photosystem ke sainkdon pigment se energy ke teer beech ke reaction centre tak; P680 (PS II) aur P700 (PS I) ke reaction centre se electron uchhal kar primary acceptor tak; neeche dabba 'Yaad rakhein: roshni ek electron ko uthakar doosre molecule tak pahunchati hai'. Phir thylakoid membrane par PS II aur PS I saath-saath, din bhar dhoop; dono par roshni padti, dono se ek-ek electron uchhalta; sawaal ka dabba 'electron kahan jaate hain? photosystem khaali kyun nahi hote?'. Phir safar ka naksha teen khaano mein: 1 PS II par roshni ka dhakka aur acceptor; 2 molecules ki kadi se neeche utar kar PS I tak, wahan doosra dhakka; 3 phir neeche utar kar ek khaas molecule par ruk jaana (naam ki jagah '?'); kone mein chhota sawaal '2 dhakke kyun?'.)\n2. [11.6-k1] Unki zyadatar energy ek hi jagah pahunchti hai: reaction centre par.\n   (overview)\n3. [11.6-k1] Wahan ka electron energy lekar uchhalta hai, aur primary acceptor use pakad leta hai.\n   (overview)\n4. [11.6-k1] Yeh kaam PS II mein P680 karta hai, aur PS I mein P700.\n   (overview)\n5. [11.6-k1] Yaad rakhein: roshni ka asli kaam yahi hai, reaction centre ke ek electron ko uthakar doosre molecule tak pahunchana.\n   (overview)\n6. [11.6-k1] Aage hum dekhenge ki primary acceptor ke baad electron kis raaste jaata hai, aur do photosystem ek-doosre se kaise bandhe hain.\n   (overview)\n7. [11.6-k1] Par pehle ek ajeeb baat par gaur karo.\n   (overview)\n8. [11.6-k1] Socho, patti par din bhar roshni padti hai, aur har baar dono photosystem apna ek electron chhod dete hain.\n   (overview)\n9. [11.6-k1] Toh yeh saare electron jaate kahan hain, aur itne electron dekar bhi photosystem khaali kyun nahi ho jaate?\n   (overview)\n10. [11.6-k1] Electron kahan jaate hain aur photosystem khaali kyun nahi hote, yahi aaj ka sawaal hai.\n   (overview)\n11. [11.6-k1] Iska jawab ek safar mein chhupa hai, jo electron teen padaav mein poora karta hai.\n   (overview)\n12. [11.6-k1] Pehle padaav par PS II hai.\n   (overview)\n13. [11.6-k1] Wahan roshni electron ko upar uchhaalti hai, aur ek acceptor use pakad leta hai.\n   (overview)\n14. [11.6-k1] Doosre padaav mein electron molecules ki ek kadi se neeche utar kar PS I tak aata hai.\n   (overview)\n15. [11.6-k1] Phir wahan roshni use doosri baar uchhaalti hai.\n   (overview)\n16. [11.6-k1] Aur teesre padaav mein electron phir neeche utarta hai.\n   (overview)\n17. [11.6-k1] Woh ek khaas molecule tak pahunch kar ruk jaata hai.\n   (overview)\n18. [11.6-k1] Aur ek hi electron ko roshni ka dhakka do baar kyun chahiye, yeh bhi aaj saaf ho jaayega.\n   (overview)\n19. [11.6-k2] Ab pehle padaav par chalte hain, yaani PS II par.\n   (explain · screen: Thylakoid membrane par PS II ka ghera; kone mein patti 'kaam ka kram: pehle PS II (number khoj se)'. Reaction centre P680 (ek chlorophyll a) par 680 nm ki laal roshni ka teer; sawaal ka chhota dabba 'energy kahan jaati?'. Phir paas se ek atom: beech mein nucleus, chaaron taraf orbit ke ghere, ek electron andar wale ghere par (label: orbit; door ka orbit = zyada energy); roshni ki energy aate hi electron door wale ghere mein koodta. Kone mein khushkhabri sunkar uchhalta insaan; label 'excited = uttejit'. Phir excited electron molecule se nikalta aur paas ka molecule use pakad leta (label: electron acceptor, accept = lena; wahi primary acceptor). Acceptor ke paas sawaal 'rakh lega?' par kaata nishaan; electron aage ek dhundhle intezaam ki taraf, label 'electron transport system: transport = pahunchana, system = intezaam', uspar '?' 'kin molecules se bana?'.)\n20. [11.6-k2] Yaad karo, kaam mein PS II pehle aata hai, chahe uska number do ho.\n   (explain)\n21. [11.6-k2] Number toh khoj ke kram se pade the.\n   (explain)\n22. [11.6-k2] PS II ka reaction centre P680 hai, yaani ek khaas chlorophyll a molecule.\n   (explain)\n23. [11.6-k2] Yeh 680 nm wavelength wali laal roshni sokhta hai.\n   (explain)\n24. [11.6-k2] Ab sochiye, roshni ki yeh energy jaati kahan hai?\n   (explain)\n25. [11.6-k2] Roshni ki yeh energy seedhe reaction centre ke ek electron ko milti hai.\n   (explain)\n26. [11.6-k2] Yaad karo, har atom ke beech mein nucleus hota hai, aur electron uske chaaron taraf ghoomte rehte hain.\n   (explain)\n27. [11.6-k2] Electron nucleus ke chaaron taraf jis raaste par ghoomta hai, use orbit kehte hain.\n   (explain)\n28. [11.6-k2] Nucleus se jitna door ka orbit ho, wahan tikne ke liye electron ko utni hi zyada energy chahiye.\n   (explain)\n29. [11.6-k2] Isliye roshni ki energy milte hi electron nucleus se door wale orbit mein kood jaata hai.\n   (explain)\n30. [11.6-k2] Bilkul waise, jaise aap koi achhi khabar sunkar khushi se uchhal padte ho.\n   (explain)\n31. [11.6-k2] Energy paakar electron ki is uchhli hui, zyada energy wali haalat ko excited kehte hain; excited yaani uttejit.\n   (explain)\n32. [11.6-k2] Ab samjho, excited electron apne molecule mein zyada der tik nahi paata.\n   (explain)\n33. [11.6-k2] Paas baitha ek molecule use turant pakad leta hai.\n   (explain)\n34. [11.6-k2] Jo molecule doosre molecule se electron le leta hai, use electron acceptor kehte hain; accept yaani lena.\n   (explain)\n35. [11.6-k2] Humne pichhli film mein isi pehle acceptor ko primary acceptor kaha tha, yaani sabse pehle lene wala.\n   (explain)\n36. [11.6-k2] Toh kya acceptor yeh electron apne paas rakh leta hai?\n   (explain)\n37. [11.6-k2] Acceptor yeh electron apne paas nahi rakhta.\n   (explain)\n38. [11.6-k2] Woh use turant aage, ek electron transport system ko de deta hai.\n   (explain)\n39. [11.6-k2] Transport ka matlab aap jaante ho: ek jagah se doosri jagah pahunchana.\n   (explain)\n40. [11.6-k2] System yaani kai hisson ka milkar kaam karne wala intezaam.\n   (explain)\n41. [11.6-k2] Matlab electron transport system woh intezaam hai, jo electron ko aage pahunchata hai.\n   (explain)\n42. [11.6-k2] Yeh intezaam kin molecules se bana hai, aur electron ko kahan le jaata hai, yeh hum agle padaav mein dekhenge.\n   (explain)\n\n== h11-6b: THE ELECTRON TRANSPORT (48 lines) ==\n1. [11.6-k3] Is poore safar ko ek mele ke roller coaster se samjho.\n   (analogy · screen: Mele ka roller coaster, bagal se: ek gaadi motor wali chain par dheere-dheere pehli oonchi chadhai chadhti (chain ki tak-tak); choti se gaadi apne aap ghumaavdaar utaar par neeche; neeche doosri chain use aur bhi oonchi choti tak kheenchti; wahan se doosri utaar, aur aakhir mein oonche platform wale station par gaadi rukti. Sawaal ka dabba 'pehli utaar ke baad station tak kyun nahi?': gaadi platform ke neeche ruki, upar chadhne ke liye chain. Phir jod ke label, ek-ek karke: gaadi = electron; do chain = roshni ke do dhakke (PS II, PS I); choti = electron acceptor; pehli utaar = PS II se PS I tak ki kadi; station = khaas molecule (naam '?'). Aakhir mein gaadi par nishaan 'wahi gaadi', aur bagal mein ek khadi patti 'oonchai = energy'.)\n2. [11.6-k3] Roller coaster ki gaadi pehle dheere-dheere ek oonchi chadhai par chadhti hai.\n   (analogy)\n3. [11.6-k3] Use ek motor wali chain upar kheenchti hai; gaadi apne aap upar nahi ja sakti.\n   (analogy)\n4. [11.6-k3] Choti par pahunch kar gaadi apne aap neeche utarti hai.\n   (analogy)\n5. [11.6-k3] Utaar par woh ek ke baad ek mod paar karti jaati hai.\n   (analogy)\n6. [11.6-k3] Neeche pahunchte hi ek doosri chain use phir upar kheenchti hai, aur is baar pehle se bhi oonchi choti tak.\n   (analogy)\n7. [11.6-k3] Wahan se gaadi doosri utaar par neeche aati hai.\n   (analogy)\n8. [11.6-k3] Aakhir mein woh ek oonche platform wale station par ruk jaati hai.\n   (analogy)\n9. [11.6-k3] Ab batao, station toh oonchai par hai; pehli utaar ke baad gaadi wahan apne aap kyun nahi pahunch sakti?\n   (analogy)\n10. [11.6-k3] Pehli utaar ke baad gaadi station tak apne aap isliye nahi pahunch sakti, kyunki woh neeche aa chuki hoti hai.\n   (analogy)\n11. [11.6-k3] Oonchai par chadhne ke liye use phir zor chahiye, aur yahi zor doosri chain deti hai.\n   (analogy)\n12. [11.6-k3] Ab jodo: roller coaster ki gaadi hai electron.\n   (analogy)\n13. [11.6-k3] Dono motor wali chain hain roshni ke do dhakke, pehla PS II par aur doosra PS I par.\n   (analogy)\n14. [11.6-k3] Har choti ek electron acceptor hai, jo upar pahunche electron ko pakad leta hai.\n   (analogy)\n15. [11.6-k3] Pehli lambi utaar woh kadi hai, jisse electron PS II se PS I tak neeche utarta hai.\n   (analogy)\n16. [11.6-k3] Aur oonche platform wala station woh khaas molecule hai, jahan electron ka safar khatam ho jaata hai.\n   (analogy)\n17. [11.6-k3] Gaur karo, poore raaste mein gaadi wahi rehti hai; badalti hai toh bas uski oonchai.\n   (analogy)\n18. [11.6-k3] Electron ke liye yahi oonchai uski energy hai: upar matlab zyada energy, aur neeche matlab kam.\n   (analogy)\n19. [11.6-k4] Ab doosra padaav: PS II ke acceptor ke baad electron jaata kahan hai?\n   (explain · screen: PS II ke acceptor se aage molecules ki ek kadi (zanjeer ki kadiyon jaisi); kadi mein kuch proteins chamakte, electron ek pal unke paas rukta aur aage jaata; ek protein ke beech loha (Fe) ka atom electron leta-deta; label 'cytochromes: cyto = cell, chrome = rang', proteins halke rangeen. Label 'cytochromes wala electron transport system'. Phir ek khadi seedhi jaisi patti: molecules upar-neeche khade, upar 'electron aasaani se chhodte', neeche 'kas kar pakadte'; kone mein 'oxidation = electron nikalna, reduction = electron milna'; dheeli pakad wale molecule par electron oonchi jagah, kas kar pakadne wale par neechi; label 'redox potential = electron kitni aasaani se diya ya liya jaata hai, uska maap; redox = reduction + oxidation'; patti par likha 'redox potential scale: upar = electron mein zyada energy, redox potential zyada negative'. Electron upar se neeche ek-ek molecule par utarta, har kadam par halki chamak (energy nikalti); label 'downhill: down = neeche, hill = pahadi'; kone mein roller coaster ki pehli utaar. 'Electron kharch?' par kaata nishaan: wahi electron har kadam par chamakta rehta, sirf oonchai ghatti. Aakhir mein kadi ka sira PS I ke pigments tak pahunchta.)\n20. [11.6-k4] Acceptor ke baad electron molecules ki ek kadi mein jaata hai, jismein kai khaas proteins baithe hain.\n   (explain)\n21. [11.6-k4] Yeh proteins electron ko ek pal ke liye lete hain, aur phir agle ko de dete hain.\n   (explain)\n22. [11.6-k4] Inke beech mein loha, yaani iron, ka ek atom hota hai; wahi electron ko leta aur aage deta hai.\n   (explain)\n23. [11.6-k4] In proteins ko cytochromes kehte hain: cyto yaani cell, aur chrome yaani rang, kyunki yeh rangeen proteins hain.\n   (explain)\n24. [11.6-k4] Isliye electron ko aage le jaane wala yeh intezaam cytochromes wala electron transport system kehlata hai.\n   (explain)\n25. [11.6-k4] Ab dekho ki electron is kadi mein kis disha mein chalta hai.\n   (explain)\n26. [11.6-k4] Yaad karo, molecule se electron nikal jaaye toh oxidation hota hai, aur electron mil jaaye toh reduction.\n   (explain)\n27. [11.6-k4] Har molecule electron ko alag zor se pakadta hai.\n   (explain)\n28. [11.6-k4] Koi use kas kar pakadta hai, koi aasaani se chhod deta hai.\n   (explain)\n29. [11.6-k4] Jo molecule electron ko dheela pakadta hai, uske paas electron oonchi energy par baitha hota hai.\n   (explain)\n30. [11.6-k4] Jo kas kar pakadta hai, uske paas electron neechi energy par hota hai.\n   (explain)\n31. [11.6-k4] Molecule electron kitni aasaani se deta ya leta hai, is baat ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.\n   (explain)\n32. [11.6-k4] Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiske electron mein jitni zyada energy, woh utna upar.\n   (explain)\n33. [11.6-k4] Upar wale ka redox potential zyada negative hota hai.\n   (explain)\n34. [11.6-k4] Yahi redox potential scale hai.\n   (explain)\n35. [11.6-k4] Upar woh molecule aate hain jo electron aasaani se chhod dete hain, kyunki unka electron oonchi energy par hota hai.\n   (explain)\n36. [11.6-k4] Neeche woh, jo use kas kar pakadte hain.\n   (explain)\n37. [11.6-k4] Isliye electron apne aap upar se neeche jaata hai, oonchi energy se neechi energy ki taraf, kamzor pakad se mazboot pakad ki taraf.\n   (explain)\n38. [11.6-k4] Is utaar mein uski kuch energy nikalti hai.\n   (explain)\n39. [11.6-k4] Electron ke is apne aap neeche utarne ko downhill jaana kehte hain; down yaani neeche, aur hill yaani pahadi.\n   (explain)\n40. [11.6-k4] Bilkul roller coaster ki pehli utaar ki tarah, jahan gaadi bina motor ke neeche aati hai.\n   (explain)\n41. [11.6-k4] Aksar hum sochte hain ki energy dete-dete electron raaste mein kharch ho jaata hai; par aisa nahi hai.\n   (explain)\n42. [11.6-k4] Electron transport chain se guzarte hue electron kharch nahi hote.\n   (explain)\n43. [11.6-k4] Wahi electron ek molecule se agle molecule tak badhta jaata hai.\n   (explain)\n44. [11.6-k4] Chain yaani zanjeer: jaise zanjeer kadiyon se banti hai, waise hi yeh kadi bhi kai molecules se bani hai.\n   (explain)\n45. [11.6-k4] Kharch hoti hai toh sirf uski thodi energy.\n   (explain)\n46. [11.6-k4] Bilkul waise, jaise roller coaster ki gaadi utaar par apni oonchai khoti hai.\n   (explain)\n47. [11.6-k4] Aur yeh kadi electron ko le kahan jaati hai?\n   (explain)\n48. [11.6-k4] Yeh kadi electron ko seedhe PS I ke pigments tak pahuncha deti hai.\n   (explain)\n\n== h11-6c: THE ELECTRON TRANSPORT (21 lines) ==\n1. [11.6-k5] Ab kadi ke doosre sire par chalo, jahan PS I baitha hai.\n   (explain · screen: Kadi ka doosra sira aur wahan PS I ka ghera; kadi par neeche utarta PS II ka electron, aur usi waqt PS I par 700 nm ki laal roshni (dono saath-saath, label 'usi waqt'). P700 ka electron uchhal kar ek doosre acceptor tak, jo scale ki patti par PS II wale acceptor se bhi upar bana; label 'greater redox potential wala acceptor', figure mein sabse upar, saath mein 'sabse zyada negative, sabse zyada energy, aage dene ko sabse taiyaar'. Kone mein roller coaster ki doosri chain, oonchi choti tak. Phir P700 par electron ki khaali jagah ka chamakta ghera; clue ka chhota teer kadi ke sire se PS I ki taraf. Sawaal 'Ruko, pehle khud socho: khaali jagah kaun bharega?', bada '?' aur chhoti ghadi (teen second ruk). Phir kadi se aaya PS II ka electron P700 ki khaali jagah mein baith jaata; label 'bharpaai'. Aakhir mein ek line: PS II → kadi → PS I, aur upar 'dono photosystem jude'.)\n2. [11.6-k5] PS II ka electron abhi kadi mein neeche utar hi raha hota hai.\n   (explain)\n3. [11.6-k5] Theek usi waqt PS I par bhi roshni padti hai.\n   (explain)\n4. [11.6-k5] PS I ke reaction centre, yaani P700, ke electron 700 nm wavelength wali laal roshni paakar excite ho jaate hain.\n   (explain)\n5. [11.6-k5] Yeh excited electron ek doosre acceptor molecule ke paas chala jaata hai.\n   (explain)\n6. [11.6-k5] Yeh doosra acceptor redox potential scale par PS II wale acceptor se bhi oonchi jagah baitha hai.\n   (explain)\n7. [11.6-k5] Is acceptor ka naam hai greater redox potential wala acceptor, aur is figure mein yeh sabse upar baitha hai.\n   (explain)\n8. [11.6-k5] Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai.\n   (explain)\n9. [11.6-k5] Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.\n   (explain)\n10. [11.6-k5] Yeh doosra dhakka isliye zaroori hai, kyunki kadi se utar kar electron neeche aa chuka hota hai.\n   (explain)\n11. [11.6-k5] Roller coaster mein yahi doosri chain hai, jo gaadi ko pehle se bhi oonchi choti tak le jaati hai.\n   (explain)\n12. [11.6-k5] Ab socho, PS I ka apna electron toh chala gaya, toh uski jagah khaali ho gayi.\n   (explain)\n13. [11.6-k5] Ek clue par dhyan do: PS II ka electron kadi par neeche aa raha hai.\n   (explain)\n14. [11.6-k5] Aur yeh kadi seedhe PS I tak jaati hai.\n   (explain)\n15. [11.6-k5] Ruko, pehle khud socho: PS I ki yeh khaali jagah kaun bharta hoga?\n   (explain)\n16. [11.6-k5] Aapne socha hoga ki PS II se aaya electron hi use bharta hai; aapne bilkul sahi socha.\n   (explain)\n17. [11.6-k5] Kadi PS II wale electron ko PS I ke pigments tak pahunchati hai.\n   (explain)\n18. [11.6-k5] Wahi electron P700 ki khaali jagah bhar deta hai.\n   (explain)\n19. [11.6-k5] Isliye PS I baar-baar electron dekar bhi khaali nahi hota: uski bharpaai PS II se aate electron karte rehte hain.\n   (explain)\n20. [11.6-k5] Yahi woh jod hai jo pichhli film ne khula chhoda tha: dono photosystem electron ke ek hi safar se jude hain.\n   (explain)\n21. [11.6-k5] Pehle PS II, phir kadi, phir PS I; dono ek line mein, ek ke baad ek kaam karte hain.\n   (explain)\n\n== h11-6d: THE ELECTRON TRANSPORT (37 lines) ==\n1. [11.6-k6] Ab teesra aur aakhri padaav: PS I ke doosre acceptor se electron aage kidhar badhta hai?\n   (explain · screen: PS I ke acceptor se electron ek doosri utaar par neeche; kone mein roller coaster ki doosri utaar aur oonche platform wala station. Station ki jagah ek molecule, uske paas khaali thaile ki chhoti tasveer (bazaar jaata haath); label 'NADP⁺ = khaali thaila'. Do electron aakar judte, thaila bharta; label 'electron milna = reduction', 'NADP⁺ reduce hua'; ginti '2 electron'. Bhara thaila: label 'NADPH = energy-rich, energy se bhara'; NADPH membrane ki stroma wali taraf hi milta, wahin sugar ke moti. Exam ka card: 'khaali NADP⁺, bhara NADPH, naam mat badlo'. Aakhir mein roller coaster ki gaadi station par rukti.)\n2. [11.6-k6] PS I ke acceptor ke baad electron phir downhill jaata hai, yaani apne aap neeche utarta hai.\n   (explain)\n3. [11.6-k6] Bilkul roller coaster ki doosri utaar ki tarah, jo gaadi ko aakhri station tak le jaati hai.\n   (explain)\n4. [11.6-k6] Yeh station ek khaas molecule hai, jo electron lene ke liye khaali baitha rehta hai.\n   (explain)\n5. [11.6-k6] Socho, bazaar jaate waqt haath mein ek khaali thaila, jo saamaan bharne ka intezaar kar raha ho.\n   (explain)\n6. [11.6-k6] Is khaali molecule ka naam NADP⁺ hai, aur electron aate hi yeh bharne lagta hai.\n   (explain)\n7. [11.6-k6] Yaad karo, kisi molecule ko electron milna hi uska reduction hai.\n   (explain)\n8. [11.6-k6] Isliye electron judte hi NADP⁺ reduce ho jaata hai; yahi is padaav ka asli kaam hai.\n   (explain)\n9. [11.6-k6] Ek NADP⁺ ko poora bharne ke liye do electron chahiye.\n   (explain)\n10. [11.6-k6] Bhar kar yahi molecule energy-rich, yaani energy se bhara, NADPH ban jaata hai.\n   (explain)\n11. [11.6-k6] NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen lekar stroma mein hi milta hai, jahan sugar banti hai.\n   (explain)\n12. [11.6-k6] Exam ke liye yeh pakki kar lo: khaali thaila NADP⁺ hai, aur bhara thaila NADPH.\n   (explain)\n13. [11.6-k6] Dono ke naam aapas mein mat badalna.\n   (explain)\n14. [11.6-k6] Toh electron ka safar yahin khatam hota hai; roller coaster ki gaadi station par ruk gayi.\n   (explain)\n15. [11.6-k7] Yaad karo, hydrogen sabse chhota atom hai: beech mein ek proton, aur bahar ek electron.\n   (explain · screen: Hydrogen ka chhota atom: beech mein ek proton, bahar ek electron; electron udkar chala jaata, bacha proton, label 'H⁺: plus = positive charge'. Phir NADP⁺ ke bhare thaile ke paas likha 'NADPH + H⁺'; chhota hisaab: NADP⁺ + 2e⁻ + H⁺ → NADPH, saath mein ek H⁺. Phir poora safar ek lakeer ki tarah: PS II par roshni, electron upar acceptor tak (label 'uphill: up = upar'), kadi se neeche PS I tak, phir roshni se upar doosre acceptor tak, aakhir mein neeche NADP⁺ tak. Label 'carrier: carry = dhona', kone mein cycle ke peeche ka carrier jis par saamaan bandha. Saare carriers redox potential scale par apni jagah, unhe jodti lakeer: upar, neeche, upar, neeche. Lakeer karvat leti hai aur akshar Z ban jaata hai; label 'Z scheme (scheme = khaaka)'. Kone mein roller coaster ki patri usi aakaar mein. 'Membrane mein Z raasta?' par kaata nishaan: membrane mein carriers baithe, Z sirf energy ke graph par. Aakhir mein exam ka kram card: PS II → acceptor → kadi → PS I → acceptor → NADP⁺.)\n16. [11.6-k7] Woh electron nikal jaaye, toh jo bachta hai use H⁺ likhte hain; plus ka nishaan uske positive charge ka hai.\n   (explain)\n17. [11.6-k7] Ab NADP⁺ ke bharne ko aksar NADPH + H⁺ likha jaata hai.\n   (explain)\n18. [11.6-k7] NADP⁺ ke paas do hydrogen ke hisse aate hain, yaani do electron aur do H⁺.\n   (explain)\n19. [11.6-k7] Ek NADP⁺ do electron aur ek H⁺ lekar NADPH banta hai, aur doosra H⁺ saath mein likha jaata hai: NADPH + H⁺.\n   (explain)\n20. [11.6-k7] Ab is poore safar ko shuru se aakhir tak ek saath dekho.\n   (explain)\n21. [11.6-k7] Roshni ke bina electron kabhi upar nahi chadhta; upar chadhne ke liye use energy chahiye.\n   (explain)\n22. [11.6-k7] PS II par roshni ne electron ko acceptor tak upar chadhaya; is chadhai ko uphill jaana kehte hain, up yaani upar.\n   (explain)\n23. [11.6-k7] Phir electron transport chain se neeche PS I tak aaya, wahan dobara excite hua, aur doosre acceptor tak chadha.\n   (explain)\n24. [11.6-k7] Aakhir mein downhill utar kar woh NADP⁺ tak pahuncha, aur use NADPH + H⁺ bana diya.\n   (explain)\n25. [11.6-k7] Is raaste mein jo bhi molecule electron lekar agle ko deta hai, use carrier kehte hain; carry yaani dhona.\n   (explain)\n26. [11.6-k7] Jaise cycle ke peeche ka carrier saamaan dhota hai, waise yeh molecule electron dhote hain.\n   (explain)\n27. [11.6-k7] Ab saare carriers ko redox potential scale par unki jagah rakho, aur electron ke raaste ki lakeer kheencho.\n   (explain)\n28. [11.6-k7] Lakeer pehle upar jaati hai, phir neeche, phir dobara upar, aur aakhir mein neeche.\n   (explain)\n29. [11.6-k7] Is lakeer ko ek karvat lita do, toh angrezi ka akshar Z dikhta hai.\n   (explain)\n30. [11.6-k7] Isi khaas aakaar ki wajah se is poore raaste ko Z scheme kehte hain; scheme yaani khaaka.\n   (explain)\n31. [11.6-k7] Z ka aakaar isliye banta hai, kyunki electron do baar roshni se upar uthta hai.\n   (explain)\n32. [11.6-k7] Aur dono baar uske baad woh neeche utarta hai.\n   (explain)\n33. [11.6-k7] Bilkul roller coaster ki patri jaisa: do chadhai, beech mein lambi utaar, aur aakhri utaar station tak.\n   (explain)\n34. [11.6-k7] Kai bachche sochte hain ki electron membrane mein sach mein Z ke aakaar mein chalta hai.\n   (explain)\n35. [11.6-k7] Par asal mein Z sirf energy ka chitra hai, membrane ka raasta nahi.\n   (explain)\n36. [11.6-k7] Exam mein Z scheme aksar adhoora dekar poochha jaata hai.\n   (explain)\n37. [11.6-k7] Isliye iska kram pakka yaad rakho: PS II, acceptor, kadi, PS I, acceptor, aur NADP⁺.\n   (explain)\n\n== h11-6e: THE ELECTRON TRANSPORT (28 lines) ==\n1. [11.6-k8] Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain; iska naam hai Z scheme of light reaction, yaani light reaction ka Z jaisa khaaka.\n   (figure · screen: BIE ka apna Z scheme figure (kitab ke Figure 11.5 se bana), naam 'Z scheme of light reaction'. Baari-baari roshni: bracket 'Photosystem II' aur bracket 'Photosystem I' (dono apne acceptor samet) → roshni 'Light', usse dashed teer dono jhundon tak, dono par 'LHC' → PS II ke LHC se electron ka teer upar 'e⁻ acceptor' tak (chhota label: e⁻ = electron, minus = negative charge; kone mein roller coaster ki pehli chadhai) → teer neeche dabbe 'Electron transport system' se hote hue (label: cytochromes wali kadi, downhill) → dabbe ke upar mudi teer 'ADP + iP → ATP' halki chamak mein, uspar 'aage' ka chhota nishaan → teer PS I ke LHC tak → wahan se doosra teer upar doosre 'e⁻ acceptor' tak → mudi teer par 'NADP⁺' aur uske upar 'NADPH' (kone mein station par ruki gaadi) → PS II ke neeche 'H₂O' aur teer '2e⁻ + 2H⁺ + [O]' tak, ek teer electron ko PS II ke LHC tak; label '[O] = ek paani ke hisse ki oxygen (hisaab ka chinh); 2 paani → 1 O₂'; is hisse par 'aage' ka nishaan.)\n2. [11.6-k8] Upar baayein ka bracket Photosystem II ko gherta hai, aur daayein ka doosra bracket Photosystem I ko.\n   (figure)\n3. [11.6-k8] Har bracket apne photosystem ke saath uske acceptor ko bhi gherta hai.\n   (figure)\n4. [11.6-k8] Ab roshni dekho, yaani Light: yahin se energy aati hai.\n   (figure)\n5. [11.6-k8] Roshni se dashed teer dono taraf ke jhundon tak jaate hain; dono jhund LHC hain.\n   (figure)\n6. [11.6-k8] LHC wahi roshni batorne wale jhund hain, jo humne pichhli film mein dekhe.\n   (figure)\n7. [11.6-k8] Dashed teer batate hain ki roshni dono photosystem par padti hai.\n   (figure)\n8. [11.6-k8] Ab PS II ke LHC se safar shuru karte hain.\n   (figure)\n9. [11.6-k8] Yahan se electron ka teer seedha upar ek molecule tak jaata hai; yeh e⁻ acceptor hai.\n   (figure)\n10. [11.6-k8] e⁻ electron ka nishaan hai: e yaani electron, aur upar ka chhota minus uska negative charge.\n   (figure)\n11. [11.6-k8] Yeh upar jaata teer pehli chadhai hai: roshni ne electron ko uthaya, aur acceptor ne use pakda.\n   (figure)\n12. [11.6-k8] Ab neeche chalo: electron ka teer ek dabbe se hote hue neeche utarta hai.\n   (figure)\n13. [11.6-k8] Yeh dabba Electron transport system hai.\n   (figure)\n14. [11.6-k8] Yahi cytochromes wali kadi hai, aur teer ka neeche jaana electron ka downhill utaar hai.\n   (figure)\n15. [11.6-k8] Is dabbe ke upar ek mudi hui teer dekho: ADP + iP se ATP.\n   (figure)\n16. [11.6-k8] Matlab electron ke is utaar ke saath ATP banne ka kaam bhi juda hai.\n   (figure)\n17. [11.6-k8] ADP aur iP kya hain, aur utaar se ATP banta kaise hai, yeh aage hum dekhenge.\n   (figure)\n18. [11.6-k8] Utaar ke baad yeh teer PS I ke LHC tak pahunchta hai.\n   (figure)\n19. [11.6-k8] Wahan se electron ka doosra teer phir upar jaata hai, ek doosre e⁻ acceptor tak.\n   (figure)\n20. [11.6-k8] Is acceptor se electron aakhir mein ek mudi hui teer par NADP⁺ tak jaata hai.\n   (figure)\n21. [11.6-k8] Yahi teer NADPH par khatam hoti hai.\n   (figure)\n22. [11.6-k8] Dekho, yahi hamara station hai: khaali NADP⁺ electron paakar bhara hua NADPH ban gaya.\n   (figure)\n23. [11.6-k8] Ab PS II ke neeche dekho: yeh H₂O hai, aur usse ek teer 2e⁻ + 2H⁺ + [O] tak jaata hai.\n   (figure)\n24. [11.6-k8] Wahan se ek teer electron ko PS II ke LHC tak pahunchata hai.\n   (figure)\n25. [11.6-k8] Matlab PS II ki khaali jagah ka rishta paani se hai.\n   (figure)\n26. [11.6-k8] Bracket wala [O] hisaab ka ek chinh hai: ek paani ke hisse ki oxygen.\n   (figure)\n27. [11.6-k8] Do paani ke molecule tootne par unki oxygen se ek O₂ gas banti hai.\n   (figure)\n28. [11.6-k8] Yeh hissa abhi bas pehchaan lo; iski poori kahani aage hum dekhenge.\n   (figure)\n\n== h11-6f: THE ELECTRON TRANSPORT (39 lines) ==\n1. [11.6-k9] Chalo, ab ginti karke dekhte hain ki ek NADPH banane mein kitni roshni lagti hai.\n   (example · screen: Ginti ka board: 'ek NADPH = ?'. Pehle '2 electron' likha. Phir Z ka raasta: PS II par ek photon (roshni ka packet) girta, P680 ka electron uchhal kar acceptor tak; udhar PS I par ek photon, P700 ka electron doosre acceptor tak; PS II wala electron kadi se utar kar P700 ki khaali jagah mein; P700 wala electron neeche NADP⁺ tak. Board par '1 electron = 2 photon (1 PS II + 1 PS I)'. Sawaal 'ek NADPH = kitne photon?', phir '2 × 2 = 4': do photon PS II par, do PS I par. Dono electron ke paas 'kharch nahi' ka nishaan. Kone mein do roller coaster gaadiyaan, har ek do chadhai chadh kar station par.)\n2. [11.6-k9] Humne dekha ki ek NADP⁺ ko poora bharne ke liye do electron chahiye.\n   (example)\n3. [11.6-k9] Ab pehle electron ka safar dekho.\n   (example)\n4. [11.6-k9] PS II par ek photon padta hai, aur P680 ka electron uchhal kar PS II ke acceptor tak jaata hai.\n   (example)\n5. [11.6-k9] Usi waqt roshni ka ek aur packet P700 ko jagaata hai, aur uska electron PS I ke apne acceptor par pahunch jaata hai.\n   (example)\n6. [11.6-k9] PS II wala electron cytochromes ki kadi se utar kar P700 ki khaali jagah bhar deta hai.\n   (example)\n7. [11.6-k9] Aur P700 wala electron downhill utar kar NADP⁺ tak pahunch jaata hai.\n   (example)\n8. [11.6-k9] Toh NADP⁺ tak ek electron pahunchane ke peeche do photon lage: ek PS II par, aur ek PS I par.\n   (example)\n9. [11.6-k9] Ab batao, ek poore NADPH ke liye kul kitne photon lagenge?\n   (example)\n10. [11.6-k9] Ek poore NADPH ke liye kam se kam chaar photon lagenge.\n   (example)\n11. [11.6-k9] Do electron hain, aur har electron ke peeche do photon.\n   (example)\n12. [11.6-k9] Inme se do photon PS II par padte hain, aur do PS I par.\n   (example)\n13. [11.6-k9] Aur dhyan do, poore raaste mein dono electron kahin kharch nahi hue; bas unki energy upar-neeche hoti rahi.\n   (example)\n14. [11.6-k9] Roller coaster mein socho toh do gaadiyaan, har ek ne do chadhai chadhi, aur dono station tak pahunchi.\n   (example)\n15. [11.6-k10] Socho, phir aage badhenge: agar beech ki kadi kahin ruk jaaye, aur PS II ka electron PS I tak na pahunche, toh kya hoga?\n   (checkpoint · screen: Z ka raasta; beech ki kadi par laal 'ruka' ka nishaan; sawaal ka dabba 'kadi ruk jaaye toh?'. PS II ka electron kadi par atka; P700 ki khaali jagah khaali hi chamakti; NADP⁺ tak jaata teer dhundhla aur band; NADPH ki jagah '0', stroma mein sugar ki machine thami. Phir khet mein kharpatwar par dawai ka chhidkaav (label: weed-killer), kadi par 'rok'; patti mein ruki energy se chhoti laal chingaariyaan (label: nuksaan karne wali oxygen), membrane par bhoore jale dhabbe; dhoop mein khada kharpatwar murjha jaata. Aakhir mein do photosystem aur beech ki kadi, upar 'ek-doosre par tike'.)\n16. [11.6-k10] Agar kadi ruk jaaye, toh PS I ki khaali jagah bharne wala koi nahi rahega.\n   (checkpoint)\n17. [11.6-k10] PS I ek-do baar electron dekar khaali baitha rahega, aur NADP⁺ tak electron pahunchna band ho jaayega.\n   (checkpoint)\n18. [11.6-k10] Isliye NADPH banna ruk jaayega, aur stroma mein sugar banne ka kaam bhi thap pad jaayega.\n   (checkpoint)\n19. [11.6-k10] Kuch kharpatwar-naashak dawaiyaan, yaani weed-killer, theek yahi karti hain: woh is kadi mein electron ka raasta rok deti hain.\n   (checkpoint)\n20. [11.6-k10] Un dawaiyon se kharpatwar mein sugar banna ruk jaata hai, aur pakdi hui roshni ki energy aage nahi ja paati.\n   (checkpoint)\n21. [11.6-k10] Wahi ruki hui energy patti mein nuksaan karne wale oxygen ke roop banati hai, jo membrane ko jala dete hain.\n   (checkpoint)\n22. [11.6-k10] Isliye paudha roshni mein khada rehkar bhi mar jaata hai.\n   (checkpoint)\n23. [11.6-k10] Matlab NADPH banane ke liye dono photosystem ek-doosre par tike hain.\n   (checkpoint)\n24. [11.6-k10] Beech ki kadi hi un dono ko jodti hai.\n   (checkpoint)\n25. [11.6-k11] Chalo, aaj ke safar ko shuru se aakhir tak ek baar phir chalein.\n   (retell · screen: Aaj ka safar Z ki ek lakeer par: PS II (P680, 680 nm) se electron upar acceptor tak → cytochromes ki kadi par neeche (kharch nahi) → PS I (P700, 700 nm) se aur bhi oonche acceptor tak → neeche NADP⁺, jo NADPH + H⁺ banta; carriers scale par aur Z ka aakaar. Shuru ka sawaal laut kar aata: 'electron kahan? photosystem khaali kyun nahi?'; jawab ke teer: PS II ka electron PS I ki khaali jagah mein, PS I ka electron NADP⁺ par ruk kar NADPH, NADPH stroma ki taraf; PS II ki khaali jagah ke neeche paani ki boond. Kone mein roller coaster ki wahi gaadi, do chadhai aur do utaar. Aakhir mein paani ki boond par bada sawaal ka nishaan 'paani electron kaise chhodta hai?', jo khula rehta hai.)\n26. [11.6-k11] PS II ka P680, 680 nm ki laal roshni se excite hota hai, aur uska electron acceptor tak chadhta hai.\n   (retell)\n27. [11.6-k11] Phir electron cytochromes ki kadi mein downhill utarta hai, kharch hue bina, aur PS I tak pahunchta hai.\n   (retell)\n28. [11.6-k11] PS I ka P700, 700 nm ki roshni se excite hota hai.\n   (retell)\n29. [11.6-k11] Uska electron doosre, aur bhi oonche acceptor tak jaata hai.\n   (retell)\n30. [11.6-k11] Wahan se electron downhill utar kar NADP⁺ ko reduce karta hai, aur NADPH + H⁺ banta hai.\n   (retell)\n31. [11.6-k11] Saare carriers ko redox potential scale par rakhne se yeh raasta Z jaisa dikhta hai, isliye iska naam Z scheme hai.\n   (retell)\n32. [11.6-k11] Ab wahi sawaal jisse shuru kiya tha: itne electron chhod kar bhi photosystem khaali kyun nahi padte, aur electron pahunchte kahan hain?\n   (retell)\n33. [11.6-k11] Photosystem isliye khaali nahi padte, kyunki ek ka chhoda electron doosre ki kami poori karta hai.\n   (retell)\n34. [11.6-k11] PS II ka electron PS I ko milta hai.\n   (retell)\n35. [11.6-k11] PS I ka electron NADP⁺ tak pahunch kar ruk jaata hai, aur NADPH ban kar stroma ke kaam aata hai.\n   (retell)\n36. [11.6-k11] Aur PS II ki khaali jagah ka rishta, jaisa figure ne dikhaya, paani se hai.\n   (retell)\n37. [11.6-k11] Roller coaster mein bhi yahi tha: gaadi wahi rahi, bas do baar upar kheenchi gayi aur do baar neeche utri.\n   (retell)\n38. [11.6-k11] Par ek baat abhi bhi khuli hai: paani jaisa seedha-saadha molecule apne electron chhodta kaise hai, aur PS II ko lagaataar electron kaise milte rehte hain?\n   (retell)\n39. [11.6-k11] Paani apne electron kaise chhodta hai aur PS II ko lagaataar electron kaise milte hain, yeh aage hum dekhenge.\n   (retell)\n",
+ "shots": {
+  "Dhaara: PS I ki khaali jagah": {
+   "id": "dhaara-1",
+   "point": "11.6-k5",
+   "lines": {
+    "1": [
+     {
+      "shabd": "doosre sire",
+      "cheez": "PS I",
+      "kriya": "chamakna",
+      "dikhe": "camera kadi ke doosre sire par, PS I ka ghera chamke"
+     }
+    ],
+    "2": [
+     {
+      "shabd": "utar hi raha",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "PS II ka electron kadi par neeche aata jaaye",
+      "tak": "kadi ka beech",
+      "se": "Electron kadi"
+     }
+    ],
+    "3": [
+     {
+      "shabd": "usi waqt",
+      "cheez": "Roshni",
+      "kriya": "aana-jaana",
+      "dikhe": "usi pal PS I par roshni gire, label: usi waqt",
+      "tak": "PS I"
+     }
+    ],
+    "4": [
+     {
+      "shabd": "P700",
+      "cheez": "P700",
+      "kriya": "dikhna",
+      "dikhe": "PS I ke beech label: P700"
+     },
+     {
+      "shabd": "excite",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "700 nm ki laal roshni paakar P700 ka electron uchhle",
+      "tak": "P700 ke upar",
+      "se": "P700"
+     }
+    ],
+    "5": [
+     {
+      "shabd": "doosre acceptor",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "excited electron doosre acceptor ke paas jaaye",
+      "tak": "Doosra acceptor",
+      "se": "P700"
+     }
+    ],
+    "6": [
+     {
+      "shabd": "oonchi jagah",
+      "cheez": "Doosra acceptor",
+      "kriya": "dikhna",
+      "dikhe": "patti par doosra acceptor PS II ke acceptor se upar"
+     }
+    ],
+    "7": [
+     {
+      "shabd": "greater redox potential",
+      "cheez": "Doosra acceptor",
+      "kriya": "dikhna",
+      "dikhe": "label: greater redox potential wala acceptor"
+     },
+     {
+      "shabd": "sabse upar",
+      "cheez": "Doosra acceptor",
+      "kriya": "chamakna",
+      "dikhe": "patti ke sabse upar wala nishaan chamke"
+     }
+    ],
+    "8": [
+     {
+      "shabd": "sabse zyada negative",
+      "cheez": "Redox patti",
+      "kriya": "dikhna",
+      "dikhe": "upar ke sire par label: sabse zyada negative"
+     },
+     {
+      "shabd": "sabse zyada energy",
+      "cheez": "Electron",
+      "kriya": "chamakna",
+      "dikhe": "wahan baitha electron sabse tez chamke"
+     }
+    ],
+    "9": [
+     {
+      "shabd": "aage dene",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron acceptor se aage nikalne ko tayyar khisake",
+      "tak": "Doosra acceptor ka kinara"
+     }
+    ],
+    "10": [
+     {
+      "shabd": "doosra dhakka",
+      "cheez": "Doosra acceptor",
+      "kriya": "chamakna",
+      "dikhe": "patti par upar ka doosra acceptor chamke"
+     },
+     {
+      "shabd": "neeche aa chuka",
+      "cheez": "Electron",
+      "kriya": "dikhna",
+      "dikhe": "kadi ke sire par electron patti par neeche khada"
+     }
+    ],
+    "12": [
+     {
+      "shabd": "chala gaya",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "P700 ka electron upar chala jaaye",
+      "tak": "Doosra acceptor",
+      "se": "P700"
+     },
+     {
+      "shabd": "khaali",
+      "cheez": "P700",
+      "kriya": "chamakna",
+      "dikhe": "P700 par khaali jagah ka ghera chamke"
+     }
+    ],
+    "13": [
+     {
+      "shabd": "clue",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "PS II ka electron kadi par neeche aaye, chhota teer PS I ki or",
+      "tak": "kadi ka beech"
+     }
+    ],
+    "14": [
+     {
+      "shabd": "seedhe PS I tak",
+      "cheez": "Electron kadi",
+      "kriya": "chamakna",
+      "dikhe": "kadi PS I tak chamakti jaaye"
+     }
+    ],
+    "15": [
+     {
+      "shabd": "pehle khud socho",
+      "cheez": "P700",
+      "kriya": "chamakna",
+      "dikhe": "khaali jagah chamke; kadi ka electron aadhe raaste thame"
+     }
+    ],
+    "16": [
+     {
+      "shabd": "PS II se aaya",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "kadi ka electron aage badh kar P700 ki or chale",
+      "tak": "P700",
+      "se": "kadi ka beech"
+     },
+     {
+      "shabd": "sahi socha",
+      "cheez": "P700",
+      "kriya": "bas dikhana",
+      "dikhe": "✓"
+     }
+    ],
+    "17": [
+     {
+      "shabd": "pahunchati",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "kadi electron ko PS I ke pigment tak le aaye",
+      "tak": "PS I",
+      "se": "Electron kadi"
+     }
+    ],
+    "18": [
+     {
+      "shabd": "khaali jagah bhar",
+      "cheez": "Electron",
+      "kriya": "bharna-khaali",
+      "dikhe": "electron P700 ki khaali jagah mein baithe",
+      "tak": "P700 ki khaali jagah bhari"
+     }
+    ],
+    "19": [
+     {
+      "shabd": "baar-baar",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "P700 se electron jaaye, PS II se naya aakar jagah bhare, aisa baar-baar",
+      "tak": "P700",
+      "se": "PS II",
+      "chuna": "teen baar, baar-baar dikhe"
+     },
+     {
+      "shabd": "bharpaai",
+      "cheez": "P700",
+      "kriya": "chamakna",
+      "dikhe": "label: bharpaai"
+     }
+    ],
+    "20": [
+     {
+      "shabd": "jod",
+      "cheez": "Electron kadi",
+      "kriya": "chamakna",
+      "dikhe": "PS II se PS I tak kadi chamke, label: dono photosystem jude"
+     }
+    ],
+    "21": [
+     {
+      "shabd": "pehle PS II",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron PS II se kadi hote PS I tak chale, har naam apne shabd par chamke",
+      "tak": "PS I",
+      "se": "PS II"
+     }
+    ]
+   },
+   "points": {
+    "1": "11.6-k5",
+    "2": "11.6-k5",
+    "3": "11.6-k5",
+    "4": "11.6-k5",
+    "5": "11.6-k5",
+    "6": "11.6-k5",
+    "7": "11.6-k5",
+    "8": "11.6-k5",
+    "9": "11.6-k5",
+    "10": "11.6-k5",
+    "12": "11.6-k5",
+    "13": "11.6-k5",
+    "14": "11.6-k5",
+    "15": "11.6-k5",
+    "16": "11.6-k5",
+    "17": "11.6-k5",
+    "18": "11.6-k5",
+    "19": "11.6-k5",
+    "20": "11.6-k5",
+    "21": "11.6-k5"
+   },
+   "seekha": {}
+  }
+ },
+ "baaki": [
+  {
+   "n": 8,
+   "shabd": "sabse zyada negative",
+   "kyun": "Redox patti is nothing of this world",
+   "chain par": true
+  },
+  {
+   "n": 11,
+   "shabd": "doosri chain",
+   "kyun": "Motor chain is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 11,
+   "shabd": "oonchi choti",
+   "kyun": "Roller coaster gaadi is nothing of this world",
+   "chain par": false
+  }
+ ]
+}

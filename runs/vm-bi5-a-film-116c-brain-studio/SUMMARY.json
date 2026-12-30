@@ -1,0 +1,361 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "picture maangi hai, `roller-coaster` (S2, line 11, side se dikhta museum model). S1/S3 BIE ki game picture `dhaara-1` par chalte hain. Chhaya ki 6 lines theek ki: 6, 8 aur 10 (membrane ki picture mein redox scale hi nahi hai, to \"oonchi jagah\" membrane mein jagah jaisi padhi jaati), 10 (doosra dhakka roshni deti hai, acceptor nahi), 12 aur 16–17 (ek hi electron do-teen baar safar karta dikhta). Ek kami bhi `plan.md` mein likhi hai: S1/S3 `dhaara.json` se chalte hain, jo plan se pehle bana tha, isliye ho sakta hai ye fixes un shots tak na pahunchein; review mein frames dekhkar pakka karna hoga.",
+   "turns": 41,
+   "usage": {
+    "input_tokens": 2606392,
+    "output_tokens": 48688
+   },
+   "turn_log": {
+    "calls": 24,
+    "tools": {
+     "Grep": 17,
+     "Read": 13,
+     "Write": 5,
+     "Bash": 3,
+     "Glob": 2
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 3,
+     "work/dhaara.json": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     "work/pictures/dhaara-1.png": 1,
+     "bie/brain/dhaara_shot.py": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     "bie/brain/studio_voice.py": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "dhaara @ tools/vm_claude_film.py": 1,
+     "by.*cards|same_as.*pictures|missing picture|no picture @ tools/vm_claude_film.py": 1,
+     "^def |dhaara @ bie/brain/dhaara_shot.py": 1,
+     "shots\\.json|dhaara|needs\\.json @ tools/film_check.py": 1,
+     "def plan_task|PLAN_CODE|def plan_|chain|Dhaara @ tools/vm_claude_film.py": 1,
+     "\"(shots|baaki|nahi|lines_md|soch|world|seekha|naam|kahan)\": @ work/dhaara.json": 1,
+     "^ \"(shots|baaki|khel|nahi|soch|lines_md|schema)\" @ work/dhaara.json": 1,
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "[Rr]oller @ /var/lib/bie/repo": 1,
+     "roller coaster|Roller coaster @ /var/lib/bie/repo": 1,
+     "^##  @ .claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     "[Rr]oller|coaster @ docs/roadmap/STATUS.md": 1,
+     ".{300}roller coaster.{400} @ docs/roadmap/STATUS.md": 1,
+     ".{0,300}[Rr]oller.{0,300} @ docs/roadmap/STATUS.md": 1,
+     "not in shots|has no picture|without a picture|no picture for @ tools": 1,
+     "def colour_key @ tools/vm_claude_film.py": 1,
+     "PS II|PS I|P700|P680 @ bie/brain": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 3,
+     "work/dhaara.json": 2,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     "bie/brain/studio_voice.py": 1
+    },
+    "context": {
+     "first": 34838,
+     "last": 179967,
+     "max": 179967,
+     "per_call": [
+      34838,
+      48736,
+      63761,
+      66737,
+      68972,
+      73629,
+      75358,
+      87423,
+      88699,
+      90903,
+      91164,
+      95254,
+      110966,
+      121817,
+      130832,
+      138980,
+      140407,
+      140622,
+      140924,
+      151543,
+      152612,
+      154163,
+      158085,
+      179967
+     ]
+    }
+   },
+   "notional_usd": 2.7943966,
+   "split": {
+    "input_tokens": 48,
+    "cache_read_input_tokens": 2439783,
+    "cache_creation_input_tokens": 166561,
+    "output_tokens": 48688
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Step 2 ho gaya: roller coaster ki picture sahi bani, redraw nahi chahiye, aur `maps.json` mein uski har jagah, gaadi aur chain likh di hain. Ek dikkat hai: BIE ka code \"gaadi\" ko usi oonchai par rakhta hai, to line 11 mein gaadi chadhai chadhne ke bajaye seedhi sarak sakti hai, ya chain khud khisak sakti hai. Isko review mein `film.json` mein theek karna hoga; note `plan.md` mein hai.",
+   "turns": 19,
+   "usage": {
+    "input_tokens": 3007141,
+    "output_tokens": 14962
+   },
+   "turn_log": {
+    "calls": 15,
+    "tools": {
+     "Grep": 8,
+     "Read": 6,
+     "Write": 2,
+     "Glob": 1,
+     "Edit": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 3,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/roller-coaster.jpg": 1,
+     "work/pictures/roller-coaster.png": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "def _road|def road|its own thing|starts at|def _mover|whose  @ bie/brain/chhaya_film.py": 1,
+     "def (go_part|part_trip|travel|moving_part|carry_part)|part.* @ bie/brain/chhaya_film.py": 1,
+     "\"go\"|'go'|kind.*\"go\" @ bie/brain/chhaya_film.py": 1,
+     "^ON_WHEELS|^CARRIED|^MOVES_ITSELF|^INSTRUMENT @ bie/brain/chhaya_film.py": 1,
+     "^def part_of|^PART_GOES @ bie/brain/chhaya_film.py": 1,
+     "karo\\.json|KARO_TASK|karo_on @ tools/vm_claude_film.py": 1,
+     "^def (bare|norm|clean_part_ids) @ bie/brain/chhaya_film.py": 1,
+     "rails|patri|track @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 3
+    },
+    "context": {
+     "first": 182675,
+     "last": 219343,
+     "max": 219343,
+     "per_call": [
+      182675,
+      186032,
+      190349,
+      192605,
+      195363,
+      195683,
+      196021,
+      201127,
+      202143,
+      205425,
+      207073,
+      209868,
+      210913,
+      212521,
+      219343
+     ]
+    }
+   },
+   "notional_usd": 4.0023116,
+   "split": {
+    "input_tokens": 30,
+    "cache_read_input_tokens": 2967735,
+    "cache_creation_input_tokens": 39376,
+    "output_tokens": 14962
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi2-i-tasveer-116-brain-studio",
+  "lines": 21,
+  "worlds": 3,
+  "things": 11
+ },
+ "dhaara": {
+  "shots": {
+   "Dhaara: PS I ki khaali jagah": 20
+  },
+  "unseen": 3
+ },
+ "form": {
+  "by": "code",
+  "shots": 3,
+  "worlds": 1,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 23,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "Thylakoid membrane"
+  ],
+  "dekha": 0,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "times": {
+  "claude: plan": 7.36,
+  "codex: pictures": 1.89,
+  "pairs measured": 0.0,
+  "claude: place": 2.45,
+  "eyes": 0.27,
+  "code: form": 0.02,
+  "build 1": 1.38,
+  "look 1": 1.04,
+  "render mp4": 7.14,
+  "mp4": 0.39
+ },
+ "notional_usd": 6.7967,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 1,
+  "made": 1,
+  "failed": []
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 1,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 33
+ },
+ "first_build": {
+  "problems": [
+   "there are 3 shots; this long film needs 5 to 13",
+   "S1 sentence 1: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 2: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 3: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 4: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 5: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 6: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 7: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 8: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 9: zoom.scale must be 1.0 to 2.2",
+   "S1 sentence 10: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 1: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 2: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 3: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 4: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 5: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 6: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 7: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 8: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 9: zoom.scale must be 1.0 to 2.2",
+   "S3 sentence 10: zoom.scale must be 1.0 to 2.2",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "S2: an aside is an everyday picture, a photo of the analogy's own thing"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 2.2
+ },
+ "first_look": {
+  "problems": 2
+ },
+ "session_steps": 2,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "there are 3 shots; this long film needs 5 to 13",
+  "S1 sentence 1: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 2: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 3: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 4: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 5: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 6: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 7: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 8: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 9: zoom.scale must be 1.0 to 2.2",
+  "S1 sentence 10: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 1: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 2: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 3: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 4: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 5: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 6: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 7: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 8: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 9: zoom.scale must be 1.0 to 2.2",
+  "S3 sentence 10: zoom.scale must be 1.0 to 2.2",
+  "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+  "S2: an aside is an everyday picture, a photo of the analogy's own thing",
+  "line 6 (S1): the screen stays still for 5.5 s",
+  "line 15 (S3): the screen stays still for 4.0 s"
+ ],
+ "film": "h11-6c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 25
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "dhaara-1",
+   "roller-coaster"
+  ],
+  "ids": {
+   "dhaara-1": "85a53c2486c118c75a69a61db05d5c9c0f082928",
+   "roller-coaster": "a5376003f321c538f575caf89b5c4b71c6ed1722"
+  }
+ },
+ "usage": {
+  "input_tokens": 5613533,
+  "output_tokens": 63650
+ },
+ "minutes": 22.4
+}
