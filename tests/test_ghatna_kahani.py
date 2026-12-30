@@ -359,6 +359,83 @@ class TheWordsOfAnotherForm(unittest.TestCase):
         self.assertEqual((ask["haal"], ask["key"]), ("bhara", "e⁻@patti"))
 
 
+class NothingBeforeItsLine(unittest.TestCase):
+    """BIE's own slip for 11.6's second film (job bi6-d, 30 December 2026) had more parts than the ones before it, and the told world did 27 things for 14 that the lines tell: P700 was excited two lines early, and filled
+    before the voice asked who fills it. The same on our photocell."""
+    LINES = [line(1, "Yeh photocell hai, aur is par roshni padti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire")),
+             line(2, "Roshni ki energy plate tak pahunchti hai.", ("energy", "Roshni", "aana-jaana", None, "Plate", "roshni plate tak")),
+             line(3, "Is energy se plate ka ek electron excite ho jaata hai.", ("excite", "Electron", "roop badalna", None, None, "electron excite")),
+             line(4, "Collector yeh electron le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron aaye")),
+             line(5, "Ek chhota Harkara yeh electron utha leta hai.", ("Harkara", "Electron", "aana-jaana", "Collector", "Harkara", "harkara uthaye")),
+             line(6, "Socho, yeh electron kahan jaayega, aur plate ko kaun bharega?", ("plate", "Plate", "chamakna", None, None, "khaali jagah")),
+             line(7, "Harkara khud chal kar taar tak jaata hai.", ("khud", "Harkara", "aana-jaana", None, "Taar", "harkara chale")),
+             line(8, "Wahan woh electron taar ko de deta hai.", ("deta", "Electron", "aana-jaana", "Harkara", "Taar", "electron taar par")), line(9, "Bas, itna hi.")]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.LINES)
+        cls.k = cls.film["kahani"]
+
+    def test_each_turn_is_on_the_line_that_tells_of_it(self):
+        self.assertEqual((self.film["baaki"], gk_.teen_pal(self.film)["kami"], gf.jaanch(self.film, self.k.model)), ([], [], []))
+        self.assertEqual([(g["f"], g["kya"], g["n"] + 1) for g in self.k.ghatna], [("f1", "lo", 2), ("f1", "josh", 3), ("f1", "de", 4), ("f2", "lo", 5), ("f2", "chale", 7), ("f2", "de", 8)])
+
+    def test_one_that_has_its_load_goes_on_its_word_and_waits_at_the_door(self):
+        go, at = self.k.pal["f2"][-1][2:4]
+        a, b = (self.k.shuru + x for x in self.k.when[6])
+        self.assertTrue(a <= go < at <= b)
+        self.assertLess(at, self.k.shuru + self.k.when[7][0])                     # and gives only on the next line
+
+    def test_what_a_coming_line_tells_costs_more_now(self):
+        i = next(i for i, a in enumerate(self.k.asks) if a["kya"] == "safar")
+        self.assertIn(("de", "f2"), self.k.roko(i))
+        self.assertNotIn(("de", "f1"), self.k.roko(i))                            # its own is no trespass
+
+    def test_a_carrier_takes_its_load_though_the_next_seat_is_full(self):
+        slip = deepcopy(PARCHI)
+        slip["jagah"]["taar"]["hai"] = {"e⁻": 1}
+        film = gf.banao(slip, self.LINES[:5] + self.LINES[8:])
+        self.assertEqual(film["baaki"], [])
+        self.assertNotIn("f3", [g["f"] for g in film["kahani"].ghatna])           # nobody has to clear the seat first, untold
+
+    def test_an_answer_is_looked_for_six_lines_on(self):
+        late = [*self.LINES[:5], line(6, "Taar ko electron mil jaata hai.", ("mil", "Electron", "aana-jaana", "Harkara", "Taar", "electron taar par")),
+                line(7, "Socho, taar ko yeh electron kaun deta hoga?", ("taar", "Taar", "chamakna")), *[line(n, "Dhyan se dekho.") for n in range(8, 12)], self.LINES[7]]
+        film = gf.banao(PARCHI, late)
+        for m in film["mila"].values():
+            m.pop("pehle_se", None)
+        told = {i for i, a in enumerate(film["asks"]) if a["n"] == 5}
+        for i in told:
+            film["asks"][i]["tak"] = ["@jaal"]                                    # as if no line had told of it
+        self.assertIn("line 7 asks, and what answers it has been seen", " ".join(gk_.jawab_pehle(film)))
+
+
+class TheScaleInOneLook(unittest.TestCase):
+    """What is held against what, each by its name; a row of steps by its one name; and nothing on it that nobody has placed."""
+    def test_two_of_one_line_are_seen_together_and_then_keep_a_small_name(self):
+        film = gf.banao(PARCHI, [line(1, "Ab energy scale par dekho: plate yahan hai, aur collector usse bhi upar.", ("plate", "Plate", "dikhna", None, None, "scale par plate ka nishaan"), ("collector", "Collector", "dikhna", None, None, "scale par collector ka nishaan")),
+                                 line(2, "Is scale par upar matlab zyada energy, aur taar ka nishaan neeche hai.", ("taar", "Taar", "dikhna", None, None, "scale par taar ka nishaan")), line(3, "Yeh plate hai.", ("plate", "Plate", "chamakna"))])
+        kab = film["star"]["kab"]
+        self.assertEqual([r[2] for r in kab], [["patti", "jaal"], ["patti", "jaal"], ["taar"]])
+        self.assertEqual(kab[2][5], ["patti", "jaal"])
+        self.assertEqual(film["star"]["jode"], [{"naam": "Lautne ka raasta", "ids": ["f2", "taar"]}])      # the wire's end is filled by one of them and emptied by the other
+
+    def test_a_centre_no_light_falls_on_is_not_put_on_it(self):
+        slip = deepcopy(PARCHI)
+        slip["hisse"][2]["bina"] = ["roshni"]
+        slip["star"]["kahan"]["taar*"] = 8
+        lines = [line(1, "Yeh plate hai, aur is par roshni padti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire")), line(2, "Ab energy scale dekho.", ("scale", "energy scale", "dikhna", None, None, "scale"))]
+        self.assertEqual({r[0] for r in gf.banao(slip, lines)["star"]["rows"]}, {"patti", "patti*", "jaal", "f2"})
+        lines.append(line(3, "Aur yeh taar hai.", ("taar", "Taar", "chamakna")))
+        self.assertIn("taar*", {r[0] for r in gf.banao(slip, lines)["star"]["rows"]})
+
+    def test_a_thing_bears_the_films_own_name_everywhere(self):
+        slip = {**PARCHI, "bolte": {"Pakadne wala": "jaal", "Khaali jagah": "patti", "Photocell (kaanch)": "Photocell", "Taar": "taar"}}
+        film = gf.banao(slip, [line(1, "Ab energy scale dekho: pakadne wala plate se kaafi upar hai.", ("scale", "energy scale", "dikhna", None, None, "scale")), line(2, "Yeh plate hai.", ("plate", "Plate", "chamakna"))])
+        self.assertEqual(film["naye_naam"], {"@jaal": "Pakadne wala"})
+        self.assertIn("Pakadne wala", [r[1] for r in film["star"]["rows"]])
+
+
 class WhatTheSlipMustSay(unittest.TestCase):
     def says(self, change, words):
         p = deepcopy(PARCHI)
@@ -437,7 +514,7 @@ class ThePage(unittest.TestCase):
                 tab.goto((Path(tmp) / "f.html").as_uri())
                 tab.evaluate("x => { FILM.jao(x); }", ask["kab"] + 2)
                 got = tab.evaluate("FILM.starNaam()")
-                self.assertEqual({n[0] for n in got["naam"]}, {"Plate", "Collector"})
+                self.assertEqual({n[0] for n in got["naam"]}, {"Plate", "Collector", "Lautne ka raasta"})
                 for name, x1, y1, x2, y2, _ in got["naam"]:
                     hits = [b for b in got["bhara"] if min(x2, b[2]) - max(x1, b[0]) > 3 and min(y2, b[3]) - max(y1, b[1]) > 3]
                     self.assertEqual(hits, [], f"{name} at {size}")

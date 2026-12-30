@@ -112,6 +112,21 @@ def bolte_id(p: dict, by: dict, what) -> str | None:
     return by.get(what) or ("@" + what if what in p["jagah"] else "&" + what if what in (p.get("samooh") or {}) else "=" + what if what in p["cheez"] else "%star" if what == "star" else None)
 
 
+def film_ke_naam(p: dict, model: dict) -> dict:
+    """{id: the name it bears in the film}: what the film's own form calls a place or a part of the world, where the slip has another word for it ("Doosra acceptor" is the "PS I ka acceptor" of the lines). From the slip's
+    "bolte" alone, so that it is the same in every shot."""
+    by, said, out = {h["naam"]: h["id"] for h in model["hisse"]}, {}, {}
+    for n, what in (p.get("bolte") or {}).items():
+        if (id_ := bolte_id(p, by, what)) and id_[0] in "@f":
+            said.setdefault(id_, []).append(n)
+    for id_, names in said.items():
+        own = str((p["jagah"].get(id_[1:]) or {}).get("naam") or id_[1:]) if id_[0] == "@" else next(h["naam"] for h in model["hisse"] if h["id"] == id_)
+        fit = [n for n in names if len(n) <= 22 and "(" not in n and not KHAALI.search(_plain(n))]
+        if fit and shabd(own) not in [shabd(n) for n in names] and not (id_[0] == "f" and set(shabd(own)) <= {w for n in names for w in shabd(n)}):
+            out[id_] = fit[0]
+    return out
+
+
 def film_kami(p: dict, lines: list) -> list:
     """What a film of these lines (each with what is to be seen on which word) would lack on this slip's world, in words for its writer: names the world does not know, on lines of which it shows something, and what no turn of
     its parts brings about. The slip's "bolte" answers a name: whose it is, or null when it is no thing of the chain (a meter, an arrow)."""
@@ -496,6 +511,7 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
     names = {}                                                       # the word the voice uses for a thing stands on the screen, not the slip's
     for said, id_ in known.items():
         names.setdefault(id_, said)
+    names = {**names, **film_ke_naam(p, model)}
     film = {"schema": SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
             "gaanth": best["gaanth"], "runs": best["runs"], **({"ginti": {"run": best["ginti"][0], **ginti_film.patti(p, model, best["ginti"][1], gk.Bol(p, model))}} if best.get("ginti") else {}), "tez": best["tez"], "daam": round(best["daam"], 2), "seekha": known, "naye_naam": names}
     film["nazar"] = nazar(p, model, asks, best["mila"], when)

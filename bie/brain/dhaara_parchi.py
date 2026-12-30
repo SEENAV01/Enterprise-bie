@@ -54,6 +54,9 @@ ANDAR = re.compile(r"(?i)\binside\b|\bwithin\b")
 BHEETAR = re.compile(r"(?i)\b(?:inside|within|(?:in|at) the (?:middle|heart|centre|center|core|foot|top|bottom) of|deep in)\b")      # what stands in a part itself, when that part's own name follows
 
 
+ROSHNI_KI = re.compile(r"(?i)\b(?:light|sunlight|beams?|rays?|photons?)\b")
+
+
 def bheetar(p: dict) -> dict:
     """{a part's name on the picture: the places that stand inside it}: a place whose own words say that it is in a part that takes from it or gives to it."""
     out: dict = {}
@@ -533,7 +536,9 @@ def hukm(p: dict, game: dict | None = None) -> str:
     small = [(n, r) for n, r in p["jagah"].items() if r.get("kahan") and r.get("chhota") and n not in held]
     touch = _chhuta(p)
     line = lambda name, look: f"- {name}" + (f": {look}" if str(look or "").strip() else "")
-    out = [f"One picture, 16:9, real-looking, for a lesson: {str(p.get('drishya') or p.get('naam') or '').strip()}.",
+    # the light is code's: a scene that says where it falls gets it painted, and then there are two (film 11.6 V1: a painted beam of another colour beside the true one)
+    scene = ", ".join(q.strip() for q in str(p.get("drishya") or p.get("naam") or "").split(",") if not ROSHNI_KI.search(q)) or str(p.get("naam") or "")
+    out = [f"One picture, 16:9, real-looking, for a lesson: {scene.strip()}.",
            "Small things will be drawn over it by code and will move through it, so it must be a clear stage:",
            "OPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:"]
     out += [line(r["kahan"], r.get("roop")) + (f" (room for about {at_once[n]} small balls, each as wide as a fiftieth of the picture)" if at_once.get(n) else " (nothing in it)") for n, r in rooms]
@@ -543,7 +548,7 @@ def hukm(p: dict, game: dict | None = None) -> str:
     out.append("PARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:")
     out += [line(_first(h["kahan"]), h.get("roop")) + _chhuta_ka(touch[h["naam"]], [p["jagah"][n]["kahan"] for n in inner.get(_first(h["kahan"]), [])]) + (f"; {' and '.join(map(str, h['ghoomta']))}: seen exactly from the side, upright, whole, with a clear edge of its own (code will turn it)" if h.get("ghoomta") else "") + (f"; {', '.join(map(str, h['khulta']))}: {'the petals of a ring, seen from straight above' if len(h['khulta']) > 2 else 'shut'}, each whole, with a clear edge of its own and nothing lying on it (code will open {'them' if len(h['khulta']) > 1 else 'it'})" if h.get("khulta") else "") for h in p["hisse"] if h.get("kahan") and touch[h["naam"]]]
     for name, them in inner.items():                                  # Navin, 30 December 2026, 11:55, of the demo of 26 November: there the photo-real picture itself was cut away, and the mechanism seen in it
-        out.append(f"{name} IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, with plain ground of {name} between them: "
+        out.append(f"{name} IS CUT OPEN on the side towards us, as a museum model is: its outer shape stays whole all round, and its real-looking inside is seen. In it an eye finds at once, each a body of its own with a clear edge and an even face, none touching another, within its outline and never beside it, with plain ground of {name} between them: "
                    + "; ".join(f"{p['jagah'][n]['kahan']} ({p['jagah'][n]['roop']}; room for {max(1, at_once.get(n, 1))} small ball{'s' if at_once.get(n, 1) > 1 else ''} as wide as a fiftieth of the picture)" for n in them) + ".")
     movers = {h["naam"]: h for h in p["hisse"] if h.get("gaadi")}
     out += [line(_first(h["kahan"]), h.get("roop")) + f"; {', '.join(h['chalata'])} (drawn by code) will pass through it from {' to '.join(dict.fromkeys(q for n in h['chalata'] for q in touch[n]))}, so it joins them" for h in p["hisse"] if h.get("kahan") and h.get("chalata") and all(n in movers for n in h["chalata"])]

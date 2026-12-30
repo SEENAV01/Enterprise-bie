@@ -482,7 +482,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                 if not khula(h):
                     why.append(["kab", h["kab"]["kya"]])
                 why += [["khaali", k] for k, n in h["leta"].items() if len(slots.get(k, {})) < n]
-                why += [["bhara", k] for k, n in h["deta"].items() if free(k) is not None and free(k) + (h["leta"].get(k) or 0) < 1]
+                why += [["bhara", k] for k, n in h["deta"].items() if free(k) is not None and free(k) + (h["leta"].get(k) or 0) < 1 and not h.get("pehle_le")]      # (``pehle_le``: a carrier of a told world takes its load and stands with it before a door that is still full)
             if why:
                 rok(f, i, why)
                 continue
