@@ -9323,6 +9323,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 00:05 · Who comes next, by code; and how long a chapter really takes (`sutradhar`)
+
+- **The problem.** Every job of the studio was written by hand: which script is the newest, which form came of it, whether its worlds want a picture, which run the film is to read. Navin, 3 December: "one button ko kitab dun to kaam lagatar hota hi rahe" (register 3.6).
+- **Built (steps 1 and 2 of 3.6: the list, and what waits for what).** `bie/brain/sutradhar.py` reads the jobs and runs there are and says for each heading what can be laid now, what waits, what stopped and why, what is done. What was made of an older script is old. A job that came back is not sent again as it was. Nothing is laid, by it or by its tool, and nothing is named for laying that Navin has not said yes to (`haan`).
+- **Tried on the week's own history:** given the runs up to each moment of 30 December, it names the job that was in fact written by hand: the slip (bi6-d), the picture (bi6-e), the film (bi6-f). It stops at bi6-f, which failed, until it is told that the cause is mended.
+- **What it counted, for the first time:** the script of Chapter 11 is cut into **119 films**. At what one film takes today (22.7 minutes, job bi5-a, one film measured) the rest of this one chapter is **56 hours** of the machine, 45 of them films. A book of a dozen such chapters is then some four weeks, and the goal is two to three days. No list of what is missing in BIE had this in it.
+- **Where one film's 22.4 minutes go (bi5-a):** the plan by the writer 7.4, the MP4 7.1, pictures 1.9, places on the picture 2.5, the voice and the build 1.4, the look 1.0. The plan read 2.6 million tokens in 41 turns, most of them BIE's own code, to ask for one picture and to put thirty lines into English and Devanagari. The MP4 is not needed to watch the film (it plays in the browser) and can be made apart.
+- **Next, in this order:** the plan step given all it needs in one message; what has no picture to ask for goes without a plan; the MP4 off the belt. Each is measured on the same film before and after.
+
 ## 30 December 2026, 23:55 · A wrong thought, run (`galat_duniya`)
 
 - **The problem.** BIE's notes say "people get stuck here: P700 gives one electron and is finished", and then the right sentence. The reader has two sentences and must believe one of them.
