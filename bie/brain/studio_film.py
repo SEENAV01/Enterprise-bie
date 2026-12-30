@@ -1201,6 +1201,8 @@ def problems(film, question: dict) -> list:
     # a close-up dived into from the shot before is that picture seen closer, not a new screen (job k13, L10-11: the
     # thin space's own picture)
     high += sum(1 for s in shots if isinstance(s.get("dive"), dict) and float(s["dive"].get("x", -1)) >= 0)
+    # a chain's world holds as many lines as it can show, where a picture holds five or so (the film of 11.6c: 20 of its 21 lines on one world)
+    low = min(low, len(shots)) if any(s.get("ghatna") for s in shots) else low
     if not low <= len(shots) <= high:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0
@@ -1291,7 +1293,7 @@ def problems(film, question: dict) -> list:
             if missing:
                 out.append(f"{where}: focus ids not in the svg: {', '.join(missing[:5])}")
             zoom = sentence.get("zoom") or {}
-            if not 1.0 <= float(zoom.get("scale", 0)) <= ZOOM_MAX:
+            if not shot.get("ghatna") and not 1.0 <= float(zoom.get("scale", 0)) <= ZOOM_MAX:      # a chain's world has an eye of its own (ghatna_film.nazar)
                 out.append(f"{where}: zoom.scale must be 1.0 to {ZOOM_MAX}")
             found_motion = motion_problems(sentence, spoken, where)
             out += found_motion
@@ -2972,6 +2974,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or "",
                                                   **({"with": a["with_part"]} if a.get("with_part") in cut else {}),
                                                   **({"follow": True} if a.get("follow") else {}),
+                                                  **({"road": a["road"]} if a.get("road") else {}),      # the way it goes on: a rail, a slope
                                                   **({"named": False} if a.get("named") is False else {})}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})

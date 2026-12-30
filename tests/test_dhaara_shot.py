@@ -99,6 +99,14 @@ class TheShots(unittest.TestCase):
         self.assertEqual(len(played), len(chain))
         self.assertEqual([x for g in played for x in g["jaanch"]], [])                              # every ask of the world is met on its word
 
+    def test_the_forms_check_does_not_ask_of_it_what_is_asked_of_a_picture(self):
+        from bie.brain import studio_film
+        q = {"length": "long", "script_lines": True, "teacher_lines": [], "points": []}
+        shot = {"id": "S1", "place": NAAM, "visual": {"type": "photo", "image_prompt": "x"}, "sentences": [{"roman": x["bol"], "voice": "गाँव"} for x in SAB]}
+        words = lambda s: [x for x in studio_film.problems({"shots": [s]}, q) if "zoom.scale" in x or "shots; this" in x]
+        self.assertEqual(len(words(shot)), len(SAB) + 1)
+        self.assertEqual(words({**shot, "ghatna": {"parchi": {}}}), [])
+
     def test_a_living_world_needs_no_picture(self):
         lines = [line(1, "Bailgaadi khet se boriyan lekar chali.", ("khet se", "bori", "le jaana", "Khet", "Mandi", "gaadi chale"), point="anaj"), line(2, "Mandi mein boriyan utar gayin.", ("utar", "bori", "aana-jaana", None, "Mandi", "bori utre"), point="anaj")]
         files = {"soch.json": {"films": {"g": {"lines": [{"n": x["n"], "pal": x["pal"]} for x in lines]}}}, "khel-dhaara.json": {"khel": [{"parchi": deepcopy(ANAJ)}]}}

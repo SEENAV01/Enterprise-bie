@@ -475,6 +475,31 @@ PART_GOES = re.compile(r"(?i)\baa\s+jaa\w*|\bjaaye\b|\bsarak|\bchale\b|\bchalti\
 # car as its "pusher" on lines 1, 6 and 32, and left a copy behind)
 INSTRUMENT = re.compile(r"(?i)ghadi|stopwatch|clock|meter\b|speedometer|naksha|graph|board|camera|taraa?ju|scale\b|"
                         r"number line|thermometer|sui\b")
+PAAS = 9.0                       # so near (percent of the picture's width) a way has to begin by what goes on it, and to end by where it goes
+
+
+def track(world: dict, parts: list, goal: list | None) -> dict:
+    """The way the picture has under a thing that goes up or down a hill (a rail, a chain, a slope, a stair): {"of": the way's own name, when it is a part of the picture
+    too, "goes": the id of the part that goes on it, "road": [[x, y], ...] from by the thing to where it goes}, or {}. It is a place of the map given as a line of points, one end by the thing, the other by the goal."""
+    if not goal:
+        return {}
+    far = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.5625)
+    best = {}
+    for p in parts:
+        b = p.get("box") or []
+        if len(b) != 4:
+            continue
+        for name, points in (world.get("at") or {}).items():
+            if not points or not isinstance(points[0], list) or len(points) < 3 or norm(name) == norm(p.get("name")):
+                continue
+            for road in (points, points[::-1]):
+                near = min(far(road[0], c) for c in ([b[0], b[3]], [b[2], b[3]], [(b[0] + b[2]) / 2, b[3]], [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]))
+                off = near + far(road[-1], goal)
+                if near < PAAS and far(road[-1], goal) < PAAS and off < best.get("off", 99):
+                    best = {"off": off, "of": norm(name), "goes": p.get("id"), "road": [[round(x, 1), round(y, 1)] for x, y in [*road, goal]]}
+    return {k: v for k, v in best.items() if k != "off"}
+
+
 ON_WHEELS = re.compile(r"(?i)\btrain\b|\bgaadi\b|\brail\b|\bengine\b|\bcar\b|\bbus\b|\btruck\b|\bcycle\b|\bscooter\b|"
                        r"\bbike\b|\bauto\b|\btram\b|\bmetro\b|\blocal\b")
 
@@ -3304,6 +3329,9 @@ class Writer:
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
             back = any(st["back"] for st in stretches)
+            way = track(world, parts, goal)
+            if way:                                      # the way itself goes nowhere: the chain of a roller coaster's climb was pulled up its own hill (11.6c, line 11)
+                parts = [p for p in parts if p.get("id") == way["goes"]]
             if len(parts) > 1:
                 # the part that goes is the one the dekhna names just before its going ("position aur velocity ke dabbe
                 # andar, narangi acceleration dabba bhi andar aa jaaye"), not the first of cheezein (job ph18f, 2.1f
@@ -3332,7 +3360,9 @@ class Writer:
             area = lambda p: max(0.0, (p.get("box") or [0, 0, 0, 0])[2] - (p.get("box") or [0, 0, 0, 0])[0]) * \
                 max(0.0, (p.get("box") or [0, 0, 0, 0])[3] - (p.get("box") or [0, 0, 0, 0])[1]) if len(p.get("box") or []) == 4 else 0.0
             carries = bool(pusher) and area(pusher) > 4 * max(area(parts[0]), 1e-6)
-            if goal and ON_WHEELS.search(" ".join(str(parts[0].get(k) or "") for k in ("name", "id"))) and \
+            if way:
+                do, pusher = "try" if back else "go", {}
+            elif goal and ON_WHEELS.search(" ".join(str(parts[0].get(k) or "") for k in ("name", "id"))) and \
                     len(parts[0].get("box") or []) == 4:
                 # a vehicle keeps to its own rails or road: it goes along, its height kept (job ph18c's review: aimed at a
                 # stop's point, the train's middle went there and it rose off its rails)
@@ -3341,7 +3371,7 @@ class Writer:
             if goal:
                 s["acts"].append({"part": parts[0]["id"], "do": do, "toward": [_clip(goal[0]), _clip(goal[1])], "turns": 0,
                                   "rider": "", "with_part": pusher.get("id", "") if do == "push" else "",
-                                  "follow": do == "push" and not carries})
+                                  "follow": do == "push" and not carries, **({"road": way["road"]} if way and do == "go" else {})})
             return
         if not who:
             # nothing the kit can move and no cut part, but the first thing of the line has a place in the picture: a
