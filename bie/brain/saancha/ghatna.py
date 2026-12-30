@@ -43,6 +43,7 @@ DIKHE = 12                                      # as many of a kind are kept whe
 CHUP = 9.0                                      # s with nothing new: the world has come to rest
 WARM = 9.0                                      # s that the world runs whole before a part of it is shut
 CHALTE = 45.0                                   # and where carts go to and fro: by then the first ones have been to the end and back
+THAHAR = 1.4                                    # s for which what one round has made stands there together before it is taken on (``ek_round``): it is to be counted
 BAARI = 6.0                                     # s for which one who has had his share leaves what is there to another who needs more of it at once (less than CHUP: the last ones are not left lying)
 SABSE = 400.0                                   # s: no run is longer
 
@@ -147,6 +148,32 @@ def _baant(hisse: list) -> dict:
     return out
 
 
+def ek_round(model: dict, most: int = 8) -> dict | None:
+    """The same cycle, each part doing all it does in one round in one turn: so the six that one round makes stand there together and can be counted, and then five go back and one leaves. None when the
+    world is no such cycle, when it is so already, or when a turn would be more than an eye can count."""
+    out = {**model, "hisse": [{k: dict(v) if isinstance(v, dict) else v for k, v in h.items()} for h in model["hisse"]]}
+    out.pop("_waits", None)
+    turns = _baant([dict(h) for h in out["hisse"]])
+    if not turns or max(turns.values()) == 1:
+        return None
+    for h in out["hisse"]:
+        v = turns.get(h["id"], 1)
+        h["leta"], h["deta"] = ({k: n * v for k, n in h[side].items()} for side in ("leta", "deta"))
+        if max([*h["leta"].values(), *h["deta"].values()], default=0) > most:
+            return None
+        h["der"] = round(min(DER[1], h["der"] * (1 + 0.35 * (v - 1))) / DT) * DT
+        if h.get("baari"):
+            h["baari"] = 1
+        if v > 1:
+            h["thahar"] = THAHAR
+    for h in out["hisse"]:                                           # what is to stand there together must have room there
+        for k, n in h["deta"].items():
+            seat = model["jagah"][_todo(k)[1]]["seat"].get(_todo(k)[0])
+            if seat is not None and seat < n:
+                return None
+    return out
+
+
 def _ek_hal(rows: list) -> list | None:
     """The one way, in smallest whole numbers, in which every row comes to nothing with every number above nothing; None when there is none, or more than one."""
     from fractions import Fraction
@@ -242,6 +269,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     slots = {}                                                       # {key: {slot: its number}}: what stands where
     kept = {}                                                        # {key: slots promised to one that is coming}
     coming, number = [], [0]
+    taiyaar = {}                                                     # from when one that waits a moment for the eye has had all it needs
     nayi, bari = {}, {h["id"]: 0 for h in parts}                     # when the last one came to a place; how many turns each has begun
     used = {k for h in parts for k in h["leta"]}
     by = {h["id"]: h for h in parts}
@@ -414,6 +442,11 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                 rok(f, i, why)
                 continue
             chalu(f, i)
+            if h.get("thahar"):
+                if i < taiyaar.setdefault(f, i) + tick(h["thahar"]):
+                    rukna.append(taiyaar[f] + tick(h["thahar"]))
+                    continue
+                del taiyaar[f]
             if h.get("baant") and (till := ruk_jao(h, i)):
                 rukna.append(till)
                 continue

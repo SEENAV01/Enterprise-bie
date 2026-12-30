@@ -9305,3 +9305,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Measured on our own Calvin cycle** (six trioses a round): 0 out: jams after 20 rounds; 1: goes on for as long as it is run (400 s); 2, 3, 4, 5, 6 out: dies after 6, 3, 2, 2 and 2 rounds. The book's number, one of six, comes out of the run and was given nowhere.
 - **Guard:** the ask is made only when the diary bears out what the numbers of the slip say, for every number he can choose.
 - IMPLEMENTED, like the ask before it: BIE's own slip of 11.7.2 is to come after the merge.
+
+## 30 December 2026, 12:20 · Atoms are counted on the film's world, and a cycle is played round by round (`anu_ginti`, `ghatna.ek_round`)
+
+- **Taught by:** BIE's own form of 11.7.2 (job bi4-a) laid on our own slip of the cycle, before BIE's slip is there: of the 30 lines of k5 and k6, 14 were whole. "Carbon moti is nothing of this world" stood at seven of them, though every molecule on the screen is drawn atom by atom; "Chakkar ka teer" at four.
+- **Changed:** a line that counts an element's atoms is met by the diary: the moment at which a place, or somebody's hands, hold just so many ("teen RuBP: 3 × 5 = 15 carbon"); these atoms alone stand clear, each molecule with its number, the sum above. A number that is never there is not shown and stays in the list of what is missing. "Chakkar ruk jaayega", "RuBP dobara na bane" and "chakkar chalta rehta hai" shut the maker and open it again. "Roop badalna" is the turn of the part that does it. A cycle may be played round by round, so that the six that one round makes stand there together.
+- **Measured (same lines, same slip):** k6 7 of 14 lines whole, now 13; k5 7 of 16, now 11. On BIE's own films of 11.6 and 11.6.2 nothing changed (36 of 45, 23 of 32).
+- **A fault of the ledger found on the way:** "3-PGA" was read as three of "-PGA", so any turn with it was weighed by nobody. Now the 3 is of the name.
+- **In the game,** "how much may leave" says why just five must go back: 5 × 3 = 15 carbon, and 3 × 5 = 15.
+- **Seen and open:** what a part holds in its hands lies in a heap when it is six things (the round played as one).
