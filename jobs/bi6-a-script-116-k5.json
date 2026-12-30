@@ -1,0 +1,37 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "bi6-a-script-116-k5",
+ "videos": "h11-6",
+ "fresh": true,
+ "fixes": {
+  "h11-6": {
+   "finding": "The film made of these lines (point 11.6-k5) was reviewed on 30 December 2026 and Navin ordered corrections. His words: \"Photon energy absorption, P700 excitation, electron transfer, acceptor reduction aur P700 replenishment ko alag-alag identifiable events banao\"; \"Greater redox potential ko acceptor ka naam batana correct karo; redox scale samjhao\"; \"Roller coaster ko actual working experiment banao: Motor OFF vs Motor ON\"; \"Electron transport chain ko solid downhill road ki tarah mat dikhao\". The film shows each thing on the word that tells it, so each line must tell ONE event, in order, and say what changed. Line by line:\n(2) \"neeche utar\" is heard as a road that goes down in the membrane: say that PS II's electron is going on in the kadi, from one carrier to the next. \"Neeche\" is for energy on the scale only.\n(4) two events: the energy of the red 700 nm light reaches P700; then one electron of P700 is excited.\n(5) not \"ke paas chala jaata hai\": an acceptor molecule INSIDE PS I takes the electron; then what changed: the acceptor now has one electron more, P700 one less.\n(6) look at the redox potential scale: PS II's acceptor stands here, PS I's acceptor still higher.\n(7) wrong: \"greater redox potential wala acceptor\" is no name, it is the book's description. Say it is the book's words for it (an exam asks them), and what \"greater\" means there: higher on this scale, which is more negative.\n(8) too strong: excited P700 is higher still. No \"sabse\": higher on the scale means the electron there has more energy.\n(9) no \"sabse zyada taiyaar\": from there it can be given on easily.\n(10) the reason, clearly: going on in the kadi the electron has given up energy, so it needs a second push of light; do not say \"neeche\".\n(11) make it an experiment in two or three lines. The car has come down from the first peak. Motor off: it climbs a little of the second, higher hill and comes back. Motor on: the chain pulls it to the second, higher peak. Then the join: at PS I light does this work, it gives the electron energy again (the car is the electron, its height is energy; nothing else of the misaal is used).\n(12) P700 has given ONE electron, so the place of one electron is empty in P700 (not \"PS I khaali\").\n(13) as (2): it is going on in the kadi, towards PS I.\n(14) the clue: the last carrier of the kadi goes itself to PS I (it moves, it is no wire).\n(16) keep the opening \"Aapne socha hoga ki PS II se aaya electron hi use bharta hai\"; drop \"aapne bilkul sahi socha\" (not every child thought so): ask him to check his answer against what happens now.\n(17) the last carrier (plastocyanin, PC, as heading 11.6.3 calls it) takes that electron and brings it to P700, the pigment of PS I's reaction centre.\n(19) \"khaali nahi hota\" contradicts the question before it. Say: P700 gives an electron and is short of one, the electron from PS II makes it whole again, and this goes on again and again.\nLines 1, 3, 15, 18, 20 and 21 stay word for word, so your lines must lead into them (\"yeh khaali jagah\", \"Wahi electron\"). Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). Update the point's screen to match: each event separate; the scale as a graph beside the picture, never the height in the membrane.",
+   "lines": [
+    "PS II ka electron abhi kadi mein neeche utar hi raha hota hai.",
+    "PS I ke reaction centre, yaani P700, ke electron 700 nm wavelength wali laal roshni paakar excite ho jaate hain.",
+    "Yeh excited electron ek doosre acceptor molecule ke paas chala jaata hai.",
+    "Yeh doosra acceptor redox potential scale par PS II wale acceptor se bhi oonchi jagah baitha hai.",
+    "Is acceptor ka naam hai greater redox potential wala acceptor, aur is figure mein yeh sabse upar baitha hai.",
+    "Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai.",
+    "Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.",
+    "Yeh doosra dhakka isliye zaroori hai, kyunki kadi se utar kar electron neeche aa chuka hota hai.",
+    "Roller coaster mein yahi doosri chain hai, jo gaadi ko pehle se bhi oonchi choti tak le jaati hai.",
+    "Ab socho, PS I ka apna electron toh chala gaya, toh uski jagah khaali ho gayi.",
+    "Ek clue par dhyan do: PS II ka electron kadi par neeche aa raha hai.",
+    "Aur yeh kadi seedhe PS I tak jaati hai.",
+    "Aapne socha hoga ki PS II se aaya electron hi use bharta hai; aapne bilkul sahi socha.",
+    "Kadi PS II wale electron ko PS I ke pigments tak pahunchati hai.",
+    "Isliye PS I baar-baar electron dekar bhi khaali nahi hota: uski bharpaai PS II se aate electron karte rehte hain."
+   ]
+  }
+ },
+ "note": "Fifteen lines of 11.6-k5 after the review of film V1 (Navin, 30 December 2026, 14:34): one event a line, what changed is said, the redox words set right, the roller coaster as an experiment. Claude plan, no API key, Rs 0."
+}
