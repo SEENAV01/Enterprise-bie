@@ -41,7 +41,7 @@ from __future__ import annotations
 import re
 
 from . import dhaara_drishya as dd
-from . import hisaab
+from . import hisaab, pind
 from .saancha import dhaara
 
 SCHEMA = "bie.dhaara-parchi/1"
@@ -63,7 +63,7 @@ KHAANE = {
     "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula nm",
     "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta sirf_dikhao dwar kam_zyada kaun chalta nm",
     "chalta": "jagah roop rang r", "star": "naam of upar neeche upar_bhi neeche_bhi kahan srot girta", "samooh": "naam hisse",
-    "gaadi": "kitni bhaar rukti laad chal", "mashine": "banta kitne se", "kab": "kya se itna",
+    "gaadi": "kitni bhaar rukti laad chal roop rang", "mashine": "banta kitne se", "kab": "kya se itna",
     "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
 }
 KHAANE = {k: frozenset(v.split()) for k, v in KHAANE.items()}
@@ -149,6 +149,8 @@ def dekho(p: dict) -> list:
             g = h["gaadi"]
             if not isinstance(g, dict) or not all(isinstance(g.get(k, 1), int) and not isinstance(g.get(k, 1), bool) and lo <= g.get(k, 1) <= hi for k, lo, hi in (("kitni", 1, 4), ("bhaar", 1, 6))) or len(h.get("leta") or {}) != 1 or len(h.get("deta") or {}) != 1:
                 out.append(f"{where}: gaadi: {{\"kitni\": 1 to 4 of them, \"bhaar\": 1 to 6 things on one}}, and one thing from one place to one place")
+            elif g.get("roop") is not None and g["roop"] not in pind.ROOP:
+                out.append(f"{where}: gaadi: roop is one of {', '.join(pind.ROOP)}")
         if h.get("paar"):
             things_of = [[_todo(k)[0] for k in (h.get(side) or {}) if "@" in str(k)] for side in ("leta", "deta")]
             if not (h["paar"] is True or isinstance(h["paar"], str) and h["paar"].strip()) or h.get("gaadi") or h.get("mashine") or things_of[0] != things_of[1] or len(things_of[0]) != 1 or [*(h.get("leta") or {}).values(), *(h.get("deta") or {}).values()] != [1, 1]:
@@ -202,7 +204,7 @@ def dekho(p: dict) -> list:
 
 def _chalte(p: dict, known=None) -> list:
     """What a part that goes with its load, a light and a name for several parts must say."""
-    from . import ghatna_kahani, pind
+    from . import ghatna_kahani
     out, names, light = [], [h.get("naam") for h in p["hisse"]], ghatna_kahani.ujala(p)
     split = lambda side: [_todo(k) for k in side or {} if "@" in str(k)]
     for h in p["hisse"]:

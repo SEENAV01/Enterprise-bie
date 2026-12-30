@@ -24,7 +24,7 @@ from pathlib import Path
 
 from . import aksar, dhaara_drishya as dd
 from . import dhaara_parchi as dp
-from . import ghatna_barabar, ghatna_ginti, ghatna_jama, hisaab, jeeti
+from . import ghatna_barabar, ghatna_ginti, ghatna_jama, hisaab, jeeti, pind
 from .saancha import ghatna
 
 KHEL = Path(__file__).resolve().parent / "khel"
@@ -1098,7 +1098,7 @@ def _likho(p: dict, model: dict, *, kadam: list, runs: dict, poochh: list, badli
     return {**sajavat, "schema": SCHEMA, "naam": str(p.get("naam") or ""), "tab": str(p.get("tab") or ""), "point": str(p.get("point") or ""), "duniya": "jeeti" if alive else "sukshm", **({"dheere": 1} if model.get("ek_ek") else {}),
             "cheez": {t: {"naam": str(c.get("naam") or t), "nishan": str(c.get("nishan") if c.get("nishan") is not None else (t if len(t) < 7 else "")), "rang": str(c.get("rang") or "gold"), "r": float(c.get("r") or 1.0), "roop": c.get("roop")} for t, c in ((t, c or {}) for t, c in p["cheez"].items())},
             "jagah": {n: {"naam": row["naam"], "seat": row["seat"], "chhota": row["chhota"], "dikhe": row["dikhe"], **{k: p["jagah"][n].get(k) for k in ("kahan", "roop", "paas")}} for n, row in model["jagah"].items()},
-            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi"), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
+            "hisse": [{"id": h["id"], "naam": h["naam"], "ling": "f" if row.get("ling") == "f" else "m", "naam_ka": tirchha(h["naam"], row), **(_paar_ke_shabd(p, model, h) if row.get("paar") else {}), **({"rukna": said} if alive and (said := _rukna(p, model, h)) else {}), "roop": row.get("roop"), "kaun": row.get("kaun"), "kaam": kaam(p, model, h["id"]), "kahan": row.get("kahan"), "boli": boli(p, model, h["id"]), **({"roshni": 1} if "roshni" in (row.get("bina") or []) else {}), **({k: row[k] for k in ("dwar", "ghoomta") if row.get(k)}), "leta": h["leta"], "deta": h["deta"], "gaadi": h.get("gaadi") and (h["gaadi"] if alive else {**h["gaadi"], "pind": [row["gaadi"].get("roop") or "thaali", row["gaadi"].get("rang") or "red"] if isinstance(row.get("gaadi"), dict) else ["thaali", "red"]}), "chalata": h.get("chalata"), "der": h.get("der"), **({"mashine": h["mashine"]} if h.get("mashine") else {})} for h, row in zip(model["hisse"], p["hisse"])],
             "poochh": poochh, "kadam": kadam, "badli": badli, "runs": runs}
 
 
@@ -1154,7 +1154,8 @@ def manch(game: dict, world: dict | None = None) -> dict:
             toward = 1 if B[0] >= A[0] else -1
             A, B = (A[0] + 1.6 * toward, A[1] - lane), (B[0] - 1.6 * toward, B[1] - lane)
             mid = [(by[0], by[1])] if by else []
-            out.setdefault("gaadi", {})[h["id"]] = {"raah": r2([A, *mid, B]), "wapas": r2([B, (B[0], B[1] + 2 * lane), *[(x, y + 1.2) for x, y in mid], (A[0], A[1] + 2 * lane), A]), "r": round(min(2.5, max(1.6, lane * 1.15)), 2), "bhaar": h["gaadi"]["bhaar"]}
+            out.setdefault("gaadi", {})[h["id"]] = {"raah": r2([A, *mid, B]), "wapas": r2([B, (B[0], B[1] + 2 * lane), *[(x, y + 1.2) for x, y in mid], (A[0], A[1] + 2 * lane), A]), "r": round(min(2.5, max(1.6, lane * 1.15)), 2), "bhaar": h["gaadi"]["bhaar"],
+                                                            "chitra": pind.chitra(*h["gaadi"]["pind"], h["naam"])}      # a body with weight; one of which nothing is said has a red cell's
             for q, (x, y) in ((a, A), (z, B)):
                 full.setdefault(q.naam, []).extend([(x, y, 2.4), (x, y + 2 * lane, 1.6)])
     for name, row in game["jagah"].items():

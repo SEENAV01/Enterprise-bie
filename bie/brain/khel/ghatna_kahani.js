@@ -2,7 +2,7 @@
 // goes through the part's middle; a carrier is a body of its own that comes, takes, goes, stands at the door, gives and goes back; a seat that has lost or gained wears its new name and sign.
 // The stage (ghatna_sukshm.js) asks here first where a thing is. Nothing is decided here: every moment was written down beforehand. Nothing here knows a subject.
 window.KAHANI = (g, G, api) => {
-  const Q = g.kahani; if (!Q) return null; const {spot, place, thing, mix, ease, patti, U} = api, J = G.jagah, IM = {}, clamp = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
+  const Q = g.kahani; if (!Q) return null; const {spot, place, thing, mix, ease, patti, U, JN} = api, J = G.jagah, IM = {}, clamp = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
   for (const f in Q.chalte) { const m = new Image(); m.src = Q.chalte[f].chitra; IM[f] = m; }
   const taiyaar = Promise.all(Object.values(IM).map(m => m.complete ? 1 : new Promise(r => { m.onload = m.onerror = r; })));
   const hissa = f => g.hisse.find(h => h.id === f), light = new Set(Q.roshni_cheez);
@@ -34,8 +34,8 @@ window.KAHANI = (g, G, api) => {
   const rgb = q => q.rang.join(',');
   // light that falls, from the word on on which it is told, and round every turn that it does
   function roshni(c, K, t, now) { for (const f in Q.ujala) { const q = Q.ujala[f], a = seat(f), b = sira(f); if (!a) continue; let v = 0; for (const [x, y] of q.kab) v = Math.max(v, clamp((t - x) / .7, 0, 1) * (y == null ? 1 : clamp((y - t) / .8, 0, 1))); const e = turn(K, f, t); if (e) { const z = pal(e); v = Math.max(v, clamp((t - z.t0 + .5) / .4, 0, 1) * clamp((z.aaya + 1.2 - t) / .8, 0, 1)); } if (v < .01) continue;
-      c.save(); c.globalCompositeOperation = 'lighter'; const y1 = a[1] + 1.5, g1 = c.createLinearGradient(b[0], b[1], a[0], y1); g1.addColorStop(0, `rgba(${rgb(q)},${.62 * v})`); g1.addColorStop(.6, `rgba(${rgb(q)},${.36 * v})`); g1.addColorStop(1, `rgba(${rgb(q)},0)`); c.fillStyle = g1; c.beginPath(); c.moveTo(b[0] - 2.6, b[1]); c.lineTo(b[0] + 2.6, b[1]); c.lineTo(a[0] + 4.2, y1); c.lineTo(a[0] - 4.2, y1); c.closePath(); c.fill(); c.restore(); } }
-  function photon(c, p, f, now) { const q = Q.ujala[f], a = sira(f), b = seat(f), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, N = 40, len = 7; for (const [w, col] of [[1.5, `rgba(${rgb(q)},.35)`], [.8, `rgb(${rgb(q)})`], [.28, '#fff']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i <= N; i++) { const s = (i / N - .5) * len, A = 1.15 * Math.cos(Math.PI * (i / N - .5)) * Math.sin(s * 2.7 + now * 9), x = p[0] + ux * s - uy * A, y = p[1] + uy * s + ux * A; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }
+      JN.kiranDhaar(c, b, [a[0], a[1] + 1.2], rgb(q), v, now); } }
+  function photon(c, p, f, now) { const q = Q.ujala[f], a = sira(f), b = seat(f), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; JN.lehar(c, p, [(b[0] - a[0]) / L, (b[1] - a[1]) / L], rgb(q), now); }
   // where the slip has light but no photon to count, its packet falls all the same, and is gone when it has been taken
   function kirnen(c, K, t, now) { for (const f in Q.ujala) { if (Q.ujala[f].lamp || !seat(f)) continue; const e = turn(K, f, t); if (!e) continue; const z = pal(e), u = (t - z.t0) / Math.max(.2, (z.mili || z.aaya) - z.t0); if (u >= 0 && u < 1) photon(c, mix(sira(f), seat(f), u), f, now); } }
   // what a seat of one is just now

@@ -117,7 +117,7 @@ string of events (each sentence with its own event: "PC ne ek electron le liya. 
    three to seven parts, each a THING that does the work (a protein, a carrier, a person), never an arrow or a step of the book's figure, in order: each with what ONE turn of it takes and gives, in whole things (at most 8 of a kind). A chemical turn balances, atoms and charge. kab: it works only
    while something is many (>) or few (<) there. Its picture is one thing with an edge of its own that touches the places it carries between.
    One that GOES from place to place (a cart, a blood cell) has no kahan but "gaadi": {{"kitni": <1 to 4 of them>, "bhaar": <1 to 6 things on one>, "rukti": <does it wait till it is
-   loaded or has room to unload? a cart does; a blood cell goes on, empty or full>}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
+   loaded or has room to unload? a cart does; a blood cell goes on, empty or full>, "roop"?: "thaali" (a red cell's disc, unsaid) | "protein" | "gola" | "goli", "rang"?: its colour}}, one thing from one place to one place. A part that only DRIVES such ones (a heart) takes and gives
    nothing: "chalata": ["<their naam>"]. "bina"?: ["roshni"]: it works by light (a photosystem): the sun's light is then seen falling on it and its electron leaping ("nm"?: its wavelength, when the lines say it). "ghoomta"?: ["<the name on the picture of a
    piece of it>"]: what of it turns while it works (the ring and the stalk of ATP synthase, a pump's wheel), and "dwar"?: "<the piece through which a thing only passes>": an ATP synthase takes H⁺ and ADP and Pi in one turn and gives
    the same H⁺ on the other side and one ATP.
