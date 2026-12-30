@@ -131,7 +131,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
     for pal in line["pal"]:
         said = _plain(pal.get("shabd"))
         at = text.find(said) if said else -1
-        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe"), "naam": pal.get("cheez")}
+        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe"), "naam": pal.get("cheez"), "kriya": pal.get("kriya")}
         what, se, tak = naam.kaun(pal.get("cheez")), naam.kaun(pal.get("se")), naam.kaun(pal.get("tak"))
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
@@ -538,7 +538,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal"):
             marks += [[f, "ruka"] for f in _andar(model) if f != shut] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
-        named += [x for x in ids if x not in named]
+        named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
         out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
     return out

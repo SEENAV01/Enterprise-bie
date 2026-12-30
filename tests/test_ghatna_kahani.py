@@ -143,6 +143,46 @@ class AShotGoesOnFromTheOneBefore(unittest.TestCase):
         self.assertEqual(a["jaanch"] + b["jaanch"], [])
 
 
+class OneEventALine(unittest.TestCase):
+    """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
+    LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
+             line(2, "Roshni ki energy is plate tak pahunchti hai.", ("energy", "Roshni", "aana-jaana", None, "Plate", "roshni plate tak aaye")),
+             line(3, "Is energy se plate ka ek electron excite ho jaata hai.", ("excite", "Electron", "aana-jaana", "Plate", "Plate ke upar", "electron uchhle")),
+             line(4, "Collector yeh electron le leta hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron aaye")),
+             line(5, "Energy scale par dekho, lautne ke raaste mein electron apni energy deta jaata hai.", ("scale", "energy scale", "dikhna", None, None, "scale par neeche")),
+             line(6, "Aage badhne ke liye use dobara energy chahiye.", ("energy", "energy scale", "dikhna", None, None, "scale par upar")),
+             line(7, "Lautne ka raasta koi fixed wire nahi hai.", ("raasta", "Lautne ka raasta", "chamakna")),
+             line(8, "Uska pehla molecule Harkara khud chal kar taar tak jaata hai.", ("khud", "Harkara", "aana-jaana", None, "Taar", "harkara chale"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.LINES)
+        cls.k = cls.film["kahani"]
+
+    def test_the_light_comes_on_one_word_and_excites_on_the_next(self):
+        self.assertEqual((self.film["baaki"], gk_.teen_pal(self.film)["kami"], gf.jaanch(self.film, self.k.model)), ([], [], []))
+        kya = {(a["n"] + 1, a["kya"]): self.k.mila[i] for i, a in enumerate(self.film["asks"]) if i in self.k.mila}
+        came, excited = kya[(2, "urja")], kya[(3, "josh")]
+        self.assertLess(came["film"], self.k.when[1][1] + 0.3)
+        self.assertGreater(excited["film"], self.k.when[2][0])
+        rows = gk_.haalat(self.k, self.film["runs"]["r0"])["patti"]["rows"]
+        self.assertAlmostEqual(next(r[0] for r in rows if r[1] == "josh") - self.k.shuru, excited["film"], delta=0.05)
+        self.assertEqual(len(self.k.pal["f1"][0]), 5)                             # the fifth: when its energy came
+
+    def test_a_carrier_that_is_said_to_go_goes(self):
+        self.assertEqual([(g["f"], g["kya"], g["n"] + 1) for g in self.k.ghatna if g["n"] == 7], [("f2", "lo", 8)])
+
+    def test_the_scale_shows_what_comes_down_and_what_is_lifted(self):
+        self.assertEqual([r[4] for r in self.film["star"]["kab"]], ["utar", "chadh"])
+
+    def test_several_parts_called_by_one_name_bear_that_name(self):
+        by = {r["n"] + 1: r["naam"] for r in self.film["nazar"]}
+        self.assertIn("&raasta", by[7])
+        self.assertNotIn("f2", by[7])
+        self.assertIn("f2", by[8])                                                # till the voice names it
+        self.assertEqual(gk_.dikhao(self.k, self.film)["samooh"]["&raasta"], {"naam": "Lautne ka raasta", "hisse": ["f2", "f3"]})
+
+
 class WhatTheSlipMustSay(unittest.TestCase):
     def says(self, change, words):
         p = deepcopy(PARCHI)
