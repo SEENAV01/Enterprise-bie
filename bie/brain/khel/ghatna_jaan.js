@@ -8,23 +8,28 @@ window.JAAN = PACK => {
   const ease = u => (u = Math.max(0, Math.min(1, u)), u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2), kas = u => Math.max(0, Math.min(1, u)), mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
   const naya = (w, h) => { const q = document.createElement('canvas'); q.width = w; q.height = h; return q; };
 
-  // ---- atoms: a lit ball for each element, painted once
-  const GEND = {};
-  function gend(el) {
-    if (GEND[el]) return GEND[el];
-    const q = GEND[el] = naya(128, 128), x = q.getContext('2d'), [hi, mid, lo] = EL[el] || ['#ffffff', '#c9d3dc', '#7b8894'];
-    let g = x.createRadialGradient(46, 40, 4, 62, 62, 62);
-    g.addColorStop(0, hi); g.addColorStop(.52, mid); g.addColorStop(1, lo);
-    x.fillStyle = g; x.beginPath(); x.arc(64, 64, 61, 0, TAU); x.fill();
-    g = x.createRadialGradient(64, 108, 2, 64, 96, 40);                    // light thrown back from below
-    g.addColorStop(0, 'rgba(255,255,255,.26)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(64, 64, 60, 0, TAU); x.fill();
-    g = x.createRadialGradient(44, 34, 1, 46, 38, 24);
-    g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.beginPath(); x.ellipse(46, 38, 23, 17, -.5, 0, TAU); x.fill();
-    x.lineWidth = 3; x.strokeStyle = 'rgba(12,20,30,.55)'; x.beginPath(); x.arc(64, 64, 61, 0, TAU); x.stroke();
-    return q;
+  // ---- a ball that has weight (Navin, 30 December 2026, of the electron, the light, the red cell and O₂: solid-looking things, and no flat discs): every point of it is lit by itself, by a lamp above on the
+  // left, by the sky and by what is thrown back from below, with the shine of a smooth skin and an edge that turns away from the eye. Painted once for each colour
+  const GOLAK = {}, RGB = {};
+  function rgb(rang) { if (Array.isArray(rang)) return rang; if (RGB[rang]) return RGB[rang]; const x = naya(1, 1).getContext('2d', {willReadFrequently: true}); x.fillStyle = rang; x.fillRect(0, 0, 1, 1); return RGB[rang] = [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); }
+  function golak(rang) {
+    const naam = String(rang); if (GOLAK[naam]) return GOLAK[naam];
+    const N = 176, R = N / 2 - 2, q = GOLAK[naam] = naya(N, N), x = q.getContext('2d'), im = x.createImageData(N, N), base = rgb(rang), l = [-.47, -.6, .648], H = Math.hypot(l[0], l[1], l[2] + 1), h = [l[0] / H, l[1] / H, (l[2] + 1) / H];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = (i + .5 - N / 2) / R, v = (j + .5 - N / 2) / R, d = Math.sqrt(u * u + v * v); if (d > 1.02) continue;
+      const m = Math.min(1, d), z = Math.sqrt(Math.max(0, 1 - m * m)), n = u * l[0] + v * l[1] + z * l[2], sh = Math.max(0, u * h[0] + v * h[1] + z * h[2]), kinara = Math.pow(1 - z, 3);
+      const ujala = .4 + .9 * Math.pow(Math.max(0, (n + .3) / 1.3), 1.45) + .24 * Math.max(0, v * .85 - u * -.25 - .3) * (1 - .5 * kinara), chamak = .92 * Math.pow(sh, 90) + .2 * Math.pow(sh, 13), k = 4 * (j * N + i);
+      for (let c = 0; c < 3; c++) { const b = base[c] / 255, lit = b * ujala + (1 - b) * .16 * Math.max(0, n) * Math.max(0, n); im.data[k + c] = 255 * Math.min(1, lit * (1 - .5 * kinara) + chamak); }
+      im.data[k + 3] = 255 * Math.min(1, Math.max(0, (1 - d) * R + .5));
+    }
+    x.putImageData(im, 0, 0); return q;
   }
+  const goli = (c, rang, p, r) => c.drawImage(golak(rang), p[0] - r, p[1] - r, 2 * r, 2 * r);
+  // it hangs a little before what is behind it: a soft shade on that, below it on the right
+  function chhaya(c, p, r, a) { const x = p[0] + r * .24, y = p[1] + r * .38, g = c.createRadialGradient(x, y, r * .5, x, y, r * 1.35); g.addColorStop(0, `rgba(6,16,28,${.42 * a})`); g.addColorStop(1, 'rgba(6,16,28,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 1.35, 0, TAU); c.fill(); }
+
+  // ---- atoms: a ball for each element
+  const gend = el => golak((EL[el] || ['', '#c9d3dc'])[1]);
 
   // ---- a molecule of the kit: its atoms, and which of them are joined
   const ANU = {};
@@ -77,20 +82,40 @@ window.JAAN = PACK => {
   const kit = name => { const k = (KIT.naam || {})[name]; return MOL[k] ? k : /^photon/i.test(name) ? 'photon' : null; };
   const naap = (id, r) => { const m = anu(id); return !m || !m.a.length ? r : m.a.length === 1 ? r : m.chhota ? r * 1.3 : r * Math.min(3, 1.6 + m.a.length * .034); };
 
-  // the electron: a small thing full of energy, never a ball of matter; the proton: a hydrogen that has lost its electron
+  // the electron: a small thing full of energy, with a minus on it; excited it burns yellow round about
   function electron(c, p, r, a, now, josh) {
-    const g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * (2.3 + (josh || 0) * 1.5)); c.globalAlpha = a;
-    g.addColorStop(0, josh ? 'rgba(255,240,120,.95)' : 'rgba(120,190,255,.85)'); g.addColorStop(.42, josh ? 'rgba(255,205,50,.4)' : 'rgba(64,140,255,.34)'); g.addColorStop(1, 'rgba(64,140,255,0)');
-    c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], r * (2.3 + (josh || 0) * 1.5), 0, TAU); c.fill();
-    const b = c.createRadialGradient(p[0] - r * .3, p[1] - r * .35, r * .05, p[0], p[1], r); b.addColorStop(0, '#e9f4ff'); b.addColorStop(.45, '#4a90ff'); b.addColorStop(1, '#123a8f');
-    c.fillStyle = b; c.beginPath(); c.arc(p[0], p[1], r * .82, 0, TAU); c.fill(); c.lineWidth = r * .1; c.strokeStyle = 'rgba(8,24,70,.8)'; c.stroke();
-    c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = r * .2; c.beginPath(); c.moveTo(p[0] - r * .34, p[1]); c.lineTo(p[0] + r * .34, p[1]); c.stroke(); c.globalAlpha = 1;
+    const J = josh || 0, R = r * (2.2 + J * 1.7), g = c.createRadialGradient(p[0], p[1], r * .5, p[0], p[1], R); c.globalAlpha = a; chhaya(c, p, r * .86, 1);
+    g.addColorStop(0, J ? `rgba(255,232,120,${.35 + .6 * J})` : 'rgba(120,190,255,.75)'); g.addColorStop(.45, J ? `rgba(255,200,50,${.12 + .38 * J})` : 'rgba(80,155,255,.3)'); g.addColorStop(1, J ? 'rgba(255,190,40,0)' : 'rgba(60,130,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], R, 0, TAU); c.fill();
+    goli(c, '#2d74f5', p, r * .9); c.lineCap = 'round';
+    for (const [col, w, y] of [['rgba(4,18,60,.55)', .27, .035], ['#ffffff', .19, 0]]) { c.strokeStyle = col; c.lineWidth = r * w; c.beginPath(); c.moveTo(p[0] - r * .36, p[1] + r * y); c.lineTo(p[0] + r * .36, p[1] + r * y); c.stroke(); } c.globalAlpha = 1;
+  }
+  // where it was a moment ago, and before that: [[x, y], ...], the nearest first: the eye keeps to the one it follows
+  function poonchh(c, at, r, a, josh) { c.save(); at.forEach((p, i) => { const u = (i + 1) / (at.length + 1), R = r * (1.15 - .75 * u), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], R), col = josh > .3 ? '255,212,80' : '120,190,255'; g.addColorStop(0, `rgba(${col},${a * .6 * (1 - u)})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], R, 0, TAU); c.fill(); }); c.restore(); }
+
+  // ---- light that falls: a shaft with no edge, brighter in some of its rays than in others, with dust drifting in it, and a bright place where it comes to rest. ``rang``: "r,g,b"; ``v``: how strong; ``w``: half its breadth above and below
+  const DHAAR = {}, tez = rang => { const q = String(rang).split(',').map(Number), m = Math.max(1, ...q); return q.map(v => Math.round(66 + 189 * v / m)); };      // light is bright, whatever its colour: a deep red too
+  function dhaar(rang, beej) {
+    const naam = rang + '/' + beej; if (DHAAR[naam]) return DHAAR[naam];
+    const W = 128, H = 192, q = DHAAR[naam] = naya(W, H), x = q.getContext('2d'), im = x.createImageData(W, H), col = tez(rang), ray = s => .5 + .5 * Math.sin(s * 9.1 + beej * 2.1) * Math.sin(s * 23.7 + beej * 5.3 + 1.2 * Math.sin(s * 5));
+    for (let j = 0; j < H; j++) { const v = j / (H - 1), half = .62 + .38 * v, lamba = Math.min(1, v * 14) * Math.pow(1 - v, .55) * (1 - .25 * v); for (let i = 0; i < W; i++) { const u = (i / (W - 1) * 2 - 1) / half, d = Math.abs(u); if (d >= 1) continue; const g = Math.exp(-3.4 * u * u) * (1 - d * d * d), t = Math.min(.86, g * lamba * 1.5 * (.74 + .36 * ray(u))), k = 4 * (j * W + i), s = Math.exp(-16 * u * u) * .5 * (.6 + .4 * ray(u + .3)); for (let c = 0; c < 3; c++) im.data[k + c] = col[c] + (255 - col[c]) * s; im.data[k + 3] = 255 * Math.min(1, t); } }
+    x.putImageData(im, 0, 0); return q;
+  }
+  function kiranDhaar(c, a, b, rang, v, now, w = [2.8, 4.4]) {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .5 || v < .01) return; const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2, W = w[1] * 1.25;
+    const col = tez(rang).join(','); c.save(); c.translate(a[0], a[1]); c.rotate(ang);      // laid on what is behind it, never added to it: red light added to a green ground would be seen as yellow
+    for (const k of [0, 1]) { c.globalAlpha = v * (.66 + .24 * Math.sin(now * (.7 + .33 * k) + 2.6 * k)); c.drawImage(dhaar(rang, k), -W, 0, 2 * W, L); }
+    for (let i = 0; i < 16; i++) { const u = ((i * .618 + now * (.016 + .009 * (i % 3))) % 1), x = (((i * .377) % 1) * 2 - 1) * W * .5 * (.62 + .38 * u) + .5 * Math.sin(now * .6 + i * 2.1), t = Math.sin(Math.PI * u) * (.5 + .5 * Math.sin(now * 1.7 + i * 1.9)); if (t <= .02) continue; c.globalAlpha = v * t * .85; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, u * L, .1 + .06 * (i % 3), 0, TAU); c.fill(); }
+    c.translate(0, L); c.scale(1, .5); const R = w[1] * 1.15, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`); c.globalAlpha = v; c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill(); c.restore();
+  }
+  // one packet of light on its way: a short wave that burns, in its own colour. ``n``: its direction (a unit)
+  function lehar(c, p, n, rang_, now, lamba = 7, unch = 1.15) {
+    const rang = tez(rang_).join(',');
+    const N = 44, at = []; for (let i = 0; i <= N; i++) { const s = (i / N - .5) * lamba, A = unch * Math.pow(Math.cos(Math.PI * (i / N - .5)), 1.4) * Math.sin(s * 2.7 * 7 / lamba + now * 9); at.push([p[0] + n[0] * s - n[1] * A, p[1] + n[1] * s + n[0] * A]); }
+    c.save(); c.lineCap = c.lineJoin = 'round'; const g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], lamba * .5); g.addColorStop(0, `rgba(${rang},.55)`); g.addColorStop(1, `rgba(${rang},0)`); c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], lamba * .5, 0, TAU); c.fill();
+    const line = (w, col) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); at.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke(); }; line(lamba * .26, `rgba(${rang},.22)`); line(lamba * .15, `rgba(${rang},.45)`); line(lamba * .075, `rgb(${rang})`); line(lamba * .034, '#fffdf2'); c.restore();
   }
   // one packet of light: a short wave that glows
-  function photon(c, p, r, a, now, i) {
-    c.save(); c.translate(p[0], p[1]); const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 2); g.addColorStop(0, 'rgba(255,240,130,.9)'); g.addColorStop(1, 'rgba(255,214,60,0)'); c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 2, 0, TAU); c.fill(); c.rotate(.5 * Math.sin(now * .8 + i)); c.lineCap = 'round'; c.lineJoin = 'round';
-    for (const [col, w] of [['#b36b00', .5], ['#fff3a0', .26]]) { c.strokeStyle = col; c.lineWidth = r * w; c.beginPath(); for (let n = 0; n <= 22; n++) { const x = (n / 22 * 2 - 1) * r * 1.25, y = Math.sin(n * .86 - now * 7) * r * .62 * Math.sin(Math.PI * n / 22); n ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } c.restore(); c.globalAlpha = 1;
-  }
+  function photon(c, p, r, a, now, i) { const w = .5 * Math.sin(now * .8 + i); c.save(); c.globalAlpha = a; lehar(c, p, [Math.cos(w), Math.sin(w)], '255,206,40', now * .8, r * 2.9, r * .62); c.restore(); c.globalAlpha = 1; }
   function proton(c, p, r, a) {
     c.globalAlpha = a; c.drawImage(gend('H'), p[0] - r, p[1] - r, 2 * r, 2 * r);
     c.fillStyle = '#c2261a'; c.font = `900 ${r * 1.02}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('H', p[0] - r * .16, p[1] + r * .1); c.font = `900 ${r * .84}px Nunito,sans-serif`; c.fillText('+', p[0] + r * .42, p[1] - r * .3); c.globalAlpha = 1;
@@ -103,7 +128,7 @@ window.JAAN = PACK => {
     if (id === 'photon') { photon(c, p, r, a, now, i || 0); return true; }
     const m = anu(id); if (!m || !m.a.length) return false;
     const R = naap(id, r);
-    if (m.chhota) { c.globalAlpha = a * .24; c.fillStyle = '#0a1622'; c.beginPath(); c.ellipse(p[0] + R * .1, p[1] + R * .22, R * .84, R * .66, 0, 0, TAU); c.fill(); c.globalAlpha = 1; }      // it hangs a little before what is behind it
+    if (m.chhota) { c.globalAlpha = a; chhaya(c, p, R * .74, .9); c.globalAlpha = 1; }      // it hangs a little before what is behind it
     if (o.tatva && m.a.some(q => q.el === o.tatva)) { const at = ghuma(m, ...(m.chhota ? chaal(i, 0) : [0, 0, 0])), s = R * (m.chhota ? 1.1 : 1) / m.R; atomon(c, p, s, at, m.b, a * .42); ginoAtom(c, m, p, s, at, o.tatva, a, r, o.k); return true; }
     if (m.chhota) atomon(c, p, R / m.R, ghuma(m, ...chaal(i, o.sthir ? 0 : now)), m.b, a);
     else { c.save(); c.translate(p[0], p[1]); c.rotate(.16 * Math.sin(now * .6 + i)); c.globalAlpha = a; c.drawImage(bada(m), -R, -R, 2 * R, 2 * R); c.restore(); c.globalAlpha = 1; }
@@ -251,5 +276,5 @@ window.JAAN = PACK => {
       x.fillStyle = '#d99a68'; x.strokeStyle = '#8f5d38'; x.lineWidth = 3; x.beginPath(); x.ellipse(112, 98, 48, 54, 0, 0, TAU); x.fill(); x.stroke(); x.fillStyle = '#f4f1ea'; x.strokeStyle = '#c9c2b4'; for (const [X, Y, r] of [[112, 42, 30], [80, 50, 24], [144, 50, 24], [60, 76, 19], [164, 76, 19], [55, 104, 16], [169, 104, 16], [57, 130, 14], [167, 130, 14]]) { x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.stroke(); }
       chehra(x, 112, 92, 1.12, ok ? 'khush' : s < .3 ? 'aam' : 'udaas', s, 2); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#7a4a22'; x.beginPath(); x.roundRect(176, 208, 76, 16, 6); x.fill(); x.save(); x.translate(262, 150); x.rotate(-g - .2); x.fillStyle = '#a5672f'; x.fillRect(-58, -5, 76, 10); x.fillStyle = '#7a4a22'; x.beginPath(); x.roundRect(-84, -24, 34, 48, 6); x.fill(); x.fillStyle = '#e4b04a'; x.fillRect(-73, -24, 6, 48); x.restore(); requestAnimationFrame(frame); }; requestAnimationFrame(frame);
   }
-  return window.JAAN.ek = {PACK, anu, kit, naap, cheez: cheez0, badle, chamak, suraj, kiran, chehra, bolo, haal, haalGaadi, bolnewala, awaaz, faisla, likho, ease, mix};
+  return window.JAAN.ek = {PACK, anu, kit, naap, cheez: cheez0, golak, goli, chhaya, poonchh, kiranDhaar, lehar, badle, chamak, suraj, kiran, chehra, bolo, haal, haalGaadi, bolnewala, awaaz, faisla, likho, ease, mix};
 };

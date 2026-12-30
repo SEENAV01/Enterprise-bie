@@ -61,6 +61,21 @@ class HeWorksAsAManDoes(unittest.TestCase):
         self.assertGreaterEqual(min(on), 2.95)
 
 
+class OneOnFootFacesHisWork(unittest.TestCase):
+    """Navin, 30 December 2026, 11:55, of the milk game: "mahila muh aur hath dusri side kiye khadi hai jabki packet uske peechhe hai"."""
+    def test_he_goes_up_to_it_with_his_face_to_it_and_holds_it_in_his_hands(self):
+        _, text = page([DOODH])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch;M.taiyaar.then(()=>{const K=new Kaal(g.runs[''],g),f=Object.keys(g.manch.gaadi).find(f=>g.manch.gaadi[f].roop==='paidal'),out={ulta:[],haath:0,door:0,khade:[0,0]},A=g.manch.gaadi[f].A,s0=g.manch.jagah.haat.spots.crate[0];
+        for(let t=0;t<50;t+=.05)K.gaadi[f].forEach((_,i)=>{const v=J.gaadi(K,f,i,t),e=K.gaadiPar(f,i,t).e;if(e&&(e.k==='laad'||e.k==='utaar')&&v.hold&&v.hold.thame&&!v.chal){const pl=e.key.split('@'),s=g.manch.jagah[pl[1]].spots[pl[0]][e.slot];out.haath++;if((s[0]-v.p[0])*v.d<=0)out.ulta.push(+t.toFixed(2));const q=J.kahan(e.nag,K,t);out.door=Math.max(out.door,Math.hypot(q.p[0]-v.p[0],q.p[1]-v.p[1]))}
+        if(!e&&v.kya==='A'&&!v.chal&&t>2){out.khade[(s0[0]-v.p[0])*v.d>0?0:1]++}});console.log(JSON.stringify(out))});""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertGreater(got["haath"], 60)
+        self.assertEqual(got["ulta"], [])
+        self.assertLess(got["door"], 1.4)
+        self.assertGreater(got["khade"][0], 10 * got["khade"][1])        # those who wait look to where it will come
+
+
 class HeadsAndSides(unittest.TestCase):
     def test_eight_heads_hang_from_one_neck_and_are_one_size(self):
         from PIL import Image, ImageDraw
@@ -211,8 +226,54 @@ class RealMolecules(unittest.TestCase):
         got = node(text, "pack.kit=" + json.dumps(gk.anu(self.KHEL)) + """;w.JAAN.ek=null;const J=w.JAAN(pack),q=(id,i)=>({id,p:[i*4,i],r:1,i}),se=[q('H2O',0),q('H2O',1)],ko=[q('H+',2),q('H+',3),q('H+',4),q('H+',5),q('e-',6),q('e-',7),q('e-',8),q('e-',9),q('O2',10)],n=u=>{sab=[];J.badle(ctx,se,ko,u,1,40);return sab.filter(s=>s.startsWith('drawImage')).length};console.log(JSON.stringify([n(.05),n(.3),n(.6),n(.7),J.kit('H₂O'),J.kit('photon'),J.kit('aata')]))""")
         if got is None:
             self.skipTest("no node here")
-        self.assertEqual(got[:4], [6, 6, 6, 6])                          # two waters: four of hydrogen, two of oxygen, at every moment
+        self.assertEqual(got[:4], [6, 6, 10, 10])                        # two waters: four of hydrogen, two of oxygen, at every moment; and from when they leave, the four electrons
         self.assertEqual(got[4:], ["H2O", "photon", None])
+
+
+class ThingsHaveWeight(unittest.TestCase):
+    """Navin, 30 December 2026, 11:55, of the electron, light, the red cell and O₂: they are to look solid. A ball is lit point by point; light keeps its colour over any ground; one that goes has a body."""
+    @classmethod
+    def setUpClass(cls):
+        cls.games, text = page([DOODH], [None])
+        cls.got = node(text, """const J=w.JAAN(pack),pics=[];ctx.putImageData=im=>pics.push(im);const at=(im,W,x,y)=>[...im.data.slice(4*(y*W+x),4*(y*W+x)+4)];
+        J.golak('10,10,10');const b=pics.pop();sab=[];J.golak('10,10,10');const again=pics.length;
+        J.kiranDhaar(ctx,[0,0],[0,20],'170,0,0',1,0);const r=pics.pop();const added=sab.some(s=>/lighter/.test(s))||ctx.globalCompositeOperation==='lighter';
+        sab=[];J.poonchh(ctx,[[1,1],[2,2],[3,3]],1,1,0);const tail=sab.filter(s=>/^arc/.test(s)).map(s=>+s.split(' ')[3]);
+        console.log(JSON.stringify({n:Math.sqrt(b.data.length/4),lit:at(b,176,58,50),shade:at(b,176,132,140),out:at(b,176,2,2),again,beam:at(r,128,64,60),edge:at(r,128,24,60),far:at(r,128,1,60),end:at(r,128,64,191),added,tail}));""")
+
+    def setUp(self):
+        if self.got is None:
+            self.skipTest("no node here")
+
+    def test_a_ball_is_lit_from_above_on_the_left_and_painted_once(self):
+        g = self.got
+        self.assertEqual((g["n"], g["again"], g["out"][3], g["lit"][3]), (176, 0, 0, 255))
+        self.assertGreater(sum(g["lit"][:3]), 2 * sum(g["shade"][:3]))
+
+    def test_red_light_is_red_over_a_green_leaf_and_has_no_edge(self):
+        g = self.got
+        self.assertFalse(g["added"])                                      # laid on, never added: red added to green is seen as yellow
+        self.assertGreater(g["edge"][0], 2 * g["edge"][1])
+        self.assertGreater(g["beam"][3], g["edge"][3])
+        self.assertEqual((g["far"][3], g["end"][3]), (0, 0))
+
+    def test_what_moves_leaves_a_tail_that_grows_thin(self):
+        self.assertEqual(self.got["tail"], sorted(self.got["tail"], reverse=True))
+        self.assertEqual(len(self.got["tail"]), 3)
+
+    def test_one_that_goes_has_a_body_of_its_own(self):
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA
+        slip = deepcopy(RAHAT)
+        cart = next(h for h in slip["hisse"] if h.get("gaadi"))
+        was = gk.manch(gk.duniya(slip), RAHAT_NAKSHA)["gaadi"]
+        cart["gaadi"].update(roop="goli", rang="brown")
+        self.assertEqual(dp.dekho(slip), [])
+        now = gk.manch(gk.duniya(slip), RAHAT_NAKSHA)["gaadi"]
+        for g in (was, now):
+            self.assertTrue(all(r["chitra"].startswith("data:image/png") for r in g.values()))
+        self.assertNotEqual([r["chitra"] for r in was.values()], [r["chitra"] for r in now.values()])
+        cart["gaadi"]["roop"] = "balti"
+        self.assertIn("gaadi: roop is one of", dp.dekho(slip)[0])
 
 
 class TheSlip(unittest.TestCase):

@@ -57,7 +57,7 @@ def page(slips, maps=()) -> tuple:
 # a stage of the page played in node: every call on the canvas is written down
 MANCH = """
 const fs=require('fs'),vm=require('vm');const html=fs.readFileSync(process.argv[1],'utf8');const pack=JSON.parse(html.match(/window\\.PACK = (\\{.*?\\});<\\/script>/s)[1].replace(/<\\\\\\//g,'</'));
-let sab=[];const grad={addColorStop(){}};const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:k==='measureText'?s=>({width:s.length*50}):/^create.*Gradient$/.test(String(k))?()=>grad:k==='isPointInPath'?()=>false:k==='getImageData'?()=>({data:[90,90,90,255]}):(...a)=>{sab.push(String(k)+' '+a.map(x=>typeof x==='number'?x.toFixed(3):typeof x==='string'?x:'#').join(' '))},set:(o,k,v)=>{o[k]=v;return true}});
+let sab=[];const grad={addColorStop(){}};const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:k==='measureText'?s=>({width:s.length*50}):/^create.*Gradient$/.test(String(k))?()=>grad:k==='isPointInPath'?()=>false:k==='getImageData'?()=>({data:[90,90,90,255]}):k==='createImageData'?(w,h)=>({data:new Uint8ClampedArray(4*w*h)}):k==='putImageData'?()=>{}:(...a)=>{sab.push(String(k)+' '+a.map(x=>typeof x==='number'?x.toFixed(3):typeof x==='string'?x:'#').join(' '))},set:(o,k,v)=>{o[k]=v;return true}});
 class Image{constructor(){this.width=120;this.height=90}set src(v){setTimeout(()=>this.onload&&this.onload(),0)}}
 const w={document:{createElement:()=>({getContext:()=>ctx,width:1,height:1})},Image,Path2D:class{moveTo(){}lineTo(){}closePath(){}addPath(){}rect(){}arc(){}},setTimeout,console,Math,performance:{now:()=>0}};w.window=w;w.devicePixelRatio=1;vm.createContext(w);
 for(const n of %s)vm.runInContext(fs.readFileSync(n,'utf8'),w);const Kaal=w.Kaal;

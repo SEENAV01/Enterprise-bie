@@ -9323,6 +9323,27 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 30 December 2026, 18:55 · A part with something inside it is ordered cut open (`dhaara_parchi.bheetar`)
+
+- **The problem.** Navin at 11:55, of the demo of 26 November: there the photo-real picture itself was cut away and the mechanism was seen in it; BIE's chain games show closed lumps between which things go. The order for the picture asked for every part "whole", and for what sits inside one as an "open place, plain and even in its own colour" or as a small thing beside it. So the picture maker could not draw an inside, though the slip's own words had it ("the acceptor molecule sitting inside PS I, above P700").
+- **Changed.** Code reads from a place's own words that it stands inside a part, by that part's name; the order then says that this part is cut open towards us, its shape whole all round, with those things in it, each a body of its own. The slip's writer is told to say it by name.
+- **Not yet:** no picture has been drawn from such an order; whether the eyes find a seat inside a cut-open part as well as on its face is what the next picture job shows.
+
+## 30 December 2026, 18:41 · She stood with her back to the crate she took (`ghatna_jeeti.js`)
+
+- **The problem, seen by Navin at 11:55 in the milk game and by no check of ours:** "mahila muh aur hath dusri side kiye khadi hai jabki packet uske peechhe hai". The workers of the world had been given a true way of lifting (go up to it, down on the knees, both hands, back with it) on the morning of the same day; those who come on foot had kept the old one: they stood where their way ended, looked the way they had come, held their arms out, and the crate slid to them through the air.
+- **Changed.** Those on foot take and lay down as the workers do. Who waits, in front or behind in the row, looks to where the thing will come. They turn before the step and not in the middle of it, and never as thin as paper. The time of taking is 2.4 s at the least (it was 1.4: too short for a step there, the lifting and a step back).
+- **The check that was missing:** in every moment in which someone's hands are on a thing, the thing is before his face. It runs on the milk world's whole diary.
+- **What it teaches:** a mend that is made for one kind of person is asked of all kinds in the same hour.
+
+## 30 December 2026, 18:32 · What code draws must have weight (`ghatna_jaan.js`: `golak`, `kiranDhaar`, `lehar`, `poonchh`)
+
+- **The problem.** Navin at 11:55: the electron, light, the red cell and O₂ of the games look flat. They were discs with a gradient and a dark outline; light was a shape with two straight sides.
+- **Changed.** A ball is lit point by point (a lamp above on the left, sky, what is thrown back from below, a sharp and a broad shine, an edge that turns away) and painted once for each colour; all atoms, electrons and unnamed things are such balls. Light is a shaft with no edge, some of its rays brighter than others, dust drifting in it, and a bright place where it rests. An electron on its way leaves a thin tail. One that goes (a red cell) is a body of `pind`'s, and is dull while it is held up.
+- **Tried and thrown away:** light ADDED to what is behind it, as a screen's shine is usually made. Over a green ground red light of 700 nm was then seen as yellow: false in the very film whose line says "laal roshni". Laid on instead, it keeps its colour; a deep red is made as bright as light must be, its hue kept.
+- **Seen on:** a rehearsal of 11.6's second film and two games, by Claude's eye only. The cost is small: each ball and shaft is painted once and then copied.
+- **Not yet:** in a world of a picture the default body of one that goes is a red cell's disc, whatever it is; the slip may now say `roop` and `rang`.
+
 ## 30 December 2026, 18:20 · A slip that is right for a game may be no world for a film (job bi6-c; `bolte`, `film_kami`, `NahiKhel`)
 
 - **What the run gave.** BIE's writer filled the form of film 11.6 V2 well: 30 lines, each event on its own word (the light, the excitement, the leaving, who has taken it, the empty place, who fills it), the scale and the roller coaster each on their lines. Its slip has what V1's lacked: a P700 that begins full, an acceptor inside PS I, carriers that go, a scale.
