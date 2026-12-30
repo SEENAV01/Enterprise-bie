@@ -108,5 +108,51 @@ class Why(unittest.TestCase):
         self.assertEqual(json.dumps(a.kaam), json.dumps(b.kaam))
 
 
+# a round that goes back to its start, and gives something away in each round: five grains are sown, six come up, five must be kept as seed; who sells takes one at a time and is written first
+BEEJ = {"cheez": {"beej": {}, "daana": {}}, "jagah": {"khet": {"naam": "Khet", "kahan": "k", "hai": {"beej": 5}, "seat": {"beej": 5}}, "khalihan": {"naam": "Khalihan", "kahan": "h", "hai": {"daana": 0}, "seat": {"daana": 8}}, "haat": {"naam": "Haat", "hai": {"daana": 0}}},
+        "hisse": [{"naam": "Bechne wala", "leta": {"daana@khalihan": 1}, "deta": {"daana@haat": 1}}, {"naam": "Fasal", "leta": {"beej@khet": 5}, "deta": {"daana@khalihan": 6}},
+                  {"naam": "Beej rakhne wala", "leta": {"daana@khalihan": 5}, "deta": {"beej@khet": 5}}]}
+
+
+class TwoTakeFromOnePlace(unittest.TestCase):
+    """Our own Calvin cycle (30 December 2026): of six, one may leave and five must go back; who took one at a time took them all, the five never gathered, and nothing said so."""
+    def turns(self, run):
+        return {f: sum(e["k"] == "kaam" and e["f"] == f for e in run.kaam) for f in ("f1", "f2", "f3")}
+
+    def test_what_the_round_needs_says_whose_how_much_is(self):
+        model = ghatna.se_parchi(BEEJ)
+        self.assertEqual({h["id"]: (h.get("baant"), h.get("baari")) for h in model["hisse"]}, {"f1": ({"daana@khalihan": ["f3"]}, 1), "f2": (None, None), "f3": ({"daana@khalihan": ["f1"]}, 1)})
+        run = ghatna.chalao(model, T=120)
+        did = self.turns(run)
+        self.assertGreater(min(did.values()), 6)                       # it goes on and on ...
+        self.assertLessEqual(max(did.values()) - min(did.values()), 1)  # ... one sold in every round
+        self.assertEqual(ghatna.sach(run), [])
+        self.assertGreater(ghatna.ruki_duniya(model, "f1").band_se, min(e["t1"] for e in run.kaam if e["k"] == "kaam" and e["f"] == "f3"))      # nothing is shut before the round has been seen whole
+
+    def test_who_needs_it_no_more_is_not_waited_for(self):
+        model = ghatna.se_parchi(BEEJ)
+        for shut in ("f2", "f3"):                                     # nobody sows, or nobody keeps seed: the last grains are sold, not left lying
+            run = ghatna.ruki_duniya(model, shut)
+            self.assertEqual(run.ginti("daana@khalihan", run.T), 0, shut)
+            self.assertIn("f1", ghatna.kaun_ruka(model, shut))
+
+    def test_where_it_can_be_shared_in_many_ways_or_nothing_goes_round_all_is_as_before(self):
+        two = deepcopy(PARCHI)
+        two["hisse"].append({**deepcopy(two["hisse"][-1]), "naam": "Doosri khidki"})
+        for slip in (two, PARCHI, GAADI, RAHAT):
+            self.assertFalse([h for h in ghatna.se_parchi(slip)["hisse"] if h.get("baant")])
+        self.assertEqual(ghatna._ek_hal([[2, -1, 0], [0, 3, -1]]), [1, 2, 6])
+        self.assertIsNone(ghatna._ek_hal([[1, -1, -1]]))               # more ways than one
+        self.assertIsNone(ghatna._ek_hal([[5, -1, 0], [0, 1, -1], [-6, 0, 1]]))      # one is lost in every round: it can not go on
+
+    def test_a_part_that_never_works_sends_the_slip_back(self):
+        from bie.brain import ghatna_khel as gk
+        slip = deepcopy(BEEJ)
+        slip["hisse"][2]["leta"] = {"daana@khalihan": 7}               # more than one round gives
+        said = gk.ruke_jaanch(slip, ghatna.se_parchi(slip))
+        self.assertRegex(" ".join(said), "Beej rakhne wala does not work once in this slip's world: it waits for daana@khalihan, and Bechne wala takes it away before there is enough")
+        self.assertEqual(gk.ruke_jaanch(BEEJ, ghatna.se_parchi(BEEJ)), [])
+
+
 if __name__ == "__main__":
     unittest.main()
