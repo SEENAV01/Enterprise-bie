@@ -402,7 +402,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
         for x in b.get("kyun") or []:
             add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"])
         for x in b.get("galat") or []:
-            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"])
+            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"], line=x.get("n"))
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 
@@ -537,6 +537,9 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
         game = gf._khel(ghatna["parchi"], ghatna["film"], ghatna.get("world"), ghatna.get("tasveer") or None)
         chain = {"khel": game, "film": {k: ghatna["film"][k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "ginti", "star") if k in ghatna["film"]}, "saaman": gf.gk.jeeti.saaman([game]), "kit": gf.gk.anu([game]),
                  "tasveer": {game["manch"]["tasveer"]: ghatna.get("tasveer") or ""} if game["manch"].get("tasveer") else {}}
+        from . import galat_duniya                                   # a wrong thought that is one part standing still: its world runs beside the true one
+        asked = {r.get("line") for r in p["rows"] if r["kism"] == "galat"}
+        chain["galat"] = {str(x["n"]): galat_duniya.duniya(ghatna["parchi"], x["band"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) for x in ghatna["parchi"].get("galat") or [] if x["n"] in asked}
         stage = gf.code([game["duniya"]])
     else:
         chain, stage = None, ""

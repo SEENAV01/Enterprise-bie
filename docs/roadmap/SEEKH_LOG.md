@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 30 December 2026, 23:55 · A wrong thought, run (`galat_duniya`)
+
+- **The problem.** BIE's notes say "people get stuck here: P700 gives one electron and is finished", and then the right sentence. The reader has two sentences and must believe one of them.
+- **From Kaam 27, in BIE's own way:** the thought is one change of the world. In a chain that change is a part that never works. The slip's writer only names it; the same diary that plays the film and the game runs both worlds. Nothing about a subject stands in the code, and nobody writes what comes of it.
+- **What it took:** the first try used the run of the game "which part is shut?", in which a part is shut only after the world has been going for a while; for a wrong thought that is false, for the part had then done its work once. It is shut from the first moment on now. And the true world is shown until the same part is at work a second time; before, the picture could end just before the one thing the thought denies. Both were found by the test and not by the eye.
+- **Seen, on film 11.6's world (the carrier named by hand):** above, P700 gives once, stays "+", the electrons stand at the cytochrome and nobody takes them on; below, the blue carrier comes and P700 gives again. Same place, same clock, 12 seconds each.
+- **Not yet:** no slip of BIE's has it (the writer is asked for it from the next one on); thoughts about a word, a scale or a number stay text; worlds with carts are not tried.
+
 ## 30 December 2026, 23:40 · Questions whose wrong answer tells the thought (Astra's Kaam 27), and BIE's own games asked the same
 
 - **What it is.** One claim, the wrong thoughts round it, each thought written as ONE change of the claim's world; the right answer comes from running the world, each wrong option from running the changed one. Thirteen questions in four subjects. Astra's own verdict: not final; ours: half.
