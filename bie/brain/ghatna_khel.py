@@ -1079,7 +1079,10 @@ def manch(game: dict, world: dict | None = None) -> dict:
                 if mid and need <= 2 * len(mid):                         # a row of beads: a seat on each bead, and not between them
                     got = [(x + (0 if need <= len(mid) else (-1.3 if i < len(mid) else 1.3) * size), y) for i, (x, y) in ((i, mid[i % len(mid)]) for i in range(need))]
                 else:
-                    got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(here), here, upar=UPAR, khula=3.0 if len(chaude[k]) == 1 else 0.9)
+                    for khula in (3.0,) if len(chaude[k]) == 1 else (0.9, 1.5, 3.0, 9.0):        # as near its gates as holds them all, before less room is kept round each
+                        got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(here), here, upar=UPAR, khula=khula)
+                        if len(got) >= need:
+                            break
                 kam += [(len(got) < min(need, (seats or 6)), need, thing)] if len(got) < need else []
                 here += [(x, y, size) for x, y in got]
                 spots[thing] = r2(got)
