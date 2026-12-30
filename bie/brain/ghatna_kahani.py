@@ -883,7 +883,7 @@ CHADHAO = re.compile(r"\b(?:dobara energy|phir se energy|energy chahiye|energy d
 
 def star_ka(k: Kahani, film: dict) -> dict | None:
     """The slip's scale as the film's second picture: where on it a thing stands at each of its stops, and when it is looked at. {"naam", "upar", "neeche", "rows": [[id, name, height 0 to 1]], "kab": [[from, till, [ids looked at], line, which way the energy goes, [ids named on it before]]],
-    "jode": [{"naam", "ids"}]: steps that have one name together}."""
+    "jode": [{"naam", "ids"}]: steps that have one name together, "sire": [[from, till, which end's words, from when the way to that end is lit]]: when the voice says what an end of the scale stands for}."""
     star = k.p.get("star")
     if not star:
         return None
@@ -921,7 +921,29 @@ def star_ka(k: Kahani, film: dict) -> dict | None:
             pata += [x for x in kis if x not in pata]
             kab.append([round(since, 2), round(b + 0.4, 2), kis, ask["n"], bhav, [x for x in pata if x not in kis]])      # the last: what has been named on it before keeps a small name
     return {"naam": str(star.get("naam") or ""), "of": star.get("of"), "upar": star.get("upar"), "neeche": star.get("neeche"), "upar_bhi": star.get("upar_bhi"), "neeche_bhi": star.get("neeche_bhi"),
-            "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab, "jode": jode}
+            "rows": [[i, name(i), round((v - low) / ((high - low) or 1), 3)] for i, v in levels.items()], "kab": kab, "jode": jode, "sire": sire(k, star, kab)}
+
+
+def sire(k: Kahani, star: dict, kab: list) -> list:
+    """When the voice says what one end of the scale means, that end's own words are lit, with the way to it: "higher on this scale is a more negative redox potential" was said for 9 s over a scale on which nothing stirred
+    (the rehearsal of 11.6 V2, 30 December 2026). An end is spoken of when all its words stand near each other in the line, in whatever order."""
+    out = []
+    for n, line in enumerate(k.lines):
+        a, b = k.when[n]
+        words = _aam(line["bol"]).split()
+        for end in ("upar", "upar_bhi", "neeche", "neeche_bhi"):
+            want = set(_shabd(star.get(end)))
+            if len(want) < 2:
+                continue
+            at = next((i for i in range(len(words)) if words[i] in want and want <= set(words[i:i + len(want) + 1])), None)
+            if at is None:
+                continue
+            kab_ = lambda i: a + (b - a) * i / max(1, len(words))
+            t = max(a, kab_(at) - 0.3)
+            if any(x - 0.5 <= t <= y for x, y, *_ in kab):
+                way = next((kab_(i) for i in range(at) if words[i] == end.split("_")[0]), t)      # "... on this scale higher, and higher means ...": from the first "higher" on the eye is led up
+                out.append([round(t, 2), round(max(b + 0.3, t + 2.4), 2), end, round(min(way, t), 2)])
+    return out
 
 
 def sajao(p: dict, model: dict) -> dict:

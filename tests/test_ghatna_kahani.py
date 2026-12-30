@@ -420,6 +420,16 @@ class TheScaleInOneLook(unittest.TestCase):
         self.assertEqual(kab[2][5], ["patti", "jaal"])
         self.assertEqual(film["star"]["jode"], [{"naam": "Lautne ka raasta", "ids": ["f2", "taar"]}])      # the wire's end is filled by one of them and emptied by the other
 
+    def test_what_an_end_of_it_means_is_lit_when_the_voice_says_so(self):
+        """11.6 V2's rehearsal: "higher on this scale is a more negative redox potential", nine seconds over a scale on which nothing stirred."""
+        said = [*LINES[:4], line(5, "Ab energy scale dekho: collector plate se upar hai, yaani electron ke paas yahan zyada energy hai.", ("scale", "energy scale", "dikhna", None, None, "scale par collector upar")), *LINES[5:]]
+        film = gf.banao(PARCHI, said)
+        a, b = film["kahani"].when[4]
+        (t, till, end, way), = film["star"]["sire"]
+        self.assertEqual(end, "upar")
+        self.assertTrue(a <= way < t < b and till - t >= 2, (a, way, t, till, b))      # the way up from "upar" on, the words when they are said
+        self.assertEqual(gf.banao(PARCHI, LINES)["star"]["sire"], [])                  # nobody has said what its ends mean
+
     def test_a_centre_no_light_falls_on_is_not_put_on_it(self):
         slip = deepcopy(PARCHI)
         slip["hisse"][2]["bina"] = ["roshni"]
