@@ -88,6 +88,9 @@ class Naam:
             return {id_ for id_, n in self.rows if n == q}
         fit = [(id_, n) for id_, n in self.rows if set(n) <= set(q) or set(q) <= set(n)]
         head = [(id_, n) for id_, n in fit if q[-1] in n]
+        tail = {id_ for id_, n in self.rows if n[-1] == q[-1] and id_[0] in "f&"} if not head and len(q) > 1 else set()
+        if len(tail) == 1:                                           # "electron kadi" where the slip says "cytochrome kadi": the one kadi there is, and never the electron
+            return tail
         best = max((len(set(n) & set(q)) for _, n in head or fit), default=0)
         return {id_ for id_, n in head or fit if len(set(n) & set(q)) == best}
 
@@ -149,9 +152,10 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             continue
         if not what:
             out.append({**row, "kya": "nahi" if not (se | tak) else "dekho", "dekho": look, "kami": f"{pal.get('cheez')} is nothing of this world"})
-        elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] == "@"}):
-            f = min(parts) if parts else next((h["id"] for h in model["hisse"] if any("@" + ghatna._todo(k)[1] in what for k in h["leta"])), None)
-            out.append({**row, "kya": "band" if BAND.search(see + " " + text) else "kholo", "hissa": f, "dekho": [f]})
+        elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] in "@&"}):
+            many = [f for i in sorted(what) for f in naam.samooh.get(i, [])]      # one name for several parts: all of them are shut
+            f = min(parts) if parts else many[0] if many else next((h["id"] for h in model["hisse"] if any("@" + ghatna._todo(k)[1] in what for k in h["leta"])), None)
+            out.append({**row, "kya": "band" if BAND.search(see + " " + text) else "kholo", "hissa": f, "hisse": many or [f], "dekho": [i for i in sorted(what) if i[0] == "&"] or [f]})
         elif things and pal["kriya"] in KAAM and (se | tak):
             place = lambda ids: {i for i in ids if i[0] != "="}
             a, b = place(se), place(tak)
@@ -415,7 +419,8 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
             at = kab(i, ask["shabd"]) if kab else None
             word = round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2)
             asks.append({**ask, "n": i, "kab": word, "ant": b} if not ask.get("ant_tak") else {**ask, "n": i, "kab": round(b - 0.05, 2), "bola": word, "ant": b})
-    parts, shut, gin = [[]], None, None                              # a part that is shut or opened begins another run; so do the lines that count, and those after them
+    band = pehle.band() if pehle else []                             # who was left shut by the shot before this one
+    parts, shut, gin = [[]], band[0] if band else None, None                              # a part that is shut or opened begins another run; so do the lines that count, and those after them
     for i, ask in enumerate(asks):
         if daur and (ask["n"] in ginte) != bool(gin):
             gin, shut = ask["n"] in ginte, None
@@ -432,8 +437,8 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
         else:
             parts[-1].append(i)
     from . import ghatna_kahani
-    asks = ghatna_kahani.bolo(p, model, naam, asks, lines)
-    if not ghatna_kahani.laayak(p, model, asks):                     # the world does what the voice tells, when it tells it (30 December 2026)
+    asks = ghatna_kahani.bolo(p, model, naam, asks, lines, band)
+    if not ghatna_kahani.laayak(p, model, asks, bool(band)):                     # the world does what the voice tells, when it tells it (30 December 2026)
         k = ghatna_kahani.Kahani(p, model, asks, when, lines, naam.samooh, pehle)
         return ghatna_kahani.film_ka(k, p, model, known)
     best, yaad = None, {}
@@ -530,13 +535,12 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
     for i, ask in enumerate(asks):
         got, marks = mila.get(i) or {}, []
         if ask["kya"] == "band":
-            shut = ask["hissa"]
+            shut = ask.get("hisse") or [ask["hissa"]]
         elif ask["kya"] == "kholo":
             shut = None
-        if shut:
-            marks.append([shut, "band"])
+        marks += [[f, "band", *(("band" if j == len(shut) // 2 else "",) if len(shut) > 1 else ())] for j, f in enumerate(shut or [])]      # several shut under one name: that name stands over them, and "band" once
         if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal"):
-            marks += [[f, "ruka"] for f in _andar(model) if f != shut] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
+            marks += [[f, "ruka"] for f in _andar(model) if f not in (shut or [])] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35

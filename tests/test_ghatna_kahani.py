@@ -155,6 +155,57 @@ class AShotGoesOnFromTheOneBefore(unittest.TestCase):
         self.assertEqual(a["jaanch"] + b["jaanch"], [])
 
 
+
+class OneOfThemIsShut(unittest.TestCase):
+    """"If the link stops, what then?": the part is seen shut on its word, what would go on strives and is held up, what comes of it waits for the line that tells of it, and when it is opened all go on."""
+    AGAR = [line(1, "Socho: agar Harkara band ho jaaye, aur electron taar tak na pahunche, toh plate ka kya hoga?", ("band ho", "Harkara", "khulna-band", None, None, "Harkara par laal rok"),
+                 ("na pahunche", "Electron", "aana-jaana", None, "Taar", "electron aage jaane ki koshish kare aur atak jaaye"), ("kya hoga", "Plate", "chamakna", None, None, "plate ki jagah khaali?")),
+            line(2, "Tab plate ki khaali jagah bharne wala koi nahi rahega.", ("khaali jagah", "Plate", "chamakna", None, None, "plate khaali hi chamke")),
+            line(3, "Harkara phir se chale, toh plate phir bharti hai.", ("phir se chale", "Harkara", "khulna-band", None, None, "Harkara khul jaaye"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, cls.AGAR)
+        cls.k = cls.film["kahani"]
+        cls.got = [(a["n"] + 1, a["kya"], cls.k.mila.get(i)) for i, a in enumerate(cls.film["asks"])]
+
+    def test_it_is_told_and_all_of_it_is_met(self):
+        self.assertEqual([g[:2] for g in self.got], [(1, "band"), (1, "atka"), (1, "dekho"), (2, "haal"), (3, "kholo")])      # what is asked is not shown
+        self.assertEqual((self.film["baaki"], gf.jaanch(self.film, self.k.model), gk_.teen_pal(self.film)["kami"]), ([], [], []))
+
+    def test_what_comes_of_it_waits_for_the_line_that_tells_it(self):
+        film = gf.banao(PARCHI, [line(1, "Socho, agar Ammeter band ho jaaye toh taar par kya hoga?", ("band ho", "Ammeter", "khulna-band", None, None, "Ammeter par rok")),
+                                 line(2, "Tab electron taar par aakar wahin padaa rehta hai, taar ki jagah bhari rehti hai.", ("bhari", "Taar", "chamakna", None, None, "taar bhara chamke"))])
+        k = film["kahani"]
+        self.assertEqual((film["baaki"], gf.jaanch(film, k.model), gk_.teen_pal(film)["kami"]), ([], [], []))
+        self.assertGreaterEqual(k.mila[1]["film_se"], film["lines"][0]["b"])
+        self.assertLessEqual(k.mila[1]["film"], film["lines"][1]["b"])
+        self.assertFalse([e for e in film["runs"]["r0"].kaam if e["k"] == "kaam" and e["t0"] < k.shuru + film["lines"][0]["b"]])
+        ends = self.film["lines"][0]["b"]                             # and where the electron has to be brought before the shut door, that alone happens
+        run = self.film["runs"]["r0"]
+        moved = [e for e in run.kaam if e["k"] == "kaam" and self.k.shuru < e["t0"] < self.k.shuru + ends]
+        self.assertEqual({e["f"] for e in moved}, {"f1"})             # only the one that brings the electron before the shut door
+
+    def test_who_is_shut_begins_nothing_and_then_goes_on(self):
+        (f, a, b), = self.k.kram["band"]
+        turns = [e["t0"] for e in self.film["runs"]["r0"].kaam if e["k"] == "kaam" and e["f"] == f]
+        self.assertFalse([t for t in turns if a <= t < b])
+        self.assertTrue([t for t in turns if t >= b])
+
+    def test_it_strives_before_the_door(self):
+        (key, f, a, b), = gk_.dikhao(self.k, self.film)["koshish"]
+        self.assertEqual((key, f), ("e⁻@jaal", "f2"))
+        self.assertGreater(b - a, 1.5)
+
+    def test_a_name_for_several_shuts_them_all_and_says_so_once(self):
+        film = gf.banao(PARCHI, [line(1, "Lautne ka raasta band ho gaya.", ("band", "Lautne ka raasta", "khulna-band", None, None, "poora raasta band"))])
+        self.assertEqual([r[0] for r in film["kahani"].kram["band"]], ["f2", "f3"])
+        self.assertEqual(film["nazar"][-1]["nishan"], [["f2", "band", ""], ["f3", "band", "band"]])
+        self.assertEqual(film["kahani"].band(), ["f2", "f3"])
+        after = gf.banao(PARCHI, [line(2, "Isliye plate khaali reh jaati hai.", ("khaali", "Plate", "chamakna", None, None, "plate khaali"))], pehle=film["kahani"])      # the next shot finds it shut
+        self.assertEqual((after["baaki"], after["kahani"].band()), ([], ["f2", "f3"]))
+
+
 class OneEventALine(unittest.TestCase):
     """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
     LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),

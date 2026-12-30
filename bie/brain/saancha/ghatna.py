@@ -262,7 +262,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     """The diary of a world. ``ek_ek``: only one part is at work at any moment (an id: the first turn is that one's), so that an eye that sees it for the first time has one thing to follow; the model's own ``ek_ek`` where nothing is said. ``band``: a part that is shut, from ``band_se`` on (what it has begun it ends); ``kholo``: when it is opened again; ``haath``: {"t", "kya": "do" or "lo",
     "key", "kitne"}, or a list of such: things put there or taken from there by a hand from outside, one after another from that moment on; ``tez``: {part: its times are so many times as long}; ``chup``: how long nothing must happen for
     the world to be at rest. ``kram``: a world in which nobody works but when he is told to (``ghatna_kahani``): {part: [[when its turn begins, when it begins to give (None: not yet told)], ...], "khula":
-    [(from, till, how many times as long a turn takes)]: the stretches in which all work as they do by themselves}."""
+    [(from, till, how many times as long a turn takes)]: the stretches in which all work as they do by themselves, "band": [(part, from, till or None)]: who is shut then}."""
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     ek_ek = model.get("ek_ek", False) if ek_ek is None else ek_ek
     if band_se is None:
@@ -391,7 +391,8 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     drives = {f: h["id"] for h in parts for f in h.get("chalata") or []}
     limit, i, last, seen = tick(T or SABSE), 0, 0, 0
     golgol = {h["id"] for h in parts if h.get("gaadi") and not h["gaadi"]["rukti"]}
-    shut = lambda f, i: f == band and i * DT >= band_se and (kholo is None or i * DT < kholo)
+    roke = [(f, tick(a), limit + 1 if b is None else tick(b)) for f, a, b in (kram or {}).get("band", [])]      # a told world may shut any part, for as long as the voice speaks of it
+    shut = lambda f, i: f == band and i * DT >= band_se and (kholo is None or i * DT < kholo) or any(f == g and a <= i < b for g, a, b in roke)
 
     rukna = []
     while i <= limit:
@@ -530,7 +531,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
             break
         i += 1
         if not moved:                                                # nothing can change before the next thing falls due: go there at once
-            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *[h[0] for h in chhua], *rukna]
+            due = [last + tick(chup) + 1, tick(band_se + chup) + 1, limit, *[r[0] for r in flying], *[r[0] for r in coming], *([tick(band_se)] if band else []), *([tick(kholo)] if kholo is not None else []), *[h[0] for h in chhua], *rukna, *[x for r in roke for x in r[1:]]]
             for now in busy.values():
                 due += [r[0] + now["der"] for r in now["haath"]] + [now["till"] + now["der"]] if "jama" not in now else []
             due += [c["till"] for rows in cars.values() for c in rows if "jama" not in c] + [t for row in lines.values() for t in row["khaali"].values()]
