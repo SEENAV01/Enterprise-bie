@@ -438,6 +438,22 @@ class HeSaysHowItIs(unittest.TestCase):
         self.assertIn("a blind choice wins 50%", said(lambda p: p["chunav"]["chunna"][0]["vikalp"].pop(2), "cell"))
         self.assertIn("no wrong idea is a choice", said(lambda p: p.update(soch=[{"id": "x", "badlo": {"v": 3}, "kahe": p["soch"][0]["kahe"]}])))
 
+    def test_what_is_only_the_shown_number_in_other_words_is_no_question(self):
+        # job bi7-a (30 December 2026): "Regeneration is shut" on the card, and "is it made again?" to be answered
+        slip = copy.deepcopy(CHUNO["cell"])
+        slip["maan"]["nal"] = {"kya": {"en": "tap", "hi": "nal"}, "ikai": "", "shuru": -1, "badle": [-1, 1, 1], "shabd": {"1": {"en": "in", "hi": "andar"}, "-1": {"en": "out", "hi": "bahar"}, "0": {"en": "shut", "hi": "band"}}}
+        slip["chunav"].update(maan={"disha": "nal"}, kahe={"en": "The tap runs {nal}.", "hi": "Nal {nal} chalta hai."})
+        slip["theek"] = ["1"]
+        slip["soch"] = [{"id": "ulta", "badlo": {"disha": "0 - nal"}, "jab": "abs(nal)", "kahe": {"en": "You took it the other way round.", "hi": "Tumne ulta maana."}}]
+        self.assertIn("is the number he is shown as nal: he copies it", " ".join(kp.banao(slip)[1]))
+        self.assertNotIn("he copies it", " ".join(kp.banao(CHUNO["cell"])[1]))
+
+    def test_a_unit_that_was_not_said_is_not_made_up(self):
+        slip = copy.deepcopy(CHUNO["cell"])
+        slip["chunav"]["cheezein"][2]["maan"].pop("ikai")                         # the card's own unit is the joule
+        form = kp.banao(slip)[0]
+        self.assertEqual(next(x for k in form["kadam"] for x in k["cheezein"] if x["naam"] == "Paani")["maan"]["ikai"], "")
+
     def test_two_ideas_that_choose_alike_are_held_against_no_one(self):
         form, k = self.made(CHUNO["gend"])
         maan = kd.maan_of(form, k, {"upar": -1, "phenka": 1})

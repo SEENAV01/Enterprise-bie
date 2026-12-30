@@ -205,7 +205,9 @@ def khiladi(d: dict, k: dict, pool: list) -> dict:
     same = max((sum(list(v) == q["sahi"] for q in pool) for v in every), default=0) / n
     place = max((sum([o[i] for o, i in zip(q["kram"], v)] == q["sahi"] for q in pool) for v in every), default=0) / n
     ideas = {s["id"]: {"aaya": sum(s["id"] in q["soch"] for q in pool), "jeeta": sum(q["soch"].get(s["id"]) == q["sahi"] for q in pool)} for s in k.get("soch") or []}
-    return {"sthitiyan": len(pool), "andha": 1 / many, "yaad": same, "jagah": place, "soch": ideas, "sahi": 1.0 if pool else 0.0}
+    told = [m for m, spec in kd.ank_of(d, k)[0].items() if len(kd._values(spec)) > 1 and m not in {c["naam"] for c in k["chunav"]}]
+    copied = {c["naam"]: next((m for m in told if pool and all(_same(q["maan"][m], q["maan"][c["naam"]]) for q in pool)), None) for c in k["chunav"]}      # he is shown "regeneration: shut" and is to say "it is not made again": he turns the words round and thinks nothing
+    return {"sthitiyan": len(pool), "nakal": {c: m for c, m in copied.items() if m}, "andha": 1 / many, "yaad": same, "jagah": place, "soch": ideas, "sahi": 1.0 if pool else 0.0}
 
 
 def khiladi_problems(r: dict) -> list:
@@ -217,6 +219,7 @@ def khiladi_problems(r: dict) -> list:
         out.append(f"a blind choice wins {r['andha']:.0%}: give more options, or one more choice")
     if r["sthitiyan"] >= KAM and r["yaad"] > 0.7:
         out.append(f"the same choice is right in {r['yaad']:.0%} of the situations, so it is remembered and not thought: let a number with badle change which one is true (for a sign: which way is plus)")
+    out += [f"what he is to say of {c} is the number he is shown as {m}: he copies it. Let it follow from more than that one number, or ask for what comes of it" for c, m in (r.get("nakal") or {}).items()]
     out += [f"the wrong idea {n} is met in no situation" for n, x in r["soch"].items() if not x["aaya"]]
     return out
 

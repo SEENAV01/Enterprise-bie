@@ -9331,6 +9331,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Built:** the form's step asks its writer once for a whole heading for the words the list lacks and for the English of the lines (`shabd.json`); a film takes both. A film whose every line stands on its game's world, with its words known, asks nobody for anything (its plan step is gone). Where a picture is still to be asked for the plan stays, with the voices there already.
 - **Not yet:** measured on the studio machine; the words a heading is told are not yet put back into the list by themselves; for the whole of Chapter 11, 1,898 different words are still unknown to it.
 
+## 31 December 2026, 00:50 · The first game of the Calvin cycle's round, and a child who only turns the words round (job bi7-a)
+
+- **What came:** of three points of 11.7.2 BIE's writer made one game, with two bars: "Regeneration is shut. What happens to RuBP?", and the right choice was "it is not made again". BIE's checks had passed it.
+- **Looked at by Claude, two faults of the code:** the question is answered by the card itself (in every situation the choice is the very number that is shown, in other words); and the bars stood under "(J)", the card's own unit, since the slip had said none.
+- **Closed for every such game:** a step in which what is to be said always equals a number the child is shown is sent back; a unit nobody said is not shown. BIE's two passed games of this kind (11.6.2, points 5 and 7) still pass. The rule is the one taken from Kaam 27: who only reads the screen must not get it.
+- **And the order to the writer:** what comes of it when a step of a round stops is a chain's question, never two bars. The three points are written again after this is merged.
+
 ## 31 December 2026, 00:05 · Who comes next, by code; and how long a chapter really takes (`sutradhar`)
 
 - **The problem.** Every job of the studio was written by hand: which script is the newest, which form came of it, whether its worlds want a picture, which run the film is to read. Navin, 3 December: "one button ko kitab dun to kaam lagatar hota hi rahe" (register 3.6).
