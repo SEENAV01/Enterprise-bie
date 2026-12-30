@@ -320,7 +320,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
         """Is this one ahead of its share of what another takes there too, and that one waits for nothing but it? Then it leaves it, as long as new ones come."""
         for k, others in h["baant"].items():
             for g in (by[n] for n in others):
-                if bari[h["id"]] * g["baari"] > bari[g["id"]] * h["baari"] and g["id"] not in busy and not shut(g["id"], i) and khula(g) and i - nayi.get(k, 0) < tick(BAARI) \
+                if (bari[h["id"]] + 1) * g["baari"] > (bari[g["id"]] + 1) * h["baari"] and g["id"] not in busy and not shut(g["id"], i) and khula(g) and i - nayi.get(k, 0) < tick(BAARI) \
                         and all(len(slots.get(q, {})) >= n for q, n in g["leta"].items() if q != k) and all(free(q) is None or free(q) + (g["leta"].get(q) or 0) >= 1 for q in g["deta"]):
                     return nayi.get(k, 0) + tick(BAARI)
         return None

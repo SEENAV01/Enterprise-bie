@@ -9289,3 +9289,19 @@ Learned: a sentence that says that something moves must be checked against the p
 - **New check for every chain:** a part that does not work once in the whole world sends the slip back, with who takes its share. Nothing is shut before a round has been seen whole.
 - **Guard:** the 12 slips that can be made into games (BIE's own and the samples Navin has seen) give the same game to the last byte as before.
 - **Limits:** where a thing can be shared in more than one way (two buyers at one shop) who comes first is still served first; carts are left out. A cycle in balance has no fair "goes on or stops?" ask, for in the end all stop: the game has the search for the shut part. Kept for later: "where will it gather, and what will run out?", the experiment by which the cycle was found. No cycle has been written by BIE's own writer yet.
+
+## 30 December 2026, 11:20 · A cycle's own ask: where does it gather, and what runs out? (`ghatna_jama`)
+
+- **Problem:** in a cycle every part lives on the next, so with any one shut all the others stop in the end: "who goes on, who stops?" is no fair ask, and the game was left with the search for the shut part alone.
+- **Idea, and from where:** what parts one shut world from another is what piles up and what is used up. The cycle of this very chapter was found so (the light is put out: one substance grows, another vanishes). Known method, used for a game.
+- **What it does:** one part is shut; the child touches the place where it will gather and the place that will be empty, and only then the world runs, with the count of every place standing at it; then why, as a string of events, for the place he was wrong about. What is right is asked of the diary: more than ever while nothing was shut, or empty where it is not so by day; the ask is dropped when it hangs on the times code has chosen (each part nearly twice as fast and as slow), or when who touches any two places would be right more than once in four. Understanding is marked only for the first try (Kaam 22's lesson).
+- **Tried on:** our own garden (tests) and our own Calvin cycle: reduction shut, PGA gathers, RuBP and triose run out. IMPLEMENTED; no cycle of BIE's own writer has used it yet, and Navin has not seen it.
+- **Kept for later:** the same ask with a supply shut (no CO₂, no light), which the slip cannot say yet.
+
+## 30 December 2026, 11:30 · How much may leave, so that it goes on? (`ghatna_barabar`)
+
+- **Who asked for it:** BIE's own writer, by himself: its form of 11.7.2 (job bi4-a, the same morning, 14 minutes, ₹0) has at k6 "18 carbon ke chhe triose mein se kitne wapas RuBP banane jaayenge?" and at k1 "regeneration ko aadha kar do to RuBP ka kya hoga?". It stands on Navin's list ("na ghate, na badhe"), and Astra's Kaam 22 built one such game with its rules inside the engine.
+- **What it does:** in a cycle that gives something away, the child says how many of what one round makes go out. The world runs with just that share: too many, and the cycle dies after so many rounds; none, and what is over fills the seats till it jams; one number keeps it going. Code finds the branch and the number in the slip itself; nobody writes them.
+- **Measured on our own Calvin cycle** (six trioses a round): 0 out: jams after 20 rounds; 1: goes on for as long as it is run (400 s); 2, 3, 4, 5, 6 out: dies after 6, 3, 2, 2 and 2 rounds. The book's number, one of six, comes out of the run and was given nowhere.
+- **Guard:** the ask is made only when the diary bears out what the numbers of the slip say, for every number he can choose.
+- IMPLEMENTED, like the ask before it: BIE's own slip of 11.7.2 is to come after the merge.
