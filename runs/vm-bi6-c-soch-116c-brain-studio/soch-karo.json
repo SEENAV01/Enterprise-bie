@@ -1,0 +1,225 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.6",
+ "films": {
+  "h11-6c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Redox scale": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Redox axis",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "ank": 0,
+         "khadi": 1,
+         "naam": "redox potential scale",
+         "zameen": 1,
+         "chaudai": 35,
+         "kadam": 2,
+         "naam_neeche": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 36.0,
+        "y": 44.0
+       },
+       {
+        "naam": "PS II ka acceptor",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 5,
+         "naam": "PS II acceptor",
+         "ank": 0.0,
+         "dikhe": 0,
+         "lamba": 2.4,
+         "naam_hat": 0
+        },
+        "par": "Redox axis"
+       },
+       {
+        "naam": "PS I ka acceptor",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 8,
+         "naam": "PS I acceptor",
+         "ank": 0.0,
+         "dikhe": 0,
+         "lamba": 2.4,
+         "naam_hat": 0
+        },
+        "par": "Redox axis"
+       },
+       {
+        "naam": "Electron",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 8,
+         "naam": "e⁻",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Redox axis"
+       },
+       {
+        "naam": "Aage ka teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 2,
+         "naam": "aasaani se aage",
+         "ank": 0,
+         "se_par": 8,
+         "ikai": "",
+         "disha": 90,
+         "sire_par": 1,
+         "per": 2.916667,
+         "dikhe": 0,
+         "hat_x": 26.62
+        },
+        "par": "Redox axis"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "8": [
+      {
+       "badlo": "Redox axis",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "redox potential scale"
+      },
+      {
+       "badlo": "PS II ka acceptor",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "PS II wala"
+      },
+      {
+       "badlo": "PS I ka acceptor",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "usse bhi upar"
+      },
+      {
+       "likho": "redox potential scale",
+       "par": "PS II ka acceptor",
+       "shabd": "redox potential scale"
+      }
+     ],
+     "9": [
+      {
+       "likho": "greater redox potential wala acceptor",
+       "par": "PS I ka acceptor",
+       "shabd": "naam se nahi"
+      }
+     ],
+     "10": [
+      {
+       "badlo": "PS I ka acceptor",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "scale par upar"
+      },
+      {
+       "badlo": "Redox axis",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "zyada negative"
+      },
+      {
+       "likho": "✕ greater = bada number ✕",
+       "par": "PS I ka acceptor",
+       "shabd": "bada number nahi"
+      },
+      {
+       "likho": "greater = scale par upar",
+       "par": "PS I ka acceptor",
+       "shabd": "scale par upar"
+      },
+      {
+       "likho": "zyada negative",
+       "par": "PS II ka acceptor",
+       "shabd": "zyada negative"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "PS I ka acceptor",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Redox axis",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "PS I ka acceptor",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "scale par upar"
+      },
+      {
+       "badlo": "Electron",
+       "maan": {
+        "dikhe": 1,
+        "ank_neeche": 1,
+        "naam_kahan": 4
+       },
+       "shabd": "zyada energy"
+      },
+      {
+       "likho": "zyada energy",
+       "par": "Electron",
+       "shabd": "zyada energy"
+      }
+     ],
+     "12": [
+      {
+       "badlo": "PS I ka acceptor",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "chamke": "Electron",
+       "shabd": "yahin se"
+      },
+      {
+       "badlo": "Aage ka teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "aasaani se aage"
+      }
+     ]
+    }
+   },
+   "bane": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baaki": {},
+   "naapne": 5
+  }
+ }
+}

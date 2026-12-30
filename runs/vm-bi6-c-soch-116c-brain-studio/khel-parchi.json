@@ -1,0 +1,187 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS I ki khaali jagah kaun bharta hai",
+   "drishya": "a thylakoid membrane seen from the side as a clean cut-away, left to right: a band holding electrons come from PS II, the cytochrome complex, the watery lumen below where PC swims, and PS I with red light falling on it",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "photon": {
+     "nishan": "",
+     "rang": "red",
+     "naam": "roshni",
+     "ling": "f"
+    }
+   },
+   "jagah": {
+    "aate": {
+     "naam": "PS II se aaye electron",
+     "kahan": "Membrane ki patti",
+     "roop": "a band in the membrane holding the electrons that came from PS II",
+     "hai": {
+      "e⁻": 8
+     },
+     "seat": {
+      "e⁻": 8
+     },
+     "ling": "f"
+    },
+    "cyt": {
+     "naam": "Seat ek",
+     "kahan": "Seat ek",
+     "roop": "a small pocket on the lumen side of the cytochrome complex",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true,
+     "ling": "f"
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the watery space inside the thylakoid, below the membrane"
+    },
+    "roshni": {
+     "nm": 700,
+     "hai": {
+      "photon": 20
+     }
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "the reaction centre pigment in the middle of PS I",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 1
+     }
+    },
+    "a0": {
+     "naam": "Acceptor",
+     "kahan": "Acceptor",
+     "roop": "the acceptor molecule sitting inside PS I, above P700",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     }
+    },
+    "aage": {
+     "naam": "Aage",
+     "hai": {
+      "e⁻": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Cytochrome",
+     "kahan": "Cytochrome",
+     "roop": "one protein complex standing across the membrane",
+     "leta": {
+      "e⁻@aate": 1
+     },
+     "deta": {
+      "e⁻@cyt": 1
+     },
+     "srot": "11.6-k5 line 2"
+    },
+    {
+     "naam": "PC",
+     "chalta": {
+      "jagah": "lumen",
+      "roop": "protein",
+      "rang": "blue"
+     },
+     "leta": {
+      "e⁻@cyt": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k5 line 25"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "one large protein complex in the membrane with its own acceptor inside it",
+     "bina": [
+      "roshni"
+     ],
+     "nm": 700,
+     "leta": {
+      "photon@roshni": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@a0": 1
+     },
+     "srot": "11.6-k5 line 5"
+    },
+    {
+     "naam": "Aage ka carrier",
+     "kahan": "Aage ka carrier",
+     "roop": "a small protein on the stroma side of PS I",
+     "leta": {
+      "e⁻@a0": 1
+     },
+     "deta": {
+      "e⁻@aage": 1
+     },
+     "srot": "11.6-k5 line 12"
+    }
+   ],
+   "samooh": {
+    "kadi": {
+     "naam": "Kadi",
+     "hisse": [
+      "Cytochrome",
+      "PC"
+     ]
+    }
+   },
+   "star": {
+    "naam": "redox potential scale",
+    "of": "e⁻",
+    "upar": "zyada energy",
+    "neeche": "kam energy",
+    "upar_bhi": "redox potential zyada negative",
+    "neeche_bhi": "redox potential kam negative",
+    "kahan": {
+     "aate": 3,
+     "cyt": 2,
+     "p700": 1,
+     "p700*": 6,
+     "a0": 5
+    },
+    "girta": true,
+    "srot": "11.6-k5 line 8"
+   },
+   "sach": [
+    {
+     "kya": "e⁻@aate",
+     "hota": "ghatta",
+     "srot": "11.6-k5 line 25"
+    },
+    {
+     "kya": "e⁻@aage",
+     "hota": "badhta",
+     "srot": "11.6-k5 line 12"
+    }
+   ]
+  }
+ ],
+ "bane": [],
+ "problems": [
+  "khel-h11-6c.json 11.6-k5: fewer than two fair asks: with any part shut all the others fare alike, or no two shut worlds can be told apart"
+ ]
+}

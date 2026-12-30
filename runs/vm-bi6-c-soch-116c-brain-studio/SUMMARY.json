@@ -1,0 +1,179 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 6,
+   "usage": {
+    "input_tokens": 228995,
+    "output_tokens": 21529
+   },
+   "minutes": 2.9,
+   "problems": 13,
+   "reply": "DONE"
+  },
+  {
+   "round": 1,
+   "turns": 8,
+   "usage": {
+    "input_tokens": 184240,
+    "output_tokens": 3336
+   },
+   "minutes": 0.4,
+   "problems": 2,
+   "reply": "DONE"
+  },
+  {
+   "round": 2,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 196563,
+    "output_tokens": 539
+   },
+   "minutes": 0.1,
+   "problems": 0,
+   "reply": "DONE"
+  },
+  {
+   "round": 3,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 205827,
+    "output_tokens": 1011
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": "appear instead of moving the electron because on this scale, moving up means more energy. An electron moving along the axis would look as if it gained energy while being passed on. The line does not say who the electron goes to, so the arrow's end stays empty. BIE has not re-checked this change yet."
+  }
+ ],
+ "film": "h11-6c,khel,k5",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "soch": {
+  "h11-6c": {
+   "lines": 30,
+   "ankahi": 18,
+   "pal": 67,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 1,
+   "notes": 4
+  }
+ },
+ "karo": {
+  "h11-6c": {
+   "naapne": 5,
+   "bane": 5,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 30,
+  "happening": 20,
+  "happening_percent": 66.7,
+  "still": 10,
+  "trips": 17,
+  "changes": 3,
+  "worlds": 4,
+  "worlds_flowing": 1,
+  "asks": 2,
+  "asks_by_action": 2,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 10,
+   "chamakna": 4,
+   "dikhna": 4,
+   "bas dikhana": 3,
+   "ginna": 3,
+   "bharna-khaali": 2,
+   "le jaana": 2,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 4,
+ "lines": 30,
+ "films": [
+  "h11-6c"
+ ],
+ "khel": {
+  "dhaara": 0,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 1,
+  "bane": 0,
+  "nahi": {},
+  "kadam": 0,
+  "problems": [
+   "khel-h11-6c.json 11.6-k5: fewer than two fair asks: with any part shut all the others fare alike, or no two shut worlds can be told apart"
+  ],
+  "steps": [
+   {
+    "round": 0,
+    "usage": {
+     "input_tokens": 206825,
+     "output_tokens": 5524
+    },
+    "bane": 0,
+    "problems": 2,
+    "why": [
+     "khel-h11-6c.json 11.6-k5: ruke 1: '11.6-k5 line 26' says nothing of it: 'Wahi electron P700 ki khaali jagah bhar deta hai.'",
+     "khel-h11-6c.json 11.6-k5: jagah aate: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula; jagah lumen: e⁻ is never loose in an open place, it is on something: let what brings it be taken and give it (with what else it gives), or give what holds it a seat; where they are loose in truth (a metal), say so in khula"
+    ]
+   },
+   {
+    "round": 1,
+    "usage": {
+     "input_tokens": 115642,
+     "output_tokens": 1042
+    },
+    "bane": 0,
+    "problems": 1,
+    "why": [
+     "khel-h11-6c.json 11.6-k5: 2 parts that can be shut; a choice needs three"
+    ]
+   },
+   {
+    "round": 2,
+    "usage": {
+     "input_tokens": 125280,
+     "output_tokens": 608
+    },
+    "bane": 0,
+    "problems": 1,
+    "why": [
+     "khel-h11-6c.json 11.6-k5: fewer than two fair asks: with any part shut all the others fare alike, or no two shut worlds can be told apart"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1263372,
+  "output_tokens": 33589
+ },
+ "minutes": 4.9,
+ "kachcha": {
+  "h11-6c": [
+   5,
+   5
+  ]
+ }
+}
