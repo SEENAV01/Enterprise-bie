@@ -72,6 +72,7 @@ CHALNA = {"aana-jaana", "le jaana", "judna"}
 KARTE = ("safar", "haal", "josh", "urja", "chale", "atka")      # the asks that make something happen
 STAR = re.compile(r"\b(?:scale|graph|level|star|paimana)\b")
 ATAK = re.compile(r"\b(?:atak\w*|takra\w*|koshish|laut\w*|thehr\w*|ruk(?:e|ta|ti|te)?|ruk (?:jaa?\w*|ga\w*))\b")      # it would go on, and does not get through
+NISHAAN = re.compile(r"\bnishaa?n\w*\b")                        # a mark: on the scale, when the scale has just been looked at
 ENERGY = re.compile(r"\b(?:energy|urja|potential|voltage|keemat|qeemat|dabav|pressure)\b")
 JOSH = re.compile(r"\b(?:excit\w*|uttejit|josh\w*|energy (?:le|li|pa|pee)\w*)\b")
 
@@ -83,6 +84,7 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
     khol = lambda ids: list(dict.fromkeys(q for i in ids or [] for q in naam.samooh.get(i, [i])))
     star = p.get("star") or {}
     levels = {k.rstrip("*"): None for k in star.get("kahan") or {}}
+    khuli, jagah_ka = None, {f: "@" + _todo(next(k for k in next(h for h in model["hisse"] if h["id"] == f)["leta"] if _todo(k)[0] not in light))[1] for f in lit}      # khuli: the line that looked at the scale last
     called = {k: set(_shabd(p["jagah"][k].get("naam") if k in p["jagah"] else k)) for k in levels}
     shut = list(shut or [])
     for ask in asks:
@@ -102,6 +104,9 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
             ask["kya"] = "dekho"
         elif ask["kya"] == "safar" and not ask.get("tak") and (f := next((f for f in lit for k in next(h for h in model["hisse"] if h["id"] == f)["leta"] if "@" + _todo(k)[1] in (ask.get("se") or []) and _todo(k)[0] == ask["cheez"]), None)):
             ask.update({"kya": "josh", "hissa": f})
+        elif lit and ask["kya"] == "dekho" and ask.get("kriya") == "roop badalna" and JOSH.search(f"{said} {see}") and any(i[0] == "=" for i in ask["dekho"]):      # "the electron changes: it is excited": the one that this line names, or whose turn it is
+            f = next((f for f, at in jagah_ka.items() if set(_shabd(p["jagah"][at[1:]].get("naam"))) <= set(line.split())), next((q["hissa"] for q in reversed(out) if q["kya"] == "urja"), next(iter(lit))))
+            ask.update({"kya": "josh", "hissa": f, "dekho": [f, jagah_ka[f]]})
         elif lit and ask["kya"] == "dekho" and ROSHNI.search(str(ask.get("naam") or "")):      # it falls on the part it is said of
             who = [i for i in ask["dekho"] if i in lit] or [f for f, k in lit.items() if any("@" + _todo(x)[1] in ask["dekho"] for x in k)]
             on = [f for f in lit for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] not in light and "@" + _todo(k)[1] in ask["dekho"]]      # "its energy reaches P700": it comes to the very seat
@@ -111,7 +116,8 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
                 ask.update({"kya": "roshni", "hisse": who, "dekho": who})
         elif ask["kya"] == "dekho" and ask.get("kriya") in CHALNA and (f := next((i for i in ask["dekho"] if how.get(i) == "chalta" and set(naam.kaun(ask.get("naam"))) & {i}), None)):
             ask.update({"kya": "chale", "hissa": f})                 # a carrier is said to go: it goes with what it carries
-        if star and ask["kya"] in ("dekho", "nahi") and ("%star" in ask["dekho"] or STAR.search(see) or ENERGY.search(said)):
+        if star and ask["kya"] in ("dekho", "nahi") and ("%star" in ask["dekho"] or STAR.search(see) or ENERGY.search(said) or khuli is not None and ask["n"] - khuli <= 1 and NISHAAN.search(see)):
+            khuli = ask["n"]
             here = set(line.split())
             ask.update({"kya": "star", "kis": [k for k, w in called.items() if w and w <= here] or [i[1:] for i in ask["dekho"] if i[0] == "@" and i[1:] in levels]})
             ask.pop("kami", None)
@@ -269,6 +275,7 @@ class Kahani:
         self.hua = list(pehle.hua) if pehle else []                  # the numbers of the things whose journeys were told last
         self.pehle_ke = len(self.ghatna)
         self.koshish = list(pehle.koshish) if pehle else []           # [[a place's key, the part before which it is held up, from, till]]
+        self.peechha = None                                          # the thing that is followed while all are at work
         self.chalti = None                                           # the ask in whose stretch all work by themselves, while nothing has been told singly since
         self.banao(bool(pehle))
 
@@ -580,17 +587,26 @@ class Kahani:
         since, till, x = self.kram["khula"][-1]
         kram = {**self.kram, "khula": [*self.kram["khula"][:-1], (since, round(end, 2), x)]}
         run = ghatna.chalao(self.model, kram=kram, T=end + 0.5)
-        best = None
+        best, chala = None, None                                     # chala: one that sets out on this word and is not there yet when the line ends: the next line may follow it on
         for n, rows in padaav(run).items():
             if run.nag[n] != ask["cheez"]:
                 continue
+            for where, _, till in rows:
+                if where in a and abs(till - s - ask["kab"]) < 2.5 and (chala is None or abs(till - s - ask["kab"]) < abs(chala[0] - s - ask["kab"])):
+                    chala = (till, end, n)
             for j, (where, came, _) in enumerate(rows):
                 if where in b and s + ask["kab"] < came <= end:
                     i0 = next((m for m in range(j - 1, -1, -1) if rows[m][0] in a), None)
-                    if i0 is not None and (best is None or abs(rows[i0][2] - s - ask["kab"]) < abs(best[0] - s - ask["kab"])):
+                    if i0 is not None and n == self.peechha:         # the one that the line before this has set out with
+                        best = (s + ask["kab"], came, n)
+                        break
+                    if i0 is not None and (best is None or best[2] != self.peechha) and (best is None or abs(rows[i0][2] - s - ask["kab"]) < abs(best[0] - s - ask["kab"])):
                         best = (rows[i0][2], came, n)
         if best is None or best[0] < s + ask["kab"] - 2.5:           # none that sets out about now comes there in time
-            return False
+            if chala is None:
+                return False
+            best = chala
+        self.peechha = best[2]
         self.kram, self.khali = kram, end + 0.3
         for g in self.ghatna:
             if g["kya"] == "sab" and g["ask"] == self.chalti:

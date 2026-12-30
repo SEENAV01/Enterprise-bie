@@ -211,6 +211,16 @@ class TheWriterIsToldOfIt(unittest.TestCase):
         self.assertIn("Daakiya", words)
         self.assertIn("places khet (a field), shed (", words)      # of a living world only what BIE keeps
 
+    def test_he_is_given_the_names_his_film_speaks_of(self):
+        thought = {"h9-1": {"lines": [{"n": 1, "pal": [{"shabd": "chitthi", "cheez": "Chitthi", "kriya": "aana-jaana", "se": "Haath", "tak": "Laal dabba"}]}, {"n": 3, "pal": [{"shabd": "ghar", "cheez": "Postman", "kriya": "dikhna", "se": "Gali"}]}]}}
+        films = stage.film_lines(thought, {"h9-1": ["9.1-k1", "9.1-k1", "9.1-k2"]}, {"h9-1": self.LINES[:3]})
+        self.assertEqual([(x["n"], bool(x["pal"])) for x in films["9.1-k1"]], [(1, True), (2, False)])
+        self.assertEqual([(x["n"], x["bol"]) for x in films["9.1-k2"]], [(1, self.LINES[2])])      # numbered within the point, as his witnesses are
+        self.assertEqual((stage.film_naam(films["9.1-k1"]), stage.film_naam(films["9.1-k2"])), (["Chitthi", "Haath", "Laal dabba"], ["Postman"]))
+        words = stage.task({"h9-1": [("9.1-k1", self.LINES[:2], {})]}, "9.1", Path("w"), None, films)
+        self.assertIn("film speaks of: Chitthi, Haath, Laal dabba", words)
+        self.assertNotIn("film speaks of: Chitthi", stage.task({"h9-1": [("9.1-k1", self.LINES[:2], {})]}, "9.1", Path("w"), None))
+
     def test_a_chain_is_mended_counted_and_kept_for_its_picture(self):
         slip = json.loads((ROOT / "bie/brain/khel/dhaara_namuna.json").read_text(encoding="utf-8"))
         slip["point"], asked = "9.1-k1", []

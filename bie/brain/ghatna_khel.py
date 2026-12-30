@@ -41,6 +41,10 @@ class KhelError(ValueError):
     """No fair game can be made of this, and why."""
 
 
+class NahiKhel(KhelError):
+    """The world stands, and there is no fair game in it: a film can still be told on it (30 December 2026)."""
+
+
 SAADA = str.maketrans("⁺⁻₀₁₂₃₄₅₆₇₈₉", "+-0123456789")
 
 
@@ -557,7 +561,7 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
     never = {h["naam"] for h in p["hisse"] if h.get("band_nahi")}
     parts = [f for f in sab if next(h["naam"] for h in model["hisse"] if h["id"] == f) not in never]
     if len(parts) < 3:
-        raise KhelError(f"{len(parts)} parts that can be shut; a choice needs three")
+        raise NahiKhel(f"{len(parts)} parts that can be shut; a choice needs three")
     runs, ruka, se, loose, whole = {}, {}, {}, [], None
     for f in parts:
         try:
@@ -613,7 +617,7 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
         if way[1]:
             kadam.insert(1, way[1])
     if len([k for k in kadam if k["kism"] not in ("haath", "raaste")]) < 3:
-        raise KhelError("fewer than two fair asks: " + ("; ".join(loose[:2]) or "with any part shut all the others fare alike, or no two shut worlds can be told apart"))
+        raise NahiKhel("fewer than two fair asks: " + ("; ".join(loose[:2]) or "with any part shut all the others fare alike, or no two shut worlds can be told apart"))
     for k in [k for k in kadam[1:] if k["kism"] != "raaste"]:
         k.update({x: ways[k["band"]][x] for x in (("haal", "ruka", "se", "wajah", "kahani") if k["kism"] != "haath" else ("ruka", "se"))})
     if any(k["kism"] == "pakdo" for k in kadam):                      # for him who was wrong: the same thought in another situation, to be answered anew
@@ -1268,7 +1272,10 @@ PAAS = 6.0                                      # of the picture's hundred: a pa
 def tasveer_jaanch(p: dict, world: dict | None = None) -> list:
     """Will this picture carry the slip's game? What is said here goes to the picture maker as it is."""
     try:
-        game = banao(p)
+        try:
+            game = banao(p)
+        except NahiKhel:                                             # a film's world, with no fair game in it: the picture is not at fault
+            game = duniya(p)
         manch(game, world)
     except KhelError as exc:
         return [str(exc)]
