@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 02:35 · The forty seconds of film V2 on which little stirred
+
+- **Seen by Claude in bi6-g's film, with the sound off:** lines 8 to 12 (46 to 85 s) say what "greater redox potential" means. The words were right and the picture stood: a thin yellow mark on the axis, two words lit. A learner without the voice saw nothing of "more energy", and nothing of why the electron goes on easily from there.
+- **Changed, for every told world with a scale:** the two acceptors are held against each other again while "higher" is explained; "more energy" is a column under each height, tall and strong for the one, lower and pale for the other; "easily on from here" leads down from its bar on the scale, as the arrow does in the world (NIYAM TG-81). That arrow bowed thirteen units to the side however short its way was, and over a short way it was a hook that pointed to nobody: it bows by its length now.
+- **A chain's world is one shot** (TG-82): the first fourteen lines were cut into twelve and two for their length, and a ghost of the second view lay over the first at the cut.
+- **A fault of our own code stops the film before anybody is asked** (`dhaara_shot.APNI_GALTI`): in the rehearsal of this very change two functions had one name; the world was quietly left out, and the molecules' lines were built on the roller coaster's picture. In a job a painter and a maker would have been asked for all of it. A slip that its game refuses is another matter: its lines still keep their own pictures.
+- **Status:** IMPLEMENTED with tests; rehearsed on bi6-g's own files, looked at picture by picture. The next film job shows it.
+
 ## 31 December 2026, 02:15 · A page on which nothing moves does no work
 
 - **Seen first in Astra's Kaam 27 and 29** (a demo at 13.9 pictures a second that drew without end), then looked for in our own pages, and it was there too: BIE's film, its notes and its game drew their world again at every tick, though nothing in it moved.
