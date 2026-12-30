@@ -1,0 +1,62 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tasveer",
+ "status": "needs_fix",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203410,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203410,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "films": [
+  "h11-6a",
+  "h11-6b",
+  "h11-6c",
+  "h11-6d",
+  "h11-6e",
+  "h11-6f"
+ ],
+ "orders": [
+  {
+   "id": "dhaara-1",
+   "baar": 1,
+   "not_seen": [],
+   "kept": true
+  },
+  {
+   "id": "dhaara-1",
+   "baar": 2,
+   "not_seen": []
+  }
+ ],
+ "slips": 1,
+ "bane": 0,
+ "pictures": 1,
+ "problems": [
+  "dhaara-1: 'NADP reductase' does not touch 'Stroma', from or to which it carries"
+ ],
+ "model": "gpt-6.1-sol",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "minutes": 2.8
+}
