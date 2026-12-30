@@ -166,6 +166,24 @@ class InTheFilmPlayer(unittest.TestCase):
         self.assertNotIn("window.GHATNA_FILM = (g, F, PACK)", self.sf.html(plain, template))
 
 
+class TheWorldSaysWhetherItMoves(unittest.TestCase):
+    """A picture on a canvas tells an eye that reads the page nothing: the world itself says whether anything went somewhere (tools/film_look.py)."""
+    def test_a_thing_on_its_way_is_movement_and_a_shimmer_is_none(self):
+        from tests.test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA, node
+        lines = [line(1, "Nala pahaad se paani lekar kuaan bharta hai.", ("kuaan", "paani", "aana-jaana", "Pahaad", "Kuaan", "paani aaye"), point="rahat")]
+        film = gf.banao(RAHAT, lines)
+        with tempfile.TemporaryDirectory() as tmp:
+            gf.page(RAHAT, film, dict(RAHAT_NAKSHA), "data:image/gif;base64,", Path(tmp) / "f.html")
+            text = (Path(tmp) / "f.html").read_text(encoding="utf-8")
+        js = "vm.runInContext(fs.readFileSync(" + json.dumps(str(gk.KHEL / "ghatna_film.js")) + ",'utf8'),w);" + """const G=w.GHATNA_FILM(pack.khel[0],pack.film,pack);G.M.taiyaar.then(()=>{
+const pic=(f,now)=>{sab=[];G.paint(ctx,1280,720,1,f,now,600,null);return sab.join('|')};
+pic(1,1);G.badla(1);const thehra=[pic(1,1),pic(1,2.5)],kuchh_nahi=G.badla(1);pic(4,4);const chala=G.badla(4);console.log(JSON.stringify([thehra[0]===thehra[1],kuchh_nahi,chala]))});"""
+        got = node(text, js)
+        if got is None:
+            self.skipTest("no node here")
+        self.assertEqual(got, [False, 0, 1])                             # it jostles where it stands, which is no going; then something goes
+
+
 class ALivingWorld(unittest.TestCase):
     def test_the_same_code_films_carts_and_a_mill(self):
         from tests.test_ghatna_khel import ANAJ

@@ -590,13 +590,18 @@ def secant_row(head: str, row: str, model: dict | None) -> str:
     return min(wrong, key=len) if wrong else ""
 
 
+# worlds that show their own lines by code, so that no picture is planned, mapped or asked of for them: the photo-look manch (manch.py) and a chain's own world, the one its
+# game is played on (dhaara_shot.py)
+APNI = ("Manch: ", "Dhaara: ")
+
+
 def measuring(chhaya: dict) -> list:
     """The film's worlds that only measure or count (the chhaya's scale "abstract": a graph, a number line, a board of
     working): 54 % of Physics Chapter 2's lines stand in them (712 of 1,313, counted 26 December 2026). BIE's cards draw
     them (bie/brain/vastu.py), so no picture is asked for and nothing in one has to be found."""
     used = {norm(r.get("duniya")) for r in (chhaya or {}).get("lines") or []}
     return [str(d.get("naam")) for d in (chhaya or {}).get("duniya") or []
-            if str(d.get("scale")) == "abstract" and norm(d.get("naam")) in used and not str(d.get("naam")).startswith("Manch: ")]
+            if str(d.get("scale")) == "abstract" and norm(d.get("naam")) in used and not str(d.get("naam")).startswith(APNI)]
 
 
 def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list | None = None, by_code: set | None = None) -> list:
@@ -611,7 +616,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
     out = []
     places = {norm(r.get("duniya")) for r in chhaya.get("lines") or []}
     for name, spec in ((karo or {}).get("duniya") or {}).items():         # the worlds of things (bie/brain/vastu.py)
-        if norm(name) not in places or str(name).startswith("Manch: "):
+        if norm(name) not in places or str(name).startswith(APNI):
             out.append(f"duniya {name!r}: not a world of the chhaya's lines")
             continue
         try:
@@ -629,8 +634,8 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
     for row in chhaya.get("lines") or []:
         n = int(row.get("n") or 0)
         place = str(row.get("duniya") or "")
-        if place.startswith("Manch: "):
-            continue                                   # the manch's own lines: its model shows them
+        if place.startswith(APNI):
+            continue                                   # such a world's own lines: its model shows them
         if only is not None and norm(place) not in {norm(x) for x in only}:
             continue
         world = worlds.get(norm(place))

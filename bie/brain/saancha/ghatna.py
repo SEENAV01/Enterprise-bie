@@ -140,7 +140,7 @@ class Diary:
 
     def __init__(self, model):
         self.model, self.kaam, self.ruka, self.nag, self.T, self.levels, self.kul = model, [], {h["id"]: [] for h in model["hisse"]}, {}, 0.0, {}, {}
-        self.band, self.band_se, self.kholo, self.shuru, self.ant = None, 0.0, None, {}, {}      # ant: which seats are taken when it ends
+        self.band, self.band_se, self.kholo, self.haath, self.shuru, self.ant = None, 0.0, None, [], {}, {}      # haath: what a hand from outside put or took; ant: which seats are taken when it ends
 
     def ginti(self, key: str, t: float | None = None) -> int:
         now = 0
@@ -163,7 +163,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
     out, tick = Diary(model), lambda s: max(1, round(s / DT))
     if band_se is None:
         band_se = CHALTE if any(h.get("gaadi") for h in model["hisse"]) else WARM
-    out.band, out.band_se, out.kholo = band, band_se, kholo
+    out.band, out.band_se, out.kholo, out.haath = band, band_se, kholo, list(haath) if isinstance(haath, list) else [haath] if haath else []
     chhua = [(tick(h["t"] + 0.6 * n), h["kya"], "@".join(_todo(h["key"]))) for h in (haath if isinstance(haath, list) else [haath] if haath else []) for n in range(h.get("kitne", 1))]
     jagah, parts = model["jagah"], model["hisse"]
     slots = {}                                                       # {key: {slot: its number}}: what stands where
@@ -470,8 +470,12 @@ def kaun_ruka(model: dict, band: str, *, tez: dict | None = None) -> dict:
     """{part: when it ended its last work} of every part that stops for good when one is shut. A part has stopped when it waits at the end, far longer
     than it ever has to when nothing is shut."""
     waits = _waits(model, tez)
-    run = ruki_duniya(model, band, tez=tez, waits=waits)
-    out = {}
+    return rukte(model, ruki_duniya(model, band, tez=tez, waits=waits), waits)
+
+
+def rukte(model: dict, run: Diary, waits: dict | None = None) -> dict:
+    """The same of one run, whatever a hand has done in it."""
+    waits, band, out = waits if waits is not None else _waits(model, None), run.band, {}
     for h in model["hisse"]:
         f = h["id"]
         if f == band or h.get("chalata"):
@@ -494,10 +498,10 @@ def _waits(model: dict, tez: dict | None) -> dict:
     return kept[key]
 
 
-def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None) -> Diary:
+def ruki_duniya(model: dict, band: str, *, tez: dict | None = None, waits: dict | None = None, haath: list | None = None) -> Diary:
     """The run with one part shut, on until nothing has happened for longer than any part ever had to wait before."""
     waits = waits if waits is not None else _waits(model, tez)
-    return chalao(model, band=band, tez=tez, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
+    return chalao(model, band=band, tez=tez, haath=haath, chup=max(CHUP, 1.7 * max(waits.values(), default=0.0)))
 
 
 def farq_se(model: dict, run: Diary, ruka: dict, sahi: Diary | None = None) -> dict:
@@ -554,7 +558,9 @@ def ant_ki_wajah(run: Diary, f: str) -> list:
 
 def kyun(model: dict, band: str, f: str, run: Diary | None = None, ruka: dict | None = None) -> list:
     """The way back from a part that stopped to the one that is shut: [{"f", "wajah": "khaali" | "bhara" | "kab" | "chalak", "key", "se": the part this is
-    owed to}], the last with ``se`` the shut one. The shortest such way; each link stands in the diary."""
+    owed to}], the last with ``se`` the shut one. The shortest such way; each link stands in the diary. ``aur``, where it is there: what the same part lacks
+    besides, [[kind, key]]: in a chain that comes back to its start all that goes round may be stuck before the shut part, and then the one before it has no
+    room and nothing to work on either; each of the two is a true answer, and only both together set it going (BIE's writer's cyclic flow, 30 December 2026)."""
     run = run or ruki_duniya(model, band)
     ruka = ruka if ruka is not None else kaun_ruka(model, band)
     if f not in ruka:
@@ -572,12 +578,16 @@ def kyun(model: dict, band: str, f: str, run: Diary | None = None, ruka: dict | 
                 sides = ("deta", "leta") if w[0] == "kab" else (side,)
                 out += [(w[0], w[1], h["id"]) for h in model["hisse"] for s in sides if w[1] in h.get(s, {}) and h["id"] in dead and h["id"] != g]
         return out
+
+    def link(g, kind, key, who):
+        more = [[w[0], w[1]] for w in (ant_ki_wajah(run, g) if g not in round_ else []) if w[0] in ("khaali", "bhara") and [w[0], w[1]] != [kind, key]]
+        return {"f": g, "wajah": kind, "key": key, "se": who, **({"aur": more} if more and kind in ("khaali", "bhara") else {})}
     ways, seen = [[(f, None)]], {f}
     while ways:
         way = ways.pop(0)
         for kind, key, who in sorted(owed(way[-1][0]), key=lambda r: r[2] != band):
             if who == band:
-                return [{"f": a[0], "wajah": b[1][0], "key": b[1][1], "se": b[0]} for a, b in zip(way, way[1:])] + [{"f": way[-1][0], "wajah": kind, "key": key, "se": band}]
+                return [link(a[0], *b[1], b[0]) for a, b in zip(way, way[1:])] + [link(way[-1][0], kind, key, band)]
             if who not in seen:
                 seen.add(who)
                 ways.append(way + [(who, (kind, key))])
@@ -586,11 +596,12 @@ def kyun(model: dict, band: str, f: str, run: Diary | None = None, ruka: dict | 
 
 def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
     """Is this link a cause? The world comes to rest with the part shut; then a hand from outside does what the link says is missing, there and
-    nowhere else (gives one where none is, takes one away where there is no room), and the part must work once more. The shut part stays shut."""
+    nowhere else (gives one where none is, takes one away where there is no room), and the part must work once more. The shut part stays shut. A part that lacks two things
+    at once (``aur``) must go again when it has both, and must not when it has only the others: then the one named is a cause too."""
     run = run or ruki_duniya(model, band)
     f, key = link["f"], link["key"]
     if link["wajah"] == "chalak":                                    # what drives it: opened again, they go
-        after = chalao(model, band=band, kholo=run.T, T=run.T + 12)
+        after = chalao(model, band=band, kholo=run.T, T=run.T + 12, haath=run.haath)
         return any(e.get("f") == f and e["t0"] > run.T - DT for e in after.kaam)
     part = next(h for h in model["hisse"] if h["id"] == f)
     if link["wajah"] == "kab":
@@ -599,9 +610,16 @@ def kaato(model: dict, band: str, link: dict, run: Diary | None = None) -> bool:
         kya, need = "do", (1 if part.get("gaadi") else part["leta"][key]) * sum(1 for h in model["hisse"] if key in h["leta"])
     else:
         kya, need = "lo", 1
-    after = chalao(model, band=band, haath={"t": run.T, "kya": kya, "key": key, "kitne": need}, T=run.T + 12 + 0.6 * need)
     mere = ("laad", "utaar") if part.get("gaadi") and not part["gaadi"]["rukti"] else ("laad", "utaar", "jaana", "kaam", "do")
-    return any(e.get("f") == f and e["k"] in mere and e["t0"] >= run.T - DT for e in after.kaam)
+
+    def phir(hands):
+        after = chalao(model, band=band, haath=[*run.haath, *hands], T=run.T + 12 + 0.6 * sum(q["kitne"] for q in hands))
+        return any(e.get("f") == f and e["k"] in mere and e["t0"] >= run.T - DT for e in after.kaam)
+    this = {"t": run.T, "kya": kya, "key": key, "kitne": need}
+    if phir([this]):
+        return True
+    more = [{"t": run.T, "kya": "do" if kind == "khaali" else "lo", "key": k, "kitne": part["leta"][k] if kind == "khaali" and not part.get("gaadi") else 1} for kind, k in link.get("aur") or []]
+    return bool(more) and phir([this, *more]) and not phir(more)
 
 
 # ---- what must hold in every diary -----------------------------------------------------------------------------

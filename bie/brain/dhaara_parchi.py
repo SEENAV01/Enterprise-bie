@@ -18,6 +18,8 @@ what, how many a carrier can hold, and what the book says comes of it. That is t
   ``mashine`` {"banta": "packet", "kitne": 6, "se": "doodh"}: a part that is seen at its work: a can poured in, six packets, a full crate;
 - ``ginti``: how many of what comes from outside make one of what comes out (``ghatna_ginti``): the child says a number, then sends them one by one; a thing with
   ``tikta`` false (light) is gone when nothing takes it;
+- ``paar``: true or the measure the book names ("partial pressure"), on a part that is a wall one thing goes across by itself: it takes nothing and gives nothing, and is not said to;
+- ``raaste``: two ways by which one thing comes to one place ([{"hissa", "kya": "H⁺@lumen", "naam", "bol": [...]}]): the tour follows that thing, and the child is asked which way stops first;
 - ``ling`` "f", ``bahut`` (the plural), ``tirchha`` (the form before "mein" and "ka"), ``par``: how a name is said.
 
 Code makes the model: a carrier's empty seats are things too (a full one takes no more, so a jam goes back up the chain), a part runs on
@@ -116,6 +118,10 @@ def dekho(p: dict) -> list:
             g = h["gaadi"]
             if not isinstance(g, dict) or not all(isinstance(g.get(k, 1), int) and not isinstance(g.get(k, 1), bool) and lo <= g.get(k, 1) <= hi for k, lo, hi in (("kitni", 1, 4), ("bhaar", 1, 6))) or len(h.get("leta") or {}) != 1 or len(h.get("deta") or {}) != 1:
                 out.append(f"{where}: gaadi: {{\"kitni\": 1 to 4 of them, \"bhaar\": 1 to 6 things on one}}, and one thing from one place to one place")
+        if h.get("paar"):
+            things_of = [[_todo(k)[0] for k in (h.get(side) or {}) if "@" in str(k)] for side in ("leta", "deta")]
+            if not (h["paar"] is True or isinstance(h["paar"], str) and h["paar"].strip()) or h.get("gaadi") or h.get("mashine") or things_of[0] != things_of[1] or len(things_of[0]) != 1 or [*(h.get("leta") or {}).values(), *(h.get("deta") or {}).values()] != [1, 1]:
+                out.append(f"{where}: paar: true, or the measure the book names (\"partial pressure\"), on a wall that ONE thing goes across by itself: the same thing in leta and deta, 1 and 1")
         if h.get("mashine") is not None:
             g = h["mashine"]
             if p.get("duniya") != "jeeti" or h.get("gaadi") or not isinstance(g, dict) or not str(g.get("banta") or "").strip() or not isinstance(g.get("kitne"), int) or isinstance(g.get("kitne"), bool) or not 2 <= g["kitne"] <= 6 or list((h.get("leta") or {}).values()) != [1] or list((h.get("deta") or {}).values()) != [1]:
@@ -136,6 +142,16 @@ def dekho(p: dict) -> list:
             out.append(f"sach {i}: srot: the line of the book or the script")
     if not p.get("sach"):
         out.append("sach: what the book says has grown or fallen when it has run (a slip that says nothing cannot be caught)")
+    ways = p.get("raaste")
+    if ways is not None:
+        if not isinstance(ways, list) or len(ways) != 2 or not all(isinstance(r, dict) and str(r.get("naam") or "").strip() for r in ways):
+            out.append("raaste: two ways, each {\"hissa\", \"kya\": the thing at the place, \"naam\": what the way is called, \"bol\": two sentences}")
+        else:
+            if ways[0].get("kya") != ways[1].get("kya") or ways[0].get("hissa") == ways[1].get("hissa"):
+                out.append("raaste: the same thing at the same place, by two different parts")
+            for i, r in enumerate(ways, 1):
+                if r.get("kya") not in (next((h for h in parts if h.get("naam") == r.get("hissa")), {}).get("deta") or {}):
+                    out.append(f"raasta {i}: {r.get('hissa')!r} does not give {r.get('kya')!r}")
     for i, r in enumerate(p.get("ruke") or [], 1):
         for n in [r.get("band"), *(r.get("ruka") or []), *(r.get("chala") or [])]:
             if n not in names:

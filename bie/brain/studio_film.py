@@ -766,8 +766,8 @@ def _library_part(question: dict) -> str:
 
 
 def _on_manch(shot: dict) -> bool:
-    """A manch shot's lines happen on its stage: the movers go as the gati model says on every line."""
-    return (shot.get("visual") or {}).get("type") == "manch" and bool((shot.get("visual") or {}).get("manch"))
+    """A manch shot's lines happen on its stage: the movers go as the gati model says on every line. So do a chain's (``ghatna``): its world runs under every line (dhaara_shot.py)."""
+    return bool(shot.get("ghatna")) or (shot.get("visual") or {}).get("type") == "manch" and bool((shot.get("visual") or {}).get("manch"))
 
 
 def manch_problems(scene: dict, lines: int) -> list:

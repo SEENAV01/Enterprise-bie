@@ -457,10 +457,10 @@ PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
            "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
-           "watch-1.json")
+           "watch-1.json", "dhaara.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
-             "voices.json", "form-report.json", "maps-ai.json", "fixes.json")
+             "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json")
 # Padav 5, kadam 3: a picture keeps its id (the sha1 of its published JPEG, the key of its card in the almaari) from run
 # to run: a resumed run keeps each taken-back JPEG and publishes it again unchanged while its picture is not redrawn
 JPEG_QUALITY = 92
@@ -1082,6 +1082,10 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
         from bie.brain import manch
         spec["manch_pictures"] = {p["id"]: f"pictures/{p['id']}.png"
                                   for p in manch.pictures(json.loads((work / "manch.json").read_text(encoding="utf-8")))}
+    if (work / "dhaara.json").exists():                  # a chain's shot stands on its game's own picture
+        from bie.brain import dhaara_shot
+        for sid, name in dhaara_shot.shot_pictures(film, json.loads((work / "dhaara.json").read_text(encoding="utf-8"))).items():
+            spec["pictures"][sid] = f"pictures/{name}.png"
     if three and not three.startswith("missing"):
         spec["three"] = three
     if mathjax and not mathjax.startswith("missing"):
@@ -1089,6 +1093,23 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
     target = work / "spec.json"
     target.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     return target
+
+
+def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
+    """(the chhaya with the lines of each chain of this run that has its game moved to that game's own world, what the summary says of it). ``source``: the chhaya's run,
+    one of the stage ``tasveer`` when its chains are played on pictures of their own. The plan goes to ``work/dhaara.json``, the games' pictures to ``work/pictures``."""
+    import vm_studio
+    from bie.brain import dhaara_shot
+    plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
+    if not plan["khel"]:
+        return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
+    shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
+    if plan["shots"]:
+        (work / "pictures").mkdir(parents=True, exist_ok=True)
+        for name, data in dhaara_shot.pictures(plan).items():
+            (work / "pictures" / f"{name}.png").write_bytes(data)
+        (work / "dhaara.json").write_text(dhaara_shot.likho(plan), encoding="utf-8")
+    return shadow, {"shots": {k: len(v["lines"]) for k, v in plan["shots"].items()}, "unseen": len(plan["baaki"]), **({"nahi": plan["nahi"]} if plan["nahi"] else {})}
 
 
 def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = None, again=()) -> dict:
@@ -1115,7 +1136,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     if (work / "karo.json").exists():                # the maker's fixed form (karo): those lines are done as written
         karo = (json.loads((work / "karo.json").read_text(encoding="utf-8")).get("lines") or {})
         shadow = dict(shadow, lines=[dict(r, karo=karo[str(r.get("n"))]) if isinstance(karo.get(str(r.get("n"))), list)
-                                     and not str(r.get("duniya") or "").startswith("Manch: ") else r
+                                     and not str(r.get("duniya") or "").startswith(chhaya_film.APNI) else r
                                      for r in shadow.get("lines") or []])
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
@@ -1128,6 +1149,12 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         film = manch.apply(film, staged)
         report["manch"] = [s["id"] for s in film["shots"] if (s.get("visual") or {}).get("type") == "manch"]
         report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)   # the manch shows its own lines
+    if (work / "dhaara.json").exists():              # the chains' shots on their games' own worlds (bie/brain/dhaara_shot.py)
+        from bie.brain import dhaara_shot, manch
+        chains = json.loads((work / "dhaara.json").read_text(encoding="utf-8"))
+        film = dhaara_shot.apply(film, chains)
+        report["dhaara"] = {"shots": list(dhaara_shot.shot_pictures(film, chains)), "baaki": chains.get("baaki") or []}
+        report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
     # covered by a shot; job b1 covered none, as code never said)
     points = question.get("points") or []
@@ -1380,10 +1407,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     summary["manch"] = {"scenes": [{"naam": s["naam"], "lines": len(s["lines"])} for s in staged.get("scenes") or []],
                                         "waiting": [{"naam": s["naam"], "jagah": s["jagah"], "lines": len(s["lines"])}
                                                     for s in staged.get("waiting") or []]}
+                # a chain of the heading that has its game: its lines are played on that game's own world, at the voice's pace (bie/brain/dhaara_shot.py)
+                shadow, chains = chain_lines(chhaya_from, shadow, question, work)
+                if chains:
+                    summary["dhaara"] = chains
                 (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
-            outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith("Manch: ")}
+            outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith(chhaya_film.APNI)}
             if form == "code" and (FRESH_CARDS or coded) and not getattr(args, "resume_from", ""):
                 by_cards = [x for x in chhaya_film.measuring(shadow) if FRESH_CARDS or x in coded["karo"]["duniya"]]
                 gone = {chhaya_film.norm(x) for x in by_cards}

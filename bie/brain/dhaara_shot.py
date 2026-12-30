@@ -1,0 +1,193 @@
+"""The film stage's chain shots: where a heading has a chain with its game (``dhaara_parchi``, ``ghatna_khel``), its lines are played on that game's own world,
+at the voice's pace (``ghatna_film``), and no AI writes what moves where (30 December 2026).
+
+Why. ``ghatna_film`` makes a draft film of a chain from its game's diary, and the film player can play such a shot; the film stage itself still asked a maker,
+line by line, for the same thing. TG-10: film, game and notes come from one form of the meaning. This is the join, the way the photo-look manch is joined
+(``manch.on_stage``, ``manch.apply``):
+
+1. ``lao``: the chain slips of the chhaya's run, each with the picture its game is played on (a run of the stage ``tasveer``; a world of BIE's own things needs none);
+2. ``on_stage``: the lines of this film that the chain's world can show go to that world (``DUNIYA`` + its name); a line that speaks of something not in it keeps its
+   own picture, and so does a chain that would hold fewer than two lines;
+3. ``pictures``: the pictures as they are, for the work folder: the very ones of the game, nothing drawn again;
+4. ``apply``: code's shots in those worlds become chain shots.
+
+What the world does not show is told (``baaki``), never hidden. No AI is asked, no subject is known here."""
+from __future__ import annotations
+
+import io
+import json
+import re
+
+DUNIYA = "Dhaara: "
+SCHEMA = "bie.dhaara-shot/1"
+KAM = 2                                              # a chain holds at least this many lines of which something is seen, or it is not gone to
+SAATH = 2                                            # so many lines in a row whose thing is not in the chain's world still stay in it, when the place is the same
+RAKHO = ("roman", "voice", "key", "english", "kriya", "pause")     # what a line keeps: its words; what it did on another picture is left out
+
+
+def _ek(text) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def lao(read_json, read_bytes) -> dict:
+    """The chains of a run, given its readers (each raises when a file is not there): {"schema", "khel": [{"id", "parchi", "world", "tasveer": its bytes or None}],
+    "soch", "lines_md", "nahi": [{"id", "kyun"}]}. An empty "khel" when the run has none that can be played."""
+    from . import dhaara_parchi
+
+    def pehla(names, read):
+        for name in names:
+            try:
+                got = read(name)
+            except Exception:                        # not in this run, or not under this name
+                continue
+            if got:
+                return got
+        return None
+    out = {"schema": SCHEMA, "khel": [], "nahi": [], "soch": pehla(("slips/soch.json", "soch.json"), read_json),
+           "lines_md": pehla(("slips/lines.md", "lines.md"), read_bytes)}
+    slips = pehla(("slips/khel-dhaara.json", "khel-dhaara.json"), read_json) or {}
+    if isinstance(out["lines_md"], bytes):
+        out["lines_md"] = out["lines_md"].decode("utf-8")
+    for i, row in enumerate(slips.get("khel") or [], 1):
+        sid, slip = f"dhaara-{i}", row.get("parchi") or {}
+        if not out["soch"] or not out["lines_md"]:
+            out["nahi"].append({"id": sid, "kyun": "the run does not say what is to be seen on its lines (soch.json, lines.md)"})
+            continue
+        world = tasveer = None
+        try:
+            order = dhaara_parchi.hukm(slip)
+        except Exception as exc:                     # a slip its own game refuses is no film's either
+            out["nahi"].append({"id": sid, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
+            continue
+        if order:                                    # played on a picture of its own: the one its game stands on, with its places found
+            world = pehla((f"khel/{sid}.world.json",), read_json)
+            tasveer = pehla((f"pictures/{sid}.png", f"pictures/{sid}.jpg"), read_bytes)
+            if not world or not tasveer:
+                out["nahi"].append({"id": sid, "kyun": "its picture is not drawn yet, or its places are not found on it (the stage tasveer does both)"})
+                continue
+        out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer})
+    return out
+
+
+def dikhta(film: dict) -> dict:
+    """{line's index: True (something of it is seen on this world), False (it speaks of what is not here), None (it asks for nothing to be seen)}."""
+    by = {i: [] for i in range(len(film["lines"]))}
+    for i, a in enumerate(film["asks"]):
+        by[a["n"]].append(a["kya"] != "nahi" and not a.get("kami") and (a["kya"] not in ("safar", "haal") or i in film["mila"]))
+    return {i: (any(v) if v else None) for i, v in by.items()}
+
+
+def _tukde(seen: dict, here: list, apne: set = frozenset()) -> list:
+    """The stretches of lines [(first, last)] to be played on the chain: ``here`` are this film's line numbers in order, ``seen`` says of each what ``dikhta`` said.
+    A line that asks for nothing goes along between two that do; the ends of a stretch are lines of which something is seen. ``apne``: lines of the chain's own place that
+    speak of what is not in it (the light that falls on it): one or two of them in a row go along too, for a cut to another picture of the same place and back again tears
+    the world the child is watching (11.6c, line 3); what they lack is told in ``baaki``."""
+    out, now, kami = [], [], 0
+    for n in [*here, None]:
+        ok = seen.get(n, False) if n is not None else False
+        kami = kami + 1 if ok is False and n in apne else 0
+        if 0 < kami <= SAATH:
+            ok = None
+        if now and (ok is False or n != now[-1] + 1):
+            while now and seen.get(now[-1]) is None:
+                now.pop()
+            if sum(seen[x] is True for x in now) >= KAM:
+                out.append((now[0], now[-1]))
+            now = []
+        if ok is True or ok is None and now:
+            now.append(n)
+    return out
+
+
+def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
+    """The chhaya with each chain's lines moved to the chain's own world, and the plan told which (``plan["shots"]``: {the world's name: {"id", "point", "lines": {line's
+    number: what is to be seen on it}}}) and what stays unseen (``plan["baaki"]``). ``lines``: this film's lines as the script says them, in order."""
+    import copy
+    from . import ghatna_film
+    out, number = copy.deepcopy(chhaya), {}
+    for n, x in enumerate(lines, 1):
+        number.setdefault(_ek(x.get("roman") if isinstance(x, dict) else x), n)
+    rows = {int(r.get("n") or 0): r for r in out.get("lines") or []}
+    plan["shots"], plan["baaki"], taken = {}, [], set()
+    for k in plan.get("khel") or []:
+        slip = k["parchi"]
+        said = ghatna_film.script(plan["soch"], plan["lines_md"], set(slip.get("points") or [slip.get("point")]))
+        said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
+        said = [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not str((rows.get(x["yahan"]) or {}).get("duniya") or "").startswith("Manch: ")]
+        if len(said) < KAM:
+            continue
+        try:
+            film = ghatna_film.banao(slip, said)
+        except Exception as exc:                     # a slip whose film cannot be made takes nothing from the film: its lines keep their pictures
+            plan["nahi"].append({"id": k["id"], "kyun": f"{type(exc).__name__}: {exc}"[:300]})
+            continue
+        seen = {said[i]["yahan"]: v for i, v in dikhta(film).items()}
+        name = DUNIYA + _ek(slip.get("naam") or k["id"])
+        homes = [str((rows.get(n) or {}).get("duniya") or "") for n, v in seen.items() if v]
+        home = max(set(homes), key=homes.count) if homes else None
+        for a, b in _tukde(seen, sorted(seen), {n for n, v in seen.items() if v is False and str((rows.get(n) or {}).get("duniya") or "") == home}):
+            for n in range(a, b + 1):
+                rows[n]["duniya"] = name
+                taken.add(n)
+            shot = plan["shots"].setdefault(name, {"id": k["id"], "point": str(slip.get("point") or ""), "lines": {}, "points": {}, "seekha": film["seekha"]})
+            shot["lines"].update({str(x["yahan"]): x["pal"] for x in said if a <= x["yahan"] <= b})
+            shot["points"].update({str(x["yahan"]): x["point"] for x in said if a <= x["yahan"] <= b})
+        if name in plan["shots"] and not any(str(d.get("naam")) == name for d in out.get("duniya") or []):
+            out.setdefault("duniya", []).append({"naam": name, "scale": "roz", "jagahen": [], "cheezon_ki_jagah": "the chain's own world (bie/brain/dhaara_shot.py)",
+                                                 "misaal_ka_mel": "", "peeche_chalti": ""})
+        plan["baaki"] += [{"n": said_n, "shabd": b["shabd"], "kyun": b["kyun"], "chain par": str(said_n) in (plan["shots"].get(name) or {"lines": {}})["lines"]}
+                          for b in film["baaki"] for said_n in [next(x["yahan"] for x in said if (x["point"], x["n"]) == (b["point"], b["n"]))]]
+    return out
+
+
+def pictures(plan: dict) -> dict:
+    """{picture's id: its bytes} for the film's work folder: a game's own picture; a plain ground where the chain's world is made of BIE's own things."""
+    from PIL import Image
+    out = {}
+    for k in plan.get("khel") or []:
+        if not any(s["id"] == k["id"] for s in (plan.get("shots") or {}).values()):
+            continue
+        if k.get("tasveer"):
+            image = Image.open(io.BytesIO(k["tasveer"])).convert("RGB")
+        else:
+            image = Image.new("RGB", (1600, 900), (238, 232, 216))
+        buf = io.BytesIO()
+        image.save(buf, "PNG")
+        out[k["id"]] = buf.getvalue()
+    return out
+
+
+def likho(plan: dict) -> str:
+    """The plan as the work folder keeps it: everything but the pictures' bytes, which lie beside it."""
+    return json.dumps({**plan, "khel": [{x: v for x, v in k.items() if x != "tasveer"} for k in plan.get("khel") or []]}, ensure_ascii=False, indent=1)
+
+
+def apply(film: dict, plan: dict) -> dict:
+    """Code's shots in a chain's world made chain shots: the slip, its world and what is to be seen on each line; the shot's picture is the game's (``shot_pictures``)."""
+    by = {k["id"]: k for k in plan.get("khel") or []}
+    line_no = 0
+    for shot in film.get("shots") or []:
+        sentences, first = shot.get("sentences") or [], line_no
+        line_no += len(sentences)
+        its = (plan.get("shots") or {}).get(str(shot.get("place") or ""))
+        if not its:
+            continue
+        slip = by[its["id"]]["parchi"]
+        shot["sentences"] = [{k: s[k] for k in RAKHO if k in s} for s in sentences]
+        shot["visual"] = {"type": "photo", "image_prompt": _hukm(slip)}
+        for gone in ("dive", "vastu", "split", "table", "figure", "frame", "whole", "side_words"):
+            shot.pop(gone, None)
+        numbers = [first + k + 1 for k in range(len(sentences))]
+        shot["ghatna"] = {"parchi": slip, "world": by[its["id"]].get("world"), "point": its["point"], "pal": [its["lines"].get(str(n)) or [] for n in numbers],
+                          "points": [(its.get("points") or {}).get(str(n)) for n in numbers], "ns": numbers, "seekha": its.get("seekha") or {}}
+    return film
+
+
+def _hukm(slip: dict) -> str:
+    from . import dhaara_parchi
+    return dhaara_parchi.hukm(slip) or "BIE's own things (bie/brain/khel/saamaan), drawn live; no picture is asked for."
+
+
+def shot_pictures(film: dict, plan: dict) -> dict:
+    """{shot's id: its picture's id} of the chain shots."""
+    return {str(s.get("id")): its["id"] for s in film.get("shots") or [] for its in [(plan.get("shots") or {}).get(str(s.get("place") or ""))] if its and s.get("ghatna")}
