@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 01:00 · A heading's pictures, ordered once for all its films (`chitra_suchi`)
+
+- **Counted first:** the five films of 11.7.2 stand in 21 worlds and use them 39 times; the shop is in all five. Each film ordered its own, so that is 39 pictures, and the shop another shop every time.
+- **Built:** when a heading's form is written, code gathers what each world must hold over all its films and its writer orders each picture once: 16 for 11.7.2, the other five being counts and games that BIE draws itself. The step that draws the games' pictures draws these too, finds where everything stands in each by one look, draws a wrong one once more with the reason, and keeps a good one for the next run. A film takes them. Where all its worlds are there and its words are known, nobody is asked for anything: no plan, no picture, no places.
+- **Found on the way, before it cost anything:** the question that 11.7.2's writer would have got was written out and read. The lists, made by code from the lines, held "zyada", "kam", a question mark, an arrow and every small molecule beside what a picture can hold; the eyes would have said "not found" of them and every such picture would have gone back to the maker. Now the order says of each name what it is in the picture and where (the eyes are told it too), or that it is BIE's own to draw; and a name the order never asked for is no fault of the picture. The same goes for a film that orders its own (`ek_nazar`).
+- **Not yet:** no picture has been made this way on the studio machine. With stand-ins only.
+
 ## 31 December 2026, 00:55 · Does the game still say what the book said (Astra's Kaam 28), tried with sentences of our own
 
 - **What it is:** a checker that takes one claim of the book and looks for it in the script, the film's lines and the game, and says for each: taught, wrong, missing, not sure. Its files and results were run again here: the same bytes.
