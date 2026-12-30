@@ -246,7 +246,7 @@ def _andar(model: dict) -> list:
 
 
 def haal(run, ask: dict, stops: dict) -> list:
-    """Every stretch of time in which a state is true: [(from, till)]."""
+    """Every stretch of time in which a state is true: [(from, till)]; with a third, True, when it is true in the diary but does not look so."""
     if ask.get("gin"):                                               # a tally that stands at so many (ginti_film.py)
         return ginti_film.kab(run.gino, ask["gin"])
     if ask.get("atom"):
@@ -261,12 +261,18 @@ def haal(run, ask: dict, stops: dict) -> list:
     rows, out = run.levels.get(ask["key"]) or [[0.0, 0]], []
     thing, place = ghatna._todo(ask["key"])
     if ask["haal"] == "khaali":                                      # from when the last one leaves till the next comes, though that one be taken on at once
-        full, now = sorted((a, b) for n, v in stops.items() if run.nag[n] == thing for w, a, b in v if w == "@" + place), 0.0
-        for a, b in [*full, (run.T, run.T)]:
-            if a - now > 0.1:
-                out.append((now, a))
-            now = max(now, b)
-        return out
+        def beech(full):
+            out, now = [], 0.0
+            for a, b in [*sorted(full), (run.T, run.T)]:
+                if a - now > 0.1:
+                    out.append((now, a))
+                now = max(now, b)
+            return out
+        full = [(a, b, v[i + 1] if i + 1 < len(v) else None) for n, v in stops.items() if run.nag[n] == thing for i, (w, a, b) in enumerate(v) if w == "@" + place]
+        # a seat of one part's own: while that part still has in it what sat there, "its place is empty" is not what the eye sees (11.6-k9: an electron stood in the middle of PS I)
+        kiska = [h["id"] for h in run.model["hisse"] if ask["key"] in h["leta"]] if thing in run.model["jagah"][place]["seat"] else []
+        saaf = [r for r in beech([(a, z[2] if z and [z[0]] == kiska else b) for a, b, z in full]) if r[0] > 0 and r[1] - r[0] > 0.3]
+        return saaf or [(*r, True) for r in beech([(a, b) for a, b, _ in full])] if kiska else beech([(a, b) for a, b, _ in full])
     most = run.model["jagah"][place]["seat"].get(thing)
     want = lambda n: n >= (most or 1)
     for (t, n), after in zip(rows, [r[0] for r in rows[1:]] + [run.T]):
@@ -303,10 +309,10 @@ def ghadi(model: dict, run, asks: list, f0: float, d0: float, *, beam: int = 80,
             nxt.append((cost + (CHHODA if not ask.get("gin") else 2 * CHHODA), f, d, knots, got, held, last))      # in lines that count, the count comes first
             if ask["kya"] == "haal":
                 w = max(f + 0.05, ask["kab"])
-                for a, b in cands:
+                for a, b, *dikhe in cands:
                     if b < d + 0.1 or a > d + 60:
                         continue
-                    more = 2.0 if run.band and b < run.T - 1.0 else 0.0      # of a world in which a part is shut a line says what comes of it, not what passes
+                    more = (5.0 if dikhe else 0.0) + (2.0 if run.band and b < run.T - 1.0 else 0.0)      # of a world in which a part is shut a line says what comes of it, not what passes
                     if held and not (held["ask"].get("key") == ask.get("key") and held["ask"]["haal"] != ask["haal"]) and a >= held["b"]:
                         more = 8.0
                     keep = {"b": b, "n": ask["n"], "ask": ask} if ask.get("key") else held
@@ -550,7 +556,7 @@ def jaanch(film: dict, model: dict) -> list:
                 out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: nothing has come at that moment")
             if got["film"] > ask["ant"] + 0.4:
                 out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: it comes {got['film'] - ask['ant']:.1f} s after the line has ended")
-        elif not any(a - 0.05 <= t <= b + 0.05 for a, b in haal(run, ask, padaav(run))):
+        elif not any(a - 0.05 <= t <= b + 0.05 for a, b, *_ in haal(run, ask, padaav(run))):
             out.append(f"line {ask['n'] + 1}, {ask['shabd']!r}: it is not {ask['haal']} at that moment")
     return out
 

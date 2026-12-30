@@ -57,6 +57,20 @@ class TheWorldWaitsForTheWord(unittest.TestCase):
         late = {**self.film, "gaanth": [[a + (2.0 if a > 6 else 0.0), b, r] for a, b, r in self.film["gaanth"]]}
         self.assertTrue([x for x in gf.jaanch(late, self.model) if "nothing has come at that moment" in x])
 
+    def test_a_seat_is_empty_when_it_looks_so(self):
+        # 11.6-k9, lines 12 to 15 ("its place is empty"): the seat was empty in the diary, while what had sat there still stood in the middle of the part whose seat it is
+        from types import SimpleNamespace as N
+        ask = {"key": "gend@kursi", "haal": "khaali"}
+        model = {"jagah": {"kursi": {"seat": {"gend": 1}}, "agla": {"seat": {}}}, "hisse": [{"id": "f1", "leta": {"gend@kursi": 1}, "deta": {"gend@agla": 1}}]}
+        stops = {1: [["@kursi", 2.0, 3.0], ["f1", 3.5, 8.0], ["@agla", 8.5, 40.0]], 2: [["@kursi", 10.0, 11.0], ["f1", 11.5, 16.0], ["@agla", 16.5, 40.0]]}
+        run = N(nag={1: "gend", 2: "gend"}, levels={}, model=model, T=20.0)
+        self.assertEqual(gf.haal(run, ask, stops), [(8.0, 10.0), (16.0, 20.0)])
+        stops[2][0][1:] = [6.0, 8.2]                                      # the next one has come before the first has gone: it is never seen empty in between, and that costs
+        self.assertEqual(gf.haal(run, ask, stops), [(16.0, 20.0)])
+        run.T = 16.1
+        self.assertEqual(gf.haal(run, ask, stops)[1], (3.0, 6.0, True))
+        self.assertEqual(gf.haal(run, {**ask, "key": "gend@agla"}, stops)[0], (0.0, 8.5))        # a store is empty when nothing lies in it
+
     def test_time_goes_one_way(self):
         rows = self.film["gaanth"]
         for (a, x, _), (b, y, _) in zip(rows, rows[1:]):
