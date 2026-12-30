@@ -467,6 +467,32 @@ class TheOutlineIsClean(unittest.TestCase):
         self.assertGreater(off(round_), 5)
         self.assertLess(off(own), 5)
 
+    def test_a_thing_with_a_box_of_its_own_keeps_its_edge_when_it_was_cut_whole(self):
+        """BIE's own games of 11.6 and 11.6.2: the cut of PS I was whole, and yet a smooth ring stood round it, off its edge. A place named by a point alone (a balloon's inside) stays the round field it was."""
+        if not has_cv2():
+            return
+        import numpy as np
+        from bie.brain import aankh
+        yy, xx = np.mgrid[0:360, 0:640]
+        body = np.hypot(xx - 320, yy - 180) < 100 + 7 * np.sin(9 * np.arctan2(yy - 180, xx - 320))
+        rgb = np.full((360, 640, 3), 230, np.uint8)
+        rgb[body] = (120, 90, 180)
+        rgb[(abs(xx - 320) < 60) & (abs(yy - 180) < 8) | (abs(yy - 180) < 60) & (abs(xx - 320) < 8)] = (60, 160, 70)      # its own colour finds the mark on it, and not the body
+
+        class Cutter:
+            def look(self, image):
+                pass
+
+            def mask(self, inside, outside, box):
+                return body, 0.95
+
+        off = lambda poly: max(abs(float(np.hypot(x * 6.4 - 320, y * 3.6 - 180)) - 100 - 7 * float(np.sin(9 * np.arctan2(y * 3.6 - 180, x * 6.4 - 320)))) for x, y in poly)
+        at, box = {"Machine": [50, 50]}, [213 / 6.4, 73 / 3.6, 427 / 6.4, 287 / 3.6]
+        own, round_ = (aankh.areas(rgb, at, cutter=Cutter(), **more)["Machine"] for more in ({"dibbe": {"Machine": box}}, {}))
+        self.assertEqual((own["by"], round_["by"]), ("sam", "sam"))
+        self.assertLess(off(own["poly"]), 5)
+        self.assertGreater(off(round_["poly"]), 5)
+
     def test_a_long_wavy_band_keeps_its_whole_outline(self):
         import numpy as np
         from bie.brain import aankh

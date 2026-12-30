@@ -456,7 +456,7 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
                 best, by = whole, "dibba"
         if best is None:
             continue
-        c = _outline(best, w, by == "dibba")
+        c = _outline(best, w, by == "dibba" or by == "sam" and bool(box))       # a thing with a box of its own that was cut out whole keeps its own edge too (jobs bi2-i, bi3-f: a ring round PS I)
         if c is None:
             continue
         poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c]

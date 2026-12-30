@@ -93,6 +93,14 @@ class ASlipThatIsWrong(unittest.TestCase):
         slip["ruke"][0]["ruka"] = ["Phaatak", "Dukaandaar"]
         self.assertFalse([x for x in dp.dekho(slip) if "a place is called" in x])
 
+    def test_a_word_nobody_reads_is_not_left_out_in_silence(self):
+        """Kaam 22's caravan (30 December 2026): "most", how much one can carry, was dropped without a word, and 128 of the 132 wins of the world that then ran were none."""
+        self.says(lambda p: p["hisse"][0].update(most=4), r"hissa Chakki: code does not know 'most' and would leave it out in silence")
+        self.says(lambda p: p["jagah"]["aangan"].update(jagah_kam=True), "jagah aangan: code does not know 'jagah_kam'")
+        self.says(lambda p: p.update(nuksaan={"aata": 1}), "the slip: code does not know 'nuksaan'")
+        self.says(lambda p: p["hisse"][1].update(kab={"kya": "aata@dukaan", "se": "<", "itna": 2, "phir": 3}), "hissa Phaatak: kab: code does not know 'phir'")
+        self.assertEqual(dp.anjaan(PARCHI), [])
+
     def test_atoms_and_charge_are_weighed(self):
         slip = {"hisse": [{"naam": "x", "leta": {"H₂O@a": 1}, "deta": {"H⁺@a": 4, "e⁻@b": 4}}]}
         self.assertRegex(dp.santulan(slip)[0], "O: 1 on the left, 0 on the right")
