@@ -110,6 +110,12 @@ class WhatANameStandsFor(unittest.TestCase):
         self.assertEqual(self.naam.kaun("aangan ka beech"), {"@aangan"})
         self.assertEqual(self.naam.kaun("Roller coaster"), set())
 
+    def test_light_is_seen_at_the_part_that_works_by_it(self):
+        p = parchi()
+        self.assertEqual(self.naam.kaun("Roshni"), set())
+        p["hisse"][0]["bina"] = ["roshni"]
+        self.assertEqual(gf.Naam(p, ghatna.se_parchi(p)).kaun("700 nm ki roshni"), {"f1"})
+
     def test_a_thing_that_is_only_of_another_is_told_apart(self):
         self.assertTrue(self.naam.apna("Chakki"))
         self.assertFalse(self.naam.apna("Chakki ka malik"))

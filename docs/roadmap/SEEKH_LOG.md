@@ -9238,3 +9238,22 @@ films' own thing cards). The browser runs the world itself, whatever the hand se
 
 - On the picture of job bi2-g (outlines given by hand for the trial) the whole game was played: the buttons of "send a photon" lay on the faces of the two photosystems. In a tall place a button now stands in its middle.
 - What goes in the unseen world (a red blood cell) has a face and words like the others, and does not speak of its "gaadi".
+
+## 30 December 2026, 08:35 · BIE's own two games: what the eyes half found, and what showed only once they were played
+
+What was tried. Jobs bi2-h (11.6) and bi3-e (11.6.2): BIE's writer's slip, BIE's order, Codex's picture (₹0), BIE's eyes on the studio machine. Both pictures good, both games refused.
+
+| Seen | Why | Mended |
+| --- | --- | --- |
+| 11.6: "NADP reductase does not touch Stroma" | the look pointed at one side of a red beam; the colour field stopped at the beam | light divides no room: the slip says which places are light; behind each the same colour is looked for and joined (`roshni_ke_paar`) |
+| 11.6.2: "ATP synthase does not touch Lumen" | from one point SAM cut the head alone, and a sure cut was never held against the box | a cut whose own box is less than 60 % the same as its thing's box is made again from the box |
+| a ring drawn round PS I, off its body | a near-round field is drawn as an ellipse (right for a balloon) | a body cut out whole keeps its own bumps |
+| a chain of carriers outlined as one slanting slab | hull round all its pieces | the outline goes along with the beads (`_ladi`) |
+| fourteen NADPH in a heap | room was kept for the thing's `r`, while a big molecule is drawn three times that | the drawn width is kept free where the whole place has it for all, less where not; the title's strip stays clear |
+| a face hanging in the air over the chain | the face was put at the outline's middle height | the nearest place where the whole face is on the body and off its name |
+| a pale line at the top, grey bars on another picture | only a nearly white line was cut off | a line lighter than the rest, or a plain bar up to 6 % high; what was pointed at moves with the picture |
+
+Film of 11.6.2 (draft by code): lines seen whole 18 → 23 of 32, because "Roshni" is now looked for at the part that works by it.
+
+Measured. The same two pictures: games made 0 → 2. Steps played: 9 + 9, no dead end, no error, nothing on another (one kind of child at 1480 × 924; the rest after the studio's own run). What is not proved: the studio's run with SAM on the mended code; a real tablet; a child.
+

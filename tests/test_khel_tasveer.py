@@ -44,6 +44,47 @@ class TheMap(unittest.TestCase):
         snow = Image.new("RGB", (160, 90), (246, 248, 250))              # a pale picture is no line
         self.assertIs(kt.bina_kinara(snow), snow)
 
+    def test_a_plain_bar_is_cut_off_and_what_was_pointed_at_stays_on_its_thing(self):
+        from PIL import ImageDraw
+        whole = Image.new("RGB", (320, 180), (214, 214, 214))
+        ImageDraw.Draw(whole).rectangle([0, 9, 319, 170], fill=(60, 140, 70))
+        cut = kt.kinara(whole)
+        self.assertTrue(cut[0] == 0 and cut[2] == 320 and 9 <= cut[1] <= 11 and 169 <= cut[3] <= 171, cut)
+        self.assertEqual(kt.bina_kinara(whole).getpixel((5, 0)), (60, 140, 70))
+        got = kt._kate_par({"Pool": [50, 100 * cut[1] / 180], "Kadi": [[0, 50], [100, 50]], kt.DIBBE: {"Pool": [0, 0, 100, 100]}}, cut, whole.size)
+        self.assertEqual((got["Pool"], [q[0] for q in got["Kadi"]], got[kt.DIBBE]["Pool"]), ([50.0, 0.0], [0.0, 100.0], [0.0, 0.0, 100.0, 100.0]))
+        thing = Image.new("RGB", (320, 180), (214, 214, 214))
+        ImageDraw.Draw(thing).ellipse([120, 7, 200, 170], fill=(60, 140, 70))       # a thing on a plain ground: no bar
+        self.assertEqual(kt.kinara(thing), [0, 0, 320, 180])
+
+    def test_the_outline_of_a_row_goes_along_with_its_pieces(self):
+        row = [[[x, y], [x + 6, y], [x + 6, y + 10], [x, y + 10]] for x, y in ((20, 40), (26.2, 49), (32.4, 58), (38.6, 49))]
+        area = lambda poly: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))) / 2
+        got = kt._ladi(row)
+        try:
+            import cv2  # noqa: F401
+        except ImportError:
+            self.assertEqual(got, kt._gher([q for p in row for q in p]))
+            return
+        self.assertLess(area(got), 0.8 * area(kt._gher([q for p in row for q in p])))
+        self.assertTrue(all(kt._mein(got, x + 3, y + 5) for x, y in ((20, 40), (26.2, 49), (32.4, 58), (38.6, 49))))
+
+    def test_a_room_goes_on_behind_a_beam_of_light(self):
+        from PIL import ImageDraw
+        slip = {"jagah": {"r": {"kahan": "Kiran", "hai": {"photon": 1}}, "s": {"kahan": "Stroma", "hai": {"NADP⁺": 4}}}}
+        self.assertEqual(kt.kiran(slip), ["Kiran"])
+        room = Image.new("RGB", (400, 225), (90, 150, 80))
+        ImageDraw.Draw(room).rectangle([160, 0, 200, 120], fill=(240, 90, 90))
+        ImageDraw.Draw(room).rectangle([0, 121, 399, 224], fill=(40, 120, 200))
+        def eyes(image, at, dibbe=None):
+            return {n: {**(box(40, 0, 50, 53) if n == "Kiran" else box(0, 0, 40, 53, "grow") if x < 40 else box(50, 0, 100, 53, "grow")), "share": 20} for n, (x, y) in at.items()}
+        at = {"Kiran": [45, 20], "Stroma": [20, 20]}
+        self.assertEqual(kt.duniya("d", at, room, eyes)["areas"]["Stroma"]["box"], [0, 0, 40, 53])
+        self.assertEqual((got := kt.duniya("d", at, room, eyes, None, ["Kiran"]))["areas"]["Stroma"]["box"], [0, 0, 100, 53])
+        self.assertEqual((got["areas"]["Stroma"]["share"], got["areas"]["Kiran"]["box"]), (40, [40, 0, 50, 53]))
+        ImageDraw.Draw(room).rectangle([201, 0, 399, 120], fill=(200, 190, 90))        # another ground beyond the beam is another place
+        self.assertEqual(kt.duniya("d", at, room, eyes, None, ["Kiran"])["areas"]["Stroma"]["box"], [0, 0, 40, 53])
+
     def test_the_boxes_go_to_the_eyes(self):
         got = []
         kt.duniya("dhaara-1", {"Pool": [50, 80], "Kadi": [[20, 40], [30, 40]]}, None, lambda image, at, dibbe=None: got.append(dibbe) or {}, {"Pool": [40, 70, 60, 90], "Kadi": [18, 38, 32, 42]})

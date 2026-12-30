@@ -146,6 +146,18 @@ class RealMolecules(unittest.TestCase):
         self.assertEqual(set(got["molecules"]), set(got["naam"].values()))
         self.assertEqual({n: gk.anu([{"duniya": "sukshm", "cheez": {n: {}}}])["naam"].get(n) is not None for n in gk.anu_naam()}, {n: True for n in gk.anu_naam()})      # all that the writer is told of
 
+    def test_big_molecules_do_not_lie_on_each_other_nor_under_the_title(self):
+        from bie.brain import dhaara_drishya as dd
+        self.assertEqual((gk._chaudai("aata", 1.2), gk._chaudai("H₂O", 1.2)), ([1.2], [1.2]))
+        wide = gk._chaudai("NADPH", 0.9)
+        self.assertTrue(wide[0] > 2 * 0.9 and wide[-1] == 0.9 and wide == sorted(wide, reverse=True), wide)
+        world = {"at": {"Kamra": [50, 20], "Darwaza": [85, 50]}, "areas": {"Kamra": {"poly": [[0, 0], [100, 0], [100, 45], [0, 45]]}, "Darwaza": {"poly": [[80, 40], [90, 40], [90, 60], [80, 60]]}}}
+        places = dd.jagahen(world)
+        got = dd._khaali(places["Kamra"], places, 14, wide[0], [places["Darwaza"].beech()], 7, [], upar=gk.UPAR)
+        self.assertEqual(len(got), 14)
+        self.assertGreaterEqual(min(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 for i, a in enumerate(got) for b in got[:i]), 2 * wide[0])
+        self.assertGreaterEqual(min(y for _, y in got), gk.UPAR + wide[0])
+
     def test_the_atoms_that_go_in_are_the_atoms_that_come_out(self):
         _, text = page([DOODH])
         got = node(text, "pack.kit=" + json.dumps(gk.anu(self.KHEL)) + """;w.JAAN.ek=null;const J=w.JAAN(pack),q=(id,i)=>({id,p:[i*4,i],r:1,i}),se=[q('H2O',0),q('H2O',1)],ko=[q('H+',2),q('H+',3),q('H+',4),q('H+',5),q('e-',6),q('e-',7),q('e-',8),q('e-',9),q('O2',10)],n=u=>{sab=[];J.badle(ctx,se,ko,u,1,40);return sab.filter(s=>s.startsWith('drawImage')).length};console.log(JSON.stringify([n(.05),n(.3),n(.6),n(.7),J.kit('H₂O'),J.kit('photon'),J.kit('aata')]))""")
