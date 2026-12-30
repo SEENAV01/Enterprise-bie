@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "videos: 'h11-6c' names 0 films; one is needed",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1798649815.435901,
+ "ganit": {
+  "ready": true
+ },
+ "job": "bi6-f-film-116c",
+ "map_status": null,
+ "minutes": 0.2,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-bi6-f-film-116c-brain-studio",
+ "started_at": 1798649804.657105,
+ "status": "failed",
+ "stop_reason": null
+}
