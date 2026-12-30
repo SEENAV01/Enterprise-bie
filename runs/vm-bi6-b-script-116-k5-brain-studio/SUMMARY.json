@@ -1,0 +1,198 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 3397698,
+  "output_tokens": 40015
+ },
+ "turns": 37,
+ "writer_reply": "thout \"neeche\": the electron has given up part of its energy in the kadi.\n   - Then the roller coaster as an experiment: motor band, the car climbs a little and rolls back; then motor chalu, the chain pulls it to the higher peak.\n   - Then one joining line: \"PS I par roshni yahi kaam karti hai\".\n4. **The clue:** PS II's electron moves towards PS I, the kadi's last molecule goes to PS I itself, and \"yeh kadi koi fixed wire nahi hai\".\n5. **The PC line:** plastocyanin (PC) carries the electron to P700, the pigment at PS I's reaction centre. The second sentence is unchanged.\n\nI also updated this point's roles (16 → 18 lines) and its screen. The screen now shows an energy meter that drops a little at each molecule instead of a slope, the motor band/chalu experiment, and PC before and after. I added a new fact f69 for PC and added f19, f42 and f69 to the point's uses. I did not change the outside_book field.\n\nWhere I didn't follow the finding word for word: I wrote \"molecule\" instead of the checker's \"carrier\". The script only explains the word \"carrier\" later, in point k7, and point k4 already says \"ek molecule se agle molecule tak\". The science is the same.\n\nOne risk is left. In the motor-band step the car rolls back, and a learner may think that without light the electron goes back to PS II. The checker asked for that step, so I kept it. If Navin or a reviewer reads it that way, it will need one more spoken line.\n\nI added these lessons to YAADEIN_NEW.md in the run's work folder.",
+ "notional_usd": 2.7079440000000004,
+ "turn_log": {
+  "calls": 28,
+  "tools": {
+   "Read": 11,
+   "Edit": 11,
+   "Grep": 7,
+   "Bash": 6,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 5,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 11,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "neeche utar hi raha hota hai|sabse zyada negative hai, aur y @ work/script.json": 1,
+   "\"english\" @ work/script.json": 1,
+   "\"id\": \"11\\.6-k\\d+\"|\"misaal\"|\"goal\"|\"section\": \"11\\.6\" @ work/script.json": 1,
+   "carrier @ work/script.json": 1,
+   "plastocyanin|PC, yaani|PC yaani @ work/script.json": 1,
+   "\"f25\"|\"f69\"|\"id\": \"f6[0-9]\" @ work/script.json": 1,
+   "\"f25\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 5
+  },
+  "context": {
+   "first": 35195,
+   "last": 172868,
+   "max": 172868,
+   "per_call": [
+    35195,
+    43319,
+    44405,
+    64636,
+    83299,
+    85737,
+    86216,
+    86859,
+    95869,
+    96127,
+    100204,
+    116007,
+    122832,
+    138772,
+    139123,
+    140446,
+    142738,
+    144629,
+    152663,
+    152989,
+    159520,
+    160794,
+    162553,
+    164776,
+    165567,
+    168622,
+    170933,
+    172868
+   ]
+  }
+ },
+ "guard": {
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "PS II ka electron abhi kadi mein ek molecule se agle molecule tak aage badh hi raha hota hai. Theek usi waqt PS I par bhi roshni padti hai.",
+    "Yeh acceptor scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai. Aur yahin se electron aasaani se aage diya ja sakta hai.",
+    "Yeh doosra dhakka isliye zaroori hai, kyunki kadi mein ek molecule se agle molecule tak jaate hue electron apni energy ka ek hissa de chuka hota hai. Ab aage badhne ke liye use roshni se dobara energy chahiye.",
+    "Ise roller coaster ke ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai. Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.",
+    "Ab doosri motor chalu karo: uski chain gaadi ko kheench kar doosri choti tak le jaati hai, jo pehli se bhi oonchi hai. PS I par roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.",
+    "Ek clue par dhyan do: PS II ka electron kadi mein PS I ki taraf aage badh raha hai. Aur kadi ka aakhri molecule khud PS I tak jaata hai; yeh kadi koi fixed wire nahi hai.",
+    "Kadi ka aakhri molecule plastocyanin hai, jise chhote mein PC kehte hain. PC, PS II wala electron lekar P700 tak aata hai, jo PS I ke reaction centre ka pigment hai. Wahi electron P700 ki khaali jagah bhar deta hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 169
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.6"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3490,
+  "words": 63082,
+  "minutes": 485,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 297,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1238,
+  "english_heavy": 2,
+  "english_share": 0.025,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 256
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "11.6": "The rest of the same corrections of point 11.6-k5 (Navin, 30 December 2026: \"Har narrated kriya ke liye visual mein initial state, actual process aur changed state dikhao\"; \"Electron transport chain ko solid downhill road ki tarah mat dikhao\"; \"Roller coaster ko actual working experiment banao: Motor OFF vs Motor ON\"). Your last job changed the lines that stood alone; these five were named by half of their text and so were left. Each sentence tells ONE event, for the film shows it on that very word. Read them with the lines you wrote before and after them.\n(1) \"neeche utar\" is heard as a road that goes down in the membrane. Say: PS II's electron is still going on in the kadi, from one carrier to the next. Then the second sentence as it is: \"Theek usi waqt PS I par bhi roshni padti hai.\"\n(2) too strong: excited P700 is higher still than this acceptor. No \"sabse\": because this acceptor stands higher on the scale, the electron there has more energy, and it can be given on easily from there. One or two short sentences.\n(3) First the reason, without \"neeche\": going from carrier to carrier in the kadi the electron has given up a part of its energy, so to go on it needs a second push of light. Then the misaal as an EXPERIMENT, one short sentence for each thing that happens, in this order: the roller coaster's car has come down from the first peak (say \"pehli choti se utar kar\"); with the second motor OFF (\"motor band ho\") it climbs a little (\"thoda chadh kar\") up the second, higher hill and comes back (\"wapas laut aati hai\"); now the second motor ON (\"motor chalu karo\"): its chain pulls the car up to the second, still higher peak. Then the join in one sentence: at PS I light does this work, it gives the electron energy again. Nothing else of the misaal.\n(4) The clue: PS II's electron is going on in the kadi towards PS I; and the last carrier of the kadi goes to PS I itself, it is no fixed wire.\n(5) First: the last carrier (plastocyanin, that is PC, as heading 11.6.3 calls it) takes that electron and comes with it to P700, the pigment at PS I's reaction centre. Then the second sentence as it is: \"Wahi electron P700 ki khaali jagah bhar deta hai.\"\nShort spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). Update the point's screen to match: the roller coaster with its motor off and then on."
+ },
+ "verdict_changes": {
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "PS II ka electron abhi kadi mein neeche utar hi raha hota hai. Theek usi waqt PS I par bhi roshni padti hai.",
+      "Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai. Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.",
+      "Yeh doosra dhakka isliye zaroori hai, kyunki kadi se utar kar electron neeche aa chuka hota hai. Roller coaster mein yahi doosri chain hai, jo gaadi ko pehle se bhi oonchi choti tak le jaati hai.",
+      "Ek clue par dhyan do: PS II ka electron kadi par neeche aa raha hai. Aur yeh kadi seedhe PS I tak jaati hai.",
+      "Kadi PS II wale electron ko PS I ke pigments tak pahunchati hai. Wahi electron P700 ki khaali jagah bhar deta hai."
+     ],
+     "lines_added": [
+      "PS II ka electron abhi kadi mein ek molecule se agle molecule tak aage badh hi raha hota hai. Theek usi waqt PS I par bhi roshni padti hai.",
+      "Yeh acceptor scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai. Aur yahin se electron aasaani se aage diya ja sakta hai.",
+      "Yeh doosra dhakka isliye zaroori hai, kyunki kadi mein ek molecule se agle molecule tak jaate hue electron apni energy ka ek hissa de chuka hota hai. Ab aage badhne ke liye use roshni se dobara energy chahiye.",
+      "Ise roller coaster ke ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai. Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.",
+      "Ab doosri motor chalu karo: uski chain gaadi ko kheench kar doosri choti tak le jaati hai, jo pehli se bhi oonchi hai. PS I par roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.",
+      "Ek clue par dhyan do: PS II ka electron kadi mein PS I ki taraf aage badh raha hai. Aur kadi ka aakhri molecule khud PS I tak jaata hai; yeh kadi koi fixed wire nahi hai.",
+      "Kadi ka aakhri molecule plastocyanin hai, jise chhote mein PC kehte hain. PC, PS II wala electron lekar P700 tak aata hai, jo PS I ke reaction centre ka pigment hai. Wahi electron P700 ki khaali jagah bhar deta hai."
+     ],
+     "fields": [
+      "roles",
+      "screen",
+      "uses"
+     ]
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 6.6
+}
