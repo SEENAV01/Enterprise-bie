@@ -1,0 +1,299 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS II se PS I tak electron",
+   "drishya": "a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I",
+   "cheez": {
+    "e⁻": {
+     "nishan": "",
+     "rang": "#ffd23f",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "",
+     "rang": "#7fc8f8"
+    },
+    "O₂": {
+     "nishan": "",
+     "rang": "#e63946"
+    },
+    "H⁺": {
+     "nishan": "",
+     "rang": "red"
+    }
+   },
+   "jagah": {
+    "p680": {
+     "naam": "P680",
+     "kahan": "P680",
+     "roop": "the reaction centre pigment pair inside PS II",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "ps2acc": {
+     "naam": "Pehla acceptor",
+     "kahan": "PS II ka acceptor",
+     "roop": "the first electron acceptor sitting inside PS II, near its stroma side",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "jhilli": {
+     "naam": "Membrane",
+     "kahan": "Thylakoid membrane",
+     "roop": "a wide pale lipid band",
+     "hai": {}
+    },
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the watery space below the membrane",
+     "hai": {
+      "H₂O": 12,
+      "O₂": 0,
+      "H⁺": 0
+     }
+    },
+    "b6f": {
+     "naam": "Beech ki seat",
+     "kahan": "b6f ki seat",
+     "roop": "a small binding pocket on the stroma face of cytochrome b6f",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "b6fpaas": {
+     "naam": "Lumen wali seat",
+     "kahan": "b6f ka lumen sira",
+     "roop": "a small pocket on the lumen face of cytochrome b6f",
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "the reaction centre pigment pair inside PS I",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "ps1acc": {
+     "naam": "Doosra acceptor",
+     "kahan": "PS I ka acceptor",
+     "roop": "the acceptor molecule sitting inside PS I, near its stroma side",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "aage": {
+     "naam": "Aage",
+     "hai": {
+      "e⁻": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Paani todne wala hissa",
+     "kahan": "Water splitting complex",
+     "roop": "a small manganese cluster on the lumen side of PS II",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "O₂@lumen": 1,
+      "H⁺@lumen": 4,
+      "e⁻@p680": 4
+     },
+     "srot": "kitab: NCERT XI 13.6 splitting of water"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large photosystem complex spanning the membrane, its first acceptor inside it",
+     "bina": [
+      "roshni"
+     ],
+     "nm": 680,
+     "leta": {
+      "e⁻@p680": 1
+     },
+     "deta": {
+      "e⁻@ps2acc": 1
+     },
+     "srot": "11.6-k5 line 2"
+    },
+    {
+     "naam": "PQ",
+     "chalta": {
+      "jagah": "jhilli",
+      "roop": "anu",
+      "rang": "orange"
+     },
+     "leta": {
+      "e⁻@ps2acc": 1
+     },
+     "deta": {
+      "e⁻@b6f": 1
+     },
+     "srot": "11.6-k5 line 2"
+    },
+    {
+     "naam": "Cytochrome b6f",
+     "kahan": "Cytochrome b6f",
+     "roop": "a large protein complex spanning the membrane",
+     "leta": {
+      "e⁻@b6f": 1
+     },
+     "deta": {
+      "e⁻@b6fpaas": 1
+     },
+     "srot": "11.6-k5 line 2"
+    },
+    {
+     "naam": "PC",
+     "chalta": {
+      "jagah": "lumen",
+      "roop": "protein",
+      "rang": "blue"
+     },
+     "leta": {
+      "e⁻@b6fpaas": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6-k5 line 25"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large photosystem complex spanning the membrane, its acceptor inside it",
+     "bina": [
+      "roshni"
+     ],
+     "nm": 700,
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@ps1acc": 1
+     },
+     "srot": "11.6-k5 line 6"
+    },
+    {
+     "naam": "Ferredoxin",
+     "kahan": "Ferredoxin",
+     "roop": "a small iron-sulphur protein on the stroma side of PS I",
+     "sirf_dikhao": true,
+     "leta": {
+      "e⁻@ps1acc": 1
+     },
+     "deta": {
+      "e⁻@aage": 1
+     },
+     "srot": "11.6-k5 line 12"
+    }
+   ],
+   "samooh": {
+    "kadi": {
+     "naam": "Electron kadi",
+     "hisse": [
+      "PQ",
+      "Cytochrome b6f",
+      "PC"
+     ]
+    }
+   },
+   "star": {
+    "naam": "redox potential scale",
+    "of": "e⁻",
+    "upar": "zyada energy",
+    "neeche": "kam energy",
+    "upar_bhi": "redox potential zyada negative",
+    "neeche_bhi": "redox potential kam negative",
+    "kahan": {
+     "p680": 0.5,
+     "p680*": 3.5,
+     "ps2acc": 3,
+     "b6f": 2,
+     "b6fpaas": 1.5,
+     "p700": 0,
+     "p700*": 5,
+     "ps1acc": 4
+    },
+    "girta": true,
+    "srot": "11.6-k5 line 8"
+   },
+   "sach": [
+    {
+     "kya": "H₂O@lumen",
+     "hota": "ghatta",
+     "srot": "kitab: NCERT XI 13.6 splitting of water"
+    },
+    {
+     "kya": "e⁻@p700",
+     "hota": "utna hi",
+     "srot": "11.6-k5 line 28"
+    }
+   ],
+   "bolte": {
+    "Electron kadi": "kadi",
+    "PS I (P 700)": "PS I",
+    "Electron": "e⁻",
+    "PQ": "PQ",
+    "Cytochrome b6f": "Cytochrome b6f",
+    "PC": "PC",
+    "Laal roshni 700 nm": "PS I",
+    "stroma (upar)": null,
+    "P700": "p700",
+    "PS I ke pigment": "p700",
+    "PS I ka acceptor": "ps1acc",
+    "Redox axis": "star",
+    "PS II ka acceptor": "ps2acc",
+    "Aage ka teer": null,
+    "Energy meter": null,
+    "poora": null,
+    "ek-tihaai": null,
+    "Roller coaster ki patri": null,
+    "Roller coaster gaadi": null,
+    "pehli choti": null,
+    "doosri pahadi": null,
+    "Doosri motor": null,
+    "doosri pahadi ka ek-chauthaai": null,
+    "beech ki ghaati": null,
+    "doosri choti": null,
+    "Khaali jagah": "p700",
+    "lumen ki taraf (PC aane ki jagah)": "lumen",
+    "PS II": "PS II"
+   }
+  }
+ ],
+ "bane": [
+  "11.6-k5"
+ ],
+ "problems": []
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tasveer",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 7,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 7,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "films": [
+  "h11-6c"
+ ],
+ "orders": [
+  {
+   "id": "dhaara-1",
+   "baar": 1,
+   "not_seen": []
+  }
+ ],
+ "slips": 1,
+ "bane": 1,
+ "pictures": 1,
+ "problems": [],
+ "model": "gpt-6.1-sol",
+ "film": {
+  "dhaara-1": {
+   "page": "film-dhaara-1.html",
+   "lines": 30,
+   "poori": 26,
+   "aadhi": 1,
+   "nahi": 3,
+   "jaanch": [
+    "line 20, 'PS I ki taraf': it comes 1.3 s after the line has ended"
+   ]
+  }
+ },
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 7,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 7,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "minutes": 3.0
+}

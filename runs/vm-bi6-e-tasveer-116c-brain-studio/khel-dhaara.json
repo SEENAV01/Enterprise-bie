@@ -1,0 +1,2490 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6-k5",
+   "naam": "PS II se PS I tak electron",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k5",
+    "naam": "PS II se PS I tak electron",
+    "drishya": "a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I",
+    "cheez": {
+     "e⁻": {
+      "nishan": "",
+      "rang": "#ffd23f",
+      "naam": "electron"
+     },
+     "H₂O": {
+      "nishan": "",
+      "rang": "#7fc8f8"
+     },
+     "O₂": {
+      "nishan": "",
+      "rang": "#e63946"
+     },
+     "H⁺": {
+      "nishan": "",
+      "rang": "red"
+     }
+    },
+    "jagah": {
+     "p680": {
+      "naam": "P680",
+      "kahan": "P680",
+      "roop": "the reaction centre pigment pair inside PS II",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 4
+      },
+      "chhota": true
+     },
+     "ps2acc": {
+      "naam": "Pehla acceptor",
+      "kahan": "PS II ka acceptor",
+      "roop": "the first electron acceptor sitting inside PS II, near its stroma side",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "jhilli": {
+      "naam": "Membrane",
+      "kahan": "Thylakoid membrane",
+      "roop": "a wide pale lipid band",
+      "hai": {}
+     },
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the watery space below the membrane",
+      "hai": {
+       "H₂O": 12,
+       "O₂": 0,
+       "H⁺": 0
+      }
+     },
+     "b6f": {
+      "naam": "Beech ki seat",
+      "kahan": "b6f ki seat",
+      "roop": "a small binding pocket on the stroma face of cytochrome b6f",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "b6fpaas": {
+      "naam": "Lumen wali seat",
+      "kahan": "b6f ka lumen sira",
+      "roop": "a small pocket on the lumen face of cytochrome b6f",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700",
+      "roop": "the reaction centre pigment pair inside PS I",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "ps1acc": {
+      "naam": "Doosra acceptor",
+      "kahan": "PS I ka acceptor",
+      "roop": "the acceptor molecule sitting inside PS I, near its stroma side",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "aage": {
+      "naam": "Aage",
+      "hai": {
+       "e⁻": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Paani todne wala hissa",
+      "kahan": "Water splitting complex",
+      "roop": "a small manganese cluster on the lumen side of PS II",
+      "leta": {
+       "H₂O@lumen": 2
+      },
+      "deta": {
+       "O₂@lumen": 1,
+       "H⁺@lumen": 4,
+       "e⁻@p680": 4
+      },
+      "srot": "kitab: NCERT XI 13.6 splitting of water"
+     },
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large photosystem complex spanning the membrane, its first acceptor inside it",
+      "bina": [
+       "roshni"
+      ],
+      "nm": 680,
+      "leta": {
+       "e⁻@p680": 1
+      },
+      "deta": {
+       "e⁻@ps2acc": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "PQ",
+      "chalta": {
+       "jagah": "jhilli",
+       "roop": "anu",
+       "rang": "orange"
+      },
+      "leta": {
+       "e⁻@ps2acc": 1
+      },
+      "deta": {
+       "e⁻@b6f": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "Cytochrome b6f",
+      "kahan": "Cytochrome b6f",
+      "roop": "a large protein complex spanning the membrane",
+      "leta": {
+       "e⁻@b6f": 1
+      },
+      "deta": {
+       "e⁻@b6fpaas": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "PC",
+      "chalta": {
+       "jagah": "lumen",
+       "roop": "protein",
+       "rang": "blue"
+      },
+      "leta": {
+       "e⁻@b6fpaas": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k5 line 25"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a large photosystem complex spanning the membrane, its acceptor inside it",
+      "bina": [
+       "roshni"
+      ],
+      "nm": 700,
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@ps1acc": 1
+      },
+      "srot": "11.6-k5 line 6"
+     },
+     {
+      "naam": "Ferredoxin",
+      "kahan": "Ferredoxin",
+      "roop": "a small iron-sulphur protein on the stroma side of PS I",
+      "sirf_dikhao": true,
+      "leta": {
+       "e⁻@ps1acc": 1
+      },
+      "deta": {
+       "e⁻@aage": 1
+      },
+      "srot": "11.6-k5 line 12"
+     }
+    ],
+    "samooh": {
+     "kadi": {
+      "naam": "Electron kadi",
+      "hisse": [
+       "PQ",
+       "Cytochrome b6f",
+       "PC"
+      ]
+     }
+    },
+    "star": {
+     "naam": "redox potential scale",
+     "of": "e⁻",
+     "upar": "zyada energy",
+     "neeche": "kam energy",
+     "upar_bhi": "redox potential zyada negative",
+     "neeche_bhi": "redox potential kam negative",
+     "kahan": {
+      "p680": 0.5,
+      "p680*": 3.5,
+      "ps2acc": 3,
+      "b6f": 2,
+      "b6fpaas": 1.5,
+      "p700": 0,
+      "p700*": 5,
+      "ps1acc": 4
+     },
+     "girta": true,
+     "srot": "11.6-k5 line 8"
+    },
+    "sach": [
+     {
+      "kya": "H₂O@lumen",
+      "hota": "ghatta",
+      "srot": "kitab: NCERT XI 13.6 splitting of water"
+     },
+     {
+      "kya": "e⁻@p700",
+      "hota": "utna hi",
+      "srot": "11.6-k5 line 28"
+     }
+    ],
+    "bolte": {
+     "Electron kadi": "kadi",
+     "PS I (P 700)": "PS I",
+     "Electron": "e⁻",
+     "PQ": "PQ",
+     "Cytochrome b6f": "Cytochrome b6f",
+     "PC": "PC",
+     "Laal roshni 700 nm": "PS I",
+     "stroma (upar)": null,
+     "P700": "p700",
+     "PS I ke pigment": "p700",
+     "PS I ka acceptor": "ps1acc",
+     "Redox axis": "star",
+     "PS II ka acceptor": "ps2acc",
+     "Aage ka teer": null,
+     "Energy meter": null,
+     "poora": null,
+     "ek-tihaai": null,
+     "Roller coaster ki patri": null,
+     "Roller coaster gaadi": null,
+     "pehli choti": null,
+     "doosri pahadi": null,
+     "Doosri motor": null,
+     "doosri pahadi ka ek-chauthaai": null,
+     "beech ki ghaati": null,
+     "doosri choti": null,
+     "Khaali jagah": "p700",
+     "lumen ki taraf (PC aane ki jagah)": "lumen",
+     "PS II": "PS II"
+    }
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Thylakoid membrane: a wide pale lipid band (nothing in it)\n- Lumen: the watery space below the membrane (room for about 22 small balls, each as wide as a fiftieth of the picture)\nBetween the parts there is only the open ground: nothing joins them (PQ, drawn by code, goes through Thylakoid membrane; PC, drawn by code, goes through Lumen). Leave a clear gap there, about a seventh of the picture wide.\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Water splitting complex: a small manganese cluster on the lumen side of PS II; it stands between and touches Lumen and P680\n- PS II: a large photosystem complex spanning the membrane, its first acceptor inside it; it stands between and touches P680 and PS II ka acceptor\n- Cytochrome b6f: a large protein complex spanning the membrane; it stands between and touches b6f ki seat and b6f ka lumen sira\n- PS I: a large photosystem complex spanning the membrane, its acceptor inside it; it stands between and touches P700 and PS I ka acceptor\n- Ferredoxin: a small iron-sulphur protein on the stroma side of PS I; it stands between and touches PS I ka acceptor\nSMALL CARRIERS, each a small thing standing just beside the parts named with it, or inside one where its line says so:\n- P680: the reaction centre pigment pair inside PS II; an eye finds it there at once, a body of its own; it belongs to Water splitting complex and PS II\n- PS II ka acceptor: the first electron acceptor sitting inside PS II, near its stroma side; an eye finds it there at once, a body of its own; it belongs to PS II\n- b6f ki seat: a small binding pocket on the stroma face of cytochrome b6f; beside Cytochrome b6f\n- b6f ka lumen sira: a small pocket on the lumen face of cytochrome b6f; beside Cytochrome b6f\n- P700: the reaction centre pigment pair inside PS I; an eye finds it there at once, a body of its own; it belongs to PS I\n- PS I ka acceptor: the acceptor molecule sitting inside PS I, near its stroma side; an eye finds it there at once, a body of its own; it belongs to PS I and Ferredoxin\nDO NOT paint: e⁻, H₂O, O₂, H⁺, PQ, PC, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "seedhi",
+     "run": "ek",
+     "padaav": [
+      {
+       "f": "f2",
+       "a": 0.0,
+       "b": 2.85,
+       "lena": [
+        [
+         1,
+         "e⁻@p680"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "PS II par light padi. PS II ne electron liya.",
+         "se": 0.0,
+         "tak": 0.8,
+         "der": 4.2,
+         "dekho": [
+          "f2"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Light ki energy se electron uchhla, aur Pehle acceptor ne use pakad liya.",
+         "se": 2.3,
+         "tak": 2.9,
+         "der": 3.6,
+         "dekho": [
+          "f2",
+          "@ps2acc"
+         ],
+         "nag": [
+          1
+         ]
+        }
+       ],
+       "beech": null,
+       "roshni": true
+      },
+      {
+       "f": "f3",
+       "a": 3.45,
+       "b": 6.3,
+       "lena": [
+        [
+         1,
+         "e⁻@ps2acc"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "PQ ne electron liya.",
+         "se": 3.45,
+         "tak": 4.25,
+         "der": 4.2,
+         "dekho": [
+          "f3"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Electron Beech ki seat mein gaya.",
+         "se": 5.75,
+         "tak": 6.35,
+         "der": 3.0,
+         "dekho": [
+          "f3",
+          "#1"
+         ],
+         "nag": [
+          1
+         ]
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f4",
+       "a": 6.9,
+       "b": 9.5,
+       "lena": [
+        [
+         1,
+         "e⁻@b6f"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "Cytochrome b6f ne electron liya.",
+         "se": 6.9,
+         "tak": 7.7,
+         "der": 4.2,
+         "dekho": [
+          "f4"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Electron Lumen wali seat mein gaya.",
+         "se": 8.95,
+         "tak": 9.55,
+         "der": 3.0,
+         "dekho": [
+          "f4",
+          "#1"
+         ],
+         "nag": [
+          1
+         ]
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f1",
+       "a": 10.1,
+       "b": 19.6,
+       "lena": [
+        [
+         2,
+         "H₂O@lumen"
+        ],
+        [
+         3,
+         "H₂O@lumen"
+        ]
+       ],
+       "maang": "Ise chahiye: 2 H₂O.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe 2 H₂O chahiye.",
+       "kaho": [
+        {
+         "bol": "Paani todne wale hissa ne 2 H₂O liye.",
+         "se": 10.1,
+         "tak": 10.9,
+         "der": 4.2,
+         "dekho": [
+          "f1"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "2 H₂O toot gaye. Bane: O₂, 4 H⁺ aur 4 electron.",
+         "se": 10.9,
+         "tak": 12.05,
+         "der": 5.2,
+         "dekho": [
+          "f1"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "4 electron P680 mein gaye.",
+         "se": 12.3,
+         "tak": 19.65,
+         "der": 5.7,
+         "dekho": [
+          "f1",
+          "#23"
+         ],
+         "nag": [
+          20,
+          21,
+          22,
+          23
+         ]
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f6",
+       "a": 20.2,
+       "b": 22.4,
+       "lena": [
+        [
+         14,
+         "e⁻@p700"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "PS I par light padi. PS I ne electron liya.",
+         "se": 20.2,
+         "tak": 21.0,
+         "der": 4.2,
+         "dekho": [
+          "f6"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Light ki energy se electron uchhla, aur Doosre acceptor ne use pakad liya.",
+         "se": 21.85,
+         "tak": 22.45,
+         "der": 3.6,
+         "dekho": [
+          "f6",
+          "@ps1acc"
+         ],
+         "nag": [
+          14
+         ]
+        }
+       ],
+       "beech": null,
+       "roshni": true
+      },
+      {
+       "f": "f7",
+       "a": 23.0,
+       "b": 25.0,
+       "lena": [
+        [
+         14,
+         "e⁻@ps1acc"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "Ferredoxin ne electron liya.",
+         "se": 23.0,
+         "tak": 23.8,
+         "der": 4.2,
+         "dekho": [
+          "f7"
+         ],
+         "nag": []
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f5",
+       "a": 25.6,
+       "b": 28.0,
+       "lena": [
+        [
+         1,
+         "e⁻@b6fpaas"
+        ]
+       ],
+       "maang": "Ise chahiye: electron.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe electron chahiye.",
+       "kaho": [
+        {
+         "bol": "PC ne electron liya.",
+         "se": 25.6,
+         "tak": 26.4,
+         "der": 4.2,
+         "dekho": [
+          "f5"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Electron P700 mein gaya.",
+         "se": 27.45,
+         "tak": 28.05,
+         "der": 3.0,
+         "dekho": [
+          "f5",
+          "#1"
+         ],
+         "nag": [
+          1
+         ]
+        }
+       ],
+       "beech": null
+      }
+     ],
+     "chalo": [
+      28.0,
+      119.5
+     ]
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "abhi": null,
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f6": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 19.6,
+      "f3": 6.3,
+      "f4": 9.5,
+      "f5": 28.0,
+      "f6": 30.8,
+      "f7": 33.4
+     },
+     "se": {
+      "f1": {
+       "t": 92.95,
+       "g": {}
+      },
+      "f4": {
+       "t": 40.9,
+       "g": {}
+      },
+      "f6": {
+       "t": 47.1,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@p680",
+       "se": "f2",
+       "kaho": "Paani todne wale hissa ka kaam ruk gaya.",
+       "dekho": "P680 mein jagah nahi bachi."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@b6f",
+       "se": "f3",
+       "kaho": "Cytochrome b6f ka kaam ruk gaya.",
+       "dekho": "Ab tak agla electron aa jaata. Nahi aaya."
+      },
+      "f6": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f5",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "Ab tak agla electron aa jaata. Nahi aaya."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, P680 ne ek electron le liya.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         23
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P680 ko yeh PS II ko dena hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "@p680",
+         "f2"
+        ],
+        "teer": [
+         "@p680",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         23
+        ]
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P680 ke paas hi reh gaye.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p680",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         20,
+         21,
+         22,
+         23
+        ]
+       },
+       {
+        "bol": "Ab Paani todne wala hissa agla electron kise de?",
+        "se": 92.95,
+        "tak": 92.95,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p680"
+        ],
+        "teer": [
+         "f1",
+         "@p680"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p680",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         20,
+         21,
+         22,
+         23
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Paani todne wale hissa ka kaam bhi ruk gaya.",
+        "se": 92.95,
+        "tak": 92.95,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@p680",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 95.45,
+        "tak": 95.45,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P680 apna electron de deta, uske paas jagah ho jaati, aur Paani todne wale hissa ka kaam chalta rehta.",
+        "se": 95.45,
+        "tak": 102.05,
+        "der": 6.599999999999994,
+        "dekho": [
+         "f2",
+         "@p680",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "PQ ko electron chahiye. Woh Pehle acceptor se milta hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@ps2acc"
+        ],
+        "teer": [
+         "@ps2acc",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Pehle acceptor tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2acc"
+        ],
+        "teer": [
+         "f2",
+         "@ps2acc"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Pehle acceptor tak naya electron aa hi nahi raha.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 2.6,
+        "dekho": [
+         "@ps2acc",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Isliye PQ ka kaam ruk gaya.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PQ ka kaam to ruk chuka hai. Isliye Beech ki seat tak electron nahi aa raha.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@b6f"
+        ],
+        "teer": [
+         "f3",
+         "@b6f"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome b6f ka kaam bhi ruk gaya.",
+        "se": 40.9,
+        "tak": 40.9,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 95.45,
+        "tak": 95.45,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Beech ki seat tak aata rehta, aur Cytochrome b6f ka kaam chalta rehta.",
+        "se": 95.45,
+        "tak": 105.05,
+        "der": 9.0,
+        "dekho": [
+         "f2",
+         "@b6f",
+         "@ps2acc",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f6": [
+       {
+        "bol": "PQ ko electron chahiye. Woh Pehle acceptor se milta hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@ps2acc"
+        ],
+        "teer": [
+         "@ps2acc",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Pehle acceptor tak electron pahunchane ka kaam PS II ka hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@ps2acc"
+        ],
+        "teer": [
+         "f2",
+         "@ps2acc"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin PS II band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Pehle acceptor tak naya electron aa hi nahi raha.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 2.6,
+        "dekho": [
+         "@ps2acc",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Isliye PQ ka kaam ruk gaya.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PQ ka kaam to ruk chuka hai. Isliye Beech ki seat tak electron nahi aa raha.",
+        "se": 37.45,
+        "tak": 37.45,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@b6f"
+        ],
+        "teer": [
+         "f3",
+         "@b6f"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome b6f ka kaam bhi ruk gaya.",
+        "se": 40.9,
+        "tak": 40.9,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Cytochrome b6f ka kaam to ruk chuka hai. Isliye Lumen wali seat tak electron nahi aa raha.",
+        "se": 40.9,
+        "tak": 40.9,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@b6fpaas"
+        ],
+        "teer": [
+         "f4",
+         "@b6fpaas"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PC ka kaam bhi ruk gaya.",
+        "se": 44.1,
+        "tak": 44.1,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PC ka kaam to ruk chuka hai. Isliye P700 tak electron nahi aa raha.",
+        "se": 44.1,
+        "tak": 44.1,
+        "der": 3.4,
+        "dekho": [
+         "f5",
+         "@p700"
+        ],
+        "teer": [
+         "f5",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 47.1,
+        "tak": 47.1,
+        "der": 2.6,
+        "dekho": [
+         "f6"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f6",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho PS II band na hota.",
+        "se": 95.45,
+        "tak": 95.45,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 95.45,
+        "tak": 110.85,
+        "der": 9.0,
+        "dekho": [
+         "f2",
+         "@p700",
+         "@b6fpaas",
+         "@b6f",
+         "@ps2acc",
+         "f6"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {
+      "f2": {
+       "jagah": "@p680",
+       "key": "e⁻@p680",
+       "kaha": "Agar PS II band hota, to P680 mein electron jam jaate.",
+       "sach": "Asli mein P680 khaali hai.",
+       "poochho": "To electron kahan atke: P680 tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron P680 tak pahunch hi nahi rahe. Matlab rukaawat P680 se pehle hai.",
+       "yahan": [
+        "f1"
+       ]
+      },
+      "f4": {
+       "jagah": "@ps2acc",
+       "key": "e⁻@ps2acc",
+       "kaha": "Agar Cytochrome b6f band hota, to Pehle acceptor mein electron jam jaate.",
+       "sach": "Asli mein Pehla acceptor khaali hai.",
+       "poochho": "To electron kahan atke: Pehle acceptor tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Pehle acceptor tak pahunch hi nahi rahe. Matlab rukaawat Pehle acceptor se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      },
+      "f6": {
+       "jagah": "@ps2acc",
+       "key": "e⁻@ps2acc",
+       "kaha": "Agar PS I band hota, to Pehle acceptor mein electron jam jaate.",
+       "sach": "Asli mein Pehla acceptor khaali hai.",
+       "poochho": "To electron kahan atke: Pehle acceptor tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "pehle",
+       "wajah": "Electron Pehle acceptor tak pahunch hi nahi rahe. Matlab rukaawat Pehle acceptor se pehle hai.",
+       "yahan": [
+        "f1",
+        "f2"
+       ]
+      }
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f4": [
+       "khaali"
+      ],
+      "f6": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f2": 92.35,
+      "f3": 95.8,
+      "f4": 99.0,
+      "f5": 102.0,
+      "f6": 104.8,
+      "f7": 107.4
+     },
+     "se": {
+      "f2": {
+       "t": 118.1,
+       "g": {}
+      },
+      "f4": {
+       "t": 125.0,
+       "g": {}
+      },
+      "f6": {
+       "t": 131.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@p680",
+       "se": "f1",
+       "kaho": "PS II ka kaam ruk gaya.",
+       "dekho": "P680 tak naya electron nahi pahunch raha."
+      },
+      "f4": {
+       "haal": "khaali",
+       "jagah": "@b6f",
+       "se": "f3",
+       "kaho": "Cytochrome b6f ka kaam ruk gaya.",
+       "dekho": "Beech ki seat tak naya electron nahi pahunch raha."
+      },
+      "f6": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f5",
+       "kaho": "PS I ka kaam ruk gaya.",
+       "dekho": "P700 tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "PS II ko electron chahiye. Woh P680 se milta hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": [
+         "@p680",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P680 tak electron pahunchane ka kaam Paani todne wale hissa ka hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p680"
+        ],
+        "teer": [
+         "f1",
+         "@p680"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todne wala hissa band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS II ne le liya.",
+        "se": 89.5,
+        "tak": 90.5,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         23
+        ]
+       },
+       {
+        "bol": "Ab P680 tak naya electron aa hi nahi raha.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "@p680",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Paani todne wala hissa band na hota.",
+        "se": 160.65,
+        "tak": 160.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P680 tak aata rehta, aur PS II ka kaam chalta rehta.",
+        "se": 160.65,
+        "tak": 173.7,
+        "der": 9.0,
+        "dekho": [
+         "f1",
+         "@p680",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f4": [
+       {
+        "bol": "PS II ko electron chahiye. Woh P680 se milta hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": [
+         "@p680",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P680 tak electron pahunchane ka kaam Paani todne wale hissa ka hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p680"
+        ],
+        "teer": [
+         "f1",
+         "@p680"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todne wala hissa band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS II ne le liya.",
+        "se": 89.5,
+        "tak": 90.5,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         23
+        ]
+       },
+       {
+        "bol": "Ab P680 tak naya electron aa hi nahi raha.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "@p680",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai. Isliye Pehle acceptor tak electron nahi aa raha.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@ps2acc"
+        ],
+        "teer": [
+         "f2",
+         "@ps2acc"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PQ ka kaam bhi ruk gaya.",
+        "se": 121.55,
+        "tak": 121.55,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PQ ka kaam to ruk chuka hai. Isliye Beech ki seat tak electron nahi aa raha.",
+        "se": 121.55,
+        "tak": 121.55,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@b6f"
+        ],
+        "teer": [
+         "f3",
+         "@b6f"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome b6f ka kaam bhi ruk gaya.",
+        "se": 125.0,
+        "tak": 125.0,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Paani todne wala hissa band na hota.",
+        "se": 160.65,
+        "tak": 160.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Beech ki seat tak aata rehta, aur Cytochrome b6f ka kaam chalta rehta.",
+        "se": 160.65,
+        "tak": 167.25,
+        "der": 6.599999999999994,
+        "dekho": [
+         "f1",
+         "@b6f",
+         "@ps2acc",
+         "@p680",
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f6": [
+       {
+        "bol": "PS II ko electron chahiye. Woh P680 se milta hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": [
+         "@p680",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P680 tak electron pahunchane ka kaam Paani todne wale hissa ka hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p680"
+        ],
+        "teer": [
+         "f1",
+         "@p680"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Paani todne wala hissa band hai.",
+        "se": 33.8,
+        "tak": 33.8,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh PS II ne le liya.",
+        "se": 89.5,
+        "tak": 90.5,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@p680"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         23
+        ]
+       },
+       {
+        "bol": "Ab P680 tak naya electron aa hi nahi raha.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "@p680",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Isliye PS II ka kaam ruk gaya.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PS II ka kaam to ruk chuka hai. Isliye Pehle acceptor tak electron nahi aa raha.",
+        "se": 118.1,
+        "tak": 118.1,
+        "der": 3.4,
+        "dekho": [
+         "f2",
+         "@ps2acc"
+        ],
+        "teer": [
+         "f2",
+         "@ps2acc"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PQ ka kaam bhi ruk gaya.",
+        "se": 121.55,
+        "tak": 121.55,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PQ ka kaam to ruk chuka hai. Isliye Beech ki seat tak electron nahi aa raha.",
+        "se": 121.55,
+        "tak": 121.55,
+        "der": 3.4,
+        "dekho": [
+         "f3",
+         "@b6f"
+        ],
+        "teer": [
+         "f3",
+         "@b6f"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye Cytochrome b6f ka kaam bhi ruk gaya.",
+        "se": 125.0,
+        "tak": 125.0,
+        "der": 2.6,
+        "dekho": [
+         "f4"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "Cytochrome b6f ka kaam to ruk chuka hai. Isliye Lumen wali seat tak electron nahi aa raha.",
+        "se": 125.0,
+        "tak": 125.0,
+        "der": 3.4,
+        "dekho": [
+         "f4",
+         "@b6fpaas"
+        ],
+        "teer": [
+         "f4",
+         "@b6fpaas"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PC ka kaam bhi ruk gaya.",
+        "se": 128.2,
+        "tak": 128.2,
+        "der": 2.6,
+        "dekho": [
+         "f5"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": false
+       },
+       {
+        "bol": "PC ka kaam to ruk chuka hai. Isliye P700 tak electron nahi aa raha.",
+        "se": 128.2,
+        "tak": 128.2,
+        "der": 3.4,
+        "dekho": [
+         "f5",
+         "@p700"
+        ],
+        "teer": [
+         "f5",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye PS I ka kaam bhi ruk gaya.",
+        "se": 131.2,
+        "tak": 131.2,
+        "der": 2.6,
+        "dekho": [
+         "f6"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p680",
+          "khaali"
+         ],
+         [
+          "f2",
+          "ruka"
+         ],
+         [
+          "@ps2acc",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ],
+         [
+          "@b6f",
+          "khaali"
+         ],
+         [
+          "f4",
+          "ruka"
+         ],
+         [
+          "@b6fpaas",
+          "khaali"
+         ],
+         [
+          "f5",
+          "ruka"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f6",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Paani todne wala hissa band na hota.",
+        "se": 160.65,
+        "tak": 160.65,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P700 tak aata rehta, aur PS I ka kaam chalta rehta.",
+        "se": 160.65,
+        "tak": 167.25,
+        "der": 6.599999999999994,
+        "dekho": [
+         "f1",
+         "@p700",
+         "@b6fpaas",
+         "@b6f",
+         "@ps2acc",
+         "@p680",
+         "f6"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
