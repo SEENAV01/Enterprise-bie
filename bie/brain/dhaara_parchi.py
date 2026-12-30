@@ -79,7 +79,7 @@ SUPER = {"⁺": 1, "⁻": -1}
 # What code reads of a slip. A word it does not know was left out in silence, and the world that then ran was not the one meant (Kaam 22's caravan: "most", how much one can carry, was dropped, and 128 of
 # its 132 wins were none).
 KHAANE = {
-    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star bolte",
+    "upar": "schema point points id tab naam drishya cheez jagah hisse sach ruke raaste ginti duniya samooh star bolte galat",
     "cheez": "naam nishan rang bahut ling tirchha roop tikta roshni",
     "jagah": "naam kahan roop hai seat chhota ling par tirchha bahut paas kaun khula nm",
     "hissa": "naam kahan roop leta deta kab bina tez srot gaadi chalata band_nahi mashine paar ling bahut tirchha par ghoomta khulta sirf_dikhao dwar kam_zyada kaun chalta nm",
@@ -200,6 +200,8 @@ def dekho(p: dict) -> list:
     if p.get("bolte") is not None:
         ok = set(places) | set(things) | {str(h.get("naam")) for h in parts} | set(p.get("samooh") or {}) | ({"star"} if p.get("star") else set())
         out += ["bolte: {\"<a name of the film's form>\": the key of a place, a part's naam, a samooh's key, a thing, \"star\", or null}"] if not isinstance(p["bolte"], dict) else [f"bolte {n!r}: {w!r} is no place, part, row or thing of this slip" for n, w in p["bolte"].items() if w is not None and w not in ok]
+    from . import galat_duniya
+    out += galat_duniya.dekho(p)
     for i, s in enumerate(p.get("sach") or [], 1):
         known(s.get("kya"), f"sach {i}")
         if s.get("hota") not in HOTA:
