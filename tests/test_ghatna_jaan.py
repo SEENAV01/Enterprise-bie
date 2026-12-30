@@ -116,6 +116,42 @@ class WhatTheySay(unittest.TestCase):
         self.assertEqual(got[1][0], 0)
         self.assertGreater(got[0][1], got[1][1])                         # with faces more is drawn than without
 
+    def test_what_is_counted_while_the_clock_stands_is_what_is_seen(self):
+        """BIE's own game of 11.6: "P680 mein 4 jagah khaali", and an electron lay on one of the four: PS II was at work with it just there; and what a part had that moment taken still lay on its seat."""
+        from test_ghatna_sudhaar import RAHAT, RAHAT_NAKSHA, _box
+        naksha = deepcopy(RAHAT_NAKSHA)
+        naksha["areas"]["h"], naksha["areas"]["a"], naksha["at"]["a"] = _box(13, 10, 33, 50), _box(20, 25, 26, 35), [23, 30]      # the well lies on the channel
+        naksha["areas"]["f"] = {"poly": [[80, 10], [86, 10], [96, 34], [96, 50], [90, 50], [80, 20]]}                              # a slanting root: the middle of its box is in the air
+        games, text = page([RAHAT], [naksha])
+        got = node(text, """const g=pack.khel[0],M=w.MANCH[g.duniya](g,pack),J=M.jaanch,O=(now,more)=>({now,k:12,x:50,y:28,W:1480,H:924,D:1,marks:[],ank:{},bada:1,maun:true,...more});M.taiyaar.then(()=>{const door=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),out={kaam:g.hisse.filter(h=>h.kahan).map(h=>[h.id,Math.min(...J.seaten.map(p=>door(p,J.kaam(h.id))))]),muh:Object.fromEntries(g.hisse.filter(h=>h.kahan).map(h=>[h.id,[J.muh(h.id).x,J.muh(h.id).y,J.muh(h.id).s]])),le:[],film:[]};
+for(const film of [false,true]){const K=new Kaal(g.runs[''],g);for(let t=2;t<20;t+=.05){const now=n=>{for(const x of K.nags){const s=K.kahan(x,t);if(s&&s.k==='le'&&t-s.a<.12&&s.se){const p=J.kahan(x,K,t),a=g.manch.jagah[s.se[0].split('@').pop()].spots[s.se[0].split('@')[0]][s.se[1]];if(p)out[film?'film':'le'].push([n,+t.toFixed(2),x,+door(p.p,a).toFixed(2),+(J.kaam(s.e.f)?door(J.kaam(s.e.f),a):9).toFixed(2)])}}};M.draw(ctx,K,t,O(t*9,{bechehra:film}));now(0);for(let q=.1;q<1;q+=.1)M.draw(ctx,K,t,O(t*9+q,{bechehra:film}));now(1);}}console.log(JSON.stringify(out))})""")
+        if got is None:
+            self.skipTest("no node here")
+        self.assertTrue(got["kaam"] and all(d >= 2.29 for _, d in got["kaam"]), got["kaam"])
+        held, begun = [r for r in got["le"] if r[0] == 1], [r for r in got["le"] if r[0] == 0]
+        self.assertGreater(len(held), 5)
+        self.assertTrue(all(r[3] > 0.45 * r[4] for r in held), held[:4])          # it has left its place ...
+        self.assertTrue(any(r[3] < 0.2 * r[4] for r in begun))                    # ... where it still was a second ago, on the same moment of the diary
+        self.assertEqual([r[3] for r in got["film"] if r[0] == 1], [r[3] for r in got["film"] if r[0] == 0])      # a film's picture hangs on its moment alone
+        poly = games[0]["manch"]["hisse"][next(h["id"] for h in games[0]["hisse"] if h["naam"] == "Jad")]["poly"]
+        x, y, size = got["muh"][next(h["id"] for h in games[0]["hisse"] if h["naam"] == "Jad")]
+        from bie.brain import dhaara_drishya as dd
+        self.assertTrue(all(dd._andar(poly, x + a * size, y + b * size) for a, b in ((-27, -14), (27, -14), (0, 22), (0, 0))))      # the face is on its body
+
+    def test_what_someone_has_begun_to_take_up_is_in_his_hands_while_the_child_counts(self):
+        """The milk game: "Dairy mein 3 jagah khaali hain", and a can still stood on one of the three, for the man at the machine had that moment begun to take it."""
+        _, text = page([DOODH, ANAJ])
+        got = node(text, """const out=[];Promise.all(pack.khel.map(g=>{const M=w.MANCH[g.duniya](g,pack),J=M.jaanch,O=(now,film)=>({now,k:40,x:20,y:10,W:1480,H:924,D:1,marks:[],ank:{},bada:1,maun:true,bechehra:!!film}),door=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);return M.taiyaar.then(()=>{for(const film of [false,true])for(let T=6;T<40;T+=.45){const K=new Kaal(g.runs[''],g),le=K.nags.filter(x=>{const s=K.kahan(x,T);return s&&(s.k==='le'||s.k==='laad'&&g.manch.gaadi[s.e.f].roop!=='paidal')&&T-s.a<.4});if(!le.length)continue;M.draw(ctx,K,T,O(T,film));const a=le.map(x=>J.kahan(x,K,T).p.slice());for(let n=1;n<=26;n++)M.draw(ctx,K,T,O(T+n*.05,film));J.kam();M.draw(ctx,K,T,O(T+1.35,film));const haath=J.kam(),b=le.map(x=>J.kahan(x,K,T).p.slice());let was=b,kood=0,t=T;for(;t<T+3;t+=.05){M.draw(ctx,K,t,O(t+2,film));const c=le.map((x,i)=>{const q=J.kahan(x,K,t);return q?q.p.slice():was[i]});c.forEach((p,i)=>kood=Math.max(kood,door(p,was[i])));was=c}out.push([film,g.naam,+T.toFixed(2),...le.map((x,i)=>+door(a[i],b[i]).toFixed(2)),haath,kood])}})})).then(()=>console.log(JSON.stringify(out.map(r=>({film:r[0],naam:r[1],t:r[2],gaya:r.slice(3,-2),haath:r[r.length-2],kood:r[r.length-1]})))))""")
+        if got is None:
+            self.skipTest("no node here")
+        khel, film = [r for r in got if not r["film"]], [r for r in got if r["film"]]
+        self.assertGreater(len(khel), 6)
+        self.assertEqual({r["naam"] for r in khel}, {DOODH["naam"], ANAJ["naam"]})
+        self.assertTrue(all(min(r["gaya"]) > 0.25 for r in khel), [r for r in khel if min(r["gaya"]) <= 0.25][:3])       # in the world's measure a can is one high
+        self.assertTrue(all(r["haath"] < 0.09 for r in khel), [r for r in khel if r["haath"] >= 0.09][:3])                 # his hands are on it
+        self.assertTrue(all(r["kood"] < 0.8 for r in khel), [r for r in khel if r["kood"] >= 0.8][:3])                     # and nothing leaps when the clock goes on
+        self.assertTrue(film and all(max(r["gaya"]) == 0 for r in film))                                                   # a film's picture hangs on its moment alone
+
     def test_one_speaks_at_a_time_is_let_finish_and_is_silent_while_the_child_is_asked(self):
         _, text = page([DOODH])
         got = node(text, """const J=w.JAAN(pack),q=J.bolnewala(),o={},m=(id,kaho,se,dikhe=true)=>({id,f:id,kaho,se,nag:[],dikhe:()=>dikhe}),r=[];
