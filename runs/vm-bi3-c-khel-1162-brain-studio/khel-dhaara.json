@@ -1,0 +1,5505 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k4",
+   "naam": "Electron ka gol chakkar",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6.2-k4",
+    "naam": "Electron ka gol chakkar",
+    "drishya": "the cyclic path in one thylakoid membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP and Pi",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "#ffd23f",
+      "naam": "electron"
+     },
+     "photon": {
+      "nishan": "",
+      "rang": "#ff6b6b",
+      "naam": "roshni ka photon"
+     },
+     "ADP": {
+      "nishan": "ADP",
+      "rang": "#8ecae6"
+     },
+     "Pi": {
+      "nishan": "Pi",
+      "rang": "#bde0fe"
+     },
+     "ATP": {
+      "nishan": "ATP",
+      "rang": "#2a9d8f"
+     }
+    },
+    "jagah": {
+     "roshni": {
+      "naam": "Roshni",
+      "kahan": "Lamp",
+      "roop": "a soft red lamp shining down",
+      "hai": {
+       "photon": 8
+      }
+     },
+     "p700": {
+      "naam": "P 700",
+      "kahan": "P 700",
+      "roop": "a green reaction-centre disc in the membrane",
+      "hai": {
+       "e⁻": 2
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "acceptor": {
+      "naam": "Acceptor",
+      "kahan": "Acceptor",
+      "roop": "a small orange molecule high above the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "kadi": {
+      "naam": "Kadi",
+      "kahan": "Carriers ki kadi",
+      "roop": "a row of three small blue carrier beads in the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      }
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "the pale watery space below the membrane",
+      "hai": {
+       "ADP": 6,
+       "Pi": 6,
+       "ATP": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Roshni ka teer",
+      "kahan": "Roshni ka teer",
+      "roop": "a dashed red arrow from the lamp to P 700 and up to the acceptor",
+      "leta": {
+       "photon@roshni": 1,
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@acceptor": 1
+      },
+      "kam_zyada": "photon gayab hota hai; uski energy electron ko uchhalti hai",
+      "srot": "11.6.2-k4 line 9"
+     },
+     {
+      "naam": "Mudi teer",
+      "kahan": "Mudi teer",
+      "roop": "a curved arrow from the acceptor down to the carriers",
+      "leta": {
+       "e⁻@acceptor": 1
+      },
+      "deta": {
+       "e⁻@kadi": 1
+      },
+      "srot": "11.6.2-k4 line 13"
+     },
+     {
+      "naam": "Wapsi ka teer",
+      "kahan": "Wapsi ka teer",
+      "roop": "a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it",
+      "leta": {
+       "e⁻@kadi": 1,
+       "ADP@stroma": 1,
+       "Pi@stroma": 1
+      },
+      "deta": {
+       "e⁻@p700": 1,
+       "ATP@stroma": 1
+      },
+      "kam_zyada": "ADP + Pi se ATP bante ek paani nikalta hai; figure use nahi dikhata",
+      "srot": "11.6.2-k4 line 22"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "ATP@stroma",
+      "hota": "badhta",
+      "srot": "11.6.2-k4 line 23"
+     },
+     {
+      "kya": "e⁻@p700",
+      "hota": "utna hi",
+      "srot": "11.6.2-k4 line 17"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: the cyclic path in one thylakoid membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP and Pi.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lamp: a soft red lamp shining down (room for about 8 small balls, each as wide as a fiftieth of the picture)\n- Carriers ki kadi: a row of three small blue carrier beads in the membrane (room for about 2 small balls, each as wide as a fiftieth of the picture)\n- Stroma: the pale watery space below the membrane (room for about 25 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Roshni ka teer: a dashed red arrow from the lamp to P 700 and up to the acceptor; it stands between and touches Lamp and P 700 and Acceptor\n- Mudi teer: a curved arrow from the acceptor down to the carriers; it stands between and touches Acceptor and Carriers ki kadi\n- Wapsi ka teer: a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it; it stands between and touches Carriers ki kadi and Stroma and P 700\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- P 700: a green reaction-centre disc in the membrane; beside Roshni ka teer and Wapsi ka teer\n- Acceptor: a small orange molecule high above the membrane; beside Roshni ka teer and Mudi teer\nDO NOT paint: e⁻, photon, ADP, Pi, ATP, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho",
+     "safar": []
+    },
+    {
+     "kism": "kaise",
+     "band": "f1",
+     "abhi": {
+      "f": "f3",
+      "kaho": "P 700 mein 1 jagah khaali hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "Roshni ka teer band hai. Par P 700 mein abhi 1 jagah khaali hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Wapsi ka teer yeh electron P 700 ko de sakta hai?",
+        "se": 9.1,
+        "tak": 9.9,
+        "der": 3.2,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Wapsi ke teer ne electron P 700 ko de diya. Abhi Wapsi ke teer ka kaam ruka nahi hai.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.8,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@acceptor",
+       "se": "f1",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Acceptor tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "Mudi teer ko electron chahiye. Woh Acceptor se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Acceptor tak electron pahunchane ka kaam Roshni ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor mein sirf 1 electron hai, aur Mudi teer ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ]
+        ],
+        "nag": [
+         11
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Mudi teer ka kaam ruk gaya.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor tak aata rehta, aur Mudi teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@acceptor",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh Roshni ke teer ko dena hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ]
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ]
+       },
+       {
+        "bol": "Ab Wapsi ka teer agla electron kise de?",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Wapsi ke teer ka kaam bhi ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "haath",
+     "band": "f1",
+     "kise": "f3",
+     "chaal": [
+      {
+       "key": "e⁻@p700",
+       "kya": "lo",
+       "run": "haath:f1:0",
+       "sahi": true,
+       "hila": [
+        "f3"
+       ],
+       "tak": 7.0,
+       "bol": "P 700 mein ek jagah bani. Wapsi ke teer ka kaam phir shuru hua!",
+       "kaho": "P 700 se ek electron hatao"
+      },
+      {
+       "key": "e⁻@acceptor",
+       "kya": "do",
+       "run": "haath:f1:1",
+       "sahi": false,
+       "hila": [
+        "f2"
+       ],
+       "tak": 5.0,
+       "bol": "Acceptor mein ek electron rakha. Mudi teer ka kaam phir shuru hua. Par Wapsi ke teer ka kaam shuru nahi hua.",
+       "kaho": "Acceptor mein ek electron rakho"
+      },
+      {
+       "key": "e⁻@kadi",
+       "kya": "lo",
+       "run": "haath:f1:2",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Kadi mein ek jagah bani. Par Wapsi ke teer ka kaam shuru nahi hua.",
+       "kaho": "Kadi se ek electron hatao"
+      },
+      {
+       "key": "e⁻@kadi",
+       "kya": "do",
+       "run": "haath:f1:3",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Kadi mein ek electron rakha. Par Wapsi ke teer ka kaam shuru nahi hua.",
+       "kaho": "Kadi mein ek electron rakho"
+      },
+      {
+       "key": "ATP@stroma",
+       "kya": "lo",
+       "run": "haath:f1:4",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma se ek ATP hataya. Par Wapsi ke teer ka kaam shuru nahi hua.",
+       "kaho": "Stroma se ek ATP hatao"
+      }
+     ],
+     "poochho": "Bas EK cheez ko haath lagao, aur Wapsi ke teer ka kaam phir shuru karo.",
+     "aur": "Roshni ka teer band hi rahega. Socho, Wapsi ke teer ko kya chahiye?",
+     "madad": [
+      "Wapsi ke teer ko apna electron rakhne ki jagah chahiye.",
+      "Wapsi ke teer ko apna electron rakhne ki jagah chahiye. Woh P 700 mein milegi."
+     ],
+     "ant": "Par yeh thodi der ka hai: Roshni ka teer abhi bhi band hai. Asli ilaaj wahin hai.",
+     "ilaaj": "Roshni ke teer ka kaam phir shuru hua. Ab dekho, baaki bhi chal pade.",
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "abhi": {
+      "f": "f1",
+      "kaho": "Acceptor mein 2 jagah khaali hain",
+      "jagah": "@acceptor",
+      "kitne": 2,
+      "key": "e⁻@acceptor",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "Mudi teer band hai. Par Acceptor mein abhi 2 jagah khaali hain.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Roshni ka teer yeh electron Acceptor ko de sakta hai?",
+        "se": 9.1,
+        "tak": 9.5,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Roshni ke teer ne electron Acceptor ko de diya. Abhi Roshni ke teer ka kaam ruka nahi hai.",
+        "se": 9.5,
+        "tak": 10.0,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab 1 jagah aur khaali hai. Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.8,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f3": 10.4
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@acceptor",
+       "se": "f2",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "Acceptor mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@kadi",
+       "se": "f2",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "Kadi tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Acceptor ne ek electron le liya.",
+        "se": 11.4,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Acceptor ko yeh Mudi teer ko dena hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f2"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ke paas hi reh gaye.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ]
+       },
+       {
+        "bol": "Ab Roshni ka teer agla electron kise de?",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Roshni ke teer ka kaam bhi ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Acceptor apna electron de deta, uske paas jagah ho jaati, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Wapsi ke teer ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam Mudi teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Kadi tak naya electron aa hi nahi raha.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Wapsi ke teer ka kaam ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Kadi tak aata rehta, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@kadi",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f3",
+     "abhi": {
+      "f": "f1",
+      "kaho": "P 700 mein 1 electron hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "khaali",
+      "seat": 2,
+      "likha": {
+       "ek": "1 electron",
+       "kai": "{n} electron",
+       "nahi": "khaali"
+      },
+      "kahani": [
+       {
+        "bol": "Wapsi ka teer band hai. Par P 700 mein abhi 1 electron hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Roshni ka teer yeh electron le sakta hai?",
+        "se": 9.1,
+        "tak": 9.5,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Roshni ke teer ne electron le liya. Abhi Roshni ke teer ka kaam ruka nahi hai.",
+        "se": 9.5,
+        "tak": 11.4,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak electron hai, kaam chalega. Khatam hua, tab rukega.",
+        "se": 11.4,
+        "tak": 11.4,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f2": 12.2
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f2": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@kadi",
+       "se": "f3",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Kadi mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Roshni ke teer ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Wapsi ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Roshni ke teer ne le liya.",
+        "se": 9.5,
+        "tak": 10.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Roshni ke teer ka kaam ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Kadi mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se electron aage le jaane ka kaam Wapsi ke teer ka hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f3"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Kadi mein hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ]
+       },
+       {
+        "bol": "Ab Mudi teer agla electron kahan rakhe?",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Mudi teer ka kaam bhi ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur Mudi teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {},
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@acceptor",
+       "se": "f1",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Acceptor tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "Mudi teer ko electron chahiye. Woh Acceptor se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Acceptor tak electron pahunchane ka kaam Roshni ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor mein sirf 1 electron hai, aur Mudi teer ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ]
+        ],
+        "nag": [
+         11
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Mudi teer ka kaam ruk gaya.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor tak aata rehta, aur Mudi teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@acceptor",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh Roshni ke teer ko dena hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ]
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ]
+       },
+       {
+        "bol": "Ab Wapsi ka teer agla electron kise de?",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Wapsi ke teer ka kaam bhi ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f2",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f3": 10.4
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@acceptor",
+       "se": "f2",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "Acceptor mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@kadi",
+       "se": "f2",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "Kadi tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Acceptor ne ek electron le liya.",
+        "se": 11.4,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Acceptor ko yeh Mudi teer ko dena hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f2"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ke paas hi reh gaye.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ]
+       },
+       {
+        "bol": "Ab Roshni ka teer agla electron kise de?",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Roshni ke teer ka kaam bhi ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Acceptor apna electron de deta, uske paas jagah ho jaati, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Wapsi ke teer ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam Mudi teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Kadi tak naya electron aa hi nahi raha.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Wapsi ke teer ka kaam ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Kadi tak aata rehta, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@kadi",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f3",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f2": 12.2
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f2": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@kadi",
+       "se": "f3",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Kadi mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Roshni ke teer ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Wapsi ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Roshni ke teer ne le liya.",
+        "se": 9.5,
+        "tak": 10.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Roshni ke teer ka kaam ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Kadi mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se electron aage le jaane ka kaam Wapsi ke teer ka hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f3"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Kadi mein hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ]
+       },
+       {
+        "bol": "Ab Mudi teer agla electron kahan rakhe?",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Mudi teer ka kaam bhi ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur Mudi teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ],
+   "points": [
+    "11.6.2-k4"
+   ]
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k6",
+   "naam": "Stroma lamellae mein ek electron",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6.2-k6",
+    "naam": "Stroma lamellae mein ek electron",
+    "drishya": "the cyclic path in one stroma lamella membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP, Pi and NADP⁺",
+    "cheez": {
+     "e⁻": {
+      "nishan": "e⁻",
+      "rang": "#ffd23f",
+      "naam": "electron"
+     },
+     "photon": {
+      "nishan": "",
+      "rang": "#ff6b6b",
+      "naam": "roshni ka photon"
+     },
+     "ADP": {
+      "nishan": "ADP",
+      "rang": "#8ecae6"
+     },
+     "Pi": {
+      "nishan": "Pi",
+      "rang": "#bde0fe"
+     },
+     "ATP": {
+      "nishan": "ATP",
+      "rang": "#2a9d8f"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#cdb4db"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "#7b2cbf"
+     }
+    },
+    "jagah": {
+     "roshni": {
+      "naam": "Roshni",
+      "kahan": "Lamp",
+      "roop": "a soft red lamp shining down",
+      "hai": {
+       "photon": 8
+      }
+     },
+     "p700": {
+      "naam": "P 700",
+      "kahan": "P 700",
+      "roop": "a green reaction-centre disc in the membrane",
+      "hai": {
+       "e⁻": 2
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "acceptor": {
+      "naam": "Acceptor",
+      "kahan": "Acceptor",
+      "roop": "a small orange molecule high above the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      },
+      "chhota": true
+     },
+     "kadi": {
+      "naam": "Kadi",
+      "kahan": "Carriers ki kadi",
+      "roop": "a row of three small blue carrier beads in the membrane",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 2
+      }
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "the pale watery space below the membrane",
+      "hai": {
+       "ADP": 6,
+       "Pi": 6,
+       "ATP": 0,
+       "NADP⁺": 4,
+       "NADPH": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Roshni ka teer",
+      "kahan": "Roshni ka teer",
+      "roop": "a dashed red arrow from the lamp to P 700 and up to the acceptor",
+      "leta": {
+       "photon@roshni": 1,
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@acceptor": 1
+      },
+      "kam_zyada": "photon gayab hota hai; uski energy electron ko uchhalti hai",
+      "srot": "11.6.2-k6 line 2"
+     },
+     {
+      "naam": "Mudi teer",
+      "kahan": "Mudi teer",
+      "roop": "a curved arrow from the acceptor down to the carriers",
+      "leta": {
+       "e⁻@acceptor": 1
+      },
+      "deta": {
+       "e⁻@kadi": 1
+      },
+      "srot": "11.6.2-k4 line 13"
+     },
+     {
+      "naam": "Wapsi ka teer",
+      "kahan": "Wapsi ka teer",
+      "roop": "a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it",
+      "leta": {
+       "e⁻@kadi": 1,
+       "ADP@stroma": 1,
+       "Pi@stroma": 1
+      },
+      "deta": {
+       "e⁻@p700": 1,
+       "ATP@stroma": 1
+      },
+      "kam_zyada": "ADP + Pi se ATP bante ek paani nikalta hai; figure use nahi dikhata",
+      "srot": "11.6.2-k6 line 5"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "ATP@stroma",
+      "hota": "badhta",
+      "srot": "11.6.2-k6 line 6"
+     },
+     {
+      "kya": "NADPH@stroma",
+      "hota": "utna hi",
+      "srot": "11.6.2-k6 line 7"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: the cyclic path in one stroma lamella membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP, Pi and NADP⁺.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Lamp: a soft red lamp shining down (room for about 8 small balls, each as wide as a fiftieth of the picture)\n- Carriers ki kadi: a row of three small blue carrier beads in the membrane (room for about 2 small balls, each as wide as a fiftieth of the picture)\n- Stroma: the pale watery space below the membrane (room for about 29 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Roshni ka teer: a dashed red arrow from the lamp to P 700 and up to the acceptor; it stands between and touches Lamp and P 700 and Acceptor\n- Mudi teer: a curved arrow from the acceptor down to the carriers; it stands between and touches Acceptor and Carriers ki kadi\n- Wapsi ka teer: a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it; it stands between and touches Carriers ki kadi and Stroma and P 700\nSMALL CARRIERS, each a small thing standing just beside the parts named with it:\n- P 700: a green reaction-centre disc in the membrane; beside Roshni ka teer and Wapsi ka teer\n- Acceptor: a small orange molecule high above the membrane; beside Roshni ka teer and Mudi teer\nDO NOT paint: e⁻, photon, ADP, Pi, ATP, NADP⁺, NADPH, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "dekho",
+     "safar": []
+    },
+    {
+     "kism": "kaise",
+     "band": "f1",
+     "abhi": {
+      "f": "f3",
+      "kaho": "P 700 mein 1 jagah khaali hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "Roshni ka teer band hai. Par P 700 mein abhi 1 jagah khaali hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Wapsi ka teer yeh electron P 700 ko de sakta hai?",
+        "se": 9.1,
+        "tak": 9.9,
+        "der": 3.2,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Wapsi ke teer ne electron P 700 ko de diya. Abhi Wapsi ke teer ka kaam ruka nahi hai.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.8,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@acceptor",
+       "se": "f1",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Acceptor tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "Mudi teer ko electron chahiye. Woh Acceptor se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Acceptor tak electron pahunchane ka kaam Roshni ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor mein sirf 1 electron hai, aur Mudi teer ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ]
+        ],
+        "nag": [
+         11
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Mudi teer ka kaam ruk gaya.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor tak aata rehta, aur Mudi teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@acceptor",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh Roshni ke teer ko dena hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ]
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ]
+       },
+       {
+        "bol": "Ab Wapsi ka teer agla electron kise de?",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Wapsi ke teer ka kaam bhi ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "haath",
+     "band": "f1",
+     "kise": "f2",
+     "chaal": [
+      {
+       "key": "e⁻@p700",
+       "kya": "lo",
+       "run": "haath:f1:0",
+       "sahi": false,
+       "hila": [
+        "f3"
+       ],
+       "tak": 5.0,
+       "bol": "P 700 mein ek jagah bani. Wapsi ke teer ka kaam phir shuru hua. Par Mudi teer ka kaam shuru nahi hua.",
+       "kaho": "P 700 se ek electron hatao"
+      },
+      {
+       "key": "e⁻@acceptor",
+       "kya": "do",
+       "run": "haath:f1:1",
+       "sahi": true,
+       "hila": [
+        "f2"
+       ],
+       "tak": 7.0,
+       "bol": "Acceptor mein ek electron rakha. Mudi teer ka kaam phir shuru hua!",
+       "kaho": "Acceptor mein ek electron rakho"
+      },
+      {
+       "key": "e⁻@kadi",
+       "kya": "lo",
+       "run": "haath:f1:2",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Kadi mein ek jagah bani. Par Mudi teer ka kaam shuru nahi hua.",
+       "kaho": "Kadi se ek electron hatao"
+      },
+      {
+       "key": "e⁻@kadi",
+       "kya": "do",
+       "run": "haath:f1:3",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Kadi mein ek electron rakha. Par Mudi teer ka kaam shuru nahi hua.",
+       "kaho": "Kadi mein ek electron rakho"
+      },
+      {
+       "key": "ATP@stroma",
+       "kya": "lo",
+       "run": "haath:f1:4",
+       "sahi": false,
+       "hila": [],
+       "tak": 5,
+       "bol": "Stroma se ek ATP hataya. Par Mudi teer ka kaam shuru nahi hua.",
+       "kaho": "Stroma se ek ATP hatao"
+      }
+     ],
+     "poochho": "Bas EK cheez ko haath lagao, aur Mudi teer ka kaam phir shuru karo.",
+     "aur": "Roshni ka teer band hi rahega. Socho, Mudi teer ko kya chahiye?",
+     "madad": [
+      "Mudi teer ko ek electron chahiye.",
+      "Mudi teer ko ek electron chahiye. Woh Acceptor mein milega."
+     ],
+     "ant": "Par yeh thodi der ka hai: Roshni ka teer abhi bhi band hai. Asli ilaaj wahin hai.",
+     "ilaaj": "Roshni ke teer ka kaam phir shuru hua. Ab dekho, baaki bhi chal pade.",
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f2",
+     "abhi": {
+      "f": "f1",
+      "kaho": "Acceptor mein 2 jagah khaali hain",
+      "jagah": "@acceptor",
+      "kitne": 2,
+      "key": "e⁻@acceptor",
+      "haal": "bhara",
+      "seat": 2,
+      "likha": {
+       "ek": "1 jagah khaali",
+       "kai": "{n} jagah khaali",
+       "nahi": "jagah nahi"
+      },
+      "kahani": [
+       {
+        "bol": "Mudi teer band hai. Par Acceptor mein abhi 2 jagah khaali hain.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Roshni ka teer yeh electron Acceptor ko de sakta hai?",
+        "se": 9.1,
+        "tak": 9.5,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Roshni ke teer ne electron Acceptor ko de diya. Abhi Roshni ke teer ka kaam ruka nahi hai.",
+        "se": 9.5,
+        "tak": 10.0,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab 1 jagah aur khaali hai. Jab tak jagah hai, kaam chalega. Jagah bhar gayi, tab rukega.",
+        "se": 10.0,
+        "tak": 10.0,
+        "der": 3.8,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f3": 10.4
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@acceptor",
+       "se": "f2",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "Acceptor mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@kadi",
+       "se": "f2",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "Kadi tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Acceptor ne ek electron le liya.",
+        "se": 11.4,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Acceptor ko yeh Mudi teer ko dena hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f2"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ke paas hi reh gaye.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ]
+       },
+       {
+        "bol": "Ab Roshni ka teer agla electron kise de?",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Roshni ke teer ka kaam bhi ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Acceptor apna electron de deta, uske paas jagah ho jaati, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Wapsi ke teer ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam Mudi teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Kadi tak naya electron aa hi nahi raha.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Wapsi ke teer ka kaam ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Kadi tak aata rehta, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@kadi",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "kaise",
+     "band": "f3",
+     "abhi": {
+      "f": "f1",
+      "kaho": "P 700 mein 1 electron hai",
+      "jagah": "@p700",
+      "kitne": 1,
+      "key": "e⁻@p700",
+      "haal": "khaali",
+      "seat": 2,
+      "likha": {
+       "ek": "1 electron",
+       "kai": "{n} electron",
+       "nahi": "khaali"
+      },
+      "kahani": [
+       {
+        "bol": "Wapsi ka teer band hai. Par P 700 mein abhi 1 electron hai.",
+        "se": 9.1,
+        "tak": 9.1,
+        "der": 3.4,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Kya Roshni ka teer yeh electron le sakta hai?",
+        "se": 9.1,
+        "tak": 9.5,
+        "der": 3.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true,
+        "sawaal": true
+       },
+       {
+        "bol": "Haan! Roshni ke teer ne electron le liya. Abhi Roshni ke teer ka kaam ruka nahi hai.",
+        "se": 9.5,
+        "tak": 11.4,
+        "der": 3.8,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Jab tak electron hai, kaam chalega. Khatam hua, tab rukega.",
+        "se": 11.4,
+        "tak": 11.4,
+        "der": 3.8,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "baaki"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       }
+      ]
+     },
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f2": 12.2
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f2": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@kadi",
+       "se": "f3",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Kadi mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Roshni ke teer ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Wapsi ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Roshni ke teer ne le liya.",
+        "se": 9.5,
+        "tak": 10.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Roshni ke teer ka kaam ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Kadi mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se electron aage le jaane ka kaam Wapsi ke teer ka hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f3"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Kadi mein hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ]
+       },
+       {
+        "bol": "Ab Mudi teer agla electron kahan rakhe?",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Mudi teer ka kaam bhi ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur Mudi teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f1",
+     "farq": {},
+     "haal": {
+      "f2": [
+       "khaali"
+      ],
+      "f3": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f2": 10.3,
+      "f3": 10.4
+     },
+     "se": {
+      "f2": {
+       "t": 10.3,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f2": {
+       "haal": "khaali",
+       "jagah": "@acceptor",
+       "se": "f1",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Acceptor tak naya electron nahi pahunch raha."
+      },
+      "f3": {
+       "haal": "bhara",
+       "jagah": "@p700",
+       "se": "f1",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f2": [
+       {
+        "bol": "Mudi teer ko electron chahiye. Woh Acceptor se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Acceptor tak electron pahunchane ka kaam Roshni ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Acceptor mein sirf 1 electron hai, aur Mudi teer ko 1 chahiye. Naya electron aa hi nahi raha.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ]
+        ],
+        "nag": [
+         11
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Mudi teer ka kaam ruk gaya.",
+        "se": 10.3,
+        "tak": 10.3,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "kam"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Acceptor tak aata rehta, aur Mudi teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@acceptor",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Dekho, P 700 ne ek electron le liya.",
+        "se": 9.9,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab P 700 ko yeh Roshni ke teer ko dena hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f1"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": [
+         12
+        ]
+       },
+       {
+        "bol": "Lekin Roshni ka teer band hai.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.2,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron P 700 ke paas hi reh gaye.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ]
+       },
+       {
+        "bol": "Ab Wapsi ka teer agla electron kise de?",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 3.0,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         10,
+         12
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Wapsi ke teer ka kaam bhi ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f1",
+          "band"
+         ],
+         [
+          "@p700",
+          "bhara"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Roshni ka teer band na hota.",
+        "se": 19.45,
+        "tak": 19.45,
+        "der": 2.0,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "P 700 apna electron de deta, uske paas jagah ho jaati, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 19.45,
+        "tak": 24.45,
+        "der": 5.0,
+        "dekho": [
+         "f1",
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f2",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f3": [
+       "khaali"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f3": 10.4
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f3": {
+       "t": 10.4,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@acceptor",
+       "se": "f2",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "Acceptor mein jagah nahi bachi."
+      },
+      "f3": {
+       "haal": "khaali",
+       "jagah": "@kadi",
+       "se": "f2",
+       "kaho": "Wapsi ke teer ka kaam ruk gaya.",
+       "dekho": "Kadi tak naya electron nahi pahunch raha."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Acceptor ne ek electron le liya.",
+        "se": 11.4,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Ab Acceptor ko yeh Mudi teer ko dena hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor",
+         "f2"
+        ],
+        "teer": [
+         "@acceptor",
+         "f2"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.2,
+        "dekho": [
+         "f2",
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Acceptor ke paas hi reh gaye.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@acceptor"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ]
+       },
+       {
+        "bol": "Ab Roshni ka teer agla electron kise de?",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@acceptor"
+        ],
+        "teer": [
+         "f1",
+         "@acceptor"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         9,
+         10
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Roshni ke teer ka kaam bhi ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@acceptor",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Acceptor apna electron de deta, uske paas jagah ho jaati, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@acceptor",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f3": [
+       {
+        "bol": "Wapsi ke teer ko electron chahiye. Woh Kadi se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Kadi tak electron pahunchane ka kaam Mudi teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Mudi teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Kadi tak naya electron aa hi nahi raha.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Wapsi ke teer ka kaam ruk gaya.",
+        "se": 10.4,
+        "tak": 10.4,
+        "der": 2.6,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f2",
+          "band"
+         ],
+         [
+          "@kadi",
+          "khaali"
+         ],
+         [
+          "f3",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Mudi teer band na hota.",
+        "se": 20.95,
+        "tak": 20.95,
+        "der": 2.0,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron Kadi tak aata rehta, aur Wapsi ke teer ka kaam chalta rehta.",
+        "se": 20.95,
+        "tak": 25.95,
+        "der": 5.0,
+        "dekho": [
+         "f2",
+         "@kadi",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    },
+    {
+     "kism": "pakdo",
+     "band": "f3",
+     "farq": {},
+     "haal": {
+      "f1": [
+       "khaali"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 11.9,
+      "f2": 12.2
+     },
+     "se": {
+      "f1": {
+       "t": 11.9,
+       "g": {}
+      },
+      "f2": {
+       "t": 12.2,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "khaali",
+       "jagah": "@p700",
+       "se": "f3",
+       "kaho": "Roshni ke teer ka kaam ruk gaya.",
+       "dekho": "P 700 tak naya electron nahi pahunch raha."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@kadi",
+       "se": "f3",
+       "kaho": "Mudi teer ka kaam ruk gaya.",
+       "dekho": "Kadi mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Roshni ke teer ko electron chahiye. Woh P 700 se milta hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": [
+         "@p700",
+         "f1"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "P 700 tak electron pahunchane ka kaam Wapsi ke teer ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "f3",
+         "@p700"
+        ],
+        "teer": [
+         "f3",
+         "@p700"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Jo electron bacha tha, woh Roshni ke teer ne le liya.",
+        "se": 9.5,
+        "tak": 10.5,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@p700"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         10
+        ]
+       },
+       {
+        "bol": "Ab P 700 tak naya electron aa hi nahi raha.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "@p700",
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Isliye Roshni ke teer ka kaam ruk gaya.",
+        "se": 11.9,
+        "tak": 11.9,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@p700",
+          "khaali"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Naya electron P 700 tak aata rehta, aur Roshni ke teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@p700",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Kadi mein ek aur electron aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 11.7,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         9
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se electron aage le jaane ka kaam Wapsi ke teer ka hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi",
+         "f3"
+        ],
+        "teer": [
+         "@kadi",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Wapsi ka teer band hai.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye electron Kadi mein hi reh gaye.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "@kadi"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ]
+       },
+       {
+        "bol": "Ab Mudi teer agla electron kahan rakhe?",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@kadi"
+        ],
+        "teer": [
+         "f2",
+         "@kadi"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         11,
+         9
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Mudi teer ka kaam bhi ruk gaya.",
+        "se": 12.2,
+        "tak": 12.2,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@kadi",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Wapsi ka teer band na hota.",
+        "se": 21.25,
+        "tak": 21.25,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Kadi se electron aage jaate, jagah khaali hoti, aur Mudi teer ka kaam chalta rehta.",
+        "se": 21.25,
+        "tak": 26.25,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@kadi",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ],
+   "points": [
+    "11.6.2-k6"
+   ]
+  }
+ ]
+}

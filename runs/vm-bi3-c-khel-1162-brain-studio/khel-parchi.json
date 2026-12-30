@@ -1,0 +1,733 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k4",
+   "naam": "Electron ka gol chakkar",
+   "drishya": "the cyclic path in one thylakoid membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP and Pi",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd23f",
+     "naam": "electron"
+    },
+    "photon": {
+     "nishan": "",
+     "rang": "#ff6b6b",
+     "naam": "roshni ka photon"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#8ecae6"
+    },
+    "Pi": {
+     "nishan": "Pi",
+     "rang": "#bde0fe"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#2a9d8f"
+    }
+   },
+   "jagah": {
+    "roshni": {
+     "naam": "Roshni",
+     "kahan": "Lamp",
+     "roop": "a soft red lamp shining down",
+     "hai": {
+      "photon": 8
+     }
+    },
+    "p700": {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre disc in the membrane",
+     "hai": {
+      "e⁻": 2
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "acceptor": {
+     "naam": "Acceptor",
+     "kahan": "Acceptor",
+     "roop": "a small orange molecule high above the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "kadi": {
+     "naam": "Kadi",
+     "kahan": "Carriers ki kadi",
+     "roop": "a row of three small blue carrier beads in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     }
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the pale watery space below the membrane",
+     "hai": {
+      "ADP": 6,
+      "Pi": 6,
+      "ATP": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Roshni ka teer",
+     "kahan": "Roshni ka teer",
+     "roop": "a dashed red arrow from the lamp to P 700 and up to the acceptor",
+     "leta": {
+      "photon@roshni": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@acceptor": 1
+     },
+     "kam_zyada": "photon gayab hota hai; uski energy electron ko uchhalti hai",
+     "srot": "11.6.2-k4 line 9"
+    },
+    {
+     "naam": "Mudi teer",
+     "kahan": "Mudi teer",
+     "roop": "a curved arrow from the acceptor down to the carriers",
+     "leta": {
+      "e⁻@acceptor": 1
+     },
+     "deta": {
+      "e⁻@kadi": 1
+     },
+     "srot": "11.6.2-k4 line 13"
+    },
+    {
+     "naam": "Wapsi ka teer",
+     "kahan": "Wapsi ka teer",
+     "roop": "a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it",
+     "leta": {
+      "e⁻@kadi": 1,
+      "ADP@stroma": 1,
+      "Pi@stroma": 1
+     },
+     "deta": {
+      "e⁻@p700": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP + Pi se ATP bante ek paani nikalta hai; figure use nahi dikhata",
+     "srot": "11.6.2-k4 line 22"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k4 line 23"
+    },
+    {
+     "kya": "e⁻@p700",
+     "hota": "utna hi",
+     "srot": "11.6.2-k4 line 17"
+    }
+   ]
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.6.2-k5",
+   "naam": {
+    "en": "Which light wakes only PS I?",
+    "hi": "Kaunsi roshni sirf PS I jagaati hai?"
+   },
+   "maan": {
+    "lam": {
+     "kya": {
+      "en": "wavelength of the light",
+      "hi": "roshni ki wavelength"
+     },
+     "ikai": "nm",
+     "shuru": 700,
+     "badle": [
+      660,
+      700,
+      10
+     ]
+    },
+    "kaun": {
+     "kya": {
+      "en": "what works",
+      "hi": "kya chalta hai"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "shabd": {
+      "1": {
+       "en": "PS II and PS I both",
+       "hi": "PS II aur PS I dono"
+      },
+      "2": {
+       "en": "only PS I",
+       "hi": "sirf PS I"
+      },
+      "0": {
+       "en": "nothing",
+       "hi": "kuch nahi"
+      }
+     }
+    }
+   },
+   "halat": {
+    "A": 0,
+    "N": 0
+   },
+   "chaal": [
+    {
+     "id": "chalo",
+     "dar": {
+      "A": "agar(kaun > 0, 1, 0)",
+      "N": "agar(kaun == 1, 1, 0)"
+     }
+    }
+   ],
+   "had": "4",
+   "theek": [
+    "abs(lam - 680) > 5"
+   ],
+   "gawaah": [
+    {
+     "kya": "N",
+     "kitna": 0,
+     "kahan": "model: In light of 700 nm only, how many NADPH does a chloroplast make by the cyclic path?",
+     "maan": {
+      "lam": 700,
+      "kaun": 2
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "chhoti-wavelength",
+     "badlo": {
+      "kaun": "agar(lam < 680, 2, 1)"
+     },
+     "kahe": {
+      "en": "You took beyond 680 nm as shorter. Beyond means longer: there only PS I works.",
+      "hi": "Tumne 680 nm se aage ko chhoti wavelength samjha. Aage matlab lambi: wahan sirf PS I chalta hai."
+     },
+     "kahan": "chunav"
+    },
+    {
+     "id": "hamesha-teeno",
+     "badlo": {
+      "kaun": "1"
+     },
+     "jab": "lam > 680",
+     "kahe": {
+      "en": "You took that light always makes NADPH too. In this light NADPH stays {N|~1}.",
+      "hi": "Tumne socha light mein hamesha NADPH bhi banta hai. Is roshni mein NADPH {N|~1} hi rehta hai."
+     },
+     "kahan": "chunav"
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "chunna": [
+     {
+      "naam": "kaun",
+      "kya": {
+       "en": "In this light",
+       "hi": "Is roshni mein"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "PS II and PS I both work",
+         "hi": "PS II aur PS I dono chalte hain"
+        }
+       },
+       {
+        "maan": 2,
+        "kahe": {
+         "en": "only PS I works",
+         "hi": "sirf PS I chalta hai"
+        }
+       },
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "nothing works",
+         "hi": "kuch nahi chalta"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "kaun": "agar(lam > 680, 2, 1)"
+    },
+    "cheezein": [
+     {
+      "naam": "Wavelength",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 650,
+       "tak": 710,
+       "kadam": 10,
+       "ank": 1,
+       "naam": "nm"
+      }
+     },
+     {
+      "naam": "Lamp",
+      "card": "naap.bindu",
+      "par": "Wavelength",
+      "maan": {
+       "maan": "lam",
+       "naam": "roshni",
+       "ank": 1
+      }
+     },
+     {
+      "naam": "Bana",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "A",
+       "b": "N",
+       "naam1": "ATP",
+       "naam2": "NADPH",
+       "kul": 0,
+       "se": 0,
+       "tak": 5,
+       "ank": "chala",
+       "ikai": ""
+      }
+     }
+    ],
+    "kahe": {
+     "en": "The lamp gives {lam} nm light. Say what works in the leaf.",
+     "hi": "Lamp {lam} nm ki roshni deta hai. Bolo patti mein kya chalega."
+    },
+    "jeet": {
+     "en": "Yes! At {lam} nm: ATP {A|~1}, NADPH {N|~1}. P680 needs about 680 nm.",
+     "hi": "Haan! {lam} nm par ATP {A|~1}, NADPH {N|~1}. P680 ko lagbhag 680 nm chahiye."
+    },
+    "madad": [
+     {
+      "en": "PS II's centre is P680; PS I's is P700.",
+      "hi": "PS II ka centre P680 hai, PS I ka P700."
+     },
+     {
+      "en": "Is {lam} more or less than 680?",
+      "hi": "{lam} 680 se zyada hai ya kam?"
+     },
+     {
+      "en": "Light longer than 680 nm does not wake P680; P700 catches it.",
+      "hi": "680 nm se lambi roshni P680 ko nahi jagaati; P700 use pakad leta hai."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.2-k6",
+   "naam": "Stroma lamellae mein ek electron",
+   "drishya": "the cyclic path in one stroma lamella membrane, seen from the side, left to right: a lamp above, the P 700 reaction centre low in the membrane, the e⁻ acceptor high above it, the carrier chain coming down, and the stroma below with ADP, Pi and NADP⁺",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "#ffd23f",
+     "naam": "electron"
+    },
+    "photon": {
+     "nishan": "",
+     "rang": "#ff6b6b",
+     "naam": "roshni ka photon"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#8ecae6"
+    },
+    "Pi": {
+     "nishan": "Pi",
+     "rang": "#bde0fe"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "#2a9d8f"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#cdb4db"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#7b2cbf"
+    }
+   },
+   "jagah": {
+    "roshni": {
+     "naam": "Roshni",
+     "kahan": "Lamp",
+     "roop": "a soft red lamp shining down",
+     "hai": {
+      "photon": 8
+     }
+    },
+    "p700": {
+     "naam": "P 700",
+     "kahan": "P 700",
+     "roop": "a green reaction-centre disc in the membrane",
+     "hai": {
+      "e⁻": 2
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "acceptor": {
+     "naam": "Acceptor",
+     "kahan": "Acceptor",
+     "roop": "a small orange molecule high above the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "kadi": {
+     "naam": "Kadi",
+     "kahan": "Carriers ki kadi",
+     "roop": "a row of three small blue carrier beads in the membrane",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 2
+     }
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the pale watery space below the membrane",
+     "hai": {
+      "ADP": 6,
+      "Pi": 6,
+      "ATP": 0,
+      "NADP⁺": 4,
+      "NADPH": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Roshni ka teer",
+     "kahan": "Roshni ka teer",
+     "roop": "a dashed red arrow from the lamp to P 700 and up to the acceptor",
+     "leta": {
+      "photon@roshni": 1,
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@acceptor": 1
+     },
+     "kam_zyada": "photon gayab hota hai; uski energy electron ko uchhalti hai",
+     "srot": "11.6.2-k6 line 2"
+    },
+    {
+     "naam": "Mudi teer",
+     "kahan": "Mudi teer",
+     "roop": "a curved arrow from the acceptor down to the carriers",
+     "leta": {
+      "e⁻@acceptor": 1
+     },
+     "deta": {
+      "e⁻@kadi": 1
+     },
+     "srot": "11.6.2-k4 line 13"
+    },
+    {
+     "naam": "Wapsi ka teer",
+     "kahan": "Wapsi ka teer",
+     "roop": "a curved arrow from the carriers back to P 700, with a small ADP + Pi to ATP arrow beside it",
+     "leta": {
+      "e⁻@kadi": 1,
+      "ADP@stroma": 1,
+      "Pi@stroma": 1
+     },
+     "deta": {
+      "e⁻@p700": 1,
+      "ATP@stroma": 1
+     },
+     "kam_zyada": "ADP + Pi se ATP bante ek paani nikalta hai; figure use nahi dikhata",
+     "srot": "11.6.2-k6 line 5"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "ATP@stroma",
+     "hota": "badhta",
+     "srot": "11.6.2-k6 line 6"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "utna hi",
+     "srot": "11.6.2-k6 line 7"
+    }
+   ]
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.6.2-k7",
+   "naam": {
+    "en": "Will this light make NADPH?",
+    "hi": "Is roshni se NADPH banega?"
+   },
+   "maan": {
+    "lam": {
+     "kya": {
+      "en": "lamp light",
+      "hi": "lamp ki roshni"
+     },
+     "ikai": "nm",
+     "shuru": 700,
+     "badle": [
+      660,
+      710,
+      10
+     ]
+    },
+    "nadph": {
+     "kya": {
+      "en": "NADPH made",
+      "hi": "NADPH bana"
+     },
+     "ikai": "",
+     "shuru": 0,
+     "shabd": {
+      "1": {
+       "en": "yes",
+       "hi": "haan"
+      },
+      "0": {
+       "en": "no",
+       "hi": "nahi"
+      }
+     }
+    },
+    "atp": {
+     "kya": {
+      "en": "ATP made",
+      "hi": "ATP bana"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "shabd": {
+      "1": {
+       "en": "yes",
+       "hi": "haan"
+      },
+      "0": {
+       "en": "no",
+       "hi": "nahi"
+      }
+     }
+    }
+   },
+   "halat": {
+    "A": 0,
+    "N": 0,
+    "O": 0
+   },
+   "chaal": [
+    {
+     "id": "chalo",
+     "dar": {
+      "A": "atp",
+      "N": "nadph",
+      "O": "nadph"
+     }
+    }
+   ],
+   "had": "4",
+   "theek": [
+    "abs(lam - 680) > 5"
+   ],
+   "gawaah": [
+    {
+     "kya": "N",
+     "kitna": 0,
+     "kahan": "model: A leaf strip gets light of 700 nm only. How many NADPH does it make?",
+     "maan": {
+      "lam": 700,
+      "nadph": 0,
+      "atp": 1
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "nadph-bhi",
+     "badlo": {
+      "nadph": "1"
+     },
+     "jab": "lam > 690",
+     "kahe": {
+      "en": "You took that 700 nm light makes NADPH. PS II sleeps, so NADPH is {N|~1}.",
+      "hi": "Tumne socha 700 nm se NADPH banega. PS II nahi jaagta, isliye NADPH {N|~1} hai."
+     },
+     "kahan": "chunav"
+    },
+    {
+     "id": "kuch-nahi",
+     "badlo": {
+      "atp": "0"
+     },
+     "jab": "lam > 690",
+     "kahe": {
+      "en": "You took that nothing is made. The electron comes back round, and ATP is {A|~1}.",
+      "hi": "Tumne socha kuch nahi banega. Electron ghoom kar laut-ta hai, aur ATP {A|~1} bana."
+     },
+     "kahan": "chunav"
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "chunna": [
+     {
+      "naam": "nadph",
+      "kya": {
+       "en": "NADPH",
+       "hi": "NADPH"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "is made",
+         "hi": "banega"
+        }
+       },
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "is not made",
+         "hi": "nahi banega"
+        }
+       }
+      ]
+     },
+     {
+      "naam": "atp",
+      "kya": {
+       "en": "ATP",
+       "hi": "ATP"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "is made",
+         "hi": "banega"
+        }
+       },
+       {
+        "maan": 0,
+        "kahe": {
+         "en": "is not made",
+         "hi": "nahi banega"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "nadph": "agar(lam < 690, 1, 0)",
+     "atp": "1"
+    },
+    "cheezein": [
+     {
+      "naam": "Wavelength",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 660,
+       "tak": 720,
+       "kadam": 20,
+       "ank": 1,
+       "naam": "nm"
+      }
+     },
+     {
+      "naam": "Lamp",
+      "card": "naap.bindu",
+      "par": "Wavelength",
+      "maan": {
+       "maan": "lam",
+       "naam": "roshni",
+       "ank": 1
+      }
+     },
+     {
+      "naam": "Bana",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "A",
+       "b": "N",
+       "c": "O",
+       "naam1": "ATP",
+       "naam2": "NADPH",
+       "naam3": "O₂",
+       "kul": 0,
+       "se": 0,
+       "tak": 5,
+       "ank": "chala",
+       "ikai": ""
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Light of {lam} nm falls on a leaf. Say what is made.",
+     "hi": "Patti par {lam} nm ki roshni padi. Bolo kya banega."
+    },
+    "jeet": {
+     "en": "Yes! At {lam} nm: ATP {A|~1}, NADPH {N|~1}, O₂ {O|~1}.",
+     "hi": "Haan! {lam} nm par ATP {A|~1}, NADPH {N|~1}, O₂ {O|~1}."
+    },
+    "madad": [
+     {
+      "en": "Which photosystem wakes in this light?",
+      "hi": "Is roshni mein kaunsa photosystem jaagta hai?"
+     },
+     {
+      "en": "Without PS II, does the electron reach NADP⁺?",
+      "hi": "PS II ke bina electron NADP⁺ tak jaata hai?"
+     },
+     {
+      "en": "The round path still makes ATP, never NADPH.",
+      "hi": "Gol raasta phir bhi ATP banata hai, NADPH kabhi nahi."
+     }
+    ]
+   }
+  }
+ ],
+ "bane": [
+  "11.6.2-k4",
+  "11.6.2-k5",
+  "11.6.2-k6",
+  "11.6.2-k7"
+ ],
+ "problems": []
+}
