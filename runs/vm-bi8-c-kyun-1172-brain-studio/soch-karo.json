@@ -1,0 +1,996 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.7.2",
+ "films": {
+  "h11-7-2a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-7-2b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-7-2c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Reduction ka bill": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Bill ki parchi",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 3,
+         "naam": "Reduction, har CO₂",
+         "p1": "",
+         "p2": "",
+         "chaudai": 84,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50
+       }
+      ]
+     }
+    },
+    "lines": {
+     "11": [
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p1": "1 CO₂ → 2 3-PGA",
+        "roshan_p": 1
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do 3-PGA"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p2": "2 × (1 ATP + 1 NADPH)",
+        "roshan_p": 2
+       },
+       "shabd": "ek ATP aur ek NADPH"
+      }
+     ],
+     "12": [
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p2": "2 × (1 ATP + 1 NADPH) = 2 ATP + 2 NADPH"
+       },
+       "shabd": "2 ATP aur 2 NADPH"
+      }
+     ],
+     "13": [
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p1": "⟦1 CO₂⟧ → 2 3-PGA",
+        "roshan_p": 1
+       },
+       "shabd": "per CO₂ molecule fixed"
+      },
+      {
+       "likho": "per CO₂ molecule fixed",
+       "par": "Bill ki parchi",
+       "shabd": "per CO₂ molecule fixed"
+      }
+     ]
+    }
+   },
+   "bane": [
+    11,
+    12,
+    13
+   ],
+   "baaki": {},
+   "naapne": 3
+  },
+  "h11-7-2d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Figure 11.8 ka chakkar": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Atmosphere",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Atmosphere",
+         "neeche": "hawa",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "CO₂",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "CO₂ + H₂O",
+         "neeche": "hawa se",
+         "naam_w": 5.44,
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 83.0,
+        "y": 27.19
+       },
+       {
+        "naam": "Paani",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "H₂O",
+         "neeche": "",
+         "naam_w": 1.88,
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 83.0,
+        "y": 61.48
+       },
+       {
+        "naam": "RuBP",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Ribulose-1,5-bisphosphate",
+         "neeche": "1 Carboxylation",
+         "chaudai": 44.4,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "3-PGA",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "3-phosphoglycerate",
+         "neeche": "",
+         "naam_w": 10.8,
+         "chaudai": 24,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 11
+        },
+        "x": 17.0,
+        "y": 44.33
+       },
+       {
+        "naam": "ATP",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "ATP + NADPH",
+         "neeche": "2 Reduction",
+         "naam_w": 6.96,
+         "dikhe": 0,
+         "size": 0.833,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 39.0,
+        "y": 44.33
+       },
+       {
+        "naam": "NADPH",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "NADPH",
+         "neeche": "",
+         "naam_w": 3.3,
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "ADP",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "ADP + Pᵢ + NADP⁺",
+         "neeche": "",
+         "naam_w": 9.76,
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 29.73,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "NADP⁺",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "NADP⁺",
+         "neeche": "",
+         "naam_w": 3.2,
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "Pᵢ",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Pᵢ",
+         "neeche": "",
+         "naam_w": 1.22,
+         "dikhe": 0,
+         "size": 0.625,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 76.8,
+        "y": 39.83
+       },
+       {
+        "naam": "Triose phosphate",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Triose phosphate",
+         "neeche": "3 Regeneration",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 29.28,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 31.17
+       },
+       {
+        "naam": "Sucrose",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Sucrose, starch",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 0.625,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 92.2,
+        "y": 39.83
+       },
+       {
+        "naam": "Chakkar ka teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 1,
+         "disha": 0,
+         "naam": "ghadi ki disha",
+         "ank": 0,
+         "ikai": "",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 66.33
+       }
+      ]
+     }
+    },
+    "lines": {
+     "15": [
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "gol raaste"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Atmosphere",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "Atmosphere"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Atmosphere",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "hat_x": -14.0,
+        "hat_y": -10.766
+       },
+       "shabd": "Yeh"
+      },
+      {
+       "badlo": "CO₂",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "CO₂ + H₂O"
+      },
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "H₂O"
+      },
+      {
+       "likho": "1 Carboxylation",
+       "par": "Paani",
+       "shabd": "H₂O"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "CO₂",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Upar"
+      },
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Upar"
+      },
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "hat_x": 0.0,
+        "hat_y": 0.0
+       },
+       "shabd": "Upar"
+      },
+      {
+       "badlo": "RuBP",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "Ribulose-1,5-bisphosphate"
+      },
+      {
+       "likho": "RuBP",
+       "par": "RuBP",
+       "shabd": "Ribulose-1,5-bisphosphate"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "RuBP",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Carboxylation"
+      },
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "maan": 3.0
+       },
+       "shabd": "ghadi ki sui"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "NADPH",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ATP + NADPH andar"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "NADPH",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Bahar"
+      },
+      {
+       "badlo": "NADP⁺",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ADP + Pᵢ + NADP⁺"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "NADP⁺",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Reduction"
+      },
+      {
+       "badlo": "Triose phosphate",
+       "maan": {
+        "dikhe": 1,
+        "roshan": 1
+       },
+       "shabd": "Triose phosphate"
+      }
+     ],
+     "24": [
+      {
+       "badlo": "Triose phosphate",
+       "maan": {
+        "dikhe": 0,
+        "roshan": 0
+       },
+       "shabd": "Neeche"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "ADP",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ATP andar jaata"
+      }
+     ],
+     "26": [
+      {
+       "badlo": "ADP",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Aur"
+      },
+      {
+       "badlo": "RuBP",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "chakkar band"
+      }
+     ],
+     "27": [
+      {
+       "badlo": "RuBP",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "NADPH",
+       "maan": {
+        "hat_x": 11.0,
+        "hat_y": 7.403,
+        "size": 0.833
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "Triose phosphate",
+       "maan": {
+        "hat_x": 33.0,
+        "hat_y": 7.403,
+        "size": 0.833,
+        "chaudai": 24
+       },
+       "shabd": "Is"
+      },
+      {
+       "badlo": "ATP",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "carbohydrate"
+      },
+      {
+       "badlo": "Triose phosphate",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "carbohydrate"
+      },
+      {
+       "badlo": "3-PGA",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "carbohydrate"
+      },
+      {
+       "badlo": "NADPH",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "carbohydrate"
+      },
+      {
+       "badlo": "ATP",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "photochemically made ATP aur NADPH"
+      }
+     ]
+    }
+   },
+   "bane": [
+    15,
+    17,
+    18,
+    27
+   ],
+   "baaki": {
+    "16": [
+     "'Atmosphere': CO₂ up to 'Carboxylation': code cannot read how far"
+    ],
+    "20": [
+     "'ghadi ki sui': Chakkar ka teer from 'Carboxylation': code cannot read where from"
+    ],
+    "21": [
+     "'ATP + NADPH andar': ATP up to 'Reduction': code cannot read how far",
+     "'ATP + NADPH andar': 2 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "22": [
+     "'ADP + Pᵢ + NADP⁺': ADP up to 'bahar ka teer': code cannot read how far"
+    ],
+    "23": [
+     "'do mein bant': Chakkar ka teer up to 'Sucrose, starch aur Regeneration': code cannot read how far"
+    ],
+    "24": [
+     "'Sucrose, starch': Sucrose up to 'Sucrose, starch': code cannot read how far"
+    ],
+    "25": [
+     "'3 Regeneration': Chakkar ka teer up to 'Regeneration': code cannot read how far",
+     "'ATP andar jaata': ATP up to 'Regeneration': code cannot read how far"
+    ],
+    "26": [
+     "'chakkar band': Chakkar ka teer up to 'Ribulose-1,5-bisphosphate': code cannot read how far"
+    ]
+   },
+   "naapne": 12
+  },
+  "h11-7-2e": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Figure 11.8 ka chakkar": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Atmosphere",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Atmosphere",
+         "neeche": "hawa",
+         "dikhe": 0,
+         "size": 0.708,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 13.2,
+        "y": 39.83
+       },
+       {
+        "naam": "RuBP",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Ribulose-1,5-bisphosphate",
+         "neeche": "1 Carboxylation",
+         "chaudai": 24,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 11
+        },
+        "x": 31.6,
+        "y": 39.83
+       },
+       {
+        "naam": "3-PGA",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "3-phosphoglycerate",
+         "neeche": "2 Reduction",
+         "naam_w": 10.8,
+         "chaudai": 24,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 11
+        },
+        "x": 50.0,
+        "y": 39.83
+       },
+       {
+        "naam": "Triose phosphate",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Triose phosphate",
+         "neeche": "3 Regeneration",
+         "dikhe": 0,
+         "size": 0.708,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 68.4,
+        "y": 39.83
+       },
+       {
+        "naam": "Sucrose",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Sucrose, starch",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 0.708,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 86.8,
+        "y": 39.83
+       },
+       {
+        "naam": "Chakkar ka teer",
+        "card": "naap.teer",
+        "maan": {
+         "maan": 1,
+         "disha": 0,
+         "naam": "ghadi ki disha",
+         "ank": 0,
+         "ikai": "",
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 50.0
+       }
+      ]
+     },
+     "Bill ki parchi": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Bill ki parchi",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 3,
+         "naam": "Har CO₂ ka bill",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 1,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 50.0
+       },
+       {
+        "naam": "Glucose ka board",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 3,
+         "naam": "Ek glucose = 6 turns",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "chaudai": 80,
+         "dikhe": 0,
+         "size": 0.836,
+         "unchai": 6.4,
+         "aks": 3.4
+        },
+        "x": 50.0,
+        "y": 64.56
+       }
+      ]
+     },
+     "Glucose ka hisaab": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Glucose ka board",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 4,
+         "naam": "Ek glucose = 6 turns",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "chaudai": 64,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.36
+       }
+      ]
+     },
+     "In-Out table": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "In-Out table",
+        "card": "naap.talika",
+        "maan": {
+         "khaane": 2,
+         "panktiyan": 3,
+         "naam": "In | Out",
+         "ikai": " | ",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "chaudai": 64,
+         "aks": 1.55,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 51.36
+       }
+      ]
+     }
+    },
+    "lines": {
+     "30": [
+      {
+       "badlo": "Chakkar ka teer",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "poora chakkar"
+      }
+     ],
+     "7": [
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p1": "Reduction ∣ 2 ATP ∣ 2 NADPH",
+        "roshan_p": 1
+       },
+       "shabd": "Ab"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "reduction ke 2 ATP"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p2": "Regeneration ∣ 1 ATP",
+        "roshan_p": 2
+       },
+       "shabd": "regeneration ka 1 ATP"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "p3": "Kul ∣ 3 ATP ∣ 2 NADPH",
+        "roshan_p": 3
+       },
+       "shabd": "3 ATP"
+      }
+     ],
+     "35": [
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "hat_y": -14.569,
+        "size": 0.836,
+        "chaudai": 80
+       },
+       "shabd": "Har"
+      },
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "p1": "6 × 3 = 18 ATP",
+        "roshan_p": 1
+       },
+       "shabd": "Har"
+      },
+      {
+       "badlo": "Bill ki parchi",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "3 ATP aur 2 NADPH"
+      },
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "18 ATP aur 12 NADPH"
+      }
+     ],
+     "15": [
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kitne ATP aur kitne NADPH"
+      }
+     ],
+     "16": [
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "p1": "6 × ?",
+        "roshan_p": 1
+       },
+       "shabd": "chhe se guna"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "p1": "6 × 3 = 18 ATP"
+       },
+       "shabd": "6 × 3 = 18 ATP"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "p2": "6 × 2 = 12 NADPH",
+        "roshan_p": 2
+       },
+       "shabd": "6 × 2 = 12 NADPH"
+      }
+     ],
+     "19": [
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "p3": "12 + 6 = 18 ATP",
+        "roshan_p": 3
+       },
+       "shabd": "12 ATP"
+      },
+      {
+       "badlo": "Glucose ka board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "regeneration ke 6 ATP"
+      },
+      {
+       "kaato": "Glucose ka board",
+       "shabd": "regeneration ke 6 ATP"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "In-Out table",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "kya andar jaata"
+      }
+     ],
+     "22": [
+      {
+       "badlo": "In-Out table",
+       "maan": {
+        "p1": "6 CO₂ | 1 glucose",
+        "roshan_p": 1
+       },
+       "shabd": "chhe CO₂"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "In-Out table",
+       "maan": {
+        "p2": "18 ATP | 18 ADP",
+        "roshan_p": 2
+       },
+       "shabd": "18 ATP"
+      }
+     ],
+     "24": [
+      {
+       "badlo": "In-Out table",
+       "maan": {
+        "p3": "12 NADPH | 12 NADP⁺",
+        "roshan_p": 3
+       },
+       "shabd": "12 NADPH"
+      }
+     ],
+     "27": [
+      {
+       "badlo": "In-Out table",
+       "maan": {
+        "roshan_k": 1,
+        "roshan_p": 0
+       },
+       "shabd": "RuBP kahin nahi"
+      }
+     ]
+    }
+   },
+   "bane": [
+    7,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    27,
+    30
+   ],
+   "baaki": {
+    "35": [
+     "'18 ATP aur 12 NADPH': 12 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   },
+   "naapne": 13
+  }
+ }
+}

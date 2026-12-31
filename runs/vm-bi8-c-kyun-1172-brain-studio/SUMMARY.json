@@ -1,0 +1,266 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 4,
+   "usage": {
+    "input_tokens": 219378,
+    "output_tokens": 857
+   },
+   "minutes": 0.4,
+   "problems": 0,
+   "reply": "le. The 15 RuBP beads are not part of this count.\n- **First moment, on \"teen CO₂ teen carbon\":** the beads of the three CO₂ are counted into an \"in\" bar, up to 3.\n- **Second moment, on \"bahar bhi teen hi\":** the triose phosphate's beads are counted into an \"out\" bar, up to 3, and the two bars match."
+  },
+  {
+   "round": 1,
+   "turns": 6,
+   "usage": {
+    "input_tokens": 256258,
+    "output_tokens": 1804
+   },
+   "minutes": 0.7,
+   "problems": 0,
+   "reply": "is not named again here.\n\n**`film-h11-7-2d.txt`, lines 16 and 20–26, left as they are:** these are the arrows of the Figure 11.8 cycle diagram. No card in the list can draw a labelled cycle, so a maker will draw these lines. Line 21's \"2\" is still flagged: it is the figure's own \"2 Reduction\" label."
+  }
+ ],
+ "film": "h11-7-2,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi7-j-tasveer-1172-brain-studio",
+  "problems": 2,
+  "found": [
+   "film-h11-7-2d.txt lines missing: [11]",
+   "film-h11-7-2d.txt lines missing: [11]"
+  ]
+ },
+ "soch": {
+  "h11-7-2a": {
+   "lines": 42,
+   "ankahi": 7,
+   "pal": 76,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2b": {
+   "lines": 31,
+   "ankahi": 2,
+   "pal": 48,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-7-2c": {
+   "lines": 36,
+   "ankahi": 0,
+   "pal": 60,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2d": {
+   "lines": 38,
+   "ankahi": 2,
+   "pal": 60,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 6
+  },
+  "h11-7-2e": {
+   "lines": 41,
+   "ankahi": 1,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 5,
+   "galat": 5,
+   "khel": 4,
+   "notes": 9
+  }
+ },
+ "karo": {
+  "h11-7-2a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2b": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2c": {
+   "naapne": 3,
+   "bane": 3,
+   "baaki": {}
+  },
+  "h11-7-2d": {
+   "naapne": 12,
+   "bane": 4,
+   "baaki": {
+    "16": [
+     "'Atmosphere': CO₂ up to 'Carboxylation': code cannot read how far"
+    ],
+    "20": [
+     "'ghadi ki sui': Chakkar ka teer from 'Carboxylation': code cannot read where from"
+    ],
+    "21": [
+     "'ATP + NADPH andar': ATP up to 'Reduction': code cannot read how far",
+     "'ATP + NADPH andar': 2 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "22": [
+     "'ADP + Pᵢ + NADP⁺': ADP up to 'bahar ka teer': code cannot read how far"
+    ],
+    "23": [
+     "'do mein bant': Chakkar ka teer up to 'Sucrose, starch aur Regeneration': code cannot read how far"
+    ],
+    "24": [
+     "'Sucrose, starch': Sucrose up to 'Sucrose, starch': code cannot read how far"
+    ],
+    "25": [
+     "'3 Regeneration': Chakkar ka teer up to 'Regeneration': code cannot read how far",
+     "'ATP andar jaata': ATP up to 'Regeneration': code cannot read how far"
+    ],
+    "26": [
+     "'chakkar band': Chakkar ka teer up to 'Ribulose-1,5-bisphosphate': code cannot read how far"
+    ]
+   }
+  },
+  "h11-7-2e": {
+   "naapne": 13,
+   "bane": 12,
+   "baaki": {
+    "35": [
+     "'18 ATP aur 12 NADPH': 12 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 188,
+  "happening": 112,
+  "happening_percent": 59.6,
+  "still": 76,
+  "trips": 66,
+  "changes": 2,
+  "worlds": 21,
+  "worlds_flowing": 3,
+  "asks": 21,
+  "asks_by_action": 6,
+  "misaal": 17,
+  "kahani": 4,
+  "prayog": 1,
+  "kriya": {
+   "aana-jaana": 64,
+   "dikhna": 43,
+   "chamakna": 21,
+   "ginna": 14,
+   "bas dikhana": 12,
+   "judna": 9,
+   "roop badalna": 8,
+   "mitna": 5,
+   "bharna-khaali": 4,
+   "tootna": 4,
+   "dhoondhna": 2,
+   "pakadna-chhodna": 2
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 188,
+ "films": [
+  "h11-7-2a",
+  "h11-7-2b",
+  "h11-7-2c",
+  "h11-7-2d",
+  "h11-7-2e"
+ ],
+ "gehra": {
+  "cards": 71,
+  "kyun": 19,
+  "kept": 0,
+  "calls": 7,
+  "gehre": 16,
+  "pehli_nazar": {
+   "sahi": 60,
+   "kachcha": 10,
+   "galat": 1
+  },
+  "badle": 11,
+  "vivaad": [
+   {
+    "id": "h11-7-2b.k3.k1",
+    "faisla": "kachcha",
+    "kya": "RuBP 'shape' nahi badalta: RuBisCO C-3 se proton hatakar use 2,3-enediolate banata hai (rasaayanik badlaav), tab C-2 CO₂ par judta hai.",
+    "theek": "RuBP wahan baithkar ek proton kho deta hai (enediol banta hai), jisse uska ek carbon electron se bhar jaata hai"
+   },
+   {
+    "id": "h11-7-2e.k9.k1",
+    "faisla": "kachcha",
+    "kya": "Carboxylation ki energy RuBP mein isliye hai ki regeneration ka ATP (phosphoribulokinase) use phosphate dekar energy se bhara molecule banata hai; 'ATP sirf RuBP banata hai' aur 'energy carbon dhaanche se' kehna ATP ki bhoomika ghata deta hai.",
+    "theek": "Regeneration ka ATP RuBP ko phosphate dekar energy se bhara banata hai; CO₂ judkar do stable, kam energy wale 3-PGA bante hain."
+   },
+   {
+    "id": "h11-7-2e.k12.k2",
+    "faisla": "kachcha",
+    "kya": "NADPH banne se protons lumen mein jama nahi hote; woh stroma ke H⁺ ghatata hai, jisse gradient badhta hai.",
+    "theek": "Pani tootne aur chain ki pumping se protons andar jama hote hain (NADPH banna stroma ke H⁺ ghatata hai);"
+   },
+   {
+    "id": "h11-7-2e.k13.n2",
+    "faisla": "kachcha",
+    "kya": "ATP-NADPH ke saath CO₂ bhi chahiye, aur RuBP tabhi nahi ghatta jab har chhe triose mein se ek se zyada bahar na nikle; yeh shart chhoot gayi.",
+    "theek": "Roshni se ATP-NADPH aur CO₂ milte rahein aur chhe mein se sirf ek triose bahar jaaye to RuBP khatam nahi hota; C₄ ka fark agle hisse mein."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1529247,
+  "output_tokens": 48615
+ },
+ "minutes": 9.5,
+ "kachcha": {
+  "h11-7-2c": [
+   3,
+   3
+  ],
+  "h11-7-2d": [
+   12,
+   4
+  ],
+  "h11-7-2e": [
+   13,
+   12
+  ]
+ }
+}
