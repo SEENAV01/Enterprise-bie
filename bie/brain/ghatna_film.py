@@ -513,6 +513,17 @@ def ginti(film: dict) -> dict:
     return {"lines": len(film["lines"]), "poori": poori, "aadhi": sum(any(v) for v in by.values()) - poori, "nahi": sum(not any(v) for v in by.values())}
 
 
+PHAL = re.compile(r"\b(?:\S+ )?(?:ban(?:e|ta|ti|te|kar|jaa\w*)?|nikal\w*|taiyaar)\b")
+
+
+def _phal_shabd(bol: str, shabd: str) -> tuple | None:
+    """The words of a line, after a change's own word, on which what comes of it is said to be there ("triose phosphate ban jaate hain"): (the words, their share of the line)."""
+    text, word = _plain(bol), _plain(shabd)
+    at = text.find(word) if word else -1
+    got = [m for m in PHAL.finditer(text) if m.start() >= at + len(word)] if at >= 0 else []
+    return (got[-1].group(), got[-1].start() / max(1, len(text))) if got else None
+
+
 def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = None, kab=None, seekha: dict | None = None, pehle=None) -> dict:
     """The film as data. ``pehle``: the telling (``ghatna_kahani.Kahani``) of the shot before this one in the same world: this one goes on from how it left the world. ``seekha``: the names the whole script has taught ({name: id}), when these lines are only a shot of it. ``lines``: [{"point", "n", "bol", "pal": [...]}] in the order spoken. With a voice: ``when``, [(from, till)] of each line, and ``kab``(line, word),
     the second of its line at which the voice says a word (None: it does not)."""
@@ -530,6 +541,9 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
         for ask in ginti_film.maang(p, model, naam, line, maang(p, model, naam, line), hua) if daur and i in ginte else maang(p, model, naam, line):
             at = kab(i, ask["shabd"]) if kab else None
             word = round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2)
+            if ask.get("badal") and (phal := _phal_shabd(line["bol"], ask["shabd"])):      # "ATP aur NADPH ke kharche se 3-PGA triose phosphate ban jaate hain": it is at work from the first word, and what is made is made on the second
+                at = kab(i, phal[0]) if kab else None
+                ask = {**ask, "bane": round(a + (at if at is not None else phal[1] * (b - a - 0.4)), 2)}
             asks.append({**ask, "n": i, "kab": word, "ant": b} if not ask.get("ant_tak") else {**ask, "n": i, "kab": round(b - 0.05, 2), "bola": word, "ant": b})
     band = pehle.band() if pehle else []                             # who was left shut by the shot before this one
     parts, shut, gin = [[]], band[0] if band else None, None                              # a part that is shut or opened begins another run; so do the lines that count, and those after them
