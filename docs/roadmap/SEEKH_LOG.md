@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 16:47 · The gate on GitHub was too slow to finish (runner of `scripts/test_enterprise.py`)
+
+- **What happened:** the push of PR #700 to `main` (32a207b7): the job `canonical-regression` of the Post-DIR gate was cut off at its limit of 75 minutes ("The job has exceeded the maximum execution time of 1h15m0s"), in the step "Complete canonical gate". No test had failed; the same content had passed on the PR in 52 minutes, and the other gates of this push passed. The machines differ: over the last thirty runs the same gate took from 43 to 75 minutes.
+- **Cause:** the 268 test files of BIE's own (`tests/test*.py`) ran one after another in one process. They grew with every ability of December (many open a browser) to more than half of the gate, about 35 minutes on the workspace.
+- **Changed:** each of these files runs in a process of its own, several at once (one fewer than the machine has cores, four at most). The sealed families run as before, one after another in one process; what is counted and what a failure does is the same, and a file whose process dies is an error and is not lost (`tests/test_gate_runner.py`). No workflow is changed.
+- **Measured:** by this PR's own gates; written here when they are done.
+
 ## 31 December 2026, 14:03 · Astra's Kaam 35 (claim, place, language), and two things of one line on one spot
 
 **Kaam 35, checked by Claude (166 checksums, ten lessons rebuilt to the byte, its tests run again, three hidden lessons as data only).** Half accepted, in the lab. What BIE takes as an idea (own code later):
