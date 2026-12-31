@@ -17,9 +17,8 @@ from .saancha.ghatna import _todo
 
 SCHEMA = "bie.pooch/1"
 KITNE = 4                                           # so many questions at the most stand before the child at once
-AKSHAR = 15.0                                       # letters a second: how long an answer runs that nobody speaks
+EK_PAL = 4.4                                        # s for one thing to happen, with how it stood before
 RUKA = 9.0                                          # s: a world with one part standing, from how it was to when all are still
-LAMBA = (3.4, 7.0)                                  # and no shorter or longer than this (s)
 
 
 def sawaal(p: dict, model: dict, naam: dict | None = None) -> list:
@@ -49,7 +48,15 @@ def sawaal(p: dict, model: dict, naam: dict | None = None) -> list:
             ek = len(a) == len(z) == 1 and a[0][1] == z[0][1] and b.cheez(a[0][0]) == b.cheez(z[0][0]) and not b.paar(f)
             dena, lena = ([x["id"] for x in parts if key in x[side] and x["id"] != f] for key, side in ((a[0][0], "deta"), (z[0][0], "leta"))) if ek else ([], [])
             kaam = f"{kaha(f)} {b.tir(a[0][0])} ko {se(dena[0])} se {se(lena[0])} tak le jaat{b.hling(f)['a']} hai." if len(dena) == len(lena) == 1 else gk.kaam(p, model, f)      # (from whom to whom, and not from which seat to which)
-            out.append({"kis": f, "kism": "kaam", "q": f"{se(f)} ka kaam kya hai?", "a": kaam, "pal": [{"shabd": kaha(f), "cheez": mine, "kriya": "chamakna", "se": None, "tak": None, "dikhe": f"{mine} kaam kare"}], "doosra": None})
+            wahi = next(((x, y) for x, _ in a for y, _ in z if _todo(x)[0] == _todo(y)[0] and x != y), None)      # what it takes at one place and gives at another is followed the whole way; of what it makes, the making is seen
+            naya = next((y for y, _ in z if _todo(y)[0] not in {_todo(x)[0] for x, _ in a}), None)
+            if wahi and len(dena) == len(lena) == 1:
+                pals = pal(wahi[0], b.hissa[dena[0]], mine) + pal(wahi[1], mine, b.hissa[lena[0]])
+            elif naya or wahi:                                       # what it makes comes out of it, to the place where it is laid; else from the one place to the other
+                pals = pal(naya, mine, b.jagah(naya)) if naya else pal(wahi[1], b.jagah(wahi[0]), b.jagah(wahi[1]))
+            else:
+                pals = [{"shabd": kaha(f), "cheez": mine, "kriya": "chamakna", "se": None, "tak": None, "dikhe": f"{mine} kaam kare"}]
+            out.append({"kis": f, "kism": "kaam", "q": f"{se(f)} ka kaam kya hai?", "a": kaam, "pal": pals, "doosra": None})
     return out
 
 
@@ -80,21 +87,27 @@ def rukne_par(p: dict, model: dict, f: str, naam: dict | None = None) -> tuple:
 def banao(parchi: dict, world: dict | None = None, tasveer=None, told: dict | None = None) -> dict | None:
     """What the page plays: {"sawaal": [{"q", "a", "kism", "kis", "duniya": which world, "chal": [from, till], "aage": [the questions that come next]}], "kis": {part or place: [numbers of its questions, the best first]},
     "duniyaen": [{"khel": the stage's data that differ from the told film's, "film"}]}. ``told``: the page's own told film, whose names things bear."""
-    from . import ghatna_film as gf, ghatna_khel as gk
+    from . import ghatna_film as gf, ghatna_kahani as gkh, ghatna_khel as gk
     from .dhaara_shot import dikhta
+    from .kitab_panna import drishya_ghatna
     p = gk.ek_ling(parchi)
     model = ghatna.se_parchi(p)
     naam = {**gf.film_ke_naam(p, model), **{k: v for k, v in ((told or {}).get("naye_naam") or {}).items()}}
     rows = sawaal(p, model, naam)
-    lines = [{"point": p.get("point"), "n": i + 1, "bol": r["a"], "pal": r["pal"]} for i, r in enumerate(rows)]
-    if not lines:
+    if not rows:
         return None
-    sec = {i: min(LAMBA[1], max(LAMBA[0], len(r["a"]) / AKSHAR + 1.2)) for i, r in enumerate(rows)}
-    film = gf.banao(p, lines, sec=sec)
-    seen, main = dikhta(film), gf._khel(parchi, film, world, tasveer)
-    duniyaen = [{"khel": {k: main[k] for k in ("runs", "kahani") if k in main}, "film": {k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki", "star") if k in film}}]
-    duniyaen[0]["film"]["naye_naam"] = {**film["naye_naam"], **naam}
-    out = [{**{k: r[k] for k in ("kis", "kism", "q", "a", "doosra")}, "duniya": 0, "chal": [round(film["lines"][i]["a"], 2), round(film["lines"][i]["b"], 2)]} for i, r in enumerate(rows) if seen[i]]
+    duniyaen, out, main = [], [], {}
+    for r in rows:                                                   # each answer is a telling of its own: how it stood, what happens, what comes of it, whatever was asked before
+        film = gf.banao(p, [{"point": p.get("point"), "n": 1, "bol": r["a"], "pal": r["pal"]}], sec={0: EK_PAL * len(r["pal"]) + 1.0})
+        if not dikhta(film)[0] or any(a.get("kami") for a in film["asks"]):
+            continue
+        its = drishya_ghatna(film)[0]["chal"] if film.get("kahani") else None
+        khel = {"runs": {k: gk.diary(x) for k, x in film["runs"].items()}, **({"kahani": gkh.dikhao(film["kahani"], film)} if film.get("kahani") else {})}
+        main = main or khel
+        duniyaen.append({"khel": khel, "film": {**{k: film[k] for k in ("gaanth", "nazar", "naye_naam", "baaki") if k in film}, "naye_naam": {**film["naye_naam"], **naam}}})
+        out.append({**{k: r[k] for k in ("kis", "kism", "q", "a", "doosra")}, "duniya": len(duniyaen) - 1, "chal": its or [round(film["lines"][0]["a"], 2), round(film["lines"][0]["b"], 2)]})
+    for x in duniyaen[1:]:                                           # (what the first world has said already is not said again)
+        x["khel"]["kahani"] = {k: v for k, v in (x["khel"].get("kahani") or {}).items() if v != (main.get("kahani") or {}).get(k)}
     for h in model["hisse"]:
         if h.get("chalata") or next((x for x in p["hisse"] if x["naam"] == h["naam"]), {}).get("sirf_dikhao"):
             continue
