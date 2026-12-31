@@ -41,10 +41,14 @@ def _jagah(model: dict | None, cheez: str) -> dict:
 
 
 def kahan(things: list, kiska: dict | None, model: dict | None, baithe: bool = True) -> dict:
-    """{a line's name: {"jagah", "unchai", "cheez"}} for the lines of a world that are measured in a real place. ``baithe``: the thing that moves stands on the line already (before a world is laid out it need not)."""
+    """{a line's name: {"jagah", "unchai", "cheez"}} for the lines of a world that are measured in a real place. ``baithe``: the thing that moves stands on the line already (before a world is laid out it need not).
+    A line that shares its picture with a graph is that graph's help, and a photograph under the graph's numbers would hide them; a line that lies has the picture's whole width or none (2.2 a line 31, 2.2 c line 27)."""
     out = {}
+    alone = [x for x in things if not x.get("par") and x.get("card") != CARD]
     for line in things:
         m = line.get("maan") or {}
+        if any(x.get("card") == "naap.graph" or not khadi(line) for x in alone if x is not line):
+            continue
         if line.get("card") != "naap.rekha" or line.get("par") or not METRE.search(str(m.get("naam") or "").strip()):
             continue
         try:
@@ -61,10 +65,27 @@ def kahan(things: list, kiska: dict | None, model: dict | None, baithe: bool = T
     return out
 
 
+WAY_AT = 5.0                                                # a way on an upright line is drawn so far right of its own place (``naap.raasta``)
+
+
+def _lautna(way: dict) -> float:
+    """How far to the right of its start a way is when it is down again at the height it began from: 0 for one that goes down at once."""
+    knots, wide = (way.get("taar") or {}).get("ty") or [], float((way.get("maan") or {}).get("phail") or 0)
+    if len(knots) < 2 or float(knots[0][2]) <= 0:
+        return 0.0
+    height, start, end = vastu.taar(knots), float(knots[0][0]), float(knots[-1][0])
+    moments = [start + (end - start) * i / 200 for i in range(1, 201)]
+    return (next((t for t in moments if height(t) <= height(start)), end) - start) * wide
+
+
 def _kinara(spec: dict, line: dict) -> float:
-    """How far to the left of an upright line its building ends, in the line's own unit: under the start of the way that is drawn there (a ball is thrown from the roof), else past the line's numbers."""
-    ways = [float((x.get("maan") or {}).get("hat_x") or 0) for x in spec["cheezein"] if x.get("par") == line["naam"] and x.get("card") == "naap.raasta"]
-    return max(6.5, -min(ways) - 1.0) if ways and min(ways) < 0 else 6.5
+    """How far to the left of an upright line its building ends, in the line's own unit. A thing that is thrown up stands on the roof and comes down beside the wall: the wall is half-way between its going and its coming. What only falls,
+    falls beside the wall. With no way drawn, the building ends past the line's numbers."""
+    ways = [(float((x.get("maan") or {}).get("hat_x") or 0) + WAY_AT, _lautna(x)) for x in spec["cheezein"] if x.get("par") == line["naam"] and x.get("card") == "naap.raasta"]
+    if not ways or min(ways)[0] >= 0:
+        return 6.5
+    at, back = min(ways)
+    return max(6.5, -(at + (min(3.0, back / 2) if back else -1.0)))
 
 
 def asli(x: dict, whose: str, jagah: str, model: dict | None) -> dict:

@@ -304,7 +304,7 @@ LAUT = re.compile(rf"(?i)\b(?:jaat[aei]|chadht[aei])\b|{LAUTA.pattern[4:]}")
 KHADI_LAMBI = 35                    # how tall such a line stands
 
 
-ZAMEEN_PAR = {"hat_x": 32.0, "hat_y": 29.3, "size": 1, "chaudai": 31}      # an upright line in its real place: its top is clear of a question at the picture's head, and what goes down from its foot is clear of the subtitles
+ZAMEEN_PAR = {"hat_x": 34.0, "hat_y": 29.3, "size": 1, "chaudai": 31}      # an upright line in its real place: its top is clear of a question at the picture's head, and what goes down from its foot is clear of the subtitles
 JAGAH = "jagah"                      # the ground of a world whose line is measured in a real place (``zameen``)
 
 
@@ -321,7 +321,7 @@ def khaane_do(alone: list, jagah: bool = False) -> dict:
             return {x["naam"]: (36 if len(up) == 1 else (22, 66)[i % 2], 44, KHADI_LAMBI) for i, x in enumerate(up)}
         graph = next((x for x in rest if x["card"] == "naap.graph"), None)
         if jagah and len(up) == 1 and not graph:       # the building is seen beside its line: both have room
-            return {up[0]["naam"]: (35, 52, 31), **{x["naam"]: (81, 26 + 40 * i / max(1, len(rest) - 1) if len(rest) > 1 else 44, 34) for i, x in enumerate(rest)}}
+            return {up[0]["naam"]: (35, 52, 31), **{x["naam"]: (82, 26 + 40 * i / max(1, len(rest) - 1) if len(rest) > 1 else 44, 32) for i, x in enumerate(rest)}}
         out = {x["naam"]: (20 + 4 * i, 44, KHADI_LAMBI) for i, x in enumerate(up)}
         others = [x for x in rest if x is not graph]
         out.update({graph["naam"]: (76, 32, 42)} if graph else {})

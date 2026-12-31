@@ -86,10 +86,43 @@ class InItsPlace(unittest.TestCase):
         self.assertEqual(by["Gend ki ball"]["asli"], "")
         self.assertTrue(by["Oonchai ki jagah"]["src"])
 
-    def test_the_line_has_more_room_where_its_place_is_seen(self):
-        plain, there = soch_film.khaane_do([KHADI]), soch_film.khaane_do([KHADI], True)
-        self.assertGreater(there["Oonchai"][2], plain["Oonchai"][2])
+    def test_a_line_that_helps_a_graph_or_shares_its_picture_has_no_place(self):
+        """The photograph would lie under the graph's numbers (2.2 c line 27) or push the board (2.2 a line 31)."""
+        graph, board = {"naam": "Ghadi ka graph", "card": "naap.graph", "maan": {}}, {"naam": "Sawaal", "card": "naap.board", "maan": {}}
+        self.assertEqual(zameen.kahan([KHADI, GEND, graph], KISKA, MODEL), {})
+        self.assertEqual(zameen.kahan([LETI, GAADI, board], KISKA, MODEL), {})
+        self.assertIn("Oonchai", zameen.kahan([KHADI, GEND, board], KISKA, MODEL))              # beside an upright line there is room for a board
+
+    def test_a_line_in_its_place_stands_clear_of_the_question_and_the_subtitles(self):
         self.assertGreater(soch_film.khaane_do([LETI], True)["Raasta"][1], soch_film.khaane_do([LETI])["Raasta"][1])      # less field, more of what stands over the road
+        up = soch_film.ZAMEEN_PAR
+        self.assertGreater(up["hat_y"] - up["chaudai"] / 2, vastu.ASK_FOOT * vastu.HIGH / 100)
+        self.assertLess(up["hat_y"] + up["chaudai"] / 2, soch_film.FOOT * vastu.HIGH)
+
+    def test_a_ball_thrown_up_stands_on_the_roof_and_one_that_falls_goes_down_beside_the_wall(self):
+        """The wall ended 4 m before the ball's way, which hung in the air (2.4 g)."""
+        way = lambda *ty: {"naam": "Raasta", "card": "naap.raasta", "par": "Oonchai", "maan": {"se": 0, "tak": 5, "phail": 1.6, "hat_x": -21}, "taar": {"ty": [list(k) for k in ty]}}
+        up, down = way((0, 25, 20), (5, 0, -30)), way((0, 25, 0), (2, 5, -20))
+        self.assertAlmostEqual(zameen._lautna(up), 6.4, delta=0.1)              # up 2 s and down 2 s, 1.6 aside in each
+        self.assertEqual(zameen._lautna(down), 0)
+        line = dict(KHADI)
+        self.assertAlmostEqual(zameen._kinara({"cheezein": [line, up]}, line), 16 - 3, delta=0.1)      # under it: the way starts at 16, on the roof
+        self.assertAlmostEqual(zameen._kinara({"cheezein": [line, down]}, line), 16 + 1, delta=0.1)    # clear of the wall
+        self.assertEqual(zameen._kinara({"cheezein": [line]}, line), 6.5)
+
+    def test_it_stands_still_through_the_whole_film(self):
+        """Its building would grow and leave the frame when a board comes beside it (2.4 g line 36)."""
+        board = {"naam": "Sawaal", "card": "naap.board", "maan": {"p1": "y = 20 m"}}
+        _, seats = soch_film.baithao([KHADI, GEND, board], MODEL, [({"Oonchai"}, 1.5), ({"Oonchai", "Sawaal"}, 1.5)], soch_film.JAGAH)
+        self.assertTrue(all("Oonchai" not in s or not s["Oonchai"] for s in seats), seats)
+        _, seats = soch_film.baithao([KHADI, GEND, board], MODEL, [({"Oonchai"}, 1.5), ({"Oonchai", "Sawaal"}, 1.5)])
+        self.assertTrue(any(s.get("Oonchai") for s in seats))            # on the plain ground it makes room
+
+    def test_a_name_that_lies_on_another_dot_is_seen(self):
+        dot = lambda naam, at, kahan: {"naam": naam, "card": "naap.bindu", "par": "Oonchai", "maan": {"maan": 20, "naam": naam, "ank": 0, "naam_kahan": kahan, "hat_x": at, "dikhe": 1}}
+        def on(kahan):
+            return vastu.things({"cheezein": [dict(KHADI, x=40, y=47), dot("jaate hue", -16, 1), dot("aate hue", -8, kahan)], "tasveer": "neela"})
+        self.assertEqual([bool(vastu.kiska_naam(on(k), "aate hue")) for k in (1, 2)], [False, True])            # at its right, and at its left, where the other dot is
 
 
 if __name__ == "__main__":
