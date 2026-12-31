@@ -308,7 +308,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         naam = str(world.get("naam"))
         if not naam.startswith(DUNIYA) and (got := duniya_almaari.chuno(world, shelf, lambda k: kahi(k, set(), {naam}))):
             k, said, film = got
-            k["gharon"] = [*(k.get("gharon") or []), naam]
+            k["gharon"] = [*(k.get("gharon") or [x for x in [str(k.get("ghar") or "")] if x]), naam]
             k.setdefault("naam_ke", {})[naam] = duniya_almaari.naam_ke(world, k["parchi"])
             rakho(k, said, film, {naam}, 1 if sum(v is True for v in dikhta(film).values()) > KAM else KAM)
     for world in list(out.get("duniya") or []):                      # what is left of a world of beads, when it tells of molecules that join or break

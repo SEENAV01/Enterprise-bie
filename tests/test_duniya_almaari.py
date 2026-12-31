@@ -76,6 +76,7 @@ class GoneBackInto(unittest.TestCase):
     def test_a_second_name_for_the_place_of_its_own_world(self):
         """11.6.2 called the place of its round "Cyclic figure" in one film and "Stroma lamellae ki membrane" in the next; the second was painted beside the living world, and told as a painting."""
         out, plan = self.go(pehle=None, ghar="Meter ka chitra")
+        self.assertEqual([x["ghar"] for x in da.zinda(plan["khel"])], ["Meter ka chitra", "Mez par meter"])      # both names stand on its picture
         self.assertEqual({r["duniya"] for r in out["lines"]}, {dhaara_shot.DUNIYA + PARCHI["naam"]})
 
     def test_where_nothing_is_nothing_is_wanting(self):
@@ -122,6 +123,9 @@ class ARoundToldElsewhere(unittest.TestCase):
         there = dhaara_shot.DUNIYA + PARCHI["naam"]
         self.assertEqual([r["duniya"] == there for r in out["lines"]], [False, True, True, False])
         self.assertEqual((list(plan["shots"][there]["lines"]), plan["baaki"]), (["2", "3"], []))
+        self.assertNotIn("gharon", plan["khel"][0])                                               # the place itself keeps its own picture,
+        self.assertEqual(da.liye_gaye(plan), plan["khel"])                                        # and the world that two of its lines went to is not put away
+        self.assertEqual(da.liye_gaye({"khel": plan["khel"], "shots": {}}), [])
 
     def test_a_stop_that_the_world_does_not_have_keeps_it_where_it_was(self):
         out, _ = self.go(raasta={2: "Plate → battery → Plate"})

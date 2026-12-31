@@ -1244,7 +1244,7 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path, course: s
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
     plan["khel"] += duniya_almaari.lao(course, (plan.get("soch") or {}).get("heading"), source, vm_studio.read_json, lambda base, name: vm_studio.read_bytes(base, name, 20 * 1024 * 1024)) if plan.get("soch") else []
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
-    plan["khel"] = [x for x in plan["khel"] if not x.get("pehle") or x.get("gharon")]      # of the earlier worlds only those that are gone back into
+    plan["khel"] = duniya_almaari.liye_gaye(plan)
     (work / "zinda.json").write_text(json.dumps(duniya_almaari.zinda(plan["khel"]), ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     if plan.get("pal"):
         (work / "pal.json").write_text(json.dumps(plan["pal"], ensure_ascii=False), encoding="utf-8")
