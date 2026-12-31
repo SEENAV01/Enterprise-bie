@@ -51,6 +51,11 @@ DHER = 12                                       # of a thing that goes on coming
 SABSE = 400.0                                   # s: no run is longer
 
 
+def bari_ka(kul: int) -> float:
+    """s between two things that a part gives in one turn: of eight (three RuBP, three ADP, two phosphates) each has less time to itself than of two."""
+    return min(BARI, 1.8 / max(1, kul - 1))
+
+
 class Galat(ValueError):
     """This world cannot be, and why."""
 
@@ -521,7 +526,7 @@ def chalao(model: dict, *, band: str | None = None, band_se: float | None = None
                     if same:
                         left.remove(same)
                     baaki -= 1
-                    hands.append([i + whole + tick(BARI) * (kul - baaki - 1) if mera and mera[0] != "khud" else i + (whole - ghar - ek * (baaki + 1) if ek else max(1, round(whole * (CHAKKAR + (1 - CHAKKAR) * (kul - baaki) / kul))) if h.get("chakkar") else max(1, round(pehli + (whole - pehli) * j / (n - 1) if n > 1 and not same and pehli > whole / n else whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
+                    hands.append([i + whole + tick(bari_ka(kul)) * (kul - baaki - 1) if mera and mera[0] != "khud" else i + (whole - ghar - ek * (baaki + 1) if ek else max(1, round(whole * (CHAKKAR + (1 - CHAKKAR) * (kul - baaki) / kul))) if h.get("chakkar") else max(1, round(pehli + (whole - pehli) * j / (n - 1) if n > 1 and not same and pehli > whole / n else whole * (j + 1) / n))), same[0] if same else naya(_todo(k)[0]), k])
             e = {"k": "kaam", "f": f, "t0": i * DT, "t1": None, "liya": [[nag, k, n] for nag, n, k in took], "bana": [[nag, k, round(at * DT, 2)] for at, nag, k in hands]}
             out.kaam.append(e)
             busy[f] = {"e": e, "haath": hands, "till": i + whole, "der": 0, **({"x": mera[1]} if mera and mera[0] == "khud" else {})}

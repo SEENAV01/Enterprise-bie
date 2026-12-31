@@ -67,10 +67,10 @@ def laayak(p: dict, model: dict, asks: list, pehle: bool = False) -> str:
     if p.get("duniya") == "jeeti":
         return "people walk in this world"
     shut = pehle or next((True for a in asks if a["kya"] == "band"), False)
-    if any(a.get("haal") == "ruka" and (a.get("sab") or not shut) for a in asks):
+    if any(a.get("haal") == "ruka" and not shut for a in asks):
         return "a part is said to stand for want of something: it must have been seen at work"
-    if any(a.get("gin") or a.get("atom") or a.get("sab") for a in asks):
-        return "things are counted, or the whole round is spoken of"
+    if any(a.get("gin") for a in asks):
+        return "things are counted"
     return ""
 
 
@@ -100,6 +100,8 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
         ask = {**ask, "dekho": khol(ask.get("dekho")), **({"samooh": group} if group else {}), **({"ghera": khol(ask["ghera"])} if ask.get("ghera") else {})}
         said, see = _aam(ask.get("shabd")), _aam(f"{ask.get('dikhe') or ''}")
         line = _aam(lines[ask["n"]]["bol"])
+        if ask.get("atom"):                                          # "three carbons of six": counted on what lies there while the line is said (``atom_ginti``); nothing has to happen for it
+            ask["kya"] = "dekho"
         if ask["kya"] == "band":
             shut = list(ask.get("hisse") or [ask["hissa"]])
         elif ask["kya"] == "kholo":
@@ -108,6 +110,15 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
         if gate:                                                     # it comes as far as the one that is shut, and no farther
             ask.update({"kya": "atka", "hissa": gate[0], "key": gate[1], "dekho": [gate[0], "@" + _todo(gate[1])[1]]})
             ask.pop("kami", None)
+        elif ask["kya"] == "safar" and (f := next(iter(ask.get("tak") or []), "")) and ask["tak"] == [f] and how.get(f) == "" and (door := {"@" + _todo(k)[1] for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] == ask["cheez"]}) and door <= set(ask.get("se") or door):      # "CO₂ comes from the air to the enzyme", and the enzyme takes it out of the air itself: it has come when that one has had its turn with it
+            twice = any(q["n"] == ask["n"] and q.get("badal") == f for q in out)
+            ask.update({"kya": "dekho", "dekho": [f]} if twice else {"kya": "haal", "haal": "badal", "badal": f, "dekho": sorted({f, *door})})
+            ask.pop("kami", None)
+        elif ask["kya"] == "safar" and ask.get("se") and ask.get("tak") and not any(_todo(k)[0] == ask["cheez"] for h in model["hisse"] for k in h["deta"]) and len(way := raah_tak(model, ask["cheez"], ask["se"], ask["tak"])) > 2:      # "from the carbon of CO₂ the round makes sugar": it never comes there as itself; the ring goes the way on which it becomes the other
+            ask.update({"kya": "dekho", "raah": way, "dekho": sorted({f"@{_todo(x)[1]}" if "@" in x else x for x in (way[0], way[-1])})})
+            ask.pop("kami", None)
+        elif ask["kya"] == "haal" and ask.get("badal") and any(q["n"] == ask["n"] and q.get("badal") == ask["badal"] for q in out):      # "for every CO₂ one RuBP is used up": one and the same turn
+            ask.update({"kya": "dekho", "dekho": [ask["badal"]]})
         elif ask["kya"] == "haal" and shut and "?" in lines[ask["n"]]["bol"]:      # what is asked is not shown
             ask["kya"] = "dekho"
         elif ask["kya"] == "safar" and not ask.get("tak") and (f := next((f for f in lit for k in next(h for h in model["hisse"] if h["id"] == f)["leta"] if "@" + _todo(k)[1] in (ask.get("se") or []) and _todo(k)[0] == ask["cheez"]), None)):
@@ -297,6 +308,8 @@ class Kahani:
         self.pal = copy.deepcopy(pehle.pal) if pehle else {}         # {part: [[its turn begins, it has what it takes, it sets out, it is at the door]]}: what the eye is to see and the diary has no word for
         self.shuru = pehle.shuru + pehle.when[-1][1] + 1.2 if pehle else 0.0      # the world's moment at which this film (or this shot of it) begins
         self.khali = self.shuru                                      # from when nothing that was told is still going on
+        kul = {h["id"]: sum(h["deta"].values()) for h in model["hisse"]}
+        self.ek_ek = {f: round(ghatna.bari_ka(n) * (n - 1), 2) if n > 1 else 0.0 for f, n in kul.items()}      # s from the first thing a turn gives to its last: a turn that gives eight was thought done with the first of them
         self.mila, self.ghatna, self.kami, self.akhri = {}, copy.deepcopy(pehle.ghatna) if pehle else [], [], pehle.akhri if pehle else None
         self.hua = list(pehle.hua) if pehle else []                  # the numbers of the things whose journeys were told last
         self.pehle_ke = len(self.ghatna)
@@ -321,16 +334,17 @@ class Kahani:
         need = []
         for i, (kya, f) in enumerate(way):
             d = self.dhang[f]
-            need.append((LO[d] if kya == "lo" else (RAKHE[d] if i and way[i - 1] == ("lo", f) else RAKHE[d] * 0.8) + UDA[d], THEHRO if kya == "lo" and i else 0.0))
-        whole = sum(a + b for a, b in need)
-        start = max(self.khali, se, ant - whole)
-        ant = max(ant, min(tak, start + SAAF * whole))
-        k = min(1.0, max(0.55, (ant - start) / whole)) if whole else 1.0
-        out, t = [], max(start, ant - whole * k)
-        for (kya, f), (long, gap) in zip(way, need):
+            need.append((LO[d] if kya == "lo" else (RAKHE[d] if i and way[i - 1] == ("lo", f) else RAKHE[d] * 0.8) + UDA[d], THEHRO if kya == "lo" and i else 0.0, 0.0 if kya == "lo" else self.ek_ek[f]))
+        whole, baad = sum(a + b for a, b, _ in need), sum(c for *_, c in need)
+        khula = 0.0 if any(not g.get("pehle") for g in self.ghatna) else self.shuru + PEHLE + 0.05      # the very first of a film: how the world stood before is seen for a moment
+        start = max(self.khali, se, khula, ant - whole - baad)
+        ant = max(ant, min(tak, start + SAAF * whole + baad))
+        k = min(1.0, max(0.55, (ant - start - baad) / whole)) if whole else 1.0
+        out, t = [], max(start, ant - whole * k - baad)
+        for (kya, f), (long, gap, last) in zip(way, need):
             t += gap * k
-            out.append((kya, f, t, t + long * k))
-            t += long * k
+            out.append((kya, f, t, t + long * k + last))
+            t += long * k + last
         return out
 
     def likho(self, rows: list, n: int | None, i: int | None = None) -> None:
@@ -341,8 +355,8 @@ class Kahani:
                 self.kram.setdefault(f, []).append([round(a, 2), None])
                 self.pal.setdefault(f, []).append([round(a, 2), round(a + 0.8 * (b - a), 2), None, None])
             elif self.kram[f][-1][1] is None:                        # (one that has been told to give and still holds some gives it as soon as there is room)
-                self.kram[f][-1][1] = round(max(self.kram[f][-1][0] + 0.1, b - UDA[d]), 2)
-                self.dwar_tak(f, a, b - UDA[d] - 0.15)
+                self.kram[f][-1][1] = round(max(self.kram[f][-1][0] + 0.1, b - UDA[d] - self.ek_ek[f]), 2)
+                self.dwar_tak(f, a, b - UDA[d] - self.ek_ek[f] - 0.15)
             self.ghatna.append({"kya": kya, "f": f, "a": round(a, 2), "b": round(b, 2), "n": n, "ask": i, "akhri": j == len(rows) - 1})
         if rows:
             self.khali = max(self.khali, rows[-1][3] + (THEHRO if n is None else BAAD + 0.05))      # what came of it stands a moment before anything else goes on
@@ -390,9 +404,15 @@ class Kahani:
         if ask["kya"] in ("josh", "urja", "chale"):
             return (lambda s: ask["hissa"] in s.haath), ask["hissa"] in h.haath, False
         if ask["kya"] == "haal" and ask.get("badal"):
-            return (lambda s, was=len(h.kya): ask["badal"] not in s.haath and len(s.kya) > was), False, False
+            f = ask["badal"]                                         # it has given what it made: a turn of its own, and not of another ("one RuBP is used up" was met by the enzyme after it, which had just made something too: 31 December 2026)
+            diya = lambda s: sum(x == f and y[0] == "@" for r in s.raah.values() for x, y in zip(r, r[1:]))
+            return (lambda s, was=diya(h): f not in s.haath and diya(s) > was), False, False
         if ask["kya"] == "atka":
             return (lambda s: bool(s.lage.get(ask["key"]))), bool(h.lage.get(ask["key"])), False
+        if ask["kya"] == "haal" and ask.get("haal") == "ruka" and ask.get("sab"):      # "and yet the round stops": none of its parts works any more (the door that lets out what is left over is not one of them)
+            inme = {x for x in gol(self.model) if x[0] == "f"} or {h["id"] for h in self.model["hisse"]}
+            test = lambda s: not inme & set(s.haath) and not any(f in inme for _, f, _ in aage(self.model, s, self.band()))
+            return test, test(h), False
         if ask["kya"] == "haal" and ask.get("haal") == "ruka":
             test = lambda s: ask["hissa"] not in s.haath and not any(f == ask["hissa"] for _, f, _ in aage(self.model, s, self.band()))
             return test, test(h), False
@@ -532,11 +552,12 @@ class Kahani:
         s = self.shuru
         a = max(self.khali, s + self.when[ask["n"]][0] + 0.2)
         self.chhodo(a)
+        lamba = 90.0 if ask.get("sab") else 45.0                     # till the last of all has stopped takes longer than till the next one has
         for x in (1.0, 0.85, 0.7, 0.55, 0.42):
-            kram = {**self.kram, "khula": [*self.kram.get("khula", []), (round(a, 2), round(a + 45.0, 2), x)]}
-            run = ghatna.chalao(self.model, kram=kram, T=a + 45.0)
+            kram = {**self.kram, "khula": [*self.kram.get("khula", []), (round(a, 2), round(a + lamba, 2), x)]}
+            run = ghatna.chalao(self.model, kram=kram, T=a + lamba)
             tab = None
-            for t in sorted({round(t, 2) for e in run.kaam for t in (e["t0"], e["t1"]) if a < t < a + 45.0} | {round(a, 2)}, reverse=True):      # from the end back, as long as it is so
+            for t in sorted({round(t, 2) for e in run.kaam for t in (e["t0"], e["t1"]) if a < t < a + lamba} | {round(a, 2)}, reverse=True):      # from the end back, as long as it is so
                 if not hua(ab(ghatna.chalao(self.model, kram=kram, T=t + 0.06))):
                     break
                 tab = t
@@ -626,7 +647,7 @@ class Kahani:
         def karo(kya, f):
             nonlocal t
             d = self.dhang[f]
-            long = (LO[d] if kya == "lo" else RAKHE[d] + UDA[d]) * 0.8
+            long = (LO[d] if kya == "lo" else RAKHE[d] + UDA[d]) * 0.8 + (0.0 if kya == "lo" else self.ek_ek[f])
             self.likho([(kya, f, t, t + long)], None)
             t += long + 0.1
         for kya, f in before:
@@ -806,6 +827,7 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
         names.setdefault(id_, said)
     names = {**names, **gf.film_ke_naam(p, model)}
     lines, when, asks = k.lines, k.when, k.asks
+    atom_ginti(k, got["runs"]["r0"])
     film = {"schema": gf.SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
             "gaanth": got["gaanth"], "runs": got["runs"], "tez": {}, "daam": 0.0, "seekha": known, "naye_naam": names}
     film["nazar"] = nazar(k, gf.nazar(p, model, asks, k.mila, when))
@@ -820,6 +842,26 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
         film["star"] = star
     film["shabd"], film["bole"] = shabd_card(k, film, names), bole_naam(k)
     return film
+
+
+def atom_ginti(k: Kahani, run) -> None:
+    """The lines that count atoms: at the first moment from their word on (till the line's end) at which some place or hand holds just so many, those things and their sum are shown ("3 × 5 = 15 carbon"). Where none does, it is said."""
+    from . import anu_ginti
+    from .ghatna_film import padaav
+    stops = None
+    for i, ask in enumerate(k.asks):
+        if not ask.get("atom") or not ask.get("kul"):
+            continue
+        stops = stops or padaav(run)
+        t, end = ask["kab"], max(ask["kab"], ask["ant"] - 0.8)
+        while t <= end + 1e-6:
+            if got := anu_ginti.pal(ask["ek"], run, stops, ask["kul"], k.shuru + t):
+                ask["kab"] = round(t, 2)
+                k.mila[i] = {"film": round(t, 2), "world": round(k.shuru + t, 2), "pehle_se": True, **got}
+                break
+            t += 0.2
+        else:
+            k.kami.append((i, f"while it is said nothing in this world holds {ask['kul']} atoms together"))
 
 
 EXAM = re.compile(r"\bexam\b")
@@ -856,7 +898,7 @@ def nazar(k: Kahani, rows: list) -> list:
     for i, m in k.mila.items():
         if "saath" in m:
             saath.setdefault(k.asks[m["saath"]]["n"], set()).add(k.asks[i]["n"])
-    sab = [(g["a"] - k.shuru, g["b"] - k.shuru) for g in k.ghatna if g["kya"] == "sab"]
+    sab, gola = [(g["a"] - k.shuru, g["b"] - k.shuru) for g in k.ghatna if g["kya"] == "sab"], gol(k.model)
     def of(n):
         a, b = k.when[n]
         if any(x < b - 0.5 and a < y - 0.5 and b - a < 2 * (min(b, y) - max(a, x)) for x, y in sab):      # all are at work while it is said: all are seen
@@ -869,6 +911,9 @@ def nazar(k: Kahani, rows: list) -> list:
                     ids += [h["id"], *("@" + _todo(q)[1] for q in [*h["leta"], *h["deta"]] if k.p["jagah"][_todo(q)[1]].get("seat"))]
                 elif g["kya"] == "sab":
                     ids += [q["id"] for q in k.model["hisse"]]
+        for a in k.asks:                                             # a ring that goes round, or the way of a thing that becomes another: all of its way is in the picture
+            if a["n"] == n and a["kya"] == "dekho" and (way := a.get("raah") or (gola if a.get("chale") else [])):
+                ids += ["@" + _todo(x)[1] if "@" in x else x for x in way]
         for a in k.asks:
             if a["n"] == n and a["kya"] == "star":
                 ids += ["@" + q for q in a.get("kis") or [] if q in k.p["jagah"]]
@@ -928,7 +973,11 @@ def jaanch(film: dict) -> list:
             a, b = k._b(ask)
             if b and not _pahuncha(now, ask["cheez"], a, b):
                 out.append(f"{where}: nothing has come at that moment")
-        elif not k.lakshya(ask, now)[1] and not ask.get("badal"):
+        elif ask.get("badal"):
+            f = ask["badal"]
+            if not any(e["k"] == "do" and e["f"] == f and got.get("se", got["world"] - 6) - 0.1 <= e["t0"] <= got["world"] + 0.2 for e in k.chalao(got["world"] + 0.3).kaam):
+                out.append(f"{where}: {f} has not had its turn then")
+        elif not k.lakshya(ask, now)[1]:
             out.append(f"{where}: it is not {ask.get('haal') or 'excited'} at that moment")
         if got["film"] > got.get("ant", ask["ant"]) + 0.4 and "saath" not in got:
             out.append(f"{where}: it comes {got['film'] - ask['ant']:.1f} s after the line has ended")
@@ -1171,6 +1220,22 @@ def yaad(k: Kahani, film: dict) -> list:
         thing = _todo(seats[n]["key"])[0]
         if now.startswith("@") and now != "@" + n and thing in (k.p["jagah"][now[1:]].get("seat") or {}):
             out.append([seats[n]["key"], f"{thing}@{now[1:]}", round(t, 2), round(k.shuru + row[1], 2)])
+    # the whole round ("this way is a circle: where it begins, there it comes back"): the ring goes through every place and part of it in their order and comes home
+    way = gol(k.model)
+    for i, ask in enumerate(k.asks):
+        if ask["kya"] == "dekho" and ask.get("raah"):
+            a, b = k.shuru + ask["kab"] - 0.2, k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+            if b - a >= 0.4 * len(ask["raah"]):
+                out.append([ask["raah"][0], ask["raah"][-1], round(a, 2), round(b, 2), ask["raah"]])
+            continue
+        if not way or ask["kya"] != "dekho" or not ask.get("chale") or any(r[2] < k.shuru + ask["kab"] < r[3] for r in out if r[-1] != way):
+            continue
+        a = k.shuru + ask["kab"] - 0.2
+        b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+        if out and len(out[-1]) == 5 and out[-1][4] == way and a - out[-1][3] < 0.6:      # told of twice in a line: it goes on
+            out[-1][3] = round(max(b, out[-1][3]), 2)
+        elif b - a >= 0.4 * len(way):
+            out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
     # and so whatever else a line tells of once more: "P700 gave its electron away" was said over a picture on which nothing stirred for six seconds (line 19 of the same film). It went over long ago; the ring goes the way it went
     for i, ask in enumerate(k.asks):
         got = k.mila.get(i) or {}
@@ -1191,6 +1256,43 @@ def yaad(k: Kahani, film: dict) -> list:
         if None not in homes and homes[0] != homes[1] and went and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
             out.append([f"{thing}@{homes[0]}", f"{thing}@{homes[1]}", round(a, 2), round(b, 2)])
     return sorted(out, key=lambda r: r[2])
+
+
+def raah_tak(model: dict, thing: str, se: list, tak: list) -> list:
+    """The shortest way on which a thing taken from ``se`` becomes what is given at ``tak``, as stops: ["CO₂@hawa", "f1", "3-PGA@pga", "f2", "G3P@triose", "f4", "G3P@bahar"]; [] when there is none."""
+    line = [([k, h["id"]], h) for h in model["hisse"] for k in h["leta"] if _todo(k)[0] == thing and "@" + _todo(k)[1] in se]
+    seen = {h["id"] for _, h in line}
+    while line:
+        way, h = line.pop(0)
+        for k in h["deta"]:
+            if "@" + _todo(k)[1] in tak:
+                return [*way, k]
+        if h["id"] in tak:
+            return way
+        for k in h["deta"]:
+            for q in model["hisse"]:
+                if k in q["leta"] and q["id"] not in seen:
+                    seen.add(q["id"])
+                    line.append(([*way, k, q["id"]], q))
+    return []
+
+
+def gol(model: dict) -> list:
+    """The round of a cycle, as the stops of its way from a store through every part and place and back to that store: ["RuBP@rubp", "f1", "3-PGA@pga", "f2", ..., "RuBP@rubp"]; [] in a world that does not come back to where it began. Of several the one
+    that passes the most parts; it begins where the first of its parts takes from."""
+    out: list = []
+    give = {h["id"]: [(k, q["id"]) for k in h["deta"] for q in model["hisse"] if k in q["leta"]] for h in model["hisse"]}
+
+    def chalo(way, seen):
+        nonlocal out
+        for key, f in give[way[-1]]:
+            if f == way[0] and len(way) > 1 and len(way) + 2 > len(out):
+                out = [key, *way, key]
+            elif f not in seen and f > way[0]:                       # each round once: from its first part
+                chalo([*way, key, f], {*seen, f})
+    for h in model["hisse"]:
+        chalo([h["id"]], {h["id"]})
+    return out if len(out) >= 5 else []
 
 
 def _gaya(k: Kahani, stops: dict, ask: dict, nags, a: float) -> list:

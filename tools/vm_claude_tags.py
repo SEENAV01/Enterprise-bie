@@ -532,7 +532,8 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     import copy
     from bie.brain import chhaya_film, chitra_suchi, dhaara_shot, manch
     slips = read_json(work / "khel-dhaara.json", "khel-dhaara.json")[0] or {}
-    films, kosh = {}, []
+    films, kosh, soch, md = {}, [], read_json(work / "soch.json", "soch.json")[0], (work / "lines.md").read_text(encoding="utf-8") if (work / "lines.md").exists() else ""
+    ghar = {i: dhaara_shot.ghar(row.get("parchi") or {}, {q["id"]: {"lines": line_texts(q), "tags": tags[q["id"]]} for q in questions}, soch, md) for i, row in enumerate(slips.get("khel") or [], 1)} if soch and md else {}
     for q in questions:
         lines = [{"roman": x} for x in line_texts(q)]
         shadow = chhaya_film.close_ups(copy.deepcopy(tags[q["id"]]))
@@ -541,8 +542,7 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
             shadow = manch.on_stage(shadow, staged) if staged.get("scenes") else shadow
         except Exception:                                # the photo look has nothing to say of this heading
             pass
-        plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}} for i, row in enumerate(slips.get("khel") or [], 1)], "nahi": [],
-                "soch": read_json(work / "soch.json", "soch.json")[0], "lines_md": (work / "lines.md").read_text(encoding="utf-8") if (work / "lines.md").exists() else ""}
+        plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}, "ghar": ghar.get(i, "")} for i, row in enumerate(slips.get("khel") or [], 1)], "nahi": [], "soch": soch, "lines_md": md}
         films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines) if plan["khel"] else shadow, lines)
         kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
     want = chitra_suchi.maang(films)

@@ -45,6 +45,7 @@ WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
 YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
 SAB = {"chakkar", "cycle"}                      # the whole round ("Chakkar ka teer"): not a thing of the world, but all of it
+KHARCH = re.compile(r"\bkharch\w*|\bistemal\b|\blag (?:jaa?\w*|ga\w*)|\bkhap\w*|\bkam ho\w*")      # it is used up: somebody has taken it
 NA = re.compile(r"\b(?:na|nahi)\s+(?:ban|ho)\w*")      # "RuBP dobara na bane": who makes it is shut
 
 
@@ -208,6 +209,10 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 out.append({**row, "kya": "haal" if kul else "dekho", "haal": "atom", "atom": el, "kul": kul, "ek": ek, "dekho": []})
                 continue
         if not what and set(shabd(pal.get("cheez"))) & SAB:          # does it stand, or go round? ``banao`` knows whether a part is shut just then
+            step = {i for i in naam.kaun(pal.get("shabd")) if i[0] == "f"}      # "remember: the first step is carboxylation": the arrow of the round is lit at the part whose name is said
+            if step and pal["kriya"] not in KAAM and not RUKA.search(see):
+                out.append({**row, "kya": "dekho", "dekho": sorted(step)})
+                continue
             out.append({**row, "kya": "haal", "haal": "ruka", "sab": True, "dekho": []} if RUKA.search(see) else {**row, "kya": "dekho", "chale": True, "dekho": []})
             continue
         if not what:
@@ -226,6 +231,9 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 b = set()
             elif a == b:
                 a = set()
+            here = {"@" + n for n, r in p["jagah"].items() if min(things)[1:] in (r.get("hai") or {})} | {"@" + ghatna._todo(k)[1] for h in model["hisse"] for k in [*h["leta"], *h["deta"]] if ghatna._todo(k)[0] == min(things)[1:]}
+            if b and a and not a & here and all(i[0] == "@" for i in a):      # "ATP goes from the stroma to reduction", in a world where the ATP lies by the thylakoid: that it goes to reduction is what is told
+                a = set()
             if not a and not b:
                 out.append({**row, "kya": "dekho", "dekho": look})
                 continue
@@ -241,6 +249,10 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             out.append({**row, "kya": "haal", "key": f"{seats[key]}@{key[1:]}", "haal": "bhara", "dekho": [key]})
         elif pal["kriya"] == "mitna" and things:
             maker = next((h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] == min(things)[1:] for k in h["deta"])), None)
+            taker = [h["id"] for h in model["hisse"] if any(ghatna._todo(k)[0] == min(things)[1:] for k in h["leta"])]
+            if len(taker) == 1 and KHARCH.search(f"{said} {see}") and not NA.search(said):      # "one is used up for each": the turn of the part that uses it, and nobody has stopped
+                out.append({**row, "kya": "haal", "haal": "badal", "badal": taker[0], "dekho": [taker[0]]})
+                continue
             if maker and NA.search(said):
                 out.append({**row, "kya": "band", "hissa": maker, "dekho": [maker]})
                 continue

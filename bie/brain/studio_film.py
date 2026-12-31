@@ -1253,7 +1253,7 @@ def problems(film, question: dict) -> list:
         for k, sentence in enumerate(sentences, 1):
             where = f"{sid} sentence {k}"
             roman, voice = sentence.get("roman") or "", sentence.get("voice") or ""
-            if len(roman.strip()) < 15:
+            if len(roman.strip()) < (2 if scripted else 15):        # the script's own line may be one word ("Kyun?")
                 out.append(f"{where}: roman is missing or too short")
             if not DEVANAGARI.search(voice):
                 out.append(f"{where}: voice must be the same sentence in Devanagari")
@@ -2282,6 +2282,8 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                        "voice) so the voice pauses before the answer")
         for k, s in enumerate(sentences, 1):
             where, roman = f"{sid} sentence {k}", s.get("roman") or ""
+            if shot.get("ghatna"):                                   # a chain's world goes round itself, and its ring with it (ghatna_kahani.gol)
+                continue
             if TURNING.search(roman) and not s.get("cycles") and not any(e.get("type") == "spin" for e in s.get("effects") or []) \
                     and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k) \
                     and not any(round_trip(m) for m in s.get("moves") or []):

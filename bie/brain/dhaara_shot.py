@@ -6,8 +6,8 @@ line by line, for the same thing. TG-10: film, game and notes come from one form
 (``manch.on_stage``, ``manch.apply``):
 
 1. ``lao``: the chain slips of the chhaya's run, each with the picture its game is played on (a run of the stage ``tasveer``; a world of BIE's own things needs none);
-2. ``on_stage``: the lines of this film that the chain's world can show go to that world (``DUNIYA`` + its name); a line that speaks of something not in it keeps its
-   own picture, and so does a chain that would hold fewer than two lines;
+2. ``on_stage``: the lines of this film that the chain's world can show go to that world (``DUNIYA`` + its name): those of its own point, and those of the heading's other points that the form puts
+   in the very same place (``ghar``); a line that speaks of something not in it keeps its own picture, and so does a chain that would hold fewer than two lines;
 3. ``pictures``: the pictures as they are, for the work folder: the very ones of the game, nothing drawn again;
 4. ``apply``: code's shots in those worlds become chain shots.
 
@@ -68,7 +68,7 @@ def lao(read_json, read_bytes) -> dict:
             if not world or not tasveer:
                 out["nahi"].append({"id": sid, "kyun": "its picture is not drawn yet, or its places are not found on it (the stage tasveer does both)"})
                 continue
-        out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer})
+        out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer, "ghar": ghar(slip, (pehla(("slips/chhaya.json", "chhaya.json"), read_json) or {}).get("films"), out["soch"], out["lines_md"])})
     return out
 
 
@@ -80,7 +80,17 @@ def dikhta(film: dict) -> dict:
     return {i: (any(v) if v else None) for i, v in by.items()}
 
 
-def _tukde(seen: dict, here: list, apne: set = frozenset()) -> list:
+def ghar(slip: dict, films: dict, soch: dict, lines_md: str) -> str:
+    """The place in which the heading's form puts the chain's own lines, "" when it has none: the most used ``duniya`` of its point's lines over all the films. ``films``: {film: {"lines": [text], "tags": {"lines": [{"n", "duniya"}]}}}.
+    Why: the Calvin cycle was one living world and only the fifteen lines of one point of thirteen were told on it; the other thirty-nine that spoke of the very same place stood on a painted picture of it for five to eight seconds each (11.7.2, 31 December 2026)."""
+    from . import ghatna_film
+    own = {_ek(x["bol"]) for x in ghatna_film.script(soch, lines_md, set(slip.get("points") or [slip.get("point")]))}
+    homes = [str((x or {}).get("duniya") or "") for f in (films or {}).values() for x in ((f or {}).get("tags") or {}).get("lines") or [] for n in [int(x.get("n") or 0)] if 0 < n <= len(f.get("lines") or []) and _ek(f["lines"][n - 1]) in own]
+    homes = [h for h in homes if h and not h.startswith(DUNIYA)]
+    return max(sorted(set(homes)), key=homes.count) if homes else ""
+
+
+def _tukde(seen: dict, here: list, apne: set = frozenset(), kam: int = KAM) -> list:
     """The stretches of lines [(first, last)] to be played on the chain: ``here`` are this film's line numbers in order, ``seen`` says of each what ``dikhta`` said.
     A line that asks for nothing goes along between two that do; the ends of a stretch are lines of which something is seen. ``apne``: lines of the chain's own place that
     speak of what is not in it (the light that falls on it): one or two of them in a row go along too, for a cut to another picture of the same place and back again tears
@@ -94,7 +104,7 @@ def _tukde(seen: dict, here: list, apne: set = frozenset()) -> list:
         if now and (ok is False or n != now[-1] + 1):
             while now and seen.get(now[-1]) is None:
                 now.pop()
-            if sum(seen[x] is True for x in now) >= KAM:
+            if sum(seen[x] is True for x in now) >= kam:
                 out.append((now[0], now[-1]))
             now = []
         if ok is True or ok is None and now:
@@ -113,8 +123,10 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     rows = {int(r.get("n") or 0): r for r in out.get("lines") or []}
     plan["shots"], plan["baaki"], taken = {}, [], set()
     for k in plan.get("khel") or []:
-        slip = k["parchi"]
-        said = ghatna_film.script(plan["soch"], plan["lines_md"], set(slip.get("points") or [slip.get("point")]))
+        slip, apna, khud = k["parchi"], str(k.get("ghar") or ""), set((k["parchi"].get("points") or [k["parchi"].get("point")]))
+        every = set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan["lines_md"] or "")) if apna else set()
+        said = ghatna_film.script(plan["soch"], plan["lines_md"], khud | every)
+        said = [x for x in said if x["point"] in khud or str((rows.get(number.get(_ek(x["bol"]))) or {}).get("duniya") or "") == apna]      # those of the other points that speak of this very place
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         said = [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not str((rows.get(x["yahan"]) or {}).get("duniya") or "").startswith("Manch: ")]
         if len(said) < KAM:
@@ -130,7 +142,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         name = DUNIYA + _ek(slip.get("naam") or k["id"])
         homes = [str((rows.get(n) or {}).get("duniya") or "") for n, v in seen.items() if v]
         home = max(set(homes), key=homes.count) if homes else None
-        for a, b in _tukde(seen, sorted(seen), {n for n, v in seen.items() if v is False and str((rows.get(n) or {}).get("duniya") or "") == home}):
+        kam = 1 if apna and sum(v is True for v in seen.values()) > KAM else KAM      # one line alone goes to it too where the film is there anyway: a painted picture of the same place in between would be another world
+        for a, b in _tukde(seen, sorted(seen), {n for n, v in seen.items() if v is False and str((rows.get(n) or {}).get("duniya") or "") == home}, kam):
             for n in range(a, b + 1):
                 rows[n]["duniya"] = name
                 taken.add(n)
