@@ -542,6 +542,13 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
                  "tasveer": {game["manch"]["tasveer"]: ghatna.get("tasveer") or ""} if game["manch"].get("tasveer") else {}}
         from . import galat_duniya                                   # a wrong thought that is one part standing still: its world runs beside the true one
         asked = {r.get("line") for r in p["rows"] if r["kism"] == "galat"}
+        from . import pooch                                          # what each part of it can be asked, and the world's answers
+        try:
+            chain["pooch"] = pooch.banao(ghatna["parchi"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) if ghatna.get("world") else None
+            for x in (chain["pooch"] or {}).get("duniyaen") or []:   # (the page has the stage already: only what is other)
+                x["khel"]["kahani"] = {k: v for k, v in (x["khel"].get("kahani") or {}).items() if v != (game.get("kahani") or {}).get(k)}
+        except Exception as exc:                                     # a chain that cannot be asked is read as before
+            chain["pooch"], chain["pooch_nahi"] = None, f"{type(exc).__name__}: {exc}"[:200]
         chain["galat"] = {str(x["n"]): galat_duniya.duniya(ghatna["parchi"], x["band"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) for x in ghatna["parchi"].get("galat") or [] if x["n"] in asked}
         stage = gf.code([game["duniya"]])
     else:
