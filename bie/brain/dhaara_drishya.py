@@ -88,8 +88,12 @@ class Jagah:
         self.naam, self.x, self.y = naam, float(point[0]), float(point[1]) * UNCHAI / 100
         self.poly = [(float(a), float(b) * UNCHAI / 100) for a, b in poly] if poly and len(poly) > 2 else None
         self.aur = [[(float(a), float(b) * UNCHAI / 100) for a, b in p] for p in aur if len(p) > 2] if self.poly else []
-        self.sab = [self.poly, *self.aur] if self.poly else []
         self.rakba = sum(map(_rakba, self.sab))
+
+    @property
+    def sab(self) -> list:
+        """The outlines of all its pieces."""
+        return [self.poly, *self.aur] if self.poly else []
 
     def beech(self) -> tuple:
         """Its middle: the point the eyes were given can be at its edge."""
