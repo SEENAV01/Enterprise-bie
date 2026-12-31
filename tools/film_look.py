@@ -154,7 +154,7 @@ def drives(before, after) -> bool:
     return sum(seen[25:]) >= 640 * 360 / 2500
 
 
-def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, steps: bool = False) -> dict:
+def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, steps: bool = False, har_frame: bool = False) -> dict:
     """Run the film on its own clock and keep a frame every ``every`` film seconds, with the screen checks."""
     from playwright.sync_api import sync_playwright
     from PIL import Image, ImageChops, ImageStat
@@ -182,7 +182,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         t0 = tab.evaluate("() => performance.now()")
         film_t, next_shot = 0.0, 0.0
         while film_t < limit_s:
-            tab.clock.fast_forward(STEP_MS)
+            tab.clock.run_for(STEP_MS) if har_frame else tab.clock.fast_forward(STEP_MS)      # every animation frame of the step, as film_render plays them (slower), where a jump had left the page standing still
             row = tab.evaluate(step_js)
             film_t = (row["t"] - t0) / 1000
             row["film_t"] = round(film_t, 3)
@@ -401,8 +401,9 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--every", type=float, default=EVERY)
     ap.add_argument("--steps", action="store_true", help="keep what each step saw in OUT_DIR/steps.json")
+    ap.add_argument("--har-frame", action="store_true", help="play every animation frame of each step: slower, for a page that stood still when its clock jumped")
     args = ap.parse_args(argv)
-    report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps)
+    report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps, har_frame=args.har_frame)
     print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
     return 0
 

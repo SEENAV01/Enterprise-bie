@@ -2,6 +2,8 @@
 directs, BIE draws through Codex, builds and plays; Claude reviews. Offline: Claude, Codex, the build and the browser are
 stand-ins; what is checked is the order of the steps, what Claude may do, what is held back and what is published."""
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -754,6 +756,18 @@ class FrozenLook(unittest.TestCase):
 
         self.assertEqual(vm_claude_film.look_film(fine, Path("/w/watch-2")), (good, Path("/w/watch-2")))
         self.assertEqual(seen, ["watch-2"])                              # a look that finishes is looked at once
+
+    def test_a_look_that_stood_still_is_taken_again_with_every_frame_played(self):
+        """Job bi9-d, 1 January 2027: two looks of the same kind stood still alike, the MP4 of the same page moved; and one who was shown those frames asked of 29 lines why nothing moves."""
+        still = {"problems": ["line 1 stays still"], "lines": [{"n": i, "start": 0.0, "end": 5.0, "still": 5.0} for i in range(8)]}
+        moves = {"problems": [], "lines": [{"n": i, "start": 0.0, "end": 5.0, "still": 0.5} for i in range(8)]}
+        self.assertEqual(vm_claude_film.look_film(lambda folder: moves if folder.name.endswith("-again") else still, Path("/w/watch-1")), (moves, Path("/w/watch-1-again")))
+        self.assertTrue(vm_claude_film.look_film(lambda folder: still, Path("/w/watch-1"))[0]["frozen"])
+        import film_look
+        with mock.patch.object(film_look, "look", return_value={"seconds": 1, "frames": 1, "minutes": 0, "problems": []}) as look, contextlib.redirect_stdout(io.StringIO()):
+            film_look.main(["p.html", "out", "--har-frame"])
+            film_look.main(["p.html", "out"])
+        self.assertEqual([c.kwargs["har_frame"] for c in look.call_args_list], [True, False])
 
 
 class TweenStore(unittest.TestCase):
