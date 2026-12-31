@@ -130,7 +130,11 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     if (it.pop || (Object.keys(it.tw).length && it.g.querySelector('foreignObject'))) badal = 1; });        // a wall moved in a picture is not in the drawing's text
   // a chain's world is drawn on one canvas: it says itself whether anything in the eye's reach has gone somewhere (bie/brain/khel/ghatna_film.js)
   if (typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.badla(GH.f)) badal = 1;
-  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, world: R(W),
+  // and what its line tells of, as it lies in the picture now (a canvas has no elements to be measured)
+  const gawah = typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.gawah ? {f: GH.f, ...GH.G.gawah(GH.f)} : null;
+  // a world's picture that is cut to fill its frame: how much of its width or height is gone, while what stands on it is placed by the whole of it
+  let kata = 0; const im0 = w && w.querySelector(':scope>img'); if (im0 && im0.naturalWidth && im0.clientHeight && getComputedStyle(im0).objectFit === 'cover') { const q = im0.clientWidth / im0.clientHeight / (im0.naturalWidth / im0.naturalHeight); kata = Math.round((1 - Math.min(q, 1 / q)) * 1000) / 10; }
+  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, gawah, kata, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
@@ -280,6 +284,10 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         line["copies"] = []
         # how big the line looks on each screen a child may watch on (film_faults.SCREENS)
         line["sizes"] = film_faults.screen_sizes(here, VIEW["width"])     # each step gives its frame's own width
+        # what a told world tells of: is it in the picture, whole, and is its name there? (what the eyes found in film 11.6 V2 with the sound off, and no list had: 31 December 2026)
+        line["unseen"] = film_faults.told_unseen([see["gawah"] for see in here if see.get("gawah")], line["text"])
+        cut = sorted(see.get("kata") or 0 for see in here)
+        line["cut"] = cut[len(cut) // 2] if cut else 0
     # a copy left behind: over the whole film, shot by shot (a part leaves on one line and was at home on the one before)
     track = [(im, see.get("world") or [0, 0, 0, 0], see.get("parts") or [], shot) for t, shot, _, im, see in kept]
     for pid, diff, index in film_faults.copies_left(track):
@@ -329,6 +337,10 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             problems.append(f"{where}: a moving thing stays hidden under '{word}' for {s} s")
         for word, s in line["places"]:
             problems.append(f"{where}: the place name '{word}' sits on a moving thing for {s} s")
+        for said in line["unseen"]:
+            problems.append(f"{where}: {said}")
+        if line["cut"] >= film_faults.CUT:
+            problems.append(f"{where}: its picture is cut to fill the frame: {line['cut']:g} % of it is gone, and what stands on it stands beside its place")
         for pid, diff in line["copies"]:
             problems.append(f"{where}: a copy of part {pid} is left at its place after it moved (change {diff})")
         problems += unseen_of.get(n, [])

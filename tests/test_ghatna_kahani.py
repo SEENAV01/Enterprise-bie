@@ -600,12 +600,18 @@ class SeenWithTheSoundOff(unittest.TestCase):
             tab.goto((Path(tmp) / "f.html").as_uri())
             tab.wait_for_function("!!window.FILM")
             s = self.k.shuru
-            got = tab.evaluate("""async ([socha, chup]) => { const P = window.PACK, G = window.GHATNA_FILM(P.khel[0], P.film, P); await G.M.taiyaar; await document.fonts.ready; const v = document.createElement('canvas'); v.width = 1280; v.height = 720; const c = v.getContext('2d');
+            got = tab.evaluate("""async ([socha, chup, naam]) => { const P = window.PACK, G = window.GHATNA_FILM(P.khel[0], P.film, P); await G.M.taiyaar; await document.fonts.ready; const v = document.createElement('canvas'); v.width = 1280; v.height = 720; const c = v.getContext('2d');
                 const pic = f => { for (let i = 0; i < 60; i++) G.paint(c, 1280, 720, 1, f, 3, 560, .08); return v.toDataURL(); }, two = (a, b) => { pic(a); G.badla(a); G.badla(a); pic(b); return G.badla(b); };
-                const same = pic(socha); G.badla(socha); G.badla(socha); return {chala: two(socha, socha + .5), thehra: two(chup, chup), wahi: pic(socha) === same}; }""", [self.d["socha"][0][2] - s + 1.0, self.k.when[7][1] - 0.2])
+                const same = pic(socha); G.badla(socha); G.badla(socha); const out = {chala: two(socha, socha + .5), thehra: two(chup, chup), wahi: pic(socha) === same}; pic(naam); const dikha = G.gawah(naam), bole = P.film.bole; P.film.bole = []; const were = P.film.nazar.map(r => r.naam); P.film.nazar.forEach(r => { r.naam = []; }); pic(naam);
+                const bina = G.gawah(naam); P.film.bole = bole; P.film.nazar.forEach((r, i) => { r.naam = were[i]; }); return {...out, gawah: {dikha, bina, jagah: G.jagah(naam)}}; }""", [self.d["socha"][0][2] - s + 1.0, self.k.when[7][1] - 0.2, next(t for t, i in self.film["bole"] if i == "f3") + 1.0])
             browser.close()
         self.assertEqual(bad, [])
+        gawah = got.pop("gawah")
         self.assertEqual(got, {"chala": 1, "thehra": 0, "wahi": True})
+        self.assertEqual([k[:4] for k in gawah["dikha"]["kaun"] if k[0] == "f3" and len(k) == 6], [["f3", "Ammeter", 1, 1]], gawah["dikha"])      # what the line tells of: whole in the picture, and named
+        self.assertGreater(gawah["dikha"]["akshar"], 8)
+        self.assertEqual([[k[3] for k in gawah[x]["kaun"] if k[0] == "@jaal" and len(k) == 6] for x in ("dikha", "bina")], [[1], [0]])      # its name taken away: the look says so
+        self.assertTrue(all(0 <= a < b <= 100 for a, b in zip(gawah["jagah"][:2], gawah["jagah"][2:])), gawah["jagah"])   # where it is, in % of the frame: a phone held upright looks there with its second eye
 
 
 class WordsForAnEyeWithoutEars(unittest.TestCase):

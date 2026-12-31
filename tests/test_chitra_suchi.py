@@ -6,6 +6,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -170,6 +171,18 @@ class TheWriterIsAskedOnce(unittest.TestCase):
             shop["need"][key] = [x for x in shop["need"][key] if x not in acts]
         out, again = self.go([{"pictures": [order("Chakki")]}], before=old)
         self.assertEqual((out["calls"], out["kept"], out["asked"], sorted(p["world"] for p in again["pictures"])), (1, 1, 1, ["Chakki", "Rasoi"]))
+
+    def test_what_was_told_to_be_no_picture_is_not_asked_again(self):
+        """31 December 2026: with one shop to be ordered again, two worlds of 11.7.2 that BIE draws whole (beads that are counted) would have been asked about a second time."""
+        said = {"pictures": [order("Chakki")], "nahi": {"Rasoi": "beads that are counted"}}
+        with mock.patch.object(cs, "maang", return_value={k: dict(v, parts=[] if k == "Rasoi" else v["parts"]) for k, v in want().items()}):
+            first, suchi = self.go([{"pictures": [order("Chakki"), {"world": "Rasoi", "nahi": "beads that are counted"}]}])
+            self.assertEqual((first["asked"], suchi["nahi"]), (2, said["nahi"]))
+            out, again = self.go([], before=suchi)
+        self.assertEqual((out["calls"], out["asked"], out["nahi"], again["nahi"]), (0, 0, said["nahi"], said["nahi"]))
+        with mock.patch.object(cs, "maang", return_value={k: dict(v, parts=["matka"] if k == "Rasoi" else v["parts"]) for k, v in want().items()}):      # now a thing of it has to be cut out and moved
+            out, _ = self.go([{"pictures": [dict(order("Rasoi"), kahan={**order("Rasoi")["kahan"], "matka": "the pot in the middle"})]}], before=suchi)
+        self.assertEqual((out["asked"], out["kept"]), (1, 1))
 
     def test_what_is_still_wrong_is_told_and_the_rest_stands(self):
         half = {"pictures": [order("Chakki")]}

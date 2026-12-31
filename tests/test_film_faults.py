@@ -395,6 +395,29 @@ class EveryScreen(unittest.TestCase):
         self.assertIsNone(got["thing_px"])
         self.assertEqual(film_faults.too_small(got), [])
 
+
+    def test_what_a_line_tells_of_is_in_the_picture_and_named(self):
+        """31 December 2026: "the electron of PS II goes on" was said over a picture in which PS II had no name, and P700 over a PS I without its head; Claude's eyes found both with the sound off, and no list had them."""
+        at = lambda f, *kaun: {"f": f, "a": 10.0, "kaun": [list(k) for k in kaun]}
+        good = [at(10.2, ("f1", "PS I", 0.2, 0, 90, 90)), at(11.7, ("f1", "PS I", 0.97, 1, 300, 400))]
+        self.assertEqual(film_faults.told_unseen(good), [])                              # on its way in the first second and a half nothing is judged
+        self.assertEqual(film_faults.told_unseen([at(10.2, ("f1", "PS I", 0.2, 0, 90, 90))]), [])      # told of in passing
+        bad = [at(12.0, ("f1", "PS II", 0.9, 0, 300, 400), ("@p", "P700", 1.0, 1, 40, 40), ("@p", "P700", 0.55, 1, 300, 500, "ghar"), ("f2", "Cytochrome", 0.4, 1, 200, 300))]
+        self.assertEqual(film_faults.told_unseen(bad + bad), ["'PS II' is told of, and its name stands nowhere in the picture", "'P700' is told of, and the part it lies in is cut off: 55% of it is seen",
+                                                              "'Cytochrome' is told of, and it is not in the picture: 40% of it is seen"])
+
+        way = [at(12.0, ("@b", "Beech ki seat", 1.0, 0, 50, 50), ("f1", "PS I", 1.0, 0, 300, 400))]      # only what the voice says has to bear its name; and "PS II" is not "PS I"
+        self.assertEqual(film_faults.told_unseen(way, "PS II ka electron agle molecule par jaata hai."), [])
+        self.assertEqual(film_faults.told_unseen(way, "Ab PS I ko dekho."), ["'PS I' is told of, and its name stands nowhere in the picture"])
+
+    def test_a_told_world_is_measured_for_a_small_screen_too(self):
+        """What is drawn on a canvas had no size: on the thirty lines of film 11.6 V2 "is it large enough on a phone" was asked of nothing."""
+        steps = [{"words": [], "gawah": {"cheez": [[1.0, 30, 30], [0.2, 90, 90]], "akshar": 20}}] * 5
+        got = film_faults.screen_sizes(steps)
+        self.assertEqual((got["thing_px"], got["word_px"]), (30, 20))                    # what is hardly in the picture is not the line's thing
+        plain = film_faults.screen_sizes([{"words": [], "things": [[0, 0, 30, 30]]}] * 5)
+        self.assertAlmostEqual(got["screens"]["phone_upright"]["thing"] / plain["screens"]["phone_upright"]["thing"], 1.7, places=1)      # its close view, under the picture, goes with what is told of
+        self.assertEqual(got["screens"]["phone_sideways"]["thing"], plain["screens"]["phone_sideways"]["thing"])
     def test_film_look_measures_the_body_of_each_thing_and_reports_the_upright_phone(self):
         import film_look
         for hook in ("things.push", "a.kind === 'react'", 'circle[fill^="url(#e-"]', "closest('.mtag')",
