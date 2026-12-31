@@ -549,7 +549,8 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
         kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
     want = {w: x for w, x in chitra_suchi.maang(films, chale).items() if w not in set(ghar.values()) or x["names"] or x["parts"]}       # what is left of a living world's own place, and nothing of it is to be painted, stands on the living world's picture (chitra_suchi.film_ke)
     kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= {*((p.get("need") or {}).get("names") or []), *(p.get("bie_ke") or [])}
-            and set(want[p["world"]]["parts"]) <= {*((p.get("need") or {}).get("names") or []), *((p.get("need") or {}).get("parts") or [])}]      # what acts is painted in it, or it is ordered again (the shop of 11.7.2 whose coins were to be moved, 31 December 2026)
+            and set(want[p["world"]]["parts"]) <= {*((p.get("need") or {}).get("names") or []), *((p.get("need") or {}).get("parts") or [])}
+            and not {chitra_suchi.norm(x) for k in ("names", "parts") for x in (p.get("need") or {}).get(k) or []} & {chitra_suchi.norm(x) for x in want[p["world"]]["apna"]}]      # what acts is painted in it, or it is ordered again; and so when something is painted in it that BIE moves itself now (the shop of 11.7.2: its coins would lie there twice, 31 December 2026)
     bina = {w: why for w, why in (before.get("nahi") or {}).items() if w in want and not want[w]["parts"]}      # told then that it cannot be a picture (beads that are counted): it still cannot, while nothing of it has to be painted
     left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept} and w not in bina}.items())[:chitra_suchi.SABSE - len(kept)])
     from bie.brain.saancha import banavat
