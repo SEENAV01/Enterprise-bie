@@ -1168,8 +1168,49 @@ def _chaudai(thing: str, r: float, kit: dict = {}) -> list:
     return [r] if n <= 7 else [0.86 * wide, 0.7 * wide, 0.55 * wide, r]
 
 
-def manch(game: dict, world: dict | None = None) -> dict:
-    """Where everything of a game stands on a picture (``at`` and ``areas``, as the eyes give them), or in a living world, which code lays out itself. KhelError with what the picture lacks."""
+GINTI_NAAP = (2.2, 1.9, 1.6, 1.35, 1.15)      # how many times as large what is counted may be drawn: the most that its places and the parts that take it hold
+
+
+def jaal(n: int, R: float, w: float, h: float) -> tuple:
+    """(how far apart they lie, as a share of a molecule's own breadth; in how many columns) for ``n`` things of half-breadth ``R`` in the hands of a part ``w`` by ``h``: the layout that parts them most (``jaal`` in ghatna_sukshm.js is the same sum)."""
+    out = (-1.0, 1)
+    for c in range(1, n + 1):
+        rows = -(-n // c)
+        gap = min([2.1 * R, *([(0.95 * w - 2 * R) / (c - 1)] if c > 1 else []), *([(0.95 * h - 2 * R) / (rows - 1)] if rows > 1 else [])]) / (2 * R)
+        if gap > out[0] + 1e-9:
+            out = (gap, c)
+    return out
+
+
+def ginti_ka_naap(game: dict, world: dict | None) -> tuple:
+    """(the game, where all of it stands) of a world laid out to be counted (``ghatna_gina``): so few lie in it that they are drawn as large as every place holds them with their full room, and as every part holds in its
+    hands what it takes and gives at once. All by one measure, so none grows beside another. Till 31 December 2026 they had the size of the game's world, where forty of each lie: "RuBP ke paanch carbon mein CO₂ ka ek carbon juda" was
+    told of a molecule as large as a fingernail in a picture of the whole cycle."""
+    lage = {e["f"] for run in game["runs"].values() for e in run["kaam"] if e["k"] == "kaam"}      # (a part that has no turn here holds nothing)
+
+    def haath(h: dict, side: str, parts: dict, naap: float) -> bool:
+        poly, n = (parts.get(h["id"]) or {}).get("poly") or [], sum(h[side].values())
+        if not poly or n < 2 or h["id"] not in lage:
+            return True
+        wide = [_chaudai(t, game["cheez"][t]["r"] * naap) for t in (ghatna._todo(k)[0] for k in h[side])]
+        R = max(q[0] / 0.86 if len(q) > 1 else q[0] * 1.3 for q in wide)
+        return jaal(n, R, max(x for x, _ in poly) - min(x for x, _ in poly), max(y for _, y in poly) - min(y for _, y in poly))[0] >= 0.55
+    def khada(naap: float, tang: int) -> tuple | None:
+        bada = {**game, "cheez": {t: {**c, "r": round(c["r"] * naap, 2)} for t, c in game["cheez"].items()}}
+        try:
+            there = manch(bada, world, tang_tak=tang)
+        except KhelError:
+            return None
+        return (bada, there) if all(haath(h, side, there["hisse"], naap) for h in game["hisse"] for side in ("leta", "deta")) else None
+    for tang in (0, 1) if world and world.get("areas") else ():      # their full room; else the next best, where they stand close and do not lie on each other
+        least = khada(GINTI_NAAP[-1], tang)
+        if least:                                                    # (where the least of them does not fit, no larger one does)
+            return next((q for naap in GINTI_NAAP[:-1] if (q := khada(naap, tang))), least)
+    return game, manch(game, world)
+
+
+def manch(game: dict, world: dict | None = None, *, tang_tak: int | None = None) -> dict:
+    """Where everything of a game stands on a picture (``at`` and ``areas``, as the eyes give them), or in a living world, which code lays out itself. KhelError with what the picture lacks. ``tang_tak``: how much closer than their full room things may stand (0: not at all), where a KhelError is wanted rather than a crowd."""
     if game["duniya"] == "jeeti":
         try:
             return jeeti.naksha(game)
@@ -1206,7 +1247,7 @@ def manch(game: dict, world: dict | None = None) -> dict:
         spot, keys = places[row["kahan"]], sorted((k for k in most if ghatna._todo(k)[1] == name), key=lambda k: -game["cheez"][ghatna._todo(k)[0]]["r"])
         near = [q.beech() for h, q in parts.items() if any(k in (next(x for x in game["hisse"] if x["id"] == h)[side]) for k in keys for side in ("leta", "deta"))]
         taken, chaude = full.setdefault(row["kahan"], []), {k: _chaudai(ghatna._todo(k)[0], game["cheez"][ghatna._todo(k)[0]]["r"]) for k in keys}
-        for tang in range(max(map(len, chaude.values()), default=1)):        # big molecules get their full room where the whole place has it for all that lies there; else less
+        for tang in range(min(max(map(len, chaude.values()), default=1), 9 if tang_tak is None else tang_tak + 1)):        # big molecules get their full room where the whole place has it for all that lies there; else less
             spots, here, kam = {}, list(taken), []
             for k in sorted(keys, key=lambda k: -chaude[k][min(tang, len(chaude[k]) - 1)]):
                 thing, size = ghatna._todo(k)[0], chaude[k][min(tang, len(chaude[k]) - 1)]
@@ -1227,6 +1268,8 @@ def manch(game: dict, world: dict | None = None) -> dict:
                 spots[thing] = r2(got)
             if not kam:
                 break
+        if keys and kam and tang_tak is not None:
+            raise KhelError(f"{row['kahan']} has not the full room for what lies there")
         for never, need, thing in kam if keys else []:
             if never:
                 raise KhelError(f"{row['kahan']} is too small on this picture for {need} {thing}")

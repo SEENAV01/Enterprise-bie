@@ -112,6 +112,23 @@ class TheGroundInPieces(unittest.TestCase):
             mine = places[naam[f]].door(*spots[i])
             self.assertLessEqual(mine, min(places[n].door(*spots[i]) for n in ("Bharne wala", "Pilane wala", "Dhone wala")) + 6, (i, naam[f]))
 
+    def test_few_that_are_counted_are_drawn_as_large_as_their_places_hold_them(self):
+        """Film a of 11.7.2 in rehearsal (31 December 2026): "RuBP ke paanch carbon mein CO₂ ka ek carbon juda" was told of a molecule as large as a fingernail in a picture of the whole cycle."""
+        world, one = dairy(), deepcopy(JAR)
+        for row in one["jagah"].values():                            # one jar's round
+            row["hai"] = {t: 1 for t in row["hai"]}
+        game = gk.duniya(one)
+        bada, there = gk.ginti_ka_naap(game, world)
+        by = {t: bada["cheez"][t]["r"] / c["r"] for t, c in game["cheez"].items()}
+        self.assertEqual(len({round(v, 1) for v in by.values()}), 1)      # all by one measure
+        self.assertGreater(min(by.values()), 1.3)
+        self.assertEqual({n: sum(map(len, row["spots"].values())) for n, row in there["jagah"].items() if n in ("almaari", "nal")}, {"almaari": 1, "nal": 1})
+        for row in there["jagah"].values():                          # and none lies on another
+            lie = [(x, y, bada["cheez"][t]["r"]) for t, q in row["spots"].items() for x, y in q]
+            self.assertTrue(all(((x - u) ** 2 + (y - v) ** 2) ** .5 >= .9 * (r + z) for i, (x, y, r) in enumerate(lie) for u, v, z in lie[i + 1:]))
+        many = {**game, "hisse": [{**h, "leta": {k: 40 for k in h["leta"]}} for h in game["hisse"]]}      # where a part takes forty at once they stay as they were
+        self.assertEqual(gk.ginti_ka_naap(many, world)[0]["cheez"], game["cheez"])
+
     @unittest.skipUnless(importlib.util.find_spec("cv2"), "OpenCV is not installed here")
     def test_the_eyes_find_the_other_piece_and_nothing_else(self):
         import numpy as np

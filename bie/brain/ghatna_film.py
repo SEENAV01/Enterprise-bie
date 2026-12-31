@@ -999,7 +999,11 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
     """The game's data with the film's own runs on it: what the stage draws. With its picture, what turns or opens in it does so in the film too (till 30 December 2026 a wheel turned in the game and stood in the film)."""
     game = gk.duniya(p)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
-    game["manch"] = gk.manch(game, world)
+    if p.get("gina"):                                                # few things, to be counted: as large as their places hold them
+        game, there = gk.ginti_ka_naap({**game, "gina": 1}, world)
+    else:
+        there = gk.manch(game, world)
+    game["manch"] = there
     game["manch"].update(gk.hilte(game, game["manch"], world, tasveer))
     if film.get("kahani"):
         from . import ghatna_kahani
