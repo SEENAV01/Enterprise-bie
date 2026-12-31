@@ -916,7 +916,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         if ask["kya"] == "band" and ask.get("bina"):                 # no part is shut: a thing is not there
             key = ask["bina"]
             said = str(p["cheez"].get(ghatna._todo(key)[0], {}).get("naam") or ghatna._todo(key)[0])
-            gayi, shut = [*gayi, [key, "nahi", f"{said[:1].upper()}{said[1:]} nahi"]], None
+            gayi, shut = [[key, "nahi", f"{said[:1].upper()}{said[1:]} nahi"]], None
         elif ask["kya"] == "band":
             shut = ask.get("hisse") or [ask["hissa"]]
         elif ask["kya"] == "kholo":

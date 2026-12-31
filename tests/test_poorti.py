@@ -71,6 +71,15 @@ class ANeedAndWhatComes(unittest.TestCase):
         self.assertEqual(gf.for_player(row, [{"text": x, "dur": 5.0} for x in LINES[1:]])["g"]["duniya"], "poorti")
         self.assertIn("POORTI_FILM", gf.code(["poorti"]))
 
+    def test_its_lines_leave_the_scales_and_no_picture_of_them_is_wanted(self):
+        said = "== f: F (4 lines) ==\n" + "\n".join(f"{i}. [p1] {x}" for i, x in enumerate(LINES, 1))
+        soch = {"films": {"f": {"lines": [{"n": n, "pal": v} for n, v in PAL.items()]}}}
+        plan = {"khel": [], "nahi": [], "soch": soch, "lines_md": said, "shots": {}, "baaki": []}
+        chhaya = {"duniya": [TARAZU, {"naam": "Parchi", "scale": "abstract", "jagahen": ["parchi"]}], "vastu_kosh": KOSH, "lines": [{"n": 1, "duniya": "Parchi"}, *({"n": n, "duniya": "Tarazu"} for n in (2, 3, 4))]}
+        out = dhaara_shot.on_stage(chhaya, plan, [{"roman": x} for x in LINES])
+        self.assertEqual([r["duniya"] for r in out["lines"][1:]], [dhaara_shot.DUNIYA + "Gaadi ki zaroorat"] * 3)
+        self.assertEqual(sorted(next(iter(plan["shots"].values()))["lines"]), ["2", "3", "4"])
+
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_the_stage_shows_as_many_as_have_come(self):
         got = self.film()

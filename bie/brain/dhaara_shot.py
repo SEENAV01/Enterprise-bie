@@ -255,7 +255,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         if not told or len(told["lines"]) < kam:
             return
         kis = kis if kis in ("anu", "ganana", "rekha", "poorti") else "jod"                       # (one stage draws them both)
-        name = next(q for q in (DUNIYA + _ek(naam), DUNIYA + _ek(naam) + DOOSRA) if q not in plan["shots"])
+        kahe = _ek(told["naam"]) if kis == "poorti" else _ek(naam)      # (no scales stand there any more: the corner of the picture says whose need it is)
+        name = next(q for q in (DUNIYA + kahe, DUNIYA + kahe + DOOSRA) if q not in plan["shots"])
         k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
         plan["khel"].append(k)
         plan["shots"][name] = {"id": k["id"], "point": "", "lines": {str(x["n"]): pal.get(x["n"]) or [] for x in told["lines"]}, "points": {}, "seekha": {}}

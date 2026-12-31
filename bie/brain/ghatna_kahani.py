@@ -572,8 +572,9 @@ class Kahani:
     def roko_hissa(self, i: int, ask: dict) -> None:
         """A part is shut on its word: from now on it begins nothing. That alone is seen: what comes of it waits for the line that tells of it."""
         t = max(self.shuru + ask["kab"], self.khali - BAAD)
+        khule = self.bina                                            # what was wanting till now is wanting no more: one "without" at a time
         self.bina = set(ask["hisse"]) if ask.get("bina") else set()
-        self.kram["band"] = [r for r in self.kram.get("band", []) if r[2] is not None] + [(f, round(t, 2), None) for f in ask.get("hisse") or [ask["hissa"]]]
+        self.kram["band"] = [(f, a, round(t, 2)) if b is None and f in khule else (f, a, b) for f, a, b in self.kram.get("band", []) if b is not None or f in khule] + [(f, round(t, 2), None) for f in ask.get("hisse") or [ask["hissa"]]]
         self.mila[i] = {"world": round(t, 2), "film": round(t - self.shuru, 2)}
         self.khali, self.chalti = max(self.khali, t + PEHLE), None
 

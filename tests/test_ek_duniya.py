@@ -110,6 +110,8 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         self.assertFalse(any(m[1] == "nahi" for r in film["nazar"] if r["n"] == 1 and r["a"] > film["kahani"].when[1][0] + 1.5 for m in r["nishan"]))
         again = gf.banao(BAGH, [line(1, "Yeh bagh phir se dekho.", ("bagh", "Beej", "dikhna", None, None, "bagh"))], pehle=gf.banao(BAGH, [bina])["kahani"])
         self.assertEqual(again["kahani"].band(), [])                                     # the next shot is not told of its want
+        do = gf.banao(BAGH, [line(1, "Beej nikalne wala na ho to kya hoga, yeh baad mein.", ("baad", "Beej", "dikhna", None, None, "beej")), bina])      # (in the notes the lines of several shots are told in one breath)
+        self.assertEqual([m for r in do["nazar"][-1:] for m in r["nishan"] if m[1] == "nahi"], [["gamla@godaam", "nahi", "Gamla nahi"]])
         self.assertIsNone(gf._bina(MODEL, "phal"))                                       # what is made here has no store that could be empty
 
     def test_what_it_becomes_outside_is_not_here_but_it_goes_out(self):
