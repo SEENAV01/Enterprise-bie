@@ -304,7 +304,11 @@ LAUT = re.compile(rf"(?i)\b(?:jaat[aei]|chadht[aei])\b|{LAUTA.pattern[4:]}")
 KHADI_LAMBI = 35                    # how tall such a line stands
 
 
-def khaane_do(alone: list) -> dict:
+ZAMEEN_PAR = {"hat_x": 34.0, "hat_y": 29.3, "size": 1, "chaudai": 31}      # an upright line in its real place: its top is clear of a question at the picture's head, and what goes down from its foot is clear of the subtitles
+JAGAH = "jagah"                      # the ground of a world whose line is measured in a real place (``zameen``)
+
+
+def khaane_do(alone: list, jagah: bool = False) -> dict:
     """Where the things that stand by themselves go: {naam: (x, y, width)}, percent. One has the middle; a graph has the left and
     the others a column at its right (under it the subtitles would cover them); without a graph they stand one over another. A line
     that stands up has a column of its own at the left: its marks, bars and arrows are at its right."""
@@ -312,8 +316,12 @@ def khaane_do(alone: list) -> dict:
     if up:
         rest = [x for x in alone if x not in up]
         if not rest:
+            if jagah and len(up) == 1:
+                return {up[0]["naam"]: (44, 52, 31)}
             return {x["naam"]: (36 if len(up) == 1 else (22, 66)[i % 2], 44, KHADI_LAMBI) for i, x in enumerate(up)}
         graph = next((x for x in rest if x["card"] == "naap.graph"), None)
+        if jagah and len(up) == 1 and not graph:       # the building is seen beside its line: both have room
+            return {up[0]["naam"]: (35, 52, 31), **{x["naam"]: (82, 26 + 40 * i / max(1, len(rest) - 1) if len(rest) > 1 else 44, 32) for i, x in enumerate(rest)}}
         out = {x["naam"]: (20 + 4 * i, 44, KHADI_LAMBI) for i, x in enumerate(up)}
         others = [x for x in rest if x is not graph]
         out.update({graph["naam"]: (76, 32, 42)} if graph else {})
@@ -321,7 +329,7 @@ def khaane_do(alone: list) -> dict:
         return out
     if len(alone) == 1:
         one = alone[0]
-        return {one["naam"]: (50, 36 if one["card"] == "naap.graph" else 50, 84 if one["card"] == "naap.talika" and _khaane_kitne(one) > 4 or one["card"] == "naap.board" and _lambi(one) > 34 else 64)}
+        return {one["naam"]: (50, 36 if one["card"] == "naap.graph" else 60 if jagah and one["card"] == "naap.rekha" else 50, 84 if one["card"] == "naap.talika" and _khaane_kitne(one) > 4 or one["card"] == "naap.board" and _lambi(one) > 34 else 64)}
     if len(alone) > 1 and all(x["card"] in CHHOTE for x in alone) and (len(alone) > 2 or any(x["card"] != "naap.dabba" for x in alone)):      # five boxes one under another ran out of the picture (2.4a line 40)
         many = len(alone)
         rows_ = [alone] if many < 6 else [alone[: (many + 1) // 2], alone[(many + 1) // 2:]]
@@ -382,7 +390,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
     order = {c: k for k, c in enumerate(("naap.graph", "naap.rekha", "naap.vakra", "naap.jeeva"))}
     last = lambda x: x.get("card") == "naap.bhaag" and bool(x.get("saath")) or x.get("card") == "naap.teer" and bool(x.get("par"))      # what is tied to another thing comes after it
     given = sorted(cheezein, key=lambda x: (last(x), bool(x.get("par")), order.get(x.get("card"), 9)))
-    places = khaane_do([x for x in given if not x.get("par") and (sirf is None or x["naam"] in sirf)])
+    places = khaane_do([x for x in given if not x.get("par") and (sirf is None or x["naam"] in sirf)], tasveer == JAGAH)
     places.update({x["naam"]: (50, 50, 64) for x in given if not x.get("par") and x["naam"] not in places})
     side = lambda x: places.get(x["naam"], (50, 50, 64))[2] < 40
     for one in given:
@@ -411,7 +419,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 step = tak_kadam(min(said) - room, max(said) + room, 4 if side(one) else 8)
                 maan.update(se=round(math.floor((min(said) - room) / step + 1e-6) * step, 10),
                             tak=round(math.ceil((max(said) + room) / step - 1e-6) * step, 10), kadam=step)
-            maan.setdefault("chaudai", KHADI_LAMBI if khadi(one) else min(26, places[one["naam"]][2]) if side(one) else 64)
+            maan.setdefault("chaudai", (places[one["naam"]][2] if tasveer == JAGAH else KHADI_LAMBI) if khadi(one) else min(26, places[one["naam"]][2]) if side(one) else 64)
             if side(one) and maan.get("naam") and not khadi(one):        # a short scale has no room for a name and its unit in brackets
                 maan["naam"] = re.sub(r"\s*\([^)]*\)", "", str(maan["naam"])).strip()
             maan.setdefault("kadam", tak_kadam(maan["se"], maan["tak"], 4 if side(one) and not khadi(one) else 8))
@@ -650,7 +658,7 @@ def raaste_par(cheezein: list, model: dict | None) -> list:
             own = way.get("maan") or {}
             if t is not None:
                 far = max(float(own.get("tak", hi)) - float(own.get("se", lo)), 1e-6)
-                one = {k: v for k, v in one.items() if k != "gati"} | {"card": "naap.bindu", "maan": {"maan": value, "naam": str(maan["naam"]), "ank": 0, "bada": 0.9, "rang": "gold", "naam_kahan": 1 if back else 2, "hat_x": round(-16 + (float(t) - lo) * 8 / far, 2)}}
+                one = {k: v for k, v in one.items() if k != "gati"} | {"card": "naap.bindu", "maan": {"maan": value, "naam": str(maan["naam"]), "ank": 0, "bada": 0.9, "rang": "gold", "naam_kahan": 1 if back else 2, "hat_x": round(-16 - NAAM_KI_JAGAH + (float(t) - lo) * 8 / far, 2)}}
         out.append(one)
     return out
 
@@ -694,7 +702,7 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
             continue
         lanes: dict = {}
         for x in (x for x in on if x["card"] == "naap.raasta"):      # the way gone is at the left of the line it was gone on, past its numbers
-            new[x["naam"]] = {"hat_x": -21.0}
+            new[x["naam"]] = {"hat_x": -21.0 - (NAAM_KI_JAGAH if any(y.get("par") == line["naam"] and y["card"] == "naap.bindu" and float(y["maan"].get("hat_x") or 0) < -5 for y in out) else 0)}
         for x in marks:
             value = round(float(x["maan"].get("maan") or 0), 6)
             new[x["naam"]] = {"lamba": 2.4, "naam_hat": round(min(60.0, gone.get(value, 0)), 1), "ank": 0 if value in gone else float(x["maan"].get("ank", 1))}      # two marks at one height: their names stand in a row, and the number once
@@ -729,6 +737,7 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
     return new
 
 
+NAAM_KI_JAGAH = 3.4                # how much farther from the numbers a way stands on which two points have names: "coming down" has room between its dot and the numbers
 FOOT = 0.86                        # the subtitle has the picture's foot
 
 
@@ -778,11 +787,27 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             x.update(x=seat["hat_x"], y=round(seat["hat_y"] / vastu.HIGH * 100, 2), maan=dict(x["maan"], **{k: v for k, v in seat.items() if k in THAUR}))
     now = {naam: dict(seat) for naam, seat in own.items()}
     beside = [kataar(base["cheezein"], set(sab[i]), har[i] if i < len(har) else ()) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
+    rooms: dict = {}
     for i, (one, spec) in enumerate(zip(beside, specs)):     # its lanes ran out of the picture (2.4h line 19): it stands farther left while they do
         for naam in [k for k, v in one.items() if DAAYEIN in v]:
             room = one.pop(naam)
+            rooms[naam] = {k: max(v, rooms.get(naam, {}).get(k, 0)) for k, v in room.items()}
             if naam in spec:
                 spec[naam]["hat_x"], spec[naam]["size"] = samao(spec[naam]["hat_x"], float(spec[naam].get("size") or 1), room)
+    for naam in [x["naam"] for x in cheezein if tasveer == JAGAH and x.get("card") == "naap.rekha" and not x.get("par")]:      # a line in its real place stands still through the whole film: with it the building would grow and go out of the frame (2.4g line 36)
+        there = [spec[naam] for spec in specs if naam in spec]
+        if there:
+            still = {**min(there, key=lambda q: float(q.get("size") or 1)), "hat_x": min(q["hat_x"] for q in there), "hat_y": max(q["hat_y"] for q in there)}
+            if khadi(next(x for x in cheezein if x["naam"] == naam)):
+                still.update(ZAMEEN_PAR)
+                if naam in rooms:                            # all that ever stands beside it has room in the picture
+                    still["hat_x"], still["size"] = samao(still["hat_x"], still["size"], rooms[naam])
+            for q in there:
+                q.update(still)
+            own[naam] = {**own[naam], **still}
+            now[naam] = dict(own[naam])
+            x = next(x for x in base["cheezein"] if x["naam"] == naam)
+            x.update(x=still["hat_x"], y=round(still["hat_y"] / vastu.HIGH * 100, 2), maan=dict(x["maan"], **{k: v for k, v in still.items() if k in THAUR}))
     for naam in own:                                         # and where it stands first is its own place still
         first_ = next((s for (sirf, _), s in zip(stretches, specs) if naam in sirf), None)
         if first_ and any(first_[naam][k] != own[naam][k] for k in ("hat_x", "size") if k in own[naam]):

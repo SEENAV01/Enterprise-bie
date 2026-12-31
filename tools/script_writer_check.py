@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kadam, kitab_jaanch, kitne, naam, paimana, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, gawah, hisaab, jeev, kadam, kitab_jaanch, kitne, naam, paimana, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -120,6 +120,10 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     if beside:
         out["look_again"]["shabd beside the lines"] = [{"point": where, "line": 0, "says": text[:140], "why": why}
                                                        for where, text, why in beside]
+    # a number or a name that nothing beside the line vouches for (bie.brain.gawah, 31 December 2026)
+    unsaid = gawah.look(part, chapter, earlier)
+    if unsaid:
+        out["look_again"]["gawah"] = [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in unsaid]
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
                       + sach.bare_charges(line)] + [{"says": f["says"][:120], "why": f["why"]} for f in scales if f["kind"] == "ulta"]
     # a number this heading says, against what its own lines list, count on or subtract (bie.brain.kitne, 30 December 2026): "teen hisson" and two are listed

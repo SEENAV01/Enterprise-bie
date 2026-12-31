@@ -276,7 +276,7 @@ const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},ra
 // molecule actors from BIE's kit (bie/brain/molecule_kit.json), reacts (inputs fly in, products come out and stay), cycles
 // (a wheel of stations, like the Calvin cycle, that takes and gives molecules as it turns), a spin effect, and shots that
 // zoom through into the next picture instead of cutting. The voice goes through BIEVoice (data: URI, then Web Audio).
-const F=/*__FILM__*/null;const NS='http://www.w3.org/2000/svg';const $=id=>document.getElementById(id);
+const F=/*__FILM__*/null;const NS='http://www.w3.org/2000/svg';const $=id=>document.getElementById(id);window.HISSE=(F&&F.hisse)||{};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let si=0,ki=0,playing=false,timer=null,token=0;const KIT=F.kit||{elements:{},molecules:{}};
 const COL={gold:['#fff3c4','#e8b948','#7a5a12'],green:['#eaffd8','#7fc45a','#2c5a1c'],blue:['#e2f6ff','#5fb8e6','#17506e'],
@@ -1858,7 +1858,7 @@ function thShade(c){if(!/^#[0-9a-f]{6}$/i.test(c))return c;const id='ths'+c.slic
 function thingsBuild(s){TH=null;const V=s.vastu||[];if(!V.length||!F.vastu)return;TH={s,items:{},order:[],t0:performance.now()};const box=sv('g',{class:'things'},wsvg);
   for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),jod:x.jod||{},fn:thFns(x.taar),chaal:x.chaal||{},pal:{},tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
     for(const k in it.chaal){const t=typeof it.now[k]==='number'?thKab(it.chaal[k],it.now[k])[0]:null;if(t!=null)it.pal[k]=t;}        // where it stands at first is where its motion first has it: a ball on the roof is thrown from there, not falling past it
-    it.g.dataset.naam=x.naam;TH.items[x.naam]=it;TH.order.push(it);}thingsStep(performance.now());}
+    it.g.dataset.naam=x.naam;if(C.peeche)box.prepend(it.g);TH.items[x.naam]=it;TH.order.push(it);}thingsStep(performance.now());}
 // what decides where a thing stands and how big: a thing that is not seen takes its new place at once, and is not seen flying there
 const thSeat={size:1,hat_x:1,hat_y:1,chaudai:1,unchai:1,aks:1};
 // a change of these is not a change of a number: what glows, or moves as a whole, keeps its numbers in sight

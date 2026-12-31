@@ -157,15 +157,79 @@ def ank(number: str) -> str:
     return " ".join([" ".join(ANK[int(c)] for c in whole) if len(whole) < 2 else hindi_number(int(whole)), "पॉइंट", *[ANK[int(c)] for c in part]])
 
 
-def _ek(word: str, before: str, after: str, naye: dict, said: dict, juda: bool = False) -> str | None:
+# -- the signs of a sum, by rule: v₀², ½, 10⁻⁹, m/s, dv/dt (31 December 2026)
+YUNAANI = {"Δ": "डेल्टा", "α": "अल्फ़ा", "β": "बीटा", "γ": "गामा", "δ": "डेल्टा", "ε": "एप्सिलॉन", "η": "ईटा", "θ": "थीटा", "λ": "लैम्डा", "μ": "म्यू", "µ": "म्यू", "ν": "न्यू", "π": "पाई", "ρ": "रो", "σ": "सिग्मा", "τ": "टाऊ", "φ": "फ़ाई", "ϕ": "फ़ाई", "ψ": "साई", "ω": "ओमेगा", "Ω": "ओमेगा"}
+AUR_NISHAN = {"_": "", "√": "रूट", "∫": "इंटीग्रल", "ā": "ए बार", "²": "स्क्वेयर", "³": "क्यूब", **dict(zip("ₐₑₒₓₕₖₗₘₙₚₛₜ", "ए ई ओ एक्स एच के एल एम एन पी एस टी".split()))}      # (20)², dₛ: what stands alone after a bracket or a letter
+TUKDE = {"½": "हाफ़", "¼": "वन फ़ोर्थ", "¾": "थ्री फ़ोर्थ", "⅓": "वन थर्ड", "⅔": "टू थर्ड"}
+IKAI = {"m": "मीटर", "km": "किलोमीटर", "cm": "सेंटीमीटर", "mm": "मिलीमीटर", "s": "सेकंड", "h": "घंटा", "hr": "घंटा", "min": "मिनट", "g": "ग्राम", "kg": "किलो", "L": "लीटर", "l": "लीटर", "mol": "मोल", "N": "न्यूटन", "J": "जूल"}
+UPAR, NEECHE_ = "⁰¹²³⁴⁵⁶⁷⁸⁹", "₀₁₂₃₄₅₆₇₈₉"
+SANKET = re.compile(rf"(?:[A-Za-z]|[{''.join(YUNAANI)}])[{NEECHE_}]*[{UPAR}⁺⁻]*")
+
+
+def _ghaat(up: str) -> str:
+    """² -> स्क्वेयर, ³ -> क्यूब, ⁵ -> की पावर पाँच, ⁻⁹ -> की पावर माइनस नौ."""
+    from .bolna import hindi_number
+    if up in ("²", "³"):
+        return {"²": " स्क्वेयर", "³": " क्यूब"}[up]
+    digits = "".join(str(UPAR.index(c)) for c in up if c in UPAR)
+    return " की पावर " + ("माइनस " if up[:1] == "⁻" else "") + hindi_number(int(digits)) if digits else (" माइनस" if up[:1] == "⁻" else " प्लस" if up else "")
+
+
+def _ikai(word: str) -> str | None:
+    """m, s², km: the unit and its power; None when it is no unit."""
+    got = re.fullmatch(rf"([A-Za-z]+)([{UPAR}⁻]*)", word)
+    if not got or got[1] not in IKAI:
+        return None
+    return IKAI[got[1]] + _ghaat(got[2]) if "⁻" not in got[2] else "पर " + IKAI[got[1]] + ("" if got[2] == "⁻¹" else _ghaat(got[2][1:]))
+
+
+def _ank_ka(word: str, before: str, after: str, saath: str) -> str | None:
+    """½, 10⁻⁹, 5′ and the stroke between two units: what is said by rule before anything else is looked at."""
+    if word in TUKDE or word in AUR_NISHAN:
+        return f" {TUKDE.get(word) or AUR_NISHAN.get(word, '')} "
+    if word == "′" and saath[-1:].isalnum():
+        return " प्राइम"
+    power = re.fullmatch(rf"(\d+)([{UPAR}⁻]+)", word)
+    if power:
+        return ank(power[1]) + _ghaat(power[2])
+    return " पर " if word == "/" and _ikai(before) and _ikai(after) else None      # 20 m/s: metre per second
+
+
+def _sanket(word: str, before: str, after: str, saath: str, pehle: str = "") -> str | None:
+    """How a sign of a sum is said, by rule and the same every time; None when it is no such sign. ``saath``: what stands right before it, with no space between. Until 31 December 2026 the writer was asked for each of these in every heading ("v₀", "at²", "½": a
+    third of what was asked for Physics 2), "½ × b × h" ended in "ghanta", and "20 m/s" was metres divided by seconds."""
+    from .studio_voice import LETTERS
+    letter = lambda c: YUNAANI.get(c) or LETTERS.get(c.upper(), c)
+    counted = before[-1:].isdigit() or before in ("/",) or bool(_ikai(before))
+    if _ikai(word) and counted:
+        return _ikai(word)
+    if len(word) == 1 and word in "hmsgl" and (before or " ") in "×+−=÷" and not _ikai(pehle):      # a quantity of the sum: "½ × b × h"; in "m/s × s" it is a unit still
+        return letter(word)
+    if word.isascii() and not (len(word) < 4 and word.islower() and (saath[-1:].isdigit() or saath in tuple(TUKDE) or word[0] == "d" and len(word) == 2 and "/" in (before, after) or len(word) == 2 and not set(word) & set("aeiou"))):
+        return None
+    if word == "e⁻":
+        return word
+    if khaas(word) or not SANKET.fullmatch(word) and "".join(SANKET.findall(word)) != word or max(map(len, re.findall(r"[A-Za-z]+", word)), default=0) > 3:
+        return None                                                  # a formula has the voice's own way (CO₂, P₁; e⁻ is said "electron")
+    out = []
+    for m in SANKET.finditer(word):
+        base, low_, up = re.match(rf"(.)([{NEECHE_}]*)(.*)", m.group(0)).groups()
+        out.append(letter(base) + "".join(" " + ANK[NEECHE_.index(c)] for c in low_) + _ghaat(up))
+    return (" " if saath[-1:].isalnum() or saath[-1:] in tuple(TUKDE) else "") + " ".join(out)
+
+
+def _ek(word: str, before: str, after: str, naye: dict, said: dict, juda: bool = False, saath: str = "", pehle: str = "") -> str | None:
     """How one word is said, None when nobody knows. ``before`` and ``after`` as they are written; ``juda``: a hyphen holds it to a word (fructose-6-phosphate: "six", as every teacher says it)."""
     low = word.lower()
     if low in naye:
         return naye[low]
+    sign = _ank_ka(word, before, after, saath)
+    if sign is not None:
+        return sign
     if word == "/":                                                  # "Δx/Δt" is divided, "haan/nahi" is the one or the other
         return " बटा " if any(khaas(w) or w[:1].isdigit() or len(w) < 3 or w[:1] in "Δ(" for w in (before, after) if w) else " या "
     if word in BOLTE:
-        return BOLTE[word]
+        return f" {BOLTE[word]} "
     if word[0].isdigit():
         if juda and word.isdigit():
             return " ".join(ANK[int(c)] for c in word)
@@ -175,11 +239,15 @@ def _ek(word: str, before: str, after: str, naye: dict, said: dict, juda: bool =
     for key in _paas_ke(_padosi(before or None), low, _padosi(after or None)):
         if key and key in said["paas"]:
             return said["paas"][key]
+    sign = _sanket(word, before, after, saath, pehle)
+    if sign is not None and (len(word) == 1 or low not in said["shabd"]):
+        return sign
     if low in said["shabd"]:
         return said["shabd"][low]
     from .bolna import words
     known = words()
-    return known["hindi"].get(low) or known["english"].get(low)
+    from .studio_voice import LETTERS
+    return known["hindi"].get(low) or known["english"].get(low) or (LETTERS.get(word.upper()) if len(word) == 1 and word != "I" else None)      # y, g, u: a quantity by its letter
 
 
 @functools.lru_cache(maxsize=5000)
@@ -194,13 +262,15 @@ def bolo(line: str, naye: dict | None = None, said: dict | None = None) -> tuple
     at = [(m.start(), m.end(), m.group(0)) for m in ROMAN.finditer(line)]
     out, last, miss = [], 0, []
     for i, (a, b, word) in enumerate(at):
-        way = _ek(word, at[i - 1][2] if i else "", at[i + 1][2] if i + 1 < len(at) else "", naye, said, "-" in (line[a - 1:a], line[b:b + 1]))
+        way = _ek(word, at[i - 1][2] if i else "", at[i + 1][2] if i + 1 < len(at) else "", naye, said, "-" in (line[a - 1:a], line[b:b + 1]), line[a - 1:a] if a else "", at[i - 2][2] if i > 1 else "")
         if way is None or way == word and _chup(word):               # neither the list nor the voice's own rules can say it (C¹⁴, 10⁻⁹)
             miss.append(word)
+        if i and a == last and (way or word)[:1].isalpha() and SHUDDH.match(out[-1][-1:] or "-"):      # 2tΔt: three words; 2H⁺: two
+            out.append(" ")
         out += [line[last:a], way if way is not None else word]
         last = b
     text = "".join([*out, line[last:]])
-    text = re.sub(r"  +", " ", text)
+    text = re.sub(r"\( +", "(", re.sub(r" +(?=[,.;:?!)])", "", re.sub(r"  +", " ", text))).strip()
     return KHATAM.sub("।", re.sub(r"(?<=[ऀ-ॿ])['’](?=\s|$)", "", text)), miss      # Krebs' cycle
 
 

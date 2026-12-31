@@ -481,7 +481,7 @@ def apply(film: dict, maps: dict, chhaya: dict, pal: dict) -> list:
         sentences, first = shot.get("sentences") or [], line_no
         line_no += len(sentences)
         world, form = worlds.get(_norm(shot.get("place"))), forms.get(_norm(shot.get("place")))
-        if world and form and not shot.get("ghatna") and not shot.get("patri"):
+        if world and form and not shot.get("ghatna") and not shot.get("patri") and not str(world.get("picture") or "").startswith("vastu-"):      # a measuring world is no painting: code draws its things already (the ball of 2.4 g on its own line became a ball going between rings, 31 December 2026)
             jagah.setdefault(_norm(shot["place"]), []).append((shot, [{"n": first + i + 1, "bol": str(s.get("roman") or ""), "pal": pal.get(first + i + 1) or pal.get(str(first + i + 1)) or []} for i, s in enumerate(sentences)]))
     for name, there in jagah.items():
         at = {_norm(k): v[len(v) // 2] if isinstance(v[0], (list, tuple)) else v for k, v in (worlds[name].get("at") or {}).items() if v}      # a place that the eyes marked all along (the lane home): its middle (the shop of 11.7.2 a stood there without one coin for it)

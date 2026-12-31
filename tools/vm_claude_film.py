@@ -244,10 +244,14 @@ def baaki_kaam(shots: list, ghar=()) -> dict:
     games = [x for x in shots if x.get("by") == KHEL_KA]
     housed = [x for x in shots if x.get("by") not in (KHEL_KA, "cards") and x.get("world") in ghar]
     others = [x for x in shots if x not in games and x not in housed]
+    from bie.brain import manch
+    code_ke = lambda x: x.get("by") == "cards" or str(x.get("world") or "").startswith(manch.WORLD)      # drawn by code, or on the photo-look stage whose plates are BIE's own orders
+    left = [x for x in others if not x.get("same_as") and not code_ke(x)]
+    if others and not left and all(code_ke(x) for x in others) and not games and not housed:
+        return {"games": [], "ghar": [], "shown": 0, "lines": [], "shots": []}      # a film of stage and measuring lines alone: a maker was asked to plan pictures of which there were none (rehearsal of 2.4 g, 31 December 2026)
     if not housed and (not games or lines(others) > lines(games)):
         return {}
-    return {"games": [x["id"] for x in games], "ghar": [x["id"] for x in housed], "shown": lines(games), "lines": [n for x in others for n in x.get("lines") or []],
-            "shots": [x for x in others if not x.get("same_as") and x.get("by") != "cards"]}
+    return {"games": [x["id"] for x in games], "ghar": [x["id"] for x in housed], "shown": lines(games), "lines": [n for x in others for n in x.get("lines") or []], "shots": left}
 
 
 def plan_task(fill: dict, chhaya: bool, form: str = "", left: dict | None = None) -> str:
@@ -1223,6 +1227,11 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
         from bie.brain import manch
         spec["manch_pictures"] = {p["id"]: f"pictures/{p['id']}.png"
                                   for p in manch.pictures(json.loads((work / "manch.json").read_text(encoding="utf-8")))}
+    if (work / "karo.json").exists():                    # the places behind the measuring lines, from the same plates (bie/brain/zameen.py)
+        from bie.brain import zameen
+        need = zameen.chahiye((json.loads((work / "karo.json").read_text(encoding="utf-8")).get("duniya") or {}).values())
+        if need:
+            spec["manch_pictures"] = {**{i: f"pictures/{i}.png" for i in need}, **spec.get("manch_pictures", {})}
     if (work / "dhaara.json").exists():                  # a chain's shot stands on its game's own picture
         from bie.brain import dhaara_shot
         for sid, name in dhaara_shot.shot_pictures(film, json.loads((work / "dhaara.json").read_text(encoding="utf-8"))).items():
@@ -1826,12 +1835,18 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # one colour key for the book (register R14): a colour word that fights the book's key is swapped by code
             # before anything is drawn, and a chhaya entry that fights it is reported for BIE's writer
             pictures, summary["colour_key"] = colour_key(pictures, work, getattr(args, "course", "") or "")
+        from bie.brain import zameen
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
         if (work / "manch.json").exists():               # the manch's plate and movers, drawn with the plan's pictures
             from bie.brain import manch
             have = {str(p.get("id")) for p in wanted}
             wanted = wanted + [p for p in manch.pictures(json.loads((work / "manch.json").read_text(encoding="utf-8")))
                                if p["id"] not in have]
+        need = zameen.chahiye((((coded or {}).get("karo") or {}).get("duniya") or {}).values())
+        if need:                                         # the real place behind a line in metres, and the thing that goes on it: the manch's own plates and movers
+            from bie.brain import manch
+            have = {str(p.get("id")) for p in wanted}
+            wanted = wanted + [p for p in manch.prompts(need)["prompts"] if p["id"] not in have]
         if "pictures" not in done:
             with timed(summary, "codex: pictures"):
                 drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)

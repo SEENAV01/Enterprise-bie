@@ -1544,6 +1544,9 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
         self.assertEqual(vm_claude_film.baaki_kaam(shots), {})
         self.assertEqual(vm_claude_film.baaki_kaam([x for x in shots if x["id"] == "S1"]), {})
         self.assertEqual(vm_claude_film.baaki_kaam([dict(shots[0], lines=[1], by="cards"), shots[1]])["shots"], [])
+        # a film of measuring lines and the photo-look stage alone has no picture to plan (rehearsal of 2.4 g, 31 December 2026: a maker was asked for none)
+        self.assertEqual(vm_claude_film.baaki_kaam([dict(shots[0], by="cards"), {"id": "S3", "world": "Manch: Car", "same_as": "", "lines": [4]}])["shots"], [])
+        self.assertEqual(vm_claude_film.baaki_kaam([dict(shots[0], by="cards"), {"id": "S3", "world": "Manch: Car", "same_as": "", "lines": [4]}, dict(shots[0], id="S4", world="b")]), {})
 
     def test_the_job_field_place_fresh_is_for_a_claude_film(self):
         out = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code", place_fresh=True))

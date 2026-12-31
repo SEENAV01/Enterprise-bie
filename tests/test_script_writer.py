@@ -142,6 +142,17 @@ class NumbersInTheSelfCheck(unittest.TestCase):
         found = script_writer_check.check({"parts": now}, chapter(), "11.6")["numbers"]
         self.assertEqual([f["kind"] for f in found], ["constant", "balance"])
 
+    def test_a_number_without_a_witness_is_a_line_to_look_at_again_and_no_problem(self):
+        now = parts()
+        part = next(p for p in now if p["section"] == "11.6")
+        says = part["points"][0]["says"]
+        before = script_writer_check.check({"parts": copy.deepcopy(now)}, chapter(), "11.6")
+        says[0] = says[0].rstrip(".?!") + " 8317."
+        after = script_writer_check.check({"parts": now}, chapter(), "11.6")
+        self.assertFalse(any("8317" in r["why"] for r in before["look_again"].get("gawah", [])))
+        self.assertTrue(any("the number 8317" in r["why"] for r in after["look_again"]["gawah"]))
+        self.assertFalse(any("8317" in str(p) for p in after["problems"]))
+
     def test_the_book_text_for_the_heading_is_checked_too(self):
         chap = chapter()
         head = next(h for h in studio_script.headings(chap) if h["number"] == "11.6")

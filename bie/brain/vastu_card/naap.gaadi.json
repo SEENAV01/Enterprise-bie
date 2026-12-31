@@ -42,6 +42,25 @@
    "type": "color",
    "default": "red",
    "kya": "its colour"
+  },
+  "asli": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "code's: the picture of the real one, as it faces along the line (zameen)"
+  },
+  "asli_ulta": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "code's: the same, facing back"
+  },
+  "asli_uncha": {
+   "type": "number",
+   "default": 0.42,
+   "min": 0.1,
+   "max": 4,
+   "kya": "code's: how tall that picture is, its width being 1"
   }
  },
  "hisaab": {
@@ -51,6 +70,26 @@
   "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
  },
  "banao": [
+  {
+   "kab": "andar * (asli_l > 0.5) * (disha >= 0)",
+   "tasveer": "@asli",
+   "box": [
+    "x - 3.4 * b",
+    "0.5 - 6.8 * b * asli_uncha",
+    "6.8 * b",
+    "6.8 * b * asli_uncha"
+   ]
+  },
+  {
+   "kab": "andar * (asli_l > 0.5) * (disha < 0)",
+   "tasveer": "@asli_ulta",
+   "box": [
+    "x - 3.4 * b",
+    "0.5 - 6.8 * b * asli_uncha",
+    "6.8 * b",
+    "6.8 * b * asli_uncha"
+   ]
+  },
   {
    "poly": [
     [
@@ -88,7 +127,7 @@
    ],
    "bhara": 1,
    "rang": "rang",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "poly": [
@@ -111,7 +150,7 @@
    ],
    "bhara": 1,
    "rang": "#dcefff",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "circle": [
@@ -121,7 +160,7 @@
    ],
    "bhara": 1,
    "rang": "#1d2329",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "circle": [
@@ -131,7 +170,7 @@
    ],
    "bhara": 1,
    "rang": "#1d2329",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "circle": [
@@ -141,7 +180,7 @@
    ],
    "bhara": 1,
    "rang": "white",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "circle": [
@@ -151,7 +190,7 @@
    ],
    "bhara": 1,
    "rang": "white",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
   },
   {
    "text": "{naam}",
