@@ -154,7 +154,7 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: boo
         elif ask["kya"] == "dekho" and PADAAV.search(line) and (raah := next((q["raah"] for q in out if q["n"] == ask["n"] and q.get("raah")), None)) and ask["dekho"] and set(ask["dekho"]) <= {y for x in raah for y in (("=" + _todo(x)[0], "@" + _todo(x)[1]) if "@" in x else (x,))}:      # what lies on that way is passed by it
             continue
         elif ask["kya"] == "dekho" and len(ask["dekho"]) == 1 and ask["dekho"][0][0] == "=" and not par and (gaya := next((q for q in reversed(out) if q["n"] == ask["n"] and q.get("cheez") == ask["dekho"][0][1:] and q.get("se") and q.get("tak") and q["kya"] in ("safar", "haal")), None)) and (way := raah_ka(model, gaya)):      # "...yahi hawa ke carbon ki pehli pakad hai": what has just gone its way in this line is spoken of once more: the ring goes that way after it (NIYAM TG-137)
-            ask.update({"raah": way, "dekho": []})
+            ask.update({"raah": way, "dekho": [], "phir": True})
         elif lit and ask["kya"] == "dekho" and ROSHNI.search(str(ask.get("naam") or "")):      # it falls on the part it is said of
             par = next((set(naam.kaun(q.get("tak"))) & set(lit) for q in lines[ask["n"]].get("pal") or [] if q.get("shabd") == ask.get("shabd") and q.get("tak")), set())      # "light falls on PS I": on that one, and not on every part that works by light
             who = [i for i in ask["dekho"] if i in (par or lit)] or [f for f, k in lit.items() if any("@" + _todo(x)[1] in ask["dekho"] for x in k)]
@@ -1375,6 +1375,8 @@ def yaad(k: Kahani, film: dict) -> list:
     for i, ask in enumerate(k.asks):
         if ask["kya"] == "dekho" and ask.get("raah"):
             a, b = k.shuru + (k.when[ask["n"]][0] + 0.3 if ask.get("poori") else ask["kab"] - 0.2), k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+            if ask.get("phir"):                                         # where its word comes too near the line's end for the ring to go all the way, it starts sooner
+                a = max(k.shuru + k.when[ask["n"]][0] + 1.0, min(a, b - max(2.5, 0.8 * len(ask["raah"]))))
             if b - a >= 0.22 * len(ask["raah"]):
                 out.append([ask["raah"][0], ask["raah"][-1], round(a, 2), round(b, 2), ask["raah"]])
             continue

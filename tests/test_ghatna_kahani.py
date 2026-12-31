@@ -266,6 +266,9 @@ class OnItsWay(unittest.TestCase):
 
     def test_what_has_just_gone_is_spoken_of_once_more(self):
         self.assertEqual([(a["kya"], a.get("raah")) for a in self.asks[3]], [("safar", None), ("dekho", ["daana@khalihan", "f1", "daana@haat"])])
+        k = self.film["kahani"]
+        since, till = next((r[2] - k.shuru, r[3] - k.shuru) for r in gk_.dikhao(k, self.film)["yaad"] if r[0] == "daana@khalihan")
+        self.assertTrue(k.when[2][0] + .99 <= since <= till - 2.4, (since, till, k.when[2]))      # there is time for it to go all the way before the line ends
 
 
 class OneEventALine(unittest.TestCase):
