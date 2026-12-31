@@ -155,7 +155,7 @@ THE TEACHING POINTS (soch-<film>.json: {{"schema": "bie.chhaya-soch/1", "film": 
 "baatein": one entry per teaching point: {{"point", "shart", "kyun", "galat", "khel", "notes"}}
 - shart: one sentence: when this is true, what it is measured from, which way is plus ("" for a story, a recall or a link).
 - kyun: [{{"n": line, "baat": why it is true}}], the cause, only where a line states a thing without its reason.
-- galat: [{{"n": line, "soch": the wrong thought a learner really has here, "sach": the case or picture that breaks it}}].
+- galat: [{{"n": line, "soch": the wrong thought a learner really has here, "sach": the case or picture that breaks it}}] (why it looks true is asked for later).
 - khel: the learner's own move: {{"chaal": a CHAAL name, "lakshya": the aim, one plain sentence of at most 16 words, "badle":
   what he changes with his hand, "sahi": what the world then does when he is right, "galtiyan": at least two wrong tries a
   learner really makes, each {{"kare": what he does, "dikhe": what the WORLD then does (it runs, spills, misses, stops:
@@ -586,10 +586,11 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
                 break
             task = phir.format(work=work, problems="\n".join(f"- {b}" for b in got[-1][:80]))
         return got, sit
-    mine, giraye = [r for r in left if r["kism"] == "kyun"], {}
+    mine, giraye = [r for r in left if r["kism"] == "kyun"] + kg.bina_lagta(left), {}
     if mine:
         (entries, bad), sitting = likhwao(kg.poochho(left, title, work, book, sawaal), "gehra.json", lambda got: kg.parkho(got, mine, known, course), kg.PHIR)
-        raw = (read_json(work / "gehra.json", "gehra.json")[0] or {}).get("kyun") or {}
+        raw = read_json(work / "gehra.json", "gehra.json")[0] or {}
+        raw = {**(raw.get("galat") or {}), **(raw.get("kyun") or {})}
         giraye = {r["id"]: {"likha": raw.get(r["id"]), "kyun": [b for b in bad if b.startswith(r["id"])]} for r in mine if r["id"] not in entries}      # what code let through to nobody: kept as evidence, with why
     to_read = [r for r in left if r["kism"] != "kyun" or r["id"] in entries]
     chhupa = [work / n for n in ("gehra.json", "gehra-sudhaar.json", *[p.name for p in work.glob("soch*.json")], *[p.name for p in work.glob("film-*")])]      # he does not see how it was thought

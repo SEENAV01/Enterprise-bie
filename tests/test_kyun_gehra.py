@@ -16,7 +16,7 @@ from bie.brain import kyun_gehra as kg  # noqa: E402
 
 TEXTS = {"h9-9": ["Ketli mein paani ubal raha hai.", "Dhakkan upar uchhalta hai.", "Dhakkan hata do to bhaap nikal jaati hai."]}
 FILMS = {"h9-9": {"film": "h9-9", "baatein": [{"point": "9.9-k1", "shart": "Jab ketli band ho.", "kyun": [{"n": 2, "baat": "Bhaap dhakkan ko andar se dhakelti hai, isliye woh uthta hai."}, {"n": 3, "baat": "Dhakkan na ho to bhaap ko rokne wala koi nahi."}],
-                                               "galat": [{"n": 2, "soch": "Paani dhakkan ko uthata hai.", "sach": "Paani neeche hi rehta hai; upar bhaap hai."}], "notes": [{"khaana": "seedhi baat", "kya": "Band ketli mein bhaap ka pressure badhta hai."}]}]}}
+                                               "galat": [{"n": 2, "soch": "Paani dhakkan ko uthata hai.", "lagta": "Ubalte waqt paani hi hilta-uchhalta dikhta hai.", "sach": "Paani neeche hi rehta hai; upar bhaap hai."}], "notes": [{"khaana": "seedhi baat", "kya": "Band ketli mein bhaap ka pressure badhta hai."}]}]}}
 BOOK = "[p1] Steam in a closed kettle pushes the lid."
 ACHHA = {"q": "Ubalti ketli ka dhakkan upar kyun uchhalta hai?", "baat": "Bhaap dhakkan ko andar se dhakelti hai, isliye woh uthta hai.",
          "aur": {"q": "Bhaap dhakkan ko dhakelti kaise hai?", "a": "Bhaap ke tez molecules lagataar takra kar dhakkan ki satah par force lagate hain. Garam hone par unki speed aur ginti badhti hai, to yeh force dhakkan ke weight se zyada ho jaata hai.", "tal": "molecules ki takkar"}, "srot": "NCERT Physics 11, Kinetic Theory"}
@@ -155,6 +155,30 @@ class InTheStage(unittest.TestCase):
         self.assertEqual(films["h9-9"]["gehra"]["h9-9.k1.k2"]["aur"], a)
         self.assertEqual(said["dastakhat"]["h9-9.k1.k2"]["ab"], "sahi")
         self.assertEqual(["gehra-dastakhat.json" in h for *_, h in asked[-2:]], [False, True])      # the last reader does not see who wrote it
+
+    def test_a_wrong_thought_gets_what_makes_it_look_true(self):
+        """Navin's chat with Meta AI, 1 January 2027: a wrong thought is half a truth; the tutor grants that half first."""
+        films, sahi = deepcopy(FILMS), {"faisla": "sahi"}
+        del films["h9-9"]["baatein"][0]["galat"][0]["lagta"]
+        both = {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}
+        achha = "Ubalte waqt aankh ko hilta-uchhalta paani hi dikhta hai, bhaap nahi."
+        said, asked, films, kept = self._play([
+            ("gehra.json", {"kyun": both, "galat": {"h9-9.k1.g1": {"lagta": "Paani neeche rehta hai, upar bhaap hai."}}}), ("gehra.json", {"kyun": both, "galat": {"h9-9.k1.g1": {"lagta": achha}}}),
+            ("gehra-jaanch.json", {"faisle": {i: sahi for i in ("h9-9.k1.k1", "h9-9.k1.k2", "h9-9.k1.g1", "h9-9.k1.n1")}})], films)
+        self.assertIn("THE WRONG THOUGHTS (1):", asked[0][0])
+        self.assertIn("gives the answer away", asked[1][0])                                  # that is the work of its "sach"
+        self.assertIn(f"lagta: {achha}", asked[2][0])                                         # and the reader judges it too
+        self.assertEqual(films["h9-9"]["gehra"]["h9-9.k1.g1"]["lagta"], achha)
+        self.assertEqual(kg.lagao(films["h9-9"]["baatein"], films["h9-9"]["gehra"], "h9-9")[0]["galat"][0]["lagta"], achha)
+        # what an older run held true of it is read again, once, for this line; with it, it is kept
+        old = {"h9-9.k1.g1": {"pehle": "Paani neeche hi rehta hai; upar bhaap hai.", "faisla": "sahi"}}
+        mine = kg.rows(films, TEXTS)
+        self.assertEqual((kg.abhi(mine, old), list(kg.abhi(mine, {"h9-9.k1.g1": {**old["h9-9.k1.g1"], "lagta": achha}}))), ({}, ["h9-9.k1.g1"]))
+
+    def test_with_nothing_to_say_it_of_it_is_not_asked(self):
+        words = kg.poochho(cards(), "9.9 Ketli", "/w", BOOK)
+        self.assertNotIn("WRONG THOUGHTS", words)
+        self.assertNotIn("lagta", words)
 
     def test_what_code_lets_through_to_nobody_is_kept_with_why(self):
         chup = {**deepcopy(ACHHA), "q": "Dhakkan uchhalta hai."}

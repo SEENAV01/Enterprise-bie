@@ -99,6 +99,15 @@ class WhatHeIsAsked(unittest.TestCase):
             self.assertIn("limit", vm_claude_film.mook_dekho("mook", sheets, work, self.LINES[:1], band)["error"])
             self.assertIn("error", vm_claude_film.mook_dekho("mook", sheets, work, self.LINES[:1], lambda *a: "s"))
             self.assertIsNone(vm_claude_film.purani_film(str(Path(tmp) / "nahi"), work, None, "", None))
+            was = Path(tmp) / "pehli"
+            was.mkdir()
+            (was / "film.html").write_text("<html></html>", encoding="utf-8")
+            (was / "film.json").write_text(json.dumps({"shots": [{"sentences": [{"roman": "Ek."}]}]}), encoding="utf-8")
+            for still, seen in ((0.5, True), (5.0, False)):                                                 # an older film whose look stood still is shown to nobody (job bi9-d)
+                def look(page, into):
+                    (into / "mook").mkdir(parents=True, exist_ok=True)
+                    (into / "look.json").write_text(json.dumps({"lines": [{"n": i, "start": 0, "end": 5, "still": still} for i in range(6)]}), encoding="utf-8")
+                self.assertEqual(vm_claude_film.purani_film(str(was), work, look, "", None) is not None, seen)
 
 
 if __name__ == "__main__":

@@ -201,6 +201,48 @@ class OnTheFilm(unittest.TestCase):
         self.assertFalse([e for e in lines["2"] if e.get("likho") in ("−", "-")])
 
 
+UTHAAV = {"naam": "Uthaav ka teer", "card": "naap.teer", "par": LINE["naam"], "maan": {"naam": "Δy", "ikai": "m", "maan": 20}}
+
+
+class TheWayThatIsGone(unittest.TestCase):
+    """An arrow from where a thing stood to where it came (2.4 g line 29: "ball launch ki jagah se 20 m upar jaati hai" was said while the arrow grew alone at the far side and the ball lay on the ground)."""
+    KIS = dict(OWN, **{"Uthaav ka teer": "ball"})
+
+    def test_the_thing_goes_as_its_arrow_grows(self):
+        rows = [("Gend zameen par hai", pal("zameen par", "Laal gend", seen="gend zameen par", tak="C (zameen)")),
+                ("Dekho, Δy = 20 m: gend chhat se itna upar jaati hai", pal("Δy = 20 m", "Uthaav ka teer", seen="teer dikhe, label: Δy = 20 m"))]
+        lines, why, after = film(rows, [KHADI, MARK, UPAR, NEECHE, GEND, RAASTA, UTHAAV], self.KIS)
+        self.assertEqual(why, {})
+        ball = [(e["shabd"], e["maan"]["maan"], e["kshan"]) for e in lines["2"] if e.get("badlo") == "Laal gend" and "maan" in e["maan"]]
+        self.assertEqual(ball, [("Dekho", 25, 0), ("Δy = 20 m", 45, 2)])                 # from the roof at the first word, up as the arrow is named
+        arrow = [(e["maan"].get("dikhe"), e["maan"]["maan"], e["kshan"]) for e in lines["2"] if e.get("badlo") == "Uthaav ka teer" and "maan" in e["maan"]]
+        self.assertEqual(arrow, [(None, 0, 0), (1, 20, 2)])                               # nothing yet, and it is not seen before it is named
+        self.assertEqual((after[2]["Laal gend"]["maan"]["maan"], after[2]["Uthaav ka teer"]["maan"]["maan"]), (45, 20))
+
+    def test_on_a_line_that_does_not_speak_of_the_thing_it_stays(self):
+        rows = [("Gend zameen par hai", pal("zameen par", "Laal gend", seen="gend zameen par", tak="C (zameen)")), ("Yeh Δy = 20 m hai", pal("Δy = 20 m", "Uthaav ka teer", seen="teer dikhe"))]
+        lines, _, _ = film(rows, [KHADI, MARK, UPAR, NEECHE, GEND, RAASTA, UTHAAV], self.KIS)
+        self.assertFalse([e for e in lines["2"] if e.get("badlo") == "Laal gend" and "maan" in e["maan"]])
+
+    def test_it_is_as_long_as_the_way_that_is_gone_at_every_moment(self):
+        spec, _ = world([KHADI, GEND, RAASTA, UTHAAV]) if "Uthaav ka teer" in OWN else (soch_film.duniya([dict(x, gati="ball") if x["naam"] in self.KIS else x for x in (KHADI, GEND, UTHAAV)], MODEL, [], soch_film.JAGAH), None)
+        arrow = next(x for x in spec["cheezein"] if x["naam"] == "Uthaav ka teer")
+        gone = vastu.taar(arrow["chaal"]["maan"])
+        for t in (0, 0.5, 1, 2, 3):
+            self.assertAlmostEqual(gone(t), 20 * t - 5 * t * t)
+        self.assertEqual((arrow["maan"]["se_par"], arrow["maan"]["sire_par"]), (25, 0))      # its words beside its middle
+
+    def test_it_stands_next_to_the_line_before_the_bars(self):
+        bar = {"naam": "Chhat ki oonchai", "card": "naap.patti", "par": LINE["naam"], "maan": {"shuru": 0, "lambai": 25, "ikai": "m", "naam": ""}}
+        got = vastu.things(soch_film.duniya([dict(x, gati="ball") if x["naam"] in self.KIS else x for x in (KHADI, bar, GEND, UTHAAV)], MODEL, [], soch_film.JAGAH))
+        self.assertLess(got["Uthaav ka teer"]["maan"]["hat_x"], got["Chhat ki oonchai"]["maan"]["hat_x"])
+
+    def test_the_sign_of_a_way_that_the_arrow_says_is_not_written_beside_it(self):
+        rows = [("Teer v hai, ab gend neeche ki or", pal("neeche ki or", "Laal gend", "aana-jaana", "gend zameen tak", "C (zameen)", "B (upar)"), pal("v", "Gend ka v teer", seen="teer neeche, label: −y"))]
+        lines, _, _ = film(rows, [KHADI, UPAR, NEECHE, GEND, RAASTA, dict(GHATNE, naam="Gend ka v teer", maan={"naam": "v", "ikai": "m/s"})], dict(OWN, **{"Gend ka v teer": "ball"}))
+        self.assertFalse([e for e in lines["1"] if "y" in str(e.get("likho") or "")])
+
+
 class InThePlayer(OnTheScreen):
     """The page and the checks have the ball at one place in every frame. (Of the class it comes from only the page is used.)"""
     def test_the_page_has_it_where_the_checks_have_it(self):

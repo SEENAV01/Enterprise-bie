@@ -406,7 +406,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
                 got = chuno(tukde(aur["a"]), drishya, now, idf, b["point"], sikhaya=sikhaya)
                 rows[-1]["aur"] = {"q": aur["q"], "lines": [{**{k: v for k, v in g.items() if k not in ("chal", "aaram")}, "kyun": "usi baat ki line" if g["kyun"] in ("pichhla", "chhota") else g["kyun"]} for g in got]}
         for x in b.get("galat") or []:
-            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"], line=x.get("n"))
+            add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"], line=x.get("n"), **({"lagta": str(x["lagta"]).strip()} if str(x.get("lagta") or "").strip() else {}))      # the half of it that is right is granted before it is broken (NIYAM TG-177)
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 

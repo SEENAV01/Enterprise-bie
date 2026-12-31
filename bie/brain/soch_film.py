@@ -542,7 +542,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 own = bool(unit) and unit == maan.get("ikai")
                 if up:
                     maan["disha"] = 90
-                    maan.setdefault("sire_par", 1)
+                    maan.setdefault("sire_par", 0 if own else 1)      # a height that is gone is said beside its middle, as on a drawing; a velocity at its tip
                 else:
                     its_name = lambda x: str((x.get("maan") or {}).get("naam") or "")
                     heads = [x for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par]
@@ -826,13 +826,18 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
                 at = max(q[2] for q in on_it)
             placed.append((who, at, at + wide))
             return at
+        lane = lambda x: str(x["maan"].get("ikai") or name(x))      # an arrow of the same quantity takes the same place
+        faasle = [x for x in arrows if "se_par" in x["maan"] and not x["maan"].get("sire_par")]      # a change of place on this line stands next to it, from height to height, its words beside it
+        for x in faasle:
+            if lane(x) not in lanes:
+                its = [y for y in faasle if lane(y) == lane(x)]
+                lanes[lane(x)] = round(jagah([y["naam"] for y in its], 5 + 1.2 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in its))) + 1.2, 2)
         ek_kataar: dict = {}
         for x in (x for x in on if x["card"] == "naap.patti"):
             base = re.sub(r" gap \d+$", "", x["naam"])      # the gaps of one way stand one over another
             if base not in ek_kataar:
                 ek_kataar[base] = round(jagah([y["naam"] for y in on if y["card"] == "naap.patti" and re.sub(r" gap \d+$", "", y["naam"]) == base], 4 + 1.35 * min(14, len(name(x)) + 6)) - 1.1, 2)
             new[x["naam"]] = {"hat_x": ek_kataar[base]}
-        lane = lambda x: str(x["maan"].get("ikai") or name(x))      # an arrow of the same quantity takes the same place
         for x in arrows:
             if lane(x) not in lanes:
                 wide = 0.62 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in arrows if lane(y) == lane(x)))      # half of its words: they stand over its tip
@@ -1282,6 +1287,8 @@ def apni_chaal(one: dict, maan: dict, graph: dict | None, model: dict | None, pa
         if kya in ("x", "v") and not (one["card"] == "naap.teer" and kya == "x"):
             return {"maan": taar.gati_ki(model, one["gati"], kya)}
         whole = taar.gati_ki(model, one["gati"])
+        if one["card"] == "naap.teer" and kya == "x" and "se_par" in maan and par:      # a change of place, as long as the way that is gone by then
+            return {"maan": [[k[0], k[1] - float(maan["se_par"]), *k[2:]] for k in whole]}
         if one["card"] in ("naap.ghadi", "naap.raasta") and whole[-1][0] > whole[0][0]:
             return {"pal" if one["card"] == "naap.ghadi" else "tak": [[whole[0][0], whole[0][0], 1.0], [whole[-1][0], whole[-1][0], 1.0]]}
         return {}

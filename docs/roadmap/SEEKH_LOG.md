@@ -9312,6 +9312,29 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 02:12 · A look that stood still, and a viewer who was shown it (job bi9-d, film 11.6 part c V3)
+
+- **Seen:** the MP4 moves as it should; the look before it stood still, twice, with the same words in its report. The silent viewer was shown those frames all the same and asked of 29 of 32 lines why nothing moves: 0.8 million tokens of input for nothing. The same page looked at on the workspace moved at once (1.4 minutes).
+- **Changed:** the second look plays every animation frame of each step, as the MP4's render does (3.9 minutes instead of 1.4, only after a look that stood still); frames that stood still are shown to nobody, neither this film's nor the older one's it is held against.
+- **Not known:** why the page stood still on the studio machine; seen once in the last seven film jobs.
+- **Where a film job's time goes** (asked after the chat below): MP4 10.5 of 16.8 minutes here, 18.7 of 26.8 in job bi9-e. Pictures, form, notes and looks together take less than the render: for a whole book the render is the first thing to make faster.
+
+## 1 January 2027, 02:01 · A chat with Meta AI, held against BIE's code name by name (sent by Navin, 01:55)
+
+- **Already in BIE:** a frame that is only a function of the film's time (`film_render`: the page's own clock, two parts at once); parts with names in every world, lit, seen through, gone near; an AI that fills a form while code plays it; a joined atom that is marked and followed (`jod_tod`, TG-130).
+- **Taken:** what makes a wrong thought look true (TG-177, built the same night: writer, second reader, notes' page).
+- **Next to build from it, in this order:** the MP4 in more parts at once; slow motion of a mechanism; the parts of a thing moved apart to show how it is made.
+- **Kept for the tutor inside a film (not built):** the film is never changed, what the tutor shows is a layer of its own that is taken off; a doubt that is not clear gets a question back and no guess (Astra's task 31: of 200 broken sentences of learners 21 were wholly understood); there are moments in which a tutor does nothing on the screen.
+- **Not taken now:** path-traced light in the page (too heavy for a phone; needs WebGPU), and a small model of our own (no data yet, and training needs Navin's yes).
+- **Checked, and not as told:** the formula given for mastery only grows; the full one (Bayesian Knowledge Tracing: guess, slip) goes down on a wrong answer (arXiv 2105.00385). MisEdu-RAG (arXiv 2604.04036) is for new teachers and measured no learner's gain. The study with 4.69 against 4.31 was not found. **As told, and of use:** seven language models judged steps of proofs (arXiv 2605.16207): right steps F1 94 to 99, wrong steps 4 to 55, right but roundabout ones 0 to 76. So who is right or wrong is told by code from the world's own model, and an AI only explains.
+
+## 1 January 2027, 01:52 · The ball lay on the ground while the line said "20 m upar jaati hai"
+
+- **Way:** all 46 lines of 2.4 g looked at once more as contact sheets, before the film job is sent, with one question: is this what the line is explaining.
+- **What it found (closed, TG-176):** the arrow of y − y₀ stood at the far side of the picture and grew alone; the ball, of which the line spoke, lay on the ground (lines 8, 24, 29, 31). Now the ball leaves the roof and the arrow beside the scale grows with it, at every moment as long as the way that is gone. "− y" no longer hangs over the building's windows (line 42).
+- **Measured:** lines of the form that code makes whole, on 2.2, 2.3 and 2.4: 153, 256 and 340, before and after, none lost; only film g changed (8 lines), and in film h one arrow stands nearer. The five new tests fail on the code before it.
+- **Open, noted:** 25 + 20 = 45 would be seen at once if the bar of 25 m stood under the arrow of 20 m; for that code has to know the length of every bar on every line. When "neeche ko plus" is supposed (line 23) the signs on the board turn, the scale's own numbers do not. "?" stands at the left of a side-named arrow (line 32).
+
 ## 1 January 2027, 01:29 · The exact sentence was in the reader's hand, and the layer was thrown away with it
 
 - **Taught by:** jobs bi9-b (11.6 part c) and bi9-c (11.7.2): of 22 KYUN two came without their deeper layer. In both the second reader had written what would make the entry exactly true; the writer mended a part of it or held to his own; after two rounds the layer was dropped, the good sentence with it. In 11.6 part c it was the main KYUN of the part ("doosra dhakka kyun chahiye?").

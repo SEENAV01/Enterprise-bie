@@ -829,6 +829,13 @@ JOD = re.compile(r"((?<![\w₀-₉])[A-Za-zΔ][A-Za-z]?[₀-₉]?(?:\s*[+−]\s*
 def teer_kehta(world: dict, moves: list, note: dict) -> bool:
     """"20 m/s" beside an arrow that reads "v = 20 m/s", "10 m/s" while it runs down past ten: its own number says it, and says it at the arrow. Beside it the same words hung in the air where the arrow had been (2.4 g line 33)."""
     said = str(note.get("likho") or "")
+    way = re.fullmatch(r"\s*([+−-])\s*([xyz]?)\s*", said)      # "− y" beside "v = −30 m/s" on the y axis: the arrow and its number say which way it is
+    for k, x in world.items() if way else []:
+        m, on = x["maan"], world.get(x["par"] or "", {"maan": {}})["maan"]
+        if x["card"]["id"] == "naap.teer" and m.get("dikhe") and float(m.get("ank") or 0) and not m.get("bina_sign") and re.match(rf"\s*{way.group(2) or '.'}", str(on.get("naam") or "")) and (note.get("par") or k) == k:
+            has = next((float(e["maan"]["maan"]) for e in reversed(moves) if e.get("badlo") == k and "maan" in (e.get("maan") or {})), float(m.get("maan") or 0))
+            if has and (has < 0) == (way.group(1) != "+"):
+                return True
     q = soch.numbers(f"{said} ")
     bare = re.fullmatch(r"\s*[+−-]?\d+(?:\.\d+)?\s*(\D.{0,10}?)\s*", said)      # the number and its unit, and no word more: "20 m (A se)" says from where
     if len(q) != 1 or not q[0][1] or not bare or soch.ikai(bare.group(1)) is None:
@@ -1905,6 +1912,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
     whole = {k: dict(x["maan"]) for k, x in world.items() if x["card"]["id"] == "naap.graph"}
     for at_row, row in enumerate(rows):
         n, moments, paas_ko, bhare, khaali_ho = int(row["n"]), [], set(), {}, []
+        the_ = {c for c, x in world.items() if x["maan"].get("dikhe")}      # what is seen as the line begins
         thi_ = {c: float(x["maan"]["beech"]) for c, x in world.items() if x["card"]["id"] in CHORDS and x["maan"].get("dikhe")}
         why = baaki.setdefault(n, [])
         gone = saaf(world, rows, at_row, list(points))
@@ -2440,7 +2448,24 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 now = abhi.get(owner[way])
                 moments.insert(moments.index(p), {"shabd": p["shabd"], "cheez": way, "kriya": "dikhna"})
                 vastu.change(world, way, {"dikhe": 1, "tak": float(world[way]["maan"]["se"]) if now is None else now})
+        for p in list(moments):                          # "launch ki jagah se ball 20 m upar jaati hai": the arrow from where it stood to where it came grew alone, and the ball lay on the ground (2.4 g line 29)
+            c, x = p["cheez"], world.get(p["cheez"])
+            go = JAATA.search(texts[n - 1]) if x and x["card"]["id"] == "naap.teer" and x["par"] and p["kriya"] != "mitna" and abs(float(x["maan"]["maan"])) > 1e-9 and "se_par" in x["maan"] and world[x["par"]]["card"]["id"] == "naap.rekha" \
+                and _dhuri_ikai(world[x["par"]]["maan"].get("naam")) == str(x["maan"].get("ikai") or "~") else None
+            its_ = [k for k, y in world.items() if y["par"] == x["par"] and y["card"]["id"] in ("naap.gaadi", "naap.bindu") and y["maan"].get("dikhe") and owner.get(k) and owner.get(k) == owner.get(c) and "maan" in (y.get("chaal") or {"maan": 1})] if go else []
+            its_ = [k for k in its_ if not any(q["cheez"] == k for q in moments) and re.search(rf"(?i)(?<!\w){re.escape(re.findall(chr(92) + 'w+', k)[-1])}(?!\w)", texts[n - 1])]      # "Chitra ki ball": the line speaks of the ball
+            a_, b_ = (float(x["maan"]["se_par"]), float(x["maan"]["se_par"]) + float(x["maan"]["maan"])) if its_ else (0, 0)
+            t_ = ek_pal.kab(model, owner[c], soch_film.kya_hai(world[x["par"]]["maan"].get("naam")) or "x", a_, -1e9) if its_ else None
+            if len(its_) == 1 and t_ is not None:
+                i, pehla_ = moments.index(p), str((texts[n - 1].split() or [""])[0]).strip(".,;:?!'’‘")      # where it stood, from the line's first word; from there both go together, and the arrow is as long as the way that is gone
+                p.update(tak=dict(p.get("tak") or {}, maan=round(b_ - a_, 10)), sang=its_[0], pehle={"tak": {"maan": 0.0}, "kshan": t_})
+                moments[i:i + 1] = [{"shabd": pehla_, "cheez": its_[0], "kriya": "roop badalna", "tak": {"maan": a_}, "t": t_}, *([{"shabd": pehla_, "cheez": c, "kriya": "roop badalna", "tak": {"maan": 0.0}, "kshan": t_}] if c in the_ and pehla_ != p["shabd"] else []),
+                                    {"shabd": p["shabd"], "cheez": its_[0], "kriya": "aana-jaana", "tak": {"maan": b_}}, p]
+                break
         moments += ek_pal.saath(world, moments, owner, model, abhi, lambda k, m: vastu.change(world, k, m), lambda v: any(abs(abs(v) - q) < 1e-9 for q in aage) and not any(abs(abs(v) - q) < 1e-9 for q in kahe), str((texts[n - 1].split() or [""])[0]).strip(".,;:?!'’‘"))
+        for p in (p for p in moments if p.get("sang")):      # the arrow of the way that is gone, at the moment its thing is at
+            when = next((q["kshan"] for q in moments if q["cheez"] == p["sang"] and q["shabd"] == p["shabd"] and "kshan" in q), None)
+            p.update({} if when is None else {"kshan": when})
         why += [f"{word_!r}: {c} is zero long and nobody says zero: give its value in tak" for word_, c in khaali_ho if not float(world[c]["maan"]["maan"])]
         why += dhalaan_ulta(world, row, moments, thi_)
         for p in list(moments):                          # a tangent or a point stands on what is drawn of its curve: the curve is drawn as far as it goes
@@ -3246,6 +3271,7 @@ def ek_par_ek(world: dict) -> list:
     return [f"{a} lies on {b}" for i, a in enumerate(names) for b in names[i + 1:] if any(on(p, q) for p in whole[a] for q in whole[b])]
 
 
+JAATA = re.compile(r"(?i)\b(?:jaat[aei]|ga(?:ya|yi|ye)|jaaye(?:g[aei])?|uth[aei]|uthi|uthta|chadh\w*|gir[aei]|girt[aei]|utart?[aei]|pahunch\w*|aage\s+badh\w*)\b")      # a thing goes from there to there
 RAASTA_SAATH = re.compile(r"(?i)\b(?:raasta|path|trail)\b[^.,;]{0,24}\b(?:khinch\w*|ban(?:e|ta|ti|te)\b|chhoot\w*|chhod\w*)")      # the way is drawn as the thing goes
 NAAM_JAGAH = {"naap.leti": ("naam_neeche", (0, 1, 2, 3)), "naap.tikona": ("naam_kahan", (0, 1, 2, 3)), "naap.graph": ("x_naam_kahan", (0, 1)), "naap.khadi": ("naam_kahan", (0, 1, 2, 3)), "naap.bindu": ("naam_kahan", (0, 4, 6, 1, 5, 2, 3)), "naap.vakra": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)), "naap.tukde": ("naam_hissa", (0.85, 0.7, 0.55, 0.4, 0.25)),
               "naap.jeeva": ("naam_kahan", (0, 1, 2, 3, 4, 5))}      # the other places a line's own words can stand

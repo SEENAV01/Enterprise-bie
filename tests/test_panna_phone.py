@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_KE = {"manch.html", "scene3d.html"}      # drawn for a film's camera, never opened by a person
 BAATEIN = [{"point": "p1", "shart": "Jab ketli band ho.", "notes": [{"khaana": "seedhi baat", "kya": "Ketli mein bhaap dhakkan ko upar dhakelti hai."}],
             "kyun": [{"n": 1, "baat": "Bhaap dhakkan ko andar se dhakelti hai.", "q": "Ketli ka dhakkan upar kyun uchhalta hai?", "aur": {"q": "Bhaap dhakelti kaise hai?", "a": "Molecules dhakkan se takra kar force lagate hain. Garam hone par takkar badhti hai."}},
-                     {"n": 2, "baat": "Chulha ketli ko garam karta hai."}], "galat": [{"n": 1, "soch": "Paani dhakkan uthata hai.", "sach": "Upar bhaap hai."}]}]
+                     {"n": 2, "baat": "Chulha ketli ko garam karta hai."}], "galat": [{"n": 1, "soch": "Paani dhakkan uthata hai.", "lagta": "Ubalte waqt hilta hua paani hi dikhta hai.", "sach": "Upar bhaap hai."}]}]
 FILM = {"shots": [{"id": "s1", "title": "Ketli", "sentences": [{"roman": "Ketli ka dhakkan uchhalta hai."}]}, {"id": "s2", "title": "Chulha", "sentences": [{"roman": "Chulha ketli ko garam karta hai."}]}]}
 
 
@@ -45,6 +45,12 @@ class TheLayer(unittest.TestCase):
         rows = [r for r in panna()["rows"] if r["kism"] == "kyun"]
         self.assertEqual((rows[0]["q"], rows[0]["aur"]["q"], len(rows[0]["aur"]["lines"]), "aur" in rows[1], "q" in rows[1]), ("Ketli ka dhakkan upar kyun uchhalta hai?", "Bhaap dhakelti kaise hai?", 2, False, False))
         self.assertTrue(all(x["drishya"] for x in rows[0]["aur"]["lines"]))
+
+    def test_the_half_that_is_right_is_granted_before_the_thought_is_broken(self):
+        row = next(r for r in panna()["rows"] if r["kism"] == "galat")
+        self.assertEqual(row["lagta"], "Ubalte waqt hilta hua paani hi dikhta hai.")
+        self.assertNotIn(row["lagta"], [q["text"] for q in row["lines"]])                    # it is no line that a picture is read with
+        self.assertIn("Aisa kyun lagta hai: ", text())
 
     def test_on_a_phone_it_opens_and_the_hands_buttons_are_off_the_picture(self):
         try:

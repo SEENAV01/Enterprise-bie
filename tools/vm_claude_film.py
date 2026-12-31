@@ -804,7 +804,9 @@ def purani_film(source: str, work: Path, look, python, run) -> tuple | None:
         else:
             run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), str(folder / "film.html"), str(folder / "look")], check=True, capture_output=True, text=True, timeout=LOOK_TIMEOUT)
         lines = [str(s.get("roman") or "") for shot in vm_studio.read_json(source, "film.json").get("shots") or [] for s in shot.get("sentences") or []]
-        return (folder / "look" / "mook", lines) if (folder / "look" / "mook").is_dir() and lines else None
+        seen = folder / "look" / "look.json"
+        stood = seen.is_file() and frozen(json.loads(seen.read_text(encoding="utf-8")))
+        return (folder / "look" / "mook", lines) if (folder / "look" / "mook").is_dir() and lines and not stood else None
     except Exception:                                    # no such page, or no browser: the new film is looked at alone
         return None
 
@@ -1236,7 +1238,9 @@ def look_film(look_once, folder: Path) -> tuple[dict, Path]:
         watched = dict(look_once(folder), hung_once=True)
     if frozen(watched):
         # the page stood still on the look's clock from its first line: the look failed, not the film (job cf5s: 44
-        # "still" lines from line 1, while its MP4 moved); look once more
+        # "still" lines from line 1, while its MP4 moved); look once more, and that time every animation frame is played,
+        # as the MP4's are (the caller's look knows it by the folder's name): two looks of the same kind stood still
+        # alike in job bi9-d, whose MP4 moved
         again_folder = folder.with_name(folder.name + "-again")
         again = look_once(again_folder)
         if not frozen(again):
@@ -2103,7 +2107,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             def look_once(into: Path) -> dict:
                 if look is not None:
                     return look(Path(built["page"]), into)
-                run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into)],
+                run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into), *(["--har-frame"] if into.name.endswith("-again") else [])],
                     check=True, capture_output=True, text=True, timeout=LOOK_TIMEOUT)
                 return json.loads((into / "look.json").read_text(encoding="utf-8"))
             try:
@@ -2163,7 +2167,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     summary["film_check"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
             built, watched, folder = make("2")
         if form == "code" and brain == "claude" and watch is None:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); of a film that is gone on from, at the one before it too: what has got better, by the same eyes
-            if (folder / "mook").is_dir():
+            if watched.get("frozen"):                    # nothing moved on what he would be shown: he would ask of every line why the picture stands still (job bi9-d: 0.8 million tokens for that)
+                summary["mook"] = {"nahi": "the look's page stood still"}
+            elif (folder / "mook").is_dir():
                 summary["mook"] = mook_dekho("mook", folder / "mook", work, [str(x.get("roman") or "") for x in question.get("teacher_lines") or []], baithak)
                 if getattr(args, "resume_from", "") and (was := purani_film(args.resume_from, work, look, python, run)):
                     summary["mook_pehle"] = mook_dekho("mook-pehle", was[0], work, was[1], baithak)
