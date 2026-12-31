@@ -94,6 +94,12 @@ def naam_ke(world: dict, slip: dict) -> dict:
     return out
 
 
+def liye_gaye(plan: dict) -> list:
+    """The living worlds that a film has to do with: the heading's own, and of the earlier ones those that are gone back into, for a whole place or for a few lines (a round that is told in another place: the film of 11.7.2 e stopped when that world was put away)."""
+    used = {s["id"] for s in (plan.get("shots") or {}).values()}
+    return [k for k in plan["khel"] if not k.get("pehle") or k.get("gharon") or k["id"] in used]
+
+
 def zinda(khel: list) -> list:
     """The living worlds that a film's lines have to do with, for the lines of the same place that stand on their picture (``chitra_suchi.film_ke``): [{"id", "ghar", "world": its map, with this heading's names for its places beside its own}]."""
     out = []

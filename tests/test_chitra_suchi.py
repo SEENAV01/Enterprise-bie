@@ -246,6 +246,23 @@ class TheWriterIsAskedOnce(unittest.TestCase):
         out, again = self.go([{"pictures": [order("Chakki")]}], before=old)
         self.assertEqual((out["calls"], out["kept"], out["asked"], sorted(p["world"] for p in again["pictures"])), (1, 1, 1, ["Chakki", "Rasoi"]))
 
+    def test_a_picture_that_holds_what_bie_moves_itself_now_is_ordered_again(self):
+        """31 December 2026: the shop of 11.7.2 was kept with three heaps of coins painted in it, after code had learnt to lay and move those coins itself: they would have lain there twice."""
+        painted = {"pictures": [order("Chakki"), order("Rasoi")]}
+        _, suchi = self.go([painted])
+        thing = next(p for p in suchi["pictures"] if p["world"] == "Chakki")["need"]["names"][0]
+        now = {k: dict(v, names=[n for n in v["names"] if n != thing], parts=[], apna=[*v["apna"], thing]) if k == "Chakki" else v for k, v in want().items()}
+        with mock.patch.object(cs, "maang", return_value=now):
+            out, again = self.go([{"pictures": [order("Chakki", bie_ke=("Paani", thing))]}], before=suchi)
+        self.assertEqual((out["asked"], out["kept"], out["calls"]), (1, 1, 1))
+        self.assertNotIn(thing, next(p for p in again["pictures"] if p["world"] == "Chakki")["need"]["names"])
+
+    def test_the_name_of_a_living_world_is_no_thing_to_paint(self):
+        # "Stroma ka chakkar" was to be drawn again with "Dhaara: Glucose ka hisaab" in it: a world of BIE's own, into which a thing goes
+        one = form("f1", [("Chakki", ["Paani"], "aana-jaana", "nehar → Dhaara: Gaon"), ("Chakki", ["Pahiya"], "ghoomna", "")])
+        got = cs.maang({"f1": (one, LINES["f1"])})
+        self.assertNotIn("Dhaara: Gaon", [*got["Chakki"]["names"], *got["Chakki"]["parts"]])
+
     def test_what_was_told_to_be_no_picture_is_not_asked_again(self):
         """31 December 2026: with one shop to be ordered again, two worlds of 11.7.2 that BIE draws whole (beads that are counted) would have been asked about a second time."""
         said = {"pictures": [order("Chakki")], "nahi": {"Rasoi": "beads that are counted"}}

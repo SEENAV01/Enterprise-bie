@@ -76,6 +76,7 @@ class GoneBackInto(unittest.TestCase):
     def test_a_second_name_for_the_place_of_its_own_world(self):
         """11.6.2 called the place of its round "Cyclic figure" in one film and "Stroma lamellae ki membrane" in the next; the second was painted beside the living world, and told as a painting."""
         out, plan = self.go(pehle=None, ghar="Meter ka chitra")
+        self.assertEqual([x["ghar"] for x in da.zinda(plan["khel"])], ["Meter ka chitra", "Mez par meter"])      # both names stand on its picture
         self.assertEqual({r["duniya"] for r in out["lines"]}, {dhaara_shot.DUNIYA + PARCHI["naam"]})
 
     def test_where_nothing_is_nothing_is_wanting(self):
@@ -122,6 +123,9 @@ class ARoundToldElsewhere(unittest.TestCase):
         there = dhaara_shot.DUNIYA + PARCHI["naam"]
         self.assertEqual([r["duniya"] == there for r in out["lines"]], [False, True, True, False])
         self.assertEqual((list(plan["shots"][there]["lines"]), plan["baaki"]), (["2", "3"], []))
+        self.assertNotIn("gharon", plan["khel"][0])                                               # the place itself keeps its own picture,
+        self.assertEqual(da.liye_gaye(plan), plan["khel"])                                        # and the world that two of its lines went to is not put away
+        self.assertEqual(da.liye_gaye({"khel": plan["khel"], "shots": {}}), [])
 
     def test_a_stop_that_the_world_does_not_have_keeps_it_where_it_was(self):
         out, _ = self.go(raasta={2: "Plate → battery → Plate"})
@@ -143,6 +147,25 @@ class AWholeRound(unittest.TestCase):
         self.assertGreaterEqual(turns[0]["a"] - k.shuru, a - 0.05)
         self.assertLessEqual(turns[-1]["b"] - k.shuru, b + 0.35)                                       # it is home when the line has said so
         self.assertEqual([x for x in gk.teen_pal(f)["kami"] if x.startswith("line 5,")], [])
+
+    def test_a_round_whose_stops_are_not_named_is_gone_round_all_the_same(self):
+        """"Electron PS I se ghoom kar wahin lautta hai" moved one electron over the last third of its way (11.7.2, film e, line 9)."""
+        gol = line(1, "Is raaste mein electron Plate se ghoom kar wahin lautta hai, aur kahin nahi rukta.", ("ghoom kar", "Electron", "aana-jaana", "Plate", "Plate", "electron Plate se ghoom kar wahin laute"))
+        f = film(gol)
+        self.assertEqual([(a.get("phera"), a.get("badal")) for a in f["asks"]], [(0, "f1"), (1, "f2"), (2, "f3")])
+        self.assertEqual(len(f["mila"]), 3)
+        self.assertLessEqual(max(m["film"] for m in f["mila"].values()), f["lines"][0]["b"] + 0.45)      # and it is home in the silence after the line at the latest
+        two = film(gol, line(2, "Isi ghoomne se is raaste ka naam pada.", ("ghoomne", "Electron", "aana-jaana", "Plate", "Plate", "electron phir ghoome")))
+        self.assertEqual([a.get("chale") for a in asks(two, 2)], [True])                             # told of again at once: the ring
+
+    def test_what_happens_after_it_happens_on_its_own_word(self):
+        """The form gave one moment two events: "electron PS I se ghoom kar wahin laute; sirf ATP bane"."""
+        p = gf.gk.ek_ling(PARCHI)
+        n = gf.Naam(p, MODEL)
+        said = {"bol": "Electron ghoom kar laut aata hai, aur Electron banta hai.", "pal": []}
+        got = gf._baad_mein(MODEL, n, {"shabd": "ghoom kar", "dikhe": "electron laute; electron bane"}, said, {"shabd": "ghoom kar", "gol": True})
+        self.assertEqual(got, [])                                                                    # three parts give it on: none of them is the one that makes it
+        self.assertEqual(gf._baad_mein(MODEL, n, {"shabd": "ghoom kar", "dikhe": "electron laute; ATP bane"}, said, {}), [])
 
     def test_told_of_again_at_once_the_ring_goes_round(self):
         f = film(*CHAL, GHOOMA, line(6, "Isi gol chakkar ki wajah se ise chakkar wala current kehte hain, aur kuchh nahi.", ("gol chakkar ki wajah", "Electron", "aana-jaana", "Plate", "Plate", "electron ek chakkar aur")))
@@ -193,6 +216,49 @@ class WhatTheFormCallsIt(unittest.TestCase):
         self.assertEqual(roshni("laal roshni aaye, doosra dibba jaage"), ["nahi", "nahi"])
         self.assertEqual(roshni("laal roshni aaye"), ["nahi", "roshni"])
         self.assertEqual(roshni("roshni lehar ban kar chale"), ["nahi", "nahi"])                      # a beam has no waves
+
+
+class WhatComesOfItOutside(unittest.TestCase):
+    """"Chhe turns milkar ek glucose banate hain", "do triose ke chhe moti ek glucose mein": the glucose is made in no world of that heading, and its lines had an empty picture (11.7.2, films c, d and e, 31 December 2026)."""
+    def go(self, bol, *pal):
+        return [[(n, k) for n, k, _ in items] for items, *_ in film(line(1, bol, *pal))["soochi"]]
+
+    def test_a_molecule_that_no_part_here_makes_stands_on_the_card(self):
+        self.assertEqual(self.go("Aakhir mein ek Glucose banta hai.", ("ek Glucose", "Glucose", "dikhna", None, None, "chhe ghumaav ke baad ek Glucose")), [[("Glucose", 1)]])
+        self.assertEqual(self.go("Kya ab Glucose banega?", ("Glucose", "Glucose", "dikhna", None, None, "Glucose chamke")), [])                # what is asked is not shown,
+        self.assertEqual(self.go("Glucose ki jagah abhi khaali hai.", ("Glucose", "Glucose", "chamakna", None, None, "Glucose ki khaali jagah chamke")), [])
+        self.assertEqual(self.go("Ise Glucose kehte hain.", ("Glucose", "Glucose", "dikhna", None, None, "bade shabd: GLUCOSE")), [])           # and a word that is written large is a word
+
+    def test_what_it_is_made_of_comes_before_it(self):
+        self.assertEqual(self.go("Do Pyruvate se ek Glucose ban sakta hai.", ("ek Glucose", "Pyruvate", "judna", None, None, "do Pyruvate judkar ek Glucose bane")), [[("Pyruvate", 2), ("→", None), ("Glucose", 1)]])
+        self.assertEqual(self.go("ADP aur phosphate se ATP banta hai.", ("ATP", "ADP", "judna", None, None, "ADP aur Pᵢ judkar ATP bane")), [[("ADP", None), ("+", None), ("Pᵢ", None), ("→", None), ("ATP", None)]])
+        times = [t for *_, t in film(line(1, "ATP tab banta hai jab ADP aur Pᵢ judein.", ("ATP", "ADP", "judna", None, None, "ADP aur Pᵢ judkar ATP bane")))["soochi"][0][0]]
+        self.assertEqual(times, sorted(times))                                                       # whatever the voice says first
+
+    def test_not_six_of_it_is_not_none_of_it(self):
+        self.assertEqual(self.go("Chhe Glucose nahi, ek hi Glucose banta hai.", ("Chhe Glucose nahi", "Glucose", "mitna", None, None, "chhe Glucose ki soch ✕ se toote"), ("ek hi Glucose", "Glucose", "dikhna", None, None, "ek Glucose")),
+                         [[("6 Glucose", -1), ("Glucose", 1)]])
+
+
+class WhereTheQuestionStands(unittest.TestCase):
+    """"Yahi ek baat ek badi paheli khadi kar deti hai": the form set its question mark on the empty place of the RuBP, and the picture stood still beside it (11.7.2, film a, line 5)."""
+    def kahan(self, see):
+        p = gf.gk.ek_ling(PARCHI)
+        return gf._prashn(gf.Naam(p, MODEL), MODEL, see)
+
+    def test_at_the_place_that_is_asked_about(self):
+        self.assertEqual(self.kahan("Collector ki khaali jagah par bada ? ubhre"), "@jaal")
+        self.assertEqual(self.kahan("Collector khaali, us par bada '?'"), "@jaal")
+        self.assertEqual(self.kahan("Photocell aur Ammeter ke beech '?'"), "f2")                    # what lies between the two
+        self.assertEqual(self.kahan("aage ka raasta dhundhla ?"), "")
+        self.assertEqual(self.kahan("battery par ?"), "")
+
+    def test_it_stands_there_from_its_word_till_its_line_is_over(self):
+        f = film(line(1, "Ab yahi baat ek paheli hai, dhyan se dekho.", ("paheli", "Sawaal ka nishaan", "dikhna", None, None, "Collector ki khaali jagah par bada ? ubhre")), line(2, "Plate par roshni padti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire")))
+        (where, a, b), = f["prashn"]
+        self.assertEqual(where, "@jaal")
+        self.assertTrue(f["lines"][0]["a"] < a < f["lines"][0]["b"] < b, (a, b, f["lines"][0]))
+        self.assertIn("prashn", gf.for_player({"parchi": PARCHI, "world": NAKSHA, "point": "g1", "pal": [f["lines"][0].get("pal") or []]}, [{"text": "Ab yahi baat ek paheli hai.", "dur": 3.0}])["film"])
 
 
 class WhatIsListed(unittest.TestCase):
