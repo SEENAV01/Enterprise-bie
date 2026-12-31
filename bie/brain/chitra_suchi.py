@@ -238,6 +238,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         out["pictures"].append(picture)
         out["shots"].update({s["id"]: picture["id"] for s in shots if norm(s.get("world")) == norm(world) and not s.get("same_as")})
     for world, need in wants.items():
+        need = {**need, **{k: [n for n in need.get(k) or [] if not str(n).startswith(APNI)] for k in ("names", "parts")}}      # another of BIE's own worlds, named as the place a thing comes from, is on no picture
         p, there, home = by.get(norm(world)), laid.get(norm(world)), homes.get(norm(world))
         names, taken = [*(need.get("names") or []), *(need.get("parts") or [])], {x["id"] for x in out["pictures"]} | {x["id"] for x in by.values()}
         if home and all(norm(n) in {norm(x) for x in home["world"]["at"]} or actor(n) or SHABD.search(str(n)) or norm(n) in (set(rows) | {norm(w) for w in wants}) - {norm(world)} for n in names):

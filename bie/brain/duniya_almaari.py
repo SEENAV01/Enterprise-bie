@@ -110,7 +110,7 @@ def chuno(world: dict, shelf: list, kahi) -> tuple | None:
             if not isi_jagah(world, k["parchi"]):
                 continue
             said = kahi(k)
-            film = ghatna_film.banao(k["parchi"], said) if len(said) >= dhaara_shot.KAM else None
+            film = ghatna_film.banao(k["parchi"], said, seekha=k.get("sikhe")) if len(said) >= dhaara_shot.KAM else None
         except dhaara_shot.APNI_GALTI:
             raise
         except Exception:                            # a world whose film cannot be made takes nothing

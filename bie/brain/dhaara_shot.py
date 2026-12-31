@@ -71,16 +71,17 @@ def lao(read_json, read_bytes) -> dict:
                 out["nahi"].append({"id": sid, "kyun": "its picture is not drawn yet, or its places are not found on it (the stage tasveer does both)"})
                 continue
         films = (pehla(("slips/chhaya.json", "chhaya.json"), read_json) or {}).get("films")
+        out["raaste"] = [way for f in (films or {}).values() for x in ((f or {}).get("tags") or {}).get("lines") or [] if len(way := _raasta(x)) > 2]      # the ways the form lays down, over all the films: they teach what it calls a part
         out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer, "ghar": ghar(slip, films, out["soch"], out["lines_md"]), "naqshe": naqshe(slip, films, out["soch"], out["lines_md"])})
     return out
 
 
-def dikhta(film: dict) -> dict:
-    """{line's index: True (something of it is seen on this world), False (it speaks of what is not here), None (it asks for nothing to be seen)}."""
+def dikhta(film: dict, kitna=any) -> dict:
+    """{line's index: True (something of it is seen on this world; with ``kitna``=all, everything it asks), False (it speaks of what is not here), None (it asks for nothing to be seen)}."""
     by = {i: [] for i in range(len(film["lines"]))}
     for i, a in enumerate(film["asks"]):
         by[a["n"]].append(a["kya"] != "nahi" and not a.get("kami") and (a["kya"] not in ("safar", "haal") or i in film["mila"]))
-    return {i: (any(v) if v else None) for i, v in by.items()}
+    return {i: (kitna(v) if v else None) for i, v in by.items()}
 
 
 def ghar(slip: dict, films: dict, soch: dict, lines_md: str) -> str:
@@ -139,6 +140,52 @@ def _tukde(seen: dict, here: list, apne: set = frozenset(), kam: int = KAM) -> l
     return out
 
 
+def _raasta(row: dict) -> list:
+    """The stops of the way that the form lays down for a line."""
+    return [x.strip() for x in str((row or {}).get("raasta") or "").split("→") if x.strip()]
+
+
+def chakkar(row: dict, pals: list) -> list:
+    """The stops of a round that the form lays down for this line ("PS I (P 700) → electron kadi → PS I (P 700)"), or that one of its asks goes ("PS I" to "PS I, do chakkar"); [] when nothing comes back in it to where it set out from."""
+    from .ghatna_film import shabd
+    for stops in [_raasta(row), *([str(p.get("se") or ""), str(p.get("tak") or "")] for p in pals or [])]:
+        if len(stops) > 1 and stops[0] and stops[-1]:
+            a, b = (x.split(",")[0] for x in (stops[0], stops[-1]))
+            khaali = [set(shabd(re.sub(r"\([^)]*\)", " ", x))) for x in (a, b)]
+            if khaali[0] and khaali[0] == khaali[1] and ("(" not in a or "(" not in b or set(shabd(a)) == set(shabd(b))):
+                return stops
+    return []
+
+
+def gol_lines(k: dict, here: list, said: list) -> tuple | None:
+    """A round told among the lines of another place, in the world that goes round: (its lines, their film), or None. ``here``: the stops of the round of the first line; ``said``: that line and those that follow it without a gap. As many of them go
+    along, from the first on, as are wholly seen there.
+    Why: "Gol raaste mein sirf PS I kaam karta hai, aur electron wapas P 700 par aata hai" stood in a place that the form called "Dono raaste"; so it was told in the world of the straight way, where nothing comes back, though the heading had made a world
+    of that very round (11.6.2, 31 December 2026)."""
+    from . import ghatna_film, ghatna_kahani
+    from .duniya_almaari import NAHI
+    from .saancha import ghatna
+    p = ghatna_film.gk.ek_ling(k["parchi"])
+    model = ghatna.se_parchi(p)
+    naam = ghatna_film.Naam(p, model)
+    for name, id_ in (k.get("sikhe") or {}).items():
+        naam.seekho(name, id_)
+    if not ghatna_kahani.gol(model) or not all(naam.kaun(x) for x in here if not NAHI.search(x)):
+        return None
+    while said:
+        film = ghatna_film.banao(k["parchi"], said, seekha=k.get("sikhe"))
+        seen = list(dikhta(film, all).values())
+        kitne = next((i for i, v in enumerate(seen) if v is False), len(seen))
+        while kitne and seen[kitne - 1] is None:
+            kitne -= 1
+        if not kitne:
+            return None
+        if kitne == len(said):
+            return said, film
+        said = said[:kitne]                              # laid again with these alone: a world told less may stand otherwise
+    return None
+
+
 def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     """The chhaya with each chain's lines moved to the chain's own world, and the plan told which (``plan["shots"]``: {the world's name: {"id", "point", "lines": {line's
     number: what is to be seen on it}}}) and what stays unseen (``plan["baaki"]``). ``lines``: this film's lines as the script says them, in order."""
@@ -178,9 +225,20 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         return [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not duniya(x["yahan"]).startswith("Manch: ")]
     from . import anu_manch, duniya_almaari, ganana, jod_tod
+    from .saancha import ghatna
     kit, every = _kit(), set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
     pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
 
+    ways = plan.get("raaste") or [way for r in rows.values() if len(way := _raasta(r)) > 2]
+    for k in plan.get("khel") or []:                                 # what this heading's form calls a part of each world, taught by the ways it lays down
+        if ways and "sikhe" not in k and (k.get("parchi") or {}).get("hisse"):
+            try:
+                p = ghatna_film.gk.ek_ling(k["parchi"])
+                k["sikhe"] = ghatna_film.raaste_se(p, ghatna.se_parchi(p), ways)
+            except APNI_GALTI:
+                raise
+            except Exception:                                        # a slip that cannot be read is told of where its lines are laid
+                k["sikhe"] = {}
     plan["pal"] = {str(n): p for n, p in pal.items()}                    # what the form wants seen, word by word, for the lines that stay on painted pictures too (``khep``)
 
     def paas(world: dict, kis: str, kam: int = 1) -> None:
@@ -221,7 +279,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         if len(said) < KAM:
             continue
         try:
-            film = ghatna_film.banao(slip, said)
+            film = ghatna_film.banao(slip, said, seekha=k.get("sikhe"))
         except APNI_GALTI:
             raise
         except Exception as exc:                     # a slip whose film cannot be made takes nothing from the film: its lines keep their pictures
@@ -231,6 +289,20 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             k.setdefault("naam_ke", {})[apna] = duniya_almaari.naam_ke(row, slip)
         # one line alone goes to it too where the film is there anyway: a painted picture of the same place in between would be another world
         rakho(k, said, film, k.get("naqshe") or [], 1 if apna and sum(v is True for v in dikhta(film).values()) > KAM else KAM)
+    for n in sorted(rows):                                           # a round told in another place of this film: in the world that goes round, this heading's own before those of the shelf
+        stops = chakkar(rows[n], pal.get(n)) if n not in taken and duniya(n) and not duniya(n).startswith(DUNIYA) else []
+        for k in sorted((k for k in plan.get("khel") or [] if stops and k["parchi"].get("hisse") and not k.get("gina")), key=lambda k: bool(k.get("pehle"))):
+            said = [x for x in kahi(k, set(), {duniya(n)}) if x["yahan"] >= n]
+            said = [x for i, x in enumerate(said) if x["yahan"] == n + i]
+            try:
+                got = gol_lines(k, stops, said) if said else None
+            except APNI_GALTI:
+                raise
+            except Exception:                                        # a world whose film cannot be made takes nothing
+                got = None
+            if got:
+                rakho(k, *got, {duniya(n)}, 1)
+                break
     shelf = [k for k in plan.get("khel") or [] if k.get("pehle")]
     for world in list(out.get("duniya") or []) if shelf else []:     # a place of an earlier heading, spoken of again: its own living world is gone back into (``duniya_almaari``)
         naam = str(world.get("naam"))

@@ -84,6 +84,7 @@ TEER = re.compile(r"\bteer\b")                                  # an arrow that 
 LIKHA = re.compile(r"(?i)\b(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,46})")      # the words that the writer wants seen
 PAR_LIKHA = re.compile(r"(?i)(?:^|[;,.])\s*([^;:,.]+?)\s+par\s+(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,40})")      # and beside which part: "PS II par label: kaam mein 1; PS I par label: kaam mein 2"
 ENERGY = re.compile(r"\b(?:energy|urja|potential|voltage|keemat|qeemat|dabav|pressure)\b")
+LEHAR = re.compile(r"\b(?:lehar\w*|lehre\w*|wavelength)\b")      # the waves of light: a beam has none
 JOSH = re.compile(r"\b(?:excit\w*|uttejit|uchh\w+|josh\w*|energy (?:le|li|pa|pee)\w*)\b")
 
 
@@ -147,7 +148,10 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: boo
             par = next((set(naam.kaun(q.get("tak"))) & set(lit) for q in lines[ask["n"]].get("pal") or [] if q.get("shabd") == ask.get("shabd") and q.get("tak")), set())      # "light falls on PS I": on that one, and not on every part that works by light
             who = [i for i in ask["dekho"] if i in (par or lit)] or [f for f, k in lit.items() if any("@" + _todo(x)[1] in ask["dekho"] for x in k)]
             on = [f for f in lit for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] not in light and "@" + _todo(k)[1] in ask["dekho"]]      # "its energy reaches P700": it comes to the very seat
-            if on:
+            gair = next((str(q["cheez"]) for q in lines[ask["n"]].get("pal") or [] if q.get("cheez") and not naam.kaun(q["cheez"]) and f" {_aam(q['cheez'])} " in f" {see} "), "")      # "light of 680 nm comes, PS II lights up", in a world without PS II: on another it would say what is false
+            if gair or LEHAR.search(f"{said} {see}"):
+                ask.update({"kya": "nahi", "dekho": [], "kami": f"{gair} is nothing of this world" if gair else "light is a beam in this world: how long its waves are is not to be seen on it"})
+            elif on:
                 ask.update({"kya": "urja", "hissa": on[0], "hisse": on[:1]})
             elif who:
                 ask.update({"kya": "roshni", "hisse": who, "dekho": who})
@@ -827,7 +831,7 @@ class Kahani:
                 return []
             tukde.append((j, len(got[0])))
             way, h = way + got[0], got[1]
-        rows, k = self.tay(way, s + me["ant"] - 0.1, s + self.when[me["n"]][0]), 0
+        rows, k = self.tay(way, s + min(self.asks[sab[-1]]["kab"] + DER, me["ant"] - 0.35), s + self.when[me["n"]][0]), 0
         self.chalti = None
         for j, n in tukde:
             mine, k = rows[k:k + n], k + n
@@ -1486,6 +1490,7 @@ def teen_pal(film: dict) -> dict:
                 continue
             ek = [g for g in moves if k.asks[g[2]["ask"]]["n"] == ask["n"] and "phera" in k.asks[g[2]["ask"]]] if all(g[2]["ask"] is not None for g in moves) else mine
             a, b, others = min(g[0] for g in ek), max(g[1] for g in ek), [g for g in others if g not in ek]
+            end = max(end, b + BAAD + 0.01)                            # (its last word is its line's last: it stands in the silence after it)
         before = a - max([g[1] for g in others if g[1] <= a + 1e-6] or [0.0])
         after = min([g[0] for g in others if g[0] >= b - 1e-6] or [end]) - b
         busy = sum(1 for g in others if g[0] < b - 1e-6 and g[1] > a + 1e-6)

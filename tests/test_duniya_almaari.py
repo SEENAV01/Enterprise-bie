@@ -1,0 +1,251 @@
+"""The shelf of a book's living worlds (bie/brain/duniya_almaari.py), and what the first heading that went back into an earlier one's world showed of the telling: a whole round, a thing's hands as a place, what is listed, what is written of a part.
+The worlds are our own light meter and its wire (tests/test_ghatna_kahani.py); no lesson of BIE's stands here."""
+import copy
+import json
+import unittest
+
+from bie.brain import dhaara_shot, duniya_almaari as da
+from bie.brain import ghatna_film as gf
+from bie.brain import ghatna_kahani as gk
+from bie.brain.saancha import ghatna
+from tests.test_ghatna_kahani import NAKSHA, PARCHI, line
+
+MODEL = ghatna.se_parchi(PARCHI)
+SHELF = {"duniyaen": [{"kitaab": "Bijli ki kitaab", "h": "2.9", "run": "purani"}, {"kitaab": "Bijli ki kitaab", "h": "2.10.1", "run": "nayi"}, {"kitaab": "Doosri kitaab", "h": "1.1", "run": "aur"}]}
+MEZ = {"naam": "Mez par meter", "scale": "roz", "jagahen": ["Photocell", "Harkara", "Ammeter", "Plate", "Collector (jaal)", "Taar", "electron"]}
+CHAL = [line(1, "Pichhli baar ka meter yaad karo, uski plate par roshni padti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni photocell par gire")),
+        line(2, "Plate ka electron collector tak jaata hai, aur wahan ruk jaata hai.", ("collector", "Electron", "aana-jaana", "Plate", "Collector", "electron collector par aaye")),
+        line(3, "Phir Harkara use taar tak le aata hai, aur chhod deta hai.", ("taar", "Electron", "aana-jaana", "Collector", "Taar", "electron taar tak aaye")),
+        line(4, "Aur Ammeter use wapas plate mein pahuncha deta hai.", ("wapas plate", "Electron", "aana-jaana", "Taar", "Plate", "electron plate tak aaye"))]
+
+
+def film(*lines):
+    return gf.banao(PARCHI, list(lines))
+
+
+def asks(f, n):
+    return [a for a in f["asks"] if a["n"] == n - 1]
+
+
+class TheShelf(unittest.TestCase):
+    def test_only_the_headings_before_it_in_the_same_book_the_nearest_first(self):
+        self.assertEqual([r["h"] for r in da.pehle("NEET + Bijli ki kitaab, Chapter 2", "2.11", SHELF)], ["2.10.1", "2.9"])      # 2.10 comes after 2.9
+        self.assertEqual([r["h"] for r in da.pehle("Bijli ki kitaab", "2.10", SHELF)], ["2.9"])
+        self.assertEqual(da.pehle("Koi aur kitaab", "9.9", SHELF), [])
+        self.assertEqual(da.pehle("Bijli ki kitaab", None, SHELF), [])
+
+    def test_the_shelf_in_the_repository_is_a_shelf(self):
+        rows = json.loads(da.FILE.read_text(encoding="utf-8"))["duniyaen"]
+        self.assertTrue(all(r["kitaab"] and da.kram(r["h"]) and r["run"].startswith("vm-") for r in rows))
+
+    def test_a_run_that_cannot_be_read_gives_nothing(self):
+        seen = []
+
+        def read(base, name):
+            seen.append(base)
+            raise OSError("not there")
+        self.assertEqual(da.lao("Bijli ki kitaab", "3.1", "https://x/runs/aaj", read, read, SHELF), [])
+        self.assertEqual({b.rsplit("/", 1)[0] for b in seen}, {"https://x/runs"})      # they lie beside this heading's own run, and nowhere else
+
+    def test_the_very_place_and_not_one_like_it(self):
+        self.assertTrue(da.isi_jagah(MEZ, PARCHI))
+        self.assertFalse(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "Ammeter ki khaali jagah", "Harkara", "Plate"]}, PARCHI))      # there the ammeter is said to be missing: a world that has one would show what is false
+        self.assertFalse(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "deewar", "khidki"]}, PARCHI))
+        self.assertFalse(da.isi_jagah({"naam": "Khaali"}, PARCHI))
+
+
+class GoneBackInto(unittest.TestCase):
+    def go(self, world=MEZ, lines=CHAL, raasta={}):
+        md = "== g1: Meter (4 lines) ==\n" + "\n".join(f"{x['n']}. [p9] {x['bol']}" for x in lines)
+        plan = {"khel": [{"id": "h2-9-dhaara-1", "parchi": PARCHI, "world": NAKSHA, "tasveer": None, "ghar": "", "naqshe": [], "pehle": "2.9"}], "nahi": [],
+                "soch": {"films": {"g1": {"lines": [{"n": x["n"], "pal": x["pal"]} for x in lines]}}}, "lines_md": md}
+        chhaya = {"duniya": [copy.deepcopy(world)], "lines": [{"n": x["n"], "duniya": world["naam"], "kriya": "dikhna", "raasta": raasta.get(x["n"], "")} for x in lines]}
+        return dhaara_shot.on_stage(chhaya, plan, [{"roman": x["bol"]} for x in lines]), plan
+
+    def test_its_lines_are_told_on_the_world_of_the_heading_before(self):
+        """11.6.2 speaks of the Z scheme of 11.6 on thirty-nine lines, and had it painted once more (31 December 2026)."""
+        out, plan = self.go()
+        self.assertEqual({r["duniya"] for r in out["lines"]}, {dhaara_shot.DUNIYA + PARCHI["naam"]})
+        self.assertEqual((plan["khel"][0]["gharon"], plan["baaki"]), (["Mez par meter"], []))
+        self.assertIn("h2-9-dhaara-1", dhaara_shot.likho(plan))
+
+    def test_a_place_that_lacks_one_of_its_parts_keeps_its_own_picture(self):
+        out, plan = self.go({**MEZ, "jagahen": [*MEZ["jagahen"][:2], "Ammeter ki khaali jagah", "Plate"]})
+        self.assertEqual({r["duniya"] for r in out["lines"]}, {"Mez par meter"})
+        self.assertNotIn("gharon", plan["khel"][0])
+
+    def test_its_places_bear_this_headings_names_on_its_picture_too(self):
+        _, plan = self.go()
+        row = da.zinda(plan["khel"])[0]
+        self.assertEqual((row["ghar"], row["world"]["at"]["Collector (jaal)"]), ("Mez par meter", NAKSHA["at"]["Collector"]))
+        self.assertEqual(row["world"]["at"]["electron"], NAKSHA["at"]["Plate"])                       # a thing lies where it lies
+        self.assertNotIn("Collector (jaal)", NAKSHA["at"])                                          # and the world's own map is left as it was
+        self.assertEqual(da.zinda([{"id": "a", "ghar": "Ghar", "world": None}]), [{"id": "a", "ghar": "Ghar", "world": None}])
+
+
+DEEWAR = {"naam": "Deewar par do tasveerein", "scale": "roz", "jagahen": ["Photocell", "Ammeter ki khaali jagah", "ghadi"]}
+YAHAN = [line(1, "Baayein ghadi dekho, uska kaanta chalta hai.", ("kaanta", "Ghadi", "ghoomna", None, None, "ghadi ka kaanta ghoome")),
+         line(2, "Daayein raasta gol hai: Plate se collector, phir taar, phir wapas Plate.", ("gol", "Electron", "aana-jaana", "Plate", "Plate", "electron ghoom kar plate par")),
+         line(3, "Harkara use collector se taar tak laata hai.", ("taar tak", "Electron", "aana-jaana", "Collector", "Taar", "electron taar tak aaye")),
+         line(4, "Ab phir ghadi dekho, uska kaanta ruk gaya.", ("ruk gaya", "Ghadi", "rukna", None, None, "ghadi ka kaanta thehre"))]
+
+
+class ARoundToldElsewhere(unittest.TestCase):
+    """"Gol raaste mein electron wapas P 700 par aata hai" stood in a place called "Dono raaste", and was told in the world of the straight way (11.6.2, 31 December 2026)."""
+    def test_what_is_a_round_and_what_is_not(self):
+        row = lambda way: {"raasta": way}
+        self.assertEqual(len(dhaara_shot.chakkar(row("Plate → taar → Plate (metal)"), [])), 3)
+        self.assertTrue(dhaara_shot.chakkar({}, [{"se": "Plate", "tak": "Plate, do chakkar"}]))
+        self.assertFalse(dhaara_shot.chakkar(row("Plate (pehla meter) → taar → Plate (doosra meter)"), []))                     # another of the same name is no coming back
+        self.assertFalse(dhaara_shot.chakkar(row("Plate → taar"), [{"se": "Plate"}, {"tak": "Taar"}]))
+        self.assertFalse(dhaara_shot.chakkar(row("Plate"), []))
+
+    def go(self, **more):
+        return GoneBackInto.go(self, DEEWAR, YAHAN, **more)
+
+    def test_it_goes_to_the_world_that_goes_round_and_what_is_wholly_seen_there_goes_along(self):
+        out, plan = self.go()
+        there = dhaara_shot.DUNIYA + PARCHI["naam"]
+        self.assertEqual([r["duniya"] == there for r in out["lines"]], [False, True, True, False])
+        self.assertEqual((list(plan["shots"][there]["lines"]), plan["baaki"]), (["2", "3"], []))
+
+    def test_a_stop_that_the_world_does_not_have_keeps_it_where_it_was(self):
+        out, _ = self.go(raasta={2: "Plate → battery → Plate"})
+        self.assertEqual({r["duniya"] for r in out["lines"]}, {DEEWAR["naam"]})
+
+
+GHOOMA = line(5, "Electron ne ek gol chakkar poora kiya: Plate se collector, phir taar, phir wapas Plate.", ("gol chakkar", "Electron", "aana-jaana", "Plate", "Plate", "electron poora chakkar lagaye"))
+
+
+class AWholeRound(unittest.TestCase):
+    def test_each_part_has_its_turn_on_the_word_that_names_where_it_brings_it(self):
+        """"P 700 se acceptor, phir kadi, phir wapas P 700" stood still for seven seconds: whence and whither are one place, and the way between them was thrown away (11.6.2, 31 December 2026)."""
+        f = film(*CHAL, GHOOMA)
+        k, mine = f["kahani"], asks(f, 5)
+        self.assertEqual([(a["badal"], a["shabd"]) for a in mine], [("f1", "collector"), ("f2", "taar"), ("f3", "wapas Plate")])
+        turns = [g for g in k.ghatna if g["n"] == 4 and g["kya"] == "de"]
+        self.assertEqual([g["f"] for g in turns], ["f1", "f2", "f3"])
+        a, b = k.when[4]
+        self.assertGreaterEqual(turns[0]["a"] - k.shuru, a - 0.05)
+        self.assertLessEqual(turns[-1]["b"] - k.shuru, b + 0.35)                                       # it is home when the line has said so
+        self.assertEqual([x for x in gk.teen_pal(f)["kami"] if x.startswith("line 5,")], [])
+
+    def test_told_of_again_at_once_the_ring_goes_round(self):
+        f = film(*CHAL, GHOOMA, line(6, "Isi gol chakkar ki wajah se ise chakkar wala current kehte hain, aur kuchh nahi.", ("gol chakkar ki wajah", "Electron", "aana-jaana", "Plate", "Plate", "electron ek chakkar aur")))
+        self.assertEqual([(a["kya"], a.get("chale")) for a in asks(f, 6)], [("dekho", True)])
+        self.assertFalse([g for g in f["kahani"].ghatna if g["n"] == 5])
+
+    def test_a_world_in_which_nothing_comes_round_does_not_pretend(self):
+        seedha = copy.deepcopy(PARCHI)
+        seedha["hisse"][2]["deta"] = {"e⁻@zameen": 1}
+        seedha["jagah"]["zameen"] = {"naam": "Zameen", "kahan": "Zameen", "hai": {"e⁻": 0}}
+        got = gf.maang(seedha, ghatna.se_parchi(seedha), gf.Naam(seedha, ghatna.se_parchi(seedha)), line(1, "Electron Collector se ghoom kar wahin lautta hai.", ("ghoom kar", "Electron", "aana-jaana", "Collector", "Collector", "electron wahin laute")))
+        self.assertIn("nothing goes round", got[0]["kami"])
+
+    def test_a_way_that_cannot_be_gone_just_now_is_gone_by_the_ring(self):
+        f = film(line(1, "Yeh photocell hai, jiski plate par abhi roshni nahi hai.", ("photocell", "Photocell", "chamakna", None, None, "photocell chamke")))
+        k = f["kahani"]
+        ask = {"kya": "safar", "cheez": "e⁻", "se": ["@patti"], "tak": ["f3"], "n": 0, "kab": 1.0, "ant": 4.0}
+        self.assertEqual(k.ring(ask), ["e⁻@patti", "f1", "e⁻@jaal", "f2", "e⁻@taar", "f3"])
+        self.assertEqual(k.ring({**ask, "kai": 3}), [])
+
+
+class WhatTheFormCallsIt(unittest.TestCase):
+    """The slip of 11.6.2 wrote "Cytochrome", its lines said "kadi": the ways that the form lays down say which part that is (31 December 2026)."""
+    def test_a_name_between_two_that_are_known_is_the_one_part_between_them(self):
+        p = gf.gk.ek_ling(PARCHI)
+        seekha = lambda *ways: gf.raaste_se(p, MODEL, [w.split(" → ") for w in ways])
+        self.assertEqual(seekha("Photocell → pahunchane wali kadi → Ammeter"), {"pahunchane wali kadi": "f2"})
+        self.assertEqual(seekha("Plate → pahunchane wali kadi → Plate", "Dibba → tokri → Ammeter", "Photocell → Harkara → Ammeter"), {})      # three parts between; a neighbour that is nothing here; a name that is known
+        self.assertEqual(seekha("Photocell → woh kadi → Ammeter", "Harkara → woh kadi → Plate"), {})                                       # two ways say two things
+
+    def test_the_lines_find_that_part_under_that_name(self):
+        line_ = [line(1, "Electron kadi tak pahunchta hai.", ("kadi tak", "Electron", "aana-jaana", "Collector", "pahunchane wali kadi", "electron kadi mein aaye"))]
+        self.assertTrue(any(a.get("kami") or a["kya"] == "dekho" for a in gf.banao(PARCHI, line_)["asks"]))
+        self.assertIn("f2", [q for a in gf.banao(PARCHI, line_, seekha={"pahunchane wali kadi": "f2"})["asks"] for q in a["dekho"]])
+
+    def test_one_that_lies_in_a_place_is_shown_in_that_place(self):
+        f = film(line(1, "Ab ek electron ko pakad kar chalte hain.", ("ek electron", "Electron", "chamakna", None, None, "Plate mein ek electron chamke, camera uske paas")))
+        self.assertEqual([a["dekho"] for a in f["asks"]], [["@patti"]])
+
+    def test_what_a_word_denies_is_struck_out_each_by_its_name(self):
+        f = film(line(1, "Aage woh battery mili hi nahi, kyunki yahan battery hai hi nahi.", ("battery hai hi nahi", "Battery", "bas dikhana", None, None, "khaali jagah par ✕")),
+                 line(2, "Aur bana kuch nahi: na NADPH, na O₂.", ("na NADPH, na O₂", "NADPH", "dikhna", None, None, "NADPH aur O₂ ki jagah par ✕")))
+        self.assertEqual([[(n, k) for n, k, _ in items] for items, *_ in f["soochi"]], [[("Battery", -1)], [("NADPH", -1), ("O₂", -1)]])
+
+    def test_light_said_of_what_is_not_here_falls_on_nothing_else(self):
+        """"PS II ka centre lagbhag 680 nm ki roshni chahta hai" had the light fall on PS I (11.6.2, line 24)."""
+        roshni = lambda see: [a["kya"] for a in film(line(1, "Doosra meter laal roshni chahta hai, aur jaag jaata hai.", ("Doosra meter", "Doosra dibba", "chamakna", None, None, "doosra dibba chamke"), ("laal roshni", "Roshni", "aana-jaana", None, None, see)))["asks"]]
+        self.assertEqual(roshni("laal roshni aaye, doosra dibba jaage"), ["nahi", "nahi"])
+        self.assertEqual(roshni("laal roshni aaye"), ["nahi", "roshni"])
+        self.assertEqual(roshni("roshni lehar ban kar chale"), ["nahi", "nahi"])                      # a beam has no waves
+
+
+class WhatIsListed(unittest.TestCase):
+    def kya(self, tak, bol="x", yahan=None):
+        return gf.soochi({"tak": tak}, bol, yahan or {})
+
+    def test_what_is_a_list_and_what_is_not(self):
+        self.assertEqual(self.kya("2: ATP aur NADPH"), [("ATP", None), ("NADPH", None)])
+        self.assertEqual(self.kya("5: x, t, v₀, v aur a"), [("x", None), ("t", None), ("v₀", None), ("v", None), ("a", None)])
+        self.assertEqual(self.kya("ATP 3, NADPH 2"), [("ATP", 3), ("NADPH", 2)])
+        self.assertEqual(self.kya("0 NADPH"), [("NADPH", 0)])
+        self.assertEqual(self.kya("3 cheezein", "ATP, NADPH aur O₂ teeno bante hain."), [("ATP", None), ("NADPH", None), ("O₂", None)])
+        for tak in ("6 moti", "5 + 5 + 5", "3 = 3", "₹15", "2 photon PS II par", "3: ATP aur NADPH", ""):
+            self.assertEqual(self.kya(tak), [], tak)
+        self.assertEqual(self.kya("1 electron aur 1 photon", yahan={"e⁻": ["electron"], "photon": ["photon"]}), [])      # this world has them, and shows them itself
+
+    def test_each_comes_on_its_own_word_and_one_line_has_one_card(self):
+        """"Toh is raaste mein do cheezein banti hain: ATP aur NADPH" was said over a picture on which nothing stirred; and of "na PS II hai, na NADP⁺" nothing at all was seen."""
+        f = film(*CHAL, line(5, "Aur yeh bhi dekho ki is meter mein kya nahi hai: na battery hai, na bulb.", ("na battery", "Battery", "dikhna", None, None, "battery ki khaali jagah par ✕"), ("na bulb", "Bulb", "dikhna", None, None, "bulb ki khaali jagah par ✕")))
+        self.assertEqual([[(n, k) for n, k, _ in items] for items, *_ in f["soochi"]], [[("Battery", -1), ("Bulb", -1)]])
+        items, till, since = f["soochi"][0]
+        self.assertLess(items[0][2], items[1][2])
+        self.assertLessEqual(since, items[0][2])
+        self.assertEqual(f["baaki"], [])
+        self.assertIs(dhaara_shot.dikhta(f)[4], True)
+        self.assertEqual(gf._khel(PARCHI, f, NAKSHA)["saath"], ["Battery", "Bulb"])
+
+    def test_what_is_written_of_a_part_stands_with_that_part(self):
+        """A card said "kaam mein 1" while PS I stood outlined, which is the second (11.6.2, line 22): each part bears its own."""
+        f = film(*CHAL, line(5, "Naam se nahi, kaam ke kram se dekho, Ammeter doosre number par aata hai.", ("doosre number", "Ammeter", "dikhna", None, None, "Photocell par label: kaam mein 1; Ammeter par label: kaam mein 2")))
+        self.assertEqual([(i, w) for i, w, *_ in f["par"]], [("f1", "kaam mein 1"), ("f3", "kaam mein 2")])
+        self.assertEqual([c for c in f["shabd"] if "kaam mein" in c[2]], [])
+        self.assertLessEqual({"f1", "f3"}, set(asks(f, 5)[0]["dekho"]))
+
+    def test_where_a_word_is_to_stand_is_not_read_out(self):
+        f = film(*CHAL, line(5, "Isliye ise chakkar wala current kehte hain, aur yahi iska asli naam hai.", ("chakkar wala", "Electron", "dikhna", None, None, "bade shabd: CYCLIC, gol teer ke beech")))
+        self.assertEqual([c[2] for c in f["shabd"]], ["CYCLIC"])
+
+
+class WhoIsMeant(unittest.TestCase):
+    def setUp(self):
+        self.naam = gf.Naam(PARCHI, MODEL)
+
+    def test_two_named_together_are_both(self):
+        self.assertEqual(self.naam.kaun("Photocell aur Ammeter"), {"f1", "f3"})
+        self.assertEqual(self.naam.kaun("Collector aur Taar"), {"@jaal", "@taar"})
+
+    def test_into_a_things_hands_is_to_the_part_that_joins_the_two(self):
+        ghar = copy.deepcopy(PARCHI)
+        ghar["cheez"]["ion"] = {"nishan": "M⁺", "naam": "ion"}
+        ghar["jagah"]["ghol"] = {"naam": "Ghol", "kahan": "Ghol", "hai": {"ion": 2, "dhaatu": 0}}
+        ghar["cheez"]["dhaatu"] = {"nishan": "M", "naam": "dhaatu"}
+        ghar["hisse"].append({"naam": "Jamaane wala", "kahan": "Jamaane wala", "leta": {"e⁻@taar": 1, "ion@ghol": 1}, "deta": {"dhaatu@ghol": 1}, "srot": "ours"})
+        model = ghatna.se_parchi(ghar)
+        got = gf.maang(ghar, model, gf.Naam(ghar, model), line(1, "Aakhir mein electron ion ke haath mein pahunchta hai.", ("ion ke haath", "Electron", "aana-jaana", "Taar", "Ion", "electron ion tak pahunche")))
+        self.assertEqual((got[0]["kya"], got[0]["tak"]), ("safar", ["f4"]))
+
+    def test_what_both_do_each_does(self):
+        do = copy.deepcopy(PARCHI)
+        do["hisse"][2]["leta"] = {"photon@dhoop": 1, "e⁻@taar": 1}
+        model = ghatna.se_parchi(do)
+        names = gf.Naam(do, model)
+        got = gf.maang(do, model, names, line(1, "Dono apna ek-ek electron chhod dete hain.", ("chhod dete", "Electron", "aana-jaana", "Photocell aur Ammeter", "hawa", "dono se ek-ek electron nikle")))
+        self.assertEqual([(a["kya"], a["badal"]) for a in got], [("haal", "f1"), ("haal", "f3")])
+        got = gf.maang(do, model, names, line(1, "Roshni do jagah dhakka deti hai.", ("do jagah", "Roshni", "aana-jaana", None, "Photocell aur Ammeter", "do kiranen"), ("dhakka", "Electron", "aana-jaana", None, "upar wali jagah", "dono jagah electron upar uchhle")))
+        self.assertEqual([(a["kya"], a["hissa"]) for a in got if a["kya"] == "josh"], [("josh", "f1"), ("josh", "f3")])
+
+
+if __name__ == "__main__":
+    unittest.main()
