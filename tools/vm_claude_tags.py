@@ -616,6 +616,17 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
         naya.update(theek), rakha.update(why)
         faisle.update(padhwao(badle))
         sent = [r for r in badle if (faisle.get(r["id"]) or {}).get("faisla") in ("kachcha", "galat")]
+    baki = [r for r in to_read if (faisle.get(r["id"]) or {}).get("faisla") in ("kachcha", "galat")]
+    if baki:                                                       # the two still differ: a teacher who sits down fresh writes it as he would sign it, and one more reads that
+        abhi = {**entries, **naya}
+        (theek, more), _s = likhwao(kg.dastakhat_poochho(baki, abhi, faisle, rakha, title, work, book), "gehra-dastakhat.json", lambda got: kg.dastakhat_parkho(got, baki, abhi, known, course), kg.PHIR.replace("gehra.json", "gehra-dastakhat.json"), "", chhupa)
+        bad += more
+        if theek:
+            dusra = {i: faisle[i] for i in theek}
+            chhupa.append(work / "gehra-dastakhat.json")
+            naya.update(theek)
+            faisle.update(padhwao([r for r in baki if r["id"] in theek]))
+            out["dastakhat"] = {i: {"pehle_kaha": v, "ab": (faisle.get(i) or {}).get("faisla", "")} for i, v in dusra.items()}
     entries.update(naya)
     chhoda = {i: v for i, v in faisle.items() if v["faisla"] != "sahi"}      # still two minds: its deeper layer stays out, and the sentence is named here
     for r in to_read:
