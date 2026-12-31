@@ -1699,6 +1699,12 @@ def still_line_problems(film: dict) -> list:
     return out
 
 
+def jagah_ka_naam(place: str) -> str:
+    """A place's name as the learner reads it: what a stage of BIE's own is called inside BIE ("Dhaara: Thylakoid") is no part of it."""
+    from .chhaya_film import APNI
+    return next((place[len(a):] for a in APNI if place.startswith(a)), place)
+
+
 # --- Navin, 24 November 2026, on r3 of 11.6.3b (the hybrid look passed): questions said as questions and shown on the
 # screen, a pump that grips and lets go, and dives that go inside. Films made before these rules (their shots have no
 # "place", such as the passed Q14 of 21 November 2026) keep the rules they were passed under.
@@ -2927,7 +2933,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         # molecular level par jaa rahe hai")
         place = str(shot.get("place") or "").strip()
         diving = (shot.get("dive") or {}).get("x", -1) != -1
-        path = None if (shot.get("aside") or not place) else (path + [place] if diving and path else [place])
+        name = jagah_ka_naam(place)
+        path = None if (shot.get("aside") or not place) else (path + [name] if diving and path else [name])
         layers = [dict(p) for p in (parts or {}).get(shot.get("id")) or [] if p.get("img") and p.get("box")]
         cut = {p.get("id") for p in layers}
         names = {p.get("id"): p.get("name") or "" for p in visual.get("parts") or [] if isinstance(p, dict)}

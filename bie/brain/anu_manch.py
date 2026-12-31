@@ -21,10 +21,14 @@ HISSE = re.compile(r"(?i)\b(?:carbon|hydrogen|oxygen|nitrogen|atom|parmanu|sira|
 BADAL = re.compile(r"\b(?:ban(?:e|a|i|ta|ti|te|kar)?|badal\w*|jud\w*|jod\w*|toot\w*|bane|naya|nayi)\b")
 SAMOOH = (("COOH", "[CX3;!$(C(=O)O[P,C])](=O)[OX2H1,OX1-]"), ("CHO", "[CX3H1](=O)[#6]"), ("phosphate", "[PX4](=O)([OX1,OX2])([OX1,OX2])[OX1,OX2]"), ("NH₂", "[NX3H2]"), ("C=O", "[CX3;$([CX3]([#6])[#6])]=O"), ("OH", "[OX2H1;$([OX2H1][CX4])]"))
 SHABD = (("bandh", re.compile(r"\bbandh\w*|\bbonds?\b")), ("COOH", re.compile(r"\bcarboxyl\w*|\bcooh\b|\bacid (?:wala )?sira\b")), ("CHO", re.compile(r"\baldehyde\b|\bcho\b|\bsugar (?:wala )?sira\b")), ("phosphate", re.compile(r"\bphosphate\w*|\bphospho\b|\bpᵢ|\bpi\b")),
-         ("NH₂", re.compile(r"\bamino\b|\bnh₂|\bnh2\b")), ("C=O", re.compile(r"\bketo\w*\b")), ("OH", re.compile(r"\bhydroxyl\b")), ("C", re.compile(r"\bcarbon\b(?! dioxide)")))
+         ("NH₂", re.compile(r"\bamino\b|\bnh₂|\bnh2\b")), ("C=O", re.compile(r"\bketo\w*\b|\bcarbonyl\b|\bc o\b")), ("OH", re.compile(r"\bhydroxyl\b")), ("C", re.compile(r"\bcarbon\b(?! dioxide)")))
 LEBAL = {"COOH": "COOH", "CHO": "CHO", "phosphate": "phosphate", "NH₂": "NH₂", "C=O": "C=O", "OH": "OH"}
 ELECTRON = re.compile(r"\belectron\w*|\be⁻")
+HYDROGEN = re.compile(r"\bhydrogen\b|\breduc\w*|\boxidi\w*")
 CHALE = re.compile(r"→|\btak\b|\bde\b|\bdeta\b|\bdene\b|\bmil\w*|\bpahunch\w*")
+URJA = re.compile(r"\benergy\b|\burja\b|\bshakti\b")
+KRAM = ("pehl[aei]", "doosr[aei]", "teesr[aei]", "chauth[aei]", "paanchv[aei]n?", "chhath[aei]")
+KAUNSA = re.compile(rf"\b((?:{'|'.join(KRAM)})(?:(?: aur| ya|,)? (?:{'|'.join(KRAM)}))*) (?:wal[aei] )?carbon\b")       # "pehle aur teesre carbon": which of them, in the book's numbers
 CHHOTA = 3                                      # so many heavy atoms or fewer: it stands beside the one that is spoken of, and is not itself looked into
 BADA = 24                                       # and more than so many is a helper's size (ATP, NADPH), whatever its name
 
@@ -91,7 +95,8 @@ def pal_ke(row: dict, bol: str, pal: list | None = None) -> list:
 
 
 def kahani(rows: list, naam: Naam) -> list:
-    """What is seen on each line: [{"n", "abhi": the molecule on the stage, "banta": what it becomes on this line or "", "pal": [{"shabd", "jalao": [groups], "electron": "" | "khada" | "chale", "badlo": True where it changes, "card"}],
+    """What is seen on each line: [{"n", "abhi": the molecule on the stage, "banta": what it becomes on this line or "", "pal": [{"shabd", "jalao": [groups; "naya": the group that has just come], "nambar": [which carbons, when it says which], "electron": "" | "khada" | "chale",
+    "badlo": True where it changes, "card", "madad": which helper is spoken of, "naam": True where only the molecule's own name is said}],
     "saath": [(a helper, what it is when it has given, or "")]}]. ``rows``: [{"n", "bol", "row", "pal"}] of the world's lines in order. None in "abhi": nothing with a structure has been spoken of, now or later."""
     from .molecule_badlaav import saath as ek_dhaancha
     out, abhi, dekhe = [], None, []
@@ -111,14 +116,6 @@ def kahani(rows: list, naam: Naam) -> list:
         banta = next((c for c in sab if c != abhi and c not in dekhe and badla and abhi and ek_dhaancha(naam.smiles[abhi], naam.smiles[c])), "") if abhi in sab or not sab or badla else ""
         if not banta and sab and abhi not in sab:                        # it speaks of another: that one stands here now
             abhi = (bola or sab)[0]
-        pal, badli = [], False
-        for i, p in enumerate(moments):
-            named, rest = naam.padho(p["text"])
-            groups = [g for g, rx in SHABD if rx.search(rest)] or ([g for g, rx in SHABD if g == "phosphate"] if any(naam.fosfet(k) for k in named) else [])
-            e = ELECTRON.search(_plain(p["text"]))
-            hai = bool(banta) and not badli and (banta in named or BADAL.search(rest) or i == len(moments) - 1)
-            badli = badli or hai
-            pal.append({"shabd": p["shabd"], "jalao": groups, "electron": ("chale" if p["raah"] or CHALE.search(_plain(p["text"])) else "khada") if e else "", **({"badlo": True} if hai else {}), **({"card": c} if (c := _card(p["text"])) else {}), **({"gino": True} if p["kriya"] == "ginna" else {})})
         saath, used = [], set()
         for k in madad:
             if k in used:
@@ -126,11 +123,47 @@ def kahani(rows: list, naam: Naam) -> list:
             then = next((q for q in madad if q != k and q not in used and ek_dhaancha(naam.smiles[k], naam.smiles[q]) and naam.bhaari(q) <= naam.bhaari(k)), "")
             used |= {k, then}
             saath.append((k, then))
-        out.append({"n": r["n"], "abhi": abhi, "banta": banta, "pal": pal, "saath": saath[:2]})
+        bolti = URJA.search(_plain(r["bol"])) or ELECTRON.search(_plain(r["bol"])) or HYDROGEN.search(_plain(r["bol"]))      # what the form adds to a line that speaks of none of it (an electron that comes once more, when the change is long done) is not shown
+        saath = [two for two in saath if banta or bolti or any(k in naam.padho(r["bol"])[0] for k in two if k)][:2]
+        padhe = [naam.padho(p["text"], p["shabd"]) for p in moments]      # it changes on the voice's own word of joining or becoming; else on the one that names what it becomes; else on the one by which the form speaks of becoming; else on the last
+        tests = (lambda i: BADAL.search(_plain(moments[i]["shabd"])), lambda i: banta in padhe[i][0], lambda i: BADAL.search(padhe[i][1]), lambda i: i == len(moments) - 1)
+        kab = next(i for t in tests for i in range(len(moments)) if t(i)) if banta else None
+        pal, badli = [], False
+        for i, p in enumerate(moments):
+            named, rest = padhe[i]
+            groups = [g for g, rx in SHABD if rx.search(rest)] or ([g for g, rx in SHABD if g == "phosphate"] if any(naam.fosfet(k) for k in named) else [])
+            text = _plain(p["text"])
+            e, card = bolti and ELECTRON.search(text), _card(p["text"])
+            hai = bool(banta) and i == kab
+            badli = badli or hai
+            pal.append({"shabd": p["shabd"], "jalao": groups, "electron": ("chale" if p["raah"] or CHALE.search(text) else "khada") if e else "", **({"badlo": True} if hai else {}), **({"gino": True} if p["kriya"] == "ginna" else {})})
+            mera, said_ = pal[-1], _plain(p["shabd"])
+            if "C" in groups and (which := kaunse(f"{said_} {' '.join(_plain(r['bol']).partition(said_)[2].split()[:3]) if said_ else ''} ; {rest}")):
+                mera["nambar"] = which
+            if card and abhi and _plain(card) in {_plain(naam.naam[k]) for k in (abhi, banta) if k}:
+                card = ""                                                 # its name stands under it already: the name itself is lit
+            if card:
+                mera["card"] = card
+            who = next((j for j, two in enumerate(saath) if any(k in named or _plain(naam.naam[k]) in said_ for k in two if k)), None)
+            if URJA.search(said_ or text):                                # energy: it is in what the helper gives, and once that is given, in what has come
+                if badli and not hai:
+                    groups[:] = [*groups, "naya"]
+                elif who is None:
+                    who = next((j for j, two in enumerate(saath) if "P" in naam.smiles[two[0]]), None)
+            if who is not None and not hai:
+                mera["madad"] = who
+            if not (groups or e or hai or card or "madad" in mera):
+                mera["naam"] = True
+        out.append({"n": r["n"], "abhi": abhi, "banta": banta, "pal": pal, "saath": saath})
         if abhi:
             dekhe.append(abhi)
         abhi = banta or abhi
     return out
+
+
+def kaunse(text: str) -> list:
+    """Which carbons these words speak of, by the book's numbers: "pehle aur teesre carbon", "carbon 1 aur carbon 5"."""
+    return sorted({n for n, rx in enumerate(KRAM, 1) for m in KAUNSA.findall(text) if re.search(rf"\b{rx}\b", m)} | {int(m) for m in re.findall(r"\bcarbon (?:number |no )?([1-9])\b", text)})
 
 
 def _card(text: str) -> str:
@@ -165,13 +198,32 @@ def _carbon_kram(mol) -> list:
     return got if score(got) <= score(got[::-1]) else got[::-1]
 
 
+def rehte(a_smiles: str, b_smiles: str) -> list:
+    """[(an atom of a, the same atom in b)]: what stays when a becomes b. ``milan``'s own, and with them an atom whose bond only changes its order: the oxygen of a C=O is the oxygen of the OH that it becomes, and does not go while another comes."""
+    from rdkit import Chem
+
+    from .molecule_badlaav import _hydrogens, _mol, milan
+    a, b, kept = Chem.AddHs(_mol(a_smiles)), Chem.AddHs(_mol(b_smiles)), list(milan(a_smiles, b_smiles)["kept"])
+    there, back = dict(kept), {j: i for i, j in kept}
+    akele = lambda mol, i: mol.GetAtomWithIdx(i).GetSymbol() != "H" and sum(x.GetSymbol() != "H" for x in mol.GetAtomWithIdx(i).GetNeighbors()) == 1
+    for i in [x.GetIdx() for x in a.GetAtoms() if x.GetIdx() not in there and akele(a, x.GetIdx())]:
+        maa = next(x.GetIdx() for x in a.GetAtomWithIdx(i).GetNeighbors() if x.GetSymbol() != "H")
+        j = next((x.GetIdx() for x in b.GetAtomWithIdx(there[maa]).GetNeighbors() if x.GetIdx() not in back and x.GetSymbol() == a.GetAtomWithIdx(i).GetSymbol() and akele(b, x.GetIdx())), None) if maa in there else None
+        if j is not None:
+            for p, q in [(i, j), *zip(_hydrogens(a, i), _hydrogens(b, j))]:
+                if p not in there and q not in back:
+                    there[p], back[q] = q, p
+                    kept.append((p, q))
+    return kept
+
+
 def bithao(smiles: list) -> list:
     """The molecules of one unbroken change, laid out flat, each atom with one name through them all: [{"at": {name: [element, x, y]}, "bandh": [[name, name, order]], "samooh": {group: [[names]]}, "C": [names, in the book's order],
     "h": [the hydrogens that are only drawn when a line speaks of them]}]. One unit is one bond. The first is laid with its first carbon on the left; each next one keeps every atom that stays where it was."""
     from rdkit import Chem
     from rdkit.Chem import rdDepictor
 
-    from .molecule_badlaav import _mol, milan
+    from .molecule_badlaav import _mol
     out, ids, pos, last, fresh = [], {}, {}, None, 0
     for smi in smiles:
         mol = Chem.AddHs(_mol(smi))
@@ -185,14 +237,14 @@ def bithao(smiles: list) -> list:
             ids = {i: f"m{i}" for i in pos}
             fresh = len(ids)
         else:
-            m = milan(last[0], smi)
-            heavy = [(i, j) for i, j in m["kept"] if last[1].GetAtomWithIdx(i).GetSymbol() != "H"]
+            m = rehte(last[0], smi)
+            heavy = [(i, j) for i, j in m if last[1].GetAtomWithIdx(i).GetSymbol() != "H"]
             ref = Chem.Mol(last[1])
             for i, (x, y) in pos.items():
                 ref.GetConformer().SetAtomPosition(i, (float(x), float(y), 0.0))
             rdDepictor.GenerateDepictionMatching2DStructure(mol, ref, atomMap=[(i, j) for i, j in heavy])
             new = {j: tuple(mol.GetConformer().GetPositions()[j][:2]) for j in range(mol.GetNumAtoms())}
-            kept = dict((j, i) for i, j in m["kept"])
+            kept = {j: i for i, j in m}
             i0, j0 = heavy[0]
             dx, dy = pos[i0][0] - new[j0][0], pos[i0][1] - new[j0][1]
             names = {}
@@ -204,14 +256,20 @@ def bithao(smiles: list) -> list:
             pos = {j: pos[kept[j]] if j in kept else (new[j][0] + dx, new[j][1] + dy) for j in new}
             ids = names
         scale = 1 / 1.5                                                 # RDKit's bond is 1.5
-        at = {ids[i]: [mol.GetAtomWithIdx(i).GetSymbol(), round(x * scale, 3), round(-y * scale, 3)] for i, (x, y) in pos.items()}
+        at = {ids[i]: [mol.GetAtomWithIdx(i).GetSymbol(), round(float(x) * scale, 3), round(-float(y) * scale, 3)] for i, (x, y) in pos.items()}
         bandh = [[ids[b.GetBeginAtomIdx()], ids[b.GetEndAtomIdx()], 2 if b.GetBondTypeAsDouble() >= 1.9 else 1] for b in mol.GetBonds()]
         heavy_n = mol.GetNumHeavyAtoms()
         groups = _samooh(mol)
         khule = {i for k in ("CHO",) for g in groups.get(k, []) for i in g}
         h = [ids[x.GetIdx()] for x in mol.GetAtoms() if x.GetSymbol() == "H" and heavy_n > 6 and x.GetIdx() not in khule]
-        out.append({"at": at, "bandh": bandh, "samooh": {k: [[ids[i] for i in g] for g in v] for k, v in groups.items()}, "C": [ids[i] for i in _carbon_kram(mol)], "h": h})
+        kram = [ids[i] for i in _carbon_kram(mol)]
+        rahe = [i for i in out[-1]["C"] if i in kram] if out else []      # a carbon that stays keeps its number; the one that has come is counted after them
+        out.append({"at": at, "bandh": bandh, "samooh": {k: [[ids[i] for i in g] for g in v] for k, v in groups.items()}, "C": [*rahe, *[i for i in kram if i not in rahe]], "h": h})
         last = (smi, mol)
+    for a, b in zip(out, out[1:]):                                       # where nothing but hydrogen goes or comes, it is the hydrogen that is looked at: it is drawn
+        ek, do = set(a["at"]) - set(b["at"]), set(b["at"]) - set(a["at"])
+        if all(q["at"][i][0] == "H" for q, s in ((a, ek), (b, do)) for i in s):
+            a["h"], b["h"] = [i for i in a["h"] if i not in ek], [i for i in b["h"] if i not in do]
     return out
 
 
@@ -247,7 +305,12 @@ def rachna(story: list, naam: Naam) -> dict:
     helpers: dict = {}
     for row in lines:
         mine = []
+        aaye = sorted(drawings[row["b"]]["at"][i][0] for i in set(drawings[row["b"]]["at"]) - set(drawings[row["a"]]["at"])) if row["b"] is not None else []
         for k, then in row["saath"]:
+            if not then and aaye and (laid := bithao([naam.smiles[k]])[0]) and all(sorted(v[0] for v in laid["at"].values()).count(e) <= aaye.count(e) for e in {v[0] for v in laid["at"].values()}):
+                drawings.append(dict(laid, naam=naam.naam[k]))             # small, and all of it is in what comes (the CO₂ that becomes a COOH): it goes over whole, and nothing of it is left behind
+                mine.append({"a": len(drawings) - 1, "b": None, "de": sorted(laid["at"], key=lambda i: int(i[1:])), "naam2": "", "poora": True})
+                continue
             if (k, then) not in helpers:
                 two = [k]
                 giver = _dene_wala(naam.smiles[k])
@@ -300,7 +363,7 @@ def for_player(d: dict, sentences: list) -> dict:
         if line["b"] is not None or any(h["de"] for h in line["saath"]):
             word = next((p["t"] for p in pal if p.get("badlo")), pal[0]["t"] if pal else t + 0.5)
             lamba = min(3.4, max(2.0, end - t - 0.8))
-            row["badlo"] = [round(max(t + 0.35, min(word - 0.2, end - 0.35 - lamba)), 2), round(lamba, 2)]
+            row["badlo"] = [round(max(t + 0.6, min(word - 0.2, end - 0.2 - lamba)), 2), round(lamba, 2)]
         rows.append(row)
         t = end
     kam = [f"line {r['n']}: nothing of the molecule is lit, changed or given on it" for r in rows if r["b"] is None and not r["saath"] and not any(p["jalao"] or p["electron"] for p in r["pal"])]
