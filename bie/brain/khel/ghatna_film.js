@@ -3,6 +3,7 @@
 // Nothing here knows a subject.
 window.GHATNA_FILM = (g, F, PACK) => {
   if (g.duniya === 'khep') return window.KHEP_FILM(g, F, PACK);      // things that go from place to place on a painted picture (ghatna_khep.js)
+  if (g.duniya === 'rekha') return window.REKHA_FILM(g, F, PACK);      // a number as a place on its line (ghatna_rekha.js)
   if (g.duniya === 'ganana') return window.GANANA_FILM(g, F, PACK);      // a sum told as the things that are counted (ghatna_ganana.js)
   if (g.duniya === 'anu' && g.jod) return window.JODTOD_FILM(g, F, PACK);      // molecules that join and break (ghatna_jodtod.js)
   if (g.duniya === 'anu') return window.ANU_FILM(g, F, PACK);      // one molecule seen close (ghatna_anu.js): it has no diary, only its atoms
