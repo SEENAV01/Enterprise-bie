@@ -1,0 +1,119 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6c,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi9-b-kyun-116c-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6c": {
+   "lines": 32,
+   "ankahi": 21,
+   "pal": 70,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 1,
+   "notes": 4
+  }
+ },
+ "karo": {
+  "h11-6c": {
+   "naapne": 7,
+   "bane": 7,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 32,
+  "happening": 20,
+  "happening_percent": 62.5,
+  "still": 12,
+  "trips": 17,
+  "changes": 3,
+  "worlds": 4,
+  "worlds_flowing": 1,
+  "asks": 2,
+  "asks_by_action": 2,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 10,
+   "dikhna": 5,
+   "bas dikhana": 4,
+   "chamakna": 4,
+   "ginna": 3,
+   "bharna-khaali": 2,
+   "le jaana": 2,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 32,
+ "films": [
+  "h11-6c"
+ ],
+ "gehra": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 6,
+  "calls": 10,
+  "dastakhat": {
+   "h11-6c.k5.k1": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "Pehla jawab asli kaaran nahi kehta: kadi ke ant par (P700 par, lagbhag +0.4 V) electron NADP⁺ (lagbhag -0.32 V) se zyada positive potential par hai, isliye woh khud neeche NADP⁺ tak nahi ja sakta. Baaki baatein sahi hain: 'greater' ke do arth, PQ stroma ka H⁺ lumen mein le jaata hai, baaki energy garmi banti hai, ATP synthase.",
+     "theek": "Kadi mein electron zyada positive potential par jaata hai, energy ghat-ti hai; P700 par woh NADP⁺ se zyada positive hai, isliye PS I use figure ke 'greater', yaani upar wale, zyada negative acceptor tak uthata hai, jahan se NADP⁺ neeche hai. Chemistry mein 'greater' matlab zyada positive."
+    },
+    "ab": "kachcha"
+   }
+  },
+  "gehre": 2,
+  "pehli_nazar": {
+   "sahi": 3,
+   "kachcha": 2,
+   "galat": 0
+  },
+  "badle": 2,
+  "vivaad": [
+   {
+    "id": "h11-6c.k5.k1",
+    "faisla": "kachcha",
+    "kya": "Jawab aur gehra jawab dono sahi hain: P700 ka redox potential (~+0.4 V) NADP⁺ (−0.32 V) se zyada positive hai, aur PQ stroma ka H⁺ lumen mein le jaata hai, phir ATP synthase se ATP banta hai. Par source 'kitaab, 11.6.3' diya hai, jabki neeche ki kitaab ka text sirf 11.6 hai; usmein H⁺, lumen, PQ ya ATP synthase ki baat nahi hai, isliye 'kitaab' ise sabit nahi karti.",
+    "theek": "source: NCERT Biology XI, 11.6.3 (H⁺ lumen mein, ATP synthase se ATP); PQ aur garmi wala hissa: Taiz & Zeiger, Plant Physiology, ch. 7"
+   }
+  ],
+  "giraye": 0
+ },
+ "usage": {
+  "input_tokens": 985971,
+  "output_tokens": 17124
+ },
+ "minutes": 3.4,
+ "kachcha": {
+  "h11-6c": [
+   7,
+   7
+  ]
+ }
+}
