@@ -1,4 +1,6 @@
 """A cycle's bodies stand in a ring (bie/brain/gol_jamaav.py). A dairy's jars of our own; no line of any book."""
+import importlib.util
+import math
 import sys
 import unittest
 from copy import deepcopy
@@ -8,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from bie.brain import dhaara_drishya as dd  # noqa: E402
 from bie.brain import dhaara_parchi as dp  # noqa: E402
+from bie.brain import ghatna_khel as gk  # noqa: E402
 from bie.brain import gol_jamaav as gj  # noqa: E402
 from tests.test_kyun_paar import parchi  # noqa: E402
 
@@ -61,6 +65,70 @@ class ARing(unittest.TestCase):
         for p in (line, seats, two):
             self.assertIsNone(gj.jamaav(p))
         self.assertIn("left to right", dp.hukm(line))
+
+
+def _gol(r: float, a: float, b: float, n: int = 9) -> list:
+    """A piece of a flat round, in percent: ``r`` of its full size, from angle a to b (from the top, clockwise)."""
+    return [[round(50 + 50 * r * math.sin(math.radians(a + (b - a) * i / (n - 1))), 1), round(50 - 38 * r * math.cos(math.radians(a + (b - a) * i / (n - 1))), 1)] for i in range(n)]
+
+
+def dairy() -> dict:
+    """The jars' ring as the eyes would find it: it reaches from edge to edge, so the floor lies in two pieces, and the point on it was put on the upper one."""
+    ring = ["almaari", "Bharne wala", "mez", "Pilane wala", "tokri", "Dhone wala"]
+    bodies = {n: _gol(1.0, 60 * i - 30, 60 * i + 30) + _gol(0.62, 60 * i + 30, 60 * i - 30) for i, n in enumerate(ring)}
+    bodies.update(nal=_gol(0.61, 0, 340, 18), truck=[[88, 20], [99, 20], [99, 31], [88, 31]], Shutter=[[84, 72], [90, 72], [90, 82], [84, 82]], sadak=[[90, 72], [99, 72], [99, 88], [90, 88]])
+    floor = [[0, 0], [100, 0], [100, 49], *_gol(1.02, 88, -88, 25), [0, 49]]
+    at = {n: [sum(x for x, _ in q) / len(q), sum(y for _, y in q) / len(q)] for n, q in bodies.items()}
+    return {"picture": "dairy", "at": {**at, "nal": [50, 50], "farsh": [50, 5]}, "areas": {**{n: {"poly": q} for n, q in bodies.items()}, "farsh": {"poly": floor}}}
+
+
+NEECHE = [[0, 51], *_gol(1.02, 268, 92, 25), [100, 51], [100, 100], [0, 100]]      # the lower floor
+
+
+class TheGroundInPieces(unittest.TestCase):
+    """Job bi7-g (31 December 2026): of the stroma round the Calvin cycle only the upper arc was found, and the enzyme at the ring's foot "does not touch" the fluid it lies in."""
+
+    def test_a_body_at_the_foot_touches_the_ground_that_is_all_round_it(self):
+        world = dairy()
+        self.assertTrue(any("'Pilane wala' does not touch 'farsh'" in x for x in gk.tasveer_jaanch(JAR, world)))
+        world["areas"]["farsh"]["aur"] = [NEECHE]
+        self.assertEqual([x for x in gk.tasveer_jaanch(JAR, world) if "farsh" in x], [])
+        floor = dd.jagahen(world)["farsh"]
+        self.assertEqual((floor.door(50, 98 * .5625), floor.door(50, 3 * .5625)), (0.0, 0.0))
+        self.assertGreater(floor.door(50, 50 * .5625), 5)
+
+    def test_what_a_part_takes_from_the_ground_lies_beside_that_part(self):
+        world = dairy()
+        world["areas"]["farsh"]["aur"] = [NEECHE]
+        try:
+            game = gk.banao(JAR)
+        except gk.NahiKhel:
+            game = gk.duniya(JAR)
+        got, places = gk.manch(game, world), dd.jagahen(world)
+        whose, naam = gk._kiska(game, "dhool@farsh"), {h["id"]: h["kahan"] for h in game["hisse"]}
+        spots = got["jagah"]["farsh"]["spots"]["dhool"]
+        self.assertEqual(len({naam[f] for f in whose.values()}), 3)
+        for i, f in whose.items():
+            mine = places[naam[f]].door(*spots[i])
+            self.assertLessEqual(mine, min(places[n].door(*spots[i]) for n in ("Bharne wala", "Pilane wala", "Dhone wala")) + 6, (i, naam[f]))
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "OpenCV is not installed here")
+    def test_the_eyes_find_the_other_piece_and_nothing_else(self):
+        import numpy as np
+        from PIL import Image, ImageDraw
+        from bie.brain import aankh
+        world = dairy()
+        im = Image.new("RGB", (1280, 720), (168, 214, 120))
+        draw = ImageDraw.Draw(im)
+        colours = {"almaari": (190, 60, 40), "Bharne wala": (40, 80, 180), "mez": (230, 190, 40), "Pilane wala": (120, 50, 150), "tokri": (90, 60, 30), "Dhone wala": (20, 120, 120), "nal": (200, 200, 210), "truck": (60, 60, 60),
+                   "Shutter": (160, 110, 60), "sadak": (110, 110, 115)}
+        for n, colour in colours.items():
+            draw.polygon([(x * 12.8, y * 7.2) for x, y in world["areas"][n]["poly"]], fill=colour)
+        got = aankh.zameen(np.asarray(im), world["areas"], "farsh")
+        self.assertEqual(len(got), 1)
+        floor = dd.Jagah("farsh", (50, 5), world["areas"]["farsh"]["poly"], got)
+        self.assertEqual(floor.door(20, 95 * .5625), 0.0)
+        self.assertEqual(aankh.zameen(np.asarray(im), {k: v for k, v in world["areas"].items() if k != "farsh"}, "farsh"), [])
 
 
 if __name__ == "__main__":

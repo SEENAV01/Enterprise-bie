@@ -466,6 +466,51 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
     return out
 
 
+ZAMEEN_LEAST, ZAMEEN_PAAS = 0.006, 2.5      # a piece of the ground is at least so much of the picture, and lies so near (percent) to a body that stands in it
+
+
+def zameen(rgb: np.ndarray, found: dict, naam: str) -> list:
+    """The other pieces of the ground ``naam`` (a fluid that lies all round the bodies in it): the outlines, in percent, of what has its colour, lies against
+    a body and belongs to nothing else. A ring of bodies cuts the ground it stands in into pieces, and a field is grown from one point: of the stroma round the
+    Calvin cycle only the upper arc was found, and the enzyme at the foot of the ring was said not to touch the stroma it lies in (job bi7-g, 31 December 2026).
+    [] when the ground itself was not found, or OpenCV is missing."""
+    try:
+        import cv2
+    except ImportError:
+        return []
+    if not (found.get(naam) or {}).get("poly"):
+        return []
+    h0, w0 = rgb.shape[:2]
+    w, h = AREA_WIDTH, max(1, round(h0 * AREA_WIDTH / w0))
+    lab = cv2.cvtColor(cv2.GaussianBlur(cv2.resize(np.ascontiguousarray(rgb), (w, h), interpolation=cv2.INTER_AREA), (5, 5), 0), cv2.COLOR_RGB2Lab).astype(np.int16)
+
+    def bhara(poly, more: int = 0) -> np.ndarray:
+        m = np.zeros((h, w), np.uint8)
+        pts = np.array([[round(x / 100 * w), round(y / 100 * h)] for x, y in poly], np.int32)
+        cv2.fillPoly(m, [pts], 1)
+        return cv2.dilate(m, np.ones((more, more), np.uint8)) if more else m
+    bodies = [bhara(a["poly"]) for n, a in found.items() if n != naam and a.get("poly")]
+    others = np.clip(sum(bodies, np.zeros((h, w), np.uint8)), 0, 1).astype(np.uint8)
+    mine = bhara(found[naam]["poly"]) & (1 - cv2.dilate(others, np.ones((5, 5), np.uint8)))
+    if mine.sum() < 50:
+        return []
+    mid = np.median(lab[mine > 0], axis=0)
+    spread = np.maximum(np.percentile(np.abs(lab[mine > 0] - mid), 90, axis=0), 5)
+    like = (np.abs(lab - mid) <= np.array([max(22, 2 * spread[0]), AREA_HUE, AREA_HUE])).all(axis=2).astype(np.uint8) & (1 - others) & (1 - bhara(found[naam]["poly"], 3))
+    like = cv2.morphologyEx(like, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, marks, stats, _ = cv2.connectedComponentsWithStats(like, connectivity=4)
+    near = cv2.dilate(others, np.ones((2 * round(ZAMEEN_PAAS / 100 * w) + 1,) * 2, np.uint8))
+    out = []
+    for i in range(1, n):
+        piece = marks == i
+        if stats[i, cv2.CC_STAT_AREA] < ZAMEEN_LEAST * w * h or not (piece & (near > 0)).any():
+            continue
+        c = _outline(piece, w, True)
+        if c is not None:
+            out.append([[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c])
+    return out
+
+
 # ---- wheels (aankh 3) -------------------------------------------------------------------------------------------------
 # Navin on job b2 (10 December 2026): "turbine nhi ghumta". The dam's map named the turbine but cut nothing, and the
 # eyes' area for it was only the hub; a later run asked the AI's place step again for a part to cut, and with it came a

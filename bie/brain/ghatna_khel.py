@@ -1126,6 +1126,38 @@ def _jagahen(game: dict) -> dict:
     return most
 
 
+def _kiska(game: dict, key: str) -> dict:
+    """{a spot of this thing's place: the part that takes from it or brings to it first} over the runs."""
+    out = {}
+    for run in game["runs"].values():
+        for e in run["kaam"]:
+            for _, k, slot in e.get("liya") or []:
+                if k == key:
+                    out.setdefault(slot, e["f"])
+            if e.get("key") == key and "slot" in e and e.get("f"):
+                out.setdefault(e["slot"], e["f"])
+    return out
+
+
+def _zameen_par(game: dict, places: dict, parts: dict, spot, key: str, need: int, size: float, here: list) -> list:
+    """The spots of a thing that lies in the ground all round the bodies: each beside the part that takes it from there, so that nothing comes to an enzyme from across the
+    ring. [] when they do not all find room."""
+    kaun, users = _kiska(game, key), [h["id"] for h in game["hisse"] if h["id"] in parts and (key in h["leta"] or key in h["deta"])]
+    if not users:
+        return []
+    whose = [kaun.get(i) if kaun.get(i) in users else users[i % len(users)] for i in range(need)]
+    out: list = [None] * need
+    for n, f in enumerate(users):
+        mine, me = [i for i in range(need) if whose[i] == f], parts[f]
+        edge = [q for q in dd._bharo(me.poly) if spot.door(*q) < PAAS]              # where this part's own edge lies against the ground
+        got = dd._khaali(spot, places, len(mine), size, edge or [me.beech()], 11 + n, [*here, *[(x, y, size) for q in out if q for x, y in [q]]], upar=UPAR, khula=1.2) if mine else []
+        if len(got) < len(mine):
+            return []
+        for i, q in zip(mine, got):
+            out[i] = q
+    return out
+
+
 def _chaudai(thing: str, r: float, kit: dict = {}) -> list:
     """The room to leave round one of a thing, the most first: a big molecule is drawn wider than its ``r`` (``naap`` in ghatna_jaan.js) and has its name under it, and two that lie
     on each other are neither seen nor counted (job bi2-h: fourteen NADPH in a heap)."""
@@ -1183,6 +1215,8 @@ def manch(game: dict, world: dict | None = None) -> dict:
                 mid = [(x, y * dd.UNCHAI / 100) for x, y in ((world.get("areas") or {}).get(row["kahan"]) or {}).get("mid") or []] if seats and len(keys) == 1 else []
                 if mid and need <= 2 * len(mid):                         # a row of beads: a seat on each bead, and not between them
                     got = [(x + (0 if need <= len(mid) else (-1.3 if i < len(mid) else 1.3) * size), y) for i, (x, y) in ((i, mid[i % len(mid)]) for i in range(need))]
+                elif spot.aur and not seats and (got := _zameen_par(game, places, parts, spot, k, need, size, here)):
+                    pass
                 else:
                     for khula in (3.0,) if len(chaude[k]) == 1 else (0.9, 1.5, 3.0, 9.0):        # as near its gates as holds them all, before less room is kept round each
                         got = dd._khaali(spot, places, need, size * (1.12 if seats else 1.0), near, 7 + len(here), here, upar=UPAR, khula=khula)

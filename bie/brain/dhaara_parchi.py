@@ -657,6 +657,12 @@ def jagahen(p: dict) -> list:
     return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))] + [str(n) for h in p["hisse"] for n in [*(h.get("ghoomta") or []), *(h.get("khulta") or [])]]))
 
 
+def zameen(p: dict) -> str:
+    """The place of the picture that lies all round the bodies of a cycle, which its ring cuts into pieces; "" when there is none."""
+    from . import gol_jamaav
+    return (gol_jamaav.jamaav(p) or {}).get("zameen") or ""
+
+
 def tasveer_jaanch(p: dict, world: dict) -> list:
     """Will this picture carry the slip's run? Every place and part is on its map, every part has an outline and touches what it carries between,
     and the things fit. What is said here goes to the picture maker as it is."""
