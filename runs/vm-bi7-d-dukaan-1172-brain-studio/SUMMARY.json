@@ -1,0 +1,245 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-7-2,khel,k1,k2,k3,k4,k5,k6,k7,k8,k9,k10,k11,k12,k13",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi7-c-dukaan-1172-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-7-2a": {
+   "lines": 42,
+   "ankahi": 7,
+   "pal": 76,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2b": {
+   "lines": 31,
+   "ankahi": 2,
+   "pal": 48,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-7-2c": {
+   "lines": 36,
+   "ankahi": 0,
+   "pal": 60,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2d": {
+   "lines": 38,
+   "ankahi": 1,
+   "pal": 59,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 11,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 6
+  },
+  "h11-7-2e": {
+   "lines": 41,
+   "ankahi": 1,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 5,
+   "galat": 5,
+   "khel": 4,
+   "notes": 9
+  }
+ },
+ "karo": {
+  "h11-7-2a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2b": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2c": {
+   "naapne": 3,
+   "bane": 3,
+   "baaki": {}
+  },
+  "h11-7-2d": {
+   "naapne": 12,
+   "bane": 4,
+   "baaki": {
+    "16": [
+     "'Atmosphere': CO₂ up to 'Carboxylation': code cannot read how far"
+    ],
+    "20": [
+     "'ghadi ki sui': Chakkar ka teer from 'Carboxylation': code cannot read where from"
+    ],
+    "21": [
+     "'ATP + NADPH andar': ATP up to 'Reduction': code cannot read how far",
+     "'ATP + NADPH andar': 2 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "22": [
+     "'ADP + Pᵢ + NADP⁺': ADP up to 'bahar ka teer': code cannot read how far"
+    ],
+    "23": [
+     "'do mein bant': Chakkar ka teer up to 'Sucrose, starch aur Regeneration': code cannot read how far"
+    ],
+    "24": [
+     "'Sucrose, starch': Sucrose up to 'Sucrose, starch': code cannot read how far"
+    ],
+    "25": [
+     "'3 Regeneration': Chakkar ka teer up to 'Regeneration': code cannot read how far",
+     "'ATP andar jaata': ATP up to 'Regeneration': code cannot read how far"
+    ],
+    "26": [
+     "'chakkar band': Chakkar ka teer up to 'Ribulose-1,5-bisphosphate': code cannot read how far"
+    ]
+   }
+  },
+  "h11-7-2e": {
+   "naapne": 13,
+   "bane": 10,
+   "baaki": {
+    "16": [
+     "nothing happens on the screen"
+    ],
+    "27": [
+     "'RuBP kahin nahi': say in tak which box, row or column is meant on In-Out table, not 'table mein RuBP ki row dhundhi par nahi; ?'"
+    ],
+    "35": [
+     "'18 ATP aur 12 NADPH': 18 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 188,
+  "happening": 111,
+  "happening_percent": 59.0,
+  "still": 77,
+  "trips": 66,
+  "changes": 2,
+  "worlds": 21,
+  "worlds_flowing": 3,
+  "asks": 21,
+  "asks_by_action": 6,
+  "misaal": 17,
+  "kahani": 4,
+  "prayog": 1,
+  "kriya": {
+   "aana-jaana": 64,
+   "dikhna": 43,
+   "chamakna": 22,
+   "ginna": 13,
+   "bas dikhana": 12,
+   "judna": 9,
+   "roop badalna": 8,
+   "mitna": 5,
+   "bharna-khaali": 4,
+   "tootna": 4,
+   "dhoondhna": 2,
+   "pakadna-chhodna": 2
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 188,
+ "films": [
+  "h11-7-2a",
+  "h11-7-2b",
+  "h11-7-2c",
+  "h11-7-2d",
+  "h11-7-2e"
+ ],
+ "khel": {
+  "dhaara": 1,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 12,
+  "rakhe": 12,
+  "wahi": [],
+  "bane": 2,
+  "khele": 2,
+  "nahi": {
+   "aur": 5,
+   "chhaantna": 3,
+   "jodna": 1,
+   "raasta kheenchna": 1
+  },
+  "kadam": 5,
+  "problems": [
+   "khel-h11-7-2c.json 11.7.2-k5: ruke 1: '11.7.2-k5 line 13' says nothing of it: 'Yeh kadam zaroori isliye hai, kyunki RuBP dobara na bane to agla CO₂ pakadne wala koi nahi'",
+   "khel-h11-7-2c.json 11.7.2-k5: the film's line 14 ('bhare pade'): no moment of the world fits here: no turns of its parts bring this about from how it then stands"
+  ],
+  "steps": []
+ },
+ "shabd": {
+  "words": 0,
+  "english": 0,
+  "calls": 0
+ },
+ "chitra": {
+  "worlds": 13,
+  "kept": 11,
+  "asked": 1,
+  "calls": 1,
+  "pictures": 12,
+  "nahi": {
+   "Moti ki ginti": "beads that are counted on a plain counter; all BIE's own"
+  }
+ },
+ "usage": {
+  "input_tokens": 69497,
+  "output_tokens": 1130
+ },
+ "minutes": 1.0,
+ "kachcha": {
+  "h11-7-2c": [
+   3,
+   3
+  ],
+  "h11-7-2d": [
+   12,
+   4
+  ],
+  "h11-7-2e": [
+   13,
+   10
+  ]
+ }
+}

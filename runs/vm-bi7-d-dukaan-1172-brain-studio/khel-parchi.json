@@ -1,0 +1,451 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "point": "11.7.2-k1",
+   "nahi": "aur",
+   "kyun": "stopping a part of the cycle; the chain of 11.7.2-k5 shows it"
+  },
+  {
+   "point": "11.7.2-k2",
+   "nahi": "chhaantna",
+   "kyun": "plants into baskets: every green plant runs the cycle"
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.7.2-k3",
+   "naam": {
+    "en": "How many 3-PGA from one CO₂?",
+    "hi": "Ek CO₂ se kitne 3-PGA?"
+   },
+   "maan": {
+    "k": {
+     "kya": {
+      "en": "CO₂ caught",
+      "hi": "pakde CO₂"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "badle": [
+      1,
+      3,
+      1
+     ]
+    },
+    "pga": {
+     "kya": {
+      "en": "3-PGA made",
+      "hi": "bane 3-PGA"
+     },
+     "ikai": "",
+     "shuru": 2
+    }
+   },
+   "halat": {
+    "X": 0
+   },
+   "chaal": [
+    {
+     "id": "todo",
+     "dar": {
+      "X": "1"
+     }
+    }
+   ],
+   "had": "1",
+   "gawaah": [
+    {
+     "kya": "pga",
+     "kitna": 4,
+     "kahan": "model: how many 3-PGA molecules does RuBisCO make when two RuBP fix two CO₂?",
+     "maan": {
+      "k": 2,
+      "pga": 4
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "ek-pga",
+     "badlo": {
+      "pga": "k"
+     },
+     "kahe": {
+      "en": "You took one 3-PGA per CO₂. Then three carbons of each RuBP vanish.",
+      "hi": "Tumne ek CO₂ se ek 3-PGA maana. Tab har RuBP ke teen carbon gayab."
+     },
+     "kahan": "chunav"
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "chunna": [
+     {
+      "naam": "pga",
+      "kya": {
+       "en": "3-PGA made",
+       "hi": "bane 3-PGA"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "1",
+         "hi": "1"
+        }
+       },
+       {
+        "maan": 2,
+        "kahe": {
+         "en": "2",
+         "hi": "2"
+        }
+       },
+       {
+        "maan": 3,
+        "kahe": {
+         "en": "3",
+         "hi": "3"
+        }
+       },
+       {
+        "maan": 4,
+        "kahe": {
+         "en": "4",
+         "hi": "4"
+        }
+       },
+       {
+        "maan": 6,
+        "kahe": {
+         "en": "6",
+         "hi": "6"
+        }
+       }
+      ]
+     }
+    ],
+    "maan": {
+     "pga": "2 * k"
+    },
+    "cheezein": [
+     {
+      "naam": "Carbon",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "6 * k",
+       "b": "3 * pga * X",
+       "naam1": "before",
+       "naam2": "after",
+       "naam1b": "pehle",
+       "naam2b": "baad",
+       "kul": 0,
+       "se": 0,
+       "tak": 60,
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "{k} RuBP catch {k} CO₂. Say how many 3-PGA come out.",
+     "hi": "{k} RuBP ne {k} CO₂ pakde. Bolo kitne 3-PGA bane."
+    },
+    "jeet": {
+     "en": "Yes: {k} × 6 carbons make {pga} PGA of 3 carbons each.",
+     "hi": "Haan: {k} × 6 carbon se teen-teen carbon ke {pga} PGA."
+    },
+    "madad": [
+     {
+      "en": "Count the carbons: 5 + 1.",
+      "hi": "Carbon gino: 5 + 1."
+     },
+     {
+      "en": "One PGA holds only 3 carbons.",
+      "hi": "Ek PGA mein sirf 3 carbon."
+     }
+    ]
+   }
+  },
+  {
+   "point": "11.7.2-k4",
+   "nahi": "aur",
+   "kyun": "counting turns and ATP per glucose needs a ginti chain"
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.7.2-k5",
+   "naam": "RuBP ka chakkar",
+   "drishya": "the Calvin cycle in the stroma of a chloroplast, seen from the front, left to right: air with CO₂, the RuBP station, RuBisCO, the 3-PGA place, the reduction enzymes beside the thylakoid, the triose phosphate place, the regeneration enzymes, and the way out",
+   "cheez": {
+    "RuBP": {
+     "nishan": "RuBP",
+     "rang": "green"
+    },
+    "CO₂": {
+     "nishan": "",
+     "rang": "grey"
+    },
+    "H₂O": {
+     "nishan": "",
+     "rang": "cyan"
+    },
+    "3-PGA": {
+     "nishan": "PGA",
+     "rang": "orange"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "yellow"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#b0a060"
+    },
+    "Pi": {
+     "nishan": "Pᵢ",
+     "rang": "#c08040"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "purple"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#9080b0"
+    },
+    "H⁺": {
+     "nishan": "",
+     "rang": "red"
+    },
+    "G3P": {
+     "nishan": "triose",
+     "rang": "#e0c040",
+     "naam": "triose phosphate"
+    }
+   },
+   "jagah": {
+    "hawa": {
+     "naam": "Hawa",
+     "kahan": "Hawa",
+     "roop": "the open air above the leaf",
+     "hai": {
+      "CO₂": 40
+     }
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma ka ras",
+     "roop": "a plain pale green fluid",
+     "hai": {
+      "H₂O": 30,
+      "H⁺": 30
+     }
+    },
+    "thylakoid": {
+     "naam": "Thylakoid",
+     "kahan": "Thylakoid",
+     "roop": "a stack of flat green discs",
+     "hai": {
+      "ATP": 40,
+      "NADPH": 30,
+      "ADP": 0,
+      "Pi": 0,
+      "NADP⁺": 0
+     }
+    },
+    "rubp": {
+     "naam": "RuBP ka station",
+     "kahan": "RuBP ka station",
+     "roop": "a round green stand",
+     "hai": {
+      "RuBP": 6
+     }
+    },
+    "pga": {
+     "naam": "3-PGA ki jagah",
+     "kahan": "3-PGA ki jagah",
+     "roop": "a plain orange tray",
+     "hai": {
+      "3-PGA": 4
+     }
+    },
+    "triose": {
+     "naam": "Triose phosphate ki jagah",
+     "kahan": "Triose phosphate ki jagah",
+     "roop": "a plain yellow tray",
+     "hai": {
+      "G3P": 5
+     }
+    },
+    "bahar": {
+     "naam": "Bahar",
+     "kahan": "Bahar ka raasta",
+     "roop": "an opening to the cell outside",
+     "hai": {
+      "G3P": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "RuBisCO",
+     "kahan": "RuBisCO",
+     "roop": "a large round green enzyme with a pocket",
+     "leta": {
+      "RuBP@rubp": 1,
+      "CO₂@hawa": 1,
+      "H₂O@stroma": 1
+     },
+     "deta": {
+      "3-PGA@pga": 2
+     },
+     "srot": "11.7.2-k5 line 8"
+    },
+    {
+     "naam": "Reduction ke enzyme",
+     "kahan": "Reduction ke enzyme",
+     "roop": "a pair of orange enzymes side by side",
+     "leta": {
+      "3-PGA@pga": 1,
+      "ATP@thylakoid": 1,
+      "NADPH@thylakoid": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "G3P@triose": 1,
+      "ADP@thylakoid": 1,
+      "Pi@thylakoid": 1,
+      "NADP⁺@thylakoid": 1
+     },
+     "srot": "11.7.2-k5 line 5"
+    },
+    {
+     "naam": "Regeneration ke enzyme",
+     "kahan": "Regeneration ke enzyme",
+     "roop": "a ring of small blue enzymes",
+     "leta": {
+      "G3P@triose": 5,
+      "ATP@thylakoid": 3,
+      "H₂O@stroma": 2
+     },
+     "deta": {
+      "RuBP@rubp": 3,
+      "ADP@thylakoid": 3,
+      "Pi@thylakoid": 2
+     },
+     "srot": "11.7.2-k5 line 6"
+    },
+    {
+     "naam": "Triose ka darwaza",
+     "kahan": "Triose ka darwaza",
+     "roop": "a small door in the chloroplast envelope",
+     "leta": {
+      "G3P@triose": 1
+     },
+     "deta": {
+      "G3P@bahar": 1
+     },
+     "band_nahi": true,
+     "srot": "11.7.2-k6 line 10"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "G3P@bahar",
+     "hota": "badhta",
+     "srot": "11.7.2-k6 line 10"
+    },
+    {
+     "kya": "RuBP@rubp",
+     "hota": "utna hi",
+     "srot": "11.7.2-k6 line 9"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "Regeneration ke enzyme",
+     "ruka": [
+      "RuBisCO"
+     ],
+     "chala": [],
+     "srot": "11.7.2-k5 line 13"
+    }
+   ],
+   "galat": [
+    {
+     "n": 34,
+     "band": "Regeneration ke enzyme"
+    }
+   ],
+   "bolte": {
+    "RuBP": "RuBP",
+    "CO₂": "CO₂",
+    "bahar se aane ka raasta": "hawa",
+    "carboxylation": "RuBisCO",
+    "Triose phosphate": "G3P",
+    "Carbon moti": null,
+    "reduction": "Reduction ke enzyme",
+    "regeneration": "Regeneration ke enzyme",
+    "Electron": null,
+    "PS II": null,
+    "primary acceptor": null,
+    "ATP": "ATP",
+    "stroma": "stroma",
+    "Pᵢ": "Pi",
+    "paanchva carbon": null,
+    "Chakkar ka teer": null,
+    "RuBP ka station": "rubp",
+    "phir wapas": "Regeneration ke enzyme",
+    "RuBP ka station, phir wapas": "rubp",
+    "poora dher": "rubp",
+    "Poonji ke sikke": null,
+    "thaili": null,
+    "ghar": null,
+    "Shutter": null
+   }
+  },
+  {
+   "point": "11.7.2-k6",
+   "nahi": "aur",
+   "kyun": "counting triose back and out needs a ginti chain"
+  },
+  {
+   "point": "11.7.2-k7",
+   "nahi": "jodna",
+   "kyun": "labels and arrows put on the figure"
+  },
+  {
+   "point": "11.7.2-k8",
+   "nahi": "raasta kheenchna",
+   "kyun": "sugar's way from leaf to potato"
+  },
+  {
+   "point": "11.7.2-k9",
+   "nahi": "chhaantna",
+   "kyun": "bill marks sorted onto three steps"
+  },
+  {
+   "point": "11.7.2-k10",
+   "nahi": "aur",
+   "kyun": "counting ATP from two ways needs a ginti chain"
+  },
+  {
+   "point": "11.7.2-k11",
+   "nahi": "aur",
+   "kyun": "counting ATP and NADPH per glucose needs a ginti chain"
+  },
+  {
+   "point": "11.7.2-k12",
+   "nahi": "chhaantna",
+   "kyun": "each thing into In, Out or not in the account"
+  }
+ ],
+ "bane": [
+  "11.7.2-k3",
+  "11.7.2-k5"
+ ],
+ "problems": [
+  "khel-h11-7-2c.json 11.7.2-k5: ruke 1: '11.7.2-k5 line 13' says nothing of it: 'Yeh kadam zaroori isliye hai, kyunki RuBP dobara na bane to agla CO₂ pakadne wala koi nahi'",
+  "khel-h11-7-2c.json 11.7.2-k5: the film's line 14 ('bhare pade'): no moment of the world fits here: no turns of its parts bring this about from how it then stands"
+ ]
+}
