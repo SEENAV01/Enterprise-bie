@@ -304,7 +304,10 @@ LAUT = re.compile(rf"(?i)\b(?:jaat[aei]|chadht[aei])\b|{LAUTA.pattern[4:]}")
 KHADI_LAMBI = 35                    # how tall such a line stands
 
 
-def khaane_do(alone: list) -> dict:
+JAGAH = "jagah"                      # the ground of a world whose line is measured in a real place (``zameen``)
+
+
+def khaane_do(alone: list, jagah: bool = False) -> dict:
     """Where the things that stand by themselves go: {naam: (x, y, width)}, percent. One has the middle; a graph has the left and
     the others a column at its right (under it the subtitles would cover them); without a graph they stand one over another. A line
     that stands up has a column of its own at the left: its marks, bars and arrows are at its right."""
@@ -312,8 +315,12 @@ def khaane_do(alone: list) -> dict:
     if up:
         rest = [x for x in alone if x not in up]
         if not rest:
+            if jagah and len(up) == 1:
+                return {up[0]["naam"]: (44, 47, 42)}
             return {x["naam"]: (36 if len(up) == 1 else (22, 66)[i % 2], 44, KHADI_LAMBI) for i, x in enumerate(up)}
         graph = next((x for x in rest if x["card"] == "naap.graph"), None)
+        if jagah and len(up) == 1 and not graph:       # the building is seen beside its line: both have room
+            return {up[0]["naam"]: (35, 47, 42), **{x["naam"]: (81, 26 + 40 * i / max(1, len(rest) - 1) if len(rest) > 1 else 44, 34) for i, x in enumerate(rest)}}
         out = {x["naam"]: (20 + 4 * i, 44, KHADI_LAMBI) for i, x in enumerate(up)}
         others = [x for x in rest if x is not graph]
         out.update({graph["naam"]: (76, 32, 42)} if graph else {})
@@ -382,7 +389,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
     order = {c: k for k, c in enumerate(("naap.graph", "naap.rekha", "naap.vakra", "naap.jeeva"))}
     last = lambda x: x.get("card") == "naap.bhaag" and bool(x.get("saath")) or x.get("card") == "naap.teer" and bool(x.get("par"))      # what is tied to another thing comes after it
     given = sorted(cheezein, key=lambda x: (last(x), bool(x.get("par")), order.get(x.get("card"), 9)))
-    places = khaane_do([x for x in given if not x.get("par") and (sirf is None or x["naam"] in sirf)])
+    places = khaane_do([x for x in given if not x.get("par") and (sirf is None or x["naam"] in sirf)], tasveer == JAGAH)
     places.update({x["naam"]: (50, 50, 64) for x in given if not x.get("par") and x["naam"] not in places})
     side = lambda x: places.get(x["naam"], (50, 50, 64))[2] < 40
     for one in given:
@@ -411,7 +418,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 step = tak_kadam(min(said) - room, max(said) + room, 4 if side(one) else 8)
                 maan.update(se=round(math.floor((min(said) - room) / step + 1e-6) * step, 10),
                             tak=round(math.ceil((max(said) + room) / step - 1e-6) * step, 10), kadam=step)
-            maan.setdefault("chaudai", KHADI_LAMBI if khadi(one) else min(26, places[one["naam"]][2]) if side(one) else 64)
+            maan.setdefault("chaudai", (places[one["naam"]][2] if tasveer == JAGAH else KHADI_LAMBI) if khadi(one) else min(26, places[one["naam"]][2]) if side(one) else 64)
             if side(one) and maan.get("naam") and not khadi(one):        # a short scale has no room for a name and its unit in brackets
                 maan["naam"] = re.sub(r"\s*\([^)]*\)", "", str(maan["naam"])).strip()
             maan.setdefault("kadam", tak_kadam(maan["se"], maan["tak"], 4 if side(one) and not khadi(one) else 8))

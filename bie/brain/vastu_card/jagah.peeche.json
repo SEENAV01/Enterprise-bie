@@ -1,0 +1,23 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jagah.peeche",
+ "naam": "Asli jagah (the real place behind a line)",
+ "kya": "the real place in which a line in metres is measured, behind it and to its own scale: the building whose roof is at 25 on the line, the road on which the car goes; it goes with its line wherever that goes; code writes it (zameen), never a writer",
+ "shabd": ["asli jagah"],
+ "ghar": "tasveer",
+ "peeche": true,
+ "chahiye_par": true,
+ "maan": {
+  "src": {"type": "text", "default": "", "max": 60, "kya": "which picture (zameen.hisse)"},
+  "mool": {"type": "number", "default": 0, "min": -100000, "max": 100000, "kya": "the value on the line where the picture's own nought is"},
+  "lamba": {"type": "number", "default": 100, "min": 1, "max": 100000, "kya": "how many metres across the picture shows"},
+  "uncha": {"type": "number", "default": 60, "min": 1, "max": 100000, "kya": "how many metres from its foot to its top"},
+  "ax": {"type": "number", "default": 0.5, "min": -2, "max": 3, "kya": "how far across the picture its nought is, 0 to 1"},
+  "gy": {"type": "number", "default": 0.9, "min": 0, "max": 1, "kya": "how far down the picture the ground is"}
+ },
+ "hisaab": {"up": "KH(0)", "k": "agar(up, V(0) - V(1), X(1) - X(0))"},
+ "banao": [
+  {"kab": "src_l > 0.5", "tasveer": "@src", "box": ["agar(up, 0, X(mool)) - ax * lamba * k", "agar(up, V(mool), 0.9) - gy * uncha * k", "lamba * k", "uncha * k"]}
+ ],
+ "jagah": {}
+}

@@ -65,6 +65,12 @@
    "min": 0,
    "max": 5,
    "kya": "where its name and number stand: over it (0), at its right (1), at its left (2), under it (3), up and right of it (4), down and right of it (5)"
+  },
+  "asli": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "code's: the picture of the real thing that this dot is (zameen); it is drawn in the dot's place"
   }
  },
  "hisaab": {
@@ -96,7 +102,17 @@
    "bhara": 1,
    "chamak": 1,
    "rang": "rang",
-   "kab": "andar"
+   "kab": "andar * (asli_l < 0.5)"
+  },
+  {
+   "kab": "andar * (asli_l > 0.5)",
+   "tasveer": "@asli",
+   "box": [
+    "x - bada * 1.25",
+    "y - bada * 1.25",
+    "bada * 2.5",
+    "bada * 2.5"
+   ]
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 0)",

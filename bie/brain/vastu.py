@@ -811,7 +811,7 @@ def boxes(world: dict) -> list:
     """What stands in the picture now as boxes in the world's unit: (thing, its words or "", x0, y0, x1, y1)."""
     out = []
     for naam, thing in world.items():
-        if not thing["maan"].get("dikhe", 1):
+        if not thing["maan"].get("dikhe", 1) or thing["card"].get("peeche"):      # (what stands behind it all is in nothing's way)
             continue
         x, y, size, on = _chain(world, thing)
         for g in draw(thing["card"], thing["maan"], on):
@@ -841,7 +841,7 @@ def standing_on(world: dict) -> tuple:
     (job ph24-a, 27 December 2026)."""
     solid, strokes = [], []
     for naam, thing in world.items():
-        if not thing["maan"].get("dikhe", 1):
+        if not thing["maan"].get("dikhe", 1) or thing["card"].get("peeche"):
             continue
         x, y, size, on = _chain(world, thing)
         for g in draw(thing["card"], thing["maan"], on):
@@ -967,7 +967,7 @@ def dhake(world: dict) -> list:
     knows words on words alone: "doori (m)" stood under a green bar, and "slope = 4.1" across its own triangle (28 December 2026)."""
     words_, marks = [], []
     for naam, thing in world.items():
-        if not float(thing["maan"].get("dikhe", 1) or 0):
+        if not float(thing["maan"].get("dikhe", 1) or 0) or thing["card"].get("peeche"):
             continue
         x, y, size, on = _chain(world, thing)
         for g in draw(thing["card"], thing["maan"], on):
@@ -1034,7 +1034,7 @@ def for_player(spec: dict) -> list:
 
 def cards_of(ids) -> dict:
     """The cards the player needs, with only what it draws from."""
-    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah", "taar", "sthir")
+    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah", "taar", "sthir", "peeche")
     lib, out = cards(), {}
     for i in sorted(set(ids)):
         if i not in lib:

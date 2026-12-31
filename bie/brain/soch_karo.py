@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_film, vastu
+from . import ek_pal, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -1722,12 +1722,13 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         asks = any("?" in texts[int(r["n"]) - 1] for r in these)
         big = any(BIG.search(str(p.get("dikhe") or "")) for r in these for p in r.get("pal") or [])
         return vastu.ASK_FOOT * vastu.HIGH / 100 + 0.4 if asks else 7 if big else 1.5
+    zamin = soch_film.JAGAH if zameen.kahan(cheezein, None, model, False) else "neela"      # a real place will stand behind its line, which is as large then as the picture lets it be
     if needs is None:
-        spec, seats = soch_film.duniya(cheezein, model, [], upar=head(rows)), {}
+        spec, seats = soch_film.duniya(cheezein, model, [], zamin, upar=head(rows)), {}
     else:
         point = [points[int(r["n"]) - 1] if 0 < int(r["n"]) <= len(points) else "" for r in rows]
         cuts = [c for c in soch_film.mandal(needs, [i for i in range(1, len(rows)) if point[i] != point[i - 1]], {x["naam"]: x["card"] for x in cheezein}) if c[2]]
-        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else ())
+        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], zamin, sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else ())
         seats = {next((int(r["n"]) for r in rows[c[0]:c[1]] if r.get("pal")), 0): s for c, s in zip(cuts, set_)}
     world = vastu.things(spec)                          # it goes along with the lines only to read names and the last values
     owner = {x["naam"]: x.get("gati") or "" for x in cheezein}
@@ -3142,7 +3143,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         except Exception as exc:                         # a world code cannot draw must not take the other worlds, or the writer's hour, with it (ph28 stopped so, 28 December 2026)
             baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
             continue
-        karo["duniya"][name] = got["vastu"]
+        karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
         baaki.update(got["baaki"])
         for r in rows:
             n = int(r["n"])
