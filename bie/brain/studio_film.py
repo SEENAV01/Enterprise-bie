@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame, goli, kriya_kosh, samay
+from . import bole_naam, film_frame, goli, kriya_kosh, saath_padho, samay
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -3071,6 +3071,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             if english_line:
                 sentences[-1]["en"] = english_line
         dive = shot.get("dive") or {}
+        saath_padho.lagao(sentences, shot.get("vastu") or [])      # a board's line is read with the voice: the sign that is said now is lit, and what it stands in the place of
         shots.append({"id": shot.get("id"), "title": shot.get("title"), "key": shot.get("key"),
                       "light": lightness(images.get(shot.get("id"), "")),
                       "type": visual.get("type"), "img": images.get(shot.get("id"), ""),
