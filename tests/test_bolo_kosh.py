@@ -110,5 +110,38 @@ class TheListGrows(unittest.TestCase):
         self.assertEqual((said["shabd"]["zanzibar"], said["shabd"]["bori"]), ("ज़ांज़ीबार", "बोरी"))
 
 
+
+class TheSignsOfASum(unittest.TestCase):
+    """v₀², ½, 10⁻⁹, m/s: said by rule, the same in every heading; the writer is not asked for them (31 December 2026)."""
+
+    def said(self, line):
+        text, miss = bk.bolo(line)
+        self.assertEqual(miss, [], line)
+        self.assertEqual(studio_voice.unsaid(text), [], text)
+        return text
+
+    def test_powers_halves_and_marks(self):
+        for line, want in (("x = ½at²", "एक्स बराबर हाफ़ ए टी स्क्वेयर"), ("v² = u² + 2ax", "वी स्क्वेयर बराबर यू स्क्वेयर प्लस दो ए एक्स"), ("10⁻⁹ m", "दस की पावर माइनस नौ मीटर"), ("3 × 10⁵", "तीन गुणा दस की पावर पाँच"), ("(20)² − t²", "(बीस) स्क्वेयर माइनस टी स्क्वेयर"),
+                           ("5′ se 3′ tak", "पाँच प्राइम से तीन प्राइम तक"), ("y₀ − 4y₀", "वाई ज़ीरो माइनस चार वाई ज़ीरो"), ("τ, 2τ", "टाऊ, दो टाऊ"), ("2tΔt", "दो टी डेल्टा टी")):
+            self.assertEqual(self.said(line), want)
+
+    def test_a_stroke_between_units_is_per_and_between_quantities_divided(self):
+        self.assertEqual(self.said("20 m/s se"), "बीस मीटर पर सेकंड से")
+        self.assertEqual(self.said("−10 m/s² hai"), "माइनस दस मीटर पर सेकंड स्क्वेयर है")
+        self.assertEqual(self.said("3 m s⁻¹ hai"), "तीन मीटर पर सेकंड है")
+        self.assertEqual(self.said("dv/dt"), "डी वी बटा डी टी")
+
+    def test_a_letter_is_a_unit_after_a_number_and_a_quantity_in_a_sum(self):
+        self.assertIn("गुणा एच", self.said("½ × b × h"))
+        self.assertIn("घंटा", self.said("50 km/h"))
+        self.assertIn("चार घंटा", self.said("4 h mein"))
+
+    def test_a_formula_keeps_the_voices_own_way(self):
+        self.assertEqual(bk.bolo("CO₂ aur H⁺")[0].split()[0], "CO₂")
+        self.assertIn("P₁", bk.bolo("P₁ se")[0])
+        self.assertEqual(studio_voice.spoken(self.said("2e⁻ se")), "दो इलेक्ट्रॉन से")
+        self.assertEqual(studio_voice.spoken(self.said("2H⁺ se")), "दो एच प्लस से")
+
+
 if __name__ == "__main__":
     unittest.main()
