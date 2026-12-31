@@ -20,7 +20,7 @@ CARD = "jagah.peeche"
 METRE = re.compile(r"\(\s*(?:m|metre|meter)\s*\)|(?<![\w/])(?:m|metre)$")
 LAMBA = {True: (8.0, 120.0), False: (8.0, 420.0)}          # how many metres a line that stands up, or lies, may show for a plate to be laid behind it
 PX_M = 14.0                                                 # pixels of the picture to a metre
-ROSHNI = 0.68                                               # how bright the place stays: the line, its numbers and the arrows are read on it
+ROSHNI = 0.8                                                # how bright the place stays: the line, its numbers and the arrows are read on it
 IMARAT_KINARA = 0.325                                       # the building's right edge on the plate, as a part of its width (``manch.PLATES`` asks for it in the left third)
 UNCHA = {"car": 0.42, "bus": 0.36, "cycle": 0.75, "person": 2.2, "ball": 1.0}      # how tall each kind's picture is, its width being 1 (its own room is kept clear round it)
 BAAYEIN, DAAYEIN = 120.0, 160.0                             # metres of an upright place at the left and the right of its nought
@@ -226,7 +226,7 @@ def banao(src: str, plate):
         out = _kataar(own, wide, wide // 2 - own.width // 2)
     out = out.crop((0, 0, wide, high))
     out = ImageEnhance.Brightness(ImageEnhance.Color(out).enhance(0.9)).enhance(ROSHNI)
-    return Image.blend(out, Image.new("RGB", out.size, (10, 24, 42)), 0.16)
+    return Image.blend(out, Image.new("RGB", out.size, (10, 24, 42)), 0.12)
 
 
 def mover(src: str, picture):

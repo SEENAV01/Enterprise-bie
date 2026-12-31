@@ -67,13 +67,26 @@
    "min": 0,
    "max": 1000000,
    "kya": "on a number line, how far the way moves aside in each unit of time, so that going and coming back are two lines"
+  },
+  "tod": {
+   "type": "number",
+   "default": 1000000.0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the moment at which it is broken in two: from there it has its second colour"
+  },
+  "rang2": {
+   "type": "color",
+   "default": "#ff9d3b",
+   "kya": "the colour of its second part"
   }
  },
  "hisaab": {
   "e": "max(se, tak)",
   "n": "agar(chhaap > 0, min(80, floor((e - se) / max(chhaap, 0.000001) + 0.0001) + 1), 0)",
   "rk": "(YL(0) > 900) + (KH(0) > 0.5)",
-  "kh": "KH(0) > 0.5"
+  "kh": "KH(0) > 0.5",
+  "b": "(se + e) / 2"
  },
  "banao": [
   {
@@ -81,13 +94,31 @@
    "curve": {
     "i": "u",
     "se": "se",
-    "tak": "e",
+    "tak": "min(e, max(se, tod))",
     "n": 120,
     "x": "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
     "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))"
    },
    "mota": 0.3,
    "rang": "rang",
+   "op": 0.8,
+   "tapka": [
+    0.9,
+    0.7
+   ]
+  },
+  {
+   "kab": "rekha * (1 - thos) * (tod < e)",
+   "curve": {
+    "i": "u",
+    "se": "max(se, tod)",
+    "tak": "e",
+    "n": 120,
+    "x": "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
+    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))"
+   },
+   "mota": 0.3,
+   "rang": "rang2",
    "op": 0.8,
    "tapka": [
     0.9,
@@ -150,12 +181,16 @@
  ],
  "jagah": {
   "beech": [
-   "agar(rk > 0, agar(kh, 5 + (e - se) * phail, X(ty(e))), X(tx(e)))",
-   "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - (e - se) * phail), Y(ty(e)))"
+   "agar(rk > 0, agar(kh, 5 + (b - se) * phail, X(ty(b))), X(tx(b)))",
+   "agar(rk > 0, agar(kh, V(ty(b)), 0 - 4 - (b - se) * phail), Y(ty(b)))"
   ],
   "shuru": [
    "agar(rk > 0, agar(kh, 5 + (se - se) * phail, X(ty(se))), X(tx(se)))",
    "agar(rk > 0, agar(kh, V(ty(se)), 0 - 4 - (se - se) * phail), Y(ty(se)))"
+  ],
+  "sira": [
+   "agar(rk > 0, agar(kh, 5 + (e - se) * phail, X(ty(e))), X(tx(e)))",
+   "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - (e - se) * phail), Y(ty(e)))"
   ]
  }
 }

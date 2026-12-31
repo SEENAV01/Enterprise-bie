@@ -222,6 +222,8 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .board{position:absolute;right:1.6%;bottom:17%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
   padding:.4em .7em;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
 .board span{display:flex;gap:.45em;align-items:center;transition:color .5s,text-shadow .5s}.board span::before{content:'?';color:var(--gold);font-weight:900}
+#stage.napi .board{top:1.4%;bottom:auto;right:1%}      /* a picture that is measured has its scale, its board and its arrows down to the ground: the question that is still open waits in the corner above them (2.4 g: it lay on the board's last line and on the foot of a bar) */
+#stage.napi:has(.qcard:not(.gone)) .board{visibility:hidden}      /* while it is asked it is read once */
 .board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
 .sk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.42}
 .skarea{fill:rgba(242,199,92,.24);stroke:#ffd75a;stroke-width:.42;stroke-linejoin:round;stroke-dasharray:100;filter:drop-shadow(0 0 .7px #ffd75a);animation:skarea 1.3s ease-out both,skpulse 2.6s ease-in-out 1.3s 2}
@@ -1868,22 +1870,24 @@ const thSeat={size:1,hat_x:1,hat_y:1,chaudai:1,unchai:1,aks:1};
 const thStill={...thSeat,dikhe:1,ank:1,jaali:1,mota:1,roshan:1,roshan_p:1,roshan_k:1,sirf_naam:1,ank_neeche:1};
 function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{},away=it.now.dikhe===0&&!it.tw.dikhe;let big=false;it.dirty=true;if(b.bola){if(!instant&&!it.pop)it.pop={t0:now,old:new Set(),only:b.bola};return;}        // the teacher's finger: it lights as it is said
   for(const k in b.maan){const v=b.maan[k];if(typeof v==='string'&&v!==it.now[k]&&!instant&&it.env)it.pop={t0:now,old:it.pop?it.pop.old:new Set(thDraw(it.C,it.env).filter(q=>q.text).map(q=>q.text))};
-    if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(away&&thSeat[k])||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];if(it.chaal&&it.chaal[k]&&b.kshan!=null)it.pal[k]=b.kshan;continue;}
-    const K=it.chaal&&it.chaal[k],way=K?thRaah(K,it.now[k],v,it.pal[k],b.kshan):null;if(Math.abs(v-it.now[k])<1e-12&&!(way&&b.kshan!=null&&it.pal[k]!=null)){delete it.tw[k];if(K&&b.kshan!=null)it.pal[k]=b.kshan;continue;}it.tw[k]={a:it.now[k],b:v,t0:now,ms:Math.max(200,b.ms||1200),P:P[k],way};if(k!=='dikhe')big=true;}
+    if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(away&&(thSeat[k]||k==='ank'||k==='sirf_naam'))||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];if(it.chaal&&it.chaal[k]&&b.kshan!=null)it.pal[k]=b.kshan;continue;}
+    const K=it.chaal&&it.chaal[k],way=K?thRaah(K,it.now[k],v,it.pal[k],b.kshan):null;
+    if(way&&b.kshan!=null&&it.pal[k]!=null&&way[1]<way[0]-1e-6){it.now[k]=v;it.pal[k]=b.kshan;delete it.tw[k];if(it.now.dikhe===1&&b.maan.dikhe!==0)it.phir=now;continue;}        // an earlier moment of its motion is a new beginning: it stands there again, and never falls upwards or runs backwards to it (2.4 g line 33: the ball rose from the ground to the roof)
+    if(Math.abs(v-it.now[k])<1e-12&&!(way&&b.kshan!=null&&it.pal[k]!=null)){delete it.tw[k];if(K&&b.kshan!=null)it.pal[k]=b.kshan;continue;}it.tw[k]={a:it.now[k],b:v,t0:now,ms:Math.max(200,b.ms||1200),P:P[k],way};if(k!=='dikhe')big=true;}
   // what a change leaves where it was stays there all the way: a bar that closes in on its middle (its start went evenly, its length by equal ratios, and it slid aside; 28 December 2026)
   for(const k in it.C.sthir||{})if(it.tw[k]){const [of,back]=it.C.sthir[k],to=Object.assign({},it.now,b.maan),m=thNum(of,to);if(Math.abs(m-thNum(of,it.now))<=1e-6*Math.max(1,Math.abs(m)))it.tw[k].m=[back,m];}
   if(big)dreamEvent('whoosh',{soft:1});}
 // a number that changes many times over (1 s to 0.01 s) goes by equal ratios, so each step is seen
 function thMix(a,b,u,spec){return spec&&spec.badle==='log'&&a>0&&b>0&&(b/a>3||a/b>3)?a*Math.pow(b/a,u):a+(b-a)*u;}
 function thingsStep(now){if(!TH||!wsvg)return;const done={};
-  for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let ran=false,fresh=it.dirty||it.pop||it.lives||!!(up&&up.fresh);
+  for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let ran=false,fresh=it.dirty||it.pop||it.phir!=null||it.lives||!!(up&&up.fresh);
     for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:w.way?thTaar(it.chaal[k])(w.way[0]+(w.way[1]-w.way[0])*u):thMix(w.a,w.b,w.P&&w.P.badle==='seedha'?u:ease(u),w.P);if(w.way)it.pal[k]=w.way[0]+(w.way[1]-w.way[0])*u;fresh=true;if(u>=1)delete it.tw[k];}
     for(const k in it.tw)if(it.tw[k].m)it.now[k]=thNum(it.tw[k].m[0],Object.assign({},it.now,{m:it.tw[k].m[1]}));
     // a number that follows another thing's is worked out from it at every frame (vastu.follow): one truth, not two clocks
     for(const k in it.jod){const L=it.jod[k],e=Object.assign({},it.fn);L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){if(!thStill[k])ran=true;it.now[k]=v;fresh=true;}}
     const going=Object.keys(it.tw),badal=ran||going.some(k=>!thStill[k]),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+(it.dx+(it.now.hat_x||0))*(up?up.size:1),y=(up?up.y:it.y)+(it.dy+(it.now.hat_y||0))*(up?up.size:1);
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,Object.assign({},up?up.on:null,it.fn),(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
-    if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);it.g.style.opacity=it.now.dikhe==null?1:it.now.dikhe;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
+    if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);const phir=it.phir==null?1:Math.min(1,(now-it.phir)/380);it.g.style.opacity=(it.now.dikhe==null?1:it.now.dikhe)*phir;if(phir>=1)it.phir=null;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
 function clearShot(){clip=null;MS=null;TH=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
@@ -1950,7 +1954,7 @@ function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;retu
   const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
-function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside||s.type==='manch'?'none':'';}follow=null;met=new Set();
+function build(i){const s=F.shots[i];$('stage').classList.toggle('napi',!!(s.vastu&&s.vastu.length));remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside||s.type==='manch'?'none':'';}follow=null;met=new Set();
   if(s.type==='manch'&&s.stage)stageBuild(s);
   else if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;

@@ -979,6 +979,31 @@ def elsewhere(scene: dict, rows: list) -> set:
     return apart
 
 
+def apni_jagah(the_plan: dict, chhaya: dict, karo: dict | None) -> dict:
+    """The plan without the lines that the film's own measured world shows in the same real place. ``karo``: code's form of the film ({"duniya", "lines"}).
+    A scene is one motion that runs again and again under whatever is said: over "yahan y₀ = 45 m, y = 0, v₀ = 0" the ball went up and came down twice, over "yeh zameen se height nahi hai" too (2.4 g, 31 December 2026). The world the form was thought out in has the same photograph behind its line now
+    (``zameen``), and in it each thing is done on its word: the ball is thrown when it is thrown, and y₀, y and v₀ stand where they are. So a line that code can do there stays there; the scene keeps the lines of a world with no place behind it, and those the form left empty."""
+    import copy
+    out = copy.deepcopy(the_plan)
+    worlds = {w for w, spec in ((karo or {}).get("duniya") or {}).items() if any(x.get("card") == "jagah.peeche" for x in spec.get("cheezein") or [])}
+    rows, done = chhaya.get("lines") or [], (karo or {}).get("lines") or {}
+    shows = lambda e: bool({"likho", "bada", "chamke", "kaato"} & set(e)) or any(v for v in (e.get("maan") or {}).values())      # more than what it takes away
+    own = {i for i, r in enumerate(rows) if str(r.get("duniya") or "") in worlds and any(map(shows, done.get(str(r.get("n") or i + 1)) or []))}
+    for scene in out.get("scenes") or []:
+        if own & set(scene["lines"]):                      # a board between them is still no part of the motion: it was told by the world that most of the scene's lines have, and those are gone now
+            apart = elsewhere(scene, rows)
+            out.setdefault("apart", {}).update({str(i): str(rows[i].get("duniya") or "") for i in apart})
+            scene["lines"] = [i for i in scene["lines"] if i not in apart]
+        scene["lines"] = [i for i in scene["lines"] if i not in own]
+        scene["moments"] = [m for m in scene.get("moments") or [] if m[0] not in own]
+        if scene.get("anchor") and scene["anchor"][0] in own:
+            scene["anchor"] = None
+        scene["facts"] = [dict(f, lines=[i for i in f["lines"] if i not in own]) for f in scene.get("facts") or [] if set(f["lines"]) - own]
+    if "scenes" in out:
+        out["scenes"] = [s for s in out["scenes"] if s["lines"]]
+    return out
+
+
 def on_stage(chhaya: dict, the_plan: dict) -> dict:
     """The chhaya with each scene's lines moved to that scene's own world (``WORLD`` + its name), so code's shots follow
     the scenes; each line's own world is kept as ``dekha_se`` (where it is seen from: a window rides the train, a field

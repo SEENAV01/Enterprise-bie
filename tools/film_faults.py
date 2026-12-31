@@ -240,13 +240,13 @@ def told_unseen(steps: list, bol: str | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
-JHALAK = 1.0              # s: a name that stands for less than this and goes is not read, and what bore it is not understood (H₂O at the breaking molecule, 11.7.2 b: 0.8 s; Navin, 31 December 2026: "achanak H₂O aata hai aur gaayab ho jaata hai")
+JHALAK = 1.0              # s: a name that stands for less than this and goes is not read, and what bore it is not understood (H₂O at the breaking molecule, 11.7.2 b: 0.8 s, the place where Navin was most lost when he watched it without sound, 31 December 2026)
 
 
 def jhalak(steps: list, step_s: float) -> list:
     """The names that come on a canvas and are gone before they can be read: [(name, how long it stood, at which step it came)]. ``steps``: the names written at each step of one shot (None: no canvas then). A name that stands at the shot's first or last step is cut off by
-    the shot and not by itself; one that only counts on ("2 × CO₂", "3 × CO₂") is one name."""
-    ek = lambda name: re.sub(r"\d+(?:[.,]\d+)?", "#", str(name))
+    the shot and not by itself; one that only counts on ("2 × CO₂", "3 × CO₂"), or gets the sign of its state ("P700", "P700*", "P700⁺"), is one name."""
+    ek = lambda name: re.sub(r"[²³⁴]?[⁺⁻]$|\*+$", "", re.sub(r"\d+(?:[.,]\d+)?", "#", str(name)))
     out, since, last = [], {}, {}
     if not any(s is not None for s in steps):
         return []
