@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 22:32 · A film gone on from, when its script has more lines now (rehearsal of film 11.6 part c, V3)
+
+- **Problem:** the two mended lines on "greater redox potential" made the film's 30 lines 32. The next job was to go on from film V2's plan, picture and places. Rehearsed on the workspace before it was sent, it would have come out wrong without a word: the form of the 30 lines was laid over the 32, so that from line 10 on every line showed what belongs to another; and the living world was read with the form before the mending, so that the three mended lines fell out of it on to a picture that is not there.
+- **Changed in BIE (`vm_claude_film.dusri_lines`, `dhaara_shot.lao`):** when the script has other lines than the film gone on from, this run's own form stands, the pictures go to the shots of the same places, and fixes go along by the lines' new numbers. A run's own form is read before the copy that a picture run keeps of an older one. The voice of new lines is written by code where it knows the words; the writer is asked only for the rest, in a sitting of its own without the planner's skill (three lines before: the whole skill was read for them).
+- **Measured:** the same rehearsal: 12 shots, 11 without a picture, before; 3 shots, all with their picture, after, 29 of 29 lines of the chain told on its world.
+
 ## 31 December 2026, 22:20 · A written line is read with the voice (`saath_padho`, TG-162)
 
 - **Problem:** a board of working got its line whole and then stood there while the voice read it: "0 = (20)² + 2 × (−10) × (y − y₀)" takes seven seconds, and nothing on the screen said which of it was being said, nor where the 20 had come from. In film g of 2.4 five lines stood still for four to five seconds.

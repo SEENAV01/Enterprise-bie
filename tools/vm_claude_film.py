@@ -419,8 +419,8 @@ place, in other words. The plan, the pictures and the maps stay. The new wording
 {listed}
 For each of them, inside {work}:
 1. voices.json: add "<the new line, word for word>": "<the same line in Devanagari, as the narrator says it>", as the lines
-   already there are written.
-2. english.json: add its English in the same way, where the line has none yet.
+   already there are written. Leave a line alone whose voice is said below to stand.
+2. english.json: add its English in the same way ("<the new line, word for word>": "<its plain English>"), where the line has none yet.
 3. The chhaya's "shabd" is the word its happening comes on. Where it is given below as no longer said, give the word of the
    new line in fixes.json, under "lines": {{"<line number>": {{"shabd": "<a word the new line says>", "why": "reworded"}}}}, beside
    what is there already.
@@ -519,9 +519,17 @@ def own_voices(question: dict, work: Path, source: str = "") -> dict:
     return {"lines": sum(bool(voices.get(x)) for x in lines), "english": sum(bool(english.get(x)) for x in lines), "of": len(lines), "words": list(words)[:60]}
 
 
-def reworded(work: Path, question: dict) -> list:
-    """The lines a taken-back plan does not know: [{"n", "line", "english", "shabd"}], ``shabd`` the chhaya's word when the
-    line no longer says it."""
+def bina_awaaz_ki(work: Path, question: dict) -> list:
+    """The numbers of the lines that a taken-back plan has no voice for: the script's words changed after it."""
+    path = work / "voices.json"
+    voices = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return [n for n, x in enumerate(question.get("teacher_lines") or [], 1) if x.get("roman") and not voices.get(str(x["roman"]))]
+
+
+def reworded(work: Path, question: dict, naye: list | None = None) -> list:
+    """The lines a taken-back plan does not know: [{"n", "line", "english", "voice", "shabd"}], ``shabd`` the chhaya's word when the
+    line no longer says it. ``naye``: the lines that were new before code wrote the voices it can (``own_voices``): of these
+    the ones that still lack their voice, their English or their word; without it, every line that has no voice."""
     from bie.brain.chhaya_film import norm
 
     def read(name: str):
@@ -533,16 +541,18 @@ def reworded(work: Path, question: dict) -> list:
     out = []
     for n, x in enumerate(question.get("teacher_lines") or [], 1):
         line = str(x.get("roman") or "")
-        if not line or voices.get(line):
+        if not line or (voices.get(line) if naye is None else n not in naye):
             continue
         shabd = str((fixed.get(str(n)) or {}).get("shabd") or (rows.get(n) or {}).get("shabd") or "")
-        out.append({"n": n, "line": line, "english": str(english.get(line) or ""),
-                    "shabd": shabd if shabd and norm(shabd) not in norm(line) else ""})
+        row = {"n": n, "line": line, "english": str(english.get(line) or ""), "voice": bool(voices.get(line)),
+               "shabd": shabd if shabd and norm(shabd) not in norm(line) else ""}
+        if naye is None or not (row["voice"] and row["english"]) or row["shabd"]:
+            out.append(row)
     return out
 
 
 def new_words_task(work: Path, lines: list) -> str:
-    listed = "\n".join(f"- line {x['n']}: {x['line']}" + (f"\n  its English: {x['english']}" if x["english"] else "")
+    listed = "\n".join(f"- line {x['n']}: {x['line']}" + ("\n  its voice stands" if x.get("voice") else "") + (f"\n  its English: {x['english']}" if x["english"] else "")
                        + (f"\n  its shabd {x['shabd']!r} is no longer said" if x["shabd"] else "") for x in lines)
     return NEW_WORDS.format(work=work, listed=listed)
 
@@ -746,6 +756,26 @@ def take_back(source: str, work: Path) -> list:
     if "plan" in done and not (work / "film.json").exists():
         raise SystemExit("resume_from: the plan is marked done but its film.json is missing")
     return done
+
+
+def dusri_lines(work: Path, question: dict, mine: dict) -> dict:
+    """A run gone on from whose film had other lines than the script has now, when this run has a form of its own for them (11.6 part c: a script of 30 lines became 32, and the form of the 30 was laid over them, so that from line 10
+    on every line showed what belongs to another; rehearsal of 31 December 2026). {"number": {an old line's number: its new one}, "was": how many there were, "bina": the shots whose place has no picture there}; {} when the lines are the
+    same. The pictures that the old film's shots had go to the new shots of the same places (pictures.json)."""
+    import vm_claude_tags
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
+    old = [str(s.get("roman") or "") for shot in read("film.json").get("shots") or [] for s in shot.get("sentences") or []]
+    now = [str(x.get("roman") or "") for x in question.get("teacher_lines") or []]
+    if not old or old == now or "shots.json" not in mine:
+        return {}
+    pics, was = read("pictures.json"), read("shots.json") or []
+    at = {str(s.get("world")): (pics.get("shots") or {}).get(s.get("id")) for s in was if (pics.get("shots") or {}).get(s.get("id"))}
+    shots = json.loads(mine["shots.json"].decode("utf-8"))
+    if pics:
+        pics["shots"] = {s["id"]: at[str(s.get("world"))] for s in shots if str(s.get("world")) in at}
+        (work / "pictures.json").write_text(json.dumps(pics, ensure_ascii=False, indent=1), encoding="utf-8")
+    known = {str(s.get("world")) for s in was}
+    return {"number": vm_claude_tags.naye_ank(old, now)[0], "was": len(old), "bina": [s["id"] for s in shots if str(s.get("world")) not in known]}
 
 
 def not_ready(tools: dict) -> list:
@@ -1674,14 +1704,17 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if missing:                                      # before Claude starts: nothing of the plan is spent
             raise SystemExit("this machine cannot build and play the film: " + "; ".join(missing))
         if getattr(args, "resume_from", ""):
-            mine = {name: (work / name).read_bytes() for name in ("chhaya.json", "shots.json", "needs.json")
-                    if carried and (work / name).exists()}
+            mine = {name: (work / name).read_bytes() for name in ("chhaya.json", "shots.json", "needs.json", "dhaara.json")
+                    if chhaya_from and (work / name).exists()}
             done = take_back(args.resume_from, work)
-            for name, data in mine.items():              # the lines as they are said now, not as that run had them
+            moved = dusri_lines(work, question, mine) if mine and not carried and form == "code" else {}
+            for name, data in (mine if carried or moved else {}).items():              # the lines as they are said now, not as that run had them
                 (work / name).write_bytes(data)
-            if carried and (work / "fixes.json").exists():       # its fixes by the lines' new numbers
-                kept = json.loads((work / "fixes.json").read_text(encoding="utf-8"))
-                kept["lines"] = {str(carried["number"].get(int(k), k)) if str(k).strip().isdigit() else k: v
+            if moved:
+                summary["dusri_lines"] = {"was": moved["was"], "now": len(question.get("teacher_lines") or []), "without_picture": moved["bina"]}
+            if (carried or moved) and (work / "fixes.json").exists():       # its fixes by the lines' new numbers
+                kept, number = json.loads((work / "fixes.json").read_text(encoding="utf-8")), (carried or moved)["number"]
+                kept["lines"] = {str(number.get(int(k), k)) if str(k).strip().isdigit() else k: v
                                  for k, v in (kept.get("lines") or {}).items()}
                 (work / "fixes.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
             redo = [x.strip() for x in str(getattr(args, "redo", "") or "").split(",") if x.strip()]
@@ -1759,7 +1792,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             nonlocal session
             if brain == "codex":
                 return codex_step(name, task, images)
-            if not session and name != "plan" and not task.startswith(PLACE_FRESH[:40]):   # a run that goes on from
+            if not session and name not in ("plan", "new words") and not task.startswith(PLACE_FRESH[:40]):   # a run that goes on from (three lines' English need no planner's skill)
                 task = AGAIN_FRESH.format(**fill) + task                                        # an earlier one: a new session
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
             try:
@@ -1795,7 +1828,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 ghar = json.loads((work / "chitra-film.json").read_text(encoding="utf-8"))["worlds"]
         left = baaki_kaam(json.loads((work / "shots.json").read_text(encoding="utf-8")), ghar) if form == "code" and (work / "shots.json").exists() else {}
         if "plan" in done and form == "code" and brain == "claude" and not again:
-            new = reworded(work, question)               # the script's words changed after the plan (rule S-21)
+            naye = bina_awaaz_ki(work, question)         # the script's words changed after the plan (rule S-21)
+            if naye:
+                summary["own_voices"] = own_voices(question, work, chhaya_from)      # code says what it can of them; a writer is asked for the rest
+            new = reworded(work, question, naye)
             if new:
                 summary["reworded"] = {"lines": [x["n"] for x in new]}
                 step("new words", new_words_task(work, new))
