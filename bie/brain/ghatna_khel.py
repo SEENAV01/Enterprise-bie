@@ -1469,6 +1469,9 @@ def anu(khel: list) -> dict:
     kaun = {t: n for k in khel if k["duniya"] in ("sukshm", "khep", "ganana") for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
     names = set(kaun.values())
     mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
+    for t, m in [x for k in khel for x in ((k.get("khep") or {}).get("anu") or {}).items()]:      # a heading's own molecule, drawn from its structure (sucrose)
+        kaun[t] = m["id"]
+        mine[m["id"]] = {"tag": "", "parts": [q for q in m.get("parts") or kit["molecules"].get(m["id"], {}).get("parts") or [] if q[0] in "ab"]}
     used = set(kit["elements"]) if any(k["duniya"] == "anu" for k in khel) else {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())      # (a molecule seen close brings its own atoms: ``anu_manch``)
     return {"naam": kaun, "molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
 

@@ -769,6 +769,10 @@ class Kahani:
                 rows = [(kya, f, a0 + (a - rows[0][2]) * k, a0 + (b - rows[0][2]) * k) for kya, f, a, b in rows] if k > 1 else rows
                 self.likho(rows, ask["n"], i)
         else:
+            f, bane = way[-1][1], s + (ask.get("bane") or 0.0)
+            if ask.get("bane") and not saath and not baad and rows[-1][0] == "de" and not self.dhang[f] and bane > rows[-1][3] + 0.6:      # it is at its work from its own word on, and gives what it makes on the word that says so: the line does not stand still after a hurried turn
+                end = min(bane + DER, s + last["ant"] - 0.35)
+                rows[-1] = (*rows[-1][:3], end)
             self.likho(rows, ask["n"], i)
         run = self.chalao(self.khali + 0.2)
         then = ab(run)
