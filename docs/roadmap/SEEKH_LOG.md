@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 18:45 · Who says 75? A script's numbers and names asked for their witness (rule S-23)
+
+- **Problem:** a script is checked from the book's side (each item is taught). From the other side nobody asked: this line has a number, and what says so? Astra's task 28 named the gap ("ulti taraf se bhi").
+- **Baseline:** in BIE's own script of Chapter 11 (243 points, 3,490 spoken lines) each of the 264 numbers written in figures was changed, one at a time (one more, twice, or ten times as much). BIE's number, ledger, count, fact and science checks saw 6 of the 264 (2 %).
+- **Changed in BIE (`bie/brain/gawah.py`):** the writer already lists what each point rests on (its facts with the book item, what is outside the book, its terms, the points it recalls). Code asks each number for its witness there, and each name anywhere in the chapter or the script's facts. The writer's self-check shows what has none under "lines to look at again".
+- **Measured:** 228 of the 264 changed numbers are seen (86 %). On the unchanged script 9 lines of 3,490 are shown: "75 kilo" three times (no fact has it), 1850 for "the middle of the 19th century", Belgium, a first name, 7 as neutral pH, and two numbers of the chapter used at another place. The four passed scripts of 11.7.2 in the regression set: none. No AI, ₹0, under a second for the chapter.
+- **Limits:** a number said in words ("satrah lines") is not asked for. A wrong number that the point's own facts also have is not seen, and neither is a fact that is listed as outside the book and is wrong: that needs a second reader who knows the subject. Measured on one chapter of one subject; another subject's script comes when BIE writes one.
+
 ## 31 December 2026, 18:20 · Does a shortened line in BIE's notes still say the whole truth? (experiment, nothing changed)
 
 - **Question:** Astra's task 26 found that a line cut short for a page of notes can lose what makes it true ("only", "not", "usually", "about", "when"). Do BIE's notes do so, and can code see it?
