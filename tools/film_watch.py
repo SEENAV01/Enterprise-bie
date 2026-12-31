@@ -303,7 +303,8 @@ def check(page: Path, rec: dict) -> dict:
 
 
 def mp4(page: Path, rec: dict, report: dict, out: Path, name: str = "film.mp4") -> Path:
-    """The recording cut to the film, with its whole sound (voice, sounds, music), as out/<name> (film.mp4)."""
+    """The recording cut to the film, with its whole sound (voice, sounds, music), as out/<name> (film.mp4). A film that was
+    rendered frame by frame (``copy``) is encoded already and begins at its first frame: only the sound is laid on."""
     from bie.brain import film_sound
     data = film_data(page.read_text(encoding="utf-8"))
     clips = out / "clips"
@@ -343,8 +344,8 @@ def mp4(page: Path, rec: dict, report: dict, out: Path, name: str = "film.mp4") 
     clock = rec.get("clock") or {}
     video = clock["video"] if clock.get("used") else rec["video"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{report['film_start']:.3f}", "-i", video, "-i", str(sound),
-                    "-t", f"{report['seconds']:.2f}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                    "-t", f"{report['seconds']:.2f}", "-map", "0:v", "-map", "1:a", *(["-c:v", "copy"] if rec.get("copy") else ["-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "20", "-pix_fmt", "yuv420p"]), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
                     str(target)], check=True)
     return target
 
