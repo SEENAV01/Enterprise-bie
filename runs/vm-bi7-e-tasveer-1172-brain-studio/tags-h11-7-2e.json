@@ -1,0 +1,1608 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-7-2e",
+ "heading": "11.7.2",
+ "vastu_kosh": [
+  {
+   "naam": "RuBP",
+   "asli_shakal": "paanch carbon ki seedhi kadi, pehle aur paanchve carbon par phosphate; ginti mein paanch moti ki maala",
+   "rang": "teal",
+   "hilte_hisse": "CO₂ pakadta hai, toot kar PGA banta hai",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OP(=O)(O)OCC(=O)C(O)C(O)COP(=O)(O)O",
+   "sutra": "C5H12O11P2",
+   "id": "anu.rubp"
+  },
+  {
+   "naam": "CO₂",
+   "asli_shakal": "ek C, do taraf O, seedha molecule; ginti mein ek moti",
+   "rang": "dhoosar-safed",
+   "hilte_hisse": "hawa mein udta, judta hai",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.23 nm",
+   "smiles": "O=C=O",
+   "sutra": "CO2",
+   "id": "anu.carbon-dioxide"
+  },
+  {
+   "naam": "Chhe carbon ka molecule",
+   "asli_shakal": "chhe carbon ki kadi, beech mein COOH, do phosphate; kaanpta hua",
+   "rang": "chamakta safed-teal",
+   "hilte_hisse": "pal bhar chamakta, phir do tukdon mein toot-ta",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "OP(=O)(O)OCC(O)(C(=O)O)C(=O)C(O)COP(=O)(O)O",
+   "sutra": "C6H12O13P2",
+   "id": "anu.dutqdhzzjugpfv.chhe-carbon-ka-molecule"
+  },
+  {
+   "naam": "3-PGA",
+   "asli_shakal": "teen carbon, ek sire par COOH, teesre carbon par phosphate",
+   "rang": "aasmani",
+   "hilte_hisse": "phosphate judta, sira badalta",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "OC(=O)C(O)COP(=O)(O)O",
+   "sutra": "C3H7O7P",
+   "id": "anu.3-pga"
+  },
+  {
+   "naam": "Bisphosphoglycerate",
+   "asli_shakal": "3-PGA jisme ek aur phosphate COOH wale sire par laga",
+   "rang": "aasmani, do narangi tag",
+   "hilte_hisse": "NADPH se electron leta",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.8 nm",
+   "smiles": "O=C(OP(=O)(O)O)C(O)COP(=O)(O)O",
+   "sutra": "C3H8O10P2",
+   "id": "anu.1-3-bpga"
+  },
+  {
+   "naam": "Triose phosphate",
+   "asli_shakal": "teen carbon ki sugar, ek sire par CHO, doosre par phosphate",
+   "rang": "peela",
+   "hilte_hisse": "mud kar chakkar mein lautta ya bahar jaata",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=CC(O)COP(=O)(O)O",
+   "sutra": "C3H7O6P",
+   "id": "anu.g3p"
+  },
+  {
+   "naam": "Glyceric acid",
+   "asli_shakal": "teen carbon ka acid, ek sire par COOH, bina phosphate",
+   "rang": "halka aasmani",
+   "hilte_hisse": "nahi",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.6 nm",
+   "smiles": "OCC(O)C(=O)O",
+   "sutra": "C3H6O4",
+   "id": "anu.rbnpomfgqqghho"
+  },
+  {
+   "naam": "Oxaloacetic acid",
+   "asli_shakal": "chaar carbon, do sire par COOH",
+   "rang": "jaamuni",
+   "hilte_hisse": "nahi",
+   "duniya": "Do paudhe",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "OC(=O)CC(=O)C(=O)O",
+   "sutra": "C4H4O5",
+   "id": "anu.oxaloacetate"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "adenine, ribose, teen phosphate",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "ek phosphate deta hai",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H16N5O13P3",
+   "id": "anu.atp"
+  },
+  {
+   "naam": "ADP",
+   "asli_shakal": "adenine, ribose, do phosphate",
+   "rang": "halka sunehra",
+   "hilte_hisse": "thylakoid laut kar phir ATP banta",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H15N5O10P2",
+   "id": "anu.adp"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "bada molecule, nicotinamide sira electron aur H liye",
+   "rang": "gehra baingani",
+   "hilte_hisse": "electron aur H deta hai",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+   "sutra": "C21H30N7O17P3",
+   "id": "anu.nadph"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "wahi bada molecule, electron diye hue",
+   "rang": "halka baingani",
+   "hilte_hisse": "thylakoid laut kar phir NADPH banta",
+   "duniya": "Stroma ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+   "sutra": "C21H29N7O17P3",
+   "id": "anu.nadp-plus"
+  },
+  {
+   "naam": "Pᵢ",
+   "asli_shakal": "ek phosphate group (tag)",
+   "rang": "narangi",
+   "hilte_hisse": "judta, chhootta",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "OP(=O)(O)O",
+   "sutra": "H3PO4",
+   "id": "anu.phosphate"
+  },
+  {
+   "naam": "Glucose",
+   "asli_shakal": "chhe carbon ka chhalla; ginti mein chhe moti",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Moti ki ginti",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.9 nm",
+   "smiles": "OCC1OC(O)C(O)C(O)C1O",
+   "sutra": "C6H12O6",
+   "id": "anu.glucose"
+  },
+  {
+   "naam": "Sucrose",
+   "asli_shakal": "glucose aur fructose ke do chhalle jude",
+   "rang": "halka gulabi",
+   "hilte_hisse": "paudhe mein behta hai",
+   "duniya": "Paudha aur aaloo",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.1 nm",
+   "smiles": "OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O",
+   "sutra": "C12H22O11",
+   "id": "anu.sucrose"
+  },
+  {
+   "naam": "Starch",
+   "asli_shakal": "glucose ke chhallon ki lambi kadi; aaloo mein safed daane (yahan do glucose jitna tukda)",
+   "rang": "safed-dhoosar",
+   "hilte_hisse": "daane jama hote hain",
+   "duniya": "Paudha aur aaloo",
+   "scale": "anu",
+   "asli_naap": "daana lagbhag 10-100 µm",
+   "smiles": "OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O",
+   "sutra": "C12H22O11",
+   "id": "anu.starch"
+  },
+  {
+   "naam": "O₂",
+   "asli_shakal": "do O ka molecule",
+   "rang": "laal",
+   "hilte_hisse": "RuBisCO ki jeb tak aata",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.12 nm",
+   "smiles": "O=O",
+   "sutra": "O2",
+   "id": "anu.oxygen"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "H₂O: ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "CO₂ ke saath aata",
+   "duniya": "Figure 11.8 ka chakkar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O",
+   "sutra": "H2O",
+   "id": "anu.water"
+  },
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola e⁻",
+   "rang": "neela",
+   "hilte_hisse": "raaste par chalta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa",
+   "id": "kan.electron"
+  },
+  {
+   "naam": "Carbon moti",
+   "asli_shakal": "ek carbon ka gol moti (ginti ke liye)",
+   "rang": "kaala; CO₂ se aaya moti dhoosar-safed ghere mein",
+   "hilte_hisse": "maala mein judta, khulta, ginta",
+   "duniya": "Moti ki ginti",
+   "scale": "abstract",
+   "asli_naap": "nahi (ginti ka nishaan)",
+   "id": "abstract.carbon-moti"
+  },
+  {
+   "naam": "Carboxyl group",
+   "asli_shakal": "COOH tag molecule ke sire par",
+   "rang": "laal-safed",
+   "hilte_hisse": "chamakta, sugar sire mein badalta",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.2 nm",
+   "id": "anu.carboxyl-group"
+  },
+  {
+   "naam": "RuBisCO",
+   "asli_shakal": "bada protein complex, 8 bade aur 8 chhote hisse, beech mein jeb",
+   "rang": "gehra hara",
+   "hilte_hisse": "jeb RuBP aur CO₂ ko pakadti hai",
+   "duniya": "RuBisCO paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 11 nm",
+   "id": "anu.rubisco"
+  },
+  {
+   "naam": "Chakkar ka teer",
+   "asli_shakal": "gol teer ghadi ki disha mein, teen hisson mein",
+   "rang": "hara (carboxylation), aasmani (reduction), teal (regeneration)",
+   "hilte_hisse": "ghoomta hai, rukta hai",
+   "duniya": "Stroma ka chakkar",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chakkar-ka-teer"
+  },
+  {
+   "naam": "Chloroplast",
+   "asli_shakal": "lens jaisa organelle, do jhilli, andar thylakoid ke dher",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm",
+   "id": "koshika.chloroplast"
+  },
+  {
+   "naam": "Thylakoid",
+   "asli_shakal": "chapti hari thailiyon ke dher (grana)",
+   "rang": "gehra hara",
+   "hilte_hisse": "ATP, NADPH chhodte hain",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "thaili lagbhag 0.5 µm chaudi",
+   "id": "koshika.thylakoid"
+  },
+  {
+   "naam": "Stroma ka ras",
+   "asli_shakal": "thylakoid ke chaaron taraf gaadha ras",
+   "rang": "halka hara-peela",
+   "hilte_hisse": "roshan hota",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "chloroplast bhar",
+   "id": "koshika.stroma-ka-ras"
+  },
+  {
+   "naam": "Roshni",
+   "asli_shakal": "upar se aati kiran",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "abstract",
+   "asli_naap": "nahi (kiran)",
+   "id": "abstract.roshni"
+  },
+  {
+   "naam": "Patti",
+   "asli_shakal": "hari patti, stomata ke chhed",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Hari patti",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "sharir.patti"
+  },
+  {
+   "naam": "Melvin Calvin",
+   "asli_shakal": "asli chehra (photo, licence ke saath)",
+   "rang": "photo ke rang",
+   "hilte_hisse": "sir hilta, board par likhte",
+   "duniya": "Calvin ki prayogshala",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.melvin-calvin"
+  },
+  {
+   "naam": "Calvin ke saathi",
+   "asli_shakal": "1950 ke lab coat wale vaigyanik",
+   "rang": "safed coat",
+   "hilte_hisse": "kaam karte, board dekhte",
+   "duniya": "Calvin ki prayogshala",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.calvin-ke-saathi"
+  },
+  {
+   "naam": "Algae ki nali",
+   "asli_shakal": "kaanch ki chapti nali mein hari algae",
+   "rang": "kaanch, hara",
+   "hilte_hisse": "andar chamakta CO₂ jaata",
+   "duniya": "Calvin ki prayogshala",
+   "scale": "lab",
+   "asli_naap": "lagbhag 20 cm",
+   "id": "abstract.algae-ki-nali"
+  },
+  {
+   "naam": "Nobel medal",
+   "asli_shakal": "gol sone ka medal",
+   "rang": "sona",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Nobel samaroh",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6.6 cm",
+   "id": "roz.nobel-medal"
+  },
+  {
+   "naam": "Dukaandar",
+   "asli_shakal": "kirana dukaan ka dukaandar",
+   "rang": "kurta-safed",
+   "hilte_hisse": "paise rakhta, nikaalta",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.dukaandar"
+  },
+  {
+   "naam": "Thaili",
+   "asli_shakal": "kapde ki paison ki thaili",
+   "rang": "bhoori",
+   "hilte_hisse": "bharti, khaali hoti",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 20 cm",
+   "id": "roz.thaili"
+  },
+  {
+   "naam": "Poonji ke sikke",
+   "asli_shakal": "sikkon ka dher",
+   "rang": "teal ghera (RuBP jaisa)",
+   "hilte_hisse": "thaili se nikalte, laut-te",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "sikka lagbhag 2.5 cm",
+   "id": "roz.poonji-ke-sikke"
+  },
+  {
+   "naam": "Kamaai ke sikke",
+   "asli_shakal": "chhota sikkon ka dher",
+   "rang": "peela ghera (sugar jaisa)",
+   "hilte_hisse": "ghar jaate",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "sikka lagbhag 2.5 cm",
+   "id": "roz.kamaai-ke-sikke"
+  },
+  {
+   "naam": "Naya rupaya",
+   "asli_shakal": "grahak ke haath se aata ek sikka",
+   "rang": "dhoosar-safed ghera (CO₂ jaisa)",
+   "hilte_hisse": "galle mein aata",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2.5 cm",
+   "id": "roz.naya-rupaya"
+  },
+  {
+   "naam": "Dukaan ka bill",
+   "asli_shakal": "bijli aur mazdoori ka kaagaz",
+   "rang": "safed kaagaz",
+   "hilte_hisse": "chukta hota",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "A5 kaagaz",
+   "id": "roz.dukaan-ka-bill"
+  },
+  {
+   "naam": "Shutter",
+   "asli_shakal": "dukaan ka lohe ka shutter",
+   "rang": "dhoosar",
+   "hilte_hisse": "khulta, band rehta",
+   "duniya": "Dukaan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2.5 m",
+   "id": "roz.shutter"
+  },
+  {
+   "naam": "C₃ paudha",
+   "asli_shakal": "gehun ka paudha",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Do paudhe",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 1 m",
+   "id": "sharir.c3-paudha"
+  },
+  {
+   "naam": "C₄ paudha",
+   "asli_shakal": "makka ka paudha",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Do paudhe",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 2 m",
+   "id": "sharir.c4-paudha"
+  },
+  {
+   "naam": "Galat soch",
+   "asli_shakal": "soch ke badal mein dhundhla chitra",
+   "rang": "dhoosar",
+   "hilte_hisse": "toot jaata",
+   "duniya": "Do paudhe",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.galat-soch"
+  },
+  {
+   "naam": "Sawaal ka nishaan",
+   "asli_shakal": "bada ?",
+   "rang": "safed",
+   "hilte_hisse": "chamakta",
+   "duniya": "Stroma ka chakkar",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.sawaal-ka-nishaan"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "chhoti stopwatch",
+   "rang": "safed-kaali",
+   "hilte_hisse": "sui chalti",
+   "duniya": "Moti ki ginti",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Ganna",
+   "asli_shakal": "ganne ki danda, kata sira, ras",
+   "rang": "hara-peela",
+   "hilte_hisse": "ras nikalta",
+   "duniya": "Rasoi aur khet",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2-3 m",
+   "id": "roz.ganna"
+  },
+  {
+   "naam": "Cheeni ki katori",
+   "asli_shakal": "steel ki katori mein cheeni",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Rasoi aur khet",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.cheeni-ki-katori"
+  },
+  {
+   "naam": "Aaloo",
+   "asli_shakal": "mitti ke neeche jad se jude aaloo, ek kata hua",
+   "rang": "bhoora chhilka, peela-safed andar",
+   "hilte_hisse": "andar starch ke daane bharte",
+   "duniya": "Paudha aur aaloo",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 6-8 cm",
+   "id": "sharir.aaloo"
+  },
+  {
+   "naam": "Chawal",
+   "asli_shakal": "katori mein chawal",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Rasoi aur khet",
+   "scale": "roz",
+   "asli_naap": "daana lagbhag 6 mm",
+   "id": "roz.chawal"
+  },
+  {
+   "naam": "Aata",
+   "asli_shakal": "parat mein gehun ka aata",
+   "rang": "halka bhoora-safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Rasoi aur khet",
+   "scale": "roz",
+   "asli_naap": "parat lagbhag 30 cm",
+   "id": "roz.aata"
+  },
+  {
+   "naam": "Tube",
+   "asli_shakal": "patti ke ek hisse par chadhi kaanch ki tube, andar CO₂ sokhne wali cheez",
+   "rang": "kaanch",
+   "hilte_hisse": "nahi",
+   "duniya": "Iodine wala prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "abstract.tube"
+  },
+  {
+   "naam": "Iodine wali patti",
+   "asli_shakal": "iodine mein dubi patti",
+   "rang": "tube wala hissa bhoora, baaki neela-kaala",
+   "hilte_hisse": "rang badalta",
+   "duniya": "Iodine wala prayog",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 8 cm",
+   "id": "sharir.iodine-wali-patti"
+  },
+  {
+   "naam": "Tarazu",
+   "asli_shakal": "do palde wala tarazu",
+   "rang": "peetal",
+   "hilte_hisse": "palda jhukta, barabar hota",
+   "duniya": "Tarazu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 40 cm",
+   "id": "roz.tarazu"
+  },
+  {
+   "naam": "Dhalaan",
+   "asli_shakal": "chikni dhalaan, neeche CO₂",
+   "rang": "bhoori",
+   "hilte_hisse": "nahi",
+   "duniya": "Dhalaan",
+   "scale": "roz",
+   "asli_naap": "kuch metre",
+   "id": "roz.dhalaan"
+  },
+  {
+   "naam": "Bill ki parchi",
+   "asli_shakal": "har CO₂ ke kharche ka board",
+   "rang": "safed, sunehra ATP, baingani NADPH",
+   "hilte_hisse": "pankti-dar-pankti likhi jaati",
+   "duniya": "Bill ki parchi",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.bill-ki-parchi"
+  },
+  {
+   "naam": "Glucose ka board",
+   "asli_shakal": "ek glucose ke kharche ka board",
+   "rang": "safed",
+   "hilte_hisse": "pankti likhi jaati, galat kati",
+   "duniya": "Glucose ka hisaab",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.glucose-ka-board"
+  },
+  {
+   "naam": "In-Out table",
+   "asli_shakal": "do khaane ki table In | Out",
+   "rang": "safed",
+   "hilte_hisse": "row baari-baari bharti",
+   "duniya": "In-Out table",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.in-out-table"
+  },
+  {
+   "naam": "Atmosphere",
+   "asli_shakal": "a box with a word and a line under it (one of three kinds, a term and its meaning)",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Figure 11.8 ka chakkar",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.atmosphere"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Moti ki ginti",
+   "scale": "anu",
+   "jagahen": [
+    "RuBP ki maala",
+    "CO₂ ka moti",
+    "PGA ki jagah",
+    "triose phosphate ki jagah",
+    "wapas ka dabba",
+    "bahar ka dabba"
+   ],
+   "cheezon_ki_jagah": "Baayein RuBP ki maalaayein, upar se CO₂ ke moti aate; beech mein PGA aur triose phosphate; daayein upar wapas ka dabba, daayein neeche bahar ka dabba; neeche counter.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hari patti",
+   "scale": "sharir",
+   "jagahen": [
+    "hawa",
+    "patti",
+    "patti ke andar"
+   ],
+   "cheezon_ki_jagah": "Dhoop mein hari patti, upar hawa se CO₂ ke teer patti ke chhedon tak.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "hawa se CO₂ patti mein aata rahe"
+  },
+  {
+   "naam": "Stroma ka chakkar",
+   "scale": "anu",
+   "jagahen": [
+    "RuBP ka station",
+    "carboxylation",
+    "reduction",
+    "regeneration",
+    "bahar ka raasta",
+    "bahar se aane ka raasta",
+    "stroma"
+   ],
+   "cheezon_ki_jagah": "Stroma mein gol chakkar: upar RuBP ka station, daayein carboxylation, neeche reduction, baayein regeneration; upar se CO₂ aane ka raasta, neeche bahar ka raasta.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "chakkar ka teer ghadi ki disha mein ghoomta rahe, jab tak line use rokne ko na kahe"
+  },
+  {
+   "naam": "Calvin ki prayogshala",
+   "scale": "lab",
+   "jagahen": [
+    "mez",
+    "algae ki nali",
+    "board"
+   ],
+   "cheezon_ki_jagah": "1950 ki prayogshala ki photo: beech mez par algae ki nali, peeche board, Calvin aur saathi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Nobel samaroh",
+   "scale": "roz",
+   "jagahen": [
+    "manch",
+    "darshak"
+   ],
+   "cheezon_ki_jagah": "Samaroh ki photo: manch par Calvin medal lete, saamne darshak.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Dukaan",
+   "scale": "roz",
+   "jagahen": [
+    "grahak",
+    "galla",
+    "thaili",
+    "maal ka khaana",
+    "ghar",
+    "shutter"
+   ],
+   "cheezon_ki_jagah": "Kirana dukaan saamne se: beech dukaandar aur galla, baayein thaili, peeche maal ke khaane, daayein ghar ka raasta, upar shutter.",
+   "misaal_ka_mel": "poonji = RuBP; naya rupaya = CO₂; kamaai = bahar jaati sugar (triose phosphate); bijli-mazdoori ka bill = ATP aur NADPH",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Chloroplast",
+   "scale": "koshika",
+   "jagahen": [
+    "bahari jhilli",
+    "thylakoid",
+    "stroma"
+   ],
+   "cheezon_ki_jagah": "Aadha kata chloroplast: andar thylakoid ke dher, chaaron taraf stroma.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Do paudhe",
+   "scale": "sharir",
+   "jagahen": [
+    "C₃ paudha",
+    "C₄ paudha",
+    "Calvin chakkar"
+   ],
+   "cheezon_ki_jagah": "Baayein gehun (C₃), daayein makka (C₄), beech neeche ek gol Calvin chakkar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "RuBisCO paas se",
+   "scale": "anu",
+   "jagahen": [
+    "RuBisCO ki jeb",
+    "stroma",
+    "RuBP"
+   ],
+   "cheezon_ki_jagah": "Beech mein RuBisCO ka bada protein, uski jeb saamne; baayein se RuBP, upar se CO₂ (aur O₂) aate.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Molecule paas se",
+   "scale": "anu",
+   "jagahen": [
+    "pehla carbon",
+    "teesra carbon",
+    "paanchva carbon",
+    "COOH sira",
+    "phosphate"
+   ],
+   "cheezon_ki_jagah": "Ek molecule bada, carbon baayein se daayein gine hue, upar uske naam ke tukde.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Reduction ka bill",
+   "scale": "abstract",
+   "jagahen": [
+    "board"
+   ],
+   "cheezon_ki_jagah": "Board par pankti-dar-pankti hisaab.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Thylakoid membrane",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "thylakoid membrane",
+    "lumen (neeche)",
+    "PS II",
+    "primary acceptor",
+    "electron kadi",
+    "PS I",
+    "NADP⁺"
+   ],
+   "cheezon_ki_jagah": "Membrane bagal se: upar stroma, neeche lumen; baayein PS II, beech kadi, daayein PS I aur NADP⁺.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Figure 11.8 ka chakkar",
+   "scale": "abstract",
+   "jagahen": [
+    "Atmosphere",
+    "Carboxylation",
+    "Ribulose-1,5-bisphosphate",
+    "3-phosphoglycerate",
+    "Reduction",
+    "Triose phosphate",
+    "Sucrose, starch",
+    "Regeneration",
+    "bahar ka teer"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna figure (kitab ke Figure 11.8 se): upar Atmosphere, gol chakkar ghadi ki disha mein, neeche Sucrose, starch.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Paudha aur aaloo",
+   "scale": "sharir",
+   "jagahen": [
+    "patti",
+    "tana",
+    "jad",
+    "aaloo (mitti ke neeche)"
+   ],
+   "cheezon_ki_jagah": "Aaloo ka paudha cutaway: upar patti dhoop mein, beech tana, mitti ke neeche jad aur aaloo.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "patti se sucrose tane ke raaste neeche behti rahe (lines 31-36)"
+  },
+  {
+   "naam": "Rasoi aur khet",
+   "scale": "roz",
+   "jagahen": [
+    "khet",
+    "rasoi"
+   ],
+   "cheezon_ki_jagah": "Baayein ganne ka khet, daayein rasoi ki mez: cheeni, chawal, aata.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Iodine wala prayog",
+   "scale": "lab",
+   "jagahen": [
+    "tube ke andar ka hissa",
+    "bahar ka hissa"
+   ],
+   "cheezon_ki_jagah": "Patti par tube chadhi; phir wahi patti iodine ke baad.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Dhalaan",
+   "scale": "roz",
+   "jagahen": [
+    "dhalaan ke upar",
+    "dhalaan ke neeche CO₂"
+   ],
+   "cheezon_ki_jagah": "Dhalaan bagal se: upar RuBP ki maala, neeche CO₂.",
+   "misaal_ka_mel": "dhalaan ke upar = ATP se bhara RuBP; ludhakna = bina kharche CO₂ se judna",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Tarazu",
+   "scale": "roz",
+   "jagahen": [
+    "ATP ka palda",
+    "NADPH ka palda"
+   ],
+   "cheezon_ki_jagah": "Beech tarazu: baayein ATP ka palda, daayein NADPH ka.",
+   "misaal_ka_mel": "palde = chakkar ki maang; gol raaste ka ATP = palda barabar karne wala vajan",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Bill ki parchi",
+   "scale": "abstract",
+   "jagahen": [
+    "board"
+   ],
+   "cheezon_ki_jagah": "Board par teen panktiyan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Glucose ka hisaab",
+   "scale": "abstract",
+   "jagahen": [
+    "board"
+   ],
+   "cheezon_ki_jagah": "Board par guna ke panktiyan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "In-Out table",
+   "scale": "abstract",
+   "jagahen": [
+    "In",
+    "Out"
+   ],
+   "cheezon_ki_jagah": "Do khaane ki table.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "ATP"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "energy lagti",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "carboxylation hisse par ATP ka khaali khaana aur ?; ruk"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "jawab",
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "ATP"
+   ],
+   "kriya": "dikhna",
+   "shabd": "koi energy nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "carboxylation par label: na ATP, na NADPH ✕"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "RuBP"
+   ],
+   "kriya": "chamakna",
+   "shabd": "pehle se bhari",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "RuBP ke andar regeneration se aayi energy chamke"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "misaal",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Dhalaan",
+   "cheezein": [
+    "RuBP",
+    "RuBisCO"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "dhalaan se neeche",
+   "raasta": "dhalaan ke upar → dhalaan ke neeche CO₂",
+   "badlaav": "",
+   "dekhna": "RuBP ki maala dhalaan se ludhak kar CO₂ tak; neeche RuBisCO, ludhakna tez ho"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "ATP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "reduction mein",
+   "raasta": "stroma → reduction",
+   "badlaav": "",
+   "dekhna": "ATP aur NADPH reduction par; ATP regeneration par"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Dukaan",
+   "cheezein": [
+    "Naya rupaya",
+    "Dukaan ka bill"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "naya paisa",
+   "raasta": "grahak → galla",
+   "badlaav": "",
+   "dekhna": "rupaya galle mein, koi bill nahi; maal aur thaili ke paas bill"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "ginti",
+   "duniya": "Bill ki parchi",
+   "cheezein": [
+    "Bill ki parchi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "3 ATP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehli pankti; doosri pankti; kul ki pankti"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "non-cyclic",
+   "raasta": "PS II → electron kadi → PS I → NADP⁺",
+   "badlaav": "",
+   "dekhna": "electron seedhe raaste NADP⁺ tak; ATP aur NADPH dono bane"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "chakkar",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "cyclic",
+   "raasta": "PS I → electron kadi → PS I",
+   "badlaav": "",
+   "dekhna": "electron PS I se ghoom kar wahin laute; sirf ATP bane"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Tarazu",
+   "cheezein": [
+    "Tarazu"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "zyada maang",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ATP ka palda bhaari jhuka; beech mein ?; ruk"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Tarazu",
+   "cheezein": [
+    "ATP",
+    "NADPH"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "cyclic phosphorylation",
+   "raasta": "ATP ka palda → NADPH ka palda",
+   "badlaav": "",
+   "dekhna": "gol raaste ka ATP NADPH ke palde mein aaye, tarazu barabar; NADPH ki ginti wahi"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "tulna",
+   "duniya": "Tarazu",
+   "cheezein": [
+    "ATP",
+    "Tarazu"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "sirf seedha raasta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ATP aur NADPH ek saath badhein, ATP ka palda adhoora; tarazu tirchha hi rahe"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "yaad",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "cyclic photophosphorylation",
+   "raasta": "PS I → electron kadi → PS I",
+   "badlaav": "",
+   "dekhna": "gol raasta phir chale, label: cyclic photophosphorylation"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ginti",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "Chakkar ka teer"
+   ],
+   "kriya": "ginna",
+   "shabd": "6 turns",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chakkar ghoome, counter badhe"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ginti",
+   "duniya": "Glucose ka hisaab",
+   "cheezein": [
+    "Glucose ka board",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kitne ATP aur kitne NADPH",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "board khaali, sawaal ka dabba; ghadi chale"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ginti",
+   "duniya": "Glucose ka hisaab",
+   "cheezein": [
+    "Glucose ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "chhe se guna",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "board par guna ka chinh, khaali jagah"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "ginti",
+   "duniya": "Glucose ka hisaab",
+   "cheezein": [
+    "Glucose ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "6 × 3 = 18 ATP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehli pankti likhi jaaye"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "ginti",
+   "duniya": "Glucose ka hisaab",
+   "cheezein": [
+    "Glucose ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "6 × 2 = 12 NADPH",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "doosri pankti"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "galatfahmi"
+   ],
+   "shape": "ginti",
+   "duniya": "Glucose ka hisaab",
+   "cheezein": [
+    "Glucose ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "regeneration ke 6 ATP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "halki soch-style mein 12 ATP likha jaaye; 12 ATP par laal ✕, phir 12 + 6 = 18 ATP"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "daava",
+    "galatfahmi"
+   ],
+   "shape": "ginti",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "Glucose"
+   ],
+   "kriya": "mitna",
+   "shabd": "chhe glucose nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chhe glucose ki soch ✕ se toote; chhe ghumaav ke aakhir mein ek glucose"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "tulna",
+   "duniya": "In-Out table",
+   "cheezein": [
+    "In-Out table"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kya andar jaata",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khaali table: In | Out"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "In-Out table",
+   "cheezein": [
+    "In-Out table"
+   ],
+   "kriya": "chamakna",
+   "shabd": "chhe CO₂",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehli row bhare"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "In-Out table",
+   "cheezein": [
+    "In-Out table"
+   ],
+   "kriya": "chamakna",
+   "shabd": "18 ATP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "doosri row"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "In-Out table",
+   "cheezein": [
+    "In-Out table"
+   ],
+   "kriya": "chamakna",
+   "shabd": "12 NADPH",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teesri row"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "ATP",
+    "NADPH",
+    "ADP",
+    "NADP⁺"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "kharch hokar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ATP aur NADPH ADP aur NADP⁺ ban jaayein",
+   "hisaab": {
+    "pehle": {
+     "ATP": 1,
+     "NADPH": 1
+    },
+    "baad": {
+     "ADP": 1,
+     "NADP⁺": 1
+    }
+   }
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "chakkar",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "ADP",
+    "Roshni",
+    "NADP⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "thylakoid mein laut kar",
+   "raasta": "stroma (upar) → thylakoid membrane",
+   "badlaav": "",
+   "dekhna": "ADP aur NADP⁺ thylakoid ki or; roshni gire, phir ATP aur NADPH bane"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "In-Out table",
+   "cheezein": [
+    "In-Out table"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "RuBP kahin nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "table mein RuBP ki row dhundhi par nahi; ?"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "chakkar",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "RuBP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "utna hi chakkar mein wapas",
+   "raasta": "regeneration → RuBP ka station",
+   "badlaav": "",
+   "dekhna": "ek RuBP carboxylation par jaaye, ek regeneration se laute"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Dukaan",
+   "cheezein": [
+    "Dukaan ka bill"
+   ],
+   "kriya": "dikhna",
+   "shabd": "poonji nahi likhi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khaate mein sirf kamaai aur kharcha; poonji ki pankti nahi"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "chakkar",
+   "duniya": "Figure 11.8 ka chakkar",
+   "cheezein": [
+    "Chakkar ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "poora chakkar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "poora gol figure"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "badlaav",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "CO₂",
+    "RuBP",
+    "RuBisCO",
+    "3-PGA"
+   ],
+   "kriya": "judna",
+   "shabd": "RuBP par CO₂ jodta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "RuBisCO par RuBP aur CO₂ jud kar do 3-PGA",
+   "hisaab": {
+    "pehle": {
+     "RuBP": 1,
+     "CO₂": 1
+    },
+    "baad": {
+     "3-PGA": 2
+    }
+   }
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "badlaav",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "3-PGA",
+    "ATP",
+    "NADPH"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "ATP aur NADPH ke kharche se",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "3-PGA triose phosphate bane",
+   "hisaab": {
+    "pehle": {
+     "3-PGA": 1,
+     "ATP": 1,
+     "NADPH": 1
+    },
+    "baad": {
+     "Triose phosphate": 1,
+     "ADP": 1,
+     "NADP⁺": 1
+    }
+   }
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "badlaav",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "Triose phosphate",
+    "ATP"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "wapas RuBP",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zyadatar triose ek ATP ke saath RuBP bane",
+   "hisaab": {
+    "pehle": {
+     "Triose phosphate": 5,
+     "ATP": 3
+    },
+    "baad": {
+     "RuBP": 3,
+     "ADP": 3
+    }
+   }
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "Triose phosphate",
+    "Sucrose",
+    "Starch"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "har teen CO₂ par",
+   "raasta": "reduction → bahar ka raasta",
+   "badlaav": "",
+   "dekhna": "ek triose bahar; bahar sucrose aur starch"
+  },
+  {
+   "n": 35,
+   "kaam": [
+    "yaad",
+    "hisaab"
+   ],
+   "shape": "ginti",
+   "duniya": "Bill ki parchi",
+   "cheezein": [
+    "Bill ki parchi",
+    "Glucose ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "18 ATP aur 12 NADPH",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "kul pankti chamke; dono panktiyan saath: 18 ATP aur 12 NADPH"
+  },
+  {
+   "n": 36,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "chakkar",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "RuBP",
+    "Sawaal ka nishaan"
+   ],
+   "kriya": "mitna",
+   "shabd": "ek RuBP kharch",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ek RuBP mite; shuru wala ? laute"
+  },
+  {
+   "n": 37,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "chakkar",
+   "duniya": "Stroma ka chakkar",
+   "cheezein": [
+    "RuBP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "teesre kadam mein wapas",
+   "raasta": "regeneration → RuBP ka station",
+   "badlaav": "",
+   "dekhna": "RuBP carboxylation par; regeneration se RuBP laute"
+  },
+  {
+   "n": 38,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "chakkar",
+   "duniya": "Dukaan",
+   "cheezein": [
+    "Poonji ke sikke",
+    "Kamaai ke sikke"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "wapas thaili mein",
+   "raasta": "galla → thaili",
+   "badlaav": "",
+   "dekhna": "shaam ko poonji thaili mein; kamaai ghar"
+  },
+  {
+   "n": 39,
+   "kaam": [
+    "yaad",
+    "daava"
+   ],
+   "shape": "varg",
+   "duniya": "Do paudhe",
+   "cheezein": [
+    "CO₂",
+    "C₃ paudha",
+    "C₄ paudha"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "C₃ ho ya C₄",
+   "raasta": "C₃ paudha → Calvin chakkar; C₄ paudha → Calvin chakkar",
+   "badlaav": "",
+   "dekhna": "dono paudhon se teer isi chakkar tak"
+  },
+  {
+   "n": 40,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Do paudhe",
+   "cheezein": [
+    "C₄ paudha"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "alag kis baat mein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "C₄ par ? chamke"
+  },
+  {
+   "n": 41,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Do paudhe",
+   "cheezein": [
+    "C₄ paudha"
+   ],
+   "kriya": "dikhna",
+   "shabd": "aage hum dekhenge",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "camera bahar, C₄ par ? khula rahe"
+  }
+ ]
+}
