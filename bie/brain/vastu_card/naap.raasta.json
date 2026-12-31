@@ -80,6 +80,27 @@
    "type": "color",
    "default": "#ff9d3b",
    "kya": "the colour of its second part"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "r_se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the part of it that glows, from this moment"
+  },
+  "r_tak": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "and up to this one; not over r_se: the whole of it glows"
   }
  },
  "hisaab": {
@@ -90,6 +111,20 @@
   "b": "(se + e) / 2"
  },
  "banao": [
+  {
+   "kab": "rekha * roshan",
+   "curve": {
+    "i": "u",
+    "se": "agar(r_tak > r_se, max(se, r_se), se)",
+    "tak": "agar(r_tak > r_se, max(max(se, r_se), min(e, r_tak)), e)",
+    "n": 120,
+    "x": "agar(rk > 0, agar(kh, 5 + alag * bagal(u), X(ty(u))), X(tx(u)))",
+    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - alag * bagal(u)), Y(ty(u)))"
+   },
+   "mota": 1.7,
+   "rang": "gold",
+   "op": 0.32
+  },
   {
    "kab": "rekha * (1 - thos)",
    "curve": {
@@ -193,5 +228,9 @@
    "agar(rk > 0, agar(kh, 5 + alag * bagal(e), X(ty(e))), X(tx(e)))",
    "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - alag * bagal(e)), Y(ty(e)))"
   ]
- }
+ },
+ "jagah_par": [
+  "agar(rk > 0, agar(kh, 5 + alag * bagal(p), X(ty(p))), X(tx(p)))",
+  "agar(rk > 0, agar(kh, V(ty(p)), 0 - 4 - alag * bagal(p)), Y(ty(p)))"
+ ]
 }

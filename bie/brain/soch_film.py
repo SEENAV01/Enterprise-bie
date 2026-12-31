@@ -534,6 +534,8 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 unit = (re.findall(r"\(([^)]*)\)", str(on["maan"].get("naam") or "")) or [""])[-1]
                 long = float(on["maan"].get("chaudai") or KHADI_LAMBI)
                 its = next((x["naam"] for x in out if x.get("par") == par and x["card"] in ("naap.bindu", "naap.gaadi") and one.get("gati") and owners.get(x["naam"]) == one["gati"]), "")
+                movers = [x["naam"] for x in out if x.get("par") == par and x["card"] in ("naap.bindu", "naap.gaadi") and owners.get(x["naam"])]
+                its = its or (movers[0] if len(movers) == 1 and one.get("gati") else "")      # of a car told with another of its runs: the arrow is still that car's, it stood in the middle of the road (2.4 a line 26)
                 part = lambda v: f"({v} - {{{par}.se}}) / ({{{par}.tak}} - {{{par}.se}}) * {{{par}.chaudai}}"
                 spot_ = lambda v: ("hat_y", f"clamp({{{par}.chaudai}} / 2 - {part(v)}, -59, 59)") if up else ("hat_x", f"{part(v)} - {{{par}.chaudai}} / 2")
                 tail = float(str(one["kahan"]).replace("−", "-")) if re.fullmatch(r"[-−]?\d+(?:\.\d+)?", str(one.get("kahan", ""))) else None

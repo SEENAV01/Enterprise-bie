@@ -15,6 +15,7 @@ from tests.test_taar import OnTheScreen  # noqa: E402
 GHATNE = {"naam": "Gend ka a teer", "card": "naap.teer", "par": LINE["naam"], "maan": {"naam": "a", "ikai": "m/s²", "maan": -10}}
 JAATE = {"naam": "Jaate hue ka nishaan", "card": "naap.nishan", "par": LINE["naam"], "maan": {"maan": 25, "naam": "jaate hue"}}
 AATE = {"naam": "Aate hue ka nishaan", "card": "naap.nishan", "par": LINE["naam"], "maan": {"maan": 25, "naam": "aate hue"}}
+GHADI = {"naam": "Gend ki ghadi", "card": "naap.ghadi", "maan": {}}
 OWN = dict(KIS, **{"Gend ka a teer": "ball", "Jaate hue ka nishaan": "ball", "Aate hue ka nishaan": "ball"})
 
 
@@ -158,6 +159,34 @@ class OnTheFilm(unittest.TestCase):
         self.assertTrue(there(after, "Gend ka raasta"))
         self.assertAlmostEqual(float(after["Gend ka raasta"]["maan"]["tak"]), 2)                # as far as the ball has come
         self.assertFalse(there(go("gend upar chale, raasta abhi na dikhe"), "Gend ka raasta"))
+
+    def test_it_goes_on_from_where_it_is(self):
+        """"Woh 25 m girne mein 1 second aur": the ball was at the roof's height on its way down; it was thrown up again from the roof, and five seconds went by over the words "one second more" (2.4 h line 8)."""
+        rows = [("Gend phir A par aati hai", pal("phir A", "Laal gend", "aana-jaana", "gend B se neeche A ki oonchai tak aaye", "A ki oonchai", "B (upar)")),
+                ("Wahan se zameen tak ek second aur", pal("zameen tak", "Laal gend", "aana-jaana", "gend A ki oonchai se zameen tak gire", "C (zameen)", "A ki oonchai"))]
+        lines, _, after = film(rows, [KHADI, MARK, UPAR, NEECHE, GEND, RAASTA], OWN)
+        self.assertAlmostEqual(float(after[1]["Laal gend"]["maan"]["kshan"]), 4)
+        self.assertEqual([e["maan"]["kshan"] for e in lines["2"] if e.get("badlo") == "Laal gend" and "kshan" in e["maan"]], [5])
+
+    def test_the_number_that_is_wrong_is_crossed_and_not_the_clock_that_is_right(self):
+        rows = [("Kul 5 s lage, 4 nahi", pal("5 s", "Gend ki ghadi", seen="ghadi 5 s par", tak="5 s"), pal("4 nahi", "Gend ki ghadi", "bas dikhana", "4 s ke nishaan par ✕")),
+                ("Yeh ghadi hi galat hai", pal("galat", "Gend ki ghadi", "bas dikhana", "ghadi par ✕"))]
+        lines, _, _ = film(rows, [KHADI, GEND, GHADI], dict(OWN, **{"Gend ki ghadi": "ball"}))
+        self.assertEqual([e["likho"] for e in lines["1"] if "likho" in e], ["✕ 4 s"])
+        self.assertFalse([e for e in lines["1"] if "kaato" in e])
+        self.assertTrue([e for e in lines["2"] if e.get("kaato") == "Gend ki ghadi"])
+
+    def test_a_part_of_the_way_glows_from_its_one_end_to_its_other(self):
+        """"A se B ka hissa chamke, label: 2 s; B se A ki oonchai ka hissa ...": a ring stood at the top for both, and the second "2 s" far from the way (2.4 h line 9)."""
+        rows = [("Upar 2 s, neeche 2 s, aur phir 1 s", pal("Upar", "Gend ka raasta", "chamakna", "A se B ka hissa chamke, label: 2 s"), pal("neeche", "Gend ka raasta", "chamakna", "B se A ki oonchai ka hissa chamke, label: 2 s"),
+                 pal("phir", MARK["naam"], "chamakna", "A chamke; A se C ka hissa alag rang, label: 1 s aur"))]
+        lines, why, after = film(rows, [KHADI, MARK, UPAR, NEECHE, GEND, dict(RAASTA, maan={"tak": 5})], OWN)
+        self.assertEqual(why, {})
+        self.assertEqual([(e["likho"], e["par"]) for e in lines["1"] if "likho" in e], [("2 s", "Gend ka raasta: 1"), ("2 s", "Gend ka raasta: 3"), ("1 s aur", "Gend ka raasta: 4.5")])
+        self.assertEqual([float(after[1]["Gend ka raasta"]["maan"][k]) for k in ("r_se", "r_tak", "roshan")], [4, 5, 1])
+        self.assertFalse([e for e in lines["1"] if e.get("chamke") == "Gend ka raasta"])
+        at_ = vastu.spot(after[1], "Gend ka raasta: 4.5")
+        self.assertGreater(at_[0], vastu.spot(after[1], "Gend ka raasta: 1")[0])                    # its words stand on the side it comes down
 
     def test_an_older_form_that_gave_the_way_a_width_is_still_read(self):
         rows = [("Gend ka raasta dekho", pal("raasta", "Gend ka raasta", seen="gend ka raasta"))]

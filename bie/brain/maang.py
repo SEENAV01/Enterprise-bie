@@ -65,7 +65,7 @@ def likhe(seen: str) -> str:
     said = m.group(1).strip(" .'’‘“”\"") if m else ""
     if m and re.match(r"(?i)label", m.group(0)):
         said = said.split(",")[0].strip()                # "label: t = 0, gend rekha ke 0 par": the label, and then what else is seen
-    return "" if not said or CHALE.search(said) else said
+    return "" if not said or CHALE.search(said) and not said.endswith("?") else said      # "rukne tak doori?" asks; it is no thing that happens
 
 
 def _bits(text: str) -> list:

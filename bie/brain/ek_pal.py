@@ -40,9 +40,9 @@ def kab(model: dict | None, whose: str, kya: str, value: float, pehle: float | N
     for a, b, p in _pieces(model, whose, kya):
         at = lambda t: sum(c * t ** k for k, c in enumerate(p)) - value
         if not any(p[1:]):
-            if abs(at(a)) < 1e-9:
-                return pehle if pehle is not None and a <= pehle <= b else None      # it has it all the time
-            continue
+            if abs(at(a)) < 1e-9 and pehle is not None and a <= pehle <= b:
+                return pehle                             # it has it all the time
+            continue                                     # it has it from then on: the moment is the one at which it came to it, in the piece before (a car that has stopped and stands: its 0 m/s was at no moment, and the clock beside it stood still, 2.4 a line 29)
         last, small = None, 1e-7 * max(1.0, abs(value))
         turn = [-p[1] / (2 * p[2])] if len(p) == 3 and p[2] else [(-2 * p[2] + s * math.sqrt(max(0.0, 4 * p[2] ** 2 - 12 * p[3] * p[1]))) / (6 * p[3]) for s in (1, -1)] if len(p) == 4 and p[3] else []
         found += [t for t in turn if a <= t <= b and abs(at(t)) <= small]      # it only touches it: the top of a throw lies between two looks (2.4h line 2: the clock stood still)
