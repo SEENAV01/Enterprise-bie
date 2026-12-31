@@ -9329,7 +9329,8 @@ Learned: a sentence that says that something moves must be checked against the p
 - **"ATP aur NADPH kharch hokar ADP aur NADP⁺ ban jaate hain" (e 25):** two parts of the world use ATP, so nobody was seen to do it. Now it is the part that uses and gives most of what the line names.
 - **"Upar dekho, yeh Atmosphere hai, yaani hawa; ... kyunki CO₂ hawa se hi patti mein aata hai" (d 16):** the world has no "Atmosphere", and the CO₂ had come in at the line's third word. Now the line itself teaches the name, the air is lit on its word, and the CO₂ comes on the words that say so.
 - **"Calvin cycle mein kya andar jaata hai aur kya bahar aata hai" (e 21):** two empty boxes for seven seconds. Each side is lit on its own word now, with its way in or out.
-- **Left as they are:** a question whose card is being read (e 1, e 36); "these three carbons are the very ones that three CO₂ brought" (d 11), which needs an atom to be followed through a whole round: written down, not built.
+- **Left as they are:** a question whose card is being read (e 1, e 36).
+- **A line of the script that is not right (d 11):** "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the." They are as many, not the same: each of the three CO₂ comes into a 3-PGA of its own, so the one triose phosphate that leaves has at the most one of them. Found because the film was to show it. The script of 11.7.2 is passed and locked by Navin (S-4), so it is put before him, not changed.
 
 ## 31 December 2026, 14:19 · The MP4: each picture drawn once, and made on our word
 
