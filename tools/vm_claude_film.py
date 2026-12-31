@@ -443,11 +443,25 @@ def heading_pictures(work: Path, source: str) -> dict:
         return {}
     read = lambda name: json.loads((work / name).read_text(encoding="utf-8"))
     shots = read("shots.json")
-    got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"))
+    shadow, zinda = (read(n) if (work / n).exists() else {} for n in ("chhaya.json", "zinda.json"))
+    got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"), shadow.get("duniya") or [], zinda or [])
+
+    def bytes_of(p: dict) -> bytes:
+        if p.get("kori"):
+            return chitra_suchi.zameen_ki_tasveer()
+        if not p.get("se"):
+            return vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg")
+        here = work / "pictures" / f"{p['se']}.png"      # a living world's own: it lies here where one of its shots stands in this film
+        if here.exists():
+            return here.read_bytes()
+        try:
+            return vm_studio.read_bytes(source, f"pictures/{p['se']}.png")
+        except Exception:
+            return vm_studio.read_bytes(source, f"pictures/{p['se']}.jpg")
     (work / "pictures").mkdir(parents=True, exist_ok=True)
     for p in list(got["pictures"]):
         try:
-            data = vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg")
+            data = bytes_of(p)
             from PIL import Image
             import io
             Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{p['id']}.png")
@@ -1229,6 +1243,7 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
     if not plan["khel"]:
         return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
+    (work / "zinda.json").write_text(json.dumps([{k: x.get(k) for k in ("id", "ghar", "world")} for x in plan["khel"]], ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
     if plan["shots"]:
         (work / "pictures").mkdir(parents=True, exist_ok=True)
@@ -1594,6 +1609,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 shadow, chains = chain_lines(chhaya_from, shadow, question, work)
                 if chains:
                     summary["dhaara"] = chains
+                    from bie.brain import dhaara_shot, soch_karo
+                    coded = soch_karo.bina(coded, [r["n"] for r in shadow["lines"] if str(r.get("duniya") or "").startswith(dhaara_shot.DUNIYA)], {str(r.get("duniya")) for r in shadow["lines"]})
                 (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])

@@ -68,7 +68,8 @@ def lao(read_json, read_bytes) -> dict:
             if not world or not tasveer:
                 out["nahi"].append({"id": sid, "kyun": "its picture is not drawn yet, or its places are not found on it (the stage tasveer does both)"})
                 continue
-        out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer, "ghar": ghar(slip, (pehla(("slips/chhaya.json", "chhaya.json"), read_json) or {}).get("films"), out["soch"], out["lines_md"])})
+        films = (pehla(("slips/chhaya.json", "chhaya.json"), read_json) or {}).get("films")
+        out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer, "ghar": ghar(slip, films, out["soch"], out["lines_md"]), "naqshe": naqshe(slip, films, out["soch"], out["lines_md"])})
     return out
 
 
@@ -88,6 +89,30 @@ def ghar(slip: dict, films: dict, soch: dict, lines_md: str) -> str:
     homes = [str((x or {}).get("duniya") or "") for f in (films or {}).values() for x in ((f or {}).get("tags") or {}).get("lines") or [] for n in [int(x.get("n") or 0)] if 0 < n <= len(f.get("lines") or []) and _ek(f["lines"][n - 1]) in own]
     homes = [h for h in homes if h and not h.startswith(DUNIYA)]
     return max(sorted(set(homes)), key=homes.count) if homes else ""
+
+
+def naqshe(slip: dict, films: dict, soch: dict, lines_md: str) -> list:
+    """The heading's drawn boards that are this very chain ("Figure 11.8 ka chakkar"): worlds that BIE's cards would draw (``chhaya_film.measuring``), of whose lines the living world can show three and three in every four, over all the films.
+    Why: the book's figure of the Calvin cycle was a row of boxes; eleven of its thirteen lines ("CO₂ aur paani pehle dabbe mein", "teer RuBP ke dabbe tak pahunch kar ghera poora kare") are what the living world does, and code could not even
+    read eight of them for its boxes (31 December 2026). A sum or a table stays a board: the living world shows none of it."""
+    from . import chhaya_film, ghatna_film
+    boards = {str(w) for f in (films or {}).values() for w in chhaya_film.measuring((f or {}).get("tags") or {})}
+    if not boards or not soch or not lines_md:
+        return []
+    on = {_ek(f["lines"][n - 1]): str(x.get("duniya")) for f in films.values() for x in ((f or {}).get("tags") or {}).get("lines") or [] for n in [int(x.get("n") or 0)] if 0 < n <= len(f.get("lines") or []) and str(x.get("duniya")) in boards}
+    said = [x for x in ghatna_film.script(soch, lines_md, set(re.findall(r"(?m)^\d+\. \[(\S+)\]", lines_md))) if _ek(x["bol"]) in on]
+    try:
+        seen = dikhta(ghatna_film.banao(slip, said)) if said else {}
+    except APNI_GALTI:
+        raise
+    except Exception:                                    # a slip whose film cannot be made takes nothing (``on_stage`` says why)
+        return []
+    out = []
+    for board in sorted(boards):
+        got = [seen[i] for i, x in enumerate(said) if on[_ek(x["bol"])] == board and seen.get(i) is not None]
+        if sum(got) >= 3 and sum(got) >= .75 * len(got):
+            out.append(board)
+    return out
 
 
 def _tukde(seen: dict, here: list, apne: set = frozenset(), kam: int = KAM) -> list:
@@ -124,9 +149,10 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     plan["shots"], plan["baaki"], taken = {}, [], set()
     for k in plan.get("khel") or []:
         slip, apna, khud = k["parchi"], str(k.get("ghar") or ""), set((k["parchi"].get("points") or [k["parchi"].get("point")]))
-        every = set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan["lines_md"] or "")) if apna else set()
+        yahin = {apna, *(k.get("naqshe") or [])} - {""}                                      # its place, and the boards that draw the same chain
+        every = set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan["lines_md"] or "")) if yahin else set()
         said = ghatna_film.script(plan["soch"], plan["lines_md"], khud | every)
-        said = [x for x in said if x["point"] in khud or str((rows.get(number.get(_ek(x["bol"]))) or {}).get("duniya") or "") == apna]      # those of the other points that speak of this very place
+        said = [x for x in said if x["point"] in khud or str((rows.get(number.get(_ek(x["bol"]))) or {}).get("duniya") or "") in yahin]      # those of the other points that speak of this very place
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         said = [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not str((rows.get(x["yahan"]) or {}).get("duniya") or "").startswith("Manch: ")]
         if len(said) < KAM:
@@ -143,7 +169,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         homes = [str((rows.get(n) or {}).get("duniya") or "") for n, v in seen.items() if v]
         home = max(set(homes), key=homes.count) if homes else None
         kam = 1 if apna and sum(v is True for v in seen.values()) > KAM else KAM      # one line alone goes to it too where the film is there anyway: a painted picture of the same place in between would be another world
-        for a, b in _tukde(seen, sorted(seen), {n for n, v in seen.items() if v is False and str((rows.get(n) or {}).get("duniya") or "") == home}, kam):
+        for a, b in _tukde(seen, sorted(seen), {n for n, v in seen.items() if v is False and str((rows.get(n) or {}).get("duniya") or "") in {home, *(k.get("naqshe") or [])}}, kam):
             for n in range(a, b + 1):
                 rows[n]["duniya"] = name
                 taken.add(n)

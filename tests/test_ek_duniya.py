@@ -135,5 +135,42 @@ class TheHeadingsOtherPoints(unittest.TestCase):
         self.assertEqual(self.stage("b2", "Bagh")[0], ["Shehar", "Bagh", "Shehar"])
 
 
+class TheBooksFigureIsTheLivingWorld(unittest.TestCase):
+    """The book's drawing of the round, whose lines stood on a row of boxes; its sum stands on a board too, and stays there."""
+    LINES = {"b1": ["Maali beej lagata hai.", "Paudha phal ban jaata hai."],
+             "b2": ["Figure mein beej tokri se nikle.", "Phir paudha phal banta hai.", "Phal chatai se haat tak jaate hain.", "Yeh haat door hai.", "Paanch aur ek, kul chhe.", "Chhe aur do, kul aath.", "Aath mein se teen gaye."]}
+    GHAR = {"b1": ["Bagh"] * 2, "b2": ["Figure 3 ka chakkar"] * 4 + ["Hisaab"] * 3}
+    HAAT = {"shabd": "haat", "cheez": "Phal", "kriya": "aana-jaana", "se": "Chatai", "tak": "haat", "dikhe": "x"}
+    PAL = {"b1": [[{"shabd": "beej", "cheez": "Beej", "kriya": "mitna", "dikhe": "beej kharch"}], [{"shabd": "phal", "cheez": "Paudha", "kriya": "roop badalna", "tak": "phal", "dikhe": "phal bane"}]],
+           "b2": [[{"shabd": "beej", "cheez": "Beej", "kriya": "mitna", "dikhe": "beej kharch"}], [{"shabd": "phal", "cheez": "Paudha", "kriya": "roop badalna", "tak": "phal", "dikhe": "phal bane"}], [HAAT], [{"shabd": "door", "cheez": "Sadak", "kriya": "dikhna", "dikhe": "x"}],
+                  *[[{"shabd": "kul", "cheez": "Ginti ka board", "kriya": "ginna", "dikhe": "x"}]] * 3]}
+
+    def setUp(self):
+        self.slip = {**copy.deepcopy(BAGH), "point": "b-k1"}
+        self.soch = {"films": {f: {"lines": [{"n": n, "pal": p} for n, p in enumerate(rows, 1)]} for f, rows in self.PAL.items()}}
+        self.md = "\n".join(f"== {f}: x\n" + "\n".join(f"{n}. [{'b-k1' if f == 'b1' else 'b-k2'}] {t}" for n, t in enumerate(rows, 1)) + "\n" for f, rows in self.LINES.items())
+        self.duniya = [{"naam": "Bagh", "scale": "roz"}, {"naam": "Figure 3 ka chakkar", "scale": "abstract"}, {"naam": "Hisaab", "scale": "abstract"}]
+        self.films = {f: {"lines": rows, "tags": {"duniya": self.duniya, "lines": [{"n": n, "duniya": d} for n, d in enumerate(self.GHAR[f], 1)]}} for f, rows in self.LINES.items()}
+
+    def test_the_board_that_draws_the_same_round_is_known_and_the_sum_is_not_taken(self):
+        self.assertEqual(ds.naqshe(self.slip, self.films, self.soch, self.md), ["Figure 3 ka chakkar"])
+        self.duniya[1]["scale"] = "roz"                                              # a painted place is no board
+        self.assertEqual(ds.naqshe(self.slip, self.films, self.soch, self.md), [])
+        self.assertEqual(ds.naqshe(self.slip, {}, None, ""), [])
+
+    def test_its_lines_are_told_on_the_living_world_and_what_is_not_in_it_goes_along(self):
+        plan = {"khel": [{"id": "dhaara-1", "parchi": self.slip, "ghar": "Bagh", "naqshe": ["Figure 3 ka chakkar"]}], "nahi": [], "soch": self.soch, "lines_md": self.md}
+        out = ds.on_stage({"duniya": self.duniya, "lines": [{"n": n, "duniya": d} for n, d in enumerate(self.GHAR["b2"], 1)]}, plan, [{"roman": t} for t in self.LINES["b2"]])
+        self.assertEqual([r["duniya"] for r in out["lines"]][:3] + [r["duniya"] for r in out["lines"]][4:], ["Dhaara: Beej ka chakkar"] * 3 + ["Hisaab"] * 3)
+
+    def test_code_writes_no_boxes_for_the_lines_that_went(self):
+        from bie.brain import soch_karo
+        coded = {"karo": {"schema": "bie.karo/1", "duniya": {"Figure 3 ka chakkar": {}, "Hisaab": {}}, "lines": {"1": [], "5": []}}, "bane": {1, 5}, "baaki": {2: ["cannot"], 6: ["cannot"]}}
+        got = soch_karo.bina(coded, [1, 2, 3], {"Hisaab", "Dhaara: Beej ka chakkar"})
+        self.assertEqual((list(got["karo"]["duniya"]), list(got["karo"]["lines"]), got["bane"], list(got["baaki"])), (["Hisaab"], ["5"], {5}, [6]))
+        self.assertEqual((soch_karo.bina({}, [1], set()), soch_karo.bina(coded, range(9), set())), ({}, {}))
+        self.assertEqual(len(coded["karo"]["lines"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

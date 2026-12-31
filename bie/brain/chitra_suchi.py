@@ -165,13 +165,85 @@ def parkho(got, want: dict) -> tuple:
     return out, bad
 
 
-def film_ke(suchi: dict, maps: dict, shots: list, wants: dict) -> dict:
-    """What a film takes of its heading's pictures: {"pictures": pictures.json's, "shots": {shot: picture}, "worlds": the maps of its worlds, "baaki": {world: why it is still to be asked for}}. ``shots``: shots.json; ``wants``: needs.json."""
+TARAF = {"baayein": (16.0, None), "baayin": (16.0, None), "left": (16.0, None), "daayein": (84.0, None), "daayin": (84.0, None), "right": (84.0, None), "upar": (None, 26.0), "top": (None, 26.0), "neeche": (None, 72.0), "bottom": (None, 72.0),
+         "beech": (50.0, None), "middle": (50.0, None), "centre": (50.0, None), "center": (50.0, None)}
+KATAAR = re.compile(r"(?i)\b(?:baayein se daayein|left to right)\b")
+CHHOTE = {"ka", "ke", "ki", "ko", "se", "aur", "mein", "par", "jagah", "wala", "wali", "wale", "the", "of", "and"}      # they name no place
+SEATS = [(50.0, 50.0), (32.0, 40.0), (68.0, 40.0), (32.0, 64.0), (68.0, 64.0), (50.0, 28.0), (50.0, 74.0), (14.0, 28.0), (86.0, 28.0), (14.0, 74.0), (86.0, 74.0), (14.0, 50.0), (86.0, 50.0)]      # where a thing with no place of its own is put, the best first
+
+
+def _shabd(text) -> set:
+    return {w for w in re.findall(r"[^\W_]+", norm(text)) if w not in CHHOTE and (len(w) > 1 or w.isdigit())}
+
+
+def _mile(a: set, b: set) -> int:
+    """How many words of ``a`` stand in ``b``; a plural is its own word (maala, maalaayein)."""
+    return sum(any(x == y or len(x) > 3 and len(y) > 3 and (x.startswith(y) or y.startswith(x)) for y in b) for x in a)
+
+
+def zameen(world: dict, need: dict) -> dict:
+    """The map of a world that is all BIE's own (beads that are counted, one molecule seen close): no picture is asked for it, and its places are read from the form's own words on how it lies ("Baayein RuBP ki maalaayein, upar se CO₂ ke moti
+    aate; ... daayein neeche bahar ka dabba"). ``world``: the form's row; ``need``: what the film wants of it. A name whose place is not told takes a free seat; one that a place is called by ("CO₂", "CO₂ ka moti") stands in it."""
+    places, how = [str(x) for x in world.get("jagahen") or []], str(world.get("cheezon_ki_jagah") or "")
+    told, at, row = [c for c in re.split(r"[;,.\n]", how) if c.strip()], {}, bool(KATAAR.search(how))
+    side = lambda c: ([TARAF[w][0] for w in _shabd(c) if w in TARAF and TARAF[w][0] is not None] or [None], [TARAF[w][1] for w in _shabd(c) if w in TARAF and TARAF[w][1] is not None] or [None])
+    here: dict = {}
+    for name in places:
+        best = max(told, key=lambda c: _mile(_shabd(name), _shabd(c)), default="")
+        (x, *_), (y, *_) = side(best) if _mile(_shabd(name), _shabd(best)) else ([None], [None])
+        if x is not None or y is not None:
+            here.setdefault((x if x is not None else 50.0, y if y is not None else 50.0), []).append(name)
+    if row:                                                          # "from left to right": its places stand in a row, in the order they are listed
+        at = {n: [round(14 + 72 * (i + .5) / len(places), 1), 50.0] for i, n in enumerate(places)}
+    else:
+        for (x, y), names in here.items():                           # those of one side stand one under the other, those of the middle side by side
+            for i, n in enumerate(names):
+                off = (i - (len(names) - 1) / 2) * 24
+                at[n] = [x, round(min(80.0, max(18.0, y + off)), 1)] if x != 50.0 else [round(x + off, 1), y]
+    free = lambda: max(enumerate(SEATS), key=lambda s: (min(min(((s[1][0] - p[0]) ** 2 + ((s[1][1] - p[1]) * .56) ** 2) ** .5 for p in at.values()) if at else 99.0, 15.0), -s[0]))[1]
+    for name in [*places, *(need.get("names") or []), *(need.get("parts") or [])]:
+        if norm(name) in {norm(k) for k in at} or len(at) >= len(SEATS):
+            continue
+        same = max((p for p in at if p in places), key=lambda p: _mile(_shabd(name), _shabd(p)), default="")
+        at[name] = list(at[same]) if same and _mile(_shabd(name), _shabd(same)) else list(free())
+    return {"type": "cutaway", "at": at, "clear": [[50, 8], [50, 88]]}
+
+
+def zameen_ki_tasveer() -> bytes:
+    """The plain ground itself: a soft light in its middle, no thing on it."""
+    import io
+    from PIL import Image
+    glow = Image.radial_gradient("L").resize((1600, 900))             # 0 in the middle, 255 at the corners
+    out = io.BytesIO()
+    Image.composite(Image.new("RGB", (1600, 900), (214, 208, 192)), Image.new("RGB", (1600, 900), (244, 240, 228)), glow).save(out, "PNG")
+    return out.getvalue()
+
+
+def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=()) -> dict:
+    """What a film takes of its heading's pictures: {"pictures": pictures.json's, "shots": {shot: picture}, "worlds": the maps of its worlds, "baaki": {world: why it is still to be asked for}}. ``shots``: shots.json; ``wants``: needs.json.
+
+    ``duniya``: the form's worlds; one that the order said cannot be a picture (``nahi``: beads on a counter, one molecule's atoms) stands on a plain ground that code makes (``zameen``), and nobody is asked. ``zinda``: the film's living worlds
+    [{"id", "ghar", "world"}] (``dhaara_shot``): a line of the very place that the living world cannot show stands on the living world's own picture, never on another painting of the same place."""
     by = {norm(p["world"]): p for p in (suchi or {}).get("pictures") or []}
     laid = {norm(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
+    bina, rows, homes = {norm(w) for w in (suchi or {}).get("nahi") or {}}, {norm(d.get("naam")): d for d in duniya or []}, {norm(k["ghar"]): k for k in zinda or [] if k.get("ghar") and (k.get("world") or {}).get("at")}
     out = {"pictures": [], "shots": {}, "worlds": {}, "baaki": {}}
+
+    def rakho(world, there, picture):
+        out["worlds"][world] = there
+        out["pictures"].append(picture)
+        out["shots"].update({s["id"]: picture["id"] for s in shots if norm(s.get("world")) == norm(world) and not s.get("same_as")})
     for world, need in wants.items():
-        p, there = by.get(norm(world)), laid.get(norm(world))
+        p, there, home = by.get(norm(world)), laid.get(norm(world)), homes.get(norm(world))
+        names, taken = [*(need.get("names") or []), *(need.get("parts") or [])], {x["id"] for x in out["pictures"]} | {x["id"] for x in by.values()}
+        if home and all(norm(n) in {norm(x) for x in home["world"]["at"]} or actor(n) or SHABD.search(str(n)) or norm(n) in (set(rows) | {norm(w) for w in wants}) - {norm(world)} for n in names):
+            new = pid(world, taken)
+            rakho(world, {"picture": new, "type": "cutaway", "at": dict(home["world"]["at"]), "clear": [[50, 8], [90, 90]]}, {"id": new, "prompt": "The living world's own picture; none is asked for.", "grid": False, "se": home["id"]})
+            continue
+        if not p and norm(world) in bina and norm(world) in rows:
+            new = pid(world, taken)
+            rakho(world, {"picture": new, **zameen(rows[norm(world)], need)}, {"id": new, "prompt": "A plain ground, made by BIE's code; no picture is asked for.", "grid": False, "kori": True})
+            continue
         if not p or not there:
             out["baaki"][world] = "it was not ordered with the heading" if not p else "its picture was not drawn, or its places were not found"
             continue
@@ -179,7 +251,5 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict) -> dict:
         if lost:                                                     # a name of a later form
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue
-        out["worlds"][world] = there
-        out["pictures"].append({"id": p["id"], "prompt": p["prompt"], "grid": False})
-        out["shots"].update({s["id"]: p["id"] for s in shots if norm(s.get("world")) == norm(world) and not s.get("same_as")})
+        rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
     return out
