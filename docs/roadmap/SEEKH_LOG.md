@@ -9328,6 +9328,7 @@ Learned: a sentence that says that something moves must be checked against the p
 - **From:** Astra's Kaam 32 (the red car's page, understood without a word) and the count of 31 December: "the world and the graph in the same colours" was in the new game and not in the film.
 - **Changed in BIE:** `rekha_khel.rang` gives a motion's stretches with their colours: where the thing changes its way of going (steady, faster, slower, standing), from the motion model alone. The film's stage carries them for a thing that is alone; the player draws its way on the road (beside itself on the way back), its x–t and v–t graphs, and the area under v–t in them.
 - **Seen:** in BIE's own model of 2.4 the driver thinks for 0.2 s (blue, 4 m), the brake works for 4 s (orange), the car stands (green, no way at all): what a reaction time costs is seen as a length on the road.
+- **With it (TG-126):** in the rehearsal of film d of 11.7.2 the card "6 × 3-PGA" stood on one of the six. A card now looks at where the things of its line lie when the line ends, and takes the side where it covers least; the same six are all seen in the next rehearsal.
 - **Limits:** a curve given by its points has no stretches and keeps one colour; two things together keep their own colours. Not yet in a film; no AI, no picture asked for, ₹0.
 
 ## 31 December 2026, 15:57 · What is counted has to be seen (rehearsals of 11.7.2 on the ring picture, rule TG-124)

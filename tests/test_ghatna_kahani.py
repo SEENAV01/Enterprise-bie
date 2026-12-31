@@ -613,6 +613,34 @@ class SeenWithTheSoundOff(unittest.TestCase):
         self.assertEqual([[k[3] for k in gawah[x]["kaun"] if k[0] == "@jaal" and len(k) == 6] for x in ("dikha", "bina")], [[1], [0]])      # its name taken away: the look says so
         self.assertTrue(all(0 <= a < b <= 100 for a, b in zip(gawah["jagah"][:2], gawah["jagah"][2:])), gawah["jagah"])   # where it is, in % of the frame: a phone held upright looks there with its second eye
 
+    def test_a_card_does_not_stand_on_what_its_line_tells_of(self):
+        """Film d of 11.7.2 in rehearsal (31 December 2026): "6 × 3-PGA" stood on one of the six, and on the name of their place. NIYAM TG-126."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        f, n = next((r["a"] + 0.5 * (q["a"] - r["a"]), r["nag"][0]) for r, q in zip(self.film["nazar"], self.film["nazar"][1:]) if r["nag"] and q["a"] - r["a"] > 1)
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, self.film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab = browser.new_page(viewport={"width": 1280, "height": 720})
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            tab.wait_for_function("!!window.FILM")
+            got = tab.evaluate("""async ([f, n]) => { const P = window.PACK, G = window.GHATNA_FILM(P.khel[0], P.film, P); await G.M.taiyaar; const c = document.createElement('canvas').getContext('2d'); for (let i = 0; i < 90; i++) G.paint(c, 1280, 720, 1, f, 3, 560, .08);
+                const at = G.duniya(f), v = G.nazarAb(), b = G.M.nagBox(n, G.kaal(at.r), at.t), px = [640 + (b[0] - v.x) * v.k, 360 + (b[1] - v.y) * v.k, 640 + (b[2] - v.x) * v.k, 360 + (b[3] - v.y) * v.k], w = 2 * Math.abs(640 - (px[0] + px[2]) / 2) + px[2] - px[0] + 20, y = px[1];
+                return {px, w, upar: [G.card('test1', w, y, px[3] - px[1], f), (1280 - w) / 2], door: [G.card('test2', 200, y + 200 < 560 ? y + 200 : y - 200, 40, f), 540]}; }""", [f, n])
+            browser.close()
+        x, mid = got["upar"]
+        cover = lambda x: max(0, min(x + got["w"], got["px"][2]) - max(x, got["px"][0]))
+        self.assertGreater(cover(mid), 40, got)                      # in the middle it would have stood on the electron
+        self.assertEqual(cover(x), 0, got)
+        self.assertEqual(got["door"][0], got["door"][1])             # where it covers nothing it stands in the middle
+
 
 class WordsForAnEyeWithoutEars(unittest.TestCase):
     """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
