@@ -2830,8 +2830,8 @@ class Writer:
     def said_over(self, world: dict, text: str, k: str, name: str) -> list | None:
         """Where a molecule with no place of its own stands: above the picture's thing the line says it of, the one named
         last before it by a word no other thing of the picture has ("C₃ paudhon mein ... PGA": over the C₃ plant)."""
-        spots = {n: points_of(v) for n, v in (world.get("at") or {}).items()}
-        root = lambda w: w[:-1] if len(w) > 4 and w[-1] in "aeiou" else w            # "neela dabba", "neele dabbe mein"
+        spots = {n: points_of(v) for n, v in (world.get("at") or {}).items() if not self.SAB_MEIN.match(norm(n))}      # "dono paudhon" is no one thing
+        root = lambda w: re.sub(r"(?<=\w{3})(?:on|[aeiou])$", "", w)                 # "neela dabba", "neele dabbe mein", "neele dabbon mein"
         toks = {n: {root(w) for w in studio_film._tokens(n)} for n, v in spots.items() if v and not actor(n)}
         here, before, low = self.first_said([name, k] + studio_film.telling_words(k), text), [], studio_film._plain(text).lower()
         for n, own in toks.items():

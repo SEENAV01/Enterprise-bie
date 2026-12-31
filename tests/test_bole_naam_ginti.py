@@ -138,7 +138,7 @@ class TrueOnTheScreen(unittest.TestCase):
     def test_each_counted_molecule_stands_over_what_it_is_said_of(self):
         """11.7.2's film a, line 29: PGA and oxaloacetic acid came one on the other over the C₃ plant, and a card read
         "3-PGA 3". Any two things of a picture will do here."""
-        world = {"W": {"at": {"Tel wala diya": [20, 60], "Neela dabba": [78, 58]}, "clear": [[14, 16]]}}
+        world = {"W": {"at": {"Tel wala diya": [20, 60], "Neela dabba": [78, 58], "dono dabbon": [50, 58]}, "clear": [[14, 16]]}}
         s, _ = self.one({"kriya": "ginna", "cheezein": ["PGAL", "Glucose"]},
                         "Tel wale diye mein teen carbon wala PGAL hai, aur neele dabbe mein chhe carbon wala glucose.", world)
         at = {m["what"]: m["points"][-1] for m in s["moves"] if m.get("gino")}
