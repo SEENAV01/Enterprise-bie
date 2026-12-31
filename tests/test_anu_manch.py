@@ -151,7 +151,7 @@ class OnTheStage(unittest.TestCase):
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; require({json.dumps(str(ROOT / 'bie/brain/khel/ghatna_anu.js'))});
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(cls.film['g'])}, F = window.ANU_FILM(g, {{}}, {{kit: {{}}}}), t = g.anu.rows[1].badlo, out = [];
-for (const f of [t[0] + .001, t[0] + t[1] * .1, t[0] + t[1] * .5, t[0] + t[1] + .1, 13.5]) {{ F.paint(c, 1280, 720, 1, f, f, 576); const q = F.pal(f); out.push({{i: q.i, atoms: Object.fromEntries(q.atoms.filter(a => a.a > .01).map(a => [a.k, [a.el, a.p[0], a.p[1], a.a]])), likha: F.likhe().map(l => l), kaun: q.kaun.naam, saath: q.saath.map(s => [s.x, s.y, s.w, s.h])}}); }}
+for (const f of [t[0] + .001, t[0] + t[1] * .1, t[0] + t[1] * .5, t[0] + t[1] + .1, 13.5]) {{ F.paint(c, 1280, 720, 1, f, f, 576); const q = F.pal(f); out.push({{i: q.i, atoms: Object.fromEntries(q.atoms.filter(a => a.a > .01).map(a => [a.k, [a.el, a.p[0], a.p[1], a.a]])), likha: F.likhe().map(l => l), dekha: [F.gawah(f), F.jagah(f), F.badla(f), F.wahi(c, 1280, 720, 1, f, 576)], kaun: q.kaun.naam, saath: q.saath.map(s => [s.x, s.y, s.w, s.h])}}); }}
 console.log(JSON.stringify(out));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         assert done.returncode == 0, done.stderr[-1500:]
@@ -171,6 +171,13 @@ console.log(JSON.stringify(out));"""
         for k in set(before["atoms"]) & set(after["atoms"]):
             self.assertEqual(before["atoms"][k][1:3], half["atoms"][k][1:3], k)
             self.assertEqual(before["atoms"][k][1:3], after["atoms"][k][1:3], k)
+
+    def test_the_look_at_the_film_can_ask_what_is_seen(self):
+        for q in self.at:
+            gawah, jagah, badla, wahi = q["dekha"]
+            self.assertEqual((gawah["kaun"][0][1], gawah["kaun"][0][2], gawah["kaun"][0][3], len(jagah), wahi), (q["kaun"], 1, 1, 4, False))
+            self.assertGreater(gawah["akshar"], 12)
+        self.assertEqual(self.at[2]["dekha"][2], 1)
 
     def test_no_name_lies_on_another(self):
         for q in self.at:

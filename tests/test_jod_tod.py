@@ -59,6 +59,7 @@ class TheBooksBalance(unittest.TestCase):
             self.assertTrue(all(b[0] >= a[0] + a[1] - .02 for a, b in zip(when, when[1:])), (long, when))
             self.assertLessEqual(when[-1][0] + when[-1][1], 10 + long)
         self.assertGreater(jt.samay(chaal[:1], [18.0], 10.0, 20.0)[0][0], 15.0)                      # with much time before its word, it is there just in time
+        self.assertLess(jt.samay([{"kya": "aana", "pal": 0, "pehle": True}], [18.0], 10.0, 20.0)[0][0], 10.2)      # and an empty stage does not wait
 
 
 @unittest.skipUnless(RD, "needs RDKit")
@@ -118,6 +119,13 @@ class WhatTheLinesTell(unittest.TestCase):
         alone = jt.Kahani([DOODH[0], line(8, "Galactose mein ek hi ring hai.", ("ek hi ring", "Galactose", "dikhna", "Galactose akeli"))], self.naam, self.steps, self.enz)
         self.assertEqual(([c["kya"] for c in alone.rows[1]["chaal"]], alone.rows[1]["pal"][0]["anu"]), (["badlo"], [0, 1]))
 
+    def test_the_carbons_of_a_whole_are_counted_as_they_came(self):
+        naam = am.Naam([{"naam": "Acetone", "smiles": "CC(=O)C"}, {"naam": "Naya acid", "smiles": "CC(=O)CC(=O)O"}], KIT)
+        step = [{"poora": "Naya acid", "hisse": ["Acetone", "CO2"], "kya": ["jod"]}]
+        told = jt.Kahani([line(1, "CO₂ judi.", ("judi", "CO₂", "judna", "Acetone par CO₂ jude"))], naam, step, None)
+        whole = told.scenes[told.rows[0]["tak"]]["anu"][0]
+        self.assertEqual((len(whole["C"]), whole["C"][3] in whole["samooh"]["COOH"][0]), (4, True))
+
     def test_a_line_of_other_molecules_is_not_told_here(self):
         other = jt.Kahani([DOODH[0], line(9, "Glucose par ATP phosphate jodta hai.", ("phosphate jodta", "ATP", "judna", "ATP se phosphate glucose par"), hisaab={"pehle": {"ATP": 1, "Glucose": 1}, "baad": {"ADP": 1}})], self.naam, self.steps, self.enz)
         self.assertTrue(other.rows[1].get("nahi"))
@@ -154,7 +162,7 @@ class InAFilm(unittest.TestCase):
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; {read}
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(g)}, F = window.JODTOD_FILM(g, {{}}, {{kit: {{}}}}), r = g.jod.rows[2], t = r.chaal[0], out = [];
-for (const f of [t.t - .01, t.t + t.d * .5, t.t + t.d + .1, g.jod.rows[1].pal[0].t + .1, g.jod.rows[2].t0 + .5]) {{ F.paint(c, 1280, 720, 1, f, f, 576); const q = F.pal(f); out.push({{hai: q.hai, enz: q.enz, v: q.v, atoms: q.atoms.filter(a => a.a > .02).map(a => [a.id, a.el, a.p[0], a.p[1], a.paani == null ? 0 : a.paani]), bonds: q.bonds.filter(b => b.v > .5).length, likha: F.likhe()}}); }}
+for (const f of [t.t - .01, t.t + t.d * .5, t.t + t.d + .1, g.jod.rows[1].pal[0].t + .1, g.jod.rows[2].t0 + .5]) {{ F.paint(c, 1280, 720, 1, f, f, 576); const q = F.pal(f); out.push({{hai: q.hai, enz: q.enz, v: q.v, atoms: q.atoms.filter(a => a.a > .02).map(a => [a.id, a.el, a.p[0], a.p[1], a.paani == null ? 0 : a.paani]), bonds: q.bonds.filter(b => b.v > .5).length, likha: F.likhe(), dekha: [F.gawah(f), F.jagah(f), F.badla(f)]}}); }}
 console.log(JSON.stringify(out));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[-1500:])
@@ -166,6 +174,7 @@ console.log(JSON.stringify(out));"""
         self.assertTrue(any(0 < r[4] < 1 for r in half["atoms"]))
         self.assertEqual([sorted(l[0] for l in q["likha"]) for q in (before, after)], [["Lactase", "Lactose"], ["Galactose", "Galactose", "Lactase"]])
         self.assertLess(bina["enz"], saath["enz"])
+        self.assertEqual(([k[1:4] for k in after["dekha"][0]["kaun"]], half["dekha"][0]["kaun"], half["dekha"][2]), ([["Galactose", 1, 1]] * 2, [], 1))      # each is in the picture, whole and named; nothing is asked of them while they part
 
 
 if __name__ == "__main__":

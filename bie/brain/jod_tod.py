@@ -301,7 +301,9 @@ class Kahani:
             return self.keys[key]
         sm = self.naam.smiles
         if key[0] == "ek":
-            d = _ek(sm[key[1]], self._p(key[1]))
+            d = dict(_ek(sm[key[1]], self._p(key[1])))
+            if (j := next((i for i, s in enumerate(self.steps) if s["poora"] == key[1] and "jod" in s["kya"]), None)) is not None:      # its carbons are counted as they came: the larger one's own numbers first, the new one after them
+                d["C"] = [k for a in sorted(self.scenes[self.scene(("alag", j))]["anu"], key=lambda a: -len(a["ids"])) for k in a["C"]]
             got = {"at": d["at"], "paani": [], "anu": [{"naam": key[1], "ids": list(d["at"]), "bandh": d["bandh"], "samooh": d["samooh"], "C": d["C"], "dwar": [0, -1]}], "w": key[1]}
         else:
             s = self.steps[key[1]]
@@ -429,13 +431,14 @@ class Kahani:
         return self.abhi is not None and (any(a["naam"] in keys for a in self.scenes[self.scene(self.abhi)]["anu"]) or mila and bool(self._mool(keys)))
 
     def _mool(self, keys: list) -> list:
-        """Of a whole that stands there: the atoms that came with these molecules."""
-        if not self.abhi or self.abhi[0] != "ek":
+        """Of a whole that stands there, or of what it broke into: the atoms that came with these molecules."""
+        if not self.abhi or self.abhi[0] == "badal":
             return []
+        here = self.scenes[self.scene(self.abhi)]
         for i, s in enumerate(self.steps):
-            if s["poora"] == self.abhi[1] and "jod" in s["kya"]:
+            if s["poora"] == here["w"] and "jod" in s["kya"] and self.abhi != ("alag", i):
                 d = self.scenes[self.scene(("alag", i))]
-                got = [k for a in d["anu"] if a["naam"] in keys for k in a["ids"] if k in self.scenes[self.scene(self.abhi)]["at"]]
+                got = [k for a in d["anu"] if a["naam"] in keys for k in a["ids"] if k in here["at"]]
                 if got:
                     return got
         return []
@@ -452,7 +455,9 @@ class Kahani:
         if self.abhi is not None:
             scene = self.scenes[self.scene(self.abhi)]
             who = [i for i, a in enumerate(scene["anu"]) if a["naam"] in keys]
-            mool = [] if who or not mila else self._mool(self.naam.padho(p["cheez"])[0]) or self._mool(keys)
+            khud = self.naam.padho(p["cheez"])[0]
+            mool = [] if not mila or any(a["naam"] in khud for a in scene["anu"]) else self._mool(khud) or ([] if who else self._mool(keys))
+            who = [] if mool else who
             if who or len(mool) == len(scene["at"]):
                 out["anu"] = who or [0]
             elif mool:
@@ -516,9 +521,9 @@ def samay(chaal: list, shabd: list, t0: float, t1: float) -> list:
     for c in chaal:
         at = shabd[c["pal"]] if c["pal"] < len(shabd) else t0
         lamba = LAMBA[c["kya"]]
-        if c.get("pehle"):
+        if c.get("pehle") or c.get("khaali"):                             # an empty stage is filled at once
             lamba = min(lamba, max(lamba / 2, at - .1 - free))
-            start = max(free, at - .1 - lamba) if at - free > 3 else free
+            start = max(free, at - .1 - lamba) if at - free > 3 and c["kya"] != "aana" else free
         else:
             start = max(free, at - .2 + c.get("der", 0))
         out.append([start, lamba])
@@ -542,7 +547,7 @@ def for_player(d: dict, sentences: list) -> dict:
         long = float(s["dur"])
         end = t + long + float(s.get("after") if s.get("after") is not None else 0.45)
         pal = [{**{k: v for k, v in p.items() if k != "shabd"}, "t": kab(s["text"], p.get("shabd"), i, len(r["pal"]), t, long)} for i, p in enumerate(r["pal"])]
-        when = samay(r["chaal"], [p["t"] for p in pal], t, end)
+        when = samay([{**c, "khaali": c["kya"] == "aana" and not d["enz"]} for c in r["chaal"]], [p["t"] for p in pal], t, end)
         for p, q in zip(pal, r["pal"]):
             if q.get("enz"):
                 p["t0"] = p["t"]                                          # the enzyme is there from its word on; what it does comes after
