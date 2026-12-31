@@ -91,7 +91,7 @@ def maang(films: dict, pal: dict | None = None) -> dict:
     for world, row in out.items():                                    # what code knows to be BIE's own: a molecule of its kit, a word, a sign, another world; a place the form itself names in this world is none of these
         places, others = set(row.pop("_jagahen")), {norm(w) for w in out if w != world}
         going = {norm(x) for x in row.pop("_khep")}
-        apna = lambda n: norm(n) in going or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
+        apna = lambda n: norm(n) in going or str(n).startswith(APNI) or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
         row["apna"] = list(dict.fromkeys(n for n in [*row["names"], *row["parts"]] if apna(n)))
         row["names"], row["parts"] = [n for n in row["names"] if not apna(n)], [n for n in row["parts"] if not apna(n)]
     return out
