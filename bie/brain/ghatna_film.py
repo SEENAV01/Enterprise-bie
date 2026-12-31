@@ -329,7 +329,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             key = min(i for i in what if i[0] == "@")
             out.append({**row, "kya": "haal", "key": f"{seats[key]}@{key[1:]}", "haal": "khaali" if KHAALI.search(see) else "bhara", "dekho": [key]})
         else:
-            if things and things == what and not se | tak and len(kahan := _kahan(p, model, naam, min(things), pal.get("dikhe"))) == 1:      # "in P 700 one electron lights up": the electron that lies there, and not electrons as such
+            if things and things == what and not se | tak and "dhundhl" not in see and len(kahan := _kahan(p, model, naam, min(things), pal.get("dikhe"))) == 1:      # "in P 700 one electron lights up": the electron that lies there, and not electrons as such (what is seen faintly is a guess: ``ghatna_kahani.SOCHA``)
                 row["ghera"] = look = sorted(kahan)
             out.append({**row, "kya": "dekho", "dekho": look})
     return out
