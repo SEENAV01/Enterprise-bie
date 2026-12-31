@@ -1305,19 +1305,32 @@ class Writer:
     def as_it_opens(self, shot: dict, text: str) -> None:
         """A world that comes back opens as this line needs it: what the maker set right on a word that says nothing yet
         ("Ab hamein t = 4 s par ...") is so when the shot opens, not undone before the learner (job ph23-b, 2.2c, line
-        29: the scale, the chord and the triangle of an earlier shot went back one by one under the new line)."""
+        29: the scale, the chord and the triangle of an earlier shot went back one by one under the new line). Whatever the first word
+        is, a thing that goes on it is not there when the shot opens, and one that is not seen has its new words and numbers already: the board of the
+        question before stood under "A se B: ..." for a second before its own came (2.4 g lines 34, 40 and 43)."""
         opening = re.match(r"\W*([\w'-]+)", text or "")
-        if not opening or opening[1].lower() not in self.OPENERS:
+        if not opening:
             return
-        sentence, kept = shot["sentences"][0], []
+        chup = opening[1].lower() in self.OPENERS
+        sentence, kept, naya = shot["sentences"][0], [], {}
         by_name = {t["naam"]: t for t in shot["vastu"]}
         for b in sentence.get("badlo") or []:
-            if str(b.get("on") or "").lower() == opening[1].lower() and b.get("thing") in by_name:
+            x, maan = (by_name.get(b.get("thing")) or {}).get("maan"), b.get("maan") or {}
+            if str(b.get("on") or "").lower() == opening[1].lower() and x is not None and (chup or maan.get("dikhe") == 0 or x.get("dikhe") == 0 and "dikhe" not in maan):
                 by_name[b["thing"]]["maan"].update(b.get("maan") or {})
+                naya.setdefault(b["thing"], {}).update(b.get("maan") or {})
             else:
                 kept.append(b)
+        pehla = next((b for b in kept if (b.get("maan") or {}).get("dikhe") == 1), None)
+        board = by_name.get((pehla or {}).get("thing")) or {}
+        if board.get("card") == "naap.board" and not any(x["maan"].get("dikhe", 1) for x in shot["vastu"]):      # nothing else is there until the board comes: it stands there with its question from the start, and what it says is written on its word (2.4 g line 40: an empty screen for three seconds)
+            likhe = {k: v for k, v in naya.get(board["naam"], {}).items() if k == "roshan_p" or re.fullmatch(r"p\d", k) and str(v).strip()}
+            purane = [k for k, v in board["maan"].items() if re.fullmatch(r"p\d", k) and str(v).strip() and k not in likhe]
+            if likhe or not purane:
+                board["maan"].update({k: 0 if k == "roshan_p" else "" for k in likhe}, dikhe=1)
+                pehla["maan"] = dict(likhe, **{k: v for k, v in pehla["maan"].items() if k != "dikhe"})
         if sentence.get("badlo"):
-            sentence["badlo"] = kept
+            sentence["badlo"] = kept = [b for b in kept if b.get("maan") != {}]
             if not kept:
                 sentence.pop("badlo")
 

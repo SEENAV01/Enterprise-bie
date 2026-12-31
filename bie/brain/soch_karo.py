@@ -829,10 +829,10 @@ JOD = re.compile(r"((?<![\w₀-₉])[A-Za-zΔ][A-Za-z]?[₀-₉]?(?:\s*[+−]\s*
 def teer_kehta(world: dict, moves: list, note: dict) -> bool:
     """"20 m/s" beside an arrow that reads "v = 20 m/s", "10 m/s" while it runs down past ten: its own number says it, and says it at the arrow. Beside it the same words hung in the air where the arrow had been (2.4 g line 33)."""
     said = str(note.get("likho") or "")
-    way = re.fullmatch(r"\s*([+−-])\s*([xyz]?)\s*", said)      # "− y" beside "v = −30 m/s" on the y axis: the arrow and its number say which way it is
+    way = re.fullmatch(r"\s*([+−-])\s*([xyz])\s*", said)      # "− y" beside "v = −30 m/s" on the y axis: the arrow and its number say which way it is. A sign alone is what the line itself is about ("plus bhi ho sakta hai aur minus bhi", 2.4 a line 36: "+" was written and "−" was not)
     for k, x in world.items() if way else []:
         m, on = x["maan"], world.get(x["par"] or "", {"maan": {}})["maan"]
-        if x["card"]["id"] == "naap.teer" and m.get("dikhe") and float(m.get("ank") or 0) and not m.get("bina_sign") and re.match(rf"\s*{way.group(2) or '.'}", str(on.get("naam") or "")) and (note.get("par") or k) == k:
+        if x["card"]["id"] == "naap.teer" and m.get("dikhe") and float(m.get("ank") or 0) and not m.get("bina_sign") and re.match(rf"\s*{way.group(2)}", str(on.get("naam") or "")) and (note.get("par") or k) == k:
             has = next((float(e["maan"]["maan"]) for e in reversed(moves) if e.get("badlo") == k and "maan" in (e.get("maan") or {})), float(m.get("maan") or 0))
             if has and (has < 0) == (way.group(1) != "+"):
                 return True

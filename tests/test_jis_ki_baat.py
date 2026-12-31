@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from bie.brain import ek_pal, maang, soch_film, soch_karo, vastu  # noqa: E402
 from tests.test_apni_jagah import BOARD, film  # noqa: E402
-from tests.test_saamaan import MODEL, pal, there  # noqa: E402
+from tests.test_saamaan import BALL, FIELD, LINE, MODEL, pal, there  # noqa: E402
 
 SADAK = {"naam": "Sadak", "card": "naap.rekha", "maan": {"se": 90, "tak": 150, "kadam": 10, "naam": "x (m)"}}
 GAADI = {"naam": "Laal gaadi", "card": "naap.gaadi", "par": "Sadak", "maan": {"maan": 100}}
@@ -89,6 +89,47 @@ class WhatMoves(unittest.TestCase):
         self.assertTrue(all(there(after[i], "Khadi lakeer") for i in (1, 2, 3)))
         rows[2] = ("Woh D hai", pal("D", "Point D", "dikhna", "axis par bindu D"))
         self.assertFalse(there(film(rows, [AKSH, SEEDHI, KHADA, D], {})[2][3], "Khadi lakeer"))      # nobody speaks of it: it goes, as before
+
+    def test_a_clock_waits_for_the_thing_that_is_to_go_there_a_word_later(self):
+        """"Kul t₁ + t₂ = 5 s": the clock ran to 5 s on the sum while the ball still stood at its top, and the ball fell only after (2.4 g line 46)."""
+        rows = [("Do second mein gend sabse upar", pal("gend", "Gend", "aana-jaana", "gend upar jaaye", tak="t = 2 s wali jagah"), pal("second", "Ghadi", "dikhna", "ghadi 2 s par", "2 s")),
+                ("Kul do aur teen, yaani 5 s", pal("Kul", "Ghadi", "chamakna", "ghadi 5 s tak", "5 s"), pal("5 s", "Gend", "aana-jaana", "gend neeche tak gire", "t = 5 s wali jagah"))]
+        entries, _, after = film(rows, [FIELD, LINE, BALL, GHADI], {"Gend": "ball", "Ghadi": "ball"})
+        moved = {(e["badlo"], e["shabd"].lower()): e["maan"] for e in entries["2"] if e.get("badlo") and e["maan"].get("kshan", e.get("kshan")) == 5}
+        self.assertEqual(sorted(moved), [("Gend", "5 s"), ("Ghadi", "5 s")])
+        self.assertAlmostEqual(float(after[2]["Ghadi"]["maan"]["pal"]), 5)
+        alone = [rows[0], ("Kul do aur teen, yaani 5 s", rows[1][1])]                    # the clock alone is told: it runs on its own word, as before
+        entries, _, _ = film(alone, [FIELD, LINE, BALL, GHADI], {"Gend": "ball", "Ghadi": "ball"})
+        self.assertEqual(sorted((e["badlo"], e["shabd"].lower()) for e in entries["2"] if e.get("badlo") and e["maan"].get("kshan", e.get("kshan")) == 5), [("Ghadi", "kul")])
+
+        back = [rows[0], ("Phir se dekho: ek second par yahan", pal("dekho", "Ghadi", "chamakna", "ghadi 1 s par", "1 s"), pal("yahan", "Gend", "bas dikhana", "gend 1 s wali jagah", "t = 1 s wali jagah"))]
+        self.assertAlmostEqual(float(film(back, [FIELD, LINE, BALL, GHADI], {"Gend": "ball", "Ghadi": "ball"})[2][2]["Ghadi"]["maan"]["pal"]), 1)      # an earlier moment is a new beginning: the clock goes there at once
+
+
+class WhenAPictureOpensAgain(unittest.TestCase):
+    def test_what_goes_on_its_first_word_is_not_there_and_what_is_not_seen_is_ready(self):
+        """Under "A se B: ..." the board of the question before stood for a second with its old lines, went, and only then its own came (2.4 g line 40)."""
+        from bie.brain import chhaya_film
+        shot = {"vastu": [{"naam": "Pehla", "maan": {"dikhe": 1, "p1": "purani line", "roshan_p": 3}}, {"naam": "Doosra", "maan": {"dikhe": 0, "p1": "", "roshan_p": 0}}, {"naam": "Teer", "maan": {"dikhe": 1, "maan": 5}}],
+                "sentences": [{"badlo": [{"thing": "Pehla", "on": "Average", "maan": {"dikhe": 0}}, {"thing": "Doosra", "on": "Average", "maan": {"p1": "v = v₀ + at", "roshan_p": 1}}, {"thing": "Teer", "on": "Average", "maan": {"maan": 9}},
+                                         {"thing": "Pehla", "on": "Average", "maan": {"dikhe": 1, "p1": "nayi line"}}, {"thing": "Doosra", "on": "law", "maan": {"dikhe": 1}}]}]}
+        chhaya_film.Writer.as_it_opens(chhaya_film.Writer, shot, "Average nikaalo, phir law")
+        opens = {x["naam"]: x["maan"] for x in shot["vastu"]}
+        self.assertEqual(opens, {"Pehla": {"dikhe": 0, "p1": "purani line", "roshan_p": 3}, "Doosra": {"dikhe": 0, "p1": "v = v₀ + at", "roshan_p": 1}, "Teer": {"dikhe": 1, "maan": 5}})
+        self.assertEqual([(b["thing"], b["maan"]) for b in shot["sentences"][0]["badlo"]], [("Teer", {"maan": 9}), ("Pehla", {"dikhe": 1, "p1": "nayi line"}), ("Doosra", {"dikhe": 1})])      # what is seen changes before the learner's eyes
+
+    def test_a_board_stands_there_until_its_first_line_is_said(self):
+        """"A se B: B par velocity zero hai, toh v = v₀ + at": nothing at all was on the screen for three seconds (2.4 g line 40)."""
+        from bie.brain import chhaya_film
+        khaali = lambda *see: {"vastu": [{"naam": "Doosra", "card": "naap.board", "maan": {"dikhe": 0, "p1": "", "p2": "", "roshan_p": 0}}, *see],
+                               "sentences": [{"badlo": [{"thing": "Doosra", "on": "Pehle", "maan": {"p1": "v = v₀ + at", "roshan_p": 1}}, {"thing": "Doosra", "on": "law", "maan": {"dikhe": 1}}, {"thing": "Doosra", "on": "yaani", "maan": {"p2": "t = 2 s", "roshan_p": 2}}]}]}
+        shot = khaali()
+        chhaya_film.Writer.as_it_opens(chhaya_film.Writer, shot, "Pehle zero, phir law, yaani 2 s")
+        self.assertEqual(shot["vastu"][0]["maan"], {"dikhe": 1, "p1": "", "p2": "", "roshan_p": 0})      # the line itself is not told before its word
+        self.assertEqual([(b["on"], b["maan"]) for b in shot["sentences"][0]["badlo"]], [("law", {"p1": "v = v₀ + at", "roshan_p": 1}), ("yaani", {"p2": "t = 2 s", "roshan_p": 2})])
+        shot = khaali({"naam": "Ghadi", "card": "naap.ghadi", "maan": {"dikhe": 1, "pal": 0}})             # something is there: the board comes on its word, as before
+        chhaya_film.Writer.as_it_opens(chhaya_film.Writer, shot, "Pehle zero, phir law, yaani 2 s")
+        self.assertEqual((shot["vastu"][0]["maan"]["dikhe"], shot["sentences"][0]["badlo"][0]["maan"]), (0, {"dikhe": 1}))
 
 
 if __name__ == "__main__":

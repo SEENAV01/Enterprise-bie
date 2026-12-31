@@ -118,6 +118,8 @@ class ItsArrows(unittest.TestCase):
         self.assertGreater(abs(seen["Gend ka teer"] - seen["Gend ka a teer"]), 2.4)
         self.assertTrue(soch_karo.teer_kehta(got, [], {"likho": "30 m/s"}))            # and "30 m/s" is not written beside "v = −30 m/s"
         self.assertFalse(soch_karo.teer_kehta(got, [], {"likho": "25 m/s"}))
+        self.assertTrue(soch_karo.teer_kehta(got, [], {"likho": "− y"}))
+        self.assertFalse(soch_karo.teer_kehta(got, [], {"likho": "−"}))                 # a sign alone is what the line is about: "+" was written on "plus", and nothing on "minus bhi" (2.4 a line 36)
 
     def words(self, got, naam):
         x = got[naam]
