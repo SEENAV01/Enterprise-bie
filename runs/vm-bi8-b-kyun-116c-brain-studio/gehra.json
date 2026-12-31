@@ -1,0 +1,86 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "THE ELECTRON TRANSPORT",
+ "films": {
+  "h11-6c": {
+   "h11-6c.k5.k1": {
+    "pehle": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai.",
+    "q": "PS II se aaye electron ko PS I par roshni se doosra dhakka kyun chahiye?",
+    "baat": "Ek 680 nm photon PS II mein paani ka electron itna upar nahi uthata ki kadi ke nuksaan ke baad woh NADP⁺ reduce kare; PS I ka photon baaki uthata hai.",
+    "srot": "NCERT Class 11 Biology, Chapter 11 (11.7 chemiosmosis: PQ, lumen mein H⁺); photon energy aur potentials: Taiz & Zeiger, Plant Physiology, Chapter 7",
+    "faisla": "kachcha"
+   },
+   "h11-6c.k5.g1": {
+    "pehle": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g2": {
+    "pehle": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g3": {
+    "pehle": "PC lumen mein tair kar khud PS I tak jaata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g4": {
+    "pehle": "PS II ka electron use har baar phir poora kar deta hai.",
+    "sach": "Non-cyclic flow mein PS II ka electron use har baar phir poora kar deta hai; cyclic flow mein P700 ka apna electron ferredoxin, b6f aur PC se laut aata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n1": {
+    "pehle": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n2": {
+    "pehle": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n3": {
+    "pehle": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n4": {
+    "pehle": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-6c.k5.k1": {
+   "faisla": "kachcha",
+   "kya": "The cause shown is only the energy lost along the chain. Even with no loss, one 680 nm photon (about 1.8 eV) cannot lift an electron all the way from water (+0.82 V) to NADP⁺ (−0.32 V) and still leave enough to drive the reaction. Also, cytochrome b6f does not pump H⁺ directly: plastoquinone brings H⁺ from the stroma and releases it into the lumen, and water splitting adds H⁺ in the lumen too.",
+   "theek": "Ek photon ki energy paani se NADP⁺ tak electron uthane ko kaafi nahi, aur kadi mein har kadam par kuch energy nikalti hai; isliye PS I par doosra dhakka chahiye. (Deeper answer: PQ stroma se H⁺ laakar b6f par lumen mein chhodta hai; paani ke tootne se bhi lumen mein H⁺ aate hain.)"
+  },
+  "h11-6c.k5.g4": {
+   "faisla": "kachcha",
+   "kya": "'Har baar PS II ka electron' is true only in non-cyclic flow. In cyclic flow, P700⁺ gets its electron back from its own ferredoxin, by way of b6f and PC.",
+   "theek": "Non-cyclic flow mein PS II ka electron use har baar phir poora kar deta hai."
+  }
+ },
+ "rakha": {
+  "h11-6c.k5.k1": "Teacher sahi hain: ek photon ki energy kaafi na hona asli kaaran hai, aur H⁺ PQ laata hai, b6f khud pump nahi karta (NCERT 11.7).",
+  "h11-6c.k5.g4": "Teacher sahi hain: cyclic photophosphorylation mein PS II shaamil nahi hota (NCERT Class 11 Biology, Chapter 11, 11.7)."
+ },
+ "ginti": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 0,
+  "calls": 5,
+  "gehre": 0,
+  "pehli_nazar": {
+   "sahi": 7,
+   "kachcha": 2,
+   "galat": 0
+  },
+  "badle": 2,
+  "vivaad": [
+   {
+    "id": "h11-6c.k5.k1",
+    "faisla": "kachcha",
+    "kya": "Cause aur gehra jawab (PQ stroma se H⁺ lumen mein, paani se lumen H⁺, ATP synthase) sahi hain. Par 'upar = zyada negative redox potential' book ke shabd se takraata hai: book PS I ke acceptor ko 'greater redox potential' wala kehti hai; entry yeh nahi batati ki book ka 'greater' matlab zyada reducing (zyada negative) hai.",
+    "theek": "scale par upar = zyada negative redox potential (book ka 'greater redox potential' yahi, yaani zyada reducing) = electron ki zyada energy.",
+    "jawab": "Teacher sahi hain: ek photon ki energy kaafi na hona asli kaaran hai, aur H⁺ PQ laata hai, b6f khud pump nahi karta (NCERT 11.7)."
+   }
+  ]
+ }
+}
