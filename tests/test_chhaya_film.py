@@ -1754,6 +1754,29 @@ class TheCfFiveTReview(unittest.TestCase):
         self.assertEqual(s[0]["sketch"][0]["points"], [[36.0, 82.0], [62.0, 82.0], [62.0, 26.0], [51.5, 21.0]])
         self.assertEqual(s[1]["unsketch"], [{"id": "lens1", "how": "fade", "on": "mila"}])
 
+    def test_what_lies_inside_is_seen_through_the_lens(self):
+        """Film b of 11.7.2 in rehearsal (31 December 2026): "andar RuBisCO bhare dikhen", and the lens that went over the leaf was empty. NIYAM TG-128."""
+        leaf = {"at": {"patti": [50, 68], "hawa": [20, 12]}}
+        row = {"n": 1, "duniya": "P", "kaam": ["daava"], "kriya": "dhoondhna", "shabd": "har hari patti", "cheezein": ["Gulkand", "Patti"], "dekhna": "magnifier patti par ghoome, andar Gulkand bhare dikhen"}
+        see = lambda **v: written([row], {"P": leaf}, vastu=[{"naam": "Gulkand", "rang": "gehra hara", **v}], texts={1: "Gulkand har hari patti mein bhara hota hai."})[0][0]["sketch"][0]
+        self.assertTrue(see(asli_shakal="bada protein, beech mein jeb")["andar"]["tasveer"].startswith("data:image/png"))
+        self.assertNotIn("andar", see(asli_shakal="meetha murabba"))      # no picture of it is BIE's own: the lens stays clear
+        said = dict(row, dekhna="magnifier patti par ghoome")
+        got = written([said], {"P": leaf}, vastu=[{"naam": "Gulkand", "rang": "hara", "asli_shakal": "bada protein"}], texts={1: "Gulkand har hari patti mein bhara hota hai."})[0][0]["sketch"][0]
+        self.assertNotIn("andar", got)
+
+    def test_the_writers_words_after_a_colon_are_words_too(self):
+        """Seven labels of 11.7.2's five films ("label: Chemistry Nobel · 1961; ...") were on no picture. NIYAM TG-129."""
+        said = lambda t: [(q["text"], q["kind"]) for q in chhaya_film.quoted(t)]
+        self.assertEqual(said("label: dharti par sabse zyada protein; magnifier patti par ghoome"), [("dharti par sabse zyada protein", "label")])
+        self.assertEqual(said("dono par label: C₃, C₄; neeche khaali moti"), [("C₃", "label"), ("C₄", "label")])
+        self.assertEqual(said("label: Stroma halka hile"), [])       # what is to be done is no word to be written
+        self.assertEqual(said("bade shabd: MOST CRUCIAL"), [("MOST CRUCIAL", "bade shabd")])
+        self.assertEqual(said('card "10 : 1"; label "H⁺"'), [("10 : 1", "card"), ("H⁺", "label")])
+        roof = {"at": {"chhat": [40, 30]}}
+        s, _ = written([{"n": 1, "duniya": "C", "kaam": ["daava"], "cheezein": ["chhat"], "shabd": "chhat", "dekhna": "label: teen ki chhat; dhoop pade"}], {"C": roof}, texts={1: "Yeh teen ki chhat dhoop mein garam hoti hai."})
+        self.assertIn("teen ki chhat", [p["label"] for p in s[0]["pins"]] + [x.get("text") for x in s[0]["sketch"]] + [w.get("text") for w in s[0]["words"]])
+
     def test_an_arrow_to_a_thing_the_picture_does_not_paint_writes_its_name(self):
         room = {"at": {"membrane": [31, 42], "ATP": [38, 20]}}
         s, _ = written([{"n": 1, "duniya": "R", "kaam": ["kahani"], "cheezein": ["ATP"], "shabd": "membrane",

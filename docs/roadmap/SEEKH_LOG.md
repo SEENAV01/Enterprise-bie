@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 16:36 · A clear glass over a leaf, and seven labels on no picture (rules TG-128 and TG-129)
+
+- **Run:** film b of 11.7.2, looked at line by line before it is made.
+- **Taught:** two things the form asks for in a painted place were not done, and no check said so. "Magnifier patti par ghoome, andar RuBisCO bhare dikhen": the lens went over the leaf with nothing in it. "label: dharti par sabse zyada protein": BIE read the writer's screen words only where they stood in quotes; the new forms write them after a colon. Over the five films seven lines had lost their words this way ("Chemistry Nobel · 1961", "Stroma", "starch").
+- **Changed in BIE:** `lens_mein` gives the lens what the line says lies inside; `quoted` reads both ways of writing, and leaves out what is an order and no word ("Stroma halka hile").
+- **Tried and left:** Astra's Kaam 36 idea "several answers are right" as a new step in the chain game ("stop one part so that X is no longer made and Y goes on"): run by code on seven worlds of BIE, nearly every such ask has one right part only. It is no step for these worlds; it waits for a game in which the child puts amounts together.
+
 ## 31 December 2026, 16:27 · The eye follows the voice on a molecule (rule TG-127)
 
 - **Run:** film b of 11.7.2 (RuBisCO and RuBP seen close, 31 lines) rehearsed on the workspace, twice.
