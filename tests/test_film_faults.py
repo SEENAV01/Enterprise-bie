@@ -418,6 +418,7 @@ class EveryScreen(unittest.TestCase):
         self.assertEqual(film_faults.jhalak([None] * 4 + [["A"]] * 3 + [["B"]] * 12 + [["C"]] * 3 + [None] * 5, .1), [])      # the shot itself cuts them off
         self.assertEqual(film_faults.jhalak([["x"]] * 5 + [["1 × CO₂"]] * 4 + [["2 × CO₂"]] * 4 + [["3 × CO₂"]] * 4 + [["x"]] * 9, .1), [])      # it counts on: one name
         self.assertEqual(film_faults.jhalak([["x"]] * 5 + [["A"]] * 6 + [[]] + [["A"]] * 6 + [["x"]] * 9, .1), [])      # covered for a step by another, it has not gone
+        self.assertEqual(film_faults.jhalak([["x"]] * 5 + [["P700"]] * 4 + [["P700*"]] * 4 + [["P700⁺"]] * 4 + [["P700"]] * 4 + [["x"]] * 9, .1), [])      # the same thing in another state: its name has stood all the while
         self.assertEqual(film_faults.jhalak([], .1), [])
 
     def test_a_told_world_is_measured_for_a_small_screen_too(self):

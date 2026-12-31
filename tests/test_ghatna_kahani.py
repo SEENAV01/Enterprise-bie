@@ -563,6 +563,35 @@ class AJourneyThatTwoLinesTell(unittest.TestCase):
         self.assertLess(x[2], 0.85)
         self.assertAlmostEqual(x[3], 1.0, places=2)
 
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_what_goes_keeps_its_name_near_the_line_that_is_written(self):      # PC had no name for most of its way: under it lay the subtitle (11.6 c, 31 December 2026)
+        game = gk.duniya(PARCHI)
+        game["manch"] = gk.manch(game, NAKSHA)
+        game["kahani"] = gk_.dikhao(self.k, self.film)
+        turns = [{k: e[k] for k in ("t0", "t1", "f", "liya", "bana")} for e in self.film["runs"]["r0"].kaam if e["k"] == "kaam" and e["f"] == "f2"]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "a.js"
+            f.write_text("const window = globalThis; class Image { set src(v) { this.complete = true; } }; globalThis.Image = Image;\n" + (ROOT / "bie/brain/khel/ghatna_kahani.js").read_text(encoding="utf-8") + "\nconst g = " + json.dumps(game) + ", T = " + json.dumps(turns) + """;
+                const place = k => k.slice(k.indexOf('@') + 1), thing = k => k.slice(0, k.indexOf('@')), J = g.manch.jagah, spot = (k, i) => { const s = J[place(k)] && J[place(k)].spots[thing(k)]; return s && s.length ? s[i % s.length] : null; };
+                const ulta = o => Array.isArray(o) && o.length === 2 && o.every(v => typeof v === 'number') ? [o[0], 56.25 - o[1]] : Array.isArray(o) ? o.map(ulta) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ulta(v)])) : o; g.manch = ulta(g.manch); Object.assign(J, g.manch.jagah);      // here its name is over it: turned upside down, it is under it, as PC's is
+                let last = null; const likho = (c, o, x, y, s) => { last = [x, y]; };
+                const K = window.KAHANI(g, g.manch, {spot, place, thing, mix: (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], ease: u => u, patti: likho, U: 56.25, JN: {}});
+                const kaal = {kaamF: {f2: T}}, b = K.box('f2', kaal, 0), R = (b[2] - b[0]) / 2.6, p = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], k = 10, H = 700, c = {measureText: s => ({width: 40 / k})}, out = [];
+                for (let tal = p[1] + 14; tal > p[1] - 3; tal -= .25) { last = null; K.naam(c, kaal, 0, {k, W: 1200, H, x: p[0], y: tal - (H / 2 - 200 - 8) / k, niche: 200, now: 0}, {f2: 'Harkara'}, []); out.push({tal, at: last}); }
+                console.log(JSON.stringify({p, R, h: 14 / k, w: (40 + 14 * .95) / k, out}));""", encoding="utf-8")
+            got = subprocess.run(["node", str(f)], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stderr[-600:])
+        said = json.loads(got.stdout)
+        (x, y), R, h, w = said["p"], said["R"], said["h"], said["w"]
+        there = [q for q in said["out"] if q["tal"] > y + 0.3]
+        self.assertTrue(all(q["at"] for q in there))                                               # it has its name as long as it is seen itself
+        self.assertTrue(all(q["at"][1] + 0.79 * h <= q["tal"] for q in there))                     # and the name is never under that line
+        self.assertAlmostEqual(there[0]["at"][0], x, delta=0.3)                                    # with room, under it as before
+        self.assertGreater(there[0]["at"][1], y + R)
+        self.assertGreater(there[-1]["at"][0] - w / 2, x + R - 0.3)                                # without room, beside it, and not on it
+        self.assertLess(max(abs(a["at"][0] - b["at"][0]) + abs(a["at"][1] - b["at"][1]) for a, b in zip(there, there[1:])), 1.6)      # step by step, no jump
+        self.assertIsNone(said["out"][-1]["at"])                                                   # what is itself under the line has no name that stands alone
+
     def test_what_it_has_given_away_comes_down_on_the_scale_and_no_farther_than_it_has_gone(self):
         film = gf.banao(PARCHI, [*self.LINES[:5], line(6, "Lautne ke raaste mein ek se agle tak jaate hue electron apni energy ka ek hissa de chuka hota hai.", ("ek se agle", "Electron", "aana-jaana", "Collector", "Harkara", "electron chale"),
                                                        ("energy ka ek hissa", "energy scale", "bharna-khaali", None, None, "scale par thoda neeche")),
