@@ -9323,6 +9323,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 14:19 · The MP4: each picture drawn once, and made on our word
+
+- **The problem.** Of the 12.6 minutes of film 11.6c (job bi6-i) 7.9 were its MP4: 5,500 pictures at 86 ms. The page's clock gives an animation frame every 16 ms, so each picture was drawn two or three times and all but the last thrown away; and each screenshot was made beside the browser's own frames.
+- **Built (`tools/film_render.py`):** a frame is asked for at the picture's own moment (`FRAME_JS`); the page's timers keep their own milliseconds, so every line begins where it began. The browser makes one picture on our word (`Tasveer`, `apne_frame_chalte`), tried first on an empty page; a browser that cannot takes screenshots as before.
+- **Measured on that film, on the workspace, with tests running beside it:** 228 ms a picture before, 165 with the first change, 144 and less with both; the picture made on our word is the same as the screenshot to the last pixel; the lines begin at the same milliseconds. The studio machine's own figure comes with its next MP4.
+- **A fault found on the way, in the player itself:** the light and the eye on a travelling part moved a share of the way at each picture, so on a tablet of 120 pictures a second they went twice as fast as on a laptop. They go by the time that has passed now (`piche`), as do grains in water.
+- **What it means for a book:** a film without an MP4 is played in the browser and took 4.3 minutes of that job (voice and build 1.8, look 2.0). An MP4 is made only where a job asks for one.
+- **From Kaam 35, measured before building:** of 656 different script lines of Biology, Chemistry and Physics in BIE's runs one or two speak of doubt. The claim form (who said it, how sure) is for History and its like; nothing is built for it while no such chapter is asked for.
+
 ## 31 December 2026, 14:03 · Astra's Kaam 35 (claim, place, language), and two things of one line on one spot
 
 **Kaam 35, checked by Claude (166 checksums, ten lessons rebuilt to the byte, its tests run again, three hidden lessons as data only).** Half accepted, in the lab. What BIE takes as an idea (own code later):

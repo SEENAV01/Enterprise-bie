@@ -324,7 +324,10 @@ let camFree=false;
 function camTo(x,y,s,ms,light){if(VIEW_MODE==='whole'&&s>.999&&s<=CAM_MAX+1e-6)s=1;
   if(VIEW_MODE==='close'){if(!camFree&&s>.999&&s<=CAM_MAX+1e-6&&cam.s>.999)return;if(!camFree)cam.closeOn=false;}
   cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04||light?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
-function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
+// What glides after something (the light, the eye on a part that travels, grains in water) goes by the time that has passed, not by how many pictures were drawn: alike on a screen of 60, 120 or 25 pictures a second (31 December 2026: on
+// a 120 Hz tablet it had glided twice as fast, and a film taken at 25 pictures a second had to draw 62). ``piche(k)``: the share k of a sixtieth of a second, for the time since the last picture.
+let picheD=0;const piche=k=>1-Math.pow(1-k,picheD/16.667);
+function camStep(now){picheD=cam.ab==null?16.667:Math.max(0,Math.min(250,now-cam.ab));cam.ab=now;if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
     cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;cam.lit=cam.from.lit+(cam.to.lit-cam.from.lit)*t;if(t>=1)cam.to=null;}
   // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
   // picture's edge shows (29 November 2026: a part at the edge stayed at the edge and half its light fell off); a dive
@@ -338,7 +341,7 @@ function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.fr
   w.style.transform=(cam.tx||cam.ty?'translate('+cam.tx.toFixed(3)+'%,'+cam.ty.toFixed(3)+'%) ':'')+'scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
   // the light glides to the place the voice names now and fades in and out by itself, apart from the camera (F1)
   if(cam.litAt){const c=toScreen(cam.litAt.x,cam.litAt.y);if(cam.lx==null||!(cam.litK>.02)){cam.lx=c[0];cam.ly=c[1];}
-    cam.lx+=(c[0]-cam.lx)*.09;cam.ly+=(c[1]-cam.ly)*.09;cam.litK+=(1-cam.litK)*.07;}else cam.litK*=.93;
+    cam.lx+=(c[0]-cam.lx)*piche(.09);cam.ly+=(c[1]-cam.ly)*piche(.09);cam.litK+=(1-cam.litK)*piche(.07);}else cam.litK*=1-piche(.07);
   spotlight();}
 // light in the right place: as the camera leans to a part, the rest of the picture dims around it (Navin, 23 November
 // 2026: "zoom sahi jagah, roshni sahi jagah"; the ATP synthase demo he passed dimmed all but the beta in its close-up).
@@ -392,15 +395,15 @@ function gauss(F){return Math.sqrt(-2*Math.log(rnd(F)+1e-9))*Math.cos(6.2832*rnd
 function fieldsStep(now){if(!fxc||!fields.length)return;const W=fxc.clientWidth,H=fxc.clientHeight;if(!W||!H)return;
   const dpr=Math.min(2,window.devicePixelRatio||1);if(fxc.width!==Math.round(W*dpr)){fxc.width=Math.round(W*dpr);fxc.height=Math.round(H*dpr);}
   const c=fxc.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-  for(const F of fields){const dt=Math.min(.05,(now-F.last)/1000);F.last=now;const age=(now-F.born)/1000;if(age<0)continue;
+  for(const F of fields){const dt_=Math.min(.05,(now-F.last)/1000),baar=Math.max(1,Math.round(dt_*60)),dt=dt_/baar;F.last=now;const age=(now-F.born)/1000;if(age<0)continue;
     const X=x=>x/100*W,Y=y=>y/100*H;
-    if(F.type==='diffuse'){if(F.g.length<420&&!reduced){const n=age<3?6:2;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.8,y:F.sy-1+gauss(F)*.7,vx:gauss(F)*2,vy:gauss(F)*2-1.5,b:now});}
-      for(const q of F.g){q.vx=q.vx*.95+gauss(F)*2.6;q.vy=q.vy*.95+gauss(F)*2.6*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;
+    if(F.type==='diffuse'){if(F.g.length<420&&!reduced){const n=(age<3?6:2)*baar;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.8,y:F.sy-1+gauss(F)*.7,vx:gauss(F)*2,vy:gauss(F)*2-1.5,b:now});}
+      for(const q of F.g){for(let b=baar;b--;){q.vx=q.vx*.95+gauss(F)*2.6;q.vy=q.vy*.95+gauss(F)*2.6*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;}
         if(q.x<F.bx0){q.x=2*F.bx0-q.x;q.vx*=-1;}if(q.x>F.bx1){q.x=2*F.bx1-q.x;q.vx*=-1;}if(q.y<F.by0){q.y=2*F.by0-q.y;q.vy*=-1;}if(q.y>F.by1){q.y=2*F.by1-q.y;q.vy*=-1;}
         const a=Math.min(1,(now-q.b)/500)*.62;c.fillStyle='rgba(255,236,190,'+(a*.35).toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0042,0,6.2832);c.fill();
         c.fillStyle='rgba(255,250,232,'+a.toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0016,0,6.2832);c.fill();}}
-    else if(F.type==='haze'){if(F.g.length<320&&!reduced){const n=age<5?5:1;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.6,y:F.sy-1+gauss(F)*.5,vx:gauss(F)*4+3,vy:gauss(F)*3-2,b:now});}
-      for(const q of F.g){q.vx=q.vx*.97+gauss(F)*3.4;q.vy=q.vy*.97+gauss(F)*3.4*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;
+    else if(F.type==='haze'){if(F.g.length<320&&!reduced){const n=(age<5?5:1)*baar;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.6,y:F.sy-1+gauss(F)*.5,vx:gauss(F)*4+3,vy:gauss(F)*3-2,b:now});}
+      for(const q of F.g){for(let b=baar;b--;){q.vx=q.vx*.97+gauss(F)*3.4;q.vy=q.vy*.97+gauss(F)*3.4*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;}
         if(q.x<F.bx0){q.x=2*F.bx0-q.x;q.vx*=-1;}if(q.x>F.bx1){q.x=2*F.bx1-q.x;q.vx*=-1;}if(q.y<F.by0){q.y=2*F.by0-q.y;q.vy*=-1;}if(q.y>F.by1){q.y=2*F.by1-q.y;q.vy*=-1;}
         const a=Math.min(1,(now-q.b)/1400)*.05,gr=c.createRadialGradient(X(q.x),Y(q.y),0,X(q.x),Y(q.y),W*.055);
         gr.addColorStop(0,'rgba(206,170,245,'+a.toFixed(3)+')');gr.addColorStop(1,'rgba(206,170,245,0)');c.fillStyle=gr;c.beginPath();c.arc(X(q.x),Y(q.y),W*.055,0,6.2832);c.fill();}}
@@ -940,7 +943,7 @@ function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-n
   P.el.style.opacity=n.op.toFixed(3);}
 let follow=null;   // the camera stays on a part that travels (the ball pushed up the slope, Navin's dream film)
 function followStep(now){if(!follow)return;if(now>follow.until||!parts[follow.P.id]){follow=null;return;}if(follow.start&&now<follow.start)return;
-  const P=follow.P,x=P.c[0]+P.now.tx,y=P.c[1]+P.now.ty;cam.to=null;cam.ox+=(x-cam.ox)*.18;cam.oy+=(y-cam.oy)*.18;cam.s+=((follow.s||1.5)-cam.s)*.12;}
+  const P=follow.P,x=P.c[0]+P.now.tx,y=P.c[1]+P.now.ty;cam.to=null;cam.ox+=(x-cam.ox)*piche(.18);cam.oy+=(y-cam.oy)*piche(.18);cam.s+=((follow.s||1.5)-cam.s)*piche(.12);}
 
 // 2.5D (Navin, 2 December 2026: "2.5 d camera kyu nahi bana"): a photo with its depth map (tools/film_depth.py) is drawn
 // through WebGL, each pixel moved by its depth, so near things sway more than far ones as the camera drifts and leans;
