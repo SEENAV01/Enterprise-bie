@@ -303,8 +303,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 continue
             wahi = WAHI.search(text)
             same = "wahi" if wahi and naam.kaun(wahi[1]) & things else "yeh" if YEH.search(text) else ""
-            adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n)]
-            if a and pal.get("tak") in adha and RUKA.search(see):    # "it goes as far as where the enzyme should be, finds nothing and stops": it stays where it is, and its real way on is not told before its line
+            adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n) and not KHAALI.search(_plain(n))]      # ("where the enzyme should be, and is not": this world has none either, and that is what is said)
+            if a and pal.get("tak") and not naam.kaun(pal["tak"]) and RUKA.search(see):    # "it goes as far as where the enzyme should be, finds nothing and stops": it stays where it is, and its real way on is not told before its line
                 out.append({**row, "kya": "dekho", "dekho": sorted(a), "ghera": sorted(a)})
                 continue
             out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})

@@ -52,12 +52,16 @@ class TheShelf(unittest.TestCase):
         self.assertFalse(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "Ammeter ki khaali jagah", "Harkara", "Plate"]}, PARCHI))      # there the ammeter is said to be missing: a world that has one would show what is false
         self.assertFalse(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "deewar", "khidki"]}, PARCHI))
         self.assertFalse(da.isi_jagah({"naam": "Khaali"}, PARCHI))
+        self.assertTrue(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "Harkara (chalta)", "Ammeter", "Battery ki khaali jagah"]}, PARCHI))      # what is said to be missing there is missing in the world too
+        self.assertFalse(da.isi_jagah({**MEZ, "scale": "abstract"}, PARCHI))                          # a drawing about the place is not the place
+        self.assertFalse(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "pahunchane wali kadi", "deewar", "khidki"]}, PARCHI))
+        self.assertTrue(da.isi_jagah({**MEZ, "jagahen": ["Photocell", "pahunchane wali kadi", "Ammeter", "khidki"]}, PARCHI, {"pahunchane wali kadi": "f2"}))
 
 
 class GoneBackInto(unittest.TestCase):
-    def go(self, world=MEZ, lines=CHAL, raasta={}):
+    def go(self, world=MEZ, lines=CHAL, raasta={}, **khel):
         md = "== g1: Meter (4 lines) ==\n" + "\n".join(f"{x['n']}. [p9] {x['bol']}" for x in lines)
-        plan = {"khel": [{"id": "h2-9-dhaara-1", "parchi": PARCHI, "world": NAKSHA, "tasveer": None, "ghar": "", "naqshe": [], "pehle": "2.9"}], "nahi": [],
+        plan = {"khel": [{"id": "h2-9-dhaara-1", "parchi": PARCHI, "world": NAKSHA, "tasveer": None, "ghar": "", "naqshe": [], "pehle": "2.9", **khel}], "nahi": [],
                 "soch": {"films": {"g1": {"lines": [{"n": x["n"], "pal": x["pal"]} for x in lines]}}}, "lines_md": md}
         chhaya = {"duniya": [copy.deepcopy(world)], "lines": [{"n": x["n"], "duniya": world["naam"], "kriya": "dikhna", "raasta": raasta.get(x["n"], "")} for x in lines]}
         return dhaara_shot.on_stage(chhaya, plan, [{"roman": x["bol"]} for x in lines]), plan
@@ -68,6 +72,16 @@ class GoneBackInto(unittest.TestCase):
         self.assertEqual({r["duniya"] for r in out["lines"]}, {dhaara_shot.DUNIYA + PARCHI["naam"]})
         self.assertEqual((plan["khel"][0]["gharon"], plan["baaki"]), (["Mez par meter"], []))
         self.assertIn("h2-9-dhaara-1", dhaara_shot.likho(plan))
+
+    def test_a_second_name_for_the_place_of_its_own_world(self):
+        """11.6.2 called the place of its round "Cyclic figure" in one film and "Stroma lamellae ki membrane" in the next; the second was painted beside the living world, and told as a painting."""
+        out, plan = self.go(pehle=None, ghar="Meter ka chitra")
+        self.assertEqual({r["duniya"] for r in out["lines"]}, {dhaara_shot.DUNIYA + PARCHI["naam"]})
+
+    def test_where_nothing_is_nothing_is_wanting(self):
+        far = lambda tak: film(line(1, "Electron taar se aage jaata hi nahi, wahan kuch hai hi nahi.", ("aage jaata", "Electron", "aana-jaana", "Taar", tak, "electron taar par rahe")))["asks"][0].get("kami")
+        self.assertIn("nothing of this world", far("battery"))
+        self.assertIsNone(far("battery ki khaali jagah"))
 
     def test_a_place_that_lacks_one_of_its_parts_keeps_its_own_picture(self):
         out, plan = self.go({**MEZ, "jagahen": [*MEZ["jagahen"][:2], "Ammeter ki khaali jagah", "Plate"]})
