@@ -9317,6 +9317,7 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Taught by:** jobs bi9-b (11.6 part c) and bi9-c (11.7.2): of 22 KYUN two came without their deeper layer. In both the second reader had written what would make the entry exactly true; the writer mended a part of it or held to his own; after two rounds the layer was dropped, the good sentence with it. In 11.6 part c it was the main KYUN of the part ("doosra dhakka kyun chahiye?").
 - **Changed in BIE:** where the two still differ, a teacher who sits down fresh writes the entry whole as he would sign it, and one more reader judges it, not knowing whose it is (TG-174). Two calls more for a heading, only when something is left.
 - **Measured:** by tests with writer and reader played (13). On a heading of BIE not yet.
+- **Seen in the rehearsal of film 11.6 part c V3 the same night:** the line on Chemistry's "greater" says "zyada positive" while the arrow goes down to words that read "kam negative": two names of one end, and a learner has to join them himself. The scale now writes the other name beside its own once the voice has said it (TG-175).
 
 ## 1 January 2027, 01:11 · Four more films of Physics 2.4 looked at line by line, before any of them is made
 

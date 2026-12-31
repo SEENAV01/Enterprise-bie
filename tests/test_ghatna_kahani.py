@@ -834,6 +834,8 @@ class TheScaleInOneLook(unittest.TestCase):
         ask = ("scale", "taar potential scale", "dikhna", None, None, "scale par nishaan")
         ends = lambda *said: [(r[2], r[3] <= r[0]) for r in gf.banao(slip, [*LINES[:4], *[line(5 + i, x, *([(x.split()[0], *ask[1:])] if asked else [])) for i, (x, asked) in enumerate(said)]])["star"]["sire"]]
         self.assertEqual(ends(("Yahan greater ka matlab hai is scale par upar hona, yaani zyada negative.", True), ("Par doosri kitaab mein iska matlab ulta hai: zyada positive.", True)), [("upar_bhi", True), ("neeche_bhi", True)])
+        kaha = gf.banao(slip, [*LINES[:4], line(5, "Yahan upar hona, yaani zyada negative.", ("Yahan", *ask[1:])), line(6, "Par doosri kitaab mein ulta hai: zyada positive.", ("Par", *ask[1:]))])["star"]["sire"]
+        self.assertEqual([r[4:] for r in kaha], [[], ["zyada positive"]])              # "kam negative" and "zyada positive" are one end: its other name stands beside it once it is said
         self.assertEqual(ends(("Yeh plate zyada negative hai.", False), ("Aur yeh kam hai.", True)), [])      # a line that does not look at the scale, and one that says half of it
 
 
