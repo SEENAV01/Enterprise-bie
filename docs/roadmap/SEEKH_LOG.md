@@ -491,7 +491,6 @@ passed scripts reused, only v9 again. 5.2 minutes, Gemini ₹6.87 (cap ₹50).
 Status: the scripts are IMPLEMENTED BIE output (passed BIE's code checks and its independent checker); nothing is ACCEPTED
 until Navin's teaching-quality verdict.
 
-
 ## Entry 7 · Navin's verdict on the scripts → the teaching soul (Task 045d), 24 October 2026
 
 **Run:** the tissue chapter's finished script step (job 3 and its resumes, `vm-t045c-tissue-lesson-v9-brain-lesson`,
@@ -803,7 +802,6 @@ unmerged; Part C stays stopped.
   lighting and depth, detail, scientific correctness, overall class), saved with its reasons; advice only, Navin's eye decides.
 
 Measured effect: in the one-shot report (look scores per route, render seconds per frame, ₹), then Navin's verdict.
-
 
 ## Entry 14 · Task 046 one-shot test: one shot, two routes, 26 October 2026
 
@@ -2261,7 +2259,6 @@ director run.
   (2 rounds each), physics 157k tokens, chemistry 95k tokens, ₹0. The task044 lane 381 tests and the document
   intelligence suite 96 tests pass.
 
-
 ## Entry · Navin's verdict on the first Photosynthesis films, and living films, 20 November 2026
 
 - **Run:** Navin watched the three VM films of `studio-photosynthesis-films1` (q03, q14, q19) and the biology PYQ re-run
@@ -2398,7 +2395,6 @@ director run.
   (before 8), shot numbers on screen none (before 6 buttons), ₹0 both. The repeated "shown but not spoken" labels are
   the next first-try loss to move from AI to code (for example, the player could speak-check a label against the
   sentence before the maker writes it, or the maker could be shown the rule with the kit tags it uses).
-
 
 ## Entry · the Q14 remake with labels placed by looking, 20 November 2026
 
@@ -2794,7 +2790,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   pages show summary, exercises and checkpoints. IMPLEMENTED (`tests/test_studio_script.py`). Measured after the final
   round, which waits for Navin's teacher videos, their transcripts and his Gemini notes.
 
-
 ## Entry · Four Chapter 11 teachers, studied in full: how the script and naksha teach, 22 November 2026
 
 - **Input (private, never in the repo):** Navin's four YouTube teacher videos of NCERT Chapter 11 (10.5 hours, 1,15,679
@@ -3000,7 +2995,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on the ATP top-view demo picture with six parts: model load 3.7 s, 4.3 s for the picture, all six cut
   (areas 0.3–5.5 %, SAM scores 0.77–0.97); the act engine played four sentences in Chromium without errors. Offline tests
   21 new; every passed film still passes. Quality, first-try pass rate and rounds wait for the first VM run with parts.
-
 
 ## Entry · The first moving-parts runs and the two 11.6.3b films, 23 November 2026
 
@@ -3563,7 +3557,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured before:** no Claude job had run on the VM. **After:** the first copy's test (does it answer from the chat's
   memory; its tokens beside the 320k this chat held), then c3 (11.7.2): BIE's problems, voice measures, minutes, the
   plan usage it took, and Navin's reading beside the gold standard.
-
 
 ## Entry · BIE's packet for the Claude writer, and `--needs`, 27 November 2026
 
@@ -7294,7 +7287,6 @@ Research record (register form, in proportion).
   (Chapter 12, both writers, blind); a test mode that withholds the heading's earlier version is to be built before any
   further rewrite test.
 
-
 ## 20 December 2026: a later heading's terms are judged by the book's own text (PR `writer-check-later-terms`)
 
 - **Problem.** In the Chapter 12 writer test (six jobs, three headings written alone from a blank script), both writers'
@@ -7823,7 +7815,6 @@ verdict on the page "Amino acid ka hissa".
 - **Limits:** one heading, a practice one; no film, game or notes has used this model yet, so it stays IMPLEMENTED with
   one live run.
 
-
 ## 24 December 2026: Physics Chapter 2 begins; two writers on 2.1, blind (research register)
 
 - **Problem:** the first chapter of the chapter-by-chapter way (Navin, 09:57 and 13:57) is Physics, Motion in a Straight
@@ -8017,7 +8008,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on the four films' forms 3, 0, 2 and 1 lines. The larger gap was on the screen, not in the form (parts
   the form moved stood still when their cut failed); that is the 2D stage's work (moving things drawn by code).
 
-
 ## 26 December 2026, night: the photo-look manch (NIYAM PH-3), what each run taught
 
 - **Runs:** picture jobs manch-k6-a, -b, -c, -d (plate and trains), manch-pul-a (bridge span), manch-sadak-a, -b (road,
@@ -8063,7 +8053,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on job ph13d's own inputs through BIE's code form: gaps 34 → 1, BIE's film problems 17 → 0; the film
   suites and the passed-output suites pass.
 - **Not proved yet:** the fixed film made again on the VM; Navin's verdict on the manch's look.
-
 
 ## 26 December 2026, morning: BIE's own gati models, and what jobs ph16 and ph17 taught
 
@@ -9323,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 17:47 · One skipped test turned a gate red (PR #702)
+
+- **What happened:** the Post-DIR gate of PR #702 ended red with 14,505 tests run, none failed and one skipped ("FAILURES_ERRORS_OR_SKIPS"). The gate allows no skipped test, and the machine has no OpenCV.
+- **Cause:** the new test of `aankh.zameen` (TG-123) was marked to be skipped where OpenCV is missing. The eyes' own tests have another way since September: there they say that nothing is found, and the test holds them to that.
+- **Changed:** the test does so too. Before a push, the changed test files are run here as on that machine (no OpenCV), and a skip now stops the push. The gate ran for an hour to say this; the job's log can be read from the workspace now, and gave the cause in one look.
+
 ## 31 December 2026, 17:35 · A blackboard that stayed empty (rules TG-140 to TG-144)
 
 - **Run:** the other four films of 11.7.2 in rehearsal, looked at while the gates of the approved slice ran. None of them is being made; what they showed is general.
@@ -9341,6 +9336,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Measured:** still lines (3.5 s and more) 5 before, 3 after; lines whose point is not on the picture, by my own reading, 9 before and 1 after ("jise hum pehle mil chuke hain", which looks back and has nothing of its own to show). No AI was asked, ₹0.
 - **And so that no eye is needed for it next time (TG-139):** `bola_hua.py` puts the same question to every line of such a stage and writes what it finds into the film's own report (`bina_awaaz`). On this film before the change it names lines 4, 18, 26, 27 and 30; after it, none. On film c, which nobody has worked on, it finds two that are true: "doosra phosphate ATP hi jodta hai" over a molecule that stays as it is, and an acid end that is spoken of when it is no longer there. False alarms on the 50 lines looked at (films b, c and d of 11.7.2 and one of 11.6.2): none left (three kinds were taken out: "naam todo", "jude hain", "na toote").
 - **Limits:** a rehearsal has a stand-in for the shared places and an even voice; the film itself is read once more when it is made. What O₂ makes of RuBP is not shown, because the line does not say it.
+
+## 31 December 2026, 16:47 · The gate on GitHub was too slow to finish (runner of `scripts/test_enterprise.py`)
+
+- **What happened:** the push of PR #700 to `main` (32a207b7): the job `canonical-regression` of the Post-DIR gate was cut off at its limit of 75 minutes ("The job has exceeded the maximum execution time of 1h15m0s"), in the step "Complete canonical gate". No test had failed; the same content had passed on the PR in 52 minutes, and the other gates of this push passed. The machines differ: over the last thirty runs the same gate took from 43 to 75 minutes.
+- **Cause:** the 268 test files of BIE's own (`tests/test*.py`) ran one after another in one process. They grew with every ability of December (many open a browser) to more than half of the gate, about 35 minutes on the workspace.
+- **Changed:** each of these files runs in a process of its own, several at once (one fewer than the machine has cores, four at most). The sealed families run as before, one after another in one process; what is counted and what a failure does is the same, and a file whose process dies is an error and is not lost (`tests/test_gate_runner.py`). No workflow is changed.
+- **Measured** on the gates of PR #703 against those of PR #701 an hour before: Section 16 combined 48 minutes for 79, Post-DIR 54 for 61. The machines differ from run to run, so these are two readings and no average.
 
 ## 31 December 2026, 16:36 · A clear glass over a leaf, and seven labels on no picture (rules TG-128 and TG-129)
 
