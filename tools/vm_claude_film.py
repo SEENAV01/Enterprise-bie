@@ -1639,8 +1639,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 shadow, chains = chain_lines(chhaya_from, shadow, question, work, getattr(args, "course", "") or "")
                 if chains:
                     summary["dhaara"] = chains
+                if coded:                                # what those shots show, code's boards and lines do not: they are found again as those lines left them
                     from bie.brain import dhaara_shot, soch_karo
-                    coded = soch_karo.bina(coded, [r["n"] for r in shadow["lines"] if str(r.get("duniya") or "").startswith(dhaara_shot.DUNIYA)], {str(r.get("duniya")) for r in shadow["lines"]})
+                    coded = soch_karo.bina(coded, [r["n"] for r in shadow["lines"] if str(r.get("duniya") or "").startswith((dhaara_shot.DUNIYA, manch.WORLD))], {str(r.get("duniya")) for r in shadow["lines"]},
+                                           {int(r["n"]): str(r.get("duniya") or "") for r in shadow["lines"]}, [str(x.get("roman") or "") for x in question.get("teacher_lines") or []])
                 (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])

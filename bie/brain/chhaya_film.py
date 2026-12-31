@@ -1023,6 +1023,9 @@ def clean_part_ids(maps: dict) -> dict:
     return dict(maps, worlds=worlds) if changed else maps
 
 
+NAYA_SAWAAL = re.compile(r"(?i)^\s*(?:pehla|doosra|teesra|chautha|paanchva|agla|aakhri|akhri)\s+sawaal\b(?:[^:]{0,30}:|\s*,)?\s*")      # "Doosra sawaal, yaani part (b): ...": the one before it is done with
+
+
 def short_question(text: str) -> str:
     """A line's open question short enough for the corner board: what follows "sawaal (yeh) hai ki", or the line itself
     when it asks, without its fillers; "" when it stays longer than nine words or the line asks nothing."""
@@ -1034,11 +1037,11 @@ def short_question(text: str) -> str:
         q = re.sub(r"(?i)^.*?\b(socho|batao|dekho)\s*,?\s*", "", t)
     else:
         return ""
-    q = re.sub(r"(?i)^(ab|abhi|toh|to|par|lekin)\s+", "", q.strip())
+    q = re.sub(r"(?i)^(ab|abhi|toh|to|par|lekin)\s+", "", NAYA_SAWAAL.sub("", q.strip()))
     q = re.sub(r"(?i)\b(yeh|ye|woh|wo)\s+", "", q).strip().rstrip(" .?!।")
     if not q or len(q.split()) > 9:
         return ""
-    return q[0].upper() + q[1:] + "?"
+    return studio_film.bada_akshar(q) + "?"
 
 
 def spots_in(poly: list, k: int, near: list = None, reach: float = 14.0) -> list:
@@ -2676,6 +2679,9 @@ class Writer:
         """A question the next lines answer only slowly goes up on the board in the corner and stays there (Claude's demo
         v2, L16-24: "H⁺ lumen mein kaise pahunche?"; Navin's blind A/B of job k12, 10 December 2026, where BIE's film
         asked it once and let it go). A question answered on the next line (``jawab``) keeps only its card."""
+        if NAYA_SAWAAL.search(text or "") and getattr(self, "open_qs", None):      # 2.4 g: "Pehla sawaal: ball kitni oonchi jaayegi?" stood in the corner to the film's end, through the whole second question
+            s["board"].setdefault("drop", []).extend(q for _, q in self.open_qs)
+            self.open_qs.clear()
         if "sawaal" not in self.kaam(row):
             return
         n = int(row.get("n") or 0)

@@ -237,6 +237,18 @@ class TheBooksFigureIsTheLivingWorld(unittest.TestCase):
         self.assertEqual((soch_karo.bina({}, [1], set()), soch_karo.bina(coded, range(9), set())), ({}, {}))
         self.assertEqual(len(coded["karo"]["lines"]), 2)
 
+    def test_a_world_is_found_again_as_the_lines_told_elsewhere_left_it(self):
+        from bie.brain import soch_karo
+        gaya = {"badlo": "kheenchav", "maan": {"dikhe": 0}, "shabd": "Ab"}
+        coded = {"karo": {"schema": "bie.karo/1", "duniya": {"Hisaab": {"cheezein": [{"naam": "kheenchav"}, {"naam": "patti"}]}, "Doosra": {"cheezein": [{"naam": "gola"}]}},
+                          "lines": {"1": [{"badlo": "patti", "maan": {"dikhe": 1}, "shabd": "patti"}], "2": [gaya], "3": [{"badlo": "gola", "maan": {"dikhe": 1}, "shabd": "gola"}], "4": [{"badlo": "patti", "maan": {"dikhe": .4}, "shabd": "halki"}],
+                                    "5": [{"badlo": "patti", "maan": {"dikhe": 0}, "shabd": "gayi"}]}}, "bane": {1, 2, 3, 4, 5}, "baaki": {}}
+        kahan, texts = {1: "Hisaab", 2: "Manch: Gend", 3: "Doosra", 4: "Hisaab", 5: "Hisaab"}, ["Yeh patti dekho.", "Ab gend upar jaati hai.", "Ek gola aata hai.", "Phir patti halki hui.", "Patti gayi."]
+        got = soch_karo.bina(coded, [2], {"Hisaab", "Doosra"}, kahan, texts)["karo"]["lines"]
+        self.assertEqual(got["4"], [{"badlo": "kheenchav", "maan": {"dikhe": 0}, "shabd": "Phir"}, *coded["karo"]["lines"]["4"]])      # line 2 took the pull away while the stage was shown: the board comes back without it
+        self.assertEqual((sorted(got), got["3"], got["5"]), (["1", "3", "4", "5"], coded["karo"]["lines"]["3"], coded["karo"]["lines"]["5"]))
+        self.assertEqual(soch_karo.bina(coded, [2], {"Hisaab", "Doosra"})["karo"]["lines"]["4"], coded["karo"]["lines"]["4"])
+
 
 if __name__ == "__main__":
     unittest.main()

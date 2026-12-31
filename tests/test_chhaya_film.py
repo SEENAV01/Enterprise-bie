@@ -507,6 +507,23 @@ class TheKTwelveAB(unittest.TestCase):
         self.assertEqual(chhaya_film.short_question("Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale "
                                                     "jaate hain?"), "")       # too long for the corner
 
+    def test_the_letter_of_a_quantity_stays_small_in_a_question(self):
+        # 2.4 g line 14: "A minus kyon hai?" over a picture whose points are A, B, C asked of the point, not of the acceleration
+        from bie.brain import studio_film
+        self.assertEqual([studio_film.ask_card(x) for x in ("Ab sawaal yeh hai ki a minus kyon hai?", "v₀ kitni hai?", "ab kya hoga?", "Δt kitna chhota?")], ["a minus kyon hai?", "v₀ kitni hai?", "Ab kya hoga?", "Δt kitna chhota?"])
+        self.assertEqual((studio_film.bada_akshar("aap kahan hain?"), studio_film.bada_akshar(""), chhaya_film.short_question("Socho, a minus kyon hai?")), ("Aap kahan hain?", "", "a minus kyon hai?"))
+
+    def test_the_next_question_takes_the_one_before_it_off_the_board(self):
+        # 2.4 g: "Ball kitni oonchi jaayegi?" stood in the corner to the film's end, through the whole second question
+        w = chhaya_film.Writer.__new__(chhaya_film.Writer)
+        w.open_qs, s = [("Ball kitni oonchi jaayegi", "Ball kitni oonchi jaayegi?")], {"board": {}}
+        w.kaam = lambda row: []
+        w.open_question(s, {"n": 9}, "Yeh oonchai yaad rakho.")
+        self.assertEqual((s["board"], len(w.open_qs)), ({}, 1))
+        w.open_question(s, {"n": 10}, "Doosra sawaal, yaani part (b): ball kitni der mein girti hai?")
+        self.assertEqual((s["board"]["drop"], w.open_qs), (["Ball kitni oonchi jaayegi?"], []))
+        self.assertEqual(chhaya_film.short_question("Doosra sawaal, yaani part (b): ball kitni der mein girti hai?"), "Ball kitni der mein girti hai?")
+
     def test_a_thin_space_gets_a_close_up_world_of_its_own(self):
         # demo v2 drew the mitochondrion's two membranes and the gap between them large (L10-11); k12 stayed on the cutaway
         near = "Mitochondria (cutaway) paas se"

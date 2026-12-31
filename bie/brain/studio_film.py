@@ -3319,6 +3319,11 @@ REACT_SCALE = SOFT if CAMERA_RULES_29NOV else 1.25
 ASK_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
 
 
+def bada_akshar(text: str) -> str:
+    """A sentence with its first letter large, but never the letter of a quantity: "a minus kyon hai?" asks of the acceleration, and "A minus kyon hai?" of the point A (2.4 g line 14, whose picture has an A)."""
+    return text if re.match(r"[a-zα-ωΔ](?![A-Za-z'’])", text or "") else (text or "")[:1].upper() + (text or "")[1:]
+
+
 def ask_card(roman: str) -> str:
     """A question as the screen shows it: the words after its opener ("Ab sawaal uthta hai ki CF₁ ki shape kaise badalti
     hai?" shows "CF₁ ki shape kaise badalti hai?")."""
@@ -3326,7 +3331,7 @@ def ask_card(roman: str) -> str:
     found = re.match(r"^(.{0,90}?)(?:\bki\b|:)\s+(.+\?)$", text)
     if found and ASKING.search(found.group(1)):
         text = found.group(2)
-    return text[:1].upper() + text[1:]
+    return bada_akshar(text)
 
 
 def _named_at(name: str, low: str):

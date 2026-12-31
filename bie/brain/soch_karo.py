@@ -3225,13 +3225,27 @@ def film_ka(source: dict, film: str) -> dict:
             "bane": {int(n) for n in got.get("bane") or []}, "baaki": {int(n): list(w) for n, w in (got.get("baaki") or {}).items()}}
 
 
-def bina(coded: dict, gone, places) -> dict:
-    """Code's form without the lines that are shown elsewhere now (a board's lines told on the living world: ``dhaara_shot.naqshe``), and without the boards that no line stands on any more. ``gone``: those lines' numbers; ``places``: the
-    worlds that the film's lines still stand in."""
+def bina(coded: dict, gone, places, kahan: dict | None = None, texts: list = ()) -> dict:
+    """Code's form without the lines that are shown elsewhere now (a board's lines told on the living world: ``dhaara_shot.naqshe``; a motion's on the photo-look stage: ``manch.on_stage``), and without the boards that no line stands on any
+    more. ``gone``: those lines' numbers; ``places``: the worlds that the film's lines still stand in. With ``kahan`` ({a line's number: its world}) and ``texts`` a world is found again as its lines left it: what the lines shown elsewhere
+    changed in it is changed as its next line begins. Without that the board of 2.4 g line 23 still stood under the clock of line 35: the line that takes it away was shown on the stage."""
     if not coded:
         return coded
     gone = {int(n) for n in gone}
-    karo = dict(coded["karo"], lines={k: v for k, v in coded["karo"]["lines"].items() if int(k) not in gone}, duniya={k: v for k, v in coded["karo"]["duniya"].items() if k in places})
+    lines, left = {}, {}
+    where = {w: {x["naam"] for x in spec.get("cheezein") or []} for w, spec in coded["karo"]["duniya"].items()}
+    for n in sorted(map(int, coded["karo"]["lines"])):
+        entries = coded["karo"]["lines"][str(n)]
+        if n in gone:
+            for e in entries if kahan else ():
+                homes = [w for w, names in where.items() if e.get("badlo") in names]
+                if len(homes) == 1 and e.get("maan"):
+                    left.setdefault(homes[0], {}).setdefault(e["badlo"], {}).update(e["maan"])
+            continue
+        was = left.pop((kahan or {}).get(n), None)
+        first = re.match(r"\s*[\W_]*([\w'’₀-₉-]+)", texts[n - 1]) if was and 0 < n <= len(texts) else None
+        lines[str(n)] = [{"badlo": x, "maan": dict(m), "shabd": first.group(1)} for x, m in was.items()] + entries if first else entries
+    karo = dict(coded["karo"], lines=lines, duniya={k: v for k, v in coded["karo"]["duniya"].items() if k in places})
     return {**coded, "karo": karo, "bane": {n for n in coded["bane"] if n not in gone}, "baaki": {n: w for n, w in coded["baaki"].items() if n not in gone}} if karo["duniya"] else {}
 
 

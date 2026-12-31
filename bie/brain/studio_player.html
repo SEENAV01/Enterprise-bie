@@ -111,6 +111,7 @@
 .qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
 .qcard b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#17140a;display:grid;place-items:center;font-weight:800}
 .qcard.gone{animation:qout .55s both}
+#stage.upar .qcard{left:1.6%;transform:none;max-width:38%}      /* a place that is watched up and down: the question stands in the sky over the building, not on the way of what goes up */
 /* badle and milao: one molecule becoming another atom by atom; the world steps back behind it (manch) */
 .world img,.world canvas,.world .part{transition:filter .6s}
 .world.manch img,.world.manch canvas,.world.manch .part{filter:brightness(.4) saturate(.55)}
@@ -218,7 +219,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* a count ("H⁺ 12") stands on its own dark card, as a pin does: its gold letters on a gold or bright picture read about 2:1 (k18, L37; the screen's eye, 16 December 2026), on the card well over 4.5:1 */
 .bigw.cnt{background:rgba(8,26,33,.86);padding:.04em .42em;border-radius:.32em;text-shadow:none}
 @keyframes bwin{from{opacity:0;transform:translate(-50%,-50%) scale(calc(var(--k,1)*1.12));filter:blur(6px)}to{opacity:1;filter:none}}
-.board{position:absolute;right:1.6%;bottom:12%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
+.board{position:absolute;right:1.6%;bottom:17%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
   padding:.4em .7em;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
 .board span{display:flex;gap:.45em;align-items:center;transition:color .5s,text-shadow .5s}.board span::before{content:'?';color:var(--gold);font-weight:900}
 .board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
@@ -1504,7 +1505,7 @@ function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}]
 // AN UPRIGHT PLACE (2.4's ball thrown up from a building): the plate stands still, x is the height above its ground line
 // (plate_span metres up the frame from it), each mover in its own column with a trail of where it has been, a velocity
 // arrow up or down, a height scale beside it, the graph and the cards as on any manch
-function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.img.plate;
+function msUpright(X,t){const st=MS.st,g=Math.min(.82,(st.tracks||{}).near||.9)*MSH,im=MS.img.plate,N=((st.marks||{}).graph||{}).naam;      // the ground stands above the subtitles: what falls is seen to land
   // as much height as the motion reaches (the ball thrown up from 25 m goes to 45 m), the building at its model height:
   // the plate drawn to that scale on its ground line, the sky and the ground carried on round it, its edges faded
   if(MS.reach==null){let hi=0;for(const m of st.movers||[])for(let i=0;i<=60;i++)hi=Math.max(hi,msX(m.id,MS.span[0]+(MS.span[1]-MS.span[0])*i/60));MS.reach=hi;}
@@ -1520,6 +1521,7 @@ function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.im
   const Y=x=>g-x*ppm;X.save();X.strokeStyle='rgba(15,16,20,.75)';X.fillStyle='rgba(255,255,255,.9)';X.font='700 14px Figtree, system-ui';X.textAlign='left';X.textBaseline='middle';
   const col0=MSW*.42,sc=col0+(st.movers||[]).length*70+40,step=span>60?10:span>30?5:2;X.lineWidth=2;X.beginPath();X.moveTo(sc,Y(0));X.lineTo(sc,Y(span*.95));X.stroke();
   for(let m=0;m<=span*.95;m+=step){X.beginPath();X.moveTo(sc-6,Y(m));X.lineTo(sc+6,Y(m));X.stroke();if(m%(step*2)===0){X.fillStyle='rgba(15,16,20,.85)';X.fillText(m+' m',sc+10,Y(m));}}
+  if(N){X.fillStyle='rgba(15,16,20,.85)';X.textAlign='center';X.fillText(N+' (m)',sc,Y(span*.95)-12);}
   X.restore();
   const ln=MS.k|0;(st.movers||[]).forEach((m,i)=>{const col=col0+i*70,im2=MS.img[m.id],x=msX(m.id,t),v=msV(m.id,t),size=Math.max(22,m.length_m*ppm);
     if(m.hisse){let mur=0,dir=0;X.save();X.lineCap='round';for(const [a,b,c] of msHisse(m,MS.span[0],Math.max(MS.span[0],t))){const y0=msX(m.id,a),y1=msX(m.id,b),d=Math.sign(y1-y0);if(d&&dir&&d!==dir)mur++;if(d)dir=d;const px=col-size*.75-14-mur*15;
@@ -1528,7 +1530,8 @@ function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.im
     if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
     if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
       X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
-    msLabel(X,col+size*.9+90,Y(x),m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+msSpeed(Math.abs(v),u=>+u.toFixed(1)+'')+' '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
+    const said=m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+msSpeed(Math.abs(v),u=>+u.toFixed(1)+'')+' '+(v>.05?'↑':v<-.05?'↓':'');X.font='700 17px Figtree, system-ui, sans-serif';
+    msLabel(X,sc+66+(X.measureText(said).width+22)/2,Math.max(24,Y(x)),said,m.colour,'#fff',17);});      // beside the scale, past its numbers: it stood on them ("20 m" under "ball")
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),vv=vs[vs.length-1];if(vv)msLabel(X,MSW-150,MSH*.62,vv.text,vv.colour||'#17181c','#fff',20);
   if((st.marks||{}).clock&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,MSW-150,MSH*.62+44,'t = '+t.toFixed(1)+' s','#17181c','#fff',19);
   for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until))msLabel(X,MSW*.72,MSH*.5,c.text,'#17181c','#fff',20);
@@ -1629,9 +1632,9 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
   const C=vt?null:msChord(G);
   const gx=big?40:MSW-410,gy=big?18:20,gw=big?760:390,gh=big?314:220,fs=big?1.4:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
-  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph':(G.title||'x–t graph'),gx+14,gy+24*fs);
+  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph':(G.title||'x–t graph'),gx+14,gy+24*fs);const N=G.naam||'x';
   const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
-  X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':'x (m)',gx+8,gy+50*fs);
+  X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':N+' (m)',gx+8,gy+50*fs);
   const span=MS.span,looped=!!MS.st.loop,t0=looped?span[0]:(MS.starts[0]||0),t1=looped?span[1]:MS.end,T=Math.max(1e-6,t1-t0),f=vt?msV:msX,key=vt?'_v':'_x';
   if(G[key]==null){let a=1e9,b=-1e9;for(const m of MS.st.movers||[])for(let i=0;i<=60;i++){const y=f(m.id,t0+T*i/60);a=Math.min(a,y);b=Math.max(b,y);}
     if(!vt&&G.x_min!=null&&G.x_max!=null){a=+G.x_min;b=+G.x_max;}if(vt){a=Math.min(a,0);}const pad=Math.max(.5,(b-a)*.08);G[key]=[a-pad,b+pad];}
@@ -1675,7 +1678,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
         X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();const [qx,qy]=P(g.t,x0);X.beginPath();X.arc(qx,qy,5,0,7);X.fill();
         if(strong)X.fillText('v = '+sp(s),Math.min(bx+6,gx+gw-130*fs),by-6);}
       else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
-        if(strong&&!C)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
+        if(strong&&!C)X.fillText('t = '+fmt(g.t)+' s, '+N+' = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
       X.globalAlpha=1;}}
   X.restore();
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
@@ -2058,7 +2061,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
   (t.pins||[]).forEach(p=>p.bx?addLabel(p.t,p.x,p.y,p.old?'pin boxed':'pin new boxed',p.old?0:now+(p.at!=null?p.at*1000:0),{boxed:p.bx}):addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)}));fxAdd(t.arrows||[],t.effects||[],now);
-  doneThings(now);badleGo(now);$('world').classList.toggle('manch',!!t.manch);
+  doneThings(now);badleGo(now);$('world').classList.toggle('manch',!!t.manch);$('stage').classList.toggle('upar',!!t.manch&&((F.shots[si]||{}).stage||{}).axis==='y');
   (t.badle||[]).forEach((b,i)=>addBadle(b,now+300+i*250,(t.dur||4)+(t.after||0)));(t.milao||[]).forEach(m=>addMilao(m,now+300));
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.bhaav||[]).forEach(b=>feel(b,now));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
