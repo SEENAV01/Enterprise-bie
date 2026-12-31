@@ -490,3 +490,21 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
 - Open an English word once, where it first comes ("vertical axis par, yaani neeche se upar jaane wali line par"); time, line, point,
   speed, rate, ratio and direction are known to this learner and are not opened.
 - A listed line stays partly Hindi when the next line, which may not change, leans on its words.
+
+## 2026-12-31 · Heading 11.7.2 (the benchmark), one line mended on Navin's yes ("Haan karwa do"; job bi7-h)
+
+- "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the" was wrong in one word. The sum was right (three in, three
+  out), the claim was not: each CO₂ joins a RuBP of its own and ends in a 3-PGA of its own, so the triose phosphate that leaves
+  holds at the most one of the three. Now: "ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi
+  carbon nikle". Every other line of the chapter stayed word for word.
+- In any count of atoms, electrons or molecules (a cycle, a balanced equation): "utne hi" (as many), never "wahi" (the same
+  ones), unless they really are the same: an isomer's atoms are ("atom wahi rehte hain" is right). It was found when a film was
+  to show the line. Ask of a count line: could I colour these and follow them?
+
+## 2026-12-31 · Heading 11.6.3, point k6, one line corrected as Navin decided on 17 December (job bi7-i)
+
+- "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain" was wrong in "ek saath": PS II splits two
+  waters over a round of steps, one electron at a time, and lets the four H⁺ go on different steps. Now: "... toh kul chaar H⁺
+  lumen mein aate hain. Par yeh chaaron ek saath nahi aate; yeh paani ke tootne ke alag-alag kadamon par nikalte hain."
+- A count is safe, a timing word is not: "ek saath", "ek-ek karke" and "turant" each say how the thing happens. "Ek-ek karke"
+  would have been a new error here (one step lets two go). Check each timing word against the mechanism, not only the numbers.

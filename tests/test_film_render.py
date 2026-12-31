@@ -4,6 +4,7 @@ second (a whole-frame change, then the same frame again); the same page rendered
 one of its 25 frames a second (no repeated frame while the screen moved, 2 sudden jumps in its first 20 s against 13)."""
 import argparse
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -281,3 +282,77 @@ class PicturesAreDecodedBeforeAFrame(unittest.TestCase):
         self.assertIn("img, image", film_render.DECODE_JS)
         self.assertIn(".catch(() => 0)", film_render.DECODE_JS)
         self.assertEqual(film_render.DECODE_EVERY, film_render.FPS)
+
+
+class OnePictureForEachTaken(unittest.TestCase):
+    """31 December 2026: 7.9 of film 11.6c's 12.6 minutes were its MP4. Each picture was drawn two or three times and the
+    screen taken beside the browser's own frames; now a picture is drawn once, at its own moment, and made on our word."""
+
+    PAGE = """<body style="margin:0;background:#123"><div id="a" style="position:absolute;width:40px;height:40px;background:#fc3"></div>
+<script>window.drawn = 0; window.late = []; function tick(now) { drawn++; document.getElementById('a').style.left = (now - t0) / 10 + 'px'; requestAnimationFrame(tick); }
+let t0 = performance.now(); requestAnimationFrame(tick);</script>"""
+
+    def browser(self):
+        try:
+            from playwright.sync_api import sync_playwright
+            pw = sync_playwright().start()
+        except Exception:  # noqa: BLE001
+            self.skipTest("no browser here")
+        self.addCleanup(pw.stop)
+        try:
+            b = pw.chromium.launch(args=film_render.APNE_FRAME if film_render.apne_frame_chalte(pw, {"width": 320, "height": 180}) else [])
+        except Exception:  # noqa: BLE001
+            self.skipTest("no browser here")
+        self.addCleanup(b.close)
+        return b
+
+    def test_a_picture_is_drawn_once_and_the_timers_keep_their_own_moments(self):
+        tab = self.browser().new_context(viewport={"width": 320, "height": 180}).new_page()
+        tab.clock.install()
+        tab.set_content(self.PAGE)
+        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
+        t0 = tab.evaluate("() => { t0 = performance.now(); return t0; }")
+        tab.evaluate(film_render.FRAME_JS, [t0, 40])
+        tab.clock.run_for(80)                              # what was asked for before is done with
+        before = tab.evaluate("() => { setTimeout(() => late.push(Math.round(performance.now() - t0)), 17); return drawn; }")
+        for _ in range(10):
+            tab.clock.run_for(40)
+        after = tab.evaluate("() => [drawn, late, document.getElementById('a').style.left, performance.now() - t0]")
+        self.assertEqual(after[0] - before, 10)            # ten pictures, ten drawings
+        self.assertEqual(after[1], [97])                   # the timer rang at its own millisecond, not at a picture's
+        self.assertAlmostEqual(float(after[2][:-2]) * 10, after[3], delta=1)      # and the last drawing is of this very moment
+
+    def test_a_browser_that_cannot_takes_the_screen_as_before(self):
+        import base64
+
+        class Cdp:
+            def __init__(self, kuchh):
+                self.kuchh, self.asked = list(kuchh), []
+
+            def send(self, what, how):
+                self.asked.append(what)
+                got = self.kuchh.pop(0)
+                return {"screenshotData" if what.startswith("Headless") else "data": base64.b64encode(got).decode()} if got else {}
+        old = Cdp([b"one"])
+        self.assertEqual((film_render.Tasveer(old, False).lo(), old.asked), (b"one", ["Page.captureScreenshot"]))
+        new = Cdp([b"one", None, b"two"])
+        t = film_render.Tasveer(new, True)
+        self.assertEqual([t.lo(), t.lo(), t.lo()], [b"one", b"one", b"two"])       # nothing changed: the last picture stands
+        first = Cdp([None, b"seen"])                       # no picture at all yet: the screen is taken
+        self.assertEqual(film_render.Tasveer(first, True).lo(), b"seen")
+
+    def test_what_glides_goes_by_the_time_that_has_passed(self):
+        """The light and the eye on a travelling part moved a share of the way at each picture: twice as fast on a tablet
+        of 120 pictures a second."""
+        import shutil
+        import subprocess
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"cam\.(\w+)\+=\([^;]*-cam\.\1\)\*\.\d", player))         # no share of the way "at each picture" is left
+        if not shutil.which("node"):
+            self.skipTest("needs node")
+        fn = player[player.index("let picheD=0;"):player.index("function camStep(now){")]
+        js = fn + ("const go=hz=>{let x=0;picheD=1000/hz;for(let i=0;i<hz/2;i++)x+=(1-x)*piche(.09);return x;};"
+                   "console.log(JSON.stringify([go(60),go(120),go(24)]));")
+        a, b, c = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+        self.assertAlmostEqual(a, b, places=3)
+        self.assertAlmostEqual(a, c, places=3)

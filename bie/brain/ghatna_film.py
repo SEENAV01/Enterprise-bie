@@ -193,6 +193,16 @@ def gawaah(p: dict, model: dict, naam: Naam, lines: list) -> dict:
             elif pal.get("se") and not se and tak & {b, h["id"]}:
                 naam.seekho(pal["se"], a)
                 out[pal["se"]] = a
+    for x in lines:                                                  # "yeh Atmosphere hai, yaani hawa": the line itself says what a name means
+        text = _plain(x["bol"])
+        for name in {str(n) for pal in x["pal"] for n in (pal.get("se"), pal.get("tak"), pal.get("cheez")) if n and not naam.kaun(n)}:
+            m = re.search(rf"(?<!\S){re.escape(_plain(name))}\s+(?:hai\s+|matlab\s+)?yaani\s+(\S+(?:\s+\S+)?)", text)
+            for said in (m[1], m[1].split()[0]) if m and _plain(name) else ():
+                ids = {i for i in naam.kaun(said) if i[0] in "@f&"}
+                if len(ids) == 1:
+                    naam.seekho(name, min(ids))
+                    out[name] = min(ids)
+                    break
     return out
 
 
@@ -327,8 +337,11 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             if a and pal.get("tak") and not naam.kaun(pal["tak"]) and RUKA.search(see):    # "it goes as far as where the enzyme should be, finds nothing and stops": it stays where it is, and its real way on is not told before its line
                 out.append({**row, "kya": "dekho", "dekho": sorted(a), "ghera": sorted(a)})
                 continue
+            if a and (phir := _phir_kaha(naam, line["bol"], at, said, a, min(things))):      # "this is the atmosphere; the arrow comes from there because CO₂ comes into the leaf from the air alone": the place on its own word, the way on the words that tell it
+                out.append({**row, "kya": "dekho", "dekho": sorted(a), "ghera": sorted(a)})
+                row = {**row, "shabd": phir[0], "u": phir[1]}
             out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})
-        elif pal["kriya"] in ("roop badalna", "judna", "tootna") and (who := _banane_wala(model, things, {i for i in tak if i[0] == "="} | {i for i in naam.kaun(pal.get("dikhe")) if i[0] == "="})):      # one becomes another: the turn of the part that does it is seen
+        elif pal["kriya"] in ("roop badalna", "judna", "tootna") and (who := _banane_wala(model, things, {i for i in tak if i[0] == "="} | {i for i in naam.kaun(pal.get("dikhe")) if i[0] == "="} | _cheezein(naam, pal.get("tak")), _cheezein(naam, f"{line['bol']} {pal.get('dikhe') or ''}"))):      # one becomes another: the turn of the part that does it is seen
             out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
         elif pal["kriya"] == "judna" and len(things) == 1 and (who := _jodne_wala(model, min(things), {i for n in (pal.get("tak"), pal.get("dikhe")) for i in _cheezein(naam, n)})):      # "CO₂ joins the RuBP": two that one part takes come together in its hands
             out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
@@ -504,11 +517,28 @@ def _phera(model: dict, p: dict, thing: str, home: set, bol: str, shabd_) -> lis
     return list(zip(parts, stops[1:]))
 
 
-def _banane_wala(model: dict, se: set, ko: set) -> str | None:
-    """The one part that takes such a thing and gives such another."""
+CHALA = re.compile(r"\b(?:aa(?:t|y|ye|ya|yi|na|ne|kar)?\w*|jaa?t\w*|jaa?\w*|nikal\w*|pahunch\w*|utar\w*|gir\w*|chal\w*|beh\w*|gay\w*)\b")
+
+
+def _phir_kaha(naam: Naam, bol: str, at: int, said: str, se: set, thing: str) -> tuple | None:
+    """(the words, how far into the line) at which a line tells of the way after all, when the word that the form gives for it names only where it begins: the thing itself is named later on, and goes."""
+    text = _plain(bol)
+    if at < 0 or not naam.kaun(said) or naam.kaun(said) - se:
+        return None
+    for i, words in naam.rows:
+        for m in re.finditer(rf"(?<!\S){re.escape(' '.join(words))}(?!\w)", text) if i == thing and words else ():
+            if m.start() > at + len(said) + 0.2 * len(text) and CHALA.search(text[m.end():]):
+                return " ".join(text[m.start():].split()[:3]), round(m.start() / max(1, len(text)), 3)
+    return None
+
+
+def _banane_wala(model: dict, se: set, ko: set, sab: set = frozenset()) -> str | None:
+    """The one part that takes such a thing and gives such another. When several do, it is the one that takes and gives most of all that the line speaks of (``sab``): "ATP and NADPH are used up and become ADP and NADP⁺" is the
+    part that uses both, though another uses ATP alone (11.7.2 e stood still for that line, 31 December 2026)."""
     kind = lambda keys: {"=" + ghatna._todo(k)[0] for k in keys}
-    who = [h["id"] for h in model["hisse"] if kind(h["leta"]) & se and kind(h["deta"]) & (ko - se)]
-    return who[0] if len(who) == 1 else None
+    who = {h["id"]: len(kind(h["leta"]) & (se | sab)) + len(kind(h["deta"]) & (ko | sab)) for h in model["hisse"] if kind(h["leta"]) & se and kind(h["deta"]) & (ko - se)}
+    best = [f for f, n in who.items() if n == max(who.values())]
+    return best[0] if len(best) == 1 and (len(who) == 1 or sab) else None
 
 
 def _cheezein(naam: Naam, text) -> set:

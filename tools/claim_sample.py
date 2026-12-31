@@ -41,11 +41,12 @@ from claim_eval import PASSED, SCIENCE, texts  # noqa: E402
 SAMPLE = ROOT / "tests" / "fixtures" / "claim_eval" / "recall_sample.json"
 RELATIONS = ("move", "compare", "partition", "charge", "log", "order", "site", "count", "other")
 SEED, SIZE = 20261218, 60
+BAAD = ("photosynthesis-11.7.2-bi7i.json.gz",)       # locked after the samples were drawn (18 December 2026): a seeded sample is drawn again from the outputs there were then, or it is another sample
 
 
 def science_lines(folder: Path = PASSED) -> list:
     seen, out = set(), []
-    for p in sorted(folder.rglob("*.json.gz")):
+    for p in sorted(q for q in folder.rglob("*.json.gz") if q.name not in BAAD):
         for t in texts(json.load(gzip.open(p, "rt"))):
             if len(t) < 400 and SCIENCE.search(t) and t not in seen:
                 seen.add(t)

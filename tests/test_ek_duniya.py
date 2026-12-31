@@ -58,6 +58,25 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         self.assertLessEqual(abs(turn["b"] - k.shuru - min(change["bane"] + gk.DER, change["ant"] - 0.35)), 0.1)
         self.assertLess(turn["a"] - k.shuru, change["kab"] + 1.5)                        # it is at its work from its own word on
 
+    def test_a_place_on_its_own_word_and_the_way_on_the_words_that_tell_it(self):
+        """"Upar dekho, yeh Atmosphere hai, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai": the CO₂ had come in at "Atmosphere", and the rest of the line stood still (11.7.2 d, line 16)."""
+        naam, said = gf.Naam(BAGH, MODEL), line(1, "Dekho, yeh Bhandaar hai, yaani godaam; sab kuchh isi par tika hai, kyunki gamla yahin se maali ke paas aata hai.", ("Bhandaar", "Gamla", "aana-jaana", "Bhandaar", "Maali", "bhandaar chamke; gamla maali tak"))
+        self.assertFalse(naam.kaun("Bhandaar"))
+        self.assertEqual(gf.gawaah(BAGH, MODEL, naam, [said]), {"Bhandaar": "@godaam"})      # the line itself says what it means
+        first, then = gf.maang(BAGH, MODEL, naam, said)
+        self.assertEqual((first["kya"], first["dekho"], first["shabd"]), ("dekho", ["@godaam"], "Bhandaar"))
+        self.assertEqual((then["cheez"], then["shabd"]), ("gamla", "gamla yahin se"))
+        self.assertGreater(then["u"], first["u"] + .4)
+        one = gf.maang(BAGH, MODEL, naam, line(1, "Bhandaar se gamla maali ke paas aata hai.", ("Bhandaar se", "Gamla", "aana-jaana", "Bhandaar", "Maali", "gamla maali tak")))
+        self.assertEqual(len(one), 1)                        # told at once: one ask, on its word
+
+    def test_of_two_that_use_the_same_the_one_that_uses_all_that_is_named(self):
+        """"ATP aur NADPH kharch hokar ADP aur NADP⁺ ban jaate hain": regeneration uses ATP too, so nobody was seen to do it (11.7.2 e, line 25)."""
+        two = {"hisse": [{"id": "f1", "leta": ["aata@dabba", "paani@matka"], "deta": ["roti@thali", "bhaap@hawa"]}, {"id": "f2", "leta": ["aata@dabba"], "deta": ["roti@thali"]}]}
+        self.assertEqual(gf._banane_wala(two, {"=aata"}, {"=roti", "=bhaap"}, {"=aata", "=paani", "=roti", "=bhaap"}), "f1")
+        self.assertIsNone(gf._banane_wala(two, {"=aata"}, {"=roti"}, {"=aata", "=roti"}))      # both of them do that: nobody is chosen
+        self.assertIsNone(gf._banane_wala(two, {"=aata"}, {"=roti"}))
+
     def test_the_whole_round_is_gone_by_a_ring_that_comes_home(self):
         self.assertEqual(gk.gol(MODEL), GOL)
         way = [r for r in self.d["yaad"] if len(r) == 5 and r[4] == GOL]

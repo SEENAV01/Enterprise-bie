@@ -1,12 +1,12 @@
 {
  "what": "The golden benchmark for a whole heading written by BIE's writer: 11.7.2 The Calvin Cycle (Chapter 11, Photosynthesis in Higher Plants), all thirteen points, with the facts each line teaches.",
- "verdict": "Navin, 27 November 2026: \"Bilkul c3 hi meri choice thi ... uske teacher ka bolne ka tarika\"; \"C3 is our golden benchmark after rectifying recap ke sath yaad rakhein ant mein shuru ka sawal aur khula chhodo\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10, BIE's own figure): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Seven figure lines now walk BIE's own figure; every other line is as he passed it. 5 December 2026, his two tests for every changed line (NIYAM S-13); for this locked heading: \"jo baat kitab ke context aur scientifically factually sahi baat hai wo chuno\". Point k3: only one PGA's COOH comes from the new CO₂; the first catch of air carbon is named for C₃ plants; \"organic\" is defined so that CO₂ is not. Then, for the chapter: \"Pass, 2 lines teacher jaisi karke\".",
+ "verdict": "Navin, 27 November 2026: \"Bilkul c3 hi meri choice thi ... uske teacher ka bolne ka tarika\"; \"C3 is our golden benchmark after rectifying recap ke sath yaad rakhein ant mein shuru ka sawal aur khula chhodo\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10, BIE's own figure): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Seven figure lines now walk BIE's own figure; every other line is as he passed it. 5 December 2026, his two tests for every changed line (NIYAM S-13); for this locked heading: \"jo baat kitab ke context aur scientifically factually sahi baat hai wo chuno\". Point k3: only one PGA's COOH comes from the new CO₂; the first catch of air carbon is named for C₃ plants; \"organic\" is defined so that CO₂ is not. Then, for the chapter: \"Pass, 2 lines teacher jaisi karke\". 31 December 2026, one line of point k6 (the carbons that leave are as many as came in, not the same ones), put before him as not right: \"Haan karwa do\".",
  "made_by": "BIE output: job c3 by the taught chat's copy on the VM, its start and end fixed by the same copy in job c6 from Navin's verdict. Learn the way from it (the puzzle, one running picture that carries the count, \"ruko, pehle khud socho\" at the real turn, every why); never copy its words, pictures or examples, and never open it while 11.7.2 of this book is written.",
  "withheld_for": {
   "source_sha256": "e2dbdb1ec7793daa87101e8264dfe039f7d277ad6153b904ec078d65ed1adbc8",
   "section": "11.7.2"
  },
- "kept_in": "tests/fixtures/passed_outputs/scripts/photosynthesis-11.7.2-fx10.json.gz (with the chapter map it was checked against; the c3 fixture keeps the version of 27 November)",
+ "kept_in": "tests/fixtures/passed_outputs/scripts/photosynthesis-11.7.2-bi7i.json.gz (with the chapter map it was checked against; the c3 fixture keeps the version of 27 November)",
  "chapter": "11. Photosynthesis in Higher Plants",
  "section": "11.7.2",
  "title": "The Calvin Cycle",
@@ -880,7 +880,7 @@
     },
     {
      "role": "why",
-     "says": "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the. Chakkar ne jitna carbon pakda, utna hi bahar diya."
+     "says": "Dhyan do, ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi carbon nikle. Chakkar ne jitna carbon pakda, utna hi bahar diya."
     },
     {
      "role": "fact",

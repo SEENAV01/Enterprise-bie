@@ -112,6 +112,62 @@ DECODE_JS = ("() => Promise.all([...document.querySelectorAll('img, image')].fil
 DECODE_EVERY = 25           # frames (one second at 25 fps)
 
 
+# One drawing for each picture taken. The page's clock gives an animation frame every 16 ms, so each picture of the MP4 (every
+# 40 ms) was drawn two or three times and all but the last thrown away: more than half of a frame's time (measured on film
+# 11.6c, 31 December 2026). Here a frame is asked for at the picture's own moment and at no other. The page's timers (when
+# a line begins, when a word comes) keep their own milliseconds; what glides goes by the time that has passed (``piche`` in
+# studio_player.html).
+FRAME_JS = """([t0, step]) => { const kal = window.setTimeout.bind(window), band = window.clearTimeout.bind(window);
+  window.requestAnimationFrame = f => { const now = performance.now(), past = (((now - t0) % step) + step) % step;
+    return kal(() => f(performance.now()), Math.max(1, step - past)); };
+  window.cancelAnimationFrame = id => band(id); }"""
+
+
+# A picture made when it is asked for (31 December 2026). A screenshot asks the browser to lay out, draw and hand over a
+# picture beside those it makes for its own screen; with the browser's frames under our own hand it makes one picture for
+# each we take and none between. The pictures are the same to the last pixel (compared on film 11.6c); a browser without it
+# takes screenshots as before (``Tasveer``).
+APNE_FRAME = ["--enable-begin-frame-control", "--run-all-compositor-stages-before-draw", "--disable-new-content-rendering-timeout"]
+
+
+class Tasveer:
+    """The page's picture at this moment, as JPEG bytes: the browser's own frame made for it where the browser can
+    (``apna``), else a screenshot. A frame in which nothing changed hands over no picture: it is the last one."""
+
+    def __init__(self, cdp, apna: bool):
+        self.cdp, self.apna, self.last = cdp, apna, b""
+
+    def lo(self) -> bytes:
+        how = {"format": "jpeg", "quality": QUALITY, "optimizeForSpeed": True}
+        if self.apna:
+            got = self.cdp.send("HeadlessExperimental.beginFrame", {"screenshot": how}).get("screenshotData")
+            if got:
+                self.last = base64.b64decode(got)
+            if self.last:
+                return self.last
+        self.last = base64.b64decode(self.cdp.send("Page.captureScreenshot", how)["data"])
+        return self.last
+
+
+def apne_frame_chalte(p, view: dict) -> bool:
+    """Whether this machine's browser makes its frames on our word: tried on an empty page, so that a film is never the
+    first to find out."""
+    browser = None
+    try:
+        browser = p.chromium.launch(args=APNE_FRAME)
+        tab = browser.new_context(viewport=view).new_page()
+        tab.set_default_timeout(15000)
+        tab.set_content("<body style='background:#246'>")
+        cdp = tab.context.new_cdp_session(tab)
+        cdp.send("HeadlessExperimental.enable")
+        return bool(cdp.send("HeadlessExperimental.beginFrame", {"screenshot": {"format": "jpeg"}}).get("screenshotData"))
+    except Exception:  # noqa: BLE001 - any browser that cannot do it takes screenshots
+        return False
+    finally:
+        if browser is not None:
+            browser.close()
+
+
 def line_starts(events: list, t0: float) -> list:
     """The player's line events from the play on, once each (play() announces the first line twice)."""
     starts = []
@@ -286,6 +342,7 @@ def _report(fps: int, parts: list, videos: list, out: Path) -> dict:
         i = line.pop("shot_index")
         line["shot"] = ids[i] if i is not None and 0 <= i < len(ids) else "?"
     return {"how": "film_render: the page's own clock, one screen every 1/%d s" % fps, "fps": fps,
+            "apne_frame": all(part.get("apne_frame") for part in parts),
             "seconds": round(seconds, 3), "frames": frames, "film_start": 0.0, "lines": lines,
             "events": [dict(e, t=round(e["t"] / 1000, 3)) for e in events if e.get("t", 0) >= 0]}
 
@@ -302,7 +359,8 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
     seam = Path(target).with_name(f"seam-{start}.jpg")
     seam.unlink(missing_ok=True)
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        apna = apne_frame_chalte(p, film_look.VIEW)
+        browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", *(APNE_FRAME if apna else [])])
         ctx = browser.new_context(viewport=film_look.VIEW)
         tab = ctx.new_page()
         tab.clock.install()
@@ -313,7 +371,9 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
         tab.evaluate(film_look.SILENT_JS)
         tab.clock.run_for(500)
         cdp = ctx.new_cdp_session(tab)
-        STEP_JS = _step_js()
+        if apna:
+            cdp.send("HeadlessExperimental.enable")
+        tasveer, STEP_JS = Tasveer(cdp, apna), _step_js()
         tab.evaluate("() => window.BIEFilm.play()")
         if start:
             if not from_start:                        # the player's own jump to the shot, playing on from there
@@ -331,6 +391,8 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
         enc = encoder(target, fps)
         film_t, done = (tab.evaluate("() => performance.now()") - t0) / 1000, False
         now = t0 + film_t * 1000
+        if step_ms == int(step_ms):
+            tab.evaluate(FRAME_JS, [t0, step_ms])
         try:
             tab.evaluate(film_look.ANIM_JS)
             seen_shot, state = -1, tab.evaluate(STEP_JS)
@@ -339,11 +401,10 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
                 if this_shot != seen_shot or frames % DECODE_EVERY == 0:
                     tab.evaluate(DECODE_JS)           # every picture of the stage decoded before its frame is taken
                     seen_shot = this_shot
-                shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": QUALITY,
-                                                          "optimizeForSpeed": True})
-                enc.stdin.write(base64.b64decode(shot["data"]))
+                shot = tasveer.lo()
+                enc.stdin.write(shot)
                 if start and frames == SEAM_FRAMES:
-                    seam.write_bytes(base64.b64decode(shot["data"]))     # the moment the first half also takes
+                    seam.write_bytes(shot)            # the moment the first half also takes
                 frames += 1
                 # the clock moves exactly one frame: frame k shows the page at k/fps seconds after the play
                 goal = t0 + frames * step_ms
@@ -360,8 +421,7 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
                     if goal > now:
                         tab.clock.run_for(int(round(goal - now)) or 1)
                     tab.evaluate(STEP_JS)
-                    seam.write_bytes(base64.b64decode(cdp.send("Page.captureScreenshot", {
-                        "format": "jpeg", "quality": QUALITY, "optimizeForSpeed": True})["data"]))
+                    seam.write_bytes(tasveer.lo())
         finally:
             enc.stdin.close()
             enc.wait()
@@ -376,7 +436,7 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
     if start:          # the jump's own play and first lines are not the film's: its shot's first line stands at 0
         kept = [e for e in kept if e.get("kind") != "play" and not (
             e.get("kind") == "line" and (e.get("shot"), e.get("k")) != (start, 0) and e["t"] < 1)]
-    return {"frames": frames, "events": kept, "ids": ids, "start": start, "stop": stop,
+    return {"frames": frames, "events": kept, "ids": ids, "start": start, "stop": stop, "apne_frame": apna,
             "minutes": round((time.time() - began) / 60, 2)}
 
 
