@@ -195,8 +195,9 @@ class PassedScripts(unittest.TestCase):
         bench = json.loads((ROOT / ".claude" / "skills" / "bie-script-writer" / "references" / "benchmark-11.7.2.json")
                            .read_text(encoding="utf-8"))
         # the heading as Navin last passed it: c3 fixed in c6 (27 November), its figure lines by S-10 in fx2 (4 December),
-        # the lines his two tests named in fx4-fx10 (5 December: "Pass, 2 lines teacher jaisi karke")
-        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-fx10.json.gz",
+        # the lines his two tests named in fx4-fx10 (5 December: "Pass, 2 lines teacher jaisi karke"), and the one line of
+        # k6 he had mended on 31 December ("Haan karwa do", job bi7-h)
+        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-bi7h.json.gz",
                        "rt", encoding="utf-8") as f:
             kept = json.load(f)
         part = next(p for p in kept["script"]["parts"] if p["section"] == "11.7.2")
@@ -207,12 +208,19 @@ class PassedScripts(unittest.TestCase):
                        "rt", encoding="utf-8") as f:
             first = next(p for p in json.load(f)["script"]["parts"] if p["section"] == "11.7.2")
         old, new = ([x for p in h["points"] for x in p["says"]] for h in (first, part))
-        self.assertEqual(sum(line not in old for line in new), 10)    # seven figure lines (4 Dec) and three lines of 5 Dec
+        self.assertEqual(sum(line not in old for line in new), 11)    # seven figure lines (4 Dec), three of 5 Dec, one of 31 Dec
         with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-fx2.json.gz",
                        "rt", encoding="utf-8") as f:
             before = next(p for p in json.load(f)["script"]["parts"] if p["section"] == "11.7.2")
         then = [x for p in before["points"] for x in p["says"]]
-        self.assertEqual((sum(line not in then for line in new), sum(line not in new for line in then)), (3, 3))
+        self.assertEqual((sum(line not in then for line in new), sum(line not in new for line in then)), (4, 4))
+        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-fx10.json.gz",
+                       "rt", encoding="utf-8") as f:
+            was = next(p for p in json.load(f)["script"]["parts"] if p["section"] == "11.7.2")
+        badle = [(a, b) for p, q in zip(was["points"], part["points"]) for a, b in zip(p["says"], q["says"]) if a != b]
+        self.assertEqual(len(badle), 1)                                 # one line, and no other, on 31 December
+        self.assertIn("teen carbon wahi hain", badle[0][0])
+        self.assertIn("ginti barabar hai", badle[0][1])                 # as many, never the same atoms (S-22)
         self.assertEqual(bench["withheld_for"]["section"], "11.7.2")
         self.assertIn("never copy", bench["made_by"])
         words = (ROOT / ".claude" / "skills" / "bie-script-writer" / "references" / "navin-ki-baatein.md").read_text()

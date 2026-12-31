@@ -9331,7 +9331,7 @@ Learned: a sentence that says that something moves must be checked against the p
 - **"Calvin cycle mein kya andar jaata hai aur kya bahar aata hai" (e 21):** two empty boxes for seven seconds. Each side is lit on its own word now, with its way in or out.
 - **Left as they are:** a question whose card is being read (e 1, e 36).
 - **Not closed:** "ADP aur NADP⁺ thylakoid ki or" (e 26): NADP⁺ is a place of that picture as well as a thing, so only the ADP goes back, and the NADPH comes up beside a NADP⁺ that stays.
-- **A line of the script that is not right (d 11):** "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the." They are as many, not the same: each of the three CO₂ comes into a 3-PGA of its own, so the one triose phosphate that leaves has at the most one of them. Found because the film was to show it. The script of 11.7.2 is passed and locked by Navin (S-4), so it is put before him, not changed.
+- **A line of the script that is not right (d 11):** "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the." They are as many, not the same: each of the three CO₂ comes into a 3-PGA of its own, so the one triose phosphate that leaves has at the most one of them. Found because the film was to show it. The script of 11.7.2 is passed and locked by Navin (S-4), so it was put before him. His answer (14:38): "Haan karwa do". Job bi7-h (₹0) had BIE's script writer mend that one line: "ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi carbon nikle"; every other line of the chapter is word for word as it was. The benchmark the writer learns from, its memory and the passed outputs hold the mended line (rule S-22).
 
 ## 31 December 2026, 14:19 · The MP4: each picture drawn once, and made on our word
 
