@@ -1068,7 +1068,7 @@ def nazar(k: Kahani, rows: list) -> list:
         for a in k.asks:
             if a["n"] == n and a["kya"] == "star":
                 ids += ["@" + q for q in a.get("kis") or [] if q in k.p["jagah"]]
-        return list(dict.fromkeys(ids))
+        return list(dict.fromkeys([*ids, *(_naam_liye(k, k.lines[n]["bol"]) if ids else [])]))      # it only widens the frame: a line that points at nothing keeps the frame it has
     last = []
     seen = {n: of(n) for n in range(len(k.lines))}
     wears = {"@" + n for n, row in k.p["jagah"].items() if row.get("chhota") and list((row.get("seat") or {}).values()) == [1] and CHARGE.get(next(iter(row["seat"])))}
@@ -1089,6 +1089,12 @@ def nazar(k: Kahani, rows: list) -> list:
                 out.append({**{x: v for x, v in row.items() if x not in ("tatva", "gine", "gine_se", "tatva_ka")}, "a": round(a, 2), "nag": [], "dekho": [], "nishan": [m for m in (out[-1]["nishan"] if out else []) if m[1] in ("band", "nahi")], "kya": "nazar", "naam": out[-1]["naam"] if out else []})      # (a number is not written before its word)
         out.append(row)
     return out
+
+
+def _naam_liye(k: Kahani, bol: str) -> list:
+    """The parts whose very names are said in these words, in the order of the slip: all of them are in the line's picture. "The membrane of the grana has both photosystems, PS I as well as PS II" was said with PS I half outside it."""
+    words = _aam(bol).split()
+    return [h["id"] for h in k.model["hisse"] if (name := _aam(h["naam"]).split()) and any(words[n:n + len(name)] == name for n in range(len(words) - len(name) + 1))]
 
 
 def bole_naam(k: Kahani) -> list:

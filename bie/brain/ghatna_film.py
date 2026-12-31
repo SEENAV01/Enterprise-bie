@@ -41,6 +41,7 @@ PAAS = {"beech", "sira", "sire", "kinara", "kinare", "upar", "neeche", "paas", "
 ROSHNI = ("Roshni", "Light", "Kiran", "Dhoop")     # what a part works by and nobody counts (``bina``) is seen at that part: its ray is there when it works
 KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
 BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
+CHAMKA = re.compile(r"([^,;:]+?)\s+chamk\w+\b", re.I)            # what the form says is lit
 RUKA = re.compile(r"\bruk (?:jaa?\w*|ga\w*)")
 TEER_RUKA = re.compile(r"(?<!\bbina )(?<!\bnahi )\bruk(?:a|e|i|kar)\b(?! bina)")      # the arrow of a round "ruka", "dheema hokar ruke"
 BINA = re.compile(r"\bbina\b|\bna (?:ho|mil\w*|aa\w*|rahe)\b|\bnahi mil\w*")      # what would be if a thing were not there
@@ -274,7 +275,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 out.append({**row, "kya": "haal" if kul else "dekho", "haal": "atom", "atom": el, "kul": kul, "ek": ek, "dekho": []})
                 continue
         if not what and set(shabd(pal.get("cheez"))) & SAB:          # does it stand, or go round? ``banao`` knows whether a part is shut just then
-            step = {i for i in naam.kaun(pal.get("shabd")) if i[0] == "f"}      # "remember: the first step is carboxylation": the arrow of the round is lit at the part whose name is said
+            step = {i for i in naam.kaun(pal.get("shabd")) if i[0] == "f"} or {i for q in CHAMKA.findall(see) for i in naam.kaun(re.sub(r"\b(?:hissa|hisse|kadam|padaav|station)\b", " ", q)) if i[0] == "f"}      # "remember: the first step is carboxylation": the arrow of the round is lit at the part whose name is said, or at the one that the form lights ("carboxylation hissa chamke": NIYAM TG-147)
             if step and pal["kriya"] not in KAAM and not RUKA.search(see):
                 out.append({**row, "kya": "dekho", "dekho": sorted(step)})
                 continue

@@ -9312,6 +9312,22 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 18:20 · Does a shortened line in BIE's notes still say the whole truth? (experiment, nothing changed)
+
+- **Question:** Astra's task 26 found that a line cut short for a page of notes can lose what makes it true ("only", "not", "usually", "about", "when"). Do BIE's notes do so, and can code see it?
+- **Tried:** each statement of the notes of 11.6, 11.6.2 and 11.7.2 (131) was set beside the line of the film that says the same (words weighed by how rare they are), and the words of condition in that line that the note has not were listed.
+- **Found:** 13 were listed; read one by one, no statement had become untrue. Twelve had been matched with a neighbour's line or say the condition in another way ("Cyclic: PS I se wapas P 700", where the note beside it says "sirf PS I"); the last leaves out only that most of the starch, not all, is stored in potato, rice and flour.
+- **So:** no check was added: it would have sent thirteen right notes back to the writer. The same count showed that 29 of the 31 teaching points hold both a plain statement or its steps and a wrong thought with what breaks it; the two without one are a recall and a link.
+- **Not known yet:** whether a reader can answer from the page alone, and whether his answer changes when the page is changed. That needs a reader who has not seen the script.
+
+## 31 December 2026, 18:15 · The word came, and the ring was somewhere else (rules TG-145 to TG-147)
+
+- **Run:** all ten films of 11.6 and 11.6.2 in rehearsal on the new code, and the approved slice (film b of 11.7.2) once more, looked at frame by frame while the gates ran.
+- **Taught:** a picture can move the whole time and still point at the wrong thing. "Yeh poore chakkar ka sabse zaroori kadam hai" sent a ring round the whole cycle, and when the word MOST CRUCIAL came the ring was at another step; the form had said which part to light. "Dono photosystem, PS I bhi aur PS II bhi" had PS I half outside the frame. "Is jodne mein energy lagti hai" lay still. A card struck out a runner who was only said not to reach the finish.
+- **Changed in BIE:** the part that the form lights is lit; every part whose name a line says is in its frame; energy flies into the bond that is made; only what is not there is struck out; molecules do not stand under the name of a place of beads. Tested on our own light meter, grain chain, milk sugar and a village.
+- **Measured (three headings, 215 told lines, old code against new):** the frame changed in 13 lines, always wider by a part that is named; what is pointed at changed in 2 lines of all films, both to the part that the form lights; no line lost what it had, but the one false card. No AI, no new picture, ₹0.
+- **Found by that comparison before it could stop a film:** three molecule stages of one film got one name and the third had none to take, which ended the whole film. Each has its own now.
+
 ## 31 December 2026, 17:47 · One skipped test turned a gate red (PR #702)
 
 - **What happened:** the Post-DIR gate of PR #702 ended red with 14,505 tests run, none failed and one skipped ("FAILURES_ERRORS_OR_SKIPS"). The gate allows no skipped test, and the machine has no OpenCV.

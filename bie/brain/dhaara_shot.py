@@ -188,6 +188,12 @@ def gol_lines(k: dict, here: list, said: list) -> tuple | None:
     return None
 
 
+def _molecule_ka(naam: str, told: dict) -> bool:
+    """Does the place's own name tell of what stands there now: molecules, seen from close by, or one of these by its name?"""
+    own = {w for n in [*(told.get("naam") or {}).values(), str((told.get("enz") or {}).get("naam") or "")] for w in re.findall(r"\w{3,}", str(n).lower())}
+    return bool(re.search(r"\b(?:paas|molecules?|anu|close)\b", naam, re.I) or own & set(re.findall(r"\w{3,}", naam.lower())))
+
+
 def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     """The chhaya with each chain's lines moved to the chain's own world, and the plan told which (``plan["shots"]``: {the world's name: {"id", "point", "lines": {line's
     number: what is to be seen on it}}}) and what stays unseen (``plan["baaki"]``). ``lines``: this film's lines as the script says them, in order."""
@@ -255,10 +261,11 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             return
         if not told or len(told["lines"]) < kam:
             return
+        gair = kis == "jod" and not _molecule_ka(naam, told)
         kis = kis if kis in ("anu", "ganana", "rekha", "poorti") else "jod"                       # (one stage draws them both)
         anjaan = kis == "jod" and (told.get("enz") or {}).get("naam_kab") and told["enz"]["naam_kab"][0] > told["lines"][0]["n"]
-        kahe = _ek(told["naam"]) if kis == "poorti" else PAAS_SE if anjaan else _ek(naam)      # (an enzyme that the voice has not named yet is not named in the corner either: NIYAM TG-134) (no scales stand there any more: the corner of the picture says whose need it is)
-        name = next(q for q in (DUNIYA + kahe, DUNIYA + kahe + DOOSRA) if q not in plan["shots"])
+        kahe = _ek(told["naam"]) if kis == "poorti" else PAAS_SE if anjaan or gair else _ek(naam)      # (a place of the form's own kind, "Moti ki ginti", whose lines are told on molecules is no place of beads any more: NIYAM TG-147) (an enzyme that the voice has not named yet is not named in the corner either: NIYAM TG-134) (no scales stand there any more: the corner of the picture says whose need it is)
+        name = next(q for q in (DUNIYA + kahe, *(f"{DUNIYA}{kahe} · {n}" for n in range(2, 99))) if q not in plan["shots"])      # (three worlds of one film stood under one name, and there were two)
         k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
         plan["khel"].append(k)
         plan["shots"][name] = {"id": k["id"], "point": "", "lines": {str(x["n"]): pal.get(x["n"]) or [] for x in told["lines"]}, "points": {}, "seekha": {}}

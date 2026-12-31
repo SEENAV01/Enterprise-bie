@@ -280,6 +280,27 @@ class WhatIsMissing(unittest.TestCase):
         self.assertNotEqual(kahe("Aakhri dost use manzil tak nahi le jaata.", "manzil tak nahi", "Dost"), "soochi")
 
 
+class AllThatALineNames(unittest.TestCase):
+    """Film c of 11.6.2 in rehearsal, 31 December 2026: "the membrane of the grana has both photosystems, PS I as well as PS II" with PS I half outside the picture, for the line's moment pointed at one of them."""
+    def test_each_part_whose_name_is_said_is_in_the_frame(self):
+        film = gf.banao(deepcopy(PARCHI), [*LINES[:2], line(3, "Is bench par dono hain, photocell bhi aur ammeter bhi.", ("dono", "Photocell", "chamakna", None, None, "dono chamken")), line(4, "Photocell metal ki ek plate hai.", ("photocell", "Photocell", "chamakna", None, None, "photocell chamke"))])
+        eye = {n: next(r for r in film["nazar"] if r["n"] == n)["aankh"] for n in (2, 3)}
+        self.assertTrue({"f1", "f3"} <= set(eye[2]))
+        self.assertNotIn("f3", eye[3])                               # and no wider than what is said
+
+    def test_a_line_that_points_at_nothing_keeps_the_frame_it_has(self):
+        film = gf.banao(deepcopy(PARCHI), [*LINES[:2], line(3, "Ammeter ka naam baad mein aayega.")])
+        self.assertNotIn("f3", next(r for r in film["nazar"] if r["n"] == 2)["aankh"] if any(r["n"] == 2 for r in film["nazar"]) else [])
+
+
+class ThePartThatTheFormLights(unittest.TestCase):
+    """Film b of 11.7.2, line 19: "yeh poore chakkar ka sabse zaroori kadam hai" had its ring at another part when the word came, though the form said "carboxylation hissa chamke"."""
+    def test_the_round_is_lit_at_that_part(self):
+        ask = lambda dikhe: next(iter(gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [line(1, "Yeh poore chakkar ka sabse zaroori kadam hai.", ("zaroori kadam", "Chakkar ka teer", "chamakna", None, None, dikhe))])["asks"]))
+        self.assertEqual(ask("bechne wala hissa chamke; bade shabd: ZAROORI")["dekho"], ["f1"])
+        self.assertTrue(ask("poora chakkar chamke")["chale"])        # and where no part is named the ring goes round
+
+
 class WhereItIsFrom(unittest.TestCase):
     """Film d of 11.7.2, in rehearsal on 31 December 2026: "yeh teen carbon wahi hain jo teen CO₂ lekar aaye the" over a thing that lay still, and "ADP, Pᵢ aur NADP⁺ bahar jaate" that never went, for "bahar" is the name of no place."""
     @classmethod

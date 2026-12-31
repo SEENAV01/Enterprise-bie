@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -283,9 +284,9 @@ class HowManyOfOneForTheOther(unittest.TestCase):
 class InAFilm(unittest.TestCase):
     def setUp(self):
         self.lines = [{"roman": r["bol"]} for r in DOODH] + [{"roman": "Ab dukaan par chalo."}]
-        chhaya = {"duniya": [JEB, {"naam": "Dukaan", "scale": "roz", "jagahen": ["Galla"]}], "vastu_kosh": KOSH, "lines": [{**r["row"], "shabd": r["pal"][-1]["shabd"], "kriya": r["pal"][-1]["kriya"], "cheezein": [r["pal"][-1]["cheez"]], "dekhna": "; ".join(p["dikhe"] for p in r["pal"])} for r in DOODH] + [{"n": 7, "duniya": "Dukaan", "cheezein": []}]}
+        self.chhaya = chhaya = {"duniya": [JEB, {"naam": "Dukaan", "scale": "roz", "jagahen": ["Galla"]}], "vastu_kosh": KOSH, "lines": [{**r["row"], "shabd": r["pal"][-1]["shabd"], "kriya": r["pal"][-1]["kriya"], "cheezein": [r["pal"][-1]["cheez"]], "dekhna": "; ".join(p["dikhe"] for p in r["pal"])} for r in DOODH] + [{"n": 7, "duniya": "Dukaan", "cheezein": []}]}
         self.plan = {"khel": [], "nahi": [], "soch": {}, "lines_md": ""}
-        self.out = ds.on_stage(chhaya, self.plan, self.lines)
+        self.out = ds.on_stage(deepcopy(chhaya), self.plan, self.lines)
 
     def test_its_lines_go_to_the_molecules_and_nobody_is_asked_for_a_picture(self):
         self.assertEqual([r["duniya"] for r in self.out["lines"]], ["Dhaara: Molecule paas se"] * 6 + ["Dukaan"])
@@ -293,6 +294,19 @@ class InAFilm(unittest.TestCase):
         self.assertEqual((k["id"], [r["n"] for r in k["jod"]["lines"]], self.plan["nahi"]), ("jod-1", [1, 2, 3, 4, 5, 6], []))
         self.assertIn("no picture is asked for", ds._hukm(k["parchi"]))
         self.assertEqual([sf.jagah_ka_naam(x) for x in ("Dhaara: Lactase paas se", "Dhaara: Lactase paas se" + ds.DOOSRA)], ["Lactase paas se"] * 2)
+
+    def test_a_place_of_beads_is_not_named_over_molecules(self):
+        """Film b of 11.7.2, line 18: the corner said "Moti ki ginti" over molecules that joined and broke."""
+        rows = [{**r, "duniya": "Moti ki ginti" if r["duniya"] == JEB["naam"] else r["duniya"]} for r in self.chhaya["lines"]]
+        out = ds.on_stage({**self.chhaya, "duniya": [{**JEB, "naam": "Moti ki ginti"}, *self.chhaya["duniya"][1:]], "lines": rows}, {"khel": [], "nahi": [], "soch": {}, "lines_md": ""}, self.lines)
+        self.assertEqual({r["duniya"] for r in out["lines"]}, {ds.DUNIYA + ds.PAAS_SE, "Dukaan"})
+        plan = {"khel": [], "nahi": [], "soch": {}, "lines_md": "", "shots": {}}
+        worlds = [{**JEB, "naam": n} for n in ("Moti ki ginti", "Manke", "Daane")]
+        three = [{**{**r, "n": n * len(DOODH) + r["n"]}, "duniya": w["naam"]} for n, w in enumerate(worlds) for r in self.chhaya["lines"][:len(DOODH)]]
+        out = ds.on_stage({**self.chhaya, "duniya": worlds, "lines": three}, plan, self.lines[:len(DOODH)] * 3)
+        self.assertEqual((plan["nahi"], [sf.jagah_ka_naam(p) for p in dict.fromkeys(r["duniya"] for r in out["lines"])]), ([], [ds.PAAS_SE] * 3))      # each world of the film has its own stage
+        told = {"naam": {"lactose": "Lactose"}, "enz": {"naam": "Lactase"}}
+        self.assertEqual([ds._molecule_ka(n, told) for n in ("Lactase paas se", "Lactose ka tootna", "Molecule", "Moti ki ginti", "Dukaan")], [True, True, True, False, False])
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_on_the_stage_the_bond_opens_water_comes_and_nothing_else_does(self):
