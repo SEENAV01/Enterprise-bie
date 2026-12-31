@@ -1,0 +1,164 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "failed",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "TimeoutExpired: Command '['/var/lib/bie/voice-venv/bin/python', '/var/lib/bie/repo/tools/film_render.py', '/var/lib/bie/runs/bi7-k-film-1172b/work/built/film.html', '/var/lib/bie/runs/bi7-k-film-1172b/work/watch-1-again/render']' timed out after 7200 seconds",
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi7-j-tasveer-1172-brain-studio",
+  "lines": 31,
+  "worlds": 6,
+  "things": 14
+ },
+ "dhaara": {
+  "shots": {
+   "Dhaara: Molecule paas se": 19,
+   "Dhaara: Molecule paas se · 2": 5,
+   "Dhaara: RuBP ka chakkar": 3,
+   "Dhaara: Molecule paas se · 3": 1
+  },
+  "unseen": 0
+ },
+ "form": {
+  "by": "code",
+  "shots": 15,
+  "worlds": 2,
+  "gaps": 1,
+  "missing_voices": 0,
+  "checks": 4,
+  "unshown": [
+   "line 31: aana-jaana, but none of ['Naya rupaya', 'Poonji ke sikke'] is a thing BIE can move"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 31,
+  "english": 31,
+  "of": 31,
+  "words": []
+ },
+ "ghar": {
+  "worlds": 2,
+  "baaki": {}
+ },
+ "khel_ka": {
+  "lines": 28,
+  "pictures_left": 0
+ },
+ "plan": "none asked: every shot has its world already (its game's, or a picture of its heading's), and code has each line's voice and its English",
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "times": {
+  "codex: pictures": 0.0,
+  "pairs measured": 0.0,
+  "eyes": 0.29,
+  "code: form": 0.01,
+  "build 1": 1.26,
+  "look 1": 2.4,
+  "notes page": 0.59,
+  "render mp4": 120.0
+ },
+ "pictures": {
+  "wanted": 0,
+  "made": 0,
+  "failed": []
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 2,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 57
+ },
+ "first_build": {
+  "problems": [
+   "there are 15 shots; this long film needs 5 to 12",
+   "9 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "S13: its lines talk about RuBisCO but its picture is a whole-structure view (\"Photoreal macro photograph, 16:9, of one fresh green leaf in bright su ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S15: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.5
+ },
+ "first_look": {
+  "problems": 6
+ },
+ "session_steps": 0,
+ "panna": {
+  "vaakya": 20,
+  "chhune": 1,
+  "kadam": 0,
+  "kami": [
+   "2 (kadam): 'RuBP (5C) + CO₂ (1C)' has no picture of its own",
+   "2 (kadam): 'asthir 6C' has no picture of its own",
+   "2 (kadam): '2 × 3-PGA (3C)' has no picture of its own",
+   "4 (exam): 'RuBisCO ka poora naam aur O₂ wali oxygenation activity pooch' has no picture of its own",
+   "5 (andar jao): '3-PGA: teen carbon, ek sire par COOH, teesre carbon par phos' has no picture of its own",
+   "8 (Yahan log atakte hain): 'Carbon gino: 5 + 1 = 6, aur ek PGA mein sirf 3;' has no picture of its own",
+   "9 (Yahan log atakte hain): 'woh ek hi PGA ko mil sakta hai.' has no picture of its own",
+   "10 (Yahan log atakte hain): 'RuBisCO sirf CO₂ jodta hai.' has no picture of its own",
+   "10 (Yahan log atakte hain): 'Wahi jeb O₂ bhi le leti hai: oxygenation, isliye poora naam ' has no picture of its own"
+  ]
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "place",
+   "plan",
+   "pictures"
+  ],
+  "pictures": [
+   "anu-5",
+   "dhaara-1",
+   "ghar-dukaan",
+   "ghar-hari-patti",
+   "jod-4",
+   "jod-6"
+  ],
+  "ids": {
+   "anu-5": "599e063e606dfc4b092a17cffd1bb84cb84af04c",
+   "dhaara-1": "f1f87fb7100dd575c7bd5dc6ffba06fd34796c95",
+   "ghar-dukaan": "126d7fd7e4e9f1bdb3cd270b78eb215c32512e63",
+   "ghar-hari-patti": "4fd28aff6b6d7b7d3306a7526836487d23373aa1",
+   "jod-4": "599e063e606dfc4b092a17cffd1bb84cb84af04c",
+   "jod-6": "599e063e606dfc4b092a17cffd1bb84cb84af04c"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 125.1
+}
