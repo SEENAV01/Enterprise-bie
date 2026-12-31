@@ -1,0 +1,33 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798724221.8164957,
+ "ganit": {
+  "ready": true
+ },
+ "job": "bi7-j-tasveer-1172",
+ "map_status": null,
+ "minutes": 2.0,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 0,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.primary.usedPercent": 22,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 22,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-bi7-j-tasveer-1172-brain-studio",
+ "started_at": 1798724103.6900053,
+ "status": "ok",
+ "stop_reason": null
+}
