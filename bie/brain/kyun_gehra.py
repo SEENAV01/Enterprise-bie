@@ -103,14 +103,14 @@ PHIR = """BIE's code read {work}/gehra.json and found this. Correct those entrie
 
 JAANCH = """You teach {title} at a university and read a school book's notes before they are printed. You did not write them, and you do not know
 who did. For each of the {n} entries below judge every statement in it, by standard textbooks and not by how well it reads. Write
-{work}/gehra-jaanch.json: {{"schema": "bie.gehra-jaanch/1", "faisle": {{"<id>": {{"faisla": "sahi" | "kachcha" | "galat", "kya": ..., "theek": ...}}}}}}
+{work}/gehra-jaanch.json: {{"schema": "bie.gehra-jaanch/1", "faisle": {{"<id>": {{"faisla": "sahi" | "kachcha" | "galat", "kya": ..., "theek": ..., "srot": ...}}}}}}
 - "sahi": every statement is exactly true as it stands, the cause given is the real cause, and the deeper answer (where there is one) really goes
   a level below the first. Nothing else is needed then.
 - "kachcha": true in the main, but a word promises too much, a condition is missing, a comparison does not say which way, a term is used in a
   sense that another chapter contradicts without saying so, or the deeper answer only says the first again.
 - "galat": a statement is false, or its cause is not the cause.
-- The source under a deeper answer is judged too: "kitaab" is the text below, and must say it; a named book must be one that does. If not,
-  "kachcha", and "theek" names one.
+- The source under a deeper answer is judged apart from its statements: "kitaab" is the text below, and must say it; a named book must be one that
+  does. If not, "srot" names the standard book and chapter that does, and "faisla" stays what the statements themselves deserve. Else leave "srot" out.
 - "kya": which words, and what is true, in one or two sentences. "theek": the smallest change that makes it exactly true, in the entry's own
   language, no longer than it is now.
 Ask of each: what is the weakest word in it? Would the cause still give the effect if it stood alone? In which case is it untrue? Of the reader's
@@ -304,6 +304,14 @@ def parkho(got, cards: list, known: str, course: str = "") -> tuple:
     return good, bad
 
 
+SIRF_SROT = re.compile(r"(?is)\s*(?:source|srot)\s*[:=]\s*(\S.*?)\s*")
+
+
+def srot_lagao(entries: dict, faisle: dict, course: str = "") -> dict:
+    """The entries with the source that the reader named in the place of one that does not say it. The learner's own book named whole is no better a source from him than from the writer."""
+    return {i: {**e, "srot": faisle[i]["srot"]} if e and e.get("aur") and (faisle.get(i) or {}).get("srot") and not apni_kitaab(faisle[i]["srot"], course) else e for i, e in entries.items()}
+
+
 def jaanch_poochho(cards: list, entries: dict, title: str, work, book: str) -> str:
     return JAANCH.format(title=title, work=work, n=len(cards), book=book or "(none)", rows="\n".join(_dikhao(r, entries.get(r["id"])) for r in cards))
 
@@ -319,6 +327,12 @@ def jaanch_parkho(got, cards: list) -> tuple:
             bad.append(f"{r['id']}: {v['faisla']}, and not which words nor what is true")
         else:
             out[r["id"]] = {k: str(v.get(k) or "").strip() for k in ("faisla", "kya", "theek")}
+            only = SIRF_SROT.fullmatch(out[r["id"]]["theek"])      # all that he would change is where it stands: the statements are right (job bi10-a: "dono sahi hain, par source ...", and the main KYUN of 11.6 part c lost its layer for the third time)
+            srot = str(v.get("srot") or (only.group(1) if only and v["faisla"] == "kachcha" else "")).strip()
+            if only and v["faisla"] == "kachcha":
+                out[r["id"]] |= {"faisla": "sahi", "theek": ""}
+            if srot:
+                out[r["id"]]["srot"] = srot
     return out, bad
 
 

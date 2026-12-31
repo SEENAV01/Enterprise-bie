@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 03:57 · The answer was right, and its layer went over the name of a book (job bi10-a)
+
+- **Run:** the deeper layer of 11.6 part c's KYUN once more, and what makes each of its four wrong thoughts look true (TG-174, TG-177); Claude plan, ₹0, 3.6 minutes, 10 calls.
+- **Good:** all four half truths came and were judged exact: "Chemistry mein greater reduction potential ka matlab sach mein zyada positive hota hai", "Book khud 'downhill' kehti hai aur figure mein teer dhalaan ki tarah neeche utarte dikhte hain". The third KYUN has its layer (P700⁺ pulls harder than PC). The reader found a clash with cyclic flow in one "sach" and it was mended.
+- **Taught:** the main KYUN ("PS I par doosra dhakka kyun?") lost its layer for the third time. The fourth reader wrote "Jawab aur gehra jawab dono sahi hain" and still said "kachcha", because the source named the wrong section of the book: he had been told to.
+- **Changed in BIE:** the source is judged apart from the statements ("srot" in the reader's form); when a book's name is all he would change, the answer stands and carries the name he gives. The learner's own book named whole is still no source.
+- **Measured:** by tests with writer and reader played (16 in the file). On a heading of BIE: next run of the same part.
+
 ## 1 January 2027, 02:12 · A look that stood still, and a viewer who was shown it (job bi9-d, film 11.6 part c V3)
 
 - **Seen:** the MP4 moves as it should; the look before it stood still, twice, with the same words in its report. The silent viewer was shown those frames all the same and asked of 29 of 32 lines why nothing moves: 0.8 million tokens of input for nothing. The same page looked at on the workspace moved at once (1.4 minutes).
