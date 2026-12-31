@@ -115,6 +115,20 @@ def saath(world: dict, moments: list, owner: dict, model: dict | None, abhi: dic
         if now is not None and abs(now - float(x["maan"][its])) > 1e-9 and not ruko(now):
             out.append({"shabd": shuru, "cheez": k, "kriya": "aana-jaana", "tak": {its: round(now, 10)}, "kshan": round(t, 9)})
             change(k, {its: round(now, 10)})
+    for i, p in enumerate(moments):                      # a clock that is to run to the moment to which its thing goes a word later waits for it: it stood at 5 s while the ball was still at its top (2.4 g line 46)
+        c, prop = p["cheez"], "pal"
+        if c not in world or p["kriya"] == "mitna" or kya_padhta(world, c)[0] != "t" or world[c]["card"]["id"] != "naap.ghadi" or prop not in (p.get("tak") or {}):
+            continue
+        for q in moments[i + 1:]:
+            kya, its = kya_padhta(world, q["cheez"]) if q["cheez"] in world and q["kriya"] != "mitna" else ("", "")
+            whose, own_ = p.get("kis") or owner.get(c) or owner.get(q["cheez"]) or "", (q.get("tak") or {}).get(its)
+            if kya not in ("x", "v") or own_ is None or not whose or owner.get(q["cheez"]) != whose or q["shabd"] == p["shabd"]:
+                continue
+            t = kab(model, whose, kya, float(own_), abhi.get(whose))
+            if t is not None and abhi.get(whose) is not None and t > abhi[whose] + 1e-9 and abs(t - float(p["tak"][prop])) < 1e-6:
+                p["tak"] = {k: v for k, v in p["tak"].items() if k != prop}
+                change(c, {prop: round(abhi[whose], 10)})
+            break
     for i, p in enumerate(moments):
         said = {q["cheez"] for q in moments[i:] if q.get("tak")}      # what has its own value on this word or a later one waits for it; what had it earlier goes along again with its thing or its clock
         pehle_ = {q["cheez"] for q in moments[:i] if q.get("tak")}

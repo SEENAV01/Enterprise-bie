@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 03:26 · Two clocks on one screen, and an empty board (last look at 2.4 g before its film)
+
+- **Way:** the silent sheets of the whole rehearsal of 2.4 g (46 lines), looked at as a learner without sound.
+- **What it found (closed):** the clock ran to 5 s on "t₁ + t₂" while the ball stood 45 m up, and the ball fell only after (line 46): the clock now waits for its thing (TG-178). The board of the question before stood under the new line for a second (lines 34, 40, 43), and with that mended the screen was empty for three seconds: the board stands there with its question, and its lines are written on their words (TG-179). The light on a board's lines slid over an empty row.
+- **Found by the count of lines (2.2, 2.3, 2.4), not by eye:** TG-176 had taken the bare "−" from two lines whose matter it is ("plus bhi ho sakta hai aur minus bhi": "+" was written, "−" was not; 2.4 a lines 28 and 36). Back. And the first writing of TG-178 stopped a clock that goes back to 1 s (2.3 line 35): it now holds only forwards, and only for a later word.
+- **Measured:** lines that code makes whole on 2.2, 2.3 and 2.4: 153, 256 and 340, before and after. On line 46 of the page the ball is at 40 m at 3.04 s and at 21 m at 4.19 s, as 45 − 5(t − 2)² says.
+- **Not yet:** the whole sum "= 5 s" is written on "t₁ + t₂", before the voice has said 5 s; line 44 stands still for 4.5 s while "a = −g = −10 m/s²" is said.
+
 ## 1 January 2027, 02:50 · A film's MP4 in two halves, whatever the film (`film_render`)
 
 - **Problem:** the render is the longest step of a film job (10.5 of 16.8 minutes, 18.7 of 26.8), and was done in one browser of two cores for every film in which a picture comes back after the middle: 20 of the 43 films kept here, each film told on one world among them.
