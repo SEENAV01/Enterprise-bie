@@ -1,6 +1,7 @@
 """A thing on a way that goes up and down (bie/brain/patri.py): it runs by energy on the way that the picture has. The picture is drawn here by code; no book's picture stands here."""
 import math
 import unittest
+from pathlib import Path
 
 from bie.brain import patri
 
@@ -180,6 +181,27 @@ class TheShot(unittest.TestCase):
         from bie.brain import studio_film
         need = studio_film.part_requests(s, {"gaadi_1": {"box": [46, 60, 54, 72]}})
         self.assertEqual([(r["id"], r["moves"]) for r in need], [("gaadi_1", True)])      # it is cut, though no line acts on it, and the picture is cleaned under it (the dry run of job bi6-f: nothing was cut, and the car stood still)
+
+    def test_the_first_peak_bears_its_name_when_it_is_said(self):
+        """Job bi6-h, line 15: "the car came down from the first peak" stood still for seven seconds, and nothing said which peak was the first."""
+        film = {"shots": [{"id": "S1", "place": "Jhoola", "visual": {}, "sentences": [{"roman": x} for x in LINES]}]}
+        patri.apply(film, {"worlds": {"Jhoola": world()}}, lambda w: None)
+        form = film["shots"][0]["patri"]
+        (name, x, y), = form["naam"]
+        self.assertEqual(name, "Pehli choti")
+        self.assertLess(math.hypot(x - 25, (y - oonchai(25)) * patri.H), 2.5)
+        got = patri.for_player(form, [{"text": t, "dur": 6.0} for t in LINES])
+        (n, _, _, a, b), = got["naam"]
+        self.assertTrue(n == name and 0 < a < 3 and b < 6.6)                              # with its word, and gone with its line: the second peak then has what it stands for
+        self.assertEqual(patri.for_player({**form, "naam": []}, [{"text": t, "dur": 6.0} for t in LINES])["naam"], [])
+
+    def test_the_picture_that_is_moved_up_is_as_high_as_it_was(self):
+        """It was given 5.5 % more height with the move, so its picture was cut at the sides to fill it and the car, placed in percent, hung over the rail."""
+        from bie.brain import studio_film
+        page = Path(studio_film.__file__).parent / "studio_player.html"
+        build = page.read_text(encoding="utf-8").split("function patriBuild(s){")[1].split("function patriLine")[0]
+        self.assertIn("style.top='-5.5%';$('world').style.bottom='5.5%'", build)
+        self.assertIn("style.top=$('world').style.bottom=''", build)                       # and stands as before for the next picture
 
 
 if __name__ == "__main__":

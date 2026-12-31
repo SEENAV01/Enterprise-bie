@@ -2436,6 +2436,29 @@ class TheTwelveSixForms(unittest.TestCase):
         del shot["analogy"]
         self.assertTrue([p for p in studio_film.problems(film, self.QUESTION) if "maps the analogy" in p])
 
+    def test_an_analogy_that_runs_by_energy_says_it_under_its_own_peak(self):
+        """The roller coaster of 11.6c: its rail writes "doosri choti = PS I ka acceptor" itself (bie/brain/patri.py), and the film was told that nothing says it."""
+        film, _ = self.form([{"n": 1, "duniya": "Roller coaster", "cheezein": ["gaadi"]}], {"Roller coaster": {"at": {"gaadi": [40, 30]}}},
+                            {"Roller coaster": {"scale": "roz", "misaal_ka_mel": "gaadi = electron"}}, {1: "Ab motor chalu karo."})
+        shot = film["shots"][0]
+        for s in shot["sentences"]:
+            s["pins"] = []
+        said = lambda: [p for p in studio_film.problems(film, self.QUESTION) if "maps the analogy" in p]
+        self.assertTrue(said())
+        shot["patri"] = {"mel": ""}
+        self.assertTrue(said())
+        shot["patri"] = {"mel": "doosri choti = PS I ka acceptor"}
+        self.assertEqual(said(), [])
+
+    def test_a_heading_cut_into_films_is_one_lesson(self):
+        """What must be known first is asked of a heading's first film, where it is used next of its last; a heading of one film is asked for both (NIYAM TG-84)."""
+        film, _ = self.form([{"n": 1, "duniya": "Khet", "cheezein": ["paudha"]}], {"Khet": {"at": {"paudha": [50, 50]}}}, {"Khet": {"scale": "roz"}}, {1: "Paudha badhta hai."})
+        self.assertTrue(film["shots"][0]["sentences"][0].get("part"))
+        asked = lambda head: [w for w in ("prerequisite", "use") for p in studio_film.problems(film, dict(self.QUESTION, **({"heading": head} if head else {}))) if p.startswith(f"no sentence is a {w} ")]
+        self.assertEqual(asked(None), ["prerequisite", "use"])
+        self.assertEqual(asked({"film": 1, "films": 1}), ["prerequisite", "use"])
+        self.assertEqual([asked({"film": n, "films": 3}) for n in (1, 2, 3)], [["prerequisite"], [], ["use"]])
+
     def test_an_act_with_nowhere_to_go_glows(self):
         film = {"shots": [{"id": "S6", "sentences": [{"roman": "x", "acts": [
             {"part": "fats_box", "do": "open", "toward": [], "turns": 0},

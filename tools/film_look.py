@@ -189,7 +189,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             if not row["playing"] and film_t > 3:
                 break
         events = tab.evaluate("() => window.BIEFilm.events")
-        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', manch: s.type === 'manch' && !!s.stage, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
+        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', manch: s.type === 'manch' && !!s.stage || !!s.patri, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
                             "dur: +t.dur || 0, moves: (t.moves || []).map(m => ({what: m.what || ''})), "
                             "acts: (t.acts || []).map(a => ({do: a.do || ''}))}))}))")
         ctx.close()
@@ -219,7 +219,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     # frames, named <line>-<second>.jpg, and motion per line from the frames themselves
     prev = scene = None
     # the road scene is painted on a canvas: its car and its graph's dot are no words, marks or cards of the page, and a
-    # small car changes too little of the frame, so ten lines of a driving car were called still (jobs ph24-a and ph24-b)
+    # small car changes too little of the frame, so ten lines of a driving car were called still (jobs ph24-a and ph24-b);
+    # and so were the lines of a car on its rail (bie/brain/patri.py; job bi6-h)
     roads = {line["n"] for line in lines if any(s["id"] == line["shot"] and s.get("manch") for s in data)}
     still = {n: [0.0, 0.0] for n in order}            # (current still run, longest) per line
     # a small thing on its way (a dot along a number line, its number counting) is movement a learner follows, though it

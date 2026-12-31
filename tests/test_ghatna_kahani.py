@@ -533,6 +533,81 @@ class ToldOnceMore(unittest.TestCase):
         self.assertFalse(k.mila[first].get("pehle_se"))                                # and where it goes for the first time it is seen itself, with no ring
 
 
+class SeenWithTheSoundOff(unittest.TestCase):
+    """Film V2 of 11.6c, watched with its sound off (31 December 2026): "the electron of PS II goes on towards PS I" over a picture on which nothing went and PS II had no name; "you will have thought that this one fills it" for eight seconds over
+    a picture that stood. Our photocell."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao(PARCHI, [*LINES[:4],
+            line(5, "Collector se yeh electron harkare ko milta hai, aur woh ise taar tak le jaata hai.", ("harkare", "Electron", "aana-jaana", "Collector", "Taar", "electron collector se taar tak jaaye")),
+            line(6, "Ek clue: Photocell ka electron isi raaste mein Ammeter ki taraf aage badh raha hai, dhyan se dekho.", ("clue", "Electron", "chamakna", None, None, "electron chamke, label: clue"), ("raaste mein", "Electron", "aana-jaana", "Collector", "Harkara", "electron collector se harkare par")),
+            line(7, "Aapne socha hoga ki yahi electron plate ki khaali jagah bharta hai; ab dekho kya hota hai.", ("Aapne socha hoga", "Electron", "dikhna", None, None, "Lautne ka raasta ka electron plate ke paas dhundhla dikhe")),
+            line(8, "Plate ke paas ab bhi ek electron kam hai.", ("ek electron kam", "Plate", "ginna", None, None, "plate par label: −1 e⁻"))])
+        cls.k = cls.film["kahani"]
+        cls.d = gk_.dikhao(cls.k, cls.film)
+
+    def test_a_part_that_the_voice_names_bears_its_name(self):
+        """Whatever its line asks for; and it keeps it, as every name does."""
+        said = {i: t for t, i in self.film["bole"]}
+        self.assertTrue(self.k.when[5][0] < said["f3"] < self.k.when[5][1])
+        self.assertNotIn("f3", [i for r in self.film["nazar"] for i in r["naam"]])       # no line asks for it
+        self.assertEqual([i for i in said if i[0] == "@"], [])                            # the slip's name of a place may be an everyday word ("Aage")
+
+    def test_a_going_over_onto_a_carrier_is_shown_once_more_by_the_way_it_went(self):
+        ask = next(i for i, a in enumerate(self.k.asks) if a["n"] == 5 and a["kya"] == "safar")
+        was = self.k.mila[ask]
+        try:                                                                              # (this small world had time to send it round again; the film's had not)
+            self.k.mila[ask] = {"film": self.k.asks[ask]["kab"], "pehle_se": True, "nag": (2,)}
+            a, b, since, till, way = next(r for r in gk_.yaad(self.k, self.film) if len(r) == 5)
+        finally:
+            self.k.mila[ask] = was
+        self.assertEqual((a, b, way), ("e⁻@jaal", "e⁻@taar", ["e⁻@jaal", "e⁻@taar"]))     # it was carried on since: as far as it was brought
+        stops = {2: [["@patti", -1.0, 1.0], ["f1", 2.0, 3.0], ["@jaal", 4.0, 5.0], ["f2", 6.0, 99.0]]}
+        self.assertEqual(gk_._gaya(self.k, stops, self.k.asks[ask], (), 7.0), ["e⁻@jaal", "f2"])          # and to the carrier itself, while it has it
+        self.assertEqual(gk_._gaya(self.k, stops, self.k.asks[ask], (), 5.5), [])                          # nothing that has not been yet
+        self.assertTrue(self.k.when[5][0] <= since - self.k.shuru < till - self.k.shuru <= self.k.when[5][1] + 0.01)
+
+    def test_what_the_voice_only_thinks_aloud_is_a_thought_and_no_event(self):
+        (key, parts, since, till), = self.d["socha"]
+        self.assertEqual((key, parts), ("e⁻@patti", ["f2", "f3"]))
+        self.assertTrue(self.k.when[6][0] < since - self.k.shuru < till - self.k.shuru <= self.k.when[6][1] + 0.01)
+        self.assertFalse([g for g in self.k.ghatna if g["n"] == 6])                      # nothing is done for it
+        seat = gk_.haalat(self.k, self.film["runs"]["r0"])["patti"]["rows"]
+        self.assertEqual([r[1] for r in seat if r[0] <= till][-1], "kam")               # and the place is as empty as before
+        self.assertIn("@patti", [i for r in self.film["nazar"] if r["n"] == 6 for i in r["dekho"]])
+
+    def test_one_more_and_one_less_stand_beside_the_seat_they_are_said_of(self):
+        (key, said, since, till), = self.d["ghata"]
+        self.assertEqual((key, said), ("e⁻@patti", "−1 e⁻"))
+        self.assertTrue(self.k.when[7][0] < since - self.k.shuru < till - self.k.shuru <= self.k.when[7][1] + 0.01)
+
+    def test_it_is_drawn_and_the_look_at_the_film_sees_it(self):
+        """``badla``: what is drawn on the picture and is no thing of the world going somewhere was "the screen stays still" (12 lines of job bi6-h). And a picture asked for by the look changes nothing of the film's own."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, self.film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab, bad = browser.new_page(viewport={"width": 1280, "height": 720}), []
+            tab.on("pageerror", lambda e: bad.append(str(e)))
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            tab.wait_for_function("!!window.FILM")
+            s = self.k.shuru
+            got = tab.evaluate("""async ([socha, chup]) => { const P = window.PACK, G = window.GHATNA_FILM(P.khel[0], P.film, P); await G.M.taiyaar; await document.fonts.ready; const v = document.createElement('canvas'); v.width = 1280; v.height = 720; const c = v.getContext('2d');
+                const pic = f => { for (let i = 0; i < 60; i++) G.paint(c, 1280, 720, 1, f, 3, 560, .08); return v.toDataURL(); }, two = (a, b) => { pic(a); G.badla(a); G.badla(a); pic(b); return G.badla(b); };
+                const same = pic(socha); G.badla(socha); G.badla(socha); return {chala: two(socha, socha + .5), thehra: two(chup, chup), wahi: pic(socha) === same}; }""", [self.d["socha"][0][2] - s + 1.0, self.k.when[7][1] - 0.2])
+            browser.close()
+        self.assertEqual(bad, [])
+        self.assertEqual(got, {"chala": 1, "thehra": 0, "wahi": True})
+
+
 class WordsForAnEyeWithoutEars(unittest.TestCase):
     """"Film ko mute karke bhi verify karna" (Navin, 30 December 2026): the writer's own "label: ..." of a line was read by nobody where a chain is told; "greater = higher on this scale" was only spoken. Our photocell."""
     @classmethod

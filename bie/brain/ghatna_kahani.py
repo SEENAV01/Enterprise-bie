@@ -136,9 +136,20 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
             if who:
                 ask.update({"kya": "teer", "kahan": next(k for h in model["hisse"] if h["id"] == who for k in h["leta"] if _todo(k)[1] == at[1:]), "hissa": who, "dekho": [at]})      # (who takes it is not said, so it is not named)
                 ask.pop("kami", None)
+        if ask["kya"] == "dekho" and (m := SOCHA.search(see)) and (cheez := next((i[1:] for i in ask["dekho"] if i[0] == "="), None)):      # "the chain's electron is seen faintly near the empty place": a guess, that the voice only thinks aloud
+            par = next((i for n in _tukde(m.group(2)) for i in sorted(naam.kaun(n)) if i[0] == "@" and cheez in (p["jagah"].get(i[1:]) or {}).get("seat", {})), None)
+            if par:
+                ask["socha"] = [f"{cheez}@{par[1:]}", sorted({f for n in _tukde(m.group(1) or "") for i in naam.kaun(n) if i[0] in "f&" for f in naam.samooh.get(i, [i])})]
+                ask["dekho"] = [par]
         ask["dekho"] = [i for i in ask["dekho"] if i[0] != "%" and not (i[0] == "@" and i[1:] in p["jagah"] and set(p["jagah"][i[1:]].get("hai") or {}) and set(p["jagah"][i[1:]]["hai"]) <= light)]
         out.append(ask)
     return out
+
+
+def _tukde(text: str) -> list:
+    """The pieces of a few words in which a name may stand, the longest first, and of two as long the later one."""
+    w = str(text or "").split()
+    return [" ".join(w[i:i + n]) for n in range(min(4, len(w)), 0, -1) for i in range(len(w) - n, -1, -1)]
 
 
 def _shabd(name) -> list:
@@ -807,7 +818,7 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
             if (known_as := names.get("@" + r[0].rstrip("*")) or names.get(r[0])):
                 r[1] = known_as + ("*" if r[0].endswith("*") else "")
         film["star"] = star
-    film["shabd"] = shabd_card(k, film, names)
+    film["shabd"], film["bole"] = shabd_card(k, film, names), bole_naam(k)
     return film
 
 
@@ -882,6 +893,21 @@ def nazar(k: Kahani, rows: list) -> list:
     return out
 
 
+def bole_naam(k: Kahani) -> list:
+    """[[the film's second, id]]: when the voice first says the very name of a part, whatever its line asks for. "The electron of PS II is on its way" was said over a picture in which every other part had its name (job bi6-h).
+    (Not so for a place: its name in the slip may be an everyday word, as "Aage", the one after.)"""
+    own = [(_aam(h["naam"]).split(), h["id"]) for h in k.model["hisse"]]
+    out = {}
+    for x, (a, b) in zip(k.lines, k.when):
+        words = _aam(x["bol"]).split()
+        for name, i in own:
+            at = next((n for n in range(len(words) - len(name) + 1) if name and words[n:n + len(name)] == name), None)
+            if at is not None:
+                out.setdefault(i, round(a + (b - a) * at / max(1, len(words)), 2))
+    return sorted([t, i] for i, t in out.items())
+
+
+SOCHA = re.compile(r"^(?:(.+?)\s+k[aie]\s+)?\S+\s+(.+?)\s+(?:ke\s+(?:paas|upar)|par|mein)\b[^;]*\bdhundhl\w+\s+(?:dikh|khad|nazar)")
 CHARGE_LIKHA = re.compile(r"^[+−-]?\s*\d*\s*(?:e⁻|e-|H⁺|H\+|charge)\s*$|^[+−-]\s*\d")
 SAWAAL = re.compile(r"\b(?:socho|sochiye|batao|bataiye|kaun|kyun|kahan|kaise|kya)\b.*\b(?:hoga|hogi|honge|socho|sochiye|bharta|bharega|batao)\b")
 
@@ -1109,6 +1135,8 @@ def dikhao(k: Kahani, film: dict) -> dict:
     out["teer"] = [[a["kahan"], a["hissa"], round(k.shuru + a["kab"] - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for a in k.asks if a["kya"] == "teer"]
     out["khaali"] = [[a["key"], round(max(k.mila[i]["world"], k.shuru + a["kab"]) - 0.2, 2), round(k.shuru + k.when[a["n"]][1], 2)] for i, a in enumerate(k.asks) if a["kya"] == "haal" and a.get("haal") == "khaali" and a.get("key") and i in k.mila]      # the empty place that the voice speaks of just now is what the eye should be at
     out["yaad"] = yaad(k, film)
+    out["socha"] = [[*a["socha"], round(k.shuru + max(a["kab"], k.when[a["n"]][0] + 0.3), 2), round(k.shuru + k.when[a["n"]][1], 2)] for a in k.asks if a.get("socha")]
+    out["ghata"] = ghata(k)
     for f, row in out["ujala"].items():                              # its light falls from the word on that tells of it, whenever it is told of again, and while all are at work
         # (it falls round every turn it does as well; when that is done it does not lie over all that is told next)
         told = [(round(k.shuru + a["kab"] - 0.3, 2), round(k.shuru + k.when[a["n"]][1], 2)) for a in k.asks if a["kya"] in ("roshni", "urja") and f in a["hisse"]]
@@ -1147,15 +1175,53 @@ def yaad(k: Kahani, film: dict) -> list:
     for i, ask in enumerate(k.asks):
         got = k.mila.get(i) or {}
         se, tak = [x for x in ask.get("se") or [] if x[0] == "@"], [x for x in ask.get("tak") or [] if x[0] == "@"]
+        if ask["kya"] == "safar" and got.get("pehle_se") and not got.get("chalte") and ask.get("se") and ask.get("tak") and not (se and tak):      # from a part, or to one: "the electron goes on from b6f to PC"
+            a = k.shuru + max(got.get("film", ask["kab"]), ask["kab"]) - 0.2
+            b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
+            way = _gaya(k, padaav(run), ask, got.get("nag") or (), a)
+            if len(way) > 1 and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
+                out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
+            continue
         if ask["kya"] != "safar" or not got.get("pehle_se") or not se or not tak or got.get("chalte"):
             continue
         thing, a = ask["cheez"], k.shuru + max(got.get("film", ask["kab"]), ask["kab"]) - 0.2
         b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
         homes = [next((p[1:] for p in side if thing in (k.p["jagah"].get(p[1:]) or {}).get("seat", {})), None) for side in (se, tak)]
         went = any(r[0] == se[0] and r[2] <= a for stops in padaav(run).values() for r in stops) and any(r[0] == tak[0] and r[1] <= a for stops in padaav(run).values() for r in stops)
-        if None not in homes and homes[0] != homes[1] and went and b - a > 1.6 and not any(x < b and a < y for _, _, x, y in out):
+        if None not in homes and homes[0] != homes[1] and went and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
             out.append([f"{thing}@{homes[0]}", f"{thing}@{homes[1]}", round(a, 2), round(b, 2)])
     return sorted(out, key=lambda r: r[2])
+
+
+def _gaya(k: Kahani, stops: dict, ask: dict, nags, a: float) -> list:
+    """The way that a thing has gone already between what a line names, as keys of its seats, and at the end the carrier that holds it now: ["e⁻@b6f", "e⁻@b6fpaas", "f5"]; [] when none has gone it."""
+    thing, chalta = ask["cheez"], {h["id"] for h in k.model["hisse"] if k.dhang.get(h["id"]) == "chalta"}
+    leta = {h["id"]: {_todo(x)[1] for x in h["leta"]} for h in k.model["hisse"]}
+    for nag in [*nags, *(n for n in stops if n not in nags)]:
+        row = [r for r in stops.get(nag) or [] if r[1] <= a]
+        i = next((i for i, r in enumerate(row) if r[0] in ask["se"]), None)
+        j = next((j for j in range(len(row) - 1, -1, -1) if row[j][0] in ask["tak"]), None)
+        if i is None or j is None or j <= i:
+            continue
+        i -= 1 if i and row[i][0][0] == "f" and row[i][0] not in chalta and row[i - 1][0][1:] in leta[row[i][0]] else 0      # a part that stands takes it up at its own seat
+        j += 1 if row[j][0] in chalta and j + 1 < len(row) else 0             # it has been carried on since: as far as the carrier brought it
+        way = [r[0] for r in row[i:j + 1] if r[0][0] == "@"] + ([row[j][0]] if row[j][0] in chalta else [])
+        if all(x[0] == "f" or thing in (k.p["jagah"][x[1:]].get("seat") or {}) for x in way):
+            return [x if x[0] == "f" else f"{thing}{x}" for x in way]
+    return []
+
+
+def ghata(k: Kahani) -> list:
+    """"The acceptor has one electron more now, and P700 one less": the writer's own "+1 e⁻" and "−1 e⁻", each beside the very seat it is said of, from its word on: [[the seat's key, the words, from, till]]. (The seat wears its small sign as well; for five
+    seconds of that line nothing in the picture said which of the two the voice was at: job bi6-h.)"""
+    out = []
+    for a in k.asks:
+        m = LIKHA.search(str(a.get("dikhe") or ""))
+        said = m.group(1).strip(" .,") if m else ""
+        at = next((i[1:] for i in a.get("dekho") or [] if i[0] == "@" and (k.p["jagah"].get(i[1:]) or {}).get("seat")), None)
+        if at and re.match(r"[+−-]", said) and CHARGE_LIKHA.search(said):
+            out.append([f"{next(iter(k.p['jagah'][at]['seat']))}@{at}", said.replace("-", "−", 1) if said[0] == "-" else said, round(k.shuru + a["kab"] - 0.15, 2), round(k.shuru + k.when[a["n"]][1], 2)])
+    return out
 
 
 def kaha(k: Kahani) -> dict:

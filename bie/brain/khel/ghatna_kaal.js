@@ -46,4 +46,12 @@ window.Kaal = class {
 };
 window.Kaal.adhar = new WeakMap(); window.Kaal.khade = new WeakMap();
 window.Kaal.naapa = {};
+// How sharp a page draws: as sharp as the screen it is on. Where that screen cannot keep up while things move (a cheap phone, an old laptop: under 38 pictures a second, twice over), one step less, and never
+// under one dot for a dot. It is asked with every picture (``dekho``; true: draw at the new sharpness from now); one that did not come right after another says nothing, for a page at rest draws seldom and is
+// not slow. A page that a machine plays (the look at a film, its MP4) stays as sharp as it was made
+window.Kaal.saaf = {KADAM: [2, 1.6, 1.3, 1], i: 0, most: 2, was: -1e9, d: [], lagi: 0, dheema: 0, chalu: typeof navigator === 'undefined' || !navigator.webdriver,
+  D(most = 2) { this.most = most; return Math.min(window.devicePixelRatio || 1, most, this.KADAM[this.i]); },
+  dekho(now, lagatar = true) { const d = now - this.was; this.was = lagatar ? now : -1e9; if (!this.chalu || !lagatar || d <= 0 || d > 500) { this.d = []; this.lagi = 0; return false; }
+    this.lagi += d; if (this.d.push(d) < 45 && this.lagi < 900) return false; const m = this.d.sort((a, b) => a - b)[this.d.length >> 1]; this.d = []; this.lagi = 0; this.dheema = m > 26 ? this.dheema + 1 : 0; if (this.dheema < 2) return false;
+    this.dheema = 0; const D = this.D(this.most); while (this.i < this.KADAM.length - 1 && this.D(this.most) === D) this.i++; return this.D(this.most) !== D; }};
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { window.Kaal.naapa = {}; });      // measured before the letters had come: measured again
