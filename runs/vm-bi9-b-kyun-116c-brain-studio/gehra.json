@@ -1,0 +1,117 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "THE ELECTRON TRANSPORT",
+ "films": {
+  "h11-6c": {
+   "h11-6c.k5.k1": {
+    "pehle": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai.",
+    "q": "Kadi se PS I tak aaye electron ko NADP⁺ tak jaane ke liye doosra dhakka kyun chahiye?",
+    "baat": "Kadi mein electron zyada negative potential wale carrier se zyada positive potential wale tak jaata hai; uski energy ghatti jaati hai, isliye PS I par woh NADP⁺ reduce nahi kar sakta.",
+    "srot": "Taiz & Zeiger, Plant Physiology, ch. 7",
+    "faisla": "kachcha"
+   },
+   "h11-6c.k5.k2": {
+    "pehle": "Zyada negative potential wala acceptor electron ko dheela pakadta hai, isliye woh aasaani se aage jaata hai.",
+    "q": "PS I ke acceptor se electron itni aasaani se aage kyun chala jaata hai?",
+    "baat": "PS I ka acceptor bahut negative redox potential ka hai: wahan electron ki energy zyada hai aur pakad dheeli, isliye woh agle, kam negative carrier ki taraf aasaani se chala jaata hai.",
+    "aur": {
+     "q": "Kam negative (zyada positive) carrier ki taraf electron apne aap kyun jaata hai?",
+     "a": "Zyada positive potential wala carrier electron ko zyada zor se kheenchta hai, wahan electron ki energy kam hoti hai. Zyada energy se kam energy ki taraf jaana apne aap hota hai, jaise paani dhalaan se neeche; potential ka jitna farak, utni energy free hoti hai (ΔG = −nFΔE).",
+     "tal": "potential farak se free energy"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.k3": {
+    "pehle": "PS II ka electron PC ke zariye P700 tak aata hai, isliye wahi khaali jagah bharta hai.",
+    "q": "Roshni se electron chhodne ke baad P700 ki khaali jagah kaun bharta hai, aur kyun wahi?",
+    "baat": "PS II se nikla electron kadi (plastoquinone, cytochrome b6f) se hote hue PC (plastocyanin) tak aata hai, aur PC use P700⁺ ko de deta hai; isliye wahi khaali jagah bharta hai.",
+    "aur": {
+     "q": "PC apna electron P700⁺ ko hi kyun deta hai, ulta kyun nahi?",
+     "a": "Electron kho kar P700⁺ ek positive charge wala, bahut zor se electron kheenchne wala molecule ban jaata hai: uska redox potential PC se zyada positive hai. Isliye electron PC ke copper (Cu⁺ → Cu²⁺) se P700⁺ ki taraf, neeche ki energy ki taraf, jaata hai.",
+     "tal": "P700⁺ ka positive potential"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g1": {
+    "pehle": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g2": {
+    "pehle": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g3": {
+    "pehle": "PC lumen mein tair kar khud PS I tak jaata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g4": {
+    "pehle": "PS II ka electron use har baar phir poora kar deta hai.",
+    "sach": "Non-cyclic flow mein PS II ka electron use har baar phir poora kar deta hai; cyclic flow mein P700 ka apna electron ferredoxin, b6f aur PC se laut aata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n1": {
+    "pehle": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n2": {
+    "pehle": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n3": {
+    "pehle": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n4": {
+    "pehle": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-6c.k5.k1": {
+   "faisla": "kachcha",
+   "kya": "Dono jawab sahi hain (H⁺ ko lumen mein mainly plastoquinone/cytochrome b6f le jaate hain, phir ATP synthase se ATP banta hai), lekin source 'kitaab, 11.7' galat hai: neeche diya text sirf 11.6 hai aur H⁺ pumping ya ATP synthase ki baat nahi karta.",
+   "theek": "source: NCERT Biology Class 11, Chapter 11, 11.7 (Chemiosmotic hypothesis)"
+  }
+ },
+ "rakha": {
+  "h11-6c.k5.k1": "Teacher sahi hain: kadi negative se positive potential tak jaati hai, aur H⁺ mukhya roop se plastoquinone / cytochrome b6f uthate hain, paani tootne se bhi aate hain; yeh baarik baat Taiz & Zeiger ch. 7 mein hai, isliye srot wahi likha."
+ },
+ "ginti": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 8,
+  "calls": 8,
+  "gehre": 2,
+  "pehli_nazar": {
+   "sahi": 2,
+   "kachcha": 1,
+   "galat": 0
+  },
+  "badle": 1,
+  "vivaad": [
+   {
+    "id": "h11-6c.k5.k1",
+    "faisla": "kachcha",
+    "kya": "The first answer and the proton story are true (PQ takes H+ from the stroma, b6f releases them into the lumen, water's H+ add to them, ATP synthase uses their flow back out). But 'us energy se' reads as if all the energy the electron gives up goes into moving H+; only part of it does, the rest is lost as heat. Also 'holds when: 700 nm roshni' is narrower than true: P700 is excited by any light the PS I antenna absorbs (≤700 nm), not only 700 nm.",
+    "theek": "Plastoquinone / cytochrome b6f us energy ke ek hisse se (baaki garmi ban kar) stroma se H⁺ utha kar lumen mein chhodta hai; ... holds when: Jab PS I par roshni (700 nm tak) pade ...",
+    "jawab": "Teacher sahi hain: kadi negative se positive potential tak jaati hai, aur H⁺ mukhya roop se plastoquinone / cytochrome b6f uthate hain, paani tootne se bhi aate hain; yeh baarik baat Taiz & Zeiger ch. 7 mein hai, isliye srot wahi likha."
+   }
+  ],
+  "giraye": 0
+ },
+ "vivaad_likha": {
+  "h11-6c.k5.k1": {
+   "q": "Kadi se PS I tak aaye electron ko NADP⁺ tak jaane ke liye doosra dhakka kyun chahiye?",
+   "baat": "Kadi mein electron zyada negative potential wale carrier se zyada positive potential wale tak jaata hai; uski energy ghatti jaati hai, isliye PS I par woh NADP⁺ reduce nahi kar sakta.",
+   "aur": {
+    "q": "Electron jo energy kadi mein chhodta hai, woh jaati kahan hai?",
+    "a": "Plastoquinone / cytochrome b6f us energy se stroma se H⁺ utha kar lumen mein chhodta hai; paani tootne ke H⁺ bhi wahin judte hain. Lumen ke ye H⁺ ATP synthase se bahar aate hain aur us flow se ADP + iP se ATP banta hai.",
+    "tal": "energy se H⁺ gradient, ATP"
+   },
+   "srot": "Taiz & Zeiger, Plant Physiology, ch. 7"
+  }
+ }
+}

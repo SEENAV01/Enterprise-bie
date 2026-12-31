@@ -1,0 +1,110 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6c,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi8-b-kyun-116c-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6c": {
+   "lines": 32,
+   "ankahi": 21,
+   "pal": 70,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 1,
+   "notes": 4
+  }
+ },
+ "karo": {
+  "h11-6c": {
+   "naapne": 7,
+   "bane": 7,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 32,
+  "happening": 20,
+  "happening_percent": 62.5,
+  "still": 12,
+  "trips": 17,
+  "changes": 3,
+  "worlds": 4,
+  "worlds_flowing": 1,
+  "asks": 2,
+  "asks_by_action": 2,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 10,
+   "dikhna": 5,
+   "bas dikhana": 4,
+   "chamakna": 4,
+   "ginna": 3,
+   "bharna-khaali": 2,
+   "le jaana": 2,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 32,
+ "films": [
+  "h11-6c"
+ ],
+ "gehra": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 8,
+  "calls": 8,
+  "gehre": 2,
+  "pehli_nazar": {
+   "sahi": 2,
+   "kachcha": 1,
+   "galat": 0
+  },
+  "badle": 1,
+  "vivaad": [
+   {
+    "id": "h11-6c.k5.k1",
+    "faisla": "kachcha",
+    "kya": "The first answer and the proton story are true (PQ takes H+ from the stroma, b6f releases them into the lumen, water's H+ add to them, ATP synthase uses their flow back out). But 'us energy se' reads as if all the energy the electron gives up goes into moving H+; only part of it does, the rest is lost as heat. Also 'holds when: 700 nm roshni' is narrower than true: P700 is excited by any light the PS I antenna absorbs (≤700 nm), not only 700 nm.",
+    "theek": "Plastoquinone / cytochrome b6f us energy ke ek hisse se (baaki garmi ban kar) stroma se H⁺ utha kar lumen mein chhodta hai; ... holds when: Jab PS I par roshni (700 nm tak) pade ...",
+    "jawab": "Teacher sahi hain: kadi negative se positive potential tak jaati hai, aur H⁺ mukhya roop se plastoquinone / cytochrome b6f uthate hain, paani tootne se bhi aate hain; yeh baarik baat Taiz & Zeiger ch. 7 mein hai, isliye srot wahi likha."
+   }
+  ],
+  "giraye": 0
+ },
+ "usage": {
+  "input_tokens": 760213,
+  "output_tokens": 11549
+ },
+ "minutes": 2.9,
+ "kachcha": {
+  "h11-6c": [
+   7,
+   7
+  ]
+ }
+}
