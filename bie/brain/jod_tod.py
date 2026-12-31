@@ -511,8 +511,107 @@ def banao(world: dict, chhaya: dict, lines: list, pal: dict | None = None, kit: 
     return {"schema": SCHEMA, "scenes": told.scenes, "enz": told.enz, "naam": {k: naam.naam[k] for s in told.scenes for a in s["anu"] for k in [a["naam"]]}, "lines": keep}
 
 
+# ---- how many of the one for the other: what each brings is counted ----------------------------------------------------
+TATVA = (("C", re.compile(r"\bcarbon\b(?! dioxide)")), ("H", re.compile(r"\bhydrogen\b")), ("O", re.compile(r"\boxygen\b")), ("N", re.compile(r"\bnitrogen\b")), ("P", re.compile(r"\bphosphorus\b")))
+NAAM_TATVA = {"C": "carbon", "H": "hydrogen", "O": "oxygen", "N": "nitrogen", "P": "phosphorus"}
+
+
+def _kitne(text: str) -> set:
+    """The whole numbers that are said here."""
+    t = _plain(text)
+    return {GINE[w] for w in re.findall(r"[a-z]+", t) if w in GINE} | {int(x) for x in re.findall(r"(?<![\w.])\d{1,2}(?![\w.])", t)}
+
+
+def _tol(chhota: str, bada: str, tatva: str, n: int) -> list | None:
+    """Three scenes: the small one and the large one side by side; n of the small one before the large one, whose atoms of this element are empty places; and each place filled by what one of them brings."""
+    from .anu_manch import bithao
+    from .molecule_badlaav import _mol
+    two = []
+    for smi, p in ((chhota, "x"), (bada, "y")):
+        mol, d = _mol(smi), bithao([smi])[0]
+        at = {i: d["at"][f"m{i}"] for i in range(mol.GetNumAtoms())}
+        mid = ((min(v[1] for v in at.values()) + max(v[1] for v in at.values())) / 2, (min(v[2] for v in at.values()) + max(v[2] for v in at.values())) / 2)
+        order = [int(k[1:]) for k in d["C"]] if tatva == "C" else [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == tatva]
+        two.append({"mol": mol, "at": {i: (v[0], v[1] - mid[0], v[2] - mid[1]) for i, v in at.items()}, "gin": order, "p": p, "w": max(v[1] for v in at.values()) - min(v[1] for v in at.values()), "h": max(v[2] for v in at.values()) - min(v[2] for v in at.values())})
+    x, y = two
+    if not x["gin"] or n * len(x["gin"]) != len(y["gin"]) or not 2 <= n <= 12:
+        return None
+    col = 1 if n <= 3 else 2 if n <= 8 else 3
+    rows_, dx, dy = -(-n // col), x["w"] + 1.5, x["h"] + 1.7
+    left, right = -(y["w"] + col * dx + 1.6) / 2 + dx / 2, (col * dx + 1.6) / 2
+    jagah = [(left + (i % col) * dx, (i // col - (rows_ - 1) / 2) * dy) for i in range(n)]
+    ek = lambda i: {f"x{i}.{k}": [v[0], round(v[1] + jagah[i][0], 3), round(v[2] + jagah[i][1], 3)] for k, v in x["at"].items()}
+    akela = {f"x0.{k}": [v[0], round(v[1] + left + (col - 1) * dx / 2, 3), round(v[2], 3)] for k, v in x["at"].items()}
+    Y = {f"y.{k}": [v[0], round(v[1] + right, 3), round(v[2], 3)] for k, v in y["at"].items()}
+    empty = [f"y.{k}" for k in y["gin"]]
+    inst = lambda d, naam, ids, C: {"naam": naam, "ids": ids, "bandh": _hissa(d["mol"], naam)["bandh"], "samooh": {}, "C": C, "dwar": [-1, 0] if d is x else [1, 0]}
+    X = lambda i: inst(x, lambda k: f"x{i}.{k}", list(ek(i)), [f"x{i}.{k}" for k in x["gin"]])
+    lana = {e: f"x{i // len(x['gin'])}.{x['gin'][i % len(x['gin'])]}" for i, e in enumerate(empty)}      # which of them brings which
+    bhara = lambda k: lana.get(f"y.{k}", f"y.{k}")
+    rest = {k: v for k, v in Y.items() if k not in empty}
+    ghar = {"khaali": [Y[k][1:] for k in empty]}
+    side = {"at": {**akela, **Y}, "anu": [X(0), inst(y, lambda k: f"y.{k}", list(Y), empty)], "paani": []}
+    many = {"at": {**{k: v for i in range(n) for k, v in ek(i).items()}, **rest}, "anu": [*(X(i) for i in range(n)), {**inst(y, lambda k: f"y.{k}", list(rest), []), "bandh": [b for b in _hissa(y["mol"], lambda k: f"y.{k}")["bandh"] if b[0] in rest and b[1] in rest]}], "paani": [], "dhundh": list(rest), **ghar}
+    full = {"at": {**rest, **{lana[k]: Y[k] for k in empty}}, "anu": [inst(y, bhara, [bhara(k) for k in y["at"]], [lana[k] for k in empty])], "paani": []}
+    return [side, many, full]
+
+
+def ginti(world: dict, chhaya: dict, lines: list, pal: dict | None = None, kit: dict | None = None) -> dict | None:
+    """The lines that ask how many of one molecule another needs ("CO₂ mein ek carbon hai, glucose mein chhe; kitne CO₂ lagenge?"), told on the two themselves, or None. The numbers are the structures' own: what the voice says is only looked for in
+    them, and where it says another nothing is drawn."""
+    naam = Naam(chhaya.get("vastu_kosh") or [], kit)
+    rows = [{"n": int(r["n"]), "bol": str(lines[int(r["n"]) - 1]["roman"]), "row": r, "pal": (pal or {}).get(int(r["n"]))} for r in sorted(chhaya.get("lines") or [], key=lambda r: int(r.get("n") or 0))
+            if str(r.get("duniya")) == str(world.get("naam")) and 0 < int(r.get("n") or 0) <= len(lines)]
+    read = []
+    for r in rows:
+        moments = pal_ke(r["row"], r["bol"], r["pal"])
+        read.append([(p, naam.padho(p["cheez"], p["shabd"])[0], naam.padho(p["text"], p["shabd"])[0], _kitne(p["shabd"]) or _kitne(p["text"])) for p in moments])
+    said = " ; ".join(_plain(r["bol"]) for r in rows)
+    tatva = next((e for e, rx in TATVA if rx.search(said)), None)
+    named = list(dict.fromkeys(k for ms in read for _, a, b, _ in ms for k in [*a, *b] if _mein(naam.smiles[k], tatva)))
+    if tatva is None or len(named) < 2:
+        return None
+    for x, y in ((a, b) for a in named for b in named if a != b):
+        cx, cy = _mein(naam.smiles[x], tatva), _mein(naam.smiles[y], tatva)
+        if not cx or cy <= cx or cy % cx:
+            continue
+        both = [i for i, r in enumerate(rows) if {x, y} <= set(naam.padho(r["bol"])[0]) and {cx, cy} <= _kitne(r["bol"]) and _rx(tatva).search(_plain(r["bol"]))]
+        kul = [i for i, r in enumerate(rows) if both and i > both[0] and x in naam.padho(r["bol"])[0] and cy // cx in _kitne(r["bol"]) and "sawaal" not in (r["row"].get("kaam") or [])]
+        scenes = _tol(naam.smiles[x], naam.smiles[y], tatva, cy // cx) if both and kul else None
+        if not scenes:
+            continue
+        for s in scenes:
+            s["w"] = f"{x}|{y}"
+        for s, keys in zip(scenes, ([x, y], [*[x] * (cy // cx), y], [y])):
+            for a, k in zip(s["anu"], keys):
+                a["naam"] = k
+        scenes[1]["dher"] = {"naam": x, "n": cy // cx}
+        scenes[2]["likha"] = f"{cy // cx} × {cx} = {cy} {NAAM_TATVA[tatva]}"
+        out = []
+        for i in range(both[0], kul[0] + 1):
+            row, chaal = {"n": rows[i]["n"], "se": 0 if i > both[0] else None, "tak": 0, "chaal": []}, []
+            lit = [{"shabd": p["shabd"], **({"carbon": [[x, y].index(a[0])]} if i < kul[0] and a and a[0] in (x, y) and p["kriya"] == "ginna" else {"khaali": True} if i < kul[0] else {})} for p, a, _, _ in read[i]]
+            if i == both[0]:
+                chaal.append({"se": None, "tak": 0, "kya": "aana", "pal": 0, "pehle": True})
+            if i == kul[0]:
+                chaal += [{"se": 0, "tak": 1, "kya": "gin", "pal": 0}, {"se": 1, "tak": 2, "kya": "bhar", "pal": len(read[i]) - 1}]
+                row["tak"] = 2
+            out.append({**row, "chaal": chaal, "pal": lit})
+        return {"schema": SCHEMA, "scenes": scenes, "enz": None, "naam": {k: naam.naam[k] for k in (x, y)}, "lines": out}
+    return None
+
+
+def _mein(smiles: str, tatva: str | None) -> int:
+    from .molecule_badlaav import _mol
+    return _ginti(_mol(smiles))[tatva] if tatva else 0
+
+
+def _rx(tatva: str) -> re.Pattern:
+    return dict(TATVA)[tatva]
+
+
 # ---- on the voice's seconds ----------------------------------------------------------------------------------------------
-LAMBA = {"aana": 1.2, "jod": 1.5, "tod": 1.5, "badlo": 1.2}      # how long each takes when there is time; half of it at the least
+LAMBA = {"aana": 1.2, "jod": 1.5, "tod": 1.5, "badlo": 1.2, "gin": 1.8, "bhar": 2.2}      # how long each takes when there is time; half of it at the least
 
 
 def samay(chaal: list, shabd: list, t0: float, t1: float) -> list:

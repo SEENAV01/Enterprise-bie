@@ -137,6 +137,37 @@ class WhatTheLinesTell(unittest.TestCase):
 
 
 @unittest.skipUnless(RD, "needs RDKit")
+class HowManyOfOneForTheOther(unittest.TestCase):
+    KOSH = [{"naam": "Methane", "smiles": "C"}, {"naam": "Propane", "smiles": "CCC"}, {"naam": "Moti", "asli_shakal": "gol"}]
+    MOTI = {"naam": "Carbon ki ginti", "scale": "anu", "jagahen": ["mez"]}
+    LINES = ["Methane mein ek carbon hai, propane mein teen.", "To ek propane ke liye kitne methane chahiye?", "Teen methane, kyunki har ek ek hi carbon laata hai."]
+    PAL = {1: [{"shabd": "ek carbon", "cheez": "Methane", "kriya": "ginna"}, {"shabd": "teen", "cheez": "Propane", "kriya": "ginna"}], 2: [{"shabd": "kitne methane", "cheez": "Propane", "kriya": "bas dikhana"}], 3: [{"shabd": "Teen methane", "cheez": "Methane", "kriya": "ginna"}, {"shabd": "carbon laata", "cheez": "Moti", "kriya": "chamakna"}]}
+
+    def told(self, lines=None):
+        chhaya = {"duniya": [self.MOTI], "vastu_kosh": self.KOSH, "lines": [{"n": n, "duniya": self.MOTI["naam"], "kaam": ["sawaal"] if n == 2 else []} for n in (1, 2, 3)]}
+        return chhaya, jt.ginti(self.MOTI, chhaya, [{"roman": x} for x in lines or self.LINES], self.PAL, {})
+
+    def test_each_brings_its_own_and_every_place_is_filled(self):
+        _, d = self.told()
+        side, many, full = d["scenes"]
+        self.assertEqual(([[c["kya"] for c in r["chaal"]] for r in d["lines"]], many["dher"], full["likha"]), ([["aana"], [], ["gin", "bhar"]], {"naam": "Methane", "n": 3}, "3 × 1 = 3 carbon"))
+        self.assertEqual((len(many["khaali"]), sorted(full["at"]), sorted(v[1:] for v in full["at"].values())), (3, ["x0.0", "x1.0", "x2.0"], sorted(many["khaali"])))
+        self.assertEqual([p.get("carbon") for p in d["lines"][0]["pal"]], [[0], [1]])
+        self.assertEqual(sorted(k[0] for k in side["at"]), ["x", "y", "y", "y"])
+
+    def test_a_number_that_the_structures_do_not_have_is_not_drawn(self):
+        self.assertIsNone(self.told(["Methane mein ek carbon hai, propane mein chaar.", *self.LINES[1:]])[1])
+        self.assertIsNone(self.told([*self.LINES[:2], "Do methane, kyunki har ek ek hi carbon laata hai."])[1])
+
+    def test_a_film_goes_to_it(self):
+        chhaya, _ = self.told()
+        plan = {"khel": [], "nahi": [], "soch": {}, "lines_md": ""}
+        chhaya["lines"] = [{**r, "cheezein": [self.PAL[r["n"]][-1]["cheez"]], "shabd": self.PAL[r["n"]][-1]["shabd"], "kriya": self.PAL[r["n"]][-1]["kriya"], "dekhna": ""} for r in chhaya["lines"]]
+        out = ds.on_stage(chhaya, plan, [{"roman": x} for x in self.LINES])
+        self.assertEqual((plan["nahi"], {r["duniya"] for r in out["lines"]}), ([], {"Dhaara: Carbon ki ginti"}))
+
+
+@unittest.skipUnless(RD, "needs RDKit")
 class InAFilm(unittest.TestCase):
     def setUp(self):
         self.lines = [{"roman": r["bol"]} for r in DOODH] + [{"roman": "Ab dukaan par chalo."}]

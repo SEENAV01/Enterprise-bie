@@ -182,17 +182,18 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
 
     def paas(world: dict, kis: str, kam: int = 1) -> None:
-        """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break (``jod_tod``)."""
+        """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break, "gin", how many of one another needs (``jod_tod``)."""
         naam = str(world.get("naam"))
         if not any(duniya(n) == naam for n in rows):
             return
         try:
-            told = jod_tod.banao(world, out, lines, pal, kit) if kis == "jod" else anu_manch.banao(naam, out, lines, pal, kit)
+            told = {"jod": jod_tod.banao, "gin": jod_tod.ginti}[kis](world, out, lines, pal, kit) if kis != "anu" else anu_manch.banao(naam, out, lines, pal, kit)
         except Exception as exc:                                     # a structure that cannot be read or laid out takes nothing from the film: its lines keep what they had
             plan["nahi"].append({"id": naam, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
             return
         if not told or len(told["lines"]) < kam:
             return
+        kis = "anu" if kis == "anu" else "jod"                       # (one stage draws them both)
         name = next(q for q in (DUNIYA + _ek(naam), DUNIYA + _ek(naam) + DOOSRA) if q not in plan["shots"])
         k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
         plan["khel"].append(k)
@@ -228,6 +229,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         rakho(k, said, film, k.get("naqshe") or [], 1 if apna and sum(v is True for v in dikhta(film).values()) > KAM else KAM)
     for world in list(out.get("duniya") or []):                      # what is left of a world of beads, when it tells of molecules that join or break
         if not str(world.get("naam")).startswith(DUNIYA) and (jod_tod.khula(world) or str(world.get("scale")) == "anu" and jod_tod.MOTI.search(str(world.get("naam")))):
+            paas(world, "gin")                                       # how many of one for the other
             paas(world, "jod")
     return out
 
