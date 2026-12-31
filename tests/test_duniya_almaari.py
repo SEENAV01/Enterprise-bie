@@ -199,6 +199,49 @@ class WhatTheFormCallsIt(unittest.TestCase):
         self.assertEqual(roshni("roshni lehar ban kar chale"), ["nahi", "nahi"])                      # a beam has no waves
 
 
+class WhatComesOfItOutside(unittest.TestCase):
+    """"Chhe turns milkar ek glucose banate hain", "do triose ke chhe moti ek glucose mein": the glucose is made in no world of that heading, and its lines had an empty picture (11.7.2, films c, d and e, 31 December 2026)."""
+    def go(self, bol, *pal):
+        return [[(n, k) for n, k, _ in items] for items, *_ in film(line(1, bol, *pal))["soochi"]]
+
+    def test_a_molecule_that_no_part_here_makes_stands_on_the_card(self):
+        self.assertEqual(self.go("Aakhir mein ek Glucose banta hai.", ("ek Glucose", "Glucose", "dikhna", None, None, "chhe ghumaav ke baad ek Glucose")), [[("Glucose", 1)]])
+        self.assertEqual(self.go("Kya ab Glucose banega?", ("Glucose", "Glucose", "dikhna", None, None, "Glucose chamke")), [])                # what is asked is not shown,
+        self.assertEqual(self.go("Glucose ki jagah abhi khaali hai.", ("Glucose", "Glucose", "chamakna", None, None, "Glucose ki khaali jagah chamke")), [])
+        self.assertEqual(self.go("Ise Glucose kehte hain.", ("Glucose", "Glucose", "dikhna", None, None, "bade shabd: GLUCOSE")), [])           # and a word that is written large is a word
+
+    def test_what_it_is_made_of_comes_before_it(self):
+        self.assertEqual(self.go("Do Pyruvate se ek Glucose ban sakta hai.", ("ek Glucose", "Pyruvate", "judna", None, None, "do Pyruvate judkar ek Glucose bane")), [[("Pyruvate", 2), ("→", None), ("Glucose", 1)]])
+        self.assertEqual(self.go("ADP aur phosphate se ATP banta hai.", ("ATP", "ADP", "judna", None, None, "ADP aur Pᵢ judkar ATP bane")), [[("ADP", None), ("+", None), ("Pᵢ", None), ("→", None), ("ATP", None)]])
+        times = [t for *_, t in film(line(1, "ATP tab banta hai jab ADP aur Pᵢ judein.", ("ATP", "ADP", "judna", None, None, "ADP aur Pᵢ judkar ATP bane")))["soochi"][0][0]]
+        self.assertEqual(times, sorted(times))                                                       # whatever the voice says first
+
+    def test_not_six_of_it_is_not_none_of_it(self):
+        self.assertEqual(self.go("Chhe Glucose nahi, ek hi Glucose banta hai.", ("Chhe Glucose nahi", "Glucose", "mitna", None, None, "chhe Glucose ki soch ✕ se toote"), ("ek hi Glucose", "Glucose", "dikhna", None, None, "ek Glucose")),
+                         [[("6 Glucose", -1), ("Glucose", 1)]])
+
+
+class WhereTheQuestionStands(unittest.TestCase):
+    """"Yahi ek baat ek badi paheli khadi kar deti hai": the form set its question mark on the empty place of the RuBP, and the picture stood still beside it (11.7.2, film a, line 5)."""
+    def kahan(self, see):
+        p = gf.gk.ek_ling(PARCHI)
+        return gf._prashn(gf.Naam(p, MODEL), MODEL, see)
+
+    def test_at_the_place_that_is_asked_about(self):
+        self.assertEqual(self.kahan("Collector ki khaali jagah par bada ? ubhre"), "@jaal")
+        self.assertEqual(self.kahan("Collector khaali, us par bada '?'"), "@jaal")
+        self.assertEqual(self.kahan("Photocell aur Ammeter ke beech '?'"), "f2")                    # what lies between the two
+        self.assertEqual(self.kahan("aage ka raasta dhundhla ?"), "")
+        self.assertEqual(self.kahan("battery par ?"), "")
+
+    def test_it_stands_there_from_its_word_till_its_line_is_over(self):
+        f = film(line(1, "Ab yahi baat ek paheli hai, dhyan se dekho.", ("paheli", "Sawaal ka nishaan", "dikhna", None, None, "Collector ki khaali jagah par bada ? ubhre")), line(2, "Plate par roshni padti hai.", ("roshni", "Roshni", "aana-jaana", None, "Photocell", "roshni gire")))
+        (where, a, b), = f["prashn"]
+        self.assertEqual(where, "@jaal")
+        self.assertTrue(f["lines"][0]["a"] < a < f["lines"][0]["b"] < b, (a, b, f["lines"][0]))
+        self.assertIn("prashn", gf.for_player({"parchi": PARCHI, "world": NAKSHA, "point": "g1", "pal": [f["lines"][0].get("pal") or []]}, [{"text": "Ab yahi baat ek paheli hai.", "dur": 3.0}])["film"])
+
+
 class WhatIsListed(unittest.TestCase):
     def kya(self, tak, bol="x", yahan=None):
         return gf.soochi({"tak": tak}, bol, yahan or {})
