@@ -1168,6 +1168,9 @@ def back_of(stretch: dict) -> bool:
     return bool(stretch.get("back")) or len(pts) >= 3 and pts[0] == pts[-1]
 
 
+BUJHTA = ("roshan", "roshan_p", "roshan_k", "roshan_kai", "dhuri")      # what is lit while it is spoken of: out when the picture opens again on another line
+
+
 class Writer:
     """Writes one film: the shots, then each line's sentence."""
 
@@ -1306,7 +1309,7 @@ class Writer:
         """A world that comes back opens as this line needs it: what the maker set right on a word that says nothing yet
         ("Ab hamein t = 4 s par ...") is so when the shot opens, not undone before the learner (job ph23-b, 2.2c, line
         29: the scale, the chord and the triangle of an earlier shot went back one by one under the new line). Whatever the first word
-        is, a thing that goes on it is not there when the shot opens, and one that is not seen has its new words and numbers already: the board of the
+        is, a thing that goes on it is not there when the shot opens, what goes out is out, and one that is not seen has its new words and numbers already: the board of the
         question before stood under "A se B: ..." for a second before its own came (2.4 g lines 34, 40 and 43)."""
         opening = re.match(r"\W*([\w'-]+)", text or "")
         if not opening:
@@ -1316,7 +1319,7 @@ class Writer:
         by_name = {t["naam"]: t for t in shot["vastu"]}
         for b in sentence.get("badlo") or []:
             x, maan = (by_name.get(b.get("thing")) or {}).get("maan"), b.get("maan") or {}
-            if str(b.get("on") or "").lower() == opening[1].lower() and x is not None and (chup or maan.get("dikhe") == 0 or x.get("dikhe") == 0 and "dikhe" not in maan):
+            if str(b.get("on") or "").lower() == opening[1].lower() and x is not None and (chup or maan.get("dikhe") == 0 or x.get("dikhe") == 0 and "dikhe" not in maan or maan and all(k in BUJHTA and not v for k, v in maan.items())):
                 by_name[b["thing"]]["maan"].update(b.get("maan") or {})
                 naya.setdefault(b["thing"], {}).update(b.get("maan") or {})
             else:
@@ -1962,10 +1965,11 @@ class Writer:
             moving = vastu.moved_by(now, str(name)) if now else []
             return {"wait": moving} if moving else {}
 
-        def clear(words, tries, size):
-            """Where words stand clear of the world's things (its numbers, its bar): only in a world of things."""
+        def clear(words, tries, size, mera=""):
+            """Where words stand clear of the world's things (its numbers, its bar): only in a world of things. ``mera``: the thing, and the place of it, that they are written by."""
             w, h = vastu.lambai(words) * size + 0.6, size * 1.1
-            at = vastu.free_place(now, w, h, tries, put + stood, vastu.ASK_FOOT * vastu.HIGH / 100 if "?" in text else 1.2)
+            me = vastu.kshetra_ke_shabd(now, mera, w, h) if mera else []      # a word of an area stands in it
+            at = vastu.free_place(now, w, h, me + tries, put + stood, vastu.ASK_FOOT * vastu.HIGH / 100 if "?" in text else 1.2, bool(me))
             put.append((at[0] - w / 2, at[1] * vastu.HIGH / 100 - h / 2, at[0] + w / 2, at[1] * vastu.HIGH / 100 + h / 2))
             return at
         for k, e in enumerate(row.get("karo") or []):
@@ -2021,7 +2025,7 @@ class Writer:
                 if where and now:
                     x, y = where
                     s["sketch"].append(sk(sid, "text", [clear(str(what), [[x, y - 8], [x, y + 11], [x + 12, y - 8], [x - 12, y - 8],
-                                                                          [x, y - 15], [x + 14, y + 11], [x, y + 17]], 2.1)],
+                                                                          [x, y - 15], [x + 14, y + 11], [x, y + 17]], 2.1, str(e.get("par") or ""))],
                                           "ink", on, str(what)))
                     if e.get("hate"):
                         gaye.append((e["hate"], put[-1]))

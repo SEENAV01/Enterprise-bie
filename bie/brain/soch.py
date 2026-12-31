@@ -614,6 +614,9 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
             if any(_same(q, s) for t in seen for s in numbers(t)):
                 own.append(f"{value} is held back since line {since}, and this line's picture shows it")
         out += [f"line {n}: {p}" for p in dict.fromkeys(own)]
+    from . import barabar                                # what is written with "=" is true (1 January 2027)
+    out += [f"line {r.get('n')}: untrue as it is written: {q}" for r in given for t in _texts([p for p in r.get("pal") or []]) for q in barabar.jhooth(t)]
+    out += [f"baat {b.get('point')}: untrue as it is written: {q}" for b in soch.get("baatein") or [] if isinstance(b, dict) for t in _texts([b.get(k) for k in ("kyun", "notes", "khel")]) for q in barabar.jhooth(t)]
     out += khokhla(given, texts) + malik_problems(soch, model)
     whose, said = {}, soch.get("baatein") or []
     for n, point in enumerate(points, 1):

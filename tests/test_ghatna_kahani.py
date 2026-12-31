@@ -1048,6 +1048,7 @@ class ThePage(unittest.TestCase):
             look = """x => { FILM.jao(x); const c = document.getElementById('duniya'), k = c.width / innerWidth, g = c.getContext('2d'), rows = PACK.film.star.rows.filter(r => !r[0].endsWith('*')), b = FILM.starNaam().bhara.filter(q => q[4] === 3 && q[3] - q[1] === 8), foot = Math.max(...b.map(q => q[3]));
                 return Object.fromEntries(rows.map(r => { const q = b[PACK.film.star.rows.indexOf(r)], p = g.getImageData((q[0] + q[2]) / 2 * k + 6, (Math.max(q[3], foot - 24) + 10) * k, 1, 1).data; return [r[0], [p[0], p[1], p[2]]]; })); }"""
             before, now = tab.evaluate(look, way - 0.2), tab.evaluate(look, min(till - 0.5, way + 2.4))
+            self.assertIn(["jaal", "energy"], tab.evaluate("FILM.starNaam().stambh"))      # and the column says what it is a column of (film 11.6 c V3, line 13: "what do the two orange bars measure?")
             browser.close()
         orange = lambda p: p[0] - p[2]                                            # cream has little of it
         self.assertLess(orange(before["jaal"]), 40)

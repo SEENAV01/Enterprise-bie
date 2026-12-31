@@ -56,6 +56,8 @@ def kahan(things: list, kiska: dict | None, model: dict | None, baithe: bool = T
         except (TypeError, ValueError):
             continue
         low, high = LAMBA[khadi(line)]
+        if khadi(line) and min(float(m.get("tak", 10)), float(m.get("se", 0))) < -0.15 * wide:      # it goes far below its nought: the nought is where a thing was let go, not the ground (the ball fell 20 m into the field, 2.4 i lines 12 to 16)
+            continue
         for x in things:
             whose = str((kiska or {}).get(x.get("naam")) or x.get("gati") or "")
             place = _jagah(model, whose) if whose and (not baithe or x.get("par") == line["naam"]) else {}

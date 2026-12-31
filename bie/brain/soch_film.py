@@ -1223,6 +1223,9 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam") and not re.search(r" gap \d+$", naam):      # a gap of a strobe's way says only what the form gives it
                 only = 1 if first[naam].get("sirf_naam") or unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it; a part of the way called t₁ is no length
                 put(naam, {"sirf_naam": only}, first_word if only else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
+            elif x["card"]["id"] == "naap.patti" and _shown(world, naam) and not x["maan"].get("naam") and first[naam].get("ank", 1) and int(float(x["maan"].get("tukde") or 1)) == 1:      # "0.2 se 0.3 second": the bar is that stretch, and "0.1 s" is a number nobody gave (2.4 l line 29)
+                hide = unsaid(float(x["maan"]["lambai"]))
+                put(naam, {"ank": 0 if hide else 1}, first_word if hide else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
         for naam, x in world.items():                  # "do point jodne wali line ki slope average velocity hoti hai" over "slope = 16.1481 m s⁻¹": a chord writes no number that nobody has given (2.3c line 37)
             if x["card"]["id"] == "naap.jeeva" and _shown(world, naam) and first[naam].get("ank"):
                 b, c, d, t, g = (float(x["maan"][k]) for k in ("b", "c", "d", "beech", "gap"))
