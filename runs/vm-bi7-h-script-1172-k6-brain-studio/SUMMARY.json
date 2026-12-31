@@ -1,0 +1,154 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 621187,
+  "output_tokens": 4734
+ },
+ "turns": 16,
+ "writer_reply": " line you listed in point k6 changed, and BIE's check found no problems in the heading.\n\n- **New line:** \"Dhyan do, ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi carbon nikle. Chakkar ne jitna carbon pakda, utna hi bahar diya.\"\n- **What changed:** the line now says the carbons that leave are as many as the CO₂ brought (\"ginti barabar\", \"teen hi\"), not the same carbons (\"wahi\"). The second sentence, the screen and the facts are unchanged.\n\nThe check also raised some advice on other lines of this heading. I changed none of it, because this heading is locked and only your line could change:\n- **Glucose:** the book's own line says reduction \"leads to the formation of glucose\". That stays as it is.\n- **\"H\" without its charge:** one screen line in the figure walk says \"H\" where it should be \"H⁺\".\n- **Enzymes:** a line in k3 says an enzyme is a protein. Almost all are, but not every one.\n- **\"mudte\":** a word in the k5 screen line that can be heard in two senses.\n- **\"mud kar\":** the k6 screen uses this word too. That screen was to stay as it is.\n- **Bold term:** \"all photosynthetic plants\" is printed in bold but not said in this heading or before it.\n- **Sums:** three screen sums (15 + 3 = 18, 6 × 3 = 18, 6 × 3 = 18 ATP) are not checked by any rule. I checked them myself and they are right.\n\nI wrote what this taught in `YAADEIN_NEW.md`: in a carbon or atom count, say \"utne hi\" (as many), not \"wahi\" (the same ones), unless the atoms are really traced.",
+ "notional_usd": 0.6270656,
+ "turn_log": {
+  "calls": 11,
+  "tools": {
+   "Bash": 4,
+   "Read": 4,
+   "Grep": 3,
+   "Skill": 1,
+   "Edit": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 1,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "\"english\" @ work/script.json": 1,
+   "11\\.7\\.2 @ work/jaanch.json": 1,
+   "wahi (carbon|teen)|same carbon|teen carbon wahi @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "context": {
+   "first": 37170,
+   "last": 65721,
+   "max": 65721,
+   "per_call": [
+    37170,
+    42046,
+    43056,
+    56476,
+    60943,
+    61652,
+    62056,
+    63380,
+    63731,
+    64956,
+    65721
+   ]
+  }
+ },
+ "guard": {
+  "11.7.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Dhyan do, ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi carbon nikle. Chakkar ne jitna carbon pakda, utna hi bahar diya."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 167
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.7.2"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3490,
+  "words": 63088,
+  "minutes": 485,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 297,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1238,
+  "english_heavy": 2,
+  "english_share": 0.025,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 256
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "11.7.2": "One line of point 11.7.2-k6 is not right in science; Navin (31 December 2026, 14:38) has said yes to mending this one line, and all else in this passed heading stays exactly as it is. The line says that the three carbons that leave in the one triose phosphate are the very ones (\"wahi hain\") that the three CO₂ brought. They are not: each of the three CO₂ joins its own RuBP and comes into a 3-PGA of its own, so of the six triose phosphates three have one new carbon each, and the one that leaves has at the most one of them. What is true is the COUNT: three CO₂ brought three carbons, and three carbons go out in the one triose phosphate; the chakkar gives out as many as it took in, and that is why the RuBP stays as much as it was. Write the line again so that it says as many and not the same, in one short spoken sentence, and keep its second sentence as it is (\"Chakkar ne jitna carbon pakda, utna hi bahar diya.\"). Do not bring in the finer story of which atom goes where. Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). The point's screen stays as it is."
+ },
+ "verdict_changes": {
+  "11.7.2": {
+   "points_changed": [
+    {
+     "id": "11.7.2-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the. Chakkar ne jitna carbon pakda, utna hi bahar diya."
+     ],
+     "lines_added": [
+      "Dhyan do, ginti barabar hai: teen CO₂ teen carbon lekar aaye the, aur bahar bhi teen hi carbon nikle. Chakkar ne jitna carbon pakda, utna hi bahar diya."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 12,
+ "minutes": 1.1
+}
