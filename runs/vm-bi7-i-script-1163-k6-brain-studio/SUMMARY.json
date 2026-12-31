@@ -1,0 +1,181 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 2084232,
+  "output_tokens": 10311
+ },
+ "turns": 29,
+ "writer_reply": "11.6.3: 299 sentences (298 before), 0 problems left. The line is fixed, the flag on it is gone, and nothing else in the heading changed.\n\n- **Old line (11.6.3-k6):** \"Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.\"\n- **New line, same place, same role:** \"Do paani ke molecule tootte hain, toh kul chaar H⁺ lumen mein aate hain. Par yeh chaaron ek saath nahi aate; yeh paani ke tootne ke alag-alag kadamon par nikalte hain.\"\n- I did not write \"ek-ek karke\". BIE's own science check says one of the steps lets two H⁺ go together, so \"one at a time\" would have been a new mistake. No step names or numbers are used.\n- The facts, the screen and the uses of the point are unchanged. The later line \"Do paani tootne se chaar H⁺ seedhe lumen mein aaye\" only gives the count, so it is still true and I left it alone.\n- This script has no `english` field in any point, so I did not add one to this point alone. I wrote the plain-English version of the line only in `YAADEIN_NEW.md`.\n- I did not open the gold standard or `jode.md`, because both hold this same heading.\n- **One flag I did not touch:** the self-check still marks the screen of point k10 for \"H⁺ and pH said to move the same way\". That screen crosses out \"H⁺ badhe to pH badhe\" and says \"zyada H⁺ = kam pH\", so the flag looks false. It was not on this job's list; the check's rule needs fixing, not the line.\n\nWhat I learned is written in `YAADEIN_NEW.md`.",
+ "notional_usd": 1.2837366,
+ "turn_log": {
+  "calls": 27,
+  "tools": {
+   "Grep": 14,
+   "Read": 8,
+   "Bash": 4,
+   "Edit": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 1,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "ek saath lumen @ work/script.json": 1,
+   "\"id\": \"11.6.3-k6\"|\"11.6.3-k6\" @ work/script.json": 1,
+   "\"english\" @ work/script.json": 1,
+   "p010-i16|p010-i15 @ work/jaanch.json": 1,
+   "11\\.6\\.3 @ work/jaanch.json": 1,
+   "\"title\": \"11\\.6 @ work/jaanch.json": 1,
+   "\"title\" @ work/jaanch.json": 1,
+   "\"p010-i16\" @ work/chapter_map.json": 1,
+   "\"id\": ?\"p010-i16\"[^}]{0,900} @ work/chapter_map.json": 1,
+   ".{0,200}\"p010-i16\".{0,900} @ work/chapter_map.json": 1,
+   "\"p010-i16\".{0,400} @ work/chapter_map.json": 1,
+   "ek saath|chaar H⁺ @ work/script.json": 1,
+   "\"(number|heading)\": \"11\\.6\\.3\" @ work/script.json": 1,
+   "\"11\\.6\\.3\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2
+  },
+  "context": {
+   "first": 34431,
+   "last": 100121,
+   "max": 100121,
+   "per_call": [
+    34431,
+    42554,
+    44009,
+    52352,
+    70970,
+    71444,
+    71717,
+    71886,
+    77489,
+    77917,
+    78322,
+    79798,
+    80025,
+    80369,
+    81265,
+    81522,
+    81725,
+    82007,
+    82620,
+    87375,
+    87714,
+    87865,
+    91201,
+    91894,
+    96656,
+    98984,
+    100121
+   ]
+  }
+ },
+ "guard": {
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Do paani ke molecule tootte hain, toh kul chaar H⁺ lumen mein aate hain. Par yeh chaaron ek saath nahi aate; yeh paani ke tootne ke alag-alag kadamon par nikalte hain."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 252
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.6.3"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3490,
+  "words": 63103,
+  "minutes": 485,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 297,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1238,
+  "english_heavy": 2,
+  "english_share": 0.025,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 256
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "11.6.3": "One line of point 11.6.3-k6 is not right in science; Navin decided on 17 December 2026 that it is corrected in the script's next version, and all else in this heading stays exactly as it is. The line says that when two water molecules split, four H⁺ come into the lumen all at once (\"ek saath\"). They do not: in PS II the two waters give one O₂ over a round of four steps, one electron at a time, and the four H⁺ are let go on different steps of that round. What is true is the COUNT: two water molecules, four H⁺ in all, in the lumen. Write the line again so that it gives the count and says that the H⁺ come out on different steps, never all at once, in one or two short spoken sentences. A wording noted for it then: \"PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul chaar H⁺ lumen mein nikalte hain. Ye alag-alag kadamon par nikalte hain.\" Fit it to the lines before and after it, and do not bring in the names or numbers of the steps. Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). The point's screen stays as it is."
+ },
+ "verdict_changes": {
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain."
+     ],
+     "lines_added": [
+      "Do paani ke molecule tootte hain, toh kul chaar H⁺ lumen mein aate hain. Par yeh chaaron ek saath nahi aate; yeh paani ke tootne ke alag-alag kadamon par nikalte hain."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 2.2
+}
