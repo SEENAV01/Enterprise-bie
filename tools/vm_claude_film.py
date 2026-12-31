@@ -607,7 +607,7 @@ PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
            "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
-           "watch-1.json", "dhaara.json")
+           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
              "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json")
@@ -790,6 +790,47 @@ def apni_duniya(work: Path, mine: dict) -> bool:
         return False
     (work / "dhaara.json").write_bytes(mine["dhaara.json"])
     return True
+
+
+def purani_film(source: str, work: Path, look, python, run) -> tuple | None:
+    """The film of the run that this one goes on from, looked at as it was: (its sheets for the silent look, the lines it had), or None."""
+    import vm_studio
+    try:
+        folder = work / "pehle"
+        folder.mkdir(exist_ok=True)
+        (folder / "film.html").write_bytes(vm_studio.read_bytes(source, "film.html", 60 * 1024 * 1024))
+        if look is not None:
+            look(folder / "film.html", folder / "look")
+        else:
+            run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), str(folder / "film.html"), str(folder / "look")], check=True, capture_output=True, text=True, timeout=LOOK_TIMEOUT)
+        lines = [str(s.get("roman") or "") for shot in vm_studio.read_json(source, "film.json").get("shots") or [] for s in shot.get("sentences") or []]
+        return (folder / "look" / "mook", lines) if (folder / "look" / "mook").is_dir() and lines else None
+    except Exception:                                    # no such page, or no browser: the new film is looked at alone
+        return None
+
+
+def mook_dekho(name: str, sheets: Path, work: Path, lines: list, baithak) -> dict:
+    """The film looked at by one who hears nothing and has not read its lines (``bie/brain/mook.py``): what he saw and asked goes to ``work/<name>.json``, the few words of it come back. He sits in a folder of his own, where nothing but the sheets lies, and may open nothing else.
+    It is a look and no gate: whatever goes wrong with it, the film stands."""
+    import tempfile
+    from bie.brain import mook
+    with tempfile.TemporaryDirectory(prefix="mook-", dir=str(work.parent)) as tmp:
+        ghar = Path(tmp)
+        try:
+            mine = [Path(shutil.copy(p, ghar / p.name)) for p in sorted(sheets.glob("patra-*.jpg"))]
+            if not mine:
+                return {"error": "no sheets"}
+            bahar = [ROOT, work]
+            sitting = baithak(f"{name}: dekhna", mook.dekho(mine, len(lines), ghar), "", ghar, bahar, "low")
+            dekha = mook.padho(ghar / "mook.json")
+            if not isinstance(dekha, dict):
+                return {"error": "he wrote nothing that can be read"}
+            baithak(f"{name}: milana", mook.milao(lines, ghar), sitting, ghar, bahar, "low")
+            got = mook.parkho(dekha, mook.padho(ghar / "mook-milaan.json"), len(lines))
+            (work / f"{name}.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
+            return mook.saar(got)
+        except (Exception, SystemExit) as exc:           # the plan's limit too
+            return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
 
 
 def not_ready(tools: dict) -> list:
@@ -1804,19 +1845,16 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     usage[k] += int((turn.get("usage") or {}).get(k) or 0)
                 summary["steps"].append(turn)
 
-        def step(name: str, task: str, images=()):
-            nonlocal session
-            if brain == "codex":
-                return codex_step(name, task, images)
-            if not session and name not in ("plan", "new words") and not task.startswith(PLACE_FRESH[:40]):   # a run that goes on from (three lines' English need no planner's skill)
-                task = AGAIN_FRESH.format(**fill) + task                                        # an earlier one: a new session
-            cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
+        def baithak(name: str, task: str, sitting: str, folder: Path = work, bahar=(), effort: str = "") -> str:
+            """One message of Claude's in the sitting ``sitting`` ("": a new one), with what it used written down; the sitting to go on in. ``bahar``: what this reader may not open."""
+            cmd = command(task, folder, binary=binary, python=sys.executable, env=env, session=sitting, hold=[*hold, *bahar])
+            if effort:
+                cmd[cmd.index("--effort") + 1] = effort
             try:
                 with timed(summary, f"claude: {name}"):
                     result = vm_claude.call_writer(cmd, env, run)
             except vm_claude.Limit as stop:
                 raise SystemExit(f"the maker stopped at the plan's limit in step {name}: " + stop.text) from None
-            session = str(result.get("session_id") or session)
             got = vm_claude.usage_of(result)
             for k in usage:
                 usage[k] += got[k]
@@ -1832,6 +1870,15 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                      "notional_usd": notional if isinstance(notional, (int, float)) else None,
                                      "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
+            return str(result.get("session_id") or sitting)
+
+        def step(name: str, task: str, images=()):
+            nonlocal session
+            if brain == "codex":
+                return codex_step(name, task, images)
+            if not session and name not in ("plan", "new words") and not task.startswith(PLACE_FRESH[:40]):   # a run that goes on from (three lines' English need no planner's skill)
+                task = AGAIN_FRESH.format(**fill) + task                                        # an earlier one: a new session
+            session = baithak(name, task, session)
 
         summary["own_english"] = own_english(question, work)
         if form == "code" and "plan" not in done:
@@ -2113,6 +2160,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 except Exception as exc:                 # the check is help, never the run's end
                     summary["film_check"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
             built, watched, folder = make("2")
+        if form == "code" and brain == "claude" and watch is None:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); of a film that is gone on from, at the one before it too: what has got better, by the same eyes
+            if (folder / "mook").is_dir():
+                summary["mook"] = mook_dekho("mook", folder / "mook", work, [str(x.get("roman") or "") for x in question.get("teacher_lines") or []], baithak)
+                if getattr(args, "resume_from", "") and (was := purani_film(args.resume_from, work, look, python, run)):
+                    summary["mook_pehle"] = mook_dekho("mook-pehle", was[0], work, was[1], baithak)
         summary.update(session_steps=len(summary["steps"]))
         page = Path(str(built.get("page") or ""))
         if page.is_file():                       # the film itself: one HTML page the phone plays (since 18 November 2026)

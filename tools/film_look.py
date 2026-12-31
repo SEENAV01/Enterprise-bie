@@ -383,6 +383,11 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
                           for name in film_faults.SCREENS},
               "minutes": round((time.time() - started) / 60, 2)}
     (out / "look.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:                                              # the sheets for one who hears nothing and does not know the lines (bie/brain/mook.py)
+        from bie.brain import mook
+        mook.patre(frames, out / "mook")
+    except Exception as exc:                          # the look stands without them
+        print(f"no sheets for the silent look: {type(exc).__name__}: {exc}", file=sys.stderr)
     if steps:
         kept_steps = {line["n"]: [{"t": r["film_t"], "pt": round(r["t"]), "see": r.get("see") or {}} for r in rows
                                   if order[line["n"]][0] <= r["film_t"] < order[line["n"]][1]] for line in lines}
