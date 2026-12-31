@@ -1292,8 +1292,10 @@ def aage_star(k: Kahani, star: dict, levels: dict, kab: list) -> list:
 
 def sire(k: Kahani, star: dict, kab: list) -> list:
     """When the voice says what one end of the scale means, that end's own words are lit, with the way to it: "higher on this scale is a more negative redox potential" was said for 9 s over a scale on which nothing stirred
-    (the rehearsal of 11.6 V2, 30 December 2026). An end is spoken of when all its words stand near each other in the line, in whatever order."""
-    out = []
+    (the rehearsal of 11.6 V2, 30 December 2026). An end is spoken of when all its words stand near each other in the line, in whatever order; on a line that looks at the scale, its telling words are enough ("upar hona, yaani zyada
+    negative"), and so is the same end said from the other side ("Chemistry mein ulta: zyada positive" is the end that this scale calls less negative): both were said over a scale that stood still (V3, 31 December 2026)."""
+    out, khula, naam = [], {row[3] for row in kab}, set(_shabd(star.get("naam")))
+    ulta = {"negative": "positive", "positive": "negative", "zyada": "kam", "kam": "zyada"}
     for n, line in enumerate(k.lines):
         a, b = k.when[n]
         words = _aam(line["bol"]).split()
@@ -1301,7 +1303,9 @@ def sire(k: Kahani, star: dict, kab: list) -> list:
             want = set(_shabd(star.get(end)))
             if len(want) < 2:
                 continue
-            at = next((i for i in range(len(words)) if words[i] in want and want <= set(words[i:i + len(want) + 1])), None)
+            khaas = want - naam
+            ways = [want, *([khaas, *([{ulta.get(w, w) for w in khaas}] if khaas & {"negative", "positive"} and khaas & {"zyada", "kam"} else [])] if n in khula and len(khaas) > 1 else [])]
+            at = next((i for w in ways for i in range(len(words)) if words[i] in w and w <= set(words[i:i + len(w) + 1])), None)
             if at is None:
                 continue
             kab_ = lambda i: a + (b - a) * i / max(1, len(words))
