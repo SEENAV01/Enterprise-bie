@@ -92,6 +92,8 @@ SCENE CARDS (say never where a thing stands or how wide it is; at most one numbe
 {dhaara}
 {jaal}{pehchaan}{sharir}A point whose move is something else (sorting many things into baskets, putting pieces in place or order, drawing a way with the finger; "chunna" only
 when no world can show what a wrong pick means) is not bent into this game: {{"point": "<teaching point>", "nahi": one of {moves}, "kyun": "<a few words>"}}.
+A point whose question is asked in the very world of another point's CHAIN is not written a second time (the chain's game asks by itself how much may leave a round so that it goes on, what gathers and what runs
+out when a part stops, who goes on and who stops): {{"point": "<teaching point>", "wahi": "<the point that has the chain>", "kyun": "<which of these, a few words>"}}.
 
 EXAMPLES, of other chapters: one with duniya and graph, one with chunav. Learn how they think, never copy:
 {example}
@@ -321,7 +323,7 @@ def rakhe(before: dict, thought: dict, texts: dict, now: dict, lines: dict) -> d
         for b in form.get("baatein") or []:
             pid = str(b.get("point") or "")
             x, old = given.get(pid), then.get(pid) or {}
-            if x and (pid in made or x.get("nahi") in MOVES) and all(b.get(k) == old.get(k) for k in ("shart", "kyun", "galat", "khel")):
+            if x and (pid in made or x.get("nahi") in MOVES or x.get("wahi") in made) and all(b.get(k) == old.get(k) for k in ("shart", "kyun", "galat", "khel")):
                 out[pid] = x
     return out
 
@@ -351,6 +353,8 @@ def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None 
                 if x["nahi"] not in MOVES:
                     found.append(f"khel-{film}.json {pid}: nahi is one of {', '.join(MOVES)}")
                 continue
+            if "wahi" in x:                                      # told of when every slip has been made (below)
+                continue
             key = json.dumps(x, sort_keys=True, ensure_ascii=False)
             if key not in done:
                 todo.append((key, x))
@@ -360,13 +364,21 @@ def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None 
                 done[key] = got
     forms = {}
     for x in entries:
-        if "nahi" in x:
+        if "nahi" in x or "wahi" in x:
             continue
         form, why = done[json.dumps(x, sort_keys=True, ensure_ascii=False)]
         if form:
             forms[x["point"]] = form
         film = next(f for f, them in rows.items() if x["point"] in [p for p, _, _ in them])
         found += [f"khel-{film}.json {x['point']}: {w}" for w in why]
+    from bie.brain import dhaara_parchi
+    for film, them in rows.items():
+        for x in [x for x in entries if "wahi" in x and x["point"] in [p for p, _, _ in them]]:
+            of = forms.get(str(x["wahi"]))
+            if not of or of.get("schema") != dhaara_parchi.SCHEMA:
+                found.append(f"khel-{film}.json {x['point']}: wahi: {x['wahi']} has no chain that stands")
+            elif not of.get("kadam"):                                # a world for its film, with no fair ask in it, asks nothing for another point either
+                found.append(f"khel-{film}.json {x['point']}: wahi: the chain of {x['wahi']} has no game of its own ({str(of.get('khel_nahi') or '')[:120]}): mend that chain, or say nahi")
     return entries, forms, found
 
 
@@ -394,6 +406,7 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
         if not wrong:
             break
     moves: dict = {}
+    wahi = [str(x["point"]) for x in entries if "wahi" in x and not any(f" {x['point']}: wahi:" in p for p in found)]      # asked in another point's world
     for x in entries:
         if "nahi" in x:
             moves[str(x["nahi"])] = moves.get(str(x["nahi"]), 0) + 1
@@ -408,4 +421,4 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA, sharir_parchi.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
-    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "rakhe": len(kept), "bane": len(forms), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
+    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "rakhe": len(kept), "wahi": wahi, "bane": len(forms), "khele": sum(1 for f in forms.values() if f.get("kadam")), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
