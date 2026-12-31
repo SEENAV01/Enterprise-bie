@@ -51,6 +51,8 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         way = [r for r in self.d["yaad"] if len(r) == 5 and r[4] == GOL]
         self.assertEqual(len(way), 1)
         self.assertTrue(self.k.when[1][0] <= way[0][2] - self.k.shuru < way[0][3] - self.k.shuru <= self.k.when[1][1] + 0.01)
+        eye = next(r for r in self.film["nazar"] if r["n"] == 1)["aankh"]
+        self.assertLessEqual({"f1", "f2", "f4", "@tokri", "@kyari", "@chatai"}, set(eye))      # all of its way is in the picture
         from test_dhaara_parchi import PARCHI
         self.assertEqual(gk.gol(ghatna.se_parchi(PARCHI)), [])                           # a road that does not come back is no round
 
@@ -80,6 +82,19 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         now = gk.ab(k.chalao(k.mila[i]["world"] + 0.2))
         self.assertFalse({"f1", "f2", "f4"} & set(now.haath))
         self.assertFalse([f for _, f, _ in gk.aage(k.model, now, ["f4"]) if f in ("f1", "f2", "f4")])
+        worn = [r["a"] for r in film["nazar"] if any(m[1] == "ruka" for m in r["nishan"])]
+        self.assertGreater(k.mila[i]["film"] - k.mila[i]["film_se"], 1)
+        self.assertGreaterEqual(min(worn), k.mila[i]["film"] - 0.15)                      # "stopped" stands over a part from when it has stopped
+
+    def test_a_turn_that_gives_many_is_over_with_the_last_of_them(self):
+        """Eight things from one turn (three RuBP, three ADP, two phosphates): the next part was sent on with the first of them, and a turn was then "seen" that was only the rest of the one before."""
+        k = self.k
+        self.assertEqual([k.ek_ek[f] for f in ("f1", "f2")], [round(ghatna.bari_ka(6) * 5, 2), 0.0])
+        self.assertLess(ghatna.bari_ka(8) * 7, 1.9)
+        turns = [g for g in k.ghatna if g["f"] == "f1" and g["kya"] == "de"]
+        gave = [e["t1"] for e in self.film["runs"]["r0"].kaam if e["k"] == "do" and e["f"] == "f1" and e["t1"] <= turns[0]["b"] + 0.15]
+        self.assertEqual(len(gave), 6)
+        self.assertEqual(len(turns), 2)                                                 # line 1 and line 4: a turn of its own for each
 
 
 class TheHeadingsOtherPoints(unittest.TestCase):

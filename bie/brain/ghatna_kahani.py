@@ -908,7 +908,7 @@ def nazar(k: Kahani, rows: list) -> list:
             if g["n"] == n or any(n in more for first, more in saath.items() if first == g["n"]):
                 h = next((h for h in k.model["hisse"] if h["id"] == g["f"]), None)
                 if h:
-                    ids += [h["id"], *("@" + _todo(q)[1] for q in [*h["leta"], *h["deta"]] if k.p["jagah"][_todo(q)[1]].get("seat"))]
+                    ids += [h["id"], *("@" + _todo(q)[1] for q in [*h["leta"], *h["deta"]] if k.p["jagah"][_todo(q)[1]].get("seat") or q in gola)]      # and in a round whence it takes and whither it gives: "they become RuBP again" was seen with the RuBP's own place cut off
                 elif g["kya"] == "sab":
                     ids += [q["id"] for q in k.model["hisse"]]
         for a in k.asks:                                             # a ring that goes round, or the way of a thing that becomes another: all of its way is in the picture
@@ -923,6 +923,8 @@ def nazar(k: Kahani, rows: list) -> list:
     wears = {"@" + n for n, row in k.p["jagah"].items() if row.get("chhota") and list((row.get("seat") or {}).values()) == [1] and CHARGE.get(next(iter(row["seat"])))}
     begun = {}
     ruke = [(f, q[5][0] - k.shuru, (q[5][1] if q[5][1] is not None else math.inf) - k.shuru) for f, turns in k.pal.items() for q in turns if len(q) > 5]      # one that waits on its way for the line that tells of its coming stays in the frame (it stood behind the written line while the question was asked)
+    tab = {a["n"]: m["film"] for i, m in k.mila.items() for a in [k.asks[i]] if a["kya"] == "haal" and a.get("haal") == "ruka" and m.get("film_se") is not None and m["film"] > m["film_se"] + 0.3}      # "stopped" is worn from when they have stopped: "RuBisCO: ruka" stood over it while it was still at work
+    rows = [q for row in rows for q in ([{**row, "nishan": [m for m in row["nishan"] if m[1] != "ruka"]}, {**row, "a": round(max(row["a"] + 0.05, tab[row["n"]] - 0.1), 2)}] if row["n"] in tab and any(m[1] == "ruka" for m in row["nishan"]) and row["kya"] == "haal" else [row])]
     for row in rows:
         n = row["n"]
         last = seen[n] or last
@@ -1230,8 +1232,8 @@ def yaad(k: Kahani, film: dict) -> list:
             continue
         if not way or ask["kya"] != "dekho" or not ask.get("chale") or any(r[2] < k.shuru + ask["kab"] < r[3] for r in out if r[-1] != way):
             continue
-        a = k.shuru + ask["kab"] - 0.2
         b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+        a = max(k.shuru + k.when[ask["n"]][0] + 0.2, min(k.shuru + ask["kab"] - 0.2, b - 0.45 * len(way)))      # its word may be the line's last: then it sets out so much earlier that it comes home while the line is said
         if out and len(out[-1]) == 5 and out[-1][4] == way and a - out[-1][3] < 0.6:      # told of twice in a line: it goes on
             out[-1][3] = round(max(b, out[-1][3]), 2)
         elif b - a >= 0.4 * len(way):
