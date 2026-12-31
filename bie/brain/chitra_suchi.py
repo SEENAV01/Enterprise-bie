@@ -131,6 +131,11 @@ def poochho(want: dict, kosh: list, title: str, work, bani=()) -> str:
 NEECHE, NEECHE_TAK = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(?:%|percent)\s+down"), 76      # a potato at 80 % and the stroma at 83 % had their names, and what came to them, under the subtitle (11.7.2, 31 December 2026)
 
 
+def upar_rakho(at: dict) -> dict:
+    """The places of a picture with none lower than the subtitles begin: a potato whose middle lies under them is reached at its upper half, and its name can be read. (A way marked by several points stays as it is.)"""
+    return {k: [v[0], min(float(v[1]), float(NEECHE_TAK))] if isinstance(v, list) and len(v) == 2 and not isinstance(v[0], (list, tuple)) else v for k, v in at.items()}
+
+
 def parkho(got, want: dict) -> tuple:
     """({"schema", "pictures": [{"id", "world", "prompt", "films", "need", "bie_ke"}], "nahi": {world: why}}, [what is wrong in the answer]). ``need``: what the picture is to hold, each name with what it is there; ``bie_ke``: the names that
     are not painted (BIE draws them, or nothing of them can be seen)."""

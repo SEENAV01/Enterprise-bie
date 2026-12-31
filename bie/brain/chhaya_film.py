@@ -2769,7 +2769,7 @@ class Writer:
         text, things = self.text(row), {}
         atoms = self.atoms_said(row, text)
         try:
-            self.count_said(s, row, world, word, {el for _, el, _, _ in atoms})
+            self.count_said(s, row, world, word, {el for _, el, _, _ in atoms}, {(k, n) for k, _, n, _ in atoms})
         finally:
             self.atoms_shown(s, row, world, text, atoms)
 
@@ -2805,7 +2805,8 @@ class Writer:
 
     def atoms_shown(self, s: dict, row: dict, world: dict, text: str, atoms: list) -> None:
         """Each counted molecule stands on its line with that many of its atoms ringed and numbered one by one as the
-        number is said (``gino``); a molecule the line already brings carries the count, else it comes to its place."""
+        number is said (``gino``); a molecule the line already brings carries the count, else it comes to its place: its
+        own, else over what the line says it of ("C₄ paudhon mein ... oxaloacetic acid"), and never on another one."""
         for k, el, n, on in atoms:
             mark = {"el": ELEMENTS[el], "n": n, "label": el, "on": on}
             here = [m for m in s["moves"] if m["what"] == k and not m.get("loop")]
@@ -2816,14 +2817,37 @@ class Writer:
             if any(k == i.get("what") for r in s["reacts"] for i in (r.get("inputs") or []) + (r.get("outputs") or [])):
                 continue                                    # the line's joining or breaking shows it already
             name = next((x for x in self.vastu if actor(x) == k), k)
-            at = (self.find(world, name) or [None])[0] or next(iter(points_of(world.get("clear") or [])), None) or [50.0, 40.0]
-            x, y = _clip(at[0], 14, 86), _clip(at[1], 16, BAND_TOP - 16)
+            clear = points_of(world.get("clear") or [])
+            at = (self.find(world, name) or [None])[0] or self.said_over(world, text, k, name) or (clear or [None])[0] or [50.0, 40.0]
+            stands = [m["points"][-1] for m in s["moves"] if not m.get("loop") and atoms_in(m["what"], "C")]
+            free = lambda q: all(abs(q[0] - p[0]) > 20 or abs(q[1] - p[1]) > 24 for p in stands)
+            tries = [[_clip(q[0], 14, 86), _clip(q[1], 16, BAND_TOP - 16)] for q in [at, *clear, *([at[0] + d, at[1]] for d in (24, -24, 48, -48))]]
+            x, y = next((q for q in tries if free(q)), tries[0])
             s["moves"].append({"what": k, "colour": COLOUR.get(k, "gold"), "label": "", "points": [[x - 2, y + 2], [x, y]],
                                "count": 1, "ms": round(min(8000.0, 950 * seconds(text))), "loop": False, "to": "", "by": "", "size": 2.4,
                                "gino": mark})
 
-    def count_said(self, s: dict, row: dict, world: dict, word: str, on_molecule: set) -> None:
-        """``said_count`` without the atoms a molecule of the line shows on itself (``on_molecule``)."""
+    def said_over(self, world: dict, text: str, k: str, name: str) -> list | None:
+        """Where a molecule with no place of its own stands: above the picture's thing the line says it of, the one named
+        last before it by a word no other thing of the picture has ("C₃ paudhon mein ... PGA": over the C₃ plant)."""
+        spots = {n: points_of(v) for n, v in (world.get("at") or {}).items()}
+        root = lambda w: w[:-1] if len(w) > 4 and w[-1] in "aeiou" else w            # "neela dabba", "neele dabbe mein"
+        toks = {n: {root(w) for w in studio_film._tokens(n)} for n, v in spots.items() if v and not actor(n)}
+        here, before, low = self.first_said([name, k] + studio_film.telling_words(k), text), [], studio_film._plain(text).lower()
+        for n, own in toks.items():
+            alone = own - set().union(*[t for m, t in toks.items() if m != n])
+            at = min((m.start() for w in alone for m in re.finditer(rf"(?<!\w){re.escape(w)}\w{{0,2}}(?!\w)", low)), default=-1)
+            if 0 <= at < here:
+                before.append((at, n))
+        if not before:
+            return None
+        x, y = centre(spots[max(before)[1]])
+        return [x, y - 24]
+
+    def count_said(self, s: dict, row: dict, world: dict, word: str, on_molecule: set, atoms_of: set = frozenset()) -> None:
+        """``said_count`` without the atoms a molecule of the line shows on itself (``on_molecule``), and without that
+        number read as so many of the molecule (``atoms_of``: "teen carbon wala PGA" is one PGA of three carbons; its
+        card said "3-PGA 3", 11.7.2's film a, line 29)."""
         text, things = self.text(row), {}
         for name, v in self.vastu.items():
             label = str(v.get("naam") or name)
@@ -2842,7 +2866,7 @@ class Writer:
                                         for y in got):
                 got.append(x)
         numbers = {bole_ginti.number(w) for w in re.findall(r"[\w]+", text)}
-        got = [x for x in got if not studio_film._tokens(x["thing"]) & on_molecule]
+        got = [x for x in got if not studio_film._tokens(x["thing"]) & on_molecule and (actor(x["thing"]), x["n"]) not in atoms_of]
         note = [x for x in note if not studio_film._tokens(x[0]) & on_molecule]
         if not got:                     # the note names the thing, and the line says its number or its counter's name
             got = [{"n": int(n), "thing": label, "each": False} for label, n in note
@@ -4434,8 +4458,18 @@ class Writer:
         m = re.search(r"\b(?:dhundhl\w*|khayali)\s+([\w⁺]+)", dek)
         if not m or re.search(r"\b(toot|mit)", norm(row.get("badlaav"))) or str(row.get("kriya")) in ("mitna", "tootna"):
             return
-        thing = next((c for c in row.get("cheezein") or [] if m.group(1) in norm(c).split()), "")
-        here = norm(row.get("duniya"))
+        kinds = [c for c in row.get("cheezein") or [] if m.group(1) in norm(c).split()]
+        thing, here = next(iter(kinds), ""), norm(row.get("duniya"))
+        if len(kinds) > 1 or re.search(r"\b(?:teesr\w+|chauth\w+|ek\s+aur|nay\w+)\s+(?:dhundhl|khayali)", dek):
+            # one more of a kind, which the picture does not have ("ek teesra dhundhla paudha bhi"): on open ground, never on
+            # one of those that stand there (its "?" lay on the C₄ plant: 11.7.2's film a, line 32, 31 December 2026)
+            named = [p for v in (world.get("at") or {}).values() for p in points_of(v)]
+            mid = centre(named)
+            open_ = [q for q in points_of(world.get("clear") or []) if q[1] < BAND_TOP - 8 and all(abs(q[0] - p[0]) > 16 or abs(q[1] - p[1]) > 20 for p in named)]
+            at = min(open_, key=lambda q: abs(q[0] - mid[0]) + abs(q[1] - mid[1]), default=None)
+            if at:
+                s["sketch"].append(sk(f"dhundh{row.get('n')}", "blob", [at], "thought", on_word(self.text(row), "koi") or word))
+            return
         if thing:
             self.faint.add((here, norm(thing)))
         if not thing or (here, norm(thing)) in self.ghosts or part_of(world, thing):

@@ -102,6 +102,7 @@ class TheList(unittest.TestCase):
         self.assertIn("nehar: lower than 76 % down", " ".join(bad("a canal, 40 % across, 83 % down")))
         self.assertEqual(bad("a canal, 40 % across, 72 % down"), [])
         self.assertEqual(bad("a canal, 80 % across"), [])
+        self.assertEqual(cs.upar_rakho({"aaloo": [68.0, 83.0], "patti": [50.0, 20.0], "sadak": [[80, 95], [80, 60]]}), {"aaloo": [68.0, 76.0], "patti": [50.0, 20.0], "sadak": [[80, 95], [80, 60]]})      # one that was drawn before this rule
 
     def test_two_worlds_never_share_a_picture_name(self):
         self.assertEqual(cs.pid("CO₂ ki dukaan"), "ghar-co2-ki-dukaan")

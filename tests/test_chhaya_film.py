@@ -1972,6 +1972,15 @@ class TheCfFiveRImtihaan(unittest.TestCase):
         self.assertEqual([(x.get("icon"), x["points"][0], x["on"]) for x in s[1]["sketch"] if x["kind"] == "icon"],
                          [("x", [51.0, 20.0], "nahi")])
 
+    def test_one_more_of_a_kind_the_picture_does_not_have_never_lies_on_one_that_is_there(self):
+        """"ek teesra dhundhla paudha bhi" put its "?" on the C₄ plant (11.7.2's film a, line 32, 31 December 2026)."""
+        road = {"at": {"Laal gaadi": [22, 58], "Neeli gaadi": [78, 56]}, "clear": [[11, 10], [49, 20], [50, 84]]}
+        row = {"n": 1, "duniya": "S", "cheezein": ["Neeli gaadi", "Laal gaadi"], "dekhna": "dono gaadi rukein; ek teesri dhundhli gaadi bhi"}
+        s, _ = written([row], {"S": road}, texts={1: "Laal ho, neeli ho, ya koi aur gaadi, sab rukti hain."})
+        self.assertEqual([(x["points"][0], x["on"]) for x in s[0]["sketch"] if x["kind"] == "blob"], [([49.0, 20.0], "koi")])
+        s, _ = written([row], {"S": {"at": road["at"], "clear": []}}, texts={1: "Laal ho, neeli ho, ya koi aur gaadi, sab rukti hain."})
+        self.assertFalse([x for x in s[0]["sketch"] if x["kind"] == "blob"])           # no open ground: nothing, rather than on one of them
+
 
 class TheBOneCheck(unittest.TestCase):
     """Claude's line-by-line look at job b1 (11.6.3d, a heading the rules had never seen, 10 December 2026): every fault

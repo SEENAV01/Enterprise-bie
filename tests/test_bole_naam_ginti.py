@@ -135,6 +135,22 @@ class TrueOnTheScreen(unittest.TestCase):
         s, _ = self.one(dict(row, cheezein=["Glucose", "Carbon"], badlaav="ginti: 5 carbon"), "Glucose mein paanch carbon hain.")
         self.assertFalse([m for m in s["moves"] if m.get("gino")])       # its structure has six: a wrong number is not drawn on it
 
+    def test_each_counted_molecule_stands_over_what_it_is_said_of(self):
+        """11.7.2's film a, line 29: PGA and oxaloacetic acid came one on the other over the C₃ plant, and a card read
+        "3-PGA 3". Any two things of a picture will do here."""
+        world = {"W": {"at": {"Tel wala diya": [20, 60], "Neela dabba": [78, 58]}, "clear": [[14, 16]]}}
+        s, _ = self.one({"kriya": "ginna", "cheezein": ["PGAL", "Glucose"]},
+                        "Tel wale diye mein teen carbon wala PGAL hai, aur neele dabbe mein chhe carbon wala glucose.", world)
+        at = {m["what"]: m["points"][-1] for m in s["moves"] if m.get("gino")}
+        self.assertEqual(sorted(at), ["G3P", "glucose"])
+        self.assertLess(abs(at["G3P"][0] - 20), 5)
+        self.assertLess(abs(at["glucose"][0] - 78), 5)
+        self.assertFalse([w for w in s["words"] if w["do"] == "count"])                  # one PGAL of three carbons, not three PGALs
+        s, _ = self.one({"kriya": "ginna", "cheezein": ["PGAL", "Glucose"]},
+                        "Teen carbon wala PGAL hai, aur chhe carbon wala glucose.", {"W": {"at": {}, "clear": [[14, 16]]}})
+        a, b = [m["points"][-1] for m in s["moves"] if m.get("gino")]
+        self.assertGreater(abs(a[0] - b[0]) + abs(a[1] - b[1]), 20)                      # no place is told: still never one on the other
+
     def test_two_molecules_of_a_count_stand_side_by_side(self):
         s, _ = self.one({"kriya": "ginna", "cheezein": ["Glucose"], "badlaav": "ginti: 3 glucose"}, "Yahan teen glucose hain.")
         ends = sorted(m["points"][-1][0] for m in s["moves"] if m["what"] == "glucose")

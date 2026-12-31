@@ -9323,6 +9323,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 14:03 · Astra's Kaam 35 (claim, place, language), and two things of one line on one spot
+
+**Kaam 35, checked by Claude (166 checksums, ten lessons rebuilt to the byte, its tests run again, three hidden lessons as data only).** Half accepted, in the lab. What BIE takes as an idea (own code later):
+a claim carries who said it, when, and how sure it is, with one face for each, and "not known" is a full answer; a picture is laid out from each thing's role and order, not from hand-written numbers (a hidden lesson with none got its paper, its three children and their names;
+Kaam 34 gave three strips); a sandhi is taken apart only with its remembered boundary, else refused (12 of 12 right, 9 of 9 outside its range refused). What was false: a thing has one year, not a span, so a pond of 1950 to 1995 is gone in 1970; a lent bicycle is back in the middle at each new moment;
+one child's words were marked over another child; three voices with one witness and a photograph dated before the building in it were not noticed. BIE has none of the claim form yet: every line of its films looks equally sure.
+
+**In BIE, from the same day's rehearsal (rule TG-119).** Film a's line 29 set oxaloacetic acid on top of PGA over the C₃ plant, under a card "3-PGA 3"; line 32 put the "?" of "any other plant" on the C₄ plant. Both are closed for every heading in `chhaya_film` (`said_over`, `ghost`), with tests that use lamps and cars, not plants.
+
 ## 31 December 2026, 13:35 · Five films of 11.7.2 rehearsed on their real pictures: what was false, what stood still, and what is built for it
 
 - **The run:** all five films (188 lines) laid out on the workspace with the pictures of jobs bi7-e and bi7-f, played whole and looked at line by line; no AI asked, ₹0. (The way out at the edge of the living world's picture was marked by hand for this; the kitchen's places too.) No film was made for anybody.

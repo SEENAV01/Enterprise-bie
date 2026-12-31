@@ -445,6 +445,7 @@ def heading_pictures(work: Path, source: str) -> dict:
     shots = read("shots.json")
     shadow, zinda = (read(n) if (work / n).exists() else {} for n in ("chhaya.json", "zinda.json"))
     got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"), shadow.get("duniya") or [], zinda or [])
+    got["worlds"] = {w: {**m, "at": chitra_suchi.upar_rakho(m.get("at") or {})} for w, m in got["worlds"].items()}
 
     def bytes_of(p: dict) -> bytes:
         if p.get("kori"):
