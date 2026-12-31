@@ -708,7 +708,7 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
 
 def code(kinds) -> str:
     """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
-    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), "ghatna_film"))
+    return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in dict.fromkeys(kinds)), *(["ghatna_jodtod"] if "anu" in kinds else []), "ghatna_film"))
 
 
 def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=None) -> dict:
@@ -717,6 +717,9 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=N
     if row.get("anu"):                                               # one molecule seen close
         from . import anu_manch
         return anu_manch.for_player(row["anu"], sentences)
+    if row.get("jod"):                                               # molecules that join and break
+        from . import jod_tod
+        return jod_tod.for_player(row["jod"], sentences)
     when, t = [], 0.0
     for s in sentences:
         when.append((round(t, 2), round(t + float(s["dur"]), 2)))

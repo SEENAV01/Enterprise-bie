@@ -23,6 +23,7 @@ SAMOOH = (("COOH", "[CX3;!$(C(=O)O[P,C])](=O)[OX2H1,OX1-]"), ("CHO", "[CX3H1](=O
 SHABD = (("bandh", re.compile(r"\bbandh\w*|\bbonds?\b")), ("COOH", re.compile(r"\bcarboxyl\w*|\bcooh\b|\bacid (?:wala )?sira\b")), ("CHO", re.compile(r"\baldehyde\b|\bcho\b|\bsugar (?:wala )?sira\b")), ("phosphate", re.compile(r"\bphosphate\w*|\bphospho\b|\bpᵢ|\bpi\b")),
          ("NH₂", re.compile(r"\bamino\b|\bnh₂|\bnh2\b")), ("C=O", re.compile(r"\bketo\w*\b|\bcarbonyl\b|\bc o\b")), ("OH", re.compile(r"\bhydroxyl\b")), ("C", re.compile(r"\bcarbon\b(?! dioxide)")))
 LEBAL = {"COOH": "COOH", "CHO": "CHO", "phosphate": "phosphate", "NH₂": "NH₂", "C=O": "C=O", "OH": "OH"}
+LIKHA = re.compile(r"(?i)\b(?:label|bade shabd|card)\s*:\s*[\"'‘“]?([^;\"'’”]{2,46})")      # the words that the form's writer wants seen
 ELECTRON = re.compile(r"\belectron\w*|\be⁻")
 HYDROGEN = re.compile(r"\bhydrogen\b|\breduc\w*|\boxidi\w*")
 CHALE = re.compile(r"→|\btak\b|\bde\b|\bdeta\b|\bdene\b|\bmil\w*|\bpahunch\w*")
@@ -167,9 +168,11 @@ def kaunse(text: str) -> list:
 
 
 def _card(text: str) -> str:
-    from .ghatna_kahani import LIKHA
     m = LIKHA.search(str(text or ""))
     said = m.group(1).strip(" .,") if m else ""
+    head, _, rest = said.partition(",")
+    if rest and not re.search(r"[a-z]", head) and re.match(r"\s*[a-z]", rest):      # "CARBOXYLATION, tukde CARBOXYL aur ATION": the word, and what is to be done with it
+        said = head.strip()
     return said if said and not any(said.lower() == v.lower() for v in LEBAL.values()) else ""
 
 
@@ -343,6 +346,13 @@ def banao(world: str, chhaya: dict, lines: list, pal: dict | None = None, kit: d
 
 
 # ---- on the voice's seconds ---------------------------------------------------------------------------------------------
+def kab(text, word, i: int, n: int, t: float, long: float) -> float:
+    """The second at which the voice says a word of its line (begun at ``t``, ``long`` seconds of it); the i-th of n where the word is not found."""
+    at = str(text).lower().find(str(word or "").lower()) if word else -1
+    got = (text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long) if at >= 0 else long * (i + .3) / max(1, n)
+    return round(t + min(max(0.0, long - 0.6), max(0.1, got)), 2)
+
+
 def for_player(d: dict, sentences: list) -> dict:
     """The world's drawing on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
     rows, t = [], 0.0
@@ -350,13 +360,9 @@ def for_player(d: dict, sentences: list) -> dict:
         long, text = float(s["dur"]), s["text"]
         after = float(s.get("after") if s.get("after") is not None else 0.45)
 
-        def kab(word, i, n):
-            at = str(text).lower().find(str(word or "").lower()) if word else -1
-            got = (text.when(at, long) if hasattr(text, "when") else at / max(1, len(str(text))) * long) if at >= 0 else long * (i + .3) / max(1, n)
-            return round(t + min(max(0.0, long - 0.6), max(0.1, got)), 2)
         pal, end = [], t + long + after
         for i, p in enumerate(line["pal"]):
-            at = kab(p.get("shabd"), i, len(line["pal"]))
+            at = kab(text, p.get("shabd"), i, len(line["pal"]), t, long)
             pal.append({**{k: v for k, v in p.items() if k != "shabd"}, "t": at})
         pal.sort(key=lambda p: p["t"])
         row = {"n": line["n"], "t0": round(t, 2), "t1": round(end, 2), "a": line["a"], "b": line["b"], "saath": line["saath"], "pal": pal}

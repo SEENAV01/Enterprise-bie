@@ -5,7 +5,7 @@ things BIE's code draws itself (30 December 2026): they are to look like the rea
 field), a light from the upper left, its own shade in its folds, a rim of light, a transparent ground. The same name makes the same body every time. No AI is asked, no picture is bought.
 
 ``pind(roop, rang, naam)``: "protein" (a lumpy globular one), "anu" (a small molecule: a head and a tail of beads), "gola" (a ball), "thaali" (a disc hollowed on both sides: a red blood cell),
-"goli" (a capsule). As a picture (RGBA) or, ``chitra``, as a data: address."""
+"goli" (a capsule), "jeb" (a large protein with a hollow in its face, in which other molecules lie: an enzyme and its pocket). As a picture (RGBA) or, ``chitra``, as a data: address."""
 from __future__ import annotations
 
 import base64
@@ -15,7 +15,7 @@ import random
 
 import numpy as np
 
-ROOP = ("protein", "anu", "gola", "thaali", "goli")
+ROOP = ("protein", "anu", "gola", "thaali", "goli", "jeb")
 RANG = {"red": (214, 52, 40), "blue": (46, 112, 214), "gold": (232, 172, 40), "yellow": (240, 206, 70), "green": (52, 158, 82), "purple": (132, 84, 200), "cyan": (44, 170, 190), "grey": (138, 150, 162),
         "orange": (232, 118, 40), "brown": (150, 86, 52), "white": (232, 232, 226), "teal": (28, 130, 128), "pink": (222, 110, 150)}
 LIGHT = np.array([-0.52, -0.66, 0.54])          # from the upper left, and from before
@@ -50,6 +50,15 @@ def _balls(roop: str, naam: str) -> tuple:
             x, y = x + 0.125, 0.06 * (1 if i % 2 else -1) + rnd.uniform(-0.015, 0.015)
             out.append((x, y, 0.0, 0.105))
         return out, 0.05
+    if roop == "jeb":                                                # a thick lumpy ring about a hollow, and a floor behind it
+        out = [(0.32 * np.cos(a), 0.3 * np.sin(a), -0.52, 0.34) for a in (0.4, 1.7, 2.9, 4.1, 5.3)]
+        for i in range(17):
+            a = i / 17 * 6.2832 + rnd.uniform(-0.1, 0.1)
+            out.append((0.72 * np.cos(a), 0.7 * np.sin(a), rnd.uniform(-0.18, 0.12), rnd.uniform(0.17, 0.24)))
+        for i in range(12):
+            a = rnd.uniform(0, 6.2832)
+            out.append((0.6 * np.cos(a), 0.58 * np.sin(a), rnd.uniform(-0.4, -0.2), rnd.uniform(0.18, 0.26)))
+        return out, 0.09
     return [], 0.1
 
 
@@ -71,7 +80,7 @@ def _doori(p: np.ndarray, roop: str, balls: list, k: float) -> np.ndarray:
     for bx, by, bz, br in balls:
         q = np.sqrt((x - bx) ** 2 + (y - by) ** 2 + (z - bz) ** 2) - br
         d = q if d is None else _smin(d, q, k)
-    if roop == "protein":                                            # a skin is not smooth
+    if roop in ("protein", "jeb"):                                   # a skin is not smooth
         d = d + 0.014 * np.sin(13 * x + 2) * np.sin(12 * y + 1) * np.sin(14 * z)
     return d
 

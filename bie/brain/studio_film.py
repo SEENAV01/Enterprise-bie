@@ -1702,7 +1702,7 @@ def still_line_problems(film: dict) -> list:
 def jagah_ka_naam(place: str) -> str:
     """A place's name as the learner reads it: what a stage of BIE's own is called inside BIE ("Dhaara: Thylakoid") is no part of it."""
     from .chhaya_film import APNI
-    return next((place[len(a):] for a in APNI if place.startswith(a)), place)
+    return re.sub(r" · \d+$", "", next((place[len(a):] for a in APNI if place.startswith(a)), place))
 
 
 # --- Navin, 24 November 2026, on r3 of 11.6.3b (the hybrid look passed): questions said as questions and shown on the
