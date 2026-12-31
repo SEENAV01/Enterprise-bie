@@ -1467,6 +1467,7 @@ def anu(khel: list) -> dict:
     """The molecules of BIE's kit that these games have, with the elements they are made of: the page draws them as they are, and not as a disc with a name on it."""
     kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))
     kaun = {t: n for k in khel if k["duniya"] in ("sukshm", "khep", "ganana") for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
+    kaun.update({t: n for k in khel for t in k.get("saath") or [] if t not in kaun and (n := _anu(t, kit["molecules"]))})      # what a line only lists (``ghatna_film.soochi``)
     names = set(kaun.values())
     mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
     for t, m in [x for k in khel for x in ((k.get("khep") or {}).get("anu") or {}).items()]:      # a heading's own molecule, drawn from its structure (sucrose)
