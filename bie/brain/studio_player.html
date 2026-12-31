@@ -1528,7 +1528,7 @@ function msUpright(X,t){const st=MS.st,g=Math.min(.82,(st.tracks||{}).near||.9)*
       for(const [w,q] of [[13,'rgba(255,255,255,.9)'],[8,c]]){X.strokeStyle=q;X.lineWidth=w;X.beginPath();X.moveTo(px,Y(y0));X.lineTo(px,Y(y1));X.stroke();}}X.restore();}
     X.fillStyle=m.colour;for(let j=1;j<=14;j++){const tt=t-j*.18;if(tt<MS.span[0])break;X.globalAlpha=.32*(1-j/15);X.beginPath();X.arc(col,Y(msX(m.id,tt)),size*.22,0,7);X.fill();}X.globalAlpha=1;
     if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
-    if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
+    if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9,x=Math.max(msX(m.id,t),L/ppm);X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
       X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
     const said=m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+msSpeed(Math.abs(v),u=>+u.toFixed(1)+'')+' '+(v>.05?'↑':v<-.05?'↓':'');X.font='700 17px Figtree, system-ui, sans-serif';
     msLabel(X,sc+66+(X.measureText(said).width+22)/2,Math.max(24,Y(x)),said,m.colour,'#fff',17);});      // beside the scale, past its numbers: it stood on them ("20 m" under "ball")

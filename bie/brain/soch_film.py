@@ -304,6 +304,7 @@ LAUT = re.compile(rf"(?i)\b(?:jaat[aei]|chadht[aei])\b|{LAUTA.pattern[4:]}")
 KHADI_LAMBI = 35                    # how tall such a line stands
 
 
+TEER_KA_NAAM = 3.4      # an arrow's name under its head, in hundredths of the picture's width
 ZAMEEN_PAR = {"hat_x": 34.0, "hat_y": 29.3, "size": 1, "chaudai": 31}      # an upright line in its real place: its top is clear of a question at the picture's head, and what goes down from its foot is clear of the subtitles
 JAGAH = "jagah"                      # the ground of a world whose line is measured in a real place (``zameen``)
 
@@ -557,6 +558,9 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                         jod["per"] = f"clamp({{{par}.chaudai}} / ({{{par}.tak}} - {{{par}.se}}), 0.000001, 100)"
                 elif its and "kahan" not in one:      # the velocity of what goes along this line: the arrow starts at it, and goes with it
                     jod.update([spot_(f"{{{its}.maan}}")])
+                    me, same = one["naam"], [x for x in cheezein if x.get("card") == "naap.teer" and x.get("par") == par and str((x.get("maan") or {}).get("ikai") or "") == str(maan.get("ikai") or "")]
+                    if up and tasveer == JAGAH and len(same) == 1:      # on the ground an arrow downwards ends at the ground, it does not go into it under the subtitles (2.4 g lines 13 to 15); two of one quantity stay one over and one under it (2.4h line 25: "30 neeche, 20 upar")
+                        jod["hat_y"] = re.sub(r", 59\)$", f", {{{par}.chaudai}} / 2 + agar({{{me}.maan}} < 0, {{{me}.maan}} * {{{me}.per}} - {TEER_KA_NAAM}, 0))", jod["hat_y"])
                 elif tail is not None:
                     jod.update([spot_(_n(tail))])
                 if not own and "per" not in maan:     # another quantity than the scale's: its longest is a third of the line, so that it is seen (an arrow of 1 m s⁻² was a dot, 2.3g)

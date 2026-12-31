@@ -610,6 +610,14 @@ class InTheFixedForm(unittest.TestCase):
         self.assertEqual([u["bola"] for u in one.get("ungli") or []], ["Δx", "Δt"])
         self.assertNotIn("2", [u["bola"] for u in two.get("ungli") or []])            # not the time axis's own 2
 
+    def test_a_line_that_code_writes_asks_and_answers_as_any_other(self):
+        """2.4 g: the first question stood in the corner through the whole second one, whose line code writes."""
+        show = lambda word: [{"badlo": "tikona", "maan": {"dikhe": 1}, "shabd": word}]
+        lines = [({"karo": show("graph"), "kaam": ["sawaal"]}, "Pehla sawaal: graph kitna upar jaata hai?"), ({"karo": show("lo"), "kaam": ["samjhaana"]}, "Ab ek interval lo."), ({"karo": show("raise"), "kaam": ["samjhaana"]}, "Uski raise dekho."),
+                 ({"karo": show("time"), "kaam": ["sawaal"]}, "Doosra sawaal, yaani part (b): isme kitna time lagta hai?"), ({"karo": show("lo"), "kaam": ["samjhaana"]}, "Phir wahi interval lo.")]
+        board = [x["board"] for s in self.world_of(self.TIKONA, lines) for x in s["sentences"]]
+        self.assertEqual((board[0]["add"], board[3]["add"], board[3]["drop"]), (["Graph kitna upar jaata hai?"], ["Isme kitna time lagta hai?"], ["Graph kitna upar jaata hai?"]))
+
     PH24 = [{"naam": "graph", "card": "naap.graph", "x": 50, "y": 36, "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 0.5, "y_se": 0, "y_tak": 20,
                                                                              "y_kadam": 2, "chaudai": 64, "unchai": 30}},
             {"naam": "bindu", "card": "naap.bindu", "par": "graph", "maan": {"maan": 2, "uncha": 0, "ank": 0}},

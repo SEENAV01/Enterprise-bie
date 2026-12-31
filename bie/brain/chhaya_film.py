@@ -2078,6 +2078,8 @@ class Writer:
         # a world on a ground made by code stays whole: its two ends are its meaning (a number line cut at the frame's edge)
         s["zoom"] = zoom or ({"x": 50, "y": 50, "scale": 1.0} if now else self.camera(s, row, world, kaam))
         self.karo_lines.add(n)
+        self.close_question(s, row)
+        self.open_question(s, row, self.text(row))      # a line that code writes asks and answers as any other (2.4 g line 35: the first question stood in the corner through the whole second one)
         return s
 
     def manners(self, s: dict, row: dict, text: str) -> None:
