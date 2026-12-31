@@ -101,12 +101,12 @@ class InItsPlace(unittest.TestCase):
 
     def test_a_ball_thrown_up_stands_on_the_roof_and_one_that_falls_goes_down_beside_the_wall(self):
         """The wall ended 4 m before the ball's way, which hung in the air (2.4 g)."""
-        way = lambda *ty: {"naam": "Raasta", "card": "naap.raasta", "par": "Oonchai", "maan": {"se": 0, "tak": 5, "phail": 1.6, "hat_x": -21}, "taar": {"ty": [list(k) for k in ty]}}
+        way = lambda *ty: {"naam": "Raasta", "card": "naap.raasta", "par": "Oonchai", "maan": {"se": 0, "tak": 5, "alag": 1, "hat_x": -21}, "taar": {"ty": [list(k) for k in ty], "bagal": soch_film.bagal_dhaaga([list(k) for k in ty], ty[0][0], ty[-1][0], 0.62)}}
         up, down = way((0, 25, 20), (5, 0, -30)), way((0, 25, 0), (2, 5, -20))
-        self.assertAlmostEqual(zameen._lautna(up), 6.4, delta=0.1)              # up 2 s and down 2 s, 1.6 aside in each
+        self.assertAlmostEqual(zameen._lautna(up), soch_film.RAAH)              # it comes down beside where it went up
         self.assertEqual(zameen._lautna(down), 0)
         line = dict(KHADI)
-        self.assertAlmostEqual(zameen._kinara({"cheezein": [line, up]}, line), 16 - 3, delta=0.1)      # under it: the way starts at 16, on the roof
+        self.assertAlmostEqual(zameen._kinara({"cheezein": [line, up]}, line), 16 - soch_film.RAAH / 2, delta=0.1)      # under it: the way starts at 16, on the roof
         self.assertAlmostEqual(zameen._kinara({"cheezein": [line, down]}, line), 16 + 1, delta=0.1)    # clear of the wall
         self.assertEqual(zameen._kinara({"cheezein": [line]}, line), 6.5)
 

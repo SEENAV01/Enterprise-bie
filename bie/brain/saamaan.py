@@ -97,6 +97,8 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
             continue
         spec = (cards.get(str(x.get("card"))) or {}).get("maan") or {}
         x = dict(x, maan=rangon(dict(x.get("maan") or {}), spec, rang))
+        if x.get("card") == "naap.raasta":
+            x["maan"].pop("phail", None)                 # how far aside its way is drawn is code's since 1 January 2027 (``soch_film.bagal_dhaaga``); older forms gave it a number (2.3b)
         tip = x["maan"].get("sire_par")
         if isinstance(tip, str):                         # "sire_par": "Girti gend": the arrow is that thing's
             x["maan"].pop("sire_par")

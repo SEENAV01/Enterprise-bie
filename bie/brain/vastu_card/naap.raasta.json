@@ -12,7 +12,8 @@
  "chahiye_par": true,
  "taar": [
   "tx",
-  "ty"
+  "ty",
+  "bagal"
  ],
  "maan": {
   "se": {
@@ -61,12 +62,12 @@
    "max": 1,
    "kya": "a whole line (1), a model's own curve, not a broken one (0), a way gone"
   },
-  "phail": {
+  "alag": {
    "type": "number",
    "default": 0,
    "min": 0,
-   "max": 1000000,
-   "kya": "on a number line, how far the way moves aside in each unit of time, so that going and coming back are two lines"
+   "max": 1,
+   "kya": "code's: on a number line, it goes and comes back on two lines beside each other (1), so far aside as its thread bagal says at each moment"
   },
   "tod": {
    "type": "number",
@@ -96,8 +97,8 @@
     "se": "se",
     "tak": "min(e, max(se, tod))",
     "n": 120,
-    "x": "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
-    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))"
+    "x": "agar(rk > 0, agar(kh, 5 + alag * bagal(u), X(ty(u))), X(tx(u)))",
+    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - alag * bagal(u)), Y(ty(u)))"
    },
    "mota": 0.3,
    "rang": "rang",
@@ -114,8 +115,8 @@
     "se": "max(se, tod)",
     "tak": "e",
     "n": 120,
-    "x": "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
-    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))"
+    "x": "agar(rk > 0, agar(kh, 5 + alag * bagal(u), X(ty(u))), X(tx(u)))",
+    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - alag * bagal(u)), Y(ty(u)))"
    },
    "mota": 0.3,
    "rang": "rang2",
@@ -132,8 +133,8 @@
     "se": "se",
     "tak": "e",
     "n": 120,
-    "x": "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
-    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))"
+    "x": "agar(rk > 0, agar(kh, 5 + alag * bagal(u), X(ty(u))), X(tx(u)))",
+    "y": "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - alag * bagal(u)), Y(ty(u)))"
    },
    "mota": 0.6,
    "rang": "rang",
@@ -148,8 +149,8 @@
     "u": "se + i * chhaap"
    },
    "circle": [
-    "agar(rk > 0, agar(kh, 5 + (u - se) * phail, X(ty(u))), X(tx(u)))",
-    "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - (u - se) * phail), Y(ty(u)))",
+    "agar(rk > 0, agar(kh, 5 + alag * bagal(u), X(ty(u))), X(tx(u)))",
+    "agar(rk > 0, agar(kh, V(ty(u)), 0 - 4 - alag * bagal(u)), Y(ty(u)))",
     "0.62"
    ],
    "bhara": 1,
@@ -159,8 +160,8 @@
   {
    "text": "{naam}",
    "at": [
-    "agar(rk > 0, agar(kh, 5 + (e - se) * phail, X(ty(e))), X(tx(e))) + 1.6",
-    "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - (e - se) * phail), Y(ty(e))) - 1.4"
+    "agar(rk > 0, agar(kh, 5 + alag * bagal(e), X(ty(e))), X(tx(e))) + 1.6",
+    "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - alag * bagal(e)), Y(ty(e))) - 1.4"
    ],
    "size": 1.9,
    "anchor": "start",
@@ -170,8 +171,8 @@
   {
    "text": "{naam}",
    "at": [
-    "agar(rk > 0, agar(kh, 5 + (e - se) * phail, X(ty(e))), X(tx(e))) - 1.6",
-    "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - (e - se) * phail), Y(ty(e))) - 1.4"
+    "agar(rk > 0, agar(kh, 5 + alag * bagal(e), X(ty(e))), X(tx(e))) - 1.6",
+    "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - alag * bagal(e)), Y(ty(e))) - 1.4"
    ],
    "size": 1.9,
    "anchor": "end",
@@ -181,16 +182,16 @@
  ],
  "jagah": {
   "beech": [
-   "agar(rk > 0, agar(kh, 5 + (b - se) * phail, X(ty(b))), X(tx(b)))",
-   "agar(rk > 0, agar(kh, V(ty(b)), 0 - 4 - (b - se) * phail), Y(ty(b)))"
+   "agar(rk > 0, agar(kh, 5 + alag * bagal(b), X(ty(b))), X(tx(b)))",
+   "agar(rk > 0, agar(kh, V(ty(b)), 0 - 4 - alag * bagal(b)), Y(ty(b)))"
   ],
   "shuru": [
-   "agar(rk > 0, agar(kh, 5 + (se - se) * phail, X(ty(se))), X(tx(se)))",
-   "agar(rk > 0, agar(kh, V(ty(se)), 0 - 4 - (se - se) * phail), Y(ty(se)))"
+   "agar(rk > 0, agar(kh, 5 + alag * bagal(se), X(ty(se))), X(tx(se)))",
+   "agar(rk > 0, agar(kh, V(ty(se)), 0 - 4 - alag * bagal(se)), Y(ty(se)))"
   ],
   "sira": [
-   "agar(rk > 0, agar(kh, 5 + (e - se) * phail, X(ty(e))), X(tx(e)))",
-   "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - (e - se) * phail), Y(ty(e)))"
+   "agar(rk > 0, agar(kh, 5 + alag * bagal(e), X(ty(e))), X(tx(e)))",
+   "agar(rk > 0, agar(kh, V(ty(e)), 0 - 4 - alag * bagal(e)), Y(ty(e)))"
   ]
  }
 }

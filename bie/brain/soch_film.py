@@ -629,12 +629,16 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
             knots = taar_.gati_ki(model, one["gati"])
             lo, hi = float(maan.get("se", knots[0][0])), float(maan.get("tak", knots[-1][0]))
             maan.setdefault("se", lo)
-            maan.setdefault("phail", round(8 / max(1e-6, max(hi, lo + 1e-6) - lo), 6))
             thing["taar"] = {"tx": [[lo, lo, 1.0], [max(hi, lo + 1e-6), max(hi, lo + 1e-6), 1.0]], "ty": knots}
+            scale = next(x["maan"] for x in out if x["naam"] == par)
+            if next(x["card"] for x in out if x["naam"] == par) == "naap.rekha":
+                thing["taar"]["bagal"] = bagal_dhaaga(knots, lo, max(hi, lo + 1e-6), float(scale.get("chaudai") or KHADI_LAMBI) / max(1e-9, abs(float(scale["tak"]) - float(scale["se"]))))
+                maan["alag"] = 1
         chaal = apni_chaal(one, maan, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.graph"), None), model, next((x["maan"] for x in out if x["naam"] == par and x["card"] == "naap.rekha"), None)) if not (one["card"] == "naap.bindu" and "maan" in jod) else {}
         if chaal:
             thing["chaal"] = chaal
         out.append(thing)
+    apni_raah(out, owners, tasveer)
     for naam, more in kataar(out).items():
         x = next(x for x in out if x["naam"] == naam)
         x["maan"].update({k: v for k, v in more.items() if k[0] != "_"})
@@ -659,12 +663,106 @@ def raaste_par(cheezein: list, model: dict | None) -> list:
             again = ek_pal.kab(model, way["gati"], "x", value, (first if first is not None else lo) + (hi - lo) / 1000)
             back = bool(LAUTA.search(str(maan["naam"])))
             t = again if back else first
-            own = way.get("maan") or {}
             if t is not None:
-                far = max(float(own.get("tak", hi)) - float(own.get("se", lo)), 1e-6)
-                one = {k: v for k, v in one.items() if k != "gati"} | {"card": "naap.bindu", "maan": {"maan": value, "naam": str(maan["naam"]), "ank": 0, "bada": 0.9, "rang": "gold", "naam_kahan": 1 if back else 2, "hat_x": round(-16 - NAAM_KI_JAGAH + (float(t) - lo) * 8 / far, 2)}}
+                one = {k: v for k, v in one.items() if k != "gati"} | {"card": "naap.bindu", "maan": {"maan": value, "naam": str(maan["naam"]), "ank": 0, "bada": 0.9, "rang": "gold", "naam_kahan": 1 if back else 6, "kshan": float(t)}}      # its place aside is the way's own (``apni_raah``)
         out.append(one)
     return out
+
+
+RAAH = 5.0                         # how far beside each other the two ways of a thing that turns back are drawn, going and coming
+
+
+def mudne(knots: list, lo: float, hi: float) -> list:
+    """The moments at which a thing turns back, between ``lo`` and ``hi``: at its top, or where it bounces."""
+    out = []
+    for a, b in zip(knots, knots[1:]):
+        h = b[0] - a[0]
+        out += [a[0] + h * u for u in vastu.mod_(a, b, h)] if h > 0 else [a[0]] if a[2] * b[2] < 0 else []
+    return [t for t in sorted(out) if lo + 1e-6 < t < hi - 1e-6]
+
+
+def bagal_dhaaga(knots: list, lo: float, hi: float, per: float) -> list:
+    """How far aside a thing on a number line is drawn at each moment: not at all while it goes one way (what falls falls straight), and past
+    each turn one step farther, so that going and coming are two straight lines beside each other with a round top. A way that opened evenly with
+    time looked like a throw across the field: a ball thrown straight up does not go sideways (2.4 g; the form says so itself, "tirchhi nahi jaati")."""
+    at, turns, out, far = vastu.taar(knots), mudne(knots, lo, hi), [[lo, 0.0, 0.0]], 0.0
+    for i, t in enumerate(turns):
+        room = 0.45 * min(t - (turns[i - 1] if i else lo), (turns[i + 1] if i + 1 < len(turns) else hi) - t)
+        wide = next((room * k / 40 for k in range(1, 41) if max(abs(at(t - room * k / 40) - at(t)), abs(at(t + room * k / 40) - at(t))) * per >= 0.4 * RAAH), room)      # as round as half a circle, whatever the speed
+        out += [[t - wide, far, 0.0], [t + wide, far + RAAH, 0.0]]
+        far += RAAH
+    return out + [[hi, far, 0.0]]
+
+
+def raah_x(out: list, line: dict) -> float:
+    """How far aside of an upright line the way that a thing goes begins (``naap.raasta`` draws it 5 from its own place): past the line's
+    numbers, with room for the names of its points and for half of the words over the arrows that go along with the thing."""
+    on = [x for x in out if x.get("par") == line["naam"]]
+    names = any(x["card"] == "naap.bindu" and x["maan"].get("raah") and x["maan"].get("naam") for x in on)
+    words = [0.62 * min(28, len(str(x["maan"].get("naam") or "")) + len(str(x["maan"].get("ikai") or "")) + 6) for x in on if x["card"] == "naap.teer" and "hat_x" in (x.get("jod") or {})]
+    beside = teer_ki_kataar([x for x in on if x["card"] == "naap.teer" and "hat_x" in (x.get("jod") or {})])
+    wide = max([k[1] for x in on if x["card"] == "naap.raasta" for k in (x.get("taar") or {}).get("bagal") or []] + [0.0])
+    return -round(8.0 + wide + max(NAAM_KI_JAGAH if names else 0.0, max(words) + TEER_BAGAL * (len(beside) - 1) if words else 0.0), 2)
+
+
+IMARAT = 8.0                       # the room a building needs at the picture's left, beyond the way that begins on its roof
+TEER_BAGAL = 3.6                   # a second arrow of one thing (its acceleration beside its velocity) starts so far beside the first
+
+
+def _teer_kaun(x: dict) -> tuple:
+    """Which quantity an arrow is, in the order they stand at their thing: v at it, a beside that, and a value of one moment (v₀) outermost."""
+    unit, name = str(x["maan"].get("ikai") or ""), str(x["maan"].get("naam") or "")
+    return bool(re.search(r"[₀-₉]", name)), len(unit), unit, name
+
+
+def teer_ki_kataar(arrows: list) -> list:
+    """The arrows that begin at one thing, side by side."""
+    return sorted({_teer_kaun(x) for x in arrows})
+
+
+def apni_raah(out: list, owners: dict, tasveer: str = "neela") -> None:
+    """What moves goes on its own way. Beside an upright line whose way is drawn, the thing itself, the points it passes and the arrows that
+    begin at it are on that way, at the moment they are at; the line only reads the height (a dashed level from the thing to its number). Until
+    1 January 2027 the ball ran up and down the axis and its way was drawn somewhere else: two places for one ball (2.4 g, NCERT Figure 2.6)."""
+    for line in (x for x in out if x["card"] == "naap.rekha" and khadi(x)):
+        on = [x for x in out if x.get("par") == line["naam"]]
+        way = next((x for x in on if x["card"] == "naap.raasta" and owners.get(x["naam"]) and (x.get("taar") or {}).get("bagal")), None)
+        if not way:
+            continue
+        side, start = way["taar"]["bagal"], float(way["maan"].get("se") or 0)
+        its = [x for x in on if x["card"] == "naap.bindu" and "maan" in (x.get("chaal") or {}) and owners.get(x["naam"]) == owners[way["naam"]]]
+        for x in its:
+            x["maan"]["kshan"] = next(iter(vastu.kab(x["chaal"]["maan"], float(x["maan"].get("maan") or 0))), start)
+        points = [x for x in on if x["card"] == "naap.bindu" and x not in its and "kshan" in x["maan"]]
+        for x in its + points:
+            x["maan"]["raah"] = 1
+            x["taar"] = dict(x.get("taar") or {}, bagal=side)
+        arrows = [x for x in on if x["card"] == "naap.teer" and any(f"{{{b['naam']}.maan}}" in str((x.get("jod") or {}).get("hat_y") or "") for b in its)]
+        for x in arrows:
+            ball = next(b["naam"] for b in its if f"{{{b['naam']}.maan}}" in str(x["jod"]["hat_y"]))
+            x["jod"]["hat_x"] = f"{{{ball}.raah_x}} + bagal({{{ball}.kshan}})"
+            x["taar"] = dict(x.get("taar") or {}, bagal=side)
+            x["maan"]["naam_door"] = round(1.3 * max(float(b["maan"].get("bada") or 1.7) for b in its) + 1.1, 2)      # "v = 0 m/s" lay on the ball
+        rows = teer_ki_kataar(arrows)
+        long = lambda c: f"{{{c}.maan}} * {{{c}.per}}"
+        for i, x in enumerate(arrows):
+            me, step = x["naam"], rows.index(_teer_kaun(x)) * TEER_BAGAL
+            x["jod"]["hat_x"] += f" + {_n(step)}" if step else ""
+            low, near = f"{{{line['naam']}.chaudai}} / 2", "0"
+            if tasveer == JAGAH:                          # down to the ground and not into it; and there its words are over it, for at its tip lies the thing itself
+                if "agar(" not in x["jod"]["hat_y"]:
+                    x["jod"]["hat_y"] = re.sub(r", 59\)$", f", {low} + agar({{{me}.maan}} < 0, {long(me)} - {TEER_KA_NAAM}, 0))", x["jod"]["hat_y"])
+                near = f"agar({{{me}.maan}} < 0, clamp(({{{me}.hat_y}} - {long(me)} + {_n(TEER_KA_NAAM + 1.5)} - {low}) / 1.5, 0, 1), 0)"
+            other = next((y["naam"] for y in arrows[:i] if _teer_kaun(y) != _teer_kaun(x)), None)      # two arrows of one thing that point one way had their words over one another at the tips (2.4 g line 42): the later one has its words at its tail while they do
+            both = f"{{{other}.dikhe}} * agar(({long(other)}) * ({long(me)}) > 0, clamp(min(abs({long(other)}), abs({long(me)})) - 0.4, 0, 1), 0)" if other else "0"
+            if other and tasveer == JAGAH:                # both at their tails, near the ground: one over the other
+                x["jod"]["dum_door"] = f"3.3 + 2.4 * {{{other}.dikhe}} * {{{other}.naam_dum}}"
+            if (near, both) != ("0", "0"):
+                x["jod"]["naam_dum"] = near if both == "0" else both if near == "0" else f"max({near}, {both})"
+        at = raah_x(out, line)
+        way["maan"]["hat_x"] = round(at - 5, 2)
+        for x in its + points:
+            x["maan"]["raah_x"] = at
 
 
 def samao(x: float, size: float, room: dict) -> tuple:
@@ -691,7 +789,7 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
     here = lambda x: sirf is None or x["naam"] in sirf
     for line in (x for x in out if x["card"] == "naap.rekha"):
         on = [x for x in out if x.get("par") == line["naam"] and here(x)]
-        arrows, marks = [x for x in on if x["card"] == "naap.teer"], [x for x in on if x["card"] == "naap.nishan"]
+        arrows, marks = [x for x in on if x["card"] == "naap.teer" and not (khadi(line) and "hat_x" in (x.get("jod") or {}))], [x for x in on if x["card"] == "naap.nishan"]
         gone, upto = {}, {}
         if not khadi(line):
             bars, cars = [x for x in on if x["card"] == "naap.patti" and not x.get("dy")], [x for x in on if x["card"] == "naap.gaadi"]
@@ -705,8 +803,9 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
                 new[x["naam"]] = {"lamba": min(20.0, round(max(-float(y.get("dy") or 0) for y in arrows) + 4.6, 1))}
             continue
         lanes: dict = {}
-        for x in (x for x in on if x["card"] == "naap.raasta"):      # the way gone is at the left of the line it was gone on, past its numbers
-            new[x["naam"]] = {"hat_x": -21.0 - (NAAM_KI_JAGAH if any(y.get("par") == line["naam"] and y["card"] == "naap.bindu" and float(y["maan"].get("hat_x") or 0) < -5 for y in out) else 0)}
+        ways = [x for x in on if x["card"] == "naap.raasta"]      # the way gone is at the left of the line it was gone on, past its numbers
+        for x in ways:
+            new[x["naam"]] = {"hat_x": round(raah_x(out, line) - 5, 2)}
         for x in marks:
             value = round(float(x["maan"].get("maan") or 0), 6)
             new[x["naam"]] = {"lamba": 2.4, "naam_hat": round(min(60.0, gone.get(value, 0)), 1), "ank": 0 if value in gone else float(x["maan"].get("ank", 1))}      # two marks at one height: their names stand in a row, and the number once
@@ -739,7 +838,7 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
             new[x["naam"]] = {"hat_x": lanes[lane(x)]}
         for who in [x["naam"] for x in on if float((new.get(x["naam"]) or {}).get("hat_x") or 0) > 99]:      # with all of a film's things in one row the last ones went past what a card takes, and a bar of the form was left out for it (2.4 g line 31); where each stands on a line is worked out from what is seen with it
             new[who]["hat_x"] = 99.0
-        new[line["naam"]] = {DAAYEIN: round(max([q[2] for q in placed] + list(upto.values()) + [3.4]), 2), BAAYEIN: 24.0 if any(x["card"] == "naap.raasta" for x in on) else 12.0}
+        new[line["naam"]] = {DAAYEIN: round(max([q[2] for q in placed] + list(upto.values()) + [3.4]), 2), BAAYEIN: round(8 - raah_x(out, line), 2) if ways else 12.0}
     return new
 
 
@@ -806,6 +905,7 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             still = {**min(there, key=lambda q: float(q.get("size") or 1)), "hat_x": min(q["hat_x"] for q in there), "hat_y": max(q["hat_y"] for q in there)}
             if khadi(next(x for x in cheezein if x["naam"] == naam)):
                 still.update(ZAMEEN_PAR)
+                still["hat_x"] = max(still["hat_x"], rooms.get(naam, {}).get(BAAYEIN, 0) + (IMARAT if any(x.get("par") == naam and x["card"] == "naap.raasta" for x in cheezein) else 0))      # the building and the way beside it have their room at the left
                 if naam in rooms:                            # all that ever stands beside it has room in the picture
                     still["hat_x"], still["size"] = samao(still["hat_x"], still["size"], rooms[naam])
             for q in there:
@@ -992,6 +1092,8 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                 changed[runs] = maan[runs]
             if not changed:
                 return
+            if "maan" in changed and world[naam]["maan"].get("raah"):      # on its own way it stands where it is at that moment
+                changed["kshan"] = kshan if kshan is not None else vastu.pal_ka(world[naam], changed["maan"])
             vastu.change(world, naam, changed)
             last = next((e for e in entries if e.get("badlo") == naam and e.get("shabd") == word), None)
             if last:
