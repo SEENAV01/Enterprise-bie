@@ -51,7 +51,17 @@ class WhoVouchesForIt(unittest.TestCase):
     def test_what_is_written_two_ways_is_one(self):
         self.assertEqual(gawah.saaf("P 700 aur CO₂"), "p700 aur co2")
         self.assertEqual(gawah.ank("P700, 0.04 aur 1,000 par 7."), {"0.04", "1,000", "7"})
+        self.assertEqual(gawah.ank("v² = u² + 19.6y, aur 10⁻³ se 4.9t²"), {"19.6", "10", "4.9"})
         self.assertEqual(gawah.naam("Yahan Kutch hai. Phir CO₂ gayi: Wahan bhi."), {"Kutch", "CO₂"})
+
+    def test_what_a_line_works_out_or_takes_as_an_example_is_not_asked_for(self):
+        self.assertEqual(self.dekho(("Yeh 2 chammach jitna hai.", "Do litre mein 2 × 35 = 70 g."), 0, 2), [])      # the number engines do this working again
+        self.assertEqual(self.dekho(("Yeh 2 chammach jitna hai.", "Socho, aapke paas 8 litre paani hai."), 0, 2), [])
+
+    def test_a_number_is_asked_for_once(self):
+        part = deepcopy(PART)
+        part["points"][0]["says"] += ["Is mein 45 g aur milao.", "Ab 45 g ghul gaya."]
+        self.assertEqual([(r[0], r[1]) for r in self.dekho(part=part)], [("3.1-k1", 4)])
 
     def test_the_first_line_of_a_sentence_is_no_name(self):
         self.assertEqual(self.dekho(("Isme sabse", "Shaam ko sabse"), 0, 1), [])
