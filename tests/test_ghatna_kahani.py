@@ -271,6 +271,15 @@ class OnItsWay(unittest.TestCase):
         self.assertTrue(k.when[2][0] + .99 <= since <= till - 2.4, (since, till, k.when[2]))      # there is time for it to go all the way before the line ends
 
 
+class WhatIsMissing(unittest.TestCase):
+    """What is said to be missing stands struck out on the card; who is only said not to do a thing is not missing ("Khiladi ✕", 11.6.2 b, line 43)."""
+    def test_only_what_the_word_itself_says_is_not_there(self):
+        kahe = lambda bol, shabd, cheez: next(iter(gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [line(1, bol, (shabd, cheez, "bas dikhana", None, None, "us par ✕"))])["asks"]))["kya"]
+        self.assertEqual(kahe("Is gaon mein tractor nahi hai.", "tractor nahi", "Tractor"), "soochi")
+        self.assertEqual(kahe("Woh machine yahan hai hi nahi.", "hai hi nahi", "Tractor"), "soochi")
+        self.assertNotEqual(kahe("Aakhri dost use manzil tak nahi le jaata.", "manzil tak nahi", "Dost"), "soochi")
+
+
 class WhereItIsFrom(unittest.TestCase):
     """Film d of 11.7.2, in rehearsal on 31 December 2026: "yeh teen carbon wahi hain jo teen CO₂ lekar aaye the" over a thing that lay still, and "ADP, Pᵢ aur NADP⁺ bahar jaate" that never went, for "bahar" is the name of no place."""
     @classmethod

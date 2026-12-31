@@ -189,6 +189,17 @@ class WhereItIsFromAndWhoDoesIt(unittest.TestCase):
     def test_a_line_that_names_what_happened_shows_it_again(self):
         self.assertEqual((self.kya[2], self.rows[2]["pal"][-1]["shabd"]), (["badlo", "jod"], "baandh"))
 
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_the_energy_goes_into_the_bond_that_is_made(self):
+        """"Aur is jodne mein energy lagti hai" took the two apart and lit them (11.6.2 a, line 32)."""
+        rows = [self.ROWS[0], {**line(2, "Aur is jodne mein energy lagti hai.", ("energy lagti", "Energy ki chingari", "aana-jaana", "chingari aakar naye bond mein samaye"))}]
+        d = jt.banao(self.JEB, {"vastu_kosh": self.KOSH, "lines": [{**r["row"], "duniya": self.JEB["naam"]} for r in rows]}, [{"roman": r["bol"]} for r in rows], {r["n"]: r["pal"] for r in rows})
+        self.assertEqual(([c["kya"] for c in d["lines"][1]["chaal"]], d["lines"][1]["pal"]), (["badlo", "jod"], [{"shabd": "energy lagti", "urja": True}]))
+        g = jt.for_player(d, [{"dur": 5.0, "after": .5, "text": r["bol"]} for r in rows])["g"]
+        g["jod"]["enz"]["tasveer"] = ""
+        out = self.khelo(g, "[g.jod.rows[1].chaal[1].t, g.jod.rows[1].t1 - .1, g.jod.rows[0].t1 - .1]")
+        self.assertEqual(["energy" in q["likha"] for q in out], [True, False, False])      # it is on its way while they join, and is in the bond then
+
     def test_an_enzyme_does_its_work_once_more(self):
         self.assertEqual((self.kya[5], self.kya[6]), ([], ["badlo", "jod", "tod"]))
 
@@ -209,22 +220,26 @@ class WhereItIsFromAndWhoDoesIt(unittest.TestCase):
         known = jt._pehchaan({"naam": "Jodase", "rang": ""}, [{"roman": "Do molecule judte hain."}])
         self.assertEqual((known["aaye"], known["naam_kab"]), (None, None))                            # one that this film never names is there, with its name, from the start
 
-    @unittest.skipUnless(shutil.which("node"), "needs node")
-    def test_on_the_stage_nobody_is_there_before_the_voice_brings_him(self):
-        g = jt.for_player(self.d, [{"dur": 5.0, "after": .5, "text": r["bol"]} for r in self.ROWS])["g"]
-        g["jod"]["enz"]["tasveer"] = ""
+    def khelo(self, g: dict, times: str) -> list:
+        """The stage at these seconds: is the enzyme there, and what is written."""
         read = "".join((ROOT / f"bie/brain/khel/{n}.js").read_text(encoding="utf-8") for n in ("ghatna_anu", "ghatna_jodtod"))
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; {read}
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(g)}, F = window.JODTOD_FILM(g, {{}}, {{kit: {{}}}}), out = [];
-for (const n of [1, 5, 7, 10]) {{ const f = g.jod.rows[n - 1].t1 - .15; F.paint(c, 1280, 720, 1, f, f, 576); out.push([F.pal(f).enz, F.likhe().map(l => l[0])]); }}
+for (const f of {times}) {{ F.paint(c, 1280, 720, 1, f, f, 576); out.push({{enz: F.pal(f).enz, likha: F.likhe().map(l => l[0])}}); }}
 console.log(JSON.stringify(out));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[-1500:])
-        ek, paanch, saat, das = json.loads(done.stdout)
-        self.assertEqual((ek[0], paanch[0], saat[0]), (0, 1, 1))
-        self.assertFalse({"Enzyme", "Jodase"} & set(ek[1]))
-        self.assertTrue("Enzyme" in paanch[1] and "Jodase" not in paanch[1] and "Jodase" in saat[1] and "carboxylase-oxygenase" in das[1], (paanch, saat, das))
+        return json.loads(done.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_on_the_stage_nobody_is_there_before_the_voice_brings_him(self):
+        g = jt.for_player(self.d, [{"dur": 5.0, "after": .5, "text": r["bol"]} for r in self.ROWS])["g"]
+        g["jod"]["enz"]["tasveer"] = ""
+        ek, paanch, saat, das = self.khelo(g, "[1, 5, 7, 10].map(n => g.jod.rows[n - 1].t1 - .15)")
+        self.assertEqual((ek["enz"], paanch["enz"], saat["enz"]), (0, 1, 1))
+        self.assertFalse({"Enzyme", "Jodase"} & set(ek["likha"]))
+        self.assertTrue("Enzyme" in paanch["likha"] and "Jodase" not in paanch["likha"] and "Jodase" in saat["likha"] and "carboxylase-oxygenase" in das["likha"], (paanch, saat, das))
 
     def test_a_stage_that_knows_no_enzyme_yet_does_not_name_it_in_the_corner(self):
         plan = {"khel": [], "nahi": [], "soch": {}, "lines_md": ""}
