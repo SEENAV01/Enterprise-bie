@@ -34,7 +34,7 @@ import operator
 import re
 from fractions import Fraction
 
-from . import sawaal, shabd
+from . import paimana, sawaal, shabd
 
 SCHEMA = "bie.chhaya-soch/1"
 MAX_PAL = 4
@@ -435,6 +435,8 @@ def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list
     lines hold back, [((value, unit), as written)]."""
     out = [f"{field}: {w['word']!r}: say {w['say']} (a learner reads this; NIYAM S-21)" for field in ("kyun", "galat", "khel", "notes")
            for t in _texts(baat.get(field)) for w in shabd.words(t)]
+    held = [str(x.get(k) or "") for field, k in (("kyun", "baat"), ("galat", "sach"), ("notes", "kya")) for x in baat.get(field) or [] if isinstance(x, dict)]      # what the notes hold to be true (a wrong thought is meant to be wrong)
+    out += [f"{f['says'][:80]!r}: {f['why']}" for f in paimana.check("\n".join(held))]
     if not isinstance(baat.get("shart"), str) or len(baat["shart"].split()) > BAAT_WORDS:
         out.append(f'shart is one sentence of at most {BAAT_WORDS} words ("" for a point that is only a story, a recall or a link)')
     elif not baat["shart"].strip() and (baat.get("kyun") or (isinstance(baat.get("khel"), dict) and baat["khel"].get("chaal"))):

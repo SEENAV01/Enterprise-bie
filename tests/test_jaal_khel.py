@@ -86,6 +86,24 @@ class TheGame(unittest.TestCase):
             self.assertIn("Sakht hona dheema hona nahi.", said)
             self.assertIn("Padosi zyada zor", said)
             self.assertEqual(tab.evaluate("KHEL.log"), [{"sawaal": "q1", "chuna": "kam", "sahi": False}])
+
+            def ask(choice):
+                tab.click(f'#chunav button[data-id="{choice}"]')
+                tab.click("#chalao")
+                tab.wait_for_function("KHEL.state().phase==='khula'")
+            order = "[...document.querySelectorAll('#chunav button')].map(b => b.dataset.id).join()"
+            was = tab.evaluate(order)
+            self.assertEqual(tab.evaluate("KHEL.steps.map(s => s.ho)"), [True, False, False, False])      # a wrong answer leaves its ask open
+            tab.click("#aage")
+            ask("wahi")
+            tab.click("#aage")
+            ask("ulta")
+            self.assertEqual((tab.inner_text("#aage"), tab.is_visible("#dobara")), ("Phir koshish karo", False))      # it comes back after the others
+            tab.click("#aage")
+            self.assertEqual(tab.evaluate("KHEL.state().at"), 1)
+            self.assertNotEqual(tab.evaluate(order), was)
+            ask("zyada")
+            self.assertEqual((tab.evaluate("KHEL.steps.every(s => s.ho)"), tab.is_visible("#aage"), tab.is_visible("#dobara")), (True, False, True))
             self.assertEqual(errors, [])
             browser.close()
 

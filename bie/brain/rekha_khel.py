@@ -34,6 +34,7 @@ KHAANE = [F(1, 10), F(1, 5), F(1, 2), F(1), F(2), F(5, 2), F(5), F(10), F(20), F
 GAANTH = (4, 9)                      # so many places of time a finger sets, at the least and at the most
 RANG = ("#2f8fe0", "#ef8a1d", "#2fa45a", "#d3559c", "#7a6be0")       # one colour for each stretch, on the road and under the graph
 CHHOOT = F(6, 100)                   # of the whole way shown: how near the place he says must be
+PHIR = 4                             # so many more graphs of the other ask are kept for whoever was wrong
 SEEDHE = 4                           # of so many straight pieces a position graph may be, at the most
 PAAS = F(4, 100)                     # of the way shown: how near a straight piece must lie to the true motion to stand for it on a position graph
 KITNE = 2                            # graphs drawn in one heading's game; a third is asked for only by another heading
@@ -259,10 +260,10 @@ def kheencho(model: dict, cheez: str, kya: str = "v") -> dict:
             "hisse": [{"se": _thik(a), "tak": _thik(b), "kism": k, "x": _thik(jagah_of(d, b) - jagah_of(d, a))} for a, b, k in d["hisse"]]}
 
 
-def badla(d: dict) -> dict | None:
-    """The same motion begun at another velocity, its changes as they were (a brake is as strong, a fall as quick): the graph of the other ask.
+def badle(d: dict):
+    """The same motion begun at other velocities, its changes as they were (a brake is as strong, a fall as quick): the graphs of the other ask.
     A thing that came to rest stays at rest; the new line stands on the same places of time."""
-    v, t, step = d["v"], d["t"], d["kadam"]
+    v, step = d["v"], d["kadam"]
     rest = v[-1] == 0 and v[-2] == 0
     for add in (step, -step, 2 * step, -2 * step, 3 * step, -3 * step):
         new = []
@@ -280,8 +281,26 @@ def badla(d: dict) -> dict | None:
                 new.append(w if (w > 0) == (new[0] > 0) and new[-1] else F(0))
         if new[0] == 0 or (new[0] > 0) != (v[0] > 0) and v[0] or new == v or (rest and new[-1]):
             continue
-        return dict(d, v=new)
-    return None
+        yield dict(d, v=new)
+
+
+def badla(d: dict) -> dict | None:
+    """The first of them."""
+    return next(badle(d), None)
+
+
+def naye_graph(d: dict, zameen: bool):
+    """Every graph the other ask can be put on: the same changes begun at another velocity, and each of these stopped a little sooner. Where there is a
+    ground under it (``zameen``: a thing that rises and falls, or goes on a ramp) none that would be below the lowest place of its true motion: there is no way there."""
+    low = min([jagah_of(d, d["T"] * i / 60) for i in range(61)] + [F(0)])
+    for cut in range(3):
+        for e in ([] if cut == 0 else [d]) + list(badle(d)):
+            n = len(e["t"]) - cut
+            if n < GAANTH[0] or len(set(e["v"][:n])) == 1:
+                continue
+            e = dict(e, t=e["t"][:n], v=e["v"][:n], T=e["t"][n - 1])
+            if not zameen or min(jagah_of(e, e["T"] * i / 60) for i in range(61)) >= low:
+                yield e
 
 
 def galat_jagah(d: dict) -> dict:
@@ -298,6 +317,8 @@ def _shunya(d: dict) -> list:
     for a, b, u, w in zip(d["t"], d["t"][1:], d["v"], d["v"][1:]):
         if u * w < 0:
             out.append(a + (b - a) * u / (u - w))
+        elif w == 0:
+            out.append(b)                                          # it turns at a place of time: without this, the way it comes back was not seen as a way
     return out
 
 
@@ -308,10 +329,38 @@ def _stretches(d: dict) -> list:
 
 
 def kahan(model: dict, cheez: str) -> dict:
-    """The other ask: a new graph is given; he says where the thing will be when the clock ends."""
-    d, who = badla(dhaancha(model, cheez)), (model.get("cheezein") or {}).get(cheez) or {}
-    if d is None:
-        _nahi(cheez, "no other start gives a motion that can be read off a graph")
+    """The other ask: a new graph is given; he says where the thing will be when the clock ends. ``aur`` holds the same ask on other graphs:
+    the run shows where it really ends, so whoever was wrong is asked again on one whose answer he has not seen."""
+    one, good, why = kheencho(model, cheez), [], None
+    d0 = dhaancha(model, cheez)
+    for d in naye_graph(d0, one["manch"]["kism"] in ("oopar", "ramp")):
+        try:
+            k = _ek_kahan(cheez, d)
+            bad = problems(dict(one, kism="kahan", **k))
+            if not bad:
+                good.append((not _alag(k), (k["v"][0] > 0) != (d0["v"][0] > 0) and d0["v"][0] != 0 or k["v"][0] < 0 <= d0["v"][0], len(good), k))
+            why = why or (RekhaError(f"{cheez}: {bad[0]}") if bad else None)
+        except RekhaError as e:
+            why = why or e
+    chune = []
+    for *_, k in sorted(good, key=lambda g: g[:3]):                # first those on which every wrong idea ends in a place of its own; the way it set out, before the other way
+        if len(chune) <= PHIR and all(abs(k["ant"] - g["ant"]) > max(k["paas"], g["paas"]) for g in chune):      # the place he was just shown must not be right again
+            chune.append(k)
+    if not chune:
+        raise why or RekhaError(f"{cheez}: no other start gives a motion that can be read off a graph")
+    if len(chune) < 2:
+        _nahi(cheez, "only one other graph of it can be asked: whoever is wrong would be asked what he has just been shown")
+    return dict(one, kism="kahan", **chune[0], aur=chune[1:])
+
+
+def _alag(k: dict) -> bool:
+    """Every wrong idea ends in a place of its own: then the place he says tells which idea he had."""
+    xs = sorted(k["galat"].values())
+    return all(b - a > k["paas"] * 1.6 for a, b in zip(xs, xs[1:]))
+
+
+def _ek_kahan(cheez: str, d: dict) -> dict:
+    """What one graph of that ask holds."""
     end, lo_hi = jagah_of(d, d["T"]), _bahar(d)
     span = lo_hi[1] - lo_hi[0]
     near = span * CHHOOT
@@ -322,9 +371,9 @@ def kahan(model: dict, cheez: str) -> dict:
     if lost:
         _nahi(cheez, f"a wrong idea ({', '.join(lost)}) ends beside the right place")
     lo_hi = [min([lo_hi[0], *(x for x in wrong.values() if x > lo_hi[0] - span / 2)]), max([lo_hi[1], *(x for x in wrong.values() if x < lo_hi[1] + span / 2)])]
-    one = kheencho(model, cheez)
+    near = min([near, *(abs(x - end) * F(45, 100) for x in wrong.values())])      # between the right place and a wrong idea's, whichever is nearer is what he said
     top, low = max(d["v"]), min(d["v"])
-    return dict(one, kism="kahan", v=[_thik(x) for x in d["v"]], ant=_thik(end), paas=_thik(near), galat={k: _thik(x) for k, x in wrong.items()},
+    return dict(t=[_thik(x) for x in d["t"]], v=[_thik(x) for x in d["v"]], ant=_thik(end), paas=_thik(near), galat={k: _thik(x) for k, x in wrong.items()},
                 x=[_thik(q) for q in lo_hi], y=[_thik(min(F(0), low) - (d["kadam"] if low < 0 else 0)), _thik(max(F(0), top) + d["kadam"])],
                 hisse=[{"se": _thik(a), "tak": _thik(b), "kism": k, "x": _thik(jagah_of(d, b) - jagah_of(d, a))} for a, b, k in _stretches(d)])
 

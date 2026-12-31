@@ -22,6 +22,13 @@ const Rekha = (() => {
     const road = P.map(p => p * big / far), up = V.filter((q, i) => i && q > V[i - 1] + 1e-9).length;
     return up >= 2 && near(V, road, big * .17) && !near(k.v, road, big * .25) ? 'raasta' : '';
   }
-  return {y, v, x, jeet, farq, soch};
+  // a wrong idea about where it will be, made into a motion of its own: where that one would be, and how quick (the ends are Python's galat_jagah)
+  function socha(k, idea, t) {
+    const V = k.v, n = V.length - 1, X = q => x(k, V, q); if (idea === 'aakhri' || idea === 'pehla') { const q = V[idea === 'pehla' ? 0 : n]; return {x: k.x0 + q * t, v: q}; }
+    if (idea === 'shuru') return {x: X(t) - k.x0, v: y(k, V, t)}; if (idea !== 'raasta') return {x: k.x0, v: 0};
+    let s = 0; const way = X(k.t[n]) >= k.x0 ? 1 : -1; for (let i = 1; i <= n && k.t[i - 1] < t; i++) { const e = Math.min(t, k.t[i]), a = V[i - 1], b = y(k, V, e), d = e - k.t[i - 1]; s += a * b < 0 ? (a * a + b * b) / (Math.abs(a) + Math.abs(b)) / 2 * d : (Math.abs(a) + Math.abs(b)) / 2 * d; }      // it never comes back
+    return {x: k.x0 + way * s, v: way * Math.abs(y(k, V, t))};
+  }
+  return {y, v, x, jeet, farq, soch, socha};
 })();
 if (typeof module !== 'undefined') module.exports = Rekha;
