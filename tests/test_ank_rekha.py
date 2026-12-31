@@ -83,6 +83,16 @@ class TheLine(unittest.TestCase):
         self.assertEqual(g["sui"]["Bhuj"][-1]["b"], 7)                                            # and the hand is back where it was
 
 
+    def test_a_shot_that_begins_later_has_what_stood_there(self):
+        """The marks of lines 24 and 25 were gone when line 28 came back to the line after another picture (11.6.2, film c)."""
+        d = kaho(TALAB, PAANI)
+        g = gf.for_player({"rekha": {**d, "lines": d["lines"][3:]}}, [{"dur": 5.0, "after": .4, "text": b} for b, _ in PAANI[3:]])["g"]["rekha"]
+        self.assertEqual([(q["v"], q["likha"], q["t"] < 0) for q in g["nishan"]], [(20, "Kankad", True), (30, "Patthar", True)])
+        h = kaho(BHOOKAMP, HILE, ["Hilna"])
+        g = gf.for_player({"rekha": {**h, "lines": h["lines"][2:]}}, [{"dur": 5.0, "after": .4, "text": HILE[2][0]}])["g"]["rekha"]
+        self.assertEqual({q: (m[0]["b"], m[0]["ank"]) for q, m in g["sui"].items()}, {"Bhuj": (7, "≈ "), "Bahar": (5, "≈ ")})
+
+
 class OnTheStage(unittest.TestCase):
     def test_a_heading_moves_its_line_off_the_painting(self):
         lines = [b for b, _ in PAANI]

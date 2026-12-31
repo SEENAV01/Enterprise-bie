@@ -187,16 +187,18 @@ def banao(world: dict, chhaya: dict, lines: list, pal: dict | None = None, kit: 
             rows.append({"n": n, "bol": bol, "text": " ; ".join(t for _, t in moments), "moments": moments, "cheezein": r.get("cheezein") or []})
     if len(rows) < 2 or not (line := rekha(world, rows)):
         return None
-    k, out, haath = _Kahani(line, rows), [], []
+    k, out, haath, hai = _Kahani(line, rows), [], [], {}
     for r in rows:
-        ops = []
+        ops, pehle = [], hai                         # what stands on the line before this one is said: a shot may begin here (``for_player``)
         for shabd, text in r["moments"]:
             for op in k.pal(text, r["bol"], shabd):
                 if str(op["shabd"]).lower() not in r["bol"].lower():      # its own word is not said: it comes with the word of its moment
                     op["shabd"] = shabd
                 ops.append(op)
         haath = list(dict.fromkeys(p["sui"] for p in ops if "sui" in p)) or haath      # the hands that this line speaks of; a line that speaks of none has those before it
-        out.append({"n": r["n"], "haath": haath, "pal": ops, "ghol": bool(k.guna and k.kya and re.search(rf"(?<!\w){re.escape(k.kya)}", r["bol"] + r["text"]))})
+        ank = {p["sui"]: p["ank"] for p in ops if "ank" in p}
+        hai = {"nishan": [[v, s] for v, s in k.nishan.items()], "sui": {q: {"v": _saaf(v), **({"ank": ank[q]} if q in ank else {x: y for x, y in (pehle.get("sui") or {}).get(q, {}).items() if x == "ank"})} for q, v in k.haath.items()}}
+        out.append({"n": r["n"], "hai": pehle, "haath": haath, "pal": ops, "ghol": bool(k.guna and k.kya and re.search(rf"(?<!\w){re.escape(k.kya)}", r["bol"] + r["text"]))})
     if sum(any(set(p) - {"shabd", "card"} for p in x["pal"]) for x in out) < max(2, .6 * len(out)):
         return None
     if k.guna and k.guna ** max([p["guna"] for x in out for p in x["pal"] if p.get("guna")] or [1]) > ITNE:
@@ -221,6 +223,9 @@ def for_player(d: dict, sentences: list) -> dict:
     """The line on the film's clock: when each mark comes, a hand goes, a part of it is lit; in the shape a chain's world has for the player ({"g", "film", "jaanch"})."""
     out: dict = {"nishan": [], "sui": {}, "hissa": [], "lehar": [], "guna_kab": [], "card": [], "kaat": []}
     rows, t = [], 0.0
+    pehle = (d["lines"][0].get("hai") if d["lines"] else None) or {}      # what the lines of an earlier shot have left on it
+    out["nishan"] = [{"t": -9.0, "v": v, "likha": s, "jaage": [], "soye": []} for v, s in pehle.get("nishan") or []]
+    out["sui"] = {q: [{"t": -9.0, "a": x["v"], "b": x["v"], **({"ank": x["ank"]} if "ank" in x else {})}] for q, x in (pehle.get("sui") or {}).items()}
     for line, s in zip(d["lines"], sentences):
         long, text = float(s["dur"]), s["text"]
         end = t + long + float(s.get("after") if s.get("after") is not None else 0.45)
@@ -247,6 +252,9 @@ def for_player(d: dict, sentences: list) -> dict:
                 out["hissa"].append({"t": at, "t1": till if galat else round(end + .4, 2), "a": p["hissa"][0], "b": p["hissa"][1], **({"teer": True} if p.get("teer") else {}), **galat})
             if "lehar" in p:
                 same = next((q for q in out["lehar"] if q["v"] == p["lehar"] and q["t1"] >= t - .5 and not q.get("galat") and not galat), None)
+                if same and p.get("akeli"):          # now it is this one alone: the one beside it goes
+                    same["t1"] = at
+                    same = None
                 if same:
                     same["t1"] = round(end + .4, 2)
                 else:
