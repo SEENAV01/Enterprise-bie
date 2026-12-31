@@ -81,7 +81,7 @@ def se_parchi(p: dict) -> dict:
     for name, row in p["jagah"].items():
         here = {t: int(n) if f"{t}@{name}" in fed or f"{t}@{name}" in falls else min(DHER, int(n)) for t, n in (row.get("hai") or {}).items()}
         jagah[name] = {"naam": str(row.get("naam") or name), "hai": here, "seat": {t: int(n) for t, n in (row.get("seat") or {}).items()}, "chhota": bool(row.get("chhota")), "dikhe": bool(row.get("kahan") or row.get("roop") or row.get("paas")),
-                       "bhare": {t: (max(2, round(0.4 * n)) if f"{t}@{name}" in falls else n) for t, n in sorted(here.items()) if n and f"{t}@{name}" not in fed}}
+                       "bhare": {} if p.get("gina") else {t: (max(2, round(0.4 * n)) if f"{t}@{name}" in falls else n) for t, n in sorted(here.items()) if n and f"{t}@{name}" not in fed}}       # (in a world laid out to be counted no more comes by itself: ``ghatna_gina``)
     hisse = []
     for n, h in enumerate(p["hisse"], 1):
         row = {"id": f"f{n}", "naam": str(h["naam"]), "leta": _keys(h.get("leta")), "deta": _keys(h.get("deta"))}

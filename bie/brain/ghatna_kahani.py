@@ -85,8 +85,9 @@ ENERGY = re.compile(r"\b(?:energy|urja|potential|voltage|keemat|qeemat|dabav|pre
 JOSH = re.compile(r"\b(?:excit\w*|uttejit|josh\w*|energy (?:le|li|pa|pee)\w*)\b")
 
 
-def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
-    """The asks with what only a told world can answer: light that falls from a word on ("roshni"), a seat's thing that light excites ("josh"), and what is read off the slip's scale ("star")."""
+def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: bool = False) -> list:
+    """The asks with what only a told world can answer: light that falls from a word on ("roshni"), a seat's thing that light excites ("josh"), and what is read off the slip's scale ("star"). ``khud``: the world runs by itself
+    (``laayak``) and is only looked at: there a way is found as it was gone, and no turn is asked for in its place (the tally of ``ginti_film`` ran a push ahead of the voice, 31 December 2026)."""
     how, light, out = dhang(p, model), ujala(p), []
     lit = {h["id"]: [k for k in h["leta"] if _todo(k)[0] in light] for h in model["hisse"] if how[h["id"]] == "ujala"}
     khol = lambda ids: list(dict.fromkeys(q for i in ids or [] for q in naam.samooh.get(i, [i])))
@@ -95,7 +96,12 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
     khuli, jagah_ka = None, {f: "@" + _todo(next(k for k in next(h for h in model["hisse"] if h["id"] == f)["leta"] if _todo(k)[0] not in light))[1] for f in lit}      # khuli: the line that looked at the scale last
     called = {k: set(_shabd(p["jagah"][k].get("naam") if k in p["jagah"] else k)) for k in levels}
     shut = list(shut or [])
-    for ask in asks:
+
+    def gina(f: str, i: int, dekho: list) -> dict | None:            # in a world laid out to be counted each part has one turn: of all the lines that tell of it the first sees it take, the next what it makes of that, any other looks back at it
+        if not p.get("gina") or any(q.get("badal") == f and q["kya"] == "haal" for q in out):
+            return {"kya": "dekho", "dekho": dekho} if p.get("gina") else None
+        return {"kya": "haal", "haal": "liya", "liya": f, "dekho": dekho} if not any(q.get("liya") == f for q in out) and any(q.get("badal") == f for q in asks[i + 1:]) else None
+    for i_, ask in enumerate(asks):
         group = [i for i in ask.get("dekho") or [] if i in naam.samooh]
         ask = {**ask, "dekho": khol(ask.get("dekho")), **({"samooh": group} if group else {}), **({"ghera": khol(ask["ghera"])} if ask.get("ghera") else {})}
         said, see = _aam(ask.get("shabd")), _aam(f"{ask.get('dikhe') or ''}")
@@ -110,13 +116,16 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=()) -> list:
         if gate:                                                     # it comes as far as the one that is shut, and no farther
             ask.update({"kya": "atka", "hissa": gate[0], "key": gate[1], "dekho": [gate[0], "@" + _todo(gate[1])[1]]})
             ask.pop("kami", None)
-        elif ask["kya"] == "safar" and (f := next(iter(ask.get("tak") or []), "")) and ask["tak"] == [f] and how.get(f) == "" and (door := {"@" + _todo(k)[1] for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] == ask["cheez"]}) and door <= set(ask.get("se") or door):      # "CO₂ comes from the air to the enzyme", and the enzyme takes it out of the air itself: it has come when that one has had its turn with it
+        elif not khud and ask["kya"] == "safar" and (f := next(iter(ask.get("tak") or []), "")) and ask["tak"] == [f] and how.get(f) == "" and (door := {"@" + _todo(k)[1] for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] == ask["cheez"]}) and door <= set(ask.get("se") or door):      # "CO₂ comes from the air to the enzyme", and the enzyme takes it out of the air itself: it has come when that one has had its turn with it
             twice = any(q["n"] == ask["n"] and q.get("badal") == f for q in out)
-            ask.update({"kya": "dekho", "dekho": [f]} if twice else {"kya": "haal", "haal": "badal", "badal": f, "dekho": sorted({f, *door})})
+            ask.update({"kya": "dekho", "dekho": [f]} if twice else gina(f, i_, sorted({f, *door})) or {"kya": "haal", "haal": "badal", "badal": f, "dekho": sorted({f, *door})})
             ask.pop("kami", None)
-        elif ask["kya"] == "safar" and ask.get("se") and ask.get("tak") and not any(_todo(k)[0] == ask["cheez"] for h in model["hisse"] for k in h["deta"]) and len(way := raah_tak(model, ask["cheez"], ask["se"], ask["tak"])) > 2:      # "from the carbon of CO₂ the round makes sugar": it never comes there as itself; the ring goes the way on which it becomes the other
+        elif not khud and ask["kya"] == "safar" and ask.get("se") and ask.get("tak") and not any(_todo(k)[0] == ask["cheez"] for h in model["hisse"] for k in h["deta"]) and len(way := raah_tak(model, ask["cheez"], ask["se"], ask["tak"])) > 2:      # "from the carbon of CO₂ the round makes sugar": it never comes there as itself; the ring goes the way on which it becomes the other
             ask.update({"kya": "dekho", "raah": way, "dekho": sorted({f"@{_todo(x)[1]}" if "@" in x else x for x in (way[0], way[-1])})})
             ask.pop("kami", None)
+        elif ask["kya"] == "haal" and ask.get("badal") and (ab_ := gina(ask["badal"], i_, ask["dekho"])):
+            ask.pop("badal")
+            ask.update(ab_)
         elif ask["kya"] == "haal" and ask.get("badal") and any(q["n"] == ask["n"] and q.get("badal") == ask["badal"] for q in out):      # "for every CO₂ one RuBP is used up": one and the same turn
             ask.update({"kya": "dekho", "dekho": [ask["badal"]]})
         elif ask["kya"] == "haal" and shut and "?" in lines[ask["n"]]["bol"]:      # what is asked is not shown
@@ -403,6 +412,8 @@ class Kahani:
         """What must be so for an ask to be met: (a test of a state, was it so already by what was seen, may it be one step on inside where it is)."""
         if ask["kya"] in ("josh", "urja", "chale"):
             return (lambda s: ask["hissa"] in s.haath), ask["hissa"] in h.haath, False
+        if ask["kya"] == "haal" and ask.get("liya"):                 # it has them in hand
+            return (lambda s: ask["liya"] in s.haath), ask["liya"] in h.haath, False
         if ask["kya"] == "haal" and ask.get("badal"):
             f = ask["badal"]                                         # it has given what it made: a turn of its own, and not of another ("one RuBP is used up" was met by the enzyme after it, which had just made something too: 31 December 2026)
             diya = lambda s: sum(x == f and y[0] == "@" for r in s.raah.values() for x, y in zip(r, r[1:]))

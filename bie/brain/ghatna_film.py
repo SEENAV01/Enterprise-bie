@@ -26,6 +26,7 @@ from pathlib import Path
 
 from . import aksar, anu_ginti, ginti_film
 from . import ghatna_khel as gk
+from .bole_ginti import WORDS
 from .saancha import ghatna
 from .sawaal import _plain
 
@@ -45,7 +46,7 @@ WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
 YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
 SAB = {"chakkar", "cycle"}                      # the whole round ("Chakkar ka teer"): not a thing of the world, but all of it
-KHARCH = re.compile(r"\bkharch\w*|\bistemal\b|\blag (?:jaa?\w*|ga\w*)|\bkhap\w*|\bkam ho\w*")      # it is used up: somebody has taken it
+KHARCH = re.compile(r"\bkharch\w*|\bnahi (?:reh|bach)\w*|\bistemal\b|\blag (?:jaa?\w*|ga\w*)|\bkhap\w*|\bkam ho\w*")      # it is used up: somebody has taken it
 NA = re.compile(r"\b(?:na|nahi)\s+(?:ban|ho)\w*")      # "RuBP dobara na bane": who makes it is shut
 
 
@@ -101,6 +102,12 @@ class Naam:
         """Is it the thing itself, and not only something of it ("PS II wala acceptor" is not PS II)?"""
         q = shabd(name or "")
         return bool(q) and (self.seekha.get(tuple(q)) is not None or any(q[-1] in n for _, n in self.rows))
+
+    def cheez(self, name: str | None) -> str:
+        """The one thing of the chain that a name means: its own, or what alone lies in the place of that name ("chhe PGA": of the 3-PGA in its tray); "" when it is none, or more than one."""
+        ids = self.kaun(name)
+        things = {q[1:] for q in ids if q[0] == "="} or {t for q in ids if q[0] == "@" for hai in [self.p["jagah"][q[1:]].get("hai") or {}] if len(hai) == 1 for t in hai}
+        return things.pop() if len(things) == 1 else ""
 
     def seekho(self, name: str, id_: str) -> None:
         self.seekha[tuple(shabd(name))] = id_
@@ -215,6 +222,9 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 continue
             out.append({**row, "kya": "haal", "haal": "ruka", "sab": True, "dekho": []} if RUKA.search(see) else {**row, "kya": "dekho", "chale": True, "dekho": []})
             continue
+        if not what and pal["kriya"] in ("tootna", "roop badalna", "judna") and (who := _banata(model, naam, pal)):      # "the molecule of six breaks: two PGA": the world does not hold it, for it is there only in the hands of the part that makes the PGA
+            out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
+            continue
         if not what:
             out.append({**row, "kya": "nahi" if not (se | tak) else "dekho", "dekho": look, "kami": f"{pal.get('cheez')} is nothing of this world"})
         elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] in "@&"}):
@@ -244,6 +254,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             out.append({**row, "kya": "safar", "cheez": min(things)[1:], "se": sorted(a), "tak": sorted(b), "kai": kai, "same": same, "dekho": sorted(a | b), **({"kami": f"{adha[0]} is nothing of this world"} if adha else {})})
         elif pal["kriya"] in ("roop badalna", "judna", "tootna") and (who := _banane_wala(model, things, {i for i in tak if i[0] == "="} | {i for i in naam.kaun(pal.get("dikhe")) if i[0] == "="})):      # one becomes another: the turn of the part that does it is seen
             out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
+        elif pal["kriya"] == "judna" and len(things) == 1 and (who := _jodne_wala(model, min(things), {i for n in (pal.get("tak"), pal.get("dikhe")) for i in _cheezein(naam, n)})):      # "CO₂ joins the RuBP": two that one part takes come together in its hands
+            out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
         elif pal["kriya"] == "mitna" and {i for i in what if i[0] == "@"} and KHAALI.search(_plain(pal.get("cheez"))):      # "the empty place goes out": it is filled
             key = min(i for i in what if i[0] == "@")
             out.append({**row, "kya": "haal", "key": f"{seats[key]}@{key[1:]}", "haal": "bhara", "dekho": [key]})
@@ -270,6 +282,30 @@ def _banane_wala(model: dict, se: set, ko: set) -> str | None:
     kind = lambda keys: {"=" + ghatna._todo(k)[0] for k in keys}
     who = [h["id"] for h in model["hisse"] if kind(h["leta"]) & se and kind(h["deta"]) & (ko - se)]
     return who[0] if len(who) == 1 else None
+
+
+def _cheezein(naam: Naam, text) -> set:
+    """Every thing of the world that a few words speak of."""
+    words = [w for w in _plain(text).split() if w not in CHHOTE]
+    return {i for i, n in naam.rows if i[0] == "=" and any(words[j:j + len(n)] == n for j in range(len(words)))}
+
+
+def _banata(model: dict, naam: Naam, pal: dict) -> str | None:
+    """The one part that makes the one thing which the word of a moment names ("do PGA"), or how far it goes."""
+    for said in (pal.get("tak"), pal.get("shabd")):
+        words = [w for w in _plain(said).split() if w not in WORDS and not w.isdigit()] if said else []
+        thing = next((t for k in (3, 2, 1) for a in range(len(words) - k + 1) if naam.apna(n := " ".join(words[a:a + k])) and (t := naam.cheez(n))), "")
+        who = [h["id"] for h in model["hisse"] if thing in {ghatna._todo(k)[0] for k in h["deta"]} and thing not in {ghatna._todo(k)[0] for k in h["leta"]}]
+        if thing and len(who) == 1:
+            return who[0]
+    return None
+
+
+def _jodne_wala(model: dict, one: str, others: set) -> str | None:
+    """The one part that takes both of two things that a line joins, and gives neither."""
+    kind = lambda keys: {"=" + ghatna._todo(k)[0] for k in keys}
+    who = {h["id"] for h in model["hisse"] for other in others - {one} if {one, other} <= kind(h["leta"]) and not {one, other} & kind(h["deta"])}
+    return who.pop() if len(who) == 1 else None
 
 
 # ---- the diary, asked ------------------------------------------------------------------------------------------------
@@ -512,7 +548,7 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
         else:
             parts[-1].append(i)
     from . import ghatna_kahani
-    asks = ghatna_kahani.bolo(p, model, naam, asks, lines, band)
+    asks = ghatna_kahani.bolo(p, model, naam, asks, lines, band, bool(ghatna_kahani.laayak(p, model, asks, bool(band))))
     if not ghatna_kahani.laayak(p, model, asks, bool(band)):                     # the world does what the voice tells, when it tells it (30 December 2026)
         k = ghatna_kahani.Kahani(p, model, asks, when, lines, naam.samooh, pehle)
         return ghatna_kahani.film_ka(k, p, model, known)
@@ -615,7 +651,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         elif ask["kya"] == "kholo":
             shut = None
         marks += [[f, "band", *(("band" if j == len(shut) // 2 else "",) if len(shut) > 1 else ())] for j, f in enumerate(shut or [])]      # several shut under one name: that name stands over them, and "band" once
-        if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal"):
+        if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal") and not ask.get("liya"):
             marks += [[f, "ruka"] for f in _andar(model) if f not in (shut or [])] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
