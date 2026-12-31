@@ -84,6 +84,41 @@ def disha(film: dict, maps: dict) -> list:
     return out
 
 
+SEEDHA = re.compile(rf"(?i)^\W*(?:(?:ab|chalo|phir|aur|dekho)\W+)*(?P<w>{UP}|{DOWN}|{LEFT}|{RIGHT})\b(?:\W+(?:dekho|wal[aei]|k[aei]|se|taraf|or|dabb[ae]|teer|khaan[ae]|hissa|yeh))*\W+(?P<a>.{{2,60}}?)\s+(?:hai|hain|se|tak|par|jaa\w*|dikh\w*)\b")      # "Upar ka dabba Ribulose-1,5-bisphosphate hai"
+KINARA = 9.0                      # so far from the middle, in percent of the picture, and a thing is on a side
+
+
+def disha_duniya(film: dict) -> list:
+    """The same on a chain's living world: a line that begins with a side ("Upar dekho, yeh Atmosphere hai") and a picture that has the thing on the other half (film d of 11.7.2: the "upper box" lay at the lower left)."""
+    from . import ghatna_film, ghatna_khel
+    from .saancha import ghatna
+    out = []
+    for shot in film.get("shots") or []:
+        g = shot.get("ghatna") or {}
+        world, slip = g.get("world") or {}, g.get("parchi") or {}
+        if not world.get("at") or not slip.get("hisse"):
+            continue
+        naam = None
+        for k, s in enumerate(shot.get("sentences") or [], 1):
+            m = SEEDHA.search(str(s.get("roman") or ""))
+            if not m:
+                continue
+            if naam is None:
+                p = ghatna_khel.ek_ling(slip)
+                model = ghatna.se_parchi(p)
+                naam = ghatna_film.Naam(p, model)
+                for said, i in (g.get("seekha") or {}).items():
+                    naam.seekho(said, i)
+                kahan = {**{h["id"]: str(r.get("kahan") or "") for h, r in zip(model["hisse"], slip["hisse"])}, **{"@" + n: str(r.get("kahan") or "") for n, r in slip["jagah"].items()}}
+                ghar = {"=" + c: "@" + n for n, r in slip["jagah"].items() for c in (r.get("hai") or {}) if sum(c in (q.get("hai") or {}) for q in slip["jagah"].values()) == 1}      # a thing that lies in one place only is where that is
+            i = next((q for q in (ghar.get(j, j) for j in sorted(naam.kaun(m["a"]))) if q in kahan), None)
+            pt = world["at"].get(kahan.get(i) or "")
+            axis, sign = SIDE[_side(m["w"])]
+            if _point(pt) and ((d := (pt[axis] - 50) * sign) < -KINARA or d < KINARA and abs(pt[1 - axis] - 50) > 3 * KINARA):      # on the other half; or in the middle of that way, and far out on the other one
+                out.append(f"{shot.get('id')} sentence {k}: the line says {m['w']} of {m['a']}, and it lies elsewhere in the picture ({pt[0]:.0f} across, {pt[1]:.0f} down)")
+    return out
+
+
 COLOUR = {**rang_kunji.HINGLISH, "laal": "red", "hare": "green", "peele": "yellow", "neele": "blue", "kaale": "black", "narangi": "orange",
           "sunehri": "gold", "sunahri": "gold", "sunehre": "gold", "gulaabi": "pink", "neeli": "blue", "peeli": "yellow", "kaali": "black"}
 SHADE = {"gehra", "halka", "phika", "gehre", "halke", "gehri", "halki"}
@@ -149,4 +184,4 @@ def raftaar(film: dict) -> dict:
 
 
 def faults(film: dict, maps: dict, chhaya: dict) -> list:
-    return disha(film, maps) + rang(film, chhaya) + padhna(film)
+    return disha(film, maps) + disha_duniya(film) + rang(film, chhaya) + padhna(film)

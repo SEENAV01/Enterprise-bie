@@ -491,7 +491,6 @@ passed scripts reused, only v9 again. 5.2 minutes, Gemini ₹6.87 (cap ₹50).
 Status: the scripts are IMPLEMENTED BIE output (passed BIE's code checks and its independent checker); nothing is ACCEPTED
 until Navin's teaching-quality verdict.
 
-
 ## Entry 7 · Navin's verdict on the scripts → the teaching soul (Task 045d), 24 October 2026
 
 **Run:** the tissue chapter's finished script step (job 3 and its resumes, `vm-t045c-tissue-lesson-v9-brain-lesson`,
@@ -803,7 +802,6 @@ unmerged; Part C stays stopped.
   lighting and depth, detail, scientific correctness, overall class), saved with its reasons; advice only, Navin's eye decides.
 
 Measured effect: in the one-shot report (look scores per route, render seconds per frame, ₹), then Navin's verdict.
-
 
 ## Entry 14 · Task 046 one-shot test: one shot, two routes, 26 October 2026
 
@@ -2261,7 +2259,6 @@ director run.
   (2 rounds each), physics 157k tokens, chemistry 95k tokens, ₹0. The task044 lane 381 tests and the document
   intelligence suite 96 tests pass.
 
-
 ## Entry · Navin's verdict on the first Photosynthesis films, and living films, 20 November 2026
 
 - **Run:** Navin watched the three VM films of `studio-photosynthesis-films1` (q03, q14, q19) and the biology PYQ re-run
@@ -2398,7 +2395,6 @@ director run.
   (before 8), shot numbers on screen none (before 6 buttons), ₹0 both. The repeated "shown but not spoken" labels are
   the next first-try loss to move from AI to code (for example, the player could speak-check a label against the
   sentence before the maker writes it, or the maker could be shown the rule with the kit tags it uses).
-
 
 ## Entry · the Q14 remake with labels placed by looking, 20 November 2026
 
@@ -2794,7 +2790,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   pages show summary, exercises and checkpoints. IMPLEMENTED (`tests/test_studio_script.py`). Measured after the final
   round, which waits for Navin's teacher videos, their transcripts and his Gemini notes.
 
-
 ## Entry · Four Chapter 11 teachers, studied in full: how the script and naksha teach, 22 November 2026
 
 - **Input (private, never in the repo):** Navin's four YouTube teacher videos of NCERT Chapter 11 (10.5 hours, 1,15,679
@@ -3000,7 +2995,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on the ATP top-view demo picture with six parts: model load 3.7 s, 4.3 s for the picture, all six cut
   (areas 0.3–5.5 %, SAM scores 0.77–0.97); the act engine played four sentences in Chromium without errors. Offline tests
   21 new; every passed film still passes. Quality, first-try pass rate and rounds wait for the first VM run with parts.
-
 
 ## Entry · The first moving-parts runs and the two 11.6.3b films, 23 November 2026
 
@@ -3563,7 +3557,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured before:** no Claude job had run on the VM. **After:** the first copy's test (does it answer from the chat's
   memory; its tokens beside the 320k this chat held), then c3 (11.7.2): BIE's problems, voice measures, minutes, the
   plan usage it took, and Navin's reading beside the gold standard.
-
 
 ## Entry · BIE's packet for the Claude writer, and `--needs`, 27 November 2026
 
@@ -7294,7 +7287,6 @@ Research record (register form, in proportion).
   (Chapter 12, both writers, blind); a test mode that withholds the heading's earlier version is to be built before any
   further rewrite test.
 
-
 ## 20 December 2026: a later heading's terms are judged by the book's own text (PR `writer-check-later-terms`)
 
 - **Problem.** In the Chapter 12 writer test (six jobs, three headings written alone from a blank script), both writers'
@@ -7823,7 +7815,6 @@ verdict on the page "Amino acid ka hissa".
 - **Limits:** one heading, a practice one; no film, game or notes has used this model yet, so it stays IMPLEMENTED with
   one live run.
 
-
 ## 24 December 2026: Physics Chapter 2 begins; two writers on 2.1, blind (research register)
 
 - **Problem:** the first chapter of the chapter-by-chapter way (Navin, 09:57 and 13:57) is Physics, Motion in a Straight
@@ -8017,7 +8008,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on the four films' forms 3, 0, 2 and 1 lines. The larger gap was on the screen, not in the form (parts
   the form moved stood still when their cut failed); that is the 2D stage's work (moving things drawn by code).
 
-
 ## 26 December 2026, night: the photo-look manch (NIYAM PH-3), what each run taught
 
 - **Runs:** picture jobs manch-k6-a, -b, -c, -d (plate and trains), manch-pul-a (bridge span), manch-sadak-a, -b (road,
@@ -8063,7 +8053,6 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on job ph13d's own inputs through BIE's code form: gaps 34 → 1, BIE's film problems 17 → 0; the film
   suites and the passed-output suites pass.
 - **Not proved yet:** the fixed film made again on the VM; Navin's verdict on the manch's look.
-
 
 ## 26 December 2026, morning: BIE's own gati models, and what jobs ph16 and ph17 taught
 
@@ -9322,6 +9311,74 @@ Learned: a sentence that says that something moves must be checked against the p
 - **An empty seat looks empty:** where a seat is one part's own, the moment is taken at which that part holds nothing either; a choice of the parts' times that has such a moment is preferred. Lines 12 to 16 now read as they are said: empty, the electron waiting on the chain, then it comes. BIE's two films: as many whole lines as before (36 of 45, 23 of 32).
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
+
+## 31 December 2026, 17:47 · One skipped test turned a gate red (PR #702)
+
+- **What happened:** the Post-DIR gate of PR #702 ended red with 14,505 tests run, none failed and one skipped ("FAILURES_ERRORS_OR_SKIPS"). The gate allows no skipped test, and the machine has no OpenCV.
+- **Cause:** the new test of `aankh.zameen` (TG-123) was marked to be skipped where OpenCV is missing. The eyes' own tests have another way since September: there they say that nothing is found, and the test holds them to that.
+- **Changed:** the test does so too. Before a push, the changed test files are run here as on that machine (no OpenCV), and a skip now stops the push. The gate ran for an hour to say this; the job's log can be read from the workspace now, and gave the cause in one look.
+
+## 31 December 2026, 17:35 · A blackboard that stayed empty (rules TG-140 to TG-144)
+
+- **Run:** the other four films of 11.7.2 in rehearsal, looked at while the gates of the approved slice ran. None of them is being made; what they showed is general.
+- **Taught:** Calvin stood before an empty blackboard while the voice said that he found the whole way step by step, and the form had asked for just that way on the board. Matter that is said to come from CO₂ was a thing that lay still. What reduction gives back went nowhere, because the form called its goal "outside" and no place has that name. A bill was held before the shopkeeper's face.
+- **Changed in BIE:** the board is filled by code from the heading's own chain, in chalk, each name on its own word; a name that the voice has not said yet is left open ("· · ·"). The ring now goes back along the way that a thing has come. "Outside" is where this world puts what a part gives. A paper finds a side without a face. All of it is tested on our own grain chain, a village teacher's board and a money-box.
+- **Measured (still lines of 3.5 s and more):** film a 2 → 1, film d 8 → 7 (its longest, 7.5 s → 4.5 s). No AI, no new picture, ₹0.
+- **And before a picture is drawn (TG-144):** film d says "Upar dekho, yeh Atmosphere hai" and "Upar ka dabba Ribulose-1,5-bisphosphate hai"; in the ring picture the air is on the left and that tray at the lower left. The form had laid the round out just as the script says it, and code turned the ring by its own rule. The form's sides now come first: for the Calvin cycle all six that it gives are met in one turn of the ring. This holds for the next cycle that is drawn; the picture of 11.7.2 stays as it is, and its two lines are a fault that is known (the slice that is being made has none of them).
+- **And what went out two lines ago (TG-137):** "yahi sugar banne ke liye bahar nikalta hai" stood over a triose phosphate that had gone out on "bahar sirf ek", rightly. The ring now goes its last way after it.
+- **Left:** lines that only point at a figure ("Upar ka dabba …") are still.
+
+## 31 December 2026, 17:15 · The film watched without its sound, before it is made (rules TG-130 to TG-139)
+
+- **Run:** film b of 11.7.2 (how RuBisCO takes hold of CO₂, 31 lines), the slice that Navin has given his yes for, rehearsed on the workspace on the real script, the real form and the chain's real picture. Read line by line with one question: does the picture, without the voice, show what this line explains?
+- **Taught:** the pictures were right and large, and nine lines did not show their own point. The enzyme stood there, with its name, from the first line; the script brings it on the twenty-first and names it on the twenty-eighth. Which COOH comes from CO₂ could not be seen on the line that says so. "Khud nahi badalta" was a glow. "O₂ bhi jod sakta hai" was an O₂ standing by. "Carboxyl" was written nowhere on the line that explains the word. "Beech ka padaav" was a place with nothing going through it. And fourteen words that the forms ask for in large ("INTERMEDIATE ude …") were read by nobody.
+- **Changed in BIE:** nine rules, none of which knows this chapter; each is tested on material of our own (a ketone that takes up a gas and falls into two acids; an enzyme "Jodase"; grain, barn and market; a photocell).
+- **Measured:** still lines (3.5 s and more) 5 before, 3 after; lines whose point is not on the picture, by my own reading, 9 before and 1 after ("jise hum pehle mil chuke hain", which looks back and has nothing of its own to show). No AI was asked, ₹0.
+- **And so that no eye is needed for it next time (TG-139):** `bola_hua.py` puts the same question to every line of such a stage and writes what it finds into the film's own report (`bina_awaaz`). On this film before the change it names lines 4, 18, 26, 27 and 30; after it, none. On film c, which nobody has worked on, it finds two that are true: "doosra phosphate ATP hi jodta hai" over a molecule that stays as it is, and an acid end that is spoken of when it is no longer there. False alarms on the 50 lines looked at (films b, c and d of 11.7.2 and one of 11.6.2): none left (three kinds were taken out: "naam todo", "jude hain", "na toote").
+- **Limits:** a rehearsal has a stand-in for the shared places and an even voice; the film itself is read once more when it is made. What O₂ makes of RuBP is not shown, because the line does not say it.
+
+## 31 December 2026, 16:47 · The gate on GitHub was too slow to finish (runner of `scripts/test_enterprise.py`)
+
+- **What happened:** the push of PR #700 to `main` (32a207b7): the job `canonical-regression` of the Post-DIR gate was cut off at its limit of 75 minutes ("The job has exceeded the maximum execution time of 1h15m0s"), in the step "Complete canonical gate". No test had failed; the same content had passed on the PR in 52 minutes, and the other gates of this push passed. The machines differ: over the last thirty runs the same gate took from 43 to 75 minutes.
+- **Cause:** the 268 test files of BIE's own (`tests/test*.py`) ran one after another in one process. They grew with every ability of December (many open a browser) to more than half of the gate, about 35 minutes on the workspace.
+- **Changed:** each of these files runs in a process of its own, several at once (one fewer than the machine has cores, four at most). The sealed families run as before, one after another in one process; what is counted and what a failure does is the same, and a file whose process dies is an error and is not lost (`tests/test_gate_runner.py`). No workflow is changed.
+- **Measured** on the gates of PR #703 against those of PR #701 an hour before: Section 16 combined 48 minutes for 79, Post-DIR 54 for 61. The machines differ from run to run, so these are two readings and no average.
+
+## 31 December 2026, 16:36 · A clear glass over a leaf, and seven labels on no picture (rules TG-128 and TG-129)
+
+- **Run:** film b of 11.7.2, looked at line by line before it is made.
+- **Taught:** two things the form asks for in a painted place were not done, and no check said so. "Magnifier patti par ghoome, andar RuBisCO bhare dikhen": the lens went over the leaf with nothing in it. "label: dharti par sabse zyada protein": BIE read the writer's screen words only where they stood in quotes; the new forms write them after a colon. Over the five films seven lines had lost their words this way ("Chemistry Nobel · 1961", "Stroma", "starch").
+- **Changed in BIE:** `lens_mein` gives the lens what the line says lies inside; `quoted` reads both ways of writing, and leaves out what is an order and no word ("Stroma halka hile").
+- **Tried and left:** Astra's Kaam 36 idea "several answers are right" as a new step in the chain game ("stop one part so that X is no longer made and Y goes on"): run by code on seven worlds of BIE, nearly every such ask has one right part only. It is no step for these worlds; it waits for a game in which the child puts amounts together.
+
+## 31 December 2026, 16:27 · The eye follows the voice on a molecule (rule TG-127)
+
+- **Run:** film b of 11.7.2 (RuBisCO and RuBP seen close, 31 lines) rehearsed on the workspace, twice.
+- **Taught:** its pictures are right and large, and in 11 of its 31 lines the screen stood still for 3.5 s or more: what the form lights comes on one word, and the voice goes on to name other parts of the very molecule that stands there.
+- **Changed in BIE:** `suno` hears in the line itself what stands in the picture: a group by its everyday words, an acid's COOH, a molecule by its name, the enzyme by "enzyme" or a name that ends in -ase ("RuBP carboxylase" is not RuBP). On that word a ring goes out from those atoms. The groups come from the structures, so this holds for every molecule of every chapter.
+- **Measured:** still lines 11 before, 7 after (one more change, the enzyme's own word, was made after that look). The rest are questions and lines about what is not in the picture ("jise hum pehle mil chuke hain").
+
+## 31 December 2026, 16:15 · One colour for one stretch, in the film too (rule TG-125)
+
+- **From:** Astra's Kaam 32 (the red car's page, understood without a word) and the count of 31 December: "the world and the graph in the same colours" was in the new game and not in the film.
+- **Changed in BIE:** `rekha_khel.rang` gives a motion's stretches with their colours: where the thing changes its way of going (steady, faster, slower, standing), from the motion model alone. The film's stage carries them for a thing that is alone; the player draws its way on the road (beside itself on the way back), its x–t and v–t graphs, and the area under v–t in them.
+- **Seen:** in BIE's own model of 2.4 the driver thinks for 0.2 s (blue, 4 m), the brake works for 4 s (orange), the car stands (green, no way at all): what a reaction time costs is seen as a length on the road.
+- **With it (TG-126):** in the rehearsal of film d of 11.7.2 the card "6 × 3-PGA" stood on one of the six. A card now looks at where the things of its line lie when the line ends, and takes the side where it covers least; the same six are all seen in the next rehearsal.
+- **Limits:** a curve given by its points has no stretches and keeps one colour; two things together keep their own colours. Not yet in a film; no AI, no picture asked for, ₹0.
+
+## 31 December 2026, 15:57 · What is counted has to be seen (rehearsals of 11.7.2 on the ring picture, rule TG-124)
+
+- **Run:** the five films of 11.7.2 rehearsed on the workspace on the Calvin cycle's own ring picture (no job, ₹0, stand-in voice). The cycle reads as a cycle; nothing told lies under the line, no word is too small on any of the four screens.
+- **Taught:** "RuBP ke paanch carbon mein CO₂ ka ek carbon juda, kul chhe hue" was told of a molecule of 44 dots in a picture 1280 wide. The world of the counted round has the molecules of the game's world, where forty of each must find room; in the counted round one lies there. And where a part takes 24 things in one turn (six 3-PGA, six ATP, six NADPH, six H⁺) they stood in one column three wide, one on another.
+- **Changed in BIE:** `ghatna_khel.ginti_ka_naap` lays the counted world out at the largest of five measures at which every place gives each thing its room and every part holds what it takes; `jaal` lays what is in a part's hands in rows over the whole part. All things grow by the one measure, so a small molecule stays smaller than a big one. Games and films whose world is not a counted one are as they were.
+- **Measured:** film a: 2.2 times as large (the smallest thing told of in its first line: 84 dots on a screen 1280 wide, before 44), its lines with a still screen of 3.5 s or more stay at 2 of 42. Film d: the measure stays 1, since the 24 molecules of the reduction would not fit larger; in the part they now lie side by side. Not yet in a film.
+
+## 31 December 2026, 15:39 · A right picture refused: the ground lies in pieces (job bi7-g, rule TG-123)
+
+- **Run:** job bi7-g (stage tasveer, Codex, 5.8 minutes, ₹0): the Calvin cycle's living world ordered with code's own ring (TG-114). It came right at the first drawing: RuBP's station, RuBisCO, 3-PGA's tray, the two reduction enzymes, triose phosphate's tray and the five regeneration enzymes stand edge to edge in a ring, the thylakoid in the middle touches both that need it, the air comes in on the left, the door leads out on the right. The one place picture that was wrong before is right.
+- **Taught:** BIE drew it twice more and then refused it, because "Regeneration ke enzyme does not touch Stroma ka ras". The stroma lies all round; the ring cuts it into an upper and a lower arc; the eyes grow a field from the one point that was named, and had only the upper. An hour of work and two drawings had gone the same way before (bi7-e, bi7-f had other faults as well).
+- **Changed in BIE:** the slip knows which place is the ground (`gol_jamaav`); the eyes look for its other pieces by its own colour, against the bodies that stand in it (`aankh.zameen`); a place may lie in pieces (`Jagah.aur`); what a part takes from the ground lies beside that part, by who takes it in the run (`ghatna_khel._zameen_par`): water for RuBisCO lies by RuBisCO, water for the regeneration enzymes at their feet. Before, all the water lay in the upper arc, and it would have crossed the ring.
+- **Measured:** the same picture, the same slip: refused before, passes now, no drawing asked for. The laying out takes as long as before (3.8 s). A dairy of our own, whose floor lies in two pieces, is the test.
 
 ## 31 December 2026, 15:25 · The child draws the graph, and the thing goes as he drew it (`rekha_khel`, rules TG-121 and TG-122)
 

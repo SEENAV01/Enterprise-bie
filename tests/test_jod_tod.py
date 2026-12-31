@@ -104,7 +104,7 @@ class WhatTheLinesTell(unittest.TestCase):
         self.assertEqual((self.steps, self.enz), ([{"poora": "Lactose", "hisse": ["Galactose", "Galactose"], "kya": ["tod"]}], {"naam": "Lactase", "rang": "baingani"}))
 
     def test_each_thing_happens_on_the_line_that_says_so_and_on_no_other(self):
-        self.assertEqual({n: [c["kya"] for c in r["chaal"]] for n, r in self.rows.items()}, {1: ["aana"], 2: [], 3: ["tod"], 4: [], 5: [], 6: []})
+        self.assertEqual({n: [c["kya"] for c in r["chaal"]] for n, r in self.rows.items()}, {1: ["aana"], 2: [], 3: ["tod"], 4: [], 5: [], 6: ["badlo", "tod"]})      # "waisa ka waisa": it does it once more
 
     def test_what_is_lit(self):
         self.assertEqual(self.rows[4]["pal"][0]["carbon"], [0, 1])
@@ -141,6 +141,96 @@ class WhatTheLinesTell(unittest.TestCase):
         steps = [{"poora": "Lactose", "hisse": ["Galactose", "Galactose"], "kya": ["jod"]}]
         got = jt.Kahani([line(1, "Jeb mein O₂ bhi aa sakti hai.", ("O₂ bhi", "O₂", "aana-jaana", "Galactose ki jagah O₂ jeb mein"))], self.naam, steps, self.enz)
         self.assertEqual(([a["naam"] for a in got.scenes[got.rows[0]["tak"]]["anu"]].count("O₂"), got.rows[0]["chaal"][0]["kya"]), (1, "aana"))
+
+
+@unittest.skipUnless(RD, "needs RDKit")
+class WhereItIsFromAndWhoDoesIt(unittest.TestCase):
+    """The film of 11.7.2 b, watched without its sound on 31 December 2026: an enzyme stood behind twenty lines that knew none, which COOH had come with the gas was not to be seen, "khud nahi badalta" and "O₂ bhi jod sakta hai" were a picture that stood still. Told here on
+    an acid that is no plant's: a gas goes on to a ketone, and what it makes falls into two."""
+    KOSH = [{"naam": "Keto sharkara", "smiles": "OCC(=O)C(O)CO"}, {"naam": "CO₂", "smiles": "O=C=O"}, {"naam": "Naya acid", "smiles": "OCC(O)(C(=O)O)C(=O)CO"}, {"naam": "Glyceric acid", "smiles": "OCC(O)C(=O)O"}, {"naam": "Glycolic acid", "smiles": "OCC(=O)O"},
+            {"naam": "O₂", "smiles": "O=O"}, {"naam": "Jodase", "asli_shakal": "ek protein", "rang": "neela"}]
+    JEB = {"naam": "Jodase paas se", "scale": "anu", "jagahen": ["Jodase ki jeb", "ghol"]}
+    JOD, TOD = {"pehle": {"Keto sharkara": 1, "CO₂": 1}, "baad": {"Naya acid": 1}}, {"pehle": {"Naya acid": 1}, "baad": {"Glyceric acid": 1, "Glycolic acid": 1}}
+    ROWS = [{**r, "row": {**r["row"], "duniya": "Jodase paas se"}} for r in (
+            line(1, "Keto sharkara aur CO₂ judte hain.", ("judte", "CO₂", "judna", "CO₂ Keto sharkara se jude"), hisaab=JOD),
+            line(2, "Aise baandh dena hi pakad hai.", ("pakad", "CO₂", "dikhna", "card: pakad")),
+            line(3, "Phir woh toot jaata hai.", ("toot", "Naya acid", "tootna", "do hisse"), hisaab=TOD),
+            line(4, "Ek ka COOH naye CO₂ se aata hai; doosre ka COOH Keto sharkara ke apne carbon se banta hai.", ("Ek ka COOH", "CO₂", "chamakna", "CO₂ wala chamke"), ("Keto sharkara ke", "Keto sharkara", "judna", "doosra")),
+            line(5, "Yeh kaam ek enzyme karta hai.", ("enzyme", "Jodase", "dikhna", "enzyme aaye")),
+            line(6, "Enzyme khud nahi badalta.", ("Enzyme", "Jodase", "dikhna", "bade shabd: ENZYME")),
+            line(7, "Iska naam jodase hai.", ("jodase", "Jodase", "dikhna", "Jodase")),
+            line(8, "Jodase wahan O₂ bhi jod sakta hai.", ("O₂ bhi", "O₂", "aana-jaana", "O₂ CO₂ ki jagah")),
+            line(9, "O₂ jodne ka bhi ek naam hai.", ("ek naam", "O₂", "dikhna", "bade shabd: OXYGENATION")),
+            line(10, "Isliye poora naam carboxylase-oxygenase hai.", ("carboxylase-oxygenase", "Jodase", "dikhna", "label: carboxylase-oxygenase")))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = [{"roman": r["bol"]} for r in cls.ROWS]
+        cls.d = jt.banao(cls.JEB, {"vastu_kosh": cls.KOSH, "lines": [r["row"] for r in cls.ROWS]}, cls.lines, {r["n"]: r["pal"] for r in cls.ROWS})
+        cls.rows = {r["n"]: r for r in cls.d["lines"]}
+        cls.kya = {n: [c["kya"] for c in r["chaal"]] for n, r in cls.rows.items()}
+        cls.at = lambda self, k: self.d["scenes"][k]
+
+    def test_the_one_that_came_is_followed_through_all_that_becomes_of_it(self):
+        whole, parts = (self.at(self.rows[n]["tak"]) for n in (1, 3))
+        self.assertEqual((sorted(whole["at"][k][0] for k in whole["naye"]), sorted(whole["naye"])), (["C", "O", "O"], sorted(parts["naye"])))
+        self.assertEqual(sum(bool(set(a["ids"]) & set(parts["naye"])) for a in parts["anu"]), 1)       # it is in one of the two
+        two = jt.Kahani(DOODH, am.Naam(KOSH, KIT), jt.kadam([r["row"] for r in DOODH], am.Naam(KOSH, KIT)), None)
+        self.assertFalse(any(s["naye"] for s in two.scenes))                                          # two alike: neither came to the other
+
+    def test_where_each_group_is_from_is_said_on_its_own_word(self):
+        self.assertEqual(self.kya[4], ["badlo", "jod", "tod"])
+        self.assertEqual([[s[0] for s in p["samooh"]] for p in self.rows[4]["pal"]], [["COOH ← CO₂"], ["COOH ← Keto sharkara"]])
+        a, b = (set(p["samooh"][0][1]) for p in self.rows[4]["pal"])
+        self.assertTrue(a & set(self.at(self.rows[4]["tak"])["naye"]) and not b & set(self.at(self.rows[4]["tak"])["naye"]))
+        bol = self.lines[3]["roman"].lower()
+        self.assertEqual([bol.find(p["shabd"].lower()) for p in self.rows[4]["pal"]], [bol.index("cooh"), bol.index("doosre ka cooh")])
+
+    def test_a_line_that_names_what_happened_shows_it_again(self):
+        self.assertEqual((self.kya[2], self.rows[2]["pal"][-1]["shabd"]), (["badlo", "jod"], "baandh"))
+
+    def test_an_enzyme_does_its_work_once_more(self):
+        self.assertEqual((self.kya[5], self.kya[6]), ([], ["badlo", "jod", "tod"]))
+
+    def test_another_joins_in_its_place_and_nothing_is_said_of_what_comes_of_it(self):
+        self.assertEqual((self.kya[8], self.kya[9], self.kya[10]), (["badlo", "jod"], ["badlo", "jod"], ["badlo", "jod", "badlo", "jod"]))
+        one, whole = self.at(self.rows[8]["tak"]), self.at(self.rows[1]["tak"])
+        self.assertEqual((self.d["naam"][one["anu"][0]["naam"]], [one["at"][k][0] for k in one["naye"]]), ("Keto sharkara + O₂", ["O", "O"]))
+        pul = [b for b in one["anu"][0]["bandh"] if (b[0] in one["naye"]) != (b[1] in one["naye"])]
+        self.assertEqual(len(pul), 1)
+        old = [b for b in whole["anu"][0]["bandh"] if (b[0] in whole["naye"]) != (b[1] in whole["naye"])]
+        self.assertEqual({k for k in pul[0][:2] if k not in one["naye"]}, {k for k in old[0][:2] if k not in whole["naye"]})      # it hangs on the same atom
+
+    def test_the_enzyme_comes_with_its_word_and_its_name_with_the_name(self):
+        self.assertEqual((self.d["enz"]["aaye"], self.d["enz"]["naam_kab"]), ([5, "enzyme"], [7, "jodase"]))
+        got = jt.for_player(self.d, [{"dur": 5.0, "after": .5, "text": r["bol"]} for r in self.ROWS])["g"]["jod"]
+        t0 = {r["n"]: r["t0"] for r in got["rows"]}
+        self.assertTrue(t0[5] < got["enz"]["se"] < t0[6] and t0[7] < got["enz"]["naam_se"] < t0[8], (got["enz"]["se"], got["enz"]["naam_se"], t0))
+        known = jt._pehchaan({"naam": "Jodase", "rang": ""}, [{"roman": "Do molecule judte hain."}])
+        self.assertEqual((known["aaye"], known["naam_kab"]), (None, None))                            # one that this film never names is there, with its name, from the start
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_on_the_stage_nobody_is_there_before_the_voice_brings_him(self):
+        g = jt.for_player(self.d, [{"dur": 5.0, "after": .5, "text": r["bol"]} for r in self.ROWS])["g"]
+        g["jod"]["enz"]["tasveer"] = ""
+        read = "".join((ROOT / f"bie/brain/khel/{n}.js").read_text(encoding="utf-8") for n in ("ghatna_anu", "ghatna_jodtod"))
+        script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; {read}
+const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
+const g = {json.dumps(g)}, F = window.JODTOD_FILM(g, {{}}, {{kit: {{}}}}), out = [];
+for (const n of [1, 5, 7, 10]) {{ const f = g.jod.rows[n - 1].t1 - .15; F.paint(c, 1280, 720, 1, f, f, 576); out.push([F.pal(f).enz, F.likhe().map(l => l[0])]); }}
+console.log(JSON.stringify(out));"""
+        done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[-1500:])
+        ek, paanch, saat, das = json.loads(done.stdout)
+        self.assertEqual((ek[0], paanch[0], saat[0]), (0, 1, 1))
+        self.assertFalse({"Enzyme", "Jodase"} & set(ek[1]))
+        self.assertTrue("Enzyme" in paanch[1] and "Jodase" not in paanch[1] and "Jodase" in saat[1] and "carboxylase-oxygenase" in das[1], (paanch, saat, das))
+
+    def test_a_stage_that_knows_no_enzyme_yet_does_not_name_it_in_the_corner(self):
+        plan = {"khel": [], "nahi": [], "soch": {}, "lines_md": ""}
+        lines = [{**r["row"], "shabd": r["pal"][-1]["shabd"], "kriya": r["pal"][-1]["kriya"], "cheezein": [r["pal"][-1]["cheez"]], "dekhna": ""} for r in self.ROWS]
+        out = ds.on_stage({"duniya": [self.JEB], "vastu_kosh": self.KOSH, "lines": lines}, plan, self.lines)
+        self.assertEqual((plan["nahi"], {r["duniya"] for r in out["lines"]}), ([], {ds.DUNIYA + ds.PAAS_SE}))
 
 
 @unittest.skipUnless(RD, "needs RDKit")
@@ -183,7 +273,7 @@ class InAFilm(unittest.TestCase):
         self.out = ds.on_stage(chhaya, self.plan, self.lines)
 
     def test_its_lines_go_to_the_molecules_and_nobody_is_asked_for_a_picture(self):
-        self.assertEqual([r["duniya"] for r in self.out["lines"]], ["Dhaara: Lactase paas se"] * 6 + ["Dukaan"])
+        self.assertEqual([r["duniya"] for r in self.out["lines"]], ["Dhaara: Molecule paas se"] * 6 + ["Dukaan"])
         k = self.plan["khel"][0]
         self.assertEqual((k["id"], [r["n"] for r in k["jod"]["lines"]], self.plan["nahi"]), ("jod-1", [1, 2, 3, 4, 5, 6], []))
         self.assertIn("no picture is asked for", ds._hukm(k["parchi"]))
@@ -191,7 +281,7 @@ class InAFilm(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_on_the_stage_the_bond_opens_water_comes_and_nothing_else_does(self):
-        film = ds.apply({"shots": [{"id": "S1", "place": "Dhaara: Lactase paas se", "sentences": [{"roman": r["bol"]} for r in DOODH]}]}, self.plan)
+        film = ds.apply({"shots": [{"id": "S1", "place": "Dhaara: Molecule paas se", "sentences": [{"roman": r["bol"]} for r in DOODH]}]}, self.plan)
         got = gf.for_player(film["shots"][0]["ghatna"], [{"dur": 6.0, "after": .4, "text": r["bol"]} for r in DOODH])
         g = got["g"]
         self.assertTrue(g["jod"]["enz"]["tasveer"].startswith("data:image/png"))

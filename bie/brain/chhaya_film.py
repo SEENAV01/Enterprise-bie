@@ -358,10 +358,24 @@ def seconds(line_text: str) -> float:
     return 0.307 * len(re.findall(r"\S+", line_text or "")) + 1.44
 
 
+LIKHO = re.compile(r"(?i)\b(label|bade shabd|card)\s*:\s*(?![\"“”'\s])([^;\"“”']{1,90})")
+KAHO = re.compile(r"(?i)\b(?:chamk|dikh|aay|aaye|rah|jud|ban|ghoom|hil|likh)\w*\s*$")      # "label: Stroma halka hile": what is to be done, and no words to write
+
+
 def quoted(dekhna: str) -> list:
     """The writer's screen words in ``dekhna``, each with the word before it that says what it is (card, bade shabd,
-    label, bubble, teer) or "" when nothing says."""
+    label, bubble, teer) or "" when nothing says. They stand in quotes, or after a colon ("label: dharti par sabse zyada protein; magnifier ..."): of the second kind seven were written for the five films of 11.7.2 and
+    none was on the picture (31 December 2026)."""
     out = []
+    for m in LIKHO.finditer(dekhna or ""):
+        at = m.start(2)
+        for piece in m.group(2).split(","):
+            text = re.sub(r"\s*\(.*$", "", piece).strip(" .")
+            if text and len(text) <= 40 and not KAHO.search(text) and not re.match(r"(?i)(?:phir|aur|jo|jahan)\b", text):
+                out.append({"text": text, "kind": m.group(1).lower(), "at": at, "end": at + len(piece.rstrip()), "khula": True, "before": f"{(dekhna or '')[max(0, m.start() - 48):m.start()]}{m.group(1)} "})
+            else:
+                break                                                # what follows is no more a list of words
+            at += len(piece) + 1
     for m in QUOTED.finditer(dekhna or ""):
         before = (dekhna or "")[max(0, m.start() - 48):m.start()]
         kind = SAYS_WORD.search(before)
@@ -1235,8 +1249,12 @@ class Writer:
             return {"at": {}}
         return w
 
+    chup = False                                                     # while what is looked up is no need of the picture (``label``)
+
     def need(self, what: str, value=True) -> None:
         """What this world's map must give, recorded as the form is written (``needs``)."""
+        if self.chup:
+            return
         want = self.wants.setdefault(self.here, {"names": [], "people": False, "parts": [], "levels": False,
                                                  "air": False, "flow": "", "dive_from": "", "turn_after": ""})
         if isinstance(want[what], list):
@@ -4484,6 +4502,23 @@ class Writer:
             s["sketch"].append(sk(sid, "blob", at[:1], "thought", word))
             self.ghosts[(here, norm(thing))] = sid
 
+    def lens_mein(self, row: dict, world: dict, dek: str) -> dict:
+        """What is seen through the lens when what is looked for lies inside, too small for the picture ("magnifier patti par ghoome, andar RuBisCO bhare dikhen": the lens went over the leaf and was empty): a molecule of BIE's own kit, or a
+        large protein, whose body code makes. Only what the line names and the picture has no place for."""
+        if not re.search(r"\bandar\b", dek):
+            return {}
+        for c in row.get("cheezein") or []:
+            v = self.vastu.get(norm(c)) or {}
+            if norm(c) not in dek or self.find(world, c):
+                continue
+            if actor(c) and v.get("smiles"):
+                return {"anu": actor(c)}
+            if not v.get("smiles") and re.search(r"(?i)\b(?:protein|enzyme|complex)\b", str(v.get("asli_shakal"))):
+                from . import pind
+                rang = next((en for hi, en in RANG if re.search(rf"\b{hi}", str(v.get("rang")).lower())), "purple")
+                return {"tasveer": pind.chitra("jeb" if re.search(r"(?i)\bjeb\b", f"{v.get('asli_shakal')} {v.get('hilte_hisse')}") else "protein", rang if rang in pind.RANG else "purple", str(v.get("naam")), 160)}
+        return {}
+
     def searching(self, s: dict, row: dict, world: dict, word: str) -> None:
         """dhoondhna: a magnifier searches where the dekhna says it goes ("magnifier mez par ghoome"), then rises to
         what is looked for between the faces, never across one (job cf5t's review: the lens sat on the middle
@@ -4505,6 +4540,8 @@ class Writer:
                 x = max(xs, key=lambda v: min([abs(v - f[0]) for f in faces] or [99]))
                 path += [[_clip(x), _clip(sought[1] + 5)], [_clip(sought[0]), _clip(sought[1])]]
         s["sketch"].append(sk(f"lens{row.get('n')}", "lens", path, "ink", word))
+        if got := self.lens_mein(row, world, dek):
+            s["sketch"][-1]["andar"] = got
         years = re.search(r"(\d{4})\D+(\d{4})", str(row.get("dekhna") or ""))
         if years:
             s["words"].append({"text": years.group(1), "do": "count", "on": word, "x": 88, "y": 86,
@@ -5256,6 +5293,12 @@ class Writer:
     def label(self, s: dict, t: str, q: dict, row: dict, world: dict, text: str, k: int, end: int = -1) -> None:
         """A label stands at the thing it names, or at the side the dekhna says ("ek taraf ... doosri taraf ..."); a pair
         ("Zyada" aur "Kam") stands at the two ends of what the line measures or spreads over."""
+        if q.get("khula") and not self.chup:                         # words after a colon are words ("dharti par sabse zyada protein"): the eyes are not sent to look for them, and no picture is ordered anew for them
+            self.chup = True
+            try:
+                return self.label(s, t, q, row, world, text, k, end)
+            finally:
+                self.chup = False
         before = q["before"].lower()
         if not spoken(text, t):
             self.gaps.append(f"line {row.get('n')}: label {t!r} is not said in the line")
@@ -5623,6 +5666,8 @@ class Writer:
             ends = FROM_TO.search(after.group(1)) if after else None
             if ends:
                 said = f"{ends.group(1).strip()} → {ends.group(2).strip()}"
+            elif after and ":" in after.group(0) and len(after.group(1).strip()) <= 28 and not KAHO.search(after.group(1)):      # "soch ka badal: RuBP ?": the thought itself, in a word or two
+                said = after.group(1).strip()
         sid = f"soch{row.get('n')}"
         # the cloud keeps off the picture's cut parts and faint things (job cf5t's review: the cloud's tail sat on the
         # faint molecule): over the head, else to its left, else to its right

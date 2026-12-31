@@ -237,6 +237,67 @@ class ARoundThatGivesSomethingAway(unittest.TestCase):
         self.assertEqual(ghatna.sach(film["runs"]["r0"]), [])
 
 
+class OnItsWay(unittest.TestCase):
+    """"Beech ka padaav, aakhri manzil nahi" stood still over the place itself (11.7.2 b, 31 December 2026): the ring comes to it and goes on. Our own grain, barn and market."""
+    LINES = [line(1, "Yeh khalihan hai.", ("khalihan", "Khalihan", "chamakna", None, None, "khalihan chamke")),
+             line(2, "Khalihan daane ka beech ka padaav hai, aakhri manzil nahi.", ("beech ka padaav", "Khalihan", "chamakna", None, None, "PADAAV ude khalihan par"), ("aakhri manzil nahi", "daana", "bas dikhana", None, None, "daana aage jaaye")),
+             line(3, "Kheti ka daana haat tak jaata hai, aur haat mein yahi daana bikta hai.", ("haat tak", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye"), ("yahi daana", "daana", "chamakna", None, None, "daana chamke")),
+             line(4, "Kya khalihan aakhri manzil hai?", ("aakhri manzil", "Khalihan", "chamakna", None, None, "khalihan chamke"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.model = ghatna.se_parchi(BEEJ)
+        cls.film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, cls.LINES)
+        cls.asks = {n: [a for a in cls.film["asks"] if a["n"] == n - 1] for n in (1, 2, 3, 4)}
+
+    def test_from_the_one_that_makes_it_to_where_nothing_takes_it_farther(self):
+        self.assertEqual(gk_.aage_ka(self.model, ["@khalihan"]), ["f2", "daana@khalihan", "f1", "daana@haat"])
+        self.assertEqual(gk_.aage_ka(self.model, ["@haat"]), [])                             # the last place is on no way onward
+        ring = gk_.aage_ka(ghatna.se_parchi(PARCHI), ["@jaal"])                              # a round has no end: once round, back to it
+        self.assertEqual((ring[0], ring[-1], len(ring)), ("e⁻@jaal", "e⁻@jaal", 7))
+
+    def test_the_line_has_one_ring_for_all_of_it(self):
+        self.assertEqual([a.get("raah") for a in self.asks[2]], [["f2", "daana@khalihan", "f1", "daana@haat"]])
+        rows = gk_.dikhao(self.film["kahani"], self.film)["yaad"]
+        a, b = self.film["kahani"].when[1]
+        self.assertAlmostEqual(rows[0][2] - self.film["kahani"].shuru, a + .3, places=1)      # from the line's first words
+        self.assertTrue(rows[0][3] - self.film["kahani"].shuru <= b + .01)
+        self.assertEqual([a.get("raah") for a in [*self.asks[1], *self.asks[4]]], [None, None])      # a place is only looked at, and what is asked is not shown
+
+    def test_what_has_just_gone_is_spoken_of_once_more(self):
+        self.assertEqual([(a["kya"], a.get("raah")) for a in self.asks[3]], [("safar", None), ("dekho", ["daana@khalihan", "f1", "daana@haat"])])
+        k = self.film["kahani"]
+        since, till = next((r[2] - k.shuru, r[3] - k.shuru) for r in gk_.dikhao(k, self.film)["yaad"] if r[0] == "daana@khalihan")
+        self.assertTrue(k.when[2][0] + .99 <= since <= till - 2.4, (since, till, k.when[2]))      # there is time for it to go all the way before the line ends
+
+
+class WhereItIsFrom(unittest.TestCase):
+    """Film d of 11.7.2, in rehearsal on 31 December 2026: "yeh teen carbon wahi hain jo teen CO₂ lekar aaye the" over a thing that lay still, and "ADP, Pᵢ aur NADP⁺ bahar jaate" that never went, for "bahar" is the name of no place."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [
+            line(1, "Khalihan se daana haat jaata hai.", ("jaata", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye")),
+            line(2, "Dhyan do, haat ka yeh maal wahi hai jo khet se beej lekar aaya tha.", ("wahi hai", "daana", "chamakna", None, None, "daana chamke")),
+            line(3, "Fasal se nikalta maal daane ka hai, aur kuchh nahi.", ("nikalta maal", "daana", "aana-jaana", "Fasal", "bahar ka teer", "daana bahar jaaye"))])
+
+    def test_the_ring_goes_the_whole_way_that_it_has_come(self):
+        self.assertEqual([a["raah"] for a in self.film["asks"] if a.get("raah")], [["beej@khet", "f2", "daana@khalihan", "f1", "daana@haat"]])
+
+    def test_what_has_gone_out_before_is_followed_by_the_ring(self):
+        film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [
+            line(1, "Ek daana khalihan se haat jaata hai.", ("haat jaata", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye")),
+            line(2, "Yeh khalihan ab khaali khaali sa hai, aur gaon chain se hai.", ("khalihan", "Khalihan", "chamakna", None, None, "khalihan chamke")),
+            line(3, "Kisaan ki asli kamaai yahi hai, jo ab haat pahunch chuki hai.", ("asli kamaai", "daana", "aana-jaana", None, "Haat", "daana haat ki or"))])
+        k = film["kahani"]
+        self.assertFalse([g for g in k.ghatna if g["n"] == 2])                         # nothing more goes there for it
+        self.assertEqual([r[4] for r in gk_.yaad(k, film) if len(r) == 5], [["daana@khalihan", "f1", "daana@haat"]])
+
+    def test_what_a_part_gives_goes_out_to_where_this_world_puts_it(self):
+        (i, ask), = [(i, a) for i, a in enumerate(self.film["asks"]) if a["n"] == 2]
+        self.assertEqual((ask["kya"], ask["se"], ask["tak"], ask.get("kami"), self.film["baaki"]), ("safar", ["f2"], ["@khalihan"], None, []))
+        self.assertIn(i, self.film["mila"])
+
+
 class OneEventALine(unittest.TestCase):
     """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
     LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
@@ -612,6 +673,34 @@ class SeenWithTheSoundOff(unittest.TestCase):
         self.assertGreater(gawah["dikha"]["akshar"], 8)
         self.assertEqual([[k[3] for k in gawah[x]["kaun"] if k[0] == "@jaal" and len(k) == 6] for x in ("dikha", "bina")], [[1], [0]])      # its name taken away: the look says so
         self.assertTrue(all(0 <= a < b <= 100 for a, b in zip(gawah["jagah"][:2], gawah["jagah"][2:])), gawah["jagah"])   # where it is, in % of the frame: a phone held upright looks there with its second eye
+
+    def test_a_card_does_not_stand_on_what_its_line_tells_of(self):
+        """Film d of 11.7.2 in rehearsal (31 December 2026): "6 × 3-PGA" stood on one of the six, and on the name of their place. NIYAM TG-126."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        f, n = next((r["a"] + 0.5 * (q["a"] - r["a"]), r["nag"][0]) for r, q in zip(self.film["nazar"], self.film["nazar"][1:]) if r["nag"] and q["a"] - r["a"] > 1)
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(PARCHI, self.film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab = browser.new_page(viewport={"width": 1280, "height": 720})
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            tab.wait_for_function("!!window.FILM")
+            got = tab.evaluate("""async ([f, n]) => { const P = window.PACK, G = window.GHATNA_FILM(P.khel[0], P.film, P); await G.M.taiyaar; const c = document.createElement('canvas').getContext('2d'); for (let i = 0; i < 90; i++) G.paint(c, 1280, 720, 1, f, 3, 560, .08);
+                const at = G.duniya(f), v = G.nazarAb(), b = G.M.nagBox(n, G.kaal(at.r), at.t), px = [640 + (b[0] - v.x) * v.k, 360 + (b[1] - v.y) * v.k, 640 + (b[2] - v.x) * v.k, 360 + (b[3] - v.y) * v.k], w = 2 * Math.abs(640 - (px[0] + px[2]) / 2) + px[2] - px[0] + 20, y = px[1];
+                return {px, w, upar: [G.card('test1', w, y, px[3] - px[1], f), (1280 - w) / 2], door: [G.card('test2', 200, y + 200 < 560 ? y + 200 : y - 200, 40, f), 540]}; }""", [f, n])
+            browser.close()
+        x, mid = got["upar"]
+        cover = lambda x: max(0, min(x + got["w"], got["px"][2]) - max(x, got["px"][0]))
+        self.assertGreater(cover(mid), 40, got)                      # in the middle it would have stood on the electron
+        self.assertEqual(cover(x), 0, got)
+        self.assertEqual(got["door"][0], got["door"][1])             # where it covers nothing it stands in the middle
 
 
 class WordsForAnEyeWithoutEars(unittest.TestCase):

@@ -81,12 +81,19 @@ def _rakba(poly) -> float:
 
 
 class Jagah:
-    """One place of the picture: its point and, when the eyes found it, its outline (in the player's unit)."""
+    """One place of the picture: its point and, when the eyes found it, its outline (in the player's unit). A ground that the bodies in it cut into pieces has the
+    outlines of the others in ``aur``."""
 
-    def __init__(self, naam: str, point, poly=None):
+    def __init__(self, naam: str, point, poly=None, aur=()):
         self.naam, self.x, self.y = naam, float(point[0]), float(point[1]) * UNCHAI / 100
         self.poly = [(float(a), float(b) * UNCHAI / 100) for a, b in poly] if poly and len(poly) > 2 else None
-        self.rakba = _rakba(self.poly) if self.poly else 0.0
+        self.aur = [[(float(a), float(b) * UNCHAI / 100) for a, b in p] for p in aur if len(p) > 2] if self.poly else []
+        self.rakba = sum(map(_rakba, self.sab))
+
+    @property
+    def sab(self) -> list:
+        """The outlines of all its pieces."""
+        return [self.poly, *self.aur] if self.poly else []
 
     def beech(self) -> tuple:
         """Its middle: the point the eyes were given can be at its edge."""
@@ -100,12 +107,12 @@ class Jagah:
         """How far a point is from this place: 0 inside it."""
         if not self.poly:
             return max(0.0, math.hypot(x - self.x, y - self.y) - 1.5)
-        return 0.0 if _andar(self.poly, x, y) else _kinara(self.poly, x, y)
+        return 0.0 if any(_andar(p, x, y) for p in self.sab) else min(_kinara(p, x, y) for p in self.sab)
 
     def paas(self, other: "Jagah") -> float:
         """How far two places are from each other: 0 when they touch or lie in one another."""
-        mine, its = self.poly or [(self.x, self.y)], other.poly or [(other.x, other.y)]
-        return min(min(other.door(*p) for p in _bharo(mine)), min(self.door(*p) for p in _bharo(its)))
+        mine, its = self.sab or [[(self.x, self.y)]], other.sab or [[(other.x, other.y)]]
+        return min(min(other.door(*p) for q in mine for p in _bharo(q)), min(self.door(*p) for q in its for p in _bharo(q)))
 
 
 def _bharo(poly, step: float = 1.5) -> list:
@@ -122,7 +129,7 @@ def _bharo(poly, step: float = 1.5) -> list:
 def jagahen(world: dict) -> dict:
     """The places of a picture's map by name (``at`` and ``areas``, as every BIE world map has them)."""
     areas = world.get("areas") or {}
-    return {n: Jagah(n, p, (areas.get(n) or {}).get("poly")) for n, p in (world.get("at") or {}).items()}
+    return {n: Jagah(n, p, (areas.get(n) or {}).get("poly"), (areas.get(n) or {}).get("aur") or ()) for n, p in (world.get("at") or {}).items()}
 
 
 def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int, bhare: list = (), upar: float = 0.0, khula: float = 3.0) -> list:
@@ -139,14 +146,14 @@ def _khaali(place: Jagah, sab: dict, kitne: int, r: float, near: list, seed: int
         return spots[:kitne]
     inner = [p for p in sab.values() if p.poly and p is not place and 0 < p.rakba < 0.25 * place.rakba]      # the map may name one place twice, the second a little smaller
     dice, spots = random.Random(seed), []
-    xs, ys = [p[0] for p in place.poly], [p[1] for p in place.poly]
+    xs, ys = ([p[i] for q in place.sab for p in q] for i in (0, 1))
     off = r + 0.8
     box = max(min(xs), off), min(max(xs), 100 - off), max(min(ys), off, upar + r if max(ys) > upar + 6 * r else 0.0), min(max(ys), UNCHAI - off)
     clear = lambda x, y: all(math.hypot(x - q[0], y - q[1]) > r + q[2] + 0.2 if len(q) == 3 else math.hypot(max(q[0] - x, 0, x - q[2]), max(q[1] - y, 0, y - q[3])) > r for q in bhare)
     tries = []
     for _ in range(4000):
         x, y = dice.uniform(box[0], box[1]), dice.uniform(box[2], box[3])
-        if _andar(place.poly, x, y) and _kinara(place.poly, x, y) > r * 1.1 and all(p.door(x, y) > r * 1.05 for p in inner) and clear(x, y):
+        if any(_andar(q, x, y) and _kinara(q, x, y) > r * 1.1 for q in place.sab) and all(p.door(x, y) > r * 1.05 for p in inner) and clear(x, y):
             tries.append((x, y))
         if len(tries) >= 900:
             break

@@ -49,6 +49,7 @@ YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
 SAB = {"chakkar", "cycle"}                      # the whole round ("Chakkar ka teer"): not a thing of the world, but all of it
 KHARCH = re.compile(r"\bkharch\w*|\bnahi (?:reh|bach)\w*|\bistemal\b|\blag (?:jaa?\w*|ga\w*)|\bkhap\w*|\bkam ho\w*")      # it is used up: somebody has taken it
+BAHAR = {"bahar", "baahar", "ka", "ki", "ke", "teer", "or", "taraf", "raasta", "raaste", "wala", "wale", "nikalta", "jaata", "door"}      # out of it, and no place by name
 NA = re.compile(r"\b(?:na|nahi)\s+(?:ban|ho)\w*")      # "RuBP dobara na bane": who makes it is shut
 
 
@@ -334,6 +335,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             wahi = WAHI.search(text)
             same = "wahi" if wahi and naam.kaun(wahi[1]) & things else "yeh" if YEH.search(text) else ""
             adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n) and not KHAALI.search(_plain(n))]      # ("where the enzyme should be, and is not": this world has none either, and that is what is said)
+            if adha == [pal.get("tak")] and set(_plain(pal["tak"]).split()) <= BAHAR and (deta := {"@" + ghatna._todo(k)[1] for h in model["hisse"] if h["id"] in a for k in h["deta"] if ghatna._todo(k)[0] == min(things)[1:]}):      # "ADP, Pᵢ and NADP⁺ go out" of the part that gives them: to where this world puts what it gives (NIYAM TG-140)
+                b, adha = deta, []
             if a and pal.get("tak") and not naam.kaun(pal["tak"]) and RUKA.search(see):    # "it goes as far as where the enzyme should be, finds nothing and stops": it stays where it is, and its real way on is not told before its line
                 out.append({**row, "kya": "dekho", "dekho": sorted(a), "ghera": sorted(a)})
                 continue
@@ -766,13 +769,23 @@ def samay(lines: list, sec=None) -> list:
     return out
 
 
+BADE = re.compile(r"^\s*(?:(bade shabd|naam)\s+)?[\"']?([A-Z]{4,}(?:[ -][A-Z]{2,})*)[\"']?(?:\s+(ude|ubhre)\b|(?=\s*[;,]))")      # "INTERMEDIATE ude 3-PGA ke padaav par", "bade shabd DOWNHILL; DOWN = neeche": the word that the form's writer wants seen in large
+
+
+def bade(p: dict) -> dict:
+    """A moment of the form as every stage reads it: the word that is to be seen in large in the one form in which the stages know it ("bade shabd: DOWNHILL; ..."). The writer has three ways of saying so, and two of them were read by nobody (NIYAM TG-136)."""
+    see = str(p.get("dikhe") or "")
+    m = None if re.search(r"(?i)\b(?:label|bade shabd|card)\s*:", see) else BADE.search(see)
+    return {**p, "dikhe": f"bade shabd: {m[2]}; {see}"} if m and (m[1] or m[3]) else p
+
+
 def script(soch: dict, lines_md: str, points) -> list:
     """A run's lines of these teaching points, in the order spoken, each with what is to be seen on which word: from its ``soch.json`` and its ``lines.md``."""
     out = []
     for film, row in (soch.get("films") or {}).items():
         part = re.search(rf"^== {re.escape(film)}\b.*?$(.*?)(?=^== |\Z)", lines_md, re.M | re.S)
         said = {int(m[1]): (m[2], m[3].strip()) for m in re.finditer(r"^(\d+)\. \[(\S+)\] (.*)$", part[1] if part else "", re.M)}
-        out += [{"point": said[x["n"]][0], "n": x["n"], "bol": said[x["n"]][1], "pal": x.get("pal") or []} for x in row.get("lines") or [] if said.get(x["n"], ("",))[0] in points]
+        out += [{"point": said[x["n"]][0], "n": x["n"], "bol": said[x["n"]][1], "pal": [bade(p) for p in x.get("pal") or []]} for x in row.get("lines") or [] if said.get(x["n"], ("",))[0] in points]
     return out
 
 
@@ -999,7 +1012,11 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
     """The game's data with the film's own runs on it: what the stage draws. With its picture, what turns or opens in it does so in the film too (till 30 December 2026 a wheel turned in the game and stood in the film)."""
     game = gk.duniya(p)
     game["runs"] = {k: gk.diary(r) for k, r in film["runs"].items()}
-    game["manch"] = gk.manch(game, world)
+    if p.get("gina"):                                                # few things, to be counted: as large as their places hold them
+        game, there = gk.ginti_ka_naap({**game, "gina": 1}, world)
+    else:
+        there = gk.manch(game, world)
+    game["manch"] = there
     game["manch"].update(gk.hilte(game, game["manch"], world, tasveer))
     if film.get("kahani"):
         from . import ghatna_kahani

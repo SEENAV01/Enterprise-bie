@@ -216,10 +216,10 @@ class InAFilm(unittest.TestCase):
         self.assertLessEqual({"Bachat ke sikke", "Jeb-kharch"}, set(got["apna"]))
         self.assertFalse(set(got["parts"]) & {"Bachat ke sikke", "Jeb-kharch"})
 
-    def khelo(self, rows: list, times: str, world=GULLAK, kosh=KOSH, at=None) -> list:
+    def khelo(self, rows: list, times: str, world=GULLAK, kosh=KOSH, at=None, people=()) -> list:
         """The stage at these seconds: what lies where, what is written, and that the look finds its way about."""
         film = {"shots": [{"id": "S1", "place": world["naam"], "visual": {"type": "cutaway"}, "sentences": [{"roman": r["bol"]} for r in rows]}]}
-        khep.apply(film, {"worlds": {world["naam"]: {"at": at or {"gullak": [20, 60], "mummy ka purse": [70, 60], "dukaan": [90, 40], "mez": [50, 80]}}}}, {"duniya": [world], "vastu_kosh": kosh}, {str(i): r["pal"] for i, r in enumerate(rows, 1)})
+        khep.apply(film, {"worlds": {world["naam"]: {"at": at or {"gullak": [20, 60], "mummy ka purse": [70, 60], "dukaan": [90, 40], "mez": [50, 80]}, "people": list(people)}}}, {"duniya": [world], "vastu_kosh": kosh}, {str(i): r["pal"] for i, r in enumerate(rows, 1)})
         g = gf.for_player(film["shots"][0]["ghatna"], [{"dur": 6.0, "after": .4, "text": r["bol"]} for r in rows])["g"]
         read = "".join((ROOT / f"bie/brain/khel/{n}.js").read_text(encoding="utf-8") for n in ("ghatna_anu", "ghatna_khep"))
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez: () => false}})}}; {read}
@@ -254,6 +254,15 @@ console.log(JSON.stringify(out));"""
         deep = lambda y: max(at for q in self.khelo(rows, "[14]", world, kosh, {"ped": [50, 30], "chatai": [50, y]}) for p, at in q["kahan"] if p == "chatai")
         self.assertLessEqual(deep(76), 82)
         self.assertGreater(deep(50), 53)            # in the open they still lie about their place
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_a_paper_is_held_up_beside_a_face_and_not_before_it(self):
+        """The shop's bill stood over the shopkeeper's face for the whole of a line (11.7.2's film e, line 29)."""
+        rows = [*ROZ, {"n": len(ROZ) + 1, "bol": "Dukaan par bill banta hai, aur mummy use dekhti hain.", "pal": [pal("bill", "Dukaan ka bill", "dikhna", "dukaan par bill", None, None)]}]
+        naam = lambda people: next(l for l in self.khelo(rows, f"[{6.4 * len(ROZ) + 5}]", at={"gullak": [20, 60], "mummy ka purse": [70, 60], "dukaan": [50, 50], "mez": [50, 80]}, people=people)[0]["likha"] if l[0] == "Dukaan ka bill")
+        free, held = naam([]), naam([{"face": [55, 42]}])
+        self.assertTrue(free[1] < .55 * 1280 < free[3])                                  # where it would have been, over that face
+        self.assertFalse(held[1] < .55 * 1280 < held[3], held)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_on_the_stage_a_round_comes_back(self):

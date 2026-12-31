@@ -8,10 +8,42 @@ electrons that go round through the seats of a membrane keep the membrane's own 
 from __future__ import annotations
 
 import math
+import re
 
 KAM, ADHIK = 3, 9                                   # so many parts a ring has: fewer make no ring, more would each be too small to tap
 CX, CY, RX, RY = 50.0, 52.0, 24.0, 32.0             # the oval, in percent of the picture's sides; round it is room for what comes from outside and goes out
 KONE = ((-1, -1, "upper left"), (0, -1, "top"), (1, -1, "upper right"), (-1, 0, "left"), (1, 0, "right"), (-1, 1, "lower left"), (0, 1, "bottom"), (1, 1, "lower right"))
+
+
+TARAF = (("upar", re.compile(r"(?i)(?:^|\s)(?:upar|oopar)\b(?:\s+(?:se|mein|ki taraf))?\s+(.+)")), ("neeche", re.compile(r"(?i)(?:^|\s)(?:neeche|niche)\b(?:\s+(?:se|mein|ki taraf))?\s+(.+)")),
+         ("baayein", re.compile(r"(?i)(?:^|\s)ba+y[ei]+n?\b(?:\s+(?:se|mein|taraf))?\s+(.+)")), ("daayein", re.compile(r"(?i)(?:^|\s)da+y[ei]+n?\b(?:\s+(?:se|mein|taraf))?\s+(.+)")))
+AATA = re.compile(r"(?i)(\S+(?: \S+)?) (?:aane|aata|aati|aaye|ke aane)\b")
+HAI = {"upar": lambda x, y: y < CY - 9, "neeche": lambda x, y: y > CY + 9, "baayein": lambda x, y: x < CX - 7, "daayein": lambda x, y: x > CX + 7}
+
+
+def disha(slip: dict, duniya: list, sikhe: dict | None = None) -> dict:
+    """{a place or a part of the slip, by its own name there: "upar" | "neeche" | "baayein" | "daayein"}: the sides on which the heading's form puts them, from the words in which it lays out its places (``duniya``: [{"cheezon_ki_jagah"}], the chain's own place first,
+    then the figure's board). The script was written to that layout ("Upar ka dabba Ribulose-1,5-bisphosphate hai"), and the ring stood another way round: what was called the upper box lay at the lower left (11.7.2 d, 31 December 2026; NIYAM TG-144)."""
+    from . import ghatna_film, ghatna_khel as gk
+    from .saancha import ghatna
+    p = gk.ek_ling(slip)
+    model = ghatna.se_parchi(p)
+    naam, out = ghatna_film.Naam(p, model), {}
+    for k, i in (sikhe or {}).items():
+        naam.seekho(k, i)
+    apna = {**{h["id"]: str(r["naam"]) for h, r in zip(model["hisse"], slip.get("hisse") or [])}, **{"@" + n: n for n in slip.get("jagah") or {}}}
+    for world in duniya or []:
+        for tukda in re.split(r"[:;,.]|\s+aur\s+", str((world or {}).get("cheezon_ki_jagah") or "")):
+            for side, rx in TARAF:
+                if not (m := rx.search(tukda)):
+                    continue
+                aata = AATA.match(m[1])                  # "upar se CO₂ aane ka raasta": where that thing lies before it comes
+                cheez = {i[1:] for i in naam.kaun(aata[1]) if i[0] == "="} if aata else set()
+                ids = ["@" + ghatna._todo(k)[1] for h in model["hisse"] for k in h["leta"] if ghatna._todo(k)[0] in cheez] if cheez else [i for i in sorted(naam.kaun(m[1])) if i in apna]
+                if ids:
+                    out.setdefault(apna[ids[0]], side)
+                break
+    return out
 
 
 def jamaav(p: dict) -> dict | None:
@@ -62,8 +94,13 @@ def jamaav(p: dict) -> dict | None:
     step = 360 / len(ring)
     turns = [a * 15.0 for a in range(24)]
     angle = lambda x, t: math.radians(t + step * ring.index(x))
-    t = min(turns, key=lambda t: (round(-sum(abs(math.sin(angle(at, t))) for at, _ in chains), 3), round(-sum(aana[at] * math.sin(angle(at, t)) for at, _ in chains), 3)))
-    spot = lambda x, k: (round(CX + k * RX * math.sin(angle(x, t)), 0), round(CY - k * RY * math.cos(angle(x, t)), 0))
+    kahi = {x: (p.get("disha") or {}).get(row[x]["naam"] if x in row else x[1:]) for x in [*ring, *(x for _, them in chains for x in them)]}      # the sides that the heading's own words give them come first
+    of = {x: at for at, them in chains for x in them}
+    mel = lambda t: sum(HAI[side](CX + RX * math.sin(angle(of.get(x, x), t)), CY - RY * math.cos(angle(of.get(x, x), t))) for x, side in kahi.items() if side in HAI)
+    t = min(turns, key=lambda t: (-mel(t), round(-sum(abs(math.sin(angle(at, t))) for at, _ in chains), 3), round(-sum(aana[at] * math.sin(angle(at, t)) for at, _ in chains), 3)))
+    khada = any(abs(math.cos(angle(at, t))) > .8 for at, _ in chains)      # what comes from above or goes out below needs room there: the oval is lower
+    rx, ry, cy = (RX + 4, RY - 9, CY - 3) if khada else (RX + 3, RY - 5, CY - 3) if mel(t) else (RX, RY, CY)      # (and a body right at the bottom would lie under the written line)
+    spot = lambda x, k: (round(CX + k * rx * math.sin(angle(x, t)), 0), round(cy - k * ry * math.cos(angle(x, t)), 0))
     return {"ghera": [(naam[x], *spot(x, 1.0)) for x in ring], "beech": naam[middle[0]] if middle else "", "beech_ko": [naam[f] for f in by[middle[0]]] if middle else [], "zameen": naam[ground] if ground else "",
             "bahar": [[(naam[at], *spot(at, 1.0)), *((naam[x], *(max(6.0, min(94.0, v)) for v in spot(at, (1.46, 1.86)[i]))) for i, x in enumerate(them))] for at, them in chains]}
 

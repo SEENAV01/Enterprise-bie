@@ -119,6 +119,13 @@ class NothingThatStaysMoves(unittest.TestCase):
         self.assertEqual([(r["a"], r["b"]) for r in d["lines"]], [(0, None), (0, 1), (1, None)])
 
 
+    def test_a_group_that_is_named_before_it_is_there_comes_on_its_name(self):
+        """"Carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai": the gas joined on the last word, and COOH was written nowhere (11.7.2 b, 31 December 2026)."""
+        naam = am.Naam([{"naam": "Acetone", "smiles": "CC(=O)C"}, {"naam": "Acetoacetic acid", "smiles": "CC(=O)CC(=O)O"}], KIT)
+        told = am.kahani([line(1, "Acetone dekho.", ("Acetone", "Acetone", "dikhna"), cheezein=["Acetone"]),
+                          line(2, "Carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai.", ("Carboxyl", "Carboxyl group", "dikhna", None, None, "label: COOH"), ("CO₂ se banta", "CO₂", "judna", None, None, "CO₂ jude, wahi carbon COOH ban jaaye"), cheezein=["CO₂", "Acetoacetic acid"], shape="badlaav")], naam)
+        self.assertEqual([(p["shabd"], p["jalao"], bool(p.get("badlo"))) for p in told[1]["pal"]], [("Carboxyl", [], True), ("CO₂ se banta", ["COOH"], False)])      # and nobody has spoken of its carbons: they are not numbered
+
     def test_a_small_helper_that_is_all_in_what_comes_goes_over_whole_and_the_carbons_keep_their_numbers(self):
         kosh = [{"naam": "Acetone", "smiles": "CC(=O)C"}, {"naam": "Acetoacetic acid", "smiles": "CC(=O)CC(=O)O"}]
         lines = [line(1, "Acetone mein teen carbon hain.", ("teen carbon", "Acetone", "ginna", None, None, "teen carbon"), cheezein=["Acetone"]),
@@ -199,6 +206,30 @@ console.log(JSON.stringify(out));"""
             for i, a in enumerate(rows):
                 for b in rows[i + 1:]:
                     self.assertFalse(a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4], (a, b))
+
+
+class TheEyeFollowsTheVoice(unittest.TestCase):
+    """Film b of 11.7.2 in rehearsal (31 December 2026): "aur glyceric acid teen carbon ka ek acid hai" was said over a molecule on which nothing stirred for four seconds. NIYAM TG-127."""
+
+    def test_each_group_and_name_is_heard_on_its_word(self):
+        from bie.brain.anu_manch import suno
+        bol = "Ab 3-PGA ka naam todo: poora naam 3-phosphoglyceric acid hai, aur glyceric acid teen carbon ka ek acid hai."
+        got = suno(bol, ["3-PGA", "RuBP"], [], 10.0, float(len(bol)) / 10)      # ten letters in a second
+        self.assertEqual([g for _, g in got], ["@3-PGA", "COOH", "COOH", "C", "COOH"])
+        self.assertEqual([round((t - 10) * 10) for t, _ in got], [bol.index("3-PGA"), bol.index("acid"), bol.index("acid", 60), bol.index("carbon"), bol.rindex("acid")])
+
+    def test_what_the_moment_itself_lights_is_not_said_twice(self):
+        from bie.brain.anu_manch import suno
+        bol = "Phosphate yahan hai, aur yahan se bahut door, us sire par, ek aur phosphate."
+        self.assertEqual([round(t, 1) for t, _ in suno(bol, [], [{"t": 0.2}], 0.0, len(bol) / 10)], [round(bol.rindex("phosphate") / 10, 1)])
+        self.assertEqual(suno("Aage chalo, dekho kya hota hai.", ["RuBP", ""], [], 0.0, 3.0), [])
+
+    def test_an_enzyme_named_after_a_molecule_is_not_that_molecule(self):
+        from bie.brain.anu_manch import suno
+        said = lambda bol: [g for _, g in suno(bol, ["RuBP", "CO₂"], [], 0.0, 9.0)]
+        self.assertEqual(said("Isliye ise RuBP carboxylase-oxygenase kehna zyada sahi hai, aur chhote mein RuBisCO."), ["enz", "enz"])
+        self.assertEqual(said("Yahi enzyme bahut der baad RuBP par CO₂ bhi jodta hai."), ["enz", "@RuBP", "@CO₂"])
+        self.assertEqual(said("Is case mein base ka koi phase nahi."), [])
 
 
 if __name__ == "__main__":

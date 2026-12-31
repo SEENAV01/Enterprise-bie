@@ -93,6 +93,34 @@ def drawn_before(source: str, pid: str) -> bytes | None:
     return data if data[:8] == b"\x89PNG\r\n\x1a\n" else None
 
 
+def taraf(run: str, source: Path, out: Path) -> dict:
+    """The sides on which the heading's form puts the bodies of a cycle, written into its slip before its picture is ordered (``gol_jamaav.disha``): the script says "upar ka dabba", and it is to be the upper one. {slip: how many}. A picture that is drawn already keeps its order."""
+    from bie.brain import dhaara_shot, ghatna_film, ghatna_khel, gol_jamaav
+    from bie.brain.saancha import ghatna
+    path, kitne = source / "khel-dhaara.json", {}
+    try:
+        slips, films = json.loads(path.read_text(encoding="utf-8")), json.loads((out / "chhaya.json").read_text(encoding="utf-8"))["films"]
+        soch, md = json.loads((source / "soch.json").read_text(encoding="utf-8")), (source / "lines.md").read_text(encoding="utf-8")
+    except (OSError, ValueError, KeyError):               # a run without a form has no layout to go by
+        return kitne
+    rows = {str(w.get("naam")): w for f in films.values() for w in ((f or {}).get("tags") or {}).get("duniya") or []}
+    ways = [way for f in films.values() for x in ((f or {}).get("tags") or {}).get("lines") or [] if len(way := dhaara_shot._raasta(x)) > 2]
+    for i, row in enumerate(slips.get("khel") or [], 1):
+        slip = row.get("parchi") or {}
+        try:
+            if "disha" in slip or drawn_before(run, f"dhaara-{i}") or not gol_jamaav.jamaav(slip):
+                continue
+            p = ghatna_khel.ek_ling(slip)
+            got = gol_jamaav.disha(slip, [rows[x] for x in [dhaara_shot.ghar(slip, films, soch, md), *dhaara_shot.naqshe(slip, films, soch, md)] if x in rows], ghatna_film.raaste_se(p, ghatna.se_parchi(p), ways))
+            if got and gol_jamaav.jamaav({**slip, "disha": got}):
+                slip["disha"], kitne[f"dhaara-{i}"] = got, len(got)
+        except Exception as exc:                         # the ring stands as code would turn it by itself
+            kitne[f"dhaara-{i}"] = f"{type(exc).__name__}: {exc}"[:200]
+    if any(isinstance(n, int) for n in kitne.values()):
+        path.write_text(json.dumps(slips, ensure_ascii=False), encoding="utf-8")
+    return kitne
+
+
 def aage(source: str, out: Path, summary: dict) -> None:
     """The heading's chhaya, as the run before this one wrote it, kept beside the games: a film job is given one run (``chhaya``), and in this one it finds both what is to be
     seen on each line and the world the chain's lines are played on (bie/brain/dhaara_shot.py)."""
@@ -198,6 +226,7 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
             except Exception:                                   # a run that has none makes its games all the same
                 continue
     aage(args.from_run, out, summary)
+    summary["disha"] = taraf(args.from_run, source, out)
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
     drawn_for_films = chitra(args.from_run, client, model, out, summary, getattr(args, "course", "") or "")
     if not slips and not persons and drawn_for_films is not None:

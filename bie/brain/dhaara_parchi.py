@@ -89,6 +89,7 @@ KHAANE = {
     "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
 }
 KHAANE = {k: frozenset(v.split()) for k, v in KHAANE.items()}
+APNE = {"upar": ("disha",)}                          # what code writes into a slip itself before its picture is ordered (``gol_jamaav.disha``); no writer is told of it
 GINA = {"upar": ("gina",), "hissa": ("saath",)}      # what code itself writes into the slip of a world that it lays out to be counted (``ghatna_gina``); no writer is told of these
 
 
@@ -99,7 +100,7 @@ def anjaan(p: dict) -> list:
             *((f"{w} {i}", w, r) for w in ("sach", "ruke", "raaste") if isinstance(p.get(w), list) for i, r in enumerate(p[w], 1)), ("ginti", "ginti", p.get("ginti")), ("star", "star", p.get("star")), *((f"samooh {n}", "samooh", r) for n, r in (p.get("samooh") or {}).items())]
     return [f"{where}: code does not know {', '.join(map(repr, odd))} and would leave it out in silence, so the world would not be the one you mean; say it with the words of the form ({', '.join(sorted(KHAANE[kind]))}), "
             "or, when the point hangs on it and no word of the form tells it, do not write a chain for this point"
-            for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind] and not (p.get("gina") is True and k in GINA.get(kind, ())))] if odd]
+            for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind] and k not in APNE.get(kind, ()) and not (p.get("gina") is True and k in GINA.get(kind, ())))] if odd]
 
 
 class ParchiError(ValueError):
@@ -655,6 +656,12 @@ def jagahen(p: dict) -> list:
     if p.get("duniya") == "jeeti":
         return []
     return list(dict.fromkeys([str(r["kahan"]) for r in p["jagah"].values() if r.get("kahan")] + [q for h in p["hisse"] for q in dd._hisse(h.get("kahan"))] + [str(n) for h in p["hisse"] for n in [*(h.get("ghoomta") or []), *(h.get("khulta") or [])]]))
+
+
+def zameen(p: dict) -> str:
+    """The place of the picture that lies all round the bodies of a cycle, which its ring cuts into pieces; "" when there is none."""
+    from . import gol_jamaav
+    return (gol_jamaav.jamaav(p) or {}).get("zameen") or ""
 
 
 def tasveer_jaanch(p: dict, world: dict) -> list:

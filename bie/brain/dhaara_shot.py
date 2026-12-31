@@ -19,6 +19,7 @@ import json
 import re
 
 DUNIYA = "Dhaara: "
+PAAS_SE = "Molecule paas se"                          # molecules seen close, where the place's own name would tell what is not told yet
 DOOSRA = " · 2"                                       # a second stage for the lines of one world: the learner reads the same name (``studio_film.jagah_ka_naam``)
 SCHEMA = "bie.dhaara-shot/1"
 KAM = 2                                              # a chain holds at least this many lines of which something is seen, or it is not gone to
@@ -255,7 +256,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         if not told or len(told["lines"]) < kam:
             return
         kis = kis if kis in ("anu", "ganana", "rekha", "poorti") else "jod"                       # (one stage draws them both)
-        kahe = _ek(told["naam"]) if kis == "poorti" else _ek(naam)      # (no scales stand there any more: the corner of the picture says whose need it is)
+        anjaan = kis == "jod" and (told.get("enz") or {}).get("naam_kab") and told["enz"]["naam_kab"][0] > told["lines"][0]["n"]
+        kahe = _ek(told["naam"]) if kis == "poorti" else PAAS_SE if anjaan else _ek(naam)      # (an enzyme that the voice has not named yet is not named in the corner either: NIYAM TG-134) (no scales stand there any more: the corner of the picture says whose need it is)
         name = next(q for q in (DUNIYA + kahe, DUNIYA + kahe + DOOSRA) if q not in plan["shots"])
         k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
         plan["khel"].append(k)

@@ -162,6 +162,20 @@ SCENE = {"gati": "keph102_2_1", "plate": "plate", "from": 0,
 
 
 class Stage(unittest.TestCase):
+    def test_one_colour_is_one_stretch_of_time_and_the_game_has_the_same(self):
+        """NIYAM TG-125: the driver thinks (0.2 s), the brake works (4 s), the car stands: three colours, on the road and on both graphs, and the same three where the child draws that graph himself."""
+        from bie.brain import rekha_khel
+        alone = {**SCENE, "gati": "keph102_2_4", "movers": [{"id": "g", "cheez": "gaadi_r", "lane": "near", "engine": "car", "naam": "gaadi"}], "marks": {"graph": {}}}
+        alone.pop("cams"), alone.pop("cards")
+        with tempfile.TemporaryDirectory() as d:
+            (m,), two = manch.stage(alone, pictures_in(Path(d)), claude_gati._real("keph102_2_4"))["movers"], manch.stage(SCENE, pictures_in(Path(d)))["movers"]
+        self.assertEqual([h[:2] for h in m["hisse"]], [[0.0, 0.2], [0.2, 4.2], [4.2, 6.0]])
+        self.assertEqual([h[2] for h in m["hisse"]], list(rekha_khel.RANG[:3]))
+        self.assertFalse(any("hisse" in q for q in two))             # two things are told apart by their own colours
+        model = claude_gati._real("keph102_2_2")                     # BIE's own model of 2.2
+        self.assertEqual([h[:2] for h in rekha_khel.rang(model, "paidal")], [[0.0, 240.0], [240.0, 360.0], [360.0, 600.0]])      # to the shop, there, and home: its few steps of starting are no stretches
+        self.assertEqual(rekha_khel.rang(model, "gaadi"), [])        # one way of going: the thing keeps its own colour
+
     def test_the_stage_carries_the_plate_the_movers_and_the_models_motion(self):
         from bie.brain.saancha import gati
         with tempfile.TemporaryDirectory() as d:

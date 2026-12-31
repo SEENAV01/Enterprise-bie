@@ -2,9 +2,16 @@
 
 Historical ZIP contents are immutable. Tests are loaded with unique module names
 so identically named files in different batches do not replace each other.
+
+BIE's own tests (tests/test*.py) run a file to a process, several at once
+(31 December 2026: one after another they had grown to more than half of the
+gate's time, and a slow machine cut the gate off at its 75 minutes with nothing
+wrong). The sealed families run as they always have: one after another, in this
+process. What is counted, and what a failure does, is the same.
 """
 from pathlib import Path
-import argparse, hashlib, importlib.util, io, json, os, subprocess, sys, time, traceback, unittest
+from concurrent.futures import ThreadPoolExecutor
+import argparse, hashlib, importlib.util, io, json, os, subprocess, sys, tempfile, time, traceback, unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'bie'
@@ -16,10 +23,67 @@ sys.path.insert(0, str(ROOT))
 # never placed on sys.path.
 sys.path.insert(0, str(ROOT/'tests/director'))
 
+WORKERS=max(1,min(4,(os.cpu_count() or 1)-1))
+
+
+def run_file(path):
+    """One test file, in this process: its row of the results."""
+    rel=path.relative_to(ROOT).as_posix()
+    if path.is_relative_to(ROOT / "tests/audio"):
+        name='.'.join(path.relative_to(ROOT).with_suffix('').parts)
+    else:
+        name='bie_test_'+hashlib.sha256(rel.encode()).hexdigest()[:20]
+    log=io.StringIO()
+    try:
+        spec=importlib.util.spec_from_file_location(name,path)
+        module=importlib.util.module_from_spec(spec)
+        if path.is_relative_to(ROOT / "tests/compiler"):
+            module.__package__ = "tests.compiler"
+        if path.is_relative_to(ROOT / "tests/audio"):
+            module.__package__ = "tests.audio"
+        sys.modules[name]=module
+        spec.loader.exec_module(module)
+        suite=unittest.defaultTestLoader.loadTestsFromModule(module)
+        result=unittest.TextTestRunner(stream=log,verbosity=1).run(suite)
+        item={'path':rel,'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'passed':result.wasSuccessful() and result.testsRun>0}
+    except Exception:
+        item={'path':rel,'tests':0,'failures':0,'errors':1,'skipped':0,'passed':False}
+        log.write(traceback.format_exc())
+    if not item['passed']:
+        item['log']=log.getvalue();print(rel+' FAILED')
+    return item
+
+
+def run_apart(path):
+    """The same row from a process of the file's own."""
+    rel=path.relative_to(ROOT).as_posix()
+    with tempfile.TemporaryDirectory() as folder:
+        output=Path(folder)/'row.json'
+        done=subprocess.run([sys.executable,'-B',str(Path(__file__).resolve()),'--file',rel,'--output',str(output)],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
+        try:
+            row=json.loads(output.read_text())['results'][0]
+            if not row['passed']:print(rel+' FAILED')
+            return row
+        except (OSError,ValueError,LookupError):                     # the process died before it could write its row
+            print(rel+' FAILED')
+            return {'path':rel,'tests':0,'failures':0,'errors':1,'skipped':0,'passed':False,'log':f'exit {done.returncode}\n'+(done.stdout or '')[-6000:]}
+
+
+def run_all(paths,workers=WORKERS):
+    """Every file's row, in the order of ``paths``."""
+    apart=[p for p in paths if p.parent==ROOT/'tests'] if workers>1 else []
+    rows={p:run_file(p) for p in paths if p not in set(apart)}
+    with ThreadPoolExecutor(max_workers=max(1,workers)) as pool:
+        rows.update(zip(apart,pool.map(run_apart,apart)))
+    return [rows[p] for p in paths]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',default='validation/enterprise_tests.json')
     parser.add_argument('--batch',help='Optional single original batch directory name')
+    parser.add_argument('--file',help='One test file of the tree, by itself')
+    parser.add_argument('--workers',type=int,default=WORKERS,help="How many of BIE's own test files run at once (1: one after another)")
     args=parser.parse_args()
     paths=sorted((ROOT/'tests/imported').glob('*/tests/**/test*.py'))
     if args.batch:paths=[p for p in paths if p.relative_to(ROOT/'tests/imported').parts[0]==args.batch]
@@ -31,9 +95,10 @@ def main():
         paths += sorted((ROOT/'tests/assembly').rglob('test*.py'))
         for family in ('visual_intelligence', 'animation_intelligence', 'scene_ir', 'compiler', 'post_dir', 'audio'):
             paths += sorted((ROOT/'tests'/family).rglob('test*.py'))
+    if args.file:paths=[p for p in paths if p.relative_to(ROOT).as_posix()==args.file];args.workers=1
     if not paths:raise SystemExit('No tests discovered')
     results=[];start=time.monotonic()
-    if not args.batch and (ROOT/'manifests/game_section15_adoption.json').exists():
+    if not args.batch and not args.file and (ROOT/'manifests/game_section15_adoption.json').exists():
         from game_section15_gate import read_bound_result
         game_manifest=json.loads((ROOT/'manifests/game_section15_adoption.json').read_text())
         game_paths=set(game_manifest['test_paths'])
@@ -48,31 +113,7 @@ def main():
         game_rows=read_bound_result(game_output)
         if completed.returncode and all(r['passed'] for r in game_rows):raise RuntimeError('GAME_SUPERVISOR_EXIT_STATUS')
         results.extend(game_rows)
-    for path in paths:
-        rel=path.relative_to(ROOT).as_posix()
-        if path.is_relative_to(ROOT / "tests/audio"):
-            name='.'.join(path.relative_to(ROOT).with_suffix('').parts)
-        else:
-            name='bie_test_'+hashlib.sha256(rel.encode()).hexdigest()[:20]
-        log=io.StringIO()
-        try:
-            spec=importlib.util.spec_from_file_location(name,path)
-            module=importlib.util.module_from_spec(spec)
-            if path.is_relative_to(ROOT / "tests/compiler"):
-                module.__package__ = "tests.compiler"
-            if path.is_relative_to(ROOT / "tests/audio"):
-                module.__package__ = "tests.audio"
-            sys.modules[name]=module
-            spec.loader.exec_module(module)
-            suite=unittest.defaultTestLoader.loadTestsFromModule(module)
-            result=unittest.TextTestRunner(stream=log,verbosity=1).run(suite)
-            item={'path':rel,'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'passed':result.wasSuccessful() and result.testsRun>0}
-        except Exception:
-            item={'path':rel,'tests':0,'failures':0,'errors':1,'skipped':0,'passed':False}
-            log.write(traceback.format_exc())
-        if not item['passed']:
-            item['log']=log.getvalue();print(rel+' FAILED')
-        results.append(item)
+    results.extend(run_all(paths,args.workers))
     summary={'scope':'Canonical enterprise regression and integration tests; no production or real-book acceptance claimed',
              'python':sys.version.split()[0],'test_files':len(results),
              'tests_run':sum(r['tests'] for r in results),'failed_files':sum(not r['passed'] for r in results),

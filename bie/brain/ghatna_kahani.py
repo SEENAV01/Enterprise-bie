@@ -80,6 +80,8 @@ KARTE = ("safar", "haal", "josh", "urja", "chale", "atka")      # the asks that 
 STAR = re.compile(r"\b(?:scale|graph|level|star|paimana)\b")
 ATAK = re.compile(r"\b(?:atak\w*|takra\w*|koshish|laut\w*|thehr\w*|ruk(?:e|ta|ti|te)?|ruk (?:jaa?\w*|ga\w*))\b")      # it would go on, and does not get through
 NISHAAN = re.compile(r"\bnishaa?n\w*\b")                        # a mark: on the scale, when the scale has just been looked at
+PADAAV = re.compile(r"\b(?:padaa?v|manzil|beech (?:ka|ki|ke) (?:kadam|cheez|maal|molecule))\b")      # it is on its way, and has not arrived
+LAAYA = re.compile(r"\bwahi (?:hai|hain|tha|thi|the)\b.*?((?:\S+ ){1,3})(?:lekar|le kar|laa\w*|se) aa\w*")      # "these three carbons are the very ones that the three CO₂ brought": where a thing's matter is from
 TEER = re.compile(r"\bteer\b")                                  # an arrow that says "on from here"
 LIKHA = re.compile(r"(?i)\b(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,46})")      # the words that the writer wants seen
 PAR_LIKHA = re.compile(r"(?i)(?:^|[;,.])\s*([^;:,.]+?)\s+par\s+(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,40})")      # and beside which part: "PS II par label: kaam mein 1; PS I par label: kaam mein 2"
@@ -148,6 +150,14 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: boo
         elif lit and ask["kya"] == "dekho" and ask.get("kriya") == "roop badalna" and JOSH.search(f"{said} {see}") and any(i[0] == "=" for i in ask["dekho"]):      # "the electron changes: it is excited": the one that this line names, or whose turn it is
             f = next((f for f, at in jagah_ka.items() if set(_shabd(p["jagah"][at[1:]].get("naam"))) <= set(line.split())), next((q["hissa"] for q in reversed(out) if q["kya"] == "urja"), next(iter(lit))))
             ask.update({"kya": "josh", "hissa": f, "dekho": [f, jagah_ka[f]]})
+        elif ask["kya"] == "dekho" and not ask.get("chale") and PADAAV.search(line) and "?" not in lines[ask["n"]]["bol"] and (way := aage_ka(model, ask["dekho"]) if not any(q["n"] == ask["n"] and q.get("raah") for q in out) else []):      # "beech ka padaav, aakhri manzil nahi": the ring comes to it and goes on (NIYAM TG-135)
+            ask.update({"raah": way, "dekho": [i for i in ask["dekho"] if i[0] != "="], "poori": True})      # (the whole line is of it)
+        elif ask["kya"] == "dekho" and (m := LAAYA.search(line)) and not any(q["n"] == ask["n"] and q.get("raah") for q in out) and (way := kahan_se(model, naam, m[1], out)):      # the ring goes the whole way that it has come (NIYAM TG-141)
+            ask.update({"raah": way, "dekho": [], "poori": True})
+        elif ask["kya"] == "dekho" and PADAAV.search(line) and (raah := next((q["raah"] for q in out if q["n"] == ask["n"] and q.get("raah")), None)) and ask["dekho"] and set(ask["dekho"]) <= {y for x in raah for y in (("=" + _todo(x)[0], "@" + _todo(x)[1]) if "@" in x else (x,))}:      # what lies on that way is passed by it
+            continue
+        elif ask["kya"] == "dekho" and len(ask["dekho"]) == 1 and ask["dekho"][0][0] == "=" and not par and (gaya := next((q for q in reversed(out) if q["n"] == ask["n"] and q.get("cheez") == ask["dekho"][0][1:] and q.get("se") and q.get("tak") and q["kya"] in ("safar", "haal")), None)) and (way := raah_ka(model, gaya)):      # "...yahi hawa ke carbon ki pehli pakad hai": what has just gone its way in this line is spoken of once more: the ring goes that way after it (NIYAM TG-137)
+            ask.update({"raah": way, "dekho": [], "phir": True})
         elif lit and ask["kya"] == "dekho" and ROSHNI.search(str(ask.get("naam") or "")):      # it falls on the part it is said of
             par = next((set(naam.kaun(q.get("tak"))) & set(lit) for q in lines[ask["n"]].get("pal") or [] if q.get("shabd") == ask.get("shabd") and q.get("tak")), set())      # "light falls on PS I": on that one, and not on every part that works by light
             who = [i for i in ask["dekho"] if i in (par or lit)] or [f for f, k in lit.items() if any("@" + _todo(x)[1] in ask["dekho"] for x in k)]
@@ -1367,7 +1377,9 @@ def yaad(k: Kahani, film: dict) -> list:
     way = gol(k.model)
     for i, ask in enumerate(k.asks):
         if ask["kya"] == "dekho" and ask.get("raah"):
-            a, b = k.shuru + ask["kab"] - 0.2, k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+            a, b = k.shuru + (k.when[ask["n"]][0] + 0.3 if ask.get("poori") else ask["kab"] - 0.2), k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"] and not q.get("chale"))])
+            if ask.get("phir"):                                         # where its word comes too near the line's end for the ring to go all the way, it starts sooner
+                a = max(k.shuru + k.when[ask["n"]][0] + 1.0, min(a, b - max(2.5, 0.8 * len(ask["raah"]))))
             if b - a >= 0.22 * len(ask["raah"]):
                 out.append([ask["raah"][0], ask["raah"][-1], round(a, 2), round(b, 2), ask["raah"]])
             continue
@@ -1389,6 +1401,15 @@ def yaad(k: Kahani, film: dict) -> list:
             b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
             way = _gaya(k, padaav(run), ask, got.get("nag") or (), a)
             if len(way) > 1 and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
+                out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
+            continue
+        if ask["kya"] == "safar" and got.get("pehle_se") and not ask.get("se") and tak and got.get("nag") and not any(g["n"] == ask["n"] for g in k.ghatna):      # "yahi sugar bahar nikalta hai", two lines after it has gone out: the ring goes its last way after it (NIYAM TG-137)
+            row = [r[0] for r in padaav(run).get(got["nag"][0]) or [] if r[1] <= k.shuru + ask["kab"]]
+            way = next((row[j - 2:j + 1] for j in range(len(row) - 1, 1, -1) if row[j] == tak[0] and row[j - 1][0] == "f" and row[j - 2][0] == "@"), [])
+            b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
+            a = max(k.shuru + k.when[ask["n"]][0] + 0.5, min(k.shuru + ask["kab"] - 0.2, b - 2.5))
+            if way and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
+                way = [x if x[0] == "f" else f"{ask['cheez']}{x}" for x in way]
                 out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
             continue
         if ask["kya"] != "safar" or not got.get("pehle_se") or not se or not tak or got.get("chalte"):
@@ -1418,6 +1439,39 @@ def raah_tak(model: dict, thing: str, se: list, tak: list) -> list:
                 if k in q["leta"] and q["id"] not in seen:
                     seen.add(q["id"])
                     line.append(([*way, k, q["id"]], q))
+    return []
+
+
+def raah_ka(model: dict, ask: dict) -> list:
+    """The way that a thing went in one ask, and on to what the part that took it makes of it: ["CO₂@hawa", "f1", "3-PGA@pga"]."""
+    way = raah_tak(model, ask["cheez"], sorted(ask["se"]), sorted(ask["tak"]))
+    if way and "@" not in way[-1]:
+        leta = {k for h in model["hisse"] for k in h["leta"]}
+        way = [*way, *[k for h in model["hisse"] if h["id"] == way[-1] for k in h["deta"] if k in leta][:1]]
+    return way if len(way) > 2 else []
+
+
+def kahan_se(model: dict, naam, words: str, asks: list) -> list:
+    """The way of a thing named in these words, from where this world has it, through all that is made of it, to the place that was spoken of last: ["CO₂@hawa", "f1", "3-PGA@pga", "f2", "G3P@triose", "f4", "G3P@bahar"]; [] when it does not come there."""
+    w = str(words).split()
+    thing = next((i[1:] for n in range(len(w)) for i in sorted(naam.kaun(" ".join(w[n:]))) if i[0] == "="), None)
+    se = sorted({"@" + _todo(k)[1] for h in model["hisse"] for k in h["leta"] if _todo(k)[0] == thing})
+    tak = next(([i] for q in reversed(asks[-8:]) for i in [*(q.get("tak") or []), *(q.get("dekho") or [])] if i[0] == "@"), [])
+    way = raah_tak(model, thing, se, tak) if thing and se and tak else []
+    return way if len(way) > 3 else []
+
+
+def aage_ka(model: dict, ids: list) -> list:
+    """The way of what lies at one of these places, from the part that makes it, through it, to where nothing takes it any farther: ["f1", "3-PGA@pga", "f2", "G3P@triose", "f4", "G3P@bahar"]; in a round without an end, once round. [] when it is on no way."""
+    leta = {k for h in model["hisse"] for k in h["leta"]}
+    ant = sorted({"@" + _todo(k)[1] for h in model["hisse"] for k in h["deta"]} - {"@" + _todo(k)[1] for k in leta})
+    for place in (i for i in ids if i[0] == "@"):
+        key = next((k for h in model["hisse"] for k in h["deta"] if "@" + _todo(k)[1] == place and k in leta), None)
+        way = raah_tak(model, _todo(key)[0], [place], ant) if key and ant else []
+        if key and not way and key in (ring := gol(model)[:-1]):
+            way = [*ring[ring.index(key):], *ring[:ring.index(key)], key]
+        if len(way) > 2:
+            return [next(h["id"] for h in model["hisse"] if key in h["deta"]), *way] if way[0] != way[-1] else way
     return []
 
 

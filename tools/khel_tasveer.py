@@ -255,6 +255,13 @@ def duniya(sid: str, seen: dict, image, areas, dibbe: dict | None = None, lights
     return {"picture": sid, "at": at, "areas": found}
 
 
+def aur_tukde(image, found: dict, naam: str) -> list:
+    """The other pieces of the ground that the bodies in it cut apart (``aankh.zameen``)."""
+    import numpy as np
+    from bie.brain import aankh
+    return aankh.zameen(np.asarray(image), found, naam)
+
+
 def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
     """One slip: {"khel", "tasveer": its address, "hisse", "baar": times ordered, "problems"}; no khel when no picture carried it."""
     from PIL import Image
@@ -271,6 +278,9 @@ def ek(sid: str, kind, slip: dict, draw, point, areas) -> dict:
         cut, seen = kinara(whole), point(path, kind.jagahen(slip)) or {}
         image, seen = bina_kinara(whole, cut), seen if cut == [0, 0, *whole.size] else _kate_par(seen, cut, whole.size)
         world = duniya(sid, {n: p for n, p in seen.items() if n in kind.jagahen(slip) and p}, image, areas, {n: b for n, b in (seen.get(DIBBE) or {}).items() if n in kind.jagahen(slip)}, kiran(slip))
+        ground = kind.zameen(slip) if hasattr(kind, "zameen") else ""
+        if ground and (more := aur_tukde(image, world["areas"], ground)):
+            world["areas"][ground] = dict(world["areas"][ground], aur=more)
         found = kind.tasveer_jaanch(slip, world)
         if found:
             continue
