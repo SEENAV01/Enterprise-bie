@@ -1,0 +1,448 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "new words",
+   "reply": "I added line 11's Devanagari voice to `voices.json` and the English for lines 10, 11 and 12 to `english.json`; `fixes.json` doesn't exist and no shabd was marked as no longer said, so I didn't create it (I couldn't run a JSON parse check, since the shell was blocked).",
+   "turns": 7,
+   "usage": {
+    "input_tokens": 157847,
+    "output_tokens": 2030
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 3,
+     "Edit": 2,
+     "Bash": 1
+    },
+    "reads": {
+     "work/voices.json": 1,
+     "work/english.json": 1,
+     "work/fixes.json": 1
+    },
+    "writes": {
+     "Edit work/voices.json": 1,
+     "Edit work/english.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 33476,
+     "last": 44531,
+     "max": 44531,
+     "per_call": [
+      33476,
+      36811,
+      43029,
+      44531
+     ]
+    }
+   },
+   "notional_usd": 0.3149748,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 126714,
+    "cache_creation_input_tokens": 31125,
+    "output_tokens": 2030
+   }
+  },
+  {
+   "step": "mook: dekhna",
+   "reply": "DONE",
+   "turns": 15,
+   "usage": {
+    "input_tokens": 239859,
+    "output_tokens": 5339
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 13,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-01.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-02.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-03.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-04.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-05.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-06.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-07.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-08.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-09.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-10.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-11.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-12.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/patra-13.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26032,
+     "last": 80940,
+     "max": 80940,
+     "per_call": [
+      26032,
+      56224,
+      76663,
+      80940
+     ]
+    }
+   },
+   "notional_usd": 0.6656354,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 174357,
+    "cache_creation_input_tokens": 65494,
+    "output_tokens": 5339
+   }
+  },
+  {
+   "step": "mook: milana",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 171381,
+    "output_tokens": 1637
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/bi10-b-film-116c/mook-rlvr_trz/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 83440,
+     "last": 87941,
+     "max": 87941,
+     "per_call": [
+      83440,
+      87941
+     ]
+    }
+   },
+   "notional_usd": 0.7872745999999999,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 164376,
+    "cache_creation_input_tokens": 7001,
+    "output_tokens": 1637
+   }
+  },
+  {
+   "step": "mook-pehle: dekhna",
+   "reply": "DONE",
+   "turns": 14,
+   "usage": {
+    "input_tokens": 228888,
+    "output_tokens": 4673
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 12,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-01.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-02.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-03.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-04.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-05.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-06.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-07.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-08.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-09.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-10.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-11.jpg": 1,
+     "/var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/patra-12.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 25988,
+     "last": 77164,
+     "max": 77164,
+     "per_call": [
+      25988,
+      52269,
+      73467,
+      77164
+     ]
+    }
+   },
+   "notional_usd": 0.6206684,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 167162,
+    "cache_creation_input_tokens": 61718,
+    "output_tokens": 4673
+   }
+  },
+  {
+   "step": "mook-pehle: milana",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 162875,
+    "output_tokens": 807
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/bi10-b-film-116c/mook-11u6u4_u/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 79602,
+     "last": 83273,
+     "max": 83273,
+     "per_call": [
+      79602,
+      83273
+     ]
+    }
+   },
+   "notional_usd": 0.7170488,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 156762,
+    "cache_creation_input_tokens": 6109,
+    "output_tokens": 807
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi10-a-kyun-116c-brain-studio",
+  "lines": 32,
+  "worlds": 4,
+  "things": 17
+ },
+ "dhaara": {
+  "shots": {
+   "Dhaara: PS II se PS I tak electron": 29
+  },
+  "unseen": 9
+ },
+ "form": {
+  "by": "code",
+  "shots": 3,
+  "worlds": 1,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 0,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "PS I",
+   "Thylakoid membrane"
+  ],
+  "dekha": 0,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "dusri_lines": {
+  "was": 30,
+  "now": 32,
+  "without_picture": []
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-i-film-116c-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 31,
+  "english": 29,
+  "of": 32,
+  "words": [
+   "mazboot",
+   "pahadi",
+   "motor",
+   "chalu",
+   "kheench",
+   "fixed",
+   "wire"
+  ]
+ },
+ "reworded": {
+  "lines": [
+   10,
+   11,
+   12
+  ]
+ },
+ "times": {
+  "claude: new words": 0.38,
+  "eyes": 0.12,
+  "code: form": 0.04,
+  "build 1": 1.2,
+  "look 1": 1.14,
+  "claude: mook: dekhna": 0.83,
+  "claude: mook: milana": 0.35,
+  "claude: mook-pehle: dekhna": 0.7,
+  "claude: mook-pehle: milana": 0.22,
+  "notes page": 0.16,
+  "render mp4": 10.37,
+  "mp4": 0.35
+ },
+ "notional_usd": 3.1056,
+ "pictures": {
+  "wanted": 1,
+  "made": 1,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 1,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 71
+ },
+ "first_build": {
+  "problems": [],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.5
+ },
+ "first_look": {
+  "problems": 2
+ },
+ "mook": {
+  "ulta": [
+   1,
+   5,
+   8,
+   9,
+   13,
+   14,
+   15,
+   16,
+   29,
+   30,
+   31
+  ],
+  "adhoora": [],
+  "sawaal": 17
+ },
+ "mook_pehle": {
+  "ulta": [
+   2,
+   3,
+   8,
+   11,
+   12,
+   13,
+   27,
+   28,
+   29
+  ],
+  "adhoora": [],
+  "sawaal": 13
+ },
+ "session_steps": 5,
+ "panna": {
+  "kyun": [
+   3,
+   2
+  ],
+  "vaakya": 29,
+  "chhune": 2,
+  "kadam": 1,
+  "kami": [
+   "pictures of the film that no sentence is read with: roller-coaster"
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "line 8 (S1): 'PS II' comes and is gone in 0.1 s: nobody can read it, nor see what it does",
+  "on a phone held upright the line's thing is under 40' on 1 of 11 lines: line 15 36.2'"
+ ],
+ "film": "h11-6c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 2
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "dhaara-1",
+   "roller-coaster"
+  ],
+  "ids": {
+   "dhaara-1": "7b5ce2295711d299b326c6a41987a540cbc9151a",
+   "roller-coaster": "36db8ce32a81e250ff656191215a9b98f8d383e6"
+  }
+ },
+ "usage": {
+  "input_tokens": 960850,
+  "output_tokens": 14486
+ },
+ "minutes": 17.3
+}
