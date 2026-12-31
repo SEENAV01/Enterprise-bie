@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 09:25 · Two taps in BIE's own notes: touch, choose, and the world answers (`pooch`)
+
+- **Problem and baseline:** a learner who reads BIE's notes could touch a sentence, never a thing; nothing could be asked. Reading his half words is right in 21 of 200 (Kaam 31); chosen questions can be false (258 of 1,092, Kaam 32).
+- **Hypothesis:** BIE needs no answer engine: the slip of a chain already says who takes what from whom, and the telling of a film (`ghatna_kahani`) can show any of it. So every question is made from the slip and handed to the telling as if a script had said its answer.
+- **Built:** `pooch.banao`: for each part four kinds of question; the first three on one told run, the fourth on the same world with that part standing (`galat_duniya`), where the diary says who stops first and for want of what. No AI, about 12 seconds of building, 90 KB in the page.
+- **Measured on the notes of 11.6c:** 22 questions, 25 of the 26 that were tried first could be shown (the other speaks of a part the voice never names and is left out). By a finger on three sizes of screen the parts in view are found, and the return is to the same moment (3 of 3). Tried on the slips of 11.6, 11.6.2, 11.7.2 and a post office of our own: the questions and answers read right; where nobody stops it says so, and only what is seen: what is no longer taken piles up.
+- **Not yet:** in films; in games; on worlds that are not chains (molecules, sums, a road). No learner has tried it. What a part needs besides (light) is not asked of.
+
 ## 31 December 2026, 09:05 · An answer that is shown, not written (Astra's Kaam 32): what it proves, and what BIE takes
 
 - **Asked:** touch a thing, choose one of three to five questions, and the answer runs; then back to the very moment. Hypothesis: choosing is easier than reading a learner's words, and a run explains more than a sentence.

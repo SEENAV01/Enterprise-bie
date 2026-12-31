@@ -49,7 +49,7 @@ class NahiKhel(KhelError):
 SAADA = str.maketrans("⁺⁻₀₁₂₃₄₅₆₇₈₉", "+-0123456789")
 
 
-MUDTA = re.compile(r"\b(\w*[Ww]al|[Pp]ehl|[Dd]oosr|[Dd]usr|[Tt]eesr|[Tt]isr|[Cc]hauth|[Bb]ad|[Cc]hhot|[Nn]ay|[Pp]uran)a\b")      # "wala", "pehla", "bada": these bend wherever they stand; of other words in -a ("Tava", "Seema") nobody can tell from the word
+MUDTA = re.compile(r"\b(\w*[Ww]al|[Pp]ehl|[Dd]oosr|[Dd]usr|[Tt]eesr|[Tt]isr|[Cc]hauth|[Bb]ad|[Cc]hhot|[Nn]ay|[Pp]uran|[Hh]iss|[Kk]amr|[Dd]arwaz|[Dd]ibb|[Dd]abb|[Tt]hail|[Tt]ukd|[Kk]haan|[Rr]aast|[Pp]audh|[Dd]aan|[Gg]hod|[Ll]adk)a\b")      # "wala", "pehla", "bada", and the common names of things ("hissa", "darwaza"): these bend wherever they stand; of other words in -a ("Tava", "Seema") nobody can tell from the word
 
 
 def bend(naam: str) -> str:
