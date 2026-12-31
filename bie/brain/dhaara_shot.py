@@ -181,6 +181,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     kit, every = _kit(), set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
     pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
 
+    plan["pal"] = {str(n): p for n, p in pal.items()}                    # what the form wants seen, word by word, for the lines that stay on painted pictures too (``khep``)
+
     def paas(world: dict, kis: str, kam: int = 1) -> None:
         """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break, "gin", how many of one another needs (``jod_tod``)."""
         naam = str(world.get("naam"))

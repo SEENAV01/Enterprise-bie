@@ -418,7 +418,7 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     worlds = {str(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
     for shot in film.get("shots") or []:
         said, g = shot.get("sentences") or [], shot.get("ghatna")
-        if g and (g.get("anu") or g.get("jod")):                                    # one molecule seen close: its lines have no moment on this page yet
+        if g and (g.get("anu") or g.get("jod") or g.get("khep")):                                    # one molecule seen close: its lines have no moment on this page yet
             n += len(said)
             continue
         if g:
