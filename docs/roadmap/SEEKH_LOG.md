@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 16:15 · One colour for one stretch, in the film too (rule TG-125)
+
+- **From:** Astra's Kaam 32 (the red car's page, understood without a word) and the count of 31 December: "the world and the graph in the same colours" was in the new game and not in the film.
+- **Changed in BIE:** `rekha_khel.rang` gives a motion's stretches with their colours: where the thing changes its way of going (steady, faster, slower, standing), from the motion model alone. The film's stage carries them for a thing that is alone; the player draws its way on the road (beside itself on the way back), its x–t and v–t graphs, and the area under v–t in them.
+- **Seen:** in BIE's own model of 2.4 the driver thinks for 0.2 s (blue, 4 m), the brake works for 4 s (orange), the car stands (green, no way at all): what a reaction time costs is seen as a length on the road.
+- **Limits:** a curve given by its points has no stretches and keeps one colour; two things together keep their own colours. Not yet in a film; no AI, no picture asked for, ₹0.
+
 ## 31 December 2026, 15:57 · What is counted has to be seen (rehearsals of 11.7.2 on the ring picture, rule TG-124)
 
 - **Run:** the five films of 11.7.2 rehearsed on the workspace on the Calvin cycle's own ring picture (no job, ₹0, stand-in voice). The cycle reads as a cycle; nothing told lies under the line, no word is too small on any of the four screens.

@@ -1564,7 +1564,7 @@ function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth
 // (it speeds up, goes on, slows down) leaves its way on the road in each stretch's colour, and its graph has the same colours.
 function msRang(m,t){const H=m.hisse;if(!H)return m.colour;for(const h of H)if(t<h[1]-1e-9)return h[2];return H[H.length-1][2];}
 function msHisse(m,t0,t1){return m.hisse?m.hisse.filter(h=>h[1]>t0+1e-9&&h[0]<t1-1e-9).map(h=>[Math.max(h[0],t0),Math.min(h[1],t1),h[2]]):[[t0,t1,m.colour]];}
-function msRaah(X,cam,t){if((MS.st.marks||{}).number_line)return;for(const m of MS.st.movers||[]){if(!m.hisse)continue;const y0=msLane(m.lane)+16,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;let mur=0,dir=0;X.save();X.lineCap='round';
+function msRaah(X,cam,t){for(const m of MS.st.movers||[]){if(!m.hisse)continue;const y0=msLane(m.lane)+16,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;let mur=0,dir=0;X.save();X.lineCap='round';
     for(const [a,b,col] of msHisse(m,MS.span[0],Math.max(MS.span[0],t))){const x0=msX(m.id,a),x1=msX(m.id,b),d=Math.sign(x1-x0);if(d&&dir&&d!==dir)mur++;if(d)dir=d;const y=y0+mur*15;   // on its way back it goes beside its way there
       if(Math.abs(x1-x0)*MSW/cam.w<2){X.fillStyle=col;X.strokeStyle='#fff';X.lineWidth=3;X.beginPath();X.arc(sx(x0),y,9,0,7);X.fill();X.stroke();continue;}
       for(const [w,c] of [[15,'rgba(255,255,255,.9)'],[10,col]]){X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.moveTo(sx(x0),y);X.lineTo(sx(x1),y);X.stroke();}}
@@ -1714,7 +1714,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('w
     // its number from the first line that says one (numbers_from); before it, and always for a shown-only motion, its name
     // while the two clicks and what lies between them are the subject, its arrow alone (no line there says its number)
     const txt=G&&(G.big||[]).includes(MS.k|0)&&(MS.dxAt||(st.loop&&msChord(G)))?'':m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
-    const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
+    const ay=m.lane==='far'?b.top-30:b.y+(m.hisse?80:52),right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
   // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
   // right, smaller, a long card in two lines
