@@ -1713,6 +1713,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 # where the model puts them; their pictures are the manch's (plate and movers), not the plan's
                 from bie.brain import manch
                 staged = manch.plan(question, script, getattr(args, "course", "") or "")
+                if staged and coded:                     # what the film's own measured world shows in the same place, each thing on its word, is not given to a scene that only runs again
+                    staged = manch.apni_jagah(staged, shadow, coded["karo"])
                 if staged.get("scenes"):
                     shadow = manch.on_stage(shadow, staged)
                     (work / "manch.json").write_text(json.dumps(staged, ensure_ascii=False, indent=1), encoding="utf-8")

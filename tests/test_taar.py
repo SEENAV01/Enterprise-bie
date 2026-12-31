@@ -133,6 +133,16 @@ class OnTheScreen(unittest.TestCase):
         turn = self.play(spec(43.75), "Gend", {"maan": 43.75}, [0.5, 1], before={"thing": "Gend", "maan": {"maan": 43.75}, "kshan": 1.5}, kshan=2.5)
         self.assertEqual([round(q["Gend"]["maan"], 4) for q in turn], [45, 43.75])
 
+    def test_an_earlier_moment_is_a_new_beginning_and_is_not_run_back_to(self):
+        """The ball lay on the ground and the line threw it again from the roof: it rose from the ground, over its top and down to the roof, before it was thrown (2.4 g line 33, 31 December 2026)."""
+        thrown = dict(CAR, gati={"gend": [{"t": [0, 5], "x0": "25", "v0": "20", "a": "-10"}]})
+        way = taar.gati_ki(thrown, "gend")
+        spec = {"cheezein": [{"naam": "Line", "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "khadi": 1}}, {"naam": "Gend", "card": "naap.bindu", "par": "Line", "maan": {"maan": 25}, "chaal": {"maan": way}}]}
+        again = self.play(spec, "Gend", {"maan": 25}, [0.02, 0.3, 0.7, 1], before={"thing": "Gend", "maan": {"maan": 0}, "kshan": 5}, kshan=0)
+        self.assertEqual([round(q["Gend"]["maan"], 4) for q in again], [25] * 4)
+        on = self.play(spec, "Gend", {"maan": 0}, [0.4, 1], before={"thing": "Gend", "maan": {"maan": 45}, "kshan": 2}, kshan=5)      # and what comes later is gone to along its motion
+        self.assertEqual([round(q["Gend"]["maan"], 4) for q in on], [37.8, 0])
+
     def test_a_bar_closes_in_on_its_middle_all_the_way(self):
         """Its start went evenly and its length by equal ratios: in between it slid aside from the moment it is about (2.2g line 24)."""
         spec = {"cheezein": [{"naam": "Samay", "card": "naap.rekha", "maan": {"se": 2, "tak": 6}}, {"naam": "Patti", "card": "naap.patti", "par": "Samay", "maan": {"shuru": 3, "lambai": 2}}]}

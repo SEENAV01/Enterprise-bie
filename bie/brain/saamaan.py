@@ -221,6 +221,33 @@ def naap(things, p: dict) -> dict:
     return dict({k: v for k, v in p.items() if k != "se"}, cheez=bar, kriya="dikhna", tak=f"{a:g} {unit} se {b:g} {unit}".replace("-", "−"))
 
 
+HISSE_PAR = re.compile(r"(?i)[,;]?\s*(?:us|is|usi|isi)\s+(?:hisse|tukde)\s+par\s+label\s*:\s*([^,;]{1,16}?)\s*(?=[,;]|$)")
+HISSE_KE_RANG = ("cyan", "#ff9d3b", "green")
+
+
+def hissa(things, p: dict) -> list:
+    """A part of the way that gets a name of its own while its thing goes there ("ball A se B chale, us hisse par label: t₁"): a bar beside the line from the one mark to the other, with that name, and it stays there when the next part gets its own. The name hung on the ball until
+    31 December 2026, and was gone as the second part began: t₁ and t₂ were never seen together (2.4 g line 39)."""
+    m = HISSE_PAR.search(str(p.get("dikhe") or ""))
+    by = {x.get("naam"): x for x in things if isinstance(x, dict)} if isinstance(things, list) and m else {}
+    line = by.get((by.get(p.get("cheez")) or {}).get("par"))
+    def at(said):
+        x = by.get(str(said or "").strip()) or {}
+        try:
+            return float(x["maan"]["maan"]) if x.get("card") == "naap.nishan" and x.get("par") == line["naam"] else None
+        except (KeyError, TypeError, ValueError):
+            return None
+    a, b = (at(p.get("se")), at(p.get("tak"))) if line and line.get("card") == REKHA else (None, None)
+    if a is None or b is None or a == b:
+        return [p]
+    name = m.group(1).strip()
+    bar = f"{name} wala hissa"
+    if bar not in by:
+        rang = HISSE_KE_RANG[sum(str(x).endswith(" wala hissa") for x in by) % len(HISSE_KE_RANG)]
+        things.append({"naam": bar, "card": "naap.patti", "par": line["naam"], "maan": {"shuru": a, "lambai": round(b - a, 10), "naam": name, "sirf_naam": 1, "rang": rang}})
+    return [dict(p, dikhe=HISSE_PAR.sub("", str(p["dikhe"])).strip()), {"shabd": p.get("shabd"), "cheez": bar, "kriya": "dikhna", "dikhe": ""}]
+
+
 def khambe(things: list, pal: list) -> None:
     """Pillars listed by their names alone: they begin at nothing, no total stands beside them, and their scale is as high as they will be."""
     for x in things:
@@ -254,7 +281,7 @@ def saaf(form: dict, where: dict, model: dict | None, rang: dict) -> dict:
         w = where.get(r.get("n"))
         gone = names.get(w) or {}
         pal = [dict(p, cheez=gone.get(p.get("cheez"), p.get("cheez"))) for p in map(patra.sirf_tak, r.get("pal") or [])]
-        lines.append(dict(r, pal=saath_naam([q for p in pal for q in gap(worlds.get(w), naap(worlds.get(w), p))])))
+        lines.append(dict(r, pal=saath_naam([q for p in pal for h in hissa(worlds.get(w), p) for q in gap(worlds.get(w), naap(worlds.get(w), h))])))
     for w, things in worlds.items():
         khambe(things if isinstance(things, list) else [], [p for r in lines if where.get(r.get("n")) == w for p in r["pal"]])
     return dict(form, saamaan=worlds, lines=lines)

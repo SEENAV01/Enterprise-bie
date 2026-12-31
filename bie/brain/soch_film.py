@@ -737,6 +737,8 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
                 wide = 0.62 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in arrows if lane(y) == lane(x)))      # half of its words: they stand over its tip
                 lanes[lane(x)] = round(jagah([y["naam"] for y in arrows if lane(y) == lane(x)], 2 * wide + 1.2) + wide + 0.6, 2)
             new[x["naam"]] = {"hat_x": lanes[lane(x)]}
+        for who in [x["naam"] for x in on if float((new.get(x["naam"]) or {}).get("hat_x") or 0) > 99]:      # with all of a film's things in one row the last ones went past what a card takes, and a bar of the form was left out for it (2.4 g line 31); where each stands on a line is worked out from what is seen with it
+            new[who]["hat_x"] = 99.0
         new[line["naam"]] = {DAAYEIN: round(max([q[2] for q in placed] + list(upto.values()) + [3.4]), 2), BAAYEIN: 24.0 if any(x["card"] == "naap.raasta" for x in on) else 12.0}
     return new
 
@@ -1110,7 +1112,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             return "kahe" in row and (row.get("aam") or not any(abs(abs(v) - q) < 1e-6 for q in row["kahe"]))
         for naam, x in world.items():                  # "har interval t₁ par shuru hota hai" over "Δt = 0.01 s", left from the line before (Navin, 28 December 2026)
             if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam") and not re.search(r" gap \d+$", naam):      # a gap of a strobe's way says only what the form gives it
-                only = 1 if unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it
+                only = 1 if first[naam].get("sirf_naam") or unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it; a part of the way called t₁ is no length
                 put(naam, {"sirf_naam": only}, first_word if only else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
         for naam, x in world.items():                  # "do point jodne wali line ki slope average velocity hoti hai" over "slope = 16.1481 m s⁻¹": a chord writes no number that nobody has given (2.3c line 37)
             if x["card"]["id"] == "naap.jeeva" and _shown(world, naam) and first[naam].get("ank"):
