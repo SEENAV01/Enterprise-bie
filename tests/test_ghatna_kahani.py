@@ -724,6 +724,14 @@ class WhatLiesInsideAPart(unittest.TestCase):
         half = (0.95 * len("Photocell") + 1.6) / 2
         self.assertFalse(20 - half < x < 35 + half and 20 * 0.5625 < y < 32 * 0.5625, (x, y))
 
+    def test_a_name_lies_on_no_small_place_that_is_painted_as_a_thing(self):
+        self.naksha["areas"]["Collector"], self.naksha["at"]["Collector"] = _box(69, 26, 23, 8), [90, 27]      # just over the Ammeter, where its name stood; its seat is far to the side
+        self.slip["jagah"]["taar"].pop("roop")
+        there = gk.manch(gk.duniya(self.slip), self.naksha)
+        x, y = there["hisse"]["f3"]["naam_at"]
+        half = (0.95 * len("Ammeter") + 1.6) / 2
+        self.assertFalse(69 - half < x < 92 + half and 26 * 0.5625 < y < 34 * 0.5625, (x, y))
+
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_light_goes_over_no_other_seat_and_a_carrier_waits_before_no_part(self):
         film = gf.banao(self.slip, LINES)
