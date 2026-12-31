@@ -1466,7 +1466,7 @@ def anu(khel: list) -> dict:
     kaun = {t: n for k in khel if k["duniya"] == "sukshm" for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
     names = set(kaun.values())
     mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
-    used = {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())
+    used = set(kit["elements"]) if any(k["duniya"] == "anu" for k in khel) else {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())      # (a molecule seen close brings its own atoms: ``anu_manch``)
     return {"naam": kaun, "molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
 
 

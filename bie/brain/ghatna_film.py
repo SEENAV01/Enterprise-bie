@@ -714,6 +714,9 @@ def code(kinds) -> str:
 def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=None) -> dict:
     """A shot of the film player played on a chain's world (``studio_film.player_data``): ``row`` is the shot's {"parchi", "world", "point", "pal": [each sentence's], and "points", "ns" (each sentence's teaching point and number in the script) and "seekha" (``banao``) where they are known}; ``sentences`` carry their
     voice's length ("dur"), the silence after it ("after") and, where it is known, when the voice says each word (``samay.Bola``)."""
+    if row.get("anu"):                                               # one molecule seen close
+        from . import anu_manch
+        return anu_manch.for_player(row["anu"], sentences)
     when, t = [], 0.0
     for s in sentences:
         when.append((round(t, 2), round(t + float(s["dur"]), 2)))

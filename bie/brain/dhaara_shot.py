@@ -176,7 +176,29 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         said = [x for x in said if x["point"] in points or duniya(number.get(_ek(x["bol"]))) in where]
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         return [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not duniya(x["yahan"]).startswith("Manch: ")]
-    for item in list(plan.get("khel") or []):                        # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
+    from . import anu_manch
+    kit = _kit()
+    for world in out.get("duniya") or []:                            # a world that is one molecule is told on the molecule itself (``anu_manch``)
+        naam, mine = str(world.get("naam")), [n for n in sorted(rows) if duniya(n) == str(world.get("naam"))]
+        if len(mine) < KAM or not anu_manch.akela(world):
+            continue
+        every = set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
+        said = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
+        try:
+            told = anu_manch.banao(naam, out, lines, said, kit)
+        except Exception as exc:                                     # a structure that cannot be read or laid out takes nothing from the film: its lines keep what they had
+            plan["nahi"].append({"id": naam, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
+            continue
+        if told:
+            k = {"id": f"anu-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, "anu": told}
+            plan["khel"].append(k)
+            name = DUNIYA + _ek(naam)
+            plan["shots"][name] = {"id": k["id"], "point": "", "lines": {str(n): said.get(n) or [] for n in mine}, "points": {}, "seekha": {}}
+            for n in mine:
+                rows[n]["duniya"] = name
+                taken.add(n)
+            out["duniya"] = [*out["duniya"], {"naam": name, "scale": "anu", "jagahen": [], "cheezon_ki_jagah": "one molecule seen close (bie/brain/anu_manch.py)", "misaal_ka_mel": "", "peeche_chalti": ""}]
+    for item in [k for k in plan.get("khel") or [] if not k.get("anu")]:      # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
         for world in dict.fromkeys(duniya(n) for n in sorted(rows)):
             if world and world in {*(plan.get("bina") or []), *chhaya_film.measuring(chhaya)} - {str(item.get("ghar") or ""), *(item.get("naqshe") or [])} and (k := gina_hua(item, kahi(item, set(), {world}), len(plan["khel"]))):
                 plan["khel"].append(k["khel"])
@@ -230,7 +252,7 @@ def pictures(plan: dict) -> dict:
         if k.get("tasveer"):
             image = Image.open(io.BytesIO(k["tasveer"])).convert("RGB")
         else:
-            image = Image.new("RGB", (1600, 900), (238, 232, 216))
+            image = Image.new("RGB", (1600, 900), (35, 60, 76) if k.get("anu") else (238, 232, 216))
         buf = io.BytesIO()
         image.save(buf, "PNG")
         out[k["id"]] = buf.getvalue()
@@ -252,19 +274,30 @@ def apply(film: dict, plan: dict) -> dict:
         its = (plan.get("shots") or {}).get(str(shot.get("place") or ""))
         if not its:
             continue
-        slip = by[its["id"]]["parchi"]
+        slip, anu = by[its["id"]]["parchi"], by[its["id"]].get("anu")
         shot["sentences"] = [{k: s[k] for k in RAKHO if k in s} for s in sentences]
         shot["visual"] = {"type": "photo", "image_prompt": _hukm(slip)}
         for gone in ("dive", "vastu", "split", "table", "figure", "frame", "whole", "side_words"):
             shot.pop(gone, None)
         numbers = [first + k + 1 for k in range(len(sentences))]
+        if anu:                                      # one molecule seen close: what is drawn on this shot's own lines
+            shot["ghatna"] = {"anu": {**anu, "lines": [x for n in numbers for x in anu["lines"] if x["n"] == n]}}
+            continue
         shot["ghatna"] = {"parchi": slip, "world": by[its["id"]].get("world"), "point": its["point"], "pal": [its["lines"].get(str(n)) or [] for n in numbers],
                           "points": [(its.get("points") or {}).get(str(n)) for n in numbers], "ns": numbers, "seekha": its.get("seekha") or {}}
     return film
 
 
+def _kit() -> dict:
+    """BIE's own molecules, with the structures it has of them."""
+    from pathlib import Path
+    return json.loads((Path(__file__).with_name("molecule_kit.json")).read_text(encoding="utf-8"))["molecules"]
+
+
 def _hukm(slip: dict) -> str:
     from . import dhaara_parchi
+    if not slip.get("hisse"):                        # one molecule seen close
+        return "BIE's own molecule, drawn from its structure; no picture is asked for."
     if slip.get("gina"):                             # code laid it out itself, on the picture of the chain's own world
         return "The living world's own picture, with what the lines count in it; no picture is asked for."
     return dhaara_parchi.hukm(slip) or "BIE's own things (bie/brain/khel/saamaan), drawn live; no picture is asked for."

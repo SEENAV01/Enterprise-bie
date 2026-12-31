@@ -1241,8 +1241,6 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
     import vm_studio
     from bie.brain import dhaara_shot
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
-    if not plan["khel"]:
-        return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
     (work / "zinda.json").write_text(json.dumps([{k: x.get(k) for k in ("id", "ghar", "world")} for x in plan["khel"]], ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
     if plan["shots"]:
@@ -1250,6 +1248,8 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
         for name, data in dhaara_shot.pictures(plan).items():
             (work / "pictures" / f"{name}.png").write_bytes(data)
         (work / "dhaara.json").write_text(dhaara_shot.likho(plan), encoding="utf-8")
+    if not plan["khel"]:
+        return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
     return shadow, {"shots": {k: len(v["lines"]) for k, v in plan["shots"].items()}, "unseen": len(plan["baaki"]), **({"nahi": plan["nahi"]} if plan["nahi"] else {})}
 
 

@@ -544,7 +544,7 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
         except Exception:                                # the photo look has nothing to say of this heading
             pass
         plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}, "ghar": ghar.get(i, ""), "naqshe": naqshe.get(i, [])} for i, row in enumerate(slips.get("khel") or [], 1)], "nahi": [], "soch": soch, "lines_md": md}
-        films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines) if plan["khel"] else shadow, lines)
+        films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines), lines)
         kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
     want = {w: x for w, x in chitra_suchi.maang(films).items() if w not in set(ghar.values()) or x["names"] or x["parts"]}       # what is left of a living world's own place, and nothing of it is to be painted, stands on the living world's picture (chitra_suchi.film_ke)
     kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= {*((p.get("need") or {}).get("names") or []), *(p.get("bie_ke") or [])}
