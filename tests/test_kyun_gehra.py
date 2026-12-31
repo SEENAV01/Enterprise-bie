@@ -43,6 +43,18 @@ class ByCode(unittest.TestCase):
         self.assertEqual((bad, good["h9-9.k1.k1"]["q"], good["h9-9.k1.k1"]["aur"]["q"]), ([], "Dhakkan ko kaun uthata hai?", "Bhaap kisse takrati hai?"))
         self.assertEqual([kg._sawaal(x) for x in ("", "Dhakkan uthta hai.", "Kyun?", "Kitne takkar… ")], ["", "Dhakkan uthta hai.", "Kyun?", "Kitne takkar?"])
 
+    def test_the_learners_own_book_is_no_source_for_what_it_does_not_say(self):
+        course = "NEET + Class 9 Physics (NCERT), Chapter 9: Ketli aur Bhaap"
+        apni = "NCERT Class 9 Physics, Ch 9 Ketli aur Bhaap"
+        self.assertEqual([kg.apni_kitaab(x, course) for x in (apni, "kitaab", "kitaab, 9.7 Ketli aur Bhaap NCERT Class 9 Physics", "NCERT Physics 11, Kinetic Theory", "", None)], [True, False, False, False, False, False])
+        self.assertFalse(kg.apni_kitaab(apni, ""))
+        both = {"kyun": {"h9-9.k1.k1": {**ACHHA, "srot": apni}, "h9-9.k1.k2": DOOSRA}}
+        good, bad = kg.parkho(both, cards(), BOOK, course)
+        self.assertEqual((sorted(good), len(bad), "own book" in bad[0]), (["h9-9.k1.k2"], 1, True))
+        keep = kg.rakho(cards(), {"h9-9.k1.k1": {**ACHHA, "srot": apni}}, {"h9-9.k1.k1": {"faisla": "sahi"}}, {})
+        self.assertEqual([kg.abhi(cards(), keep, c)["h9-9.k1.k1"]["srot"] for c in (course, "")], ["", apni])      # an old one keeps its layer, not its false source
+        self.assertIn("source: NCERT Physics 11, Kinetic Theory", kg.jaanch_poochho(cards(), {"h9-9.k1.k1": ACHHA}, "9.9", "w", BOOK))
+
     def test_what_code_can_see_is_sent_back(self):
         def spoil(**k):
             e = deepcopy(ACHHA)

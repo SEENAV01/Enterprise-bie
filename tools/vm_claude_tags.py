@@ -562,12 +562,12 @@ def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> di
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
-def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: str, sawaal: list) -> dict:
+def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: str, sawaal: list, course: str = "") -> dict:
     """The deeper layer under every KYUN of the notes, and a second reader's judgement of every sentence of theirs (``bie/brain/kyun_gehra.py``). What an earlier run was told of a
     sentence that still stands is kept. Puts it into each film's thought ("gehra") and writes gehra.json, the whole account; returns what the summary says of it."""
     from bie.brain import kyun_gehra as kg
     cards = kg.rows(thought, texts)
-    kept = kg.abhi(cards, {k: v for t in thought.values() for k, v in (t.get("gehra") or {}).items()})
+    kept = kg.abhi(cards, {k: v for t in thought.values() for k, v in (t.get("gehra") or {}).items()}, course)
     left, known = [r for r in cards if r["id"] not in kept], "\n".join([book, *[x for t in texts.values() for x in t]])
     out = {"cards": len(cards), "kyun": sum(r["kism"] == "kyun" for r in cards), "kept": len(kept), "calls": 0}
     if not left:
@@ -588,7 +588,7 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
         return got, sit
     mine, giraye = [r for r in left if r["kism"] == "kyun"], {}
     if mine:
-        (entries, bad), sitting = likhwao(kg.poochho(left, title, work, book, sawaal), "gehra.json", lambda got: kg.parkho(got, mine, known), kg.PHIR)
+        (entries, bad), sitting = likhwao(kg.poochho(left, title, work, book, sawaal), "gehra.json", lambda got: kg.parkho(got, mine, known, course), kg.PHIR)
         raw = (read_json(work / "gehra.json", "gehra.json")[0] or {}).get("kyun") or {}
         giraye = {r["id"]: {"likha": raw.get(r["id"]), "kyun": [b for b in bad if b.startswith(r["id"])]} for r in mine if r["id"] not in entries}      # what code let through to nobody: kept as evidence, with why
     to_read = [r for r in left if r["kism"] != "kyun" or r["id"] in entries]
@@ -610,7 +610,7 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
         if not sent:
             break
         abhi = {**entries, **naya}
-        (theek, why, more), sitting = likhwao(kg.sudhaar_poochho(sent, abhi, faisle, title, work), "gehra-sudhaar.json", lambda got, sent=sent, abhi=abhi: kg.sudhaar_parkho(got, sent, abhi, known), kg.PHIR.replace("gehra.json", "gehra-sudhaar.json"), sitting)
+        (theek, why, more), sitting = likhwao(kg.sudhaar_poochho(sent, abhi, faisle, title, work), "gehra-sudhaar.json", lambda got, sent=sent, abhi=abhi: kg.sudhaar_parkho(got, sent, abhi, known, course), kg.PHIR.replace("gehra.json", "gehra-sudhaar.json"), sitting)
         bad += more
         badle = [r for r in sent if r["id"] in theek]
         naya.update(theek), rakha.update(why)
@@ -891,7 +891,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         if thought and not problems:
             try:                                          # the notes' answers: a layer under every KYUN, and a second reader of every sentence (31 December 2026)
                 gehre = [f"- ({q.get('ask')}, depth {q.get('depth')}, {q.get('basis')}) {q.get('question')} -> {q.get('answer')}" for i in taught for q in (items[i].get("teacher_understanding") or []) if q.get("ask") in ("why", "how") or (q.get("depth") or 0) > 1]
-                summary["gehra"] = gehra_kaam(ask, work, fill["title"], thought, texts, fill["book"], gehre[:90])
+                summary["gehra"] = gehra_kaam(ask, work, fill["title"], thought, texts, fill["book"], gehre[:90], args.course or "")
                 soch_file = read_json(work / "soch.json", "soch.json")[0] or {}
                 (work / "soch.json").write_text(json.dumps({**soch_file, "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
                 if bas_kyun:                                # its slips, words, orders and pictures are read from the run it goes on from
