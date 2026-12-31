@@ -283,6 +283,15 @@ class WhereItIsFrom(unittest.TestCase):
     def test_the_ring_goes_the_whole_way_that_it_has_come(self):
         self.assertEqual([a["raah"] for a in self.film["asks"] if a.get("raah")], [["beej@khet", "f2", "daana@khalihan", "f1", "daana@haat"]])
 
+    def test_what_has_gone_out_before_is_followed_by_the_ring(self):
+        film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [
+            line(1, "Ek daana khalihan se haat jaata hai.", ("haat jaata", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye")),
+            line(2, "Yeh khalihan ab khaali khaali sa hai, aur gaon chain se hai.", ("khalihan", "Khalihan", "chamakna", None, None, "khalihan chamke")),
+            line(3, "Kisaan ki asli kamaai yahi hai, jo ab haat pahunch chuki hai.", ("asli kamaai", "daana", "aana-jaana", None, "Haat", "daana haat ki or"))])
+        k = film["kahani"]
+        self.assertFalse([g for g in k.ghatna if g["n"] == 2])                         # nothing more goes there for it
+        self.assertEqual([r[4] for r in gk_.yaad(k, film) if len(r) == 5], [["daana@khalihan", "f1", "daana@haat"]])
+
     def test_what_a_part_gives_goes_out_to_where_this_world_puts_it(self):
         (i, ask), = [(i, a) for i, a in enumerate(self.film["asks"]) if a["n"] == 2]
         self.assertEqual((ask["kya"], ask["se"], ask["tak"], ask.get("kami"), self.film["baaki"]), ("safar", ["f2"], ["@khalihan"], None, []))

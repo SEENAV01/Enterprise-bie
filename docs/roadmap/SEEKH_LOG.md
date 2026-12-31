@@ -9330,7 +9330,8 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Changed in BIE:** the board is filled by code from the heading's own chain, in chalk, each name on its own word; a name that the voice has not said yet is left open ("· · ·"). The ring now goes back along the way that a thing has come. "Outside" is where this world puts what a part gives. A paper finds a side without a face. All of it is tested on our own grain chain, a village teacher's board and a money-box.
 - **Measured (still lines of 3.5 s and more):** film a 2 → 1, film d 8 → 7 (its longest, 7.5 s → 4.5 s). No AI, no new picture, ₹0.
 - **And before a picture is drawn (TG-144):** film d says "Upar dekho, yeh Atmosphere hai" and "Upar ka dabba Ribulose-1,5-bisphosphate hai"; in the ring picture the air is on the left and that tray at the lower left. The form had laid the round out just as the script says it, and code turned the ring by its own rule. The form's sides now come first: for the Calvin cycle all six that it gives are met in one turn of the ring. This holds for the next cycle that is drawn; the picture of 11.7.2 stays as it is, and its two lines are a fault that is known (the slice that is being made has none of them).
-- **Left:** in film d the last triose phosphate is out of the door before the line that sends it there; lines that only point at a figure ("Upar ka dabba …") are still.
+- **And what went out two lines ago (TG-137):** "yahi sugar banne ke liye bahar nikalta hai" stood over a triose phosphate that had gone out on "bahar sirf ek", rightly. The ring now goes its last way after it.
+- **Left:** lines that only point at a figure ("Upar ka dabba …") are still.
 
 ## 31 December 2026, 17:15 · The film watched without its sound, before it is made (rules TG-130 to TG-139)
 

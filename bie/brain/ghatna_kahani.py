@@ -1403,6 +1403,15 @@ def yaad(k: Kahani, film: dict) -> list:
             if len(way) > 1 and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
                 out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
             continue
+        if ask["kya"] == "safar" and got.get("pehle_se") and not ask.get("se") and tak and got.get("nag") and not any(g["n"] == ask["n"] for g in k.ghatna):      # "yahi sugar bahar nikalta hai", two lines after it has gone out: the ring goes its last way after it (NIYAM TG-137)
+            row = [r[0] for r in padaav(run).get(got["nag"][0]) or [] if r[1] <= k.shuru + ask["kab"]]
+            way = next((row[j - 2:j + 1] for j in range(len(row) - 1, 1, -1) if row[j] == tak[0] and row[j - 1][0] == "f" and row[j - 2][0] == "@"), [])
+            b = k.shuru + min([k.when[ask["n"]][1], *(q["kab"] - 0.2 for q in k.asks[i + 1:] if q["n"] == ask["n"])])
+            a = max(k.shuru + k.when[ask["n"]][0] + 0.5, min(k.shuru + ask["kab"] - 0.2, b - 2.5))
+            if way and b - a > 1.6 and not any(x < b and a < y for _, _, x, y, *_ in out):
+                way = [x if x[0] == "f" else f"{ask['cheez']}{x}" for x in way]
+                out.append([way[0], way[-1], round(a, 2), round(b, 2), way])
+            continue
         if ask["kya"] != "safar" or not got.get("pehle_se") or not se or not tak or got.get("chalte"):
             continue
         thing, a = ask["cheez"], k.shuru + max(got.get("film", ask["kab"]), ask["kab"]) - 0.2
