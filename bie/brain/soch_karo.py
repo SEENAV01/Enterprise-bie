@@ -2555,6 +2555,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             sign = next((s for s, k in (("✕ ", "kaato"), ("✓ ", "theek")) if any(q == k for q, _ in likhna)), "")
             if sign and any(k == "likho" for k, _ in likhna):      # "'4 s ki velocity' par ✕": the words are crossed, not the point they stand at
                 likhna = [(k, sign + w.strip("✕✓ ") if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
+            likhna = [(k, re.sub(r"^(.*[^\s✕✓])\s*([✕✓])$", r"\2 \1", w) if k == "likho" else w) for k, w in likhna]      # "label: rukne tak doori? ✕": one way of crossing words, the sign before them
             kahan_ = _kahan_likhe(after, p) if p.get("beech_me") is None else ""      # "t₁ ke baad ka hissa, label: ..." is of the part, not of the dot
             if not kahan_ and after[p["cheez"]]["card"]["id"] == "naap.raasta" and re.search(r"(?i)\bdono\s+(?:point|bindu|nishaan)\b.{0,20}\bek\s+hi\b", str(p.get("dekha") or "")):      # "dono point ek hi leti lakeer par, label: usi height": by them, not at the way's end on the ground
                 do_ = list(dict.fromkeys(q["cheez"] for q in row["pal"] if q["cheez"] in after and after[q["cheez"]]["card"]["id"] in ("naap.bindu", "naap.nishan") and after[q["cheez"]]["maan"].get("dikhe")))
