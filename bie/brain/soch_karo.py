@@ -3086,19 +3086,35 @@ def _bheed(spec: dict, got: dict, ready: list) -> dict:
             if k in spoken.get(n, ()) or not world[k]["maan"].get("dikhe"):
                 away.discard(k)
                 name(k, names[k])
+        def tang(k):
+            """How much the name of ``k`` is in the way, or out of the picture, where it stands now."""
+            return (2 * (k in vastu.outside(world)) + 2 * sum(k == a.split(":")[0] or k == b.split(":")[0] for a, b in vastu.crowded(world, 0.7)) + (_jad(world, k) in " ".join(ek_par_ek(world)))
+                    + sum((0.4 if world.get(c, {}).get("card", {}).get("id") == "naap.raasta" else 1) for a, _, c in vastu.dhake(world) if k == a) + 3 * (vastu.kiska_naam(world, k) if world[k]["card"]["id"] == "naap.bindu" else 0))
+
+        def bithao(k, prop, at, was):
+            """The name of ``k`` stands at ``at`` from this line on."""
+            vastu.change(world, k, {prop: at})
+            if at != was:
+                mine = next((e for e in got[n] if e.get("badlo") == k), None)
+                if mine:
+                    mine["maan"][prop] = at
+                else:
+                    got[n].append({"badlo": k, "maan": {prop: at}, "shabd": first})
         for k in 2 * [k for k, x in world.items() if x["card"]["id"] in NAAM_JAGAH and x["maan"].get("dikhe") and (x["maan"].get("naam") or x["maan"].get("ank") or x["card"]["id"] in ("naap.graph", "naap.tikona"))]:
             prop, places = NAAM_JAGAH[world[k]["card"]["id"]]
-            tight = lambda: 2 * (k in vastu.outside(world)) + 2 * sum(k == a.split(":")[0] or k == b.split(":")[0] for a, b in vastu.crowded(world, 0.7)) + (_jad(world, k) in " ".join(ek_par_ek(world))) + sum(k == a for a, _, _ in vastu.dhake(world))
             was = world[k]["maan"][prop]
-            if first and tight():                        # a curve's name goes along it to where there is room: at its end it stood on the axis's name, or left the picture
-                at = min([was, *[q for q in places if q != was]], key=lambda q: (vastu.change(world, k, {prop: q}), tight())[1])
-                vastu.change(world, k, {prop: at})
-                if at != was:
-                    mine = next((e for e in got[n] if e.get("badlo") == k), None)
-                    if mine:
-                        mine["maan"][prop] = at
-                    else:
-                        got[n].append({"badlo": k, "maan": {prop: at}, "shabd": first})
+            if first and tang(k):                        # a curve's name goes along it to where there is room: at its end it stood on the axis's name, or left the picture
+                bithao(k, prop, min([was, *[q for q in places if q != was]], key=lambda q: (vastu.change(world, k, {prop: q}), tang(k))[1]), was)
+        dots = [k for k, x in world.items() if x["card"]["id"] == "naap.bindu" and x["maan"].get("dikhe") and x["maan"].get("naam")]
+        for a, b in [(a, b) for i, a in enumerate(dots) for b in dots[i + 1:] if first and world[a]["par"] == world[b]["par"] and tang(a) + tang(b)]:      # two dots side by side: each name alone found no room, both together do ("going up" at its left, "coming down" over the other)
+            was, places = tuple(world[k]["maan"]["naam_kahan"] for k in (a, b)), NAAM_JAGAH["naap.bindu"][1]
+            def dono(q):
+                vastu.change(world, a, {"naam_kahan": q[0]})
+                vastu.change(world, b, {"naam_kahan": q[1]})
+                return tang(a) + tang(b)
+            best = min([was, *[(x, y) for x in places for y in places if (x, y) != was]], key=dono)
+            for k, at, old in zip((a, b), best, was):
+                bithao(k, "naam_kahan", at, old)
         for _ in range(8):
             pairs = [(a.split(":")[0], b.split(":")[0], f"{a} and {b} stand on each other") for a, b in vastu.crowded(world)]
             sign = lambda k: bool(re.fullmatch(r"[A-Z][₀-₉'′]?|[A-Za-z][₀-₉]+", str(world[k]["maan"].get("naam") or "")))
