@@ -3117,7 +3117,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     if living:                                          # what a world of carts and shops is drawn with is BIE's own
         from . import jeeti
         data["ghatna_saaman"] = jeeti.saaman(living)
-    unseen = [s["ghatna"]["g"] for s in shots if s.get("ghatna") and s["ghatna"]["g"]["duniya"] in ("sukshm", "anu", "khep")]
+    unseen = [s["ghatna"]["g"] for s in shots if s.get("ghatna") and s["ghatna"]["g"]["duniya"] in ("sukshm", "anu", "khep", "ganana")]
     if unseen:                                          # and what is too small to be seen is drawn as the molecule it is
         from . import ghatna_khel
         data["ghatna_kit"] = ghatna_khel.anu(unseen)

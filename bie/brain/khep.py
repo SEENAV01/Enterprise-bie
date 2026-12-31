@@ -181,14 +181,16 @@ class Khaata:
         return {"n": r["n"], "pal": pal}
 
 
-def banao(world: dict, kosh: list, rows: list) -> dict | None:
-    """The lines of a shot told as things that go, or None when nothing goes on them or too few have anything to show. ``rows``: [{"n", "bol", "pal": [the form's moments]}]."""
-    if not world or not any(p.get("kriya") == "aana-jaana" for r in rows for p in r.get("pal") or []):
+def banao(world: dict, kosh: list, rows: list, chalti: bool = False) -> dict | None:
+    """The lines of a shot told as things that go, or None when nothing goes on them or too few have anything to show. ``rows``: [{"n", "bol", "pal": [the form's moments]}]. ``chalti``: on another shot of this film things go in this very place: then a
+    paper that is only put down here is put down in the same way."""
+    if not world or not chalti and not any(p.get("kriya") == "aana-jaana" for r in rows for p in r.get("pal") or []):
         return None
     k = Khaata(world, kosh, [{**r, "pal": r.get("pal") or []} for r in rows])
     going = sum(any(not c.get("chup") for p in r["pal"] for c in p.get("chale") or []) for r in k.rows)
     shown = sum(any(set(p) - {"shabd"} for p in r["pal"]) for r in k.rows)
-    if not k.cheez or not going or shown < KAM * len(k.rows):
+    paper = chalti and any(p.get("kaagaz") for r in k.rows for p in r["pal"])
+    if not (k.cheez and going or paper) or shown < KAM * len(k.rows):
         return None
     return {"schema": SCHEMA, "cheez": k.cheez, "shuru": k.shuru, "jagahen": k.places, "rows": k.rows}
 
@@ -219,7 +221,13 @@ def apply(film: dict, maps: dict, chhaya: dict, pal: dict) -> list:
     """Every shot on a painted picture on which more goes by the form's own words than the film's maker has moved: its lines are told as an account (``banao``). ``pal``: {a line's number: the form's moments}. The shots' ids."""
     worlds = {_norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     forms = {_norm(w.get("naam")): w for w in (chhaya or {}).get("duniya") or []}
-    done, line_no = [], 0
+    done, line_no, chalti = [], 0, set()
+    for shot in film.get("shots") or []:                                 # the places of this film in which something goes on some line
+        for i, _ in enumerate(shot.get("sentences") or [], line_no + 1):
+            if any(p.get("kriya") == "aana-jaana" and kism(p.get("cheez")) in ("sikka", "kaagaz") for p in pal.get(i) or pal.get(str(i)) or []):
+                chalti.add(_norm(shot.get("place")))
+        line_no += len(shot.get("sentences") or [])
+    line_no = 0
     for shot in film.get("shots") or []:
         sentences, first = shot.get("sentences") or [], line_no
         line_no += len(sentences)
@@ -227,11 +235,11 @@ def apply(film: dict, maps: dict, chhaya: dict, pal: dict) -> list:
         if not world or not form or shot.get("ghatna") or shot.get("patri"):
             continue
         rows = [{"n": first + i + 1, "bol": str(s.get("roman") or ""), "pal": pal.get(first + i + 1) or pal.get(str(first + i + 1)) or []} for i, s in enumerate(sentences)]
-        told = banao(form, chhaya.get("vastu_kosh") or [], rows)
+        told = banao(form, chhaya.get("vastu_kosh") or [], rows, _norm(shot.get("place")) in chalti)
         if not told:
             continue
         at = {_norm(k): v for k, v in (world.get("at") or {}).items() if v and not isinstance(v[0], (list, tuple))}
-        used = {p for t in told["shuru"] for p in [t[1]]} | {c[k] for r in told["rows"] for m in r["pal"] for c in m.get("chale") or [] for k in ("se", "tak", "se_hokar") if c.get(k)}
+        used = {t[1] for t in told["shuru"]} | {q for r in told["rows"] for m in r["pal"] for q in m.get("kaagaz") or [] if q} | {c[k] for r in told["rows"] for m in r["pal"] for c in m.get("chale") or [] for k in ("se", "tak", "se_hokar") if c.get(k)}
         where = {p: at.get(_norm(p)) or next((v for k, v in at.items() if k and (k in _norm(p) or _norm(p) in k)), None) for p in told["jagahen"]}
         if any(not where.get(p) for p in used):
             continue

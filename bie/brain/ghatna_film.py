@@ -708,7 +708,7 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
 
 def code(kinds) -> str:
     """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
-    kinds = list(dict.fromkeys(q for k in kinds for q in {"anu": ("anu", "jodtod"), "khep": ("anu", "khep")}.get(k, (k,))))      # (one hand draws the names and the light for them all: ``ghatna_anu.js``)
+    kinds = list(dict.fromkeys(q for k in kinds for q in {"anu": ("anu", "jodtod"), "khep": ("anu", "khep"), "ganana": ("anu", "ganana")}.get(k, (k,))))      # (one hand draws the names and the light for them all: ``ghatna_anu.js``)
     return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in kinds), "ghatna_film"))
 
 
@@ -721,6 +721,9 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=N
     if row.get("jod"):                                               # molecules that join and break
         from . import jod_tod
         return jod_tod.for_player(row["jod"], sentences)
+    if row.get("ganana"):                                            # a sum told as the things that are counted
+        from . import ganana
+        return ganana.for_player(row["ganana"], sentences)
     if row.get("khep"):                                              # things that go from place to place on a painted picture
         from . import khep
         return khep.for_player(row["khep"], sentences)

@@ -1318,7 +1318,8 @@ function fxAdd(arrows,effects,now){arrows.forEach(a=>{const P=a.points.map(p=>[p
 const seen={};let lastBuilt=-1;function pictureKey(s){return s&&s.img?s.img.length+':'+s.img.slice(-48):(s&&s.svg?'svg:'+s.svg.length:'');}
 function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!labels.length)return;
   seen[key]=labels.filter(l=>(!l.math||l.boxed)&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y,boxed:l.boxed}));}
-function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,n.boxed?'pin boxed':'pin',0,{short:n.short,boxed:n.boxed});if(n.boxed){l.k=-1;return;}
+function recall(i){if(F.shots[i].ghatna)return;      // a told world writes its own names (the shop's "poonji = RuBP" of an earlier line lay beside the coins that carried it, 31 December 2026)
+  const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,n.boxed?'pin boxed':'pin',0,{short:n.short,boxed:n.boxed});if(n.boxed){l.k=-1;return;}
   if(l&&l.box){l.k=-1;l.box.classList.add('old');MK.fill(l.box,l.short||l.text);l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 // THE PHOTO-LOOK MANCH (Navin, 25 December 2026, 20:32: "Photo jaisa look cahhiye jisme cheejen code se chale";
 // bie/brain/manch.py): a Codex photograph of the place in bands that slide at their own speed, Codex's movers cut and put
