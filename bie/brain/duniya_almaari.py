@@ -53,15 +53,20 @@ def lao(course: str, heading, source: str, read_json, read_bytes, shelf: dict | 
     return out
 
 
-def isi_jagah(world: dict, slip: dict) -> bool:
-    """Is this place of a form the very place of that living world?"""
+def isi_jagah(world: dict, slip: dict, sikhe: dict | None = None) -> bool:
+    """Is this place of a form the very place of that living world? ``sikhe``: what the form calls its parts (``ghatna_film.raaste_se``)."""
     from . import ghatna_film
     from .saancha import ghatna
     p = ghatna_film.gk.ek_ling(slip)
     model = ghatna.se_parchi(p)
     naam, parts = ghatna_film.Naam(p, model), {h["id"] for h in model["hisse"]}
+    for name, id_ in (sikhe or {}).items():
+        naam.seekho(name, id_)
     khol = lambda ids: {q for i in ids for q in naam.samooh.get(i, [i])} & parts
-    said = [(str(j), khol(naam.kaun(j))) for j in world.get("jagahen") or []]
+    if str(world.get("scale")) == "abstract":            # a scale, a board, the shape of a Z: a drawing about the place, and not the place
+        return False
+    kaun = lambda j: set().union(*[naam.kaun(x) for x in [j, *re.split(r"[()]", j)] if x.strip()])      # "PS I (P 700)": both of them
+    said = [(str(j), khol(kaun(str(j)))) for j in world.get("jagahen") or []]
     if any(got and NAHI.search(j) for j, got in said):
         return False
     named = set().union(*[got for _, got in said]) if said else set()
@@ -107,7 +112,7 @@ def chuno(world: dict, shelf: list, kahi) -> tuple | None:
     best = None
     for k in shelf:
         try:
-            if not isi_jagah(world, k["parchi"]):
+            if not isi_jagah(world, k["parchi"], k.get("sikhe")):
                 continue
             said = kahi(k)
             film = ghatna_film.banao(k["parchi"], said, seekha=k.get("sikhe")) if len(said) >= dhaara_shot.KAM else None

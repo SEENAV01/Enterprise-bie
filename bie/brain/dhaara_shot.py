@@ -303,8 +303,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             if got:
                 rakho(k, *got, {duniya(n)}, 1)
                 break
-    shelf = [k for k in plan.get("khel") or [] if k.get("pehle")]
-    for world in list(out.get("duniya") or []) if shelf else []:     # a place of an earlier heading, spoken of again: its own living world is gone back into (``duniya_almaari``)
+    shelf = [k for k in plan.get("khel") or [] if k.get("pehle") or k["parchi"].get("hisse") and not k.get("gina")]      # (this heading's own world too: its form may give one and the same place two names, "Cyclic figure" and "Stroma lamellae ki membrane")
+    for world in list(out.get("duniya") or []) if shelf else []:     # a place of an earlier heading, spoken of again: that very living world is gone back into (``duniya_almaari``)
         naam = str(world.get("naam"))
         if not naam.startswith(DUNIYA) and (got := duniya_almaari.chuno(world, shelf, lambda k: kahi(k, set(), {naam}))):
             k, said, film = got
