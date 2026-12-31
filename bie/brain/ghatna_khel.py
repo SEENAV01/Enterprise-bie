@@ -1463,10 +1463,10 @@ def _anu(naam: str, molecules: dict) -> str | None:
 def anu(khel: list) -> dict:
     """The molecules of BIE's kit that these games have, with the elements they are made of: the page draws them as they are, and not as a disc with a name on it."""
     kit = json.loads((KHEL.parent / "molecule_kit.json").read_text(encoding="utf-8"))
-    kaun = {t: n for k in khel if k["duniya"] == "sukshm" for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
+    kaun = {t: n for k in khel if k["duniya"] in ("sukshm", "khep", "ganana") for t in k["cheez"] if (n := _anu(t, kit["molecules"]))}
     names = set(kaun.values())
     mine = {n: {"tag": kit["molecules"][n].get("tag") or "", "parts": [q for q in kit["molecules"][n]["parts"] if q[0] in "ab"]} for n in sorted(names)}
-    used = {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())
+    used = set(kit["elements"]) if any(k["duniya"] == "anu" for k in khel) else {q[1] for m in mine.values() for q in m["parts"] if q[0] == "a"} | ({"H"} if mine else set())      # (a molecule seen close brings its own atoms: ``anu_manch``)
     return {"naam": kaun, "molecules": mine, "elements": {e: v for e, v in kit["elements"].items() if e in used}}
 
 

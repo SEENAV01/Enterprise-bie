@@ -2,6 +2,10 @@
 // film, where to look and which names stand were all worked out beforehand; here they are drawn. The raw film's page and the film player both use it.
 // Nothing here knows a subject.
 window.GHATNA_FILM = (g, F, PACK) => {
+  if (g.duniya === 'khep') return window.KHEP_FILM(g, F, PACK);      // things that go from place to place on a painted picture (ghatna_khep.js)
+  if (g.duniya === 'ganana') return window.GANANA_FILM(g, F, PACK);      // a sum told as the things that are counted (ghatna_ganana.js)
+  if (g.duniya === 'anu' && g.jod) return window.JODTOD_FILM(g, F, PACK);      // molecules that join and break (ghatna_jodtod.js)
+  if (g.duniya === 'anu') return window.ANU_FILM(g, F, PACK);      // one molecule seen close (ghatna_anu.js): it has no diary, only its atoms
   const M = window.MANCH[g.duniya](g, PACK), KAAL = {}, kaal = r => KAAL[r] || (KAAL[r] = new window.Kaal(g.runs[r], g));
   // the world's clock over the film's: through every knot, never back, with no jerk at a knot (slopes after Fritsch and Carlson)
   const P = []; for (const [f, d, r] of F.gaanth) { const q = P[P.length - 1]; if (q && f - q[0] < .02) { q[1] = Math.max(q[1], d); q[2] = r; } else P.push([f, d, r]); } if (P.length < 2) P.push([P[0][0] + 1, P[0][1] + .45, P[0][2]]);

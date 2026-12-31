@@ -62,9 +62,11 @@ def sab_kuchh(shadow: dict, lines: list) -> dict:
     return want
 
 
-def maang(films: dict) -> dict:
+def maang(films: dict, pal: dict | None = None) -> dict:
     """{world: {"films", "names", "parts", "people", "levels", "air", "flow", "dive_from", "turn_after", "jagah", "bol": some of its lines, "apna": the names that BIE draws itself}} over the films of a heading. ``films``: {film: (its chhaya with the lines that a game or the
-    photo look shows moved to their own worlds, [{"roman"}])}."""
+    photo look shows moved to their own worlds, [{"roman"}])}. ``pal``: {film: {a line's number: the form's moments}} (``dhaara_shot.on_stage``): the coins and papers that go from place to place (``khep``) are BIE's own too: painted, they would lie
+    there twice."""
+    from . import khep
     out: dict = {}
     for film, (shadow, lines) in films.items():
         got = sab_kuchh(shadow, lines)
@@ -84,10 +86,12 @@ def maang(films: dict) -> dict:
             row["people"] = row["people"] and str(here.get("scale")) not in KOI_NAHI
             row["_jagahen"] += [norm(x) for x in here.get("jagahen") or []]
             row["jagah"] = row["jagah"] or "; ".join(x for x in (", ".join(map(str, here.get("jagahen") or [])), str(here.get("cheezon_ki_jagah") or ""), str(here.get("misaal_ka_mel") or "")) if x)
+            row["_khep"] = [*row.get("_khep", []), *khep.apni(here, shadow.get("vastu_kosh") or [], [[{"n": n, "bol": "", "pal": (pal or {}).get(film, {}).get(str(n)) or []} for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for n in [int(r.get("n") or 0)]]])]
             row["bol"] += [str(lines[int(r["n"]) - 1]["roman"]) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) and 0 < int(r.get("n") or 0) <= len(lines)]
     for world, row in out.items():                                    # what code knows to be BIE's own: a molecule of its kit, a word, a sign, another world; a place the form itself names in this world is none of these
         places, others = set(row.pop("_jagahen")), {norm(w) for w in out if w != world}
-        apna = lambda n: norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
+        going = {norm(x) for x in row.pop("_khep")}
+        apna = lambda n: norm(n) in going or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
         row["apna"] = list(dict.fromkeys(n for n in [*row["names"], *row["parts"]] if apna(n)))
         row["names"], row["parts"] = [n for n in row["names"] if not apna(n)], [n for n in row["parts"] if not apna(n)]
     return out

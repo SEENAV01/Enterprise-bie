@@ -86,6 +86,7 @@ window.JAAN = PACK => {
   function electron(c, p, r, a, now, josh) {
     const J = josh || 0, R = r * (2.2 + J * 1.7), g = c.createRadialGradient(p[0], p[1], r * .5, p[0], p[1], R); c.globalAlpha = a; chhaya(c, p, r * .86, 1);
     g.addColorStop(0, J ? `rgba(255,232,120,${.35 + .6 * J})` : 'rgba(120,190,255,.75)'); g.addColorStop(.45, J ? `rgba(255,200,50,${.12 + .38 * J})` : 'rgba(80,155,255,.3)'); g.addColorStop(1, J ? 'rgba(255,190,40,0)' : 'rgba(60,130,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], R, 0, TAU); c.fill();
+    c.fillStyle = J > .3 ? 'rgba(255,246,214,.95)' : 'rgba(238,247,255,.95)'; c.beginPath(); c.arc(p[0], p[1], r * 1.04, 0, TAU); c.fill();      // a pale rim, so that it is seen on a thing of its own colour too (blue on the blue plastocyanin: 11.6's second film)
     goli(c, '#2d74f5', p, r * .9); c.lineCap = 'round';
     for (const [col, w, y] of [['rgba(4,18,60,.55)', .27, .035], ['#ffffff', .19, 0]]) { c.strokeStyle = col; c.lineWidth = r * w; c.beginPath(); c.moveTo(p[0] - r * .36, p[1] + r * y); c.lineTo(p[0] + r * .36, p[1] + r * y); c.stroke(); } c.globalAlpha = 1;
   }

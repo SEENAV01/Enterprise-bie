@@ -418,6 +418,9 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     worlds = {str(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
     for shot in film.get("shots") or []:
         said, g = shot.get("sentences") or [], shot.get("ghatna")
+        if g and (g.get("anu") or g.get("jod") or g.get("khep") or g.get("ganana")):                                    # one molecule seen close: its lines have no moment on this page yet
+            n += len(said)
+            continue
         if g:
             row = chains.setdefault(str(shot.get("place") or shot["id"]), {"g": g, "shot": shot, "lines": [], "seekha": g.get("seekha") or {}})
             row["lines"] += [{"point": (g.get("points") or [None] * len(said))[j] or g.get("point"), "n": n + j + 1, "bol": str(q["roman"]), "pal": g["pal"][j]} for j, q in enumerate(said)]

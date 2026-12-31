@@ -1241,15 +1241,17 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
     import vm_studio
     from bie.brain import dhaara_shot
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
-    if not plan["khel"]:
-        return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
     (work / "zinda.json").write_text(json.dumps([{k: x.get(k) for k in ("id", "ghar", "world")} for x in plan["khel"]], ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
+    if plan.get("pal"):
+        (work / "pal.json").write_text(json.dumps(plan["pal"], ensure_ascii=False), encoding="utf-8")
     if plan["shots"]:
         (work / "pictures").mkdir(parents=True, exist_ok=True)
         for name, data in dhaara_shot.pictures(plan).items():
             (work / "pictures" / f"{name}.png").write_bytes(data)
         (work / "dhaara.json").write_text(dhaara_shot.likho(plan), encoding="utf-8")
+    if not plan["khel"]:
+        return shadow, ({"nahi": plan["nahi"]} if plan["nahi"] else {})
     return shadow, {"shots": {k: len(v["lines"]) for k, v in plan["shots"].items()}, "unseen": len(plan["baaki"]), **({"nahi": plan["nahi"]} if plan["nahi"] else {})}
 
 
@@ -1325,6 +1327,10 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     run = patri.apply(film, maps, lambda w: next((p for p in (work / "pictures" / f"{w.get('picture')}{end}" for end in (".png", ".jpg", ".jpeg", ".webp")) if p.exists()), None))
     if run:
         report["patri"] = run
+    if (work / "pal.json").exists():                 # what goes from place to place on a painted picture goes there, coin by coin, on its word (bie/brain/khep.py)
+        from bie.brain import khep
+        if went := khep.apply(film, maps, shadow, json.loads((work / "pal.json").read_text(encoding="utf-8"))):
+            report["khep"] = went
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
     # covered by a shot; job b1 covered none, as code never said)
     points = question.get("points") or []

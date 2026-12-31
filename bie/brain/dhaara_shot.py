@@ -19,6 +19,7 @@ import json
 import re
 
 DUNIYA = "Dhaara: "
+DOOSRA = " · 2"                                       # a second stage for the lines of one world: the learner reads the same name (``studio_film.jagah_ka_naam``)
 SCHEMA = "bie.dhaara-shot/1"
 KAM = 2                                              # a chain holds at least this many lines of which something is seen, or it is not gone to
 SAATH = 2                                            # so many lines in a row whose thing is not in the chain's world still stay in it, when the place is the same
@@ -176,7 +177,38 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         said = [x for x in said if x["point"] in points or duniya(number.get(_ek(x["bol"]))) in where]
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         return [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not duniya(x["yahan"]).startswith("Manch: ")]
-    for item in list(plan.get("khel") or []):                        # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
+    from . import anu_manch, ganana, jod_tod
+    kit, every = _kit(), set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
+    pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
+
+    plan["pal"] = {str(n): p for n, p in pal.items()}                    # what the form wants seen, word by word, for the lines that stay on painted pictures too (``khep``)
+
+    def paas(world: dict, kis: str, kam: int = 1) -> None:
+        """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break, "gin", how many of one another needs (``jod_tod``); and the lines of a board of sums, told as the things that are counted ("ganana")."""
+        naam = str(world.get("naam"))
+        if not any(duniya(n) == naam for n in rows):
+            return
+        try:
+            told = {"jod": jod_tod.banao, "gin": jod_tod.ginti, "ganana": ganana.banao}[kis](world, out, lines, pal, kit) if kis != "anu" else anu_manch.banao(naam, out, lines, pal, kit)
+        except Exception as exc:                                     # a structure that cannot be read or laid out takes nothing from the film: its lines keep what they had
+            plan["nahi"].append({"id": naam, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
+            return
+        if not told or len(told["lines"]) < kam:
+            return
+        kis = kis if kis in ("anu", "ganana") else "jod"                       # (one stage draws them both)
+        name = next(q for q in (DUNIYA + _ek(naam), DUNIYA + _ek(naam) + DOOSRA) if q not in plan["shots"])
+        k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
+        plan["khel"].append(k)
+        plan["shots"][name] = {"id": k["id"], "point": "", "lines": {str(x["n"]): pal.get(x["n"]) or [] for x in told["lines"]}, "points": {}, "seekha": {}}
+        for x in told["lines"]:
+            rows[x["n"]]["duniya"] = name
+            taken.add(x["n"])
+        out["duniya"] = [*out["duniya"], {"naam": name, "scale": "anu", "jagahen": [], "cheezon_ki_jagah": "molecules seen close, things that are counted (bie/brain/anu_manch.py, jod_tod.py, ganana.py)", "misaal_ka_mel": "", "peeche_chalti": ""}]
+    for world in list(out.get("duniya") or []):
+        if anu_manch.akela(world) or jod_tod.khula(world):
+            for kis in ("anu", "jod") if anu_manch.akela(world) else ("jod", "anu"):
+                paas(world, kis, 1 if kis == "anu" and anu_manch.akela(world) else KAM)      # one line alone of a joining is left to the chain's living world first
+    for item in [k for k in plan.get("khel") or [] if not k.get("anu") and not k.get("jod")]:      # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
         for world in dict.fromkeys(duniya(n) for n in sorted(rows)):
             if world and world in {*(plan.get("bina") or []), *chhaya_film.measuring(chhaya)} - {str(item.get("ghar") or ""), *(item.get("naqshe") or [])} and (k := gina_hua(item, kahi(item, set(), {world}), len(plan["khel"]))):
                 plan["khel"].append(k["khel"])
@@ -197,6 +229,12 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             continue
         # one line alone goes to it too where the film is there anyway: a painted picture of the same place in between would be another world
         rakho(k, said, film, k.get("naqshe") or [], 1 if apna and sum(v is True for v in dikhta(film).values()) > KAM else KAM)
+    for world in list(out.get("duniya") or []):                      # what is left of a world of beads, when it tells of molecules that join or break
+        if not str(world.get("naam")).startswith(DUNIYA) and (jod_tod.khula(world) or str(world.get("scale")) == "anu" and jod_tod.MOTI.search(str(world.get("naam")))):
+            paas(world, "gin")                                       # how many of one for the other
+            paas(world, "jod")
+        if not str(world.get("naam")).startswith(DUNIYA):
+            paas(world, "ganana")                                    # a sum is counted out, not written on an empty board
     return out
 
 
@@ -230,7 +268,7 @@ def pictures(plan: dict) -> dict:
         if k.get("tasveer"):
             image = Image.open(io.BytesIO(k["tasveer"])).convert("RGB")
         else:
-            image = Image.new("RGB", (1600, 900), (238, 232, 216))
+            image = Image.new("RGB", (1600, 900), (35, 60, 76) if k.get("anu") or k.get("jod") or k.get("ganana") else (238, 232, 216))
         buf = io.BytesIO()
         image.save(buf, "PNG")
         out[k["id"]] = buf.getvalue()
@@ -252,19 +290,31 @@ def apply(film: dict, plan: dict) -> dict:
         its = (plan.get("shots") or {}).get(str(shot.get("place") or ""))
         if not its:
             continue
-        slip = by[its["id"]]["parchi"]
+        slip, anu = by[its["id"]]["parchi"], next((x for x in ("anu", "jod", "ganana") if by[its["id"]].get(x)), "")
         shot["sentences"] = [{k: s[k] for k in RAKHO if k in s} for s in sentences]
         shot["visual"] = {"type": "photo", "image_prompt": _hukm(slip)}
         for gone in ("dive", "vastu", "split", "table", "figure", "frame", "whole", "side_words"):
             shot.pop(gone, None)
         numbers = [first + k + 1 for k in range(len(sentences))]
+        if anu:                                      # molecules seen close: what is drawn on this shot's own lines
+            told = by[its["id"]][anu]
+            shot["ghatna"] = {anu: {**told, "lines": [x for n in numbers for x in told["lines"] if x["n"] == n]}}
+            continue
         shot["ghatna"] = {"parchi": slip, "world": by[its["id"]].get("world"), "point": its["point"], "pal": [its["lines"].get(str(n)) or [] for n in numbers],
                           "points": [(its.get("points") or {}).get(str(n)) for n in numbers], "ns": numbers, "seekha": its.get("seekha") or {}}
     return film
 
 
+def _kit() -> dict:
+    """BIE's own molecules, with the structures it has of them."""
+    from pathlib import Path
+    return json.loads((Path(__file__).with_name("molecule_kit.json")).read_text(encoding="utf-8"))["molecules"]
+
+
 def _hukm(slip: dict) -> str:
     from . import dhaara_parchi
+    if not slip.get("hisse"):                        # molecules seen close
+        return "BIE's own molecules, drawn from their structures; no picture is asked for."
     if slip.get("gina"):                             # code laid it out itself, on the picture of the chain's own world
         return "The living world's own picture, with what the lines count in it; no picture is asked for."
     return dhaara_parchi.hukm(slip) or "BIE's own things (bie/brain/khel/saamaan), drawn live; no picture is asked for."

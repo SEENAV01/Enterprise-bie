@@ -137,6 +137,7 @@
 /* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
 .world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
 #stage>.side{position:absolute;top:3%;z-index:6;transform:translateX(-50%);transition:opacity .3s;padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:700;white-space:nowrap;pointer-events:none}
+#stage:has(.qcard:not(.gone))>.side{top:calc(3.5% + clamp(3rem,6.2cqw,7rem))}      /* a question is asked over the two that are compared: their names stand under it */
 .tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,calc(1.9cqw*var(--rk,1)),2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
 .blk{position:absolute;overflow:hidden;border-radius:1cqw;background:#10202c;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);animation:inn .5s both;pointer-events:none}
@@ -1317,7 +1318,8 @@ function fxAdd(arrows,effects,now){arrows.forEach(a=>{const P=a.points.map(p=>[p
 const seen={};let lastBuilt=-1;function pictureKey(s){return s&&s.img?s.img.length+':'+s.img.slice(-48):(s&&s.svg?'svg:'+s.svg.length:'');}
 function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!labels.length)return;
   seen[key]=labels.filter(l=>(!l.math||l.boxed)&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y,boxed:l.boxed}));}
-function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,n.boxed?'pin boxed':'pin',0,{short:n.short,boxed:n.boxed});if(n.boxed){l.k=-1;return;}
+function recall(i){if(F.shots[i].ghatna)return;      // a told world writes its own names (the shop's "poonji = RuBP" of an earlier line lay beside the coins that carried it, 31 December 2026)
+  const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,n.boxed?'pin boxed':'pin',0,{short:n.short,boxed:n.boxed});if(n.boxed){l.k=-1;return;}
   if(l&&l.box){l.k=-1;l.box.classList.add('old');MK.fill(l.box,l.short||l.text);l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 // THE PHOTO-LOOK MANCH (Navin, 25 December 2026, 20:32: "Photo jaisa look cahhiye jisme cheejen code se chale";
 // bie/brain/manch.py): a Codex photograph of the place in bands that slide at their own speed, Codex's movers cut and put
