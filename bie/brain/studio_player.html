@@ -1770,6 +1770,8 @@ function thRead(src){const T=[];TOK.lastIndex=0;const s=String(src).trimEnd();wh
       if(k.o==='('){const a=cmp();i++;return a;}throw new Error(s+': '+k.o);};
   return cmp();}
 function thNum(x,e){if(typeof x==='number')return x;if(typeof x==='boolean')return +x;let f=TEX.get(x);if(!f){f=thRead(x);TEX.set(x,f);}return f(e);}
+// words with a small letter in them (t_r, v_A, x^2) are written as such, on a board as everywhere else (studio_marks.js); the empty sign at the end brings the line back up
+function thLikho(e,s){if(typeof MK==='undefined'||!/[_^]/.test(s))e.appendChild(document.createTextNode(s));else MK.fill(sv('tspan',{},e),s+'\u200b');}
 function thWords(q,e){q=String(q);if(q.startsWith('{naam} = ')&&!String(e.naam==null?'':e.naam).trim())q=q.slice(9);const two=q.includes('} = {'),R=q.replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(m,n,z,d)=>{n=n.trim();if(n.includes('#')){const [w,at]=n.split('#'),i=Math.trunc(thNum(at,e)),P=String(e[w.trim()]==null?'':e[w.trim()]).split('|');return P[i]!=null?P[i].trim():'';}if(typeof e[n]==='string')return e[n];const g=thNum(n,e);let s=d!=null?Math.abs(g).toFixed(+d):String(+Math.abs(g).toPrecision(6));
   if(z&&+s===0&&Math.abs(g)>1e-9&&Math.abs(g)<1)s=Math.abs(g).toFixed(Math.ceil(-Math.log10(Math.abs(g))));
   if(z&&s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return(g<0&&+s?'\u2212':'')+s;});const m2=two?R.match(/^(.+?) = \1$/):0;return m2?m2[1]:q.startsWith('{naam} = ')&&/^[+\u2212-]?\d+(\.\d+)?\s*[A-Za-z%\u00b0/][^\s=]*$/.test(String(e.naam||'').trim())?R.replace(' = ',': '):R;}
@@ -1820,9 +1822,9 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
     else if(tag==='image'){A.x=f(a[0]);A.y=f(a[1]);A.width=f(Math.max(0,a[2]));A.height=f(Math.max(0,a[3]));A.href=(it.C.tasveer||{})[q.src]||(window.HISSE||{})[q.src]||'';A.preserveAspectRatio='none';}
     else if(tag==='circle'){A.cx=f(a[0]);A.cy=f(a[1]);A.r=f(Math.max(0,a[2]));}
     else if(tag==='path'){let d='';for(let i=0;i<a.length;i+=2)d+=(i?'L':'M')+f(a[i])+' '+f(a[i+1]);A.d=d+(q.kind==='poly'?'Z':'');}
-    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const P=q.chinh||q.tukde,w=P.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';P.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);if(!q.chinh){s.textContent=x;return;}
-          for(const y of x.split(/(⟦[^⟧]*⟧|⟬[^⟭]*⟭|⟪[^⟫]*⟫|⦃[^⦄]*⦄)/))if(y){const m=y[0],z='⟦⟬⟪⦃'.includes(m)?sv('tspan',m==='⟦'?{fill:THC.gold||'gold','font-size':'1.16em'}:m==='⟪'?{fill:THC.gold||'gold','text-decoration':'underline','text-decoration-thickness':'.09em'}:m==='⦃'?{fill:THC.red||'red','text-decoration':'line-through','text-decoration-thickness':'.1em'}:{'fill-opacity':'.22'},s):0;if(z)z.textContent=thBina(y);else s.appendChild(document.createTextNode(y));}});}}
-      else if(e._w||e.textContent!==q.text){e._w=null;e.textContent=q.text;}}
+    else{A.x=f(a[0]);A.y=f(a[1]);A['text-anchor']=q.anchor;A['font-size']=f(q.size);A.class='vtx';if(q.tukde){const P=q.chinh||q.tukde,w=P.join('|')+'#'+q.roshan;if(e._w!==w){e._w=w;e.textContent='';P.forEach((x,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=sv('tspan',i+1===q.roshan?{fill:THC[q.roshan_rang]||q.roshan_rang,'font-size':'1.18em'}:{},e);if(!q.chinh){thLikho(s,x);return;}
+          for(const y of x.split(/(⟦[^⟧]*⟧|⟬[^⟭]*⟭|⟪[^⟫]*⟫|⦃[^⦄]*⦄)/))if(y){const m=y[0],z='⟦⟬⟪⦃'.includes(m)?sv('tspan',m==='⟦'?{fill:THC.gold||'gold','font-size':'1.16em'}:m==='⟪'?{fill:THC.gold||'gold','text-decoration':'underline','text-decoration-thickness':'.09em'}:m==='⦃'?{fill:THC.red||'red','text-decoration':'line-through','text-decoration-thickness':'.1em'}:{'fill-opacity':'.22'},s):0;thLikho(z||s,z?thBina(y):y);}});}}
+      else if(e._w||e._t!==q.text){e._w=null;e._t=q.text;e.textContent='';thLikho(e,q.text);}}
     if(tag==='foreignObject')thWalls(e,it,q);
     if(tag==='image'||tag==='foreignObject');else if(tag==='text'){A.fill=c;A.stroke='rgba(6,14,24,.75)';}
     else if(q.bhara){A.fill=tag==='rect'&&q.bhara?thShade(c):c;A.stroke='none';}else{A.fill='none';A.stroke=c;A['stroke-width']=f(q.mota||.3);A['stroke-linecap']='round';A['stroke-linejoin']='round';}
@@ -2202,7 +2204,8 @@ function ringPath(P){const n=P.length,f=v=>v.toFixed(2);if(n<4)return'M'+P.map(q
   for(let i=0;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j];
     d+=` C${f(a[0]+T[i][0]/3)} ${f(a[1]+T[i][1]/3)} ${f(b[0]-T[j][0]/3)} ${f(b[1]-T[j][1]/3)} ${f(b[0])} ${f(b[1])}`;}
   return d+'Z';}
-function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
+// a piece of a chain of "=" that stands there unseen till its word is said (chhaya_film.barabar_tukde)
+function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.khole){const o=host.querySelector('g.skg[data-id="'+CSS.escape(it.khole)+'"]');if(o)o.querySelectorAll('[data-k="'+it.k+'"]').forEach(e=>{e.style.opacity=1;});return;}let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');g.dataset.kind=String(it.kind||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
@@ -2268,7 +2271,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
   // the form's arrows and lines, for the look's check that no stroke runs through a word (tools/film_faults.py)
   if(/^(arrow|line|measure|steps)$/.test(it.kind))Array.from(g.childNodes).slice(from).forEach(n=>{if(n.tagName==='path')n.dataset.stroke='1';});
   if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
-    const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);MK.fill(q,it.text);}
+    const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);if(!it.tukde)MK.fill(q,it.text);else it.tukde.forEach((s,i)=>{const e=sv('tspan',i?{'data-k':i,style:'opacity:0;transition:opacity .35s'}:{},q);MK.fill(e,s);});}
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}
 // a wrong idea breaks like glass: copies of the drawing in wedges fall apart and fade (or the drawing fades)

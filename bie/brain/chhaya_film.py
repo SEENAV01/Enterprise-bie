@@ -841,6 +841,27 @@ def sk(sid: str, kind: str, points: list, style: str = "ink", on: str = "", text
     return out
 
 
+def barabar_tukde(what: str, text: str, shabd: str = "") -> list:
+    """[[piece, the line's words it is said by], ...] of a chain of equals ("t₁ + t₂ = 2 s + 3 s = 5 s"), each from its "=" on; []
+    when it is no such chain, or the line does not say its pieces one after the other. One equation is one thing said; in a
+    chain the last piece is what is found, and it stood there from the first word (2.4 g line 46; TG-170: what is asked is
+    not to be read before it is found)."""
+    parts = [q.strip() for q in str(what).split("=")]
+    if len(parts) < 3 or not all(parts):
+        return []
+    low, at = text.lower(), max(0, text.lower().find(str(shabd).lower())) if shabd else 0
+    out = [[parts[0], ""]]
+    for q in parts[1:]:
+        found = re.search(r"(?<![\w.])%s(?![\w²³]|\.\d)" % re.escape(q.lower()), low[at + 1:])
+        if found:
+            at += 1 + found.start()
+            out[-1][0] += " "                           # (after it, so a small letter at its end does not pull the next one down)
+            out.append(["= " + q, text[at:at + len(q)]])
+        else:                                           # said in other words: it comes with the piece before it
+            out[-1][0] += " = " + q
+    return out if len(out) > 1 else []
+
+
 def thin(points: list, most: int = 6) -> list:
     """A path of at most ``most`` points (BIE's moves take 2 to 6): its ends kept, and the point whose leaving changes
     the path least taken out first, so its corners stay (job: the dam's pipe climbing and turning over the wall)."""
@@ -2027,6 +2048,11 @@ class Writer:
                     s["sketch"].append(sk(sid, "text", [clear(str(what), [[x, y - 8], [x, y + 11], [x + 12, y - 8], [x - 12, y - 8],
                                                                           [x, y - 15], [x + 14, y + 11], [x, y + 17]], 2.1, str(e.get("par") or ""))],
                                           "ink", on, str(what)))
+                    tukde = barabar_tukde(str(what), text, str(e.get("shabd") or ""))
+                    if tukde:                           # a chain of "=" is written as it is said, each "=" on its word
+                        s["sketch"][-1]["tukde"] = [q for q, _ in tukde]
+                        s["sketch"] += [dict(sk(f"{sid}k{i}", "text", s["sketch"][-1]["points"], "ink", w), khole=sid, k=i)
+                                        for i, (_, w) in enumerate(tukde) if i]
                     if e.get("hate"):
                         gaye.append((e["hate"], put[-1]))
                 elif where:

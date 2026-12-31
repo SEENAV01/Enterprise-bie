@@ -1,0 +1,83 @@
+"""What the voice says one after the other is written one after the other (NIYAM TG-187, TG-188, TG-189; 1 January 2027). The sentences here are our own."""
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+from bie.brain import chhaya_film, soch_karo
+from tests.test_apni_jagah import film
+from tests.test_saamaan import pal
+
+ROOT = Path(__file__).resolve().parents[1]
+TABLE = {"naam": "Naap", "card": "naap.talika", "maan": {"khaane": 3, "panktiyan": 3, "naam": "Lambai | Tol | Bhaav", "ikai": "cm | g | ", "p1": "4 | 12 | 3", "p2": "6 | 30 | 5", "p3": "9 | 72 | 8"}}
+
+
+class AChainOfEquals(unittest.TestCase):
+    def test_each_piece_waits_for_its_word(self):
+        line = "Dono baar ka kharch a + b = 7 + 8 = 15 hua."
+        got = chhaya_film.barabar_tukde("a + b = 7 + 8 = 15", line, "a + b")
+        self.assertEqual("".join(p for p, _ in got), "a + b = 7 + 8 = 15")
+        self.assertEqual([w for _, w in got], ["", "7 + 8", "15"])
+
+    def test_one_equation_is_one_thing_said(self):
+        self.assertEqual(chhaya_film.barabar_tukde("h = 45 m", "Yahan h = 45 m hai.", "h"), [])
+
+    def test_what_is_not_said_comes_with_what_is(self):
+        got = chhaya_film.barabar_tukde("v² = 400 = 20²", "Yahan v² barabar 400 aata hai.", "v²")
+        self.assertEqual([p.strip() for p, _ in got], ["v²", "= 400 = 20²"])
+        self.assertEqual(chhaya_film.barabar_tukde("p = q = r", "Teeno ek hi hain.", "Teeno"), [])
+
+    def test_a_number_inside_another_is_not_its_word(self):
+        got = chhaya_film.barabar_tukde("k = 5 + 10 = 15", "k mein 105 nahi, 5 + 10 aata hai, yaani 15.", "k")
+        self.assertEqual([w for _, w in got], ["", "5 + 10", "15"])
+
+
+class AColumnReadDown(unittest.TestCase):
+    ROWS = [("Teen dande naape: 4, 6 aur 9 cm", pal("4, 6 aur 9 cm", "Naap", seen="Lambai column bhare", tak="Lambai column")),
+            ("Tol 12 g, 30 g aur 72 g aayi", pal("Tol", "Dibba", seen="dibba bhare")),
+            ("Ab bhaav dekho", pal("bhaav", "Naap", "chamakna", "Bhaav column chamke"))]
+    DIBBA = {"naam": "Dibba", "card": "naap.dabba", "maan": {}}
+
+    def test_every_number_opens_the_box_of_its_own_row(self):
+        lines, _, after = film(self.ROWS, [TABLE, self.DIBBA], {})
+        cells = [[c.strip() for c in str(after[2]["Naap"]["maan"][f"p{i}"]).split("|")] for i in (1, 2, 3)]
+        self.assertEqual([r[:2] for r in cells], [["4", "12"], ["6", "30"], ["9", "72"]])
+        self.assertEqual([r[2] for r in cells], ["", "", ""])              # what is not said is not there
+        self.assertEqual(int(after[2]["Naap"]["maan"]["roshan_k"]), 2)
+        self.assertEqual([e["shabd"] for e in lines["2"] if e.get("badlo") == "Naap" and any(k.startswith("p") for k in e["maan"])], ["12 g", "30 g", "72 g"])
+
+    def test_only_a_whole_column_in_its_order(self):
+        thing = {"maan": {"ikai": "cm | g | ", "p1": "4 | | ", "p2": "6 | | ", "p3": "9 | | "}, "poora": ["4 | 12 | 3", "6 | 30 | 5", "9 | 72 | 8"]}
+        self.assertEqual([q[2] for q in soch_karo._column_bola(thing, "Tol 12, 30 aur 72 g nikli")], ["12", "30", "72"])
+        for other in ("Tol 30, 12 aur 72 g nikli", "Tol 12 aur 30 g nikli", "Doori 12, 30 aur 72 cm thi"):
+            self.assertEqual(soch_karo._column_bola(thing, other), [], other)
+
+
+class ASmallLetterOnABoard(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node is not here")
+    def test_it_is_written_small_and_the_line_comes_back_up(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        at = page.index("function thLikho(e,s)")
+        code = """
+const N=(t)=>({t,kids:[],a:{},style:{},setAttribute(k,v){this.a[k]=v;},appendChild(c){this.kids.push(c);return c;},set textContent(s){this.kids=s?[{t:'#',s}]:[];},get textContent(){return this.kids.map(k=>k.s!=null?k.s:k.textContent).join('');},namespaceURI:'http://www.w3.org/2000/svg'});
+globalThis.document={createElementNS:(n,t)=>N(t),createElement:t=>N(t),createTextNode:s=>({t:'#',s}),head:null};
+const MK=require(process.argv[2]);const sv=(t,a,p)=>{const e=N(t);p.appendChild(e);return e;};
+%s
+const out={};for(const s of ['t_r = 2 s','v = 5']){const e=N('text');thLikho(e,s);const flat=[];(function go(n){(n.kids||[]).forEach(k=>{if(k.s!=null)return;flat.push([k.textContent,k.a.dy||'']);go(k);});})(e);out[s]=[e.textContent.replace(/\\u200b/g,''),flat];}
+console.log(JSON.stringify(out));""" % page[at:page.index("\n", at)]
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            js = Path(folder) / "t.js"
+            js.write_text(code, encoding="utf-8")
+            got = json.loads(subprocess.run(["node", str(js), str(ROOT / "bie" / "brain" / "studio_marks.js")], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got["v = 5"], ["v = 5", []])
+        words, marks = got["t_r = 2 s"]
+        self.assertEqual(words, "tr = 2 s")                                 # no underscore is seen
+        moved = [float(dy[:-2]) for _, dy in marks if dy]
+        self.assertGreater(moved[0], 0)
+        self.assertLess(moved[1], 0)                                        # down for the small letter, and up again
+
+
+if __name__ == "__main__":
+    unittest.main()
