@@ -68,6 +68,33 @@ def _vaakya(text: str) -> list:
     return [s.strip() for s in re.split(r"(?<=[.!?;])\s+|\n+", str(text or "")) if s.strip()]
 
 
+def _taraf(clause: str, p: dict):
+    """+1 | -1 | None: which end of scale ``p`` a clause speaks of."""
+    way = _disha(clause, p["minus"])[0]
+    if way is None and not p["minus"]:
+        m = re.search(r"(?i)\b" + CHHOTA + r"\b[^.;,]{0,20}?\b(?:" + p["naam"] + r")|\b(?:" + p["naam"] + r")(?!\w)[^.;,]{0,20}?\b" + CHHOTA + r"\b", clause)
+        n = re.search(r"(?i)\b" + BADA + r"\b[^.;,]{0,20}?\b(?:" + p["naam"] + r")|\b(?:" + p["naam"] + r")(?!\w)[^.;,]{0,20}?\b" + BADA + r"\b", clause)
+        way = -1 if m and not n else +1 if n and not m else None
+    return way
+
+
+def _tukde(sentence: str, p: dict) -> list:
+    """The clauses of a sentence with the end of scale ``p`` each speaks of: [(clause, way)]. What follows from a clause ("..., isliye electron ko zor se kheenchta hai") speaks of the same thing as the clause and takes its
+    end, and so does what a reason is given for ("..., kyunki uska potential zyada negative hai"). A clause that has an end of its own keeps it: "woh electron dheela pakadta hai, isliye electron zyada positive potential wale ke paas jaata
+    hai" speaks of two molecules, and is true (31 December 2026: a right sentence of 11.6 was sent back for that, twice)."""
+    out = []
+    for part in re.split(r"[;:]|,\s*(?=(?:aur|lekin|par|jabki|zyada|kam)\b)|\b(?:jabki|lekin)\b", sentence):
+        bits = re.split(r"(?i)(?:,\s*|\s+)(?=(?:isliye|isi\s+liye|kyunki|kyonki|because|so|therefore)\b)", part)
+        got = [(b, _taraf(b, p)) for b in bits]
+        for i, (b, way) in enumerate(got):
+            if way is None and i and got[i - 1][1] is not None:
+                got[i] = (b, got[i - 1][1])
+            elif way is None and i + 1 < len(got) and re.match(r"(?i)\s*(?:kyunki|kyonki|because)\b", got[i + 1][0]):
+                got[i] = (b, got[i + 1][1])
+        out += got
+    return out
+
+
 def check(text: str, pehle_baad: str = "") -> list:
     """What is wrong or unsaid of the scales a text names: [{"kind": ulta|kidhar|do_matlab, "key", "says", "why"}], in text order. ``pehle_baad``: words that stand by it (a
     card's other sentences, the lines before and after), in which the other way may have been said."""
@@ -79,12 +106,7 @@ def check(text: str, pehle_baad: str = "") -> list:
                 continue
             here = s if name.string is s else ""
             near = " ".join(lines[max(0, i - PAAS):i + PAAS + 1]) + " " + pehle_baad
-            for clause in re.split(r"[;:]|,\s*(?=(?:aur|lekin|par|jabki|zyada|kam)\b)|\b(?:jabki|lekin)\b", s):
-                way, signed = _disha(clause, p["minus"])
-                if way is None and (not p["minus"]):
-                    m = re.search(r"(?i)\b" + CHHOTA + r"\b[^.;,]{0,20}?\b(?:" + p["naam"] + r")|\b(?:" + p["naam"] + r")(?!\w)[^.;,]{0,20}?\b" + CHHOTA + r"\b", clause)
-                    n = re.search(r"(?i)\b" + BADA + r"\b[^.;,]{0,20}?\b(?:" + p["naam"] + r")|\b(?:" + p["naam"] + r")(?!\w)[^.;,]{0,20}?\b" + BADA + r"\b", clause)
-                    way = -1 if m and not n else +1 if n and not m else None
+            for clause, way in _tukde(s, p):
                 if way is None or NAHI.search(clause):
                     continue
                 for sign, words in p["asar"]:
