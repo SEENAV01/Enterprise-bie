@@ -57,6 +57,21 @@ def point(client, model: str, path: Path, names: dict) -> dict:
     return out
 
 
+PHIR_DEKHO = " (look again for this one alone: an open place may be cut by the edge of the picture, or be only a plain strip beside another thing{paas}; seen is false only when there is truly nothing of it)"
+
+
+def phir_dekho(client, model: str, path: Path, names: dict, order: str, at: dict) -> dict:
+    """``at`` with what one more look finds of the places that the first look missed. Why: a picture with ten of its eleven places right was drawn anew because the eleventh, the way out at its edge, had been overlooked (job bi7-e, 31 December 2026); a look
+    costs a few seconds, a picture a minute and what was good in it."""
+    gone = [n for n in names if n not in at]
+    if not gone or len(gone) > 2:                        # more than two: then it is the picture
+        return at
+    beside = {n: [m[1].strip() for m in re.finditer(r"(?m)^- ([^:\n]+):[^\n]*\bstands between and touches ([^\n]+)$", order) if n in [x.strip() for x in m[2].split(" and ")] and m[1].strip() in at] for n in gone}
+    found = point(client, model, path, {n: (names[n] or "") + PHIR_DEKHO.format(paas=f", here beside: {', '.join(beside[n])}" if beside[n] else "") for n in gone})
+    boxes = {**at.get(khel_tasveer.DIBBE, {}), **found.pop(khel_tasveer.DIBBE, {})}
+    return {**at, **found, **({khel_tasveer.DIBBE: boxes} if boxes else {})}
+
+
 def eyes(python: str, run_folder: Path, out: Path, pictures: Path, at: Path) -> dict:
     """The games made from these pictures and points, in the environment that has SAM; the report as ``khel_tasveer`` writes it."""
     import vm_studio
@@ -96,6 +111,16 @@ def aage(source: str, out: Path, summary: dict) -> None:
         summary["films"] = films
 
 
+def phir_se_dekho(source: str, pid: str, target: Path) -> bool:
+    """The picture that an earlier run drew and did not take, laid at ``target`` to be judged once more by today's order; False when there is none."""
+    import vm_studio
+    try:
+        target.write_bytes(vm_studio.read_bytes(source, f"chitra/{pid}.jpg"))
+        return True
+    except Exception:
+        return False
+
+
 def chitra(source: str, client, model: str, out: Path, summary: dict, course: str = "") -> dict | None:
     """The heading's own pictures (``chitra.json``: bie/brain/chitra_suchi.py), drawn once for all its films, and where everything is in each, by one look (``ek_nazar``): ``chitra/<id>.jpg`` and ``chitra-maps.json``, which a film job
     reads instead of asking for its own. A picture in which something is missing or wrong is drawn once more with the reason; one that an earlier run of this step has drawn and placed is kept as it is. None when nothing is ordered."""
@@ -129,6 +154,13 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 pass
         order, bad = science_look(rang_kunji.fix_prompt(p["prompt"], key)[0] if key else p["prompt"]), []
         try:
+            if world not in before and phir_se_dekho(source, p["id"], target):      # drawn by an earlier run and not taken then: it is looked at once more before another is drawn (bi7-e and bi7-f: a fine kitchen, turned down for standing a little to the left)
+                found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
+                if not bad:
+                    worlds[world] = {**found, "hukm": hukm}
+                    said["kept"] += 1
+                    naksha()
+                    continue
             for baar in range(2):
                 png = folder / f"{p['id']}.png"
                 vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(bad)[:600]) if bad else ""), png)
@@ -177,10 +209,15 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
     if look is None:
         python = vm_studio.parts_python() or sys.executable
         look = lambda: eyes(python, source, out / "khel", pictures, at_path)
-    at, why, again, drawn, report = {}, {}, set(), 0, {}
+    at, why, again, drawn, report, pehle = {}, {}, set(), 0, {}, {}
     orders = [row for sid, kind, slip in slips for row in khel_tasveer.hukm(sid, kind, slip)] + persons
-    for baar in range(khel_tasveer.BAAR):
+    rakhi: set = set()                                                  # pictures of an earlier run that are only looked at: that is no drawing, and two may still follow
+    for baar in range(khel_tasveer.BAAR + 1):
+        if baar == khel_tasveer.BAAR and not again & rakhi:
+            break
         for pid, order, names in orders:
+            if baar == khel_tasveer.BAAR and pid not in rakhi:
+                continue
             if baar and pid not in again or drawn >= SABSE:
                 continue
             target = pictures / f"{pid}.png"
@@ -188,15 +225,28 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
                 target.rename(pictures / f"{pid}.pehli.png")          # kept: what was wrong in it is what BIE learns from
             kept = None if baar else drawn_before(args.from_run, pid)
             if kept:
+                rakhi.add(pid)
                 target.write_bytes(kept)                               # an earlier run of this step has drawn it: it is only looked at again
             else:
                 vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(why[pid][:3])) if baar else ""), target)
                 drawn += 1
-            at[pid] = point(client, model, target, names) if names else {}
+            at[pid] = phir_dekho(client, model, target, names, order, point(client, model, target, names)) if names else {}
             summary.setdefault("orders", []).append({"id": pid, "baar": baar + 1, "not_seen": [n for n in names if n not in at[pid]], **({"kept": True} if kept else {})})
         at_path.write_text(json.dumps(at, ensure_ascii=False, indent=1), encoding="utf-8")
         report = look()
         left = [r for r in report["khel"] if not r["bana"]]
+        worse = [r for r in left if len(r["problems"]) > len(pehle.get(r["id"], (r["problems"],))[0])]
+        for r in worse:                                                 # the new drawing is further from what was ordered than the one before it (bi7-f: one place overlooked, and then a round that does not close): the better one stays
+            for pid, was in pehle[r["id"]][1].items():
+                (pictures / f"{pid}.png").rename(pictures / f"{pid}.doosri.png")
+                (pictures / f"{pid}.pehli.png").rename(pictures / f"{pid}.png")
+                at[pid] = was
+            summary.setdefault("orders", []).append({"id": r["id"], "wapas": "the picture before it is nearer to the order", "problems": r["problems"][:4]})
+        if worse:
+            at_path.write_text(json.dumps(at, ensure_ascii=False, indent=1), encoding="utf-8")
+            report = look()
+            left = [r for r in report["khel"] if not r["bana"]]
+        pehle = {r["id"]: (r["problems"], {pid: at[pid] for pid in r.get("phir") or [r["id"]] if pid in at}) for r in left}
         why = {pid: r["problems"] or ["it could not be used"] for r in left for pid in r.get("phir") or [r["id"]]}
         again = set(why)
         if not left:

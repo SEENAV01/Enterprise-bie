@@ -111,7 +111,47 @@ class TheStep(unittest.TestCase):
             Image.new("RGB", (320, 180), (1, 2, 3)).save(run / "pictures" / "jaal-1.png")
             vk.run(types.SimpleNamespace(from_run=str(run)), client, "m", out, summary, look=lambda: {"khel": [{"id": "jaal-1", "bana": True, "problems": []}], "bane": 1})
             self.assertEqual((out / "pictures" / "jaal-1.png").read_bytes(), (run / "pictures" / "jaal-1.png").read_bytes())
-        self.assertEqual((client.orders, summary["pictures"], summary["orders"][0]["kept"], len(client.asked)), ([], 0, True, 1))
+        self.assertEqual((client.orders, summary["pictures"], summary["orders"][0]["kept"], len(client.asked)), ([], 0, True, 2))      # (the post was not seen: it is looked for once more, and nothing is drawn)
+
+    def test_the_better_of_two_drawings_stays(self):
+        """Job bi7-f: the first picture lacked one place, the second had its round open in two; the second was kept because it came last."""
+        client = Client([{"name": "Haath", "seen": True, "x": 9, "y": 52}])
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out, summary, said = Path(tmp) / "run", Path(tmp) / "out", {}, []
+            (run / "slips").mkdir(parents=True)
+            (run / "pictures").mkdir()
+            out.mkdir()
+            (run / "slips" / "khel-jaal.json").write_text(json.dumps({"khel": [{"parchi": RASSI}]}), encoding="utf-8")
+            Image.new("RGB", (320, 180), (1, 2, 3)).save(run / "pictures" / "jaal-1.png")
+            was = (run / "pictures" / "jaal-1.png").read_bytes()
+
+            def look():
+                said.append((out / "pictures" / "jaal-1.png").read_bytes() == was)
+                return {"khel": [{"id": "jaal-1", "bana": False, "problems": ["one is missing"] if said[-1] else ["one is missing", "two do not touch"]}], "bane": 0}
+            vk.run(types.SimpleNamespace(from_run=str(run)), client, "m", out, summary, look=look)
+            self.assertEqual((out / "pictures" / "jaal-1.png").read_bytes(), was)
+            self.assertTrue((out / "pictures" / "jaal-1.doosri.png").exists())
+        self.assertEqual((said, summary["problems"], len(client.orders)), ([True, False, True, False, True], ["jaal-1: one is missing"], 2))      # (a picture kept from an earlier run is no drawing: two may follow it)
+        self.assertIn("wapas", summary["orders"][-1])
+
+    def test_what_one_look_missed_is_looked_for_before_a_picture_is_drawn_anew(self):
+        """Job bi7-e: ten of eleven places were right, the way out at the edge had been overlooked, and the picture would have been thrown away."""
+        order = "OPEN PLACES:\n- Bahar: an opening to the outside (room for 3)\nPARTS:\n- Darwaza: a small door; it stands between and touches Tokri and Bahar\n- Haath: a hand; it stands between and touches Tokri"
+        looks = [[{"name": "Tokri", "seen": True, "x": 30, "y": 40}, {"name": "Darwaza", "seen": True, "x": 80, "y": 50, "box": [75, 40, 85, 60]}, {"name": "Bahar", "seen": False, "x": 0, "y": 0}], [{"name": "Bahar", "seen": True, "x": 96, "y": 55}]]
+        client = Client(None)
+        client.chat = lambda *, model, messages, schema=None: client.asked.append(messages[0]["content"][0]["text"]) or {"content": json.dumps({"places": looks[len(client.asked) - 1]})}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.png"
+            Image.new("RGB", (32, 18)).save(path)
+            names = {"Tokri": "a basket", "Darwaza": "a small door", "Bahar": "an opening to the outside"}
+            first = vk.point(client, "m", path, names)
+            at = vk.phir_dekho(client, "m", path, names, order, first)
+            self.assertEqual((at["Bahar"], at["Tokri"], at["#dibbe"]), ([96.0, 55.0], [30.0, 40.0], {"Darwaza": [75.0, 40.0, 85.0, 60.0]}))
+            self.assertIn("here beside: Darwaza", client.asked[1])
+            self.assertNotIn("- Tokri", client.asked[1])
+            self.assertEqual(vk.phir_dekho(client, "m", path, names, order, at), at)              # all there: nobody is asked
+            self.assertEqual(vk.phir_dekho(client, "m", path, {**names, "a": "", "b": "", "c": ""}, order, at), at)      # and when much is missing it is the picture
+        self.assertEqual(len(client.asked), 2)
 
     def test_the_eyes_are_told_where_the_cutters_model_lies(self):
         """Job bi2-d: they were not, and every outline was grown from one colour (job k15 had the same fault in the film's eyes)."""

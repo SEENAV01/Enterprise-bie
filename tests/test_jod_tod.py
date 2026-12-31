@@ -111,6 +111,13 @@ class WhatTheLinesTell(unittest.TestCase):
         self.assertEqual((self.rows[2]["pal"][0].get("bina"), self.rows[2]["pal"][1].get("enz")), (True, True))
         self.assertEqual((self.rows[6]["pal"][0]["card"], self.rows[6]["pal"][0]["enz"]), ("ENZYME", True))
 
+    def test_the_pieces_of_a_name_are_lit_each_on_its_own_word(self):
+        """"The name says what it does: on RuBP, carboxylation, and -ase is enzyme": all three were lit at the first word, and six seconds stood still (11.7.2 b)."""
+        more = [*DOODH[:3], line(4, "Naam hi kaam batata hai: galactose nikaalne wala, aur aakhir ka -ase yaani enzyme.", ("Naam hi kaam", "Lactase", "chamakna", "label ke tukde Galactose aur -ase apni-apni cheez par"))]
+        d = jt.banao(JEB, {"vastu_kosh": KOSH, "lines": [r["row"] for r in more]}, [{"roman": r["bol"]} for r in more], {r["n"]: r["pal"] for r in more})
+        got = next(r for r in d["lines"] if r["n"] == 4)["pal"]
+        self.assertEqual([(p["shabd"], bool(p.get("anu") or p.get("jalao")), bool(p.get("enz"))) for p in got], [("Naam hi kaam", False, True), ("galactose", True, False), ("-ase", False, True)])
+
     def test_nothing_is_run_backwards_to_be_shown_again(self):
         again = jt.Kahani([DOODH[2], line(7, "Lactose phir se tooti.", ("tooti", "Lactose", "tootna", "Lactose toote"), hisaab=TOD)], self.naam, self.steps, self.enz)
         self.assertEqual([[c["kya"] for c in r["chaal"]] for r in again.rows], [["aana", "tod"], ["badlo", "tod"]])

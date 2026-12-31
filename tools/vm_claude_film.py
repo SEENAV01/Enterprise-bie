@@ -445,6 +445,7 @@ def heading_pictures(work: Path, source: str) -> dict:
     shots = read("shots.json")
     shadow, zinda = (read(n) if (work / n).exists() else {} for n in ("chhaya.json", "zinda.json"))
     got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"), shadow.get("duniya") or [], zinda or [])
+    got["worlds"] = {w: {**m, "at": chitra_suchi.upar_rakho(m.get("at") or {})} for w, m in got["worlds"].items()}
 
     def bytes_of(p: dict) -> bytes:
         if p.get("kori"):
@@ -1243,8 +1244,14 @@ def chain_lines(source: str, shadow: dict, question: dict, work: Path, course: s
     from bie.brain import dhaara_shot, duniya_almaari
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
     plan["khel"] += duniya_almaari.lao(course, (plan.get("soch") or {}).get("heading"), source, vm_studio.read_json, lambda base, name: vm_studio.read_bytes(base, name, 20 * 1024 * 1024)) if plan.get("soch") else []
+    before = [k for k in plan["khel"] if k.get("pehle") and k.get("world") and k.get("tasveer")]
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
     plan["khel"] = duniya_almaari.liye_gaye(plan)
+    if before and plan["shots"]:                     # the notes' questions go on into them, whether a line of the film stands there or not (notes_page)
+        (work / "pehle").mkdir(parents=True, exist_ok=True)
+        for k in before:
+            (work / "pehle" / f"{k['id']}.png").write_bytes(k["tasveer"])
+        (work / "pehle.json").write_text(json.dumps({"h": plan["soch"].get("heading"), "khel": [{"id": k["id"], "h": k["pehle"], "parchi": k["parchi"], "world": k["world"]} for k in before]}, ensure_ascii=False), encoding="utf-8")
     (work / "zinda.json").write_text(json.dumps(duniya_almaari.zinda(plan["khel"]), ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     if plan.get("pal"):
         (work / "pal.json").write_text(json.dumps(plan["pal"], ensure_ascii=False), encoding="utf-8")
@@ -1496,7 +1503,9 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
             f = work / "pictures" / f"{of.get(str(shot.get('id'))) or ''}.png"
             return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if f.is_file() else ""
         head = question.get("heading") or {}
-        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps)
+        before = json.loads((work / "pehle.json").read_text(encoding="utf-8")) if (work / "pehle.json").exists() else {}
+        shelf = [{**k, "tasveer": "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode()} for k in before.get("khel") or [] if (f := work / "pehle" / f"{k['id']}.png").is_file()]
+        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""))
         (out / "panna.html").write_text(html, encoding="utf-8")
         return said
     except Exception as exc:

@@ -98,6 +98,41 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         self.assertGreater(k.mila[i]["film"] - k.mila[i]["film_se"], 1)
         self.assertGreaterEqual(min(worn), k.mila[i]["film"] - 0.15)                      # "stopped" stands over a part from when it has stopped
 
+    def test_without_a_thing_it_is_gone_and_nobody_is_shut(self):
+        """"CO₂ ke bina yeh chakkar chal hi nahi sakta": over that line the ring of the round had gone on turning (11.7.2 d, 31 December 2026)."""
+        bina = line(1, "Gamle ke bina yeh chakkar chal hi nahi sakta, aur chakkar ke bina na phal bante hain, na beej.", ("Gamle ke bina", "Gamla", "mitna", None, None, "aate gamle mit jaayein"), ("na phal bante", "Chakkar ka teer", "bas dikhana", None, None, "teer ruka, phal par ✕"))
+        film = gf.banao(BAGH, [bina, line(2, "Gamla milta rahe to chakkar bina ruke chalta rehta hai.", ("chalta rehta", "Chakkar ka teer", "aana-jaana", "tokri", "tokri", "teer lagaataar ghoome"))])
+        self.assertEqual([(a["kya"], a.get("bina"), a.get("haal")) for a in film["asks"]], [("band", "gamla@godaam", None), ("haal", None, "ruka"), ("kholo", None, None)])
+        first = [r["nishan"] for r in film["nazar"] if r["n"] == 0]
+        self.assertIn(["gamla@godaam", "nahi", "Gamla nahi"], first[0] + first[-1])
+        self.assertFalse(any(m[1] == "band" for r in film["nazar"] for m in r["nishan"]))      # nothing in it is shut: a thing is not there
+        self.assertIn(["f1", "ruka"], first[-1])
+        self.assertFalse(any(m[1] == "nahi" for r in film["nazar"] if r["n"] == 1 and r["a"] > film["kahani"].when[1][0] + 1.5 for m in r["nishan"]))
+        again = gf.banao(BAGH, [line(1, "Yeh bagh phir se dekho.", ("bagh", "Beej", "dikhna", None, None, "bagh"))], pehle=gf.banao(BAGH, [bina])["kahani"])
+        self.assertEqual(again["kahani"].band(), [])                                     # the next shot is not told of its want
+        do = gf.banao(BAGH, [line(1, "Beej nikalne wala na ho to kya hoga, yeh baad mein.", ("baad", "Beej", "dikhna", None, None, "beej")), bina])      # (in the notes the lines of several shots are told in one breath)
+        self.assertEqual([m for r in do["nazar"][-1:] for m in r["nishan"] if m[1] == "nahi"], [["gamla@godaam", "nahi", "Gamla nahi"]])
+        self.assertIsNone(gf._bina(MODEL, "phal"))                                       # what is made here has no store that could be empty
+
+    def test_what_it_becomes_outside_is_not_here_but_it_goes_out(self):
+        """"The arrow says sucrose, starch; the sugar that was earned goes this way": over a picture in which nothing moved (11.7.2 d)."""
+        got = gf.maang(BAGH, MODEL, gf.Naam(BAGH, MODEL), line(1, "Neeche ka teer kehta hai achaar; bacha hua phal isi taraf jaata hai.", ("achaar", "Achaar", "aana-jaana", "chatai", "Achaar", "neeche ke teer par chale")))[0]
+        self.assertEqual((got["kya"], got["cheez"], got["se"], got["tak"]), ("safar", "phal", ["@chatai"], ["@haat"]))
+        got = gf.maang(BAGH, MODEL, gf.Naam(BAGH, MODEL), line(1, "Yahan se achaar jaata hai.", ("achaar", "Achaar", "aana-jaana", "kyari", "Achaar", "x")))[0]
+        self.assertNotEqual(got["kya"], "safar")                                         # from there nothing leaves the round
+
+    def test_what_stops_has_stopped_before_the_next_line_opens_it(self):
+        """A store ran dry five seconds into the next line, and "it goes on and on" was said over a world that stood still (11.7.2 c)."""
+        film = gf.banao(BAGH, [line(1, "Beej dobara na bane to socho kya hoga?", ("na bane", "Beej", "mitna", None, None, "beej na bane")), line(2, "Tab thodi der mein chakkar ruk jaayega.", ("ruk jaayega", "Chakkar ka teer", "bas dikhana", None, None, "chakkar ruk jaaye")),
+                            line(3, "Beej bante rahein to chakkar bina ruke chalta rehta hai, har din.", ("Beej bante rahein", "Chakkar ka teer", "aana-jaana", "tokri", "tokri", "teer lagaataar ghoome"))], sec={1: 9.0})
+        k = film["kahani"]
+        for r in film["nazar"]:                                      # what is shut stays marked, also while the eye goes over to what the next line needs
+            if k.mila[0]["film"] + .1 < r["a"] < k.when[2][0] - .5:
+                self.assertIn("band", [m[1] for m in r["nishan"]])
+        got = {a["n"]: k.mila[i]["film"] for i, a in enumerate(film["asks"]) if a["kya"] in ("haal", "kholo")}
+        self.assertLess(got[1], k.when[2][0] + 0.2)
+        self.assertLess(got[2], k.when[2][0] + 1.0)
+
     def test_a_turn_that_gives_many_is_over_with_the_last_of_them(self):
         """Eight things from one turn (three RuBP, three ADP, two phosphates): the next part was sent on with the first of them, and a turn was then "seen" that was only the rest of the one before."""
         k = self.k

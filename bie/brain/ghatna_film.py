@@ -42,6 +42,8 @@ ROSHNI = ("Roshni", "Light", "Kiran", "Dhoop")     # what a part works by and no
 KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
 BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
 RUKA = re.compile(r"\bruk (?:jaa?\w*|ga\w*)")
+TEER_RUKA = re.compile(r"(?<!\bbina )(?<!\bnahi )\bruk(?:a|e|i|kar)\b(?! bina)")      # the arrow of a round "ruka", "dheema hokar ruke"
+BINA = re.compile(r"\bbina\b|\bna (?:ho|mil\w*|aa\w*|rahe)\b|\bnahi mil\w*")      # what would be if a thing were not there
 WAHI = re.compile(r"\b(?:wahi|usi|yahi|isi)\s+(\S+)")
 YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
@@ -249,6 +251,9 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         if not p.get("gina") and pal.get("kriya") == "ginna" and (items := soochi(pal, line["bol"], {i[1:]: n for i, n in naam.rows if i[0] == "="})):      # "two things are made on this way: ATP and NADPH": what is listed stands on a card, each on its own word
             out.append({**row, "kya": "soochi", "items": items, "dekho": []})
             continue
+        if things and pal["kriya"] in ("mitna", "bharna-khaali", "dikhna", "bas dikhana") and BINA.search(said) and (gayi := _bina(model, min(things)[1:])):      # "CO₂ ke bina yeh chakkar chal hi nahi sakta": it is gone from where it lay, and who lives on it begins nothing (the round had gone on turning over that line: 11.7.2 d, 31 December 2026)
+            out.append({**row, "kya": "band", "hissa": gayi[1][0], "hisse": gayi[1], "bina": gayi[0], "dekho": ["@" + ghatna._todo(gayi[0])[1]]})
+            continue
         el = anu_ginti.tatva(pal.get("cheez"))
         if el and not what:                                          # "Carbon moti": the atoms of the things this line speaks of, counted where they lie or in the hands that hold them
             spoken = {i[1:] for q in line["pal"] for n in (q.get("cheez"), q.get("tak")) for i in naam.kaun(n) if i[0] == "="} | {i[1:] for i, words in naam.rows if i[0] == "=" and set(words) <= set(text.split())}
@@ -262,7 +267,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             if step and pal["kriya"] not in KAAM and not RUKA.search(see):
                 out.append({**row, "kya": "dekho", "dekho": sorted(step)})
                 continue
-            out.append({**row, "kya": "haal", "haal": "ruka", "sab": True, "dekho": []} if RUKA.search(see) else {**row, "kya": "dekho", "chale": True, "dekho": []})
+            out.append({**row, "kya": "haal", "haal": "ruka", "sab": True, "dekho": []} if RUKA.search(see) or TEER_RUKA.search(see) and BINA.search(text) else {**row, "kya": "dekho", "chale": True, "dekho": []})
             continue
         if not what and pal["kriya"] in ("tootna", "roop badalna", "judna") and (who := _banata(model, naam, pal)):      # "the molecule of six breaks: two PGA": the world does not hold it, for it is there only in the hands of the part that makes the PGA
             out.append({**row, "kya": "haal", "haal": "badal", "badal": who, "dekho": [who]})
@@ -277,6 +282,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             aur = [n for n in gk.anu_naam() if n != pal["cheez"] and all(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w⁺⁻₀-₉])", str(x or "")) for x in (pal.get("shabd"), str(pal["dikhe"]).split("✕")[0]))]      # "no NADPH, no O₂": the word names both
             many = re.search(rf"(?i)\b(\d+|{'|'.join(khep.GINE)})\s+{re.escape(str(pal['cheez']))}\s+nahi\b", str(pal.get("shabd") or ""))      # "not six glucose" is not "no glucose"
             out.append({**row, "kya": "soochi", "items": [(f"{khep.GINE.get(many[1].lower(), many[1])} {pal['cheez']}" if many else str(pal["cheez"]), -1), *((n, -1) for n in aur)][:5], "dekho": []})
+        elif not what and pal["kriya"] == "aana-jaana" and se and not tak and (gaya := _nikaas(model, se)):      # "the arrow says sucrose, starch; the sugar that was earned goes this way": what it becomes out there is nothing of this world, what goes out is
+            out.append({**row, "kya": "safar", "cheez": ghatna._todo(gaya[0])[0], "se": ["@" + ghatna._todo(gaya[0])[1]], "tak": ["@" + ghatna._todo(gaya[1])[1]], "kai": 1, "same": "", "dekho": ["@" + ghatna._todo(k)[1] for k in gaya]})
         elif not what:
             out.append({**row, "kya": "nahi" if not (se | tak) else "dekho", "dekho": look, "kami": f"{pal.get('cheez')} is nothing of this world"})
         elif pal["kriya"] == "khulna-band" and (parts or {i for i in what if i[0] in "@&"}):
@@ -509,6 +516,21 @@ def _cheezein(naam: Naam, text) -> set:
     words = [w for w in _plain(text).split() if w not in CHHOTE]
     short = [("=" + k, shabd(r.get("nishan"))) for k, r in naam.p["cheez"].items() if str((r or {}).get("nishan") or "").strip()]      # the short name written on it ("triose", of the triose phosphate)
     return {i for i, n in [*naam.rows, *short] if i[0] == "=" and n and any(words[j:j + len(n)] == n for j in range(len(words)))}
+
+
+def _nikaas(model: dict, se: set) -> tuple | None:
+    """The one way out of a round from this place: (what lies there, the same thing outside), or None when there is no round here, or no way out, or more than one."""
+    from .ghatna_kahani import gol
+    way = gol(model)
+    ways = [(a, b) for h in model["hisse"] if way and h["id"] not in way for a in h["leta"] for b in h["deta"] if ghatna._todo(a)[0] == ghatna._todo(b)[0] and {"@" + ghatna._todo(a)[1], "=" + ghatna._todo(a)[0]} & se and b not in way]
+    return ways[0] if len(ways) == 1 else None
+
+
+def _bina(model: dict, thing: str) -> tuple | None:
+    """A thing's store that no part of this world fills, and who takes from it: ("CO₂@hawa", [parts]), or None when there is none or more than one."""
+    bante = {k for h in model["hisse"] for k in h["deta"]}
+    keys = sorted({k for h in model["hisse"] for k in h["leta"] if ghatna._todo(k)[0] == thing and k not in bante})
+    return (keys[0], [h["id"] for h in model["hisse"] if keys[0] in h["leta"]]) if len(keys) == 1 else None
 
 
 def _banata(model: dict, naam: Naam, pal: dict) -> str | None:
@@ -775,7 +797,7 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
                 at = kab(i, phal[0]) if kab else None
                 ask = {**ask, "bane": round(a + (at if at is not None else phal[1] * (b - a - 0.4)), 2)}
             asks.append({**ask, "n": i, "kab": word, "ant": b} if not ask.get("ant_tak") else {**ask, "n": i, "kab": round(b - 0.05, 2), "bola": word, "ant": b})
-    band = pehle.band() if pehle else []                             # who was left shut by the shot before this one
+    band = [f for f in pehle.band() if f not in pehle.bina] if pehle else []                             # who was left shut by the shot before this one
     parts, shut, gin = [[]], band[0] if band else None, None                              # a part that is shut or opened begins another run; so do the lines that count, and those after them
     for i, ask in enumerate(asks):
         if daur and (ask["n"] in ginte) != bool(gin):
@@ -888,13 +910,18 @@ def _ek_tez(model: dict, asks: list, parts: list, tez: dict, when: list, daur=()
 # ---- where to look -------------------------------------------------------------------------------------------------------
 def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
     """The eye's rows in order: {"a" (film), "dekho": ids, "nag", "nishan": [[id, mark]], "naam": the ids whose names stand from now on}. A question of the voice is looked at, not answered."""
-    out, shut, named = [], None, []
+    out, shut, named, gayi = [], None, [], []
     for i, ask in enumerate(asks):
         got, marks = mila.get(i) or {}, []
-        if ask["kya"] == "band":
+        if ask["kya"] == "band" and ask.get("bina"):                 # no part is shut: a thing is not there
+            key = ask["bina"]
+            said = str(p["cheez"].get(ghatna._todo(key)[0], {}).get("naam") or ghatna._todo(key)[0])
+            gayi, shut = [[key, "nahi", f"{said[:1].upper()}{said[1:]} nahi"]], None
+        elif ask["kya"] == "band":
             shut = ask.get("hisse") or [ask["hissa"]]
         elif ask["kya"] == "kholo":
-            shut = None
+            shut, gayi = None, []
+        marks += gayi
         marks += [[f, "band", *(("band" if j == len(shut) // 2 else "",) if len(shut) > 1 else ())] for j, f in enumerate(shut or [])]      # several shut under one name: that name stands over them, and "band" once
         if ask["kya"] == "haal" and got and not ask.get("gin") and not ask.get("atom") and not ask.get("badal") and not ask.get("liya"):
             marks += [[f, "ruka"] for f in _andar(model) if f not in (shut or [])] if ask.get("sab") else [[ask["hissa"], "ruka"]] if ask.get("hissa") else [["@" + ghatna._todo(ask["key"])[1], ask["haal"]]]
@@ -954,7 +981,7 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
 
 def code(kinds) -> str:
     """The stage's own code for these kinds of world ("sukshm", "jeeti") and the film's, for a page that plays such a film."""
-    kinds = list(dict.fromkeys(q for k in kinds for q in {"anu": ("anu", "jodtod"), "khep": ("anu", "khep"), "ganana": ("anu", "ganana"), "rekha": ("anu", "rekha")}.get(k, (k,))))      # (one hand draws the names and the light for them all: ``ghatna_anu.js``)
+    kinds = list(dict.fromkeys(q for k in kinds for q in {"anu": ("anu", "jodtod"), "khep": ("anu", "khep"), "ganana": ("anu", "ganana"), "rekha": ("anu", "rekha"), "poorti": ("anu", "poorti")}.get(k, (k,))))      # (one hand draws the names and the light for them all: ``ghatna_anu.js``)
     return "\n".join((KHEL / f"{n}.js").read_text(encoding="utf-8") for n in ("ghatna_kaal", "ghatna_jaan", "ghatna_kahani", *(f"ghatna_{k}" for k in kinds), "ghatna_film"))
 
 
@@ -973,6 +1000,9 @@ def for_player(row: dict, sentences: list, kahani: dict | None = None, tasveer=N
     if row.get("rekha"):                                             # a number as a place on its line
         from . import ank_rekha
         return ank_rekha.for_player(row["rekha"], sentences)
+    if row.get("poorti"):                                            # a need whose holes are filled
+        from . import poorti
+        return poorti.for_player(row["poorti"], sentences)
     if row.get("khep"):                                              # things that go from place to place on a painted picture
         from . import khep
         return khep.for_player(row["khep"], sentences)

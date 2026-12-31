@@ -2769,7 +2769,7 @@ class Writer:
         text, things = self.text(row), {}
         atoms = self.atoms_said(row, text)
         try:
-            self.count_said(s, row, world, word, {el for _, el, _, _ in atoms})
+            self.count_said(s, row, world, word, {el for _, el, _, _ in atoms}, {(k, n) for k, _, n, _ in atoms})
         finally:
             self.atoms_shown(s, row, world, text, atoms)
 
@@ -2805,7 +2805,8 @@ class Writer:
 
     def atoms_shown(self, s: dict, row: dict, world: dict, text: str, atoms: list) -> None:
         """Each counted molecule stands on its line with that many of its atoms ringed and numbered one by one as the
-        number is said (``gino``); a molecule the line already brings carries the count, else it comes to its place."""
+        number is said (``gino``); a molecule the line already brings carries the count, else it comes to its place: its
+        own, else over what the line says it of ("C₄ paudhon mein ... oxaloacetic acid"), and never on another one."""
         for k, el, n, on in atoms:
             mark = {"el": ELEMENTS[el], "n": n, "label": el, "on": on}
             here = [m for m in s["moves"] if m["what"] == k and not m.get("loop")]
@@ -2816,14 +2817,37 @@ class Writer:
             if any(k == i.get("what") for r in s["reacts"] for i in (r.get("inputs") or []) + (r.get("outputs") or [])):
                 continue                                    # the line's joining or breaking shows it already
             name = next((x for x in self.vastu if actor(x) == k), k)
-            at = (self.find(world, name) or [None])[0] or next(iter(points_of(world.get("clear") or [])), None) or [50.0, 40.0]
-            x, y = _clip(at[0], 14, 86), _clip(at[1], 16, BAND_TOP - 16)
+            clear = points_of(world.get("clear") or [])
+            at = (self.find(world, name) or [None])[0] or self.said_over(world, text, k, name) or (clear or [None])[0] or [50.0, 40.0]
+            stands = [m["points"][-1] for m in s["moves"] if not m.get("loop") and atoms_in(m["what"], "C")]
+            free = lambda q: all(abs(q[0] - p[0]) > 20 or abs(q[1] - p[1]) > 24 for p in stands)
+            tries = [[_clip(q[0], 14, 86), _clip(q[1], 16, BAND_TOP - 16)] for q in [at, *clear, *([at[0] + d, at[1]] for d in (24, -24, 48, -48))]]
+            x, y = next((q for q in tries if free(q)), tries[0])
             s["moves"].append({"what": k, "colour": COLOUR.get(k, "gold"), "label": "", "points": [[x - 2, y + 2], [x, y]],
                                "count": 1, "ms": round(min(8000.0, 950 * seconds(text))), "loop": False, "to": "", "by": "", "size": 2.4,
                                "gino": mark})
 
-    def count_said(self, s: dict, row: dict, world: dict, word: str, on_molecule: set) -> None:
-        """``said_count`` without the atoms a molecule of the line shows on itself (``on_molecule``)."""
+    def said_over(self, world: dict, text: str, k: str, name: str) -> list | None:
+        """Where a molecule with no place of its own stands: above the picture's thing the line says it of, the one named
+        last before it by a word no other thing of the picture has ("C₃ paudhon mein ... PGA": over the C₃ plant)."""
+        spots = {n: points_of(v) for n, v in (world.get("at") or {}).items() if not self.SAB_MEIN.match(norm(n))}      # "dono paudhon" is no one thing
+        root = lambda w: re.sub(r"(?<=\w{3})(?:on|[aeiou])$", "", w)                 # "neela dabba", "neele dabbe mein", "neele dabbon mein"
+        toks = {n: {root(w) for w in studio_film._tokens(n)} for n, v in spots.items() if v and not actor(n)}
+        here, before, low = self.first_said([name, k] + studio_film.telling_words(k), text), [], studio_film._plain(text).lower()
+        for n, own in toks.items():
+            alone = own - set().union(*[t for m, t in toks.items() if m != n])
+            at = min((m.start() for w in alone for m in re.finditer(rf"(?<!\w){re.escape(w)}\w{{0,2}}(?!\w)", low)), default=-1)
+            if 0 <= at < here:
+                before.append((at, n))
+        if not before:
+            return None
+        x, y = centre(spots[max(before)[1]])
+        return [x, y - 24]
+
+    def count_said(self, s: dict, row: dict, world: dict, word: str, on_molecule: set, atoms_of: set = frozenset()) -> None:
+        """``said_count`` without the atoms a molecule of the line shows on itself (``on_molecule``), and without that
+        number read as so many of the molecule (``atoms_of``: "teen carbon wala PGA" is one PGA of three carbons; its
+        card said "3-PGA 3", 11.7.2's film a, line 29)."""
         text, things = self.text(row), {}
         for name, v in self.vastu.items():
             label = str(v.get("naam") or name)
@@ -2842,7 +2866,7 @@ class Writer:
                                         for y in got):
                 got.append(x)
         numbers = {bole_ginti.number(w) for w in re.findall(r"[\w]+", text)}
-        got = [x for x in got if not studio_film._tokens(x["thing"]) & on_molecule]
+        got = [x for x in got if not studio_film._tokens(x["thing"]) & on_molecule and (actor(x["thing"]), x["n"]) not in atoms_of]
         note = [x for x in note if not studio_film._tokens(x[0]) & on_molecule]
         if not got:                     # the note names the thing, and the line says its number or its counter's name
             got = [{"n": int(n), "thing": label, "each": False} for label, n in note
@@ -3154,7 +3178,7 @@ class Writer:
             # stacked (job cf5r's review: four H⁺ flows on S10, six water streams on S13, the camera chasing each)
         what = self.flow_what(flow)
         s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "",
-                           "points": thin(points_of(flow["points"])), "count": 7, "ms": 7000, "loop": True, "to": "",
+                           "points": thin(points_of(flow["points"])), "count": 7 if what in self.CHHOTE else 4, "ms": 7000, "loop": True, "to": "",
                            "by": "", "size": 0})
         self.flowing, self.flow_move = True, s["moves"][-1]
         self.flow_roads = list(getattr(self, "flow_roads", [])) + [s["moves"][-1]["points"]]
@@ -3183,25 +3207,31 @@ class Writer:
 
     FLOW_SAYS = {"e-": re.compile(r"(?i)\belectron"), "H+": re.compile(r"(?i)(\bh\+|\bh⁺|\bproton|\bhydrogen ion)"),
                  "water": re.compile(r"(?i)\b(paani|pani|water|jal|dhaara|beh\w*)\b")}
+    CHHOTE = {"dot", "drop", "water", "light", "spark", "e-", "H+"}      # small enough to flow close behind one another; whole molecules need room to be told apart
     QUIET_KAAM = {"sawaal", "naya shabd", "matlab", "ishaara", "exam"}
 
     def name_flows(self) -> None:
         """A map that calls what flows only "drop" or "dot" gets the thing the world itself says keeps moving: "carbon ke moti
         seedhi par neeche behte rahein" flows as carbon atoms, not as seven golden drops along a railway (12.6g, seen on the
-        frame, 24 December 2026). A drop stays a drop where a liquid moves."""
+        frame, 24 December 2026). A drop stays a drop where a liquid moves. A map drawn for the whole heading says it in a sentence, "hawa se CO₂ patti mein aata rahe": that is the CO₂ of its words, and no row of golden balls that fall into a leaf
+        (11.7.2 b, seen on the frame, 31 December 2026)."""
         for key, world in list(self.worlds.items()):
             flow = world.get("flow") or {}
-            if str(flow.get("what")) not in ("drop", "dot"):
+            own = str(flow.get("what") or "")
+            vaakya = bool(own) and " " in own and not (studio_film.known(own) or actor(own))
+            if own not in ("drop", "dot") and not vaakya:
                 continue
-            said = str((self.duniya.get(key) or {}).get("peeche_chalti") or "")
+            said = own if vaakya else str((self.duniya.get(key) or {}).get("peeche_chalti") or "")
             order = [studio_film._stem(w) for w in re.findall(r"[a-z0-9⁺₀-₉]+", norm(said))]
             named = []
             for v in self.vastu.values():
                 words = [studio_film._stem(w) for w in bole_naam.words(v.get("naam"))]
                 if actor(v.get("naam")) and words and all(w in order for w in words):
                     named.append((min(order.index(w) for w in words), actor(v.get("naam"))))
-            what = min(named)[1] if named else "dot" if flow["what"] == "drop" and said and not re.search(
-                r"(?i)\b(tel|paani|pani|water|jal|dhaar|boond\w*|ras)\b", said) else flow["what"]
+            named = named or [(i, actor(w)) for i, w in enumerate(x.strip(",.;:()") for x in said.split()) if vaakya and actor(w)][:1]
+            what = min(named)[1] if named else "dot" if (vaakya or flow["what"] == "drop") and said and not re.search(
+                r"(?i)\b(tel|paani|pani|water|jal|dhaar|boond\w*|ras)\b", said) else "drop" if vaakya else flow["what"]
+            what = "water" if vaakya and what == "H2O" else what          # what flows in a sentence is water and no single molecule of it
             if what != flow["what"]:
                 self.worlds[key] = dict(world, flow=dict(flow, what=what))
 
@@ -4428,8 +4458,18 @@ class Writer:
         m = re.search(r"\b(?:dhundhl\w*|khayali)\s+([\w⁺]+)", dek)
         if not m or re.search(r"\b(toot|mit)", norm(row.get("badlaav"))) or str(row.get("kriya")) in ("mitna", "tootna"):
             return
-        thing = next((c for c in row.get("cheezein") or [] if m.group(1) in norm(c).split()), "")
-        here = norm(row.get("duniya"))
+        kinds = [c for c in row.get("cheezein") or [] if m.group(1) in norm(c).split()]
+        thing, here = next(iter(kinds), ""), norm(row.get("duniya"))
+        if len(kinds) > 1 or re.search(r"\b(?:teesr\w+|chauth\w+|ek\s+aur|nay\w+)\s+(?:dhundhl|khayali)", dek):
+            # one more of a kind, which the picture does not have ("ek teesra dhundhla paudha bhi"): on open ground, never on
+            # one of those that stand there (its "?" lay on the C₄ plant: 11.7.2's film a, line 32, 31 December 2026)
+            named = [p for v in (world.get("at") or {}).values() for p in points_of(v)]
+            mid = centre(named)
+            open_ = [q for q in points_of(world.get("clear") or []) if q[1] < BAND_TOP - 8 and all(abs(q[0] - p[0]) > 16 or abs(q[1] - p[1]) > 20 for p in named)]
+            at = min(open_, key=lambda q: abs(q[0] - mid[0]) + abs(q[1] - mid[1]), default=None)
+            if at:
+                s["sketch"].append(sk(f"dhundh{row.get('n')}", "blob", [at], "thought", on_word(self.text(row), "koi") or word))
+            return
         if thing:
             self.faint.add((here, norm(thing)))
         if not thing or (here, norm(thing)) in self.ghosts or part_of(world, thing):
@@ -4948,6 +4988,7 @@ class Writer:
             if label:
                 s["pins"].append({"label": label, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
                 s["pins"] = [p for p in s["pins"] if p.get("card") or norm(p["label"]) not in (norm(who), norm(said))]
+        self.har_ek(s, row, world, word)
         if "kahani" in kaam and "soch ka badal" in dek.lower():
             self.cloud(s, row, world, word, dek)
         elif re.search(r"(?i)\bteer\b", QUOTED.sub("", dek)) and not any(x["kind"] == "arrow" for x in s["sketch"]) \
@@ -5430,6 +5471,24 @@ class Writer:
                 drawn += 1
         return drawn > 0
 
+    SAB_MEIN = re.compile(r"\b(?:dono|teeno|chaaro|sabhi|har)\s+(\w{4,})")
+
+    def har_ek(self, s: dict, row: dict, world: dict, word: str) -> bool:
+        """The same round goes on in each of several things of the picture ("har hare paudhe mein yeh chakkar chalta hai, chahe woh C₃ ho ya C₄"): the sign of a round comes up at each, on the word that names it. True when the line says so and the picture
+        has two of them or more, and no round of its own (an arrow was drawn from the wheat to the maize, as if the one gave it to the other: 11.7.2 e, 31 December 2026)."""
+        dek, text = norm(row.get("dekhna")), self.text(row)
+        m = self.SAB_MEIN.search(dek)
+        if not m or not re.search(r"\b(?:chakkar|cycle)\b", dek) or self.find(world, "chakkar") or any(x["id"].startswith("chakkar") for x in s["sketch"]):
+            return bool(m) and any(x["id"].startswith("chakkar") for x in s["sketch"])
+        stem = m.group(1)[:4]
+        there = [(k, points_of(v)[0]) for k, v in (world.get("at") or {}).items() if points_of(v) and any(w.startswith(stem) for w in norm(k).split()) and not re.match(r"(?:dono|teeno|chaaro|sabhi|har)\b", norm(k))]
+        if len(there) < 2:
+            return False
+        for k, (name, at) in enumerate(there):
+            mine = next((w for w in name.split() if not norm(w).startswith(stem) and spoken(text, w)), "")
+            s["sketch"].append(dict(sk(f"chakkar{row.get('n')}{'abcdefgh'[min(k, 7)]}", "icon", [[_clip(at[0], 6, 94), _clip(at[1] - 20, 8, 70)]], "gold", mine or word), icon="refresh-cw", size=7))
+        return True
+
     def teer(self, s: dict, row: dict, world: dict, word: str, t: str, dek: str) -> None:
         """An arrow the dekhna asks for, between the ends it names: zyada → kam when its words say so ("teer 'zyada →
         kam'"), else along the line's raasta ("ulte teer par '?'": the raasta already runs the reverse way), else "X se Y
@@ -5438,6 +5497,8 @@ class Writer:
         n, low = row.get("n"), norm(dek)
         if self.SHRINK.search(dek) and self.TOWARD.search(dek):
             return                    # the arrow from a picture shrunk into its corner (``shrink_away``)
+        if self.har_ek(s, row, world, word):
+            return                    # "from both plants to this one cycle" is no arrow from the one plant to the other
         here = norm(row.get("duniya"))
         sid = f"teer{n}"
         thought = bool(re.search(r"\bsoch\b[^;]{0,14}\bteer|\bhalk[aie]\b[^;]{0,24}\bteer", low))
@@ -5522,6 +5583,8 @@ class Writer:
         if thought:
             self.thoughts.setdefault(here, []).append(sid)
 
+    SIRF = re.compile(r"(?i)\bsirf\s+(.{2,34}?)(?=\s+(?:se|mein|par|ko|ke|ka|ki|hi|tak)\b|\s*[,;.]|$)")
+
     def thought(self, s: dict, t: str, row: dict, world: dict, word: str) -> None:
         """A wrong idea drawn faint, as people think it (kaam galatfahmi): steps along the raasta the line names."""
         pts = [p for st in self.route(world, row.get("raasta") or "") for p in st["points"]]
@@ -5531,7 +5594,16 @@ class Writer:
         if world.get("at") and self.thoughts.get(norm(row.get("duniya"))):
             return              # one wrong idea drawn at a time (job cf5t's review: a dashed staircase over L8's arrow)
         if len(pts) < 2:
-            if not world.get("at"):                  # writing with no maps (needs): the thought still waits for its break
+            only = self.SIRF.search(str(row.get("dekhna") or ""))
+            seedhe = [only.group(1), re.sub(r"(\w)e\b", r"\1a", only.group(1))] if only and world.get("at") else []      # "sirf C₃ paudhe se": the picture calls it "C₃ paudha"
+            at = next((got for name in seedhe if (got := find(world, name))), [])
+            if at:                                   # "soch ke badal mein sirf C₃ paudhe se ...": the thought stands by the one thing that it is about, in words, until it is denied (11.7.2 a: nothing stood there, and then an empty cloud broke)
+                x = _clip(at[0][0], 20, 80)
+                top = 5 if at[0][1] > 34 else 38
+                self.soch_at = [x, top + 8]
+                s["sketch"] += [sk(sid, "cloud", [[x - 18, top], [x + 18, top + 15], [at[0][0], _clip(top + 24 if top < 30 else top - 4, 4, 76)]], "thought", word),
+                                sk(sid, "text", [[x, top + 8]], "thought", word, f"sirf {seedhe[-1].strip()}")]
+            if at or not world.get("at"):            # writing with no maps (needs): the thought still waits for its break
                 self.thoughts.setdefault(norm(row.get("duniya")), []).append(sid)
             return
         s["sketch"].append(sk(sid, "steps", thin(pts), "thought", word, hand=True))
@@ -5609,6 +5681,10 @@ class Writer:
                 if said:
                     s["sketch"].append(sk(sid + "t", "text", [[_clip(mid[0]), _clip(mid[1] + 7, 4, BAND_TOP)]], "red", word, said))
                 return
+        if "soch" in low and getattr(self, "soch_at", None):
+            s["sketch"].append(sk(f"cross{n}", "text", [self.soch_at], "red", nahi, "✕"))
+            self.soch_at = None
+            return
         target = next((ps[0] for c, ps in self.places(row, world) if ps and norm(c)[:5] in norm(dek).split("✕")[0][-30:]),
                       None) or next((ps[0] for _, ps in self.places(row, world) if ps), [50, 40])
         s["sketch"].append(sk(f"cross{row.get('n')}", "text", [[_clip(target[0]), _clip(target[1] + 2)]], "red", word, "✕"))

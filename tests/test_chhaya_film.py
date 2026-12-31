@@ -1972,6 +1972,15 @@ class TheCfFiveRImtihaan(unittest.TestCase):
         self.assertEqual([(x.get("icon"), x["points"][0], x["on"]) for x in s[1]["sketch"] if x["kind"] == "icon"],
                          [("x", [51.0, 20.0], "nahi")])
 
+    def test_one_more_of_a_kind_the_picture_does_not_have_never_lies_on_one_that_is_there(self):
+        """"ek teesra dhundhla paudha bhi" put its "?" on the C₄ plant (11.7.2's film a, line 32, 31 December 2026)."""
+        road = {"at": {"Laal gaadi": [22, 58], "Neeli gaadi": [78, 56]}, "clear": [[11, 10], [49, 20], [50, 84]]}
+        row = {"n": 1, "duniya": "S", "cheezein": ["Neeli gaadi", "Laal gaadi"], "dekhna": "dono gaadi rukein; ek teesri dhundhli gaadi bhi"}
+        s, _ = written([row], {"S": road}, texts={1: "Laal ho, neeli ho, ya koi aur gaadi, sab rukti hain."})
+        self.assertEqual([(x["points"][0], x["on"]) for x in s[0]["sketch"] if x["kind"] == "blob"], [([49.0, 20.0], "koi")])
+        s, _ = written([row], {"S": {"at": road["at"], "clear": []}}, texts={1: "Laal ho, neeli ho, ya koi aur gaadi, sab rukti hain."})
+        self.assertFalse([x for x in s[0]["sketch"] if x["kind"] == "blob"])           # no open ground: nothing, rather than on one of them
+
 
 class TheBOneCheck(unittest.TestCase):
     """Claude's line-by-line look at job b1 (11.6.3d, a heading the rules had never seen, 10 December 2026): every fault
@@ -2603,3 +2612,23 @@ class TwoRulersAreNoScale(unittest.TestCase):
                        texts={1: "Lagbhag 2500 saal pehle Zeno, aur baad mein calculus."})
         drawn = {n["on"]: bool(n.get("poly")) for n in s[0].get("names") or []}
         self.assertFalse(drawn.get("Lagbhag") or drawn.get("calculus"))
+
+
+class WhatFlowsInASentence(unittest.TestCase):
+    """A heading's picture says what keeps moving in a sentence; the film drew it as golden balls falling into a leaf (11.7.2 b, 31 December 2026)."""
+    def flow(self, said, vastu=()):
+        from types import SimpleNamespace
+        w = SimpleNamespace(worlds={"bagh": {"flow": {"what": said, "points": [[1, 1], [2, 2]]}}}, duniya={"bagh": {"peeche_chalti": ""}}, vastu={v: {"naam": v} for v in vastu})
+        chhaya_film.Writer.name_flows(w)
+        return w.worlds["bagh"]["flow"]["what"]
+
+    def test_it_is_the_thing_that_the_words_name(self):
+        self.assertEqual(self.flow("hawa se CO₂ kamre mein aata rahe"), "CO2")
+        self.assertEqual(self.flow("nal se paani balti mein girta rahe"), "water")
+        self.assertEqual(self.flow("sadak par log chalte rahein"), "dot")
+        self.assertEqual(self.flow("electron"), "electron")                      # a name is no sentence
+        self.assertEqual(self.flow("kamre se O₂ bahar jaata rahe", ["Kamra", "O₂"]), "O2")
+
+    def test_whole_molecules_are_fewer_than_drops(self):
+        self.assertIn("water", chhaya_film.Writer.CHHOTE)
+        self.assertNotIn("CO2", chhaya_film.Writer.CHHOTE)

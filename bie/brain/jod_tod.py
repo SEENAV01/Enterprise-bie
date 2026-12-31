@@ -13,7 +13,7 @@ import functools
 import re
 from collections import Counter
 
-from .anu_manch import SHABD, Naam, _card, pal_ke
+from .anu_manch import SHABD, Naam, _card, bikhro, pal_ke
 from .sawaal import _plain
 
 SCHEMA = "bie.jod-tod/1"
@@ -413,6 +413,21 @@ class Kahani:
             if s is not None and self.abhi and self.abhi[0] in ("ek", "alag") and tie:
                 self.pichhla = s
             out["pal"].append({"shabd": p["shabd"], **mine, **self._roshan(p, keys, rest, word, bol_, enz, mila or enz)})
+        naye, kahan = [], []                                             # what a moment lights together, each on its own word where the line names it later (``bikhro``)
+        for i, (q, (keys, _)) in enumerate(zip(out["pal"], read)):
+            kahan.append(len(naye))
+            roshni = next((x for x in ("jalao", "anu") if q.get(x)), "")
+            names = [re.escape(self.naam.naam[k].lower()) for k in keys if k in self.naam.naam]
+            tukde = [(re.compile(rf"(?<!\w)(?:{'|'.join(names)})(?!\w)"), {roshni: q[roshni]}, lambda r, x=roshni: {x: None})] if roshni and names and (q.get("samooh") or q.get("enz")) else []
+            tukde += [(dict(SHABD)[g], {"samooh": [[h, ids] for h, ids in q["samooh"] if h == g]}, lambda r, g=g: {"samooh": [x for x in r.get("samooh") or [] if x[0] != g]}) for g in dict.fromkeys(g for g, _ in q.get("samooh") or [])]
+            if q.get("enz") and self.enz:
+                tukde.append((re.compile(rf"(?<!\w)-?ase\b|\benzyme\b|{re.escape(self.enz['naam'].lower())}"), {"enz": True}, lambda r: {}))
+            agla = moments[i + 1]["shabd"] if i + 1 < len(moments) else ""
+            got = bikhro(r["bol"], q, tukde, agla)
+            naye += got if len(got) > 2 else [q]                         # one thing alone that is named later is lit with the rest
+        for c in out["chaal"]:
+            c["pal"] = kahan[c["pal"]] if c["pal"] < len(kahan) else c["pal"]
+        out["pal"] = naye
         if self.abhi is None and self.enz and self.steps and not poochhe:  # nothing stands in the pocket yet: the first of its steps, its parts apart
             chahiye(("alag", 0), 0)
         out["tak"] = None if self.abhi is None else self.scene(self.abhi)

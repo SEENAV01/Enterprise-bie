@@ -406,10 +406,11 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 
-def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "") -> tuple:
+def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "") -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
-    A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here."""
+    A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
+    ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
     from . import ghatna_film as gf, ghatna_kahani as gkh
     baatein = ((soch.get("films") or {}).get(film_id) or {}).get("baatein") or []
     if not any(b.get("notes") for b in baatein):
@@ -418,7 +419,7 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     worlds = {str(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
     for shot in film.get("shots") or []:
         said, g = shot.get("sentences") or [], shot.get("ghatna")
-        if g and (g.get("anu") or g.get("jod") or g.get("khep") or g.get("ganana") or g.get("rekha")):                                    # one molecule seen close: its lines have no moment on this page yet
+        if g and (g.get("anu") or g.get("jod") or g.get("khep") or g.get("ganana") or g.get("rekha") or g.get("poorti")):                                    # one molecule seen close: its lines have no moment on this page yet
             n += len(said)
             continue
         if g:
@@ -437,6 +438,8 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
             naam = str(row["g"]["parchi"].get("naam") or "")
             moments += [(x["n"], d) for x, d in zip(row["lines"], drishya_ghatna(told, naam))]
             stage = {"parchi": row["g"]["parchi"], "film": told, "world": row["g"].get("world"), "tasveer": tasveer(row["shot"])}
+            its = next((i for i, x in enumerate(pehle or []) if x["parchi"] == stage["parchi"]), None)
+            stage |= {"almaari": pehle, "h": h} if its is None else {"almaari": pehle[its + 1:], "h": str(pehle[its]["h"])}
     if not moments:
         raise PannaError("no picture of this film is known to this page")
     drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
@@ -544,9 +547,10 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
         asked = {r.get("line") for r in p["rows"] if r["kism"] == "galat"}
         from . import pooch                                          # what each part of it can be asked, and the world's answers
         try:
-            chain["pooch"] = pooch.banao(ghatna["parchi"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) if ghatna.get("world") else None
+            chain["pooch"] = pooch.banao(ghatna["parchi"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"], ghatna.get("almaari"), str(ghatna.get("h") or "")) if ghatna.get("world") else None
             for x in (chain["pooch"] or {}).get("duniyaen") or []:   # (the page has the stage already: only what is other)
-                x["khel"]["kahani"] = {k: v for k, v in (x["khel"].get("kahani") or {}).items() if v != (game.get("kahani") or {}).get(k)}
+                if "aadhaar" not in x:
+                    x["khel"]["kahani"] = {k: v for k, v in (x["khel"].get("kahani") or {}).items() if v != (game.get("kahani") or {}).get(k)}
         except Exception as exc:                                     # a chain that cannot be asked is read as before
             chain["pooch"], chain["pooch_nahi"] = None, f"{type(exc).__name__}: {exc}"[:200]
         chain["galat"] = {str(x["n"]): galat_duniya.duniya(ghatna["parchi"], x["band"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) for x in ghatna["parchi"].get("galat") or [] if x["n"] in asked}

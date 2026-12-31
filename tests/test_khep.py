@@ -193,6 +193,12 @@ class InAFilm(unittest.TestCase):
         self.assertEqual((shot["visual"]["parts"], shot["sentences"][0], shot["ghatna"]["khep"]["at"]["gullak"]), ([], {"roman": ROZ[0]["bol"], "voice": "x"}, [20.0, 60.0]))
         self.assertEqual(khep.apply(self.film(), {"worlds": {"Gullak": {"at": {k: v for k, v in at.items() if k != "dukaan"}}}}, form, {str(r["n"]): r["pal"] for r in ROZ}), [])      # a place that the picture does not have: nothing can go there
 
+    def test_a_place_that_the_eyes_marked_all_along_is_its_middle(self):
+        """The lane home came as five points; the shop of 11.7.2 a then stood through five lines without a coin."""
+        film, at = self.film(), {"gullak": [20, 60], "mummy ka purse": [70, 60], "dukaan": [[90, 70], [90, 55], [90, 40]], "mez": [50, 80]}
+        self.assertEqual(khep.apply(film, {"worlds": {"Gullak": {"at": at}}}, {"duniya": [GULLAK], "vastu_kosh": KOSH}, {str(r["n"]): r["pal"] for r in ROZ}), ["S1"])
+        self.assertEqual(film["shots"][0]["ghatna"]["khep"]["at"]["dukaan"], [90.0, 55.0])
+
     def test_a_place_that_is_a_molecule_is_set_by_bie_beside_its_neighbour(self):
         kosh = [{"naam": "Electron", "scale": "kan"}, {"naam": "ATP", "scale": "anu"}]
         world = {"naam": "Jhilli", "jagahen": ["PS I", "NADP⁺", "kadi"], "cheezon_ki_jagah": "Baayein kadi, daayein PS I aur NADP⁺."}
@@ -219,7 +225,7 @@ class InAFilm(unittest.TestCase):
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez: () => false}})}}; {read}
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : /^create(Radial|Linear)Gradient$/.test(k) ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(g)}, F = window.KHEP_FILM(g, {{}}, {{kit: {{}}}}), m = g.khep.rows[0].pal.flatMap(p => p.chale || [])[0], out = [];
-for (const f of {times}) {{ F.paint(c, 1280, 720, 1, f, f, 576); out.push({{sab: Object.fromEntries(F.pal(f).cheez.map(x => [x.t, x.sab.map(e => e.jagah)])), likha: F.likhe(), dekha: [F.gawah(f), F.jagah(f), F.badla(f), F.wahi(c, 1280, 720, 1, f, 576)]}}); }}
+for (const f of {times}) {{ F.paint(c, 1280, 720, 1, f, f, 576); out.push({{sab: Object.fromEntries(F.pal(f).cheez.map(x => [x.t, x.sab.map(e => e.jagah)])), kahan: F.pal(f).cheez.flatMap(x => x.sab.filter(e => e.jagah).map(e => [e.jagah, Math.round(e.p[1] / 7.2)])), likha: F.likhe(), dekha: [F.gawah(f), F.jagah(f), F.badla(f), F.wahi(c, 1280, 720, 1, f, 576)]}}); }}
 console.log(JSON.stringify(out));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[-1500:])
@@ -239,6 +245,15 @@ console.log(JSON.stringify(out));"""
         first, there, made, end = [q["sab"] for q in self.khelo(PISAI, "[0, 5.9, 12.6, 19]", GAON, ANAJ, {"khet": [20, 60], "kuan": [50, 30], "chakki": [50, 60], "dukaan": [80, 60]})]
         self.assertEqual((first["Gehun"][0], first["Aate ke daane"], there["Gehun"][0], made["Gehun"][0]), ("khet", [""] * 5, "chakki", ""))
         self.assertEqual((end["Gehun"], end["Roti"], len(end["Aate ke daane"])), (["", "chakki"], ["dukaan"], 5))
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_nothing_comes_to_rest_under_the_subtitles(self):
+        """CO₂ came down beside ATP and NADPH and lay under the line that spoke of it (11.7.2's film a, line 27)."""
+        world, kosh = {"naam": "Mela", "jagahen": ["ped", "chatai"]}, [{"naam": n, "scale": "roz", "asli_shakal": "gol daanon ka dher"} for n in ("Laddu", "Patake", "Khilaune", "Gubbare")]
+        rows = [{"n": 1, "bol": "Laddu, patake, khilaune aur gubbare chatai par aa gaye.", "pal": [pal(k["naam"], k["naam"], "aana-jaana", "chatai tak", "ped", "chatai") for k in kosh]}]
+        deep = lambda y: max(at for q in self.khelo(rows, "[14]", world, kosh, {"ped": [50, 30], "chatai": [50, y]}) for p, at in q["kahan"] if p == "chatai")
+        self.assertLessEqual(deep(76), 82)
+        self.assertGreater(deep(50), 53)            # in the open they still lie about their place
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_on_the_stage_a_round_comes_back(self):

@@ -66,6 +66,20 @@ class WhatEachLineShows(unittest.TestCase):
         self.assertEqual(self.taala[0]["pal"][0]["nambar"], [6])
         self.assertEqual([p.get("badlo") for p in self.doodh[2]["pal"]], [None, True])
 
+    def test_what_a_moment_lights_together_comes_on_the_words_that_name_it(self):
+        """"Organic: joined to carbon and to hydrogen" had both kinds of bond lit at "organic", and the picture stood still for nine seconds (11.7.2 b)."""
+        got = am.kahani([line(1, "Organic wahi hai jisme carbon apne jaise carbon se aur hydrogen se juda ho.", ("Organic", "Pyruvic acid", "chamakna", None, None, "C–C aur C–H bandh chamkein"))], self.naam)
+        self.assertEqual([(p["shabd"], p["jalao"]) for p in got[0]["pal"]], [("Organic", []), ("carbon", ["bandhC"]), ("hydrogen", ["bandhH"])])
+        self.assertTrue(got[0]["pal"][2]["saath"])
+        ek = am.kahani([line(1, "Organic wahi hai jisme hydrogen ho.", ("Organic", "Pyruvic acid", "chamakna", None, None, "C–C aur C–H bandh chamkein"))], self.naam)
+        self.assertEqual([(p["shabd"], "bandh" in p["jalao"]) for p in ek[0]["pal"]], [("Organic", True)])      # only one of them is said: they are lit together, as before
+
+    def test_a_word_is_looked_for_behind_the_moments_own_and_before_the_next(self):
+        rx = [(__import__("re").compile(w), {"x": w}, lambda r: {}) for w in ("ghoda", "gaadi")]
+        got = am.bikhro("Ghoda gaadi: naam hi batata hai, ghoda khinchta hai aur gaadi chalti hai.", {"shabd": "naam hi", "enz": True}, rx)
+        self.assertEqual([p["shabd"] for p in got], ["naam hi", "ghoda khinchta", "gaadi chalti"])      # longer words, for the voice says "ghoda" twice
+        self.assertEqual([p["shabd"] for p in am.bikhro("Naam hi batata hai: ghoda aur gaadi.", {"shabd": "Naam hi"}, rx, "gaadi")], ["Naam hi", "ghoda"])
+
     def test_the_helper_is_lit_on_its_name_and_energy_in_what_has_come(self):
         self.assertEqual((self.doodh[2]["saath"], self.doodh[2]["pal"][0]["madad"]), ([("NADPH", "")], 0))
         self.assertEqual(self.taala[1]["pal"][0]["madad"], 0)

@@ -22,6 +22,7 @@ heading: one picture serves them all). Write the order for each. An image model 
 HOW A PICTURE IS ORDERED
 - English, 60 to 160 words, 16:9. What is seen, from where, the light; then where each name of its list stands, in percent of the width and height ("the shop's counter in the middle at 50 % across and 60 % down"), each clearly
   apart, whole and in view. A name that is hidden or left out cannot be shown later. A name that says what is done there is the place where it is done.
+- The lowest quarter of the picture lies under the film's subtitles: no named thing or place has its middle lower than 74 % down; there the picture has only more of its plain ground.
 - No text, letters, numbers, labels, arrows or logos in any picture. "holds" was made by code from the lines and may still name what a picture cannot hold: a count, a card, a cross, a word, a stage of a process that has no place of its
   own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke". So with every molecule, ion and electron that moves.
 - What "acts" is cut out of the picture and moved, and BIE has no drawing of it: it is always painted, whole, by itself, with plain ground all round it, at the place where it is before it moves; nothing stands in front of it.
@@ -127,6 +128,14 @@ def poochho(want: dict, kosh: list, title: str, work, bani=()) -> str:
                           cheezein="\n".join(f"- {t['naam']}: {t.get('asli_shakal') or ''}" + (f"; colour {t['rang']}" if t.get("rang") else "") for t in things) or "- none")
 
 
+NEECHE, NEECHE_TAK = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(?:%|percent)\s+down"), 76      # a potato at 80 % and the stroma at 83 % had their names, and what came to them, under the subtitle (11.7.2, 31 December 2026)
+
+
+def upar_rakho(at: dict) -> dict:
+    """The places of a picture with none lower than the subtitles begin: a potato whose middle lies under them is reached at its upper half, and its name can be read. (A way marked by several points stays as it is.)"""
+    return {k: [v[0], min(float(v[1]), float(NEECHE_TAK))] if isinstance(v, list) and len(v) == 2 and not isinstance(v[0], (list, tuple)) else v for k, v in at.items()}
+
+
 def parkho(got, want: dict) -> tuple:
     """({"schema", "pictures": [{"id", "world", "prompt", "films", "need", "bie_ke"}], "nahi": {world: why}}, [what is wrong in the answer]). ``need``: what the picture is to hold, each name with what it is there; ``bie_ke``: the names that
     are not painted (BIE draws them, or nothing of them can be seen)."""
@@ -155,6 +164,9 @@ def parkho(got, want: dict) -> tuple:
         lost = [x for x in asked if norm(x) not in said and norm(x) not in apne]
         if lost:
             bad.append(f"{world}: in neither of its two lists: {', '.join(lost)}")
+        low = [x for x in asked if (m := NEECHE.search(said.get(norm(x), ""))) and float(m[1]) > NEECHE_TAK]
+        if low:
+            bad.append(f"{world}: {', '.join(low)}: lower than {NEECHE_TAK} % down, where the subtitles lie: set higher, in \"kahan\" and in the order's words")
         unpainted = [x for x in want[world]["parts"] if norm(x) in apne]
         if unpainted:
             bad.append(f"{world}: {', '.join(unpainted)} acts, so it is painted: BIE has no drawing of it")
