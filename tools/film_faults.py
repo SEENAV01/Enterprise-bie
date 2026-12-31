@@ -240,7 +240,7 @@ def told_unseen(steps: list, bol: str | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
-JHALAK = 1.0              # s: a name that stands for less than this and goes is not read, and what bore it is not understood (H₂O at the breaking molecule, 11.7.2 b: 0.8 s; Navin, 31 December 2026: "achanak H₂O aata hai aur gaayab ho jaata hai")
+JHALAK = 1.0              # s: a name that stands for less than this and goes is not read, and what bore it is not understood (H₂O at the breaking molecule, 11.7.2 b: 0.8 s, the place where Navin was most lost when he watched it without sound, 31 December 2026)
 
 
 def jhalak(steps: list, step_s: float) -> list:
