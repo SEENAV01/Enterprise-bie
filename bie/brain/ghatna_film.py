@@ -41,6 +41,7 @@ PAAS = {"beech", "sira", "sire", "kinara", "kinare", "upar", "neeche", "paas", "
 ROSHNI = ("Roshni", "Light", "Kiran", "Dhoop")     # what a part works by and nobody counts (``bina``) is seen at that part: its ray is there when it works
 KHAALI, BHARA = re.compile(r"\bkh?aali\b"), re.compile(r"\bbhar[ia]\b|\bbhare\b")
 BAND = re.compile(r"\bband\b|\bruk\w*|\brok\w*")
+CHAMKA = re.compile(r"([^,;:]+?)\s+chamk\w+\b", re.I)            # what the form says is lit
 RUKA = re.compile(r"\bruk (?:jaa?\w*|ga\w*)")
 TEER_RUKA = re.compile(r"(?<!\bbina )(?<!\bnahi )\bruk(?:a|e|i|kar)\b(?! bina)")      # the arrow of a round "ruka", "dheema hokar ruke"
 BINA = re.compile(r"\bbina\b|\bna (?:ho|mil\w*|aa\w*|rahe)\b|\bnahi mil\w*")      # what would be if a thing were not there
@@ -274,7 +275,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 out.append({**row, "kya": "haal" if kul else "dekho", "haal": "atom", "atom": el, "kul": kul, "ek": ek, "dekho": []})
                 continue
         if not what and set(shabd(pal.get("cheez"))) & SAB:          # does it stand, or go round? ``banao`` knows whether a part is shut just then
-            step = {i for i in naam.kaun(pal.get("shabd")) if i[0] == "f"}      # "remember: the first step is carboxylation": the arrow of the round is lit at the part whose name is said
+            step = {i for i in naam.kaun(pal.get("shabd")) if i[0] == "f"} or {i for q in CHAMKA.findall(see) for i in naam.kaun(re.sub(r"\b(?:hissa|hisse|kadam|padaav|station)\b", " ", q)) if i[0] == "f"}      # "remember: the first step is carboxylation": the arrow of the round is lit at the part whose name is said, or at the one that the form lights ("carboxylation hissa chamke": NIYAM TG-147)
             if step and pal["kriya"] not in KAAM and not RUKA.search(see):
                 out.append({**row, "kya": "dekho", "dekho": sorted(step)})
                 continue
@@ -289,7 +290,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
         if (not what or pal["kriya"] in ("judna", "roop badalna")) and (items := bahar_ka(naam, pal, line["bol"])):      # "six turns together make one glucose", in a world where no glucose is made: what comes of it stands on the card, as what it is
             out.append({**row, "kya": "soochi", "items": items, "dekho": []})
             continue
-        if not what and not (se | tak) and re.search(r"\b(?:na|nahi|bina)\b", said) and "✕" in str(pal.get("dikhe")) and 0 < len(str(pal.get("cheez") or "")) <= 24:      # "there is no PS II in it": what is said to be missing stands on the card, struck out
+        if not what and not (se | tak) and re.search(r"\b(?:na|nahi|bina)\b", said) and "✕" in str(pal.get("dikhe")) and 0 < len(str(pal.get("cheez") or "")) <= 24 and (set(shabd(pal.get("cheez"))) & set(shabd(pal.get("shabd"))) or HAI_NAHI.search(said)):      # "there is no PS II in it": what is said to be missing stands on the card, struck out
             aur = [n for n in gk.anu_naam() if n != pal["cheez"] and all(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w⁺⁻₀-₉])", str(x or "")) for x in (pal.get("shabd"), str(pal["dikhe"]).split("✕")[0]))]      # "no NADPH, no O₂": the word names both
             many = re.search(rf"(?i)\b(\d+|{'|'.join(khep.GINE)})\s+{re.escape(str(pal['cheez']))}\s+nahi\b", str(pal.get("shabd") or ""))      # "not six glucose" is not "no glucose"
             out.append({**row, "kya": "soochi", "items": [(f"{khep.GINE.get(many[1].lower(), many[1])} {pal['cheez']}" if many else str(pal["cheez"]), -1), *((n, -1) for n in aur)][:5], "dekho": []})
@@ -769,6 +770,7 @@ def samay(lines: list, sec=None) -> list:
     return out
 
 
+HAI_NAHI = re.compile(r"\b(?:hai|hain|hota|hoti|hote) (?:hi )?nahi\b|\bnahi (?:hai|hain|hota|hoti|hote)\b")      # it is not there; "the last runner does not take it to the finish" says of no runner that he is missing (11.6.2 b: "Khiladi ✕")
 BADE = re.compile(r"^\s*(?:(bade shabd|naam)\s+)?[\"']?([A-Z]{4,}(?:[ -][A-Z]{2,})*)[\"']?(?:\s+(ude|ubhre)\b|(?=\s*[;,]))")      # "INTERMEDIATE ude 3-PGA ke padaav par", "bade shabd DOWNHILL; DOWN = neeche": the word that the form's writer wants seen in large
 
 
