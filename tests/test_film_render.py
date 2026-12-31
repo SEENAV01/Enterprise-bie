@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -282,6 +283,43 @@ class PicturesAreDecodedBeforeAFrame(unittest.TestCase):
         self.assertIn("img, image", film_render.DECODE_JS)
         self.assertIn(".catch(() => 0)", film_render.DECODE_JS)
         self.assertEqual(film_render.DECODE_EVERY, film_render.FPS)
+
+
+class ABrowserThatStandsStill(unittest.TestCase):
+    """Its own calls have no time limit, so one that stood still would hold the machine for the two hours that a render may take (31 December 2026)."""
+
+    def test_it_is_ended_and_the_part_taken_again_with_screenshots(self):
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                p.chromium.launch().close()
+        except Exception:  # noqa: BLE001
+            self.skipTest("no browser here")
+        tries, watch = [], film_render.Pahra
+
+        def part(page, target, fps, limit_s, start, stop, from_start, pahra, bina):
+            tries.append(bina)
+            if bina:
+                return {"frames": 3}
+            with sync_playwright() as p:
+                tab = p.chromium.launch().new_page()
+                pahra.tasveer()
+                tab.evaluate("() => { while (true) {} }")      # never comes back by itself
+
+        with mock.patch.object(film_render, "_render_part", part), mock.patch.object(film_render, "Pahra", lambda: watch(20.0, 2.0)):
+            got = film_render.render_part(Path("film.html"), Path("a.mp4"))
+        self.assertEqual((tries, got["frames"]), ([False, True], 3))
+        self.assertIn("screenshots", got["atka"])
+
+    def test_any_other_fault_is_told_as_it_is_and_nothing_is_tried_twice(self):
+        tries = []
+
+        def part(*a):
+            tries.append(a[-1])
+            raise ValueError("the page has no film")
+        with mock.patch.object(film_render, "_render_part", part), self.assertRaises(ValueError):
+            film_render.render_part(Path("film.html"), Path("a.mp4"))
+        self.assertEqual(tries, [False])
 
 
 class OnePictureForEachTaken(unittest.TestCase):

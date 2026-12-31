@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 21:35 · A browser that stands still is ended (`film_render.Pahra`)
+
+- **Problem:** a browser's own calls have no time limit. If the browser that hands over the pictures of an MP4 stands still, the render waits its whole two hours, and every job behind it waits too. Job bi7-k (film b of 11.7.2), the first on the studio machine with the new way of taking pictures, has run for two hours where the same page is rendered here in under nine minutes; what holds it is not known yet, its own record will say.
+- **Changed in BIE:** a watch beside the render: no picture for 60 s (240 s before the first) and the browser that this process started is ended, and the part is taken once more with screenshots. A second standstill is an error at once. The render's report says that it happened.
+- **Measured:** in a test a page that never comes back is ended after two seconds and the second way runs. The film's own page: nothing changes (150 pictures in 0.21 minutes).
+
 ## 31 December 2026, 21:20 · v₀², ½, 10⁻⁹, m/s: the signs of a sum said by rule (`bolo_kosh`)
 
 - **Problem:** the voice text of a film is written by code from BIE's own word list, and what the list does not hold is asked of the writer. For Physics 2 a good part of what was asked was no word at all: "v₀" 64 times in three headings, "½", "s²", "at²", "dv", "v₀²". And three things were said wrongly without anybody being asked: "−10" was one word ("minusdas"), "20 m/s" was metres divided by seconds, and h in "½ × b × h" was an hour. Found while the task on voice was written for Astra (Kaam 39).
