@@ -47,6 +47,7 @@ THAHAR = 1.4                                    # s for which what one round has
 BARI = 0.45                                     # s between one thing and the next that a part gives in one turn when it is told when to give (``kram``)
 THEHRO = 0.6                                    # s for which what the last one gave is seen to lie there before the next one takes it, where only one works at a time
 BAARI = 6.0                                     # s for which one who has had his share leaves what is there to another who needs more of it at once (less than CHUP: the last ones are not left lying)
+DHER = 12                                       # of a thing that goes on coming from outside, at most so many lie there: it is never used up, and a crowd of it (forty ATP, job bi7-b) only hides what is told
 SABSE = 400.0                                   # s: no run is longer
 
 
@@ -73,7 +74,7 @@ def se_parchi(p: dict) -> dict:
     fed = {k for h in p["hisse"] for k in _keys(h.get("deta"))}
     falls = {"@".join(_todo(s["kya"])) for s in p.get("sach") or [] if s.get("hota") == "ghatta"}
     for name, row in p["jagah"].items():
-        here = {t: int(n) for t, n in (row.get("hai") or {}).items()}
+        here = {t: int(n) if f"{t}@{name}" in fed or f"{t}@{name}" in falls else min(DHER, int(n)) for t, n in (row.get("hai") or {}).items()}
         jagah[name] = {"naam": str(row.get("naam") or name), "hai": here, "seat": {t: int(n) for t, n in (row.get("seat") or {}).items()}, "chhota": bool(row.get("chhota")), "dikhe": bool(row.get("kahan") or row.get("roop") or row.get("paas")),
                        "bhare": {t: (max(2, round(0.4 * n)) if f"{t}@{name}" in falls else n) for t, n in sorted(here.items()) if n and f"{t}@{name}" not in fed}}
     hisse = []

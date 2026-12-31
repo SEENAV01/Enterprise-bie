@@ -5,11 +5,11 @@ subject: seed corn, a shop's capital, the trioses of the Calvin cycle, a herd. B
 "na ghate, na badhe", and Astra's twenty-second task had built one such game with its rules inside.
 
 The child says how many of what one round makes go out. The world runs with just that share, round after round: too many go, and the next round is smaller, till nothing is left; none goes, and what
-is over fills the seats till it jams; one number keeps it going. Which one that is code works out from the slip (``ghatna._baant``), and then asks the diary: the ask is made only when that world is
+is over fills the seats till it jams (or, where the place has no last seat, lies there in a growing heap while nobody outside has had anything of it); one number keeps it going and gives the most. Which one that is code works out from the slip (``ghatna._baant``), and then asks the diary: the ask is made only when that world is
 still running at the end and each of the others has come to rest.
 
 The step (``kism`` "barabar"): ``poochho``; ``vikalp``: the numbers; ``sahi``; ``kul``: how many a round makes; ``raah`` {number: {"run", "tak": till when it is shown, "round": [when each begins],
-"hua": "chala" | "khatam" | "jam", "bol": what came of it and why, "band": the part that stands idle from the start or ""}}; ``gino`` as in ``ghatna_jama``; ``ganit``: why just so many must go back, by the atoms, where the ledger knows them ("5 G3P mein 5 × 3 = 15 carbon hain,
+"hua": "chala" | "khatam" | "jam" | "dher", "bol": what came of it and why, "band": the part that stands idle from the start or ""}}; ``gino`` as in ``ghatna_jama``; ``ganit``: why just so many must go back, by the atoms, where the ledger knows them ("5 G3P mein 5 × 3 = 15 carbon hain,
 aur 3 RuBP mein bhi 3 × 5 = 15")."""
 from __future__ import annotations
 
@@ -71,18 +71,20 @@ def kadam(p: dict, model: dict, bol) -> tuple | None:
     if len(many) > VIKALP:                                           # none, about the right one, and all of them
         near = sorted(many, key=lambda x: (abs(x - at["sahi"]), x))[:VIKALP - 2]
         many = sorted({0, *near, at["kul"]})
-    runs, raah = {}, {}
+    runs, raah, dher = {}, {}, False
     k, R, w, v = at["key"], at["lauta"], bol.ling(at["key"]), bol.ling(at["lauta"])
     need, thing, back, first = at["kul"] - at["sahi"], bol.bahut(k), bol.bahut(R), bol.bahut(k)[0].upper() + bol.bahut(k)[1:] if bol.bahut(k)[:1].isascii() else bol.bahut(k)
     for x in many:
         run = _chalao(model, at, x)
         hua = _hua(run, at)
+        if hua == "chala" and x < at["sahi"] and run.ginti(k, run.T) > run.ginti(k, 0.0) + at["kul"]:      # it goes on, and what was not let out lies there in a heap that grows: the Calvin cycle of job bi7-b had no game for want of this
+            hua = dher = "dher"
         if (hua == "chala") != (x == at["sahi"]) or hua == "jam" and x > at["sahi"] or hua == "khatam" and x < at["sahi"] or ghatna.sach(run):
             return None
         begins = [e["t0"] for e in run.kaam if e["k"] == "kaam" and e["f"] == at["pehla"]][::at["ek_round"]]
         if not begins:
             return None
-        if hua == "chala":
+        if hua in ("chala", "dher"):
             if len(begins) <= ROUND:
                 return None
             tak = begins[ROUND] - 0.1
@@ -90,15 +92,17 @@ def kadam(p: dict, model: dict, bol) -> tuple | None:
             begins = begins[:ROUND]
         else:
             tak = run.T - ghatna.CHUP + 2.0
+        was, now = run.ginti(k, 0.0), run.ginti(k, tak)
         gone, left, n = f"{x} {thing if x != 1 else bol.cheez(k)} bahar gay{w['a'] if x == 1 and w['a'] == 'i' else 'i' if w['e'] == 'i' else 'a' if x == 1 else 'e'}", at["kul"] - x, len(begins)
         makes = f"{at['kitna']} {back} banane ko {need} {thing} chahiye"
         said = (f"{need} wapas gay{'i' if w['e'] == 'i' else 'e'}, aur unse phir {at['kitna']} {back} ban{'i' if v['e'] == 'i' else 'e'}: jitn{v['e']} lag{v['e']} th{'i' if v['e'] == 'i' else 'e'}, utn{v['e']} hi. Isliye chakkar chalta raha." if hua == "chala"
                 else f"Saar{w['e']} {thing} bahar gay{'i' if w['e'] == 'i' else 'e'}. {makes[0].upper() + makes[1:]}, aur wapas kuchh nahi gaya. {n} round mein {back} khatam, aur chakkar ruk gaya." if x == at["kul"]
                 else f"{gone}, {left} bach{w['e'] if left != 1 else w['a']}. Par {makes}. Isliye jitn{v['e']} {back} lag{v['e']}, utn{v['e']} wapas nahi ban{'i' if v['e'] == 'i' else 'e'}, aur {n} round ke baad chakkar ruk gaya." if hua == "khatam"
+                else f"Chakkar to chala, par {'bahar kuchh nahi pahuncha' if x == 0 else 'sirf ' + gone}. {makes[0].upper() + makes[1:]}, isliye har round mein {at['sahi'] - x} bacht{w['a'] if at['sahi'] - x == 1 else w['e']} {w['gaya'] if at['sahi'] - x == 1 else w['gaye']}: {bol.mein(k)} {was} se {now} ho {w['gaye']}, aur kisi ke kaam nahi aay{'i' if w['e'] == 'i' else 'e'}." if hua == "dher"
                 else f"{'Kuchh bahar nahi gaya' if x == 0 else 'Sirf ' + gone}. {makes[0].upper() + makes[1:]}, isliye har round mein {at['sahi'] - x} bacht{w['a'] if at['sahi'] - x == 1 else w['e']} {w['gaya'] if at['sahi'] - x == 1 else w['gaye']}. Dheere-dheere jagah bhar gayi, aur chakkar jam ho gaya.")
         raah[str(x)] = {"run": f"barabar:{x}", "tak": round(tak, 2), "round": [round(t, 2) for t in begins], "hua": hua, "bol": said, "band": at["bahar"] if x == 0 else at["wapas"] if x == at["kul"] else ""}
         runs[f"barabar:{x}"] = run
     place = lambda q: "@" + ghatna._todo(q)[1]
-    return ({"kism": "barabar", "poochho": f"Har round mein {at['kul']} {thing} bant{w['e']} hain. Kitn{w['e']} bahar jaane doge, ki chakkar chalta rahe?", "aur": f"Bahar le jaane wala: {bol.hissa[at['bahar']]}. Wapas banane wala: {bol.hissa[at['wapas']]}.",
+    return ({"kism": "barabar", "poochho": f"Har round mein {at['kul']} {thing} bant{w['e']} hain. {'Zyada se zyada kitn' if dher else 'Kitn'}{w['e']} bahar jaane doge, ki chakkar chalta rahe?", "aur": f"Bahar le jaane wala: {bol.hissa[at['bahar']]}. Wapas banane wala: {bol.hissa[at['wapas']]}.",
              "vikalp": many, "sahi": at["sahi"], "kul": at["kul"], "bahar": at["bahar"], "wapas": at["wapas"], "gino": [[place(q), q, bol.cheez(q), bol.bahut(q)] for q in (k, R)], "raah": raah,
              "ganit": anu_ginti.barabar(p, ghatna._todo(k)[0], need, ghatna._todo(R)[0], at["kitna"], lambda t, n: str((p["cheez"].get(t) or {}).get("bahut" if n > 1 else "naam") or (p["cheez"].get(t) or {}).get("naam") or t))}, runs)

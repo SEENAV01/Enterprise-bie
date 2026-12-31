@@ -559,13 +559,15 @@ def farq_ka_sawaal(p: dict, model: dict, sach_: str, kaha: str, runs: dict) -> d
     return {"jagah": "@" + ghatna._todo(key)[1], "key": key, "kaha": f"Agar {b.hissa[kaha]} band hot{him['a']}, to {there}.", "sach": f"Asli mein {here}.", "poochho": f"To {many} kahan atke: {pl} tak pahunchne se pehle, ya pahunchne ke baad?", "sahi": side, "wajah": why, "yahan": where}
 
 
-def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
+def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE, aur: int = 0) -> tuple:
     """(the game's steps, {part: the run with it shut}, {run id: a run after a hand's try}). ``sab``: every part that is asked of; one that is never shut itself (``band_nahi``: a family, a heart that is not the point) is asked how it fares.
-    KhelError when no fair ask is in it."""
+    ``aur``: fair asks of this world that are made elsewhere (how many does it take, how much may leave). KhelError when no fair ask is in it."""
     never = {h["naam"] for h in p["hisse"] if h.get("band_nahi")}
     parts = [f for f in sab if next(h["naam"] for h in model["hisse"] if h["id"] == f) not in never]
     if len(parts) < 3:
-        raise NahiKhel(f"{len(parts)} parts that can be shut; a choice needs three")
+        if aur < 2:
+            raise NahiKhel(f"{len(parts)} parts that can be shut; a choice needs three")
+        return [{"kism": "dekho", "safar": safar(p, model, ghatna.chalao(model, T=SAFAR))}], {}, {}
     runs, ruka, se, loose, whole = {}, {}, {}, [], None
     for f in parts:
         try:
@@ -620,7 +622,7 @@ def sawaal(p: dict, model: dict, sab: list, kitne: int = KITNE) -> tuple:
         kadam[0]["safar"] = way[0]
         if way[1]:
             kadam.insert(1, way[1])
-    if len([k for k in kadam if k["kism"] not in ("haath", "raaste")]) < 3:
+    if len([k for k in kadam if k["kism"] not in ("haath", "raaste")]) + aur < 3:
         raise NahiKhel("fewer than two fair asks: " + ("; ".join(loose[:2]) or "with any part shut all the others fare alike, or no two shut worlds can be told apart"))
     for k in [k for k in kadam[1:] if k["kism"] != "raaste"]:
         k.update({x: ways[k["band"]][x] for x in (("haal", "ruka", "se", "wajah", "kahani") if k["kism"] != "haath" else ("ruka", "se"))})
@@ -1011,6 +1013,8 @@ def boli(p: dict, model: dict, f: str) -> dict:
         out["liya"] = got(key, left[key])
     naya = [k for k in right if thing(k) not in {thing(z) for z in left}]
     gaya = [k for k in left if thing(k) not in {thing(z) for z in right}]
+    lete = {k for x in model["hisse"] for k in x["leta"]}            # of several new things it speaks of the one that another waits for ("RuBP bana raha hun", and not of the phosphate that is left over)
+    naya = sorted(naya, key=lambda k: k in lete)
     if naya and gaya:
         out["karta"] = f"{'Inhe' if left[gaya[0]] > 1 else 'Ise'} tod rah{me['a']} hun!" if len(right) > len(left) else f"{big(b.cheez(naya[-1]))} bana rah{me['a']} hun!"
     if h.get("gaadi") and left and right:                            # one that carries: it says where it goes, that it has come, and that it goes back empty
@@ -1050,7 +1054,9 @@ def banao(p: dict, *, kitne: int = KITNE, seedhi: bool = True) -> dict:
     parts = [h["id"] for h, row in zip(model["hisse"], p["hisse"]) if row in shown and not row.get("sirf_dikhao")]      # one that is only shown is never shut
     from . import ghatna_seedhi
     calm = ghatna_seedhi.kadam(p, model) if seedhi else None
-    kadam, runs, hands = sawaal(p, model, parts, kitne)
+    kitna = ghatna_barabar.kadam(p, model, Bol(p, model))            # a cycle that gives something away: how much may leave, so that it goes on? Asked of the world as it is, all at work, round by round
+    aur = (2 if calm else 1) if kitna or p.get("ginti") else 0       # such an ask, and the world set going by his own hand before it, are a game also where "who stops?" is no fair ask (the Calvin cycle of job bi7-b: in the end all stop)
+    kadam, runs, hands = sawaal(p, model, parts, kitne, aur)
     bhara = model                                                    # the world as it is, all at work: "how much may leave" is told round by round in it
     if calm:                                                         # what is asked after the ladder is asked in the same calm world, one at a time, so that who stops, and why, can be followed
         kinds, best = lambda rows: list({k["kism"]: k for k in reversed(rows) if k["kism"] in ghatna_seedhi.BAAD}.values()), None
@@ -1073,9 +1079,9 @@ def banao(p: dict, *, kitne: int = KITNE, seedhi: bool = True) -> dict:
             raise KhelError(str(exc)) from exc
         kadam.insert(1, step)
         hands = {**hands, **more}
-    if (got := ghatna_barabar.kadam(p, bhara, Bol(p, bhara))):       # a cycle that gives something away: how much may leave, so that it goes on?
-        kadam.insert(1, got[0])
-        hands = {**hands, **got[1]}
+    if kitna:
+        kadam.insert(1, kitna[0])
+        hands = {**hands, **kitna[1]}
     if not alive and (near := andar(p, model, ghatna.chalao(model, T=SAFAR))):
         kadam.insert(1, {"kism": "andar", "safar": near})
     if (got := calm):                                                # opened step by step, by his own hand: then the whole need not be shown first, and few asks come after it

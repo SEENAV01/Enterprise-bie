@@ -61,6 +61,42 @@ class HowMuchMayLeave(unittest.TestCase):
             self.assertIn(r["run"], game["runs"])
             self.assertLessEqual(r["tak"], game["runs"][r["run"]]["T"] + 1e-6)
 
+    def test_where_there_is_no_last_seat_what_is_kept_back_lies_there_in_a_heap(self):
+        """The Calvin cycle of job bi7-b (31 December 2026): its writer gave the place of the triose no last seat, so with none let out the cycle went on for ever, two numbers were right, and the ask was not made."""
+        slip = deepcopy(BAGH)
+        slip["jagah"]["chatai"].pop("seat")
+        model = ghatna.se_parchi(slip)
+        step, runs = gb.kadam(slip, model, gk.Bol(slip, model))
+        self.assertEqual((step["sahi"], {x: r["hua"] for x, r in step["raah"].items()}), (1, {"0": "dher", "1": "chala", **{str(x): "khatam" for x in range(2, 7)}}))
+        self.assertIn("Zyada se zyada kitne bahar jaane doge", step["poochho"])         # none keeps it going too: asked for is the most
+        self.assertRegex(step["raah"]["0"]["bol"], r"^Chakkar to chala, par bahar kuchh nahi pahuncha\. .*1 bachta gaya: Chatai par 0 se \d ho gaye, aur kisi ke kaam nahi aaye\.$")
+        self.assertGreaterEqual(runs["barabar:0"].T, step["raah"]["0"]["tak"])
+
+    def test_a_store_that_goes_on_coming_is_no_crowd(self):
+        slip = deepcopy(BAGH)
+        slip["jagah"]["godaam"]["hai"] = {"gamla": 40}
+        self.assertEqual(ghatna.se_parchi(slip)["jagah"]["godaam"]["hai"], {"gamla": ghatna.DHER})      # it is never used up: forty ATP on one picture hid the cycle
+        slip["sach"].append({"kya": "gamla@godaam", "hota": "ghatta", "srot": "ours"})                   # said to be used up: as many as the slip says
+        self.assertEqual(ghatna.se_parchi(slip)["jagah"]["godaam"]["hai"], {"gamla": 40})
+
+    def test_of_several_new_things_a_part_speaks_of_the_one_another_waits_for(self):
+        slip = deepcopy(BAGH)
+        slip["cheez"]["chhilka"] = {"bahut": "chhilke"}
+        slip["jagah"]["haat"]["hai"]["chhilka"] = 0
+        slip["hisse"][3]["deta"]["chhilka@haat"] = 5
+        model = ghatna.se_parchi(slip)
+        said = gk.boli(slip, model, "f4")
+        self.assertNotIn("chhilk", said["karta"] + said["diya"])
+
+    def test_how_much_may_leave_is_a_game_also_where_nobody_can_be_asked_who_stops(self):
+        slip = deepcopy(BAGH)
+        for h in slip["hisse"][:3]:
+            h["band_nahi"] = True
+        model = ghatna.se_parchi(slip)
+        with self.assertRaises(gk.NahiKhel):
+            gk.sawaal(slip, model, [h["id"] for h in model["hisse"]])
+        self.assertEqual([k["kism"] for k in gk.banao(slip)["kadam"]], ["seedhi", "barabar"])      # set going part by part by his own hand, then asked how much of it may leave
+
     def test_where_nothing_leaves_or_the_run_says_otherwise_it_is_not_asked(self):
         from test_dhaara_parchi import PARCHI
         from test_ghatna_sudhaar import RAHAT
