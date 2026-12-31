@@ -474,10 +474,38 @@ def kahan(problem: str, films: list) -> str:
     return f"{patra.naam(m.group(1))} {m.group(2)}" if m and m.group(1) in films else problem
 
 
-def pichhla(base: str, work: Path, films: list, read) -> list:
+def _saaf(line: str) -> str:
+    return " ".join(re.findall(r"\w+", str(line).lower()))
+
+
+def naye_ank(old: list, new: list) -> tuple:
+    """({an old line's number: the number of the same line now}, {an old line that was changed: the first line in its place}). A script in which one line was made two must not cost the film the
+    thinking of the thirty lines after it (31 December 2026: "greater redox potential" said both ways)."""
+    import difflib
+    wahi, badli = {}, {}
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [_saaf(x) for x in old], [_saaf(x) for x in new], autojunk=False).get_opcodes():
+        for i in range(a, b):
+            if op == "equal":
+                wahi[i + 1] = c + i - a + 1
+            else:
+                badli[i + 1] = min(c + i - a, d - 1) + 1 if d > c else min(c, len(new) - 1) + 1
+    return wahi, badli
+
+
+def sarkao(tags: dict, thought: dict, old: list, new: list) -> tuple:
+    """(tags, thought) of a film whose script has changed, laid on the lines as they are now: each line that stands keeps its row under its new number, a changed line has none and is asked for."""
+    wahi, badli = naye_ank(old, new)
+    rows = lambda some: [dict(r, n=wahi[r["n"]]) for r in some or [] if isinstance(r, dict) and r.get("n") in wahi]
+    line = lambda x: dict(x, n=wahi.get(x["n"], badli.get(x["n"], x["n"]))) if isinstance(x, dict) and isinstance(x.get("n"), int) else x
+    points = [{k: [line(x) for x in v] if k in ("kyun", "galat") and isinstance(v, list) else v for k, v in b.items()} for b in thought.get("baatein") or []]
+    return dict(tags, lines=rows(tags.get("lines"))), dict(thought, lines=rows(thought.get("lines")), **({"baatein": points} if thought.get("baatein") is not None else {}))
+
+
+def pichhla(base: str, work: Path, films: list, read, texts: dict | None = None) -> list:
     """An earlier filling put back as the files its writer writes (kosh.json, film-, soch-), so that only what a newer check
     finds is written again. Returns the films it held. A chapter's form is hours of writing; a better check must not cost
-    them twice (27 December 2026)."""
+    them twice (27 December 2026). ``texts``: each film's lines as the script has them now; where they are other lines than
+    the filling was written for, only those are asked for (``sarkao``)."""
     from bie.brain import patra
 
     def maybe(name):
@@ -494,6 +522,9 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
         tags, thought = ((bundle.get("films") or {}).get(film) or {}).get("tags") or maybe(f"tags-{film}.json"), (soch.get("films") or {}).get(film)      # a run that stopped before its bundle was written still left each film's tags (ph28, 28 December 2026)
         if not tags or not thought:
             continue
+        old = [str((x.get("roman") if isinstance(x, dict) else x) or "") for x in ((bundle.get("films") or {}).get(film) or {}).get("lines") or []]
+        if old and (texts or {}).get(film) and [_saaf(x) for x in old] != [_saaf(x) for x in texts[film]]:
+            tags, thought = sarkao(tags, thought, old, texts[film])
         held.append(film)
         if not kosh:
             kosh = {"schema": "bie.chhaya-kosh/1", "heading": tags.get("heading") or "",
@@ -750,7 +781,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             return [f"{patra.naam(f)} line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why if not w.startswith(soch_karo.RUKA)]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again
-            back = pichhla(args.chhaya, work, films, vm_studio.read_json)
+            back = pichhla(args.chhaya, work, films, vm_studio.read_json, texts)
             if back != films:
                 raise SystemExit(f"chhaya: that run holds no filling of {', '.join(f for f in films if f not in back)}")
             problems = jaancho()

@@ -23,6 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROUNDS = 3
+WAHI_FILM = 0.8                      # this share of a film's lines stand as they were: the slip of its world stands too
 MOVES = ("chhaantna", "jodna", "raasta kheenchna", "chunna", "aur")
 # the cards of a scene: what moves along a line, what stands by itself, what is measured
 SCENE = ("naap.rekha", "naap.gaadi", "naap.patti", "naap.nishan", "naap.bindu", "naap.teer", "naap.meter", "naap.ghadi", "naap.khambe", "naap.maidan", "naap.gola",
@@ -310,21 +311,31 @@ def _one(job: tuple) -> tuple:
         return None, [f"BIE's code could not read it ({type(exc).__name__}: {str(exc)[:160]}); write it more simply"]
 
 
+def _wahi_film(then: list, now: list) -> bool:
+    """The film's lines are the ones a slip was written for: all of them, or all but a few reworded ones (``WAHI_FILM`` of them stand): the world a slip draws is not another one because one line of thirty says a thing better."""
+    import difflib
+    plain = lambda some: [" ".join(re.findall(r"\w+", str(x).lower())) for x in some]
+    same = sum(m.size for m in difflib.SequenceMatcher(None, plain(then), plain(now), autojunk=False).get_matching_blocks())
+    return same >= WAHI_FILM * max(len(then), len(now), 1)
+
+
 def rakhe(before: dict, thought: dict, texts: dict, now: dict, lines: dict) -> dict:
     """{teaching point: its slip} of an earlier run that still stand (31 December 2026: one picture of heading 11.7.2 was to be ordered again, and all its thirteen slips would have been written, and paid for, a second time with it). ``before``: that run's
     khel-parchi.json; ``thought`` and ``texts``: the form and the film lines it was written from; ``now`` and ``lines``: today's. A slip stands when BIE made its game, or when it was honestly told that its move is another one, and nothing under it has
-    changed: the lines of its film and the row of its point. The rest is asked for."""
+    changed: the lines of its film, but for a few reworded ones, and the row of its point. The rest is asked for."""
     made, out = set(before.get("bane") or []), {}
     given = {str(x.get("point")): x for x in before.get("khel") or [] if isinstance(x, dict)}
     for film, form in now.items():
         then = {str(b.get("point")): b for b in (thought.get(film) or {}).get("baatein") or []}
-        if not texts.get(film) or texts[film] != lines.get(film):
+        if not texts.get(film) or not _wahi_film(texts[film], lines.get(film) or []):
             continue
         for b in form.get("baatein") or []:
             pid = str(b.get("point") or "")
             x, old = given.get(pid), then.get(pid) or {}
-            if x and (pid in made or x.get("nahi") in MOVES or x.get("wahi") in made) and all(b.get(k) == old.get(k) for k in ("shart", "kyun", "galat", "khel")):
-                out[pid] = x
+            bina_n = lambda v: [{k: q for k, q in y.items() if k != "n"} if isinstance(y, dict) else y for y in v] if isinstance(v, list) else v      # a line that moved up or down says the same
+            if x and (pid in made or x.get("nahi") in MOVES or x.get("wahi") in made) and all(bina_n(b.get(k)) == bina_n(old.get(k)) for k in ("shart", "kyun", "galat", "khel")):
+                gaya = {o.get("n"): w.get("n") for o, w in zip(old.get("galat") or [], b.get("galat") or []) if isinstance(o, dict) and isinstance(w, dict)}
+                out[pid] = dict(x, galat=[dict(g, n=gaya.get(g.get("n"), g.get("n"))) for g in x["galat"]]) if x.get("galat") else x
     return out
 
 

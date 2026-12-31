@@ -105,6 +105,26 @@ class InTheStage(unittest.TestCase):
         again, asked2, _, _ = self._play([("gehra.json", {"kyun": {"h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": sahi}})], films)
         self.assertEqual((again["kept"], again["calls"], again["gehre"]), (3, 2, 2))
 
+    def test_a_line_said_in_two_costs_only_itself(self):
+        old = ["Ek baat.", "Doosri baat, do tarah se.", "Teesri baat.", "Chauthi baat."]
+        new = ["Ek baat.", "Doosri baat yahan yeh.", "Wahan ulti.", "Teesri baat!", "Chauthi baat."]
+        self.assertEqual(vm_claude_tags.naye_ank(old, new), ({1: 1, 3: 4, 4: 5}, {2: 2}))
+        self.assertEqual(vm_claude_tags.naye_ank(old, old[:1] + old[2:]), ({1: 1, 3: 2, 4: 3}, {2: 2}))      # a line taken out: what hung on it hangs on the next
+        tags = {"lines": [{"n": n, "kriya": str(n)} for n in range(1, 5)]}
+        thought = {"film": "h1", "lines": [{"n": n, "pal": [n]} for n in range(1, 5)], "baatein": [{"point": "k1", "kyun": [{"n": 4, "baat": "x"}], "galat": [{"n": 2, "soch": "y"}], "notes": [{"kya": "z"}]}]}
+        t, s = vm_claude_tags.sarkao(tags, thought, old, new)
+        self.assertEqual([(r["n"], r["kriya"]) for r in t["lines"]], [(1, "1"), (4, "3"), (5, "4")])
+        self.assertEqual([(r["n"], r["pal"]) for r in s["lines"]], [(1, [1]), (4, [3]), (5, [4])])
+        self.assertEqual((s["baatein"][0]["kyun"][0]["n"], s["baatein"][0]["galat"][0]["n"], s["baatein"][0]["notes"]), (5, 2, [{"kya": "z"}]))
+        # and the slip of its world stands, with the wrong thought it names under its new number
+        import vm_claude_parchi as stage
+        lines = [f"Line {i} apni baat kehti hai." for i in range(10)]
+        naye = lines[:2] + ["Line 2 ab yeh kehti hai.", "Aur yeh bhi."] + lines[3:]
+        form = lambda n: {"h1": {"baatein": [{"point": "k1", "shart": "", "kyun": [], "galat": [{"n": n, "soch": "a", "sach": "b"}], "khel": {}}]}}
+        slips = {"bane": ["k1"], "khel": [{"point": "k1", "galat": [{"n": 7, "band": "Kal"}], "hisse": 1}]}
+        self.assertEqual(stage.rakhe(slips, form(7), {"h1": lines}, form(8), {"h1": naye}), {"k1": {"point": "k1", "galat": [{"n": 8, "band": "Kal"}], "hisse": 1}})
+        self.assertEqual(stage.rakhe(slips, form(7), {"h1": lines}, form(8), {"h1": ["Kuch aur."] * 11}), {})
+
     def test_a_run_that_made_one_thing_anew_is_read_with_the_one_before_it(self):
         with tempfile.TemporaryDirectory() as tmp:
             old, new = Path(tmp, "vm-old"), Path(tmp, "vm-new")
