@@ -27,7 +27,7 @@ SAWAAL, JAWAB, GEHRA = 18, 34, 48       # words: a question, a first answer, a d
 NAYA, HISSA = 4, 0.4                    # so many telling words of the deeper answer, and this share of them, stand in nothing said before it
 WAHI = 0.7                              # two questions that share this much are one question
 CHAHAT = re.compile(r"(?i)\b(?:electrons?|protons?|atoms?|ions?|molecules?|enzymes?|cells?|paani|gas|gene|carbon|oxygen|nitrogen|hydrogen|ball|gaadi|charge)\b[^.;?!]{0,30}\b(?:chaht[aie]|chahte|chaahta|chaahti|khush|pasand)\b")
-POOCH = re.compile(r"(?i)\b(?:kyun|kyon|kaise|kya|kis|kiski|kaunsa|kaunsi|kitna|kitni|kahan|kab|why|how)\b")
+POOCH = re.compile(r"(?i)\b(?:kyun|kyon|kaise|kais[ai]|kya|kis|kis[ei]|kis(?:ne|ko|se|ka|ki|ke|mein|par)|kin|kin(?:ko|se|ka|ki|ke)|kaun|kaun(?:sa|si|se)|kitn[aie]|kahan|kahaan|kidhar|kab|why|how|what|which|who|where|when)\b")
 FAISLA = ("sahi", "kachcha", "galat")
 
 
@@ -160,6 +160,20 @@ def _shabd_ke(where: str, text: str, near: str = "") -> list:
     return out + [f"{where}: {f['says'][:70]!r}: {f['why']}" for f in paimana.check(text, near)]
 
 
+def _sawaal(text) -> str:
+    """A question with its mark: what asks and only lacks the mark is not sent back for it (31 December 2026: a KYUN of 11.6 was lost on that alone)."""
+    t = str(text or "").strip()
+    return re.sub(r"[\s.…!।]+$", "", t) + "?" if t and not t.endswith("?") and POOCH.search(t) else t
+
+
+def saaf(e):
+    """An entry as it is judged and kept."""
+    if not isinstance(e, dict):
+        return e
+    aur = e.get("aur")
+    return {**e, **({"q": _sawaal(e["q"])} if e.get("q") else {}), **({"aur": {**aur, "q": _sawaal(aur["q"])}} if isinstance(aur, dict) and aur.get("q") else {})}
+
+
 def ek_jaanch(row: dict, e, known: str) -> list:
     """What is wrong with one card's deeper layer, by code. ``known``: the book's text and the lines, for its numbers."""
     w = row["id"]
@@ -172,7 +186,7 @@ def ek_jaanch(row: dict, e, known: str) -> list:
         return out
     for where, t in (("q", q), ("aur.q", q2)):
         if not t.rstrip().endswith("?") or not POOCH.search(t):
-            out.append(f"{w} {where}: a question, ending in '?'")
+            out.append(f"{w} {where}: {t[:90]!r} asks nothing: a question holds a word that asks (kyun, kaise, kaun, kis, kitna ...) and ends in '?'")
     T = {k: set(tokens(t)) for k, t in (("q", q), ("baat", baat), ("q2", q2), ("a2", a2))}
     if len(T["q"] & T["q2"]) >= WAHI * max(1, len(T["q"] | T["q2"])):
         out.append(f"{w} aur.q: it is the first question again; ask why the ANSWER is so")
@@ -199,10 +213,10 @@ def parkho(got, cards: list, known: str) -> tuple:
     for r in cards:
         if r["kism"] != "kyun":
             continue
-        why = ek_jaanch(r, said.get(r["id"]), known) if r["id"] in said else [f"{r['id']}: it is not in the file"]
+        e = saaf(said.get(r["id"]))
+        why = ek_jaanch(r, e, known) if r["id"] in said else [f"{r['id']}: it is not in the file"]
         bad += why
         if not why:
-            e = said[r["id"]]
             good[r["id"]] = {"q": e["q"].strip(), "baat": e["baat"].strip(), "aur": {k: str(e["aur"].get(k) or "").strip() for k in ("q", "a", "tal")}, "srot": str(e["srot"]).strip()}
     return good, bad
 
@@ -241,7 +255,7 @@ def sudhaar_parkho(got, cards: list, entries: dict, known: str) -> tuple:
             rakha[r["id"]] = str(v["jawab"]).strip()
         if r["kism"] == "kyun":
             was = entries.get(r["id"]) or {}
-            e = {**was, **{k: v[k] for k in ("q", "baat", "srot") if v.get(k)}, "aur": {**(was.get("aur") or {}), **(v.get("aur") if isinstance(v.get("aur"), dict) else {})}}
+            e = saaf({**was, **{k: v[k] for k in ("q", "baat", "srot") if v.get(k)}, "aur": {**(was.get("aur") or {}), **(v.get("aur") if isinstance(v.get("aur"), dict) else {})}})
             why = ek_jaanch(r, e, known)
             out.update({} if why else {r["id"]: e})
         else:

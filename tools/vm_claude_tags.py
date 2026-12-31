@@ -56,6 +56,7 @@ PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "
            "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
+GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
 GEHRA_EK_BAAR = 60                         # so many sentences of the notes one reader judges at a sitting
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
@@ -574,10 +575,10 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
     entries, sitting, bad = {}, "", []
 
     def likhwao(task: str, name: str, parkho, phir: str = "", sit: str = "", hold=()) -> tuple:
-        """One thing asked and read; what code finds in it is sent back once."""
+        """One thing asked and read; what code finds in it is sent back twice."""
         (work / name).unlink(missing_ok=True)
         got = None
-        for _ in range(2 if phir else 1):
+        for _ in range(GEHRA_BAAR if phir else 1):
             sit, _u = ask(task, sit, hold)
             out["calls"] += 1
             got = parkho(read_json(work / name, name)[0])
@@ -585,9 +586,11 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
                 break
             task = phir.format(work=work, problems="\n".join(f"- {b}" for b in got[-1][:80]))
         return got, sit
-    mine = [r for r in left if r["kism"] == "kyun"]
+    mine, giraye = [r for r in left if r["kism"] == "kyun"], {}
     if mine:
         (entries, bad), sitting = likhwao(kg.poochho(left, title, work, book, sawaal), "gehra.json", lambda got: kg.parkho(got, mine, known), kg.PHIR)
+        raw = (read_json(work / "gehra.json", "gehra.json")[0] or {}).get("kyun") or {}
+        giraye = {r["id"]: {"likha": raw.get(r["id"]), "kyun": [b for b in bad if b.startswith(r["id"])]} for r in mine if r["id"] not in entries}      # what code let through to nobody: kept as evidence, with why
     to_read = [r for r in left if r["kism"] != "kyun" or r["id"] in entries]
     chhupa = [work / n for n in ("gehra.json", "gehra-sudhaar.json", *[p.name for p in work.glob("soch*.json")], *[p.name for p in work.glob("film-*")])]      # he does not see how it was thought
 
@@ -603,10 +606,16 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
     faisle = padhwao(to_read)
     pehla = dict(faisle)
     sent, rakha = [r for r in to_read if (faisle.get(r["id"]) or {}).get("faisla") in ("kachcha", "galat")], {}
-    if sent:
-        (naya, rakha, more), sitting = likhwao(kg.sudhaar_poochho(sent, entries, faisle, title, work), "gehra-sudhaar.json", lambda got: kg.sudhaar_parkho(got, sent, entries, known), kg.PHIR.replace("gehra.json", "gehra-sudhaar.json"), sitting)
+    for _ in range(GEHRA_PHIR):                                    # what the reader finds in the mended sentence is a new word of his: the writer hears that too (11.6's own KYUN fell out unanswered, 31 December 2026)
+        if not sent:
+            break
+        abhi = {**entries, **naya}
+        (theek, why, more), sitting = likhwao(kg.sudhaar_poochho(sent, abhi, faisle, title, work), "gehra-sudhaar.json", lambda got, sent=sent, abhi=abhi: kg.sudhaar_parkho(got, sent, abhi, known), kg.PHIR.replace("gehra.json", "gehra-sudhaar.json"), sitting)
         bad += more
-        faisle.update(padhwao([r for r in sent if r["id"] in naya]))
+        badle = [r for r in sent if r["id"] in theek]
+        naya.update(theek), rakha.update(why)
+        faisle.update(padhwao(badle))
+        sent = [r for r in badle if (faisle.get(r["id"]) or {}).get("faisla") in ("kachcha", "galat")]
     entries.update(naya)
     chhoda = {i: v for i, v in faisle.items() if v["faisla"] != "sahi"}      # still two minds: its deeper layer stays out, and the sentence is named here
     for r in to_read:
@@ -616,8 +625,9 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
     for film, t in thought.items():
         t["gehra"] = {r["id"]: keep[r["id"]] for r in cards if r["film"] == film and r["id"] in keep}
     first = [v["faisla"] for v in pehla.values()]
-    out |= {"gehre": sum(bool(v.get("aur")) for v in keep.values()), "pehli_nazar": {f: first.count(f) for f in kg.FAISLA}, "badle": len(naya), "vivaad": [{"id": i, **v, **({"jawab": rakha[i]} if i in rakha else {})} for i, v in chhoda.items()]}
-    (work / "gehra.json").write_text(kg.dump({"schema": kg.SCHEMA, "heading": title, "films": {f: t["gehra"] for f, t in thought.items()}, "pehli_nazar": {i: v for i, v in pehla.items() if v["faisla"] != "sahi"}, "rakha": rakha, "ginti": out}), encoding="utf-8")
+    out |= {"gehre": sum(bool(v.get("aur")) for v in keep.values()), "pehli_nazar": {f: first.count(f) for f in kg.FAISLA}, "badle": len(naya), "vivaad": [{"id": i, **v, **({"jawab": rakha[i]} if i in rakha else {})} for i, v in chhoda.items()], "giraye": len(giraye)}
+    (work / "gehra.json").write_text(kg.dump({"schema": kg.SCHEMA, "heading": title, "films": {f: t["gehra"] for f, t in thought.items()}, "pehli_nazar": {i: v for i, v in pehla.items() if v["faisla"] != "sahi"}, "rakha": rakha, "ginti": out, **({"giraye": giraye} if giraye else {}),
+                                               **({"vivaad_likha": {i: entries[i] for i in chhoda if entries.get(i)}} if chhoda else {})}), encoding="utf-8")
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 

@@ -36,6 +36,13 @@ class ByCode(unittest.TestCase):
         good, bad = kg.parkho({"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}, cards(), BOOK)
         self.assertEqual((sorted(good), bad), (["h9-9.k1.k1", "h9-9.k1.k2"], []))
 
+    def test_a_question_that_only_lacks_its_mark_is_a_question(self):
+        e = deepcopy(ACHHA)
+        e["q"], e["aur"]["q"] = "Dhakkan ko kaun uthata hai.", "Bhaap kisse takrati hai"
+        good, bad = kg.parkho({"kyun": {"h9-9.k1.k1": e, "h9-9.k1.k2": DOOSRA}}, cards(), BOOK)
+        self.assertEqual((bad, good["h9-9.k1.k1"]["q"], good["h9-9.k1.k1"]["aur"]["q"]), ([], "Dhakkan ko kaun uthata hai?", "Bhaap kisse takrati hai?"))
+        self.assertEqual([kg._sawaal(x) for x in ("", "Dhakkan uthta hai.", "Kyun?", "Kitne takkar… ")], ["", "Dhakkan uthta hai.", "Kyun?", "Kitne takkar?"])
+
     def test_what_code_can_see_is_sent_back(self):
         def spoil(**k):
             e = deepcopy(ACHHA)
@@ -89,12 +96,16 @@ class InTheStage(unittest.TestCase):
             ("gehra.json", first), ("gehra.json", {"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}),
             ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": sahi, "h9-9.k1.k2": {"faisla": "galat", "kya": "The flow is not all of it.", "theek": ""}, "h9-9.k1.g1": sahi, "h9-9.k1.n1": {"faisla": "kachcha", "kya": "Only while it is heated.", "theek": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
             ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to andar ki bhaap ko rokne wali deewar hat gayi."}, "h9-9.k1.n1": {"kya": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
-            ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}, "h9-9.k1.n1": sahi}})])
-        self.assertEqual((said["calls"], said["kyun"], said["gehre"], said["badle"], said["pehli_nazar"]), (5, 2, 1, 2, {"sahi": 2, "kachcha": 1, "galat": 1}))
+            ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}, "h9-9.k1.n1": sahi}}),
+            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"jawab": "It is enough: Kinetic Theory."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}}})])
+        self.assertEqual((said["calls"], said["kyun"], said["gehre"], said["badle"], said["pehli_nazar"]), (7, 2, 1, 2, {"sahi": 2, "kachcha": 1, "galat": 1}))
         self.assertEqual([v["id"] for v in said["vivaad"]], ["h9-9.k1.k2"])
         self.assertIn("says the first answer again", asked[1][0])
-        self.assertEqual([s for _, s, _ in asked], ["", "s1", "", "s1", ""])      # the reader sits down fresh each time; the writer goes on
-        self.assertEqual([bool(h) for *_, h in asked], [False, False, True, False, True])
+        self.assertEqual([s for _, s, _ in asked], ["", "s1", "", "s1", "", "s1", ""])      # the reader sits down fresh each time; the writer goes on
+        self.assertEqual([bool(h) for *_, h in asked], [False, False, True, False, True, False, True])
+        self.assertIn("Still short.", asked[5][0])                                 # what he found in the mended sentence is heard too
+        self.assertNotIn("h9-9.k1.n1", asked[5][0])
+        self.assertEqual(kept["vivaad_likha"]["h9-9.k1.k2"]["aur"], DOOSRA["aur"])      # the layer that stays off the page is kept beside it
         self.assertIn("soch-h9-9.json", asked[2][2])                               # and may not open what the writer thought
         self.assertNotIn("Why? -> Molecules", asked[2][0])
         got = kg.lagao(films["h9-9"]["baatein"], films["h9-9"]["gehra"], "h9-9")[0]
@@ -104,6 +115,23 @@ class InTheStage(unittest.TestCase):
         # another day only what was not settled is asked
         again, asked2, _, _ = self._play([("gehra.json", {"kyun": {"h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": sahi}})], films)
         self.assertEqual((again["kept"], again["calls"], again["gehre"]), (3, 2, 2))
+
+    def test_the_readers_second_word_is_answered_and_the_layer_comes(self):
+        # job bi8-b, 31 December 2026: the writer mended a KYUN of 11.6, the reader found one more thing in it, and the layer fell out unanswered
+        sahi, mana = {"faisla": "sahi"}, lambda w: {"faisla": "kachcha", "kya": w}
+        said, asked, films, kept = self._play([
+            ("gehra.json", {"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": sahi, "h9-9.k1.k2": mana("One."), "h9-9.k1.g1": sahi, "h9-9.k1.n1": sahi}}),
+            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to rokne wali deewar hat gayi."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": mana("Two.")}}),
+            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to bhaap ko rokne wali satah hat gayi."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": sahi}})])
+        self.assertEqual((said["gehre"], said["vivaad"], said["giraye"], "vivaad_likha" in kept), (2, [], 0, False))
+        self.assertIn("rokne wali deewar hat gayi", asked[4][0])                     # he sees his own last words, not the first ones
+        self.assertEqual(films["h9-9"]["gehra"]["h9-9.k1.k2"]["baat"], "Dhakkan hata, to bhaap ko rokne wali satah hat gayi.")
+
+    def test_what_code_lets_through_to_nobody_is_kept_with_why(self):
+        chup = {**deepcopy(ACHHA), "q": "Dhakkan uchhalta hai."}
+        said, asked, _, kept = self._play([("gehra.json", {"kyun": {"h9-9.k1.k1": chup, "h9-9.k1.k2": DOOSRA}})] * 3 + [("gehra-jaanch.json", {"faisle": {i: {"faisla": "sahi"} for i in ("h9-9.k1.k2", "h9-9.k1.g1", "h9-9.k1.n1")}})])
+        self.assertEqual((said["calls"], said["gehre"], said["giraye"]), (4, 1, 1))
+        self.assertEqual((kept["giraye"]["h9-9.k1.k1"]["likha"]["q"], "asks nothing" in kept["giraye"]["h9-9.k1.k1"]["kyun"][0]), ("Dhakkan uchhalta hai.", True))
 
     def test_a_line_said_in_two_costs_only_itself(self):
         old = ["Ek baat.", "Doosri baat, do tarah se.", "Teesri baat.", "Chauthi baat."]
