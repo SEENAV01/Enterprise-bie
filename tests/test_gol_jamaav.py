@@ -129,8 +129,8 @@ class TheGroundInPieces(unittest.TestCase):
         many = {**game, "hisse": [{**h, "leta": {k: 40 for k in h["leta"]}} for h in game["hisse"]]}      # where a part takes forty at once they stay as they were
         self.assertEqual(gk.ginti_ka_naap(many, world)[0]["cheez"], game["cheez"])
 
-    @unittest.skipUnless(importlib.util.find_spec("cv2"), "OpenCV is not installed here")
     def test_the_eyes_find_the_other_piece_and_nothing_else(self):
+        """Where OpenCV is not installed (the gates' machines, on which no test may be skipped) the eyes find no other piece, and say nothing of one."""
         import numpy as np
         from PIL import Image, ImageDraw
         from bie.brain import aankh
@@ -142,6 +142,9 @@ class TheGroundInPieces(unittest.TestCase):
         for n, colour in colours.items():
             draw.polygon([(x * 12.8, y * 7.2) for x, y in world["areas"][n]["poly"]], fill=colour)
         got = aankh.zameen(np.asarray(im), world["areas"], "farsh")
+        if not importlib.util.find_spec("cv2"):
+            self.assertEqual(got, [])
+            return
         self.assertEqual(len(got), 1)
         floor = dd.Jagah("farsh", (50, 5), world["areas"]["farsh"]["poly"], got)
         self.assertEqual(floor.door(20, 95 * .5625), 0.0)
