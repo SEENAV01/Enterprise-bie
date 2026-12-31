@@ -1,0 +1,526 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Hari patti": {
+   "picture": "ghar-hari-patti",
+   "type": "photo",
+   "at": {
+    "hawa": [
+     50.0,
+     20.0
+    ],
+    "patti ke andar": [
+     45.0,
+     65.0
+    ],
+    "Patti": [
+     50.0,
+     68.0
+    ],
+    "patti ke paas": [
+     50.0,
+     42.0
+    ]
+   },
+   "clear": [
+    [
+     8.0,
+     48.0
+    ],
+    [
+     93.0,
+     60.0
+    ],
+    [
+     84.0,
+     89.0
+    ]
+   ],
+   "flow": {
+    "what": "hawa se CO₂ patti mein aata rahe",
+    "points": [
+     [
+      50.0,
+      22.0
+     ],
+     [
+      50.0,
+      32.0
+     ],
+     [
+      50.0,
+      40.0
+     ],
+     [
+      50.0,
+      45.0
+     ],
+     [
+      49.0,
+      51.0
+     ],
+     [
+      47.0,
+      59.0
+     ],
+     [
+      45.0,
+      65.0
+     ]
+    ]
+   },
+   "hukm": "08b4db113bbc"
+  },
+  "Calvin ki prayogshala": {
+   "picture": "ghar-calvin-ki-prayogshala",
+   "type": "photo",
+   "at": {
+    "algae ki nali": [
+     54.5,
+     68.0
+    ],
+    "board ka aakhri molecule": [
+     70.0,
+     32.0
+    ],
+    "board ka pehla molecule": [
+     30.0,
+     32.0
+    ],
+    "Calvin ke saathi": [
+     16.0,
+     59.0
+    ],
+    "mez": [
+     42.0,
+     88.0
+    ]
+   },
+   "clear": [
+    [
+     44.0,
+     7.0
+    ],
+    [
+     11.2,
+     22.0
+    ],
+    [
+     97.0,
+     59.0
+    ]
+   ],
+   "people": [
+    {
+     "face": [
+      18.1,
+      37.5
+     ],
+     "mouth": [
+      18.3,
+      40.6
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      80.0,
+      32.1
+     ],
+     "mouth": [
+      80.2,
+      35.4
+     ],
+     "voice": "man"
+    }
+   ],
+   "hukm": "885ac5baebb9"
+  },
+  "Nobel samaroh": {
+   "picture": "ghar-nobel-samaroh",
+   "type": "photo",
+   "at": {
+    "Nobel medal": [
+     65.6,
+     34.7
+    ]
+   },
+   "clear": [
+    [
+     36.0,
+     20.0
+    ],
+    [
+     70.0,
+     13.0
+    ],
+    [
+     42.0,
+     50.0
+    ]
+   ],
+   "hukm": "f6769557ef45"
+  },
+  "Chloroplast": {
+   "picture": "ghar-chloroplast",
+   "type": "cutaway",
+   "at": {
+    "bahari jhilli": [
+     50.0,
+     19.0
+    ],
+    "Chloroplast": [
+     50.0,
+     52.0
+    ],
+    "stroma": [
+     50.0,
+     83.0
+    ],
+    "Stroma ka ras": [
+     50.0,
+     83.0
+    ],
+    "Thylakoid": [
+     51.0,
+     48.0
+    ]
+   },
+   "clear": [
+    [
+     15.0,
+     10.0
+    ],
+    [
+     50.0,
+     6.0
+    ],
+    [
+     85.0,
+     10.0
+    ]
+   ],
+   "hukm": "59d56714d2b0"
+  },
+  "Do paudhe": {
+   "picture": "ghar-do-paudhe",
+   "type": "photo",
+   "at": {
+    "C₃ paudha": [
+     20.4,
+     59.7
+    ],
+    "C₄ paudha": [
+     78.1,
+     53.5
+    ],
+    "dono paudhon": [
+     49.2,
+     53.0
+    ]
+   },
+   "clear": [
+    [
+     11.0,
+     10.0
+    ],
+    [
+     49.0,
+     19.0
+    ],
+    [
+     50.0,
+     84.0
+    ]
+   ],
+   "hukm": "5b6311452c8d"
+  },
+  "Thylakoid membrane": {
+   "picture": "ghar-thylakoid-membrane",
+   "type": "cutaway",
+   "at": {
+    "stroma (upar)": [
+     48.0,
+     20.0
+    ],
+    "thylakoid membrane": [
+     76.0,
+     60.0
+    ],
+    "electron kadi": [
+     [
+      28.4,
+      59.5
+     ],
+     [
+      36.5,
+      59.5
+     ],
+     [
+      39.5,
+      66.0
+     ],
+     [
+      49.3,
+      75.0
+     ]
+    ],
+    "PS I": [
+     61.0,
+     59.0
+    ],
+    "PS II": [
+     15.0,
+     59.0
+    ]
+   },
+   "clear": [
+    [
+     12.0,
+     87.0
+    ],
+    [
+     51.0,
+     91.0
+    ],
+    [
+     88.0,
+     85.0
+    ]
+   ],
+   "hukm": "0391b8275b81"
+  },
+  "Paudha aur aaloo": {
+   "picture": "ghar-paudha-aur-aaloo",
+   "type": "cutaway",
+   "at": {
+    "Aaloo": [
+     68.3,
+     80.3
+    ],
+    "jad": [
+     40.4,
+     67.7
+    ],
+    "patti": [
+     53.0,
+     18.2
+    ],
+    "tana": [
+     49.6,
+     43.3
+    ]
+   },
+   "clear": [
+    [
+     76.0,
+     5.0
+    ],
+    [
+     9.0,
+     85.0
+    ],
+    [
+     90.0,
+     66.0
+    ]
+   ],
+   "flow": {
+    "what": "patti se sucrose tane ke raaste neeche behti rahe (lines 31-36)",
+    "points": [
+     [
+      53.0,
+      18.2
+     ],
+     [
+      51.4,
+      21.5
+     ],
+     [
+      50.6,
+      27.5
+     ],
+     [
+      49.8,
+      34.5
+     ],
+     [
+      49.6,
+      43.3
+     ],
+     [
+      49.6,
+      51.0
+     ],
+     [
+      49.5,
+      58.4
+     ]
+    ]
+   },
+   "hukm": "f85d98befcdc"
+  },
+  "Iodine wala prayog": {
+   "picture": "ghar-iodine-wala-prayog",
+   "type": "photo",
+   "at": {
+    "Iodine wali patti": [
+     74.5,
+     50.5
+    ],
+    "Tube": [
+     26.3,
+     49.9
+    ]
+   },
+   "clear": [
+    [
+     47.0,
+     18.0
+    ],
+    [
+     34.0,
+     83.0
+    ],
+    [
+     83.0,
+     91.0
+    ]
+   ],
+   "hukm": "92009fee4db3"
+  },
+  "Dhalaan": {
+   "picture": "ghar-dhalaan",
+   "type": "photo",
+   "at": {
+    "dhalaan ke neeche CO₂": [
+     85.0,
+     87.0
+    ],
+    "dhalaan ke upar": [
+     15.0,
+     25.5
+    ]
+   },
+   "clear": [
+    [
+     18.0,
+     12.0
+    ],
+    [
+     60.0,
+     24.0
+    ],
+    [
+     88.0,
+     57.0
+    ]
+   ],
+   "hukm": "772cf9fa8e04"
+  },
+  "Tarazu": {
+   "picture": "ghar-tarazu",
+   "type": "photo",
+   "at": {
+    "ATP ka palda": [
+     24.0,
+     69.7
+    ],
+    "NADPH ka palda": [
+     75.8,
+     69.7
+    ],
+    "palde": [
+     24.0,
+     69.7
+    ],
+    "Tarazu": [
+     49.9,
+     44.0
+    ]
+   },
+   "clear": [
+    [
+     12.0,
+     20.0
+    ],
+    [
+     86.0,
+     22.0
+    ],
+    [
+     30.0,
+     84.0
+    ]
+   ],
+   "hukm": "5656354e5e4a"
+  },
+  "Dukaan": {
+   "picture": "ghar-dukaan",
+   "type": "photo",
+   "at": {
+    "Dukaandar": [
+     52.3,
+     44.6
+    ],
+    "galla": [
+     51.7,
+     67.4
+    ],
+    "ghar": [
+     [
+      86.8,
+      94.0
+     ],
+     [
+      86.4,
+      78.0
+     ],
+     [
+      85.8,
+      64.0
+     ],
+     [
+      86.1,
+      52.0
+     ],
+     [
+      86.4,
+      44.0
+     ]
+    ],
+    "grahak": [
+     30.5,
+     62.0
+    ],
+    "maal ka khaana": [
+     60.5,
+     31.7
+    ],
+    "thaili": [
+     12.8,
+     65.7
+    ],
+    "Shutter": [
+     50.0,
+     4.3
+    ]
+   },
+   "clear": [
+    [
+     6.4,
+     43.0
+    ],
+    [
+     69.0,
+     73.0
+    ],
+    [
+     18.1,
+     96.0
+    ]
+   ],
+   "hukm": "d0c5532b16d0"
+  }
+ }
+}
