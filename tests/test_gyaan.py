@@ -120,6 +120,12 @@ RIGHT = [
 
 
 class Claims(unittest.TestCase):
+    def test_a_wrong_idea_that_the_screen_strikes_out_is_no_claim(self):
+        """The writer's own note on 11.6.3-k10 (job bi7-i, 31 December 2026): the check flagged "'H⁺ badhe to pH badhe' par kaata nishaan"."""
+        struck = "zyada H⁺ = kam pH = khatta; 'H⁺ badhe to pH badhe' par kaata nishaan; lumen pH lagbhag 5"
+        self.assertEqual([x for x in gyaan.claims(struck) if "same way" in x], [])
+        self.assertTrue([x for x in gyaan.claims("H⁺ badhe to pH badhe, isliye lumen khatta") if "same way" in x])
+
     def test_each_wrong_claim_is_found_with_its_source(self):
         for kind, text in WRONG:
             with self.subTest(kind=kind, text=text):

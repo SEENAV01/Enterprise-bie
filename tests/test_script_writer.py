@@ -197,7 +197,7 @@ class PassedScripts(unittest.TestCase):
         # the heading as Navin last passed it: c3 fixed in c6 (27 November), its figure lines by S-10 in fx2 (4 December),
         # the lines his two tests named in fx4-fx10 (5 December: "Pass, 2 lines teacher jaisi karke"), and the one line of
         # k6 he had mended on 31 December ("Haan karwa do", job bi7-h)
-        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-bi7h.json.gz",
+        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-bi7i.json.gz",
                        "rt", encoding="utf-8") as f:
             kept = json.load(f)
         part = next(p for p in kept["script"]["parts"] if p["section"] == "11.7.2")

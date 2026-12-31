@@ -500,3 +500,11 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
 - In any count of atoms, electrons or molecules (a cycle, a balanced equation): "utne hi" (as many), never "wahi" (the same
   ones), unless they really are the same: an isomer's atoms are ("atom wahi rehte hain" is right). It was found when a film was
   to show the line. Ask of a count line: could I colour these and follow them?
+
+## 2026-12-31 · Heading 11.6.3, point k6, one line corrected as Navin decided on 17 December (job bi7-i)
+
+- "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain" was wrong in "ek saath": PS II splits two
+  waters over a round of steps, one electron at a time, and lets the four H⁺ go on different steps. Now: "... toh kul chaar H⁺
+  lumen mein aate hain. Par yeh chaaron ek saath nahi aate; yeh paani ke tootne ke alag-alag kadamon par nikalte hain."
+- A count is safe, a timing word is not: "ek saath", "ek-ek karke" and "turant" each say how the thing happens. "Ek-ek karke"
+  would have been a new error here (one step lets two go). Check each timing word against the mechanism, not only the numbers.
