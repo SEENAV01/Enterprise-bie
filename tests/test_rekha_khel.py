@@ -88,10 +88,30 @@ class FromAMotion(unittest.TestCase):
 
     def test_no_wrong_idea_ends_beside_the_right_place(self):
         k = ek("keph102_2_4", "kahan", "ball")
-        self.assertEqual((k["x0"], k["ant"]), (25, 50))
-        self.assertTrue(k["galat"])
-        for x in k["galat"].values():
-            self.assertGreater(abs(x - k["ant"]), k["paas"])
+        self.assertEqual((k["x0"], k["ant"], k["v"]), (25, 100, [40, 30, 20, 10, 0, -10]))
+        self.assertEqual(k["galat"]["raasta"], 110)                     # all the way gone: it turns AT a place of time, and that turn is seen
+        for one in [k, *k["aur"]]:
+            for x in one["galat"].values():
+                self.assertGreater(abs(x - one["ant"]), 2 * one["paas"])      # nearer to the right place than to any wrong idea's
+
+    def test_whoever_was_wrong_is_asked_on_another_graph(self):
+        """Navin, 31 December 2026: "Teesre sawaal mein galat jawab par bhi completion mil rahi hai. Retry ka mauka do."""
+        for name, cheez in (("keph102_2_1", "gaadi"), ("keph102_2_3", "upar_gend"), ("keph102_2_4", "ball")):
+            k = ek(name, "kahan", cheez)
+            true = rk.dhaancha(gati.lao(name), cheez)
+            slope = [b - a for a, b in zip(true["v"], true["v"][1:])]
+            self.assertGreaterEqual(len(k["aur"]), 2, name)
+            places = [one["ant"] for one in [k, *k["aur"]]]
+            self.assertEqual(len(set(places)), len(places))             # the place he was just shown is not right again
+            for one in [k, *k["aur"]]:
+                self.assertEqual(rk.problems(dict(k, **one)), [], name)
+                self.assertEqual([b - a for a, b in zip(one["v"], one["v"][1:])], [float(q) for q in slope[:len(one["v"]) - 1]])      # the same brake, the same fall
+                self.assertTrue(rk._alag(one), (name, one["galat"]))    # and the place he says tells which idea he had
+
+    def test_nothing_is_asked_that_goes_under_the_ground(self):
+        for one in [ek("keph102_2_4", "kahan", "ball"), *ek("keph102_2_4", "kahan", "ball")["aur"]]:
+            d = dict(x0=F(25), t=[F(q) for q in one["t"]], v=[F(q) for q in one["v"]])
+            self.assertGreaterEqual(min(rk.jagah_of(d, d["t"][-1] * i / 50) for i in range(51)), 0)
 
     def test_a_line_drawn_without_looking_never_wins(self):
         k = deepcopy(ek("keph102_2_4", "kheencho", "gaadi"))
@@ -126,6 +146,14 @@ class InTheBrowser(unittest.TestCase):
             for t, x in zip((0, "0.7", 2, "3.3", 5), xs):
                 self.assertAlmostEqual(float(rk.jagah_of(e, F(t))), x, places=9)
 
+    def test_a_wrong_idea_goes_to_its_own_place(self):
+        """The motion made of a wrong idea ends where Python says that idea ends, and begins where the thing begins (or, for one, at zero)."""
+        for name, cheez in (("keph102_2_1", "gaadi"), ("keph102_2_3", "upar_gend"), ("keph102_2_4", "ball")):
+            k = ek(name, "kahan", cheez)
+            got = self.puch(f";const A={json.dumps([dict(k, **o) for o in [k, *k['aur']]])};console.log(JSON.stringify(A.map(k=>Object.keys(k.galat).map(i=>[Rekha.socha(k,i,k.t[k.t.length-1]).x-k.galat[i],i==='shuru'?0:Rekha.socha(k,i,0).x-k.x0]))))")
+            for q in (x for a in got for b in a for x in b):
+                self.assertAlmostEqual(q, 0, places=9)
+
     def test_a_wrong_line_is_told_by_what_is_wrong_in_it(self):
         ball, gaadi = ek("keph102_2_4", "kheencho", "ball"), ek("keph102_2_4", "kheencho", "gaadi")
         got = self.puch(f";const b={json.dumps(ball)},g={json.dumps(gaadi)};console.log(JSON.stringify([Rekha.jeet(b,b.v),Rekha.soch(b,b.v),Rekha.soch(b,[20,10,0,10,20,30]),Rekha.farq(b,[20,10,0,10,20,30]),"
@@ -157,6 +185,51 @@ class ThePage(unittest.TestCase):
         self.assertIsNone(re.search(r"\b(?:brake|chhat|keph)\b", code, re.I))
         for word in ("rekha ", "bindu", "raftaar ", "anupaat"):          # the learner's words are plain (NIYAM S-21)
             self.assertNotIn(word, " ".join(re.findall(r"'([A-Z][^']{8,})'", code)).lower())
+
+    def test_a_wrong_place_is_not_the_end_of_the_ask(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            out = Path(tmp, "khel.html")
+            rk.page([rk.banao(gati.lao("keph102_2_4"))], out)
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                    # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            tab, errors = browser.new_page(viewport={"width": 1280, "height": 800}), []
+            tab.on("pageerror", lambda e: errors.append(str(e)))
+            tab.goto(out.as_uri())
+            tab.evaluate("window.TEZ=20;KHEL.jao(2)")
+            state = lambda: tab.evaluate("KHEL.state()")
+
+            def says(place):
+                tab.evaluate(f"KHEL.rakho({place})")
+                tab.click("#chalao")
+                tab.wait_for_function("KHEL.state().phase==='khula'")
+                return state(), tab.inner_text("#bol")
+            first = state()
+            got, said = says(first["galat"]["raasta"])
+            self.assertEqual((got["ho"], got["bhoot"]), (False, "raasta"))
+            self.assertIn("kabhi wapas na aati", said)
+            self.assertEqual(tab.inner_text("#chalao"), "Phir koshish karo")
+            tab.evaluate(f"KHEL.rakho({first['ant']})")
+            tab.click("#chalao")                                        # not the same graph again: its answer has been seen
+            new = state()
+            self.assertEqual((new["phase"], new["jhanda"], new["ho"]), ("rakho", None, False))
+            self.assertNotEqual(new["ant"], first["ant"])
+            tab.click("#madad")
+            tab.click("#madad")                                         # the numbers were given: right, but asked once more
+            got, said = says(new["ant"])
+            self.assertFalse(got["ho"])
+            self.assertEqual(tab.inner_text("#chalao"), "Naya graph")
+            tab.click("#chalao")
+            got, said = says(state()["ant"])
+            self.assertTrue(got["ho"])
+            self.assertEqual([q["ho"] for q in tab.evaluate("KHEL.log")], [False, False, True])
+            self.assertEqual(errors, [])
+            browser.close()
 
     def test_the_writers_step_leaves_it_beside_the_slips(self):
         sys.path.insert(0, str(ROOT / "tools"))
