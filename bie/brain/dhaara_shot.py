@@ -180,7 +180,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     kit = _kit()
     for world in out.get("duniya") or []:                            # a world that is one molecule is told on the molecule itself (``anu_manch``)
         naam, mine = str(world.get("naam")), [n for n in sorted(rows) if duniya(n) == str(world.get("naam"))]
-        if len(mine) < KAM or not anu_manch.akela(world):
+        if not mine or not anu_manch.akela(world):
             continue
         every = set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
         said = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
