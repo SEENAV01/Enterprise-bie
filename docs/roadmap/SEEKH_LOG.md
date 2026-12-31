@@ -9323,6 +9323,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 10:28 · Why, across the headings, from BIE's own slips (`kyun_paar`)
+
+- **Problem and baseline:** a learner who asks why no sugar was made is sent back to the start of the heading and no further; BIE's chain of whys (`saancha/kadi`, `pooch`) ends where the heading ends. Astra's page can go on, for somebody wrote the whole chapter for it once more by hand (71 KB).
+- **Hypothesis:** BIE needs nothing more to be written: who takes what, and who gives it, stands in the slip of every heading's living world; the headings hang together by the things themselves.
+- **Built:** the slips laid side by side; who stops when the light, a thing or a part is shut, in which order and for want of what (all work at first, stores run out); the way back from what was not made; how far the want runs on. A thing comes from whoever brings it to the same place, or else from whoever makes it.
+- **Measured on the slips of 11.6, 11.6.2 and 11.7.2 as BIE's form writer left them, each written without the others:** light off: "Triose ke darwaze ko triose phosphate nahi mila", "Reduction ke enzyme ko NADPH nahi mila", "NADP reductase ko electron nahi mila", "PS I par roshni nahi padi": four steps, 11.7.2 to 11.6. ATP synthase shut: three steps, by way of 11.6.2. CO₂ off: and the light reactions stop too, for no NADP⁺ comes back, which is so and which no line of the chapter says. 0 AI.
+- **Wrong at first, and closed:** after the first round nothing at all is left, so "no ADP" came up as the reason why no ATP was made (what was missing first is the reason); H⁺ from the lumen was handed to the stroma.
+- **Not yet:** on a page (the machine is given one heading's run at a time: the shelf of earlier headings needs a new line in its job, which is Navin's to allow). What lies about in plenty (H⁺ in the stroma) is counted as wanting in the end; it stands only among the other reasons. Three slips of one chapter; no other subject has slips of several headings yet.
+
 ## 31 December 2026, 10:24 · A chapter as one chain of whys (Astra's Kaam 33): what it proves, and what BIE takes
 
 - **Asked:** as few worlds as a chapter needs, and from "why was no sugar made?" back to the light through the headings before it. Hypothesis: a chapter is two or three places, and its meaning is the chain that runs across them.
