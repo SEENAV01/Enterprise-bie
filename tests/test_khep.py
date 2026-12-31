@@ -193,6 +193,12 @@ class InAFilm(unittest.TestCase):
         self.assertEqual((shot["visual"]["parts"], shot["sentences"][0], shot["ghatna"]["khep"]["at"]["gullak"]), ([], {"roman": ROZ[0]["bol"], "voice": "x"}, [20.0, 60.0]))
         self.assertEqual(khep.apply(self.film(), {"worlds": {"Gullak": {"at": {k: v for k, v in at.items() if k != "dukaan"}}}}, form, {str(r["n"]): r["pal"] for r in ROZ}), [])      # a place that the picture does not have: nothing can go there
 
+    def test_a_place_that_the_eyes_marked_all_along_is_its_middle(self):
+        """The lane home came as five points; the shop of 11.7.2 a then stood through five lines without a coin."""
+        film, at = self.film(), {"gullak": [20, 60], "mummy ka purse": [70, 60], "dukaan": [[90, 70], [90, 55], [90, 40]], "mez": [50, 80]}
+        self.assertEqual(khep.apply(film, {"worlds": {"Gullak": {"at": at}}}, {"duniya": [GULLAK], "vastu_kosh": KOSH}, {str(r["n"]): r["pal"] for r in ROZ}), ["S1"])
+        self.assertEqual(film["shots"][0]["ghatna"]["khep"]["at"]["dukaan"], [90.0, 55.0])
+
     def test_a_place_that_is_a_molecule_is_set_by_bie_beside_its_neighbour(self):
         kosh = [{"naam": "Electron", "scale": "kan"}, {"naam": "ATP", "scale": "anu"}]
         world = {"naam": "Jhilli", "jagahen": ["PS I", "NADP⁺", "kadi"], "cheezon_ki_jagah": "Baayein kadi, daayein PS I aur NADP⁺."}

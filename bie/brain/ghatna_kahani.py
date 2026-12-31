@@ -338,6 +338,9 @@ class Kahani:
         self.mila, self.ghatna, self.kami, self.akhri = {}, copy.deepcopy(pehle.ghatna) if pehle else [], [], pehle.akhri if pehle else None
         self.hua = list(pehle.hua) if pehle else []                  # the numbers of the things whose journeys were told last
         self.pehle_ke = len(self.ghatna)
+        self.bina: set = set()                                       # who begins nothing because a thing is not there ("CO₂ ke bina"): that holds for its own shot, and no part is shut
+        if pehle and pehle.bina:
+            self.kram["band"] = [(f, a, round(self.shuru, 2) if b is None and f in pehle.bina else b) for f, a, b in self.kram.get("band", [])]
         self.koshish = list(pehle.koshish) if pehle else []           # [[a place's key, the part before which it is held up, from, till]]
         self.pata = list(pehle.pata) if pehle else []                # what has been named on the scale, in this shot's lines and in those before it
         self.peechha = None                                          # the thing that is followed while all are at work
@@ -569,13 +572,14 @@ class Kahani:
     def roko_hissa(self, i: int, ask: dict) -> None:
         """A part is shut on its word: from now on it begins nothing. That alone is seen: what comes of it waits for the line that tells of it."""
         t = max(self.shuru + ask["kab"], self.khali - BAAD)
+        self.bina = set(ask["hisse"]) if ask.get("bina") else set()
         self.kram["band"] = [r for r in self.kram.get("band", []) if r[2] is not None] + [(f, round(t, 2), None) for f in ask.get("hisse") or [ask["hissa"]]]
         self.mila[i] = {"world": round(t, 2), "film": round(t - self.shuru, 2)}
         self.khali, self.chalti = max(self.khali, t + PEHLE), None
 
     def kholo(self, i: int, ask: dict) -> None:
         """It is opened, and all go on till the line has been said."""
-        s = self.shuru
+        s, self.bina = self.shuru, set()
         t = max(s + ask["kab"], self.khali)
         self.kram["band"] = [(f, a, round(t, 2) if b is None else b) for f, a, b in self.kram.get("band", [])]
         agla = next((q["kab"] for q in self.asks[i + 1:] if q["kya"] in KARTE), self.when[-1][1] + 2.0)
@@ -592,7 +596,7 @@ class Kahani:
         a = max(self.khali, s + self.when[ask["n"]][0] + 0.2)
         self.chhodo(a)
         lamba = 90.0 if ask.get("sab") else 45.0                     # till the last of all has stopped takes longer than till the next one has
-        for x in (1.0, 0.85, 0.7, 0.55, 0.42):
+        for x in (1.0, 0.85, 0.7, 0.55, 0.42, 0.3, 0.2, 0.15):        # a big store runs dry in a time-lapse and not into the next line: "RuBP banta rahe to chakkar chalta rehta hai" was said over a world that still stood (11.7.2 c, 31 December 2026)
             kram = {**self.kram, "khula": [*self.kram.get("khula", []), (round(a, 2), round(a + lamba, 2), x)]}
             run = ghatna.chalao(self.model, kram=kram, T=a + lamba)
             tab = None
@@ -1071,7 +1075,7 @@ def nazar(k: Kahani, rows: list) -> list:
             begun[n] = True
             a = max(0.0, k.when[n][0] - 0.25)
             if a < row["a"] - 0.1 and (not out or a > out[-1]["a"] + 0.05):
-                out.append({**{x: v for x, v in row.items() if x not in ("tatva", "gine", "gine_se", "tatva_ka")}, "a": round(a, 2), "nag": [], "dekho": [], "nishan": [], "kya": "nazar", "naam": out[-1]["naam"] if out else []})      # (a number is not written before its word)
+                out.append({**{x: v for x, v in row.items() if x not in ("tatva", "gine", "gine_se", "tatva_ka")}, "a": round(a, 2), "nag": [], "dekho": [], "nishan": [m for m in (out[-1]["nishan"] if out else []) if m[1] in ("band", "nahi")], "kya": "nazar", "naam": out[-1]["naam"] if out else []})      # (a number is not written before its word)
         out.append(row)
     return out
 

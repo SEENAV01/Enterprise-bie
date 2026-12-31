@@ -55,6 +55,7 @@ BHEETAR = re.compile(r"(?i)\b(?:inside|within|(?:in|at) the (?:middle|heart|cent
 
 
 ROSHNI_KI = re.compile(r"(?i)\b(?:light|sunlight|beams?|rays?|photons?)\b")
+KATAAR_KI = re.compile(r"(?i)[,;:]?\s*(?:\b(?:standing|laid out|arranged|seen)\s+)?(?:\bfrom\s+)?\b(?:left to right|right to left|top to bottom|in a (?:row|line))\b")      # a scene told as a row: a cycle's bodies stand in a ring (gol_jamaav)
 
 
 def bheetar(p: dict) -> dict:
@@ -541,6 +542,10 @@ def hukm(p: dict, game: dict | None = None) -> str:
     line = lambda name, look: f"- {name}" + (f": {look}" if str(look or "").strip() else "")
     # the light is code's: a scene that says where it falls gets it painted, and then there are two (film 11.6 V1: a painted beam of another colour beside the true one)
     scene = ", ".join(q.strip() for q in str(p.get("drishya") or p.get("naam") or "").split(",") if not ROSHNI_KI.search(q)) or str(p.get("naam") or "")
+    from . import gol_jamaav
+    ghera = gol_jamaav.jamaav(p)                         # a cycle: its bodies stand in a ring, and code says where
+    if ghera:
+        scene = KATAAR_KI.split(scene)[0].strip(" ,:;") or str(p.get("naam") or "")
     out = [f"One picture, 16:9, real-looking, for a lesson: {scene.strip()}.",
            "Small things will be drawn over it by code and will move through it, so it must be a clear stage:",
            "OPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:"]
@@ -558,6 +563,7 @@ def hukm(p: dict, game: dict | None = None) -> str:
     if small:
         out.append("SMALL CARRIERS, each a small thing standing just beside the parts named with it" + (", or inside one where its line says so" if any(ANDAR.search(str(r.get("roop") or "")) for _, r in small) else "") + ":")
         out += [line(r["kahan"], r.get("roop")) + f"; {'an eye finds it there at once, a body of its own; it belongs to' if ANDAR.search(str(r.get('roop') or '')) else 'beside'} {' and '.join(dict.fromkeys(_first(h['kahan']) for h in p['hisse'] if h.get('kahan') and any(_todo(k)[1] == n for k in [*(h.get('leta') or {}), *(h.get('deta') or {})])))}" for n, r in small]
+    out += gol_jamaav.bolo(ghera) if ghera else []
     out.append("DO NOT paint: " + ", ".join([*p["cheez"], *[h["naam"] for h in p["hisse"] if h.get("chalta")]]) + ", any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.")
     return "\n".join(out)
 

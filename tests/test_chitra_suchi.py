@@ -95,6 +95,14 @@ class TheList(unittest.TestCase):
         out, bad = cs.parkho({"pictures": [order("Chakki", kahan={})]}, got)
         self.assertEqual(out["pictures"], [])                                       # a picture of nothing that the lines speak of
 
+    def test_nothing_that_is_named_lies_under_the_subtitles(self):
+        got = {"Chakki": want()["Chakki"]}
+        names = order("Chakki")["kahan"]
+        bad = lambda where: cs.parkho({"pictures": [order("Chakki", kahan={**names, "nehar": where})]}, got)[1]
+        self.assertIn("nehar: lower than 76 % down", " ".join(bad("a canal, 40 % across, 83 % down")))
+        self.assertEqual(bad("a canal, 40 % across, 72 % down"), [])
+        self.assertEqual(bad("a canal, 80 % across"), [])
+
     def test_two_worlds_never_share_a_picture_name(self):
         self.assertEqual(cs.pid("CO₂ ki dukaan"), "ghar-co2-ki-dukaan")
         self.assertEqual(cs.pid("CO2 ki dukaan", {"ghar-co2-ki-dukaan"}), "ghar-co2-ki-dukaan-2")
@@ -342,6 +350,11 @@ class DrawnOnce(unittest.TestCase):
             self.assertEqual(summary["status"], "needs_fix")
             self.assertIn("matka", summary["chitra"]["baaki"]["Rasoi"])
             self.assertEqual(json.loads((out / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"], {})
+            more, painter, summary = Path(tmp) / "more", Painter(), {}                    # turned down then; today's look finds it good: nothing is drawn (the kitchen of bi7-e, that stood a little to the left)
+            more.mkdir()
+            vk.run(types.SimpleNamespace(from_run=str(out), course=""), painter, "m", more, summary)
+            self.assertEqual((summary["chitra"]["kept"], summary["chitra"]["drawn"], painter.orders), (1, 0, []))
+            self.assertEqual((more / "chitra" / "ghar-rasoi.jpg").read_bytes(), (out / "chitra" / "ghar-rasoi.jpg").read_bytes())
 
 
 if __name__ == "__main__":

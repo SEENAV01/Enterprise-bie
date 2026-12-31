@@ -38,6 +38,13 @@ class WhatIsReadOfTheAnswer(unittest.TestCase):
         self.assertIn("two mills", wrong(wrong="two mills are drawn"))
         self.assertTrue(fj.padho("no answer", NEED, "gaon")[1])
 
+    def test_a_little_out_of_its_place_is_no_fault(self):
+        """A good picture was drawn twice and then thrown away for this (job bi7-e, 31 December 2026)."""
+        bad = lambda said: fj.padho({**GOOD, "wrong": said}, NEED, "gaon")[1]
+        self.assertEqual(bad("The sugarcane lies lower than ordered, and the sugar and rice bowls are farther left than ordered."), [])
+        for said in ("The river is missing.", "The mill stands on the wrong side of the river, farther left than ordered.", "Two mills, one higher than ordered.", "A wind mill is shown instead of a hand mill."):
+            self.assertEqual(len(bad(said)), 1, said)
+
     def test_what_the_order_did_not_ask_for_is_no_fault(self):
         # a form's list is made by code from the lines: "zyada", an arrow and the small things that BIE moves stand in it too
         need = {**NEED, "names": [*NEED["names"], "zyada", "Teer"], "parts": ["Chakki", "Teer"], "kahan": {"Nadi": "the river on the left"}}

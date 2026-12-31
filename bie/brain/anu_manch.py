@@ -155,11 +155,45 @@ def kahani(rows: list, naam: Naam) -> list:
                 mera["madad"] = who
             if not (groups or e or hai or card or "madad" in mera):
                 mera["naam"] = True
+        nayi = []
+        for i, q in enumerate(pal):
+            tukde = [(rx, {"jalao": [g], "electron": ""}, (lambda r, g=g: {"jalao": [x for x in r.get("jalao") or [] if x != g]})) for g, rx in SHABD if g in q["jalao"] and g not in ("C", "bandh") and not q.get("badlo")]
+            if "bandh" in q["jalao"]:                                    # its bonds, those to carbon and those to hydrogen, each when that is said
+                dono = [(re.compile(rf"\b{w}\b"), {"jalao": [k], "electron": ""}, lambda r: {"jalao": [x for x in r.get("jalao") or [] if x != "bandh"]}) for w, k in (("carbon", "bandhC"), ("hydrogen", "bandhH"))]
+                got = bikhro(r["bol"], {**q, "jalao": ["bandh"]}, dono, moments[i + 1]["shabd"] if i + 1 < len(moments) else "")
+                tukde += dono if len(got) == 3 else []
+            got = bikhro(r["bol"], q, tukde, moments[i + 1]["shabd"] if i + 1 < len(moments) else "")
+            nayi += [{"jalao": [], "electron": "", **w} for w in got] if len(got) > 2 else [q]      # one alone that is named later is lit with the rest
+        pal = nayi
         out.append({"n": r["n"], "abhi": abhi, "banta": banta, "pal": pal, "saath": saath})
         if abhi:
             dekhe.append(abhi)
         abhi = banta or abhi
     return out
+
+
+def bikhro(bol: str, p: dict, tukde: list, agla: str = "") -> list:
+    """A moment that lights several things at once, one after another where the line goes on to name them: "Naam hi kaam batata hai: RuBP par carboxylation karne wala, aur aakhir ka -ase yaani enzyme" had all three lit at its first word and stood
+    still for six seconds (11.7.2 b, 31 December 2026). ``tukde``: [(the words that name it, what of the moment goes with them, what the moment keeps then)]; ``agla``: the word of the line's next moment, behind which nothing is looked for. [the moment] as it was when nothing is named after its own word."""
+    low = str(bol).lower()
+    at = low.find(str(p.get("shabd") or "").lower()) if p.get("shabd") else -1
+    if at < 0:
+        return [p]
+    at += len(p["shabd"])
+    till = low.find(str(agla).lower(), at) if agla else -1
+    out, rest = [], dict(p)
+    for rx, its, bacha in tukde:
+        m = rx.search(low, at, till if till > 0 else len(low))
+        if not m or m.start() < at:
+            continue
+        word, b = m.group(), m.end()
+        while low.find(word) != m.start() and (more := re.compile(r"\W+\w+").match(low, b)):      # the voice's second is looked up by the words: they are to be found here first
+            b = more.end()
+            word = low[m.start():b]
+        if low.find(word) == m.start():
+            out.append((m.start(), {**({k: v for k, v in p.items() if k == "madad"}), "shabd": word, **its, "saath": True}))      # what the same moment has lit before it stays as bright
+            rest = {k: v for k, v in {**rest, **bacha(rest)}.items() if v not in (None, [])}
+    return [rest, *(q for _, q in sorted(out, key=lambda x: x[0]))] if out else [p]
 
 
 def kaunse(text: str) -> list:

@@ -9,6 +9,7 @@ which a name was not found, or whose answer does not hold together: ``padho`` re
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 _SPOT = {"type": "object", "additionalProperties": False, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
@@ -36,7 +37,10 @@ levels: {levels}
 flow: {flow}
 clear: three empty spots for a word, far from each other, on no thing named above.
 kind: photo when it looks like a real place, cutaway when it shows the inside of something.
-wrong: one short line when the picture shows something false for its order (a thing that is missing, doubled or in the wrong place), else empty."""
+wrong: one short line when the picture shows something false for its order (a thing that is missing, doubled, of another kind, or on the other side of a thing it was to stand beside), else empty. That a thing stands higher, lower, nearer or farther
+than the order said is no fault: the film takes it from where it is."""
+KHISKA = re.compile(r"(?i)\b(?:lower|higher|left|right|up|down|closer|farther|further|nearer|off|away|position\w*|placed|shifted|offset)\b[^.;]*\b(?:than|from|to) (?:was |is |the )?(?:order\w*|request\w*|ask\w*|specif\w*|position)")      # it is there, only not just where the order put it
+GALAT = re.compile(r"(?i)\b(?:missing|absent|no|not|none|doubl\w*|two|extra|instead|wrong side|other side|opposite|swapp\w*|merged|joined|upside|mirror\w*|text|letter\w*|number\w*)\b")
 
 
 def seedha(need: dict, grid: bool = False) -> str:
@@ -103,7 +107,8 @@ def padho(got: dict, need: dict, picture: str) -> tuple:
             bad.append("flow: no way for it")
         else:
             out["flow"] = {"what": str(need["flow"]), "points": road}
-    if str(got.get("wrong") or "").strip():
+    wrong = str(got.get("wrong") or "").strip()
+    if wrong and not (KHISKA.search(wrong) and not GALAT.search(wrong)):      # "the sugarcane lies lower than ordered": it was drawn once more for that, and thrown away (job bi7-e, 31 December 2026)
         bad.append("the picture itself: " + str(got["wrong"]).strip()[:200])
     return out, bad
 

@@ -484,7 +484,7 @@ def apply(film: dict, maps: dict, chhaya: dict, pal: dict) -> list:
         if world and form and not shot.get("ghatna") and not shot.get("patri"):
             jagah.setdefault(_norm(shot["place"]), []).append((shot, [{"n": first + i + 1, "bol": str(s.get("roman") or ""), "pal": pal.get(first + i + 1) or pal.get(str(first + i + 1)) or []} for i, s in enumerate(sentences)]))
     for name, there in jagah.items():
-        at = {_norm(k): v for k, v in (worlds[name].get("at") or {}).items() if v and not isinstance(v[0], (list, tuple))}
+        at = {_norm(k): v[len(v) // 2] if isinstance(v[0], (list, tuple)) else v for k, v in (worlds[name].get("at") or {}).items() if v}      # a place that the eyes marked all along (the lane home): its middle (the shop of 11.7.2 a stood there without one coin for it)
         kahaani = tukde(forms[name], chhaya.get("vastu_kosh") or [], [rows for _, rows in there], name in chalti)
         zyada = sum(_kitna(r) for told in kahaani if told for r in told["rows"]) > sum(_chalaya(s) for (shot, _), told in zip(there, kahaani) if told for s in shot["sentences"])      # (weighed over the whole place: one way of telling it, not two by turns)
         for (shot, _), told in zip(there, kahaani):

@@ -33,7 +33,7 @@ window.JODTOD_FILM = (g, F, PACK) => {
     for (const m of Object.values(two)) bonds.push({...m, o: v > .7 ? m.ob || m.oa : m.oa || m.ob, v: gin ? (m.oa && m.ob ? 1 : m.oa ? 1 - ease(v / .3) : ease((v - .38 - .6 * Math.max(bari(m.a), bari(m.b))) / .06)) : !tut ? 1 : m.oa && m.ob ? 1 : m.oa ? 1 - ease(v / .3) : ease((v - .7) / .2), kata: tut && !(m.oa && m.ob)}); }
     // near and past it, and not joined: the one that has nobody to hold it
     const jale = r.pal.filter(p => p.t <= f + .02), last = jale.length - 1, ch = [...jale].reverse().find(p => p.chook != null), baad = ch && r.chaal.find(q => q.t > ch.t); if (ch && kahan != null && SC[kahan].anu[ch.chook] && (!baad || f < baad.t + .4)) { const T = f - ch.t, ho = ease(T / .8) * (baad ? 1 - ease((f - baad.t + .5) / .6) : 1), n = ch.chook, d = SC[kahan].anu[n].dwar; for (const q of atoms) if (ki(kahan, q.id) === n) q.p = [q.p[0] + ho * J.s * (1.6 * Math.sin(T * 1.15) * (Math.abs(d[1]) + .4) + .7 * d[0] * (1 + Math.sin(T * .8))), q.p[1] + ho * J.s * (1.3 * Math.sin(T * .9 + .6) * (Math.abs(d[0]) + .4) + .7 * d[1] * (1 + Math.sin(T * .8)))]; }
-    const lit = []; jale.forEach((p, q) => { const next = jale[q + 1], zor = ease((f - p.t) / .35) * (q === last ? 1 : 1 - .65 * ease((f - next.t) / .4)); lit.push({p, zor, last: q === last}); });
+    const lit = []; jale.forEach((p, q) => { const next = jale.slice(q + 1).find(x => !x.saath), zor = ease((f - p.t) / .35) * (!next ? 1 : 1 - .65 * ease((f - next.t) / .4)); lit.push({p, zor, last: q === last}); });
     return {i, r, atoms, bonds, v, kya, hai: v >= .75 || b == null ? kahan : a == null ? kahan : a, J, lit, aaya: pehla, enz: enzyme(f), tut, c};
   }
   // the enzyme stands there, but where the line says "without it"

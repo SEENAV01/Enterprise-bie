@@ -159,6 +159,13 @@ class TheStage(unittest.TestCase):
             self.assertNotIn("tasveer", (work / "dhaara.json").read_text(encoding="utf-8").split('"soch"')[0])
             nothing, said = job.chain_lines("a-run", chhaya(), {"teacher_lines": [{"roman": "Kuchh aur."}]}, work)
             self.assertEqual((nothing, said["shots"]), (chhaya(), {}))
+            # the worlds of the headings before, whether a line of the film stands in one of them or not: the notes' questions go on into them
+            from bie.brain import duniya_almaari, kitab_panna
+            earlier = {"id": "h1-dhaara-1", "pehle": "1", "parchi": {"hisse": []}, "world": {"at": {}}, "tasveer": files["pictures/dhaara-1.png"], "ghar": "", "naqshe": []}
+            with mock.patch.object(duniya_almaari, "lao", lambda *a, **k: [earlier]), mock.patch.object(job, "_jpeg", lambda f: f.read_bytes()[:4]), mock.patch.object(kitab_panna, "film_ka", return_value=("x", {})) as made:
+                job.chain_lines("a-run", chhaya(), question, work)
+                self.assertEqual(job.notes_page(work, work, question, "g"), {})
+            self.assertEqual([(k["h"], k["id"], k["tasveer"][:23]) for k in made.call_args.kwargs["pehle"]], [("1", "h1-dhaara-1", "data:image/jpeg;base64,")])
         self.assertIn("dhaara.json", job.PUBLISH)
         self.assertIn("dhaara.json", job.TAKE_BACK)
 

@@ -2603,3 +2603,23 @@ class TwoRulersAreNoScale(unittest.TestCase):
                        texts={1: "Lagbhag 2500 saal pehle Zeno, aur baad mein calculus."})
         drawn = {n["on"]: bool(n.get("poly")) for n in s[0].get("names") or []}
         self.assertFalse(drawn.get("Lagbhag") or drawn.get("calculus"))
+
+
+class WhatFlowsInASentence(unittest.TestCase):
+    """A heading's picture says what keeps moving in a sentence; the film drew it as golden balls falling into a leaf (11.7.2 b, 31 December 2026)."""
+    def flow(self, said, vastu=()):
+        from types import SimpleNamespace
+        w = SimpleNamespace(worlds={"bagh": {"flow": {"what": said, "points": [[1, 1], [2, 2]]}}}, duniya={"bagh": {"peeche_chalti": ""}}, vastu={v: {"naam": v} for v in vastu})
+        chhaya_film.Writer.name_flows(w)
+        return w.worlds["bagh"]["flow"]["what"]
+
+    def test_it_is_the_thing_that_the_words_name(self):
+        self.assertEqual(self.flow("hawa se CO₂ kamre mein aata rahe"), "CO2")
+        self.assertEqual(self.flow("nal se paani balti mein girta rahe"), "water")
+        self.assertEqual(self.flow("sadak par log chalte rahein"), "dot")
+        self.assertEqual(self.flow("electron"), "electron")                      # a name is no sentence
+        self.assertEqual(self.flow("kamre se O₂ bahar jaata rahe", ["Kamra", "O₂"]), "O2")
+
+    def test_whole_molecules_are_fewer_than_drops(self):
+        self.assertIn("water", chhaya_film.Writer.CHHOTE)
+        self.assertNotIn("CO2", chhaya_film.Writer.CHHOTE)
