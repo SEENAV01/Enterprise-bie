@@ -221,7 +221,15 @@ class WhatTheFormCallsIt(unittest.TestCase):
 class WhatComesOfItOutside(unittest.TestCase):
     """"Chhe turns milkar ek glucose banate hain", "do triose ke chhe moti ek glucose mein": the glucose is made in no world of that heading, and its lines had an empty picture (11.7.2, films c, d and e, 31 December 2026)."""
     def go(self, bol, *pal):
-        return [[(n, k) for n, k, _ in items] for items, *_ in film(line(1, bol, *pal))["soochi"]]
+        return [[(n, k) for n, k, *_ in items] for items, *_ in film(line(1, bol, *pal))["soochi"]]
+
+    def test_what_the_slip_calls_otherwise_is_drawn_as_what_it_is(self):
+        """"Triose phosphate" stood on the card as two words: the kit has it as G3P."""
+        p = {**PARCHI, "cheez": {**PARCHI["cheez"], "G3P": {"naam": "triose phosphate", "nishan": "triose", "rang": "orange"}}, "jagah": {**PARCHI["jagah"], "mez": {"naam": "Mez", "kahan": "Mez", "hai": {"G3P": 2}}}}
+        f = gf.banao(p, [line(1, "Do triose phosphate milkar ek Glucose jitne hain.", ("ek Glucose", "Triose phosphate", "judna", None, None, "do triose ke chhe moti ek Glucose mein"))])
+        self.assertEqual([[x[0], x[1], *x[3:]] for x in f["soochi"][0][0]], [["Triose phosphate", 2, "G3P"], ["→", None], ["Glucose", 1]])
+        world = {**NAKSHA, "at": {**NAKSHA["at"], "Mez": [50, 50]}, "areas": {**NAKSHA["areas"], "Mez": next(iter(NAKSHA["areas"].values()))}}
+        self.assertEqual(gf._khel(p, f, world)["saath"], ["G3P", "Glucose", "→"])                   # their molecules are given to the page
 
     def test_a_molecule_that_no_part_here_makes_stands_on_the_card(self):
         self.assertEqual(self.go("Aakhir mein ek Glucose banta hai.", ("ek Glucose", "Glucose", "dikhna", None, None, "chhe ghumaav ke baad ek Glucose")), [[("Glucose", 1)]])

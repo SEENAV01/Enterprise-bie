@@ -948,7 +948,7 @@ def _khel(p: dict, film: dict, world: dict | None, tasveer=None) -> dict:
         from . import ghatna_kahani
         game["kahani"] = ghatna_kahani.dikhao(film["kahani"], film)
     if film.get("soochi"):
-        game["saath"] = sorted({n for q in film["soochi"] for n, *_ in q[0]})      # their molecules are drawn too, though none of them is of this world
+        game["saath"] = sorted({x[3] if len(x) > 3 else x[0] for q in film["soochi"] for x in q[0]})      # their molecules are drawn too, though none of them is of this world
     return {k: v for k, v in game.items() if k != "kadam"}
 
 

@@ -918,7 +918,8 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
         film["star"] = star
     film["shabd"], film["bole"] = shabd_card(k, film, names), bole_naam(k)
     film["prashn"] = [[ask["prashn"], round(ask["kab"], 2), round(min(when[ask["n"]][1] + 1.2, when[ask["n"] + 1][0] + 0.5 if ask["n"] + 1 < len(when) else 1e9), 2)] for ask in asks if ask.get("prashn")]      # a question mark that stands at a place
-    film["soochi"] = [[sorted(ask["items"], key=lambda q: q[2]), round(min(when[ask["n"]][1] + 1.2, when[ask["n"] + 1][0] + 0.5 if ask["n"] + 1 < len(when) else 1e9), 2), round(min(ask["kab"], *(q[2] for q in ask["items"])), 2)] for ask in asks if ask.get("items")]
+    apna = {_aam(str(r.get("naam"))): key for key, r in k.p["cheez"].items() if (r or {}).get("naam") and _aam(str(r["naam"])) != _aam(key)}      # "triose phosphate" is drawn as the G3P that it is
+    film["soochi"] = [[sorted([[*q, apna[_aam(q[0])]] if _aam(q[0]) in apna else q for q in ask["items"]], key=lambda q: q[2]), round(min(when[ask["n"]][1] + 1.2, when[ask["n"] + 1][0] + 0.5 if ask["n"] + 1 < len(when) else 1e9), 2), round(min(ask["kab"], *(q[2] for q in ask["items"])), 2)] for ask in asks if ask.get("items")]
     film["par"] = [[x, w, round(max(when[ask["n"]][0], ask["kab"] - 0.15), 2), round(when[ask["n"]][1], 2)] for ask in asks for x, w in ask.get("par") or []]
     return film
 
