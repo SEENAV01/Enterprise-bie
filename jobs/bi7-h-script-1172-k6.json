@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-b-script-116-k5-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "bi7-h-script-1172-k6",
+ "videos": "h11-7-2",
+ "fresh": true,
+ "fixes": {
+  "h11-7-2": {
+   "finding": "One line of point 11.7.2-k6 is not right in science; Navin (31 December 2026, 14:38) has said yes to mending this one line, and all else in this passed heading stays exactly as it is. The line says that the three carbons that leave in the one triose phosphate are the very ones (\"wahi hain\") that the three CO₂ brought. They are not: each of the three CO₂ joins its own RuBP and comes into a 3-PGA of its own, so of the six triose phosphates three have one new carbon each, and the one that leaves has at the most one of them. What is true is the COUNT: three CO₂ brought three carbons, and three carbons go out in the one triose phosphate; the chakkar gives out as many as it took in, and that is why the RuBP stays as much as it was. Write the line again so that it says as many and not the same, in one short spoken sentence, and keep its second sentence as it is (\"Chakkar ne jitna carbon pakda, utna hi bahar diya.\"). Do not bring in the finer story of which atom goes where. Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). The point's screen stays as it is.",
+   "lines": [
+    "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the. Chakkar ne jitna carbon pakda, utna hi bahar diya."
+   ]
+  }
+ },
+ "note": "One line of 11.7.2-k6 that says 'the same carbons' where it is 'as many'. Navin's yes, 31 December 2026, 14:38. Claude plan, no API key, Rs 0."
+}
