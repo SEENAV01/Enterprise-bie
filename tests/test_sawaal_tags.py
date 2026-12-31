@@ -198,6 +198,9 @@ class Stage(unittest.TestCase):
         plain = mock.patch.object(vm_claude_tags, "chitra_kaam", return_value={})     # and the films' pictures (tests/test_chitra_suchi.py)
         self.chitra = plain.start()
         self.addCleanup(plain.stop)
+        gehra = mock.patch.object(vm_claude_tags, "gehra_kaam", return_value={})      # and the notes' answers (tests/test_kyun_gehra.py)
+        self.gehra = gehra.start()
+        self.addCleanup(gehra.stop)
 
     def test_the_job_form(self):
         good = {"job": codex_vm.JOB_SCHEMA, "id": "tg1-tags-1163a", "section": "studio", "stage": "tags",

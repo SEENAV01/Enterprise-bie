@@ -1,0 +1,120 @@
+"""One layer under every KYUN, and a second reader of every sentence of the notes (bie/brain/kyun_gehra.py). Navin, 31 December 2026: "har KYUN ka jawab mechanism ki ek aur gehri layer khole.
+Answers scientifically precise hon." The form here is the tests' own: a kettle and a lid, of no book of BIE's."""
+import json
+import sys
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import vm_claude_tags  # noqa: E402
+import vm_studio  # noqa: E402
+
+from bie.brain import kyun_gehra as kg  # noqa: E402
+
+TEXTS = {"h9-9": ["Ketli mein paani ubal raha hai.", "Dhakkan upar uchhalta hai.", "Dhakkan hata do to bhaap nikal jaati hai."]}
+FILMS = {"h9-9": {"film": "h9-9", "baatein": [{"point": "9.9-k1", "shart": "Jab ketli band ho.", "kyun": [{"n": 2, "baat": "Bhaap dhakkan ko andar se dhakelti hai, isliye woh uthta hai."}, {"n": 3, "baat": "Dhakkan na ho to bhaap ko rokne wala koi nahi."}],
+                                               "galat": [{"n": 2, "soch": "Paani dhakkan ko uthata hai.", "sach": "Paani neeche hi rehta hai; upar bhaap hai."}], "notes": [{"khaana": "seedhi baat", "kya": "Band ketli mein bhaap ka pressure badhta hai."}]}]}}
+BOOK = "[p1] Steam in a closed kettle pushes the lid."
+ACHHA = {"q": "Ubalti ketli ka dhakkan upar kyun uchhalta hai?", "baat": "Bhaap dhakkan ko andar se dhakelti hai, isliye woh uthta hai.",
+         "aur": {"q": "Bhaap dhakkan ko dhakelti kaise hai?", "a": "Bhaap ke tez molecules lagataar takra kar dhakkan ki satah par force lagate hain. Garam hone par unki speed aur ginti badhti hai, to yeh force dhakkan ke weight se zyada ho jaata hai.", "tal": "molecules ki takkar"}, "srot": "NCERT Physics 11, Kinetic Theory"}
+DOOSRA = {"q": "Dhakkan hataate hi bhaap bahar kyun nikal jaati hai?", "baat": "Dhakkan na ho to bhaap ko rokne wala koi nahi.",
+          "aur": {"q": "Bhaap khud bahar ki taraf hi kyun chalti hai?", "a": "Andar pressure bahar ki hawa se zyada hai. Andar se aane wali takkarein zyada hain, isliye molecules ka bahaav zyada pressure se kam pressure ki or hota hai.", "tal": "pressure ka fark"}, "srot": "kitaab"}
+
+
+def cards():
+    return kg.rows(FILMS, TEXTS)
+
+
+class ByCode(unittest.TestCase):
+    def test_every_sentence_of_the_notes_is_a_card(self):
+        self.assertEqual([(r["id"], r["kism"], bool(r["line"])) for r in cards()], [("h9-9.k1.k1", "kyun", True), ("h9-9.k1.k2", "kyun", True), ("h9-9.k1.g1", "galat", True), ("h9-9.k1.n1", "notes", False)])
+
+    def test_a_layer_that_is_one_is_taken(self):
+        good, bad = kg.parkho({"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}, cards(), BOOK)
+        self.assertEqual((sorted(good), bad), (["h9-9.k1.k1", "h9-9.k1.k2"], []))
+
+    def test_what_code_can_see_is_sent_back(self):
+        def spoil(**k):
+            e = deepcopy(ACHHA)
+            for key, v in k.items():
+                (e["aur"] if key in ("q2", "a") else e)[{"q2": "q"}.get(key, key)] = v
+            return e
+        for e, says in ((spoil(a="Bhaap dhakkan ko andar se dhakelti hai, isliye dhakkan uthta hai aur upar uchhalta hai."), "says the first answer again"), (spoil(q2="Ubalti ketli ka dhakkan upar kyun uchhalta hai?"), "first question again"),
+                        (spoil(q="Dhakkan uchhalta hai."), "a question"), (spoil(a=" ".join(["molecule"] * 60)), "60 words"), (spoil(a=""), "nothing is written"), (spoil(srot=""), "srot"),
+                        (spoil(srot="kitaab", a=ACHHA["aur"]["a"] + " Force 47 N hai."), "47 stands neither"), (spoil(a="Bhaap ke molecules bahar nikalna chahte hain, kyunki andar garmi, bheed aur takkar bahut zyada hai."), "wants nothing"),
+                        (spoil(a="Zyada negative redox potential wala molecule electron ko zor se kheenchta hai, aur wahi force satah par lagta hai."), "other end of the scale")):
+            _, bad = kg.parkho({"kyun": {"h9-9.k1.k1": e, "h9-9.k1.k2": DOOSRA}}, cards(), BOOK)
+            self.assertTrue(any(says in b for b in bad), (says, bad))
+
+    def test_it_is_laid_only_on_the_sentence_it_was_made_for(self):
+        keep = kg.rakho(cards(), {"h9-9.k1.k1": ACHHA, "h9-9.k1.g1": {"sach": "Paani neeche hi rehta hai; dhakkan ke neeche bhaap hai."}}, {}, {})
+        got = kg.lagao(FILMS["h9-9"]["baatein"], keep, "h9-9")[0]
+        self.assertEqual((got["kyun"][0]["aur"]["q"], got["kyun"][0]["q"], "aur" in got["kyun"][1], got["galat"][0]["sach"]), (ACHHA["aur"]["q"], ACHHA["q"], False, "Paani neeche hi rehta hai; dhakkan ke neeche bhaap hai."))
+        other = deepcopy(FILMS["h9-9"]["baatein"])
+        other[0]["kyun"][0]["baat"] = "Dhakkan halka hai."
+        self.assertNotIn("aur", kg.lagao(other, keep, "h9-9")[0]["kyun"][0])
+        self.assertEqual(kg.lagao(other, None, "h9-9"), other)
+
+    def test_a_deeper_answer_on_which_two_differ_stays_out(self):
+        keep = kg.rakho(cards(), {"h9-9.k1.k1": ACHHA}, {"h9-9.k1.k1": {"faisla": "galat"}}, {"h9-9.k1.k1": {}})
+        self.assertNotIn("aur", keep["h9-9.k1.k1"])
+        self.assertEqual(kg.abhi(cards(), keep), {})                     # and it is asked again another day
+
+
+class InTheStage(unittest.TestCase):
+    def _play(self, replies, films=None):
+        """The step with its writer and its reader played: each reply is the file that one asking writes."""
+        asked, films = [], films or deepcopy(FILMS)
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "soch-h9-9.json").write_text("{}", encoding="utf-8")
+
+            def ask(words, sitting, hold=()):
+                name, data = replies[len(asked)]
+                asked.append((words, sitting, [Path(p).name for p in hold]))
+                (work / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                return sitting or f"s{len(asked)}", {}
+            said = vm_claude_tags.gehra_kaam(ask, work, "9.9 Ketli", films, TEXTS, BOOK, ["- (why, depth 2, outside) Why? -> Molecules."])
+            kept = json.loads((work / "gehra.json").read_text(encoding="utf-8")) if (work / "gehra.json").exists() else None
+        return said, asked, films, kept
+
+    def test_written_read_by_another_mended_and_read_again(self):
+        thin = deepcopy(ACHHA)
+        thin["aur"]["a"] = "Bhaap andar se dhakelti hai."
+        sahi, first = {"faisla": "sahi"}, {"kyun": {"h9-9.k1.k1": thin, "h9-9.k1.k2": DOOSRA}}
+        said, asked, films, kept = self._play([
+            ("gehra.json", first), ("gehra.json", {"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}),
+            ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": sahi, "h9-9.k1.k2": {"faisla": "galat", "kya": "The flow is not all of it.", "theek": ""}, "h9-9.k1.g1": sahi, "h9-9.k1.n1": {"faisla": "kachcha", "kya": "Only while it is heated.", "theek": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
+            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to andar ki bhaap ko rokne wali deewar hat gayi."}, "h9-9.k1.n1": {"kya": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
+            ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}, "h9-9.k1.n1": sahi}})])
+        self.assertEqual((said["calls"], said["kyun"], said["gehre"], said["badle"], said["pehli_nazar"]), (5, 2, 1, 2, {"sahi": 2, "kachcha": 1, "galat": 1}))
+        self.assertEqual([v["id"] for v in said["vivaad"]], ["h9-9.k1.k2"])
+        self.assertIn("says the first answer again", asked[1][0])
+        self.assertEqual([s for _, s, _ in asked], ["", "s1", "", "s1", ""])      # the reader sits down fresh each time; the writer goes on
+        self.assertEqual([bool(h) for *_, h in asked], [False, False, True, False, True])
+        self.assertIn("soch-h9-9.json", asked[2][2])                               # and may not open what the writer thought
+        self.assertNotIn("Why? -> Molecules", asked[2][0])
+        got = kg.lagao(films["h9-9"]["baatein"], films["h9-9"]["gehra"], "h9-9")[0]
+        self.assertEqual([bool(x.get("aur")) for x in got["kyun"]], [True, False])
+        self.assertEqual(got["notes"][0]["kya"], "Band ketli garam hoti rahe to bhaap ka pressure badhta hai.")
+        self.assertEqual(set(kept["pehli_nazar"]), {"h9-9.k1.k2", "h9-9.k1.n1"})
+        # another day only what was not settled is asked
+        again, asked2, _, _ = self._play([("gehra.json", {"kyun": {"h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": sahi}})], films)
+        self.assertEqual((again["kept"], again["calls"], again["gehre"]), (3, 2, 2))
+
+    def test_a_run_that_made_one_thing_anew_is_read_with_the_one_before_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp, "vm-old"), Path(tmp, "vm-new")
+            old.mkdir(), new.mkdir()
+            (old / "shabd.json").write_text('{"a": 1}'), (old / "soch.json").write_text('{"b": 1}')
+            (new / "soch.json").write_text('{"b": 2}'), (new / vm_studio.PICHHE).write_text(json.dumps({"run": "vm-old"}))
+            self.assertEqual((vm_studio.read_json(str(new), "shabd.json"), vm_studio.read_json(str(new), "soch.json"), vm_studio.maybe_json(str(new), "nahi.json")), ({"a": 1}, {"b": 2}, None))
+            (old / vm_studio.PICHHE).write_text(json.dumps({"run": "../../etc"}))
+            self.assertEqual(vm_studio.pichhe(str(old)), "")               # only a run that lies beside it
+
+
+if __name__ == "__main__":
+    unittest.main()

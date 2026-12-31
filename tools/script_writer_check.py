@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kadam, kitab_jaanch, kitne, naam, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kadam, kitab_jaanch, kitne, naam, paimana, rasayan, sach, shabd, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -97,7 +97,7 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # facts, claims, qualifiers, history, sensitive words and misconceptions (bie.brain.tathya; registers R5, R7, R10,
     # R11, R12, R16, R18): a book error copied into what the heading says, and the book's own for this heading
     out["facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(said)]
-    out["book_facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(book)]
+    out["book_facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(book) + paimana.check(book)]
     # settled science (bie.brain.sach, 17 December 2026; mutation testing R2): a change put on the wrong side of the
     # membrane, a charge lost, a look-alike molecule, line by line in what the heading says
     lines = [line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""]]
@@ -110,12 +110,18 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     words = shabd.look(part.get("points") or [], terms)
     if words:
         out["look_again"]["shabd"] = [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in words]
+    # a scale whose "more" can be read two ways (bie.brain.paimana, 31 December 2026: "greater redox potential"): the wrong end is a fault, an unsaid way is looked at again
+    whole = [(p.get("id"), n, str(line)) for p in part.get("points") or [] for n, line in enumerate(p.get("says") or [], 1)]
+    scales = paimana.check("\n".join(line for *_, line in whole))
+    ways = [f for f in scales if f["kind"] != "ulta"]
+    if ways:
+        out["look_again"]["paimana"] = [{"point": pid, "line": n, "says": f["says"][:140], "why": f["why"]} for f in ways for pid, n, line in [next((x for x in whole if f["says"] in x[2]), ("", 0, ""))]]
     beside = shabd.beside(part)
     if beside:
         out["look_again"]["shabd beside the lines"] = [{"point": where, "line": 0, "says": text[:140], "why": why}
                                                        for where, text, why in beside]
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
-                      + sach.bare_charges(line)]
+                      + sach.bare_charges(line)] + [{"says": f["says"][:120], "why": f["why"]} for f in scales if f["kind"] == "ulta"]
     # a number this heading says, against what its own lines list, count on or subtract (bie.brain.kitne, 30 December 2026): "teen hisson" and two are listed
     spoken = [str(line) for p in part.get("points") or [] for line in p.get("says") or []]
     out["ginti"] = [{"says": spoken[i][:120], "why": why} for i, why in kitne.lines(spoken)]

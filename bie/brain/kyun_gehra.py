@@ -1,0 +1,298 @@
+"""One layer under every KYUN of the notes, and every answer read by a second reader (``bie.gehra/1``, 31 December 2026).
+
+Navin's review of the notes of 11.6: "har KYUN ka jawab mechanism ki ek aur gehri layer khole. Answers scientifically precise hon." The page
+had a reason under "Aisa kyun?", but not what was asked (it said "aisa" of a line that is not on the page), and the reason stopped where the
+next "why" begins: "each carrier loses a little energy, so the electron has less in the end". Why does it lose it? Where does that go?
+
+So each KYUN of a form becomes a card: the question in full (``q``), the answer (``baat``), and under it the question a sharp student asks on
+hearing that answer (``aur.q``) with its answer one level down (``aur.a``): what acts on what, by which charge, bond, force, energy or number.
+The writer writes them once for a heading, from the book's own text and the chapter's map (whose teacher's questions already go to a second
+depth). What code can see it checks here: a second answer that says the first one again, a question that gives its answer away, a number that
+stands nowhere, a word of two meanings, a scale read the wrong way (``paimana``), a molecule that "wants". What code cannot see, whether the
+cause is the true cause, is asked of a reader who sits down fresh and has not seen the writer think: he reads every KYUN, every wrong thought's
+answer and every box of the notes, and says of each whether it is exactly true. What he sends back is written once more. A deeper answer on
+which the two still differ is left out and named: an open question is better than a neat wrong one.
+
+Nothing here knows a subject: a law, a molecule, a treaty and a map go through the same questions."""
+from __future__ import annotations
+
+import json
+import re
+
+from . import paimana, shabd
+from .kitab_panna import tokens
+
+SCHEMA = "bie.gehra/1"
+SAWAAL, JAWAB, GEHRA = 18, 34, 48       # words: a question, a first answer, a deeper one
+NAYA, HISSA = 4, 0.4                    # so many telling words of the deeper answer, and this share of them, stand in nothing said before it
+WAHI = 0.7                              # two questions that share this much are one question
+CHAHAT = re.compile(r"(?i)\b(?:electrons?|protons?|atoms?|ions?|molecules?|enzymes?|cells?|paani|gas|gene|carbon|oxygen|nitrogen|hydrogen|ball|gaadi|charge)\b[^.;?!]{0,30}\b(?:chaht[aie]|chahte|chaahta|chaahti|khush|pasand)\b")
+POOCH = re.compile(r"(?i)\b(?:kyun|kyon|kaise|kya|kis|kiski|kaunsa|kaunsi|kitna|kitni|kahan|kab|why|how)\b")
+FAISLA = ("sahi", "kachcha", "galat")
+
+
+def naam(film: str, point, key: str, i: int) -> str:
+    """A card's name in the files: the film, its teaching point, and which sentence of it."""
+    return f"{film}.{str(point or '').rsplit('-', 1)[-1]}.{key}{i}"
+
+
+def rows(films: dict, texts: dict) -> list:
+    """Every sentence of the notes that states something, as a card: {"id", "film", "point", "kism": kyun | galat | notes, "line": the spoken line it belongs to, "shart", and its own words}."""
+    out = []
+    for film, t in (films or {}).items():
+        said = texts.get(film) or []
+        for b in t.get("baatein") or []:
+            line = lambda n: str(said[n - 1]) if isinstance(n, int) and 0 < n <= len(said) else ""
+            for kism, key in (("kyun", "k"), ("galat", "g"), ("notes", "n")):
+                for i, x in enumerate(b.get(kism) or [], 1):
+                    if isinstance(x, dict):
+                        out.append({"id": naam(film, b.get("point"), key, i), "film": film, "point": b.get("point"), "kism": kism, "n": x.get("n"), "line": line(x.get("n")), "shart": b.get("shart") or "",
+                                    **{k: str(x[k]) for k in ("baat", "soch", "sach", "khaana", "kya") if x.get(k)}})
+    return out
+
+
+def apna(row: dict) -> str:
+    """The words of a card that are held to be true."""
+    return row.get("baat") or row.get("sach") or row.get("kya") or ""
+
+
+TASK = """You are BIE's writer. The notes of {title} answer each KYUN once and stop where the next "why" begins. Write {work}/gehra.json, for
+each of the {n} KYUN below:
+{{"schema": "bie.gehra/1", "kyun": {{"<id>": {{"q": ..., "baat": ..., "aur": {{"q": ..., "a": ..., "tal": ...}}, "srot": ...}}}}}}
+- q: what is asked, in full: the reader does not see the line it belongs to. At most {sawaal} words, one question, and it does not give the
+  answer away.
+- baat: the answer below when it is exactly true as it stands; otherwise the same answer made exact. At most {jawab} words. The cause is the
+  true cause, not a neat one.
+- aur.q: what a sharp student asks on hearing THAT answer: why is that so, or how does it do it. Never the first question in other words.
+- aur.a: one level down, at most {gehra} words: what acts on what, in order, and what that does. Name the thing that acts and what it acts by:
+  a charge, a bond, a force, a shape, an energy, a count of particles; for a law, what it follows from; for a sum, why that operation; for
+  history or society, who gained or lost what, and so did what. Nothing of it only says the first answer again. Where the first answer is
+  already the bottom (a definition, a count, a law taken as given), go to how we know it, or to what would happen if it were not so. Never
+  invent a mechanism: what you are not sure of is not written; take another true layer.
+- tal: the level it goes down to, 2 to 6 words.
+- srot: "kitaab" when the book's text below says it; otherwise the standard book and chapter where it stands. A number that is neither in the
+  book nor in the lines stands only where srot names its source.
+Exact: "sirf", "hamesha", "kabhi nahi", "poora", "turant", "har" only where they are true without exception. No molecule, electron or car wants
+or likes anything. More and less say of what, against what, and which way (more negative, more positive).
+Language as in the lines: easy Hinglish, science words in English (slope, bond, charge, pressure), nothing bookish, no English word a class
+11 student would have to look up without its meaning beside it.
+{paimane}
+THE BOOK'S TEXT (what the learner's exam holds to; a word of the book stays the book's word):
+{book}
+
+THE TEACHER'S OWN QUESTIONS ON IT, some already a level down (raw material; check each before you use it):
+{sawaal_list}
+
+THE KYUN ({n}):
+{rows}
+
+Reply DONE when the file is written."""
+
+PHIR = """BIE's code read {work}/gehra.json and found this. Correct those entries in the file, leave the others as they are, then reply DONE:
+{problems}"""
+
+JAANCH = """You teach {title} at a university and read a school book's notes before they are printed. You did not write them, and you do not know
+who did. For each of the {n} entries below judge every statement in it, by standard textbooks and not by how well it reads. Write
+{work}/gehra-jaanch.json: {{"schema": "bie.gehra-jaanch/1", "faisle": {{"<id>": {{"faisla": "sahi" | "kachcha" | "galat", "kya": ..., "theek": ...}}}}}}
+- "sahi": every statement is exactly true as it stands, the cause given is the real cause, and the deeper answer (where there is one) really goes
+  a level below the first. Nothing else is needed then.
+- "kachcha": true in the main, but a word promises too much, a condition is missing, a comparison does not say which way, a term is used in a
+  sense that another chapter contradicts without saying so, or the deeper answer only says the first again.
+- "galat": a statement is false, or its cause is not the cause.
+- "kya": which words, and what is true, in one or two sentences. "theek": the smallest change that makes it exactly true, in the entry's own
+  language, no longer than it is now.
+Ask of each: what is the weakest word in it? Would the cause still give the effect if it stood alone? In which case is it untrue? Of the reader's
+own book: does it clash with the book's exam word without saying so? Do not praise, do not improve style, and do not hold back a "galat".
+Write what you yourself would answer to the question first, in your head, before you read the answer.
+A "soch" is a learner's wrong thought and is meant to be wrong; judge its "sach".
+
+THE BOOK'S TEXT:
+{book}
+
+THE ENTRIES ({n}):
+{rows}
+
+Reply DONE when the file is written."""
+
+SUDHAAR = """A teacher of the subject read your notes of {title} without knowing who wrote them, and sent these back. For each: he may be right, and then
+write it exactly true; or he may be wrong, and then keep it and say why in "jawab" (a fact and where it stands, not an opinion).
+Write {work}/gehra-sudhaar.json: {{"schema": "bie.gehra-sudhaar/1", "sudhaar": {{"<id>": {{...the entry's fields that change, whole..., "jawab": ""}}}}}}
+(a KYUN's fields: q, baat, aur {{q, a, tal}}, srot; a wrong thought's: sach; a box's: kya). The rules of length, language and exactness are the same.
+{rows}
+
+Reply DONE when the file is written."""
+
+
+def _dikhao(row: dict, entry: dict | None = None) -> str:
+    e = entry or {}
+    if row["kism"] == "galat":
+        return f"[{row['id']}] soch: {row.get('soch', '')}\n   sach: {e.get('sach') or row.get('sach', '')}"
+    if row["kism"] == "notes":
+        return f"[{row['id']}] ({row.get('khaana', '')}) {e.get('kya') or row.get('kya', '')}" + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
+    if not e:
+        return f"[{row['id']}] the line: {row['line'] or '(none)'}\n   the answer now: {row.get('baat', '')}" + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
+    aur = e.get("aur") or {}
+    return f"[{row['id']}] {e.get('q', '')}\n   {e.get('baat', '')}" + (f"\n   > {aur.get('q', '')}\n   > {aur.get('a', '')}" if aur else "") + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
+
+
+def poochho(cards: list, title: str, work, book: str, sawaal: list = ()) -> str:
+    """What the writer is asked: the KYUN among the cards."""
+    mine = [r for r in cards if r["kism"] == "kyun"]
+    scales = paimana.naam_liye(" ".join([book, *[r["line"] + " " + apna(r) for r in cards]]))
+    return TASK.format(title=title, work=work, n=len(mine), sawaal=SAWAAL, jawab=JAWAB, gehra=GEHRA, book=book or "(none)", sawaal_list="\n".join(sawaal) or "(none)", rows="\n".join(_dikhao(r) for r in mine),
+                       paimane="".join(f"Of {p['id']}: {p['sach']}.\n" for p in scales))
+
+
+def _ank(text: str) -> set:
+    return set(re.findall(r"\d+(?:[.,]\d+)*", str(text or "")))
+
+
+def _lambai(where: str, text, most: int) -> list:
+    n = len(str(text or "").split())
+    return [f"{where}: nothing is written"] if not n else [f"{where}: {n} words, at most {most}"] if n > most else []
+
+
+def _shabd_ke(where: str, text: str, near: str = "") -> list:
+    """What code can see in one answer whatever it is about."""
+    out = [f"{where}: {w['word']!r}: say {w['say']} (NIYAM S-21)" for w in shabd.words(text)]
+    if CHAHAT.search(text):
+        out.append(f"{where}: {CHAHAT.search(text).group(0)!r}: a thing without a mind wants nothing; say what acts on it")
+    return out + [f"{where}: {f['says'][:70]!r}: {f['why']}" for f in paimana.check(text, near)]
+
+
+def ek_jaanch(row: dict, e, known: str) -> list:
+    """What is wrong with one card's deeper layer, by code. ``known``: the book's text and the lines, for its numbers."""
+    w = row["id"]
+    if not isinstance(e, dict) or not isinstance(e.get("aur"), dict):
+        return [f"{w}: each entry is {{q, baat, aur: {{q, a, tal}}, srot}}"]
+    q, baat, aur = str(e.get("q") or ""), str(e.get("baat") or ""), e["aur"]
+    q2, a2 = str(aur.get("q") or ""), str(aur.get("a") or "")
+    out = _lambai(f"{w} q", q, SAWAAL) + _lambai(f"{w} baat", baat, JAWAB) + _lambai(f"{w} aur.q", q2, SAWAAL) + _lambai(f"{w} aur.a", a2, GEHRA)
+    if out:
+        return out
+    for where, t in (("q", q), ("aur.q", q2)):
+        if not t.rstrip().endswith("?") or not POOCH.search(t):
+            out.append(f"{w} {where}: a question, ending in '?'")
+    T = {k: set(tokens(t)) for k, t in (("q", q), ("baat", baat), ("q2", q2), ("a2", a2))}
+    if len(T["q"] & T["q2"]) >= WAHI * max(1, len(T["q"] | T["q2"])):
+        out.append(f"{w} aur.q: it is the first question again; ask why the ANSWER is so")
+    new = T["a2"] - T["q"] - T["baat"] - set(tokens(row.get("line") or ""))
+    if len(new) < NAYA or len(new) < HISSA * len(T["a2"]):
+        out.append(f"{w} aur.a: it says the first answer again ({len(new)} new words that tell something): go one level down, to what acts and by what")
+    if len(T["a2"] - T["q2"]) < NAYA:
+        out.append(f"{w} aur.a: the question already holds the answer")
+    if not str(e.get("srot") or "").strip():
+        out.append(f"{w} srot: 'kitaab', or the standard book and chapter where the deeper answer stands")
+    lost = sorted(_ank(a2 + " " + baat) - _ank(known) - _ank(row.get("line") or "") - _ank(row.get("baat") or ""))
+    if lost and str(e.get("srot") or "").strip().lower() in ("kitaab", "book", ""):
+        out.append(f"{w}: {', '.join(lost)} stands neither in the book's text nor in the lines: name its source in srot, or leave it out")
+    near = " ".join((q, baat, q2, a2))
+    return out + [p for where, t in (("baat", baat), ("aur.a", a2), ("q", q), ("aur.q", q2)) for p in _shabd_ke(f"{w} {where}", t, near)]
+
+
+def parkho(got, cards: list, known: str) -> tuple:
+    """({id: entry} that nothing is wrong with, what is wrong with the others)."""
+    said = (got or {}).get("kyun") if isinstance(got, dict) else None
+    if not isinstance(said, dict):
+        return {}, ['gehra.json: {"schema": "bie.gehra/1", "kyun": {"<id>": {...}}}']
+    good, bad = {}, []
+    for r in cards:
+        if r["kism"] != "kyun":
+            continue
+        why = ek_jaanch(r, said.get(r["id"]), known) if r["id"] in said else [f"{r['id']}: it is not in the file"]
+        bad += why
+        if not why:
+            e = said[r["id"]]
+            good[r["id"]] = {"q": e["q"].strip(), "baat": e["baat"].strip(), "aur": {k: str(e["aur"].get(k) or "").strip() for k in ("q", "a", "tal")}, "srot": str(e["srot"]).strip()}
+    return good, bad
+
+
+def jaanch_poochho(cards: list, entries: dict, title: str, work, book: str) -> str:
+    return JAANCH.format(title=title, work=work, n=len(cards), book=book or "(none)", rows="\n".join(_dikhao(r, entries.get(r["id"])) for r in cards))
+
+
+def jaanch_parkho(got, cards: list) -> tuple:
+    """({id: {"faisla", "kya", "theek"}}, what is missing in his reading)."""
+    said, out, bad = (got or {}).get("faisle") if isinstance(got, dict) else None, {}, []
+    for r in cards:
+        v = (said or {}).get(r["id"]) if isinstance(said, dict) else None
+        if not isinstance(v, dict) or v.get("faisla") not in FAISLA:
+            bad.append(f"{r['id']}: a faisla, one of {', '.join(FAISLA)}")
+        elif v["faisla"] != "sahi" and not str(v.get("kya") or "").strip():
+            bad.append(f"{r['id']}: {v['faisla']}, and not which words nor what is true")
+        else:
+            out[r["id"]] = {k: str(v.get(k) or "").strip() for k in ("faisla", "kya", "theek")}
+    return out, bad
+
+
+def sudhaar_poochho(cards: list, entries: dict, faisle: dict, title: str, work) -> str:
+    return SUDHAAR.format(title=title, work=work, rows="\n".join(f"{_dikhao(r, entries.get(r['id']))}\n   HE SAYS ({faisle[r['id']]['faisla']}): {faisle[r['id']]['kya']}" + (f" | {faisle[r['id']]['theek']}" if faisle[r["id"]]["theek"] else "") for r in cards))
+
+
+def sudhaar_parkho(got, cards: list, entries: dict, known: str) -> tuple:
+    """({id: the entry as it is now}, {id: why he keeps it}, what is wrong)."""
+    said, out, rakha, bad = (got or {}).get("sudhaar") if isinstance(got, dict) else None, {}, {}, []
+    for r in cards:
+        v = (said or {}).get(r["id"]) if isinstance(said, dict) else None
+        if not isinstance(v, dict):
+            bad.append(f"{r['id']}: it is not in the file")
+            continue
+        if str(v.get("jawab") or "").strip():
+            rakha[r["id"]] = str(v["jawab"]).strip()
+        if r["kism"] == "kyun":
+            was = entries.get(r["id"]) or {}
+            e = {**was, **{k: v[k] for k in ("q", "baat", "srot") if v.get(k)}, "aur": {**(was.get("aur") or {}), **(v.get("aur") if isinstance(v.get("aur"), dict) else {})}}
+            why = ek_jaanch(r, e, known)
+            out.update({} if why else {r["id"]: e})
+        else:
+            key = "sach" if r["kism"] == "galat" else "kya"
+            text = str(v.get(key) or "").strip()
+            why = _lambai(f"{r['id']} {key}", text, JAWAB) + _shabd_ke(f"{r['id']} {key}", text, apna(r)) if text else []
+            out.update({r["id"]: {key: text}} if text and not why and text != apna(r) else {})
+        bad += why
+    return out, rakha, bad
+
+
+# ---- on the page ------------------------------------------------------------------------------------------------------------
+def lagao(baatein: list, gehra: dict | None, film: str = "") -> list:
+    """The teaching points of a film with what this step made of them: each KYUN with its question and its deeper layer, each corrected sentence in its place. Only where the
+    sentence it was written for still stands: a form written anew takes nothing old."""
+    if not gehra:
+        return baatein
+    out = []
+    for b in baatein:
+        b = dict(b)
+        for kism, key, field in (("kyun", "k", "baat"), ("galat", "g", "sach"), ("notes", "n", "kya")):
+            got = []
+            for i, x in enumerate(b.get(kism) or [], 1):
+                e = gehra.get(naam(film, b.get("point"), key, i)) if isinstance(x, dict) else None
+                if e and e.get("pehle") == x.get(field):
+                    x = {**x, field: e.get(field) or x[field], **({"q": e["q"]} if e.get("q") else {}), **({"aur": e["aur"]} if e.get("aur") else {})}
+                got.append(x)
+            if got:
+                b[kism] = got
+        out.append(b)
+    return out
+
+
+def rakho(cards: list, entries: dict, faisle: dict, chhoda: dict) -> dict:
+    """What is kept of a heading: {id: {"pehle": the sentence it was made for, ...}}: the entries, without a deeper layer on which the reader and the writer still differ."""
+    out = {}
+    for r in cards:
+        e = entries.get(r["id"])
+        if e is None:
+            continue
+        e = dict(e)
+        if r["id"] in chhoda and "aur" in e:
+            e = {k: v for k, v in e.items() if k != "aur"}
+        out[r["id"]] = {"pehle": apna(r), **e, "faisla": (faisle.get(r["id"]) or {}).get("faisla") or ""}
+    return out
+
+
+def abhi(cards: list, before: dict) -> dict:
+    """Of an earlier run's, what still stands: the same sentence, and read by a second reader."""
+    return {r["id"]: before[r["id"]] for r in cards if (before.get(r["id"]) or {}).get("pehle") == apna(r) and (before[r["id"]].get("faisla") or "") == "sahi"}
+
+
+def dump(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=1)
