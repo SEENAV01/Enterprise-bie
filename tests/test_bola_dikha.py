@@ -34,6 +34,21 @@ class Sides(unittest.TestCase):
             self.assertEqual(bd.disha(film(line), MAPS), [], line)
 
 
+class SidesOfALivingWorld(unittest.TestCase):
+    """The world of a chain is a picture with places too: our own grain, barn and market."""
+    AT = {"k": [10, 48], "h": [50, 20], "m": [60, 80]}
+
+    def said(self, line, **seekha):
+        from tests.test_ghatna import BEEJ
+        return bd.disha_duniya({"shots": [{"id": "S1", "place": "Dhaara: Kheti", "sentences": [{"roman": line}], "ghatna": {"parchi": {**BEEJ, "naam": "Kheti"}, "world": {"at": self.AT}, "seekha": seekha}}]})
+
+    def test_a_line_that_begins_with_a_side(self):
+        self.assertEqual([self.said(x) for x in ("Upar dekho, yeh khalihan hai.", "Baayein khet hai.", "Neeche ki taraf ek pul hai.")], [[], [], []])
+        self.assertIn("lies elsewhere", self.said("Ab neeche ka dabba khalihan hai.")[0])
+        self.assertIn("lies elsewhere", self.said("Upar dekho, yeh khet hai.")[0])            # far out on the left, and at no height to speak of
+        self.assertIn("(10 across, 48 down)", self.said("Upar dekho, yeh Kyaari hai.", Kyaari="@khet")[0])      # by the name that this heading has for it
+
+
 class ColoursAndReading(unittest.TestCase):
     KOSH = {"vastu_kosh": [{"naam": "Phosphate", "rang": "narangi"}, {"naam": "Glucose", "rang": "halka neela"}]}
 

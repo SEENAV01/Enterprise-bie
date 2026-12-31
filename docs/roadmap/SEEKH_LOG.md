@@ -9323,12 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
-## 31 December 2026, 17:35 · A blackboard that stayed empty (rules TG-140 to TG-143)
+## 31 December 2026, 17:35 · A blackboard that stayed empty (rules TG-140 to TG-144)
 
 - **Run:** the other four films of 11.7.2 in rehearsal, looked at while the gates of the approved slice ran. None of them is being made; what they showed is general.
 - **Taught:** Calvin stood before an empty blackboard while the voice said that he found the whole way step by step, and the form had asked for just that way on the board. Matter that is said to come from CO₂ was a thing that lay still. What reduction gives back went nowhere, because the form called its goal "outside" and no place has that name. A bill was held before the shopkeeper's face.
 - **Changed in BIE:** the board is filled by code from the heading's own chain, in chalk, each name on its own word; a name that the voice has not said yet is left open ("· · ·"). The ring now goes back along the way that a thing has come. "Outside" is where this world puts what a part gives. A paper finds a side without a face. All of it is tested on our own grain chain, a village teacher's board and a money-box.
 - **Measured (still lines of 3.5 s and more):** film a 2 → 1, film d 8 → 7 (its longest, 7.5 s → 4.5 s). No AI, no new picture, ₹0.
+- **And before a picture is drawn (TG-144):** film d says "Upar dekho, yeh Atmosphere hai" and "Upar ka dabba Ribulose-1,5-bisphosphate hai"; in the ring picture the air is on the left and that tray at the lower left. The form had laid the round out just as the script says it, and code turned the ring by its own rule. The form's sides now come first: for the Calvin cycle all six that it gives are met in one turn of the ring. This holds for the next cycle that is drawn; the picture of 11.7.2 stays as it is, and its two lines are a fault that is known (the slice that is being made has none of them).
 - **Left:** in film d the last triose phosphate is out of the door before the line that sends it there; lines that only point at a figure ("Upar ka dabba …") are still.
 
 ## 31 December 2026, 17:15 · The film watched without its sound, before it is made (rules TG-130 to TG-139)

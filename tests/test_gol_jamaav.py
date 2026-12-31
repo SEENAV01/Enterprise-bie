@@ -43,6 +43,17 @@ class ARing(unittest.TestCase):
         turn = [(a - 50) * (d - 52) - (c - 50) * (b - 52) for (_, a, b), (_, c, d) in zip(self.d["ghera"], self.d["ghera"][1:])]
         self.assertTrue(all(v > 0 for v in turn))                    # clockwise, as the round goes
 
+    def test_the_sides_that_the_form_gives_come_first(self):
+        """The script says "upar ka dabba", and the ring stood another way round (11.7.2 d, 31 December 2026)."""
+        kahi = gj.disha(JAR, [{"cheezon_ki_jagah": "Dukaan mein gol chakkar: upar mez, daayein pilane wala, neeche tokri; neeche se doodh aane ka raasta, upar sadak."}, {"cheezon_ki_jagah": "upar tokri, baayein bharne wala"}])
+        self.assertEqual(kahi, {"mez": "upar", "Pilane wala": "daayein", "tokri": "neeche", "truck": "neeche", "sadak": "upar", "Bharne wala": "baayein"})      # its own place's words come before the board's; milk comes from where it lies
+        d = gj.jamaav({**JAR, "disha": kahi})
+        at = {n: (x, y) for n, x, y in [*d["ghera"], *(q for way in d["bahar"] for q in way)]}
+        self.assertTrue(at["mez"][1] < 43 and at["tokri"][1] > 55 and at["Pilane wala"][0] > 57 and at["Bharne wala"][0] < 43, at)
+        self.assertEqual([n for n, _, _ in d["ghera"]], [n for n, _, _ in self.d["ghera"]])      # the same round, clockwise as before
+        self.assertTrue(all(6 <= v <= 94 for q in at.values() for v in q) and max(y for n, (_, y) in at.items() if n in [x[0] for x in d["ghera"]]) <= 80)
+        self.assertEqual((dp.anjaan({**JAR, "disha": kahi}), gj.jamaav({**JAR, "disha": {}})), (dp.anjaan(JAR), self.d))
+
     def test_what_comes_in_is_on_the_left_and_what_goes_out_on_the_right(self):
         way = {w[0][0]: w[-1] for w in self.d["bahar"]}
         self.assertLess(way["Bharne wala"][1], way["mez"][1])

@@ -179,5 +179,31 @@ class TheStep(unittest.TestCase):
             codex_vm.validate(dict(job, maker="claude", from_run="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/x"))
 
 
+
+class TheSidesOfTheRing(unittest.TestCase):
+    """The form says where each body of a cycle stands, and the order for its picture says so too; a picture that is drawn already keeps its order (NIYAM TG-144)."""
+    def test_they_are_written_into_the_slip_before_the_order(self):
+        from tests.test_gol_jamaav import JAR
+        line, layout = "Mez se jar uthta hai.", "Dukaan mein gol chakkar: upar mez, daayein pilane wala, neeche tokri"
+        with tempfile.TemporaryDirectory() as tmp:
+            out, source = Path(tmp), Path(tmp) / "slips"
+            source.mkdir()
+            write = lambda at, x: at.write_text(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False), encoding="utf-8")
+            write(out / "chhaya.json", {"films": {"f-a": {"lines": [line], "tags": {"duniya": [{"naam": "Dairy", "scale": "roz", "jagahen": ["mez"], "cheezon_ki_jagah": layout}], "lines": [{"n": 1, "duniya": "Dairy"}]}}}})
+            write(source / "soch.json", {"films": {"f-a": {"lines": [{"n": 1, "pal": []}]}}})
+            write(source / "lines.md", "== f-a: naam\n\n1. [p1] " + line + "\n")
+            slips = {"khel": [{"parchi": {**JAR, "point": "p1"}}]}
+            write(source / "khel-dhaara.json", slips)
+            with mock.patch.object(vk, "drawn_before", return_value=b"drawn"):
+                self.assertEqual(vk.taraf("run", source, out), {})
+                self.assertEqual(json.loads((source / "khel-dhaara.json").read_text(encoding="utf-8")), slips)
+            with mock.patch.object(vk, "drawn_before", return_value=None):
+                self.assertEqual(vk.taraf("run", source, out), {"dhaara-1": 3})
+            self.assertEqual(json.loads((source / "khel-dhaara.json").read_text(encoding="utf-8"))["khel"][0]["parchi"]["disha"], {"mez": "upar", "Pilane wala": "daayein", "tokri": "neeche"})
+            (out / "chhaya.json").unlink()
+            with mock.patch.object(vk, "drawn_before", return_value=None):
+                self.assertEqual(vk.taraf("run", source, out), {})                 # a run with no form has no layout to go by
+
+
 if __name__ == "__main__":
     unittest.main()
