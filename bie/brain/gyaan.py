@@ -140,6 +140,9 @@ def _finding(kind: str, claim: str, right: str, source: str, text: str) -> str:
     return f"{kind}: {claim} ({text[:80]!r}); {right} [{SOURCES[source]}]"
 
 
+KATA = re.compile(r"(?i)\w*['’\"”]\s*(?:par|ke\s+upar)?\s*(?:\w+\s+)?(?:kaat|cross|struck)")      # what follows a wrong idea that the screen strikes out: "'H⁺ badhe to pH badhe' par kaata nishaan" says it is wrong
+
+
 # ---- the frames ------------------------------------------------------------------------------------------------------
 def _relation(text: str) -> list:
     """Two quantities that move together or apart: "jitne zyada H⁺, utna kam pH"; "H⁺ badhe toh pH ghatta hai"."""
@@ -160,7 +163,7 @@ def _relation(text: str) -> list:
                 continue
             s1 = 1 if re.fullmatch(UP + "|greater", m.group("d1"), re.I) else -1
             s2 = 1 if re.fullmatch(UP + "|greater", m.group("d2"), re.I) else -1
-            if s1 * s2 != FACTS["ph_sign"]:
+            if s1 * s2 != FACTS["ph_sign"] and not KATA.match(text[m.end():]):
                 out.append(_finding("relation", "H⁺ and pH said to move the same way",
                                     "more H⁺ means a lower pH (pH = −log[H⁺])", "ncert-chem-ph", text))
     # sour and acidic go together; more H⁺ is more acidic
