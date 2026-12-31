@@ -1395,7 +1395,9 @@ function ghatnaStep(now){if(!GH||!GH.ho||!GH.c.isConnected)return;const W=$('wor
   if(!playing){if(GH.held==null)GH.held=GH.v0+(now-GH.start)/1000;}else if(GH.held!=null){GH.v0=GH.held;GH.start=now;GH.held=null;}
   const next=GH.voice[GH.k+1],f0=GH.held!=null?GH.held:GH.v0+(now-GH.start)/1000,f=next!=null?Math.min(f0,next):f0;      // a voice that ends late does not run into the next line
   const x=C.getContext('2d');if(GH.held!=null&&GH.G.wahi(x,W,H,D,f,H*.8))return;      // the film stands and so does its picture
-  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;window.Kaal.saaf.dekho(now,playing);}
+  GH.G.paint(x,W,H,D,f,f,H*.8,GH.last?(now-GH.last)/1000:null);GH.last=now;GH.f=f;window.Kaal.saaf.dekho(now,playing);
+  // a phone held upright: the close view goes where the told world is looked at now (it stood in the middle of the picture while the voice spoke of the thing at its edge, 31 December 2026)
+  if(VIEW_MODE==='close'&&GH.G.jagah&&now-(GH.dekha||-1e9)>900){const b=GH.G.jagah(f),p=GH.wahan;if(b&&(!p||b.some((v,i)=>Math.abs(v-p[i])>3))){GH.dekha=now;GH.wahan=b;const w=Math.max(12,b[2]-b[0]),h=Math.max(12,b[3]-b[1]);closeCam((b[0]+b[2])/2,(b[1]+b[3])/2,Math.max(CLOSE_MIN,Math.min(CLOSE_MAX,100/(1.5*w),100/(1.5*h))),1000);}}}
 // A THING ON ITS WAY (bie/brain/patri.py, 30 December 2026): a car on a roller coaster runs on the rail the picture has, by the law of energy; where it is at which second of the voice was worked
 // out when the film was built. With the motor off a line stands at the height it was let go from: it comes no higher. With the motor on the chain runs, and takes it up.
 let PT=null;
@@ -2289,7 +2291,7 @@ function closeCam(x,y,s,ms){camFree=true;cam.closeOn=true;camTo(x,y,s,ms);camFre
   try{window.parent.postMessage({bie:'look',box},'*');}catch(e){}}
 // the close view goes onto what the line acts on, as it acts: the line's moves, meetings, acting parts, drawings and
 // names, each at its own time; things within 1.4 s are one look; it starts on the first look
-function closeFollow(t,k){const my=token,ev=[];
+function closeFollow(t,k){const my=token,ev=[];if(GH&&GH.ho&&GH.s===F.shots[si])return;      // a told world is followed as it goes (ghatnaStep)
   const box=(pts,at)=>{pts=(pts||[]).filter(p=>p&&isFinite(p[0])&&isFinite(p[1]));if(!pts.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
     pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});ev.push({at:Math.max(0,+at||0),b:[x0,y0,x1,y1]});};
   (t.moves||[]).forEach(m=>{if(!m.crowd&&!NO_FLOOR.has(m.what))box(m.points,m.at!=null?m.at:.3);});

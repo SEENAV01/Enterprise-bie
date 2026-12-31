@@ -193,18 +193,51 @@ def screen_sizes(steps: list, view_px: float = 1280.0) -> dict:
     pixels and, per screen, the arcminutes; None where the line shows no thing or no word."""
     widths = sorted(s["stage"][2] for s in steps if s.get("stage") and s["stage"][2] > 0)
     view_px = widths[len(widths) // 2] if widths else view_px
-    largest = sorted(max(max(b[2], b[3]) for b in s.get("things") or []) for s in steps if s.get("things"))
+    told = lambda s: [[0, 0, *b[1:3]] for b in (s.get("gawah") or {}).get("cheez") or [] if b[0] >= TOLD_IN and s["gawah"].get("f", 9) - s["gawah"].get("a", 0) >= TOLD_REST]      # what goes in a told world is drawn on a canvas; judged once the eye has come to rest
+    paas = TOLD_CLOSE if any(told(s) for s in steps) and not any(s.get("things") for s in steps) else {}
+    largest = sorted(max(max(b[2], b[3]) for b in [*(s.get("things") or []), *told(s)]) for s in steps if s.get("things") or told(s))
     heights = {}
     for s in steps:
+        if (s.get("gawah") or {}).get("akshar"):
+            heights.setdefault("the smallest name", []).append(s["gawah"]["akshar"])
         for w in s.get("words") or []:
             heights.setdefault(w[0], []).append(w[4])
     held = [sorted(h)[len(h) // 2] for h in heights.values() if len(h) >= WORD_HELD]
     thing = largest[len(largest) // 2] if largest else None
     word = min(held) if held else None
     return {"thing_px": thing, "word_px": word, "frame_px": view_px,
-            "screens": {name: {"thing": None if thing is None else round(arcmin(thing, name, view_px), 1),
+            "screens": {name: {"thing": None if thing is None else round(arcmin(thing * paas.get(name, 1), name, view_px), 1),
                                "word": None if word is None else round(arcmin(word * LETTERS.get(name, 1), name, view_px), 1)}
                         for name in SCREENS}}
+
+
+TOLD_IN = 0.75            # of what a line tells of, at least this much lies in the picture once the eye has come to rest
+TOLD_REST = 1.6           # s after which the eye has come to rest on a new thing (its way is 97 % done)
+TOLD_CLOSE = {"phone_upright": 1.7}      # an upright phone shows what a told world tells of a second time, close by, at least so much larger (studio_player.html: CLOSE_MIN)
+CUT = 2.0                 # % of a world's picture that may be cut away to fill its frame
+
+
+def _bolte(text: str) -> list:
+    return re.findall(r"[^\W_]+[⁺⁻]*", str(text or "").lower())
+
+
+def told_unseen(steps: list, bol: str | None = None) -> list:
+    """What a line of a told world names and the picture does not show, with the sound off. ``bol``: the line as it is spoken: only a name that is said has to stand there (the seat through which a thing passes is seen, and bears none). ``steps``: film_look's ``gawah`` of each step of the line ({"f", "a": since when this is told of, "kaun": [[key, name, share in the picture, is its name
+    there, width, height, "ghar"?]]}). A thing is judged once the eye has come to rest on it, by its best moment: what was told of in passing is not. Returns the faults in words."""
+    best, named_ = {}, set()
+    for s in steps:
+        named_ |= {row[0] for row in s.get("kaun") or [] if row[3]}      # a name counts whenever it stood there: it comes with its word, and the word may be the line's last
+        for row in s.get("kaun") or [] if s.get("f", 0) - s.get("a", 0) >= TOLD_REST else []:
+            key = (row[0], len(row) > 6)
+            best[key] = [row[1], max(row[2], best[key][1] if key in best else 0), row[0]]
+    out, said = [], None if bol is None else _bolte(bol)
+    kaha = lambda name: said is None or bool(n := _bolte(name)) and any(said[i:i + len(n)] == n for i in range(len(said)))
+    for (_, ghar), (name, share, key) in best.items():
+        if share < TOLD_IN:
+            out.append(f"'{name}' is told of, and {'the part it lies in is cut off' if ghar else 'it is not in the picture'}: {share:.0%} of it is seen")
+        elif key not in named_ and kaha(name):
+            out.append(f"'{name}' is told of, and its name stands nowhere in the picture")
+    return list(dict.fromkeys(out))
 
 
 def too_small(sizes: dict) -> list:
