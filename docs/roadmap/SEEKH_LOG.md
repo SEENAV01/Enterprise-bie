@@ -9323,6 +9323,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 16:27 · The eye follows the voice on a molecule (rule TG-127)
+
+- **Run:** film b of 11.7.2 (RuBisCO and RuBP seen close, 31 lines) rehearsed on the workspace, twice.
+- **Taught:** its pictures are right and large, and in 11 of its 31 lines the screen stood still for 3.5 s or more: what the form lights comes on one word, and the voice goes on to name other parts of the very molecule that stands there.
+- **Changed in BIE:** `suno` hears in the line itself what stands in the picture: a group by its everyday words, an acid's COOH, a molecule by its name, the enzyme by "enzyme" or a name that ends in -ase ("RuBP carboxylase" is not RuBP). On that word a ring goes out from those atoms. The groups come from the structures, so this holds for every molecule of every chapter.
+- **Measured:** still lines 11 before, 7 after (one more change, the enzyme's own word, was made after that look). The rest are questions and lines about what is not in the picture ("jise hum pehle mil chuke hain").
+
 ## 31 December 2026, 16:15 · One colour for one stretch, in the film too (rule TG-125)
 
 - **From:** Astra's Kaam 32 (the red car's page, understood without a word) and the count of 31 December: "the world and the graph in the same colours" was in the new game and not in the film.

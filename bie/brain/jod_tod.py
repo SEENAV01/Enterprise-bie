@@ -653,7 +653,7 @@ def samay(chaal: list, shabd: list, t0: float, t1: float) -> list:
 
 def for_player(d: dict, sentences: list) -> dict:
     """The world on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
-    from .anu_manch import kab
+    from .anu_manch import kab, suno
     rows, t = [], 0.0
     used = sorted({c[k] for r in d["lines"] for c in r["chaal"] for k in ("se", "tak") if c[k] is not None} | {r[k] for r in d["lines"] for k in ("se", "tak") if r[k] is not None})
     new = {k: i for i, k in enumerate(used)}
@@ -669,7 +669,7 @@ def for_player(d: dict, sentences: list) -> dict:
         for c, (a, b) in zip(r["chaal"], when):                           # what is lit in what comes is lit when it has come
             if not c.get("pehle") and c["pal"] < len(pal):
                 pal[c["pal"]]["t"] = round(max(pal[c["pal"]]["t"], a + .75 * b), 2)
-        rows.append({"n": r["n"], "t0": round(t, 2), "t1": round(end, 2), "se": None if r["se"] is None else new[r["se"]], "chaal": chaal, "pal": pal})
+        rows.append({"n": r["n"], "t0": round(t, 2), "t1": round(end, 2), "se": None if r["se"] is None else new[r["se"]], "chaal": chaal, "pal": pal, "phir": suno(s["text"], [*d["naam"].values(), (d["enz"] or {}).get("naam")], [*pal, *({"t": x} for c in chaal for x in (c["t"], c["t"] + c["d"]))], t, long)})
         t = end
     scenes = [d["scenes"][k] for k in used]
     kam = [f"line {r['n']}: nothing happens on it, and nothing is lit" for r in rows if not r["chaal"] and not any(set(p) - {"t"} for p in r["pal"])]

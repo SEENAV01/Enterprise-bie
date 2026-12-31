@@ -387,6 +387,34 @@ def kab(text, word, i: int, n: int, t: float, long: float) -> float:
     return round(t + min(max(0.0, long - 0.6), max(0.1, got)), 2)
 
 
+SUNO = (*((g, rx) for g, rx in SHABD if g != "bandh"), ("COOH", re.compile(r"\bacid\b")))      # (what makes a carbon compound an acid is its COOH)
+
+
+ENZYME_KA = re.compile(r"(?:[\w₂₃-]+ )?\b(?!(?:re|in|de)?(?:lease|crease)\b|database|disease|purchase|(?:para)?phrase|grease|tease|please)[\w-]*(?:[a-z]{2}(?:[lntrdpg]|th)|prote|nucle)ase\b(?:-[a-z]+ase\b)?|\brubisco\b|\benzymes?\b")      # carboxylase, synthase, kinase; not a phase, a base, an increase
+
+
+def suno(text, naam: list, pal: list, t: float, long: float) -> list:
+    """[[second, what]]: each time the voice names a group that may stand in the picture ("phosphate", "carbon", "acid": its COOH) or a molecule's own name ("@RuBP"), that is where the eye is to go on that word (NIYAM TG-127). What the
+    form's own moment lights within a second of it is not said twice. Whether the molecule that stands there has such a group is seen where it is drawn."""
+    bol = str(text)
+    low, hits = bol.lower(), []
+    for g, rx in SUNO:
+        hits += [(m.start(), g) for m in rx.finditer(low)]
+    enz = [(m.start(), m.end()) for m in ENZYME_KA.finditer(low)]     # "RuBP carboxylase", "yahi enzyme": the enzyme is meant, and not RuBP
+    hits = [(a, g) for a, g in hits if not any(p <= a < q for p, q in enz)] + [(p, "enz") for p, _ in enz]
+    for n in sorted({str(x) for x in naam if x}, key=len, reverse=True):
+        for m in re.finditer(rf"(?<![\w-]){re.escape(n.lower())}(?![\w-])", low):
+            if not any(p <= m.start() < q for p, q in enz):
+                hits = [(a, g) for a, g in hits if not m.start() <= a < m.end()] + [(m.start(), "@" + n)]      # "acid" within a molecule's own name is that name
+    out = []
+    for at, g in sorted(set(hits)):
+        when = t + (text.when(at, long) if hasattr(text, "when") else at / max(1, len(bol)) * long)
+        if any(abs(when - p["t"]) < 1.0 for p in pal) or out and when - out[-1][0] < 0.5:
+            continue
+        out.append([round(when, 2), g])
+    return out
+
+
 def for_player(d: dict, sentences: list) -> dict:
     """The world's drawing on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
     rows, t = [], 0.0
@@ -399,7 +427,7 @@ def for_player(d: dict, sentences: list) -> dict:
             at = kab(text, p.get("shabd"), i, len(line["pal"]), t, long)
             pal.append({**{k: v for k, v in p.items() if k != "shabd"}, "t": at})
         pal.sort(key=lambda p: p["t"])
-        row = {"n": line["n"], "t0": round(t, 2), "t1": round(end, 2), "a": line["a"], "b": line["b"], "saath": line["saath"], "pal": pal}
+        row = {"n": line["n"], "t0": round(t, 2), "t1": round(end, 2), "a": line["a"], "b": line["b"], "saath": line["saath"], "pal": pal, "phir": suno(text, [a["naam"] for a in d["anu"]], pal, t, long)}
         if line["b"] is not None or any(h["de"] for h in line["saath"]):
             word = next((p["t"] for p in pal if p.get("badlo")), pal[0]["t"] if pal else t + 0.5)
             lamba = min(3.4, max(2.0, end - t - 0.8))
