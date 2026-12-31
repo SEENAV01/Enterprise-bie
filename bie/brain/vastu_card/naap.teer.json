@@ -91,6 +91,27 @@
    "min": -1000000,
    "max": 1000000,
    "kya": "on a number line, the value its tail stands at (a change of place: from there to there)"
+  },
+  "naam_dum": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: its words stand at its tail (1), not over its tip (0), when another arrow of the same thing has its words there"
+  },
+  "dum_door": {
+   "type": "number",
+   "default": 3.3,
+   "min": 0,
+   "max": 20,
+   "kya": "code's: how far beyond its tail its words stand there"
+  },
+  "naam_door": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 20,
+   "kya": "code's: how far from its tail its words are at the least, when it starts in the middle of a thing"
   }
  },
  "hisaab": {
@@ -106,7 +127,7 @@
   "seedha": "tedha * (abs(c) <= 0.35)",
   "daayein": "L * c >= 0",
   "sx": "L * c + agar(seedha, 0, agar(daayein, 1.1, 0 - 1.1))",
-  "sy": "L * d + agar(seedha, agar(L * d > 0, 2.7, 0 - 1.2), agar(tedha, agar(L * d > 0, 1.7, 0 - 0.2), 0.75))"
+  "sy": "agar(seedha, agar(L * d > 0, max(L * d + 2.7, naam_door + 1.5), min(L * d - 1.2, 0 - naam_door)), L * d + agar(tedha, agar(L * d > 0, 1.7, 0 - 0.2), 0.75))"
  },
  "banao": [
   {
@@ -224,7 +245,8 @@
     "sy"
    ],
    "size": 2.1,
-   "rang": "rang"
+   "rang": "rang",
+   "op": "1 - naam_dum"
   },
   {
    "kab": "sire_par * ank * (1 - seedha) * daayein",
@@ -256,7 +278,8 @@
     "sy"
    ],
    "size": 2.1,
-   "rang": "rang"
+   "rang": "rang",
+   "op": "1 - naam_dum"
   },
   {
    "kab": "sire_par * (1 - ank) * (1 - seedha) * daayein",
@@ -279,6 +302,28 @@
    "size": 2.1,
    "anchor": "end",
    "rang": "rang"
+  },
+  {
+   "kab": "sire_par * ank * seedha",
+   "text": "{naam} = {kitna|~2} {ikai}",
+   "at": [
+    "sx",
+    "agar(L * d > 0, 0 - dum_door, dum_door + 1.3)"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "op": "naam_dum"
+  },
+  {
+   "kab": "sire_par * (1 - ank) * seedha",
+   "text": "{naam}",
+   "at": [
+    "sx",
+    "agar(L * d > 0, 0 - dum_door, dum_door + 1.3)"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "op": "naam_dum"
   }
  ],
  "jagah": {

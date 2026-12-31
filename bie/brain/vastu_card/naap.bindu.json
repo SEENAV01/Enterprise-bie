@@ -63,25 +63,64 @@
    "type": "number",
    "default": 0,
    "min": 0,
-   "max": 5,
-   "kya": "where its name and number stand: over it (0), at its right (1), at its left (2), under it (3), up and right of it (4), down and right of it (5)"
+   "max": 6,
+   "kya": "where its name and number stand: over it (0), at its right (1), at its left (2), under it (3), up and right of it (4), down and right of it (5), up and left of it (6)"
   },
   "asli": {
    "type": "text",
    "default": "",
    "max": 40,
    "kya": "code's: the picture of the real thing that this dot is (zameen); it is drawn in the dot's place"
+  },
+  "raah": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's, on an upright line: it goes on its own way beside the line (1), where its thread bagal has it at each moment, or on the line (0)"
+  },
+  "kshan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "code's: the moment of its motion it is at, on its own way"
+  },
+  "raah_x": {
+   "type": "number",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "kya": "code's: how far from the line its own way begins"
   }
  },
  "hisaab": {
-  "x": "X(maan)",
+  "raahi": "raah * (KH(0) > 0.5)",
+  "x0": "X(maan)",
+  "x": "x0 + agar(raahi, raah_x + bagal(kshan), 0)",
   "y": "agar(KH(0) > 0.5, V(maan), Y(uncha))",
   "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)",
-  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5) * agar(KH(0) > 0.5, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)",
+  "andar": "(x0 >= XL(0) - 0.5) * (x0 <= XH(0) + 0.5) * agar(KH(0) > 0.5, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)",
   "nk": "agar((KH(0) > 0.5) * (naam_kahan < 0.5) > 0, 1, round(naam_kahan))",
   "dono": "ank * (naam_l > 0)"
  },
  "banao": [
+  {
+   "kab": "andar * raahi * (x < -8.5)",
+   "line": [
+    "x + bada + 0.5",
+    "y",
+    "0 - 6.4",
+    "y"
+   ],
+   "mota": 0.16,
+   "rang": "rang",
+   "op": 0.55,
+   "tapka": [
+    0.5,
+    0.7
+   ]
+  },
   {
    "circle": [
     "x",
@@ -305,6 +344,39 @@
    "rang": "rang",
    "kab": "(andar) * (nk == 5)",
    "anchor": "start"
+  },
+  {
+   "kab": "(andar * ank * (1 - badal)) * (nk == 6)",
+   "text": "{maan|~4}",
+   "at": [
+    "x - 1.2",
+    "y - 1.5"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "end"
+  },
+  {
+   "kab": "(andar * ank * badal) * (nk == 6)",
+   "text": "{maan|~2}",
+   "at": [
+    "x - 1.2",
+    "y - 1.5"
+   ],
+   "size": 2.3,
+   "rang": "rang",
+   "anchor": "end"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x - 1.2",
+    "y - 1.5 - ank * 2.4"
+   ],
+   "size": 2.1,
+   "rang": "rang",
+   "kab": "(andar) * (nk == 6)",
+   "anchor": "end"
   }
  ],
  "jagah": {
@@ -316,5 +388,8 @@
    "x",
    "y - bada - 2"
   ]
- }
+ },
+ "taar": [
+  "bagal"
+ ]
 }

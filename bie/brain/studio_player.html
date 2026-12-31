@@ -1869,7 +1869,7 @@ const thSeat={size:1,hat_x:1,hat_y:1,chaudai:1,unchai:1,aks:1};
 // a change of these is not a change of a number: what glows, or moves as a whole, keeps its numbers in sight
 const thStill={...thSeat,dikhe:1,ank:1,jaali:1,mota:1,roshan:1,roshan_p:1,roshan_k:1,sirf_naam:1,ank_neeche:1};
 function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{},away=it.now.dikhe===0&&!it.tw.dikhe;let big=false;it.dirty=true;if(b.bola){if(!instant&&!it.pop)it.pop={t0:now,old:new Set(),only:b.bola};return;}        // the teacher's finger: it lights as it is said
-  for(const k in b.maan){const v=b.maan[k];if(typeof v==='string'&&v!==it.now[k]&&!instant&&it.env)it.pop={t0:now,old:it.pop?it.pop.old:new Set(thDraw(it.C,it.env).filter(q=>q.text).map(q=>q.text))};
+  for(const k in b.maan){if(k==='kshan'&&it.chaal.maan)continue;const v=b.maan[k];if(typeof v==='string'&&v!==it.now[k]&&!instant&&it.env)it.pop={t0:now,old:it.pop?it.pop.old:new Set(thDraw(it.C,it.env).filter(q=>q.text).map(q=>q.text))};
     if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced||(away&&(thSeat[k]||k==='ank'||k==='sirf_naam'))||(P[k]&&P[k].badle==='jalna'&&(!v||!it.now[k]))){it.now[k]=v;delete it.tw[k];if(it.chaal&&it.chaal[k]&&b.kshan!=null)it.pal[k]=b.kshan;continue;}
     const K=it.chaal&&it.chaal[k],way=K?thRaah(K,it.now[k],v,it.pal[k],b.kshan):null;
     if(way&&b.kshan!=null&&it.pal[k]!=null&&way[1]<way[0]-1e-6){it.now[k]=v;it.pal[k]=b.kshan;delete it.tw[k];if(it.now.dikhe===1&&b.maan.dikhe!==0)it.phir=now;continue;}        // an earlier moment of its motion is a new beginning: it stands there again, and never falls upwards or runs backwards to it (2.4 g line 33: the ball rose from the ground to the roof)
@@ -1883,6 +1883,7 @@ function thingsStep(now){if(!TH||!wsvg)return;const done={};
   for(const it of TH.order){const up=it.par?done[it.par]:null;if(it.pop&&now-it.pop.t0>800){it.pop=null;it.dirty=true;}let ran=false,fresh=it.dirty||it.pop||it.phir!=null||it.lives||!!(up&&up.fresh);
     for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:w.way?thTaar(it.chaal[k])(w.way[0]+(w.way[1]-w.way[0])*u):thMix(w.a,w.b,w.P&&w.P.badle==='seedha'?u:ease(u),w.P);if(w.way)it.pal[k]=w.way[0]+(w.way[1]-w.way[0])*u;fresh=true;if(u>=1)delete it.tw[k];}
     for(const k in it.tw)if(it.tw[k].m)it.now[k]=thNum(it.tw[k].m[0],Object.assign({},it.now,{m:it.tw[k].m[1]}));
+    if(it.now.raah>0&&it.pal.maan!=null)it.now.kshan=it.pal.maan;        // on its own way it is where its motion is at this moment: one clock, not two
     // a number that follows another thing's is worked out from it at every frame (vastu.follow): one truth, not two clocks
     for(const k in it.jod){const L=it.jod[k],e=Object.assign({},it.fn);L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){if(!thStill[k])ran=true;it.now[k]=v;fresh=true;}}
     const going=Object.keys(it.tw),badal=ran||going.some(k=>!thStill[k]),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+(it.dx+(it.now.hat_x||0))*(up?up.size:1),y=(up?up.y:it.y)+(it.dy+(it.now.hat_y||0))*(up?up.size:1);

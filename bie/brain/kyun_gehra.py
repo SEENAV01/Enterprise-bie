@@ -10,8 +10,9 @@ The writer writes them once for a heading, from the book's own text and the chap
 depth). What code can see it checks here: a second answer that says the first one again, a question that gives its answer away, a number that
 stands nowhere, a word of two meanings, a scale read the wrong way (``paimana``), a molecule that "wants". What code cannot see, whether the
 cause is the true cause, is asked of a reader who sits down fresh and has not seen the writer think: he reads every KYUN, every wrong thought's
-answer and every box of the notes, and says of each whether it is exactly true. What he sends back is written once more. A deeper answer on
-which the two still differ is left out and named: an open question is better than a neat wrong one.
+answer and every box of the notes, and says of each whether it is exactly true. What he sends back is written once more. Where the two still differ
+(the reader held the exact sentence in his hand and it was thrown away: 2 of 22, 31 December 2026) a teacher who sits down fresh writes it as he would sign it,
+and one more reads that. What is still not "sahi" then is left out and named: an open question is better than a neat wrong one.
 
 Nothing here knows a subject: a law, a molecule, a treaty and a map go through the same questions."""
 from __future__ import annotations
@@ -108,6 +109,8 @@ Ask of each: what is the weakest word in it? Would the cause still give the effe
 own book: does it clash with the book's exam word without saying so? Do not praise, do not improve style, and do not hold back a "galat".
 Write what you yourself would answer to the question first, in your head, before you read the answer.
 A "soch" is a learner's wrong thought and is meant to be wrong; judge its "sach".
+"holds when" is the condition the whole point stands under: judge the entry under it. If the condition itself is untrue, name it in "kya" as "holds when: ...", and
+let the entry's faisla be its own.
 
 THE BOOK'S TEXT:
 {book}
@@ -121,6 +124,26 @@ SUDHAAR = """A teacher of the subject read your notes of {title} without knowing
 write it exactly true; or he may be wrong, and then keep it and say why in "jawab" (a fact and where it stands, not an opinion).
 Write {work}/gehra-sudhaar.json: {{"schema": "bie.gehra-sudhaar/1", "sudhaar": {{"<id>": {{...the entry's fields that change, whole..., "jawab": ""}}}}}}
 (a KYUN's fields: q, baat, aur {{q, a, tal}}, srot; a wrong thought's: sach; a box's: kya). The rules of length, language and exactness are the same.
+{rows}
+
+Reply DONE when the file is written."""
+
+
+DASTAKHAT = """You teach {title} at a university. A writer and a teacher have gone over the entries below for a school book's notes and still differ on each. You
+write each of them now, whole, as you would sign it: exactly true, and as easy to read as it is. Write {work}/gehra-dastakhat.json:
+{{"schema": "bie.gehra-dastakhat/1", "likha": {{"<id>": {{...the entry's fields, whole...}}}}}}
+(a KYUN's fields: q, baat, aur {{q, a, tal}}, srot; a wrong thought's: sach; a box's: kya).
+- What the teacher found is mended where he is right; where the writer's answer to him is right, that stands. Decide by standard textbooks, not by who said it.
+- A question at most {sawaal} words, a first answer or a sentence at most {jawab}, a deeper answer at most {gehra}. When the whole truth is too long, say less, and say it
+  exactly: leave a part out sooner than say it wrongly. The deeper answer stays one level below the first: what acts on what, and by what.
+- The same language: easy Hinglish, science words in English, no English word a class 11 student would have to look up without its meaning beside it. Nothing
+  without a mind wants or likes anything. srot: the standard book and chapter where the deeper answer stands, or "kitaab" when the text below says it.
+- "holds when" is not yours to change here.
+
+THE BOOK'S TEXT:
+{book}
+
+THE ENTRIES ({n}):
 {rows}
 
 Reply DONE when the file is written."""
@@ -263,6 +286,18 @@ def jaanch_parkho(got, cards: list) -> tuple:
 
 def sudhaar_poochho(cards: list, entries: dict, faisle: dict, title: str, work) -> str:
     return SUDHAAR.format(title=title, work=work, rows="\n".join(f"{_dikhao(r, entries.get(r['id']))}\n   HE SAYS ({faisle[r['id']]['faisla']}): {faisle[r['id']]['kya']}" + (f" | {faisle[r['id']]['theek']}" if faisle[r["id"]]["theek"] else "") for r in cards))
+
+
+def dastakhat_poochho(cards: list, entries: dict, faisle: dict, rakha: dict, title: str, work, book: str) -> str:
+    """The last word on what the writer and the reader still differ on: a teacher who sits down fresh writes it as he would sign it."""
+    said = lambda r: f"{_dikhao(r, entries.get(r['id']))}\n   THE TEACHER ({faisle[r['id']]['faisla']}): {faisle[r['id']]['kya']}" + (f" | {faisle[r['id']]['theek']}" if faisle[r["id"]]["theek"] else "") + (f"\n   THE WRITER: {rakha[r['id']]}" if rakha.get(r["id"]) else "")
+    return DASTAKHAT.format(title=title, work=work, book=book or "(none)", n=len(cards), sawaal=SAWAAL, jawab=JAWAB, gehra=GEHRA, rows="\n".join(said(r) for r in cards))
+
+
+def dastakhat_parkho(got, cards: list, entries: dict, known: str, course: str = "") -> tuple:
+    """({id: the entry as he signs it}, what is wrong): held to what every entry is held to."""
+    out, _rakha, bad = sudhaar_parkho({"sudhaar": got.get("likha")} if isinstance(got, dict) else None, cards, entries, known, course)
+    return out, bad
 
 
 def sudhaar_parkho(got, cards: list, entries: dict, known: str, course: str = "") -> tuple:

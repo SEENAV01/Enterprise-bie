@@ -760,6 +760,15 @@ def spot(world: dict, name: str) -> list:
     return [round(x + at[0] * size, 2), round((y + at[1] * size) * 100 / HIGH, 2)]
 
 
+def pal_ka(thing: dict, to: float, tak: float | None = None) -> float:
+    """At which moment a thing that goes on its own way (``raah``) is when it has gone to ``to``: along its thread from where it is, as the player goes."""
+    knots, now = (thing.get("chaal") or {}).get("maan"), float(thing["maan"].get("kshan") or 0)
+    if not knots:
+        return now
+    way = raah(knots, float(thing["maan"].get("maan") or 0), float(to), now, tak)
+    return way[1] if way else tak if tak is not None else now
+
+
 def change(world: dict, name: str, maan: dict | None = None, avastha: str = "") -> dict:
     """What a line changes on a thing, checked (the thing keeps it for the next lines): {"thing", "maan"}."""
     naam, tail = named(world, name)
@@ -772,6 +781,8 @@ def change(world: dict, name: str, maan: dict | None = None, avastha: str = "") 
     tied = sorted(set(new) & set(world[naam]["jod"]))
     if tied:
         raise VastuError(f"{naam}: {', '.join(tied)} follows {world[naam]['jod'][tied[0]]['refs'][0][0]!r} (jod): change that")
+    if "maan" in new and "kshan" not in new and world[naam]["maan"].get("raah"):
+        new["kshan"] = pal_ka(world[naam], new["maan"])
     world[naam]["maan"].update(new)
     follow(world)
     draw(card, world[naam]["maan"], _chain(world, world[naam])[3])      # it can be drawn there, or the change is refused

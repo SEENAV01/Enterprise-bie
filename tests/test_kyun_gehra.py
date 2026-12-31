@@ -109,12 +109,13 @@ class InTheStage(unittest.TestCase):
             ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": sahi, "h9-9.k1.k2": {"faisla": "galat", "kya": "The flow is not all of it.", "theek": ""}, "h9-9.k1.g1": sahi, "h9-9.k1.n1": {"faisla": "kachcha", "kya": "Only while it is heated.", "theek": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
             ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to andar ki bhaap ko rokne wali deewar hat gayi."}, "h9-9.k1.n1": {"kya": "Band ketli garam hoti rahe to bhaap ka pressure badhta hai."}}}),
             ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}, "h9-9.k1.n1": sahi}}),
-            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"jawab": "It is enough: Kinetic Theory."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}}})])
-        self.assertEqual((said["calls"], said["kyun"], said["gehre"], said["badle"], said["pehli_nazar"]), (7, 2, 1, 2, {"sahi": 2, "kachcha": 1, "galat": 1}))
+            ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"jawab": "It is enough: Kinetic Theory."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Still short."}}}),
+            ("gehra-dastakhat.json", {"likha": {"h9-9.k1.k2": {"baat": "Dhakkan hata, to bhaap par ulta dabaav lagane wali satah nahi rahi."}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": {"faisla": "kachcha", "kya": "Not yet."}}})])
+        self.assertEqual((said["calls"], said["kyun"], said["gehre"], said["badle"], said["pehli_nazar"]), (9, 2, 1, 2, {"sahi": 2, "kachcha": 1, "galat": 1}))
         self.assertEqual([v["id"] for v in said["vivaad"]], ["h9-9.k1.k2"])
         self.assertIn("says the first answer again", asked[1][0])
-        self.assertEqual([s for _, s, _ in asked], ["", "s1", "", "s1", "", "s1", ""])      # the reader sits down fresh each time; the writer goes on
-        self.assertEqual([bool(h) for *_, h in asked], [False, False, True, False, True, False, True])
+        self.assertEqual([s for _, s, _ in asked], ["", "s1", "", "s1", "", "s1", "", "", ""])      # the reader sits down fresh each time; the writer goes on
+        self.assertEqual([bool(h) for *_, h in asked], [False, False, True, False, True, False, True, True, True])
         self.assertIn("Still short.", asked[5][0])                                 # what he found in the mended sentence is heard too
         self.assertNotIn("h9-9.k1.n1", asked[5][0])
         self.assertEqual(kept["vivaad_likha"]["h9-9.k1.k2"]["aur"], DOOSRA["aur"])      # the layer that stays off the page is kept beside it
@@ -138,6 +139,22 @@ class InTheStage(unittest.TestCase):
         self.assertEqual((said["gehre"], said["vivaad"], said["giraye"], "vivaad_likha" in kept), (2, [], 0, False))
         self.assertIn("rokne wali deewar hat gayi", asked[4][0])                     # he sees his own last words, not the first ones
         self.assertEqual(films["h9-9"]["gehra"]["h9-9.k1.k2"]["baat"], "Dhakkan hata, to bhaap ko rokne wali satah hat gayi.")
+
+    def test_what_two_still_differ_on_a_third_signs_and_a_fourth_reads(self):
+        # jobs bi9-b and bi9-c, 31 December 2026: the reader's exact sentence was in his "theek", and the layer was thrown away with it
+        sahi, mana = {"faisla": "sahi"}, lambda w: {"faisla": "kachcha", "kya": w, "theek": "force ka ek hissa"}
+        a = {**DOOSRA["aur"], "a": "Andar pressure bahar ki hawa se zyada hai. Zyada pressure ki taraf se zyada molecules nikalte hain, bahar se kam aate hain; farak hi bahaav hai."}
+        rakhta = ("gehra-sudhaar.json", {"sudhaar": {"h9-9.k1.k2": {"jawab": "It is as the book says."}}})
+        said, asked, films, kept = self._play([
+            ("gehra.json", {"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": sahi, "h9-9.k1.k2": mana("One."), "h9-9.k1.g1": sahi, "h9-9.k1.n1": sahi}}),
+            rakhta, ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": mana("Two.")}}), rakhta, ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": mana("Two.")}}),
+            ("gehra-dastakhat.json", {"likha": {"h9-9.k1.k2": {"aur": a}}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k2": sahi}})])
+        self.assertEqual((said["gehre"], said["vivaad"]), (2, []))
+        self.assertIn("THE TEACHER (kachcha): Two. | force ka ek hissa", asked[6][0])
+        self.assertIn("THE WRITER: It is as the book says.", asked[6][0])
+        self.assertEqual(films["h9-9"]["gehra"]["h9-9.k1.k2"]["aur"], a)
+        self.assertEqual(said["dastakhat"]["h9-9.k1.k2"]["ab"], "sahi")
+        self.assertEqual(["gehra-dastakhat.json" in h for *_, h in asked[-2:]], [False, True])      # the last reader does not see who wrote it
 
     def test_what_code_lets_through_to_nobody_is_kept_with_why(self):
         chup = {**deepcopy(ACHHA), "q": "Dhakkan uchhalta hai."}

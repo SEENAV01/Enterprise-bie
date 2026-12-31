@@ -1305,14 +1305,15 @@ def sire(k: Kahani, star: dict, kab: list) -> list:
                 continue
             khaas = want - naam
             ways = [want, *([khaas, *([{ulta.get(w, w) for w in khaas}] if khaas & {"negative", "positive"} and khaas & {"zyada", "kam"} else [])] if khula and len(khaas) > 1 else [])]
-            at = next((i for w in ways for i in range(len(words)) if words[i] in w and w <= set(words[i:i + len(w) + 1])), None)
+            at, w = next(((i, w) for w in ways for i in range(len(words)) if words[i] in w and w <= set(words[i:i + len(w) + 1])), (None, None))
             if at is None:
                 continue
             kab_ = lambda i: a + (b - a) * i / max(1, len(words))
             t = max(a, kab_(at) - 0.3)
             if any(x - 0.5 <= t <= y for x, y, *_ in kab):
                 way = next((kab_(i) for i in range(at) if words[i] == end.split("_")[0]), t)      # "... on this scale higher, and higher means ...": from the first "higher" on the eye is led up
-                out.append([round(t, 2), round(max(b + 0.3, t + 2.4), 2), end, round(min(way, t), 2)])
+                kaha = " ".join(ulta.get(x, x) for x in _aam(star.get(end)).split() if x in khaas) if len(ways) > 2 and w is ways[2] else ""      # its other name is written beside it: "kam negative = zyada positive"
+                out.append([round(t, 2), round(max(b + 0.3, t + 2.4), 2), end, round(min(way, t), 2), *([kaha] if kaha else [])])
     return out
 
 

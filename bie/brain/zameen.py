@@ -70,12 +70,12 @@ WAY_AT = 5.0                                                # a way on an uprigh
 
 def _lautna(way: dict) -> float:
     """How far to the right of its start a way is when it is down again at the height it began from: 0 for one that goes down at once."""
-    knots, wide = (way.get("taar") or {}).get("ty") or [], float((way.get("maan") or {}).get("phail") or 0)
-    if len(knots) < 2 or float(knots[0][2]) <= 0:
+    knots, side = (way.get("taar") or {}).get("ty") or [], (way.get("taar") or {}).get("bagal") or []
+    if len(knots) < 2 or float(knots[0][2]) <= 0 or not side:
         return 0.0
     height, start, end = vastu.taar(knots), float(knots[0][0]), float(knots[-1][0])
     moments = [start + (end - start) * i / 200 for i in range(1, 201)]
-    return (next((t for t in moments if height(t) <= height(start)), end) - start) * wide
+    return vastu.taar(side)(next((t for t in moments if height(t) <= height(start)), end)) - vastu.taar(side)(start)
 
 
 def _kinara(spec: dict, line: dict) -> float:
