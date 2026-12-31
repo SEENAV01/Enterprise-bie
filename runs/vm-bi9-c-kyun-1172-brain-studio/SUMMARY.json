@@ -1,0 +1,224 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-7-2,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi8-c-kyun-1172-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-7-2a": {
+   "lines": 42,
+   "ankahi": 7,
+   "pal": 76,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2b": {
+   "lines": 31,
+   "ankahi": 2,
+   "pal": 48,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-7-2c": {
+   "lines": 36,
+   "ankahi": 0,
+   "pal": 60,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 4,
+   "galat": 4,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-7-2d": {
+   "lines": 38,
+   "ankahi": 2,
+   "pal": 60,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 10,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 6
+  },
+  "h11-7-2e": {
+   "lines": 41,
+   "ankahi": 1,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 5,
+   "galat": 5,
+   "khel": 4,
+   "notes": 9
+  }
+ },
+ "karo": {
+  "h11-7-2a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2b": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-7-2c": {
+   "naapne": 3,
+   "bane": 3,
+   "baaki": {}
+  },
+  "h11-7-2d": {
+   "naapne": 12,
+   "bane": 4,
+   "baaki": {
+    "16": [
+     "'Atmosphere': CO₂ up to 'Carboxylation': code cannot read how far"
+    ],
+    "20": [
+     "'ghadi ki sui': Chakkar ka teer from 'Carboxylation': code cannot read where from"
+    ],
+    "21": [
+     "'ATP + NADPH andar': ATP up to 'Reduction': code cannot read how far",
+     "'ATP + NADPH andar': 2 is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "22": [
+     "'ADP + Pᵢ + NADP⁺': ADP up to 'bahar ka teer': code cannot read how far"
+    ],
+    "23": [
+     "'do mein bant': Chakkar ka teer up to 'Sucrose, starch aur Regeneration': code cannot read how far"
+    ],
+    "24": [
+     "'Sucrose, starch': Sucrose up to 'Sucrose, starch': code cannot read how far"
+    ],
+    "25": [
+     "'3 Regeneration': Chakkar ka teer up to 'Regeneration': code cannot read how far",
+     "'ATP andar jaata': ATP up to 'Regeneration': code cannot read how far"
+    ],
+    "26": [
+     "'chakkar band': Chakkar ka teer up to 'Ribulose-1,5-bisphosphate': code cannot read how far"
+    ]
+   }
+  },
+  "h11-7-2e": {
+   "naapne": 13,
+   "bane": 12,
+   "baaki": {
+    "35": [
+     "'18 ATP aur 12 NADPH': 12 is asked for and nothing stands there or is written: say it in tak"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 188,
+  "happening": 112,
+  "happening_percent": 59.6,
+  "still": 76,
+  "trips": 66,
+  "changes": 2,
+  "worlds": 21,
+  "worlds_flowing": 3,
+  "asks": 21,
+  "asks_by_action": 6,
+  "misaal": 17,
+  "kahani": 4,
+  "prayog": 1,
+  "kriya": {
+   "aana-jaana": 64,
+   "dikhna": 43,
+   "chamakna": 21,
+   "ginna": 14,
+   "bas dikhana": 12,
+   "judna": 9,
+   "roop badalna": 8,
+   "mitna": 5,
+   "bharna-khaali": 4,
+   "tootna": 4,
+   "dhoondhna": 2,
+   "pakadna-chhodna": 2
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 188,
+ "films": [
+  "h11-7-2a",
+  "h11-7-2b",
+  "h11-7-2c",
+  "h11-7-2d",
+  "h11-7-2e"
+ ],
+ "gehra": {
+  "cards": 71,
+  "kyun": 19,
+  "kept": 67,
+  "calls": 7,
+  "gehre": 18,
+  "pehli_nazar": {
+   "sahi": 2,
+   "kachcha": 2,
+   "galat": 0
+  },
+  "badle": 2,
+  "vivaad": [
+   {
+    "id": "h11-7-2e.k9.k1",
+    "faisla": "kachcha",
+    "kya": "Pehli baat mein karan adhoora hai: carboxylation isliye bina ATP chalti hai ki RuBP pehle se energy-bhara (Ru5P kinase ke ATP se phosphorylated) molecule hai aur 6-carbon β-keto acid ka paani se tootna bahut exergonic hai; akela 'tootna' karan nahi, aur yeh baat sirf 'holds when' mein hai. Gehri baat mein Mg²⁺ akela enediolate nahi banata: C-3 se proton hatne par enediolate banta hai, Mg²⁺ (carbamylated Lys par baitha) use sthir rakhta hai.",
+    "theek": "Carboxylation bina naye ATP ke chalti hai kyunki RuBP mein regeneration ka ATP pehle se bhara hai aur 6-carbon molecule paani se toot kar do 3-PGA banna bahut exergonic hai. / RuBisCO par proton hatne se RuBP enediolate banta hai, jise carbamylated Lys par baitha Mg²⁺ sthir rakhta hai; iska C-2 CO₂ ke carbon se bond banata hai.",
+    "jawab": "Baat wahi rakhi. RuBP high-energy compound nahi hai: uske dono phosphate ATP ki tarah kisi ko transfer nahi hote, 3-PGA mein hi rehte hain. Carboxylation ka ΔG°' ≈ −35 kJ/mol mainly 6-carbon β-keto acid intermediate ke paani se toot kar do 3-PGA banne se aata hai (Lehninger, ch. 20; Berg, Biochemistry, ch. 20). Regeneration ka ATP Ru5P ko RuBP banakar acceptor taiyaar karta hai, jo baat pehle se kehti hai."
+   }
+  ],
+  "giraye": 0
+ },
+ "usage": {
+  "input_tokens": 693152,
+  "output_tokens": 12936
+ },
+ "minutes": 3.1,
+ "kachcha": {
+  "h11-7-2c": [
+   3,
+   3
+  ],
+  "h11-7-2d": [
+   12,
+   4
+  ],
+  "h11-7-2e": [
+   13,
+   12
+  ]
+ }
+}
