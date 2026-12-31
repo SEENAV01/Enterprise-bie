@@ -1552,12 +1552,52 @@ def _naya_dabba(thing: dict, said: str) -> dict:
 def _kahan_likhe(world: dict, p: dict) -> str:
     """The other thing a label is to stand by: "t₁ ke neeche label: 3 s" of the line is at the dot t₁. "" when the moment's own thing is meant."""
     before = re.split(r"(?i)\blabel\b|:", str(p.get("dekha") or ""))[0]
+    if world[p["cheez"]]["card"]["id"] == "naap.patti" and re.search(r"(?i)\bnaap\s+ki\b", before):      # "zameen se A par khadi ball tak naap ki lakeer, label: y": y is the measure's name, not A's
+        return ""
     for k, x in world.items():
         own = str(x["maan"].get("naam") or "")
         if k != p["cheez"] and x["maan"].get("dikhe") and x["card"]["id"] in ("naap.bindu", "naap.khadi", "naap.nishan") and re.fullmatch(r"[A-Z][₀-₉'′]?|[A-Za-z][₀-₉]+", own) \
                 and re.search(rf"(?<![\w₀-₉]){re.escape(own)}(?![\w₀-₉])\s+(?:ke|par|ki)\b", before):
             return k
     return ""
+
+
+NISHAAN_KA = re.compile(r"(?i)(?<![\d.])([+−-]?\d+(?:\.\d+)?)\s*(?:[a-z]+\s+)?(?:ka|par|ke)\s+(?:[a-z]+\s+)?nishaan\b")
+
+
+def _kaunsa_nishaan(world: dict, line: str, on_it: list, seen: str, voice: str = "") -> str:
+    """Which mark of a number line a moment speaks of: the one at the number it says; the line itself when none stands there, or one that has a name which has not been said yet ("zameen par 0 ka nishaan" in the line on the origin was the mark A at 25 m;
+    C, at 0, is brought in six lines later: 2.4 g). With no number, the first one."""
+    marks = [k for k in on_it if world[k]["card"]["id"] == "naap.nishan"]
+    said = NISHAAN_KA.search(seen)
+    if not said or not marks:
+        return (marks or on_it)[0]
+    at = float(said.group(1).replace("−", "-"))
+    there = [k for k in marks if abs(float(world[k]["maan"].get("maan") or 0) - at) < 1e-6]
+    known = lambda k: world[k]["maan"].get("dikhe") or not (own := str(world[k]["maan"].get("naam") or "").strip()) or re.search(rf"(?<![\w₀-₉]){re.escape(own)}(?![\w₀-₉])", f"{seen} {voice}")
+    return next((k for k in there if known(k)), line)
+
+
+REKHA_JAGAH = ((r"\b(?:zameen|origin|zero|mool)\b(?!\s+se\b)|(?<![\d.])0\s+(?:ka|par|ke)\b", ": 0"), (r"\+\s*wal[ai]\b|(?<!\bse )\bupar\b|\bdaayein\b|\bpositive\b", ": daayan sira"), (r"[−-]\s*wal[ai]\b|\bneeche\b|\bbaayein\b|\bnegative\b", ": baayan sira"))
+
+
+def _rekha_par(world: dict, p: dict) -> tuple | None:
+    """A label that the form gives to a number line: (what is still to be written, on which thing, at which place of it), or None when it does not say where. "zameen par 0 ka nishaan, label: origin" is at the line's nought: until 31 December 2026 every such word
+    stood by the line's first mark, and "origin" was read at 25 m (2.4 g line 3). The line's own name is on it already ("poori lambi line chamke, label: y (m)"), and what is measured on it has its name by the bar that measures it."""
+    line, seen = p["cheez"], str(p.get("dekha") or "")
+    own, bar = str(world[line]["maan"].get("naam") or ""), f"{line} ka naap"
+    before = re.split(r"(?i)\blabel\b", seen)[0]
+    mine = {_kuchh(own), _kuchh(re.sub(r"\s*\([^)]*\)\s*$", "", own))} - {""}
+    if bar in world and world[bar]["maan"].get("dikhe") and re.search(r"(?i)\bnaap", before):
+        return p["likhna"], bar, ""
+    left = [(k, w) for k, w in p["likhna"] if not (k == "likho" and _kuchh(w) in mine)]
+    if len(left) < len(p["likhna"]) and not left:
+        return left, line, ""
+    if not re.search(r"(?i)\blabel\b", seen):
+        return None
+    low, high = sorted((float(world[line]["maan"].get("se", 0)), float(world[line]["maan"].get("tak", 10))))
+    place = next((at for word, at in REKHA_JAGAH if re.search(rf"(?i){word}", before)), "")
+    return (left, line, place) if place and (place != ": 0" or low - 1e-9 <= 0 <= high + 1e-9) else None
 
 
 def ek_hi(world: dict, row: dict, gaye: set) -> list:
@@ -1876,7 +1916,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             if many and GINTI[many.group(1).lower()[:4]] > len(on_it):
                 why.append(f"{word!r}: {GINTI[many.group(1).lower()[:4]]} marks are asked for on {name} and {len(on_it)} are listed: list each mark (naap.nishan)")
             if card == "naap.rekha" and act in ("chamakna", "dikhna") and re.search(r"(?i)\bnishaan\b", str(one.get("dikhe") or "")) and not re.search(r"(?i)\bhar\s+\w+\s+(?:par\s+)?(?:ek\s+)?nishaan", str(one.get("dikhe") or "")) and on_it:      # "har metre ek nishaan": the line's own marks
-                name = next((k for k in on_it if world[k]["card"]["id"] == "naap.nishan"), on_it[0])      # "3.84 ka nishaan chamke": the mark, not the line
+                name = _kaunsa_nishaan(world, name, on_it, str(one.get("dikhe") or ""), texts[n - 1])      # "3.84 ka nishaan chamke": the mark, not the line
                 card = world[name]["card"]["id"]
             if card == "naap.rekha" and act == "aana-jaana":       # what goes along a number line is the dot on it
                 name = next((k for k, x in world.items() if x["par"] == name and x["card"]["id"] == "naap.bindu"), name)
@@ -2345,12 +2385,16 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
         for e in moves:
             vastu.change(after, e["badlo"], e["maan"])
         for p in row["pal"]:
-            if p.get("likhna") and world[p["cheez"]]["card"]["id"] == "naap.rekha":      # a sign on a number line stands at the mark or the dot on it
+            if p.get("likhna") and world[p["cheez"]]["card"]["id"] == "naap.rekha" and (its := _rekha_par(after, p)):
+                p["likhna"], p["cheez"], p["rekha_par"] = its
+            elif p.get("likhna") and world[p["cheez"]]["card"]["id"] == "naap.rekha":      # a sign on a number line stands at the mark or the dot on it
                 p["cheez"] = next((k for kind in ("naap.nishan", "naap.bindu") for k, x in after.items() if x["par"] == p["cheez"] and x["card"]["id"] == kind
                                    and x["maan"].get("dikhe")), p["cheez"])
         def jagah(p):
             """On a line, its far end: its middle is where the point stands that the line is about, and a cross there crosses out that."""
             card = after[p["cheez"]]["card"]["id"]
+            if "rekha_par" in p:
+                return p["rekha_par"]
             side = next((k for t, k in (("Δx", "upar"), ("Δt", "aage")) if re.match(rf"\s*{t}\s+ke\s+saath", str(p.get("dekha") or ""))), "")
             tri = next((k for k, x in after.items() if side and x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") and _kiska(world, k) == p["cheez"]), "")
             ends = SIRE_PAR.search(str(p.get("dekha") or "")) if card == "naap.patti" or card in CHORDS and "shuru" in (after[p["cheez"]]["card"].get("jagah") or {}) else None      # "neeche-baayein sire par label: T₁"
@@ -2381,7 +2425,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             likhna = p.get("likhna") or []
             sign = next((s for s, k in (("✕ ", "kaato"), ("✓ ", "theek")) if any(q == k for q, _ in likhna)), "")
             if sign and any(k == "likho" for k, _ in likhna):      # "'4 s ki velocity' par ✕": the words are crossed, not the point they stand at
-                likhna = [(k, sign + w if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
+                likhna = [(k, sign + w.lstrip("✕✓ ") if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
             kahan_ = _kahan_likhe(after, p) if p.get("beech_me") is None else ""      # "t₁ ke baad ka hissa, label: ..." is of the part, not of the dot
             if kahan_ and likhna:
                 p["cheez"] = kahan_
@@ -2398,7 +2442,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                     mine.append({"chamke": p["cheez"] + (axis(p) or ": y axis"), "shabd": p["shabd"]})
                 likhna = kept_
             tab = us_pal(p["shabd"]) if any(k == "likho" for k, _ in likhna) else after
-            likhna = [(k, w) for k, w in likhna if not (k == "likho" and (_padha(after, p["cheez"], w) or any(_padha(tab, c, w) for c, x in tab.items() if x["maan"].get("dikhe") and (c == p["cheez"] or "=" in w))))]      # it says so already: "a = −1 m s⁻²" over an arrow that reads a = −1 m s⁻²
+            likhna = [(k, w) for k, w in likhna if not (k == "likho" and (_padha(after, p["cheez"], w) or any(_padha(tab, c, w) for c, x in tab.items() if x["maan"].get("dikhe") and (c == p["cheez"] or "=" in w or re.fullmatch(r"[A-Z][₀-₉'′]?", w.strip()) and x["par"] and x["par"] == tab[p["cheez"]]["par"]))))]      # it says so already: "a = −1 m s⁻²" over an arrow that reads a = −1 m s⁻²
             own = str(after[p["cheez"]]["maan"].get("naam") or "")
             there = {str(x["maan"].get(q)) for x in after.values() if x["card"]["id"] == "naap.tikona" and x["maan"].get("dikhe") for q in ("aage_naam", "upar_naam")}
             place = (axis(p) or jagah(p)) if any(k != "bada" for k, _ in likhna) else ""
