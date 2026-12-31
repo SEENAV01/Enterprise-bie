@@ -130,13 +130,40 @@ def vision_part(path, width: int = 1280) -> dict:
     return {"type": "image", "media_type": "image/jpeg", "data": base64.b64encode(buffer.getvalue()).decode("ascii")}
 
 
-def read_bytes(source: str, name: str, limit: int = 40 * 1024 * 1024) -> bytes:
+PICHHE = "pichhe.json"            # a run that made one thing of another run anew names that run here: whatever it does not hold itself is read there
+_PICHHE: dict = {}
+
+
+def _yahin(source: str, name: str, limit: int) -> bytes:
     if source.startswith("https://"):
         import urllib.request
         url = source.rstrip("/") + "/" + name
         with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": "bie-studio/1"}), timeout=120) as r:
             return r.read(limit)
     return (Path(source) / name).read_bytes()
+
+
+def pichhe(source: str) -> str:
+    """The run beside this one that it goes on from (``PICHHE``: {"run": its folder's name}), or ""."""
+    if source not in _PICHHE:
+        try:
+            run = str(json.loads(_yahin(source, PICHHE, 10_000).decode("utf-8")).get("run") or "")
+        except Exception:                            # nearly every run holds all of its own
+            run = ""
+        base, _, own = source.rstrip("/").rpartition("/")
+        _PICHHE[source] = f"{base}/{run}" if base and re.fullmatch(r"[A-Za-z0-9_-]{1,120}", run) and run != own else ""
+    return _PICHHE[source]
+
+
+def read_bytes(source: str, name: str, limit: int = 40 * 1024 * 1024, door: int = 3) -> bytes:
+    """A file of a run; where the run does not hold it, of the run it goes on from (at most ``door`` back)."""
+    import urllib.error
+    try:
+        return _yahin(source, name, limit)
+    except (FileNotFoundError, urllib.error.HTTPError) as exc:
+        if getattr(exc, "code", 404) != 404 or door < 1 or name == PICHHE or not (back := pichhe(source)):
+            raise
+        return read_bytes(back, name, limit, door - 1)
 
 
 def read_json(source: str, name: str) -> dict:

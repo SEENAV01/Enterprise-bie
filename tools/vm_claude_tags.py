@@ -14,6 +14,9 @@ storyboard (``tools/chhaya_board.py``).
 With ``khel`` among ``videos`` ("h2-4,khel", or "h2-4,khel,k23" for one teaching point) the games in which the world answers are
 written and made after the form (``tools/vm_claude_parchi.py``).
 
+With ``kyun`` among ``videos`` ("h11-7-2,kyun", with ``chhaya``) only the notes' answers of a form that stands are taken further: a layer
+under every KYUN and a second reader of every sentence (``gehra_kaam``); the rest is read from the run it goes on from (``pichhe.json``).
+
 With ``chhaya`` (an earlier run of this stage) nothing is written anew: BIE's checks of today read that filling and the writer
 mends only what they name (``pichhla``, ``SUDHAAR``).
 
@@ -50,9 +53,10 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
+GEHRA_EK_BAAR = 60                         # so many sentences of the notes one reader judges at a sitting
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -470,10 +474,38 @@ def kahan(problem: str, films: list) -> str:
     return f"{patra.naam(m.group(1))} {m.group(2)}" if m and m.group(1) in films else problem
 
 
-def pichhla(base: str, work: Path, films: list, read) -> list:
+def _saaf(line: str) -> str:
+    return " ".join(re.findall(r"\w+", str(line).lower()))
+
+
+def naye_ank(old: list, new: list) -> tuple:
+    """({an old line's number: the number of the same line now}, {an old line that was changed: the first line in its place}). A script in which one line was made two must not cost the film the
+    thinking of the thirty lines after it (31 December 2026: "greater redox potential" said both ways)."""
+    import difflib
+    wahi, badli = {}, {}
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [_saaf(x) for x in old], [_saaf(x) for x in new], autojunk=False).get_opcodes():
+        for i in range(a, b):
+            if op == "equal":
+                wahi[i + 1] = c + i - a + 1
+            else:
+                badli[i + 1] = min(c + i - a, d - 1) + 1 if d > c else min(c, len(new) - 1) + 1
+    return wahi, badli
+
+
+def sarkao(tags: dict, thought: dict, old: list, new: list) -> tuple:
+    """(tags, thought) of a film whose script has changed, laid on the lines as they are now: each line that stands keeps its row under its new number, a changed line has none and is asked for."""
+    wahi, badli = naye_ank(old, new)
+    rows = lambda some: [dict(r, n=wahi[r["n"]]) for r in some or [] if isinstance(r, dict) and r.get("n") in wahi]
+    line = lambda x: dict(x, n=wahi.get(x["n"], badli.get(x["n"], x["n"]))) if isinstance(x, dict) and isinstance(x.get("n"), int) else x
+    points = [{k: [line(x) for x in v] if k in ("kyun", "galat") and isinstance(v, list) else v for k, v in b.items()} for b in thought.get("baatein") or []]
+    return dict(tags, lines=rows(tags.get("lines"))), dict(thought, lines=rows(thought.get("lines")), **({"baatein": points} if thought.get("baatein") is not None else {}))
+
+
+def pichhla(base: str, work: Path, films: list, read, texts: dict | None = None) -> list:
     """An earlier filling put back as the files its writer writes (kosh.json, film-, soch-), so that only what a newer check
     finds is written again. Returns the films it held. A chapter's form is hours of writing; a better check must not cost
-    them twice (27 December 2026)."""
+    them twice (27 December 2026). ``texts``: each film's lines as the script has them now; where they are other lines than
+    the filling was written for, only those are asked for (``sarkao``)."""
     from bie.brain import patra
 
     def maybe(name):
@@ -490,6 +522,9 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
         tags, thought = ((bundle.get("films") or {}).get(film) or {}).get("tags") or maybe(f"tags-{film}.json"), (soch.get("films") or {}).get(film)      # a run that stopped before its bundle was written still left each film's tags (ph28, 28 December 2026)
         if not tags or not thought:
             continue
+        old = [str((x.get("roman") if isinstance(x, dict) else x) or "") for x in ((bundle.get("films") or {}).get(film) or {}).get("lines") or []]
+        if old and (texts or {}).get(film) and [_saaf(x) for x in old] != [_saaf(x) for x in texts[film]]:
+            tags, thought = sarkao(tags, thought, old, texts[film])
         held.append(film)
         if not kosh:
             kosh = {"schema": "bie.chhaya-kosh/1", "heading": tags.get("heading") or "",
@@ -523,6 +558,66 @@ def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> di
         have["english"].update(got["english"])
     if have["bolo"] or have["english"]:
         (work / "shabd.json").write_text(json.dumps({"schema": "bie.shabd-heading/1", **have}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, **({"baaki": bad[:40]} if bad else {})}
+
+
+def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: str, sawaal: list) -> dict:
+    """The deeper layer under every KYUN of the notes, and a second reader's judgement of every sentence of theirs (``bie/brain/kyun_gehra.py``). What an earlier run was told of a
+    sentence that still stands is kept. Puts it into each film's thought ("gehra") and writes gehra.json, the whole account; returns what the summary says of it."""
+    from bie.brain import kyun_gehra as kg
+    cards = kg.rows(thought, texts)
+    kept = kg.abhi(cards, {k: v for t in thought.values() for k, v in (t.get("gehra") or {}).items()})
+    left, known = [r for r in cards if r["id"] not in kept], "\n".join([book, *[x for t in texts.values() for x in t]])
+    out = {"cards": len(cards), "kyun": sum(r["kism"] == "kyun" for r in cards), "kept": len(kept), "calls": 0}
+    if not left:
+        return out
+    entries, sitting, bad = {}, "", []
+
+    def likhwao(task: str, name: str, parkho, phir: str = "", sit: str = "", hold=()) -> tuple:
+        """One thing asked and read; what code finds in it is sent back once."""
+        (work / name).unlink(missing_ok=True)
+        got = None
+        for _ in range(2 if phir else 1):
+            sit, _u = ask(task, sit, hold)
+            out["calls"] += 1
+            got = parkho(read_json(work / name, name)[0])
+            if not got[-1]:
+                break
+            task = phir.format(work=work, problems="\n".join(f"- {b}" for b in got[-1][:80]))
+        return got, sit
+    mine = [r for r in left if r["kism"] == "kyun"]
+    if mine:
+        (entries, bad), sitting = likhwao(kg.poochho(left, title, work, book, sawaal), "gehra.json", lambda got: kg.parkho(got, mine, known), kg.PHIR)
+    to_read = [r for r in left if r["kism"] != "kyun" or r["id"] in entries]
+    chhupa = [work / n for n in ("gehra.json", "gehra-sudhaar.json", *[p.name for p in work.glob("soch*.json")], *[p.name for p in work.glob("film-*")])]      # he does not see how it was thought
+
+    def padhwao(rows: list) -> dict:
+        said: dict = {}
+        for i in range(0, len(rows), GEHRA_EK_BAAR):
+            some = rows[i:i + GEHRA_EK_BAAR]
+            (got, miss), _s = likhwao(kg.jaanch_poochho(some, {**entries, **naya}, title, work, book), "gehra-jaanch.json", lambda g, some=some: kg.jaanch_parkho(g, some), kg.PHIR.replace("gehra.json", "gehra-jaanch.json"), "", chhupa)
+            said.update(got)
+            bad.extend(miss)
+        return said
+    naya: dict = {}
+    faisle = padhwao(to_read)
+    pehla = dict(faisle)
+    sent, rakha = [r for r in to_read if (faisle.get(r["id"]) or {}).get("faisla") in ("kachcha", "galat")], {}
+    if sent:
+        (naya, rakha, more), sitting = likhwao(kg.sudhaar_poochho(sent, entries, faisle, title, work), "gehra-sudhaar.json", lambda got: kg.sudhaar_parkho(got, sent, entries, known), kg.PHIR.replace("gehra.json", "gehra-sudhaar.json"), sitting)
+        bad += more
+        faisle.update(padhwao([r for r in sent if r["id"] in naya]))
+    entries.update(naya)
+    chhoda = {i: v for i, v in faisle.items() if v["faisla"] != "sahi"}      # still two minds: its deeper layer stays out, and the sentence is named here
+    for r in to_read:
+        if r["id"] not in entries and (faisle.get(r["id"]) or {}).get("faisla") == "sahi":
+            entries[r["id"]] = {}
+    keep = {**kept, **kg.rakho(left, entries, faisle, chhoda)}
+    for film, t in thought.items():
+        t["gehra"] = {r["id"]: keep[r["id"]] for r in cards if r["film"] == film and r["id"] in keep}
+    first = [v["faisla"] for v in pehla.values()]
+    out |= {"gehre": sum(bool(v.get("aur")) for v in keep.values()), "pehli_nazar": {f: first.count(f) for f in kg.FAISLA}, "badle": len(naya), "vivaad": [{"id": i, **v, **({"jawab": rakha[i]} if i in rakha else {})} for i, v in chhoda.items()]}
+    (work / "gehra.json").write_text(kg.dump({"schema": kg.SCHEMA, "heading": title, "films": {f: t["gehra"] for f, t in thought.items()}, "pehli_nazar": {i: v for i, v in pehla.items() if v["faisla"] != "sahi"}, "rakha": rakha, "ginti": out}), encoding="utf-8")
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
@@ -608,7 +703,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         script = vm_studio.read_json(args.from_run, "script.json")
         wanted = [w.strip() for w in str(args.videos or "").split(",") if w.strip()]
         khel, only = "khel" in wanted, [w for w in wanted if re.fullmatch(r"k\d+[a-z]?", w)]      # the games too; of these points alone
-        wanted = [w for w in wanted if w != "khel" and w not in only]
+        bas_kyun = "kyun" in wanted                      # of a form that stands: its notes' answers alone (a layer under each, and a second reader), nothing else is asked
+        wanted = [w for w in wanted if w not in ("khel", "kyun") and w not in only]
+        if bas_kyun and not getattr(args, "chhaya", ""):
+            raise SystemExit("kyun: name the run whose form stands (chhaya)")
         questions = studio_script.film_questions(script, chapter, naksha, wanted=wanted)["questions"]
         if not questions:
             raise SystemExit(f"videos: {args.videos!r} names no film of this script")
@@ -683,13 +781,13 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             return [f"{patra.naam(f)} line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why if not w.startswith(soch_karo.RUKA)]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again
-            back = pichhla(args.chhaya, work, films, vm_studio.read_json)
+            back = pichhla(args.chhaya, work, films, vm_studio.read_json, texts)
             if back != films:
                 raise SystemExit(f"chhaya: that run holds no filling of {', '.join(f for f in films if f not in back)}")
             problems = jaancho()
             achha = {} if problems else {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
-            first = 0 if problems or not khel and banao() else MAX_ROUNDS + 1      # asked for the games of a right form: straight to them
+            first = 0 if problems or not (khel or bas_kyun) and banao() else MAX_ROUNDS + 1      # asked for the games of a right form, or its notes' answers: straight to them
         for round_no in range(first, MAX_ROUNDS + 1):
             if round_no and not problems:                 # the form is right; what code could not draw from it is told once
                 task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
@@ -762,8 +860,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
                        lines=n_all, films=films)
         if thought and not problems:
-            def ask(words: str, sitting: str) -> tuple:
-                cmd = command(words, work, binary=binary, env=env, session=sitting, hold=hold, model=model, effort=effort)
+            def ask(words: str, sitting: str, aur_hold=()) -> tuple:
+                cmd = command(words, work, binary=binary, env=env, session=sitting, hold=[*hold, *aur_hold], model=model, effort=effort)
                 try:
                     result = vm_claude.call_writer(cmd, env, run)
                 except vm_claude.Limit as stop:
@@ -781,11 +879,21 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only, kept=kept,
                                                      script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
         if thought and not problems:
+            try:                                          # the notes' answers: a layer under every KYUN, and a second reader of every sentence (31 December 2026)
+                gehre = [f"- ({q.get('ask')}, depth {q.get('depth')}, {q.get('basis')}) {q.get('question')} -> {q.get('answer')}" for i in taught for q in (items[i].get("teacher_understanding") or []) if q.get("ask") in ("why", "how") or (q.get("depth") or 0) > 1]
+                summary["gehra"] = gehra_kaam(ask, work, fill["title"], thought, texts, fill["book"], gehre[:90])
+                soch_file = read_json(work / "soch.json", "soch.json")[0] or {}
+                (work / "soch.json").write_text(json.dumps({**soch_file, "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
+                if bas_kyun:                                # its slips, words, orders and pictures are read from the run it goes on from
+                    (out / vm_studio.PICHHE).write_text(json.dumps({"schema": "bie.pichhe/1", "run": args.chhaya.rstrip("/").rsplit("/", 1)[-1]}), encoding="utf-8")
+            except (Exception, SystemExit) as exc:       # the plan's limit too: the notes stand as they were
+                summary["gehra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        if thought and not problems and not bas_kyun:
             try:                                          # what the voice and the subtitles of these films want: asked here once for the heading, so that no film asks for it again (31 December 2026)
                 summary["shabd"] = shabd_kaam(ask, work, fill["title"], questions, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
             except (Exception, SystemExit) as exc:       # the plan's limit too: the form stands, and the films' maker is asked then, as before
                 summary["shabd"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-        if thought and not problems and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
+        if thought and not problems and not bas_kyun and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
                                                 (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {}, args.from_run or getattr(args, "chhaya", "") or "")

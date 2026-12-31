@@ -373,7 +373,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     condition, its boxes, its reason and the wrong thought it clears are already there (NIYAM TG-10)."""
     if not drishya:
         raise PannaError("no picture to read with: give the film's moments")
-    texts = [t for b in baatein for t in [b.get("shart") or "", *[x["kya"] for x in b.get("notes") or []], *[x["baat"] for x in b.get("kyun") or []], *[y for x in b.get("galat") or [] for y in (x["soch"], x["sach"])]] if t]
+    texts = [t for b in baatein for t in [b.get("shart") or "", *[x["kya"] for x in b.get("notes") or []], *[y for x in b.get("kyun") or [] for y in (x["baat"], (x.get("aur") or {}).get("a") or "")], *[y for x in b.get("galat") or [] for y in (x["soch"], x["sach"])]] if t]
     idf, now, rows = tol([t for d in drishya for t in d["lines"]] + texts), drishya[0]["id"], []
 
     def its(n):
@@ -400,7 +400,11 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
             table, steps, after = x["khaana"] == "table" and "|" in x["kya"], *kadmon(x["kya"])
             add("table" if table else "kadam" if len(steps) > 2 else "card", x["khaana"], [x["kya"]] if table else steps if len(steps) > 2 else tukde(x["kya"]), **({"baad": after} if after and len(steps) > 2 and not table else {}), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
         for x in b.get("kyun") or []:
-            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"])
+            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"], **({"q": x["q"]} if x.get("q") else {}))
+            aur = x.get("aur") or {}
+            if aur.get("q") and aur.get("a"):                        # one layer under it (kyun_gehra), closed until it is asked for; read with the moment its words belong to, else with the reason's own
+                got = chuno(tukde(aur["a"]), drishya, now, idf, b["point"], sikhaya=sikhaya)
+                rows[-1]["aur"] = {"q": aur["q"], "lines": [{**{k: v for k, v in g.items() if k not in ("chal", "aaram")}, "kyun": "usi baat ki line" if g["kyun"] in ("pichhla", "chhota") else g["kyun"]} for g in got]}
         for x in b.get("galat") or []:
             add("galat", "Yahan log atakte hain", [x["soch"], *tukde(x["sach"])], n=x.get("n"), point=b["point"], line=x.get("n"))
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
@@ -412,7 +416,9 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
     ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
     from . import ghatna_film as gf, ghatna_kahani as gkh
-    baatein = ((soch.get("films") or {}).get(film_id) or {}).get("baatein") or []
+    from .kyun_gehra import lagao
+    mine = (soch.get("films") or {}).get(film_id) or {}
+    baatein = lagao(mine.get("baatein") or [], mine.get("gehra"), film_id)
     if not any(b.get("notes") for b in baatein):
         raise PannaError("the form of this film's lines holds no notes")
     chains, n, order, pics, hisse, data = {}, 0, {}, {}, {}, {}
@@ -447,7 +453,7 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     asked = next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), "")
     asked = re.split(r"[:;]\s+", asked)[-1].strip()                  # "Stop, think first: who fills this place?": what is asked is the page's own question
     p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=asked[:1].upper() + asked[1:] or heading))
-    said = {"vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
+    said = {"kyun": [sum(r["kism"] == "kyun" for r in p["rows"]), sum(bool(r.get("aur")) for r in p["rows"])], "vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
     return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note), said
 
 
@@ -467,7 +473,7 @@ def problems(p: dict, script: list = ()) -> list:
     known = {d["id"]: d for d in p["drishya"]}
     for i, r in enumerate(p["rows"], 1):
         w = f"{i} ({r['naam'][:28]})"
-        for q in r["lines"]:
+        for q in [*r["lines"], *(r.get("aur") or {}).get("lines", ())]:
             if q["drishya"] not in known:
                 out.append(f"{w}: no picture for {q['text'][:50]!r}")
                 continue
