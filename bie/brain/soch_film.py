@@ -787,9 +787,11 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             x.update(x=seat["hat_x"], y=round(seat["hat_y"] / vastu.HIGH * 100, 2), maan=dict(x["maan"], **{k: v for k, v in seat.items() if k in THAUR}))
     now = {naam: dict(seat) for naam, seat in own.items()}
     beside = [kataar(base["cheezein"], set(sab[i]), har[i] if i < len(har) else ()) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
+    rooms: dict = {}
     for i, (one, spec) in enumerate(zip(beside, specs)):     # its lanes ran out of the picture (2.4h line 19): it stands farther left while they do
         for naam in [k for k, v in one.items() if DAAYEIN in v]:
             room = one.pop(naam)
+            rooms[naam] = {k: max(v, rooms.get(naam, {}).get(k, 0)) for k, v in room.items()}
             if naam in spec:
                 spec[naam]["hat_x"], spec[naam]["size"] = samao(spec[naam]["hat_x"], float(spec[naam].get("size") or 1), room)
     for naam in [x["naam"] for x in cheezein if tasveer == JAGAH and x.get("card") == "naap.rekha" and not x.get("par")]:      # a line in its real place stands still through the whole film: with it the building would grow and go out of the frame (2.4g line 36)
@@ -798,6 +800,8 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             still = {**min(there, key=lambda q: float(q.get("size") or 1)), "hat_x": min(q["hat_x"] for q in there), "hat_y": max(q["hat_y"] for q in there)}
             if khadi(next(x for x in cheezein if x["naam"] == naam)):
                 still.update(ZAMEEN_PAR)
+                if naam in rooms:                            # all that ever stands beside it has room in the picture
+                    still["hat_x"], still["size"] = samao(still["hat_x"], still["size"], rooms[naam])
             for q in there:
                 q.update(still)
             own[naam] = {**own[naam], **still}

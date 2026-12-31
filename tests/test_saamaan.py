@@ -364,6 +364,31 @@ class WordsOfASheet(unittest.TestCase):
         self.assertFalse([w for w in left.get(1, []) if "leaves the picture" in w], left)
 
 
+class WhereAWordStands(unittest.TestCase):
+    """A word that the form gives to a number line stands at the place it says (2.4 g line 3: "origin" was read at 25 m, beside the roof's mark)."""
+    TOP = {"naam": "Naala", "card": "naap.nishan", "par": "y ki lambi line", "maan": {"maan": 0, "naam": "N"}}
+
+    def words(self, *pals, things=None, line="Yahan zero hai aur upar plus"):
+        got, left, _ = film([(line, pal("Yahan", "A (chhat)"), *pals)], things or [FIELD, LINE, MARK, BALL], Gend="ball")
+        return {e["likho"]: e["par"] for e in got["1"] if e.get("likho")}, left, got["1"]
+
+    def test_at_its_nought_and_at_its_end(self):
+        words, _, _ = self.words(pal("zero", "y ki lambi line", "dikhna", "neeche 0 ka nishaan, label: shuruaat"), pal("upar", "y ki lambi line", "chamakna", "line ki upar wali nok chamke, label: + taraf"))
+        self.assertEqual(words, {"shuruaat": "y ki lambi line: 0", "+ taraf": "y ki lambi line: daayan sira"})
+
+    def test_at_the_mark_that_stands_at_that_number(self):
+        words, _, _ = self.words(pal("zero", "y ki lambi line", "chamakna", "25 ka nishaan chamke, label: chhat"))
+        self.assertEqual(words, {"chhat": "A (chhat)"})
+        _, _, got = self.words(pal("zero", "y ki lambi line", "dikhna", "zameen par 0 ka nishaan"), things=[FIELD, LINE, MARK, BALL, self.TOP])
+        self.assertFalse([e for e in got if e.get("badlo") == "Naala" and e["maan"].get("dikhe")], "the mark N is not brought in before its name is said")
+
+    def test_its_own_name_is_not_written_twice_and_a_cross_is_one(self):
+        words, _, _ = self.words(pal("upar", "y ki lambi line", "chamakna", "poori lambi line chamke, label: y (m)"))
+        self.assertEqual(words, {})
+        words, _, _ = self.words(pal("upar", "y ki lambi line", "chamakna", "line par label: ✕ 30 m nahi"))
+        self.assertEqual(list(words), ["✕ 30 m nahi"])
+
+
 class TheTokens(unittest.TestCase):
     def test_a_sitting_in_two_parts_is_counted_whole(self):
         import vm_claude

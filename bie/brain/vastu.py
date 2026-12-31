@@ -953,8 +953,8 @@ def crowded(world: dict, paas: float = 0.0) -> list:
 
 
 def kiska_naam(world: dict, k: str) -> int:
-    """How many other dots the words of the dot ``k`` stand on: a name that lies on another dot is read as that one's ("coming down" over the dot of the way up, 2.4 g)."""
-    all_ = [b for b in boxes(world) if world[b[0]]["card"]["id"] == "naap.bindu"]
+    """How many other things of its own kind the words of ``k`` stand on: a name that lies on another dot is read as that one's ("coming down" over the dot of the way up, 2.4 g)."""
+    all_ = [b for b in boxes(world) if world[b[0]]["card"]["id"] == world[k]["card"]["id"]]
     mine, others = [b for b in all_ if b[0] == k and b[1]], [b for b in all_ if b[0] != k and not b[1]]
     return sum(any(min(a[4], b[4]) - max(a[2], b[2]) > 0.2 and min(a[5], b[5]) - max(a[3], b[3]) > 0.2 for a in mine) for b in others)
 
