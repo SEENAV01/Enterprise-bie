@@ -153,6 +153,12 @@ def build(spec_path: Path) -> dict:
             except (KeyError, OSError, ValueError) as exc:
                 stage_problems.append(f"{shot['id']}: the manch stage could not be made: {type(exc).__name__}: {exc}")
 
+    # a measuring line's real place behind it, and the thing itself on it (bie/brain/zameen.py): from the manch's own pictures
+    from bie.brain import zameen
+    peeche, no_place = zameen.hisse(film, manch_pictures)
+    if no_place:                                       # its line stands on the plain ground then, as before
+        zameen.bina(film, peeche)
+
     # 2 · cut parts: kept cuts first, then the film's own placement cut once and kept
     layers, plates, cut = {}, {}, {"wanted": 0, "cut": 0, "problems": []}
 
@@ -268,6 +274,8 @@ def build(spec_path: Path) -> dict:
                                    tint=studio.subject_tint(spec.get("subject") or ""), parts=layers, steps=stepped,
                                    english=english, sounds=vm_studio.film_sounds(), depths=depths, voices=voices,
                                    clips=clips, formulas=rendered, stages=stages)
+    if peeche:
+        data["hisse"] = {**(data.get("hisse") or {}), **peeche}
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
@@ -279,6 +287,7 @@ def build(spec_path: Path) -> dict:
               "problems": studio_film.problems(_with_english(film, english), question),
               "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems + stage_problems,
               "missing": studio_film.missing_pictures(film, images) + studio_film.missing_stages(film, stages), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
+              **({"jagah_peeche": {"bane": sorted(peeche), "nahi": no_place}} if peeche or no_place else {}),
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
               # a chain's world and a thing on its way, looked at from their own clocks with the sound off (``ghatna_kahani.teen_pal``, ``patri.jaanch``): what a line tells and the eye would not see, and an answer seen before its question

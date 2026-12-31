@@ -276,7 +276,7 @@ const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},ra
 // molecule actors from BIE's kit (bie/brain/molecule_kit.json), reacts (inputs fly in, products come out and stay), cycles
 // (a wheel of stations, like the Calvin cycle, that takes and gives molecules as it turns), a spin effect, and shots that
 // zoom through into the next picture instead of cutting. The voice goes through BIEVoice (data: URI, then Web Audio).
-const F=/*__FILM__*/null;const NS='http://www.w3.org/2000/svg';const $=id=>document.getElementById(id);
+const F=/*__FILM__*/null;window.HISSE=(F&&F.hisse)||{};const NS='http://www.w3.org/2000/svg';const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let si=0,ki=0,playing=false,timer=null,token=0;const KIT=F.kit||{elements:{},molecules:{}};
 const COL={gold:['#fff3c4','#e8b948','#7a5a12'],green:['#eaffd8','#7fc45a','#2c5a1c'],blue:['#e2f6ff','#5fb8e6','#17506e'],
