@@ -79,6 +79,31 @@ def hisse(model: dict, cheez: str) -> list:
     return out
 
 
+def rang(model: dict, cheez: str) -> list:
+    """A motion's stretches in the colours in which the game draws them: [[from, to, colour]], for the film too (one colour is one stretch of time, on the road and on the graph). Two at the least and no more than there are colours;
+    else [], and the thing keeps its own one colour (a curve given by its points has no stretches)."""
+    try:
+        parts = [(a, b, k) for a, b, k, _ in hisse(model, cheez)]
+    except RekhaError:                                               # a velocity that jumps cannot be drawn with a finger, and can be coloured
+        parts = []
+        for a, b, poly, _ in gati.tukde(model, cheez):
+            v = gati._der(poly)
+            kind = "ruka" if not any(v) else str([float(x) for x in v]) if len(v) < 3 else "tedha"
+            if parts and parts[-1][2] == kind != "tedha":
+                parts[-1] = (parts[-1][0], b, kind)
+            else:
+                parts.append((a, b, kind))
+        if any(k == "tedha" for _, _, k in parts):
+            return []
+    if len(parts) > len(RANG):                                       # a walk to the shop and back: its few steps of starting and stopping are no stretches of their own
+        try:
+            first = gati.tukde(model, cheez)[0][0]
+            parts = [(first + a, first + b, k) for a, b, k in dhaancha_x(model, cheez)["hisse"]]
+        except RekhaError:
+            return []
+    return [[round(float(a), 4), round(float(b), 4), RANG[i]] for i, (a, b, _) in enumerate(parts)] if 2 <= len(parts) <= len(RANG) else []
+
+
 def _har(poly_of, points) -> list:
     return [poly_of(t) for t in points]
 

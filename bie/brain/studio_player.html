@@ -1522,6 +1522,8 @@ function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.im
   for(let m=0;m<=span*.95;m+=step){X.beginPath();X.moveTo(sc-6,Y(m));X.lineTo(sc+6,Y(m));X.stroke();if(m%(step*2)===0){X.fillStyle='rgba(15,16,20,.85)';X.fillText(m+' m',sc+10,Y(m));}}
   X.restore();
   const ln=MS.k|0;(st.movers||[]).forEach((m,i)=>{const col=col0+i*70,im2=MS.img[m.id],x=msX(m.id,t),v=msV(m.id,t),size=Math.max(22,m.length_m*ppm);
+    if(m.hisse){let mur=0,dir=0;X.save();X.lineCap='round';for(const [a,b,c] of msHisse(m,MS.span[0],Math.max(MS.span[0],t))){const y0=msX(m.id,a),y1=msX(m.id,b),d=Math.sign(y1-y0);if(d&&dir&&d!==dir)mur++;if(d)dir=d;const px=col-size*.75-14-mur*15;
+      for(const [w,q] of [[13,'rgba(255,255,255,.9)'],[8,c]]){X.strokeStyle=q;X.lineWidth=w;X.beginPath();X.moveTo(px,Y(y0));X.lineTo(px,Y(y1));X.stroke();}}X.restore();}
     X.fillStyle=m.colour;for(let j=1;j<=14;j++){const tt=t-j*.18;if(tt<MS.span[0])break;X.globalAlpha=.32*(1-j/15);X.beginPath();X.arc(col,Y(msX(m.id,tt)),size*.22,0,7);X.fill();}X.globalAlpha=1;
     if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
     if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
@@ -1558,6 +1560,15 @@ function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth
     X.fillStyle='rgba(15,16,20,.78)';const tw=X.measureText(m.tags[k]).width+12;msRR(X,x-tw/2,y-h-30,tw,22,6);X.fill();X.fillStyle='#fff';X.fillText(m.tags[k],x,y-h-12);
     X.strokeStyle='rgba(15,16,20,.78)';X.lineWidth=2;X.beginPath();X.moveTo(x,y-h-8);X.lineTo(x,y-h+2);X.stroke();}}
   return {x0:x1-w,x1,top:y-h,y,front:xf};}
+// ONE COLOUR IS ONE STRETCH OF TIME (NIYAM TG-122, from the game in which the child draws the graph; in the film since TG-125): a thing alone on the stage whose motion has stretches
+// (it speeds up, goes on, slows down) leaves its way on the road in each stretch's colour, and its graph has the same colours.
+function msRang(m,t){const H=m.hisse;if(!H)return m.colour;for(const h of H)if(t<h[1]-1e-9)return h[2];return H[H.length-1][2];}
+function msHisse(m,t0,t1){return m.hisse?m.hisse.filter(h=>h[1]>t0+1e-9&&h[0]<t1-1e-9).map(h=>[Math.max(h[0],t0),Math.min(h[1],t1),h[2]]):[[t0,t1,m.colour]];}
+function msRaah(X,cam,t){if((MS.st.marks||{}).number_line)return;for(const m of MS.st.movers||[]){if(!m.hisse)continue;const y0=msLane(m.lane)+16,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;let mur=0,dir=0;X.save();X.lineCap='round';
+    for(const [a,b,col] of msHisse(m,MS.span[0],Math.max(MS.span[0],t))){const x0=msX(m.id,a),x1=msX(m.id,b),d=Math.sign(x1-x0);if(d&&dir&&d!==dir)mur++;if(d)dir=d;const y=y0+mur*15;   // on its way back it goes beside its way there
+      if(Math.abs(x1-x0)*MSW/cam.w<2){X.fillStyle=col;X.strokeStyle='#fff';X.lineWidth=3;X.beginPath();X.arc(sx(x0),y,9,0,7);X.fill();X.stroke();continue;}
+      for(const [w,c] of [[15,'rgba(255,255,255,.9)'],[10,col]]){X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.moveTo(sx(x0),y);X.lineTo(sx(x1),y);X.stroke();}}
+    X.restore();}}
 function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;const y=(+NL.y||.78)*MSH,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;X.save();X.fillStyle='rgba(255,255,255,.82)';X.fillRect(0,y-4,MSW,40);
   X.strokeStyle='#17181c';X.lineWidth=3;X.beginPath();X.moveTo(0,y);X.lineTo(MSW,y);X.stroke();X.font='700 16px Figtree, system-ui';X.fillStyle='#17181c';X.textAlign='center';X.textBaseline='alphabetic';
   // a step whose labels never run into each other: 2.1d's 700 m look wrote "+460 m+480 m..." over itself (job ph13d)
@@ -1631,10 +1642,10 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   for(let v=Math.ceil(t0/nice(T))*nice(T);v<=t1+1e-9;v+=nice(T)){const [px]=P(v,lo);X.fillRect(px-.5,oy,1,5);X.textAlign='center';X.fillText(+v.toFixed(2)+'',px,oy+15*fs);}
   for(let v=Math.ceil(lo/nice(hi-lo))*nice(hi-lo);v<=hi+1e-9;v+=nice(hi-lo)){const [,py]=P(t0,v);X.fillRect(ox-5,py-.5,5,1);X.textAlign='right';X.fillText(+v.toFixed(2)+'',ox-7,py+4);}
   X.textAlign='left';let lx=ox+8;
-  for(const m of MS.st.movers||[]){if(looped){X.strokeStyle=m.colour;X.globalAlpha=.25;X.lineWidth=3;X.beginPath();for(let i=0;i<=80;i++){const tt=t0+T*i/80,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();X.globalAlpha=1;}
-    X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((now-t0)/T*80));
-    for(let i=0;i<=n;i++){const tt=t0+(now-t0)*i/n,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
-    const [px,py]=P(now,f(m.id,now));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
+  const kheencho=(m,a,b,close)=>{const n=Math.max(2,Math.ceil((b-a)/T*80)),e=Math.min(1e-4,(b-a)/4);X.beginPath();for(let i=0;i<=n;i++){const [px,py]=P(a+(b-a)*i/n,f(m.id,a+e+(b-a-2*e)*i/n));i?X.lineTo(px,py):X.moveTo(px,py);}if(close){const z=P(b,0),o=P(a,0);X.lineTo(z[0],z[1]);X.lineTo(o[0],o[1]);X.closePath();X.fill();}else X.stroke();};
+  for(const m of MS.st.movers||[]){X.lineJoin='round';if(looped)for(const [a,b,col] of msHisse(m,t0,t1)){X.strokeStyle=col;X.globalAlpha=.25;X.lineWidth=3;kheencho(m,a,b);X.globalAlpha=1;}
+    for(const [a,b,col] of now>t0+1e-9?msHisse(m,t0,now):[]){if(vt&&m.hisse){X.fillStyle=col;X.globalAlpha=.26;kheencho(m,a,b,1);X.globalAlpha=1;}X.strokeStyle=col;X.lineWidth=m.hisse?4.5:3.5;kheencho(m,a,b);}
+    const [px,py]=P(now,f(m.id,now));X.fillStyle=msRang(m,now);X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=msRang(m,now);X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
     X.font=`700 ${13*fs|0}px Figtree, system-ui`;X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+(big?66:58));lx+=X.measureText(m.naam).width+18;}
   // the facts' geometry stays inside the plot (a tangent at t = 0 ran out of the box and its words with it: job ph15's
   // model, Claude's preview of 2.1d)
@@ -1692,7 +1703,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('w
         X.fillStyle=gr;X.fillRect(0,0,MSW,Math.ceil(yTop)+1);}
       for(let y=yBot-1;y<MSH;y+=hb*.4-1)tiles(bl,x=>X.drawImage(bl.c,0,Math.round(bl.c.height*.6),bl.c.width,Math.round(bl.c.height*.4),x,y,Math.ceil(tw)+1,hb*.4));}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
-  MS.dxAt=null;msClicks(X,cam,t);
+  msRaah(X,cam,t);MS.dxAt=null;msClicks(X,cam,t);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
   msLine(X,cam);msGap(X,cam,boxes,t);msMarkers(X,cam);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides

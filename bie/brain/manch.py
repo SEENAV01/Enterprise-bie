@@ -480,6 +480,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     its ground and put together to the model's own length, each mover's motion as polynomial pieces from the gati model,
     and the camera, the watcher's views, the cards and the marks as the scene gives them (each keyed to its line)."""
     from PIL import Image
+    from . import rekha_khel
     from .saancha import gati
     model = model or gati.lao(scene["gati"])
     movers = scene.get("movers") or []
@@ -522,7 +523,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
                     **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
                     **({"faces": "left"} if m.get("faces") == "left" else {}),
-                    **({"anumaan": True} if m.get("anumaan") else {})})
+                    **({"anumaan": True} if m.get("anumaan") else {}),
+                    **({"hisse": own} if len(movers) == 1 and (own := rekha_khel.rang(model, m["cheez"])) else {})})      # one thing alone: each stretch of its motion has a colour, on its way and on its graph
     # two trains side by side both read: the far lane at least so far above the near one that 60 % of the far mover shows
     # over the near one where they overlap (its height, at the plate's own metres across)
     span_m = PLATE_SPAN_M.get(str(scene.get("plate") or "").replace("plate-", ""))
