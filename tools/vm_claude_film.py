@@ -1235,14 +1235,17 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
     return target
 
 
-def chain_lines(source: str, shadow: dict, question: dict, work: Path) -> tuple:
+def chain_lines(source: str, shadow: dict, question: dict, work: Path, course: str = "") -> tuple:
     """(the chhaya with the lines of each chain of this run that has its game moved to that game's own world, what the summary says of it). ``source``: the chhaya's run,
-    one of the stage ``tasveer`` when its chains are played on pictures of their own. The plan goes to ``work/dhaara.json``, the games' pictures to ``work/pictures``."""
+    one of the stage ``tasveer`` when its chains are played on pictures of their own. The plan goes to ``work/dhaara.json``, the games' pictures to ``work/pictures``. ``course``: the book, whose earlier headings' worlds may be gone
+    back into (bie/brain/duniya_almaari.py)."""
     import vm_studio
-    from bie.brain import dhaara_shot
+    from bie.brain import dhaara_shot, duniya_almaari
     plan = dhaara_shot.lao(lambda name: vm_studio.read_json(source, name), lambda name: vm_studio.read_bytes(source, name, 20 * 1024 * 1024))
-    (work / "zinda.json").write_text(json.dumps([{k: x.get(k) for k in ("id", "ghar", "world")} for x in plan["khel"]], ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
+    plan["khel"] += duniya_almaari.lao(course, (plan.get("soch") or {}).get("heading"), source, vm_studio.read_json, lambda base, name: vm_studio.read_bytes(base, name, 20 * 1024 * 1024)) if plan.get("soch") else []
     shadow = dhaara_shot.on_stage(shadow, plan, question.get("teacher_lines") or [])
+    plan["khel"] = [x for x in plan["khel"] if not x.get("pehle") or x.get("gharon")]      # of the earlier worlds only those that are gone back into
+    (work / "zinda.json").write_text(json.dumps(duniya_almaari.zinda(plan["khel"]), ensure_ascii=False), encoding="utf-8")      # the heading's living worlds, those of which no shot stands in this film too (heading_pictures)
     if plan.get("pal"):
         (work / "pal.json").write_text(json.dumps(plan["pal"], ensure_ascii=False), encoding="utf-8")
     if plan["shots"]:
@@ -1612,7 +1615,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                         "waiting": [{"naam": s["naam"], "jagah": s["jagah"], "lines": len(s["lines"])}
                                                     for s in staged.get("waiting") or []]}
                 # a chain of the heading that has its game: its lines are played on that game's own world, at the voice's pace (bie/brain/dhaara_shot.py)
-                shadow, chains = chain_lines(chhaya_from, shadow, question, work)
+                shadow, chains = chain_lines(chhaya_from, shadow, question, work, getattr(args, "course", "") or "")
                 if chains:
                     summary["dhaara"] = chains
                     from bie.brain import dhaara_shot, soch_karo

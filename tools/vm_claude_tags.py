@@ -526,15 +526,18 @@ def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> di
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
-def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script: dict, course: str, before: dict) -> dict:
+def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script: dict, course: str, before: dict, source: str = "") -> dict:
     """chitra.json: the pictures of the heading, ordered once for all its films (bie/brain/chitra_suchi.py). The lines are first put where the film stage will put them: a thin space in its close-up, a scene of the photo look and a
-    chain's lines in their own worlds, which need no picture from here. ``before``: the orders of an earlier run of this form; a world that needs nothing new keeps its own."""
+    chain's lines in their own worlds, which need no picture from here. ``before``: the orders of an earlier run of this form; a world that needs nothing new keeps its own.
+    ``source``: where this book's runs lie, among them those that hold the living worlds of its earlier headings: a place that is one of them is not painted again."""
     import copy
-    from bie.brain import chhaya_film, chitra_suchi, dhaara_shot, manch
+    import vm_studio
+    from bie.brain import chhaya_film, chitra_suchi, dhaara_shot, duniya_almaari, manch
     slips = read_json(work / "khel-dhaara.json", "khel-dhaara.json")[0] or {}
     films, chale, kosh, soch, md = {}, {}, [], read_json(work / "soch.json", "soch.json")[0], (work / "lines.md").read_text(encoding="utf-8") if (work / "lines.md").exists() else ""
     said = {q["id"]: {"lines": line_texts(q), "tags": tags[q["id"]]} for q in questions}
     ghar, naqshe = ({i: how(row.get("parchi") or {}, said, soch, md) for i, row in enumerate(slips.get("khel") or [], 1)} if soch and md else {} for how in (dhaara_shot.ghar, dhaara_shot.naqshe))
+    shelf, wahi = [{k: x[k] for k in ("id", "parchi", "ghar", "naqshe", "pehle")} for x in duniya_almaari.lao(course, soch.get("heading"), source, vm_studio.read_json, vm_studio.read_bytes)] if source and soch else [], {}
     for q in questions:
         lines = [{"roman": x} for x in line_texts(q)]
         shadow = chhaya_film.close_ups(copy.deepcopy(tags[q["id"]]))
@@ -543,13 +546,17 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
             shadow = manch.on_stage(shadow, staged) if staged.get("scenes") else shadow
         except Exception:                                # the photo look has nothing to say of this heading
             pass
-        plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}, "ghar": ghar.get(i, ""), "naqshe": naqshe.get(i, [])} for i, row in enumerate(slips.get("khel") or [], 1)], "nahi": [], "soch": soch, "lines_md": md}
+        plan = {"khel": [{"id": f"dhaara-{i}", "parchi": row.get("parchi") or {}, "ghar": ghar.get(i, ""), "naqshe": naqshe.get(i, [])} for i, row in enumerate(slips.get("khel") or [], 1)] + copy.deepcopy(shelf), "nahi": [], "soch": soch, "lines_md": md}
         films[q["id"]] = (dhaara_shot.on_stage(shadow, plan, lines), lines)
+        for k in plan["khel"]:                                 # the places that are a living world's, with what that world calls them
+            for w, names in (k.get("naam_ke") or {}).items():
+                wahi.setdefault(w, {}).update(names)
         chale[q["id"]] = plan.get("pal") or {}                 # what goes from place to place, word by word (khep)
         kosh += [t for t in shadow.get("vastu_kosh") or [] if t.get("naam") not in {k.get("naam") for k in kosh}]
-    want = {w: x for w, x in chitra_suchi.maang(films, chale).items() if w not in set(ghar.values()) or x["names"] or x["parts"]}       # what is left of a living world's own place, and nothing of it is to be painted, stands on the living world's picture (chitra_suchi.film_ke)
+    want = {w: x for w, x in chitra_suchi.maang(films, chale).items() if w not in {*ghar.values(), *wahi} or x["parts"] or [n for n in x["names"] if chitra_suchi.norm(n) not in {chitra_suchi.norm(m) for m in wahi.get(w) or {}}]}       # what is left of a living world's own place, and nothing of it is to be painted, stands on the living world's picture (chitra_suchi.film_ke)
     kept = [p for p in before.get("pictures") or [] if p.get("world") in want and set(want[p["world"]]["names"]) <= {*((p.get("need") or {}).get("names") or []), *(p.get("bie_ke") or [])}
-            and set(want[p["world"]]["parts"]) <= {*((p.get("need") or {}).get("names") or []), *((p.get("need") or {}).get("parts") or [])}]      # what acts is painted in it, or it is ordered again (the shop of 11.7.2 whose coins were to be moved, 31 December 2026)
+            and set(want[p["world"]]["parts"]) <= {*((p.get("need") or {}).get("names") or []), *((p.get("need") or {}).get("parts") or [])}
+            and not {chitra_suchi.norm(x) for k in ("names", "parts") for x in (p.get("need") or {}).get(k) or []} & {chitra_suchi.norm(x) for x in want[p["world"]]["apna"]}]      # what acts is painted in it, or it is ordered again; and so when something is painted in it that BIE moves itself now (the shop of 11.7.2: its coins would lie there twice, 31 December 2026)
     bina = {w: why for w, why in (before.get("nahi") or {}).items() if w in want and not want[w]["parts"]}      # told then that it cannot be a picture (beads that are counted): it still cannot, while nothing of it has to be painted
     left = dict(list({w: x for w, x in want.items() if w not in {p["world"] for p in kept} and w not in bina}.items())[:chitra_suchi.SABSE - len(kept)])
     from bie.brain.saancha import banavat
@@ -781,7 +788,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         if thought and not problems and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
-                                                (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {})
+                                                (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {}, args.from_run or getattr(args, "chhaya", "") or "")
             except (Exception, SystemExit) as exc:       # each film orders its own then, as before
                 summary["chitra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     except SystemExit as exc:

@@ -177,7 +177,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         said = [x for x in said if x["point"] in points or duniya(number.get(_ek(x["bol"]))) in where]
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         return [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not duniya(x["yahan"]).startswith("Manch: ")]
-    from . import anu_manch, ganana, jod_tod
+    from . import anu_manch, duniya_almaari, ganana, jod_tod
     kit, every = _kit(), set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
     pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
 
@@ -208,13 +208,13 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         if anu_manch.akela(world) or jod_tod.khula(world):
             for kis in ("anu", "jod") if anu_manch.akela(world) else ("jod", "anu"):
                 paas(world, kis, 1 if kis == "anu" and anu_manch.akela(world) else KAM)      # one line alone of a joining is left to the chain's living world first
-    for item in [k for k in plan.get("khel") or [] if not k.get("anu") and not k.get("jod")]:      # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
+    for item in [k for k in plan.get("khel") or [] if not k.get("anu") and not k.get("jod") and not k.get("pehle")]:      # the worlds that only count, first: a round of this chain laid out to be counted (``ghatna_gina``)
         for world in dict.fromkeys(duniya(n) for n in sorted(rows)):
             if world and world in {*(plan.get("bina") or []), *chhaya_film.measuring(chhaya)} - {str(item.get("ghar") or ""), *(item.get("naqshe") or [])} and (k := gina_hua(item, kahi(item, set(), {world}), len(plan["khel"]))):
                 plan["khel"].append(k["khel"])
                 rakho(k["khel"], k["said"], k["film"], {world}, KAM)
     for k in plan.get("khel") or []:
-        if k.get("gina"):
+        if k.get("gina") or k.get("pehle"):
             continue
         slip, apna, khud = k["parchi"], str(k.get("ghar") or ""), set((k["parchi"].get("points") or [k["parchi"].get("point")]))
         said = kahi(k, khud, {apna, *(k.get("naqshe") or [])} - {""})       # its own point's lines, and those of the other points that speak of this very place, or of a board that draws the same chain
@@ -227,8 +227,18 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         except Exception as exc:                     # a slip whose film cannot be made takes nothing from the film: its lines keep their pictures
             plan["nahi"].append({"id": k["id"], "kyun": f"{type(exc).__name__}: {exc}"[:300]})
             continue
+        if apna and (row := next((d for d in out.get("duniya") or [] if str(d.get("naam")) == apna), None)):
+            k.setdefault("naam_ke", {})[apna] = duniya_almaari.naam_ke(row, slip)
         # one line alone goes to it too where the film is there anyway: a painted picture of the same place in between would be another world
         rakho(k, said, film, k.get("naqshe") or [], 1 if apna and sum(v is True for v in dikhta(film).values()) > KAM else KAM)
+    shelf = [k for k in plan.get("khel") or [] if k.get("pehle")]
+    for world in list(out.get("duniya") or []) if shelf else []:     # a place of an earlier heading, spoken of again: its own living world is gone back into (``duniya_almaari``)
+        naam = str(world.get("naam"))
+        if not naam.startswith(DUNIYA) and (got := duniya_almaari.chuno(world, shelf, lambda k: kahi(k, set(), {naam}))):
+            k, said, film = got
+            k["gharon"] = [*(k.get("gharon") or []), naam]
+            k.setdefault("naam_ke", {})[naam] = duniya_almaari.naam_ke(world, k["parchi"])
+            rakho(k, said, film, {naam}, 1 if sum(v is True for v in dikhta(film).values()) > KAM else KAM)
     for world in list(out.get("duniya") or []):                      # what is left of a world of beads, when it tells of molecules that join or break
         if not str(world.get("naam")).startswith(DUNIYA) and (jod_tod.khula(world) or str(world.get("scale")) == "anu" and jod_tod.MOTI.search(str(world.get("naam")))):
             paas(world, "gin")                                       # how many of one for the other
