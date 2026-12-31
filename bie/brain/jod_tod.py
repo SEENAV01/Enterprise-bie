@@ -234,6 +234,7 @@ CHOOK = re.compile(r"\bchook\w*|\bbhatk\w*|\bbina enzyme\b|\benzyme ke bina\b|\b
 KRIYA = re.compile(r"\breactions?\b|\babhikriya\w*\b")
 ENZYME = re.compile(r"\benzymes?\b|\bcatalys\w*|\bcatalyz\w*")
 SE_AAYA = re.compile(r"\bse\s+(?:hi\s+)?(?:aa(?:t|y|n|i|kar|e)\w*|ban\w*|mil\w*)")      # "naye CO₂ se aata hai", "RuBP ke apne carbon se banta hai": where a group of it is from
+URJA = re.compile(r"\b(?:energy|urja|chingari|shakti)\b")     # what goes into a bond when it is made
 KHUD = re.compile(r"\bkhud (?:kabhi |bilkul |to )?nahi (?:badal|kharch|ghis)\w*|\bwaisa ka waisa\b|\bbaar baar\b|\bphir se (?:taiyaar|tayyar)\b")      # what is said of an enzyme that has done its work: it does it once more
 ASE = re.compile(r"(?<!\w)-?ase\b")                             # the end of an enzyme's name, spoken of by itself
 DOHRA = re.compile(r"\b[a-z]{4,}ase-[a-z]{4,}ase\b")          # a name of two works: "carboxylase-oxygenase"
@@ -447,6 +448,10 @@ class Kahani:
                 chahiye(("alag", s), i)
             elif enz and KHUD.search(bol_) and self.abhi and self.abhi[0] in ("ek", "alag"):      # "khud nahi badalta": it does its work once more (``_phir_dikhao``)
                 pass
+            elif p["kriya"] in ("aana-jaana", "bharna-khaali") and URJA.search(text) and JUDE.search(f"{bol_} ; {text}") and (s := self.jo_judta([*keys, *named])) is not None:      # "aur is jodne mein energy lagti hai": they join, and the energy goes into the bond that is made (NIYAM TG-145)
+                chahiye(("alag", s), i, True)
+                chahiye(("ek", self.steps[s]["poora"]), i)
+                mine["urja"] = True
             elif keys and p["kriya"] == "aana-jaana":
                 known = {k for q in self.steps for k in (q["poora"], *q["hisse"])}
                 keys = [k for k in khud if k not in known] or keys       # one that no step knows (O₂ where CO₂ was) comes in the other's place
@@ -487,6 +492,12 @@ class Kahani:
             chahiye(("alag", 0), 0)
         out["tak"] = None if self.abhi is None else self.scene(self.abhi)
         return out
+
+    def jo_judta(self, names: list) -> int | None:
+        """The joining that a line speaks of when it only says "this joining": the last one that was told, or the one of what is named or stands there."""
+        here = {*names, *([a["naam"] for a in self.scenes[self.scene(self.abhi)]["anu"]] if self.abhi else [])}
+        rows = [i for i, s in enumerate(self.steps) if "jod" in s["kya"] and here & {s["poora"], *s["hisse"]}]
+        return self.pichhla if self.pichhla in rows else next(iter(rows), None)
 
     def phera(self) -> list:
         """One more turn of the enzyme from what stands there: what is joined breaks (where a step breaks it), the next come in, they join, and break."""
