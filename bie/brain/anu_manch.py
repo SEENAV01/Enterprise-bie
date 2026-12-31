@@ -435,6 +435,7 @@ def suno(text, naam: list, pal: list, t: float, long: float) -> list:
 
 def for_player(d: dict, sentences: list) -> dict:
     """The world's drawing on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
+    from . import bola_hua
     rows, t = [], 0.0
     for line, s in zip(d["lines"], sentences):
         long, text = float(s["dur"]), s["text"]
@@ -453,4 +454,4 @@ def for_player(d: dict, sentences: list) -> dict:
         rows.append(row)
         t = end
     kam = [f"line {r['n']}: nothing of the molecule is lit, changed or given on it" for r in rows if r["b"] is None and not r["saath"] and not any(p["jalao"] or p["electron"] for p in r["pal"])]
-    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "anu": {"anu": d["anu"], "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam}
+    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "anu": {"anu": d["anu"], "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam + bola_hua.chup_anu({"rows": rows, "anu": d["anu"]}, sentences)}

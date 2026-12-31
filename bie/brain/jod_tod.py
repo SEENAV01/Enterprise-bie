@@ -781,6 +781,7 @@ def samay(chaal: list, shabd: list, t0: float, t1: float) -> list:
 
 def for_player(d: dict, sentences: list) -> dict:
     """The world on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
+    from . import bola_hua
     from .anu_manch import kab, suno
     rows, t, enz = [], 0.0, dict(d["enz"] or {})
     ate = {k: 0.0 if not enz.get(k) or enz[k][0] < d["lines"][0]["n"] else None for k in ("aaye", "naam_kab")}      # the second from which it stands there, and from which it has its name
@@ -806,7 +807,7 @@ def for_player(d: dict, sentences: list) -> dict:
         t = end
     scenes = [d["scenes"][k] for k in used]
     kam = [f"line {r['n']}: nothing happens on it, and nothing is lit" for r in rows if not r["chaal"] and not any(set(p) - {"t"} for p in r["pal"])]
-    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "jod": {"scenes": scenes, "naam": d["naam"], "enz": _deh({**enz, "se": KABHI if ate["aaye"] is None else ate["aaye"], "naam_se": KABHI if ate["naam_kab"] is None else ate["naam_kab"]} if enz else None), "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam}
+    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "jod": {"scenes": scenes, "naam": d["naam"], "enz": _deh({**enz, "se": KABHI if ate["aaye"] is None else ate["aaye"], "naam_se": KABHI if ate["naam_kab"] is None else ate["naam_kab"]} if enz else None), "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam + bola_hua.chup_jod({"rows": rows, "scenes": scenes, "enz": enz}, sentences)}
 
 
 def _deh(enz: dict | None) -> dict | None:
