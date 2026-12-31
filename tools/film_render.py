@@ -242,6 +242,58 @@ def empty_stretches(video: Path, every: float = 0.5) -> list:
     return runs
 
 
+RUKA_PEHLA, RUKA = 240.0, 60.0      # seconds without a picture before a browser is taken to stand still: up to the first one, and after it
+
+
+class Pahra:
+    """A watch on the browser while the film is taken: when no picture has come for ``ruka`` seconds, the browser that this
+    process started is ended, so that the call that waits for it returns with an error (a browser's own calls have no time
+    limit: one that stood still held its job, and every job behind it, for the two hours that the whole render may take)."""
+
+    def __init__(self, pehla: float = RUKA_PEHLA, ruka: float = RUKA):
+        import threading
+        self.hadd, self.ruka, self.at, self.fired, self.band = pehla, ruka, time.monotonic(), False, threading.Event()
+        self.dhaaga = threading.Thread(target=self._dekho, daemon=True)
+
+    def tasveer(self) -> None:
+        self.at, self.hadd = time.monotonic(), self.ruka
+
+    def _dekho(self) -> None:
+        while not self.band.wait(1.0):
+            if time.monotonic() - self.at > self.hadd:
+                self.fired = True
+                _band_karo()
+                return
+
+    def __enter__(self):
+        self.dhaaga.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.band.set()
+        return False
+
+
+def _band_karo() -> int:
+    """The browsers that this process started, ended; how many programs that were."""
+    import os
+    import signal
+    rows = [line.split(None, 2) for line in subprocess.run(["ps", "-eo", "pid,ppid,args"], capture_output=True, text=True).stdout.splitlines()[1:]]
+    mine, grew = {os.getpid()}, True
+    while grew:
+        more = {int(pid) for pid, parent, *_ in rows if int(parent) in mine} - mine
+        mine, grew = mine | more, bool(more)
+    ended = 0
+    for pid, _, args in (row for row in rows if len(row) == 3):
+        if int(pid) in mine and int(pid) != os.getpid() and "chrom" in args.split()[0].lower():
+            try:
+                os.kill(int(pid), signal.SIGKILL)
+                ended += 1
+            except (ProcessLookupError, PermissionError):
+                pass
+    return ended
+
+
 def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts: int | None = None) -> dict:
     """The film rendered frame by frame on its own clock into out/film.mp4, with its sound; in two halves at once
     when the machine has two cores and the film a fresh shot near its middle (``parts`` 1 forces one browser)."""
@@ -342,7 +394,7 @@ def _report(fps: int, parts: list, videos: list, out: Path) -> dict:
         i = line.pop("shot_index")
         line["shot"] = ids[i] if i is not None and 0 <= i < len(ids) else "?"
     return {"how": "film_render: the page's own clock, one screen every 1/%d s" % fps, "fps": fps,
-            "apne_frame": all(part.get("apne_frame") for part in parts),
+            "apne_frame": all(part.get("apne_frame") for part in parts), **({"atka": [part["atka"] for part in parts if part.get("atka")]} if any(part.get("atka") for part in parts) else {}),
             "seconds": round(seconds, 3), "frames": frames, "film_start": 0.0, "lines": lines,
             "events": [dict(e, t=round(e["t"] / 1000, 3)) for e in events if e.get("t", 0) >= 0]}
 
@@ -351,7 +403,20 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
                 stop: int | None = None, from_start: bool = False) -> dict:
     """Frames of the film from the start of shot ``start`` until the first line of shot ``stop`` (or the end) into
     ``target``; the events in ms from the first frame. Shot 0 starts with play(); another shot with the player's own
-    jump (``show``), or, ``from_start``, by running the clock from the film's start to it."""
+    jump (``show``), or, ``from_start``, by running the clock from the film's start to it. A browser that stands still is
+    ended (``Pahra``) and the part taken once more with screenshots; one that stands still then too is an error."""
+    for bina in (False, True):
+        with Pahra() as pahra:
+            try:
+                return dict(_render_part(page, target, fps, limit_s, start, stop, from_start, pahra, bina), **({"atka": "the browser's own frames stood still; taken again with screenshots"} if bina else {}))
+            except Exception as exc:
+                if not pahra.fired:
+                    raise
+                if bina:
+                    raise RuntimeError(f"no picture came for {pahra.ruka:g} s, with screenshots too") from exc
+
+
+def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int, stop: int | None, from_start: bool, pahra: Pahra, bina: bool) -> dict:
     from playwright.sync_api import sync_playwright
     import film_look
     step_ms = 1000 / fps
@@ -359,7 +424,7 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
     seam = Path(target).with_name(f"seam-{start}.jpg")
     seam.unlink(missing_ok=True)
     with sync_playwright() as p:
-        apna = apne_frame_chalte(p, film_look.VIEW)
+        apna = not bina and apne_frame_chalte(p, film_look.VIEW)
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", *(APNE_FRAME if apna else [])])
         ctx = browser.new_context(viewport=film_look.VIEW)
         tab = ctx.new_page()
@@ -403,6 +468,7 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
                     seen_shot = this_shot
                 shot = tasveer.lo()
                 enc.stdin.write(shot)
+                pahra.tasveer()
                 if start and frames == SEAM_FRAMES:
                     seam.write_bytes(shot)            # the moment the first half also takes
                 frames += 1
