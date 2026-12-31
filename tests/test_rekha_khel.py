@@ -71,6 +71,21 @@ class FromAMotion(unittest.TestCase):
         d = rk.dhaancha(gati.lao("keph102_2_4"), "ball")
         self.assertEqual([b - a for a, b in zip(rk.badla(d)["v"], rk.badla(d)["v"][1:])], [b - a for a, b in zip(d["v"], d["v"][1:])])
 
+    def test_where_no_velocity_can_be_drawn_its_place_is(self):
+        """2.2: a car that goes steadily, and one who walks to the shop, waits, and comes home."""
+        game = rk.banao(gati.lao("keph102_2_2"))
+        self.assertEqual([(k["kism"], k["kya"], k["cheez"]) for k in game["kadam"]], [("kheencho", "x", "uniform"), ("kheencho", "x", "paidal")])
+        k = game["kadam"][1]
+        self.assertEqual((k["t"], k["v"]), ([0, 120, 240, 360, 480, 600], [0, 150, 300, 300, 150, 0]))
+        self.assertEqual([h["kism"] for h in k["hisse"]], ["aage", "ruka", "peeche"])
+        self.assertEqual(k["manch"]["cheez"], "insaan")
+        self.assertIsNotNone(rk.chalne_wala([game]))
+        model = gati.lao("keph102_2_2")
+        for i in range(101):                                          # the straight pieces lie on the true way, to the eye
+            self.assertLess(abs(rk.jagah_of(rk.dhaancha_x(model, "paidal"), 6 * i) - gati.x(model, "paidal", 6 * i)), 12)
+        with self.assertRaisesRegex(rk.RekhaError, "few straight pieces"):
+            rk.dhaancha_x(model, "gaadi")                             # x = 0.08 t³ is a curve: no straight pieces are given out for it
+
     def test_no_wrong_idea_ends_beside_the_right_place(self):
         k = ek("keph102_2_4", "kahan", "ball")
         self.assertEqual((k["x0"], k["ant"]), (25, 50))
@@ -122,6 +137,13 @@ class InTheBrowser(unittest.TestCase):
         self.assertEqual(got[6], "raasta")                              # the road drawn in place of the velocity
 
 
+    def test_on_a_position_graph_the_slope_is_the_velocity(self):
+        k = rk.banao(gati.lao("keph102_2_2"))["kadam"][1]
+        got = self.puch(f";const k={json.dumps(k)};console.log(JSON.stringify([Rekha.v(k,k.v,60),Rekha.v(k,k.v,300),Rekha.v(k,k.v,500),Rekha.x(k,k.v,60),Rekha.soch(k,[0,150,300,300,350,350]),Rekha.soch(k,k.v),Rekha.farq(k,[0,150,300,300,300,300])]))")
+        self.assertEqual(got[:6], [1.25, 0, -1.25, 75, "doori", ""])
+        self.assertEqual((got[6]["n"], got[6]["pal"], got[6]["pal_asli"]), (2, 480, 150))
+
+
 class ThePage(unittest.TestCase):
     def test_the_page_is_whole_and_names_no_heading(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -147,7 +169,7 @@ class ThePage(unittest.TestCase):
                 self.assertTrue((Path(tmp) / name).exists())
                 self.assertIn(name, vm_claude_tags.PUBLISH)
             self.assertEqual(vm_claude_parchi.rekha(None, Path(tmp)), {})
-            self.assertEqual(vm_claude_parchi.rekha(gati.lao("keph102_2_2"), Path(tmp))["rekha"]["kadam"], 0)      # said, not guessed
+            self.assertEqual(vm_claude_parchi.rekha(dict(LIFT, gati={"gaadi": [{"t": [0, 4], "x0": "0", "v0": "0", "a": "0"}]}), Path(tmp))["rekha"]["kadam"], 0)      # said, not guessed
 
 
 if __name__ == "__main__":
