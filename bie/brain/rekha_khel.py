@@ -1,0 +1,341 @@
+"""Draw the graph, and the thing goes as you drew it: a game made by code from a heading's own motion (``bie.rekha-khel/1``, 31 December 2026).
+
+A graph of a motion is asked for in books and films as an answer: which of these four is right. What a child has in his head stays there,
+and a wrong graph is only "wrong". Here the graph is what drives. The child has seen a thing go; he draws with his finger how its velocity
+was; beside the real one a second one starts, on the same clock, and goes as his line says. If he drew the road and not the velocity, it
+runs away from him, and he sees where. (The idea that the hand draws the graph and the world follows is Astra's nineteenth task's; there
+the world was gone as soon as the graph was opened, and it was done for one world by hand.)
+
+One colour ties the two. The time is cut where the motion changes its way (steady, faster, slower, standing, back), and each stretch has one
+colour: the road gone in it and the area under the graph in it are the same colour, and for a velocity graph they are the same number of
+metres. So "the area is the displacement" is seen before it is said, and a mistake is told by its colour: here your line stayed up, there
+your thing went farther.
+
+Nothing is written by hand or by an AI: ``banao`` takes the heading's motion model (``saancha/gati``), chooses the things whose graph can be
+drawn with a finger, puts the easy one first, and makes after them one ask the other way round: a graph is given and he says where the thing
+will be. What code proves before a child sees it (``problems``): the true line lies on the points a finger can reach; a line drawn without
+looking (left at zero, level at any height, straight up) never wins; in the other ask no wrong idea (the last velocity for the whole time,
+the first one for the whole time, all the way gone and not where it is) comes within what is allowed of the right place.
+
+It knows motions, not one heading: any model of ``gati`` gives its game or says why it has none."""
+from __future__ import annotations
+
+import json
+import re
+from fractions import Fraction as F
+from pathlib import Path
+
+from . import aksar
+from .saancha import gati
+
+KHEL = Path(__file__).resolve().parent / "khel"
+SCHEMA = "bie.rekha-khel/1"
+KHAANE = [F(1, 10), F(1, 5), F(1, 2), F(1), F(2), F(5, 2), F(5), F(10), F(20), F(25), F(50), F(100), F(250), F(500)]     # steps an axis is read in
+GAANTH = (4, 9)                      # so many places of time a finger sets, at the least and at the most
+RANG = ("#2f8fe0", "#ef8a1d", "#2fa45a", "#d3559c", "#7a6be0")       # one colour for each stretch, on the road and under the graph
+CHHOOT = F(6, 100)                   # of the whole way shown: how near the place he says must be
+KITNE = 2                            # graphs drawn in one heading's game; a third is asked for only by another heading
+MANCH = {"imarat": "oopar", "sadak": "sadak", "rail2": "sadak", "pul": "sadak"}      # which way the line of x lies on the screen, by the model's own place
+RAMP = re.compile(r"(?i)\bramp(?:_\w+)?\b|\bdhalaan\b|\bslope\b")
+OOPAR = re.compile(r"(?i)\bupar\s+phenk|\bgirt[ie]\b|\bchhat\b|\bimarat\b|\bfree fall\b")
+GOL = re.compile(r"(?i)\bgend\b|\bball\b|\bpatthar\b|\bstone\b")
+GAADI = (("truck", re.compile(r"(?i)\btruck\b")), ("tractor", re.compile(r"(?i)\btractor\b")), ("tempo", re.compile(r"(?i)\btempo\b|\bauto\b")),
+         ("van", re.compile(r"(?i)\bgaadi\b|\bcar\b|\bvan\b|\bbus\b|\bjeep\b|\bdriver\b")))
+
+DUJA = {"van": "tempo", "tempo": "van", "truck": "van", "tractor": "truck"}      # what goes by the child's line beside the true one, so that the two are never mixed up
+
+
+class RekhaError(ValueError):
+    """No fair game can be made of this motion, and why."""
+
+
+def _x(poly: list, t) -> F:
+    return gati._val(poly, F(t))
+
+
+def hisse(model: dict, cheez: str) -> list:
+    """The stretches of a motion: [(from, to, kind)], cut where it changes its way. Kinds: "ruka", "aage", "peeche" (steady), "tez", "dheema"."""
+    out = []
+    for t0, t1, poly, jump in gati.tukde(model, cheez):
+        if jump:
+            raise RekhaError("its velocity jumps from one value to another: a finger's line cannot")
+        if any(c for c in poly[3:]):
+            raise RekhaError("its velocity is no straight line between two moments")
+        v = gati._der(poly)
+        v = v + [F(0)] * (2 - len(v))
+        cuts = [t0, t1]
+        if v[1] and t0 < -v[0] / v[1] < t1:                      # it turns round on the way: up, then down
+            cuts.insert(1, -v[0] / v[1])
+        for a, b in zip(cuts, cuts[1:]):
+            m = v[0] + v[1] * (a + b) / 2
+            kind = ("aage" if m > 0 else "peeche" if m < 0 else "ruka") if not v[1] else ("tez" if m * v[1] > 0 else "dheema")
+            if out and out[-1][2] == kind and out[-1][3] == (v[1], (m > 0) - (m < 0)):
+                out[-1] = (out[-1][0], b, kind, out[-1][3])
+            else:
+                out.append((a, b, kind, (v[1], (m > 0) - (m < 0))))
+    return out
+
+
+def _har(poly_of, points) -> list:
+    return [poly_of(t) for t in points]
+
+
+def _kadam(values: list, most: int) -> F | None:
+    """The largest step of ``KHAANE`` that every value stands on, when the axis then has no more than ``most`` of them."""
+    span = max(values) - min(values)
+    for s in reversed(KHAANE):
+        if all((v / s).denominator == 1 for v in values) and span / s >= 2:
+            return s if span / s <= most else None
+    return None
+
+
+def dhaancha(model: dict, cheez: str) -> dict:
+    """What a finger needs to draw this thing's velocity: {"t": its places of time, "v": the true values there, "kadam": the step up and down,
+    "hisse", "x0", "T"}. RekhaError when it cannot be drawn with a finger."""
+    parts = hisse(model, cheez)
+    t0, t1 = parts[0][0], parts[-1][1]
+    ends = {p[0] - t0 for p in parts} | {parts[-1][0] - t0}
+    v_at = lambda t: next(gati._val(gati._der(p), t0 + t) for a, b, p, _ in gati.tukde(model, cheez) if a - t0 <= t <= b - t0)
+    for s in reversed(KHAANE):                                    # the longest step of time all changes stand on
+        if any((e / s).denominator != 1 for e in ends):
+            continue
+        T = t1 - t0
+        last = parts[-1]
+        if (T / s).denominator != 1:                              # a steady end may be cut a little short: nothing happens in it
+            if last[3][0] or (T // s) * s <= last[0] - t0:
+                continue
+            T = (T // s) * s
+        n = int(T / s) + 1
+        if n > GAANTH[1]:
+            return _nahi(cheez, f"{n} places of time: too many for one line of a finger")
+        if n < GAANTH[0]:
+            continue
+        t = [s * i for i in range(n)]
+        v = _har(v_at, t)
+        step = _kadam([F(0), *v], 12)
+        if step is None:
+            continue
+        return {"t": t, "v": v, "kadam": step, "T": T, "x0": _x(next(p for a, b, p, _ in gati.tukde(model, cheez)), t0),
+                "hisse": [(a - t0, min(b - t0, T), kind) for a, b, kind, _ in parts if a - t0 < T]}
+    return _nahi(cheez, "its changes stand on no common step of time")
+
+
+def _nahi(cheez: str, why: str):
+    raise RekhaError(f"{cheez}: {why}")
+
+
+def jagah_of(d: dict, t) -> F:
+    """Where the thing is at a time, by the line through its places of time: the area under it so far."""
+    x, t = d["x0"], F(t)
+    for a, b, u, w in zip(d["t"], d["t"][1:], d["v"], d["v"][1:]):
+        if t <= a:
+            break
+        e = min(t, b)
+        m = u + (w - u) * (e - a) / (b - a)
+        x += (u + m) / 2 * (e - a)
+    return x
+
+
+def _saada(name: str) -> str:
+    """The thing's name as a child reads it: what stands before the numbers."""
+    said = re.split(r"[:;,(]", str(name or ""))[0].strip()
+    return said if len(said) <= 34 else said[:34].rsplit(" ", 1)[0]
+
+
+def manch_of(model: dict, cheez: str) -> dict:
+    """Which way its line lies on the screen, and what is drawn on it: from the model's own place, or from the thing's name."""
+    name = f"{((model.get('cheezein') or {}).get(cheez) or {}).get('naam')} {cheez}"
+    frame = " ".join(c for c in re.split(r"[;.]", str(model.get("had") or "")) if re.search(rf"\b{re.escape(cheez)}\b", c))      # what the model says of its line of x
+    place = next((MANCH.get(d.get("jagah")) for d in model.get("drishya") or [] if cheez in (d.get("cheez") or [])), None)
+    way = place or ("ramp" if RAMP.search(name) or RAMP.search(frame) and not re.search(r"(?i)\bfarsh\b", frame) else "oopar" if OOPAR.search(name) else "sadak")
+    thing = "gola" if GOL.search(name) else next((g for g, r in GAADI if r.search(name)), "")
+    if not thing:
+        _nahi(cheez, "no picture of such a thing goes on a line yet")
+    return dict({"kism": way, "cheez": thing}, **({"neeche": True} if way == "ramp" and re.search(r"(?i)\bneeche\s+plus\b", frame) else {}))
+
+
+def _thik(x: F) -> float:
+    return float(x)
+
+
+def _bahar(d: dict, sign_room: F = F(1, 2)) -> list:
+    """How much of the line of x is shown: all that the true one covers, its start's zero when near, and room for a wrong one beside it."""
+    xs = [jagah_of(d, d["T"] * i / 60) for i in range(61)]
+    lo, hi = min(xs), max(xs)
+    room = (hi - lo) * sign_room
+    return [lo - room * (1 if min(d["v"]) < 0 else F(1, 3)), hi + room]
+
+
+def kheencho(model: dict, cheez: str) -> dict:
+    """One ask: see it go, draw its velocity, let both go."""
+    who = (model.get("cheezein") or {}).get(cheez) or {}
+    if who.get("anumaan"):
+        _nahi(cheez, "its numbers are BIE's own choosing: none of them may stand on a graph (NIYAM PH-5)")
+    d = dhaancha(model, cheez)
+    v, step = d["v"], d["kadam"]
+    if len(set(v)) == 1:
+        _nahi(cheez, "one level line from end to end: nothing to draw")
+    top, low = max(v), min(v)
+    return {"kism": "kheencho", "cheez": cheez, "naam": _saada(who.get("naam")), "chhota": str(who.get("chhota") or "cheez"), "manch": manch_of(model, cheez),
+            "ikai": {k: str((model.get("ikai") or {}).get(k) or "") for k in ("x", "t", "v")},
+            "t": [_thik(x) for x in d["t"]], "v": [_thik(x) for x in v], "kadam": _thik(step), "x0": _thik(d["x0"]),
+            "y": [_thik(min(F(0), low) - (step if low < 0 else 0)), _thik(max(F(0), top) + step)], "x": [_thik(q) for q in _bahar(d)],
+            "hisse": [{"se": _thik(a), "tak": _thik(b), "kism": k, "x": _thik(jagah_of(d, b) - jagah_of(d, a))} for a, b, k in d["hisse"]]}
+
+
+def badla(d: dict) -> dict | None:
+    """The same motion begun at another velocity, its changes as they were (a brake is as strong, a fall as quick): the graph of the other ask.
+    A thing that came to rest stays at rest; the new line stands on the same places of time."""
+    v, t, step = d["v"], d["t"], d["kadam"]
+    rest = v[-1] == 0 and v[-2] == 0
+    for add in (step, -step, 2 * step, -2 * step, 3 * step, -3 * step):
+        new = []
+        for i, u in enumerate(v):
+            w = u + add
+            if rest and i and (new[-1] == 0 or (new[-1] > 0) != (w > 0)):
+                w = F(0)
+            new.append(w)
+        if rest:                                                   # what slows down at one rate reaches zero later or sooner, by the same slope
+            slope = next((v[i + 1] - v[i] for i in range(len(v) - 1) if v[i + 1] != v[i]), F(0))
+            first = next(i for i in range(len(v) - 1) if v[i + 1] != v[i])
+            new = [v[0] + add] * (first + 1)
+            while len(new) < len(v):
+                w = new[-1] + slope
+                new.append(w if (w > 0) == (new[0] > 0) and new[-1] else F(0))
+        if new[0] == 0 or (new[0] > 0) != (v[0] > 0) and v[0] or new == v or (rest and new[-1]):
+            continue
+        return dict(d, v=new)
+    return None
+
+
+def galat_jagah(d: dict) -> dict:
+    """Where each wrong idea about a velocity graph puts the thing at the end: {idea: place}."""
+    x0, T, v = d["x0"], d["T"], d["v"]
+    path = sum((abs(jagah_of(d, b) - jagah_of(d, a)) for a, b in zip(sorted({F(0), T, *_shunya(d)}), sorted({F(0), T, *_shunya(d)})[1:])), F(0))
+    way = 1 if jagah_of(d, T) >= x0 else -1
+    return {"aakhri": x0 + v[-1] * T, "pehla": x0 + v[0] * T, "raasta": x0 + way * path, "shuru": jagah_of(d, T) - x0, "wahin": x0}
+
+
+def _shunya(d: dict) -> list:
+    """The moments at which its velocity goes through zero."""
+    out = []
+    for a, b, u, w in zip(d["t"], d["t"][1:], d["v"], d["v"][1:]):
+        if u * w < 0:
+            out.append(a + (b - a) * u / (u - w))
+    return out
+
+
+def _stretches(d: dict) -> list:
+    """The stretches of a line that is known only by its places of time."""
+    fake = {"gati": {"y": [{"t": [str(a), str(b)], "x0": str(jagah_of(d, a)), "v0": str(u), "a": str((w - u) / (b - a))} for a, b, u, w in zip(d["t"], d["t"][1:], d["v"], d["v"][1:])]}}
+    return [(a, b, k) for a, b, k, _ in hisse(fake, "y")]
+
+
+def kahan(model: dict, cheez: str) -> dict:
+    """The other ask: a new graph is given; he says where the thing will be when the clock ends."""
+    d, who = badla(dhaancha(model, cheez)), (model.get("cheezein") or {}).get(cheez) or {}
+    if d is None:
+        _nahi(cheez, "no other start gives a motion that can be read off a graph")
+    end, lo_hi = jagah_of(d, d["T"]), _bahar(d)
+    span = lo_hi[1] - lo_hi[0]
+    near = span * CHHOOT
+    if end == d["x0"]:
+        _nahi(cheez, "it ends where it began: the place says nothing")
+    wrong = {k: x for k, x in galat_jagah(d).items() if abs(x - end) > near}
+    lost = [k for k, x in galat_jagah(d).items() if x != end and k not in wrong and not (k == "shuru" and abs(d["x0"]) < near)]
+    if lost:
+        _nahi(cheez, f"a wrong idea ({', '.join(lost)}) ends beside the right place")
+    lo_hi = [min([lo_hi[0], *(x for x in wrong.values() if x > lo_hi[0] - span / 2)]), max([lo_hi[1], *(x for x in wrong.values() if x < lo_hi[1] + span / 2)])]
+    one = kheencho(model, cheez)
+    top, low = max(d["v"]), min(d["v"])
+    return dict(one, kism="kahan", v=[_thik(x) for x in d["v"]], ant=_thik(end), paas=_thik(near), galat={k: _thik(x) for k, x in wrong.items()},
+                x=[_thik(q) for q in lo_hi], y=[_thik(min(F(0), low) - (d["kadam"] if low < 0 else 0)), _thik(max(F(0), top) + d["kadam"])],
+                hisse=[{"se": _thik(a), "tak": _thik(b), "kism": k, "x": _thik(jagah_of(d, b) - jagah_of(d, a))} for a, b, k in _stretches(d)])
+
+
+def mushkil(k: dict) -> tuple:
+    """How hard one ask is: a motion that goes back is harder, more stretches are harder, more places of time are harder."""
+    return (min(k["v"]) < 0, len(k["hisse"]), len(k["t"]))
+
+
+def andhe(k: dict) -> list:
+    """Lines drawn without looking that would win: left at zero, level at any height, straight from one corner to the other."""
+    v, n, steps = k["v"], len(k["t"]), round((k["y"][1] - k["y"][0]) / k["kadam"])
+    out = [y for y in (k["y"][0] + i * k["kadam"] for i in range(steps + 1)) if all(abs(w - y) < 1e-9 for w in v)]
+    return [f"level at {y:g}" for y in out] + (["straight up from zero to the top"] if all(abs(v[i] - k["y"][1] * i / (n - 1)) < 1e-9 for i in range(n)) else [])
+
+
+def problems(k: dict) -> list:
+    """Every reason not to give one ask to a child."""
+    out = []
+    if k["kism"] == "kheencho":
+        out += [f"a line drawn without looking wins: {x}" for x in andhe(k)]
+    if any(abs(v / k["kadam"] - round(v / k["kadam"])) > 1e-9 for v in k["v"]):
+        out.append("the true line lies between the places a finger can reach")
+    if not all(k["x"][0] <= x <= k["x"][1] for x in (k["x0"], k["x0"] + sum(h["x"] for h in k["hisse"]))):
+        out.append("the thing leaves the picture")
+    if len(k["hisse"]) > len(RANG):
+        out.append(f"{len(k['hisse'])} stretches, {len(RANG)} colours")
+    if k["kism"] == "kahan" and any(abs(x - k["ant"]) <= k["paas"] for x in k["galat"].values()):
+        out.append("a wrong idea ends within what is allowed")
+    return out
+
+
+def banao(model: dict, kitne: int = KITNE) -> dict:
+    """The heading's game as data: {"schema", "naam", "kadam", "nahi": {thing: why it has none}}. RekhaError when nothing in it can be drawn."""
+    asks, why = [], {}
+    for cheez in model.get("gati") or {}:
+        try:
+            k = kheencho(model, cheez)
+            bad = problems(k)
+            if bad:
+                raise RekhaError(f"{cheez}: {bad[0]}")
+            asks.append(k)
+        except RekhaError as e:
+            why[cheez] = str(e).split(": ", 1)[-1]
+    if not asks:
+        raise RekhaError("; ".join(f"{c}: {w}" for c, w in why.items()) or "the model has no motion")
+    asks.sort(key=mushkil)
+    chune, shapes = [], set()
+    for k in asks:                                                 # the easiest, then the hardest of another shape
+        shape = tuple(h["kism"] for h in k["hisse"])
+        if not chune:
+            chune.append(k), shapes.add(shape)
+    for k in reversed(asks):
+        if len(chune) < kitne and tuple(h["kism"] for h in k["hisse"]) not in shapes:
+            chune.append(k), shapes.add(tuple(h["kism"] for h in k["hisse"]))
+    ulta = None
+    for k in reversed(chune):
+        try:
+            u = kahan(model, k["cheez"])
+            if not problems(u):
+                ulta = u
+                break
+        except RekhaError:
+            continue
+    return {"schema": SCHEMA, "naam": str((model.get("heading") or [""])[0]), "heading": list(model.get("heading") or []), "kadam": chune + ([ulta] if ulta else []), "nahi": why}
+
+
+def saamaan(khel: list) -> dict:
+    """The pictures the asks need, each with its wheels: from the living world's own cut pieces."""
+    import base64
+    kit = json.loads((KHEL / "saamaan" / "saamaan.json").read_text(encoding="utf-8"))["cheez"]
+    out = {}
+    need = {k["manch"]["cheez"] for g in khel for k in g["kadam"]} & set(kit)
+    for name in sorted(need | {DUJA[n] for n in need if n in DUJA}) + ["neem", "jhaadi"]:
+        c = kit.get(name) or {"png": f"{name}.webp"}
+        out[name] = {"src": "data:image/webp;base64," + base64.b64encode((KHEL / "saamaan" / c["png"]).read_bytes()).decode(), "m": c.get("m"), "pahiye": c.get("pahiye") or []}
+    return out
+
+
+def page(khel: list, out: Path, kicker: str = "") -> dict:
+    """The playable page of one or more headings' games."""
+    html = aksar.bharo((KHEL / "khel_duniya.html").read_text(encoding="utf-8"))
+    fill = {"/*__ENGINE__*/": (KHEL / "rekha_hisaab.js").read_text(encoding="utf-8"), "/*__JS__*/": (KHEL / "rekha_khel.js").read_text(encoding="utf-8"),
+            "/*__PACK__*/null": json.dumps({"khel": khel, "rang": RANG, "saamaan": saamaan(khel), "kicker": kicker}, ensure_ascii=False).replace("</", "<\\/")}
+    for mark, said in fill.items():
+        if html.count(mark) != 1:
+            raise RekhaError(f"the page has no place {mark}")
+        html = html.replace(mark, said)
+    Path(out).write_text(html, encoding="utf-8")
+    return {"kadam": [f"{g['naam']}/{k['kism']}/{k['cheez']}" for g in khel for k in g["kadam"]], "size": len(html)}

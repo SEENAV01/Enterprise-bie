@@ -382,14 +382,27 @@ def parkho(work: Path, rows: dict, points: dict, done: dict, films: dict | None 
     return entries, forms, found
 
 
+def rekha(model: dict | None, work: Path) -> dict:
+    """The heading's own motion as a graph the child draws (``rekha_khel``): made by code alone, no slip and no picture is asked for.
+    ``khel-rekha.json`` and ``khel-rekha.html`` when the motion has one; the count for the run's summary."""
+    from bie.brain import rekha_khel
+    try:
+        game = rekha_khel.banao(model or {})
+    except rekha_khel.RekhaError as e:
+        return {"rekha": {"kadam": 0, "nahi": str(e)[:300]}} if model else {}
+    (work / "khel-rekha.json").write_text(json.dumps(game, ensure_ascii=False, indent=1), encoding="utf-8")
+    rekha_khel.page([game], work / "khel-rekha.html", kicker="jaanch ka namuna")
+    return {"rekha": {"kadam": len(game["kadam"]), "nahi": game["nahi"]}}
+
+
 def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: dict, script_points: dict, model: dict | None, only=(), kept: dict | None = None) -> dict:
     """The slips written, made and played. ``ask(task, session)`` calls the writer and gives (his session, his usage). Leaves
     ``khel-parchi.json`` and ``khel-duniya.html`` in the work folder; returns the count for the run's summary. ``kept``: slips of an earlier run that stand (``rakhe``): made again by code, asked of nobody."""
     from bie.brain import dhaara_parchi, jaal_parchi, khel_parchi, sharir_parchi
     from bie.brain.saancha import pehchaan
-    rows = rows_of(thought, points, texts, only)
+    rows, graph = rows_of(thought, points, texts, only), rekha(model, work)
     if not rows:
-        return {"points": 0}
+        return dict({"points": 0}, **graph)
     session, done, steps, entries, forms, found = "", {}, [], [], {}, []
     films = film_lines(thought, points, texts)
     kept = {pid: x for pid, x in (kept or {}).items() if any(pid == q for them in rows.values() for q, _, _ in them)}
@@ -421,4 +434,4 @@ def likho(ask, work: Path, *, title: str, thought: dict, points: dict, texts: di
     worlds = [f for f in forms.values() if f.get("schema") not in (dhaara_parchi.SCHEMA, jaal_parchi.SCHEMA, pehchaan.SCHEMA, sharir_parchi.SCHEMA)]
     if worlds:
         khel_parchi.page(worlds, work / "khel-duniya.html", kicker="jaanch ka namuna")
-    return {**{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "rakhe": len(kept), "wahi": wahi, "bane": len(forms), "khele": sum(1 for f in forms.values() if f.get("kadam")), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
+    return {**graph, **{k: len(v) for k, v in aside.items()}, "points": sum(len(x) for x in rows.values()), "rakhe": len(kept), "wahi": wahi, "bane": len(forms), "khele": sum(1 for f in forms.values() if f.get("kadam")), "nahi": moves, "kadam": sum(len(f["kadam"]) for f in forms.values()), "problems": found, "steps": steps}
