@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "TimeoutExpired: Command '['/var/lib/bie/voice-venv/bin/python', '/var/lib/bie/repo/tools/film_render.py', '/var/lib/bie/runs/bi7-k-film-1172b/work/built/film.html', '/var/lib/bie/runs/bi7-k-film-1172b/work/watch-1-again/render']' timed out after 7200 seconds",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1798733184.3807158,
+ "ganit": {
+  "ready": true
+ },
+ "job": "bi7-k-film-1172b",
+ "map_status": null,
+ "minutes": 125.3,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-bi7-k-film-1172b-brain-studio",
+ "started_at": 1798725663.5923533,
+ "status": "failed",
+ "stop_reason": null
+}
