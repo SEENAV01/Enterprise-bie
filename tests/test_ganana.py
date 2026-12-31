@@ -88,6 +88,10 @@ class OnTheBoard(unittest.TestCase):
         S = ganana.for_player(d, [{"dur": 5.0, "after": .4, "text": "x"}] * 3)["g"]["ganana"]["scenes"][0]
         gone, come = [x for x in S["cheez"] if x["c"] == 0], [x for x in S["cheez"] if x["c"] == 1]
         self.assertTrue(all(x["paar"] > x["t"] for x in gone) and min(x["t"] for x in come) > max(x["paar"] for x in gone) - .5)
+        S = ganana.for_player(d, [{"dur": 7.0, "after": .4, "text": "Dekho kya andar jaata hai aur kya bahar aata hai."}, *[{"dur": 5.0, "after": .4, "text": "x"}] * 2])["g"]["ganana"]["scenes"][0]
+        (a, b, left), (b2, end, right) = S["taraf"]               # the empty table: each side on its own word, one after the other
+        self.assertEqual((left, right, b == b2, end), (0, 1, True, 7.4))
+        self.assertLess(a + .8, b)
 
     def test_a_shot_that_begins_later_has_what_was_there(self):
         d = kaho(BOARD, *GUNA)
@@ -111,7 +115,7 @@ class OnTheBoard(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_the_stage_draws_every_kind(self):
-        for lines, world in ((GUNA, BOARD), (BILL, BOARD), ((("Andar jaate hain teen Rupaye, aur bahar aata hai ek laddoo.", [pal("teen Rupaye", "p1")]),), {"naam": "A", "scale": "abstract", "jagahen": ["Andar", "Bahar"]}),
+        for lines, world in ((GUNA, BOARD), (BILL, BOARD), ((("Dekho kya andar jaata hai aur kya bahar aata hai.", [pal("kya andar")]), ("Andar jaate hain teen Rupaye, aur bahar aata hai ek laddoo.", [pal("teen Rupaye", "p1")])), {"naam": "A", "scale": "abstract", "jagahen": ["Andar", "Bahar"]}), ((("Andar jaate hain teen Rupaye, aur bahar aata hai ek laddoo.", [pal("teen Rupaye", "p1")]),), {"naam": "A", "scale": "abstract", "jagahen": ["Andar", "Bahar"]}),
                              ((("Ek CO₂ se do 3-PGA bane, har 3-PGA ko ek ATP.", [pal("do 3-PGA", "1 CO₂ → 2 3-PGA"), pal("ek ATP", "2 × (1 ATP) = 2 ATP")]),), BOARD)):
             d = kaho(world, *lines)
             g = gf.for_player({"ganana": d}, [{"dur": 6.0, "after": .4, "text": b} for b, _ in lines])["g"]

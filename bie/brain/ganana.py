@@ -346,7 +346,7 @@ def kitne(scene: dict) -> int:
 # ---- on the voice's seconds ----------------------------------------------------------------------------------------------
 def for_player(d: dict, sentences: list) -> dict:
     """The pictures on the film's clock: when each single thing is set down, when a count grows, what is written; in the shape a chain's world has for the player ({"g", "film", "jaanch"})."""
-    out = [{**{k: s.get(k) for k in ("roop", "a", "sir", "se", "parat", "pankti")}, "cheez": [], "sirt": None, "shuru": None, "ank": [], "card": [], "jale": [], "puchho": [], "nahi": []} for s in d["scenes"]]
+    out = [{**{k: s.get(k) for k in ("roop", "a", "sir", "se", "parat", "pankti")}, "cheez": [], "sirt": None, "shuru": None, "ank": [], "card": [], "jale": [], "puchho": [], "nahi": [], "taraf": []} for s in d["scenes"]]
     rows, t = [], 0.0
     for line, s in zip(d["lines"], sentences):
         long, text = float(s["dur"]), s["text"]
@@ -362,6 +362,9 @@ def for_player(d: dict, sentences: list) -> dict:
             if (p.get("sir") or p.get("bhar") or p.get("hissa") or p.get("pankti") is not None and S["roop"] == "aarpaar") and S["sirt"] is None:
                 bare = not any(r["scene"] == line["scene"] for r in rows) and not S["se"] and not (p.get("sir") and S["roop"] == "guna")      # a picture that begins with this line has its columns at once; a number that is the clue comes at its word
                 S["sirt"] = S["shuru"] if bare else round(max(t, now - (.6 if p.get("bhar") else .1)), 2)
+            if p.get("sir") and S["roop"] == "aarpaar":            # "what goes in and what comes out": each side on its own word, before anything lies in it (the two empty boxes stood for seven seconds: 11.7.2 e, line 21)
+                sides = [(kab(text, m[0], i, len(line["pal"]), t, long), c) for c, own in enumerate(("andar", "bahar")) for m in [re.search(rf"(?i)\b(?:{own}|{re.escape(str(S['sir'][c]))})\b", str(text))] if m]
+                S["taraf"] += [[round(a, 2), round(next((b for b, _ in sorted(sides) if b > a), end), 2), c] for a, c in sides]
             if p.get("pehle_bola"):
                 now = min(now, kab(text, p["pehle_bola"], i, len(line["pal"]), t, long))
                 x = S["parat"][p["bhar"][-1]]

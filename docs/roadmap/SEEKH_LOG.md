@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 14:25 · Lines that stood still in 11.7.2's films d and e, and why (rule TG-120)
+
+- **What was looked at:** the longest still stretches of the five rehearsed films (5 to 6 seconds each), one by one, for a cause that other headings share.
+- **"ATP aur NADPH kharch hokar ADP aur NADP⁺ ban jaate hain" (e 25):** two parts of the world use ATP, so nobody was seen to do it. Now it is the part that uses and gives most of what the line names.
+- **"Upar dekho, yeh Atmosphere hai, yaani hawa; ... kyunki CO₂ hawa se hi patti mein aata hai" (d 16):** the world has no "Atmosphere", and the CO₂ had come in at the line's third word. Now the line itself teaches the name, the air is lit on its word, and the CO₂ comes on the words that say so.
+- **"Calvin cycle mein kya andar jaata hai aur kya bahar aata hai" (e 21):** two empty boxes for seven seconds. Each side is lit on its own word now, with its way in or out.
+- **Left as they are:** a question whose card is being read (e 1, e 36); "these three carbons are the very ones that three CO₂ brought" (d 11), which needs an atom to be followed through a whole round: written down, not built.
+
 ## 31 December 2026, 14:19 · The MP4: each picture drawn once, and made on our word
 
 - **The problem.** Of the 12.6 minutes of film 11.6c (job bi6-i) 7.9 were its MP4: 5,500 pictures at 86 ms. The page's clock gives an animation frame every 16 ms, so each picture was drawn two or three times and all but the last thrown away; and each screenshot was made beside the browser's own frames.
