@@ -3164,6 +3164,16 @@ def film_ka(source: dict, film: str) -> dict:
             "bane": {int(n) for n in got.get("bane") or []}, "baaki": {int(n): list(w) for n, w in (got.get("baaki") or {}).items()}}
 
 
+def bina(coded: dict, gone, places) -> dict:
+    """Code's form without the lines that are shown elsewhere now (a board's lines told on the living world: ``dhaara_shot.naqshe``), and without the boards that no line stands on any more. ``gone``: those lines' numbers; ``places``: the
+    worlds that the film's lines still stand in."""
+    if not coded:
+        return coded
+    gone = {int(n) for n in gone}
+    karo = dict(coded["karo"], lines={k: v for k, v in coded["karo"]["lines"].items() if int(k) not in gone}, duniya={k: v for k, v in coded["karo"]["duniya"].items() if k in places})
+    return {**coded, "karo": karo, "bane": {n for n in coded["bane"] if n not in gone}, "baaki": {n: w for n, w in coded["baaki"].items() if n not in gone}} if karo["duniya"] else {}
+
+
 def milao(code: dict, given: dict) -> dict:
     """Code's form with a maker's lines in it: his are the lines code could not do, and the things he adds to a world for them.
     What code wrote stays as it wrote it, whatever came back."""

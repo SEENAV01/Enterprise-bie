@@ -132,7 +132,7 @@ window.JAAN = PACK => {
     if (o.tatva && m.a.some(q => q.el === o.tatva)) { const at = ghuma(m, ...(m.chhota ? chaal(i, 0) : [0, 0, 0])), s = R * (m.chhota ? 1.1 : 1) / m.R; atomon(c, p, s, at, m.b, a * .42); ginoAtom(c, m, p, s, at, o.tatva, a, r, o.k); return true; }
     if (m.chhota) atomon(c, p, R / m.R, ghuma(m, ...chaal(i, o.sthir ? 0 : now)), m.b, a);
     else { c.save(); c.translate(p[0], p[1]); c.rotate(.16 * Math.sin(now * .6 + i)); c.globalAlpha = a; c.drawImage(bada(m), -R, -R, 2 * R, 2 * R); c.restore(); c.globalAlpha = 1; }
-    if ((o.naam || !m.chhota) && m.tag && !o.bina) likho(c, m.tag, p[0], p[1] + (m.chhota ? R + r * .5 : R * .62), Math.min(r * .92, o.k ? 19 / o.k : 1e9), a);      // a big one is known by its name, not by its atoms
+    if ((o.naam || !m.chhota) && m.tag && !o.bina) likho(c, !m.chhota && o.patti || m.tag, p[0], p[1] + (m.chhota ? R + r * .5 : R * .62), Math.min(r * .92, o.k ? 19 / o.k : 1e9), a);      // a big one is known by its name, not by its atoms
     return true;
   }
   function likho(c, s, x, y, h, a) { c.globalAlpha = a; c.font = `900 ${h}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = h * .34; c.strokeStyle = 'rgba(255,250,240,.94)'; c.strokeText(s, x, y); c.fillStyle = '#15293c'; c.fillText(s, x, y); c.globalAlpha = 1; }

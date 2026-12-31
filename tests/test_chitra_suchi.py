@@ -117,6 +117,80 @@ class TheList(unittest.TestCase):
         self.assertIn("khet", got["baaki"]["Chakki"])                              # its script was changed after the pictures: asked for afresh
 
 
+class NobodyIsAskedForAPlainGround(unittest.TestCase):
+    """Two of the twenty-one worlds of 11.7.2 hold only what BIE draws (beads that are counted, one molecule's atoms): the order said so, and the film's maker would have been asked for a picture of them all the same (31 December 2026)."""
+    TOKRI = {"naam": "Goliyon ki ginti", "scale": "roz", "jagahen": ["laal dabba", "peela dabba", "upar ki tokri", "teesri goli"], "cheezon_ki_jagah": "Baayein laal dabba, daayein neeche peela dabba; upar se tokri jhuke."}
+
+    def test_the_places_are_where_the_form_says_they_lie(self):
+        at = cs.zameen(self.TOKRI, {"names": ["Goli"], "parts": []})["at"]
+        self.assertLess(at["laal dabba"][0], 30)
+        self.assertGreater(at["peela dabba"][0], 70)
+        self.assertGreater(at["peela dabba"][1], 60)
+        self.assertLess(at["upar ki tokri"][1], 35)
+        self.assertEqual(at["Goli"], at["teesri goli"])                              # what a place is called by stands in it
+        self.assertEqual(len({tuple(at[n]) for n in self.TOKRI["jagahen"]}), 4)       # a place that is not told of takes a free seat
+        self.assertTrue(all(5 < x < 95 and 10 < y < 85 for x, y in at.values()))
+
+    def test_a_row_is_a_row(self):
+        at = cs.zameen({"jagahen": ["pehla dibba", "doosra dibba", "teesra dibba"], "cheezon_ki_jagah": "Dibbe baayein se daayein, ek line mein."}, {})["at"]
+        self.assertEqual([y for _, y in at.values()], [50.0] * 3)
+        self.assertEqual(sorted(x for x, _ in at.values()), [x for x, _ in at.values()])
+        self.assertLessEqual(len(cs.zameen({}, {"names": [f"cheez {i}" for i in range(40)]})["at"]), len(cs.SEATS))
+
+    def test_it_is_made_by_code_and_only_where_the_order_said_so(self):
+        suchi, shots = {"pictures": [], "nahi": {"goliyon ki ginti": "only counted"}}, [{"id": "S1", "world": "Goliyon ki ginti"}, {"id": "S2", "world": "Mela"}]
+        wants = {"Goliyon ki ginti": {"names": ["Goli"], "parts": []}, "Mela": {"names": [], "parts": []}}
+        got = cs.film_ke(suchi, {}, shots, wants, [self.TOKRI, {"naam": "Mela"}])
+        self.assertEqual((list(got["worlds"]), got["shots"]), (["Goliyon ki ginti"], {"S1": "ghar-goliyon-ki-ginti"}))
+        self.assertTrue(got["pictures"][0]["kori"])
+        self.assertIn("not ordered", got["baaki"]["Mela"])
+        self.assertIn("Goliyon ki ginti", cs.film_ke(suchi, {}, shots, wants)["baaki"])      # nobody knows how it lies: asked for as before
+
+    def test_a_line_of_the_living_worlds_place_stands_on_its_picture(self):
+        suchi = {"pictures": [{"id": "ghar-mandi", "world": "Mandi", "prompt": "p"}]}
+        maps, shots = {"worlds": {"Mandi": {"picture": "ghar-mandi", "at": {"godaam": [1, 2], "ghoda": [5, 5]}}}}, [{"id": "S1", "world": "Mandi"}]
+        zinda = [{"id": "dhaara-1", "ghar": "Mandi", "world": {"at": {"Godaam": [20, 30]}}}]
+        got = cs.film_ke(suchi, maps, shots, {"Mandi": {"names": ["godaam", "Sawaal ka nishaan", "Mela"]}}, [{"naam": "Mela"}], zinda)      # another world's name is no thing of this one
+        self.assertEqual((got["pictures"][0]["se"], got["worlds"]["Mandi"]["at"], got["shots"]), ("dhaara-1", {"Godaam": [20, 30]}, {"S1": "ghar-mandi-2"}))
+        got = cs.film_ke(suchi, maps, shots, {"Mandi": {"names": ["godaam", "ghoda"]}}, [], zinda)
+        self.assertEqual(got["shots"], {"S1": "ghar-mandi"})                         # it names what the living world does not hold: the ordered one
+
+    def test_the_film_stage_writes_both_pictures_and_asks_for_nothing(self):
+        import io, json, sys, tempfile
+        from pathlib import Path
+        from unittest import mock
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("no Pillow here")
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+        import vm_claude_film, vm_studio
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "pictures").mkdir()
+            Image.new("RGB", (16, 9), (10, 90, 10)).save(work / "pictures" / "dhaara-1.png")
+            put = lambda name, x: (work / name).write_text(json.dumps(x), encoding="utf-8")
+            put("shots.json", [{"id": "S1", "world": "Goliyon ki ginti"}, {"id": "S2", "world": "Mandi"}, {"id": "S3", "world": "Mela"}])
+            put("needs.json", {"Goliyon ki ginti": {"names": ["Goli"]}, "Mandi": {"names": ["Godaam"]}, "Mela": {"names": ["x"]}})
+            put("chhaya.json", {"duniya": [self.TOKRI]})
+            put("zinda.json", [{"id": "dhaara-1", "ghar": "Mandi", "world": {"at": {"Godaam": [20, 30]}}}, {"id": "dhaara-2", "ghar": "Mela", "world": {"at": {"x": [1, 1]}}}])
+            run = {"chitra.json": {"pictures": [{"id": "ghar-x", "world": "X", "prompt": "p"}], "nahi": {"Goliyon ki ginti": "only counted"}}, "chitra-maps.json": {"worlds": {"X": {"picture": "ghar-x", "at": {}}}}}
+            blue = io.BytesIO()
+            Image.new("RGB", (16, 9), (10, 10, 90)).save(blue, "PNG")
+
+            def read(source, name):                                                 # the second living world has no shot in this film: its picture lies in the run
+                if name != "pictures/dhaara-2.jpg":
+                    raise FileNotFoundError(name)
+                return blue.getvalue()
+            with mock.patch.object(vm_studio, "maybe_json", lambda source, name: run.get(name)), mock.patch.object(vm_studio, "read_bytes", read):
+                self.assertEqual(vm_claude_film.heading_pictures(work, "a-run"), {"worlds": 3, "baaki": {}})
+            seen = {}
+            for name in ("mandi", "mela", "goliyon-ki-ginti"):
+                with Image.open(work / "pictures" / f"ghar-{name}.png") as im:
+                    seen[name] = (im.size, im.getpixel((3, 3)))
+            self.assertEqual((seen["mandi"][1], seen["mela"][1], seen["goliyon-ki-ginti"][0]), ((10, 90, 10), (10, 10, 90), (1600, 900)))
+            self.assertEqual(json.loads((work / "chitra-film.json").read_text(encoding="utf-8"))["shots"], {"S1": "ghar-goliyon-ki-ginti", "S2": "ghar-mandi", "S3": "ghar-mela"})
+
 class AKitThingStandsOnPlainGround(unittest.TestCase):
     def test_a_road_from_a_molecule_the_picture_does_not_paint_has_its_start(self):
         from bie.brain.chhaya_film import Writer

@@ -261,6 +261,27 @@ class TheWriterIsToldOfIt(unittest.TestCase):
         self.assertEqual((got["bane"], got["dhaara"], got["problems"]), (1, 1, []))
         self.assertIn("a red letter box", kept["khel"][0]["hukm"])
 
+    def test_a_point_that_is_asked_in_another_points_chain_is_not_written_twice(self):
+        """Job bi7-b (31 December 2026): five points of the Calvin cycle were sent back and written again, and in the end said "something else", though the cycle's own chain asks just what they ask."""
+        slip = json.loads((ROOT / "bie/brain/khel/dhaara_namuna.json").read_text(encoding="utf-8"))
+        slip["point"], asked = "9.1-k1", []
+        for row in [*slip["hisse"], *slip["sach"], *slip["ruke"]]:
+            row["srot"] = row["srot"].replace("namuna", "9.1-k1")
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+
+            def ask(words, sitting):
+                asked.append(words)
+                (work / "khel-h9-1.json").write_text(json.dumps({"khel": [slip, {"point": "9.1-k2", "wahi": "9.1-k1" if len(asked) > 1 else "9.1-k3", "kyun": "kaun rukega"}]}), encoding="utf-8")
+                return "s1", {}
+            rows = [{"point": f"9.1-k{n}", "khel": {"chaal": "band karo"}} for n in (1, 2)]
+            got = stage.likho(ask, work, title="9.1", thought={"h9-1": {"baatein": rows}}, points={"h9-1": ["9.1-k1"] * 4 + ["9.1-k2"]}, texts={"h9-1": [*self.LINES, "Aur agar gaadi ruk jaaye?"]}, script_points={"9.1-k1": self.LINES}, model=None)
+            before = json.loads((work / "khel-parchi.json").read_text(encoding="utf-8"))
+        self.assertIn("9.1-k2: wahi: 9.1-k3 has no chain that stands", asked[1])
+        self.assertEqual((len(asked), got["wahi"], got["bane"], got["khele"], got["nahi"], got["problems"]), (2, ["9.1-k2"], 1, 1, {}, []))
+        form = {"h9-1": {"baatein": rows}}
+        self.assertEqual(sorted(stage.rakhe(before, form, {"h9-1": ["x"]}, form, {"h9-1": ["x"]})), ["9.1-k1", "9.1-k2"])      # and it stands with that chain when the run is gone on from
+
 
 if __name__ == "__main__":
     unittest.main()
