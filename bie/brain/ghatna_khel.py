@@ -1377,15 +1377,16 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
         if a and b and h["id"] in out["hisse"]:
             dots += [(a[0] + (b[0] - a[0]) * u / 6, a[1] + (b[1] - a[1]) * u / 6, 0.6, 1) for u in range(1, 6)]
     dots += [(x, y, float(game["kahani"]["chalte"][f]["r"]), 2) for f, ends in (out.get("ghaat") or {}).items() for x, y in filter(None, ends)]
-    def put(text, tries, low=False, others=()):
+    def put(text, tries, low=False, others=(), ghere=()):
         wide = 0.95 * len(text) + 1.6
         def cost(x, y):
             box = (x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
             off = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in boxes)
             on = sum(w for a, b, r, w in dots if box[0] - r < a < box[2] + r and box[1] - r < b < box[3] + r)
             out_ = max(0, 0.5 - box[0]) + max(0, box[2] - 99.5) + max(0, 0.5 - box[1]) + max(0, box[3] - dd.UNCHAI + 0.5)
-            wrong = sum(1 for poly in others for q in ((x, y), box[:2], box[2:], (box[0], box[3]), (box[2], box[1])) if dd._andar(poly, *q))      # a name on another thing names that thing
-            return 12 * off + 9 * on + 40 * out_ + 8 * wrong + (4 if y < 8 and not low else 0)
+            mesh = [(box[0] + wide * u / 8, y + high * v / 2) for u in range(9) for v in (-1, 0, 1)]
+            wrong = sum(max(1.0, 5 * n / len(mesh)) for poly in others if (n := sum(dd._andar(poly, *q) for q in mesh)))      # a name on another thing names that thing, also when only its middle or its edge lies there
+            return 12 * off + 9 * on + 40 * out_ + 8 * wrong + 5 * any(dd._andar(poly, x, y) for poly in ghere) + (4 if y < 8 and not low else 0)
         x, y = min(tries, key=lambda t: cost(*t) + 0.02 * tries.index(t))
         boxes.append((x - wide / 2, y - high / 2, x + wide / 2, y + high / 2))
         return [round(x, 2), round(y, 2)]
@@ -1399,7 +1400,9 @@ def _naam_rakho(out: dict, game: dict, places: dict) -> None:
         shoulders = [(mid + u * (max(xs) - min(xs)), sir(mid + u * (max(xs) - min(xs)))) for u in (-0.3, 0.3, -0.42, 0.42)]
         c = out["hisse"][f]["c"]
         away = [o["poly"] for g, o in out["hisse"].items() if g != f and not dd._andar(o["poly"], *c)]                                        # its name never lies on another part ("PS I" was read off the ferredoxin on top of it)
-        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2), *((x, top - 1.4) for x, (top, _) in shoulders), *((x, foot + 1.5) for x, (_, foot) in shoulders)], others=away)
+        away += [j["poly"] for j in out["jagah"].values() if j["chhota"] and j["poly"]]                                                       # nor on a small place that is painted as a thing of its own ("Paani todne wala hissa" was read off P680)
+        ghere = [o["poly"] for g, o in out["hisse"].items() if g != f and dd._andar(o["poly"], *c)]                                           # and of a part that lies half in another, its name is out where it alone is
+        h["naam_at"] = put(named[f], [(mid, min(ys) - 1.4), (mid, min(ys) + 1.6), (mid, max(ys) - 1.6), (mid, max(ys) + 1.5), (mid, (min(ys) + max(ys)) / 2), *((x, top - 1.4) for x, (top, _) in shoulders), *((x, foot + 1.5) for x, (_, foot) in shoulders)], others=away, ghere=ghere)
     for name, j in out["jagah"].items():
         pts = [p for q in j["spots"].values() for p in q]
         if j["chhota"] or not j["poly"]:
