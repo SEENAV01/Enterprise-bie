@@ -23,6 +23,7 @@ DOOSRA = " · 2"                                       # a second stage for the 
 SCHEMA = "bie.dhaara-shot/1"
 KAM = 2                                              # a chain holds at least this many lines of which something is seen, or it is not gone to
 SAATH = 2                                            # so many lines in a row whose thing is not in the chain's world still stay in it, when the place is the same
+PAAS_KE = ("anu", "jod", "ganana", "rekha")          # the stages that draw all that is on them: they stand on a plain ground
 APNI_GALTI = (NameError, TypeError, AttributeError, ImportError)      # what a slip refused by its game never throws: BIE's own code is broken. The film stops there and then, before anybody is asked to draw what the chain's world shows (31 December 2026)
 RAKHO = ("roman", "voice", "key", "english", "kriya", "pause")     # what a line keeps: its words; what it did on another picture is left out
 
@@ -224,7 +225,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         said = [x for x in said if x["point"] in points or duniya(number.get(_ek(x["bol"]))) in where]
         said = [dict(x, yahan=number[_ek(x["bol"])]) for x in said if _ek(x["bol"]) in number and number[_ek(x["bol"])] not in taken]
         return [x for i, x in enumerate(said) if x["yahan"] not in {y["yahan"] for y in said[:i]} and not duniya(x["yahan"]).startswith("Manch: ")]
-    from . import anu_manch, duniya_almaari, ganana, jod_tod
+    from . import ank_rekha, anu_manch, duniya_almaari, ganana, jod_tod
     from .saancha import ghatna
     kit, every = _kit(), set(re.findall(r"(?m)^\d+\. \[(\S+)\]", plan.get("lines_md") or ""))
     pal = {number[_ek(x["bol"])]: x["pal"] for x in (ghatna_film.script(plan["soch"], plan["lines_md"], every) if plan.get("soch") and every else []) if _ek(x["bol"]) in number}
@@ -242,18 +243,18 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
     plan["pal"] = {str(n): p for n, p in pal.items()}                    # what the form wants seen, word by word, for the lines that stay on painted pictures too (``khep``)
 
     def paas(world: dict, kis: str, kam: int = 1) -> None:
-        """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break, "gin", how many of one another needs (``jod_tod``); and the lines of a board of sums, told as the things that are counted ("ganana")."""
+        """The lines of a world that look at molecules from close by, told on the molecules themselves: "anu", one that stays before the learner (``anu_manch``); "jod", some that join and break, "gin", how many of one another needs (``jod_tod``); the lines of a board of sums, told as the things that are counted ("ganana"); and those of a number line, on that line ("rekha")."""
         naam = str(world.get("naam"))
         if not any(duniya(n) == naam for n in rows):
             return
         try:
-            told = {"jod": jod_tod.banao, "gin": jod_tod.ginti, "ganana": ganana.banao}[kis](world, out, lines, pal, kit) if kis != "anu" else anu_manch.banao(naam, out, lines, pal, kit)
+            told = {"jod": jod_tod.banao, "gin": jod_tod.ginti, "ganana": ganana.banao, "rekha": ank_rekha.banao}[kis](world, out, lines, pal, kit) if kis != "anu" else anu_manch.banao(naam, out, lines, pal, kit)
         except Exception as exc:                                     # a structure that cannot be read or laid out takes nothing from the film: its lines keep what they had
             plan["nahi"].append({"id": naam, "kyun": f"{type(exc).__name__}: {exc}"[:300]})
             return
         if not told or len(told["lines"]) < kam:
             return
-        kis = kis if kis in ("anu", "ganana") else "jod"                       # (one stage draws them both)
+        kis = kis if kis in ("anu", "ganana", "rekha") else "jod"                       # (one stage draws them both)
         name = next(q for q in (DUNIYA + _ek(naam), DUNIYA + _ek(naam) + DOOSRA) if q not in plan["shots"])
         k = {"id": f"{kis}-{len(plan['khel']) + 1}", "parchi": {"naam": naam}, "world": None, "ghar": "", "naqshe": [], "gina": True, kis: told}
         plan["khel"].append(k)
@@ -261,7 +262,7 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
         for x in told["lines"]:
             rows[x["n"]]["duniya"] = name
             taken.add(x["n"])
-        out["duniya"] = [*out["duniya"], {"naam": name, "scale": "anu", "jagahen": [], "cheezon_ki_jagah": "molecules seen close, things that are counted (bie/brain/anu_manch.py, jod_tod.py, ganana.py)", "misaal_ka_mel": "", "peeche_chalti": ""}]
+        out["duniya"] = [*out["duniya"], {"naam": name, "scale": "anu", "jagahen": [], "cheezon_ki_jagah": "molecules seen close, things that are counted, a number line (bie/brain/anu_manch.py, jod_tod.py, ganana.py, ank_rekha.py)", "misaal_ka_mel": "", "peeche_chalti": ""}]
     for world in list(out.get("duniya") or []):
         if anu_manch.akela(world) or jod_tod.khula(world):
             for kis in ("anu", "jod") if anu_manch.akela(world) else ("jod", "anu"):
@@ -317,6 +318,8 @@ def on_stage(chhaya: dict, plan: dict, lines: list) -> dict:
             paas(world, "jod")
         if not str(world.get("naam")).startswith(DUNIYA):
             paas(world, "ganana")                                    # a sum is counted out, not written on an empty board
+        if not str(world.get("naam")).startswith(DUNIYA):
+            paas(world, "rekha")                                     # a number is a place on its line, and what is more than it lies on one side
     return out
 
 
@@ -350,7 +353,7 @@ def pictures(plan: dict) -> dict:
         if k.get("tasveer"):
             image = Image.open(io.BytesIO(k["tasveer"])).convert("RGB")
         else:
-            image = Image.new("RGB", (1600, 900), (35, 60, 76) if k.get("anu") or k.get("jod") or k.get("ganana") else (238, 232, 216))
+            image = Image.new("RGB", (1600, 900), (35, 60, 76) if any(k.get(x) for x in PAAS_KE) else (238, 232, 216))
         buf = io.BytesIO()
         image.save(buf, "PNG")
         out[k["id"]] = buf.getvalue()
@@ -372,7 +375,7 @@ def apply(film: dict, plan: dict) -> dict:
         its = (plan.get("shots") or {}).get(str(shot.get("place") or ""))
         if not its:
             continue
-        slip, anu = by[its["id"]]["parchi"], next((x for x in ("anu", "jod", "ganana") if by[its["id"]].get(x)), "")
+        slip, anu = by[its["id"]]["parchi"], next((x for x in PAAS_KE if by[its["id"]].get(x)), "")
         shot["sentences"] = [{k: s[k] for k in RAKHO if k in s} for s in sentences]
         shot["visual"] = {"type": "photo", "image_prompt": _hukm(slip)}
         for gone in ("dive", "vastu", "split", "table", "figure", "frame", "whole", "side_words"):
