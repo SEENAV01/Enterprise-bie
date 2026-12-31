@@ -1,0 +1,72 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tasveer",
+ "status": "needs_fix",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 21,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 21,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "films": [
+  "h11-7-2a",
+  "h11-7-2b",
+  "h11-7-2c",
+  "h11-7-2d",
+  "h11-7-2e"
+ ],
+ "chitra": {
+  "ordered": 12,
+  "kept": 12,
+  "drawn": 0,
+  "baaki": {}
+ },
+ "orders": [
+  {
+   "id": "dhaara-1",
+   "baar": 1,
+   "not_seen": [],
+   "kept": true
+  },
+  {
+   "id": "dhaara-1",
+   "baar": 2,
+   "not_seen": []
+  },
+  {
+   "id": "dhaara-1",
+   "baar": 3,
+   "not_seen": []
+  }
+ ],
+ "slips": 1,
+ "bane": 0,
+ "pictures": 2,
+ "problems": [
+  "dhaara-1: 'Regeneration ke enzyme' does not touch 'Stroma ka ras', from or to which it carries"
+ ],
+ "model": "gpt-6.1-sol",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 21,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799203442,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 21,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799203442,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "minutes": 5.8
+}

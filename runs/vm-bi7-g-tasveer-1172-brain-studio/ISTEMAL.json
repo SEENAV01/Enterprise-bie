@@ -1,0 +1,477 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/brain/aksar.py": [
+   "<module>"
+  ],
+  "bie/brain/ank.py": [
+   "<genexpr>",
+   "<module>",
+   "Constant",
+   "Mismatch",
+   "Number",
+   "Unit",
+   "Unjudged",
+   "_name_pattern",
+   "_names_regex",
+   "_names_regex.<locals>.<lambda>",
+   "dim"
+  ],
+  "bie/brain/anu_ginti.py": [
+   "<module>"
+  ],
+  "bie/brain/bole_ginti.py": [
+   "<module>"
+  ],
+  "bie/brain/bole_naam.py": [
+   "<module>"
+  ],
+  "bie/brain/chhaya_film.py": [
+   "<module>",
+   "Writer",
+   "norm"
+  ],
+  "bie/brain/dhaara_drishya.py": [
+   "<module>",
+   "Galat",
+   "Jagah",
+   "Kan",
+   "Samay",
+   "_hisse"
+  ],
+  "bie/brain/dhaara_parchi.py": [
+   "<module>",
+   "ParchiError",
+   "_chalte",
+   "_chhuta",
+   "_chhuta.<locals>.<genexpr>",
+   "_chhuta_ka",
+   "_first",
+   "_star",
+   "_todo",
+   "anjaan",
+   "anjaan.<locals>.<genexpr>",
+   "bheetar",
+   "bheetar.<locals>.<genexpr>",
+   "dekho",
+   "dekho.<locals>.<genexpr>",
+   "dekho.<locals>.known",
+   "hukm",
+   "hukm.<locals>.<genexpr>",
+   "hukm.<locals>.<lambda>",
+   "jagahen",
+   "santulan",
+   "santulan.<locals>.<lambda>",
+   "santulan.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "bie/brain/film_frame.py": [
+   "<module>"
+  ],
+  "bie/brain/galat_duniya.py": [
+   "<module>",
+   "dekho",
+   "dekho.<locals>.<genexpr>"
+  ],
+  "bie/brain/ghatna_barabar.py": [
+   "<module>"
+  ],
+  "bie/brain/ghatna_ginti.py": [
+   "<module>",
+   "GintiError"
+  ],
+  "bie/brain/ghatna_jama.py": [
+   "<module>"
+  ],
+  "bie/brain/ghatna_kahani.py": [
+   "<module>",
+   "Haal",
+   "Kahani",
+   "gol",
+   "gol.<locals>.chalo",
+   "ujala"
+  ],
+  "bie/brain/ghatna_khel.py": [
+   "<module>",
+   "Bol",
+   "Bol.__init__",
+   "Bol.bahut",
+   "Bol.cheez",
+   "Bol.chhota",
+   "Bol.hling",
+   "Bol.hling.<locals>.<genexpr>",
+   "Bol.ling",
+   "Bol.me",
+   "Bol.mein",
+   "Bol.paar",
+   "Bol.row",
+   "Bol.row.<locals>.<genexpr>",
+   "Bol.tir",
+   "KhelError",
+   "NahiKhel",
+   "_jagahen",
+   "_likho",
+   "_likho.<locals>.<genexpr>",
+   "bada",
+   "bada.<locals>.<genexpr>",
+   "bend",
+   "bend.<locals>.<lambda>",
+   "boli",
+   "boli.<locals>.<genexpr>",
+   "boli.<locals>.<lambda>",
+   "diary",
+   "diary.<locals>.<lambda>",
+   "duniya",
+   "ek_ling",
+   "ek_ling.<locals>.<lambda>",
+   "kaam",
+   "kaam.<locals>.<genexpr>",
+   "kaam.<locals>.<lambda>",
+   "tirchha"
+  ],
+  "bie/brain/gol_jamaav.py": [
+   "<module>",
+   "_kona",
+   "_kona.<locals>.<genexpr>",
+   "bolo",
+   "bolo.<locals>.<genexpr>",
+   "bolo.<locals>.<lambda>",
+   "jamaav",
+   "jamaav.<locals>.<genexpr>",
+   "jamaav.<locals>.<genexpr>.<genexpr>",
+   "jamaav.<locals>.<lambda>",
+   "jamaav.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "bie/brain/goli.py": [
+   "<module>"
+  ],
+  "bie/brain/gyaan.py": [
+   "<module>",
+   "Claim"
+  ],
+  "bie/brain/hisaab.py": [
+   "<module>",
+   "Equation",
+   "NotAFormula",
+   "Term",
+   "_charge",
+   "_group",
+   "_split_side",
+   "atoms",
+   "balance",
+   "balance.<locals>.<genexpr>",
+   "equation",
+   "equation.<locals>.<genexpr>",
+   "species"
+  ],
+  "bie/brain/jaal_drishya.py": [
+   "<module>",
+   "Galat",
+   "Samay"
+  ],
+  "bie/brain/jaal_khel.py": [
+   "<module>",
+   "KhelError"
+  ],
+  "bie/brain/jaal_parchi.py": [
+   "<module>",
+   "ParchiError"
+  ],
+  "bie/brain/jeeti.py": [
+   "<module>",
+   "JeetiError"
+  ],
+  "bie/brain/khel_duniya.py": [
+   "<module>",
+   "DuniyaError"
+  ],
+  "bie/brain/kitne.py": [
+   "<module>"
+  ],
+  "bie/brain/kriya_kosh.py": [
+   "<genexpr>",
+   "<module>",
+   "_english"
+  ],
+  "bie/brain/pages.py": [
+   "<module>",
+   "Block",
+   "Page"
+  ],
+  "bie/brain/pehchaan_khel.py": [
+   "<module>",
+   "KhelError"
+  ],
+  "bie/brain/picture_colours.py": [
+   "<module>",
+   "_blocked",
+   "_hues",
+   "_pale",
+   "_pale.<locals>.<genexpr>",
+   "_parts",
+   "_shade",
+   "_shade.<locals>.<genexpr>",
+   "bands",
+   "bands.<locals>.<genexpr>",
+   "bands.<locals>.centre",
+   "norm",
+   "stated_colours",
+   "stated_colours.<locals>.match",
+   "stated_colours.<locals>.match.<locals>.<genexpr>",
+   "stated_colours.<locals>.read",
+   "stated_colours.<locals>.read.<locals>.<genexpr>"
+  ],
+  "bie/brain/pind.py": [
+   "<module>"
+  ],
+  "bie/brain/rang_kunji.py": [
+   "<module>",
+   "_segments",
+   "book_key",
+   "book_of",
+   "check_prompt",
+   "fix_prompt",
+   "hue_of",
+   "key_of"
+  ],
+  "bie/brain/saancha/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/saancha/dhaara.py": [
+   "<module>",
+   "Chaal",
+   "Galat"
+  ],
+  "bie/brain/saancha/gati.py": [
+   "<module>"
+  ],
+  "bie/brain/saancha/ghatna.py": [
+   "<module>",
+   "Diary",
+   "Diary.__init__",
+   "Galat",
+   "_baant",
+   "_baant.<locals>.<genexpr>",
+   "_barabar",
+   "_barabar.<locals>.<genexpr>",
+   "_ek_hal",
+   "_ek_hal.<locals>.<genexpr>",
+   "_keys",
+   "_peeche",
+   "_peeche.<locals>.far",
+   "_todo",
+   "chalao",
+   "chalao.<locals>.<genexpr>",
+   "chalao.<locals>.<lambda>",
+   "chalao.<locals>.<lambda>.<locals>.<genexpr>",
+   "chalao.<locals>.chalu",
+   "chalao.<locals>.free",
+   "chalao.<locals>.khula",
+   "chalao.<locals>.level",
+   "chalao.<locals>.naya",
+   "chalao.<locals>.rakho",
+   "chalao.<locals>.rakho.<locals>.<lambda>",
+   "chalao.<locals>.rok",
+   "chalao.<locals>.ruk_jao",
+   "chalao.<locals>.ruk_jao.<locals>.<genexpr>",
+   "chalao.<locals>.slot",
+   "chalao.<locals>.uthao",
+   "chalao.<locals>.uthao.<locals>.<genexpr>",
+   "chalao.<locals>.uthao.<locals>.<lambda>",
+   "se_parchi",
+   "se_parchi.<locals>.<genexpr>"
+  ],
+  "bie/brain/saancha/jaal.py": [
+   "<module>",
+   "Chaal",
+   "Galat",
+   "Tukde"
+  ],
+  "bie/brain/saancha/padarth.py": [
+   "<module>"
+  ],
+  "bie/brain/saancha/pehchaan.py": [
+   "<module>",
+   "Galat"
+  ],
+  "bie/brain/saancha/sharir.py": [
+   "<module>",
+   "Chaal",
+   "Galat",
+   "Yojana",
+   "_Phisal"
+  ],
+  "bie/brain/saancha/taar.py": [
+   "<module>"
+  ],
+  "bie/brain/sach.py": [
+   "<module>"
+  ],
+  "bie/brain/samay.py": [
+   "<module>",
+   "Bola"
+  ],
+  "bie/brain/shabd.py": [
+   "<module>"
+  ],
+  "bie/brain/sharir_drishya.py": [
+   "<module>",
+   "DrishyaError"
+  ],
+  "bie/brain/sharir_khel.py": [
+   "<module>",
+   "KhelError"
+  ],
+  "bie/brain/sharir_parchi.py": [
+   "<module>",
+   "ParchiError"
+  ],
+  "bie/brain/studio.py": [
+   "parse"
+  ],
+  "bie/brain/studio_film.py": [
+   "<genexpr>",
+   "<module>",
+   "_arr",
+   "_obj",
+   "_stem"
+  ],
+  "bie/brain/studio_voice.py": [
+   "<module>",
+   "IndicEngine",
+   "KokoroEngine",
+   "Tone",
+   "Voice"
+  ],
+  "bie/brain/vastu.py": [
+   "<module>",
+   "VastuError"
+  ],
+  "bie/math_intelligence/__init__.py": [
+   "<module>"
+  ],
+  "bie/math_intelligence/dimensional_analysis.py": [
+   "<module>",
+   "Dimension"
+  ],
+  "bie/model_gateway/__init__.py": [
+   "<module>"
+  ],
+  "bie/model_gateway/live/__init__.py": [
+   "<module>"
+  ],
+  "bie/model_gateway/live/codex_client.py": [
+   "<genexpr>",
+   "<module>",
+   "CodexExecClient",
+   "CodexExecClient.__init__",
+   "CodexExecClient._generate_image",
+   "CodexExecClient._generate_image.<locals>.<genexpr>",
+   "CodexExecClient._generate_image.<locals>.<lambda>",
+   "CodexExecClient.chat",
+   "CodexExecClient.child_env",
+   "CodexExecClient.child_env.<locals>.<genexpr>",
+   "CodexExecClient.generate_image",
+   "CodexExecClient.home",
+   "CodexExecClient.plan_usage",
+   "CodexExecClient.plan_usage.<locals>.<lambda>",
+   "CodexExecClient.plan_usage.<locals>.answer",
+   "CodexExecClient.plan_usage.<locals>.send",
+   "_image_suffix",
+   "_image_suffix.<locals>.<genexpr>",
+   "_usage_numbers",
+   "build_prompt",
+   "image_events",
+   "image_events.<locals>.walk",
+   "parse_events"
+  ],
+  "bie/model_gateway/live/errors.py": [
+   "<module>",
+   "ProviderError"
+  ],
+  "bie/model_gateway/live/messages.py": [
+   "<module>",
+   "_check_parts",
+   "provider_schema",
+   "provider_schema.<locals>.strip",
+   "split_messages",
+   "strict_ready",
+   "strict_ready.<locals>.closed",
+   "strict_ready.<locals>.closed.<locals>.<genexpr>",
+   "text_of",
+   "text_of.<locals>.<genexpr>"
+  ],
+  "tools/ek_nazar.py": [
+   "<module>",
+   "_spots",
+   "_spots.<locals>.<genexpr>",
+   "andar_se",
+   "andar_se.<locals>.<genexpr>",
+   "ek",
+   "padho",
+   "padho.<locals>.<genexpr>",
+   "padho.<locals>.<lambda>",
+   "poochho",
+   "poochho.<locals>.<genexpr>"
+  ],
+  "tools/film_check.py": [
+   "<module>"
+  ],
+  "tools/film_faults.py": [
+   "<module>"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write",
+   "traced.<locals>.<lambda>",
+   "traced.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "tools/khel_tasveer.py": [
+   "<module>",
+   "_sharir_slips",
+   "hukm",
+   "sharir_hukm",
+   "slips"
+  ],
+  "tools/vm_claude_film.py": [
+   "<module>",
+   "science_look"
+  ],
+  "tools/vm_claude_tags.py": [
+   "<module>"
+  ],
+  "tools/vm_khel_tasveer.py": [
+   "<module>",
+   "aage",
+   "aage.<locals>.<genexpr>",
+   "chitra",
+   "chitra.<locals>.naksha",
+   "drawn_before",
+   "eyes",
+   "phir_dekho",
+   "phir_se_dekho",
+   "point",
+   "point.<locals>.<genexpr>",
+   "point.<locals>.<lambda>",
+   "run",
+   "run.<locals>.<lambda>"
+  ],
+  "tools/vm_studio.py": [
+   "<module>",
+   "_Done",
+   "_usage",
+   "draw",
+   "main",
+   "maybe_json",
+   "parts_env",
+   "parts_python",
+   "read_bytes",
+   "read_json",
+   "run",
+   "vision_part"
+  ]
+ },
+ "stage": "tasveer",
+ "entry": "vm_studio.py"
+}
