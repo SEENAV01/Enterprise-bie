@@ -112,7 +112,11 @@ def daur(p: dict, lines: list) -> dict | None:
         return None
     naam = Naam(p, model)
     said = [(i, t, n, x) for i, line in enumerate(lines) for x in line.get("pal") or [] for t, n in kahe(naam, x)]
-    asks = [a for line in lines for a in maang(p, model, naam, line)]
+    rows = [maang(p, model, naam, line) for line in lines]
+    asks = [a for row in rows for a in row]
+    ginte = {i for i, _, n, _ in said if n > 1} | {i for i, row in enumerate(rows) if any((a.get("kul") or 0) > 1 for a in row)}
+    if 2 * len(ginte) < len([1 for line in lines if line.get("pal")]):      # "ek phosphate", "1,5": a molecule seen close names numbers too, and counts nothing; of a round that is counted, half the lines at the least say how many
+        return None
     first = next((a["badal"] for a in asks if a.get("badal")), None) or next((h["id"] for _, t, _, _ in said for h in model["hisse"] if any(_todo(k)[0] == t for k in h["leta"])), None)
     if first is None or not said or len({(t, n) for _, t, n, _ in said} | {("", a["kul"]) for a in asks if a.get("kul")}) < 2:      # a sum of atoms is a number too ("kul chhe")
         return None

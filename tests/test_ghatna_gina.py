@@ -80,6 +80,9 @@ class WhatIsSaidIsWhatLiesThere(unittest.TestCase):
         half = [line(1, "Teen beej lo.", ("teen beej", "Beej", "dikhna", None, None, "teen beej")), line(2, "Aur paanch phal se beej nikle.", ("paanch phal", "Phal", "dikhna", None, None, "paanch phal")), line(3, "Beej lagne ke baad nahi bachta.", ("beej nahi bachta", "Beej", "mitna", None, None, "beej ki khaali jagah"))]
         with unittest.mock.patch.object(ghatna, "_baant", return_value={}):                            # less than a round: only the part they speak of has what it needs
             self.assertEqual({k: v["hai"] for k, v in gg.daur(BAAGH, half)["parchi"]["jagah"].items()}, {"godaam": {"gamla": 3}, "tokri": {"beej": 3}, "kyari": {"paudha": 0}, "chatai": {"phal": 0}, "haat": {"phal": 0}})
+        paas = [GINTI[0], *(line(n, "Beej ko paas se dekho.", ("Beej", "Beej", "chamakna", None, None, "ek beej chamke")) for n in (2, 3)), GINTI[2]]
+        self.assertIsNotNone(gg.daur(BAAGH, paas))
+        self.assertIsNone(gg.daur(BAAGH, [*paas, line(5, "Iska chhilka dekho.", ("chhilka", "Beej", "chamakna", None, None, "ek beej chamke"))]))      # most of its lines look at one thing close: that is no count
         twice = [line(1, "Chhe beej lo.", ("chhe beej", "Beej", "dikhna", None, None, "chhe beej")), line(2, "Inse baarah paudhe.", ("baarah paudhe", "Beej", "roop badalna", None, "12 paudha", "x"))]
         self.assertEqual(gg.daur(BAAGH, twice)["parchi"]["jagah"]["tokri"]["hai"], {"beej": 6})       # two rounds at once
 
