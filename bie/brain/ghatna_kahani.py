@@ -118,6 +118,10 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: boo
         par = [(next((x for x in ids if x[0] == "f"), ids[0]), m[2].strip(" .,")) for m in PAR_LIKHA.finditer(str(ask.get("dikhe") or "")) if (ids := [x for x in khol(sorted(naam.kaun(m[1]))) if x[0] in "f@"]) and not CHARGE_LIKHA.search(m[2].strip(" .,"))]
         if par:                                                      # what is written of a part stands with that part's own name
             ask["par"], ask["dekho"] = par, sorted({*ask["dekho"], *(x for x, _ in par)})
+        if ask.get("barabar") and ask["phera"] and not any(q["n"] == ask["n"] and "phera" in q for q in out):      # the round of this line is told by the ring (just below)
+            continue
+        if ask.get("barabar") and not ask["phera"] and any("phera" in q and 0 < ask["n"] - q["n"] <= 2 for q in out):
+            ask = {k: v for k, v in ask.items() if k not in ("phera", "barabar", "haal", "badal")} | {"gol": True}
         if ask.get("gol") and any("phera" in q and 0 < ask["n"] - q["n"] <= 2 for q in out):      # "it is this round that gives it its name", just after it has gone round: the ring goes the way once more
             ask.update({"kya": "dekho", "chale": True, "dekho": []})
         gate = next(((f, k) for f in shut for h in model["hisse"] if h["id"] == f for k in h["leta"] if _todo(k)[0] == ask.get("cheez")), None) if ask["kya"] == "safar" and ATAK.search(see) else None

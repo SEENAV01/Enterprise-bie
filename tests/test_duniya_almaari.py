@@ -148,6 +148,25 @@ class AWholeRound(unittest.TestCase):
         self.assertLessEqual(turns[-1]["b"] - k.shuru, b + 0.35)                                       # it is home when the line has said so
         self.assertEqual([x for x in gk.teen_pal(f)["kami"] if x.startswith("line 5,")], [])
 
+    def test_a_round_whose_stops_are_not_named_is_gone_round_all_the_same(self):
+        """"Electron PS I se ghoom kar wahin lautta hai" moved one electron over the last third of its way (11.7.2, film e, line 9)."""
+        gol = line(1, "Is raaste mein electron Plate se ghoom kar wahin lautta hai, aur kahin nahi rukta.", ("ghoom kar", "Electron", "aana-jaana", "Plate", "Plate", "electron Plate se ghoom kar wahin laute"))
+        f = film(gol)
+        self.assertEqual([(a.get("phera"), a.get("badal")) for a in f["asks"]], [(0, "f1"), (1, "f2"), (2, "f3")])
+        self.assertEqual(len(f["mila"]), 3)
+        self.assertLessEqual(max(m["film"] for m in f["mila"].values()), f["lines"][0]["b"] + 0.45)      # and it is home in the silence after the line at the latest
+        two = film(gol, line(2, "Isi ghoomne se is raaste ka naam pada.", ("ghoomne", "Electron", "aana-jaana", "Plate", "Plate", "electron phir ghoome")))
+        self.assertEqual([a.get("chale") for a in asks(two, 2)], [True])                             # told of again at once: the ring
+
+    def test_what_happens_after_it_happens_on_its_own_word(self):
+        """The form gave one moment two events: "electron PS I se ghoom kar wahin laute; sirf ATP bane"."""
+        p = gf.gk.ek_ling(PARCHI)
+        n = gf.Naam(p, MODEL)
+        said = {"bol": "Electron ghoom kar laut aata hai, aur Electron banta hai.", "pal": []}
+        got = gf._baad_mein(MODEL, n, {"shabd": "ghoom kar", "dikhe": "electron laute; electron bane"}, said, {"shabd": "ghoom kar", "gol": True})
+        self.assertEqual(got, [])                                                                    # three parts give it on: none of them is the one that makes it
+        self.assertEqual(gf._baad_mein(MODEL, n, {"shabd": "ghoom kar", "dikhe": "electron laute; ATP bane"}, said, {}), [])
+
     def test_told_of_again_at_once_the_ring_goes_round(self):
         f = film(*CHAL, GHOOMA, line(6, "Isi gol chakkar ki wajah se ise chakkar wala current kehte hain, aur kuchh nahi.", ("gol chakkar ki wajah", "Electron", "aana-jaana", "Plate", "Plate", "electron ek chakkar aur")))
         self.assertEqual([(a["kya"], a.get("chale")) for a in asks(f, 6)], [("dekho", True)])

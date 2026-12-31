@@ -300,6 +300,10 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
                 if a and not kai_ and (phera := _phera(model, p, min(things), a, line["bol"], pal.get("shabd"))):      # "one whole round: from P700 to the acceptor, then the chain, then back": each part's turn on the word that names where it brings it
                     out += [{**row, "kya": "haal", "haal": "badal", "badal": f, "dekho": [f], "shabd": said_, "phera": j} for j, (f, said_) in enumerate(phera)]
                     continue
+                if a and not kai_ and (hisse := _gol_hisse(model, min(things), a)):      # "the electron goes round from PS I and comes back there": each part's turn, spread over what is left of the line
+                    out += [{**row, "kya": "haal", "haal": "badal", "badal": f, "dekho": [f], "phera": j, "barabar": [j, len(hisse)]} for j, f in enumerate(hisse)]
+                    out += _baad_mein(model, naam, pal, line, row)
+                    continue
                 a, row["gol"] = set(), bool(a)
                 if shabd(pal.get("se")) == shabd(pal.get("tak")) and not _ghera(model, b):      # "from PS I round and back to PS I", in a world where nothing comes round there: an electron that comes to it from elsewhere would show the opposite of what is said
                     out.append({**row, "kya": "dekho", "dekho": look, "kami": f"nothing goes round by way of {pal.get('tak')} in this world"})
@@ -382,7 +386,7 @@ def _prashn(naam: Naam, model: dict, see) -> str:
         said = " ".join(_plain(clauses[at - 1]).split()) + " " + said
     if not (par := list(re.finditer(r"\b(?:par|mein|ke (?:paas|upar|aage|saamne|beech))\b", said))):
         return ""
-    here = [(m.start(), i, len(" ".join(n))) for i, n in naam.rows if i[0] in "@f&=" for m in re.finditer(rf"(?<!\w){re.escape(' '.join(n))}(?!\w)", said[:par[-1].end()])]
+    here = [(m.start(), i, len(" ".join(n))) for i, n in [*naam.rows, *((i, list(q)) for q, i in naam.seekha.items() if i)] if i[0] in "@f&=" for m in re.finditer(rf"(?<!\w){re.escape(' '.join(n))}(?!\w)", said[:par[-1].end()])]
     here = [q for q in here if not any(o[0] <= q[0] and q[0] + q[2] <= o[0] + o[2] and o[2] > q[2] for o in here)]      # "PS I" is in no "PS II"
     ends = {q[1] for q in here if q[1][0] in "@f"}
     if re.search(r"\bke beech\b", said) and len(ends) > 1:      # "between PS II and PS I": at what lies there
@@ -448,6 +452,32 @@ def _ghera(model: dict, stops: set) -> bool:
     """Does any round of this world pass one of these stops?"""
     from .ghatna_kahani import gol
     return bool({x if "@" not in x else "@" + x.split("@")[1] for x in gol(model)} & stops)
+
+
+def _gol_hisse(model: dict, thing: str, home: set) -> list:
+    """The parts that take a thing once round and home again, in their order from the place it is at home in; [] when it does not go round here as itself."""
+    from .ghatna_kahani import gol
+    way = gol(model)[:-1]
+    if not way or any("@" in x and x.split("@")[0] != thing[1:] for x in way):
+        return []
+    at = next((i for i, x in enumerate(way) if "@" in x and "@" + x.split("@")[1] in home), None)
+    if at is None:                                       # at home in a part: at the place from which that one takes it
+        at = next((i - 1 for i, x in enumerate(way) if x in home), None)
+    return [] if at is None else [x for x in [*way[at:], *way[:at]] if "@" not in x]
+
+
+def _baad_mein(model: dict, naam: Naam, pal: dict, line: dict, row: dict) -> list:
+    """What the form lets happen after the first thing of a moment, on its own word ("the electron comes back; only ATP is made", of a line that goes on "aur sirf ATP banta hai")."""
+    out, text = [], _plain(line["bol"])
+    for clause in re.split(r"[;,]", str(pal.get("dikhe") or ""))[1:]:
+        m = re.search(r"(\S+)\s+ban(?:e|ein|ta|ti|te|jaa\w*)?\b", clause)
+        things = {i for i in naam.kaun(m[1]) if i[0] == "="} if m else set()
+        who = {h["id"] for h in model["hisse"] for k in h["deta"] if ghatna._todo(k)[0] in {i[1:] for i in things}}
+        at = text.find(_plain(m[1]), text.find(_plain(pal.get("shabd"))) + 1) if m else -1
+        if len(who) == 1 and at > 0:
+            f = min(who)
+            out.append({**{k: v for k, v in row.items() if k not in ("ghera", "gol")}, "shabd": m[1], "u": round(at / max(1, len(text)), 3), "kya": "haal", "haal": "badal", "badal": f, "dekho": [f]})
+    return out
 
 
 def _phera(model: dict, p: dict, thing: str, home: set, bol: str, shabd_) -> list:
@@ -731,6 +761,9 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
         for ask in ginti_film.maang(p, model, naam, line, maang(p, model, naam, line), hua) if daur and i in ginte else maang(p, model, naam, line):
             at = kab(i, ask["shabd"]) if kab else None
             word = round(a + (at if at is not None else ask["u"] * (b - a - 0.4)), 2)
+            if ask.get("barabar"):                                   # the turns of a round whose stops the line does not name: evenly, home when the line is over
+                j, n = ask["barabar"]
+                word = round(word + max(0.0, b - 1.25 - word) * j / max(1, n - 1), 2)
             if ask.get("items"):                                     # each on the word that names it; what a line lists word by word stands on one card
                 ask = {**ask, "items": [[n, k, round(a + at, 2) if kab and (at := kab(i, n)) is not None else round(word + 0.5 * j, 2)] for j, (n, k) in enumerate(ask["items"])]}
                 if any(n == "→" for n, *_ in ask["items"]):          # what is made comes after what it is made of
@@ -738,7 +771,7 @@ def banao(p: dict, lines: list, *, sec: dict | None = None, when: list | None = 
                         x[2] = max(x[2], q[2])
                 if (head := next((q for q in asks if q.get("items") and q["n"] == i), None)):
                     head["items"] += [x for x in ask.pop("items") if x[0] not in [q[0] for q in head["items"]]]
-            if ask.get("badal") and (phal := _phal_shabd(line["bol"], ask["shabd"])):      # "ATP aur NADPH ke kharche se 3-PGA triose phosphate ban jaate hain": it is at work from the first word, and what is made is made on the second
+            if ask.get("badal") and "phera" not in ask and (phal := _phal_shabd(line["bol"], ask["shabd"])):      # "ATP aur NADPH ke kharche se 3-PGA triose phosphate ban jaate hain": it is at work from the first word, and what is made is made on the second
                 at = kab(i, phal[0]) if kab else None
                 ask = {**ask, "bane": round(a + (at if at is not None else phal[1] * (b - a - 0.4)), 2)}
             asks.append({**ask, "n": i, "kab": word, "ant": b} if not ask.get("ant_tak") else {**ask, "n": i, "kab": round(b - 0.05, 2), "bola": word, "ant": b})
