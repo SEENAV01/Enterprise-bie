@@ -13,12 +13,13 @@ import functools
 import re
 from collections import Counter
 
-from .anu_manch import SHABD, Naam, _card, bikhro, pal_ke
+from .anu_manch import ENZYME_KA, SHABD, Naam, _card, bikhro, pal_ke
 from .sawaal import _plain
 
 SCHEMA = "bie.jod-tod/1"
 BADA = 45                                       # more heavy atoms than this in the whole: a bead of it is too small to be followed
 HISSE = 4                                       # so many parts at the most
+NAYA = 5                                        # so many heavy atoms at the most, and a third of the whole, has the one that comes to a larger one: it is marked, and followed through all that becomes of it
 
 
 def _heavy(mol) -> list:
@@ -226,12 +227,16 @@ def alag(poora: str, hisse: list, p: str, q: str) -> dict:
 
 
 # ---- what the lines tell of them -----------------------------------------------------------------------------------------
-JUDE = re.compile(r"\b(?:jud\w*|jod\w*|mil(?:kar|ne|te|ta|ti|kar)|milan|bandh\w*)\b")
+JUDE = re.compile(r"\b(?:jud\w*|jod\w*|mil(?:kar|ne|te|ta|ti|kar)|milan|baa?ndh\w*)\b")
 TOOTE = re.compile(r"\b(?:toot\w*|tod\w*|tut\w*|alag|bant\w* jaa\w*)\b")
 ABHI = re.compile(r"\bnahi\b|\bke liye\b|\btaiyaar\b|\btayyar\b|\bpehle se\b|\bbina\b")      # it is spoken of, and does not happen: "tootne ke liye taiyaar"
 CHOOK = re.compile(r"\bchook\w*|\bbhatk\w*|\bbina enzyme\b|\benzyme ke bina\b|\bnahi (?:jud|mil)\w*")
 KRIYA = re.compile(r"\breactions?\b|\babhikriya\w*\b")
 ENZYME = re.compile(r"\benzymes?\b|\bcatalys\w*|\bcatalyz\w*")
+SE_AAYA = re.compile(r"\bse\s+(?:hi\s+)?(?:aa(?:t|y|n|i|kar|e)\w*|ban\w*|mil\w*)")      # "naye CO₂ se aata hai", "RuBP ke apne carbon se banta hai": where a group of it is from
+KHUD = re.compile(r"\bkhud (?:kabhi |bilkul |to )?nahi (?:badal|kharch|ghis)\w*|\bwaisa ka waisa\b|\bbaar baar\b|\bphir se (?:taiyaar|tayyar)\b")      # what is said of an enzyme that has done its work: it does it once more
+ASE = re.compile(r"(?<!\w)-?ase\b")                             # the end of an enzyme's name, spoken of by itself
+DOHRA = re.compile(r"\b[a-z]{4,}ase-[a-z]{4,}ase\b")          # a name of two works: "carboxylase-oxygenase"
 GINE = {"ek": 1, "do": 2, "teen": 3, "chaar": 4, "paanch": 5, "chhe": 6, "saat": 7, "aath": 8}
 CARBON = re.compile(rf"\b({'|'.join(GINE)})(?:[- ](?:{'|'.join(GINE)}))? carbon\b")
 JEB = re.compile(r"(?i)^(.+?) ki (?:jeb|pocket|active site)\b")
@@ -309,11 +314,47 @@ class Kahani:
             s = self.steps[key[1]]
             d = alag(sm[s["poora"]], [sm[k] for k in s["hisse"]], self._p(s["poora"]), f"b{key[1]}p")
             got = {"at": d["at"], "paani": d["paani"], "anu": [{"naam": k, **a} for k, a in zip(s["hisse"], d["anu"])], "w": s["poora"]}
-            if key[0] == "badal":                                         # another in the place of one of them (O₂ where CO₂ was): it stands there, and nothing is known of what comes of it
-                got = self._badal(got, key[2], key[3], f"c{key[1]}x{key[2]}")
+            if key[0] in ("badal", "badaljud"):                           # another in the place of one of them (O₂ where CO₂ was): it stands there; "badaljud": it has joined where that one joins, and nothing is known of what comes of it
+                got = (self._badal if key[0] == "badal" else self._badal_juda)(got, key[2], key[3], f"c{key[1]}x{key[2]}")
+        got["naye"] = [k for k in got["at"] if k.startswith(f"c{key[1]}x{key[2]}.")] if key[0].startswith("badal") else [k for k in self._naye(key) if k in got["at"]]
         self.keys[key] = len(self.scenes)
         self.scenes.append(got)
         return self.keys[key]
+
+    def _naye(self, key: tuple) -> list:
+        """The atoms of the small one that comes to a larger one (CO₂ to a sugar), in all that becomes of it: where it went is what is followed (NIYAM TG-130)."""
+        w = key[1] if key[0] == "ek" else self.steps[key[1]]["poora"]
+        for i, s in enumerate(self.steps):
+            n = [self.naam.bhaari(k) for k in s["hisse"]]
+            if s["poora"] == w and "jod" in s["kya"] and n.count(min(n)) == 1 and min(n) <= NAYA and 3 * min(n) <= self.naam.bhaari(w):
+                d = alag(self.naam.smiles[w], [self.naam.smiles[k] for k in s["hisse"]], self._p(w), f"b{i}p")
+                return list(d["anu"][n.index(min(n))]["ids"])
+        return []
+
+    def _badal_juda(self, scene: dict, which: int, who: str, q: str) -> dict | None:
+        """The whole with another in the place of the one that came (RuBP with O₂ where CO₂ joins): it hangs on the same atom, by its nearest atom, and lies where the other lay."""
+        from .anu_manch import bithao
+        ek, gone, d = self.scenes[self.scene(("ek", scene["w"]))], set(scene["anu"][which]["ids"]), bithao([self.naam.smiles[who]])[0]
+        whole, heavy = ek["anu"][0], [k for k, v in d["at"].items() if v[0] != "H"] or list(d["at"])
+        pul = next(((a, b) for x, y, _ in whole["bandh"] for a, b in ((x, y), (y, x)) if a in gone and b not in gone), None)
+        khaali = [pul[0], *(k for k in gone if k in ek["at"] and k != pul[0])] if pul else []
+        if len(heavy) > len(khaali):
+            return None
+        heavy.sort(key=lambda k: sum(k in b[:2] for b in d["bandh"]))      # its end comes first
+        name = {k: f"{q}.{k}" for k in heavy}
+        at = {k: v for k, v in ek["at"].items() if k not in gone}
+        at.update({name[k]: [d["at"][k][0], *ek["at"][z][1:]] for k, z in zip(heavy, khaali)})
+        bada = max((a for i, a in enumerate(scene["anu"]) if i != which), key=lambda a: len(a["ids"]))["naam"]
+        one = {**whole, "naam": f"{self.naam.naam[bada]} + {self.naam.naam[who]}", "ids": list(at), "bandh": [*(b for b in whole["bandh"] if b[0] not in gone and b[1] not in gone), *([name[x], name[y], 1] for x, y, _ in d["bandh"] if x in name and y in name), [pul[1], name[heavy[0]], 1]],
+               "samooh": {g: left for g, rows in whole["samooh"].items() if (left := [r for r in rows if not gone & set(r)])}, "C": [k for k in whole["C"] if k not in gone]}
+        return {**ek, "at": at, "paani": [], "anu": [one]}
+
+    def judega(self) -> tuple | None:
+        """The scene in which the one that stands in another's place has joined, when there is one."""
+        if not self.abhi or not self.abhi[0].startswith("badal"):
+            return None
+        base = dict(self.scenes[self.scene(("alag", self.abhi[1]))])
+        return ("badaljud", *self.abhi[1:]) if "jod" in self.steps[self.abhi[1]]["kya"] and self._badal_juda(base, self.abhi[2], self.abhi[3], "x") else None
 
     def _badal(self, scene: dict, which: int, who: str, q: str) -> dict:
         from .anu_manch import bithao
@@ -354,17 +395,25 @@ class Kahani:
         if self._paraya(hisaab, [ks for ks, _ in read], moments):          # it tells of what these steps do not know: it is not told here
             return {**out, "tak": out["se"], "nahi": True}
 
+        kahan_se = None if poochhe else self._kahan_se(r["bol"])
+
         def chahiye(key: tuple, i: int, pehle: bool = False, hona: bool = True) -> None:
             """``pehle``: it is to stand there already when the word comes. Only where nothing but the word asks for it does a molecule break or do two join; to be shown again they come anew."""
             if self.abhi == key:
                 return
             was, self.abhi = self.abhi, key
             a, b = (None if was is None else self.scenes[self.scene(was)]), self.scenes[self.scene(key)]
-            way = "jod" if was and was[0] == "alag" and key[0] == "ek" and a["w"] == b["w"] else "tod" if was and was[0] == "ek" and key[0] == "alag" and a["w"] == b["w"] else ""
+            way = "jod" if was and (was[0], key[0]) in (("alag", "ek"), ("badal", "badaljud")) and a["w"] == b["w"] else "tod" if was and was[0] == "ek" and key[0] == "alag" and a["w"] == b["w"] else ""
             step = self.steps[(was if way == "jod" else key)[1]] if way else None
             kya = "aana" if a is None else way if way and hona and way in step["kya"] and not (pehle and way == "tod") else "badlo"
             out["chaal"].append({"se": None if was is None else self.scene(was), "tak": self.scene(key), "kya": kya, "pal": i, **({"pehle": True} if pehle else {})})
 
+        if kahan_se:                                                     # where each group of what has come of it is from: all of it happens first, and then each is lit on its own word with the one that brought it (NIYAM TG-131)
+            s, then, roshni = kahan_se
+            for q, pehle in ((("alag", s), True), (("ek", self.steps[s]["poora"]), True), (("alag", then), False)):
+                chahiye(q, 0, pehle)
+            self.pichhla = s
+            return {**out, "pal": roshni, "tak": self.scene(self.abhi)}
         hoga = [p["kriya"] in ("judna", "tootna") for p in moments]
         for i, (p, (keys, rest)) in enumerate(zip(moments, read)):
             text, word, khud = _plain(p["text"]), _plain(p["shabd"]), naam.padho(p["cheez"])[0]
@@ -396,6 +445,8 @@ class Kahani:
             elif cut and (s := next((j for j, q in enumerate(self.steps) if "tod" in q["kya"] and {_plain(k) for k in q["hisse"]} == baad), self.chuno(keys or named, hisaab, "tod"))) is not None:
                 chahiye(("ek", self.steps[s]["poora"]), i, True)
                 chahiye(("alag", s), i)
+            elif enz and KHUD.search(bol_) and self.abhi and self.abhi[0] in ("ek", "alag"):      # "khud nahi badalta": it does its work once more (``_phir_dikhao``)
+                pass
             elif keys and p["kriya"] == "aana-jaana":
                 known = {k for q in self.steps for k in (q["poora"], *q["hisse"])}
                 keys = [k for k in khud if k not in known] or keys       # one that no step knows (O₂ where CO₂ was) comes in the other's place
@@ -405,10 +456,12 @@ class Kahani:
                 elif (s := self.chuno(named, hisaab)) is not None and (new := next((k for k in keys), None)):
                     parts = self.steps[s]["hisse"]
                     chahiye(("badal", s, min((j for j in range(len(parts)) if parts[j] not in keys), key=lambda j: naam.bhaari(parts[j])), new), i)
+                    if JUDE.search(bol_) and not ABHI.search(bol_) and (juda := self.judega()):      # "O₂ bhi jod sakta hai": it joins where the other does (NIYAM TG-133)
+                        chahiye(juda, i)
             elif enz and not keys and not out["chaal"] and self.pichhla is not None and KRIYA.search(f"{text} ; {bol_}"):      # of the enzyme alone, and of its reaction: it runs once more, and the enzyme is as it was
                 chahiye(("alag", self.pichhla), i, True)
                 chahiye(("ek", self.steps[self.pichhla]["poora"]), i)
-            elif keys and not any(hoga[i + 1:]) and not (enz and self.abhi) and not self._dikhta(keys, mila) and (s := self.chuno(keys, hisaab)) is not None:
+            elif keys and not any(hoga[i + 1:]) and not (enz and self.abhi) and not self._dikhta(keys, mila or bool(JUDE.search(bol_))) and (s := self.chuno(keys, hisaab)) is not None:
                 chahiye(("ek", self.steps[s]["poora"]) if self.steps[s]["poora"] in keys else ("alag", s), i, hona=False)
             if s is not None and self.abhi and self.abhi[0] in ("ek", "alag") and tie:
                 self.pichhla = s
@@ -421,17 +474,77 @@ class Kahani:
             tukde = [(re.compile(rf"(?<!\w)(?:{'|'.join(names)})(?!\w)"), {roshni: q[roshni]}, lambda r, x=roshni: {x: None})] if roshni and names and (q.get("samooh") or q.get("enz")) else []
             tukde += [(dict(SHABD)[g], {"samooh": [[h, ids] for h, ids in q["samooh"] if h == g]}, lambda r, g=g: {"samooh": [x for x in r.get("samooh") or [] if x[0] != g]}) for g in dict.fromkeys(g for g, _ in q.get("samooh") or [])]
             if q.get("enz") and self.enz:
-                tukde.append((re.compile(rf"(?<!\w)-?ase\b|\benzyme\b|{re.escape(self.enz['naam'].lower())}"), {"enz": True}, lambda r: {}))
+                tukde.append((re.compile(r"(?<!\w)-?ase\b"), {"enz": True, "ase": True}, lambda r: {}) if ASE.search(r["bol"].lower()) else (re.compile(rf"\benzyme\b|{re.escape(self.enz['naam'].lower())}"), {"enz": True}, lambda r: {}))
             agla = moments[i + 1]["shabd"] if i + 1 < len(moments) else ""
             got = bikhro(r["bol"], q, tukde, agla)
             naye += got if len(got) > 2 else [q]                         # one thing alone that is named later is lit with the rest
         for c in out["chaal"]:
             c["pal"] = kahan[c["pal"]] if c["pal"] < len(kahan) else c["pal"]
         out["pal"] = naye
+        if not out["chaal"] and not poochhe:
+            self._phir_dikhao(r["bol"], bol, bol_, out, chahiye)
         if self.abhi is None and self.enz and self.steps and not poochhe:  # nothing stands in the pocket yet: the first of its steps, its parts apart
             chahiye(("alag", 0), 0)
         out["tak"] = None if self.abhi is None else self.scene(self.abhi)
         return out
+
+    def phera(self) -> list:
+        """One more turn of the enzyme from what stands there: what is joined breaks (where a step breaks it), the next come in, they join, and break."""
+        w = self.scenes[self.scene(self.abhi)]["w"]
+        jod = self.pichhla if self.pichhla is not None and self.steps[self.pichhla]["poora"] == w else next((i for i, s in enumerate(self.steps) if s["poora"] == w and "jod" in s["kya"]), None)
+        tod = next((i for i, s in enumerate(self.steps) if s["poora"] == w and "tod" in s["kya"] and i != jod), None)
+        way = [("ek", w), *([("alag", tod)] if tod is not None else [])]
+        if jod is None:
+            return way if tod is not None else []
+        return [*(way[1:] if self.abhi == ("ek", w) else []), ("alag", jod), *way]
+
+    def _kahan_se(self, bol: str) -> tuple | None:
+        """(the step in which they joined, the one in which it broke, [a moment for each group that a clause of the line says the origin of]), when the line tells where the groups of what has come of it are from ("ek ka COOH naye CO₂ se aata hai;
+        doosre ka COOH RuBP ke apne carbon se banta hai"); else None."""
+        low, said = bol.lower(), []
+        for m in re.finditer(r"[^;,.?!]+", bol):
+            keys, rest = self.naam.padho(m.group())
+            g = next(((g, q) for g, rx in SHABD if g not in ("C", "bandh") and (q := rx.search(low, m.start(), m.end()))), None)
+            if g and keys and SE_AAYA.search(rest):
+                a, b = g[1].span()
+                while low.find(low[a:b]) != a and a > m.start():         # the voice's second is looked up by the words: they are to be found here first
+                    a = max(m.start(), low.rfind(" ", 0, a - 1) + 1)
+                said.append((bol[a:b], g[0], keys))
+        for s, q in enumerate(self.steps if said else []):
+            for then, z in enumerate(self.steps):
+                if "jod" not in q["kya"] or z["poora"] != q["poora"] or then == s:
+                    continue
+                kiska = {k: a["naam"] for a in self.scenes[self.scene(("alag", s))]["anu"] for k in a["ids"]}
+                rows = [[ids, next((kiska.get(k) for k in ids if self.scenes[self.scene(("alag", then))]["at"][k][0] == "C"), kiska.get(ids[0]))] for a in self.scenes[self.scene(("alag", then))]["anu"] for ids in a["samooh"].get(said[0][1], [])]
+                out = [{"shabd": w, "samooh": [[f"{g} ← {self.naam.naam[o]}", ids] for ids, o in rows if o in keys]} for w, g, keys in said]
+                if len({o for _, o in rows}) > 1 and all(p["samooh"] for p in out):
+                    return s, then, out
+        return None
+
+    def _phir_dikhao(self, bol: str, names: list, words: str, out: dict, chahiye) -> None:
+        """A line on which nothing would happen, though it speaks of what the last ones did: it is seen once more, on the word that says so. "Gas ke carbon ko aise pakka baandh dena hi CO₂ fixation hai": they join again. "O₂ jodne ki kaabiliyat": that one joins again.
+        "carboxylase-oxygenase": the one, then the other (NIYAM TG-133)."""
+        if not self.abhi:
+            return
+        low, m, way = bol.lower(), JUDE.search(bol.lower()), []
+        if self.enz and KHUD.search(words) and self.abhi[0] in ("ek", "alag"):      # "khud nahi badalta": the enzyme is seen to do its work once more, and is as it was (NIYAM TG-132)
+            out["pal"].append({"shabd": bol.split()[0].lower().strip(",;:"), "saath": True})
+            for key in self.phera():
+                chahiye(key, len(out["pal"]) - 1)
+            return
+        if self.enz and (d := DOHRA.search(low)) and (juda := self.abhi if self.abhi[0] == "badaljud" else self.judega()):
+            m, way = d, [("alag", juda[1]), ("ek", self.steps[juda[1]]["poora"]), ("badal", *juda[1:]), juda]
+        elif self.pichhla is None or ABHI.search(words):
+            return
+        elif m and self.abhi[0] == "badaljud" and self.abhi[3] in names:
+            way = [("badal", *self.abhi[1:]), self.abhi]
+        elif m and self.abhi == ("ek", self.steps[self.pichhla]["poora"]):
+            way = [("alag", self.pichhla), self.abhi]
+        if way:
+            word = next((low[a:m.end()] for a in [m.start(), *(x.start() for x in reversed(list(re.finditer(r"\S+", low[:m.start()]))))] if low.find(low[a:m.end()]) == a), "")
+            out["pal"].append({"shabd": word, "saath": True})
+            for i, key in enumerate(way):
+                chahiye(key, len(out["pal"]) - 1, i == 0)
 
     def _paraya(self, hisaab: dict, named: list, moments: list) -> bool:
         """Does a line tell of what none of the steps knows? By the form's own count of it where there is one; else by the molecules that its moments name (one that comes into an enzyme's pocket in another's place is no stranger)."""
@@ -447,7 +560,7 @@ class Kahani:
 
     def _mool(self, keys: list) -> list:
         """Of a whole that stands there, or of what it broke into: the atoms that came with these molecules."""
-        if not self.abhi or self.abhi[0] == "badal":
+        if not self.abhi or self.abhi[0].startswith("badal"):
             return []
         here = self.scenes[self.scene(self.abhi)]
         for i, s in enumerate(self.steps):
@@ -471,6 +584,8 @@ class Kahani:
             scene = self.scenes[self.scene(self.abhi)]
             who = [i for i, a in enumerate(scene["anu"]) if a["naam"] in keys]
             khud = self.naam.padho(p["cheez"])[0]
+            if self.abhi[0] == "badaljud" and self.abhi[3] in keys:
+                out["jalao"] = list(scene["naye"])
             mool = [] if not mila or any(a["naam"] in khud for a in scene["anu"]) else self._mool(khud) or ([] if who else self._mool(keys))
             who = [] if mool else who
             if who or len(mool) == len(scene["at"]):
@@ -487,10 +602,12 @@ class Kahani:
             same = [i for i, a in enumerate(scene["anu"]) if sum(b["naam"] == a["naam"] for b in scene["anu"]) > 1 and (a["naam"] in keys or not keys)]
             if p["kriya"] == "ginna" and same:
                 out["gino"] = same
-            if card and any(_plain(card) == _plain(self.naam.naam[a["naam"]]) for a in scene["anu"]):
+            if card and any(_plain(card) == _plain(self.naam.naam.get(a["naam"], a["naam"])) for a in scene["anu"]):
                 card = ""
         if enz and self.enz:
             out["enz"] = True
+            if ASE.search(str(p["shabd"] or "").lower()):
+                out["ase"] = True
             if word == _plain(self.enz["naam"]) and not card:
                 out["enz_naam"] = self.enz["naam"]
             if likha:
@@ -498,6 +615,16 @@ class Kahani:
         if card:
             out["card"] = card
         return out
+
+
+def _pehchaan(enz: dict | None, lines: list) -> dict | None:
+    """The enzyme with when this film first speaks of it ("aaye": [a line's number, the word]) and when it first says its own name ("naam_kab"); None for what the film never says. Nothing stands on the stage before the voice has brought it,
+    and it has no name there before the voice has named it (RuBisCO stood behind twenty lines that knew no enzyme, under a name that came on the twenty-eighth: NIYAM TG-134)."""
+    if not enz:
+        return None
+    first = lambda rx: next(([n, m.group()] for n, x in enumerate(lines, 1) if (m := rx.search(str(x["roman"]).lower()))), None)
+    apna = re.compile(rf"(?<!\w){re.escape(enz['naam'].lower())}(?!\w)")
+    return {**enz, "aaye": min((q for q in (first(apna), first(ENZYME_KA)) if q), default=None), "naam_kab": first(apna)}
 
 
 def banao(world: dict, chhaya: dict, lines: list, pal: dict | None = None, kit: dict | None = None) -> dict | None:
@@ -523,7 +650,7 @@ def banao(world: dict, chhaya: dict, lines: list, pal: dict | None = None, kit: 
             run.append(r)
     if not keep or sum(kuchh(r) for r in keep) < KAM * len(keep):
         return None
-    return {"schema": SCHEMA, "scenes": told.scenes, "enz": told.enz, "naam": {k: naam.naam[k] for s in told.scenes for a in s["anu"] for k in [a["naam"]]}, "lines": keep}
+    return {"schema": SCHEMA, "scenes": told.scenes, "enz": _pehchaan(told.enz, lines), "naam": {k: naam.naam.get(k, k) for s in told.scenes for a in s["anu"] for k in [a["naam"]]}, "lines": keep}
 
 
 # ---- how many of the one for the other: what each brings is counted ----------------------------------------------------
@@ -626,6 +753,7 @@ def _rx(tatva: str) -> re.Pattern:
 
 
 # ---- on the voice's seconds ----------------------------------------------------------------------------------------------
+KABHI = 1e6                                     # not in this shot
 LAMBA = {"aana": 1.2, "jod": 1.5, "tod": 1.5, "badlo": 1.2, "gin": 1.8, "bhar": 2.2}      # how long each takes when there is time; half of it at the least
 
 
@@ -654,14 +782,19 @@ def samay(chaal: list, shabd: list, t0: float, t1: float) -> list:
 def for_player(d: dict, sentences: list) -> dict:
     """The world on the film's clock, in the shape a chain's world has for the player: {"g", "film", "jaanch"}. ``sentences`` carry their voice's length ("dur"), the silence after it ("after") and when it says each word."""
     from .anu_manch import kab, suno
-    rows, t = [], 0.0
+    rows, t, enz = [], 0.0, dict(d["enz"] or {})
+    ate = {k: 0.0 if not enz.get(k) or enz[k][0] < d["lines"][0]["n"] else None for k in ("aaye", "naam_kab")}      # the second from which it stands there, and from which it has its name
     used = sorted({c[k] for r in d["lines"] for c in r["chaal"] for k in ("se", "tak") if c[k] is not None} | {r[k] for r in d["lines"] for k in ("se", "tak") if r[k] is not None})
     new = {k: i for i, k in enumerate(used)}
     for r, s in zip(d["lines"], sentences):
         long = float(s["dur"])
         end = t + long + float(s.get("after") if s.get("after") is not None else 0.45)
         pal = [{**{k: v for k, v in p.items() if k != "shabd"}, "t": kab(s["text"], p.get("shabd"), i, len(r["pal"]), t, long)} for i, p in enumerate(r["pal"])]
-        when = samay([{**c, "khaali": c["kya"] == "aana" and not d["enz"]} for c in r["chaal"]], [p["t"] for p in pal], t, end)
+        for k in ate:
+            if ate[k] is None and enz[k][0] <= r["n"]:
+                ate[k] = 0.0 if not rows and enz[k][0] == r["n"] and kab(s["text"], enz[k][1], 0, 1, t, long) - t < 1 else kab(s["text"], enz[k][1], 0, 1, t, long) if enz[k][0] == r["n"] else t
+        khada = bool(enz) and ate["aaye"] == 0
+        when = samay([{**c, "khaali": c["kya"] == "aana" and not khada} for c in r["chaal"]], [p["t"] for p in pal], t, end)
         for p, q in zip(pal, r["pal"]):
             if q.get("enz"):
                 p["t0"] = p["t"]                                          # the enzyme is there from its word on; what it does comes after
@@ -669,11 +802,11 @@ def for_player(d: dict, sentences: list) -> dict:
         for c, (a, b) in zip(r["chaal"], when):                           # what is lit in what comes is lit when it has come
             if not c.get("pehle") and c["pal"] < len(pal):
                 pal[c["pal"]]["t"] = round(max(pal[c["pal"]]["t"], a + .75 * b), 2)
-        rows.append({"n": r["n"], "t0": round(t, 2), "t1": round(end, 2), "se": None if r["se"] is None else new[r["se"]], "chaal": chaal, "pal": pal, "phir": suno(s["text"], [*d["naam"].values(), (d["enz"] or {}).get("naam")], [*pal, *({"t": x} for c in chaal for x in (c["t"], c["t"] + c["d"]))], t, long)})
+        rows.append({"n": r["n"], "t0": round(t, 2), "t1": round(end, 2), "se": None if r["se"] is None else new[r["se"]], "chaal": chaal, "pal": pal, "phir": suno(s["text"], [*d["naam"].values(), enz.get("naam")], [*pal, *({"t": x} for c in chaal for x in (c["t"], c["t"] + c["d"]))], t, long)})
         t = end
     scenes = [d["scenes"][k] for k in used]
     kam = [f"line {r['n']}: nothing happens on it, and nothing is lit" for r in rows if not r["chaal"] and not any(set(p) - {"t"} for p in r["pal"])]
-    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "jod": {"scenes": scenes, "naam": d["naam"], "enz": _deh(d["enz"]), "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam}
+    return {"g": {"duniya": "anu", "cheez": {}, "hisse": [], "manch": {"tasveer": "", "jagah": {}}, "jod": {"scenes": scenes, "naam": d["naam"], "enz": _deh({**enz, "se": KABHI if ate["aaye"] is None else ate["aaye"], "naam_se": KABHI if ate["naam_kab"] is None else ate["naam_kab"]} if enz else None), "rows": rows}}, "film": {"gaanth": [[0.0, 0.0, "anu"], [round(t, 2), round(t, 2), "anu"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam}
 
 
 def _deh(enz: dict | None) -> dict | None:
@@ -683,4 +816,4 @@ def _deh(enz: dict | None) -> dict | None:
     from . import pind
     from .chhaya_film import RANG
     rang = next((en for hi, en in RANG if re.search(rf"\b{hi}", enz["rang"].lower())), "purple")
-    return {"naam": enz["naam"], "tasveer": pind.chitra("jeb", rang if rang in pind.RANG else "purple", enz["naam"], 380)}
+    return {**{k: enz[k] for k in ("se", "naam_se") if k in enz}, "naam": enz["naam"], "tasveer": pind.chitra("jeb", rang if rang in pind.RANG else "purple", enz["naam"], 380)}

@@ -9323,6 +9323,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 31 December 2026, 17:15 · The film watched without its sound, before it is made (rules TG-130 to TG-138)
+
+- **Run:** film b of 11.7.2 (how RuBisCO takes hold of CO₂, 31 lines), the slice that Navin has given his yes for, rehearsed on the workspace on the real script, the real form and the chain's real picture. Read line by line with one question: does the picture, without the voice, show what this line explains?
+- **Taught:** the pictures were right and large, and nine lines did not show their own point. The enzyme stood there, with its name, from the first line; the script brings it on the twenty-first and names it on the twenty-eighth. Which COOH comes from CO₂ could not be seen on the line that says so. "Khud nahi badalta" was a glow. "O₂ bhi jod sakta hai" was an O₂ standing by. "Carboxyl" was written nowhere on the line that explains the word. "Beech ka padaav" was a place with nothing going through it. And fourteen words that the forms ask for in large ("INTERMEDIATE ude …") were read by nobody.
+- **Changed in BIE:** nine rules, none of which knows this chapter; each is tested on material of our own (a ketone that takes up a gas and falls into two acids; an enzyme "Jodase"; grain, barn and market; a photocell).
+- **Measured:** still lines (3.5 s and more) 5 before, 3 after; lines whose point is not on the picture, by my own reading, 9 before and 1 after ("jise hum pehle mil chuke hain", which looks back and has nothing of its own to show). No AI was asked, ₹0.
+- **Limits:** a rehearsal has a stand-in for the shared places and an even voice; the film itself is read once more when it is made. What O₂ makes of RuBP is not shown, because the line does not say it.
+
 ## 31 December 2026, 16:36 · A clear glass over a leaf, and seven labels on no picture (rules TG-128 and TG-129)
 
 - **Run:** film b of 11.7.2, looked at line by line before it is made.

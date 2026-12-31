@@ -119,6 +119,13 @@ class NothingThatStaysMoves(unittest.TestCase):
         self.assertEqual([(r["a"], r["b"]) for r in d["lines"]], [(0, None), (0, 1), (1, None)])
 
 
+    def test_a_group_that_is_named_before_it_is_there_comes_on_its_name(self):
+        """"Carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai": the gas joined on the last word, and COOH was written nowhere (11.7.2 b, 31 December 2026)."""
+        naam = am.Naam([{"naam": "Acetone", "smiles": "CC(=O)C"}, {"naam": "Acetoacetic acid", "smiles": "CC(=O)CC(=O)O"}], KIT)
+        told = am.kahani([line(1, "Acetone dekho.", ("Acetone", "Acetone", "dikhna"), cheezein=["Acetone"]),
+                          line(2, "Carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai.", ("Carboxyl", "Carboxyl group", "dikhna", None, None, "label: COOH"), ("CO₂ se banta", "CO₂", "judna", None, None, "CO₂ jude, wahi carbon COOH ban jaaye"), cheezein=["CO₂", "Acetoacetic acid"], shape="badlaav")], naam)
+        self.assertEqual([(p["shabd"], p["jalao"], bool(p.get("badlo"))) for p in told[1]["pal"]], [("Carboxyl", [], True), ("CO₂ se banta", ["COOH"], False)])      # and nobody has spoken of its carbons: they are not numbered
+
     def test_a_small_helper_that_is_all_in_what_comes_goes_over_whole_and_the_carbons_keep_their_numbers(self):
         kosh = [{"naam": "Acetone", "smiles": "CC(=O)C"}, {"naam": "Acetoacetic acid", "smiles": "CC(=O)CC(=O)O"}]
         lines = [line(1, "Acetone mein teen carbon hain.", ("teen carbon", "Acetone", "ginna", None, None, "teen carbon"), cheezein=["Acetone"]),

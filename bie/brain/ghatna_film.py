@@ -766,13 +766,23 @@ def samay(lines: list, sec=None) -> list:
     return out
 
 
+BADE = re.compile(r"^\s*(?:(bade shabd|naam)\s+)?[\"']?([A-Z]{4,}(?:[ -][A-Z]{2,})*)[\"']?(?:\s+(ude|ubhre)\b|(?=\s*[;,]))")      # "INTERMEDIATE ude 3-PGA ke padaav par", "bade shabd DOWNHILL; DOWN = neeche": the word that the form's writer wants seen in large
+
+
+def bade(p: dict) -> dict:
+    """A moment of the form as every stage reads it: the word that is to be seen in large in the one form in which the stages know it ("bade shabd: DOWNHILL; ..."). The writer has three ways of saying so, and two of them were read by nobody (NIYAM TG-136)."""
+    see = str(p.get("dikhe") or "")
+    m = None if re.search(r"(?i)\b(?:label|bade shabd|card)\s*:", see) else BADE.search(see)
+    return {**p, "dikhe": f"bade shabd: {m[2]}; {see}"} if m and (m[1] or m[3]) else p
+
+
 def script(soch: dict, lines_md: str, points) -> list:
     """A run's lines of these teaching points, in the order spoken, each with what is to be seen on which word: from its ``soch.json`` and its ``lines.md``."""
     out = []
     for film, row in (soch.get("films") or {}).items():
         part = re.search(rf"^== {re.escape(film)}\b.*?$(.*?)(?=^== |\Z)", lines_md, re.M | re.S)
         said = {int(m[1]): (m[2], m[3].strip()) for m in re.finditer(r"^(\d+)\. \[(\S+)\] (.*)$", part[1] if part else "", re.M)}
-        out += [{"point": said[x["n"]][0], "n": x["n"], "bol": said[x["n"]][1], "pal": x.get("pal") or []} for x in row.get("lines") or [] if said.get(x["n"], ("",))[0] in points]
+        out += [{"point": said[x["n"]][0], "n": x["n"], "bol": said[x["n"]][1], "pal": [bade(p) for p in x.get("pal") or []]} for x in row.get("lines") or [] if said.get(x["n"], ("",))[0] in points]
     return out
 
 

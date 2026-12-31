@@ -129,6 +129,11 @@ def kahani(rows: list, naam: Naam) -> list:
         padhe = [naam.padho(p["text"], p["shabd"]) for p in moments]      # it changes on the voice's own word of joining or becoming; else on the one that names what it becomes; else on the one by which the form speaks of becoming; else on the last
         tests = (lambda i: BADAL.search(_plain(moments[i]["shabd"])), lambda i: banta in padhe[i][0], lambda i: BADAL.search(padhe[i][1]), lambda i: i == len(moments) - 1)
         kab = next(i for t in tests for i in range(len(moments)) if t(i)) if banta else None
+        phir = None
+        if kab:                                                          # "carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai": a group that only what it becomes has is named before the word of becoming: the change begins there, and the group is lit when that word comes
+            pehle, baad = _ke_samooh(naam.smiles[abhi]), _ke_samooh(naam.smiles[banta])
+            naye = [rx for g, rx in SHABD if g in baad and g not in pehle]
+            phir, kab = next(((kab, i) for i in range(kab) if any(rx.search(padhe[i][1]) for rx in naye)), (None, kab))
         pal, badli = [], False
         for i, p in enumerate(moments):
             named, rest = padhe[i]
@@ -136,6 +141,10 @@ def kahani(rows: list, naam: Naam) -> list:
             text = _plain(p["text"])
             e, card = bolti and ELECTRON.search(text), _card(p["text"])
             hai = bool(banta) and i == kab
+            if phir is not None and i == kab:
+                groups, card = [], ""
+            elif phir is not None and i == phir and not re.search(r"\bcarbon\b", _plain(r["bol"])):      # nobody has spoken of its carbons: they are not counted here
+                groups = [g for g in groups if g != "C"]
             badli = badli or hai
             pal.append({"shabd": p["shabd"], "jalao": groups, "electron": ("chale" if p["raah"] or CHALE.search(text) else "khada") if e else "", **({"badlo": True} if hai else {}), **({"gino": True} if p["kriya"] == "ginna" else {})})
             mera, said_ = pal[-1], _plain(p["shabd"])
@@ -208,6 +217,15 @@ def _card(text: str) -> str:
     if rest and not re.search(r"[a-z]", head) and re.match(r"\s*[a-z]", rest):      # "CARBOXYLATION, tukde CARBOXYL aur ATION": the word, and what is to be done with it
         said = head.strip()
     return said if said and not any(said.lower() == v.lower() for v in LEBAL.values()) else ""
+
+
+@functools.lru_cache(maxsize=512)
+def _ke_samooh(smiles: str) -> frozenset:
+    """The names of the groups that a molecule has."""
+    from rdkit import Chem
+
+    from .molecule_badlaav import _mol
+    return frozenset(_samooh(Chem.AddHs(_mol(smiles))))
 
 
 # ---- the atoms laid out ------------------------------------------------------------------------------------------------

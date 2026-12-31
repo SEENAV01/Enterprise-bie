@@ -248,5 +248,25 @@ class WhatCannotBe(unittest.TestCase):
         self.assertTrue(film["baaki"][0]["kyun"].startswith("no moment of the world fits here"))
 
 
+
+class TheWordInLarge(unittest.TestCase):
+    """Three ways in which a form's writer asks for a word in large; two were read by nobody (31 December 2026)."""
+    def test_each_way_is_read(self):
+        said = lambda see: gf.bade({"shabd": "x", "dikhe": see})["dikhe"]
+        self.assertEqual(said("PADAAV ude khalihan par"), "bade shabd: PADAAV; PADAAV ude khalihan par")
+        self.assertEqual(said('"PADAAV" ude khalihan par')[:19], "bade shabd: PADAAV;")
+        self.assertEqual(said("bade shabd DOWN HILL; DOWN = neeche")[:22], "bade shabd: DOWN HILL;")
+        self.assertEqual(said("naam PADAAV ubhre, us par teer")[:19], "bade shabd: PADAAV;")
+
+    def test_what_is_no_such_word_stays(self):
+        for see in ("bade shabd: PADAAV", "NADPH stroma ki or jaaye", "ATP ude", "NADPH banta, ruk jaata", "PADAAV, phir teer", ""):
+            self.assertEqual(gf.bade({"dikhe": see})["dikhe"], see)
+
+    def test_the_forms_lines_come_with_it(self):
+        soch = {"films": {"f-a": {"lines": [{"n": 1, "pal": [{"shabd": "padaav", "dikhe": "PADAAV ude khalihan par"}]}]}}}
+        got = gf.script(soch, "== f-a: naam\n\n1. [p1] Khalihan ek padaav hai.\n", {"p1"})
+        self.assertEqual(got[0]["pal"][0]["dikhe"][:19], "bade shabd: PADAAV;")
+
+
 if __name__ == "__main__":
     unittest.main()

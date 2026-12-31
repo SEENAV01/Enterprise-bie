@@ -237,6 +237,37 @@ class ARoundThatGivesSomethingAway(unittest.TestCase):
         self.assertEqual(ghatna.sach(film["runs"]["r0"]), [])
 
 
+class OnItsWay(unittest.TestCase):
+    """"Beech ka padaav, aakhri manzil nahi" stood still over the place itself (11.7.2 b, 31 December 2026): the ring comes to it and goes on. Our own grain, barn and market."""
+    LINES = [line(1, "Yeh khalihan hai.", ("khalihan", "Khalihan", "chamakna", None, None, "khalihan chamke")),
+             line(2, "Khalihan daane ka beech ka padaav hai, aakhri manzil nahi.", ("beech ka padaav", "Khalihan", "chamakna", None, None, "PADAAV ude khalihan par"), ("aakhri manzil nahi", "daana", "bas dikhana", None, None, "daana aage jaaye")),
+             line(3, "Kheti ka daana haat tak jaata hai, aur haat mein yahi daana bikta hai.", ("haat tak", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye"), ("yahi daana", "daana", "chamakna", None, None, "daana chamke")),
+             line(4, "Kya khalihan aakhri manzil hai?", ("aakhri manzil", "Khalihan", "chamakna", None, None, "khalihan chamke"))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.model = ghatna.se_parchi(BEEJ)
+        cls.film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, cls.LINES)
+        cls.asks = {n: [a for a in cls.film["asks"] if a["n"] == n - 1] for n in (1, 2, 3, 4)}
+
+    def test_from_the_one_that_makes_it_to_where_nothing_takes_it_farther(self):
+        self.assertEqual(gk_.aage_ka(self.model, ["@khalihan"]), ["f2", "daana@khalihan", "f1", "daana@haat"])
+        self.assertEqual(gk_.aage_ka(self.model, ["@haat"]), [])                             # the last place is on no way onward
+        ring = gk_.aage_ka(ghatna.se_parchi(PARCHI), ["@jaal"])                              # a round has no end: once round, back to it
+        self.assertEqual((ring[0], ring[-1], len(ring)), ("e⁻@jaal", "e⁻@jaal", 7))
+
+    def test_the_line_has_one_ring_for_all_of_it(self):
+        self.assertEqual([a.get("raah") for a in self.asks[2]], [["f2", "daana@khalihan", "f1", "daana@haat"]])
+        rows = gk_.dikhao(self.film["kahani"], self.film)["yaad"]
+        a, b = self.film["kahani"].when[1]
+        self.assertAlmostEqual(rows[0][2] - self.film["kahani"].shuru, a + .3, places=1)      # from the line's first words
+        self.assertTrue(rows[0][3] - self.film["kahani"].shuru <= b + .01)
+        self.assertEqual([a.get("raah") for a in [*self.asks[1], *self.asks[4]]], [None, None])      # a place is only looked at, and what is asked is not shown
+
+    def test_what_has_just_gone_is_spoken_of_once_more(self):
+        self.assertEqual([(a["kya"], a.get("raah")) for a in self.asks[3]], [("safar", None), ("dekho", ["daana@khalihan", "f1", "daana@haat"])])
+
+
 class OneEventALine(unittest.TestCase):
     """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
     LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
