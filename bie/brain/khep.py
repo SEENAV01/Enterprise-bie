@@ -506,6 +506,7 @@ def apply(film: dict, maps: dict, chhaya: dict, pal: dict) -> list:
                 continue                                                 # its maker has something happen on a line on which the account has nothing, or no less in all: that shot stands
             told["khud"] = khud
             told["anu"] = {t: {"id": k, **({"parts": studio_film.KIT["molecules"][k]["parts"]} if studio_film.KIT["molecules"].get(k, {}).get("from") == "chhaya" else {})} for t in [*(t for t, c in told["cheez"].items() if c["kism"] == "anu"), *khud] if (k := chhaya_film.actor(t))}
+            told["chehre"] = [[round(float(v), 1) for v in q["face"][:2]] for q in worlds[name].get("people") or [] if len(q.get("face") or []) >= 2]
             told["at"] = {p: [round(float(v[0]), 1), round(float(v[1]), 1)] for p, v in where.items() if v}
             shot["ghatna"] = {"khep": told}
             shot["sentences"] = [{k: s[k] for k in ("roman", "voice", "key", "english", "kriya", "pause") if k in s} for s in shot["sentences"]]
@@ -580,5 +581,5 @@ def for_player(d: dict, sentences: list) -> dict:
         t = end
     cheez = {k: {**v, "col": _rang(v["rang"])} for k, v in d["cheez"].items()}
     kam = [f"line {r['n']}: nothing goes on it, and nothing is lit" for r in rows if not any(set(p) - {"t"} for p in r["pal"])]
-    return {"g": {"duniya": "khep", "cheez": {k: {} for k, v in cheez.items() if v["kism"] == "anu"}, "hisse": [], "manch": {"tasveer": "khep", "jagah": {}}, "khep": {"rows": rows, "cheez": cheez, "shuru": [[*x[:3], round(next(r["t0"] for r in rows if r["n"] == x[3]) - .1, 2)] if len(x) > 3 else x for x in d["shuru"]], "at": d["at"], "anu": d.get("anu") or {}, "khud": d.get("khud") or {}}},
+    return {"g": {"duniya": "khep", "cheez": {k: {} for k, v in cheez.items() if v["kism"] == "anu"}, "hisse": [], "manch": {"tasveer": "khep", "jagah": {}}, "khep": {"rows": rows, "cheez": cheez, "shuru": [[*x[:3], round(next(r["t0"] for r in rows if r["n"] == x[3]) - .1, 2)] if len(x) > 3 else x for x in d["shuru"]], "at": d["at"], "anu": d.get("anu") or {}, "khud": d.get("khud") or {}, "chehre": d.get("chehre") or []}},
             "film": {"gaanth": [[0.0, 0.0, "khep"], [round(t, 2), round(t, 2), "khep"]], "nazar": [], "naye_naam": {}, "baaki": []}, "jaanch": kam}

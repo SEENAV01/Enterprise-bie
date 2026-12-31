@@ -1332,6 +1332,9 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         chains = json.loads((work / "dhaara.json").read_text(encoding="utf-8"))
         film = dhaara_shot.apply(film, chains)
         report["dhaara"] = {"shots": list(dhaara_shot.shot_pictures(film, chains)), "baaki": chains.get("baaki") or []}
+        from bie.brain import takhta                 # what the form has written on a board in the picture is written there, stop by stop
+        if likha := takhta.likho(film, chains, maps, shadow):
+            report["takhta"] = likha
         report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)
     from bie.brain import patri                      # a car on its rails runs by the law of energy, and is not slid along a line (30 December 2026)
     run = patri.apply(film, maps, lambda w: next((p for p in (work / "pictures" / f"{w.get('picture')}{end}" for end in (".png", ".jpg", ".jpeg", ".webp")) if p.exists()), None))

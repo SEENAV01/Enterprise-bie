@@ -81,6 +81,7 @@ STAR = re.compile(r"\b(?:scale|graph|level|star|paimana)\b")
 ATAK = re.compile(r"\b(?:atak\w*|takra\w*|koshish|laut\w*|thehr\w*|ruk(?:e|ta|ti|te)?|ruk (?:jaa?\w*|ga\w*))\b")      # it would go on, and does not get through
 NISHAAN = re.compile(r"\bnishaa?n\w*\b")                        # a mark: on the scale, when the scale has just been looked at
 PADAAV = re.compile(r"\b(?:padaa?v|manzil|beech (?:ka|ki|ke) (?:kadam|cheez|maal|molecule))\b")      # it is on its way, and has not arrived
+LAAYA = re.compile(r"\bwahi (?:hai|hain|tha|thi|the)\b.*?((?:\S+ ){1,3})(?:lekar|le kar|laa\w*|se) aa\w*")      # "these three carbons are the very ones that the three CO₂ brought": where a thing's matter is from
 TEER = re.compile(r"\bteer\b")                                  # an arrow that says "on from here"
 LIKHA = re.compile(r"(?i)\b(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,46})")      # the words that the writer wants seen
 PAR_LIKHA = re.compile(r"(?i)(?:^|[;,.])\s*([^;:,.]+?)\s+par\s+(?:label|bade shabd)\s*:\s*[\"'‘“]?([^;\"'’”]{2,40})")      # and beside which part: "PS II par label: kaam mein 1; PS I par label: kaam mein 2"
@@ -151,6 +152,8 @@ def bolo(p: dict, model: dict, naam, asks: list, lines: list, shut=(), khud: boo
             ask.update({"kya": "josh", "hissa": f, "dekho": [f, jagah_ka[f]]})
         elif ask["kya"] == "dekho" and not ask.get("chale") and PADAAV.search(line) and "?" not in lines[ask["n"]]["bol"] and (way := aage_ka(model, ask["dekho"]) if not any(q["n"] == ask["n"] and q.get("raah") for q in out) else []):      # "beech ka padaav, aakhri manzil nahi": the ring comes to it and goes on (NIYAM TG-135)
             ask.update({"raah": way, "dekho": [i for i in ask["dekho"] if i[0] != "="], "poori": True})      # (the whole line is of it)
+        elif ask["kya"] == "dekho" and (m := LAAYA.search(line)) and not any(q["n"] == ask["n"] and q.get("raah") for q in out) and (way := kahan_se(model, naam, m[1], out)):      # the ring goes the whole way that it has come (NIYAM TG-141)
+            ask.update({"raah": way, "dekho": [], "poori": True})
         elif ask["kya"] == "dekho" and PADAAV.search(line) and (raah := next((q["raah"] for q in out if q["n"] == ask["n"] and q.get("raah")), None)) and ask["dekho"] and set(ask["dekho"]) <= {y for x in raah for y in (("=" + _todo(x)[0], "@" + _todo(x)[1]) if "@" in x else (x,))}:      # what lies on that way is passed by it
             continue
         elif ask["kya"] == "dekho" and len(ask["dekho"]) == 1 and ask["dekho"][0][0] == "=" and not par and (gaya := next((q for q in reversed(out) if q["n"] == ask["n"] and q.get("cheez") == ask["dekho"][0][1:] and q.get("se") and q.get("tak") and q["kya"] in ("safar", "haal")), None)) and (way := raah_ka(model, gaya)):      # "...yahi hawa ke carbon ki pehli pakad hai": what has just gone its way in this line is spoken of once more: the ring goes that way after it (NIYAM TG-137)
@@ -1437,6 +1440,16 @@ def raah_ka(model: dict, ask: dict) -> list:
         leta = {k for h in model["hisse"] for k in h["leta"]}
         way = [*way, *[k for h in model["hisse"] if h["id"] == way[-1] for k in h["deta"] if k in leta][:1]]
     return way if len(way) > 2 else []
+
+
+def kahan_se(model: dict, naam, words: str, asks: list) -> list:
+    """The way of a thing named in these words, from where this world has it, through all that is made of it, to the place that was spoken of last: ["CO₂@hawa", "f1", "3-PGA@pga", "f2", "G3P@triose", "f4", "G3P@bahar"]; [] when it does not come there."""
+    w = str(words).split()
+    thing = next((i[1:] for n in range(len(w)) for i in sorted(naam.kaun(" ".join(w[n:]))) if i[0] == "="), None)
+    se = sorted({"@" + _todo(k)[1] for h in model["hisse"] for k in h["leta"] if _todo(k)[0] == thing})
+    tak = next(([i] for q in reversed(asks[-8:]) for i in [*(q.get("tak") or []), *(q.get("dekho") or [])] if i[0] == "@"), [])
+    way = raah_tak(model, thing, se, tak) if thing and se and tak else []
+    return way if len(way) > 3 else []
 
 
 def aage_ka(model: dict, ids: list) -> list:

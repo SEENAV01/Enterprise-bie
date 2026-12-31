@@ -5666,6 +5666,8 @@ class Writer:
             ends = FROM_TO.search(after.group(1)) if after else None
             if ends:
                 said = f"{ends.group(1).strip()} → {ends.group(2).strip()}"
+            elif after and ":" in after.group(0) and len(after.group(1).strip()) <= 28 and not KAHO.search(after.group(1)):      # "soch ka badal: RuBP ?": the thought itself, in a word or two
+                said = after.group(1).strip()
         sid = f"soch{row.get('n')}"
         # the cloud keeps off the picture's cut parts and faint things (job cf5t's review: the cloud's tail sat on the
         # faint molecule): over the head, else to its left, else to its right

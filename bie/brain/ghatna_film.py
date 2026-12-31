@@ -49,6 +49,7 @@ YEH = re.compile(r"\b(?:yeh|is|use|uska|uski|inhe)\b")
 KAI = re.compile(r"\bbaar[- ]baar\b|\blagataar\b")
 SAB = {"chakkar", "cycle"}                      # the whole round ("Chakkar ka teer"): not a thing of the world, but all of it
 KHARCH = re.compile(r"\bkharch\w*|\bnahi (?:reh|bach)\w*|\bistemal\b|\blag (?:jaa?\w*|ga\w*)|\bkhap\w*|\bkam ho\w*")      # it is used up: somebody has taken it
+BAHAR = {"bahar", "baahar", "ka", "ki", "ke", "teer", "or", "taraf", "raasta", "raaste", "wala", "wale", "nikalta", "jaata", "door"}      # out of it, and no place by name
 NA = re.compile(r"\b(?:na|nahi)\s+(?:ban|ho)\w*")      # "RuBP dobara na bane": who makes it is shut
 
 
@@ -334,6 +335,8 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
             wahi = WAHI.search(text)
             same = "wahi" if wahi and naam.kaun(wahi[1]) & things else "yeh" if YEH.search(text) else ""
             adha = [n for n in (pal.get("se"), pal.get("tak")) if n and not naam.kaun(n) and not KHAALI.search(_plain(n))]      # ("where the enzyme should be, and is not": this world has none either, and that is what is said)
+            if adha == [pal.get("tak")] and set(_plain(pal["tak"]).split()) <= BAHAR and (deta := {"@" + ghatna._todo(k)[1] for h in model["hisse"] if h["id"] in a for k in h["deta"] if ghatna._todo(k)[0] == min(things)[1:]}):      # "ADP, Pᵢ and NADP⁺ go out" of the part that gives them: to where this world puts what it gives (NIYAM TG-140)
+                b, adha = deta, []
             if a and pal.get("tak") and not naam.kaun(pal["tak"]) and RUKA.search(see):    # "it goes as far as where the enzyme should be, finds nothing and stops": it stays where it is, and its real way on is not told before its line
                 out.append({**row, "kya": "dekho", "dekho": sorted(a), "ghera": sorted(a)})
                 continue

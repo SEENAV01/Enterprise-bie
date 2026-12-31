@@ -271,6 +271,24 @@ class OnItsWay(unittest.TestCase):
         self.assertTrue(k.when[2][0] + .99 <= since <= till - 2.4, (since, till, k.when[2]))      # there is time for it to go all the way before the line ends
 
 
+class WhereItIsFrom(unittest.TestCase):
+    """Film d of 11.7.2, in rehearsal on 31 December 2026: "yeh teen carbon wahi hain jo teen CO₂ lekar aaye the" over a thing that lay still, and "ADP, Pᵢ aur NADP⁺ bahar jaate" that never went, for "bahar" is the name of no place."""
+    @classmethod
+    def setUpClass(cls):
+        cls.film = gf.banao({**deepcopy(BEEJ), "schema": dp.SCHEMA, "point": "p1", "naam": "Beej ka chakkar"}, [
+            line(1, "Khalihan se daana haat jaata hai.", ("jaata", "daana", "aana-jaana", "Khalihan", "Haat", "daana haat jaaye")),
+            line(2, "Dhyan do, haat ka yeh maal wahi hai jo khet se beej lekar aaya tha.", ("wahi hai", "daana", "chamakna", None, None, "daana chamke")),
+            line(3, "Fasal se nikalta maal daane ka hai, aur kuchh nahi.", ("nikalta maal", "daana", "aana-jaana", "Fasal", "bahar ka teer", "daana bahar jaaye"))])
+
+    def test_the_ring_goes_the_whole_way_that_it_has_come(self):
+        self.assertEqual([a["raah"] for a in self.film["asks"] if a.get("raah")], [["beej@khet", "f2", "daana@khalihan", "f1", "daana@haat"]])
+
+    def test_what_a_part_gives_goes_out_to_where_this_world_puts_it(self):
+        (i, ask), = [(i, a) for i, a in enumerate(self.film["asks"]) if a["n"] == 2]
+        self.assertEqual((ask["kya"], ask["se"], ask["tak"], ask.get("kami"), self.film["baaki"]), ("safar", ["f2"], ["@khalihan"], None, []))
+        self.assertIn(i, self.film["mila"])
+
+
 class OneEventALine(unittest.TestCase):
     """The script tells the light's coming and the excitement in two lines, and that a carrier goes by itself: each is seen on its own word."""
     LINES = [line(1, "Yeh photocell hai.", ("photocell", "Photocell", "chamakna")),
