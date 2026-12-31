@@ -1693,6 +1693,22 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             same = {"teacher_lines": [{"roman": x} for x in ("Ek.", "Do.", "Teen.")]}
             self.assertEqual((vm_claude_film.dusri_lines(work, same, mine), vm_claude_film.dusri_lines(work, now, {})), ({}, {}))
 
+    def test_a_run_gone_on_from_gets_codes_own_worlds_as_code_makes_them_now(self):
+        # 11.7.2 b (31 December 2026): what was mended in a world that code draws came back unmended, for the old run's dhaara.json was laid over the new one
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            put = lambda name, data: (work / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            shots, world = [{"id": "S1", "world": "Dhaara: Ghadi", "lines": [1, 2]}], lambda **k: {"shots": {"Dhaara: Ghadi": {"id": "jod-1", "lines": {"1": [], "2": []}, **k}}}
+            naya = {"shots.json": json.dumps(shots).encode(), "dhaara.json": json.dumps(world(naya=1)).encode()}
+            put("shots.json", shots), put("dhaara.json", world())
+            self.assertTrue(vm_claude_film.apni_duniya(work, naya))
+            self.assertEqual(json.loads((work / "dhaara.json").read_text(encoding="utf-8")), world(naya=1))
+            self.assertFalse(vm_claude_film.apni_duniya(work, naya))                       # the same: nothing to do
+            for other in ({**naya, "shots.json": json.dumps([{**shots[0], "lines": [1]}]).encode()}, {**naya, "dhaara.json": json.dumps(world(lines={"1": []})).encode()}, {"shots.json": naya["shots.json"]}):
+                put("dhaara.json", world())
+                self.assertFalse(vm_claude_film.apni_duniya(work, other))                  # other lines, other pictures: the old one stays
+                self.assertEqual(json.loads((work / "dhaara.json").read_text(encoding="utf-8")), world())
+
     def test_only_what_code_cannot_say_is_asked(self):
         with tempfile.TemporaryDirectory() as tmp:
             work, lines = Path(tmp), ["Gaadi chalti hai.", "Zhublati gaadi.", "Purani line."]

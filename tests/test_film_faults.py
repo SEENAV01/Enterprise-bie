@@ -410,6 +410,16 @@ class EveryScreen(unittest.TestCase):
         self.assertEqual(film_faults.told_unseen(way, "PS II ka electron agle molecule par jaata hai."), [])
         self.assertEqual(film_faults.told_unseen(way, "Ab PS I ko dekho."), ["'PS I' is told of, and its name stands nowhere in the picture"])
 
+    def test_a_name_that_is_gone_before_it_can_be_read(self):
+        """"Achanak H₂O aata hai aur gaayab ho jaata hai" (Navin, 31 December 2026, on 11.7.2 b without its sound)."""
+        naam = [["Lactose"]] * 10 + [["Lactose", "H₂O"]] * 6 + [["Galactose"]] * 12
+        self.assertEqual(film_faults.jhalak(naam, .1), [("H₂O", 0.6, 10)])
+        self.assertEqual(film_faults.jhalak([["Lactose"]] * 10 + [["Lactose", "H₂O"]] * 14 + [["Galactose"]] * 12, .1), [])
+        self.assertEqual(film_faults.jhalak([None] * 4 + [["A"]] * 3 + [["B"]] * 12 + [["C"]] * 3 + [None] * 5, .1), [])      # the shot itself cuts them off
+        self.assertEqual(film_faults.jhalak([["x"]] * 5 + [["1 × CO₂"]] * 4 + [["2 × CO₂"]] * 4 + [["3 × CO₂"]] * 4 + [["x"]] * 9, .1), [])      # it counts on: one name
+        self.assertEqual(film_faults.jhalak([["x"]] * 5 + [["A"]] * 6 + [[]] + [["A"]] * 6 + [["x"]] * 9, .1), [])      # covered for a step by another, it has not gone
+        self.assertEqual(film_faults.jhalak([], .1), [])
+
     def test_a_told_world_is_measured_for_a_small_screen_too(self):
         """What is drawn on a canvas had no size: on the thirty lines of film 11.6 V2 "is it large enough on a phone" was asked of nothing."""
         steps = [{"words": [], "gawah": {"cheez": [[1.0, 30, 30], [0.2, 90, 90]], "akshar": 20}}] * 5

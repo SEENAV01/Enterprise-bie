@@ -134,7 +134,9 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
   const gawah = typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.gawah ? {f: GH.f, ...GH.G.gawah(GH.f)} : null;
   // a world's picture that is cut to fill its frame: how much of its width or height is gone, while what stands on it is placed by the whole of it
   let kata = 0; const im0 = w && w.querySelector(':scope>img'); if (im0 && im0.naturalWidth && im0.clientHeight && getComputedStyle(im0).objectFit === 'cover') { const q = im0.clientWidth / im0.clientHeight / (im0.naturalWidth / im0.naturalHeight); kata = Math.round((1 - Math.min(q, 1 / q)) * 1000) / 10; }
-  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, gawah, kata, world: R(W),
+  // the names written on that canvas now
+  const likhe = typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.likhe ? [...new Set(GH.G.likhe().map(l => String(l[0])))] : null;
+  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, gawah, likhe, kata, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
@@ -286,8 +288,16 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         line["sizes"] = film_faults.screen_sizes(here, VIEW["width"])     # each step gives its frame's own width
         # what a told world tells of: is it in the picture, whole, and is its name there? (what the eyes found in film 11.6 V2 with the sound off, and no list had: 31 December 2026)
         line["unseen"] = film_faults.told_unseen([see["gawah"] for see in here if see.get("gawah")], line["text"])
+        line["jhalak"] = []
         cut = sorted(see.get("kata") or 0 for see in here)
         line["cut"] = cut[len(cut) // 2] if cut else 0
+    # a name that came and was gone before it could be read, on the canvas of a told world or of molecules: shot by shot, for a name may stand over the end of its line
+    for shot in sorted({r["shot"] for r in rows if r["shot"] is not None}):
+        here = [r for r in rows if r["shot"] == shot]
+        for name, long, at in film_faults.jhalak([(r.get("see") or {}).get("likhe") for r in here], step_s):
+            n = next((k for k, (a, b) in order.items() if a <= here[at]["film_t"] < b), None)
+            if n is not None:
+                lines[n - 1]["jhalak"].append([name, long])
     # a copy left behind: over the whole film, shot by shot (a part leaves on one line and was at home on the one before)
     track = [(im, see.get("world") or [0, 0, 0, 0], see.get("parts") or [], shot) for t, shot, _, im, see in kept]
     for pid, diff, index in film_faults.copies_left(track):
@@ -339,6 +349,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             problems.append(f"{where}: the place name '{word}' sits on a moving thing for {s} s")
         for said in line["unseen"]:
             problems.append(f"{where}: {said}")
+        for name, long in line["jhalak"]:
+            problems.append(f"{where}: '{name}' comes and is gone in {long:g} s: nobody can read it, nor see what it does")
         if line["cut"] >= film_faults.CUT:
             problems.append(f"{where}: its picture is cut to fill the frame: {line['cut']:g} % of it is gone, and what stands on it stands beside its place")
         for pid, diff in line["copies"]:

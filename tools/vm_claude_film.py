@@ -778,6 +778,20 @@ def dusri_lines(work: Path, question: dict, mine: dict) -> dict:
     return {"number": vm_claude_tags.naye_ank(old, now)[0], "was": len(old), "bina": [s["id"] for s in shots if str(s.get("world")) not in known]}
 
 
+def apni_duniya(work: Path, mine: dict) -> bool:
+    """A run gone on from keeps its plan and its pictures, and gets the worlds that code draws as code draws them now: what was mended since then (11.7.2 b, 31 December 2026: a name over the wrong molecule) would else come back with the old
+    run's dhaara.json. Only where every shot has the lines, the place and the world's own number that it had there; else the old one stays, and with it what its pictures were asked for."""
+    if "dhaara.json" not in mine or "shots.json" not in mine or not (work / "dhaara.json").exists() or not (work / "shots.json").exists():
+        return False
+    old, new = json.loads((work / "dhaara.json").read_text(encoding="utf-8")), json.loads(mine["dhaara.json"].decode("utf-8"))
+    kram = lambda rows: [(s.get("id"), s.get("world"), s.get("lines")) for s in rows or []]
+    khel = lambda d: {name: (s.get("id"), sorted(s.get("lines") or {})) for name, s in (d.get("shots") or {}).items()}
+    if kram(json.loads((work / "shots.json").read_text(encoding="utf-8"))) != kram(json.loads(mine["shots.json"].decode("utf-8"))) or khel(old) != khel(new) or old == new:
+        return False
+    (work / "dhaara.json").write_bytes(mine["dhaara.json"])
+    return True
+
+
 def not_ready(tools: dict) -> list:
     """What the build needs and this machine lacks, found before Claude starts (cf1: the hands are checked before the
     brain is spent)."""
@@ -1710,6 +1724,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             moved = dusri_lines(work, question, mine) if mine and not carried and form == "code" else {}
             for name, data in (mine if carried or moved else {}).items():              # the lines as they are said now, not as that run had them
                 (work / name).write_bytes(data)
+            if mine and not carried and not moved and form == "code" and apni_duniya(work, mine):
+                summary["apni_duniya"] = "the worlds that code draws, as it draws them now"
             if moved:
                 summary["dusri_lines"] = {"was": moved["was"], "now": len(question.get("teacher_lines") or []), "without_picture": moved["bina"]}
             if (carried or moved) and (work / "fixes.json").exists():       # its fixes by the lines' new numbers
