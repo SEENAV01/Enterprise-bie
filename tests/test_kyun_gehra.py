@@ -156,6 +156,22 @@ class InTheStage(unittest.TestCase):
         self.assertEqual(said["dastakhat"]["h9-9.k1.k2"]["ab"], "sahi")
         self.assertEqual(["gehra-dastakhat.json" in h for *_, h in asked[-2:]], [False, True])      # the last reader does not see who wrote it
 
+    def test_a_reader_who_would_only_name_another_source_does_not_take_the_layer_away(self):
+        """Job bi10-a, 1 January 2027: "Jawab aur gehra jawab dono sahi hain ... par source": the main KYUN of 11.6 part c lost its layer for the third time, over the name of a book."""
+        sahi, thik = {"faisla": "sahi"}, "Halliday, Resnick and Walker, chapter: Kinetic Theory of Gases"
+        for word in ({"faisla": "kachcha", "kya": "Both answers are right, but the text below does not say it.", "theek": f"source: {thik}"}, {"faisla": "sahi", "srot": thik}):
+            said, asked, films, _ = self._play([("gehra.json", {"kyun": {"h9-9.k1.k1": ACHHA, "h9-9.k1.k2": DOOSRA}}), ("gehra-jaanch.json", {"faisle": {"h9-9.k1.k1": word, "h9-9.k1.k2": sahi, "h9-9.k1.g1": sahi, "h9-9.k1.n1": sahi}})])
+            got = films["h9-9"]["gehra"]["h9-9.k1.k1"]
+            self.assertEqual((said["gehre"], said["vivaad"], len(asked)), (2, [], 2))
+            self.assertEqual((got["aur"], got["srot"], got["faisla"]), (ACHHA["aur"], thik, "sahi"))
+        self.assertIn('"srot" names the standard book and chapter that does', asked[1][0])
+        got, bad = kg.jaanch_parkho({"faisle": {"h9-9.k1.k1": {"faisla": "kachcha", "kya": "x", "theek": "Bhaap ka ek hissa; source: Halliday"}}}, cards()[:1])
+        self.assertEqual((got["h9-9.k1.k1"]["faisla"], bad), ("kachcha", []))                                        # he would change a statement too: that is no matter of the source alone
+        galat = kg.jaanch_parkho({"faisle": {"h9-9.k1.k1": {"faisla": "galat", "kya": "x", "theek": "source: Halliday"}}}, cards()[:1])[0]
+        self.assertEqual(galat["h9-9.k1.k1"]["faisla"], "galat")
+        course = "NEET + Class 9 Physics (NCERT), Chapter 9: Ketli aur Bhaap"
+        self.assertEqual(kg.srot_lagao({"a": dict(ACHHA)}, {"a": {"faisla": "sahi", "srot": "NCERT Class 9 Physics, Ch 9 Ketli aur Bhaap"}}, course)["a"]["srot"], ACHHA["srot"])
+
     def test_a_wrong_thought_gets_what_makes_it_look_true(self):
         """Navin's chat with Meta AI, 1 January 2027: a wrong thought is half a truth; the tutor grants that half first."""
         films, sahi = deepcopy(FILMS), {"faisla": "sahi"}

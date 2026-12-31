@@ -629,6 +629,7 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
             faisle.update(padhwao([r for r in baki if r["id"] in theek]))
             out["dastakhat"] = {i: {"pehle_kaha": v, "ab": (faisle.get(i) or {}).get("faisla", "")} for i, v in dusra.items()}
     entries.update(naya)
+    entries = kg.srot_lagao(entries, faisle, course)
     chhoda = {i: v for i, v in faisle.items() if v["faisla"] != "sahi"}      # still two minds: its deeper layer stays out, and the sentence is named here
     for r in to_read:
         if r["id"] not in entries and (faisle.get(r["id"]) or {}).get("faisla") == "sahi":

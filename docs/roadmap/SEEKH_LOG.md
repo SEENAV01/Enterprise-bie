@@ -9327,6 +9327,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Open, noted:** "teen equations nahi" crosses three lines of which one is only a step, since v = v₀ + at was on another film's board (2.4 f lines 8 and 11); "t_r" is written with its underscore (2.4 l); a ball thrown at a slant has no way that code can read (2.4 l line 43); the table's column of dₛ stays empty although the bars beside it say it (2.4 k lines 21 to 26); an arrow's seat is far from its ball when it stands alone (2.4 i line 12).
 - **What it says of the method:** a check that asks whether each asked thing stands there passed all of these; a look by eye found them. So one of the eye's questions is now code's, for every subject (TG-185, `barabar.py`): is each equation of numbers true as it is written. Tried on 3,459 texts with an equation in BIE's runs kept here (scripts, forms, films, chapter maps): one hit, a right one; none in the outputs that Navin passed.
 
+## 1 January 2027, 03:57 · The answer was right, and its layer went over the name of a book (job bi10-a)
+
+- **Run:** the deeper layer of 11.6 part c's KYUN once more, and what makes each of its four wrong thoughts look true (TG-174, TG-177); Claude plan, ₹0, 3.6 minutes, 10 calls.
+- **Good:** all four half truths came and were judged exact: "Chemistry mein greater reduction potential ka matlab sach mein zyada positive hota hai", "Book khud 'downhill' kehti hai aur figure mein teer dhalaan ki tarah neeche utarte dikhte hain". The third KYUN has its layer (P700⁺ pulls harder than PC). The reader found a clash with cyclic flow in one "sach" and it was mended.
+- **Taught:** the main KYUN ("PS I par doosra dhakka kyun?") lost its layer for the third time. The fourth reader wrote "Jawab aur gehra jawab dono sahi hain" and still said "kachcha", because the source named the wrong section of the book: he had been told to.
+- **Changed in BIE:** the source is judged apart from the statements ("srot" in the reader's form); when a book's name is all he would change, the answer stands and carries the name he gives. The learner's own book named whole is still no source.
+- **Measured:** by tests with writer and reader played (16 in the file). On a heading of BIE: next run of the same part.
+
 ## 1 January 2027, 03:26 · Two clocks on one screen, and an empty board (last look at 2.4 g before its film)
 
 - **Way:** the silent sheets of the whole rehearsal of 2.4 g (46 lines), looked at as a learner without sound.
