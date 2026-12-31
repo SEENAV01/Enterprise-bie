@@ -24,7 +24,7 @@ import math
 import re
 from pathlib import Path
 
-from . import aksar, anu_ginti, ginti_film
+from . import aksar, anu_ginti, ghatna_gina, ginti_film
 from . import ghatna_khel as gk
 from .bole_ginti import WORDS
 from .saancha import ghatna
@@ -200,7 +200,7 @@ def maang(p: dict, model: dict, naam: Naam, line: dict) -> list:
     for pal in line["pal"]:
         said = _plain(pal.get("shabd"))
         at = text.find(said) if said else -1
-        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe"), "naam": pal.get("cheez"), "kriya": pal.get("kriya")}
+        row = {"shabd": pal.get("shabd"), "u": round(max(0, at) / max(1, len(text)), 3), "dikhe": pal.get("dikhe"), "naam": pal.get("cheez"), "kriya": pal.get("kriya"), **({"itne": itne} if p.get("gina") and (itne := ghatna_gina.kahe(naam, pal)) else {})}      # (in a world laid out to be counted: how many of what this word says)
         what, se, tak = naam.kaun(pal.get("cheez")), naam.kaun(pal.get("se")), naam.kaun(pal.get("tak"))
         things, parts = {i for i in what if i[0] == "="}, {i for i in what if i[0] == "f"}
         see = _plain(f"{pal.get('dikhe') or ''} {pal.get('tak') or ''}")
@@ -287,7 +287,8 @@ def _banane_wala(model: dict, se: set, ko: set) -> str | None:
 def _cheezein(naam: Naam, text) -> set:
     """Every thing of the world that a few words speak of."""
     words = [w for w in _plain(text).split() if w not in CHHOTE]
-    return {i for i, n in naam.rows if i[0] == "=" and any(words[j:j + len(n)] == n for j in range(len(words)))}
+    short = [("=" + k, shabd(r.get("nishan"))) for k, r in naam.p["cheez"].items() if str((r or {}).get("nishan") or "").strip()]      # the short name written on it ("triose", of the triose phosphate)
+    return {i for i, n in [*naam.rows, *short] if i[0] == "=" and n and any(words[j:j + len(n)] == n for j in range(len(words)))}
 
 
 def _banata(model: dict, naam: Naam, pal: dict) -> str | None:
@@ -656,7 +657,7 @@ def nazar(p: dict, model: dict, asks: list, mila: dict, when: list) -> list:
         ids = [x for x in [*(ask.get("dekho") or []), *([got["kahan"]] if got.get("kahan", "*") != "*" else [])] if x[0] != "="]
         named += [x for x in [*ids, *(ask.get("samooh") or [])] if x not in named and not (ask.get("samooh") and x[0] == "f" and x not in (ask.get("se") or []) + (ask.get("tak") or []))]      # several parts called by one name have that name, and not each its own
         begin = min(ask.get("bola", ask["kab"]), got.get("film_se", 1e9)) - 0.35
-        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"ghera": ask["ghera"]} if ask["kya"] == "dekho" and ask.get("ghera") else {}), **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {})})
+        out.append({"a": round(max(begin, out[-1]["a"] + 0.05 if out else 0.0), 2), "dekho": ids, "nag": list(got.get("nag") or []), "nishan": marks, "naam": list(named), "kya": ask["kya"], "n": ask["n"], **({"ghera": ask["ghera"]} if ask["kya"] == "dekho" and ask.get("ghera") else {}), **({"gin": True} if ask.get("gin") else {}), **({"tatva": ask["atom"], "gine": got.get("gine") or [], "tatva_ka": anu_ginti.NAAM[ask["atom"]]} if ask.get("atom") else {"gine": got["gine"], "gine_se": got["gine_se"], "tatva_ka": got["itne_ka"]} if got.get("itne_ka") else {})})
     return out
 
 

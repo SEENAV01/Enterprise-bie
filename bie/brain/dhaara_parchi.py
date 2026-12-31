@@ -88,6 +88,7 @@ KHAANE = {
     "sach": "kya hota srot", "ruke": "band ruka chala srot", "raaste": "hissa kya naam bol", "ginti": "do bane kitne jawab srot",
 }
 KHAANE = {k: frozenset(v.split()) for k, v in KHAANE.items()}
+GINA = {"upar": ("gina",), "hissa": ("saath",)}      # what code itself writes into the slip of a world that it lays out to be counted (``ghatna_gina``); no writer is told of these
 
 
 def anjaan(p: dict) -> list:
@@ -97,7 +98,7 @@ def anjaan(p: dict) -> list:
             *((f"{w} {i}", w, r) for w in ("sach", "ruke", "raaste") if isinstance(p.get(w), list) for i, r in enumerate(p[w], 1)), ("ginti", "ginti", p.get("ginti")), ("star", "star", p.get("star")), *((f"samooh {n}", "samooh", r) for n, r in (p.get("samooh") or {}).items())]
     return [f"{where}: code does not know {', '.join(map(repr, odd))} and would leave it out in silence, so the world would not be the one you mean; say it with the words of the form ({', '.join(sorted(KHAANE[kind]))}), "
             "or, when the point hangs on it and no word of the form tells it, do not write a chain for this point"
-            for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind])] if odd]
+            for where, kind, row in rows if isinstance(row, dict) for odd in [sorted(str(k) for k in row if k not in KHAANE[kind] and not (p.get("gina") is True and k in GINA.get(kind, ())))] if odd]
 
 
 class ParchiError(ValueError):

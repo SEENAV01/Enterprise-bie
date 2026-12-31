@@ -63,13 +63,13 @@ def _kram(model: dict, pehla: str) -> list:
     return out
 
 
-def _bharo(p: dict, model: dict, turns: dict, pehla: str) -> tuple:
+def _bharo(p: dict, model: dict, turns: dict, pehla: str, kiske: set) -> tuple:
     """(the slip with each part's share of the round in one turn and only what that needs in its stores, {thing: the numbers in which it is met}); (None, {}) when a turn would be more than can be counted."""
     q, kitne = copy.deepcopy(p), {}
     work = {h["id"]: ({k: n * turns.get(h["id"], 1) for k, n in h["leta"].items()}, {k: n * turns.get(h["id"], 1) for k, n in h["deta"].items()}) for h in model["hisse"]}
     order = _kram(model, pehla)
     fed, here, need = {k for f in order for k in work[f][1]}, {}, {}
-    for f in order:
+    for f in order if turns else [f for f in order if f in kiske]:      # (where the lines tell of less than a round, nothing lies there for the parts they do not speak of)
         for k, n in work[f][0].items():                              # what no part has made by then has to lie there from the first
             if here.get(k, 0) < n:
                 need[k] = need.get(k, 0) + n - here.get(k, 0)
@@ -118,7 +118,7 @@ def daur(p: dict, lines: list) -> dict | None:
         return None
     round_, best = ghatna._baant([{**h, "leta": dict(h["leta"]), "deta": dict(h["deta"])} for h in model["hisse"]]), None
     for turns in [*({f: n * g for f, n in round_.items()} for g in GUNA if round_), {}]:
-        q, kitne = _bharo(p, model, turns, first)
+        q, kitne = _bharo(p, model, turns, first, {first, *(a["badal"] for a in asks if a.get("badal"))})
         if q is None:
             continue
         good = sum(n in kitne.get(t, ()) for _, t, n, _ in said)

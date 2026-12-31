@@ -2,6 +2,7 @@
 import copy
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,7 @@ for p in (str(ROOT), str(ROOT / "tests")):
         sys.path.insert(0, p)
 
 from bie.brain import dhaara_shot as ds  # noqa: E402
+from bie.brain.anu_ginti import pal as gg_pal  # noqa: E402
 from bie.brain import ghatna_film as gf  # noqa: E402
 from bie.brain import ghatna_gina as gg  # noqa: E402
 from bie.brain.saancha import ghatna  # noqa: E402
@@ -56,10 +58,28 @@ class WhatIsSaidIsWhatLiesThere(unittest.TestCase):
         at = lambda key, n: run.ginti(key, k.shuru + k.when[n - 1][1] - 0.05)
         self.assertEqual([at("beej@tokri", 1), at("paudha@kyari", 3), at("phal@chatai", 5), at("phal@chatai", 6), at("phal@haat", 6), at("beej@tokri", 7)], [3, 6, 6, 0, 1, 3])
 
+    def test_the_number_stands_written_only_while_so_many_are_there(self):
+        k, run, stops = self.film["kahani"], self.film["runs"]["r0"], gf.padaav(self.film["runs"]["r0"])
+        got = [(a["n"] + 1, m["gine"][0][1], m["itne_ka"], m["gine_se"]) for i, a in enumerate(self.film["asks"]) if (m := k.mila.get(i) or {}).get("itne_ka")]
+        self.assertEqual([g[:3] for g in got], [(1, 3, "beej"), (2, 3, "beej"), (3, 6, "paudhe"), (4, 6, "phal"), (5, 6, "phal"), (6, 5, "phal"), (6, 1, "phal"), (7, 3, "beej")])
+        for (_, n, name, t), thing in zip(got, ("beej", "beej", "paudha", "phal", "phal", "phal", "phal", "beej")):
+            self.assertTrue(gg_pal({thing: 1}, run, stops, n, k.shuru + t), name)
+        rows = [r for r in self.film["nazar"] if r.get("gine")]
+        self.assertTrue(all(r["gine_se"] >= r["a"] - 0.5 and r["nag"] for r in rows))
+
+    def test_the_eye_goes_where_the_thing_is_now(self):
+        lines = [*GINTI, line(8, "Har baar ek phal bahar, bas itni si kamaai hai.", ("ek phal", "Phal", "ginna", None, "Chatai", "ek phal")), line(9, "Aur dekho, yeh phal unhi paudhon ka hai.", ("unhi paudhon", "Paudha", "chamakna", None, None, "phal chamke"))]
+        film = gf.banao(gg.daur(BAAGH, lines)["parchi"], lines)
+        last = [a["dekho"] for a in film["asks"] if a["n"] >= 7]
+        self.assertEqual(last, [["=phal", "@haat"], ["=phal"]])                        # the mat is bare: the fruit lies at the market; and no plant is left, but what it became
+
     def test_a_number_that_the_chain_does_not_bear_out_lays_out_nothing(self):
         wrong = [line(1, "Saat beej lo.", ("saat beej", "Beej", "dikhna", None, None, "saat beej")), line(2, "Inse nau paudhe.", ("nau paudhe", "Beej", "roop badalna", None, "9 paudha", "x")), line(3, "Phir do phal.", ("do phal", "Paudha", "roop badalna", None, "2 phal", "x"))]
         self.assertIsNone(gg.daur(BAAGH, wrong))
         self.assertIsNone(gg.daur(BAAGH, [line(1, "Baag bada hai.", ("Baag", "Baag", "dikhna", None, None, "x"))]))
+        half = [line(1, "Teen beej lo.", ("teen beej", "Beej", "dikhna", None, None, "teen beej")), line(2, "Aur paanch phal se beej nikle.", ("paanch phal", "Phal", "dikhna", None, None, "paanch phal")), line(3, "Beej lagne ke baad nahi bachta.", ("beej nahi bachta", "Beej", "mitna", None, None, "beej ki khaali jagah"))]
+        with unittest.mock.patch.object(ghatna, "_baant", return_value={}):                            # less than a round: only the part they speak of has what it needs
+            self.assertEqual({k: v["hai"] for k, v in gg.daur(BAAGH, half)["parchi"]["jagah"].items()}, {"godaam": {"gamla": 3}, "tokri": {"beej": 3}, "kyari": {"paudha": 0}, "chatai": {"phal": 0}, "haat": {"phal": 0}})
         twice = [line(1, "Chhe beej lo.", ("chhe beej", "Beej", "dikhna", None, None, "chhe beej")), line(2, "Inse baarah paudhe.", ("baarah paudhe", "Beej", "roop badalna", None, "12 paudha", "x"))]
         self.assertEqual(gg.daur(BAAGH, twice)["parchi"]["jagah"]["tokri"]["hai"], {"beej": 6})       # two rounds at once
 
@@ -71,11 +91,15 @@ class WhatIsSaidIsWhatLiesThere(unittest.TestCase):
         self.assertEqual([(film["mila"][i]["gine"], film["mila"][i]["kahan"]) for i, a in enumerate(film["asks"]) if a.get("kul")], [([[1, 6]], "f1"), ([[2, 3]], "@beech")])
 
 
+NAKSHA = {"picture": "dhaara-1", "at": {k: [8 + 12 * i, 20 if i % 2 else 70] for i, k in enumerate("abcdefgh")},
+          "areas": {k: {"box": [2 + 12 * i, 10 if i % 2 else 55, 13 + 12 * i, 40 if i % 2 else 90], "poly": [[2 + 12 * i, 10 if i % 2 else 55], [13 + 12 * i, 10 if i % 2 else 55], [13 + 12 * i, 40 if i % 2 else 90], [2 + 12 * i, 40 if i % 2 else 90]]} for i, k in enumerate("abcdefgh")}}
+
+
 class ItsLinesAreToldOnIt(unittest.TestCase):
     def stage(self, bina, ginti=GINTI, duniya="Goliyon ki ginti"):
         self.md = "== b1: x\n" + "\n".join(f"{x['n']}. [p9] {x['bol']}" for x in ginti) + "\n"
         soch = {"films": {"b1": {"lines": [{"n": x["n"], "pal": x["pal"]} for x in ginti]}}}
-        plan = {"khel": [{"id": "dhaara-1", "parchi": BAAGH, "world": {"at": {"a": [1, 2]}}, "ghar": "Bagh"}], "nahi": [], "soch": soch, "lines_md": self.md, "bina": bina}
+        plan = {"khel": [{"id": "dhaara-1", "parchi": BAAGH, "world": NAKSHA, "ghar": "Bagh"}], "nahi": [], "soch": soch, "lines_md": self.md, "bina": bina}
         out = ds.on_stage({"duniya": [{"naam": duniya, "scale": "roz"}], "lines": [{"n": x["n"], "duniya": duniya} for x in ginti]}, plan, [{"roman": x["bol"]} for x in ginti])
         return [r["duniya"] for r in out["lines"]], plan
 
@@ -83,8 +107,13 @@ class ItsLinesAreToldOnIt(unittest.TestCase):
         home, plan = self.stage(["Goliyon ki ginti"])
         self.assertEqual(set(home), {"Dhaara: Beej ka chakkar, gin kar"})
         self.assertEqual([k["id"] for k in plan["khel"]], ["dhaara-1", "dhaara-1-gina-1"])
-        self.assertEqual((plan["khel"][1]["world"], plan["khel"][1]["parchi"]["jagah"]["tokri"]["hai"]), ({"at": {"a": [1, 2]}}, {"beej": 3}))
+        self.assertEqual((plan["khel"][1]["world"], plan["khel"][1]["parchi"]["jagah"]["tokri"]["hai"]), (NAKSHA, {"beej": 3}))
         self.assertEqual(plan["shots"]["Dhaara: Beej ka chakkar, gin kar"]["id"], "dhaara-1-gina-1")
+        film = ds.apply({"shots": [{"id": "S1", "place": "Dhaara: Beej ka chakkar, gin kar", "sentences": [{"roman": x["bol"]} for x in GINTI]}]}, plan)
+        shot = film["shots"][0]
+        self.assertEqual((shot["ghatna"]["parchi"]["gina"], ds.shot_pictures(film, plan)), (True, {"S1": "dhaara-1-gina-1"}))
+        played = gf.for_player(shot["ghatna"], [{"text": x["bol"], "dur": 6.0, "after": 0.4} for x in GINTI], {})
+        self.assertEqual((played["film"]["baaki"], [j for j in played["jaanch"] if "stands for" not in j]), ([], []))
 
     def test_a_painted_place_is_left_as_it_is(self):
         home, plan = self.stage([])

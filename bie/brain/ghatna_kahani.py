@@ -838,7 +838,10 @@ def film_ka(k: Kahani, p: dict, model: dict, known: dict) -> dict:
         names.setdefault(id_, said)
     names = {**names, **gf.film_ke_naam(p, model)}
     lines, when, asks = k.lines, k.when, k.asks
+    if p.get("gina"):
+        jahan_hai(k, got["runs"]["r0"], gf.Naam(p, model))
     atom_ginti(k, got["runs"]["r0"])
+    itne_ginti(k, got["runs"]["r0"], gf.gk.Bol(p, model))
     film = {"schema": gf.SCHEMA, "naam": p["naam"], "lines": [{"n": x["n"], "point": x["point"], "bol": x["bol"], "a": a, "b": b} for x, (a, b) in zip(lines, when)],
             "gaanth": got["gaanth"], "runs": got["runs"], "tez": {}, "daam": 0.0, "seekha": known, "naye_naam": names}
     film["nazar"] = nazar(k, gf.nazar(p, model, asks, k.mila, when))
@@ -861,10 +864,14 @@ def atom_ginti(k: Kahani, run) -> None:
     from .ghatna_film import padaav
     stops = None
     for i, ask in enumerate(k.asks):
-        if not ask.get("atom") or not ask.get("kul"):
+        if not ask.get("atom"):
             continue
         stops = stops or padaav(run)
         t, end = ask["kab"], max(ask["kab"], ask["ant"] - 0.8)
+        if not ask.get("kul"):                                       # "let us count": only what is spoken of bears its number (every ATP stood there with its own ten carbons, 31 December 2026)
+            if mera := sorted({n for where, rows in anu_ginti._rakhe(ask["ek"], run, stops).items() for a, b, _, n in rows if a <= k.shuru + t <= b}):
+                k.mila[i] = {"film": round(t, 2), "world": round(k.shuru + t, 2), "pehle_se": True, "nag": mera}
+            continue
         while t <= end + 1e-6:
             if got := anu_ginti.pal(ask["ek"], run, stops, ask["kul"], k.shuru + t):
                 ask["kab"] = round(t, 2)
@@ -873,6 +880,54 @@ def atom_ginti(k: Kahani, run) -> None:
             t += 0.2
         else:
             k.kami.append((i, f"while it is said nothing in this world holds {ask['kul']} atoms together"))
+
+
+def jahan_hai(k: Kahani, run, naam) -> None:
+    """In a world laid out to be counted a line may look at a thing that has gone on, or has become another: "a round gives two triose" when the one triose lies outside, "the very three that the CO₂ brought" when no CO₂ is left. The eye
+    looks where it lies now, or at what the line says it has become."""
+    from . import anu_ginti
+    from .ghatna_film import _cheezein, padaav
+    rakhe = anu_ginti._rakhe({t: 1 for t in k.p["cheez"]}, run, padaav(run))      # what has become another is held no more
+    for ask in k.asks:
+        if ask["kya"] != "dekho" or ask.get("atom") or not any(x[0] == "=" for x in ask.get("dekho") or []):
+            continue
+        T = k.shuru + ask["kab"] + 0.3
+        kahan = {}
+        for where, rows in rakhe.items():
+            for n in {n for a, b, _, n in rows if a <= T <= b} if where[0] != "*" else ():
+                kahan.setdefault("=" + run.nag[n], set()).add(where)
+        for key in ("dekho", "ghera"):
+            ids = [y for x in ask.get(key) or [] for y in ([x] if x[0] != "=" or x in kahan else sorted((_cheezein(naam, ask.get("dikhe")) - {x}) & set(kahan)))]
+            now = [{x} if x[0] != "@" or not any(q[0] == "=" for q in ids) or any(x in kahan.get(q, ()) for q in ids) else {next(iter(kahan[q])) for q in ids if len(kahan.get(q, ())) == 1} for x in ids]
+            if ask.get(key):
+                ask[key] = list(dict.fromkeys(y for one in now for y in sorted(one))) or ask[key]
+
+
+def itne_ginti(k: Kahani, run, bol) -> None:
+    """In a world laid out to be counted (``ghatna_gina``): "teen CO₂", "chhe 3-PGA" is written from the moment of its line at which just so many lie or are held together, and those are the ones that are lit. Where there are never so many
+    while it is said, nothing is written: the number is then only spoken."""
+    from . import anu_ginti
+    from .ghatna_film import padaav
+    stops = None
+    for i, ask in enumerate(k.asks):
+        if not ask.get("itne") or ask.get("atom"):
+            continue
+        stops, end = stops or padaav(run), max(ask["kab"], ask["ant"] - 0.8)
+        part = next((h for h in k.model["hisse"] if h["id"] == (ask.get("badal") or ask.get("liya"))), None) if ask["kya"] == "haal" else None
+        itne = [(t, n) for t, n in ask["itne"] if part is None or t in {_todo(x)[0] for x in part["deta" if ask.get("badal") else "leta"]}]      # "six triose": what comes of a turn, and not the six that went into it
+        agla = next((q["kab"] for q in k.asks[i + 1:] if q["n"] == ask["n"] and q["kab"] > ask["kab"] + 0.3), end)      # the next thing that this line says takes its place
+        t = ask["kab"]
+        last = max(min(end, agla), min((k.mila.get(i) or {}).get("film", 0.0) + 0.3, ask["ant"] + 0.4, agla if agla < end else math.inf))      # where the last of the six comes as the line ends, it is written then
+        while t <= last + 1e-6:
+            for thing, n in itne:
+                if got := anu_ginti.pal({thing: 1}, run, stops, n, k.shuru + t):
+                    name = (bol.bahut if n > 1 else bol.cheez)(f"{thing}@.")
+                    k.mila[i] = {**(k.mila.get(i) or {"film": round(t, 2), "world": round(k.shuru + t, 2), "pehle_se": True}), "gine": [[1, n]], "nag": got["nag"], "gine_se": round(t, 2), "itne_ka": f"× {name}" if name[:1].isdigit() else name}
+                    break
+            else:
+                t += 0.2
+                continue
+            break
 
 
 EXAM = re.compile(r"\bexam\b")
@@ -946,7 +1001,7 @@ def nazar(k: Kahani, rows: list) -> list:
             begun[n] = True
             a = max(0.0, k.when[n][0] - 0.25)
             if a < row["a"] - 0.1 and (not out or a > out[-1]["a"] + 0.05):
-                out.append({**row, "a": round(a, 2), "nag": [], "dekho": [], "nishan": [], "kya": "nazar", "naam": out[-1]["naam"] if out else []})
+                out.append({**{x: v for x, v in row.items() if x not in ("tatva", "gine", "gine_se", "tatva_ka")}, "a": round(a, 2), "nag": [], "dekho": [], "nishan": [], "kya": "nazar", "naam": out[-1]["naam"] if out else []})      # (a number is not written before its word)
         out.append(row)
     return out
 

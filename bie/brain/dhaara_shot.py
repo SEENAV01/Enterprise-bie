@@ -265,6 +265,8 @@ def apply(film: dict, plan: dict) -> dict:
 
 def _hukm(slip: dict) -> str:
     from . import dhaara_parchi
+    if slip.get("gina"):                             # code laid it out itself, on the picture of the chain's own world
+        return "The living world's own picture, with what the lines count in it; no picture is asked for."
     return dhaara_parchi.hukm(slip) or "BIE's own things (bie/brain/khel/saamaan), drawn live; no picture is asked for."
 
 
