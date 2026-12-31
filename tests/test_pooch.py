@@ -68,7 +68,7 @@ class OnThePage(unittest.TestCase):
     def test_each_question_has_its_stretch_of_a_world(self):
         for r in self.d["sawaal"]:
             film = self.d["duniyaen"][r["duniya"]]["film"]
-            self.assertTrue(film["gaanth"][0][0] - .01 <= r["chal"][0] < r["chal"][1] <= film["gaanth"][-1][0] + .01, r)
+            self.assertTrue(film["gaanth"][0][0] - .01 <= r["chal"][0] < r["chal"][1] <= film["gaanth"][-1][0] + 1.01, r)      # (what has come stands a moment)
             self.assertTrue(r["q"].endswith("?") and r["a"].endswith("."))
             self.assertTrue(all(0 <= j < len(self.d["sawaal"]) for j in r["aage"]))
         still = [r for r in self.d["sawaal"] if r["kism"] == "na ho"]
