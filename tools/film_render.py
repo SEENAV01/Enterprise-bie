@@ -160,7 +160,11 @@ def apne_frame_chalte(p, view: dict) -> bool:
         tab.set_content("<body style='background:#246'>")
         cdp = tab.context.new_cdp_session(tab)
         cdp.send("HeadlessExperimental.enable")
-        return bool(cdp.send("HeadlessExperimental.beginFrame", {"screenshot": {"format": "jpeg"}}).get("screenshotData"))
+        for _ in range(8):                            # the first frame may come before the page is laid out, and hands over no picture: once in four on two browsers at once, and that film was taken with screenshots, half as fast (1 January 2027)
+            if cdp.send("HeadlessExperimental.beginFrame", {"screenshot": {"format": "jpeg"}}).get("screenshotData"):
+                return True
+            time.sleep(0.1)
+        return False
     except Exception:  # noqa: BLE001 - any browser that cannot do it takes screenshots
         return False
     finally:
@@ -190,31 +194,71 @@ def lines_of(events: list, t0: float, end_s: float) -> list:
 def encoder(target: Path, fps: int) -> subprocess.Popen:
     """ffmpeg reading JPEG frames on its input, writing an H.264 video without sound."""
     return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg",
-                             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                              str(target)], stdin=subprocess.PIPE)
 
 
-def split_shot(data: dict, share: float = SPLIT_AT) -> int | None:
-    """The shot to cut the film at: the start of a shot from which on the film shows no picture it showed before (a
-    return keeps what the player remembers of its picture, the names earlier lines left on it, and the second half's
-    browser never saw them: job b6c, 11 December 2026, cut at S5, lost "proton gradient" on S8 and "neeche ka paani =
-    stroma" on S9), nearest to ``share`` of the film by the lines' voice and silences; None when no shot after the first
-    is such a start or the film is too short to be worth two browsers (then one browser plays it whole)."""
-    shots = data.get("shots") or []
-    starts, at = [], 0.0
-    for shot in shots:
-        starts.append(at)
-        at += sum(float(s.get("dur") or 0) + float(s.get("after") or 0) for s in shot.get("sentences") or [])
-    if len(shots) < 3 or at < 60:
+def _chabi(shot: dict):
+    """The picture that a shot is on, by which its return is known; None for a world that is told (``ghatna``: a chain, molecules, a
+    count): each of its frames is made from the film's time alone, and nothing of it is remembered."""
+    return None if shot.get("ghatna") else shot.get("img") or shot.get("svg") or shot.get("id")
+
+
+def _lambai(shot: dict) -> float:
+    return sum(float(s.get("dur") or 0) + float(s.get("after") or 0) for s in shot.get("sentences") or [])
+
+
+def lautte(data: dict, cut: tuple) -> list:
+    """The shots before a cut whose picture comes again after it. A return keeps what the player remembers of its picture, the names
+    earlier lines left on it, and the second half's browser never saw them (job b6c, 11 December 2026, cut at S5: "proton
+    gradient" was gone on S8, "neeche ka paani = stroma" on S9): these are shown to it first, with no picture taken."""
+    keys = [_chabi(s) for s in data.get("shots") or []]
+    return [i for i in range(cut[0]) if keys[i] is not None and keys[i] in keys[cut[0]:]]
+
+
+def pehle_se(data: dict, cut: tuple) -> tuple:
+    """The line from which the second half's browser plays on into the cut, with no picture taken: the one before it in a told world,
+    the whole shot before it where a painted picture goes over into the next. So the change from one picture to the next is in
+    the MP4 as the player makes it, and not a jump."""
+    i, k = cut
+    if k:
+        return i, k - 1
+    shot = data["shots"][i - 1]
+    return (i - 1, 0) if _chabi(shot) is not None else (i - 1, max(0, len(shot.get("sentences") or []) - 1))
+
+
+def split_shot(data: dict, share: float = SPLIT_AT) -> tuple | None:
+    """Where to cut the film: (shot, line), nearest to ``share`` of it by the lines' voice and silences; None when it is too short to be
+    worth two browsers, or stands on one painted picture from end to end. A painted picture is cut only before its first line; a
+    told world at any line of it. Of two places alike the one before which fewer pictures have to be shown again
+    (``lautte``). Until 1 January 2027 a film was cut only where no earlier picture came again: 20 of 43 films had no such place, a film told on
+    one world among them, whose MP4 took 10.5 of its job's 16.8 minutes in one browser of two cores (bi9-d)."""
+    shots, rows, at = data.get("shots") or [], [], 0.0
+    for i, shot in enumerate(shots):
+        for k, s in enumerate(shot.get("sentences") or []):
+            rows.append((at, i, k))
+            at += float(s.get("dur") or 0) + float(s.get("after") or 0)
+    if at < 60:
         return None
-    keys = [shot.get("img") or shot.get("svg") or shot.get("id") for shot in shots]
     best = None
-    for i in range(1, len(shots)):
-        clean = not set(keys[:i]) & set(keys[i:])         # nothing after the cut was on the screen before it
-        if clean and 0.2 <= starts[i] / at <= 0.8:
-            if best is None or abs(starts[i] / at - share) < abs(starts[best] / at - share):
-                best = i
-    return best
+    for start, i, k in rows[1:]:
+        if k and _chabi(shots[i]) is not None or not 0.2 <= start / at <= 0.8:
+            continue
+        far = abs(start / at - share) + 0.25 * sum(_lambai(shots[j]) for j in {*lautte(data, (i, k)), *([i - 1] if not k and _chabi(shots[i - 1]) is not None else [])}) / at      # what is shown again costs a part of its time
+        if best is None or far < best[0] - 1e-9:
+            best = (far, i, k)
+    return best and best[1:]
+
+
+def _nishan(cut: tuple) -> str:
+    """A cut's name in the files and on the command line: "3" for a shot's first line, "3.4" for its fifth."""
+    return f"{cut[0]}.{cut[1]}" if cut[1] else str(cut[0])
+
+
+def _kaat(text) -> tuple:
+    """The cut that a name says."""
+    shot, _, line = str(text).partition(".")
+    return int(shot), int(line or 0)
 
 
 def empty_stretches(video: Path, every: float = 0.5) -> list:
@@ -333,17 +377,17 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts
         report["again"] = {"empty_before": lost, "memory_free_gib": again_free}
         report["empty"] = empty_stretches(out / "silent.mp4")
     report["memory_free_gib"] = free
-    report["mp4"] = str(film_watch.mp4(page, {"video": str(out / "silent.mp4"), "clock": {}}, report, out, "film.mp4"))
+    report["mp4"] = str(film_watch.mp4(page, {"video": str(out / "silent.mp4"), "clock": {}, "copy": True}, report, out, "film.mp4"))
     (out / "silent.mp4").unlink(missing_ok=True)
     report["minutes"] = round((time.time() - started) / 60, 2)
     (out / "render.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
 
-def _two_halves(page: Path, out: Path, cut: int, fps: int, limit_s: float) -> dict:
+def _two_halves(page: Path, out: Path, cut: tuple, fps: int, limit_s: float) -> dict:
     """Each half in its own process and browser, at the same time; the second half again from the film's start when
     the two do not meet at the cut."""
-    folder = out / "parts"
+    folder, cut = out / "parts", _nishan(cut)
     folder.mkdir(exist_ok=True)
     me = [sys.executable, "-B", str(Path(__file__).resolve()), str(page), str(folder), "--fps", str(fps),
           "--limit", str(limit_s)]
@@ -399,10 +443,10 @@ def _report(fps: int, parts: list, videos: list, out: Path) -> dict:
             "events": [dict(e, t=round(e["t"] / 1000, 3)) for e in events if e.get("t", 0) >= 0]}
 
 
-def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.0, start: int = 0,
-                stop: int | None = None, from_start: bool = False) -> dict:
-    """Frames of the film from the start of shot ``start`` until the first line of shot ``stop`` (or the end) into
-    ``target``; the events in ms from the first frame. Shot 0 starts with play(); another shot with the player's own
+def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.0, start: tuple = (0, 0),
+                stop: tuple | None = None, from_start: bool = False) -> dict:
+    """Frames of the film from ``start`` (a shot and a line of it) until ``stop`` (or the end) into
+    ``target``; the events in ms from the first frame. The film's first line starts with play(); another with the player's own
     jump (``show``), or, ``from_start``, by running the clock from the film's start to it. A browser that stands still is
     ended (``Pahra``) and the part taken once more with screenshots; one that stands still then too is an error."""
     for bina in (False, True):
@@ -416,12 +460,14 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
                     raise RuntimeError(f"no picture came for {pahra.ruka:g} s, with screenshots too") from exc
 
 
-def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int, stop: int | None, from_start: bool, pahra: Pahra, bina: bool) -> dict:
+def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tuple, stop: tuple | None, from_start: bool, pahra: Pahra, bina: bool) -> dict:
     from playwright.sync_api import sync_playwright
     import film_look
+    import film_watch
     step_ms = 1000 / fps
     frames, began = 0, time.time()
-    seam = Path(target).with_name(f"seam-{start}.jpg")
+    beech = tuple(start) != (0, 0)            # not the film's first line: the page is taken there
+    seam = Path(target).with_name(f"seam-{_nishan(start)}.jpg")
     seam.unlink(missing_ok=True)
     with sync_playwright() as p:
         apna = not bina and apne_frame_chalte(p, film_look.VIEW)
@@ -440,16 +486,25 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int,
             cdp.send("HeadlessExperimental.enable")
         tasveer, STEP_JS = Tasveer(cdp, apna), _step_js()
         tab.evaluate("() => window.BIEFilm.play()")
-        if start:
-            if not from_start:                        # the player's own jump to the shot, playing on from there
-                tab.evaluate("(i) => { stop(); show(i, 0); if (!playing) document.getElementById('play').click(); }",
-                             start)
+        if beech:
+            jump = "([i, k]) => { stop(); show(i, k); if (!playing) document.getElementById('play').click(); }"
+            if not from_start:                        # the pictures that come again, then the player's own jump to the line before, playing on into this one
+                data = film_watch.film_data(Path(page).read_text(encoding="utf-8"))
+                se = pehle_se(data, tuple(start))
+                for i in (i for i in lautte(data, tuple(start)) if i != se[0]):
+                    tab.evaluate(jump, [i, 0])
+                    state, aaya = tab.evaluate(STEP_JS), False
+                    while state["playing"] and not (aaya and state["last"]["shot"] != i):      # until its last line is over
+                        aaya = aaya or bool(state["last"] and state["last"]["shot"] == i)
+                        tab.clock.run_for(200)
+                        state = tab.evaluate(STEP_JS)
+                tab.evaluate(jump, list(se))
             state = tab.evaluate(STEP_JS)
-            while not (state["last"] and state["last"]["shot"] == start and state["last"]["k"] == 0):
+            while not (state["last"] and (state["last"]["shot"], state["last"]["k"]) == tuple(start)):
                 tab.clock.run_for(20)
                 state = tab.evaluate(STEP_JS)
                 if not state["playing"]:
-                    raise RuntimeError(f"the film ended before shot {start}")
+                    raise RuntimeError(f"the film ended before {_nishan(start)}")
             t0 = state["last"]["t"]                   # lined up on the shot's first line, as the first half ends
         else:
             t0 = tab.evaluate("() => performance.now()")
@@ -469,7 +524,7 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int,
                 shot = tasveer.lo()
                 enc.stdin.write(shot)
                 pahra.tasveer()
-                if start and frames == SEAM_FRAMES:
+                if beech and frames == SEAM_FRAMES:
                     seam.write_bytes(shot)            # the moment the first half also takes
                 frames += 1
                 # the clock moves exactly one frame: frame k shows the page at k/fps seconds after the play
@@ -480,7 +535,7 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int,
                 now, film_t = state["t"], (state["t"] - t0) / 1000
                 done = not state["playing"] and film_t > 3
                 last = state["last"]
-                if stop is not None and last and last["shot"] == stop and last["k"] == 0 and last["t"] <= now:
+                if stop is not None and last and (last["shot"], last["k"]) == tuple(stop) and last["t"] <= now:
                     done = True                       # the second half starts here
                     # the same moment the second half takes SEAM_FRAMES after its start, on this half's clock
                     goal = last["t"] + SEAM_FRAMES * step_ms
@@ -499,10 +554,10 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: int,
         raise RuntimeError("ffmpeg could not write the frames")
     end = t0 + frames * step_ms
     kept = [dict(e, t=e["t"] - t0) for e in events if t0 - 1 <= e.get("t", 0) < end]
-    if start:          # the jump's own play and first lines are not the film's: its shot's first line stands at 0
+    if beech:          # the jump's own play and first lines are not the film's: its shot's first line stands at 0
         kept = [e for e in kept if e.get("kind") != "play" and not (
-            e.get("kind") == "line" and (e.get("shot"), e.get("k")) != (start, 0) and e["t"] < 1)]
-    return {"frames": frames, "events": kept, "ids": ids, "start": start, "stop": stop, "apne_frame": apna,
+            e.get("kind") == "line" and (e.get("shot"), e.get("k")) != tuple(start) and e["t"] < 1)]
+    return {"frames": frames, "events": kept, "ids": ids, "start": list(start), "stop": stop and list(stop), "apne_frame": apna,
             "minutes": round((time.time() - began) / 60, 2)}
 
 
@@ -520,9 +575,9 @@ def main(argv=None) -> int:
     if a.part:
         start, _, stop = a.part.partition(":")
         a.out.mkdir(parents=True, exist_ok=True)
-        got = render_part(a.page, a.out / f"part-{int(start)}.mp4", a.fps, a.limit, start=int(start),
-                          stop=int(stop) if stop else None, from_start=a.from_start)
-        (a.out / f"part-{int(start)}.json").write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
+        got = render_part(a.page, a.out / f"part-{start}.mp4", a.fps, a.limit, start=_kaat(start),
+                          stop=_kaat(stop) if stop else None, from_start=a.from_start)
+        (a.out / f"part-{start}.json").write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
         return 0
     report = render(a.page, a.out, a.fps, a.limit, parts=a.parts)
     print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "mp4")}, ensure_ascii=False, indent=1))

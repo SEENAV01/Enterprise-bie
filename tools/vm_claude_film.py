@@ -2197,6 +2197,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 made = json.loads((folder / "render" / "render.json").read_text(encoding="utf-8")) \
                     if (folder / "render" / "render.json").exists() else {}
                 summary["mp4_parts"] = made.get("parts")
+                summary["mp4_frame"] = {k: made.get(k) for k in ("apne_frame", "minutes", "frames", "atka") if made.get(k) is not None}      # whether the browser made its frames on our word (twice as fast): a film job's longest step is told what it was
                 for a, b in made.get("empty") or []:
                     # the MP4 is what Navin sees: an empty stage in it is the run's fault even when the page was right
                     # (job b3: 54 s with no picture, found by Navin at 1:40)

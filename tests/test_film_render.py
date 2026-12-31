@@ -133,22 +133,32 @@ class TwoHalves(unittest.TestCase):
         return {"shots": [{"id": f"S{i + 1}", "img": img, "sentences": [{"dur": d, "after": 0.5} for d in durs]}
                           for i, (img, durs) in enumerate(shots)]}
 
-    def test_the_cut_is_a_fresh_shot_nearest_the_middle(self):
-        film = self.data(("a", [20, 20]), ("b", [20]), ("a", [20, 20]), ("c", [30]), ("d", [20]))
-        self.assertEqual(film_render.split_shot(film), 3)          # S3 returns to picture a: S4 is the fresh one
-        self.assertIsNone(film_render.split_shot(self.data(("a", [20]), ("a", [20]), ("a", [30]))))   # no fresh shot
+    def test_the_cut_is_a_shot_nearest_the_middle(self):
+        film = self.data(("a", [20]), ("b", [10]), ("c", [20, 20]), ("d", [30]), ("e", [20]))
+        self.assertEqual(film_render.split_shot(film), (3, 0))
         self.assertIsNone(film_render.split_shot(self.data(("a", [10]), ("b", [10]), ("c", [10]))))   # too short
+        self.assertIsNone(film_render.split_shot(self.data(("a", [30, 30, 30]),)))                     # one painted picture: a jump does not know what its earlier lines did to it
 
-    def test_no_picture_after_the_cut_returns_from_before_it(self):
+    def test_a_picture_that_comes_again_after_the_cut_is_shown_before_it(self):
         # job b6c (11 December 2026): b2's pictures fnr, thy, baandh, thy, ph, nimbu, ph, thy, baandh were cut at the
         # fresh ph (S5); S8 and S9 went back to thy and baandh, and their names from S2-S4 were gone in the second half
         b2 = self.data(("fnr", [5, 8, 9, 6, 7, 6, 3, 6, 7, 8]), ("thy", [9, 5]), ("baandh", [9]), ("thy", [3, 7, 7, 8]),
                        ("ph", [6, 7, 7]), ("nimbu", [8]), ("ph", [5, 5, 7, 3, 7]), ("thy", [8, 6, 2, 8, 7, 5]),
                        ("baandh", [7]))
-        self.assertEqual(film_render.split_shot(b2), 1)            # only S1's picture never comes back: cut at S2
-        self.assertIsNone(film_render.split_shot(self.data(("a", [20]), ("b", [20]), ("a", [20]), ("b", [20]))))
-        later = self.data(("a", [20]), ("b", [20]), ("a", [20]), ("c", [20]), ("d", [20]), ("c", [20]))
-        self.assertEqual(film_render.split_shot(later), 3)         # from S4 on only c and d, never a or b
+        self.assertEqual((film_render.split_shot(b2), film_render.lautte(b2, (4, 0))), ((4, 0), [1, 2, 3]))
+        self.assertEqual(film_render.lautte(b2, (1, 0)), [])
+        self.assertEqual(film_render.pehle_se(b2, (4, 0)), (3, 0))                                       # the change from one picture to the next is the player's own
+        # of two places alike the one before which nothing has to be shown again
+        self.assertEqual(film_render.split_shot(self.data(("a", [30]), ("b", [30]), ("a", [30]), ("c", [30]), ("d", [30]))), (3, 0))
+
+    def test_a_world_that_is_told_is_cut_at_any_of_its_lines(self):
+        """Job bi9-d, 1 January 2027: a film told on one world from end to end had no shot to cut at; its MP4 was made in one browser of two cores."""
+        film = self.data(("w", [20, 20, 20, 20, 20]), ("c", [10]), ("w", [10]))
+        for i in (0, 2):
+            film["shots"][i]["ghatna"] = {"film": {}}
+        self.assertEqual((film_render.split_shot(film), film_render.lautte(film, (0, 3))), ((0, 3), []))
+        self.assertEqual([film_render.pehle_se(film, c) for c in ((0, 3), (1, 0), (2, 0))], [(0, 2), (0, 4), (1, 0)])
+        self.assertEqual([film_render._nishan((0, 3)), film_render._nishan((4, 0)), film_render._kaat("0.3"), film_render._kaat("4"), film_render._kaat("0")], ["0.3", "4", (0, 3), (4, 0), (0, 0)])
 
     def test_the_halves_join_on_one_clock(self):
         first = {"frames": 250, "ids": ["S1", "S2"], "events": [
@@ -165,7 +175,7 @@ class TwoHalves(unittest.TestCase):
 
     def test_halves_that_do_not_meet_are_redone_the_slow_way(self):
         source = (ROOT / "tools" / "film_render.py").read_text(encoding="utf-8")
-        for hook in ('show(i, 0); if (!playing) document.getElementById(\'play\').click();', "--from-start",
+        for hook in ('show(i, k); if (!playing) document.getElementById(\'play\').click();', "--from-start",
                      "if gap > CUT_MAX:", "SEAM_FRAMES", '"-f", "concat"', '"-c", "copy"'):
             self.assertIn(hook, source)
         from PIL import Image
@@ -359,6 +369,20 @@ let t0 = performance.now(); requestAnimationFrame(tick);</script>"""
         self.assertEqual(after[0] - before, 10)            # ten pictures, ten drawings
         self.assertEqual(after[1], [97])                   # the timer rang at its own millisecond, not at a picture's
         self.assertAlmostEqual(float(after[2][:-2]) * 10, after[3], delta=1)      # and the last drawing is of this very moment
+
+    def test_a_browser_that_is_slow_to_its_first_picture_is_asked_again(self):
+        """Film 12.2 a, 1 January 2027: the first frame came before the page was laid out and handed over no picture; the whole film was then taken with screenshots."""
+        from unittest import mock
+
+        def browser(empty):
+            cdp = mock.Mock()
+            cdp.send.side_effect = lambda what, how=None: {} if what.endswith("enable") or next(empty) else {"screenshotData": "eA=="}
+            pw = mock.Mock()
+            pw.chromium.launch.return_value.new_context.return_value.new_page.return_value.context.new_cdp_session.return_value = cdp
+            return pw
+        with mock.patch.object(film_render.time, "sleep"):
+            self.assertTrue(film_render.apne_frame_chalte(browser(iter([True, True, False])), {}))
+            self.assertFalse(film_render.apne_frame_chalte(browser(iter([True] * 20)), {}))
 
     def test_a_browser_that_cannot_takes_the_screen_as_before(self):
         import base64
