@@ -46,6 +46,18 @@ class WhatIsSaidOfACycle(unittest.TestCase):
         na = gf.maang(BAGH, MODEL, gf.Naam(BAGH, MODEL), line(1, "Beej dobara na bane to kya hoga?", ("na bane", "Beej", "mitna", None, None, "beej kharch ho kar khatam")))
         self.assertEqual((na[0]["kya"], na[0]["hissa"]), ("band", "f4"))                 # "is not made again": who makes it is shut, as before
 
+    def test_what_comes_of_a_turn_comes_on_the_word_that_says_so(self):
+        """"ATP aur NADPH ke kharche se 3-PGA triose phosphate ban jaate hain" was over in the first third of its line, and the rest of it stood still (11.7.2, 31 December 2026)."""
+        self.assertEqual(gf._phal_shabd("Dhoop ke kharche se yeh paudhe phal ban jaate hain.", "ke kharche se")[0], "phal ban")
+        self.assertIsNone(gf._phal_shabd("Yahan phal ban jaate hain dhoop se.", "dhoop se"))      # said before it: there is nothing to wait for
+        words = "Doosre kadam mein Maali ke haath se ek beej, dheere dheere aur poori dekhbhaal ke saath, paudha ban jaata hai."
+        film = gf.banao(BAGH, [line(1, "Yeh bagh hai, isme maali rehta hai.", ("bagh", "Paudha", "dikhna", None, None, "bagh")), line(2, words, ("Maali ke haath", "Beej", "roop badalna", None, "paudha", "beej paudha bane"))])
+        change, k = next(a for a in film["asks"] if a.get("badal")), film["kahani"]
+        turn = [g for g in k.ghatna if g["kya"] == "de" and g["f"] == change["badal"]][-1]
+        self.assertGreater(change["bane"], change["kab"] + 2)
+        self.assertLessEqual(abs(turn["b"] - k.shuru - min(change["bane"] + gk.DER, change["ant"] - 0.35)), 0.1)
+        self.assertLess(turn["a"] - k.shuru, change["kab"] + 1.5)                        # it is at its work from its own word on
+
     def test_the_whole_round_is_gone_by_a_ring_that_comes_home(self):
         self.assertEqual(gk.gol(MODEL), GOL)
         way = [r for r in self.d["yaad"] if len(r) == 5 and r[4] == GOL]
