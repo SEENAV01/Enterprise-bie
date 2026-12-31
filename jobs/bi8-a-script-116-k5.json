@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi7-i-script-1163-k6-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "bi8-a-script-116-k5",
+ "videos": "h11-6",
+ "fresh": true,
+ "fixes": {
+  "h11-6": {
+   "finding": "Navin, 31 December 2026: \"Greater redox potential ki scientific wording film aur notes dono mein dobara verify karke sudharo.\" One line of point 11.6-k5 is not complete in science; everything else in this heading stays exactly as it is. What was checked: a redox (reduction) potential says how strongly a molecule pulls an electron. More positive: it pulls harder. More negative: it holds the electron loosely and gives it on easily (NCERT Class 11 Chemistry, Redox Reactions: a negative E° is a stronger reducing agent). In the Z scheme's figure the scale has the more negative end on top, so what stands higher there has the LOWER, more negative potential (Govindjee, University of Illinois, on the Z scheme). The book's exam words \"greater redox potential\" can therefore only be read as higher on this figure's scale; in Chemistry the very same words mean the opposite, a more positive potential, a stronger pull. The line says the first half and leaves the second out, so a learner carries the wrong meaning into Chemistry. Write the line again. Its first sentence, the exam's words, stays word for word. After it, in two or three short spoken sentences, one thing each: (a) here greater speaks of the height on this scale: upar, yaani zyada negative; (b) in Chemistry greater redox potential means the opposite: zyada positive; (c) so tell it by the sign: this acceptor's redox potential is more negative, and so it can give the electron on easily. Do not say that the book is wrong and do not warn (NIYAM S-14, D1-06): two places use one word in two ways, and both are said with their place. Fit it to the lines before and after (line 7 already says that the electron there has more energy and is easily given on: do not say that twice). Put the same into fact f21, and into the point's screen: its small note 'greater = is scale par upar, bada number nahi' becomes both ways with their places. Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21).",
+   "lines": [
+    "Exam ke liye is acceptor ko naam se nahi, in shabdon se pehchano: greater redox potential wala acceptor. Yahan greater ka matlab bada number nahi hai: iska matlab hai is scale par upar, aur is scale par upar matlab zyada negative redox potential."
+   ]
+  }
+ },
+ "note": "One line of 11.6-k5: what 'greater redox potential' means here and what it means in Chemistry. Navin, 31 December 2026: 'Greater redox potential ki scientific wording film aur notes dono mein dobara verify karke sudharo.' Claude plan, no API key, Rs 0."
+}
