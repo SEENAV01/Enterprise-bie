@@ -867,6 +867,26 @@ def uniform_after(model: dict, cheezein: list, t0: float) -> bool:
     return True
 
 
+def rukta_nahi(model: dict, cheezein: list, end: float) -> bool:
+    """True when a mover is still gaining or losing speed as its motion ends: past that moment the model says nothing (the ball is on the ground), and a clock that ran on said "t = 14.5 s" over a line that says five (2.4 g line 46)."""
+    from .saancha import gati
+    for c in cheezein:
+        try:
+            a, b = (float(x) for x in gati.span(model, c))
+            if abs(b - end) < 1e-6 and b - a > 0.2 and abs(float(gati.v(model, c, b - 0.05)) - float(gati.v(model, c, b - 0.15))) > 1e-6:
+                return True
+        except (TypeError, ValueError, LookupError):
+            continue
+    return False
+
+
+def dhuri(film: dict) -> str:
+    """What the film's own lines call the height or the place that is measured: "y" when they say y and not x ("y₀ = 45 m"), else "x"."""
+    said = " ".join(str(s.get("roman") or "") for shot in film.get("shots") or [] for s in shot.get("sentences") or [])
+    n = {k: len(re.findall(rf"(?<![A-Za-z]){k}(?![A-Za-z])", said)) for k in "xy"}
+    return "y" if n["y"] > n["x"] else "x"
+
+
 def forward(first, moments: list) -> list:
     """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
     stays, a later line keeps its latest moment after the last kept one, an earlier line its earliest before the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
@@ -1087,6 +1107,7 @@ def apply(film: dict, the_plan: dict) -> dict:
     from .saancha import gati
     by_world = {WORLD + s["naam"]: s for s in the_plan.get("scenes") or []}
     rows = the_plan.get("dekha_se") or {}
+    naam_ = dhuri(film)
     line_no = 0
     for shot in film.get("shots") or []:
         sentences = shot.get("sentences") or []
@@ -1205,7 +1226,7 @@ def apply(film: dict, the_plan: dict) -> dict:
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
                                                 "label": "0"}, "clock": True,
-                                "graph": {"title": "x–t graph"}}}
+                                "graph": {"title": f"{naam_}–t graph", "naam": naam_}}}
         # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
         # fact's own geometry on its line (a secant, a tangent, a point)
         shapes = the_plan.get("shape") or {}
@@ -1335,9 +1356,14 @@ def apply(film: dict, the_plan: dict) -> dict:
             # a shown-only motion much longer than its lines is shown whole as a time-lapse (2.1c: the local train's
             # speeding up, steady run and slowing over three lines)
             scene_form["fit"] = [round(float(start), 3), round(float(max(b for a, b in spans)), 3)]
+        elif len(anchors) == 1 and anchors[0][0] == 0 and abs(float(anchors[0][1]) - end_) < 1e-6 and rukta_nahi(model, [m["cheez"] for m in movers], end_):
+            # its one moment is the motion's end, said on its first line ("2 s + 3 s = 5 s: itni der baad ball zameen se takrati hai"): the whole motion is seen up to it, not a ball that lies there
+            scene_form["fit"] = [round(float(start), 3), round(end_, 3)]
         if "fit" in scene_form:                               # the told stretch sets the clock, not the start anchor
             scene_form.pop("anchors", None)
             scene_form.pop("anchor", None)
+        if not short and "fit" not in scene_form and "hold" not in scene_form and rukta_nahi(model, [m["cheez"] for m in movers], end_):
+            scene_form["hold"] = round(end_, 3)
         if short:
             scene_form["loop"] = True
             # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides

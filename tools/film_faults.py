@@ -240,6 +240,31 @@ def told_unseen(steps: list, bol: str | None = None) -> list:
     return list(dict.fromkeys(out))
 
 
+JHALAK = 1.0              # s: a name that stands for less than this and goes is not read, and what bore it is not understood (H₂O at the breaking molecule, 11.7.2 b: 0.8 s; Navin, 31 December 2026: "achanak H₂O aata hai aur gaayab ho jaata hai")
+
+
+def jhalak(steps: list, step_s: float) -> list:
+    """The names that come on a canvas and are gone before they can be read: [(name, how long it stood, at which step it came)]. ``steps``: the names written at each step of one shot (None: no canvas then). A name that stands at the shot's first or last step is cut off by
+    the shot and not by itself; one that only counts on ("2 × CO₂", "3 × CO₂") is one name."""
+    ek = lambda name: re.sub(r"\d+(?:[.,]\d+)?", "#", str(name))
+    out, since, last = [], {}, {}
+    if not any(s is not None for s in steps):
+        return []
+    pehla, ant = next((i for i, s in enumerate(steps) if s is not None), 0), next((i for i in range(len(steps) - 1, -1, -1) if steps[i] is not None), 0)
+    for i in range(pehla, ant + 2):
+        now = {ek(x): x for x in (steps[i] if i <= ant and steps[i] is not None else [])}
+        for k in now:
+            if k not in since or i - last[k][0] > 2:                      # a name under which another passed for a step has not gone
+                since[k] = i
+            last[k] = (i, now[k])
+        for k in [k for k in since if i - last[k][0] == 2 or i == ant + 1]:
+            long = (last[k][0] - since[k] + 1) * step_s
+            if since[k] > pehla and last[k][0] < ant - 1 and long < JHALAK:
+                out.append((last[k][1], round(long, 2), since[k]))
+            del since[k]
+    return sorted(out, key=lambda x: x[2])
+
+
 def too_small(sizes: dict) -> list:
     """The screens on which a line's thing or word is under its bar: [(screen, "thing" | "word", arcminutes)]."""
     out = []

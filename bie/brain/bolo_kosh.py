@@ -17,7 +17,7 @@ from pathlib import Path
 
 FILE = Path(__file__).with_name("bolo_kosh.json")
 SCHEMA = "bie.bolo-kosh/1"
-ROMAN = re.compile(r"[A-Za-zΔµ][A-Za-z0-9₀-₉⁰¹²³⁴-⁹⁺⁻]*(?:'s\b)?|\d+(?:[.,]\d+)*[⁰¹²³⁴-⁹⁺⁻]*|[^\sA-Za-z\d.,;:?!'\"“”‘’()|–—-]")
+ROMAN = re.compile(r"[A-Za-zΔµμ][A-Za-z0-9₀-₉⁰¹²³⁴-⁹⁺⁻]*(?:'s\b)?|\d+(?:[.,]\d+)*[⁰¹²³⁴-⁹⁺⁻]*|[^\sA-Za-z\d.,;:?!'\"“”‘’()|–—-]")
 NAGARI = re.compile(r"[ऀ-ॣ०-ॿ]+|[A-Za-z]+|\d+(?:[.,]\d+)*|[^\s.,;:?!'\"“”‘’()|–—\-ऀ-ॿA-Za-z\d।]")
 SHUDDH = re.compile(r"[ऀ-ॿ\s]+")
 KHATAM = re.compile(r"\.(?=\s|[\"'”’)]|$)(?!\.)")      # a full stop, not the point of a number
@@ -161,7 +161,10 @@ def ank(number: str) -> str:
 YUNAANI = {"Δ": "डेल्टा", "α": "अल्फ़ा", "β": "बीटा", "γ": "गामा", "δ": "डेल्टा", "ε": "एप्सिलॉन", "η": "ईटा", "θ": "थीटा", "λ": "लैम्डा", "μ": "म्यू", "µ": "म्यू", "ν": "न्यू", "π": "पाई", "ρ": "रो", "σ": "सिग्मा", "τ": "टाऊ", "φ": "फ़ाई", "ϕ": "फ़ाई", "ψ": "साई", "ω": "ओमेगा", "Ω": "ओमेगा"}
 AUR_NISHAN = {"_": "", "√": "रूट", "∫": "इंटीग्रल", "ā": "ए बार", "²": "स्क्वेयर", "³": "क्यूब", **dict(zip("ₐₑₒₓₕₖₗₘₙₚₛₜ", "ए ई ओ एक्स एच के एल एम एन पी एस टी".split()))}      # (20)², dₛ: what stands alone after a bracket or a letter
 TUKDE = {"½": "हाफ़", "¼": "वन फ़ोर्थ", "¾": "थ्री फ़ोर्थ", "⅓": "वन थर्ड", "⅔": "टू थर्ड"}
-IKAI = {"m": "मीटर", "km": "किलोमीटर", "cm": "सेंटीमीटर", "mm": "मिलीमीटर", "s": "सेकंड", "h": "घंटा", "hr": "घंटा", "min": "मिनट", "g": "ग्राम", "kg": "किलो", "L": "लीटर", "l": "लीटर", "mol": "मोल", "N": "न्यूटन", "J": "जूल"}
+IKAI = {"m": "मीटर", "km": "किलोमीटर", "cm": "सेंटीमीटर", "mm": "मिलीमीटर", "s": "सेकंड", "h": "घंटा", "hr": "घंटा", "min": "मिनट", "g": "ग्राम", "kg": "किलो", "L": "लीटर", "l": "लीटर", "mol": "मोल", "N": "न्यूटन", "J": "जूल", "nm": "नैनोमीटर", "μm": "माइक्रोमीटर", "ms": "मिलीसेकंड", "μs": "माइक्रोसेकंड",
+        "ns": "नैनोसेकंड", "mg": "मिलीग्राम", "μg": "माइक्रोग्राम", "mL": "मिलीलीटर", "ml": "मिलीलीटर", "μL": "माइक्रोलीटर", "μl": "माइक्रोलीटर", "A": "एम्पियर", "mA": "मिलीएम्पियर", "μA": "माइक्रोएम्पियर", "V": "वोल्ट", "mV": "मिलीवोल्ट", "kV": "किलोवोल्ट", "W": "वॉट", "kW": "किलोवॉट",
+        "MW": "मेगावॉट", "kWh": "किलोवॉट आवर", "K": "केल्विन", "Hz": "हर्ट्ज़", "kHz": "किलोहर्ट्ज़", "MHz": "मेगाहर्ट्ज़", "Pa": "पास्कल", "kPa": "किलोपास्कल", "atm": "एटमॉस्फ़ियर", "kJ": "किलोजूल", "eV": "इलेक्ट्रॉन वोल्ट", "Ω": "ओम", "kΩ": "किलोओम", "cal": "कैलोरी", "kcal": "किलोकैलोरी"}
+KAKSHA = {"class", "section", "kaksha", "group", "vitamin", "type", "part", "figure", "fig", "table", "chapter"}      # "Class 9 A": a letter, and no ampere
 UPAR, NEECHE_ = "⁰¹²³⁴⁵⁶⁷⁸⁹", "₀₁₂₃₄₅₆₇₈₉"
 SANKET = re.compile(rf"(?:[A-Za-z]|[{''.join(YUNAANI)}])[{NEECHE_}]*[{UPAR}⁺⁻]*")
 
@@ -177,10 +180,11 @@ def _ghaat(up: str) -> str:
 
 def _ikai(word: str) -> str | None:
     """m, s², km: the unit and its power; None when it is no unit."""
-    got = re.fullmatch(rf"([A-Za-z]+)([{UPAR}⁻]*)", word)
-    if not got or got[1] not in IKAI:
+    got = re.fullmatch(rf"([A-Za-zμµΩ]+)([{UPAR}⁻]*)", word)
+    naam = IKAI.get(got[1].replace("µ", "μ")) if got else None
+    if not naam:
         return None
-    return IKAI[got[1]] + _ghaat(got[2]) if "⁻" not in got[2] else "पर " + IKAI[got[1]] + ("" if got[2] == "⁻¹" else _ghaat(got[2][1:]))
+    return naam + _ghaat(got[2]) if "⁻" not in got[2] else "पर " + naam + ("" if got[2] == "⁻¹" else _ghaat(got[2][1:]))
 
 
 def _ank_ka(word: str, before: str, after: str, saath: str) -> str | None:
@@ -189,6 +193,9 @@ def _ank_ka(word: str, before: str, after: str, saath: str) -> str | None:
         return f" {TUKDE.get(word) or AUR_NISHAN.get(word, '')} "
     if word == "′" and saath[-1:].isalnum():
         return " प्राइम"
+    if (d := re.fullmatch(rf"Δ([A-Z])([{NEECHE_}]*)", word)):          # ΔG, ΔH: no short form that is spelt
+        from .studio_voice import LETTERS
+        return f" डेल्टा {LETTERS[d[1]]}" + "".join(" " + ANK[NEECHE_.index(c)] for c in d[2])
     power = re.fullmatch(rf"(\d+)([{UPAR}⁻]+)", word)
     if power:
         return ank(power[1]) + _ghaat(power[2])
@@ -200,10 +207,10 @@ def _sanket(word: str, before: str, after: str, saath: str, pehle: str = "") -> 
     third of what was asked for Physics 2), "½ × b × h" ended in "ghanta", and "20 m/s" was metres divided by seconds."""
     from .studio_voice import LETTERS
     letter = lambda c: YUNAANI.get(c) or LETTERS.get(c.upper(), c)
-    counted = before[-1:].isdigit() or before in ("/",) or bool(_ikai(before))
-    if _ikai(word) and counted:
+    counted = before[-1:].isdigit() and not (word in tuple("AVWK") and saath[-1:].isdigit() and not (word in "VW" and len(before) > 1)) or before[-1:] in tuple(TUKDE) and saath not in tuple(TUKDE) or bool(re.fullmatch(rf"\d+[{UPAR}⁻]+", before)) or before in ("/",) or bool(_ikai(before)) and not (len(before) == 1 and not pehle[-1:].isdigit())
+    if _ikai(word) and counted and pehle.lower() not in KAKSHA:
         return _ikai(word)
-    if len(word) == 1 and word in "hmsgl" and (before or " ") in "×+−=÷" and not _ikai(pehle):      # a quantity of the sum: "½ × b × h"; in "m/s × s" it is a unit still
+    if len(word) == 1 and word in "hmsgl" and ((before or " ") in "×+−=÷" and not _ikai(pehle) or after in tuple("=+−×÷") and not counted):      # a quantity of the sum: "½ × b × h", "m = 2"; in "m/s × s" it is a unit still
         return letter(word)
     if word.isascii() and not (len(word) < 4 and word.islower() and (saath[-1:].isdigit() or saath in tuple(TUKDE) or word[0] == "d" and len(word) == 2 and "/" in (before, after) or len(word) == 2 and not set(word) & set("aeiou"))):
         return None
@@ -250,6 +257,112 @@ def _ek(word: str, before: str, after: str, naye: dict, said: dict, juda: bool =
     return known["hindi"].get(low) or known["english"].get(low) or (LETTERS.get(word.upper()) if len(word) == 1 and word != "I" else None)      # y, g, u: a quantity by its letter
 
 
+# -- one mark, two ways to say it: what stands beside it decides, and where nothing does, it is asked (NIYAM TG-166; 31 December 2026)
+_N = r"\d+(?:\.\d+)?"
+GINTI_NAHI = {*"mein me se tak ka ke ki ko par wala wale wali aur ya tha thi the hai hain hua hui hue ho hi bhi ne jaise yaani ad bc ce bce and to in of was is for tab jab jo".split()}      # after a year; after a count stands what is counted
+SAAL_KE = {"san", "saal", "year", "in", "since", "sal"}
+FALAN = {"log": "लॉग", "ln": "एल एन", "sin": "साइन", "cos": "कॉस", "tan": "टैन", "cot": "कॉट", "sec": "सेक", "cosec": "कोसेक"}
+TULNA = {">": "ग्रेटर दैन", "<": "लेस दैन", "≥": "ग्रेटर दैन ऑर ईक्वल टू", "≤": "लेस दैन ऑर ईक्वल टू", "≠": "नॉट ईक्वल टू", "≈": "लगभग", "~": "लगभग"}
+
+
+def _sankhya(n: str) -> str:
+    return ank(n)
+
+
+def _ghadi(h: int, m: int) -> str:
+    """3:15 -> सवा तीन, 3:30 -> साढ़े तीन, 3:10 -> तीन बजकर दस मिनट."""
+    from .bolna import hindi_number
+    agla = hindi_number(h % 12 + 1 if h < 13 else h + 1)
+    return {0: hindi_number(h) + " बजे", 15: f"सवा {hindi_number(h)} बजे", 30: {1: "डेढ़ बजे", 2: "ढाई बजे"}.get(h, f"साढ़े {hindi_number(h)} बजे"), 45: f"पौने {agla} बजे"}.get(m, f"{hindi_number(h)} बजकर {hindi_number(m)} मिनट")
+
+
+def _pauna(n: int, part: str) -> str:
+    """2½ -> ढाई, 5¼ -> सवा पाँच, 3¾ -> पौने चार."""
+    from .bolna import hindi_number
+    if part == "½":
+        return {1: "डेढ़", 2: "ढाई"}.get(n, f"साढ़े {hindi_number(n)}")
+    return ("सवा" if n == 1 else f"सवा {hindi_number(n)}") if part == "¼" else f"पौने {hindi_number(n + 1)}"
+
+
+def do_matlab(line: str) -> list:
+    """The places of a line where one mark can be said in two ways: [(from, to, how it is said; None: what stands beside it does not say, so it is asked)]. "0–5 s" is a range, "8–3 = 5" a sum, "v–t graph" two axes; "1989 mein" a year, "1989 log" so many people;
+    "log x" is no people; "3:15 baje" the clock, "3:1" a ratio. Until 31 December 2026 the voice said the second of each as the first, and nobody was told: 15 of 60 such lines (Kaam 39)."""
+    out = []
+    def lagao(a: int, b: int, way: str | None) -> None:
+        if not any(x < b and a < y for x, y, _ in out):
+            out.append((a, b, way))
+    baad = lambda m: line[m.end():].lstrip()
+    pehle = lambda m: line[:m.start()].rstrip()
+    akela = lambda m: not re.search(r"\w", line[:m.start()] + line[m.end():])
+    for m in re.finditer(r"(?i)(?<![\d:.])(\d{1,2}):([0-5]\d)\s*baje\b", line):
+        way = _ghadi(int(m[1]), int(m[2]))
+        lagao(m.start(), m.end(), way + (" पर" if way.endswith("मिनट") and not re.match(r"(?:par|se|tak|ke|ka|ki|ko|hue?|hain?)\b", baad(m)) else ""))
+    for m in re.finditer(rf"(?<![\d:.]){_N}(?:\s?:\s?{_N})+(?![\d:])", line):
+        hisse = re.split(r"\s?:\s?", m[0])
+        ghadi = len(hisse) == 2 and re.fullmatch(r"[0-5]\d", hisse[1]) and int(float(hisse[0])) < 25
+        lagao(m.start(), m.end(), None if ghadi and not re.search(r"(?i)\bratio|\banupaa?t|\bproportion", line) or akela(m) else " अनुपात ".join(map(_sankhya, hisse)))
+    for m in re.finditer(r"(?<![\d./])\d{1,2}/\d{1,2}/\d{2,4}(?![\d/])", line):
+        lagao(m.start(), m.end(), None)
+    for m in re.finditer(r"(?<![\d.])\d+(?:\.\d+){2,}(?![\d])", line):
+        lagao(m.start(), m.end(), " पॉइंट ".join(map(_sankhya, m[0].split("."))))
+    for m in re.finditer(rf"(?<![\w.–-])({_N})(\s?–\s?|-(?={_N}\s*=)|\s-\s)({_N})(?![\d.]*[–-]\d)(?![{UPAR}⁻\w])", line):
+        a, b = m[1], m[3]
+        if baad(m)[:1] == "=" or pehle(m)[-1:] in tuple("=+×÷") or m[2] == " - ":
+            lagao(m.start(), m.end(), f"{_sankhya(a)} माइनस {_sankhya(b)}")
+        elif akela(m):
+            lagao(m.start(), m.end(), None)
+        else:                                                        # 2024–25, one session; "3–2 se", a score
+            lagao(m.start(), m.end(), f"{_sankhya(a)}{'-' if baad(m).split(' ')[0] == 'se' or len(a) == 4 and len(b) == 2 and int(b) == (int(a) + 1) % 100 else ' से '}{_sankhya(b)}")
+    from .studio_voice import LETTERS
+    letter = lambda c: LETTERS[c.upper()]
+    for m in re.finditer(r"(?<![\w–-])([A-Za-z])(\s?[–-]\s?)([A-Za-z])(?![\w–-])", line):
+        if baad(m)[:1] == "=" or pehle(m)[-1:] == "=" or m[2] == " – ":
+            lagao(m.start(), m.end(), f"{letter(m[1])} माइनस {letter(m[3])}")
+    for m in re.finditer(r"(?<=\d)\s+([xX])\s+(?=\d)", line):
+        lagao(m.start(1), m.end(1), " गुणा ")
+    for m in re.finditer(r"(?<![\d.])(\d+)\s?([½¼¾])", line):
+        lagao(m.start(), m.end(), _pauna(int(m[1]), m[2]))
+    for m in re.finditer(r"([½¼¾])\s*(?=([A-Za-z]+)(?!\w))", line):
+        if m[0] != m[1] and (m[2] in IKAI or len(m[2]) > 2):                # "½ kg", "½ hissa"; "½gt²" is a sum
+            lagao(m.start(), m.start() + 1, {"½": "आधा", "¼": "एक चौथाई", "¾": "पौन"}[m[1]] + " ")
+    for m in re.finditer(r"°\s?([CF])(?![A-Za-z])|[°º]", line):
+        lagao(m.start(), m.end(), " डिग्री" + {"C": " सेल्सियस", "F": " फ़ारेनहाइट"}.get(m[1] or "", "") + " ")
+    if "°" in line:
+        for m in re.finditer(r"(?<=\d)\s?([′″])", line):
+            lagao(m.start(), m.end(), {"′": " मिनट", "″": " सेकंड"}[m[1]])
+    for m in re.finditer(r"(?<=[A-Za-z)])″", line):
+        lagao(m.start(), m.end(), " डबल प्राइम")
+    for m in re.finditer(r"[><≥≤≠]|[≈~](?=\s*\d)", line):
+        if not (m[0] in "<>" and line[m.start() - 1:m.start()] in tuple("-=")):
+            lagao(m.start(), m.end(), f" {TULNA[m[0]]} ")
+    for m in re.finditer(r"(?<=[\w)])\^\{?([−-]?\d+)\}?", line):
+        lagao(m.start(), m.end(), _ghaat("".join("⁻" if c in "−-" else UPAR[int(c)] for c in m[1])))
+    hisaab = bool(re.search(r"[=+−×÷/√²³θφ]", line))
+    for m in re.finditer(r"(?<![\w-])(log|ln|sin|cos|tan|cot|sec|cosec)([₀-₉]*)(?![A-Za-z])(?=\s*\(|\s*[θαβφω]|\s*\d|\s+[A-HJ-Zxyznkab](?![A-Za-z]))", line):
+        ginti = re.search(r"(?:\d|\b(?:kuch|kitne|sab|bahut|yeh|woh|jo|hum|saare))$", pehle(m))
+        letter_ = re.match(r"\s+[A-Za-z]", line[m.end():])
+        if m[2] or not ginti and (hisaab or not re.match(r"\s*\d", line[m.end():]) and (not letter_ or akela(m) or m[1] != "tan")):
+            lagao(m.start(), m.end(), FALAN[m[1]] + "".join(" " + ANK[NEECHE_.index(c)] for c in m[2]))
+    for m in re.finditer(r"(?<![\w-])lim(?=\s*[A-Za-zΔθ]*\s*(?:→|\())", line):
+        lagao(m.start(), m.end(), "लिमिट")
+    for m in re.finditer(r"(?<![\d.,/:–-])(1[1-9]\d\d)(?![\d/:–-]|[.,]\d)", line):
+        agla = re.match(r"\s+([A-Za-zμΩ]+)", line[m.end():])
+        if agla and int(m[1]) % 100 and (agla[1] in IKAI and len(agla[1]) > 0 or agla[1].islower() and agla[1] not in GINTI_NAHI) and re.sub(r".*\W", "", pehle(m)).lower() not in SAAL_KE:
+            from .bolna import hindi_number
+            lagao(m.start(), m.end(), f"एक हज़ार {hindi_number(int(m[1]) - 1000)}")
+    return sorted(out)
+
+
+def _jod_ke_akshar(line: str) -> set:
+    """Where two or three small letters stand that are a product and no word: "at" in "v = u + at", "ma" in "F = ma". Only in a sum that has quantities of one letter; else "ek + ek = do" would be spelt."""
+    if not re.search(r"(?<!\w)[A-Za-z](?![A-Za-z])[₀-₉²³]*\s*[=+−]|[=+−]\s*[A-Za-z](?!\w)", line):
+        return set()
+    return {m.start(1) for rx in (r"(?<=[=+−×÷/])\s*([a-z]{2,3})(?!\w)", r"(?<!\w)([a-z]{2,3})(?=\s*[=+−×÷/])") for m in re.finditer(rx, line) if m[1] not in GINE_ and m[1] not in IKAI and not re.match(r"d[a-z]", m[1])}
+
+
+GINE_ = {*"ek do teen chaar chhe chha saat aath nau das kul sab yeh woh hai kam aur baki bas ka ke ki ko se par mein".split()}
+
+
 @functools.lru_cache(maxsize=5000)
 def _chup(word: str) -> bool:
     from .studio_voice import unsaid
@@ -259,10 +372,17 @@ def _chup(word: str) -> bool:
 def bolo(line: str, naye: dict | None = None, said: dict | None = None) -> tuple:
     """(the line for the voice, [the words nobody knows]). ``naye``: {word: how it is said} for this chapter, first of all."""
     said, naye = said or kosh(), {k.lower(): v for k, v in (naye or {}).items()}
-    at = [(m.start(), m.end(), m.group(0)) for m in ROMAN.finditer(line)]
-    out, last, miss = [], 0, []
+    tay = {(a, b): way for a, b, way in do_matlab(line)}
+    at = sorted([(m.start(), m.end(), m.group(0)) for m in ROMAN.finditer(line) if not any(a < m.end() and m.start() < b for a, b in tay)] + [(a, b, line[a:b]) for a, b in tay])
+    out, last, miss, akshar = [], 0, [], _jod_ke_akshar(line)
     for i, (a, b, word) in enumerate(at):
-        way = _ek(word, at[i - 1][2] if i else "", at[i + 1][2] if i + 1 < len(at) else "", naye, said, "-" in (line[a - 1:a], line[b:b + 1]), line[a - 1:a] if a else "", at[i - 2][2] if i > 1 else "")
+        if (a, b) in tay:
+            way = naye.get(word.lower()) or tay[a, b]
+        elif a in akshar and word.lower() not in naye:
+            from .studio_voice import LETTERS
+            way = " ".join(LETTERS[c.upper()] for c in word)
+        else:
+            way = _ek(word, at[i - 1][2] if i else "", at[i + 1][2] if i + 1 < len(at) else "", naye, said, "-" in (line[a - 1:a], line[b:b + 1]), line[a - 1:a] if a else "", at[i - 2][2] if i > 1 else "")
         if way is None or way == word and _chup(word):               # neither the list nor the voice's own rules can say it (C¹⁴, 10⁻⁹)
             miss.append(word)
         if i and a == last and (way or word)[:1].isalpha() and SHUDDH.match(out[-1][-1:] or "-"):      # 2tΔt: three words; 2H⁺: two
@@ -270,6 +390,7 @@ def bolo(line: str, naye: dict | None = None, said: dict | None = None) -> tuple
         out += [line[last:a], way if way is not None else word]
         last = b
     text = "".join([*out, line[last:]])
+    text = re.sub(r"(?<=[ऀ-ॣA-Za-z0-9₀-₉])–(?=[ऀ-ॣA-Za-z0-9])", "-", text)                 # the stroke that holds two words together is no pause: "v–t graph", "grana–stroma"
     text = re.sub(r"\( +", "(", re.sub(r" +(?=[,.;:?!)])", "", re.sub(r"  +", " ", text))).strip()
     return KHATAM.sub("।", re.sub(r"(?<=[ऀ-ॿ])['’](?=\s|$)", "", text)), miss      # Krebs' cycle
 

@@ -190,6 +190,34 @@ class SochaHua(unittest.TestCase):
             self.assertAlmostEqual(vastu.spot(world, "Teer: shuru")[0], vastu.spot(world, "Gola")[0], places=2)
 
 
+    def test_an_arrow_downwards_from_what_lies_on_the_ground_ends_there(self):
+        # 2.4 g lines 13 to 15: the ball lay on the ground and "a = −10 m/s²" went on below it, under the subtitles
+        things = [{"naam": "Oonchai", "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "khadi": 1, "naam": "y (m)"}}, {"naam": "Gola", "card": "naap.bindu", "par": "Oonchai", "maan": {"maan": 45, "naam": ""}},
+                  {"naam": "Teer", "card": "naap.teer", "par": "Oonchai", "maan": {"maan": -10, "naam": "a", "ikai": "m/s²"}}]
+        world = vastu.things(soch_film.duniya([dict(x, gati="cheez") for x in things], MODEL, [], soch_film.JAGAH))
+        y = lambda what: vastu.spot(world, what)[1]
+        ground = y("Oonchai: 0")
+        self.assertAlmostEqual(y("Teer: shuru"), y("Gola"), places=2)                    # up in the air it starts at the ball
+        self.assertGreater(y("Teer: sira"), y("Teer: shuru"))
+        vastu.change(world, "Gola", {"maan": 0})
+        self.assertLessEqual(y("Teer: sira"), ground)
+        self.assertGreater(y("Teer: sira"), y("Teer: shuru"))                            # and it still points down
+        vastu.change(world, "Teer", {"maan": 10})
+        self.assertAlmostEqual(y("Teer: shuru"), ground, places=2)                       # one that goes up starts at the ball there too
+        two = vastu.things(soch_film.duniya([dict(x, gati="cheez") for x in [*things, dict(things[2], naam="Doosra")]], MODEL, [], soch_film.JAGAH))
+        vastu.change(two, "Gola", {"maan": 0})
+        self.assertAlmostEqual(vastu.spot(two, "Teer: shuru")[1], ground, places=2)      # two of one quantity in one lane stay one over and one under it
+
+    def test_a_word_on_two_points_at_one_height_stands_by_them(self):
+        # 2.4 g line 11: "usi height" stood on the ground, where the way ends
+        things = [{"naam": "Oonchai", "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "khadi": 1, "naam": "y (m)"}}, {"naam": "Raasta", "card": "naap.raasta", "par": "Oonchai", "gati": "gaadi", "maan": {}},
+                  {"naam": "Jaate hue", "card": "naap.bindu", "par": "Oonchai", "maan": {"maan": 25, "naam": "jaate"}}, {"naam": "Aate hue", "card": "naap.bindu", "par": "Oonchai", "maan": {"maan": 25, "naam": "aate"}}]
+        both = (pal("jaate", "Jaate hue", "dikhna", "point"), pal("aate", "Aate hue", "dikhna", "point"))
+        for seen, at in (("dono point ek hi leti lakeer par, label: usi height", "Aate hue"), ("raasta chamke, label: usi height", "Raasta")):
+            entries, _, _ = film([("Ball jaate aur aate usi height se guzarti hai", *both, pal("usi height", "Raasta", "bas dikhana", seen))], things)
+            self.assertEqual([e["par"].split(":")[0] for e in entries["1"] if e.get("likho") == "usi height"], [at], seen)
+
+
 class Likhai(unittest.TestCase):
     def test_a_table_opens_every_number_the_voice_says_at_its_word(self):
         # 2.2d line 41: two boxes stayed empty, because the car's moment said their numbers and the table's did not

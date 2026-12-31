@@ -2427,6 +2427,9 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             if sign and any(k == "likho" for k, _ in likhna):      # "'4 s ki velocity' par ✕": the words are crossed, not the point they stand at
                 likhna = [(k, sign + w.lstrip("✕✓ ") if k == "likho" else w) for k, w in likhna if k not in ("kaato", "theek")]
             kahan_ = _kahan_likhe(after, p) if p.get("beech_me") is None else ""      # "t₁ ke baad ka hissa, label: ..." is of the part, not of the dot
+            if not kahan_ and after[p["cheez"]]["card"]["id"] == "naap.raasta" and re.search(r"(?i)\bdono\s+(?:point|bindu|nishaan)\b.{0,20}\bek\s+hi\b", str(p.get("dekha") or "")):      # "dono point ek hi leti lakeer par, label: usi height": by them, not at the way's end on the ground
+                do_ = list(dict.fromkeys(q["cheez"] for q in row["pal"] if q["cheez"] in after and after[q["cheez"]]["card"]["id"] in ("naap.bindu", "naap.nishan") and after[q["cheez"]]["maan"].get("dikhe")))
+                kahan_ = do_[-1] if len(do_) > 1 else ""
             if kahan_ and likhna:
                 p["cheez"] = kahan_
             likhna = [(k, w.strip(" ,;:")) if k == "likho" else (k, w) for k, w in likhna]
@@ -3225,13 +3228,27 @@ def film_ka(source: dict, film: str) -> dict:
             "bane": {int(n) for n in got.get("bane") or []}, "baaki": {int(n): list(w) for n, w in (got.get("baaki") or {}).items()}}
 
 
-def bina(coded: dict, gone, places) -> dict:
-    """Code's form without the lines that are shown elsewhere now (a board's lines told on the living world: ``dhaara_shot.naqshe``), and without the boards that no line stands on any more. ``gone``: those lines' numbers; ``places``: the
-    worlds that the film's lines still stand in."""
+def bina(coded: dict, gone, places, kahan: dict | None = None, texts: list = ()) -> dict:
+    """Code's form without the lines that are shown elsewhere now (a board's lines told on the living world: ``dhaara_shot.naqshe``; a motion's on the photo-look stage: ``manch.on_stage``), and without the boards that no line stands on any
+    more. ``gone``: those lines' numbers; ``places``: the worlds that the film's lines still stand in. With ``kahan`` ({a line's number: its world}) and ``texts`` a world is found again as its lines left it: what the lines shown elsewhere
+    changed in it is changed as its next line begins. Without that the board of 2.4 g line 23 still stood under the clock of line 35: the line that takes it away was shown on the stage."""
     if not coded:
         return coded
     gone = {int(n) for n in gone}
-    karo = dict(coded["karo"], lines={k: v for k, v in coded["karo"]["lines"].items() if int(k) not in gone}, duniya={k: v for k, v in coded["karo"]["duniya"].items() if k in places})
+    lines, left = {}, {}
+    where = {w: {x["naam"] for x in spec.get("cheezein") or []} for w, spec in coded["karo"]["duniya"].items()}
+    for n in sorted(map(int, coded["karo"]["lines"])):
+        entries = coded["karo"]["lines"][str(n)]
+        if n in gone:
+            for e in entries if kahan else ():
+                homes = [w for w, names in where.items() if e.get("badlo") in names]
+                if len(homes) == 1 and e.get("maan"):
+                    left.setdefault(homes[0], {}).setdefault(e["badlo"], {}).update(e["maan"])
+            continue
+        was = left.pop((kahan or {}).get(n), None)
+        first = re.match(r"\s*[\W_]*([\w'’₀-₉-]+)", texts[n - 1]) if was and 0 < n <= len(texts) else None
+        lines[str(n)] = [{"badlo": x, "maan": dict(m), "shabd": first.group(1)} for x, m in was.items()] + entries if first else entries
+    karo = dict(coded["karo"], lines=lines, duniya={k: v for k, v in coded["karo"]["duniya"].items() if k in places})
     return {**coded, "karo": karo, "bane": {n for n in coded["bane"] if n not in gone}, "baaki": {n: w for n, w in coded["baaki"].items() if n not in gone}} if karo["duniya"] else {}
 
 

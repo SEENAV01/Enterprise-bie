@@ -143,5 +143,49 @@ class TheSignsOfASum(unittest.TestCase):
         self.assertEqual(studio_voice.spoken(self.said("2H⁺ se")), "दो एच प्लस से")
 
 
+class OneMarkTwoWays(unittest.TestCase):
+    """What stands beside a mark says how it is said, and where nothing does it is asked (31 December 2026: "v = v₀ + at" had been given to the voice as the English word "at" in 24 lines of Physics 2, "1720 log" as a year, "m = 2" as metres). The lines are our own."""
+
+    def said(self, line):
+        text, miss = bk.bolo(line)
+        self.assertEqual(miss, [], (line, text))
+        self.assertEqual(studio_voice.unsaid(text), [], text)
+        return text
+
+    def sab(self, *rows):
+        self.assertEqual([self.said(line) for line, _ in rows], [want for _, want in rows])
+
+    def test_a_product_in_a_sum_is_spelt_and_a_word_is_not(self):
+        self.sab(("w = w₀ + bt", "डब्ल्यू बराबर डब्ल्यू ज़ीरो प्लस बी टी"), ("v = u + at hai", "वी बराबर यू प्लस ए टी है"), ("s = ut + ½at²", "एस बराबर यू टी प्लस हाफ़ ए टी स्क्वेयर"), ("F = ma", "एफ़ बराबर एम ए"), ("ek + ek = do", "एक प्लस एक बराबर दो"))
+        self.assertNotIn("ए टी", bk.bolo("Dukaan at the corner hai.")[0])
+
+    def test_a_letter_is_a_quantity_where_it_is_equal_to_something(self):
+        self.sab(("m = 3", "एम बराबर तीन"), ("s = 40", "एस बराबर चालीस"), ("g = 10 m/s²", "जी बराबर दस मीटर पर सेकंड स्क्वेयर"), ("6 m = 600 cm", "छह मीटर बराबर छह सौ सेंटीमीटर"), ("−½gτ²", "माइनस हाफ़ जी टाऊ स्क्वेयर"))
+        self.sab(("5 A", "पाँच एम्पियर"), ("Class 7 A", "क्लास सात ए"), ("V = 6 V", "वी बराबर छह वोल्ट"), ("220V", "दो सौ बीस वोल्ट"), ("2A aur", "दो ए और"), ("40 μm", "चालीस माइक्रोमीटर"), ("550 nm", "पाँच सौ पचास नैनोमीटर"))
+
+    def test_a_stroke_is_a_range_a_minus_two_axes_or_one_word(self):
+        self.sab(("3–9 s mein", "तीन से नौ सेकंड में"), ("9–4 = 5", "नौ माइनस चार बराबर पाँच"), ("9 - 4 = 5", "नौ माइनस चार बराबर पाँच"), ("p–q graph", "पी-क्यू ग्राफ़"), ("p–q = 2", "पी माइनस क्यू बराबर दो"), ("velocity–time graph", "वेलोसिटी-टाइम ग्राफ़"), ("Class 8–10 ke", "क्लास आठ से दस के"))
+        self.assertIn("दो हज़ार पच्चीस-छब्बीस", self.said("2025–26 mein"))
+        self.assertEqual(bk.bolo("4–7")[1], ["4–7"])                                            # nothing says which: it is asked
+        self.assertEqual(bk.bolo("4–7", {"4–7": "चार से सात"}), ("चार से सात", []))                 # and the answer is taken
+
+    def test_a_year_and_a_count(self):
+        self.sab(("1720 mein", "सत्रह सौ बीस में"), ("1720 log", "एक हज़ार सात सौ बीस लोग"), ("saal 1720 ki baat", "साल सत्रह सौ बीस की बात"), ("1500 log", "पंद्रह सौ लोग"), ("1340 m", "एक हज़ार तीन सौ चालीस मीटर"))
+
+    def test_the_clock_a_ratio_a_section_and_a_date(self):
+        self.sab(("4:15 baje", "सवा चार बजे"), ("1:30 baje", "डेढ़ बजे"), ("6:45 baje", "पौने सात बजे"), ("4:20 baje", "चार बजकर बीस मिनट पर"), ("4:00 baje", "चार बजे"), ("ratio 9 : 3 : 3 : 1 hai", "रेशियो नौ अनुपात तीन अनुपात तीन अनुपात एक है"), ("ratio 2:15 hai", "रेशियो दो अनुपात पंद्रह है"), ("hissa 4.6.2", "हिस्सा चार पॉइंट छह पॉइंट दो"))
+        for line in ("Gaadi 4:20 par", "2/3/25 ko"):
+            self.assertEqual(len(bk.bolo(line)[1]), 1, line)
+
+    def test_functions_are_no_people_and_no_body(self):
+        self.sab(("log x", "लॉग एक्स"), ("sin θ = 1", "साइन थीटा बराबर एक"), ("kuch log 5 baje aaye", "कुछ लोग पाँच बजे आए"), ("log₂ 8 = 3", "लॉग टू आठ बराबर तीन"))
+        for line in ("Jad, tana, patti.", "Gobar gas ka tank."):
+            self.assertNotIn("टैन", bk.bolo(line)[0].replace("टैंक", ""))
+
+    def test_fractions_degrees_and_comparisons(self):
+        self.sab(("3½ kg", "साढ़े तीन किलो"), ("1½ m", "डेढ़ मीटर"), ("2¼", "सवा दो"), ("5¾", "पौने छह"), ("½ kg", "आधा किलो"), ("45 °C par", "पैंतालीस डिग्री सेल्सियस पर"), ("−8 °C", "माइनस आठ डिग्री सेल्सियस"), ("60°", "साठ डिग्री"), ("20° 6′ 9″", "बीस डिग्री छह मिनट नौ सेकंड"), ("g″", "जी डबल प्राइम"))
+        self.sab(("y > 3", "वाई ग्रेटर दैन तीन"), ("ΔG < 0", "डेल्टा जी लेस दैन शून्य"), ("10^6", "दस की पावर छह"), ("y^2 + 1", "वाई स्क्वेयर प्लस एक"), ("4 x 5 = 20", "चार गुणा पाँच बराबर बीस"))
+
+
 if __name__ == "__main__":
     unittest.main()

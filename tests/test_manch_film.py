@@ -337,6 +337,39 @@ class Upright(unittest.TestCase):
         self.assertEqual((stage["axis"], stage["tracks"], stage["plate_span"]), ("y", {"near": 0.9}, 55.0))
         self.assertEqual((form["fixtures"], stage["roof_m"]), ([], 25.0))           # as tall as the model's building
 
+    def form(self, says, **aur):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "u", "naam": "u", "heading": ["2.4"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gend": {"naam": "Ball (Example 2.3)", "chhota": "gend"}}, "gati": {"gend": [{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}]},
+                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": [f"2.4-k3 lines 1-{len(says)}"], "sthir": [{"naam": "imarat", "x": ["0", "25"]}], **aur}]}
+        script = {"parts": [{"points": [{"id": "2.4-k3", "says": says}]}]}
+        question = {"heading": {"section": "2.4"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.4-k3"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["u"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Imarat se upar phenki gend", "visual": {"type": "photo"}, "sentences": [{"roman": x} for x in says]}]}
+            return manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+
+    def test_the_clock_stops_when_what_falls_has_landed(self):
+        # 2.4 g line 46: over "paanch second" the clock said 14.5 s and the ball had long been on the ground
+        says = ["2 s + 3 s = 5 s: paanch second mein gend zameen se takrati hai."]
+        self.assertEqual(self.form(says)["hold"], 5.0)
+        last = self.form(says, t_par={"t": "5", "kahan": "2.4-k3 line 1"})                                  # its one moment is the end: the whole fall is seen up to it
+        self.assertEqual((last["fit"], last.get("anchors"), last.get("hold")), ([0.0, 5.0], None, None))
+
+    def test_the_height_has_the_letter_that_the_lines_use(self):
+        from bie.brain import manch
+        self.assertEqual(self.form(["Gend y₀ = 25 m se phenki, aur y badhta hai.", "Phir y ghatta hai."])["marks"]["graph"]["title"], "y–t graph")
+        self.assertEqual(self.form(["Gend 25 m oonchi imarat se 20 m/s se upar phenki."])["marks"]["graph"]["title"], "x–t graph")
+        self.assertEqual(manch.dhuri({"shots": [{"sentences": [{"roman": "x = 5 m aur y dono; x phir"}]}]}), "x")
+
+    def test_only_a_motion_that_still_changes_its_speed_stops_the_clock(self):
+        from bie.brain import manch
+        model = {"gati": {"t": [{"t": [0, 60], "x0": 0, "v0": 20, "a": 0}], "g": [{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}]}, "cheezein": {"t": {}, "g": {}}}
+        self.assertEqual([manch.rukta_nahi(model, *x) for x in ((["t"], 60), (["g"], 5), (["g"], 60), ([], 5), (["nahi"], 5))], [False, True, False, False, False])
+
 
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):

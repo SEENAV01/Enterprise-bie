@@ -798,6 +798,16 @@ class TheScaleInOneLook(unittest.TestCase):
         self.assertTrue(a <= way < t < b and till - t >= 2, (a, way, t, till, b))      # the way up from "upar" on, the words when they are said
         self.assertEqual(gf.banao(PARCHI, LINES)["star"]["sire"], [])                  # nobody has said what its ends mean
 
+    def test_an_end_is_known_by_its_telling_words_and_from_the_other_side(self):
+        """11.6 V3's rehearsal: "greater means higher on this scale, more negative" and "in Chemistry it is the other way: more positive" were said over a scale that stood still."""
+        slip = json.loads(json.dumps(PARCHI))
+        slip["star"].update(naam="taar potential scale", upar_bhi="taar potential zyada negative", neeche_bhi="taar potential kam negative")
+        ask = ("scale", "taar potential scale", "dikhna", None, None, "scale par nishaan")
+        ends = lambda *said: [(r[2], r[3] <= r[0]) for r in gf.banao(slip, [*LINES[:4], *[line(5 + i, x, *([(x.split()[0], *ask[1:])] if asked else [])) for i, (x, asked) in enumerate(said)]])["star"]["sire"]]
+        self.assertEqual(ends(("Yahan greater ka matlab hai is scale par upar hona, yaani zyada negative.", True), ("Par doosri kitaab mein iska matlab ulta hai: zyada positive.", True)), [("upar_bhi", True), ("neeche_bhi", True)])
+        self.assertEqual(ends(("Yeh plate zyada negative hai.", False), ("Aur yeh kam hai.", True)), [])      # a line that does not look at the scale, and one that says half of it
+
+
     def test_a_centre_no_light_falls_on_is_not_put_on_it(self):
         slip = deepcopy(PARCHI)
         slip["hisse"][2]["bina"] = ["roshni"]

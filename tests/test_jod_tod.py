@@ -250,6 +250,56 @@ console.log(JSON.stringify(out));"""
 
 
 @unittest.skipUnless(RD, "needs RDKit")
+class WhatTheSilentFilmDidNotSay(unittest.TestCase):
+    """Navin watched the film of 11.7.2 b without its sound (31 December 2026) and was at a loss three times: STABLE stood over the molecule that falls apart in a moment; water came to the breaking bond with its name and was gone in 0.8 s; COOH was lit as a carbon and
+    two oxygens. Told here on the acid that is no plant's (``WhereItIsFromAndWhoDoesIt``) and on milk sugar."""
+    W = WhereItIsFromAndWhoDoesIt
+
+    def told(self, *rows, kosh=None, jeb=None):
+        naam = am.Naam(kosh or self.W.KOSH, KIT)
+        return jt.Kahani(list(rows), naam, jt.kadam([r["row"] for r in rows], naam), None)
+
+    def test_a_card_stands_over_its_own_molecule(self):
+        toota = line(3, "Phir woh toot jaata hai.", ("toot", "Naya acid", "tootna", "do hisse"), hisaab=self.W.TOD)
+        tikau = line(2, "Toh iska carbon ek tikau acid mein pakka ho jaata hai.", ("tikau acid", "Glyceric acid", "dikhna", "bade shabd: TIKAU"), ("pakka ho", "CO₂", "judna", "CO₂ Keto sharkara se jude aur Glyceric acid bane"))
+        got = self.told(self.W.ROWS[0], tikau, toota)
+        row = got.rows[1]
+        self.assertEqual([(c["kya"], c["pal"], c.get("pehle")) for c in row["chaal"]], [("tod", 0, True)])      # it has broken before the word comes, and what stood joined is not joined once more
+        self.assertIn("Glyceric acid", [a["naam"] for a in got.scenes[row["chaal"][0]["tak"]]["anu"]])
+        self.assertEqual(row["pal"][0]["card"], "TIKAU")
+        when = jt.samay(row["chaal"], [3.0, 5.0], 0.0, 7.0)
+        self.assertLess(sum(when[0]), 3.0)
+        kahin = self.told(self.W.ROWS[0], line(2, "Kya yeh tikau hai?", ("tikau", "Glyceric acid", "dikhna", "bade shabd: TIKAU"), kaam=["sawaal"]), toota)
+        self.assertEqual(kahin.rows[1]["jaanch"], ["'TIKAU' is said of Glyceric acid, and stands over Naya acid"])      # where it cannot stand right, whoever looks at the film is told
+        apna = self.told(self.W.ROWS[0], line(2, "Yeh naya acid hai.", ("naya acid", "Naya acid", "dikhna", "bade shabd: NAYA")), toota)
+        self.assertEqual((apna.rows[1]["chaal"], "jaanch" in apna.rows[1]), ([], False))
+
+    def test_water_is_seen_at_its_work_where_it_is_spoken_of_and_only_there(self):
+        chup = self.told(*DOODH[:3], kosh=KOSH).rows[2]["chaal"]
+        kaha = self.told(*DOODH[:2], line(3, "Lactase paani ki madad se lactose ko tod deta hai.", ("tod deta", "Lactose", "tootna", "beech se toot kar do Galactose"), hisaab=TOD), kosh=KOSH).rows[2]["chaal"]
+        self.assertEqual(([(c["kya"], c.get("paani")) for c in chup], [(c["kya"], c.get("paani")) for c in kaha]), ([("tod", None)], [("tod", True)]))
+        self.assertEqual([jt.samay(c, [2.0], 0.0, 9.0)[0][1] for c in (chup, kaha)], [jt.LAMBA["tod"], jt.LAMBA["paani"]])      # and it has the time for it
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_a_group_that_is_lit_has_the_atoms_of_its_name(self):
+        read = (ROOT / "bie/brain/khel/ghatna_anu.js").read_text(encoding="utf-8")
+        script = f"""global.window = {{}}; {read}
+const likha = [], c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'fillText' ? s => likha.push(s) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
+const K = window.ANU_KALAM({{golak: () => 0}}, {{}}), at = (el, x, y) => ({{el, p: [x, y], r: 9, a: 1}}), out = {{}};
+const ACID = {{c1: at('C', 0, 0), c2: at('C', 30, 0), o1: at('O', -15, 26), o2: at('O', -15, -26)}}, BA = [['c1', 'c2', 1], ['c1', 'o1', 2], ['c1', 'o2', 1]];
+const dekho = (n, g, ids, by, b, t = 1) => {{ likha.length = 0; const r = K.akshar(c, g, ids, by, b, 30, t, 1); out[n] = [r.map(q => q.slice(0, 2)), [...likha].sort().join('')]; }};
+dekho('acid', 'COOH ← CO₂', ['c1', 'o1', 'o2'], ACID, BA); dekho('abhi', 'COOH', ['c1', 'o1', 'o2'], ACID, BA, 0);
+dekho('amine', 'NH₂', ['n'], {{n: at('N', 0, 0), c: at('C', 30, 0)}}, [['n', 'c', 1]]); dekho('khud', 'OH', ['o', 'h'], {{o: at('O', 0, 0), h: at('H', -20, 0), c: at('C', 30, 0)}}, [['o', 'c', 1], ['o', 'h', 1]]); dekho('fosfet', 'phosphate', ['o'], {{o: at('O', 0, 0)}}, []);
+console.log(JSON.stringify(out));"""
+        done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[-1500:])
+        got = json.loads(done.stdout)
+        self.assertEqual({k: (len(v[0]), v[1]) for k, v in got.items()}, {"acid": (1, "CHOO"), "abhi": (0, ""), "amine": (2, "HHN"), "khud": (0, "HO"), "fosfet": (0, "")})      # one hydrogen, on the oxygen that has no double bond; one that is drawn already is not drawn twice
+        x, y = got["acid"][0][0]
+        self.assertTrue(-60 < x < -15 and y < -20, (x, y))                                       # it hangs on that oxygen, away from the rest
+
+
+@unittest.skipUnless(RD, "needs RDKit")
 class HowManyOfOneForTheOther(unittest.TestCase):
     KOSH = [{"naam": "Methane", "smiles": "C"}, {"naam": "Propane", "smiles": "CCC"}, {"naam": "Moti", "asli_shakal": "gol"}]
     MOTI = {"naam": "Carbon ki ginti", "scale": "anu", "jagahen": ["mez"]}
@@ -309,13 +359,22 @@ class InAFilm(unittest.TestCase):
         self.assertEqual([ds._molecule_ka(n, told) for n in ("Lactase paas se", "Lactose ka tootna", "Molecule", "Moti ki ginti", "Dukaan")], [True, True, True, False, False])
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
-    def test_on_the_stage_the_bond_opens_water_comes_and_nothing_else_does(self):
+    def test_on_the_stage_the_bond_opens_and_nothing_comes_that_nobody_speaks_of(self):
         film = ds.apply({"shots": [{"id": "S1", "place": "Dhaara: Molecule paas se", "sentences": [{"roman": r["bol"]} for r in DOODH]}]}, self.plan)
         got = gf.for_player(film["shots"][0]["ghatna"], [{"dur": 6.0, "after": .4, "text": r["bol"]} for r in DOODH])
         g = got["g"]
         self.assertTrue(g["jod"]["enz"]["tasveer"].startswith("data:image/png"))
         g["jod"]["enz"]["tasveer"] = ""
         read = "".join((ROOT / f"bie/brain/khel/{n}.js").read_text(encoding="utf-8") for n in ("ghatna_anu", "ghatna_jodtod"))
+        bola = deepcopy(g)
+        bola["jod"]["rows"][2]["chaal"][0]["paani"] = True
+        paani = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; {read}
+const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
+const g = {json.dumps(bola)}, F = window.JODTOD_FILM(g, {{}}, {{kit: {{}}}}), t = g.jod.rows[2].chaal[0];
+console.log(JSON.stringify([.05, .3, .55, .95].map(u => {{ const f = t.t + t.d * u; F.paint(c, 1280, 720, 1, f, f, 576); return F.likhe().map(l => l[0]).filter(x => ['H₂O', 'OH', 'H'].includes(x)).sort(); }})));"""
+        done = subprocess.run(["node", "-e", paani], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[-1500:])
+        self.assertEqual(json.loads(done.stdout), [[], ["H₂O"], ["H₂O"], ["H", "OH"]])               # spoken of, it comes, stops at the opened place, and one half of it goes to each end
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; {read}
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(g)}, F = window.JODTOD_FILM(g, {{}}, {{kit: {{}}}}), r = g.jod.rows[2], t = r.chaal[0], out = [];
@@ -328,7 +387,8 @@ console.log(JSON.stringify(out));"""
         self.assertEqual([b[k][1] for k in set(b) - set(a)], ["O"])                                 # one oxygen more: the water's
         self.assertEqual(set(a) - set(b), set())
         self.assertEqual((len(a), before["bonds"], after["bonds"]), (23, 24, 24))                    # one bond opens, and the water's oxygen hangs by one
-        self.assertTrue(any(0 < r[4] < 1 for r in half["atoms"]))
+        self.assertFalse(any(r[4] for r in half["atoms"]))                                         # nobody speaks of water: its oxygen closes the open end where it is to be, and nothing flies in
+        self.assertFalse(any(l[0] in ("H₂O", "OH", "H") for q in (half, after) for l in q["likha"]))
         self.assertEqual([sorted(l[0] for l in q["likha"]) for q in (before, after)], [["Lactase", "Lactose"], ["Galactose", "Galactose", "Lactase"]])
         self.assertLess(bina["enz"], saath["enz"])
         self.assertEqual(([k[1:4] for k in after["dekha"][0]["kaun"]], half["dekha"][0]["kaun"], half["dekha"][2]), ([["Galactose", 1, 1]] * 2, [], 1))      # each is in the picture, whole and named; nothing is asked of them while they part

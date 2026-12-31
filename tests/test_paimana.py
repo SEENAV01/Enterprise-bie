@@ -25,6 +25,15 @@ class Scales(unittest.TestCase):
             self.assertEqual(kinds(wrong), [("ulta", key)], wrong)
             self.assertEqual(kinds(right), [], right)
 
+    def test_two_things_in_one_sentence_keep_their_own_ends(self):
+        # job bi8-b, 31 December 2026: a right sentence of a KYUN was sent back twice and the KYUN was lost
+        self.assertEqual(kinds("Pehla molecule electron dheela pakadta hai, isliye electron zyada positive redox potential wale ke paas chala jaata hai."), [])
+        self.assertEqual(kinds("Satellite dheela bandha hai, isliye zyada negative total energy wali orbit uske liye door hai."), [])
+        for wrong in ("Uska redox potential zyada negative hai, isliye woh electron ko zor se kheenchta hai.", "Woh electron ko zor se kheenchta hai, kyunki uska redox potential zyada negative hai.", "Is acid ka pKa kam hai isliye yeh weak acid hai."):
+            self.assertEqual([k for k, _ in kinds(wrong)], ["ulta"], wrong)
+        for right in ("Uska redox potential zyada positive hai, isliye woh electron ko zor se kheenchta hai.", "Woh electron aasaani se deta hai, kyunki uska redox potential zyada negative hai.", "Is acid ka pKa kam hai isliye yeh strong acid hai."):
+            self.assertEqual(kinds(right), [], right)
+
     def test_the_books_phrase_is_said_with_both_its_ways(self):
         self.assertEqual(kinds("PS I ka acceptor greater redox potential wala hai."), [("kidhar", "redox")])
         self.assertEqual(kinds("Yeh greater redox potential wala acceptor hai. Greater yaani scale par upar, aur upar matlab zyada negative."), [("do_matlab", "redox")])

@@ -38,7 +38,8 @@ def lao(read_json, read_bytes) -> dict:
     "soch", "lines_md", "nahi": [{"id", "kyun"}]}. An empty "khel" when the run has none that can be played."""
     from . import dhaara_parchi
 
-    def pehla(names, read):
+    def pehla(names, read):                          # the run's own file before the copy that a picture run keeps of its slips: where a run goes on from another, the copy is the older one's (film 11.6 part c, 31 December 2026: three mended
+        #                                              lines were read from the form before them and fell out of the living world)
         for name in names:
             try:
                 got = read(name)
@@ -47,9 +48,9 @@ def lao(read_json, read_bytes) -> dict:
             if got:
                 return got
         return None
-    out = {"schema": SCHEMA, "khel": [], "nahi": [], "soch": pehla(("slips/soch.json", "soch.json"), read_json),
-           "lines_md": pehla(("slips/lines.md", "lines.md"), read_bytes)}
-    slips = pehla(("slips/khel-dhaara.json", "khel-dhaara.json"), read_json) or {}
+    out = {"schema": SCHEMA, "khel": [], "nahi": [], "soch": pehla(("soch.json", "slips/soch.json"), read_json),
+           "lines_md": pehla(("lines.md", "slips/lines.md"), read_bytes)}
+    slips = pehla(("khel-dhaara.json", "slips/khel-dhaara.json"), read_json) or {}
     out["bina"] = list((pehla(("chitra.json", "slips/chitra.json"), read_json) or {}).get("nahi") or {})      # the worlds of which its order said that nothing of them is painted: they only count (``ghatna_gina``)
     if isinstance(out["lines_md"], bytes):
         out["lines_md"] = out["lines_md"].decode("utf-8")
@@ -72,7 +73,7 @@ def lao(read_json, read_bytes) -> dict:
             if not world or not tasveer:
                 out["nahi"].append({"id": sid, "kyun": "its picture is not drawn yet, or its places are not found on it (the stage tasveer does both)"})
                 continue
-        films = (pehla(("slips/chhaya.json", "chhaya.json"), read_json) or {}).get("films")
+        films = (pehla(("chhaya.json", "slips/chhaya.json"), read_json) or {}).get("films")
         out["raaste"] = [way for f in (films or {}).values() for x in ((f or {}).get("tags") or {}).get("lines") or [] if len(way := _raasta(x)) > 2]      # the ways the form lays down, over all the films: they teach what it calls a part
         out["khel"].append({"id": sid, "parchi": slip, "world": world, "tasveer": tasveer, "ghar": ghar(slip, films, out["soch"], out["lines_md"]), "naqshe": naqshe(slip, films, out["soch"], out["lines_md"])})
     return out

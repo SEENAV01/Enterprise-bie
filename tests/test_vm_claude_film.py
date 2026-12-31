@@ -4,6 +4,7 @@ stand-ins; what is checked is the order of the steps, what Claude may do, what i
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import codex_vm  # noqa: E402
 import vm_claude_film  # noqa: E402
+from bie.brain import bolo_kosh  # noqa: E402
 from tests.test_studio_naksha import chapter  # noqa: E402
 from tests.test_studio_script import parts  # noqa: E402
 
@@ -1342,10 +1344,11 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                 elif "Step 3 of 3" in task:
                     (work / "review.md").write_text("fine")
                 elif "reworded lines of this film" in task and said.get("writes", True):
-                    voices = json.loads((work / "voices.json").read_text(encoding="utf-8"))
-                    for x in vm_claude_film.reworded(work, json.loads((work / "question.json").read_text(encoding="utf-8"))):
-                        voices[x["line"]] = "नई"
+                    voices, english = (json.loads((work / name).read_text(encoding="utf-8")) for name in ("voices.json", "english.json"))
+                    for n, line in re.findall(r"(?m)^- line (\d+): (.*)$", task):
+                        voices.setdefault(line, "नई"), english.setdefault(line, "E")
                     (work / "voices.json").write_text(json.dumps(voices, ensure_ascii=False), encoding="utf-8")
+                    (work / "english.json").write_text(json.dumps(english), encoding="utf-8")
                 return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
                                        "usage": {"input_tokens": 1, "output_tokens": 1}}), stderr="")
             if cmd[2:5] == ["-m", "bie.brain.aankh", "lay"]:         # the eyes, here in this test's python
@@ -1636,21 +1639,22 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             self.assertIsNone(first["error"], first)
             script = json.loads((tmp / "run" / "script.json").read_text(encoding="utf-8"))
             point = next(p for part in script["parts"] if part.get("section") == "11.6" for p in part["points"])
-            point["says"][0] = "Jab ball apni direction reverse karti hai, uski velocity zero hoti hai."
-            point["english"] = ["When the ball reverses direction, its velocity is zero."] + [x for x in point["says"][1:]]
+            point["says"][0] = "Jab gaadi apni direction reverse karti hai, uski velocity zero hoti hai."
+            point["english"] = ["When the car reverses direction, its velocity is zero."] + [x for x in point["says"][1:]]
             (tmp / "run" / "script.json").write_text(json.dumps(script), encoding="utf-8")
             second, said = self._run(tmp, tmp / "out2", resume=str(tmp / "out1"), no_review=True)
             self.assertIsNone(second["error"], second)
             self.assertEqual(len(said["tasks"]), 1)                                  # only the new words, no new plan
-            self.assertIn("- line 1: Jab ball apni direction reverse karti hai", said["tasks"][0])
-            self.assertIn("its English: When the ball reverses direction, its velocity is zero.", said["tasks"][0])
+            self.assertIn("- line 1: Jab gaadi apni direction reverse karti hai", said["tasks"][0])
+            self.assertIn("its English: When the car reverses direction, its velocity is zero.", said["tasks"][0])
             self.assertIn("its shabd 'x' is no longer said", said["tasks"][0])
             self.assertEqual(second["reworded"], {"lines": [1]})
             english = json.loads((tmp / "out2" / "english.json").read_text(encoding="utf-8"))
             self.assertEqual(english[point["says"][0]], point["english"][0])          # the writer's own English stands
             film = json.loads((tmp / "out2" / "film.json").read_text(encoding="utf-8"))
             line = film["shots"][0]["sentences"][0]
-            self.assertEqual((line["roman"], line["voice"]), (point["says"][0], "नई"))
+            self.assertEqual((line["roman"], line["voice"]), (point["says"][0], bolo_kosh.bolo(point["says"][0])[0]))      # code knows its words
+            self.assertNotIn("SKILL.md", said["tasks"][0])                           # one line's word needs no planner's skill
             for stem in ("dam", "membrane"):                                         # no picture is drawn again
                 self.assertEqual((tmp / "out2" / "pictures" / f"{stem}.jpg").read_bytes(),
                                  (tmp / "out1" / "pictures" / f"{stem}.jpg").read_bytes())
@@ -1662,7 +1666,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                 row["says"] = line
             (tmp / "tags" / "tags-h11-6.json").write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
             (tmp / "tags" / "SUMMARY.json").write_text(json.dumps({"films": ["h11-6"]}), encoding="utf-8")
-            point["says"][0], point["english"][0] = old[0] + " Yeh dhyan rakho.", old[0] + " Keep this in mind."
+            point["says"][0], point["english"][0] = old[0] + " Yeh zhublati dhyan rakho.", old[0] + " Keep this in mind."
             (tmp / "run" / "script.json").write_text(json.dumps(script), encoding="utf-8")
             more, said = self._run(tmp, tmp / "out4", resume=str(tmp / "out1"), no_review=True)
             self.assertIsNone(more["error"], more)
@@ -1673,6 +1677,51 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             silent, _ = self._run(tmp, tmp / "out3", resume=str(tmp / "out1"), no_review=True,
                                   said={"tasks": [], "looks": [], "eyes": [], "writes": False})
             self.assertIn("lines 2 have no voice", silent["error"])                  # never a film with a silent line
+
+    def test_a_script_of_more_lines_keeps_its_own_form(self):
+        # film 11.6 part c (31 December 2026): its 30 lines became 32 with a form of their own, and the form of the 30 was laid over them: from line 10 on every line showed what belongs to another
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            put = lambda name, data: (work / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            put("film.json", {"shots": [{"sentences": [{"roman": x} for x in ("Ek.", "Do.", "Teen.")]}]})
+            put("shots.json", [{"id": "S1", "world": "Baag"}, {"id": "S2", "world": "Dukaan"}]), put("pictures.json", {"pictures": [], "shots": {"S1": "baag", "S2": "dukaan"}})
+            now = {"teacher_lines": [{"roman": x} for x in ("Ek.", "Do, yahan.", "Do, wahan.", "Teen.")]}
+            shots = [{"id": "S1", "world": "Baag"}, {"id": "S2", "world": "Chhat"}, {"id": "S3", "world": "Dukaan"}]
+            mine = {"shots.json": json.dumps(shots).encode()}
+            self.assertEqual(vm_claude_film.dusri_lines(work, now, mine), {"number": {1: 1, 3: 4}, "was": 3, "bina": ["S2"]})
+            self.assertEqual(json.loads((work / "pictures.json").read_text(encoding="utf-8"))["shots"], {"S1": "baag", "S3": "dukaan"})      # each place keeps the picture it had
+            same = {"teacher_lines": [{"roman": x} for x in ("Ek.", "Do.", "Teen.")]}
+            self.assertEqual((vm_claude_film.dusri_lines(work, same, mine), vm_claude_film.dusri_lines(work, now, {})), ({}, {}))
+
+    def test_a_run_gone_on_from_gets_codes_own_worlds_as_code_makes_them_now(self):
+        # 11.7.2 b (31 December 2026): what was mended in a world that code draws came back unmended, for the old run's dhaara.json was laid over the new one
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            put = lambda name, data: (work / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            shots, world = [{"id": "S1", "world": "Dhaara: Ghadi", "lines": [1, 2]}], lambda **k: {"shots": {"Dhaara: Ghadi": {"id": "jod-1", "lines": {"1": [], "2": []}, **k}}}
+            naya = {"shots.json": json.dumps(shots).encode(), "dhaara.json": json.dumps(world(naya=1)).encode()}
+            put("shots.json", shots), put("dhaara.json", world())
+            self.assertTrue(vm_claude_film.apni_duniya(work, naya))
+            self.assertEqual(json.loads((work / "dhaara.json").read_text(encoding="utf-8")), world(naya=1))
+            self.assertFalse(vm_claude_film.apni_duniya(work, naya))                       # the same: nothing to do
+            for other in ({**naya, "shots.json": json.dumps([{**shots[0], "lines": [1]}]).encode()}, {**naya, "dhaara.json": json.dumps(world(lines={"1": []})).encode()}, {"shots.json": naya["shots.json"]}):
+                put("dhaara.json", world())
+                self.assertFalse(vm_claude_film.apni_duniya(work, other))                  # other lines, other pictures: the old one stays
+                self.assertEqual(json.loads((work / "dhaara.json").read_text(encoding="utf-8")), world())
+
+    def test_only_what_code_cannot_say_is_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, lines = Path(tmp), ["Gaadi chalti hai.", "Zhublati gaadi.", "Purani line."]
+            put = lambda name, data: (work / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            q = {"teacher_lines": [{"roman": x} for x in lines]}
+            put("voices.json", {lines[2]: "पुरानी लाइन।"}), put("english.json", {lines[2]: "An old line."}), put("chhaya.json", {"lines": [{"n": n, "shabd": w} for n, w in enumerate(("Gaadi", "Zhublati", "kahin nahi"), 1)]})
+            new = vm_claude_film.bina_awaaz_ki(work, q)
+            vm_claude_film.own_voices(q, work)
+            got = vm_claude_film.reworded(work, q, new)
+            self.assertEqual([(x["n"], x["voice"], x["english"], x["shabd"]) for x in got], [(1, True, "", ""), (2, False, "", "")])      # the old line's word is as it was
+            self.assertIn("its voice stands", vm_claude_film.new_words_task(work, got))
+            put("english.json", {x: "E" for x in lines})
+            self.assertEqual([x["n"] for x in vm_claude_film.reworded(work, q, new)], [2])      # line 1 lacks nothing: nobody is asked for it
 
     def test_a_continued_film_keeps_its_own_picture_cards(self):
         # job b6b (11 December 2026): the eyes, run again on b2's pictures, grew L4's "Thylakoid membrane" where b2's

@@ -225,7 +225,7 @@ class InAFilm(unittest.TestCase):
         script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez: () => false}})}}; {read}
 const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : /^create(Radial|Linear)Gradient$/.test(k) ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
 const g = {json.dumps(g)}, F = window.KHEP_FILM(g, {{}}, {{kit: {{}}}}), m = g.khep.rows[0].pal.flatMap(p => p.chale || [])[0], out = [];
-for (const f of {times}) {{ F.paint(c, 1280, 720, 1, f, f, 576); out.push({{sab: Object.fromEntries(F.pal(f).cheez.map(x => [x.t, x.sab.map(e => e.jagah)])), kahan: F.pal(f).cheez.flatMap(x => x.sab.filter(e => e.jagah).map(e => [e.jagah, Math.round(e.p[1] / 7.2)])), likha: F.likhe(), dekha: [F.gawah(f), F.jagah(f), F.badla(f), F.wahi(c, 1280, 720, 1, f, 576)]}}); }}
+for (const f of {times}) {{ F.paint(c, 1280, 720, 1, f, f, 576); out.push({{sab: Object.fromEntries(F.pal(f).cheez.map(x => [x.t, x.sab.map(e => e.jagah)])), kahan: F.pal(f).cheez.flatMap(x => x.sab.filter(e => e.jagah).map(e => [e.jagah, Math.round(e.p[1] / 7.2)])), likha: F.likhe(), aankh: F.aankh(f), dekha: [F.gawah(f), F.jagah(f), F.badla(f), F.wahi(c, 1280, 720, 1, f, 576)]}}); }}
 console.log(JSON.stringify(out));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[-1500:])
@@ -263,6 +263,23 @@ console.log(JSON.stringify(out));"""
         free, held = naam([]), naam([{"face": [55, 42]}])
         self.assertTrue(free[1] < .55 * 1280 < free[3])                                  # where it would have been, over that face
         self.assertFalse(held[1] < .55 * 1280 < held[3], held)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_the_frame_cuts_off_nobodys_head(self):
+        """The shopkeeper and his customer stood there without heads while the coin went (11.7.2's film b, line 31)."""
+        def eye(people, y=66):
+            q = self.khelo([{**ROZ[0], "pal": ROZ[0]["pal"][:1]}], "[5]", at={"gullak": [13, y], "mummy ka purse": [30, y - 4], "dukaan": [50, 50], "mez": [50, 80]}, people=[{"face": p} for p in people])[0]
+            return q["aankh"], max(at for _, at in q["kahan"])
+        bare, _ = eye([])
+        close, low = eye([[34, 32], [53, 31.5]])
+        top = lambda e: e["y"] - 50 / e["z"]
+        self.assertGreater(top(bare), 22)                                    # so it was: the frame began under their hair
+        self.assertLessEqual(top(close), 21.6)
+        self.assertEqual((close["z"], close["x"], low <= 76), (bare["z"], bare["x"], True))
+        self.assertEqual(eye([[80, 20]])[0], bare)                           # who is outside the frame does not move it
+        far, low = eye([[34, 24]], 84)                                       # both cannot be had so close: it stands further off
+        self.assertLess(far["z"], bare["z"])
+        self.assertLessEqual((top(far) <= 14.1, low <= 82), (True, True))
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_on_the_stage_a_round_comes_back(self):

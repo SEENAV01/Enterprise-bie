@@ -56,6 +56,14 @@ class WhichLinesGoThere(unittest.TestCase):
         self.assertEqual((lao(run_(bad))["khel"], len(lao(run_(bad))["nahi"])), ([], 1))
         self.assertEqual(lao({})["khel"], [])
 
+    def test_a_runs_own_form_goes_before_the_copy_of_an_older_one(self):
+        # film 11.6 part c, 31 December 2026: the run that mended three lines went on from a picture run that kept a copy of the form before them, and the copy was read
+        old = run_()
+        new = json.loads(old["slips/soch.json"])
+        new["mera"] = "naya"
+        self.assertEqual(lao({**old, "soch.json": json.dumps(new)})["soch"].get("mera"), "naya")
+        self.assertNotIn("mera", lao(old)["soch"])
+
     def test_code_that_is_broken_stops_the_film_and_asks_nobody(self):
         """31 December 2026, in a rehearsal: two functions of one name, and the film of 11.6 was built without its world, with the molecules' lines on the roller coaster. In a job a painter and a maker would have been asked for all of it."""
         from unittest import mock

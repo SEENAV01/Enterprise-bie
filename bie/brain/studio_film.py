@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame, goli, kriya_kosh, samay
+from . import bole_naam, film_frame, goli, kriya_kosh, saath_padho, samay
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -3071,6 +3071,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             if english_line:
                 sentences[-1]["en"] = english_line
         dive = shot.get("dive") or {}
+        saath_padho.lagao(sentences, shot.get("vastu") or [])      # a board's line is read with the voice: the sign that is said now is lit, and what it stands in the place of
         shots.append({"id": shot.get("id"), "title": shot.get("title"), "key": shot.get("key"),
                       "light": lightness(images.get(shot.get("id"), "")),
                       "type": visual.get("type"), "img": images.get(shot.get("id"), ""),
@@ -3319,6 +3320,11 @@ REACT_SCALE = SOFT if CAMERA_RULES_29NOV else 1.25
 ASK_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
 
 
+def bada_akshar(text: str) -> str:
+    """A sentence with its first letter large, but never the letter of a quantity: "a minus kyon hai?" asks of the acceleration, and "A minus kyon hai?" of the point A (2.4 g line 14, whose picture has an A)."""
+    return text if re.match(r"[a-zα-ωΔ](?![A-Za-z'’])", text or "") else (text or "")[:1].upper() + (text or "")[1:]
+
+
 def ask_card(roman: str) -> str:
     """A question as the screen shows it: the words after its opener ("Ab sawaal uthta hai ki CF₁ ki shape kaise badalti
     hai?" shows "CF₁ ki shape kaise badalti hai?")."""
@@ -3326,7 +3332,7 @@ def ask_card(roman: str) -> str:
     found = re.match(r"^(.{0,90}?)(?:\bki\b|:)\s+(.+\?)$", text)
     if found and ASKING.search(found.group(1)):
         text = found.group(2)
-    return text[:1].upper() + text[1:]
+    return bada_akshar(text)
 
 
 def _named_at(name: str, low: str):

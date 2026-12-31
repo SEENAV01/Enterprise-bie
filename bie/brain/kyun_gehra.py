@@ -27,7 +27,7 @@ SAWAAL, JAWAB, GEHRA = 18, 34, 48       # words: a question, a first answer, a d
 NAYA, HISSA = 4, 0.4                    # so many telling words of the deeper answer, and this share of them, stand in nothing said before it
 WAHI = 0.7                              # two questions that share this much are one question
 CHAHAT = re.compile(r"(?i)\b(?:electrons?|protons?|atoms?|ions?|molecules?|enzymes?|cells?|paani|gas|gene|carbon|oxygen|nitrogen|hydrogen|ball|gaadi|charge)\b[^.;?!]{0,30}\b(?:chaht[aie]|chahte|chaahta|chaahti|khush|pasand)\b")
-POOCH = re.compile(r"(?i)\b(?:kyun|kyon|kaise|kya|kis|kiski|kaunsa|kaunsi|kitna|kitni|kahan|kab|why|how)\b")
+POOCH = re.compile(r"(?i)\b(?:kyun|kyon|kaise|kais[ai]|kya|kis|kis[ei]|kis(?:ne|ko|se|ka|ki|ke|mein|par)|kin|kin(?:ko|se|ka|ki|ke)|kaun|kaun(?:sa|si|se)|kitn[aie]|kahan|kahaan|kidhar|kab|why|how|what|which|who|where|when)\b")
 FAISLA = ("sahi", "kachcha", "galat")
 
 
@@ -70,8 +70,9 @@ each of the {n} KYUN below:
   already the bottom (a definition, a count, a law taken as given), go to how we know it, or to what would happen if it were not so. Never
   invent a mechanism: what you are not sure of is not written; take another true layer.
 - tal: the level it goes down to, 2 to 6 words.
-- srot: "kitaab" when the book's text below says it; otherwise the standard book and chapter where it stands. A number that is neither in the
-  book nor in the lines stands only where srot names its source.
+- srot: where aur.a stands. "kitaab" when the book's text below says it ("kitaab, <section>" when another section of the same book does);
+  otherwise the standard book and chapter that does. The learner's own book is never named for what it does not say: a school book holds
+  little of a second layer. A number that is neither in the book nor in the lines stands only where srot names its source.
 Exact: "sirf", "hamesha", "kabhi nahi", "poora", "turant", "har" only where they are true without exception. No molecule, electron or car wants
 or likes anything. More and less say of what, against what, and which way (more negative, more positive).
 Language as in the lines: easy Hinglish, science words in English (slope, bond, charge, pressure), nothing bookish, no English word a class
@@ -99,6 +100,8 @@ who did. For each of the {n} entries below judge every statement in it, by stand
 - "kachcha": true in the main, but a word promises too much, a condition is missing, a comparison does not say which way, a term is used in a
   sense that another chapter contradicts without saying so, or the deeper answer only says the first again.
 - "galat": a statement is false, or its cause is not the cause.
+- The source under a deeper answer is judged too: "kitaab" is the text below, and must say it; a named book must be one that does. If not,
+  "kachcha", and "theek" names one.
 - "kya": which words, and what is true, in one or two sentences. "theek": the smallest change that makes it exactly true, in the entry's own
   language, no longer than it is now.
 Ask of each: what is the weakest word in it? Would the cause still give the effect if it stood alone? In which case is it untrue? Of the reader's
@@ -132,7 +135,7 @@ def _dikhao(row: dict, entry: dict | None = None) -> str:
     if not e:
         return f"[{row['id']}] the line: {row['line'] or '(none)'}\n   the answer now: {row.get('baat', '')}" + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
     aur = e.get("aur") or {}
-    return f"[{row['id']}] {e.get('q', '')}\n   {e.get('baat', '')}" + (f"\n   > {aur.get('q', '')}\n   > {aur.get('a', '')}" if aur else "") + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
+    return f"[{row['id']}] {e.get('q', '')}\n   {e.get('baat', '')}" + (f"\n   > {aur.get('q', '')}\n   > {aur.get('a', '')}\n   source: {e.get('srot') or '(none)'}" if aur else "") + (f"\n   holds when: {row['shart']}" if row["shart"] else "")
 
 
 def poochho(cards: list, title: str, work, book: str, sawaal: list = ()) -> str:
@@ -160,8 +163,39 @@ def _shabd_ke(where: str, text: str, near: str = "") -> list:
     return out + [f"{where}: {f['says'][:70]!r}: {f['why']}" for f in paimana.check(text, near)]
 
 
-def ek_jaanch(row: dict, e, known: str) -> list:
-    """What is wrong with one card's deeper layer, by code. ``known``: the book's text and the lines, for its numbers."""
+def _sawaal(text) -> str:
+    """A question with its mark: what asks and only lacks the mark is not sent back for it (31 December 2026: a KYUN of 11.6 was lost on that alone)."""
+    t = str(text or "").strip()
+    return re.sub(r"[\s.…!।]+$", "", t) + "?" if t and not t.endswith("?") and POOCH.search(t) else t
+
+
+def saaf(e):
+    """An entry as it is judged and kept."""
+    if not isinstance(e, dict):
+        return e
+    aur = e.get("aur")
+    return {**e, **({"q": _sawaal(e["q"])} if e.get("q") else {}), **({"aur": {**aur, "q": _sawaal(aur["q"])}} if isinstance(aur, dict) and aur.get("q") else {})}
+
+
+def apni_kitaab(srot, course: str) -> bool:
+    """True when a source names only the learner's own book and chapter: job bi8-c gave "NCERT Class 11 Biology, Ch 11" for aldolase, for amylose's helix and for the keto group of a six-carbon molecule, none of which stands there
+    (31 December 2026). ``course`` is "<the book>, Chapter <n>: <its name>"."""
+    word = lambda t: {w for w in re.findall(r"[a-z]{3,}|\d+", str(t or "").lower()) if w not in ("the", "and", "neet", "jee", "chapter", "for", "with")}
+    book, _, chapter = str(course or "").partition(":")
+    ank = re.search(r"(?i),?\s*\b(?:chapter|ch)\b\.?\s*(\d+)\s*$", book)
+    book, chapter = word(book[:ank.start()] if ank else book), word(chapter)
+    if len(book) < 3 or str(srot or "").strip().lower().startswith("kitaab"):
+        return False
+
+    def own(part: str) -> bool:
+        n = re.search(r"(?i)\b(?:chapter|ch)\b\.?\s*(\d+)", part)
+        return book <= word(part) and (bool(ank and n and n.group(1) == ank.group(1)) or bool(chapter) and len(chapter & word(part)) > len(chapter) / 2)
+    parts = [x for x in str(srot or "").split(";") if x.strip()]
+    return bool(parts) and all(own(x) for x in parts)
+
+
+def ek_jaanch(row: dict, e, known: str, course: str = "") -> list:
+    """What is wrong with one card's deeper layer, by code. ``known``: the book's text and the lines, for its numbers; ``course``: what is taught, with its book's name."""
     w = row["id"]
     if not isinstance(e, dict) or not isinstance(e.get("aur"), dict):
         return [f"{w}: each entry is {{q, baat, aur: {{q, a, tal}}, srot}}"]
@@ -172,7 +206,7 @@ def ek_jaanch(row: dict, e, known: str) -> list:
         return out
     for where, t in (("q", q), ("aur.q", q2)):
         if not t.rstrip().endswith("?") or not POOCH.search(t):
-            out.append(f"{w} {where}: a question, ending in '?'")
+            out.append(f"{w} {where}: {t[:90]!r} asks nothing: a question holds a word that asks (kyun, kaise, kaun, kis, kitna ...) and ends in '?'")
     T = {k: set(tokens(t)) for k, t in (("q", q), ("baat", baat), ("q2", q2), ("a2", a2))}
     if len(T["q"] & T["q2"]) >= WAHI * max(1, len(T["q"] | T["q2"])):
         out.append(f"{w} aur.q: it is the first question again; ask why the ANSWER is so")
@@ -183,6 +217,8 @@ def ek_jaanch(row: dict, e, known: str) -> list:
         out.append(f"{w} aur.a: the question already holds the answer")
     if not str(e.get("srot") or "").strip():
         out.append(f"{w} srot: 'kitaab', or the standard book and chapter where the deeper answer stands")
+    if apni_kitaab(e.get("srot"), course):
+        out.append(f"{w} srot: {str(e['srot'])[:80]!r} is the learner's own book: 'kitaab' when the text given says aur.a, 'kitaab, <section>' when another section of it does, else the standard book and chapter that does")
     lost = sorted(_ank(a2 + " " + baat) - _ank(known) - _ank(row.get("line") or "") - _ank(row.get("baat") or ""))
     if lost and str(e.get("srot") or "").strip().lower() in ("kitaab", "book", ""):
         out.append(f"{w}: {', '.join(lost)} stands neither in the book's text nor in the lines: name its source in srot, or leave it out")
@@ -190,7 +226,7 @@ def ek_jaanch(row: dict, e, known: str) -> list:
     return out + [p for where, t in (("baat", baat), ("aur.a", a2), ("q", q), ("aur.q", q2)) for p in _shabd_ke(f"{w} {where}", t, near)]
 
 
-def parkho(got, cards: list, known: str) -> tuple:
+def parkho(got, cards: list, known: str, course: str = "") -> tuple:
     """({id: entry} that nothing is wrong with, what is wrong with the others)."""
     said = (got or {}).get("kyun") if isinstance(got, dict) else None
     if not isinstance(said, dict):
@@ -199,10 +235,10 @@ def parkho(got, cards: list, known: str) -> tuple:
     for r in cards:
         if r["kism"] != "kyun":
             continue
-        why = ek_jaanch(r, said.get(r["id"]), known) if r["id"] in said else [f"{r['id']}: it is not in the file"]
+        e = saaf(said.get(r["id"]))
+        why = ek_jaanch(r, e, known, course) if r["id"] in said else [f"{r['id']}: it is not in the file"]
         bad += why
         if not why:
-            e = said[r["id"]]
             good[r["id"]] = {"q": e["q"].strip(), "baat": e["baat"].strip(), "aur": {k: str(e["aur"].get(k) or "").strip() for k in ("q", "a", "tal")}, "srot": str(e["srot"]).strip()}
     return good, bad
 
@@ -229,7 +265,7 @@ def sudhaar_poochho(cards: list, entries: dict, faisle: dict, title: str, work) 
     return SUDHAAR.format(title=title, work=work, rows="\n".join(f"{_dikhao(r, entries.get(r['id']))}\n   HE SAYS ({faisle[r['id']]['faisla']}): {faisle[r['id']]['kya']}" + (f" | {faisle[r['id']]['theek']}" if faisle[r["id"]]["theek"] else "") for r in cards))
 
 
-def sudhaar_parkho(got, cards: list, entries: dict, known: str) -> tuple:
+def sudhaar_parkho(got, cards: list, entries: dict, known: str, course: str = "") -> tuple:
     """({id: the entry as it is now}, {id: why he keeps it}, what is wrong)."""
     said, out, rakha, bad = (got or {}).get("sudhaar") if isinstance(got, dict) else None, {}, {}, []
     for r in cards:
@@ -241,8 +277,8 @@ def sudhaar_parkho(got, cards: list, entries: dict, known: str) -> tuple:
             rakha[r["id"]] = str(v["jawab"]).strip()
         if r["kism"] == "kyun":
             was = entries.get(r["id"]) or {}
-            e = {**was, **{k: v[k] for k in ("q", "baat", "srot") if v.get(k)}, "aur": {**(was.get("aur") or {}), **(v.get("aur") if isinstance(v.get("aur"), dict) else {})}}
-            why = ek_jaanch(r, e, known)
+            e = saaf({**was, **{k: v[k] for k in ("q", "baat", "srot") if v.get(k)}, "aur": {**(was.get("aur") or {}), **(v.get("aur") if isinstance(v.get("aur"), dict) else {})}})
+            why = ek_jaanch(r, e, known, course)
             out.update({} if why else {r["id"]: e})
         else:
             key = "sach" if r["kism"] == "galat" else "kya"
@@ -289,9 +325,9 @@ def rakho(cards: list, entries: dict, faisle: dict, chhoda: dict) -> dict:
     return out
 
 
-def abhi(cards: list, before: dict) -> dict:
-    """Of an earlier run's, what still stands: the same sentence, and read by a second reader."""
-    return {r["id"]: before[r["id"]] for r in cards if (before.get(r["id"]) or {}).get("pehle") == apna(r) and (before[r["id"]].get("faisla") or "") == "sahi"}
+def abhi(cards: list, before: dict, course: str = "") -> dict:
+    """Of an earlier run's, what still stands: the same sentence, and read by a second reader. A source that only names the learner's own book is taken off it: nobody looked there."""
+    return {r["id"]: {**before[r["id"]], **({"srot": ""} if apni_kitaab(before[r["id"]].get("srot"), course) else {})} for r in cards if (before.get(r["id"]) or {}).get("pehle") == apna(r) and (before[r["id"]].get("faisla") or "") == "sahi"}
 
 
 def dump(data: dict) -> str:

@@ -146,11 +146,13 @@ class Bola(str):
 
 def place_of(on: str, line: str) -> int | None:
     """Where the line says exactly this word, number or sign ("x", "4" of "4.0", "Δt"): the whole of a number before the
-    start of one, and that before a part of one; never the "10" inside "100". None when it is not there."""
+    start of one, and that before a part of one; never the "10" inside "100". A number that stands by itself comes before
+    one in a sign: the 0 of "0 = 20 − 10t" was heard at the 0 of "v0", and the line stood there a second too early (2.4 g
+    line 40, 31 December 2026). None when it is not there."""
     word, low = re.escape(on.lower()), line.lower()
     if not word:
         return None
-    ways = ([r"(?<![\d.])%s(?![\d.]*\d)", r"(?<![\d.])%s(?!\d)", r"(?<!\d)%s(?!\d)"] if on.replace(".", "").isdigit() else
+    ways = ([r"(?<![\w.])%s(?![\w.]*\w)", r"(?<![\d.])%s(?![\d.]*\d)", r"(?<![\d.])%s(?!\d)", r"(?<!\d)%s(?!\d)"] if on.replace(".", "").isdigit() else
             [r"(?<!\w)%s(?!\w)"])
     for way in ways:
         found = re.search(way % word, low)

@@ -187,6 +187,25 @@ console.log(JSON.stringify(out));"""
         self.assertTrue(abs(p0[0] - x) <= w and abs(p0[1] - y) <= h, (p0, off["saath"]))              # it sets out from ATP
         self.assertTrue(p2[0] < p1[0] < p0[0])
 
+    def test_who_gives_stands_on_the_side_where_it_is_joined_on(self):
+        """CO₂ stood on the right and flew across all of RuBP to the carbon at the far end (11.7.2's film b, line 5)."""
+        for smiles, left in (("OC(=O)CC(=O)CCCC", True), ("CC(=O)CCCCC(=O)O", False)):
+            naam = am.Naam([{"naam": "Hexanone", "smiles": "CC(=O)CCCC"}, {"naam": "Keto acid", "smiles": smiles}], KIT)
+            rows = [line(1, "Hexanone dekho.", ("Hexanone", "Hexanone", "dikhna"), cheezein=["Hexanone"]), line(2, "CO₂ isme jud kar keto acid banata hai.", ("CO₂ isme jud", "CO₂", "judna", None, None, "COOH ban jaaye"), cheezein=["CO₂", "Keto acid"], shape="badlaav")]
+            film = am.for_player(am.rachna(am.kahani(rows, naam), naam), [{"dur": 6.0, "after": .4, "text": r["bol"]} for r in rows])
+            script = f"""global.window = {{JAAN: () => ({{golak: () => 0, cheez() {{}}}})}}; require({json.dumps(str(ROOT / 'bie/brain/khel/ghatna_anu.js'))});
+const c = new Proxy({{}}, {{get: (o, k) => k in o ? o[k] : k === 'measureText' ? s => ({{width: 10 * s.length}}) : k === 'createRadialGradient' ? () => ({{addColorStop() {{}}}}) : () => 0, set: (o, k, v) => (o[k] = v, true)}});
+const g = {json.dumps(film['g'])}, F = window.ANU_FILM(g, {{}}, {{kit: {{}}}}), t = g.anu.rows[1].badlo, out = [];
+for (const u of [.1, .3, .5, .7]) {{ const f = t[0] + t[1] * u; F.paint(c, 1280, 720, 1, f, f, 576); const q = F.pal(f); out.push([q.saath[0].x, q.atoms.filter(a => a.aaya).map(a => a.p[0]), q.atoms.filter(a => !a.aaya).map(a => a.p[0])]); }}
+console.log(JSON.stringify(out));"""
+            done = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr[-1500:])
+            for x, going, stay in json.loads(done.stdout):
+                self.assertEqual(x < 640, left)
+                self.assertTrue(going)
+                over = [p for p in going if (p > min(stay) + 90 if left else p < max(stay) - 90)]
+                self.assertEqual(over, [], (smiles, stay))                 # on its way it passes over nobody
+
     def test_the_atoms_that_stay_do_not_move_while_it_changes(self):
         before, _, half, after, _ = self.at
         for k in set(before["atoms"]) & set(after["atoms"]):

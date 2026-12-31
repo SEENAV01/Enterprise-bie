@@ -521,8 +521,8 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
     return env
 
 
-CHINH = {"roshan": "⟦⟧", "halka": "⟬⟭"}      # round one sign of a written line: that sign is lit ("dono equations ka t chamke"), or fades
-CHINH_BINA = re.compile(r"[⟦⟧⟬⟭]")
+CHINH = {"roshan": "⟦⟧", "halka": "⟬⟭", "padha": "⟪⟫"}      # round one sign of a written line: that sign is lit ("dono equations ka t chamke"), or fades, or is read now (``saath_padho``: lit in its own size, so that the line does not move under the eye)
+CHINH_BINA = re.compile(r"[⟦⟧⟬⟭⟪⟫]")
 
 
 def bina_chinh(text) -> str:
