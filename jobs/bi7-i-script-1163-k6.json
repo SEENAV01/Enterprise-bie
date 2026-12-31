@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi7-h-script-1172-k6-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "bi7-i-script-1163-k6",
+ "videos": "h11-6-3",
+ "fresh": true,
+ "fixes": {
+  "h11-6-3": {
+   "finding": "One line of point 11.6.3-k6 is not right in science; Navin decided on 17 December 2026 that it is corrected in the script's next version, and all else in this heading stays exactly as it is. The line says that when two water molecules split, four H⁺ come into the lumen all at once (\"ek saath\"). They do not: in PS II the two waters give one O₂ over a round of four steps, one electron at a time, and the four H⁺ are let go on different steps of that round. What is true is the COUNT: two water molecules, four H⁺ in all, in the lumen. Write the line again so that it gives the count and says that the H⁺ come out on different steps, never all at once, in one or two short spoken sentences. A wording noted for it then: \"PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul chaar H⁺ lumen mein nikalte hain. Ye alag-alag kadamon par nikalte hain.\" Fit it to the lines before and after it, and do not bring in the names or numbers of the steps. Short spoken Hinglish as in the rest of the heading, science words in English (NIYAM S-21). The point's screen stays as it is.",
+   "lines": [
+    "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain."
+   ]
+  }
+ },
+ "note": "One line of 11.6.3-k6 that says 'all at once' where the four H⁺ come out on different steps. Navin's decision, 17 December 2026 (corrected in its next version). Claude plan, no API key, Rs 0."
+}
