@@ -1800,6 +1800,32 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
 
 
+def panna_parda(page: Path, work: Path, question: dict, baithak) -> dict:
+    """The notes' page put into the screen's language (``bie/brain/panna_bhasha.py``, NIYAM TG-214): what the film's own list does not hold is asked of the writer in one message, and goes into the page as it stands. Nothing that goes wrong here stops a run: a text
+    without its English is read as the form has it, and the summary says which."""
+    from bie.brain import panna_bhasha
+    html, out = page.read_text(encoding="utf-8"), {"asked": 0, "calls": 0}
+    kosh = json.loads((work / PARDA).read_text(encoding="utf-8")) if (work / PARDA).exists() else {}
+    left = [x for x in panna_bhasha.texts(panna_bhasha.padho(html)) if x not in kosh]
+    try:
+        head, sitting = question.get("heading") or {}, ""
+        task = panna_bhasha.poochho(left, " ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), work) if left else ""
+        out["asked"] = len(left)
+        while task and out["calls"] < 2:
+            (work / "parda.json").unlink(missing_ok=True) if not out["calls"] else None
+            sitting = baithak("parda: notes", task, sitting, effort="low")
+            out["calls"] += 1
+            got, bad = panna_bhasha.parkho(json.loads((work / "parda.json").read_text(encoding="utf-8")), left)
+            kosh.update(got)
+            task = panna_bhasha.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60])) if bad else ""
+    except (Exception, SystemExit) as exc:
+        out["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    (work / PARDA).write_text(json.dumps(kosh, ensure_ascii=False, indent=1), encoding="utf-8")
+    html, said = panna_bhasha.page_par(html, kosh)
+    page.write_text(html, encoding="utf-8")
+    return {**out, "badle": said["badle"], **({"bina": said["bina"][:40]} if said["bina"] else {})}
+
+
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     """Frames of every line from the film's MP4: one a second, two a second on lines that move; 640 px wide."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -2417,6 +2443,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
                 with timed(summary, "notes page"):
                     summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
+                if brain == "claude" and (out / "panna.html").is_file():
+                    summary["panna_parda"] = panna_parda(out / "panna.html", work, question, baithak)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock
