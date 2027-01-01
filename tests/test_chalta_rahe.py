@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("camStep", "edgeCut", "stageStep", "ghatnaStep", "thingsStep", "partsStep", "patriStep", "aliveStep", "deepStep", "clipStep", "ridersStep", "fieldsStep", "followStep", "placeLabels", "placeSides", "declutter", "readable", "actorsStep")
+NAMES = ("camStep", "edgeCut", "stageStep", "ghatnaStep", "thingsStep", "partsStep", "patriStep", "aliveStep", "deepStep", "clipStep", "ridersStep", "fieldsStep", "followStep", "dherStep", "placeLabels", "placeSides", "declutter", "readable", "actorsStep")
 
 
 def chalao(body: str) -> dict:
