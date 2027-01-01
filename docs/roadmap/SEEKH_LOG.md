@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:10 · Molecules, counts and number lines of a film stand in its notes (film b of 11.7.2 looked at again)
+
+- **Taught by:** the look at 2.4 g's notes (12:55) led to the next: what a film tells on a stage of its own (molecules that join and break, one seen close, things counted, a number on its line, what goes from hand to hand) had no moment on the notes' page at all. In film b of 11.7.2, which Navin has seen, that is 25 of 31 lines; its notes read "Carbon gino: 5 + 1 = 6, aur ek PGA mein sirf 3" over a leaf, and BIE's own check named ten of 21 sentences without a picture of their own. Nobody had acted on it.
+- **Changed in BIE (IMPLEMENTED with tests, branch jaan90):** `kitab_panna.drishya_aur`: each such line has its stretch of its own stage, on that stage's own clock, drawn by the film's own code; a page may hold several stages beside the chain's world. A fault found in the look: a stage that came back thought its picture was still on the canvas while another had painted there since; it is painted anew (the test fails without it).
+- **Measured (the run's own files, built again on the workspace):** sentences without a picture of their own 10 → 1 of 21; the steps "asthir 6C → 2 × 3-PGA" can now be run on the page. Claude looked at 20 of its places.
+- **Limits:** a sentence still finds its line by common words: "asthir 6C" stands at the end of the line in which the six-carbon molecule has already broken. No run of BIE has it yet.
+
 ## 1 January 2027, 13:03 · The last few rows of a form are mended in a short sitting (`chhoti_rows`)
 
 - **Taught by:** seven jobs of the form (bi2-a to bi6-c, an1-a): after the first mending 1 to 7 problems are left, and each round that closes them reads the writer's whole sitting again. In an1-a three rows of 150 lines took two rounds of 315 and 324 thousand input tokens; over the five Biology headings such late rounds were 0.39, 1.35, 1.08, 0.99 and 0.40 M, about a third of what the form cost.

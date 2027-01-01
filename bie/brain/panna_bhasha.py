@@ -45,7 +45,7 @@ def jagahen(data: dict):
         yield from har(pooch["naam"], *list(pooch["naam"]))
     for x in pooch.get("duniyaen") or []:
         yield from har(x, "tag")
-    told = [g, *(pooch.get("duniyaen") or []), *(pooch.get("aur") or []), *(y for x in (g.get("galat") or {}).values() if isinstance(x, dict) for y in x.values() if isinstance(y, dict))]
+    told = [g, *(g.get("aur") or []), *(pooch.get("duniyaen") or []), *(pooch.get("aur") or []), *(y for x in (g.get("galat") or {}).values() if isinstance(x, dict) for y in x.values() if isinstance(y, dict))]
     yield from pb.jagahen({"shots": [{"ghatna": {"g": x.get("khel") or {}, "film": x.get("film") or {}}} for x in told if isinstance(x, dict)]})
     drawn = data.get("films") or []                                     # what code draws here as in the film: the words of its cards, as they stand and as they change
     yield from pb.jagahen({"shots": [{"vastu": things} for f in drawn for things in (f.get("duniya") or {}).values()] + [{"sentences": [{"badlo": x.get("badlo") or []} for f in drawn for x in f.get("lines") or []]}]})
