@@ -45,9 +45,10 @@ ROOP = ((re.compile(r"(?i)\b(?:boond\w*|drops?|aansu|paseen\w*)\b"), "drop", "bl
         (re.compile(r"(?i)\b(?:bhaap|dhuan|dhuaan|dhuen|steam|vapou?r|smoke|kohra)\b"), "bhaap", "white"),
         (re.compile(r"(?i)\b(?:thandak|thand|thandi hawa|neel[ie] lehr\w*)\b"), "hawa", "blue"), (re.compile(r"(?i)\b(?:garam hawa|garmi|loo|heat)\b"), "hawa", "red"), (re.compile(r"(?i)\b(?:hawa|air|wind|jhonk\w*|saans)\b"), "hawa", "white"),
         (re.compile(r"(?i)\b(?:sikk\w*|rupa\w*|coins?|paise|paisa)\b"), "sikka", "gold"), (re.compile(r"(?i)\b(?:gend\w*|balls?|kankad\w*|patthar\w*|goli|goliyan)\b"), "gend", "red"),
-        (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
+        (re.compile(r"(?i)\b(?:bulbul\w*|bubbles?)\b"), "bubble", "white"), (re.compile(r"(?i)\b(?:bacteri\w*|jeevanu\w*)\b"), "jeevanu", "green"), (re.compile(r"(?i)\b(?:magnifier|magnifying glass|aatshi sheesha|khojne wala lens)\b"), "lens", "white"),
+        (re.compile(r"(?i)\b(?:bindu|dots?)\b"), "dot", "gold"), (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
 DRAV = re.compile(r"(?i)\b(?:paani|pani|jal|water|ghol|ras|khoon|tel|doodh|boond\w*)\b")      # what is wet: at sizes that one sees it goes as drops, and as a stream along a way that the picture has for it
-BAHTE = ("drop", "water", "bhaap", "hawa")      # never one alone, unless the line says one
+BAHTE = ("drop", "water", "bhaap", "hawa", "bubble")      # never one alone, unless the line says one
 JEEV = {"cilia": "gold", "flagellum": "green", "amoeba": "blue"}      # what lives and moves by itself in the player (``jeevStep``), and its colour when the form gives none
 ROK_DOOR = 20                                   # what is stopped at a place comes from at least so far
 MUH = 7                                         # a way that ends so near the place leads into it: nothing bends back to the point that the map has for its middle
@@ -527,7 +528,7 @@ def baitho(world: dict, naam, at: list, n: int, what: str, size: float) -> tuple
     return _kataar(at, n, what, size), size
 
 
-NAAP = {"drop": (2.9, 4.4), "hawa": (6.1, 2.2), "bhaap": (3.9, 4.3), "sikka": (3.7, 3.7), "gend": (3.2, 3.2)}      # how wide and how high these are at size 1
+NAAP = {"drop": (2.9, 4.4), "hawa": (6.1, 2.2), "bhaap": (3.9, 4.3), "sikka": (3.7, 3.7), "gend": (3.2, 3.2), "bubble": (4.2, 3.4), "jeevanu": (5.0, 3.6), "lens": (5.4, 5.4)}      # how wide and how high these are at size 1
 
 
 def _naap(what: str, size: float, n: int) -> tuple:

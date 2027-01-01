@@ -60,7 +60,7 @@ SHOTS = {"long": (5, 12), "short": (2, 5)}
 # haze (Navin, 2 December 2026, a scent seen as a soft mist) is described below and played by the player, but it was
 # missing here, so a maker's form could not ask for it (the VM film of 3 December showed white sparkles instead)
 EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke", "haze")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend", "bubble", "jeevanu", "lens")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
