@@ -120,5 +120,44 @@ class TheStage(unittest.TestCase):
         self.assertIn("Aisa kyun?", html)
 
 
+class TheHeadingIsAskedOnce(unittest.TestCase):
+    LINES = ["Nehar ka paani pahiye par girta hai.", "Ruko, pehle socho: chakki ka pathar kaise ghoomta hoga?"]
+
+    def test_all_that_a_page_will_say_is_known_before_its_film(self):
+        before = kp.likha(BAAT, self.LINES, heading="1.1 Chakki")
+        p = kp.panna_soch(BAAT, DIKHE, heading="1.1 Chakki", sawaal=kp.sawaal_ka(self.LINES))
+        self.assertEqual(kp.sawaal_ka(self.LINES), "Chakki ka pathar kaise ghoomta hoga?")
+        self.assertEqual([*before, "Pahiya"], pb.texts({"panna": p}))                          # but for the names on its pictures
+        self.assertEqual(kp.likha([{"point": "x", "notes": []}], self.LINES), [])      # no notes: no page
+
+    def test_one_message_for_the_notes_of_all_the_films(self):
+        import vm_claude_tags as vt
+        told = []
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "shabd.json").write_text(json.dumps({"schema": "bie.shabd-heading/1", "bolo": {"x": "y"}, "parda": {"Jab nehar mein paani ho.": "When the canal has water."}}), encoding="utf-8")
+            questions = [{"id": f, "heading": {"title": "Chakki"}, "teacher_lines": [{"roman": x} for x in self.LINES]} for f in ("f1", "f2")]
+
+            def ask(task, sitting):
+                told.append((task, sitting))
+                rows = [x[2:] for x in task.split("as it is.\n\n")[-1].split("\n\nWrite ")[0].splitlines()] if len(told) == 1 else known
+                known[:] = rows
+                answer = {x: angrezi(x) for x in rows}
+                if len(told) == 1:
+                    answer["Pahiya kyun ghoomta hai?"] = "The wheel turns."                 # no question any more: sent back
+                (work / "parda.json").write_text(json.dumps(answer), encoding="utf-8")
+                return "one", {}
+            known = []
+            out = vt.panna_kaam(ask, work, "Chakki", "1.1", questions, {"f1": {"baatein": BAAT}, "f2": {"baatein": BAAT}}, {})
+            shabd = json.loads((work / "shabd.json").read_text(encoding="utf-8"))
+            again = vt.panna_kaam(ask, work, "Chakki", "1.1", questions, {"f1": {"baatein": BAAT}, "f2": {"baatein": BAAT}}, shabd)
+        self.assertEqual((out["calls"], out["asked"], "baaki" in out, told[1][1]), (2, out["texts"] - 1, False, "one"))
+        self.assertIn("it is a question", told[1][0])
+        self.assertNotIn("- Jab nehar mein paani ho.", told[0][0])                            # known already
+        self.assertEqual((shabd["bolo"], shabd["parda"]["Jab nehar mein paani ho."]), ({"x": "y"}, "When the canal has water."))
+        self.assertTrue(shabd["parda"]["Pahiya kyun ghoomta hai?"].endswith("?"))
+        self.assertEqual((again["asked"], again["calls"], len(told)), (0, 0, 2))
+
+
 if __name__ == "__main__":
     unittest.main()

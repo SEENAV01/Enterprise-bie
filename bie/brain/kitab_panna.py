@@ -410,12 +410,27 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 
+def sawaal_ka(lines: list) -> str:
+    """The question a page opens with: the first that the film's lines ask; "" when they ask none. "Stop, think first: who fills this place?": what is asked is the page's own question."""
+    from . import ghatna_kahani as gkh
+    asked = re.split(r"[:;]\s+", next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), ""))[-1].strip()
+    return asked[:1].upper() + asked[1:]
+
+
+def likha(baatein: list, lines: list, *, heading: str = "") -> list:
+    """What will be read on the page of a film, before there is a film: its form's boxes as the page will have them (``panna_soch``), in the order they are read."""
+    if not any(b.get("notes") for b in baatein):
+        return []
+    from .panna_bhasha import texts
+    return texts({"panna": panna_soch(baatein, [{"id": "film", "kind": "tasveer", "src": "film", "lines": lines or [heading or "-"], "ns": list(range(1, len(lines) + 1)), "hisse": []}], heading=heading, sawaal=sawaal_ka(lines) or heading)})
+
+
 def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "") -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
     A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
     ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
-    from . import ghatna_film as gf, ghatna_kahani as gkh
+    from . import ghatna_film as gf
     from .kyun_gehra import lagao
     mine = (soch.get("films") or {}).get(film_id) or {}
     baatein = lagao(mine.get("baatein") or [], mine.get("gehra"), film_id)
@@ -449,10 +464,7 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     if not moments:
         raise PannaError("no picture of this film is known to this page")
     drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
-    lines = [str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]
-    asked = next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), "")
-    asked = re.split(r"[:;]\s+", asked)[-1].strip()                  # "Stop, think first: who fills this place?": what is asked is the page's own question
-    p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=asked[:1].upper() + asked[1:] or heading))
+    p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=sawaal_ka([str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]) or heading))
     said = {"kyun": [sum(r["kism"] == "kyun" for r in p["rows"]), sum(bool(r.get("aur")) for r in p["rows"])], "vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
     return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note), said
 
