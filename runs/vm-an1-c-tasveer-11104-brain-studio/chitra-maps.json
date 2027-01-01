@@ -1,0 +1,2226 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Stroma aur garmi": {
+   "picture": "ghar-stroma-aur-garmi",
+   "type": "cutaway",
+   "at": {
+    "Enzymes": [
+     48.7,
+     57.1
+    ],
+    "Thermometer": [
+     85.6,
+     44.5
+    ]
+   },
+   "parts": [
+    {
+     "id": "thermometer",
+     "name": "Thermometer",
+     "seen": "front",
+     "looks": "Slender upright glass thermometer with a red liquid column and rounded red bulb.",
+     "box": [
+      83.9,
+      21.9,
+      87.4,
+      67.8
+     ],
+     "inside": [
+      [
+       85.6,
+       25.4
+      ],
+      [
+       85.6,
+       34.8
+      ],
+      [
+       85.6,
+       44.8
+      ],
+      [
+       85.6,
+       55.2
+      ],
+      [
+       85.6,
+       64.5
+      ]
+     ],
+     "outside": [
+      [
+       85.6,
+       20.0
+      ],
+      [
+       82.7,
+       30.0
+      ],
+      [
+       88.5,
+       30.0
+      ],
+      [
+       82.7,
+       56.0
+      ],
+      [
+       88.5,
+       56.0
+      ],
+      [
+       85.6,
+       70.0
+      ]
+     ]
+    },
+    {
+     "id": "enzymes",
+     "name": "Enzymes",
+     "seen": "",
+     "looks": "Five separate light-orange globular proteins with irregular rounded, lobed surfaces.",
+     "box": [
+      17.8,
+      29.0,
+      77.0,
+      65.3
+     ],
+     "inside": [
+      [
+       23.0,
+       53.4
+      ],
+      [
+       35.9,
+       40.5
+      ],
+      [
+       48.7,
+       57.1
+      ],
+      [
+       59.6,
+       38.6
+      ],
+      [
+       72.4,
+       53.5
+      ]
+     ],
+     "outside": [
+      [
+       16.5,
+       53.0
+      ],
+      [
+       23.0,
+       64.0
+      ],
+      [
+       35.9,
+       29.5
+      ],
+      [
+       48.7,
+       67.0
+      ],
+      [
+       59.6,
+       27.0
+      ],
+      [
+       78.5,
+       53.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     15.0,
+     78.0
+    ],
+    [
+     48.0,
+     83.0
+    ],
+    [
+     88.0,
+     83.0
+    ]
+   ],
+   "flow": {
+    "what": "enzymes stroma mein hilte-dulte rahein",
+    "points": [
+     [
+      22.0,
+      69.0
+     ],
+     [
+      32.0,
+      62.0
+     ],
+     [
+      43.0,
+      51.0
+     ],
+     [
+      52.0,
+      44.0
+     ],
+     [
+      64.0,
+      49.0
+     ],
+     [
+      75.0,
+      62.0
+     ]
+    ]
+   },
+   "hukm": "81c2f7cd97da"
+  },
+  "Dhoop mein paudha": {
+   "picture": "ghar-dhoop-mein-paudha",
+   "type": "photo",
+   "at": {
+    "Baalti": [
+     76.9,
+     65.1
+    ],
+    "Paudha": [
+     33.7,
+     47.6
+    ]
+   },
+   "clear": [
+    [
+     13.0,
+     12.0
+    ],
+    [
+     73.0,
+     14.0
+    ],
+    [
+     90.0,
+     91.0
+    ]
+   ],
+   "levels": {
+    "Current water level in bucket": 51.2,
+    "Former water level marked on inner bucket wall": 39.5
+   },
+   "flow": {
+    "what": "dhoop ki garam lehrein uthti rahein",
+    "points": [
+     [
+      55.0,
+      88.0
+     ],
+     [
+      53.5,
+      75.0
+     ],
+     [
+      55.5,
+      62.0
+     ],
+     [
+      54.0,
+      49.0
+     ],
+     [
+      56.0,
+      36.0
+     ],
+     [
+      54.5,
+      23.0
+     ]
+    ]
+   },
+   "hukm": "50f6738f6496"
+  },
+  "Paudhe mein paani": {
+   "picture": "ghar-paudhe-mein-paani",
+   "type": "cutaway",
+   "at": {
+    "bahar ki hawa": [
+     86.0,
+     44.0
+    ],
+    "dhaar patti": [
+     [
+      50.9,
+      23.7
+     ],
+     [
+      55.1,
+      19.3
+     ],
+     [
+      60.5,
+      15.8
+     ],
+     [
+      66.0,
+      12.6
+     ],
+     [
+      71.6,
+      10.9
+     ],
+     [
+      75.2,
+      11.2
+     ]
+    ],
+    "Jad": [
+     54.4,
+     67.3
+    ],
+    "Mitti": [
+     77.0,
+     77.0
+    ],
+    "Nalliyan": [
+     49.6,
+     44.0
+    ],
+    "Paani ki dhaar": [
+     [
+      48.5,
+      65.9
+     ],
+     [
+      48.6,
+      57.0
+     ],
+     [
+      48.6,
+      47.0
+     ],
+     [
+      48.6,
+      37.0
+     ],
+     [
+      48.6,
+      28.0
+     ],
+     [
+      48.3,
+      22.0
+     ]
+    ],
+    "Patti": [
+     64.5,
+     22.8
+    ],
+    "Patti ka thermometer": [
+     79.2,
+     19.2
+    ],
+    "Paudha": [
+     47.1,
+     43.0
+    ],
+    "Stomata": [
+     30.0,
+     22.4
+    ]
+   },
+   "parts": [
+    {
+     "id": "stomata",
+     "name": "Stomata",
+     "seen": "front",
+     "looks": "Two plump green bean-shaped guard cells surrounding a narrow dark pore.",
+     "box": [
+      28.2,
+      15.6,
+      35.0,
+      29.0
+     ],
+     "inside": [
+      [
+       30.3,
+       17.6
+      ],
+      [
+       29.4,
+       22.0
+      ],
+      [
+       30.3,
+       26.6
+      ],
+      [
+       33.0,
+       18.7
+      ],
+      [
+       33.4,
+       25.0
+      ]
+     ],
+     "outside": [
+      [
+       30.6,
+       14.6
+      ],
+      [
+       33.8,
+       14.9
+      ],
+      [
+       35.8,
+       21.0
+      ],
+      [
+       34.9,
+       29.9
+      ],
+      [
+       29.3,
+       30.0
+      ],
+      [
+       27.4,
+       22.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     10.0,
+     16.0
+    ],
+    [
+     19.0,
+     49.0
+    ],
+    [
+     90.0,
+     9.0
+    ]
+   ],
+   "flow": {
+    "what": "jad se patti tak paani ki dhaar nalliyon mein upar chadhti rahe",
+    "points": [
+     [
+      55.9,
+      69.0
+     ],
+     [
+      51.5,
+      66.1
+     ],
+     [
+      48.6,
+      62.5
+     ],
+     [
+      48.6,
+      48.0
+     ],
+     [
+      48.6,
+      33.0
+     ],
+     [
+      50.1,
+      24.2
+     ],
+     [
+      57.1,
+      17.9
+     ],
+     [
+      65.3,
+      13.0
+     ]
+    ]
+   },
+   "hukm": "bfc2db23fdac"
+  },
+  "PS II paas se": {
+   "picture": "ghar-ps-ii-paas-se",
+   "type": "cutaway",
+   "at": {
+    "patti ke bahar": [
+     88.0,
+     14.0
+    ],
+    "PS II": [
+     40.0,
+     53.0
+    ],
+    "lumen (neeche)": [
+     70.0,
+     80.0
+    ],
+    "stroma (upar)": [
+     43.0,
+     16.0
+    ]
+   },
+   "clear": [
+    [
+     8.0,
+     51.0
+    ],
+    [
+     70.0,
+     51.0
+    ],
+    [
+     94.0,
+     51.0
+    ]
+   ],
+   "hukm": "4676fd36493d"
+  },
+  "Patti ki sateh": {
+   "picture": "ghar-patti-ki-sateh",
+   "type": "cutaway",
+   "at": {
+    "bahar ki hawa": [
+     49.0,
+     17.0
+    ],
+    "bahar ki sookhi hawa": [
+     15.0,
+     15.0
+    ],
+    "Guard cells": [
+     45.0,
+     47.0
+    ],
+    "Patti": [
+     29.0,
+     43.0
+    ],
+    "patti ke andar": [
+     39.0,
+     67.0
+    ],
+    "Stomatal pore": [
+     50.0,
+     47.0
+    ],
+    "Stomata": [
+     12.9,
+     44.5
+    ],
+    "Purani soch": [
+     86.0,
+     13.0
+    ]
+   },
+   "parts": [
+    {
+     "id": "guard_cells",
+     "name": "Guard cells",
+     "seen": "front",
+     "looks": "Two plump green bean-shaped cells surrounding a dark open slit.",
+     "box": [
+      40.0,
+      35.4,
+      60.3,
+      59.5
+     ],
+     "inside": [
+      [
+       46.7,
+       38.8
+      ],
+      [
+       43.2,
+       47.0
+      ],
+      [
+       46.7,
+       55.9
+      ],
+      [
+       53.8,
+       39.6
+      ],
+      [
+       55.7,
+       52.0
+      ]
+     ],
+     "outside": [
+      [
+       39.0,
+       46.0
+      ],
+      [
+       44.0,
+       34.0
+      ],
+      [
+       55.0,
+       34.0
+      ],
+      [
+       61.5,
+       47.0
+      ],
+      [
+       55.0,
+       61.0
+      ],
+      [
+       44.0,
+       61.0
+      ]
+     ]
+    },
+    {
+     "id": "purani_soch",
+     "name": "Purani soch",
+     "seen": "front",
+     "looks": "A soft grey empty thought-cloud with two small trailing bubbles.",
+     "box": [
+      75.0,
+      3.0,
+      95.9,
+      25.8
+     ],
+     "inside": [
+      [
+       79.3,
+       12.0
+      ],
+      [
+       84.1,
+       7.5
+      ],
+      [
+       90.0,
+       9.0
+      ],
+      [
+       92.5,
+       14.7
+      ],
+      [
+       85.0,
+       19.4
+      ]
+     ],
+     "outside": [
+      [
+       74.8,
+       12.0
+      ],
+      [
+       81.0,
+       3.0
+      ],
+      [
+       90.0,
+       3.0
+      ],
+      [
+       97.0,
+       13.0
+      ],
+      [
+       89.0,
+       24.0
+      ],
+      [
+       78.0,
+       27.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     13.0,
+     88.0
+    ],
+    [
+     49.0,
+     90.0
+    ],
+    [
+     86.0,
+     88.0
+    ]
+   ],
+   "flow": {
+    "what": "pore khula ho to bhaap andar se bahar nikalti rahe",
+    "points": [
+     [
+      57.0,
+      70.0
+     ],
+     [
+      54.0,
+      64.0
+     ],
+     [
+      50.5,
+      58.0
+     ],
+     [
+      50.0,
+      48.0
+     ],
+     [
+      50.0,
+      39.0
+     ],
+     [
+      49.0,
+      30.0
+     ],
+     [
+      46.0,
+      21.0
+     ]
+    ]
+   },
+   "hukm": "493c2e9b467b"
+  },
+  "Sookha gamla": {
+   "picture": "ghar-sookha-gamla",
+   "type": "photo",
+   "at": {
+    "Enzymes": [
+     18.0,
+     16.0
+    ],
+    "Gamle ka paudha": [
+     47.0,
+     69.0
+    ],
+    "dhoop (upar)": [
+     72.0,
+     5.0
+    ],
+    "Patti": [
+     71.0,
+     38.0
+    ],
+    "pattiyan": [
+     37.0,
+     46.0
+    ],
+    "zameen": [
+     64.0,
+     91.0
+    ]
+   },
+   "parts": [
+    {
+     "id": "patti",
+     "name": "Patti",
+     "seen": "front",
+     "looks": "A long drooping green leaf with prominent veins and a yellow-green lower half.",
+     "box": [
+      65.3,
+      20.0,
+      76.1,
+      58.2
+     ],
+     "inside": [
+      [
+       67.8,
+       24.0
+      ],
+      [
+       70.3,
+       30.0
+      ],
+      [
+       72.3,
+       38.0
+      ],
+      [
+       72.7,
+       46.0
+      ],
+      [
+       72.0,
+       52.0
+      ]
+     ],
+     "outside": [
+      [
+       69.0,
+       19.0
+      ],
+      [
+       74.0,
+       24.0
+      ],
+      [
+       77.0,
+       37.0
+      ],
+      [
+       75.0,
+       54.0
+      ],
+      [
+       70.8,
+       59.0
+      ],
+      [
+       65.6,
+       39.0
+      ]
+     ]
+    },
+    {
+     "id": "enzymes",
+     "name": "Enzymes",
+     "seen": "front",
+     "looks": "Three separate light-orange clusters of small rounded protein globules inside the magnified leaf cell.",
+     "box": [
+      9.0,
+      12.9,
+      21.3,
+      35.7
+     ],
+     "inside": [
+      [
+       17.6,
+       14.6
+      ],
+      [
+       18.5,
+       16.7
+      ],
+      [
+       10.6,
+       25.7
+      ],
+      [
+       19.0,
+       31.5
+      ],
+      [
+       20.0,
+       33.4
+      ]
+     ],
+     "outside": [
+      [
+       17.9,
+       11.7
+      ],
+      [
+       20.3,
+       16.0
+      ],
+      [
+       8.4,
+       26.0
+      ],
+      [
+       12.5,
+       26.0
+      ],
+      [
+       17.4,
+       32.5
+      ],
+      [
+       20.0,
+       37.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     12.0,
+     61.0
+    ],
+    [
+     88.0,
+     36.0
+    ],
+    [
+     26.0,
+     91.0
+    ]
+   ],
+   "levels": {
+    "Water surface in the glass": 76.2,
+    "Dried high-water mark on the glass": 61.8
+   },
+   "hukm": "a787a8f436e6"
+  },
+  "Patti ke andar paas se": {
+   "picture": "ghar-patti-ke-andar-paas-se",
+   "type": "cutaway",
+   "at": {
+    "Cell deewar": [
+     50.0,
+     47.5
+    ]
+   },
+   "clear": [
+    [
+     25.0,
+     22.5
+    ],
+    [
+     77.0,
+     53.5
+    ],
+    [
+     49.0,
+     67.0
+    ]
+   ],
+   "hukm": "79a18215030e",
+   "from": {
+    "world": "Patti ki sateh",
+    "at": [
+     29.0,
+     43.0
+    ]
+   }
+  },
+  "Patti ke andar": {
+   "picture": "ghar-patti-ke-andar",
+   "type": "cutaway",
+   "at": {
+    "cell ke andar ka ghol": [
+     45.0,
+     58.0
+    ],
+    "Patti": [
+     20.0,
+     84.0
+    ],
+    "CO₂ ka meter": [
+     88.9,
+     30.7
+    ],
+    "Enzymes": [
+     42.0,
+     45.5
+    ],
+    "Guard cells": [
+     43.9,
+     11.8
+    ]
+   },
+   "parts": [
+    {
+     "id": "enzymes",
+     "name": "Enzymes",
+     "seen": "front",
+     "looks": "Light-orange globular protein formed from a compact, irregular cluster of rounded lobes.",
+     "box": [
+      37.2,
+      38.3,
+      46.5,
+      53.1
+     ],
+     "inside": [
+      [
+       41.5,
+       40.9
+      ],
+      [
+       38.9,
+       44.7
+      ],
+      [
+       44.6,
+       44.4
+      ],
+      [
+       41.9,
+       47.7
+      ],
+      [
+       43.0,
+       51.0
+      ]
+     ],
+     "outside": [
+      [
+       41.8,
+       36.5
+      ],
+      [
+       36.1,
+       42.9
+      ],
+      [
+       47.8,
+       43.3
+      ],
+      [
+       46.5,
+       53.9
+      ],
+      [
+       41.5,
+       55.0
+      ],
+      [
+       36.7,
+       49.7
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     12.0,
+     88.0
+    ],
+    [
+     51.0,
+     89.0
+    ],
+    [
+     89.0,
+     86.0
+    ]
+   ],
+   "flow": {
+    "what": "ghuli cheezein paani mein tairti rahein",
+    "points": [
+     [
+      25.0,
+      42.0
+     ],
+     [
+      32.0,
+      37.0
+     ],
+     [
+      45.0,
+      35.0
+     ],
+     [
+      58.0,
+      42.0
+     ],
+     [
+      59.0,
+      49.0
+     ],
+     [
+      48.0,
+      60.0
+     ],
+     [
+      40.0,
+      64.0
+     ]
+    ]
+   },
+   "hukm": "6e47ca5ef62e"
+  },
+  "Tani cell": {
+   "picture": "ghar-tani-cell",
+   "type": "cutaway",
+   "at": {
+    "Gamle ka paudha": [
+     11.0,
+     48.0
+    ],
+    "Patti ka cell": [
+     55.0,
+     43.0
+    ]
+   },
+   "clear": [
+    [
+     15.0,
+     87.0
+    ],
+    [
+     50.0,
+     88.0
+    ],
+    [
+     86.0,
+     87.0
+    ]
+   ],
+   "levels": {
+    "Current blue water level in the vacuole": 17.8,
+    "Faint former fuller water level inside the cell wall": 8.5
+   },
+   "hukm": "29751af48dd0"
+  },
+  "Cycle ki tyre": {
+   "picture": "ghar-cycle-ki-tyre",
+   "type": "cutaway",
+   "at": {
+    "Cycle ki tyre": [
+     24.6,
+     45.5
+    ],
+    "tani tyre": [
+     62.9,
+     43.5
+    ],
+    "tyre ki hawa": [
+     44.7,
+     12.4
+    ]
+   },
+   "clear": [
+    [
+     12.0,
+     24.0
+    ],
+    [
+     91.0,
+     44.0
+    ],
+    [
+     49.0,
+     94.0
+    ]
+   ],
+   "hukm": "4d38207e441c"
+  },
+  "AC wala kamra": {
+   "picture": "ghar-ac-wala-kamra",
+   "type": "photo",
+   "at": {
+    "AC": [
+     14.4,
+     16.5
+    ],
+    "Bachcha": [
+     42.5,
+     57.0
+    ],
+    "Bulb": [
+     44.7,
+     7.0
+    ],
+    "Darwaza": [
+     82.5,
+     61.0
+    ],
+    "darwaze ke bahar": [
+     94.0,
+     44.0
+    ],
+    "Ghadi": [
+     54.0,
+     20.0
+    ],
+    "Ghar ke bade": [
+     65.1,
+     61.0
+    ],
+    "Kamra": [
+     30.0,
+     55.0
+    ],
+    "kamre ke andar": [
+     29.0,
+     43.0
+    ],
+    "kursi": [
+     34.7,
+     80.0
+    ],
+    "Taazi hawa": [
+     93.8,
+     42.0
+    ],
+    "Thandak": [
+     18.0,
+     29.0
+    ]
+   },
+   "parts": [
+    {
+     "id": "thandak",
+     "name": "Thandak",
+     "seen": "front",
+     "looks": "Faint translucent blue wisps drifting down and right from the AC vent.",
+     "box": [
+      7.5,
+      21.5,
+      31.0,
+      37.5
+     ],
+     "inside": [
+      [
+       10.0,
+       24.0
+      ],
+      [
+       14.0,
+       27.0
+      ],
+      [
+       18.0,
+       29.0
+      ],
+      [
+       23.0,
+       32.0
+      ],
+      [
+       27.0,
+       34.0
+      ]
+     ],
+     "outside": [
+      [
+       6.0,
+       26.0
+      ],
+      [
+       12.0,
+       32.0
+      ],
+      [
+       19.0,
+       38.0
+      ],
+      [
+       28.0,
+       40.0
+      ],
+      [
+       33.0,
+       33.0
+      ],
+      [
+       28.0,
+       26.0
+      ]
+     ]
+    },
+    {
+     "id": "darwaza",
+     "name": "Darwaza",
+     "seen": "front",
+     "looks": "Open brown wooden door with recessed rectangular panels and a metal handle.",
+     "box": [
+      78.1,
+      10.8,
+      87.5,
+      89.9
+     ],
+     "inside": [
+      [
+       80.0,
+       17.0
+      ],
+      [
+       84.5,
+       27.0
+      ],
+      [
+       81.5,
+       45.0
+      ],
+      [
+       85.0,
+       63.0
+      ],
+      [
+       81.5,
+       84.0
+      ]
+     ],
+     "outside": [
+      [
+       76.5,
+       16.0
+      ],
+      [
+       89.0,
+       22.0
+      ],
+      [
+       89.0,
+       61.0
+      ],
+      [
+       88.0,
+       91.0
+      ],
+      [
+       76.5,
+       85.0
+      ],
+      [
+       76.8,
+       58.0
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "Round white clock with a thin gray rim and black hands, without numerals.",
+     "box": [
+      50.1,
+      12.4,
+      58.0,
+      27.3
+     ],
+     "inside": [
+      [
+       54.0,
+       15.0
+      ],
+      [
+       51.7,
+       19.0
+      ],
+      [
+       56.5,
+       19.0
+      ],
+      [
+       53.0,
+       24.0
+      ],
+      [
+       55.5,
+       23.5
+      ]
+     ],
+     "outside": [
+      [
+       49.0,
+       18.0
+      ],
+      [
+       51.0,
+       11.5
+      ],
+      [
+       56.0,
+       11.0
+      ],
+      [
+       59.0,
+       19.0
+      ],
+      [
+       56.0,
+       28.5
+      ],
+      [
+       51.0,
+       28.0
+      ]
+     ]
+    },
+    {
+     "id": "taazi_hawa",
+     "name": "Taazi hawa",
+     "seen": "front",
+     "looks": "Translucent pale green sunlit haze in the exterior doorway opening.",
+     "box": [
+      89.5,
+      24.0,
+      98.5,
+      76.0
+     ],
+     "inside": [
+      [
+       94.0,
+       29.0
+      ],
+      [
+       92.0,
+       39.0
+      ],
+      [
+       96.0,
+       46.0
+      ],
+      [
+       93.0,
+       59.0
+      ],
+      [
+       96.0,
+       69.0
+      ]
+     ],
+     "outside": [
+      [
+       88.5,
+       30.0
+      ],
+      [
+       88.5,
+       53.0
+      ],
+      [
+       88.5,
+       73.0
+      ],
+      [
+       95.0,
+       80.0
+      ],
+      [
+       99.2,
+       57.0
+      ],
+      [
+       96.0,
+       20.0
+      ]
+     ]
+    },
+    {
+     "id": "ghar_ke_bade",
+     "name": "Ghar ke bade",
+     "seen": "side",
+     "looks": "Gray-haired elderly woman in a cream sari and olive blouse, pointing right toward the doorway.",
+     "box": [
+      58.0,
+      24.9,
+      84.7,
+      94.1
+     ],
+     "inside": [
+      [
+       65.0,
+       30.0
+      ],
+      [
+       62.0,
+       42.0
+      ],
+      [
+       77.0,
+       37.5
+      ],
+      [
+       65.0,
+       63.0
+      ],
+      [
+       65.0,
+       86.0
+      ]
+     ],
+     "outside": [
+      [
+       60.0,
+       26.0
+      ],
+      [
+       69.0,
+       29.0
+      ],
+      [
+       85.8,
+       35.0
+      ],
+      [
+       73.0,
+       48.0
+      ],
+      [
+       73.0,
+       82.0
+      ],
+      [
+       58.5,
+       91.0
+      ]
+     ]
+    },
+    {
+     "id": "bulb",
+     "name": "Bulb",
+     "seen": "front",
+     "looks": "Glowing bare white bulb in a gray socket hanging from a short black ceiling cord.",
+     "box": [
+      43.5,
+      0.0,
+      46.0,
+      10.0
+     ],
+     "inside": [
+      [
+       44.7,
+       0.8
+      ],
+      [
+       44.7,
+       3.0
+      ],
+      [
+       44.7,
+       5.0
+      ],
+      [
+       44.1,
+       7.5
+      ],
+      [
+       45.2,
+       8.0
+      ]
+     ],
+     "outside": [
+      [
+       43.0,
+       2.0
+      ],
+      [
+       46.5,
+       2.0
+      ],
+      [
+       42.8,
+       7.0
+      ],
+      [
+       46.8,
+       7.0
+      ],
+      [
+       44.0,
+       11.0
+      ],
+      [
+       46.0,
+       10.8
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     13.0,
+     60.0
+    ],
+    [
+     39.0,
+     16.0
+    ],
+    [
+     72.0,
+     96.0
+    ]
+   ],
+   "people": [
+    {
+     "face": [
+      43.7,
+      45.0
+     ],
+     "mouth": [
+      45.0,
+      46.7
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      66.2,
+      31.1
+     ],
+     "mouth": [
+      67.5,
+      32.8
+     ],
+     "voice": "woman"
+    }
+   ],
+   "flow": {
+    "what": "AC se thandak ke neele lehre kamre mein chalte rahein",
+    "points": [
+     [
+      9.0,
+      22.5
+     ],
+     [
+      12.0,
+      25.0
+     ],
+     [
+      16.0,
+      28.0
+     ],
+     [
+      21.0,
+      31.0
+     ],
+     [
+      26.0,
+      33.0
+     ],
+     [
+      30.0,
+      34.5
+     ]
+    ]
+   },
+   "hukm": "a4f30b92cdd4"
+  },
+  "Makke ka paudha": {
+   "picture": "ghar-makke-ka-paudha",
+   "type": "cutaway",
+   "at": {
+    "Bottle": [
+     29.0,
+     58.7
+    ],
+    "Chammach": [
+     60.7,
+     63.8
+    ],
+    "Jad": [
+     37.7,
+     80.3
+    ],
+    "Makke ka paudha": [
+     37.8,
+     40.6
+    ],
+    "Tarazu": [
+     81.8,
+     50.5
+    ]
+   },
+   "clear": [
+    [
+     13.0,
+     20.0
+    ],
+    [
+     76.0,
+     18.0
+    ],
+    [
+     77.0,
+     86.0
+    ]
+   ],
+   "hukm": "303fabdab137"
+  },
+  "Sabzi ki dukaan": {
+   "picture": "ghar-sabzi-ki-dukaan",
+   "type": "photo",
+   "at": {
+    "Palak": [
+     48.7,
+     46.8
+    ],
+    "palak ka tanna": [
+     30.5,
+     48.8
+    ],
+    "Sabziwala": [
+     62.4,
+     25.1
+    ],
+    "Sabziwala ka haath": [
+     47.0,
+     10.5
+    ]
+   },
+   "parts": [
+    {
+     "id": "sabziwala",
+     "name": "Sabziwala",
+     "seen": "front",
+     "looks": "A moustached man with short black hair, a beige rolled-sleeve shirt, dark trousers and sandals, extending one arm to sprinkle water.",
+     "box": [
+      45.5,
+      0.7,
+      69.8,
+      78.3
+     ],
+     "inside": [
+      [
+       63.8,
+       8.6
+      ],
+      [
+       51.0,
+       13.7
+      ],
+      [
+       62.7,
+       25.9
+      ],
+      [
+       68.6,
+       37.7
+      ],
+      [
+       56.8,
+       71.1
+      ]
+     ],
+     "outside": [
+      [
+       63.7,
+       0.2
+      ],
+      [
+       71.0,
+       25.6
+      ],
+      [
+       70.8,
+       43.7
+      ],
+      [
+       64.4,
+       80.0
+      ],
+      [
+       54.1,
+       73.5
+      ],
+      [
+       48.4,
+       7.4
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     12.0,
+     19.0
+    ],
+    [
+     85.8,
+     21.5
+    ],
+    [
+     48.0,
+     91.5
+    ]
+   ],
+   "hukm": "43eda45b6e6f"
+  },
+  "Sookha khet": {
+   "picture": "ghar-sookha-khet",
+   "type": "photo",
+   "at": {
+    "Baali": [
+     26.4,
+     38.3
+    ],
+    "bahar ki hawa": [
+     43.0,
+     10.0
+    ],
+    "Fasal ke patte": [
+     51.7,
+     35.4
+    ],
+    "khet": [
+     38.0,
+     49.0
+    ],
+    "Kisan": [
+     64.5,
+     57.0
+    ],
+    "Mitti": [
+     41.0,
+     88.0
+    ],
+    "Naali": [
+     [
+      0.8,
+      35.0
+     ],
+     [
+      3.4,
+      44.0
+     ],
+     [
+      6.2,
+      55.0
+     ],
+     [
+      10.0,
+      67.0
+     ],
+     [
+      14.3,
+      79.0
+     ],
+     [
+      17.8,
+      89.0
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "naali",
+     "name": "Naali",
+     "seen": "side",
+     "looks": "A narrow receding earthen irrigation ditch with steep dry brown banks, a darker waterline, and shallow blue-gray water at the bottom.",
+     "box": [
+      0.0,
+      30.0,
+      29.0,
+      94.0
+     ],
+     "inside": [
+      [
+       1.7,
+       39.0
+      ],
+      [
+       4.3,
+       49.0
+      ],
+      [
+       7.8,
+       60.0
+      ],
+      [
+       12.1,
+       73.0
+      ],
+      [
+       17.1,
+       87.0
+      ]
+     ],
+     "outside": [
+      [
+       1.0,
+       59.0
+      ],
+      [
+       4.0,
+       75.0
+      ],
+      [
+       10.0,
+       92.0
+      ],
+      [
+       25.0,
+       95.0
+      ],
+      [
+       27.0,
+       77.0
+      ],
+      [
+       14.0,
+       46.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     12.0,
+     5.0
+    ],
+    [
+     55.0,
+     5.0
+    ],
+    [
+     91.0,
+     6.0
+    ]
+   ],
+   "people": [
+    {
+     "face": [
+      64.1,
+      29.4
+     ],
+     "mouth": [
+      64.2,
+      32.0
+     ],
+     "voice": "man"
+    }
+   ],
+   "levels": {
+    "Present low water surface near the foreground": 86.0,
+    "Higher old wet-mark on the foreground channel bank": 77.0
+   },
+   "flow": {
+    "what": "dopahar ki garam lehrein uthti rahein",
+    "points": [
+     [
+      43.0,
+      69.0
+     ],
+     [
+      44.0,
+      53.0
+     ],
+     [
+      42.0,
+      38.0
+     ],
+     [
+      44.0,
+      24.0
+     ],
+     [
+      42.0,
+      10.0
+     ]
+    ]
+   },
+   "hukm": "34fcb9694076"
+  },
+  "C₄ patti ka kata hissa": {
+   "picture": "ghar-c4-patti-ka-kata-hissa",
+   "type": "cutaway",
+   "at": {
+    "bahar ki hawa": [
+     49.0,
+     5.5
+    ],
+    "Bundle sheath cell": [
+     63.4,
+     51.5
+    ],
+    "Mesophyll cell": [
+     19.7,
+     48.8
+    ],
+    "RuBisCO": [
+     66.4,
+     50.5
+    ],
+    "Stomata": [
+     49.9,
+     18.6
+    ]
+   },
+   "parts": [
+    {
+     "id": "stomata",
+     "name": "Stomata",
+     "seen": "side",
+     "looks": "Two green bean-shaped guard cells surrounding a narrow dark vertical pore.",
+     "box": [
+      43.7,
+      11.2,
+      56.0,
+      25.8
+     ],
+     "inside": [
+      [
+       46.6,
+       14.5
+      ],
+      [
+       46.1,
+       21.3
+      ],
+      [
+       49.9,
+       18.5
+      ],
+      [
+       52.6,
+       14.6
+      ],
+      [
+       53.0,
+       21.8
+      ]
+     ],
+     "outside": [
+      [
+       43.0,
+       17.5
+      ],
+      [
+       46.2,
+       10.2
+      ],
+      [
+       53.4,
+       10.3
+      ],
+      [
+       56.7,
+       18.3
+      ],
+      [
+       53.0,
+       27.0
+      ],
+      [
+       46.5,
+       27.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     16.0,
+     6.0
+    ],
+    [
+     22.0,
+     89.0
+    ],
+    [
+     83.0,
+     90.0
+    ]
+   ],
+   "flow": {
+    "what": "CO₂ mesophyll se bundle sheath mein pahunchti rahe",
+    "points": [
+     [
+      19.7,
+      48.8
+     ],
+     [
+      26.0,
+      42.0
+     ],
+     [
+      32.0,
+      35.0
+     ],
+     [
+      38.8,
+      31.5
+     ],
+     [
+      47.0,
+      31.5
+     ],
+     [
+      55.5,
+      33.0
+     ],
+     [
+      60.5,
+      37.5
+     ],
+     [
+      63.4,
+      51.5
+     ]
+    ]
+   },
+   "hukm": "95b82c5cd18f"
+  },
+  "Sookhe ilaake ka khet": {
+   "picture": "ghar-sookhe-ilaake-ka-khet",
+   "type": "photo",
+   "at": {
+    "Bajra": [
+     [
+      52.0,
+      65.0
+     ],
+     [
+      54.0,
+      56.0
+     ],
+     [
+      57.0,
+      47.0
+     ],
+     [
+      62.0,
+      39.0
+     ],
+     [
+      67.0,
+      34.0
+     ],
+     [
+      71.0,
+      31.0
+     ]
+    ],
+    "Jowar": [
+     [
+      14.0,
+      62.0
+     ],
+     [
+      19.0,
+      54.0
+     ],
+     [
+      25.0,
+      46.0
+     ],
+     [
+      30.0,
+      39.0
+     ],
+     [
+      35.0,
+      34.0
+     ],
+     [
+      38.0,
+      31.0
+     ]
+    ]
+   },
+   "clear": [
+    [
+     31.0,
+     9.0
+    ],
+    [
+     83.0,
+     56.0
+    ],
+    [
+     35.0,
+     87.0
+    ]
+   ],
+   "hukm": "a619d56fed45"
+  },
+  "C₃ patti ke andar": {
+   "picture": "ghar-c3-patti-ke-andar",
+   "type": "cutaway",
+   "at": {
+    "RuBisCO": [
+     49.8,
+     59.8
+    ],
+    "Stomata": [
+     50.1,
+     15.8
+    ]
+   },
+   "clear": [
+    [
+     14.0,
+     87.0
+    ],
+    [
+     49.0,
+     87.0
+    ],
+    [
+     83.0,
+     87.0
+    ]
+   ],
+   "hukm": "8629c6aa14fd"
+  },
+  "Greenhouse": {
+   "picture": "ghar-greenhouse",
+   "type": "photo",
+   "at": {
+    "Greenhouse": [
+     62.8,
+     10.5
+    ],
+    "Greenhouse ka CO₂ meter": [
+     17.5,
+     26.3
+    ],
+    "greenhouse ki hawa": [
+     53.7,
+     16.0
+    ],
+    "Nal": [
+     88.1,
+     48.4
+    ],
+    "Tamatar": [
+     [
+      34.6,
+      60.4
+     ],
+     [
+      41.1,
+      54.6
+     ],
+     [
+      46.6,
+      49.1
+     ],
+     [
+      50.6,
+      45.1
+     ],
+     [
+      54.2,
+      44.3
+     ]
+    ]
+   },
+   "clear": [
+    [
+     14.0,
+     90.0
+    ],
+    [
+     53.0,
+     93.0
+    ],
+    [
+     86.0,
+     88.0
+    ]
+   ],
+   "hukm": "903ae90eec77"
+  },
+  "Hari patti": {
+   "picture": "ghar-hari-patti",
+   "type": "photo",
+   "at": {
+    "Hari patti": [
+     50.0,
+     38.0
+    ]
+   },
+   "clear": [
+    [
+     12.0,
+     40.0
+    ],
+    [
+     89.0,
+     40.0
+    ],
+    [
+     50.0,
+     86.0
+    ]
+   ],
+   "hukm": "a101530fbc4e"
+  }
+ }
+}

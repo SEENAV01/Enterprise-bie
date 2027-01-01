@@ -1,0 +1,56 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tasveer",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799374010,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799374010,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "films": [
+  "h11-10-4a",
+  "h11-10-4b",
+  "h11-10-4c",
+  "h11-10-4d"
+ ],
+ "disha": {},
+ "chitra": {
+  "ordered": 20,
+  "kept": 0,
+  "drawn": 22,
+  "baaki": {
+   "Water stress wala paudha": "levels: two are needed"
+  }
+ },
+ "slips": 0,
+ "bane": 0,
+ "pictures": 22,
+ "problems": [
+  "Water stress wala paudha: levels: two are needed"
+ ],
+ "model": "gpt-6.1-sol",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1799374011,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1799374011,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 0
+ },
+ "minutes": 18.0
+}

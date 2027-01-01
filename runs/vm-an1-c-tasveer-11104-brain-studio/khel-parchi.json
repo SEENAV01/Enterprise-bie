@@ -1,0 +1,663 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.10.4-k2",
+   "naam": {
+    "en": "One door for two",
+    "hi": "Ek darwaza, do kaam"
+   },
+   "maan": {
+    "hawa": {
+     "kya": {
+      "en": "CO₂ outside",
+      "hi": "bahar CO₂"
+     },
+     "ikai": "units",
+     "shuru": 4,
+     "badle": [
+      3,
+      5,
+      1
+     ]
+    },
+    "chahiye": {
+     "kya": {
+      "en": "CO₂ the leaf needs",
+      "hi": "patti ko CO₂ chahiye"
+     },
+     "ikai": "units",
+     "shuru": 28,
+     "badle": [
+      24,
+      34,
+      2
+     ]
+    },
+    "sookha": {
+     "kya": {
+      "en": "dryness of the air",
+      "hi": "hawa ka sookhapan"
+     },
+     "ikai": "",
+     "shuru": 1,
+     "badle": [
+      0.4,
+      1,
+      0.2
+     ]
+    },
+    "alag": {
+     "kya": {
+      "en": "separate hole for CO₂",
+      "hi": "CO₂ ka alag chhed"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "halat": {
+    "C": 0,
+    "W": 0
+   },
+   "chaal": [
+    {
+     "id": "khula",
+     "dar": {
+      "C": "agar(alag, 0.5 + chauda / 20, chauda / 10) * hawa",
+      "W": "chauda / 10 * sookha * 3"
+     }
+    }
+   ],
+   "had": "10",
+   "theek": [
+    "chahiye < 0.9 * hawa * 10"
+   ],
+   "gawaah": [
+    {
+     "kya": "C + W",
+     "kitna": 0,
+     "kahan": "kitab: a closed stoma lets neither CO₂ in nor water vapour out",
+     "maan": {
+      "chauda": 0,
+      "hawa": 4,
+      "sookha": 1
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "alag-chhed",
+     "badlo": {
+      "alag": 1
+     },
+     "kahe": {
+      "en": "You took a separate hole for CO₂. One pore lets both through.",
+      "hi": "Tumne CO₂ ka alag chhed maana. Ek hi pore se dono aate-jaate hain."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "mez",
+    "haath": {
+     "naam": "chauda",
+     "kya": {
+      "en": "pore width",
+      "hi": "pore ki chaudai"
+     },
+     "ikai": "µm",
+     "se": 0,
+     "tak": 10,
+     "par": "guard cells ke beech ki lying line"
+    },
+    "lakshya": "C - chahiye",
+    "cheezein": [
+     {
+      "naam": "Patti",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "C",
+       "b": "W",
+       "naam1": "CO₂ in",
+       "naam2": "water out",
+       "kul": 0,
+       "se": 0,
+       "tak": 60,
+       "ikai": "mg",
+       "ank": "chala"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Open the guard cells just enough to get {chahiye} units of CO₂.",
+     "hi": "Guard cells utna kholo ki {chahiye} units CO₂ aaye."
+    },
+    "kam": {
+     "en": "Only {C|~1} units of CO₂ came in.",
+     "hi": "Sirf {C|~1} units CO₂ aayi."
+    },
+    "zyada": {
+     "en": "{C|~1} units came, but {W|~1} units of water flew off.",
+     "hi": "{C|~1} units aayi, par {W|~1} units paani ud gaya."
+    },
+    "jeet": {
+     "en": "{C|~1} units of CO₂, and {W|~1} units of water went with it.",
+     "hi": "{C|~1} units CO₂, saath mein {W|~1} units paani gaya."
+    },
+    "madad": [
+     {
+      "en": "Watch both bars as the pore opens.",
+      "hi": "Pore khulte hi dono bars dekho."
+     },
+     {
+      "en": "Fully open, {hawa} units of CO₂ come each second.",
+      "hi": "Poora khula ho to har second {hawa} units CO₂ aati hai."
+     }
+    ]
+   }
+  },
+  {
+   "point": "11.10.4-k3",
+   "nahi": "chunna",
+   "kyun": "paani kam ho to jawab hamesha band stomata; koi number use badalta nahi, yaad rakha jaata hai"
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.10.4-k4",
+   "naam": {
+    "en": "Bulb or door?",
+    "hi": "Bulb ya darwaza?"
+   },
+   "maan": {
+    "roshni": {
+     "kya": {
+      "en": "light",
+      "hi": "roshni"
+     },
+     "ikai": "units",
+     "shuru": 6,
+     "badle": [
+      2,
+      8,
+      2
+     ]
+    },
+    "co2": {
+     "kya": {
+      "en": "CO₂ inside",
+      "hi": "andar CO₂"
+     },
+     "ikai": "units",
+     "shuru": 3,
+     "badle": [
+      1,
+      9,
+      2
+     ]
+    },
+    "kaun": {
+     "kya": {
+      "en": "the limiting factor",
+      "hi": "limiting factor"
+     },
+     "ikai": "",
+     "shuru": 1
+    }
+   },
+   "halat": {
+    "S": 0
+   },
+   "chaal": [
+    {
+     "id": "chalna",
+     "dar": {
+      "S": "agar(kaun == 1, roshni * (1 + (t > 5)), agar(kaun == 2, co2, 0))"
+     }
+    }
+   ],
+   "had": "10",
+   "theek": [
+    "abs(roshni - co2) > 1"
+   ],
+   "gawaah": [
+    {
+     "kya": "S",
+     "kitna": 30,
+     "kahan": "kitab: the rate is set by the factor in shortest supply; more light does not raise it",
+     "maan": {
+      "roshni": 6,
+      "co2": 3,
+      "kaun": 2
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "roshni-hamesha",
+     "badlo": {
+      "kaun": 1
+     },
+     "jab": "co2 < roshni",
+     "kahe": {
+      "en": "You took light to lift the rate always. With CO₂ lowest, a second bulb changes nothing.",
+      "hi": "Tumne socha roshni hamesha rate badhati hai. CO₂ sabse kam ho to doosra bulb kuch nahi badalta."
+     }
+    }
+   ],
+   "chunav": {
+    "jagah": "kamra",
+    "maan": {
+     "kaun": "agar(roshni < co2, 1, 2)"
+    },
+    "chunna": [
+     {
+      "naam": "kaun",
+      "kya": {
+       "en": "The rate is held by",
+       "hi": "Rate ko rokta hai"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "light",
+         "hi": "roshni"
+        }
+       },
+       {
+        "maan": 2,
+        "kahe": {
+         "en": "CO₂",
+         "hi": "CO₂"
+        }
+       },
+       {
+        "maan": 3,
+        "kahe": {
+         "en": "neither",
+         "hi": "dono nahi"
+        }
+       }
+      ]
+     }
+    ],
+    "cheezein": [
+     {
+      "naam": "Sugar",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "S",
+       "b": 0,
+       "naam1": "sugar",
+       "naam2": "",
+       "kul": 0,
+       "se": 0,
+       "tak": 130,
+       "ikai": "units"
+      }
+     },
+     {
+      "naam": "Ghadi",
+      "card": "naap.ghadi",
+      "maan": {
+       "pal": "t",
+       "chakkar": 10
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Light {roshni}, CO₂ {co2}. At 5 s a second bulb comes on. Say what holds the rate.",
+     "hi": "Roshni {roshni}, CO₂ {co2}. 5 s par doosra bulb jalega. Bolo rate kaun rokta hai."
+    },
+    "jeet": {
+     "en": "Yes: light {roshni}, CO₂ {co2}; the lowest one sets the rate.",
+     "hi": "Haan: roshni {roshni}, CO₂ {co2}; jo sabse kam, wahi rate tay karta hai."
+    },
+    "madad": [
+     {
+      "en": "Which one is lowest?",
+      "hi": "Kaun sabse kam hai?"
+     },
+     {
+      "en": "Adding more of what is not lowest does nothing.",
+      "hi": "Jo sabse kam nahi, use badhane se kuch nahi hota."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.10.4-k5",
+   "naam": {
+    "en": "Half the water",
+    "hi": "Aadha paani"
+   },
+   "maan": {
+    "paani": {
+     "kya": {
+      "en": "water given",
+      "hi": "diya paani"
+     },
+     "ikai": "L",
+     "shuru": 1.5,
+     "badle": [
+      1,
+      4,
+      0.5
+     ]
+    },
+    "poora": {
+     "kya": {
+      "en": "water it needs on a hot day",
+      "hi": "garam din ki zaroorat"
+     },
+     "ikai": "L",
+     "shuru": 3,
+     "badle": [
+      2,
+      4,
+      1
+     ]
+    },
+    "chammach": {
+     "kya": {
+      "en": "water for sugar and growth",
+      "hi": "sugar aur growth ka paani"
+     },
+     "ikai": "ml",
+     "shuru": 30
+    },
+    "wajah": {
+     "kya": {
+      "en": "why sugar falls",
+      "hi": "sugar kyun ghati"
+     },
+     "ikai": "",
+     "shuru": 2
+    }
+   },
+   "hisaab": {
+    "guna": "paani * 1000 / chammach",
+    "khul": "min(1, paani / poora)"
+   },
+   "halat": {
+    "S": 0
+   },
+   "chaal": [
+    {
+     "id": "din",
+     "dar": {
+      "S": "agar(wajah == 1, 0, agar(wajah == 2, 4 * agar(paani < poora, khul, 0.5), 4))"
+     }
+    }
+   ],
+   "had": "10",
+   "gawaah": [
+    {
+     "kya": "guna",
+     "kitna": 50,
+     "kahan": "model: how many times 30 ml is 1.5 litres",
+     "maan": {
+      "paani": 1.5,
+      "wajah": 2
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "chammach-khaali",
+     "badlo": {
+      "wajah": 1
+     },
+     "jab": "paani < poora",
+     "kahe": {
+      "en": "You took the spoon to stay empty. {paani} L is {guna|~1} times 30 ml.",
+      "hi": "Tumne socha chammach khaali rahega. {paani} L to 30 ml ka {guna|~1} guna hai."
+     }
+    }
+   ],
+   "chunav": {
+    "jagah": "mez",
+    "maan": {
+     "wajah": "agar(paani < poora, 2, 3)"
+    },
+    "chunna": [
+     {
+      "naam": "wajah",
+      "kya": {
+       "en": "With this water, sugar",
+       "hi": "Is paani mein sugar"
+      },
+      "vikalp": [
+       {
+        "maan": 1,
+        "kahe": {
+         "en": "falls: its own water runs short",
+         "hi": "ghategi: uska paani kam padega"
+        }
+       },
+       {
+        "maan": 2,
+        "kahe": {
+         "en": "falls: stomata shrink, less CO₂",
+         "hi": "ghategi: stomata sikudenge, CO₂ kam"
+        }
+       },
+       {
+        "maan": 3,
+        "kahe": {
+         "en": "stays the same",
+         "hi": "utni hi banegi"
+        }
+       }
+      ]
+     }
+    ],
+    "cheezein": [
+     {
+      "naam": "Bottle",
+      "card": "rasayan.beaker",
+      "maan": {
+       "bhara": "paani / poora",
+       "gehra": 0.2
+      }
+     },
+     {
+      "naam": "Chammach",
+      "card": "naap.meter",
+      "maan": {
+       "maan": "agar(wajah == 1, 0, 30)",
+       "se": 0,
+       "tak": 30,
+       "ikai": "ml",
+       "naam": "spoon"
+      }
+     },
+     {
+      "naam": "Sugar",
+      "card": "naap.khambe",
+      "maan": {
+       "a": "S",
+       "b": 0,
+       "naam1": "sugar",
+       "naam2": "",
+       "kul": 0,
+       "se": 0,
+       "tak": 50,
+       "ikai": "units"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "The maize needs {poora} L but gets {paani} L today. Say what happens to its sugar.",
+     "hi": "Makke ko {poora} L chahiye, aaj {paani} L mila. Bolo sugar ka kya hoga."
+    },
+    "jeet": {
+     "en": "Yes: {paani} L is {guna|~1} spoons, yet stomata open only {khul|~1}.",
+     "hi": "Haan: {paani} L yaani {guna|~1} chammach, phir bhi stomata sirf {khul|~1} khule."
+    },
+    "madad": [
+     {
+      "en": "How many 30 ml spoons fill the bottle?",
+      "hi": "Bottle mein 30 ml ke kitne chammach?"
+     },
+     {
+      "en": "Short of water, the plant first shrinks its stomata.",
+      "hi": "Paani kam ho to paudha pehle stomata sikodta hai."
+     }
+    ]
+   }
+  },
+  {
+   "point": "11.10.4-k6",
+   "nahi": "chhaantna",
+   "kyun": "fasalon ko sookhe ya geele khet mein baantna"
+  },
+  {
+   "schema": "bie.khel-parchi/1",
+   "point": "11.10.4-k7",
+   "naam": {
+    "en": "Why did the tomatoes not grow?",
+    "hi": "Tamatar kyun nahi badhe?"
+   },
+   "maan": {
+    "paani": {
+     "kya": {
+      "en": "water in the soil",
+      "hi": "mitti ka paani"
+     },
+     "ikai": "%",
+     "shuru": 30,
+     "badle": [
+      30,
+      70,
+      10
+     ]
+    },
+    "chahiye": {
+     "kya": {
+      "en": "CO₂ wanted inside",
+      "hi": "andar chahiye CO₂"
+     },
+     "ikai": "ppm",
+     "shuru": 250,
+     "badle": [
+      200,
+      300,
+      50
+     ]
+    },
+    "seedha": {
+     "kya": {
+      "en": "inside same as outside",
+      "hi": "andar bahar barabar"
+     },
+     "ikai": "",
+     "shuru": 0
+    }
+   },
+   "hisaab": {
+    "khul": "agar(seedha, 1, clamp(paani / 100, 0.2, 1))"
+   },
+   "halat": {
+    "A": 0
+   },
+   "chaal": [
+    {
+     "id": "aana",
+     "dar": {
+      "A": "0.5 * (khul * bahar - A)"
+     }
+    }
+   ],
+   "had": "10",
+   "theek": [
+    "chahiye * 100 / paani < 1400"
+   ],
+   "gawaah": [
+    {
+     "kya": "A",
+     "kitna": 298,
+     "kahan": "kitab: with stomata mostly closed, inside CO₂ rises only a little",
+     "maan": {
+      "paani": 30,
+      "bahar": 1000
+     }
+    }
+   ],
+   "soch": [
+    {
+     "id": "bahar-hi-andar",
+     "badlo": {
+      "seedha": 1
+     },
+     "kahe": {
+      "en": "You took inside CO₂ to follow outside. Behind closed stomata only a little gets in.",
+      "hi": "Tumne socha andar ki CO₂ bahar jitni hogi. Band stomata ke peeche thodi hi aati hai."
+     }
+    }
+   ],
+   "duniya": {
+    "jagah": "kamra",
+    "haath": {
+     "naam": "bahar",
+     "kya": {
+      "en": "greenhouse CO₂",
+      "hi": "greenhouse ki CO₂"
+     },
+     "ikai": "ppm",
+     "se": 0,
+     "tak": 1500
+    },
+    "lakshya": "A - chahiye",
+    "cheezein": [
+     {
+      "naam": "Andar ka meter",
+      "card": "naap.meter",
+      "maan": {
+       "maan": "A",
+       "se": 0,
+       "tak": 1500,
+       "ikai": "ppm",
+       "naam": "inside CO₂"
+      }
+     }
+    ],
+    "kahe": {
+     "en": "Soil water is {paani} %. Set the greenhouse CO₂ so the leaf holds {chahiye} ppm inside.",
+     "hi": "Mitti mein {paani} % paani. Greenhouse ki CO₂ itni karo ki patti ke andar {chahiye} ppm ho."
+    },
+    "kam": {
+     "en": "Inside only {A|~1} ppm.",
+     "hi": "Andar sirf {A|~1} ppm."
+    },
+    "zyada": {
+     "en": "Inside {A|~1} ppm: more than needed.",
+     "hi": "Andar {A|~1} ppm: zaroorat se zyada."
+    },
+    "jeet": {
+     "en": "{A|~1} ppm inside; the stomata open only {khul|~1}.",
+     "hi": "Andar {A|~1} ppm; stomata sirf {khul|~1} khule."
+    },
+    "madad": [
+     {
+      "en": "Watch how little of the outside gets in.",
+      "hi": "Dekho bahar ka kitna kam andar aata hai."
+     },
+     {
+      "en": "With {paani} % water, the pore is open about that share.",
+      "hi": "{paani} % paani par pore lagbhag utna hi khula hai."
+     }
+    ]
+   }
+  }
+ ],
+ "bane": [
+  "11.10.4-k2",
+  "11.10.4-k4",
+  "11.10.4-k5",
+  "11.10.4-k7"
+ ],
+ "problems": []
+}
