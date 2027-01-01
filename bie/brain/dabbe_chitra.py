@@ -19,6 +19,7 @@ import re
 
 from . import shaakha
 from .chhaya_film import norm
+from .manch import _label
 
 SCHEMA = "bie.dabbe-chitra/1"
 EK_PATTE = 6                                      # small pictures in one order: three columns, two rows
@@ -152,12 +153,35 @@ def hukm(ones: list, baar: int = 0) -> str:
     return HUKM.format(kitne={1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}[len(ones)], rang=GROUND[baar % len(GROUND)], rows="\n".join(rows))
 
 
+def _tukde(mask) -> tuple:
+    """The joined pieces of a mask: (the picture of their numbers, [each one's box as two slices], [how many dots each has]). Needs no scipy: the gates' machine has none (1 January 2027)."""
+    import numpy as np
+    lab, n = _label(mask)
+    if not n:
+        return lab, [], []
+    ys, xs = np.nonzero(lab)
+    of, low, high = lab[ys, xs] - 1, np.full((n, 2), mask.size, int), np.full((n, 2), -1, int)
+    for k, v in enumerate((ys, xs)):
+        np.minimum.at(low[:, k], of, v)
+        np.maximum.at(high[:, k], of, v)
+    return lab, [(slice(int(a[0]), int(b[0]) + 1), slice(int(a[1]), int(b[1]) + 1)) for a, b in zip(low, high)], np.bincount(of, minlength=n).tolist()
+
+
+def _saaf(mask):
+    """A mask without its specks: what is thinner than three dots goes (an opening by a cross)."""
+    import numpy as np
+
+    def paas(m, every: bool):
+        p = np.pad(m, 1)                                                     # outside the picture there is nothing, as scipy has it
+        near = (p[1:-1, 1:-1], p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:])
+        return np.logical_and.reduce(near) if every else np.logical_or.reduce(near)
+    return paas(paas(mask, True), False)
+
+
 def _alag(far, least: float):
     """The pieces of a mask that are large enough to be a thing, the largest first: [(share of the picture, its box, its number)], and the picture of numbers."""
-    from scipy import ndimage
-    lab, n = ndimage.label(far)
-    sizes = ndimage.sum_labels(far, lab, range(1, n + 1)) if n else []
-    got = [(float(s) / far.size, b, k) for k, (s, b) in enumerate(zip(sizes, ndimage.find_objects(lab)), 1)]
+    lab, boxes, sizes = _tukde(far)
+    got = [(float(s) / far.size, b, k) for k, (s, b) in enumerate(zip(sizes, boxes), 1)]
     return sorted((q for q in got if q[0] >= least), key=lambda q: -q[0]), lab
 
 
@@ -166,7 +190,6 @@ def kaato(picture, kitne: int) -> tuple:
     ground shows through left open."""
     import numpy as np
     from PIL import Image, ImageFilter
-    from scipy import ndimage
     im = picture.convert("RGB")
     if im.width > 1600:
         im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
@@ -181,7 +204,7 @@ def kaato(picture, kitne: int) -> tuple:
         return {}, {j: "the ground is not one plain even colour" for j in range(kitne)}
     noise = float(np.percentile(off[off < 14], 90))
     far = np.abs(a - ground).max(axis=2)
-    body = ndimage.binary_opening(far > max(12.0, noise + 6), iterations=1)
+    body = _saaf(far > max(12.0, noise + 6))
     for axis, n, most in ((1, w, 3), (0, h, 2)):                              # a line drawn between two places is no thing
         for k in range(0, most + 1):
             at = k * n // most
@@ -191,10 +214,10 @@ def kaato(picture, kitne: int) -> tuple:
                 if line.mean() > 0.8:
                     line[:] = False
     # what is nearly the ground's colour and does not reach the ground is the thing's own (the white of an egg)
-    lab, _n = ndimage.label(~body)
+    lab, holes, _ = _tukde(~body)
     outer = {int(v) for v in np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])) if v}
     same = far < max(7.0, noise + 2)
-    for k, box in enumerate(ndimage.find_objects(lab), 1):
+    for k, box in enumerate(holes, 1):
         if k in outer:
             continue
         mine = lab[box] == k
