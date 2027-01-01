@@ -9312,6 +9312,23 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:21 · What BIE can show, measured from looks without sound (`tools/kaabiliyat.py`)
+
+- **Asked by Navin** (1 January, 13:17): BIE's needed capabilities are to be whole before it is put to work, "kya pata kab kis cheej ki kami bie mein reh jaye jiski jarurat pade". A list of what was built does not answer that: the notes of Physics stood on it as built, and were dark.
+- **Built (IMPLEMENTED with tests, branch jaan90):** `tools/kaabiliyat.py`: over the films that one who hears nothing has looked at, how many lines he understood of each kind of happening and each sort of world; the last look of a film counts, a look that stood still does not.
+- **Measured** (150 lines of four films: 11.6 c, 11.7.2 b, 11.10.4 b, 2.4 g):
+
+| In what sort of world | Understood |
+| --- | --- |
+| drawn by code from the form's measures (boards, graphs, scales) | 45 of 50 |
+| molecules, drawn by code from their structure | 18 of 30 |
+| a cell, painted | 4 of 21 |
+| an everyday place, painted | 7 of 47 |
+
+   By what happens, the weakest: the painted thing becomes another 0 of 5, fills or empties 2 of 9, is counted 2 of 8.
+- **Read with care:** 41 of the 68 painted lines are the blind film an1-e, whose pictures had one state each. With states ordered by its planner (an1-d) the same film had 2 of 11 and 7 of 21: states alone do not close it. The reasons of an1-d's 26 lines, read one by one: a rate that falls or stops (sugar made more slowly, less light caught) had no picture, or its opposite (six); a light or a name lay on the wrong thing (six); how many are inside and outside was not seen (four); a push, an area (two).
+- **What follows:** what code draws is understood, what is painted is not. The order of building: lines of painted worlds get rates, counts, pushes and areas by code on the picture (`tasveer_karo`, built this morning and waiting for its first run), then the picture's parts as things of code. The table is made again after each film run.
+
 ## 1 January 2027, 13:10 · Molecules, counts and number lines of a film stand in its notes (film b of 11.7.2 looked at again)
 
 - **Taught by:** the look at 2.4 g's notes (12:55) led to the next: what a film tells on a stage of its own (molecules that join and break, one seen close, things counted, a number on its line, what goes from hand to hand) had no moment on the notes' page at all. In film b of 11.7.2, which Navin has seen, that is 25 of 31 lines; its notes read "Carbon gino: 5 + 1 = 6, aur ek PGA mein sirf 3" over a leaf, and BIE's own check named ten of 21 sentences without a picture of their own. Nobody had acted on it.
