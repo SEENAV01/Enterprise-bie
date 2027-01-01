@@ -9312,7 +9312,7 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
-## 1 January 2027, 12:10 · The states of a heading's pictures (`chitra_haalat`)
+## 1 January 2027, 11:42 · The states of a heading's pictures (`chitra_haalat`)
 
 - **Problem.** The entry below: a heading's pictures, drawn once for all its films, made a film four times as fast and took its understanding from 15 lines to 7 of 41, for a pore that is always open cannot shut. How much of a book is that? Counted on heading
   11.10.4 (150 lines, 19 pictures): 45 lines say that the painted thing itself opens, droops, fills or dries, in 10 of the worlds.
@@ -9325,7 +9325,7 @@ Learned: a sentence that says that something moves must be checked against the p
   leaf where it hangs; a state that cannot be seen is drawn once more with the reason, then left out.
 - **Maturity:** IMPLEMENTED, with tests. The next run is the same heading: its pictures are kept, only their states are asked for and drawn; then its film again, looked at by the same eyes.
 
-## 1 January 2027, 11:40 · A heading BIE had never met, made by BIE alone; and the lines that told nothing shown anew (`sudhaar`, `tasveer_karo`)
+## 1 January 2027, 11:25 · A heading BIE had never met, made by BIE alone; and the lines that told nothing shown anew (`sudhaar`, `tasveer_karo`)
 
 - **The question.** Everything of the last week was built on headings that had been looked at line by line. What does BIE do alone with one it has never met? Heading 11.10.4 "Water" (Biology 11, 150 lines, four films), each step laid as BIE's own list names it, nothing mended on the way. One film of it (part b, 41 lines).
 - **The steps:** what is to be seen on each word 16.4 minutes; the slip 6.3; twenty pictures for all four films 18.0 (22 drawn, 19 taken, looked at: good); the film. It was made twice, the first time through a mistake of Claude's (laid before the pictures were there, so that it had its own drawn):
