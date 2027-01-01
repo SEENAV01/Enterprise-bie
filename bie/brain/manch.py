@@ -989,6 +989,7 @@ def apni_jagah(the_plan: dict, chhaya: dict, karo: dict | None) -> dict:
     rows, done = chhaya.get("lines") or [], (karo or {}).get("lines") or {}
     shows = lambda e: bool({"likho", "bada", "chamke", "kaato"} & set(e)) or any(v for v in (e.get("maan") or {}).values())      # more than what it takes away
     own = {i for i, r in enumerate(rows) if str(r.get("duniya") or "") in worlds and any(map(shows, done.get(str(r.get("n") or i + 1)) or []))}
+    own |= {i for i, r in enumerate(rows) if any("soch" in e or "soch_toot" in e for e in done.get(str(r.get("n") or i + 1)) or [])}      # a wrong thought has its cloud in the line's own world; over the scene it would be nowhere (NIYAM TG-201)
     for scene in out.get("scenes") or []:
         if own & set(scene["lines"]):                      # a board between them is still no part of the motion: it was told by the world that most of the scene's lines have, and those are gone now
             apart = elsewhere(scene, rows)

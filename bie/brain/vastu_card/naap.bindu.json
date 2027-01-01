@@ -102,7 +102,8 @@
   "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)",
   "andar": "(x0 >= XL(0) - 0.5) * (x0 <= XH(0) + 0.5) * agar(KH(0) > 0.5, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)",
   "nk": "agar((KH(0) > 0.5) * (naam_kahan < 0.5) > 0, 1, round(naam_kahan))",
-  "dono": "ank * (naam_l > 0)"
+  "dono": "ank * (naam_l > 0)",
+  "ank_ab": "maan * UL(0)"
  },
  "banao": [
   {
@@ -155,7 +156,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 0)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x",
     "ya"
@@ -165,7 +166,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 1)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x + bada + 1.1",
     "y + 0.8 + dono * 1.3"
@@ -176,7 +177,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 2)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x - bada - 1.1",
     "y + 0.8 + dono * 1.3"
@@ -187,7 +188,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 3)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x",
     "y + agar(YL(0) < 900, 3.2, 6.6)"
@@ -197,7 +198,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 0)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x",
     "ya"
@@ -207,7 +208,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 1)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x + bada + 1.1",
     "y + 0.8 + dono * 1.3"
@@ -218,7 +219,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 2)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x - bada - 1.1",
     "y + 0.8 + dono * 1.3"
@@ -229,7 +230,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 3)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x",
     "y + agar(YL(0) < 900, 3.2, 6.6)"
@@ -281,7 +282,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 4)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x + 1.2",
     "y - 1.5"
@@ -292,7 +293,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 5)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x + 1.2",
     "y + 3"
@@ -303,7 +304,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 4)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x + 1.2",
     "y - 1.5"
@@ -314,7 +315,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 5)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x + 1.2",
     "y + 3"
@@ -347,7 +348,7 @@
   },
   {
    "kab": "(andar * ank * (1 - badal)) * (nk == 6)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x - 1.2",
     "y - 1.5"
@@ -358,7 +359,7 @@
   },
   {
    "kab": "(andar * ank * badal) * (nk == 6)",
-   "text": "{maan|~2}",
+   "text": "{ank_ab|~2}",
    "at": [
     "x - 1.2",
     "y - 1.5"

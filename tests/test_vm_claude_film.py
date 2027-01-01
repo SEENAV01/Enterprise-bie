@@ -1087,6 +1087,20 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
                     self.assertEqual([x["naam"] for x in seen["karo"]["duniya"]["Board"]["cheezein"]], ["Card", "Teer"])      # his thing beside code's
                 else:
                     self.assertNotIn("asked", seen)                                                    # nothing left: no AI is asked
+                # the same film gone on from: its measuring lines are there again, and what the maker wrote is not asked for twice (rehearsal of 2.4 g V2, 1 January 2027: it came back as names on an empty ground)
+                first, out = out, tmp / "phir"
+                seen.pop("asked", None)
+                seen.pop("karo")
+                made = json.loads((first / "made.json").read_text(encoding="utf-8"))
+                (first / "made.json").write_text(json.dumps(dict(made, done=[x for x in made["done"] if x != "review"])), encoding="utf-8")
+                args = argparse.Namespace(**{**vars(args), "out": str(out), "resume_from": str(first)})
+                summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=lambda *a, **k: {"status": "ok"}, build=fake_build,
+                                                  look=fake_look, python=str(tmp / "venv" / "bin" / "python"), measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+                self.assertIsNone(summary["error"], summary)
+                self.assertNotIn("asked", seen)
+                self.assertEqual((summary["karo"]["asked"], summary["karo"]["problems"]), (0, 0))
+                self.assertEqual(seen["karo"]["lines"]["1"], mine["1"])
+                self.assertEqual([x["naam"] for x in seen["karo"]["duniya"]["Board"]["cheezein"]], ["Card", "Teer"] if left else ["Card"])
 
 
 class SciencePictures(unittest.TestCase):

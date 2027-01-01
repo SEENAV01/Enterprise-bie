@@ -28,7 +28,7 @@ import copy
 import math
 import re
 
-from . import bole_ginti, bole_naam, film_frame, kriya_kosh, samay, studio_film, vastu
+from . import bole_ginti, bole_naam, film_frame, kriya_kosh, samay, soch_badal, studio_film, vastu
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -539,8 +539,10 @@ KARO_VERBS = {
     "camera": "where the camera looks: {\"camera\": \"poora\" (the whole picture) or a thing}",
     "badlo": "a thing of the world's own cards (\"duniya\") changes, over its word: {\"badlo\": thing, \"maan\": {property: value}} "
              "or {\"badlo\": thing, \"avastha\": state}; it stays so for the next lines",
+    "soch": "what people wrongly think, in a cloud over the picture: {\"soch\": words, \"rahe\": 1 when a later line denies it}",
+    "soch_toot": "the cloud breaks on the word that denies it: {\"soch_toot\": 1}",
 }
-KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan"}      # "hate": the later word of the same line on which these words go
+KARO_EXTRA = {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan", "jhat"}      # "hate": the later word of the same line on which these words go; "jhat": 1, the change is there at once, with nothing between
 
 
 # a unit as a line says it in full
@@ -749,8 +751,8 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             for x in ([what] if verb == "chale" else []) + ([e["saath"]] if e.get("saath") else []):
                 if INSTRUMENT.search(str(x or "")):
                     out.append(f"line {n}, karo {k + 1}: {x!r} measures or shows; it does not go or push (job ph19a)")
-            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal") else "") or "")
-            if len(words) > (24 if verb == "bada" else 40):
+            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal", "soch") else "") or "")
+            if len(words) > (24 if verb == "bada" else soch_badal.LAMBAI if verb == "soch" else 40):
                 out.append(f"line {n}, karo {k + 1}: {words[:30]!r}… is too long for the screen")
             if e.get("shabd") and not on_word(text, e["shabd"]):
                 out.append(f"line {n}, karo {k + 1}: the line does not say {e['shabd']!r}")
@@ -1235,6 +1237,7 @@ class Writer:
         self.written: dict = {}            # a word written on its thing (flown there), by the word, for a later join
         self.faint: set = set()            # (world, thing) a dekhna called faint or imagined: BIE draws it, no cut part
         self.last_zoom = dict(FIRST_ZOOM)
+        self.soch_khule: list = []         # the cloud of a wrong thought that still stands (``soch_badal``)
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
         self.numbers: dict = {}            # world -> {k: point}: places a line numbered in order ("number 1 par")
         self.fade_next: set = set()        # written words that sat on a thing that moves on: faded next line
@@ -1443,6 +1446,7 @@ class Writer:
                 if inner:
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(inner[0]), "y": round(inner[1])}
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
+            self.soch_khule = []
             self.big_here = []             # the big words of a karo line, taken away by the next one
             self.drawn_here, self.sides_here, self.level_ids, self.texts_here = set(), False, [], {}
             self.last_pins = []
@@ -1960,7 +1964,7 @@ class Writer:
             amount = any((new.get("maan") or {}).keys() & {p for p, x in (now[new["thing"]]["card"].get("maan") or {}).items()
                                                            if x.get("dheere")})
             s.setdefault("badlo", []).append(dict(new, on=on_word(text, e.get("shabd") or "") or word,
-                                                  ms=500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
+                                                  ms=200 if e.get("jhat") else 500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
                                                   **({"dheere": True} if amount and not quick else {}), **({"kshan": float(e["kshan"])} if isinstance(e.get("kshan"), (int, float)) else {})))      # kshan: the moment of its own motion it gets to
         # a mark on a thing this line moves is drawn where the thing goes, not where it leaves (job ph19-k1b, 2.1d line
         # 21: the arrows stayed on the rail car's old place as it went, and the labels ran into each other)
@@ -2081,6 +2085,17 @@ class Writer:
             elif verb == "kaato" and at:
                 at = here(what)
                 s["sketch"].append(dict(sk(sid, "text", [[_clip(at[0]), _clip(at[1] - 2, 4, BAND_TOP)]], "red", on, "✕"), **waits(what)))
+            elif verb == "soch":
+                box, at_ = soch_badal.jagah(str(what), (lambda w, h, tries: vastu.free_place(now, w, h, tries, put + stood)) if now else lambda w, h, tries: tries[0], vastu.standing_on(now)[0] + put if now else [])
+                put.append((box[0][0], box[0][1] * vastu.HIGH / 100, box[1][0], box[1][1] * vastu.HIGH / 100))
+                s["sketch"] += [sk(sid, "cloud", box, "soch", on), sk(sid + "t", "text", [at_], "soch", on, str(what))]
+                if e.get("rahe"):
+                    self.soch_khule += [sid, sid + "t"]
+                    keep.append(sid + "t")
+            elif verb == "soch_toot":
+                mine = [x["id"] for x in s["sketch"] if x.get("style") == "soch"]      # the thought of this very line, or the one that still stands
+                s["unsketch"] += [{"id": i, "how": "shatter", "on": on} for i in dict.fromkeys([*self.soch_khule, *mine])]
+                self.soch_khule = []
             elif verb == "formula":
                 where = karo_point(world, e.get("par")) if e.get("par") else []
                 s["sketch"].append(sk(sid, "formula", [[_clip(where[0]) if where else 50,

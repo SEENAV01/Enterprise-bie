@@ -21,6 +21,7 @@ METRE = re.compile(r"\(\s*(?:m|metre|meter)\s*\)|(?<![\w/])(?:m|metre)$")
 LAMBA = {True: (8.0, 120.0), False: (8.0, 420.0)}          # how many metres a line that stands up, or lies, may show for a plate to be laid behind it
 PX_M = 14.0                                                 # pixels of the picture to a metre
 ROSHNI = 0.8                                                # how bright the place stays: the line, its numbers and the arrows are read on it
+IMARAT_BEECH = 0.5                                          # the middle of the building's face, so far left of that edge, as a part of how tall it is
 IMARAT_KINARA = 0.325                                       # the building's right edge on the plate, as a part of its width (``manch.PLATES`` asks for it in the left third)
 UNCHA = {"car": 0.42, "bus": 0.36, "cycle": 0.75, "person": 2.2, "ball": 1.0}      # how tall each kind's picture is, its width being 1 (its own room is kept clear round it)
 BAAYEIN, DAAYEIN = 120.0, 160.0                             # metres of an upright place at the left and the right of its nought
@@ -102,6 +103,35 @@ def asli(x: dict, whose: str, jagah: str, model: dict | None) -> dict:
     return {}
 
 
+def _per(line: dict) -> float:
+    """How long a metre is on a line, in the picture's unit."""
+    m = line["maan"]
+    return float(m.get("chaudai", 35)) / (float(m.get("tak", 10)) - float(m.get("se", 0)))
+
+
+ZAMEEN = re.compile(r"(?i)\b(?:zameen|maidan|farsh|sadak)\b(?!\s+(?:par|se|tak|ke)\b)")
+ZAMEEN_CHAMKE = re.compile(ZAMEEN.pattern + r"[^,;]*\b(?:chamk|gehri|ujaagar|roshan)")      # "neeche zameen ki lakeer gehri ho kar chamke"; not "zameen se upar y ki line chamke"
+
+
+def roshni(lines: dict, rows: list, spec: dict) -> None:
+    """"Sabse neeche zameen hai": where a line's real place is there, its ground is lit and not the whole scale that stands on it; the next line lets it go (2.4 g line 2). ``lines``: {line: entries} of this world; ``rows``: the form's."""
+    jagah = {x["par"]: x["naam"] for x in spec.get("cheezein") or [] if x.get("card") == CARD}
+    lit = ""
+    for row in rows:
+        own = lines.get(str(row["n"]))
+        if own is None:
+            continue
+        if lit:
+            own.insert(0, {"badlo": lit, "maan": {"roshan": 0}, "shabd": own[0]["shabd"] if own and own[0].get("shabd") else ""})
+            lit = ""
+        for p in row.get("pal") or []:
+            if p.get("kriya") not in ("chamakna", "bas dikhana") or not (ZAMEEN.search(str(p.get("cheez") or "")) or ZAMEEN_CHAMKE.search(str(p.get("dikhe") or ""))):
+                continue
+            e = next((e for e in own if e.get("badlo") in jagah and e.get("shabd") == p.get("shabd") and (e.get("maan") or {}).get("roshan")), None)
+            if e:
+                lit = e["badlo"] = jagah[e["badlo"]]
+
+
 def lagao(spec: dict, kiska: dict | None, model: dict | None) -> dict:
     """The world with each line's real place behind it."""
     given = (spec or {}).get("cheezein") or []
@@ -114,13 +144,16 @@ def lagao(spec: dict, kiska: dict | None, model: dict | None) -> dict:
         if not place:
             on = where.get(x.get("par"))
             more = asli(x, str((kiska or {}).get(x.get("naam")) or x.get("gati") or ""), on["jagah"], model) if on else {}
+            line = next((y for y in given if y.get("naam") == x.get("par")), {}) if on else {}
+            if on and khadi(line) and x.get("card") == "naap.patti" and on["unchai"] and abs(float(x["maan"].get("shuru") or 0)) < 1e-9 and abs(float(x["maan"].get("lambai") or 0) - on["unchai"]) < 1e-6 and abs(float(x["maan"].get("hat_x") or 0)) < 3:      # "25 m ka nishaan: chhat ki height": how high the roof is stands on the building, not beside a scale it has to be read from (2.4 g line 4)
+                more = {"hat_x": round(-_kinara(spec, line) - IMARAT_BEECH * on["unchai"] * _per(line), 2)}
             out.append(dict(x, maan={**(x.get("maan") or {}), **more}) if more else x)
             continue
         x = dict(x, maan=dict(x["maan"], zameen=0))                # the real ground is there: none is drawn at its nought
         out.append(x)
         m = x["maan"]
         if khadi(x):
-            per = float(m.get("chaudai", 35)) / (float(m.get("tak", 10)) - float(m.get("se", 0)))
+            per = _per(x)
             left = round(_kinara(spec, x) / per, 1)                # metres from the building's edge to the line
             src = f"{place['jagah']}:{place['unchai']:g}:{left:g}:{max(float(m.get('tak', 10)), 1) * 1.7:g}"
             size = naap(src)
@@ -172,9 +205,19 @@ def _kataar(im, wide: int, at: int, pehla: bool = True):
     return out
 
 
+def _zameen_ki_kataar(im) -> int:
+    """How many of a picture's lowest rows are its ground: up from the foot for as long as a row is as its lowest ones are. The bushes at a field's far end were carried down with it, turned over, as a dark band under the subtitles (2.4 g)."""
+    from PIL import Image
+    h = im.height
+    thin = im.resize((1, h), Image.BOX)
+    rows = [thin.getpixel((0, y)) for y in range(h - 1, h // 2, -1)]
+    foot = [sum(r[i] for r in rows[:max(2, h // 60)]) / max(2, h // 60) for i in range(3)]
+    return next((k for k, r in enumerate(rows) if max(abs(r[i] - foot[i]) for i in range(3)) > 30), len(rows))
+
+
 def _aage(im, up: int, down: int):
     """The picture with so many rows of its own sky above it and of its own ground under it."""
-    from PIL import Image
+    from PIL import Image, ImageChops
     w, h = im.size
     out = Image.new("RGB", (w, h + up + down))
     out.paste(im, (0, up))
@@ -190,10 +233,17 @@ def _aage(im, up: int, down: int):
         mask.paste(fade, (0, up))
         out.paste(sky, (0, 0), mask)
     if down:                                                        # ground: its lowest rows, nearer and so larger the farther down, each time turned
-        few, tall, k = max(6, h // 14), max(12, h // 5), 0
+        few = max(6, min(h // 14, round(0.8 * _zameen_ki_kataar(im))))
+        tall, k = max(12, h // 5), 0
         part = im.crop((0, h - few, w, h)).resize((w, tall), Image.BICUBIC)
+        ek_rang = Image.new("RGB", part.size, part.resize((1, 1), Image.BOX).getpixel((0, 0)))
+        do = Image.new("RGB", (2 * w, tall))                         # itself and its mirror: from any place along it there is no seam
+        do.paste(part, (0, 0))
+        do.paste(part.transpose(Image.FLIP_LEFT_RIGHT), (w, 0))
         while k < down:
-            out.paste(part.transpose(Image.FLIP_TOP_BOTTOM) if (k // tall) % 2 == 0 else part, (0, up + h + k))
+            nth = k // tall                                          # each time a little plainer and from another place along it: the same tufts over each other were seen as rings
+            row = Image.blend(ImageChops.offset(do, round(0.37 * nth * w), 0).crop((0, 0, w, tall)), ek_rang, min(0.75, 0.3 * nth))
+            out.paste(row.transpose(Image.FLIP_TOP_BOTTOM) if nth % 2 == 0 else row, (0, up + h + k))
             k += tall
     return out
 

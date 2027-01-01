@@ -4,7 +4,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from bie.brain import manch, soch_film, vastu, zameen
+from bie.brain import manch, naap_aankh, soch_film, vastu, zameen
 
 MODEL = {"schema": "bie.gati/1", "heading": ["9.9"], "ikai": {"x": "m", "t": "s", "v": "m/s", "a": "m/s²"}, "had": "",
          "cheezein": {"gend": {"naam": "Tower se phenki ball", "chhota": "ball"}, "gaadi": {"naam": "Laal car", "chhota": "gaadi"}, "patra": {"naam": "Ek khayaali cheez"}},
@@ -123,6 +123,51 @@ class InItsPlace(unittest.TestCase):
         def on(kahan):
             return vastu.things({"cheezein": [dict(KHADI, x=40, y=47), dot("jaate hue", -16, 1), dot("aate hue", -8, kahan)], "tasveer": "neela"})
         self.assertEqual([bool(vastu.kiska_naam(on(k), "aate hue")) for k in (1, 2)], [False, True])            # at its right, and at its left, where the other dot is
+
+    # what the first Physics film showed on the screen (film 2.4 g, 1 January 2027; NIYAM TG-202 to TG-204)
+    def test_how_high_the_roof_is_stands_on_the_building(self):
+        """"Baayi taraf 25 m ka nishaan hai: chhat ki height" drew its bar at the right of the scale, and the building stood at the left with nothing on it."""
+        bar = lambda naam, lambai, **m: {"naam": naam, "card": "naap.patti", "par": "Oonchai", "maan": {"shuru": 0, "lambai": lambai, "hat_x": -0.5, **m}}
+        got = {x["naam"]: x["maan"] for x in zameen.lagao({"cheezein": [KHADI, GEND, bar("Chhat", 30), bar("Aadha", 15), bar("Khisaka", 30, hat_x=20), bar("Upar se", 30, shuru=5)]}, KISKA, MODEL)["cheezein"]}
+        per = 35 / 40
+        edge = float(got["Oonchai ki jagah"]["src"].split(":")[2]) * per                # the building's right edge, left of the line
+        self.assertTrue(-edge - 0.8 * 30 * per < got["Chhat"]["hat_x"] < -edge, got["Chhat"])
+        self.assertEqual([got[k]["hat_x"] for k in ("Aadha", "Khisaka", "Upar se")], [-0.5, 20, -0.5])      # another height, one that has its own seat, one that does not begin at the ground
+        flat = zameen.lagao({"cheezein": [KHADI, bar("Chhat", 30)]}, KISKA, MODEL)["cheezein"]
+        self.assertEqual(flat[1]["maan"]["hat_x"], -0.5)                                # no building there
+
+    def test_the_ground_itself_is_lit_when_the_ground_is_spoken_of(self):
+        spec = zameen.lagao({"cheezein": [KHADI, GEND]}, KISKA, MODEL)
+        lit = lambda word: {"badlo": "Oonchai", "maan": {"roshan": 1}, "shabd": word}
+        pal = lambda cheez, dikhe: {"shabd": "neeche", "cheez": cheez, "kriya": "chamakna", "dikhe": dikhe}
+        rows = [{"n": 1, "pal": [pal("Oonchai", "zameen ki lakeer chamke")]}, {"n": 2, "pal": [pal("Oonchai", "zameen se upar ki line chamke")]}, {"n": 3, "pal": [pal("Khula maidan", "chamke")]}]
+        lines = {str(k): [lit("neeche")] for k in (1, 2, 3)}
+        zameen.roshni(lines, rows, spec)
+        self.assertEqual(lines["1"], [{"badlo": "Oonchai ki jagah", "maan": {"roshan": 1}, "shabd": "neeche"}])
+        self.assertEqual([(e["badlo"], e["maan"]["roshan"]) for e in lines["2"]], [("Oonchai ki jagah", 0), ("Oonchai", 1)])      # the next line lets it go; what rises from the ground is the scale
+        self.assertEqual(lines["3"][0]["badlo"], "Oonchai ki jagah")
+        bare = {"1": [lit("neeche")]}
+        zameen.roshni(bare, rows[:1], {"cheezein": [KHADI, GEND]})
+        self.assertEqual(bare["1"], [lit("neeche")])                                    # no place there: the scale, as before
+        world = vastu.things({"cheezein": [dict(x, x=40, y=47) if not x.get("par") else x for x in spec["cheezein"]], "tasveer": "neela"})
+        shown = lambda: len([g for g in naap_aankh._marks(world, "Oonchai ki jagah") if g["op"] > 0])
+        before = shown()
+        vastu.change(world, "Oonchai ki jagah", {"roshan": 1})
+        self.assertEqual(shown(), before + 2)
+
+    def test_only_ground_is_carried_on_as_ground(self):
+        """The bushes at the field's far end came again under the foot, turned over, as a dark band behind the subtitles."""
+        from PIL import Image, ImageDraw
+        plate = tower()
+        d = ImageDraw.Draw(plate)
+        d.rectangle([340, round(0.86 * 540), 960, round(0.945 * 540)], fill=(30, 60, 20))      # bushes, down to less than a fourteenth from the picture's foot
+        self.assertAlmostEqual(zameen._zameen_ki_kataar(plate), 540 - round(0.945 * 540), delta=3)
+        long = zameen._aage(plate, 0, 400)
+        under = long.crop((400, 545, 960, 940))
+        self.assertTrue(all(low > ours - 25 and high < ours + 25 for (low, high), ours in zip(under.getextrema(), (120, 100, 80))), under.getextrema())
+        self.assertEqual(long.size, (960, 940))
+        self.assertGreaterEqual(zameen._zameen_ki_kataar(Image.new("RGB", (40, 60), (9, 9, 9))), 20)
+
 
 
 if __name__ == "__main__":

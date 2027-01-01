@@ -63,7 +63,8 @@
   "kh": "KH(0) > 0.5",
   "y": "V(maan)",
   "dono": "ank * (naam_l > 0)",
-  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5) * agar(kh, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)"
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5) * agar(kh, (y <= YL(0) + 0.5) * (y >= YH(0) - 0.5), 1)",
+  "ank_ab": "maan * UL(0)"
  },
  "banao": [
   {
@@ -111,7 +112,7 @@
   },
   {
    "kab": "(andar * (ank)) * (1 - kh)",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "x",
     "-lamba - 1.1"
@@ -174,7 +175,7 @@
   },
   {
    "kab": "andar * ank * kh",
-   "text": "{maan|~4}",
+   "text": "{ank_ab|~4}",
    "at": [
     "lamba + 1.1 + naam_hat",
     "y + 0.8 + dono * 1.3"
