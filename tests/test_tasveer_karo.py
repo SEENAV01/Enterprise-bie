@@ -175,7 +175,72 @@ class TheThingThatIsMeant(unittest.TestCase):
         self.assertIn(mark[0], [u["id"] for u in s[1]["unsketch"]])
 
 
+class HowFast(unittest.TestCase):
+    """"raftaar" (1 January 2027): a stream, or a making, that changes on the word."""
+
+    def test_it_stands_in_the_line_with_its_way_and_its_two_speeds(self):
+        karo = [{"raftaar": "CO₂", "se": "Aasmaan", "tak": "Khet ki mitti", "pehle": 3, "kitne": 0, "shabd": "kam"}]
+        self.assertEqual(jaancho(karo), [])
+        _, s, _ = likha([{"karo": karo}])
+        r = s[0]["raftaar"][0]
+        self.assertEqual((r["what"], r["pehle"], r["kitne"], r["on"], r["points"][0], r["points"][-1]), ("CO2", 3, 0, "kam", [60.0, 8.0], [50.0, 45.0]))
+        self.assertTrue(studio_film._shows_motion({}, s[0]))
+
+    def test_what_is_wrong_in_it_is_said(self):
+        for e, said in (({"raftaar": "Kuan", "se": "Aasmaan", "tak": "Mendh", "pehle": 3, "kitne": 1}, "nothing that BIE draws"), ({"raftaar": "CO₂", "tak": "Mendh", "pehle": 3, "kitne": 1}, "needs se and tak"),
+                        ({"raftaar": "CO₂", "se": "Aasmaan", "tak": "Mendh", "pehle": 2, "kitne": 2}, "two different"), ({"raftaar": "CO₂", "se": "Aasmaan", "tak": "Samundar", "pehle": 3, "kitne": 1}, "'Samundar' is not in the picture")):
+            self.assertTrue(any(said in x for x in jaancho([e])), (e, jaancho([e])))
+
+    def test_two_that_come_to_one_place_from_two_sides_stay_apart(self):
+        _, s, _ = likha([{"karo": [{"chale": "CO₂", "se": "Aasmaan", "tak": "Khet ki mitti", "kitne": 1, "phir": "atke"}, {"chale": "Paani", "se": "Kuan", "tak": "Khet ki mitti", "kitne": 1, "phir": "rahe"}]}])
+        a, b = [m["points"][-1] for m in s[0]["moves"]]
+        self.assertGreater(((a[0] - b[0]) ** 2 + ((a[1] - b[1]) * .5625) ** 2) ** .5, 4.5)
+
+    def test_an_outline_larger_than_the_cut_thing_is_not_its_own(self):
+        for box, want in (([34, 28, 66, 62], True), ([47, 40, 53, 48], False)):
+            world = {**JAGAH["Khet"], "parts": [{"id": "mitti", "name": "Khet ki mitti", "box": box}]}
+            self.assertEqual(bool(tk.ghera_ka(world, "Khet ki mitti")), want)
+
+    def test_an_outline_that_ran_over_three_named_things_is_not_lit(self):
+        """A shut pore was lit as the whole leaf, with its guard cells, its air spaces and the other pores (11.10.4 b line 14)."""
+        at = {"Ched": [50, 45], "Kuan": [45, 40], "Mendh": [55, 50], "Nal": [50, 52], "Khet ki mitti": [50, 45]}
+        for by, name, want in (("grow", "Ched", False), ("sam", "Ched", True), ("grow", "Khet ki mitti", True)):
+            world = {"at": at, "areas": {name: {"poly": GOL, "box": [36, 30, 64, 60], "share": 28.0, "by": by}}}
+            self.assertEqual(bool(tk.ghera_ka(world, name)), want, (by, name))
+
+    def test_a_surface_in_squares(self):
+        _, s, _ = likha([{"karo": [{"chamke": "Khet ki mitti", "khane": 1, "shabd": "Mitti"}]}])
+        self.assertEqual([(x["kind"], x.get("khane")) for x in s[0]["sketch"]], [("area", 1)])
+
+    def test_the_player_sends_fewer_and_then_none(self):
+        """On the page: how many are on their way before the word and after it, and that the sign of nothing more stands at the source."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("no browser here")
+        page = studio_film.html({"shots": [], "kit": studio_film.kit_for([])}, (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
+            (Path(tmp) / "f.html").write_text(page, encoding="utf-8")
+            tab = p.chromium.launch().new_page()
+            tab.goto((Path(tmp) / "f.html").as_uri())
+            seen = tab.evaluate("""() => { if (!wsvg) worldLayers(); const t0 = 1000, n = t => { raftStep(t0 + t * 1000); return RAFT[0].items.filter(g => +g.getAttribute('opacity') > .3).length; };
+                const sum = (a, b) => { let k = 0; for (let t = a; t < b; t += .1) k += n(t); return k; }, one = d => { raftGo([{id: 'r', what: 'drop', colour: 'blue', points: [[20, 20], [60, 40]], at: 4, size: 1, ...d}], t0); return [sum(0, 4), sum(7, 11), n(11) * 0 + (RAFT[0].band ? +RAFT[0].band.getAttribute('opacity') : -1)]; };
+                const out = [one({pehle: 3, kitne: 1}), one({pehle: 3, kitne: 0}), one({pehle: 0, kitne: 2})]; raftGo([], t0); return [...out, RAFT.length]; }""")
+        (a, b, c), (d, e, f), (g, h, _), left = seen
+        self.assertGreater(a, 2.5 * b)
+        self.assertGreater(b, 0)
+        self.assertEqual((c, e, f, g, left), (-1, 0, 1, 0, 0))
+        self.assertGreater(h, 0)
+
+
 class TheDrawnStates(unittest.TestCase):
+    def test_a_state_that_is_no_change_is_there_as_the_shot_begins(self):
+        """11.10.4 b line 6: the plant stood wilted and grew firm at "paudhe par", in a line about the lack of water."""
+        film, _, report = likha([{"karo": [{"haalat": "khet-3", "shabd": "kam", "jhat": 1}]}, {"karo": [{"haalat": "khet-1", "shabd": "kam"}]}])
+        sid = film["shots"][0]["id"]
+        got = tk.haalatein(film, report["haalat"], {}, {sid: "khet-1"}, {"1", "2"})
+        self.assertEqual({k.split("|")[1]: [x[5:-4] for x in v] for k, v in got["lines"].items()}, {"0": ["3"], "1": ["3", "2", "1"]})
+
     STATES = ["khet-1", "khet-2", "khet-3", "khet-4"]
 
     def test_the_picture_goes_there_on_its_word_and_stays_so(self):

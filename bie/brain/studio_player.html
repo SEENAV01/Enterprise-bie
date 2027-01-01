@@ -240,7 +240,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .spk{fill:#fff3c4;filter:drop-shadow(0 0 .5px #ffd75a);animation:spk 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 .bst{opacity:0;animation:bst .5s ease-out 3 both}@keyframes bst{0%{opacity:0}30%{opacity:1}100%{opacity:0}}.vtx{font-family:BIEChinh,Figtree,system-ui,sans-serif;font-weight:700;paint-order:stroke;stroke-width:.35px;stroke-linejoin:round;font-variant-numeric:tabular-nums}.skt{font-size:2.1px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(5,14,18,.92);stroke-width:.5px;stroke-linejoin:round}
-.skt.thought{fill:#7a4c14;stroke:rgba(255,248,230,.85)}.sk.soch{stroke:#c9d4e6;stroke-width:.3}.skfill.soch{fill:rgba(241,245,251,.96)}.skt.soch{fill:#27364a;stroke:none;font-style:italic}.skt.syahi{fill:#0f2530;stroke:rgba(255,255,255,.92)}.sk.syahi{stroke:#0f2530}.skfill{fill:rgba(240,220,180,.12)}.skdraw{animation:skd 1.2s ease-out both}
+.skt.thought{fill:#7a4c14;stroke:rgba(255,248,230,.85)}.sk.soch{stroke:#c9d4e6;stroke-width:.3}.skfill.soch{fill:rgba(241,245,251,.96)}.skt.soch{fill:#27364a;stroke:none;font-style:italic}.skt.syahi{fill:#0f2530;stroke:rgba(255,255,255,.92)}.sk.syahi{stroke:#0f2530}.skfill{fill:rgba(240,220,180,.12)}.skdraw{animation:skd 1.2s ease-out both}.ghost .skg,.ghost .skg *{animation:none!important}
 @keyframes skd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 canvas.deep,canvas.clipc,canvas.mstage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .part.p-ball{filter:drop-shadow(0 .55vw .35vw rgba(0,0,0,.45))}
@@ -552,7 +552,8 @@ let actors=[];      // live animations of the current shot: {kind, ...}
 let DHER=[];
 function dherGo(list,now){const ids=new Set((list||[]).map(d=>d.id+'/'+d.spots.length));DHER=DHER.filter(h=>{if(ids.has(h.key))return true;h.g.remove();return false;});
   for(const d of list||[]){const key=d.id+'/'+d.spots.length;let h=DHER.find(x=>x.key===key);if(!h){h={key,g:sv('g',{class:'dher'},wsvg)};h.items=d.spots.map(()=>{const o=sv('g',{opacity:0},h.g);floored(sprite(d.what,d.colour,o,0),d.what,d.size);return o;});if(d.spots.length>3)h.items.slice(1).forEach(o=>o.querySelectorAll('.mtag').forEach(q=>q.remove()));      // (of many alike one says what they are)
-      h.star=sv('path',{d:'M0 -1.5L.34 -.34L1.5 0L.34 .34L0 1.5L-.34 .34L-1.5 0L-.34 -.34Z',fill:'#fff3b0',stroke:'#ffb638','stroke-width':.12,opacity:0},h.g);DHER.push(h);}h.off=h.ph||0;h.d=d;h.born=now;}dherStep(now);}
+      if(d.chamak&&d.what==='dot')h.items.forEach(o=>{o.pehla=o.firstChild;if(!o.pehla)return;o.doosra=sv('g',{},o);o.doosra.style.opacity=0;floored(sprite(d.what,d.colour==='blue'?'gold':'blue',o.doosra,0),d.what,d.size);o.querySelectorAll('.mtag').forEach(q=>q.remove());});
+      h.stars=[0,1,2].map(()=>sv('path',{d:'M0 -1.5L.34 -.34L1.5 0L.34 .34L0 1.5L-.34 .34L-1.5 0L-.34 -.34Z',fill:'#fff3b0',stroke:'#ffb638','stroke-width':.12,opacity:0},h.g));DHER.push(h);}h.off=h.ph||0;h.roff=h.rph||0;h.d=d;h.born=now;}dherStep(now);}
 // what divides: each new one comes out of one that stood there before it, and all of one generation at once (1, 2, 4, 8)
 function dherPeedhi(i,n){let k=0;while(n*2<=i){n*=2;k++;}return k;}
 function dherMaa(i,n){while(n*2<=i)n*=2;return (i-n)%n;}
@@ -561,9 +562,27 @@ function dherStep(now){for(const h of DHER){const d=h.d,t=Math.max(0,(now-h.born
   h.items.forEach((g,i)=>{const was=i<d.pehle,is=i<d.kitne,start=at+(was&&!is?d.pehle-1-i:is&&!was?(d.phoote?dherPeedhi(i,d.pehle)*1.05/gap:i-d.pehle):0)*gap,u=ease(Math.max(0,Math.min(1,(t-start)/.95)));let [x,y]=d.spots[i],a=was?1:0;
     if(was&&!is){a=1-Math.max(0,u-.45)/.55;const q=d.jaaye||[x,y-9];x+=(q[0]-x)*u;y+=(q[1]-y)*u;}else if(is&&!was){a=Math.min(1,u*(d.phoote?6:2.2));const q=d.phoote?d.spots[dherMaa(i,d.pehle)]:d.aaye||[x,y-7];x=q[0]+(x-q[0])*u;y=q[1]+(y-q[1])*u;}
     const k=reduced?0:Math.min(1,.12+.36*speed);x+=k*(Math.sin(ph*2.1+i*2.4)+.5*Math.sin(ph*3.7+i*1.3));y+=k*1.3*(Math.cos(ph*1.8+i*1.9)+.5*Math.sin(ph*3.1+i*.7));
-    g.setAttribute('transform',`translate(${x.toFixed(2)} ${(y*.5625).toFixed(2)})`);g.setAttribute('opacity',a.toFixed(2));if(a>.6)pts.push([x,y*.5625]);});
-  if(d.chamak&&pts.length>1&&speed>.05){const n=Math.floor(ph/1.1),f=ph/1.1-n,i=(n*7)%pts.length,j=(i+1+(n*3)%(pts.length-1))%pts.length,s=Math.sin(Math.PI*Math.min(1,f/.5));
-    h.star.setAttribute('transform',`translate(${((pts[i][0]+pts[j][0])/2).toFixed(2)} ${((pts[i][1]+pts[j][1])/2).toFixed(2)}) scale(${(.4+1.1*Math.max(0,s)).toFixed(2)})`);h.star.setAttribute('opacity',(f<.5?Math.max(0,s):0).toFixed(2));}else h.star.setAttribute('opacity',0);}}
+    g.setAttribute('transform',`translate(${x.toFixed(2)} ${(y*.5625).toFixed(2)})`);g.setAttribute('opacity',a.toFixed(2));if(a>.6)pts.push([x,y*.5625,i]);});
+  // where they react, two at a time come together, a flash, and both go on as something else (their other colour): yellow balls with sparks between them did not say that anything becomes another thing (11.10.4 b lines 34 to 36)
+  if(d.chamak&&pts.length>1){const r=h.rph=h.roff+ph-h.off-t*.35,m=pts.length,pair=k=>{const i=(k*7)%m;return [i,(i+1+(k*3)%(m-1))%m];},turn=Array(m).fill(0);
+    h.stars.forEach((star,l)=>{const v=r/1.6+l*.37+.3,n=Math.floor(v),f=v-n,s=Math.sin(Math.PI*Math.min(1,f/.7));for(let k=0;k<n+(f>.35?1:0);k++)pair(k*3+l).forEach(i=>turn[i]++);
+      const [i,j]=pair(n*3+l),[a,b]=[pts[i],pts[j]],c=[(a[0]+b[0])/2,(a[1]+b[1])/2],D=Math.hypot(a[0]-b[0],a[1]-b[1])||1,q=Math.max(0,s)*Math.max(0,1-3/D);[a,b].forEach(p=>{p[0]+=(c[0]-p[0])*q;p[1]+=(c[1]-p[1])*q;});
+      const z=Math.max(0,1-Math.abs(f-.35)/.16);star.setAttribute('transform',`translate(${c[0].toFixed(2)} ${c[1].toFixed(2)}) scale(${(.6+1.7*z).toFixed(2)})`);star.setAttribute('opacity',z.toFixed(2));});
+    pts.forEach((p,k)=>{const g=h.items[p[2]];g.setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`);if(g.doosra){g.pehla.style.opacity=turn[k]%2?0:1;g.doosra.style.opacity=turn[k]%2?1:0;}});}
+  else h.stars.forEach(q=>q.setAttribute('opacity',0));}}
+// How fast a thing comes, goes or is made (bie/brain/tasveer_karo.py, "raftaar"; 1 January 2027): one after another they go their way, so many a second as the number says, and on the word the number changes: a stream thins to one now and then, or stops, and a sign
+// at its source says that nothing more comes. When each set out is worked out once from the two numbers, so any moment of the line can be shown.
+let RAFT=[];
+const TEZ=r=>[0,.5,1.15,2.1][Math.max(0,Math.min(3,Math.round(r)))]||0;
+function raftGo(list,now){RAFT.forEach(h=>h.g.remove());RAFT=(list||[]).map(d=>{const g=sv('g',{class:'raft'},wsvg),path=spline(d.points||[]),T=Math.max(1,Math.min(2.4,(path.total||20)*.055)),h={d,g,path,T,born:now,te:[]},at=d.at||0;
+  const k=Math.min(1,(path.total||20)/T/(1.15*(d.chaudi||3))/TEZ(3));let n=.999,a=k*TEZ(d.pehle),b=k*TEZ(d.kitne);for(let t=-T;t<45;t+=.04){n+=.04*(a+(b-a)*Math.max(0,Math.min(1,(t-at)/.9)));if(n>=1){n-=1;h.te.push(t);}}
+  h.items=Array.from({length:Math.ceil(T*2.1)+3},(_,i)=>{const o=sv('g',{opacity:0},g);floored(sprite(d.what,d.colour,o,0),d.what,d.size);if(i)o.querySelectorAll('.mtag').forEach(q=>q.remove());return o;});
+  if(!d.kitne){const [x,y]=path.at(0);h.band=sv('g',{opacity:0,transform:`translate(${x.toFixed(2)} ${y.toFixed(2)})`},g);sv('circle',{r:2.3,fill:'rgba(255,255,255,.85)',stroke:'#e2402c','stroke-width':.62},h.band);sv('path',{d:'M-1.6 -1.6L1.6 1.6',stroke:'#e2402c','stroke-width':.62,'stroke-linecap':'round'},h.band);}
+  return h;});raftStep(now);}
+function raftStep(now){for(const h of RAFT){const t=Math.max(0,(now-h.born)/1000),d=h.d,w=reduced?0:1,n=h.items.length,T=h.T*(d.laute?1.7:1);h.items.forEach(g=>g.setAttribute('opacity',0));
+  h.te.forEach((e,i)=>{const u=(t-e)/T;if(u<0||u>=1)return;const s=d.laute?(u<.56?u/.56:1-(u-.56)/.44*.75):u,[x,y]=h.path.at(d.laute?s*.96:s),g=h.items[i%n];
+    g.setAttribute('transform',`translate(${(x+w*.35*Math.sin(t*2.3+i*1.7)).toFixed(2)} ${(y+w*.3*Math.cos(t*1.9+i*2.3)).toFixed(2)})`);g.setAttribute('opacity',Math.max(0,Math.min(1,u*7,(1-u)*5)).toFixed(2));});
+  if(h.band)h.band.setAttribute('opacity',Math.max(0,Math.min(1,(t-(d.at||0)-1)/.35)).toFixed(2));}}
 // A flame on what burns (bie/brain/tasveer_karo.py, "lau"): it flickers by the line's own clock, grows small, goes out on its word and smokes, or is lit again. The thing is painted without it.
 let LAU=[];
 function lauGo(list,now){LAU.forEach(h=>h.g.remove());if((list||[]).length&&!document.getElementById('lau-chamak')){const q=sv('radialGradient',{id:'lau-chamak'},sv('defs',{},wsvg));[[0,'#ffd98a',.75],[.45,'#ffb347',.28],[1,'#ff9a2a',0]].forEach(([o,c,a])=>sv('stop',{offset:o,'stop-color':c,'stop-opacity':a},q));
@@ -1188,7 +1207,7 @@ function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.no
 // not there at all, while words and marks went on. Two looks and one MP4 of job ph35-a were lost so, and older ones before it. What failed is kept in BIEGalti, for the look to report; and a loop
 // that has not turned for a while though the film plays is started again.
 const GALTI=window.BIEGalti=[];let agla=0,nabz=performance.now();const galti=(e,f)=>{const s=(f?f+': ':'')+String(e&&e.message||e).slice(0,160)+' '+String(e&&e.stack||'').split('\n').slice(1,2).join('').trim().slice(0,120);if(GALTI.length<12&&!GALTI.includes(s))GALTI.push(s);};
-const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,dherStep,jeevStep,lauStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
+const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,dherStep,raftStep,jeevStep,lauStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
 function tick(now){nabz=performance.now();for(const f of KADAM)try{f(now);}catch(e){galti(e,f.name);}aglaTick();}
 setInterval(()=>{if(!playing||performance.now()-nabz<1500)return;galti('the loop stood still and was started again');try{cancelAnimationFrame(agla);}catch(e){}nabz=performance.now();agla=requestAnimationFrame(tick);},700);
 function actorsStep(now){
@@ -1970,7 +1989,7 @@ function thingsStep(now){if(!TH||!wsvg)return;const done={};
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,Object.assign({},up?up.on:null,it.fn),(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
     if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);const phir=it.phir==null?1:Math.min(1,(now-it.phir)/380);it.g.style.opacity=(it.now.dikhe==null?1:it.now.dikhe)*phir;if(phir>=1)it.phir=null;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
-function clearShot(){clip=null;MS=null;TH=null;actors=[];DHER=[];JEEV=[];LAU=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function clearShot(){clip=null;MS=null;TH=null;actors=[];DHER=[];RAFT=[];JEEV=[];LAU=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl,#stage>.side').forEach(e=>e.remove());blockGone();
@@ -2161,7 +2180,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // what the line names lights in the picture's drawing and in the book figure's panel (N5)
   const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dherGo(t.dher,now);jeevGo(t.jeev,now);lauGo(t.lau,now);dreamLine(t,now);tallLine(t,k);
+  dherGo(t.dher,now);raftGo(t.raftaar,now);jeevGo(t.jeev,now);lauGo(t.lau,now);dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
 function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my!==token)return;if(t.socho&&playing)sochoAsk(t.socho,()=>{if(my===token)next();});else next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}
@@ -2287,13 +2306,19 @@ function ringPath(P){const n=P.length,f=v=>v.toFixed(2);if(n<4)return'M'+P.map(q
   for(let i=0;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j];
     d+=` C${f(a[0]+T[i][0]/3)} ${f(a[1]+T[i][1]/3)} ${f(b[0]-T[j][0]/3)} ${f(b[1]-T[j][1]/3)} ${f(b[0])} ${f(b[1])}`;}
   return d+'Z';}
+// a surface laid out in little squares that come one after the other: how much room a leaf, a field or a face of a box takes is seen as so many of them
+let khaneN=0;
+function khaneBhar(P,g){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.max(1.1,Math.min(3,Math.sqrt((x1-x0)*(y1-y0)/70))),id='khane'+(++khaneN),defs=wsvg.querySelector('defs')||sv('defs',{},wsvg);
+  sv('path',{d:P.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join('')+'Z'},sv('clipPath',{id},defs));const h=sv('g',{'clip-path':'url(#'+id+')'},g),sq=[];
+  for(let y=y0;y<y1;y+=k)for(let x=x0;x<x1;x+=k)sq.push([x,y]);sq.forEach(([x,y],i)=>{const r=sv('rect',{x:x.toFixed(2),y:y.toFixed(2),width:(k-.14).toFixed(2),height:(k-.14).toFixed(2),fill:'rgba(255,214,84,.62)',stroke:'rgba(120,76,0,.55)','stroke-width':.07},h);
+    if(!reduced)r.animate([{opacity:0},{opacity:1}],{duration:220,delay:1500*i/sq.length,fill:'backwards'});});}
 // a piece of a chain of "=" that stands there unseen till its word is said (chhaya_film.barabar_tukde)
 function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.khole){const o=host.querySelector('g.skg[data-id="'+CSS.escape(it.khole)+'"]');if(o)o.querySelectorAll('[data-k="'+it.k+'"]').forEach(e=>{e.style.opacity=1;});return;}let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');g.dataset.kind=String(it.kind||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)
-  if(it.kind==='area'&&P.length>2){sv('path',{d:ringPath(P),class:'skarea'+(st==='chalk'?' edge':''),pathLength:100},g);return;}
+  if(it.kind==='area'&&P.length>2){if(it.khane)khaneBhar(P,g);sv('path',{d:ringPath(P),class:'skarea'+(st==='chalk'||it.khane?' edge':''),pathLength:100},g);return;}
   if(it.kind==='icon'){const m=(AL.icons||{})[it.icon];if(!m)return;const s=+it.size||5,[x,y]=P[0],ig=sv('g',{class:'skicon',
       transform:`translate(${(x-s/2).toFixed(2)} ${(y-s/2).toFixed(2)}) scale(${(s/24).toFixed(4)})`},g);
     // the place stays on the outer group and the pop runs on an inner one: a CSS transform replaces an SVG transform
@@ -2318,7 +2343,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
     const a=Math.atan2(P[2][1]-C[1],P[2][0]-C[0]),r=1.8,e=P[2];
     skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}
   else if(it.kind==='arrow'&&it.mota){const q=P[P.length-1],o=P[P.length-2],a=Math.atan2(q[1]-o[1],q[0]-o[0]),w=.34*it.mota,hd=1.1+.75*it.mota,b=[q[0]-Math.cos(a)*hd*.8,q[1]-Math.sin(a)*hd*.8];      // how much goes that way is how thick it is
-    skPath(L([...P.slice(0,-1),b]),st,g,false).style.strokeWidth=w.toFixed(2);const e=sv('path',{d:`M${q[0].toFixed(2)} ${q[1].toFixed(2)} L${(q[0]+Math.cos(a+2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a+2.62)*hd).toFixed(2)} L${(q[0]+Math.cos(a-2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a-2.62)*hd).toFixed(2)}Z`,fill:SKCOL[st]||'#fff','stroke-linejoin':'round'},g);skPop(e);}
+    skPath(L([...P.slice(0,-1),b]),st,g,false).style.strokeWidth=w.toFixed(2);const e=sv('path',{d:`M${q[0].toFixed(2)} ${q[1].toFixed(2)} L${(q[0]+Math.cos(a+2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a+2.62)*hd).toFixed(2)} L${(q[0]+Math.cos(a-2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a-2.62)*hd).toFixed(2)}Z`,fill:SKCOL[st]||'#fff','stroke-linejoin':'round'},g);e.animate([{opacity:0},{opacity:1}],{duration:250,delay:reduced?0:950,fill:'backwards'});}
   else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g,hand);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
       skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);};
     head(P[P.length-1],P[P.length-2]||P[0]);if(it.kind==='measure'){head(P[0],P[1]);const tk=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
@@ -2374,7 +2399,7 @@ function unsketchDo(it){if(!wsvg)return;const sel='g.skg[data-id="'+CSS.escape(S
   dreamEvent('glass');const crack=sv('path',{d:`M${b.x} ${cy} L${cx-R*.15} ${cy-b.height*.2} L${cx} ${cy+b.height*.15} L${cx+R*.18} ${cy-b.height*.25} L${b.x+b.width} ${cy+b.height*.1}`,class:'sk red'},wsvg);
   setTimeout(()=>{crack.remove();for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+.3,a1=(i+1)/n*Math.PI*2+.3,id='shard'+(++shardN),cp=sv('clipPath',{id},defs);
       sv('path',{d:`M${cx} ${cy} L${cx+Math.cos(a0)*R} ${cy+Math.sin(a0)*R} L${cx+Math.cos(a1)*R} ${cy+Math.sin(a1)*R}Z`},cp);
-      const c=g.cloneNode(true);c.removeAttribute('data-id');c.setAttribute('clip-path','url(#'+id+')');wsvg.appendChild(c);const am=(a0+a1)/2,dx=Math.cos(am)*6,dy=Math.sin(am)*4+9;
+      const c=g.cloneNode(true);c.removeAttribute('data-id');c.setAttribute('clip-path','url(#'+id+')');c.style.opacity=0;wsvg.appendChild(c);const am=(a0+a1)/2,dx=Math.cos(am)*6,dy=Math.sin(am)*4+9;
       c.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${(i%2?1:-1)*(10+i*4)}deg)`,opacity:0}],
         {duration:1100,easing:'cubic-bezier(.4,0,.8,.6)',fill:'forwards'}).onfinish=()=>c.remove();}
     g.remove();},380);}

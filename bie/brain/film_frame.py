@@ -231,6 +231,8 @@ def line_things(t: dict, layers: list) -> list:
         out += [near(o.get("to") or [], *molecule_size(o.get("what"))) for o in r.get("outputs") or []]
     for a in t.get("arrows") or []:
         out += [near(q) for q in a.get("points") or []]
+    for m in t.get("raftaar") or []:               # what comes or goes at a rate: its whole way
+        out += [near(q, *molecule_size(m.get("what"))) for q in m.get("points") or []]
     for d in t.get("dher") or []:                  # what is counted or heaped in this line: three drops put in the free corner were cut by a lean to the plant beside them (11.10.4 b, line 6, 1 January 2027)
         wide, high = heap_size(d, len(d.get("spots") or []))
         out += [near(q, wide / 2, high / 2) for q in d.get("spots") or []]

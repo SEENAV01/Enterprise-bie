@@ -73,6 +73,20 @@ class TheList(unittest.TestCase):
         self.assertFalse(got["Jhilli"]["people"])                                   # nobody stands among molecules
         self.assertIn("BIE draws itself, never painted: ", cs.poochho(got, [], "Dukaan", "/w"))
 
+    def test_no_gauge_is_painted_and_nothing_that_the_eye_cannot_see_there(self):
+        """11.10.4 b (1 January 2027): a white dial whose needle could not move stood beside BIE's own gauge, and a round window with enzymes hung in a photograph of a flower pot."""
+        rows = [("Gamla", ["Enzymes", "Patti"], "ghoomna", ""), ("Gamla", ["Paani ka meter"], "bharna-khaali", ""), ("Cell", ["Enzymes"], "dikhna", "")]
+        pot = form("f5", rows, {"Cell": "koshika"})
+        pot["vastu_kosh"] = [{"naam": "Enzymes", "scale": "koshika", "asli_shakal": "orange proteins"}, {"naam": "Patti", "scale": "roz", "asli_shakal": "a leaf"}, {"naam": "Paani ka meter", "scale": "roz", "asli_shakal": "a dial"}]
+        got = cs.maang({"f5": (pot, [{"roman": "Patti ke enzymes dheeme."}, {"roman": "Paani ka meter neeche."}, {"roman": "Cell mein enzymes."}])})
+        self.assertFalse({"Enzymes", "Paani ka meter"} & {*got["Gamla"]["names"], *got["Gamla"]["parts"]})
+        self.assertNotIn("Enzymes", got["Cell"]["apna"])
+        want_ = {"Gamla": {**got["Gamla"], "names": ["Patti"], "parts": []}}
+        ask = lambda more: cs.parkho({"pictures": [{"world": "Gamla", "prompt": "Photoreal photograph, 16:9, a clay pot on a window sill in soft light, its leaves hanging, one leaf on the right at 70 % across and 40 % down. " + more, "kahan": {"Patti": "one leaf, 70 % across, 40 % down"}, "bie_ke": []}]}, want_)[1]
+        self.assertEqual(ask("No text, labels, gauges or insets. A detective's brass magnifier and a stopwatch with a white dial lie beside it."), [])
+        for more in ("In the upper left a round clean cutaway magnification disc shows a cell.", "In the corner stands a round white dial meter.", "An inset shows the cell."):
+            self.assertTrue(any("one place in one view" in x for x in ask(more)), more)
+
     def test_a_thing_with_a_world_of_its_own_is_painted_where_it_stands_too(self):
         # 11.2 (1 January 2027): "Bell jar" was a close look of its own, and so the bell jars on Ingenhousz's table were "another world" and not in the order for it
         rows = [("Ghada", ["Paani"], "aana-jaana", "muh → tala"), ("Rasoi", ["Ghada", "Paani"], "aana-jaana", "mez → khidki"), ("Khet", ["Paani"], "aana-jaana", "nehar → mitti")]

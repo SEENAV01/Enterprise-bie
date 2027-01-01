@@ -133,6 +133,62 @@ class HowMany(unittest.TestCase):
         self.assertEqual([(got[n][0].get("rahe"), got[n][0]["pehle"]) for n in "124"], [(2, 0), (None, 2), (None, 0)])
 
 
+class HowFastAndHowMuch(unittest.TestCase):
+    """What the silent viewer could not tell in 11.10.4 b's first two films: that a thing comes less, or stops; that one acts much and another little; how much room a surface takes."""
+
+    def one(self, text, *p, **own):
+        got, all_ = likho([(text, own, *p)])
+        return got.get("1") or [], all_
+
+    def test_a_stream_thins_stops_or_grows_on_the_word(self):
+        e, _ = self.one("O₂ ka aana kam ho gaya", pal("kam", "O₂", "aana-jaana", "O₂ ki dhaar patli ho", se="bahar ki gali", tak="kamre ke andar"))
+        self.assertEqual(e, [{"raftaar": "O₂", "se": "bahar ki gali", "tak": "kamre ke andar", "pehle": 3, "kitne": 1}])
+        e, _ = self.one("O₂ ka aana ruk gaya", pal("ruk", "O₂", "aana-jaana", "O₂ ki dhaar patli ho kar ruke", se="bahar ki gali", tak="kamre ke andar"))
+        self.assertEqual((e[0]["pehle"], e[0]["kitne"]), (3, 0))
+        e, _ = self.one("O₂ ka aana badh gaya", pal("badh", "O₂", "aana-jaana", "O₂ ki dhaar moti ho", se="bahar ki gali", tak="kamre ke andar"))
+        self.assertEqual((e[0]["pehle"], e[0]["kitne"]), (1, 3))
+
+    def test_what_is_made_less_comes_out_of_where_it_is_made(self):
+        e, got = self.one("Kursi se O₂ banna ruk gaya", pal("ruk", "O₂", "aana-jaana", "O₂ banna ruke", tak="Kursi"))
+        self.assertEqual((e[0]["raftaar"], e[0]["se"], e[0]["kitne"]), ("O₂", "Kursi", 0))
+        self.assertIn(e[0]["tak"], got["jagah"][KAMRA])                                  # and goes to where there is room
+
+    def test_what_does_not_stop_is_not_shown_to_stop(self):
+        """11.5 c line 25 and 11.2 b line 25: "bina ruke" stopped the rays at the glass."""
+        for dikhe in ("kiranein khidki ke paar bina ruke andar", "kiranein andar jaayein, kahin na rukein", "kiranein andar, ruke nahi"):
+            e, _ = self.one("Roshni andar aati hai", pal("Roshni", "Roshni", "aana-jaana", dikhe, se="bahar ki gali", tak="kamre ke andar"))
+            self.assertEqual(e[0]["phir"], "rahe", dikhe)
+        e, _ = self.one("O₂ hawa mein laut jaati hai", pal("laut", "O₂", "aana-jaana", "kamre se O₂ wapas gali mein", se="kamre ke andar", tak="bahar ki gali"))
+        self.assertEqual(e[0]["phir"], "rahe")                                            # it goes back to where it is told, and is not turned away there
+
+    def test_a_gas_at_a_shut_door_is_never_one_molecule(self):
+        e, _ = self.one("O₂ band khidki se lautti hai", pal("lautti", "O₂", "aana-jaana", "O₂ khidki se takra kar laute", se="bahar ki gali", tak="Khidki"))
+        self.assertEqual((e[0]["kitne"], e[0]["phir"]), (3, "laute"))
+
+    def test_much_and_little_are_a_thick_and_a_thin_arrow_from_one_place(self):
+        e, got = self.one("Dhoop ka asar zyada khidki par, kursi par kam", pal("khidki", "Khidki", "chamakna", "khidki ki taraf mota teer chamke"), pal("kursi", "Kursi", "bas dikhana", "kursi ki taraf patla teer"))
+        self.assertEqual(e[0], {"likho": "Dhoop", "par": pal_karo.ASAR_NAAM})                  # whose effect it is, once
+        self.assertEqual([(x["teer"], x["mota"], x["likho"]) for x in e[1:]], [([pal_karo.ASAR, "Khidki"], 3, "zyada asar"), ([pal_karo.ASAR, "Kursi"], 1, "kam asar")])
+        e, got = self.one("Dhoop ka asar zyada khidki par, seedhe saans par kam", pal("khidki", "Khidki", "chamakna", "khidki ki taraf mota teer chamke"), pal("seedhe", "O₂", "bas dikhana", "kone mein O₂, uski taraf patla teer"))
+        at = got["jagah"][KAMRA]
+        self.assertEqual(at["O₂ ki jagah"]["at"][0], at[pal_karo.ASAR]["at"][0])          # what stands in the corner is over it: no arrow crosses the picture
+
+    def test_a_surface_is_laid_out_in_squares_and_a_needle_says_that_it_grows_less(self):
+        e, _ = self.one("Parde ki sateh itni jagah gherti hai", pal("jagah", "Parda", "naapna", "parde ki sateh par ghera, andar rang"))
+        self.assertEqual(e, [{"chamke": "Parda", "khane": 1}])
+        e, _ = self.one("Parda simta, surface area ghata", pal("surface area", "Parda", "naapna", "khuli sateh ka naap chhota"))
+        self.assertEqual((e[0]["khane"], e[1]["paimana"], e[1]["pehle"] > e[1]["kitne"]), (1, "surface area", True))
+
+    def test_some_of_the_light_falls_on_it_and_the_rest_goes_by(self):
+        e, got = self.one("Parda kam roshni pakadta hai", pal("Parda", "Parda", "chamakna", "parda chamke"), pal("roshni", "Roshni", "aana-jaana", "kiranein sirf us hisse par, baaki seedhe farsh par", tak="farsh", se="suraj (upar)"))
+        rays = [x for x in e if x.get("chale") == "Roshni"]
+        self.assertEqual(sorted((x["tak"].split(" (")[0], x["kitne"]) for x in rays), [("Parda", 2), ("farsh", 4)])
+
+    def test_a_state_that_no_moment_changes_stands_from_the_first(self):
+        _, all_ = likho([("Khidki se O₂ aati hai", {}, pal("O₂", "Khidki", "chamakna", "khidki chamke")), ("Ab khidki band", {}, pal("band", "Khidki", "khulna-band", "khidki band"))], {1: ["kamra-2"], 2: ["kamra-2"]})
+        self.assertEqual([all_["lines"][n][0].get("jhat") for n in "12"], [1, None])
+
+
 class WhatIsSaidOfIt(unittest.TestCase):
     def test_words_marks_and_a_thing_without_a_place(self):
         got, all_ = likho([("Yeh khidki hai, kamre ki naak", {}, pal("khidki", "Khidki", "chamakna", "khidki chamke, label: khidki = naak")),
@@ -155,7 +211,7 @@ class WhatIsSaidOfIt(unittest.TestCase):
     def test_two_words_at_one_place_do_not_lie_on_each_other(self):
         got, all_ = likho([("Khidki, yaani naak, hawa deti hai", {}, pal("Khidki", "Khidki", "dikhna", "label: khidki"), pal("naak", "Khidki", "dikhna", "label: khidki = naak")),
                            ("Khidki bhi, darwaza bhi", {}, pal("Khidki", "Khidki", "dikhna", "label: pehla raasta"), pal("darwaza", "Khidki", "dikhna", "label: doosra raasta"))])
-        self.assertEqual(got["1"], [{"likho": "khidki = naak", "par": "Khidki"}])
+        self.assertEqual(got["1"], [{"likho": "khidki", "par": "Khidki", "hate": "naak"}, {"likho": "khidki = naak", "par": "Khidki"}])      # the first is there on its own word, and goes as the second comes
         self.assertEqual([e["par"] for e in got["2"]], ["Khidki", "Khidki ke neeche"])
 
 

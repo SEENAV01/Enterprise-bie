@@ -8,7 +8,10 @@ So each world of which a line says that it opens, droops, fills or empties gets 
 then finds which state stands on each of its lines, and on which the picture goes from one to another (``flips``). No subject is known here."""
 from __future__ import annotations
 
+import functools
+import json
 import re
+from pathlib import Path
 
 from .chhaya_film import APNI, measuring, norm
 
@@ -107,6 +110,20 @@ def parkho(got, want: dict) -> tuple:
         out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
     bad += [f"{w}: nothing is said of it" for w in want if w not in out and not any(b.startswith(f"{w}: ") for b in bad)]
     return out, bad
+
+
+@functools.lru_cache(maxsize=1)
+def sach() -> tuple:
+    return tuple(json.loads((Path(__file__).resolve().parent / "haalat_sach.json").read_text(encoding="utf-8"))["rows"])
+
+
+def sach_ke_saath(hai: str, hukm: str = "") -> str:
+    """A state's order with what is true of the thing in that state (``haalat_sach.json``), once. ``hukm``: the order of the first picture, which says what is in it. A wilted leaf's cell was drawn with its contents shrunk away from a wall that stood as before (11.10.4 b, line 29): so it
+    is in a strong solution, and not in a leaf that dries."""
+    for row in sach():
+        if row["sach"] not in hai and re.search(rf"(?i){row['cheez']}", f"{hukm} {hai}") and re.search(rf"(?i){row['haalat']}", hai) and not re.search(rf"(?i){row['nahi']}", f"{hukm} {hai}"):
+            hai = f"{hai.rstrip()} {row['sach']}"
+    return hai
 
 
 def naam(pid: str, k: int) -> str:
