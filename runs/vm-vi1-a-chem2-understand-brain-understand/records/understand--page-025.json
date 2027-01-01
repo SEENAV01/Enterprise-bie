@@ -1,0 +1,1947 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-025",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "cdea25201d5f3b597855098e8f83cecee8edd2e9ea2dcc3c79a8d7b44ab50e33",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-025",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-025",
+   "title": "Page 25 of 45",
+   "pages": [
+    25
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0025-b0055"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'because'; 'because'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0025-b0067"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0025-b0014.2"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1926'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0025-b0023.2"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): timeline: pattern '1933'; process: pattern '1933. This' (numbered list)"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0025-b0011"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1910'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0025-b0016"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1933'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0025-b0017"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'because'; 'because'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0025-b0020"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1887'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0025-b0022"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1936'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0025-b0024"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0025-b0029"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1933'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0025-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0025-b0032",
+    "p0025-b0033",
+    "p0025-b0034",
+    "p0025-b0035",
+    "p0025-b0036",
+    "p0025-b0037",
+    "p0025-b0038",
+    "p0025-b0039",
+    "p0025-b0041",
+    "p0025-b0043",
+    "p0025-b0044",
+    "p0025-b0045",
+    "p0025-b0046",
+    "p0025-b0047",
+    "p0025-b0049",
+    "p0025-b0051",
+    "p0025-b0053",
+    "p0025-b0055",
+    "p0025-b0057",
+    "p0025-b0059",
+    "p0025-b0061",
+    "p0025-b0063",
+    "p0025-b0065",
+    "p0025-b0067",
+    "p0025-b0069",
+    "p0025-b0070",
+    "p0025-b0072",
+    "p0025-b0073",
+    "p0025-b0074",
+    "p0025-b0002",
+    "p0025-b0004",
+    "p0025-b0006",
+    "p0025-b0008",
+    "p0025-b0010",
+    "p0025-b0012",
+    "p0025-b0014.2",
+    "p0025-b0015.2",
+    "p0025-b0016.2",
+    "p0025-b0017.2",
+    "p0025-b0019.2",
+    "p0025-b0021.2",
+    "p0025-b0022.2",
+    "p0025-b0023.2",
+    "p0025-b0024.2",
+    "p0025-b0026",
+    "p0025-b0028",
+    "p0025-b0030",
+    "p0025-b0031",
+    "p0025-b0032.2",
+    "p0025-b0033.2",
+    "p0025-b0034.2",
+    "p0025-b0035.2",
+    "p0025-b0036.2",
+    "p0025-b0037.2",
+    "p0025-b0038.2",
+    "p0025-b0039.2",
+    "p0025-b0040",
+    "p0025-b0042",
+    "p0025-b0043.2",
+    "p0025-b0044.2",
+    "p0025-b0045.2",
+    "p0025-b0046.2",
+    "p0025-b0048",
+    "p0025-b0050",
+    "p0025-b0052",
+    "p0025-b0054",
+    "p0025-b0056",
+    "p0025-b0058",
+    "p0025-b0060",
+    "p0025-b0062",
+    "p0025-b0064",
+    "p0025-b0066",
+    "p0025-b0068",
+    "p0025-b0069.2",
+    "p0025-b0070.2",
+    "p0025-b0071",
+    "p0025-b0072.2",
+    "p0025-b0073.2",
+    "p0025-b0074.2",
+    "p0025-b0003",
+    "p0025-b0005",
+    "p0025-b0007",
+    "p0025-b0009",
+    "p0025-b0011",
+    "p0025-b0013",
+    "p0025-b0014",
+    "p0025-b0015",
+    "p0025-b0016",
+    "p0025-b0017",
+    "p0025-b0018",
+    "p0025-b0019",
+    "p0025-b0020",
+    "p0025-b0021",
+    "p0025-b0022",
+    "p0025-b0023",
+    "p0025-b0024",
+    "p0025-b0025",
+    "p0025-b0027",
+    "p0025-b0029"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0025-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0025-b0075",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0025-b0076",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 52 9/9/2022 4:28:16 PM",
+   "after": "54 chemistry"
+  },
+  "source": {
+   "block_ids": [
+    "p0025-b0001",
+    "p0025-b0032",
+    "p0025-b0033",
+    "p0025-b0034",
+    "p0025-b0035",
+    "p0025-b0036",
+    "p0025-b0037",
+    "p0025-b0038",
+    "p0025-b0039",
+    "p0025-b0041",
+    "p0025-b0043",
+    "p0025-b0044",
+    "p0025-b0045",
+    "p0025-b0046",
+    "p0025-b0047",
+    "p0025-b0049",
+    "p0025-b0051",
+    "p0025-b0053",
+    "p0025-b0055",
+    "p0025-b0057",
+    "p0025-b0059",
+    "p0025-b0061",
+    "p0025-b0063",
+    "p0025-b0065",
+    "p0025-b0067",
+    "p0025-b0069",
+    "p0025-b0070",
+    "p0025-b0072",
+    "p0025-b0073",
+    "p0025-b0074",
+    "p0025-b0002",
+    "p0025-b0004",
+    "p0025-b0006",
+    "p0025-b0008",
+    "p0025-b0010",
+    "p0025-b0012",
+    "p0025-b0014.2",
+    "p0025-b0015.2",
+    "p0025-b0016.2",
+    "p0025-b0017.2",
+    "p0025-b0019.2",
+    "p0025-b0021.2",
+    "p0025-b0022.2",
+    "p0025-b0023.2",
+    "p0025-b0024.2",
+    "p0025-b0026",
+    "p0025-b0028",
+    "p0025-b0030",
+    "p0025-b0031",
+    "p0025-b0032.2",
+    "p0025-b0033.2",
+    "p0025-b0034.2",
+    "p0025-b0035.2",
+    "p0025-b0036.2",
+    "p0025-b0037.2",
+    "p0025-b0038.2",
+    "p0025-b0039.2",
+    "p0025-b0040",
+    "p0025-b0042",
+    "p0025-b0043.2",
+    "p0025-b0044.2",
+    "p0025-b0045.2",
+    "p0025-b0046.2",
+    "p0025-b0048",
+    "p0025-b0050",
+    "p0025-b0052",
+    "p0025-b0054",
+    "p0025-b0056",
+    "p0025-b0058",
+    "p0025-b0060",
+    "p0025-b0062",
+    "p0025-b0064",
+    "p0025-b0066",
+    "p0025-b0068",
+    "p0025-b0069.2",
+    "p0025-b0070.2",
+    "p0025-b0071",
+    "p0025-b0072.2",
+    "p0025-b0073.2",
+    "p0025-b0074.2",
+    "p0025-b0003",
+    "p0025-b0005",
+    "p0025-b0007",
+    "p0025-b0009",
+    "p0025-b0011",
+    "p0025-b0013",
+    "p0025-b0014",
+    "p0025-b0015",
+    "p0025-b0016",
+    "p0025-b0017",
+    "p0025-b0018",
+    "p0025-b0019",
+    "p0025-b0020",
+    "p0025-b0021",
+    "p0025-b0022",
+    "p0025-b0023",
+    "p0025-b0024",
+    "p0025-b0025",
+    "p0025-b0027",
+    "p0025-b0029",
+    "p0025-b0075",
+    "p0025-b0076"
+   ],
+   "page_images": [
+    {
+     "page": 25,
+     "sha256": "299a2502e6bcc8e6eeb89f5e76b9119dae5d95814f58f778b52cd364eb8aee9e"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-025\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-025\",\"title\":\"Page 25 of 45\",\"pages\":[25]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0025-b0055\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'because'; 'because'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0025-b0067\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0025-b0014.2\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1926'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0025-b0023.2\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): timeline: pattern '1933'; process: pattern '1933. This' (numbered list)\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0025-b0011\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1910'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0025-b0016\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1933'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0025-b0017\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'because'; 'because'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0025-b0020\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1887'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0025-b0022\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1936'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0025-b0024\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0025-b0029\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1933'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0025-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0025-b0032\",\"p0025-b0033\",\"p0025-b0034\",\"p0025-b0035\",\"p0025-b0036\",\"p0025-b0037\",\"p0025-b0038\",\"p0025-b0039\",\"p0025-b0041\",\"p0025-b0043\",\"p0025-b0044\",\"p0025-b0045\",\"p0025-b0046\",\"p0025-b0047\",\"p0025-b0049\",\"p0025-b0051\",\"p0025-b0053\",\"p0025-b0055\",\"p0025-b0057\",\"p0025-b0059\",\"p0025-b0061\",\"p0025-b0063\",\"p0025-b0065\",\"p0025-b0067\",\"p0025-b0069\",\"p0025-b0070\",\"p0025-b0072\",\"p0025-b0073\",\"p0025-b0074\",\"p0025-b0002\",\"p0025-b0004\",\"p0025-b0006\",\"p0025-b0008\",\"p0025-b0010\",\"p0025-b0012\",\"p0025-b0014.2\",\"p0025-b0015.2\",\"p0025-b0016.2\",\"p0025-b0017.2\",\"p0025-b0019.2\",\"p0025-b0021.2\",\"p0025-b0022.2\",\"p0025-b0023.2\",\"p0025-b0024.2\",\"p0025-b0026\",\"p0025-b0028\",\"p0025-b0030\",\"p0025-b0031\",\"p0025-b0032.2\",\"p0025-b0033.2\",\"p0025-b0034.2\",\"p0025-b0035.2\",\"p0025-b0036.2\",\"p0025-b0037.2\",\"p0025-b0038.2\",\"p0025-b0039.2\",\"p0025-b0040\",\"p0025-b0042\",\"p0025-b0043.2\",\"p0025-b0044.2\",\"p0025-b0045.2\",\"p0025-b0046.2\",\"p0025-b0048\",\"p0025-b0050\",\"p0025-b0052\",\"p0025-b0054\",\"p0025-b0056\",\"p0025-b0058\",\"p0025-b0060\",\"p0025-b0062\",\"p0025-b0064\",\"p0025-b0066\",\"p0025-b0068\",\"p0025-b0069.2\",\"p0025-b0070.2\",\"p0025-b0071\",\"p0025-b0072.2\",\"p0025-b0073.2\",\"p0025-b0074.2\",\"p0025-b0003\",\"p0025-b0005\",\"p0025-b0007\",\"p0025-b0009\",\"p0025-b0011\",\"p0025-b0013\",\"p0025-b0014\",\"p0025-b0015\",\"p0025-b0016\",\"p0025-b0017\",\"p0025-b0018\",\"p0025-b0019\",\"p0025-b0020\",\"p0025-b0021\",\"p0025-b0022\",\"p0025-b0023\",\"p0025-b0024\",\"p0025-b0025\",\"p0025-b0027\",\"p0025-b0029\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0025-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0025-b0075\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0025-b0076\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 52 9/9/2022 4:28:16 PM\",\"after\":\"54 chemistry\"},\"source\":{\"block_ids\":[\"p0025-b0001\",\"p0025-b0032\",\"p0025-b0033\",\"p0025-b0034\",\"p0025-b0035\",\"p0025-b0036\",\"p0025-b0037\",\"p0025-b0038\",\"p0025-b0039\",\"p0025-b0041\",\"p0025-b0043\",\"p0025-b0044\",\"p0025-b0045\",\"p0025-b0046\",\"p0025-b0047\",\"p0025-b0049\",\"p0025-b0051\",\"p0025-b0053\",\"p0025-b0055\",\"p0025-b0057\",\"p0025-b0059\",\"p0025-b0061\",\"p0025-b0063\",\"p0025-b0065\",\"p0025-b0067\",\"p0025-b0069\",\"p0025-b0070\",\"p0025-b0072\",\"p0025-b0073\",\"p0025-b0074\",\"p0025-b0002\",\"p0025-b0004\",\"p0025-b0006\",\"p0025-b0008\",\"p0025-b0010\",\"p0025-b0012\",\"p0025-b0014.2\",\"p0025-b0015.2\",\"p0025-b0016.2\",\"p0025-b0017.2\",\"p0025-b0019.2\",\"p0025-b0021.2\",\"p0025-b0022.2\",\"p0025-b0023.2\",\"p0025-b0024.2\",\"p0025-b0026\",\"p0025-b0028\",\"p0025-b0030\",\"p0025-b0031\",\"p0025-b0032.2\",\"p0025-b0033.2\",\"p0025-b0034.2\",\"p0025-b0035.2\",\"p0025-b0036.2\",\"p0025-b0037.2\",\"p0025-b0038.2\",\"p0025-b0039.2\",\"p0025-b0040\",\"p0025-b0042\",\"p0025-b0043.2\",\"p0025-b0044.2\",\"p0025-b0045.2\",\"p0025-b0046.2\",\"p0025-b0048\",\"p0025-b0050\",\"p0025-b0052\",\"p0025-b0054\",\"p0025-b0056\",\"p0025-b0058\",\"p0025-b0060\",\"p0025-b0062\",\"p0025-b0064\",\"p0025-b0066\",\"p0025-b0068\",\"p0025-b0069.2\",\"p0025-b0070.2\",\"p0025-b0071\",\"p0025-b0072.2\",\"p0025-b0073.2\",\"p0025-b0074.2\",\"p0025-b0003\",\"p0025-b0005\",\"p0025-b0007\",\"p0025-b0009\",\"p0025-b0011\",\"p0025-b0013\",\"p0025-b0014\",\"p0025-b0015\",\"p0025-b0016\",\"p0025-b0017\",\"p0025-b0018\",\"p0025-b0019\",\"p0025-b0020\",\"p0025-b0021\",\"p0025-b0022\",\"p0025-b0023\",\"p0025-b0024\",\"p0025-b0025\",\"p0025-b0027\",\"p0025-b0029\",\"p0025-b0075\",\"p0025-b0076\"],\"page_images\":[{\"page\":25,\"sha256\":\"299a2502e6bcc8e6eeb89f5e76b9119dae5d95814f58f778b52cd364eb8aee9e\"}]}}\n\nNative text blocks of this page (id | text):\np0025-b0001 | (running) structure of atom 53\np0025-b0032 | In view of these inherent weaknesses in the\np0025-b0033 | Bohr model, there was no point in extending\np0025-b0034 | Bohr model to other atoms. In fact an insight\np0025-b0035 | into the structure of the atom was needed\np0025-b0036 | which could account for wave-particle duality\np0025-b0037 | of matter and be consistent with Heisenberg\np0025-b0038 | uncertainty principle. This came with the\np0025-b0039 | advent of quantum mechanics.\np0025-b0041 | 2.6 QUantUm mecHanical moDel of\np0025-b0043 | atom\np0025-b0044 | Classical mechanics, based on Newton’s\np0025-b0045 | laws of motion, successfully describes the\np0025-b0046 | motion of all macroscopic objects such as a\np0025-b0047 | falling stone, orbiting planets etc., which have\np0025-b0049 | essentially a particle-like behaviour as shown\np0025-b0051 | in the previous section. However it fails when\np0025-b0053 | applied to microscopic objects like electrons,\np0025-b0055 | atoms, molecules etc. This is mainly because\np0025-b0057 | of the fact that classical mechanics ignores\np0025-b0059 | the concept of dual behaviour of matter\np0025-b0061 | especially for sub-atomic particles and the\np0025-b0063 | uncertainty principle. The branch of science\np0025-b0065 | that takes into account this dual behaviour\np0025-b0067 | of matter is called quantum mechanics.\np0025-b0069 | Quantum mechanics is a theoretical\np0025-b0070 | science that deals with the study of the\np0025-b0072 | motions of the microscopic objects that have\np0025-b0073 | both observable wave like and particle like\np0025-b0074 | properties. It specifies the laws of motion that\np0025-b0002 | these objects obey. When quantum mechanics\np0025-b0004 | is applied to macroscopic objects (for which\np0025-b0006 | wave like properties are insignificant) the\np0025-b0008 | results are the same as those from the\np0025-b0010 | classical mechanics.\np0025-b0012 | Quantum mechanics was developed\np0025-b0014.2 | independently in 1926 by Werner Heisenberg\np0025-b0015.2 | and Erwin Schrödinger. Here, however, we\np0025-b0016.2 | shall be discussing the quantum mechanics\np0025-b0017.2 | which is based on the ideas of wave motion.\np0025-b0019.2 | The fundamental equation of quantum\np0025-b0021.2 | mechanics was developed by Schrödinger\np0025-b0022.2 | and it won him the Nobel Prize in Physics in\np0025-b0023.2 | 1933. This equation which incorporates wave-\np0025-b0024.2 | particle duality of matter as proposed by de\np0025-b0026 | Broglie is quite complex and knowledge of\np0025-b0028 | higher mathematics is needed to solve it. You\np0025-b0030 | will learn its solutions for different systems\np0025-b0031 | in higher classes.\np0025-b0032.2 | For a system (such as an atom or a\np0025-b0033.2 | molecule whose energy does not change with\np0025-b0034.2 | time) the schrödinger equation is written\np0025-b0035.2 | as where is a mathematical\np0025-b0036.2 | operator called Hamiltonian. Schrödinger\np0025-b0037.2 | gave a recipe of constructing this operator\np0025-b0038.2 | from the expression for the total energy of\np0025-b0039.2 | the system. The total energy of the system\np0025-b0040 | takes into account the kinetic energies of all\np0025-b0042 | the sub-atomic particles (electrons, nuclei),\np0025-b0043.2 | attractive potential between the electrons\np0025-b0044.2 | and nuclei and repulsive potential among the\np0025-b0045.2 | electrons and nuclei individually. Solution of\np0025-b0046.2 | this equation gives E and ψ.\np0025-b0048 | Hydrogen Atom and the Schrödinger\np0025-b0050 | Equation\np0025-b0052 | When Schrödinger equation is solved for\np0025-b0054 | hydrogen atom, the solution gives the possible\np0025-b0056 | energy levels the electron can occupy and\np0025-b0058 | the corresponding wave function(s) (ψ) of\np0025-b0060 | the electron associated with each energy\np0025-b0062 | level. These quantized energy states and\np0025-b0064 | corresponding wave functions which are\np0025-b0066 | characterized by a set of three quantum\np0025-b0068 | numbers (principal quantum number\np0025-b0069.2 | n, azimuthal quantum number l and\np0025-b0070.2 | magnetic quantum number m ) arise as a\np0025-b0071 | l\np0025-b0072.2 | natural consequence in the solution of the\np0025-b0073.2 | Schrödinger equation. When an electron\np0025-b0074.2 | is in any energy state, the wave function\np0025-b0003 | (label) Erwin Schrödinger, an\np0025-b0005 | (label) Austrian physicist received\np0025-b0007 | (label) his Ph.D. in theoretical\np0025-b0009 | (label) physics from the University\np0025-b0011 | (label) of Vienna in 1910. In 1927\np0025-b0013 | (label) Schrödinger succeeded Max\np0025-b0014 | (label) Planck at the University of\np0025-b0015 | (label) Berlin at Planck’s request.\np0025-b0016 | (label) In 1933, Schrödinger left\np0025-b0017 | (label) Berlin because of his\np0025-b0018 | (label) Erwin Schrödinger\np0025-b0019 | (label) opposition to Hitler and\np0025-b0020 | (label) (1887–1961)\np0025-b0021 | (label) Nazi policies and returned\np0025-b0022 | (label) to Austria in 1936. After the invasion of Austria\np0025-b0023 | (label) by Germany, Schrödinger was forcibly removed\np0025-b0024 | (label) from his professorship. He then moved to Dublin,\np0025-b0025 | (label) Ireland where he remained for seventeen years.\np0025-b0027 | (label) Schrödinger shared the Nobel Prize for Physics\np0025-b0029 | (label) with P.A.M. Dirac in 1933.\np0025-b0075 | (running) Reprint 2026-27\np0025-b0076 | (running) Unit 2.indd 53 9/9/2022 4:28:17 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/jpeg",
+    "sha256": "5cd44fb1b22c2b4918731ebf456c3fc43b6fa0a83ea81d3a5c7537b69142063f",
+    "base64_chars": 684360
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798813360.7224457,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "183f8f3193cd94701cbadcaa7f9ac12de22e16605eea7703524c7206ebf89ade",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18809,
+    "output_tokens": 10682,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page motivates the quantum mechanical model, introduces the stationary Schrödinger equation and its energy operator, and states what its hydrogen-atom solutions provide. A biographical box situates Schrödinger's work.",
+    "key_questions": [
+     "Why must an atomic model go beyond Bohr's model and classical mechanics?",
+     "What do Ĥ, E and ψ mean, and which energy contributions enter Ĥ?",
+     "How do hydrogen energy states, wave functions and three quantum numbers arise?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the stationary equation from the explanation of its energy contributions.",
+      "reason": "Students must distinguish an operator, its energy eigenvalue and its wave function before interpreting the Hamiltonian."
+     },
+     {
+      "decision": "Join the quantum-mechanics paragraph across the two columns.",
+      "reason": "Its macroscopic-limit statement completes the definition begun at the lower left."
+     },
+     {
+      "decision": "Retain the unfinished final sentence without supplying its continuation.",
+      "reason": "The next page's explanation is not provided."
+     }
+    ],
+    "uncertain": [
+     "The final sentence about the wave function continues on the next page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page motivates the quantum mechanical model, introduces the stationary Schrödinger equation and its energy operator, and states what its hydrogen-atom solutions provide. A biographical box situates Schrödinger's work.",
+     "key_questions": [
+      "Why must an atomic model go beyond Bohr's model and classical mechanics?",
+      "What do Ĥ, E and ψ mean, and which energy contributions enter Ĥ?",
+      "How do hydrogen energy states, wave functions and three quantum numbers arise?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the stationary equation from the explanation of its energy contributions.",
+       "reason": "Students must distinguish an operator, its energy eigenvalue and its wave function before interpreting the Hamiltonian."
+      },
+      {
+       "decision": "Join the quantum-mechanics paragraph across the two columns.",
+       "reason": "Its macroscopic-limit statement completes the definition begun at the lower left."
+      },
+      {
+       "decision": "Retain the unfinished final sentence without supplying its continuation.",
+       "reason": "The next page's explanation is not provided."
+      }
+     ],
+     "uncertain": [
+      "The final sentence about the wave function continues on the next page."
+     ]
+    },
+    "page_summary": "Quantum mechanics addresses wave-particle duality and uncertainty, which classical mechanics and the Bohr model cannot adequately accommodate. The stationary Schrödinger equation ĤΨ = EΨ uses a total-energy operator; its hydrogen solutions give quantized energies and corresponding wave functions characterized by n, l and m_l.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0003",
+       "p0025-b0005",
+       "p0025-b0007",
+       "p0025-b0009",
+       "p0025-b0011",
+       "p0025-b0013",
+       "p0025-b0014",
+       "p0025-b0015",
+       "p0025-b0016",
+       "p0025-b0017",
+       "p0025-b0019",
+       "p0025-b0021",
+       "p0025-b0022",
+       "p0025-b0023",
+       "p0025-b0024",
+       "p0025-b0025",
+       "p0025-b0027",
+       "p0025-b0029"
+      ],
+      "where_on_page": "upper-left green biographical box",
+      "content": "Erwin Schrödinger, an Austrian physicist received his Ph.D. in theoretical physics from the University of Vienna in 1910. In 1927 Schrödinger succeeded Max Planck at the University of Berlin at Planck’s request. In 1933, Schrödinger left Berlin because of his opposition to Hitler and Nazi policies and returned to Austria in 1936. After the invasion of Austria by Germany, Schrödinger was forcibly removed from his professorship. He then moved to Dublin, Ireland where he remained for seventeen years. Schrödinger shared the Nobel Prize for Physics with P.A.M. Dirac in 1933.",
+      "content_type": "timeline",
+      "type_note": "The entire box is a life timeline; its causal political events and move to Dublin are stages within that timeline, not a scientific process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Which milestones locate Schrödinger's education, appointment and Nobel Prize in time?",
+        "answer": "He received his theoretical-physics Ph.D. at Vienna in 1910, succeeded Max Planck at Berlin in 1927 at Planck's request, and shared the 1933 Physics Nobel Prize with P.A.M. Dirac.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why did Schrödinger leave Berlin, and how did his later movements unfold?",
+        "answer": "Opposition to Hitler and Nazi policies led him to leave Berlin in 1933. He returned to Austria in 1936; after Germany invaded Austria he was forcibly removed from his professorship, and he subsequently moved to Dublin, Ireland, remaining there for seventeen years.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Physics as the study of matter and motion",
+       "A university professorship as an academic position"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Historical context; retain the 1933 shared Nobel Prize without letting biography displace conceptual preparation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "theoretical physics",
+         "plain_meaning": "Physics में विचारों और गणित से नियम और समझ बनाना",
+         "everyday_image": "किसी चीज़ को गिराकर देखने के साथ कागज़ पर उसके गिरने का हिसाब लगाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A scientist's career needs a time-and-place framework: Vienna in 1910 precedes the Berlin appointment in 1927.",
+         "basis": "book"
+        },
+        {
+         "step": "Political opposition and forced removal explain the later changes of workplace.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Vienna → Berlin → Austria → Dublin, Ireland.",
+       "consequence": "The life story contextualizes the scientist whose equation becomes the page's main teaching.",
+       "visual_verb": "trace a dated route",
+       "level_extra": "Remember that the box names P.A.M. Dirac as the co-recipient of the 1933 prize.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "biography"
+     },
+     {
+      "item_id": "i2",
+      "kind": "other",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "portrait within upper-left biography box",
+      "content": "A framed black-and-white portrait of Erwin Schrödinger accompanies the biographical account.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the photograph identify?",
+        "answer": "It visually identifies Erwin Schrödinger, the physicist discussed in the adjoining biography and the main text.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which scientist's equation is associated with this portrait?",
+        "answer": "The adjoining text attributes the fundamental wave-mechanical equation to Schrödinger.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this portrait be used in the lesson?",
+        "answer": "Use it to connect the scientist's identity to his contribution; the photograph is not evidence for the equation's physical predictions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Scientist identification, not a physical model or experimental diagram.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Portrait beside the biography.",
+       "consequence": "Connects a named scientist with the upcoming equation.",
+       "visual_verb": "identify",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "biography"
+     },
+     {
+      "item_id": "i3",
+      "kind": "caption",
+      "parent_item_id": "i2",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0018",
+       "p0025-b0020"
+      ],
+      "where_on_page": "below portrait in green box",
+      "content": "Erwin Schrödinger (1887–1961)",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "What period of Schrödinger's life is recorded?",
+        "answer": "The caption gives 1887 as his birth year and 1961 as his death year.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are the dates attached to his portrait?",
+        "answer": "They locate the scientist historically and distinguish life dates from dates of scientific achievements.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Birth–death year notation"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Do not confuse life dates with 1926 or the 1933 Nobel Prize.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Caption directly below the portrait.",
+       "consequence": "Places the biography on a historical timescale.",
+       "visual_verb": "mark a lifespan",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0032",
+       "p0025-b0033",
+       "p0025-b0034",
+       "p0025-b0035",
+       "p0025-b0036",
+       "p0025-b0037",
+       "p0025-b0038",
+       "p0025-b0039"
+      ],
+      "where_on_page": "left column below biography",
+      "content": "In view of these inherent weaknesses in the Bohr model, there was no point in extending Bohr model to other atoms. In fact an insight into the structure of the atom was needed which could account for wave-particle duality of matter and be consistent with Heisenberg uncertainty principle. This came with the advent of quantum mechanics.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "What problem demanded a new model instead of extending Bohr's model?",
+        "answer": "The existing model had inherent weaknesses. A satisfactory account of atomic structure needed to include matter's wave-particle duality and remain consistent with Heisenberg's uncertainty principle.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How did quantum mechanics meet the need identified here?",
+        "answer": "It supplied the new framework for atomic structure that could account for duality while respecting uncertainty.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the idea of a precisely specified electron orbit problematic?",
+        "answer": "A definite classical orbit presumes a precisely specified position and momentum along a trajectory. Quantum uncertainty prevents simultaneously assigning arbitrarily precise values to these quantities.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bohr's model and its electron orbits",
+       "Wave-particle duality of matter",
+       "Heisenberg uncertainty principle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the conceptual reasons for replacing definite electron orbits; do not describe the new theory as merely an extension of Bohr's model.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "wave-particle duality",
+         "plain_meaning": "Matter में wave और particle दोनों तरह के गुण मिलना",
+         "everyday_image": "पानी की लहर और छोटी गोली की अलग तस्वीरें; electron को समझने में दोनों तरह के गुण काम आते हैं"
+        },
+        {
+         "term": "Heisenberg uncertainty principle",
+         "plain_meaning": "Position और momentum को एक साथ मनचाही बारीकी से तय नहीं कर सकते",
+         "everyday_image": "दो precision sliders जिनको एक साथ मनचाही सीमा तक नहीं बढ़ा सकते; यह साधारण कैमरे की कमी नहीं है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An atomic theory is needed that handles duality and uncertainty rather than retaining the weaknesses of Bohr's model.",
+         "basis": "book"
+        },
+        {
+         "step": "Quantum mechanics provides the required new framework.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Electron behaviour inside an atom, rather than a planet moving on a classical orbit.",
+       "consequence": "Sets the requirements that the quantum mechanical model must satisfy.",
+       "visual_verb": "replace an orbit picture with model requirements",
+       "level_extra": "NEET/JEE trap: uncertainty is a fundamental restriction, not simply poor measurement equipment.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0041",
+       "p0025-b0043"
+      ],
+      "where_on_page": "left column blue section heading",
+      "content": "2.6 QUANTUM MECHANICAL MODEL OF ATOM",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0044",
+       "p0025-b0045",
+       "p0025-b0046",
+       "p0025-b0047",
+       "p0025-b0049",
+       "p0025-b0051",
+       "p0025-b0053",
+       "p0025-b0055",
+       "p0025-b0057",
+       "p0025-b0059",
+       "p0025-b0061",
+       "p0025-b0063"
+      ],
+      "where_on_page": "left column below section heading",
+      "content": "Classical mechanics, based on Newton’s laws of motion, successfully describes the motion of all macroscopic objects such as a falling stone, orbiting planets etc., which have essentially a particle-like behaviour as shown in the previous section. However it fails when applied to microscopic objects like electrons, atoms, molecules etc. This is mainly because of the fact that classical mechanics ignores the concept of dual behaviour of matter especially for sub-atomic particles and the uncertainty principle.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can Newtonian mechanics describe a falling stone but fail for atomic particles?",
+        "answer": "The macroscopic examples have essentially particle-like behaviour, whereas microscopic objects require dual behaviour and the uncertainty principle to be taken into account. Classical mechanics ignores those features.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the page illustrate the contrast in applicability?",
+        "answer": "It contrasts falling stones and orbiting planets with electrons, atoms and molecules, moving from macroscopic motion to microscopic motion.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are ordinary macroscopic objects not usually observed to behave like waves?",
+        "answer": "For ordinary macroscopic momenta, the de Broglie wavelength is extremely small compared with everyday length scales, so wave effects are generally negligible in such motion.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Newton's laws of motion",
+       "Macroscopic and microscopic length scales",
+       "de Broglie relation between wavelength and momentum",
+       "Heisenberg uncertainty principle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Retain every example: falling stone and orbiting planets versus electrons, atoms and molecules.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "classical mechanics",
+         "plain_meaning": "Newton के laws से चीज़ों की चाल समझने वाला तरीका",
+         "everyday_image": "हाथ से छूटा पत्थर नीचे गिरता है"
+        },
+        {
+         "term": "macroscopic objects",
+         "plain_meaning": "रोज़मर्रा या उससे बड़े scale की चीज़ें",
+         "everyday_image": "हाथ में रखा पत्थर"
+        },
+        {
+         "term": "microscopic objects",
+         "plain_meaning": "बहुत छोटे scale की चीज़ें, जैसे atoms और electrons",
+         "everyday_image": "पत्थर से zoom करते हुए उसके atoms तक पहुँचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The same account of motion must be tested at both large and atomic scales.",
+         "basis": "standard"
+        },
+        {
+         "step": "Classical mechanics handles the essentially particle-like macroscopic examples but omits duality and uncertainty.",
+         "basis": "book"
+        },
+        {
+         "step": "Its omission makes it unsuitable for the microscopic behaviour discussed here.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Falling stone; orbiting planets; electrons; atoms; molecules.",
+       "consequence": "A new theory must retain successful macroscopic predictions while addressing microscopic behaviour.",
+       "visual_verb": "zoom and contrast",
+       "level_extra": "Avoid the trap that large objects possess no wave character; their wave properties are insignificant in the stated limit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0065",
+       "p0025-b0067",
+       "p0025-b0069",
+       "p0025-b0070",
+       "p0025-b0072",
+       "p0025-b0073",
+       "p0025-b0074",
+       "p0025-b0002",
+       "p0025-b0004",
+       "p0025-b0006",
+       "p0025-b0008",
+       "p0025-b0010"
+      ],
+      "where_on_page": "lower-left paragraph continuing at top of right column",
+      "content": "The branch of science that takes into account this dual behaviour of matter is called quantum mechanics. Quantum mechanics is a theoretical science that deals with the study of the motions of the microscopic objects that have both observable wave like and particle like properties. It specifies the laws of motion that these objects obey. When quantum mechanics is applied to macroscopic objects (for which wave like properties are insignificant) the results are the same as those from the classical mechanics.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is quantum mechanics needed to describe?",
+        "answer": "It is the theoretical framework for microscopic motion that takes the dual wave-like and particle-like behaviour of matter into account and specifies the laws obeyed by these objects.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which statement shows that quantum mechanics does not simply discard classical results?",
+        "answer": "The page states that applying quantum mechanics to macroscopic objects with insignificant wave-like properties gives the same results as classical mechanics.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the relation between the two theories be understood?",
+        "answer": "Classical mechanics remains an effective description in its appropriate limit; the broader theory must also account for behaviour outside that limit.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wave-particle duality",
+       "Classical description of macroscopic motion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Quantum mechanics is not restricted to use on microscopic systems; its macroscopic limit agrees with classical mechanics under the stated condition.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quantum mechanics",
+         "plain_meaning": "Matter के wave और particle दोनों गुणों को ध्यान में रखकर motion समझने वाली theory",
+         "everyday_image": "एक बड़ा नक्शा जिसमें पुराने रास्ते भी आते हैं और वे नए रास्ते भी जो छोटे नक्शे में नहीं थे"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Microscopic motion needs an account of both wave-like and particle-like properties.",
+         "basis": "book"
+        },
+        {
+         "step": "Quantum mechanics specifies the laws of this motion.",
+         "basis": "book"
+        },
+        {
+         "step": "For macroscopic objects with insignificant wave properties, it reproduces classical results.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Use the same falling stone and atomic electron to compare the two domains.",
+       "consequence": "The new model extends explanatory scope without contradicting the successful macroscopic limit.",
+       "visual_verb": "merge predictions in the macroscopic limit",
+       "level_extra": "Exam trap: 'classical mechanics fails microscopically' does not mean it is useless for everyday motion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0012",
+       "p0025-b0014.2",
+       "p0025-b0015.2",
+       "p0025-b0016.2",
+       "p0025-b0017.2",
+       "p0025-b0019.2",
+       "p0025-b0021.2",
+       "p0025-b0022.2",
+       "p0025-b0023.2",
+       "p0025-b0024.2",
+       "p0025-b0026",
+       "p0025-b0028",
+       "p0025-b0030",
+       "p0025-b0031"
+      ],
+      "where_on_page": "upper-right column, second paragraph",
+      "content": "Quantum mechanics was developed independently in 1926 by Werner Heisenberg and Erwin Schrödinger. Here, however, we shall be discussing the quantum mechanics which is based on the ideas of wave motion. The fundamental equation of quantum mechanics was developed by Schrödinger and it won him the Nobel Prize in Physics in 1933. This equation which incorporates wave-particle duality of matter as proposed by de Broglie is quite complex and knowledge of higher mathematics is needed to solve it. You will learn its solutions for different systems in higher classes.",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When and by whom was quantum mechanics developed according to this page?",
+        "answer": "Werner Heisenberg and Erwin Schrödinger developed it independently in 1926; the page then focuses on the wave-motion approach associated with Schrödinger.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is Schrödinger's equation central to the account here?",
+        "answer": "This discussion takes the wave-motion approach. Schrödinger's fundamental equation incorporates de Broglie's wave-particle duality and is linked here to his 1933 Nobel Prize in Physics.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How much mathematical treatment does the page expect at this stage?",
+        "answer": "It notes that solving the equation requires higher mathematics and postpones solutions for different systems to higher classes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "de Broglie's wave-particle duality",
+       "A physical equation as a rule describing a system"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Associate 1926 with the independent development and 1933 with Schrödinger's Nobel Prize; de Broglie supplies the duality idea.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "wave motion",
+         "plain_meaning": "Wave जैसे फैलाव और बदलाव के नियमों से behaviour समझना",
+         "everyday_image": "रस्सी पर आगे बढ़ती लहर; electron की wave function को साधारण रस्सी न समझें"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The theory needs a mathematical form that includes matter's wave character.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book selects Schrödinger's wave-motion formulation after naming the independent 1926 developments.",
+         "basis": "book"
+        },
+        {
+         "step": "Its mathematical complexity means the present lesson emphasizes meaning and outputs rather than full solutions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Timeline markers: 1926 development → 1933 Nobel recognition.",
+       "consequence": "Moves the lesson from the need for quantum mechanics to its working equation.",
+       "visual_verb": "connect contributors on a timeline",
+       "level_extra": "Distinguish the contributor to duality, de Broglie, from the developer of the wave equation, Schrödinger.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0032.2",
+       "p0025-b0033.2",
+       "p0025-b0034.2",
+       "p0025-b0035.2",
+       "p0025-b0036.2"
+      ],
+      "where_on_page": "right column middle, first lines of stationary-equation paragraph",
+      "content": "For a system (such as an atom or a molecule whose energy does not change with time) the Schrödinger equation is written as ĤΨ = EΨ where Ĥ is a mathematical operator called Hamiltonian.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What equation is written for the system described here, and under what condition?",
+        "answer": "For a system such as an atom or molecule whose energy does not change with time, the page writes ĤΨ = EΨ and identifies Ĥ as the Hamiltonian operator.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What visible notation distinguishes the Hamiltonian from a simple energy number?",
+        "answer": "The printed equation places a hat over H, and the accompanying text explicitly calls it a mathematical operator.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should each symbol and its units be understood?",
+        "answer": "Ĥ acts on the wave function Ψ; E is the energy eigenvalue, measured in joules in SI or commonly electron volts for atoms. Ĥ has energy dimensions. Ψ is the wave function, not an energy and not generally dimensionless; for a normalized single particle in three-dimensional position space its units are m^(-3/2). Both sides consequently have units of energy times wave function. The page later uses lowercase ψ for the wave function.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why is ĤΨ = EΨ not ordinary multiplication of three independent numbers?",
+        "answer": "An operator prescribes an action on a function. An allowed energy-state wave function is one for which that action returns the same function multiplied by a definite energy E; this is an eigenvalue equation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "A mathematical function",
+       "Energy and SI unit joule",
+       "A stationary energy state"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish Ĥ, E and ψ; identify this as the time-independent or stationary equation, not the general time-dependent equation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Hamiltonian",
+         "plain_meaning": "Total energy से बना mathematical operator, जो wave function पर काम करता है",
+         "everyday_image": "एक तय नियम वाली मशीन: function अंदर जाता है और उस पर नियम लागू होता है"
+        },
+        {
+         "term": "wave function",
+         "plain_meaning": "Quantum state को बताने वाला mathematical function",
+         "everyday_image": "जगह के साथ बदलती values का नक्शा; electron का खींचा हुआ रास्ता नहीं"
+        },
+        {
+         "term": "E",
+         "plain_meaning": "उस state की तय energy की value",
+         "everyday_image": "किसी मंज़िल पर लगा एक energy label, पूरी इमारत का नियम नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need a mathematical condition for states of a system whose energy does not change with time.",
+         "basis": "book"
+        },
+        {
+         "step": "The Hamiltonian acts on a wave function; an allowed stationary function returns E times itself.",
+         "basis": "standard"
+        },
+        {
+         "step": "This connects each allowed state with an energy value without supplying a classical orbit.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Stationary energy states of an atom or molecule.",
+       "consequence": "To use the equation, the total-energy operator must first be constructed; solving then yields E and ψ.",
+       "visual_verb": "apply an operator to a function",
+       "level_extra": "Learn the meaning of the eigenvalue relation, not a higher-mathematics derivation. ψ is not itself an electron trajectory or a probability.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0037.2",
+       "p0025-b0038.2",
+       "p0025-b0039.2",
+       "p0025-b0040",
+       "p0025-b0042",
+       "p0025-b0043.2",
+       "p0025-b0044.2",
+       "p0025-b0045.2",
+       "p0025-b0046.2"
+      ],
+      "where_on_page": "right column middle, remaining stationary-equation paragraph",
+      "content": "Schrödinger gave a recipe of constructing this operator from the expression for the total energy of the system. The total energy of the system takes into account the kinetic energies of all the sub-atomic particles (electrons, nuclei), attractive potential between the electrons and nuclei and repulsive potential among the electrons and nuclei individually. Solution of this equation gives E and ψ.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which parts make up the system's total-energy description?",
+        "answer": "It includes kinetic energies of electrons and nuclei, attractive potential between electrons and nuclei, and repulsive potential among electrons and among nuclei separately.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where do the attractive and repulsive contributions occur?",
+        "answer": "Attraction is between electrons and nuclei; repulsion is within the electron group and within the nuclear group.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do these interactions have opposite characters?",
+        "answer": "Electrons and nuclei have opposite electric charges and attract; two electrons or two positively charged nuclei have like charges and repel.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this energy description enter the equation and what comes out?",
+        "answer": "Schrödinger's construction makes the Hamiltonian from the total-energy expression. Solving the equation gives energy E and wave function ψ.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Do all the listed pair-interaction terms exist for an isolated hydrogen atom?",
+        "answer": "No. An isolated hydrogen atom has one electron and one nucleus, so it has an electron–nucleus attraction but no electron–electron or nucleus–nucleus pair repulsion. The page's list covers more general atomic and molecular systems.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Kinetic energy",
+       "Electrostatic potential energy",
+       "Charges of electrons and nuclei",
+       "Hamiltonian as an operator"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not omit nuclear kinetic energy from the general statement. Do not misread the book as describing electron–nucleus repulsion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "kinetic energies",
+         "plain_meaning": "Particles की motion से जुड़ी energy",
+         "everyday_image": "चलती गेंद की energy"
+        },
+        {
+         "term": "attractive potential",
+         "plain_meaning": "खींचने वाले interaction से जुड़ी potential energy",
+         "everyday_image": "दो चीज़ों के बीच अंदर की ओर बने arrows"
+        },
+        {
+         "term": "repulsive potential",
+         "plain_meaning": "दूर धकेलने वाले interaction से जुड़ी potential energy",
+         "everyday_image": "एक जैसे magnet poles पास लाने पर दूर धकेलते हैं; charge interaction के लिए सिर्फ तुलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To construct the Hamiltonian we need the system's total energy, not just the electron's motion.",
+         "basis": "book"
+        },
+        {
+         "step": "Include particle kinetic energies and the attractive and repulsive interaction contributions.",
+         "basis": "book"
+        },
+        {
+         "step": "The resulting equation is solved for E and ψ.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "An atom or molecule; isolated hydrogen simplifies the list because no like-particle pairs are present.",
+       "consequence": "The same framework can be specialized to hydrogen to determine its states.",
+       "visual_verb": "assemble energy contributions",
+       "level_extra": "General system versus hydrogen is the key trap: a listed contribution need not exist when the corresponding pair is absent.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0048",
+       "p0025-b0050"
+      ],
+      "where_on_page": "right column blue subheading",
+      "content": "Hydrogen Atom and the Schrödinger Equation",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Subsection heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i12",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0025-b0052",
+       "p0025-b0054",
+       "p0025-b0056",
+       "p0025-b0058",
+       "p0025-b0060",
+       "p0025-b0062",
+       "p0025-b0064",
+       "p0025-b0066",
+       "p0025-b0068",
+       "p0025-b0069.2",
+       "p0025-b0070.2",
+       "p0025-b0071",
+       "p0025-b0072.2",
+       "p0025-b0073.2",
+       "p0025-b0074.2"
+      ],
+      "where_on_page": "bottom-right paragraph ending at page boundary",
+      "content": "When Schrödinger equation is solved for hydrogen atom, the solution gives the possible energy levels the electron can occupy and the corresponding wave function(s) (ψ) of the electron associated with each energy level. These quantized energy states and corresponding wave functions which are characterized by a set of three quantum numbers (principal quantum number n, azimuthal quantum number l and magnetic quantum number m_l) arise as a natural consequence in the solution of the Schrödinger equation. When an electron is in any energy state, the wave function",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are the hydrogen energy levels described as results of the equation rather than independent assumptions here?",
+        "answer": "The text states that the quantized energy states and corresponding wave functions arise naturally from solving the Schrödinger equation.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are the hydrogen solutions described and labelled?",
+        "answer": "They give possible electron energy levels and corresponding wave functions ψ. The states and wave functions are characterized by principal quantum number n, azimuthal quantum number l and magnetic quantum number m_l.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does quantized mean for the bound energy states being discussed?",
+        "answer": "The allowed bound energies form discrete values rather than an arbitrary continuous range. The appropriate conditions on acceptable wave functions select these states.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the book allow 'wave function(s)' for an energy level?",
+        "answer": "Different hydrogen spatial states can share the same energy. In the usual non-relativistic hydrogen treatment the energy depends on n, while l and m_l further distinguish spatial wave functions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How should the three quantum-number symbols be distinguished from energy and wave function?",
+        "answer": "n, l and m_l are dimensionless labels of states, E is an energy value, and ψ is a mathematical function. The spatial Schrödinger equation's three labels should not be confused with the electron spin quantum number.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Hydrogen as a one-electron atom",
+       "Energy levels",
+       "Wave function ψ",
+       "Meaning of solving a physical equation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Learn the three names and symbols exactly. The spatial equation supplies n, l and m_l, not a fourth spin label; different wave functions can share an energy level.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quantized energy states",
+         "plain_meaning": "Bound electron के लिए कुछ तय allowed energies, बीच की हर value नहीं",
+         "everyday_image": "सीढ़ी के तय पायदान, लगातार चढ़ती ढलान नहीं"
+        },
+        {
+         "term": "principal quantum number n",
+         "plain_meaning": "State का मुख्य number; hydrogen में energy level पहचानने वाला label",
+         "everyday_image": "इमारत की मंज़िल का number"
+        },
+        {
+         "term": "azimuthal quantum number l",
+         "plain_meaning": "Spatial state को और अलग पहचान देने वाला number, orbital के प्रकार से जुड़ा",
+         "everyday_image": "एक मंज़िल पर अलग तरह के कमरों के labels"
+        },
+        {
+         "term": "magnetic quantum number m_l",
+         "plain_meaning": "Spatial state की दिशा से जुड़ी पहचान का number",
+         "everyday_image": "एक जैसे कमरों की अलग दिशाओं के labels; यह सिर्फ पहचान की तुलना है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to know which energies and states a hydrogen electron can have.",
+         "basis": "book"
+        },
+        {
+         "step": "Solving the Schrödinger equation yields the allowed energy levels and corresponding wave functions.",
+         "basis": "book"
+        },
+        {
+         "step": "Quantization and the three quantum-number labels arise naturally in these solutions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Hydrogen atom: associate an allowed energy with its corresponding spatial wave function or functions.",
+       "consequence": "Introduces quantum-number descriptions of atomic states; the unfinished next sentence begins the discussion of a wave function in an energy state.",
+       "visual_verb": "split allowed levels and attach state labels",
+       "level_extra": "n, l and m_l have no units. Avoid treating each different wave function as necessarily having a different hydrogen energy; detailed quantum-number ranges are beyond the text on this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0025-b0001",
+     "p0025-b0075",
+     "p0025-b0076"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0025-b0034.2",
+       "p0025-b0035.2"
+      ],
+      "text_says": "The native text has lowercase 'schrödinger' and reads 'as where is a mathematical', omitting the displayed equation and operator.",
+      "image_shows": "The page prints 'Schrödinger equation', ĤΨ = EΨ, and Ĥ before 'is a mathematical operator'."
+     },
+     {
+      "block_ids": [
+       "p0025-b0070.2",
+       "p0025-b0071"
+      ],
+      "text_says": "The magnetic quantum-number symbol is split as 'm )' and a separate 'l'.",
+      "image_shows": "The symbol is m_l, with l as the subscript of m."
+     },
+     {
+      "block_ids": [
+       "p0025-b0041",
+       "p0025-b0043"
+      ],
+      "text_says": "The heading is extracted with mixed capitalization: 'QUantUm mecHanical moDel of atom'.",
+      "image_shows": "The section title is presented in uppercase/small-cap styling as 'QUANTUM MECHANICAL MODEL OF ATOM'."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to timeline, cause_effect"
+      ],
+      "status": "agree",
+      "type_note": "The entire box is a life timeline; its causal political events and move to Dublin are stages within that timeline, not a scientific process."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1887'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'because'",
+       "'because'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1926'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 5,
+     "code_silent": 7
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "82c193d66943768ae5d85c397558ab75eace0c4786ad985edbe37334840dedee",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 21299,
+    "output_tokens": 1223,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page bridges the limitations of classical and Bohr models to quantum mechanics, the stationary Schrödinger equation, and hydrogen-state solutions. The review checks source coverage, conceptual accuracy and teaching depth.",
+      "key_questions": [
+       "Is the need for quantum mechanics explained through duality and uncertainty?",
+       "Are the equation, energy contributions and hydrogen-state labels interpreted correctly?",
+       "Are the biography, portrait and page-boundary continuation preserved?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the coverage and conceptual explanations.",
+        "reason": "All visible teaching material is represented, with substantial explanations and appropriately separated outside answers."
+       },
+       {
+        "decision": "Accept the grouped biography and cross-column definition.",
+        "reason": "These groupings preserve complete source statements and their logical connections."
+       }
+      ],
+      "uncertain": [
+       "The final wave-function sentence continues beyond the supplied page; its continuation cannot be assessed.",
+       "No topic-video durations are supplied, so duration matching cannot be assessed."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "The conceptual sequence starts with model limitations and recalls relevant prerequisites."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Need → framework → equation → energy contributions → hydrogen solutions is coherent."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Scientific development is linked to its motivating problem and subsequent contribution; biography dates remain clear."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Notes announce the layers; macroscopic and atomic examples recur across related explanations."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Classical and Bohr limitations motivate the replacement framework."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard explanatory additions are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Operator meaning, energy terms, applicability and hydrogen degeneracy receive substantive explanation."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is omitted or hidden behind abbreviated lists."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations supply meaning, mechanisms, examples and consequences beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth suits the learners; advanced mathematical details are explicitly bounded."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Text, headings, portrait, caption, equation and symbols are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material is treated as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table is present."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Portrait identity and caption are captured; no diagram branches or arrows occur."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "The Hamiltonian hat, wave-function notation and magnetic-number subscript are recovered and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how as well as source facts."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are standard."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Types reasonably reflect the teaching functions, including the energy-component breakdown."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete physical and mathematical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Conceptual material receives higher exam priority than biography; no unsupported test links are asserted."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Extraction disagreements involving the equation, subscript and capitalization are reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No evident printed typo is silently corrected; extraction defects are distinguished from print."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book and outside explanations occupy separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms and concepts receive plain meanings, images, motivating needs and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is chemistry, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items explain why; no topic-video duration data is supplied for comparison."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798813611.0723674
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 250.3,
+ "navin_verdict": null
+}

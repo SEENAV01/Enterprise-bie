@@ -1,0 +1,2498 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-007",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "f92a53cef96d91ec10149587c97612788ed2376b05ff06572f70446d1641c504",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-007",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-007",
+   "title": "Page 7 of 45",
+   "pages": [
+    7
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0007-b0002"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0007-b0003"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '5 km'; 'about'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0007-b0016"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'surrounded by'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0007-b0021"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0007-b0038"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0007-b0039"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): 'established'; 'earlier'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0007-b0043"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'equal to'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0007-b0046"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0007-b0069"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0007-b0070",
+     "p0007-b0071"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0007-b0072"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0007-b0002.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is termed'; 'termed'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0007-b0024"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'on the other hand'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0007-b0034"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0007-b0038.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): '%'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0007-b0044.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0007-b0047.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0007-b0072.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0007-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0007-b0002",
+    "p0007-b0003",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0010",
+    "p0007-b0012",
+    "p0007-b0014",
+    "p0007-b0016",
+    "p0007-b0017",
+    "p0007-b0019",
+    "p0007-b0021",
+    "p0007-b0023",
+    "p0007-b0025",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0031",
+    "p0007-b0033",
+    "p0007-b0035",
+    "p0007-b0037",
+    "p0007-b0038",
+    "p0007-b0039",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0043",
+    "p0007-b0044",
+    "p0007-b0046",
+    "p0007-b0047",
+    "p0007-b0049",
+    "p0007-b0050",
+    "p0007-b0052",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0067",
+    "p0007-b0069",
+    "p0007-b0070",
+    "p0007-b0071",
+    "p0007-b0072",
+    "p0007-b0073",
+    "p0007-b0002.2",
+    "p0007-b0003.2",
+    "p0007-b0004.2",
+    "p0007-b0005.2",
+    "p0007-b0006.2",
+    "p0007-b0007.2",
+    "p0007-b0009",
+    "p0007-b0011",
+    "p0007-b0013",
+    "p0007-b0015",
+    "p0007-b0016.2",
+    "p0007-b0017.2",
+    "p0007-b0018",
+    "p0007-b0020",
+    "p0007-b0022",
+    "p0007-b0024",
+    "p0007-b0026",
+    "p0007-b0028",
+    "p0007-b0030",
+    "p0007-b0032",
+    "p0007-b0034",
+    "p0007-b0035.2",
+    "p0007-b0036",
+    "p0007-b0038.2",
+    "p0007-b0039.2",
+    "p0007-b0040.2",
+    "p0007-b0042.2",
+    "p0007-b0043.2",
+    "p0007-b0044.2",
+    "p0007-b0046.2",
+    "p0007-b0047.2",
+    "p0007-b0049.2",
+    "p0007-b0051",
+    "p0007-b0053",
+    "p0007-b0055",
+    "p0007-b0057",
+    "p0007-b0059",
+    "p0007-b0062",
+    "p0007-b0064",
+    "p0007-b0066",
+    "p0007-b0068",
+    "p0007-b0069.2",
+    "p0007-b0070.2",
+    "p0007-b0071.2",
+    "p0007-b0072.2",
+    "p0007-b0073.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0007-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0007-b0025.2",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0007-b0025.3",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0007-b0074",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0007-b0075",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 34 9/9/2022 4:28:08 PM",
+   "after": "36 chemistry"
+  },
+  "source": {
+   "block_ids": [
+    "p0007-b0001",
+    "p0007-b0002",
+    "p0007-b0003",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0010",
+    "p0007-b0012",
+    "p0007-b0014",
+    "p0007-b0016",
+    "p0007-b0017",
+    "p0007-b0019",
+    "p0007-b0021",
+    "p0007-b0023",
+    "p0007-b0025",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0031",
+    "p0007-b0033",
+    "p0007-b0035",
+    "p0007-b0037",
+    "p0007-b0038",
+    "p0007-b0039",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0043",
+    "p0007-b0044",
+    "p0007-b0046",
+    "p0007-b0047",
+    "p0007-b0049",
+    "p0007-b0050",
+    "p0007-b0052",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0067",
+    "p0007-b0069",
+    "p0007-b0070",
+    "p0007-b0071",
+    "p0007-b0072",
+    "p0007-b0073",
+    "p0007-b0002.2",
+    "p0007-b0003.2",
+    "p0007-b0004.2",
+    "p0007-b0005.2",
+    "p0007-b0006.2",
+    "p0007-b0007.2",
+    "p0007-b0009",
+    "p0007-b0011",
+    "p0007-b0013",
+    "p0007-b0015",
+    "p0007-b0016.2",
+    "p0007-b0017.2",
+    "p0007-b0018",
+    "p0007-b0020",
+    "p0007-b0022",
+    "p0007-b0024",
+    "p0007-b0025.2",
+    "p0007-b0025.3",
+    "p0007-b0026",
+    "p0007-b0028",
+    "p0007-b0030",
+    "p0007-b0032",
+    "p0007-b0034",
+    "p0007-b0035.2",
+    "p0007-b0036",
+    "p0007-b0038.2",
+    "p0007-b0039.2",
+    "p0007-b0040.2",
+    "p0007-b0042.2",
+    "p0007-b0043.2",
+    "p0007-b0044.2",
+    "p0007-b0046.2",
+    "p0007-b0047.2",
+    "p0007-b0049.2",
+    "p0007-b0051",
+    "p0007-b0053",
+    "p0007-b0055",
+    "p0007-b0057",
+    "p0007-b0059",
+    "p0007-b0062",
+    "p0007-b0064",
+    "p0007-b0066",
+    "p0007-b0068",
+    "p0007-b0069.2",
+    "p0007-b0070.2",
+    "p0007-b0071.2",
+    "p0007-b0072.2",
+    "p0007-b0073.2",
+    "p0007-b0074",
+    "p0007-b0075"
+   ],
+   "page_images": [
+    {
+     "page": 7,
+     "sha256": "fa15c1aa1b2ad1aaffbc36d3a5c4c377718a24b81cdfaf5b85fb135703739bb8"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-007\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-007\",\"title\":\"Page 7 of 45\",\"pages\":[7]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0007-b0002\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0007-b0003\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '5 km'; 'about'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0007-b0016\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'surrounded by'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0007-b0021\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0007-b0038\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0007-b0039\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): 'established'; 'earlier'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0007-b0043\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'equal to'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0007-b0046\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0007-b0069\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0007-b0070\",\"p0007-b0071\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0007-b0072\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0007-b0002.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is termed'; 'termed'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0007-b0024\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'on the other hand'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0007-b0034\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0007-b0038.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): '%'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0007-b0044.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0007-b0047.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0007-b0072.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0007-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0007-b0002\",\"p0007-b0003\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0010\",\"p0007-b0012\",\"p0007-b0014\",\"p0007-b0016\",\"p0007-b0017\",\"p0007-b0019\",\"p0007-b0021\",\"p0007-b0023\",\"p0007-b0025\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0031\",\"p0007-b0033\",\"p0007-b0035\",\"p0007-b0037\",\"p0007-b0038\",\"p0007-b0039\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0043\",\"p0007-b0044\",\"p0007-b0046\",\"p0007-b0047\",\"p0007-b0049\",\"p0007-b0050\",\"p0007-b0052\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0067\",\"p0007-b0069\",\"p0007-b0070\",\"p0007-b0071\",\"p0007-b0072\",\"p0007-b0073\",\"p0007-b0002.2\",\"p0007-b0003.2\",\"p0007-b0004.2\",\"p0007-b0005.2\",\"p0007-b0006.2\",\"p0007-b0007.2\",\"p0007-b0009\",\"p0007-b0011\",\"p0007-b0013\",\"p0007-b0015\",\"p0007-b0016.2\",\"p0007-b0017.2\",\"p0007-b0018\",\"p0007-b0020\",\"p0007-b0022\",\"p0007-b0024\",\"p0007-b0026\",\"p0007-b0028\",\"p0007-b0030\",\"p0007-b0032\",\"p0007-b0034\",\"p0007-b0035.2\",\"p0007-b0036\",\"p0007-b0038.2\",\"p0007-b0039.2\",\"p0007-b0040.2\",\"p0007-b0042.2\",\"p0007-b0043.2\",\"p0007-b0044.2\",\"p0007-b0046.2\",\"p0007-b0047.2\",\"p0007-b0049.2\",\"p0007-b0051\",\"p0007-b0053\",\"p0007-b0055\",\"p0007-b0057\",\"p0007-b0059\",\"p0007-b0062\",\"p0007-b0064\",\"p0007-b0066\",\"p0007-b0068\",\"p0007-b0069.2\",\"p0007-b0070.2\",\"p0007-b0071.2\",\"p0007-b0072.2\",\"p0007-b0073.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0007-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0007-b0025.2\",\"reason\":\"page number\"},{\"item_id\":\"p0007-b0025.3\",\"reason\":\"page number\"},{\"item_id\":\"p0007-b0074\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0007-b0075\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 34 9/9/2022 4:28:08 PM\",\"after\":\"36 chemistry\"},\"source\":{\"block_ids\":[\"p0007-b0001\",\"p0007-b0002\",\"p0007-b0003\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0010\",\"p0007-b0012\",\"p0007-b0014\",\"p0007-b0016\",\"p0007-b0017\",\"p0007-b0019\",\"p0007-b0021\",\"p0007-b0023\",\"p0007-b0025\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0031\",\"p0007-b0033\",\"p0007-b0035\",\"p0007-b0037\",\"p0007-b0038\",\"p0007-b0039\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0043\",\"p0007-b0044\",\"p0007-b0046\",\"p0007-b0047\",\"p0007-b0049\",\"p0007-b0050\",\"p0007-b0052\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0067\",\"p0007-b0069\",\"p0007-b0070\",\"p0007-b0071\",\"p0007-b0072\",\"p0007-b0073\",\"p0007-b0002.2\",\"p0007-b0003.2\",\"p0007-b0004.2\",\"p0007-b0005.2\",\"p0007-b0006.2\",\"p0007-b0007.2\",\"p0007-b0009\",\"p0007-b0011\",\"p0007-b0013\",\"p0007-b0015\",\"p0007-b0016.2\",\"p0007-b0017.2\",\"p0007-b0018\",\"p0007-b0020\",\"p0007-b0022\",\"p0007-b0024\",\"p0007-b0025.2\",\"p0007-b0025.3\",\"p0007-b0026\",\"p0007-b0028\",\"p0007-b0030\",\"p0007-b0032\",\"p0007-b0034\",\"p0007-b0035.2\",\"p0007-b0036\",\"p0007-b0038.2\",\"p0007-b0039.2\",\"p0007-b0040.2\",\"p0007-b0042.2\",\"p0007-b0043.2\",\"p0007-b0044.2\",\"p0007-b0046.2\",\"p0007-b0047.2\",\"p0007-b0049.2\",\"p0007-b0051\",\"p0007-b0053\",\"p0007-b0055\",\"p0007-b0057\",\"p0007-b0059\",\"p0007-b0062\",\"p0007-b0064\",\"p0007-b0066\",\"p0007-b0068\",\"p0007-b0069.2\",\"p0007-b0070.2\",\"p0007-b0071.2\",\"p0007-b0072.2\",\"p0007-b0073.2\",\"p0007-b0074\",\"p0007-b0075\"],\"page_images\":[{\"page\":7,\"sha256\":\"fa15c1aa1b2ad1aaffbc36d3a5c4c377718a24b81cdfaf5b85fb135703739bb8\"}]}}\n\nNative text blocks of this page (id | text):\np0007-b0001 | (running) structure of atom 35\np0007-b0002 | a cricket ball represents a nucleus, then\np0007-b0003 | the radius of atom would be about 5 km.\np0007-b0004 | On the basis of above observations and\np0007-b0005 | conclusions, Rutherford proposed the nuclear\np0007-b0006 | model of atom. According to this model:\np0007-b0007 | (i) The positive charge and most of the mass\np0007-b0008 | of the atom was densely concentrated in\np0007-b0010 | extremely small region. This very small\np0007-b0012 | portion of the atom was called nucleus\np0007-b0014 | by Rutherford.\np0007-b0016 | (ii) The nucleus is surrounded by electrons\np0007-b0017 | that move around the nucleus with a\np0007-b0019 | very high speed in circular paths called\np0007-b0021 | orbits. Thus, Rutherford’s model of atom\np0007-b0023 | resembles the solar system in which the\np0007-b0025 | nucleus plays the role of sun and the\np0007-b0027 | electrons that of revolving planets.\np0007-b0029 | (iii) Electrons and the nucleus are held\np0007-b0031 | together by electrostatic forces of\np0007-b0033 | attraction.\np0007-b0035 | 2.2.3 atomic number and mass number\np0007-b0037 | The presence of positive charge on the nucleus\np0007-b0038 | is due to the protons in the nucleus. As\np0007-b0039 | established earlier, the charge on the proton\np0007-b0040 | is equal but opposite to that of electron. The\np0007-b0042 | number of protons present in the nucleus is\np0007-b0043 | equal to atomic number (Z ). For example, the\np0007-b0044 | number of protons in the hydrogen nucleus\np0007-b0046 | is 1, in sodium atom it is 11, therefore their\np0007-b0047 | atomic numbers are 1 and 11 respectively.\np0007-b0049 | In order to keep the electrical neutrality,\np0007-b0050 | the number of electrons in an atom is equal\np0007-b0052 | to the number of protons (atomic number,\np0007-b0054 | Z ). For example, number of electrons in\np0007-b0056 | hydrogen atom and sodium atom are 1 and\np0007-b0058 | 11 respectively.\np0007-b0061 | atomic number (Z) = number of protons in\np0007-b0063 | the nucleus of an atom\np0007-b0065 | = number of electrons\np0007-b0067 | in a nuetral atom (2.3)\np0007-b0069 | While the positive charge of the nucleus\np0007-b0070 | is due to protons, the mass of the nucleus,\np0007-b0071 | due to protons and neutrons. As discussed\np0007-b0072 | earlier protons and neutrons present in the\np0007-b0073 | nucleus are collectively known as nucleons.\np0007-b0002.2 | The total number of nucleons is termed as\np0007-b0003.2 | mass number (a) of the atom.\np0007-b0004.2 | mass number (a) = number of protons (Z)\np0007-b0005.2 | + number of\np0007-b0006.2 | neutrons (n) (2.4)\np0007-b0007.2 | 2.2.4 isobars and isotopes\np0007-b0009 | The composition of any atom can be\np0007-b0011 | represented by using the normal element\np0007-b0013 | symbol (X) with super-script on the left hand\np0007-b0015 | side as the atomic mass number (A) and\np0007-b0016.2 | subscript (Z) on the left hand side as the\np0007-b0017.2 | atomic number (i.e., A X).\np0007-b0018 | Z\np0007-b0020 | Isobars are the atoms with same mass\np0007-b0022 | number but different atomic number for\np0007-b0024 | example, ¹⁴C and ¹⁴N. On the other hand,\np0007-b0025.2 | 6\np0007-b0025.3 | 7\np0007-b0026 | atoms with identical atomic number but\np0007-b0028 | different atomic mass number are known\np0007-b0030 | as isotopes. In other words (according to\np0007-b0032 | equation 2.4), it is evident that difference\np0007-b0034 | between the isotopes is due to the presence\np0007-b0035.2 | of different number of neutrons present in\np0007-b0036 | the nucleus. For example, considering of\np0007-b0038.2 | hydrogen atom again, 99.985% of hydrogen\np0007-b0039.2 | atoms contain only one proton. This isotope is\np0007-b0040.2 | called protium (¹₁H). Rest of the percentage of\np0007-b0042.2 | hydrogen atom contains two other isotopes,\np0007-b0043.2 | the one containing 1 proton and 1 neutron\np0007-b0044.2 | is called deuterium (²₁D, 0.015%) and the\np0007-b0046.2 | other one possessing 1 proton and 2 neutrons\np0007-b0047.2 | is called tritium (₁³t ). The latter isotope is\np0007-b0049.2 | found in trace amounts on the earth. Other\np0007-b0051 | examples of commonly occuring isotopes are:\np0007-b0053 | carbon atoms containing 6, 7 and 8 neutrons\np0007-b0055 | besides 6 protons (¹²₆C, ¹³C, ¹⁴C); chlorine\np0007-b0057 | atoms containing 18 and 2⁶0 neu⁶ trons besides\np0007-b0059 | 17 protons (³⁵₁₇Cl, ³⁷₁₇Cl).\np0007-b0062 | Lastly an important point to mention\np0007-b0064 | regarding isotopes is that chemical properties\np0007-b0066 | of atoms are controlled by the number of\np0007-b0068 | electrons, which are determined by the number\np0007-b0069.2 | of protons in the nucleus. Number of neutrons\np0007-b0070.2 | present in the nucleus have very little effect\np0007-b0071.2 | on the chemical properties of an element.\np0007-b0072.2 | Therefore, all the isotopes of a given element\np0007-b0073.2 | show same chemical behaviour.\np0007-b0074 | (running) Reprint 2026-27\np0007-b0075 | (running) Unit 2.indd 35 9/9/2022 4:28:09 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "255bc3343e141b8a80530c243c4dbb320b46f50fc4eeb9d5809b2c4b1fe8b605",
+    "base64_chars": 832084
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798811533.7128308,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "e3aff0be9e4bfb6a85af407276052667c6ec95e239ad15b9dc55fc763c6ca922",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19060,
+    "output_tokens": 13698,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page completes Rutherford’s nuclear model and develops proton, electron and neutron counting into atomic number, mass number, isobars and isotopes.",
+    "key_questions": [
+     "How are charge and mass distributed in Rutherford’s atom?",
+     "How do Z and A determine particle counts, and when does electron count equal Z?",
+     "How do isobars differ from isotopes?",
+     "Why do isotopes have similar chemical behaviour despite different masses?"
+    ],
+    "decisions": [
+     {
+      "decision": "Read the left column fully before continuing at the top of the right column.",
+      "reason": "The mass-number discussion continues across columns."
+     },
+     {
+      "decision": "Treat the detached 6 and 7 as atomic-number subscripts, not page numbers.",
+      "reason": "The image places them under the mass numbers of carbon and nitrogen."
+     },
+     {
+      "decision": "Classify particle definitions and notation by their scientific meaning rather than temporal words such as 'earlier'.",
+      "reason": "These passages define or describe atoms; they do not give timelines."
+     },
+     {
+      "decision": "Separate printed historical model claims from modern explanatory cautions.",
+      "reason": "Students must learn Rutherford’s model without mistaking its circular paths for the current atomic description."
+     }
+    ],
+    "uncertain": [
+     "The opening cricket-ball analogy continues a sentence from the previous page; only its visible conclusion is captured.",
+     "No diagrams, tables or practice questions occur on this page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page completes Rutherford’s nuclear model and develops proton, electron and neutron counting into atomic number, mass number, isobars and isotopes.",
+     "key_questions": [
+      "How are charge and mass distributed in Rutherford’s atom?",
+      "How do Z and A determine particle counts, and when does electron count equal Z?",
+      "How do isobars differ from isotopes?",
+      "Why do isotopes have similar chemical behaviour despite different masses?"
+     ],
+     "decisions": [
+      {
+       "decision": "Read the left column fully before continuing at the top of the right column.",
+       "reason": "The mass-number discussion continues across columns."
+      },
+      {
+       "decision": "Treat the detached 6 and 7 as atomic-number subscripts, not page numbers.",
+       "reason": "The image places them under the mass numbers of carbon and nitrogen."
+      },
+      {
+       "decision": "Classify particle definitions and notation by their scientific meaning rather than temporal words such as 'earlier'.",
+       "reason": "These passages define or describe atoms; they do not give timelines."
+      },
+      {
+       "decision": "Separate printed historical model claims from modern explanatory cautions.",
+       "reason": "Students must learn Rutherford’s model without mistaking its circular paths for the current atomic description."
+      }
+     ],
+     "uncertain": [
+      "The opening cricket-ball analogy continues a sentence from the previous page; only its visible conclusion is captured.",
+      "No diagrams, tables or practice questions occur on this page."
+     ]
+    },
+    "page_summary": "Rutherford’s model concentrates positive charge and most mass in a tiny nucleus, with electrons moving around it and electrostatic attraction holding the atom together. Atomic number Z counts protons and, in a neutral atom, electrons; mass number A counts protons plus neutrons. Nuclide notation distinguishes isobars from isotopes. Hydrogen, carbon and chlorine illustrate isotopes, whose chemical behaviour is governed mainly by their common electronic structure.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0002",
+       "p0007-b0003"
+      ],
+      "where_on_page": "top left, continued sentence",
+      "content": "a cricket ball represents a nucleus, then the radius of atom would be about 5 km.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a size analogy with a stated distance, not a process; 'then' expresses a conditional comparison.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What puzzle does the cricket-ball analogy answer?",
+        "answer": "It makes the enormous size difference between an atom and its nucleus easier to picture: a cricket-ball-sized nucleus would correspond to an atom of about 5 km radius.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which dimension and value does the page actually give?",
+        "answer": "It gives the atom’s radius, about 5 km, not its diameter.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this enlarged picture be interpreted?",
+        "answer": "Both nucleus and atom are imagined enlarged by the same scale factor. The kilometre value is not the size of a real atom; the comparison shows how small the nucleus is relative to the atom.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "radius versus diameter",
+       "atom and nucleus",
+       "scale enlargement"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish the atom’s radius from its diameter and an analogy from an actual atomic dimension.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "radius",
+         "plain_meaning": "बीच से बाहर की सीमा तक की दूरी",
+         "everyday_image": "गोल मैदान के बीच से किनारे तक जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Atomic dimensions are too small to picture directly, so use an enlarged comparison.",
+         "basis": "standard"
+        },
+        {
+         "step": "A cricket-ball nucleus corresponds here to an atomic radius of about 5 km.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A cricket ball at the centre of an imagined atom extending 5 km outward.",
+       "consequence": "Prepares the learner to understand how charge and most mass fit into an extremely small central region.",
+       "visual_verb": "Enlarge the nucleus into a cricket ball and zoom outward to a 5 km radius.",
+       "level_extra": "The page gives an approximate analogy, not enough information for a precise numerical nuclear-to-atomic radius ratio.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0004",
+       "p0007-b0005",
+       "p0007-b0006",
+       "p0007-b0007",
+       "p0007-b0008",
+       "p0007-b0010",
+       "p0007-b0012",
+       "p0007-b0014"
+      ],
+      "where_on_page": "upper left, introduction and point (i)",
+      "content": "On the basis of above observations and conclusions, Rutherford proposed the nuclear model of atom. According to this model: (i) The positive charge and most of the mass of the atom was densely concentrated in extremely small region. This very small portion of the atom was called nucleus by Rutherford.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What arrangement did Rutherford propose to account for the earlier observations?",
+        "answer": "He proposed a nuclear atom: instead of distributing positive charge and most mass throughout the atom, the model concentrates them in a tiny region called the nucleus.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are positive charge and most atomic mass located in this model?",
+        "answer": "They are densely concentrated in the extremely small nucleus; the surrounding electrons are described in the next point.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does 'most of the mass' not mean 'all of the mass'?",
+        "answer": "Electrons also possess mass, but their individual masses are much smaller than those of protons and neutrons. Thus the nucleus accounts for nearly all atomic mass without containing literally all of it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "positive and negative electric charge",
+       "atom and nucleus",
+       "mass versus size"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Rutherford’s central conclusion: tiny nucleus, concentrated positive charge and most mass.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "nucleus",
+         "plain_meaning": "atom का बहुत छोटा बीच वाला हिस्सा, जहाँ positive charge और ज़्यादातर mass है",
+         "everyday_image": "बड़े मैदान के बीच रखा छोटा भारी गोला"
+        },
+        {
+         "term": "densely concentrated",
+         "plain_meaning": "बहुत छोटी जगह में बहुत कुछ इकट्ठा होना",
+         "everyday_image": "बड़े कमरे का लगभग सारा सामान एक छोटे कोने में"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The model must account for the earlier observations about atomic structure.",
+         "basis": "book"
+        },
+        {
+         "step": "Rutherford places positive charge and most mass in an extremely small region.",
+         "basis": "book"
+        },
+        {
+         "step": "That region is named the nucleus.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The tiny central region of Rutherford’s atom, linked to the cricket-ball analogy.",
+       "consequence": "Atomic size and the region containing most atomic mass are very different.",
+       "visual_verb": "Gather positive-charge markers and mass into a tiny central spot.",
+       "level_extra": "Do not add detailed scattering observations as though they were printed on this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0016",
+       "p0007-b0017",
+       "p0007-b0019",
+       "p0007-b0021",
+       "p0007-b0023",
+       "p0007-b0025",
+       "p0007-b0027"
+      ],
+      "where_on_page": "left column, point (ii)",
+      "content": "(ii) The nucleus is surrounded by electrons that move around the nucleus with a very high speed in circular paths called orbits. Thus, Rutherford’s model of atom resembles the solar system in which the nucleus plays the role of sun and the electrons that of revolving planets.",
+      "content_type": "structure",
+      "type_note": "The solar-system analogy describes the model’s spatial arrangement; it is not a cause-effect mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What completes the picture once the tiny nucleus has been placed?",
+        "answer": "Electrons surround it and, in Rutherford’s model, move rapidly along circular paths called orbits.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where do electrons lie relative to the nucleus in the model?",
+        "answer": "They move around the nucleus rather than constituting the small region in which positive charge and most mass are concentrated.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the solar-system comparison map onto the atomic model?",
+        "answer": "The nucleus corresponds to the Sun, while revolving electrons correspond to the planets.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Where must the solar-system analogy stop?",
+        "answer": "It compares arrangement and revolution, not the nature of the force: planetary attraction is gravitational, whereas the attraction described here is electrostatic. These historical circular electron paths should not be confused with modern atomic orbitals.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "nucleus",
+       "electron",
+       "circular motion",
+       "Sun and planets"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Identify orbits as Rutherford-model paths, and distinguish orbit from orbital.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "orbits",
+         "plain_meaning": "इस model में nucleus के चारों ओर electron के गोल घूमने के रास्ते",
+         "everyday_image": "बीच में खड़े बच्चे के चारों ओर गोल चक्कर लगाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "After locating the nucleus, the model must specify where electrons are.",
+         "basis": "standard"
+        },
+        {
+         "step": "Rutherford’s model puts rapidly revolving electrons around the nucleus in circular orbits.",
+         "basis": "book"
+        },
+        {
+         "step": "The Sun-and-planets picture makes this arrangement familiar.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Nucleus ↔ Sun; electrons ↔ revolving planets.",
+       "consequence": "The next statement identifies the attractive force between the two charged parts.",
+       "visual_verb": "Place electrons around a central nucleus and trace their circular paths.",
+       "level_extra": "Label this explicitly as Rutherford’s historical model, not the modern electron-cloud description.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0029",
+       "p0007-b0031",
+       "p0007-b0033"
+      ],
+      "where_on_page": "left column, point (iii)",
+      "content": "(iii) Electrons and the nucleus are held together by electrostatic forces of attraction.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are the electrons and nucleus associated rather than unrelated parts?",
+        "answer": "The page identifies electrostatic attraction as the force holding them together.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do their charges produce attraction?",
+        "answer": "The nucleus is positively charged and electrons are negatively charged. Unlike electric charges attract, so each electron experiences attraction towards the nucleus.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "unlike electric charges attract",
+       "positive nucleus",
+       "negative electron"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not substitute gravitational attraction for electrostatic attraction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electrostatic forces of attraction",
+         "plain_meaning": "उलटे electric charges के बीच खींचने वाला बल",
+         "everyday_image": "कंघी को बालों पर रगड़ने के बाद छोटे कागज़ के टुकड़े उसकी ओर खिंचना; रोज़मर्रा का electrostatic उदाहरण"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The nuclear model needs a force connecting electrons to the nucleus.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their opposite charges provide electrostatic attraction.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page names this attraction as holding the electrons and nucleus together.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Between a negative electron and the positive atomic nucleus.",
+       "consequence": "The solar-system resemblance does not imply the same attractive force.",
+       "visual_verb": "Draw attraction arrows between negative electrons and the positive nucleus.",
+       "level_extra": "This statement names the attractive force; by itself it does not establish the stability of classical electron orbits.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0035"
+      ],
+      "where_on_page": "middle left, blue heading",
+      "content": "2.2.3 Atomic Number and Mass Number",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0037",
+       "p0007-b0038",
+       "p0007-b0039",
+       "p0007-b0040"
+      ],
+      "where_on_page": "left column, first lines under 2.2.3",
+      "content": "The presence of positive charge on the nucleus is due to the protons in the nucleus. As established earlier, the charge on the proton is equal but opposite to that of electron.",
+      "content_type": "cause_effect",
+      "type_note": "The reference to an earlier result supports the charge explanation; it is not a timeline.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is the nucleus positively charged?",
+        "answer": "The protons it contains supply its positive charge.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does a proton’s charge compare with an electron’s?",
+        "answer": "Their charge magnitudes are equal, but the signs are opposite; this is the basis of the neutrality discussion that follows.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does equal charge not imply equal mass?",
+        "answer": "Charge and mass are distinct properties. The proton and electron have equal charge magnitudes, but a proton is much more massive than an electron.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "proton",
+       "electron",
+       "charge magnitude and sign"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Equal and opposite charges must not be confused with equal masses.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "proton",
+         "plain_meaning": "nucleus में रहने वाला positive charge वाला particle",
+         "everyday_image": "गिनती के लिए nucleus के भीतर रखे '+' वाले टोकन"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To count nuclear charge, first identify its source.",
+         "basis": "standard"
+        },
+        {
+         "step": "Protons in the nucleus carry the positive charge.",
+         "basis": "book"
+        },
+        {
+         "step": "Each proton’s charge is equal in magnitude and opposite in sign to an electron’s.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A proton and an electron shown with equal-sized + and − charge markers.",
+       "consequence": "A neutral atom needs equal numbers of protons and electrons.",
+       "visual_verb": "Pair a positive charge token with an equal negative token.",
+       "level_extra": "Recall q(proton) = +e and q(electron) = −e as standard notation; e is a charge magnitude, not a particle count.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0042",
+       "p0007-b0043",
+       "p0007-b0044",
+       "p0007-b0046",
+       "p0007-b0047"
+      ],
+      "where_on_page": "left column, atomic-number definition and examples",
+      "content": "The number of protons present in the nucleus is equal to atomic number (Z). For example, the number of protons in the hydrogen nucleus is 1, in sodium atom it is 11, therefore their atomic numbers are 1 and 11 respectively.",
+      "content_type": "definition",
+      "type_note": "The proton count defines Z; the numerical examples instantiate that definition rather than a separate causal law.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which count is named the atomic number?",
+        "answer": "The number of protons in the nucleus is the atomic number, represented by Z.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How do hydrogen and sodium illustrate the definition?",
+        "answer": "Hydrogen has one proton and therefore Z = 1; sodium has eleven protons and therefore Z = 11.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is proton count the reliable identifier rather than electron count?",
+        "answer": "Changing electron count makes an ion without changing the element. Changing proton count changes which element the atom belongs to.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "protons in the nucleus",
+       "counting particles",
+       "element"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Z is fundamentally proton count; the electron-count equality is conditional on neutrality.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "atomic number (Z)",
+         "plain_meaning": "nucleus में protons की गिनती",
+         "everyday_image": "किसी घर के लिए उसकी पहचान वाला नम्बर; यहाँ पहचान proton count से"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Atoms need an identifying nuclear count.",
+         "basis": "standard"
+        },
+        {
+         "step": "The proton count is named atomic number Z.",
+         "basis": "book"
+        },
+        {
+         "step": "One proton gives hydrogen Z = 1; eleven give sodium Z = 11.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Hydrogen: 1 proton → Z = 1; sodium: 11 protons → Z = 11.",
+       "consequence": "Z will label the lower-left position in nuclide notation.",
+       "visual_verb": "Count proton tokens and transfer the count to a Z label.",
+       "level_extra": "Z is a dimensionless count; it is unchanged when a neutral atom forms an ion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0049",
+       "p0007-b0050",
+       "p0007-b0052",
+       "p0007-b0054",
+       "p0007-b0056",
+       "p0007-b0058",
+       "p0007-b0061",
+       "p0007-b0063",
+       "p0007-b0065",
+       "p0007-b0067"
+      ],
+      "where_on_page": "lower left, neutrality paragraph and equation (2.3)",
+      "content": "In order to keep the electrical neutrality, the number of electrons in an atom is equal to the number of protons (atomic number, Z). For example, number of electrons in hydrogen atom and sodium atom are 1 and 11 respectively.\nAtomic number (Z) = number of protons in the nucleus of an atom = number of electrons in a neutral atom (2.3)",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why must a neutral atom have equal proton and electron counts?",
+        "answer": "Electrical neutrality requires the positive and negative charges to balance. The page gives equal and opposite charges for one proton and one electron, so their numbers must match.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does equation (2.3) give electron counts for the examples?",
+        "answer": "For neutral hydrogen, Z = 1 gives one proton and one electron. For neutral sodium, Z = 11 gives eleven protons and eleven electrons.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does Z equal the number of electrons in an ion?",
+        "answer": "Not generally. Z remains the proton count, while an ion has lost or gained electrons. For example, Na⁺ still has Z = 11 but has ten electrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the quantities in equation (2.3) measure?",
+        "answer": "Z and the proton and electron numbers are particle counts, so they have no physical unit. The final equality applies to a neutral atom.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "equal and opposite proton and electron charges",
+       "atomic number",
+       "net electric charge"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Major trap: applying electron number = Z to ions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electrical neutrality",
+         "plain_meaning": "कुल positive और negative charge बराबर होने से net charge शून्य होना",
+         "everyday_image": "हर '+' टोकन के सामने एक बराबर '−' टोकन रख देना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A neutral atom must have balanced positive and negative charges.",
+         "basis": "book"
+        },
+        {
+         "step": "One proton and one electron have equal and opposite charges.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore equal particle counts give electron number = proton number = Z.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Neutral hydrogen: 1 and 1; neutral sodium: 11 and 11.",
+       "consequence": "Electron counts can be inferred from Z only after checking the charge state.",
+       "visual_verb": "Match proton and electron tokens, then remove an electron to show why the condition matters.",
+       "level_extra": "Equation (2.3) is conditional, whereas Z = number of protons remains the defining equality.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0069",
+       "p0007-b0070",
+       "p0007-b0071",
+       "p0007-b0072",
+       "p0007-b0073"
+      ],
+      "where_on_page": "bottom left",
+      "content": "While the positive charge of the nucleus is due to protons, the mass of the nucleus, due to protons and neutrons. As discussed earlier protons and neutrons present in the nucleus are collectively known as nucleons.",
+      "content_type": "comparison",
+      "type_note": "The passage contrasts the contributors to nuclear charge and nuclear mass and names their collective group; 'earlier' does not create a timeline.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do the sources of nuclear charge and nuclear mass compare?",
+        "answer": "Positive nuclear charge comes from protons, whereas both protons and neutrons contribute to nuclear mass.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the difference between protons and nucleons?",
+        "answer": "Protons are one kind of nuclear particle. Nucleons is the collective name for protons and neutrons present in the nucleus.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does adding a neutron change nuclear mass but not nuclear charge?",
+        "answer": "A neutron has mass but no net electric charge. Its addition increases the number of massive nuclear particles without adding positive charge.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "proton",
+       "neutron",
+       "mass versus charge",
+       "nucleus"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Nucleons means protons plus neutrons, not electrons.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "neutron",
+         "plain_meaning": "nucleus का ऐसा particle जिसका net electric charge शून्य है, पर mass है",
+         "everyday_image": "गिनती में वजन जोड़ने वाला बिना '+' या '−' निशान का टोकन"
+        },
+        {
+         "term": "nucleons",
+         "plain_meaning": "nucleus में मौजूद protons और neutrons का मिला हुआ नाम",
+         "everyday_image": "दो तरह के टोकन को एक ही डिब्बे के सदस्य मानना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Counting positive charge alone cannot account for all nuclear mass.",
+         "basis": "standard"
+        },
+        {
+         "step": "Protons supply positive charge; protons and neutrons supply nuclear mass.",
+         "basis": "book"
+        },
+        {
+         "step": "Their combined population is called nucleons.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Inside the nucleus, compare the count of '+' markers with the count of all proton and neutron tokens.",
+       "consequence": "Two different counts are needed: Z for protons and A for all nucleons.",
+       "visual_verb": "Count only protons for charge, then include neutrons for the nucleon total.",
+       "level_extra": "Mass number is a particle count, not an exact measured mass in atomic mass units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0002.2",
+       "p0007-b0003.2",
+       "p0007-b0004.2",
+       "p0007-b0005.2",
+       "p0007-b0006.2"
+      ],
+      "where_on_page": "top right, definition and equation (2.4)",
+      "content": "The total number of nucleons is termed as mass number (A) of the atom.\nmass number (A) = number of protons (Z) + number of neutrons (n) (2.4)",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What count is needed in addition to Z?",
+        "answer": "The total number of nucleons is the mass number A. It counts protons and neutrons together, unlike Z, which counts protons alone.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which relation states the definition mathematically?",
+        "answer": "Equation (2.4) gives A = Z + n, where A is mass number, Z is proton number and n is neutron number.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can neutron count be recovered from A and Z?",
+        "answer": "Subtract the proton count from the total nucleon count: n = A − Z. For ¹⁴₆C, n = 14 − 6 = 8. These quantities are dimensionless integer counts, not masses in grams or u.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Why is mass number different from relative atomic mass?",
+        "answer": "Mass number counts particles in one nucleus and is an integer. Relative atomic mass is a mass ratio and, for an element, usually reflects its isotopic composition; it need not be an integer.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "nucleons",
+       "atomic number",
+       "addition and subtraction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use A = Z + n and n = A − Z; distinguish mass number from measured atomic mass.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "mass number (A)",
+         "plain_meaning": "एक nucleus में protons और neutrons की कुल गिनती",
+         "everyday_image": "एक डिब्बे में दो रंग के टोकन की कुल संख्या"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Z omits neutrons, so a second count is needed for all nuclear particles.",
+         "basis": "standard"
+        },
+        {
+         "step": "Add the proton and neutron counts: A = Z + n.",
+         "basis": "book"
+        },
+        {
+         "step": "Subtracting Z from A isolates the neutron count.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "¹⁴₆C: A = 14, Z = 6, n = 8.",
+       "consequence": "A and Z together specify nuclear composition and allow isotope comparisons.",
+       "visual_verb": "Combine proton and neutron groups into A, then subtract the proton group to reveal n.",
+       "level_extra": "Keep lower-case n for neutron count and capital N for the element nitrogen distinct.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0007.2"
+      ],
+      "where_on_page": "upper right, blue heading",
+      "content": "2.2.4 Isobars and Isotopes",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i12",
+      "kind": "symbol",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0009",
+       "p0007-b0011",
+       "p0007-b0013",
+       "p0007-b0015",
+       "p0007-b0016.2",
+       "p0007-b0017.2",
+       "p0007-b0018"
+      ],
+      "where_on_page": "right column, first paragraph under 2.2.4",
+      "content": "The composition of any atom can be represented by using the normal element symbol (X) with super-script on the left hand side as the atomic mass number (A) and subscript (Z) on the left hand side as the atomic number (i.e., ᴬ_ZX).",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How can the element and both nuclear counts be written compactly?",
+        "answer": "Use the element symbol X with A at its upper left and Z at its lower left. The two numbers identify the total nucleon count and proton count.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does each symbol belong?",
+        "answer": "A, the mass number, is the left superscript; Z, the atomic number, is the left subscript; X is the element symbol.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does one decode ¹⁴₆C?",
+        "answer": "C means carbon, 14 gives total nucleons and 6 gives protons. Thus it has eight neutrons, and if neutral it has six electrons. A and Z are unitless counts; X is not a numerical variable here.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "element symbols",
+       "mass number",
+       "atomic number",
+       "superscript and subscript"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not swap A and Z; an electron count inferred from Z requires neutrality.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "super-script",
+         "plain_meaning": "मुख्य symbol से ऊपर लिखा छोटा अंक",
+         "everyday_image": "नाम के ऊपरी बाएँ कोने में लगा छोटा लेबल"
+        },
+        {
+         "term": "subscript",
+         "plain_meaning": "मुख्य symbol से नीचे लिखा छोटा अंक",
+         "everyday_image": "नाम के निचले बाएँ कोने में लगा छोटा लेबल"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An element symbol alone does not show which isotope is present.",
+         "basis": "standard"
+        },
+        {
+         "step": "Place A above-left and Z below-left of X to show nuclear composition.",
+         "basis": "book"
+        },
+        {
+         "step": "The reader can then obtain neutron count by A − Z.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "¹⁴₆C, with 14 above 6 to the left of C.",
+       "consequence": "The same notation makes comparisons of isobars and isotopes visible.",
+       "visual_verb": "Build the symbol by placing X, then A above-left and Z below-left.",
+       "level_extra": "A denotes mass number here; it does not denote relative atomic mass.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0020",
+       "p0007-b0022",
+       "p0007-b0024",
+       "p0007-b0025.2",
+       "p0007-b0025.3",
+       "p0007-b0026",
+       "p0007-b0028",
+       "p0007-b0030",
+       "p0007-b0032",
+       "p0007-b0034",
+       "p0007-b0035.2",
+       "p0007-b0036"
+      ],
+      "where_on_page": "right column, isobars and isotopes definitions",
+      "content": "Isobars are the atoms with same mass number but different atomic number for example, ¹⁴₆C and ¹⁴₇N. On the other hand, atoms with identical atomic number but different atomic mass number are known as Isotopes. In other words (according to equation 2.4), it is evident that difference between the isotopes is due to the presence of different number of neutrons present in the nucleus. For example, considering of",
+      "content_type": "comparison",
+      "type_note": "Both definitions and the neutron explanation are organised around comparing which count stays fixed: A or Z.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What stays the same in isobars and what stays the same in isotopes?",
+        "answer": "Isobars share mass number A but have different atomic numbers Z. Isotopes share Z but have different A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "Why are ¹⁴₆C and ¹⁴₇N isobars rather than isotopes?",
+        "answer": "Their mass numbers are both 14, but their atomic numbers are 6 and 7. Therefore they meet the isobar condition and fail the isotope condition.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does isotope mass-number difference imply different neutron counts?",
+        "answer": "Equation (2.4) gives A = Z + n. With Z unchanged between isotopes, the different values of A arise from different values of n.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the isobar example illustrate different nuclear compositions?",
+        "answer": "¹⁴₆C has 6 protons and 8 neutrons; ¹⁴₇N has 7 protons and 7 neutrons. Equal total nucleon counts do not imply equal proton counts or the same element.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "A = Z + n",
+       "nuclide notation",
+       "element identity determined by proton count"
+      ],
+      "exam_importance": "high",
+      "exam_note": "High-yield pair classification: isobars have same A; isotopes have same Z. Equal A does not mean identical exact atomic masses.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Isobars",
+         "plain_meaning": "ऐसे atoms जिनका A बराबर है, लेकिन Z अलग है",
+         "everyday_image": "दो डिब्बों में कुल टोकन बराबर, पर '+' वाले टोकन अलग गिनती में"
+        },
+        {
+         "term": "Isotopes",
+         "plain_meaning": "एक ही element के atoms जिनका Z बराबर है, पर neutrons और A अलग हैं",
+         "everyday_image": "दो डिब्बों में '+' टोकन उतने ही, बिना निशान वाले टोकन कम-ज्यादा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Two atoms can match in one nuclear count but differ in the other, so specify which count is held fixed.",
+         "basis": "standard"
+        },
+        {
+         "step": "Fixed A with different Z defines isobars; fixed Z with different A defines isotopes.",
+         "basis": "book"
+        },
+        {
+         "step": "For isotopes, A = Z + n forces the difference into neutron count.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "¹⁴₆C and ¹⁴₇N: same 14, different 6 and 7; compare later with ¹²₆C, ¹³₆C and ¹⁴₆C.",
+       "consequence": "Students can classify a pair by checking A and Z, rather than memorising names of examples.",
+       "visual_verb": "Lock A while changing Z, then lock Z while adding or removing neutron tokens.",
+       "level_extra": "Isotopes belong to the same element; isobars have different Z and therefore are different elements.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0038.2",
+       "p0007-b0039.2",
+       "p0007-b0040.2",
+       "p0007-b0042.2",
+       "p0007-b0043.2",
+       "p0007-b0044.2",
+       "p0007-b0046.2",
+       "p0007-b0047.2",
+       "p0007-b0049.2"
+      ],
+      "where_on_page": "middle right, hydrogen isotope examples",
+      "content": "hydrogen atom again, 99.985% of hydrogen atoms contain only one proton. This isotope is called protium (¹₁H). Rest of the percentage of hydrogen atom contains two other isotopes, the one containing 1 proton and 1 neutron is called deuterium (²₁D, 0.015%) and the other one possessing 1 proton and 2 neutrons is called tritium (³₁T). The latter isotope is found in trace amounts on the earth.",
+      "content_type": "classification",
+      "type_note": "These names, particle counts and abundances exemplify three isotopes classified by neutron count, rather than independent definitions or percentages alone.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which hydrogen isotopes does the book name?",
+        "answer": "Protium, ¹₁H, has one proton and no neutron; deuterium, ²₁D, has one proton and one neutron; tritium, ³₁T, has one proton and two neutrons.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do their mass numbers and abundances differ?",
+        "answer": "Their mass numbers are 1, 2 and 3. The page gives protium as 99.985%, deuterium as 0.015%, and tritium as present in trace amounts on Earth.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are all three hydrogen even though two are written D and T?",
+        "answer": "Each nucleus contains one proton, so each has Z = 1. D and T are special symbols for deuterium and tritium, not symbols for elements with different atomic numbers.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the percentages be interpreted without erasing tritium?",
+        "answer": "The listed percentages are a rounded abundance description. Their apparent sum of 100% should not be used to conclude that a separately stated trace isotope is absent.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "isotopes",
+       "mass number",
+       "atomic number",
+       "percentages"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember names, symbols, p/n counts and stated abundances; protium has no neutron.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "protium",
+         "plain_meaning": "hydrogen का isotope जिसमें 1 proton और कोई neutron नहीं",
+         "everyday_image": "एक '+' टोकन वाला अकेला nucleus"
+        },
+        {
+         "term": "deuterium",
+         "plain_meaning": "hydrogen का isotope जिसमें 1 proton और 1 neutron है",
+         "everyday_image": "एक '+' और एक बिना निशान का टोकन"
+        },
+        {
+         "term": "tritium",
+         "plain_meaning": "hydrogen का isotope जिसमें 1 proton और 2 neutrons हैं",
+         "everyday_image": "एक '+' के साथ दो बिना निशान वाले टोकन"
+        },
+        {
+         "term": "trace amounts",
+         "plain_meaning": "बहुत ही थोड़ी मात्रा",
+         "everyday_image": "भरे डिब्बे में किसी दूसरे रंग का मुश्किल से दिखने वाला एक कण"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Test whether neutron changes can leave element identity unchanged.",
+         "basis": "standard"
+        },
+        {
+         "step": "Hold one proton fixed and compare zero, one and two neutrons.",
+         "basis": "book"
+        },
+        {
+         "step": "The results are protium, deuterium and tritium, with different A but the same Z.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The three hydrogen nuclei; tritium occurs in trace amounts on Earth.",
+       "consequence": "Hydrogen demonstrates that a nucleus can exist without a neutron and that isotope identity follows neutron count.",
+       "visual_verb": "Keep one proton fixed while adding the first and second neutron; attach names and abundance labels.",
+       "level_extra": "Neutral forms of all three have one electron. D and T can also be written as hydrogen isotope notation ²₁H and ³₁H.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0051",
+       "p0007-b0053",
+       "p0007-b0055",
+       "p0007-b0057",
+       "p0007-b0059"
+      ],
+      "where_on_page": "lower right, carbon and chlorine examples",
+      "content": "Other examples of commonly occuring [occurring] isotopes are: carbon atoms containing 6, 7 and 8 neutrons besides 6 protons (¹²₆C, ¹³₆C, ¹⁴₆C); chlorine atoms containing 18 and 20 neutrons besides 17 protons (³⁵₁₇Cl, ³⁷₁₇Cl).",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which carbon and chlorine isotopes are listed?",
+        "answer": "Carbon: ¹²₆C, ¹³₆C and ¹⁴₆C with 6, 7 and 8 neutrons respectively. Chlorine: ³⁵₁₇Cl and ³⁷₁₇Cl with 18 and 20 neutrons respectively.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What differs within each element’s isotope set?",
+        "answer": "Neutron count and mass number differ; proton count remains six for carbon and seventeen for chlorine.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can all the stated neutron counts be checked?",
+        "answer": "Use n = A − Z: carbon gives 12 − 6 = 6, 13 − 6 = 7 and 14 − 6 = 8; chlorine gives 35 − 17 = 18 and 37 − 17 = 20.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "isotopes",
+       "nuclide notation",
+       "A = Z + n"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Practise particle-count identification for every listed isotope; isotope mass numbers need not be consecutive.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "carbon isotopes",
+         "plain_meaning": "carbon के atoms जिनमें 6 protons बने रहते हैं, neutrons की गिनती बदलती है",
+         "everyday_image": "तीन डिब्बों में छह '+' टोकन समान, बाकी टोकन 6, 7 और 8"
+        },
+        {
+         "term": "chlorine isotopes",
+         "plain_meaning": "chlorine के atoms जिनमें 17 protons हैं, पर यहाँ neutrons 18 या 20 हैं",
+         "everyday_image": "दो डिब्बों में 17 '+' टोकन बराबर, बाकी गिनती अलग"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Check whether the isotope rule extends beyond hydrogen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Carbon keeps six protons while its listed neutron counts vary; chlorine keeps seventeen.",
+         "basis": "book"
+        },
+        {
+         "step": "Adding each proton and neutron count reproduces the printed mass numbers.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Carbon-12, carbon-13, carbon-14; chlorine-35 and chlorine-37.",
+       "consequence": "The same A/Z method works across elements, supporting the general isotope definition.",
+       "visual_verb": "Align isotope symbols by Z and reveal n beneath each using A − Z.",
+       "level_extra": "Neutral carbon isotopes each have six electrons; neutral chlorine isotopes each have seventeen.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0062",
+       "p0007-b0064",
+       "p0007-b0066",
+       "p0007-b0068",
+       "p0007-b0069.2",
+       "p0007-b0070.2",
+       "p0007-b0071.2",
+       "p0007-b0072.2",
+       "p0007-b0073.2"
+      ],
+      "where_on_page": "bottom right, final paragraph",
+      "content": "Lastly an important point to mention regarding isotopes is that chemical properties of atoms are controlled by the number of electrons, which are determined by the number of protons in the nucleus. Number of neutrons present in the nucleus have very little effect on the chemical properties of an element. Therefore, all the isotopes of a given element show same chemical behaviour.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does changing neutron number not ordinarily change an isotope’s basic chemical behaviour?",
+        "answer": "The page links chemical properties to electron number, which is determined by proton number. Isotopes have the same proton number, while neutron number has very little effect on chemical properties.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the electron-based explanation connect to chemical reactions?",
+        "answer": "For neutral isotopes of the same element, equal Z gives equal electron counts and essentially the same electronic configuration. Chemical bonding and reactions primarily involve electrons, especially the outer electrons, rather than a change in the nucleus.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does 'same chemical behaviour' mean isotopes are indistinguishable in every property?",
+        "answer": "No. Their masses differ, so some physical properties and reaction rates can differ. The book’s statement describes their common basic chemical behaviour, not exact equality in every measurable property.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "isotopes share Z",
+       "neutral-atom electron count",
+       "electrons in chemical bonding"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Same basic chemical properties follows from similar electronic structure, not equal neutron counts or equal masses.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "chemical properties",
+         "plain_meaning": "atom दूसरे atoms के साथ कैसे जुड़ता या reaction करता है",
+         "everyday_image": "किसके साथ हाथ मिलाकर समूह बनता है; atom में यह काम electrons से जुड़ा है"
+        },
+        {
+         "term": "chemical behaviour",
+         "plain_meaning": "chemical reactions में किस तरह पेश आता है",
+         "everyday_image": "एक जैसे जुड़ने वाले हिस्सों वाली दो चीज़ों का एक जैसे तरीके से जुड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Different isotope masses raise the question of whether their chemistry must also differ.",
+         "basis": "standard"
+        },
+        {
+         "step": "Chemical properties depend on electrons; isotopes keep the same proton number and neutral-atom electron count.",
+         "basis": "book"
+        },
+        {
+         "step": "Neutrons have very little chemical effect, so isotopes share the same basic chemical behaviour.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare neutral ³⁵₁₇Cl and ³⁷₁₇Cl: both have seventeen electrons despite different neutron counts.",
+       "consequence": "Element identity and basic chemistry follow Z more directly than A.",
+       "visual_verb": "Change neutron tokens in the nucleus while keeping the surrounding electron arrangement unchanged.",
+       "level_extra": "State the neutral-atom condition explicitly and distinguish chemical similarity from identical physical properties or reaction rates.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0007-b0001",
+     "p0007-b0074",
+     "p0007-b0075"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0007-b0035",
+       "p0007-b0007.2",
+       "p0007-b0003.2",
+       "p0007-b0004.2"
+      ],
+      "text_says": "Headings are lower-case and mass number is represented by lower-case a.",
+      "image_shows": "The headings use title capitals, and mass number is represented by capital A."
+     },
+     {
+      "block_ids": [
+       "p0007-b0067"
+      ],
+      "text_says": "in a nuetral atom",
+      "image_shows": "in a neutral atom"
+     },
+     {
+      "block_ids": [
+       "p0007-b0017.2",
+       "p0007-b0018"
+      ],
+      "text_says": "A X and a detached Z appear as separate text.",
+      "image_shows": "A is the upper-left superscript and Z the lower-left subscript of X."
+     },
+     {
+      "block_ids": [
+       "p0007-b0024",
+       "p0007-b0025.2",
+       "p0007-b0025.3"
+      ],
+      "text_says": "¹⁴C and ¹⁴N have detached 6 and 7 blocks, which the card suggests may be page numbers.",
+      "image_shows": "The complete examples are ¹⁴₆C and ¹⁴₇N; 6 and 7 are atomic-number subscripts."
+     },
+     {
+      "block_ids": [
+       "p0007-b0047.2"
+      ],
+      "text_says": "tritium (₁³t )",
+      "image_shows": "tritium (³₁T), with capital T and correctly positioned mass and atomic numbers."
+     },
+     {
+      "block_ids": [
+       "p0007-b0055",
+       "p0007-b0057"
+      ],
+      "text_says": "The carbon subscripts are displaced into the chlorine text, giving '18 and 2⁶0 neu⁶ trons'.",
+      "image_shows": "Carbon isotopes are ¹²₆C, ¹³₆C and ¹⁴₆C; chlorine has 18 and 20 neutrons."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '5 km'",
+       "'about'"
+      ],
+      "status": "agree",
+      "type_note": "This is a size analogy with a stated distance, not a process; 'then' expresses a conditional comparison."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "structure",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "explained",
+      "type_note": "The solar-system analogy describes the model’s spatial arrangement; it is not a cause-effect mechanism."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "cause_effect",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to timeline, cause_effect"
+      ],
+      "status": "explained",
+      "type_note": "The reference to an earlier result supports the charge explanation; it is not a timeline."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'therefore'",
+       "'therefore'"
+      ],
+      "status": "explained",
+      "type_note": "The proton count defines Z; the numerical examples instantiate that definition rather than a separate causal law."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "comparison",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'due to'",
+       "'due to'"
+      ],
+      "status": "explained",
+      "type_note": "The passage contrasts the contributors to nuclear charge and nuclear mass and names their collective group; 'earlier' does not create a timeline."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is termed'",
+       "'termed'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "comparison",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'due to'",
+       "'due to'"
+      ],
+      "status": "explained",
+      "type_note": "Both definitions and the neutron explanation are organised around comparing which count stays fixed: A or Z."
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "classification",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "explained",
+      "type_note": "These names, particle counts and abundances exemplify three isotopes classified by neutron count, rather than independent definitions or percentages alone."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 3,
+     "code_silent": 7,
+     "explained": 6
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "3769849744eacf880c3e62fbcd6513e3e91f94913baea6be0685ad64f56cd952",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 24349,
+    "output_tokens": 1394,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page connects Rutherford’s nuclear model to particle counting, nuclide notation, isobars and isotopes. The understanding captures the visible teaching content and explains its main conceptual and numerical consequences.",
+      "key_questions": [
+       "Where are charge and mass concentrated in Rutherford’s model?",
+       "How do A and Z determine proton, neutron and neutral-atom electron counts?",
+       "How do isobars and isotopes differ?",
+       "Why do isotopes share basic chemical behaviour?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the revised content types and grouped explanations.",
+        "reason": "They follow scientific meaning rather than incidental words in the extracted text, while retaining all substantive content."
+       },
+       {
+        "decision": "Accept the image-based corrections to notation.",
+        "reason": "The detached subscripts, capital symbols and OCR errors are explicitly documented rather than silently corrected."
+       },
+       {
+        "decision": "Do not require scattering details or a full stability discussion here.",
+        "reason": "Those explanations are not visible on this page; the historical-model qualification appropriately limits the claims."
+       }
+      ],
+      "uncertain": [
+       "The beginning of the cricket-ball analogy and the earlier experimental observations are outside the supplied page."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Concepts open with identifying needs and recall the relevant counts, charges or notation."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order progresses from atomic parts to counts, notation, comparison and consequences."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No law-development timeline is taught; Rutherford’s model is identified as historical."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Headings announce the layers; recurring hydrogen, carbon and chlorine examples connect the measures."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of competing systems occurs here; the model’s limitations are appropriately signposted without inventing missing source content."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Explanations include reasoning, worked particle counts and exam-relevant misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Notes state scope, decisions with reasons and source-boundary uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is omitted or merged beyond recognition."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Items explain meaning, application and consequences rather than merely paraphrasing."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth fits Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible text, equations and isotope notation are captured; no diagrams or tables occur."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is boilerplate; detached atomic numbers are retained."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No tables occur."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No diagrams occur."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, symbol meanings, positions and neutrality conditions are explained correctly."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions cover why, how, comparisons and numerical application."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types reflect the actual concepts; departures from proposed types are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete concepts such as charge balance, particle counts and notation."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam importance and traps are sensible; there are no source test questions requiring links."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Relevant text/image disagreements are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed 'occuring' is retained with its correction; OCR errors are distinguished from print."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based and outside answers are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms have plain meanings and concrete images; reasoning includes needs, examples and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is chemistry, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explanatory reasoning; no topic-video durations are supplied."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811847.6324787
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 313.9,
+ "navin_verdict": null
+}

@@ -1,0 +1,2372 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-019",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "cf1893c554b94d3ef217474b9ceecfed323c07fb8662a762b2bbda62e28c48a5",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-019",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-019",
+   "title": "Page 19 of 45",
+   "pages": [
+    19
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0019-b0008"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0019-b0010"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (weak): 'means'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0019-b0013"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'takes place'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0019-b0014"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0019-b0029"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 1'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0019-b0030"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are known as'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0019-b0037"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0019-b0039"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0019-b0041"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): pattern 'is found in'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0019-b0043"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n=1'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0019-b0058.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 1'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0019-b0060"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0019-b0068"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 2'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0019-b0071"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'be :'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0019-b0025.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0019-b0027.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0019-b0028"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Diagram'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0019-b0034"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0019-b0050"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (weak): 'means'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0019-b0061.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'equal to'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0019-b0063"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'E =0'"
+   },
+   {
+    "part_id": "b22",
+    "item_ids": [
+     "p0019-b0069"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n=1'"
+   },
+   {
+    "part_id": "b23",
+    "item_ids": [
+     "p0019-b0005"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1885'"
+   },
+   {
+    "part_id": "b24",
+    "item_ids": [
+     "p0019-b0010.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): pattern '1911. He' (numbered list); 'then'"
+   },
+   {
+    "part_id": "b25",
+    "item_ids": [
+     "p0019-b0012.2"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1913'"
+   },
+   {
+    "part_id": "b26",
+    "item_ids": [
+     "p0019-b0014.2"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1920'"
+   },
+   {
+    "part_id": "b27",
+    "item_ids": [
+     "p0019-b0015"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'first'; 'after'"
+   },
+   {
+    "part_id": "b28",
+    "item_ids": [
+     "p0019-b0019"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b29",
+    "item_ids": [
+     "p0019-b0021"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1957'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0019-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0019-b0002",
+    "p0019-b0003",
+    "p0019-b0004",
+    "p0019-b0006",
+    "p0019-b0008",
+    "p0019-b0009",
+    "p0019-b0010",
+    "p0019-b0011",
+    "p0019-b0012",
+    "p0019-b0013",
+    "p0019-b0014",
+    "p0019-b0016",
+    "p0019-b0018",
+    "p0019-b0020",
+    "p0019-b0022",
+    "p0019-b0023",
+    "p0019-b0024",
+    "p0019-b0025",
+    "p0019-b0026",
+    "p0019-b0027",
+    "p0019-b0029",
+    "p0019-b0030",
+    "p0019-b0031",
+    "p0019-b0032",
+    "p0019-b0033",
+    "p0019-b0035",
+    "p0019-b0035.2",
+    "p0019-b0037",
+    "p0019-b0039",
+    "p0019-b0040",
+    "p0019-b0041",
+    "p0019-b0043",
+    "p0019-b0045",
+    "p0019-b0046",
+    "p0019-b0047",
+    "p0019-b0049",
+    "p0019-b0051",
+    "p0019-b0053",
+    "p0019-b0055",
+    "p0019-b0057",
+    "p0019-b0057.2",
+    "p0019-b0058",
+    "p0019-b0058.2",
+    "p0019-b0058.3",
+    "p0019-b0060",
+    "p0019-b0061",
+    "p0019-b0062",
+    "p0019-b0064",
+    "p0019-b0067",
+    "p0019-b0068",
+    "p0019-b0071",
+    "p0019-b0072",
+    "p0019-b0025.2",
+    "p0019-b0026.2",
+    "p0019-b0027.2",
+    "p0019-b0028",
+    "p0019-b0030.2",
+    "p0019-b0031.2",
+    "p0019-b0032.2",
+    "p0019-b0033.2",
+    "p0019-b0034",
+    "p0019-b0036",
+    "p0019-b0037.2",
+    "p0019-b0039.2",
+    "p0019-b0042",
+    "p0019-b0044",
+    "p0019-b0046.2",
+    "p0019-b0047.2",
+    "p0019-b0048",
+    "p0019-b0050",
+    "p0019-b0052",
+    "p0019-b0054",
+    "p0019-b0056",
+    "p0019-b0057.3",
+    "p0019-b0058.4",
+    "p0019-b0059",
+    "p0019-b0061.2",
+    "p0019-b0063",
+    "p0019-b0064.2",
+    "p0019-b0065",
+    "p0019-b0067.2",
+    "p0019-b0068.2",
+    "p0019-b0069",
+    "p0019-b0071.2",
+    "p0019-b0004.2",
+    "p0019-b0005",
+    "p0019-b0007",
+    "p0019-b0008.2",
+    "p0019-b0009.2",
+    "p0019-b0010.2",
+    "p0019-b0011.2",
+    "p0019-b0012.2",
+    "p0019-b0013.2",
+    "p0019-b0014.2",
+    "p0019-b0015",
+    "p0019-b0017",
+    "p0019-b0019",
+    "p0019-b0021",
+    "p0019-b0022.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0019-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0019-b0073",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0019-b0074",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 46 9/9/2022 4:28:13 PM",
+   "after": "48 chemistry"
+  },
+  "source": {
+   "block_ids": [
+    "p0019-b0001",
+    "p0019-b0002",
+    "p0019-b0003",
+    "p0019-b0004",
+    "p0019-b0006",
+    "p0019-b0008",
+    "p0019-b0009",
+    "p0019-b0010",
+    "p0019-b0011",
+    "p0019-b0012",
+    "p0019-b0013",
+    "p0019-b0014",
+    "p0019-b0016",
+    "p0019-b0018",
+    "p0019-b0020",
+    "p0019-b0022",
+    "p0019-b0023",
+    "p0019-b0024",
+    "p0019-b0025",
+    "p0019-b0026",
+    "p0019-b0027",
+    "p0019-b0029",
+    "p0019-b0030",
+    "p0019-b0031",
+    "p0019-b0032",
+    "p0019-b0033",
+    "p0019-b0035",
+    "p0019-b0035.2",
+    "p0019-b0037",
+    "p0019-b0039",
+    "p0019-b0040",
+    "p0019-b0041",
+    "p0019-b0043",
+    "p0019-b0045",
+    "p0019-b0046",
+    "p0019-b0047",
+    "p0019-b0049",
+    "p0019-b0051",
+    "p0019-b0053",
+    "p0019-b0055",
+    "p0019-b0057",
+    "p0019-b0057.2",
+    "p0019-b0058",
+    "p0019-b0058.2",
+    "p0019-b0058.3",
+    "p0019-b0060",
+    "p0019-b0061",
+    "p0019-b0062",
+    "p0019-b0064",
+    "p0019-b0067",
+    "p0019-b0068",
+    "p0019-b0071",
+    "p0019-b0072",
+    "p0019-b0025.2",
+    "p0019-b0026.2",
+    "p0019-b0027.2",
+    "p0019-b0028",
+    "p0019-b0030.2",
+    "p0019-b0031.2",
+    "p0019-b0032.2",
+    "p0019-b0033.2",
+    "p0019-b0034",
+    "p0019-b0036",
+    "p0019-b0037.2",
+    "p0019-b0039.2",
+    "p0019-b0042",
+    "p0019-b0044",
+    "p0019-b0046.2",
+    "p0019-b0047.2",
+    "p0019-b0048",
+    "p0019-b0050",
+    "p0019-b0052",
+    "p0019-b0054",
+    "p0019-b0056",
+    "p0019-b0057.3",
+    "p0019-b0058.4",
+    "p0019-b0059",
+    "p0019-b0061.2",
+    "p0019-b0063",
+    "p0019-b0064.2",
+    "p0019-b0065",
+    "p0019-b0067.2",
+    "p0019-b0068.2",
+    "p0019-b0069",
+    "p0019-b0071.2",
+    "p0019-b0004.2",
+    "p0019-b0005",
+    "p0019-b0007",
+    "p0019-b0008.2",
+    "p0019-b0009.2",
+    "p0019-b0010.2",
+    "p0019-b0011.2",
+    "p0019-b0012.2",
+    "p0019-b0013.2",
+    "p0019-b0014.2",
+    "p0019-b0015",
+    "p0019-b0017",
+    "p0019-b0019",
+    "p0019-b0021",
+    "p0019-b0022.2",
+    "p0019-b0073",
+    "p0019-b0074"
+   ],
+   "page_images": [
+    {
+     "page": 19,
+     "sha256": "5dac6be3217ec287bc8578b014933a6e10315551e282e0ab06133fda0866ee4c"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-019\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-019\",\"title\":\"Page 19 of 45\",\"pages\":[19]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0019-b0008\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0019-b0010\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (weak): 'means'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0019-b0013\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'takes place'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0019-b0014\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0019-b0029\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 1'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0019-b0030\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are known as'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0019-b0037\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0019-b0039\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0019-b0041\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): pattern 'is found in'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0019-b0043\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n=1'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0019-b0058.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 1'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0019-b0060\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0019-b0068\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 2'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0019-b0071\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'be :'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0019-b0025.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0019-b0027.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0019-b0028\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Diagram'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0019-b0034\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0019-b0050\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (weak): 'means'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0019-b0061.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'equal to'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0019-b0063\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'E =0'\"},{\"part_id\":\"b22\",\"item_ids\":[\"p0019-b0069\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n=1'\"},{\"part_id\":\"b23\",\"item_ids\":[\"p0019-b0005\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1885'\"},{\"part_id\":\"b24\",\"item_ids\":[\"p0019-b0010.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): pattern '1911. He' (numbered list); 'then'\"},{\"part_id\":\"b25\",\"item_ids\":[\"p0019-b0012.2\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1913'\"},{\"part_id\":\"b26\",\"item_ids\":[\"p0019-b0014.2\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1920'\"},{\"part_id\":\"b27\",\"item_ids\":[\"p0019-b0015\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'first'; 'after'\"},{\"part_id\":\"b28\",\"item_ids\":[\"p0019-b0019\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b29\",\"item_ids\":[\"p0019-b0021\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1957'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0019-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0019-b0002\",\"p0019-b0003\",\"p0019-b0004\",\"p0019-b0006\",\"p0019-b0008\",\"p0019-b0009\",\"p0019-b0010\",\"p0019-b0011\",\"p0019-b0012\",\"p0019-b0013\",\"p0019-b0014\",\"p0019-b0016\",\"p0019-b0018\",\"p0019-b0020\",\"p0019-b0022\",\"p0019-b0023\",\"p0019-b0024\",\"p0019-b0025\",\"p0019-b0026\",\"p0019-b0027\",\"p0019-b0029\",\"p0019-b0030\",\"p0019-b0031\",\"p0019-b0032\",\"p0019-b0033\",\"p0019-b0035\",\"p0019-b0035.2\",\"p0019-b0037\",\"p0019-b0039\",\"p0019-b0040\",\"p0019-b0041\",\"p0019-b0043\",\"p0019-b0045\",\"p0019-b0046\",\"p0019-b0047\",\"p0019-b0049\",\"p0019-b0051\",\"p0019-b0053\",\"p0019-b0055\",\"p0019-b0057\",\"p0019-b0057.2\",\"p0019-b0058\",\"p0019-b0058.2\",\"p0019-b0058.3\",\"p0019-b0060\",\"p0019-b0061\",\"p0019-b0062\",\"p0019-b0064\",\"p0019-b0067\",\"p0019-b0068\",\"p0019-b0071\",\"p0019-b0072\",\"p0019-b0025.2\",\"p0019-b0026.2\",\"p0019-b0027.2\",\"p0019-b0028\",\"p0019-b0030.2\",\"p0019-b0031.2\",\"p0019-b0032.2\",\"p0019-b0033.2\",\"p0019-b0034\",\"p0019-b0036\",\"p0019-b0037.2\",\"p0019-b0039.2\",\"p0019-b0042\",\"p0019-b0044\",\"p0019-b0046.2\",\"p0019-b0047.2\",\"p0019-b0048\",\"p0019-b0050\",\"p0019-b0052\",\"p0019-b0054\",\"p0019-b0056\",\"p0019-b0057.3\",\"p0019-b0058.4\",\"p0019-b0059\",\"p0019-b0061.2\",\"p0019-b0063\",\"p0019-b0064.2\",\"p0019-b0065\",\"p0019-b0067.2\",\"p0019-b0068.2\",\"p0019-b0069\",\"p0019-b0071.2\",\"p0019-b0004.2\",\"p0019-b0005\",\"p0019-b0007\",\"p0019-b0008.2\",\"p0019-b0009.2\",\"p0019-b0010.2\",\"p0019-b0011.2\",\"p0019-b0012.2\",\"p0019-b0013.2\",\"p0019-b0014.2\",\"p0019-b0015\",\"p0019-b0017\",\"p0019-b0019\",\"p0019-b0021\",\"p0019-b0022.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0019-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0019-b0073\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0019-b0074\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 46 9/9/2022 4:28:13 PM\",\"after\":\"48 chemistry\"},\"source\":{\"block_ids\":[\"p0019-b0001\",\"p0019-b0002\",\"p0019-b0003\",\"p0019-b0004\",\"p0019-b0006\",\"p0019-b0008\",\"p0019-b0009\",\"p0019-b0010\",\"p0019-b0011\",\"p0019-b0012\",\"p0019-b0013\",\"p0019-b0014\",\"p0019-b0016\",\"p0019-b0018\",\"p0019-b0020\",\"p0019-b0022\",\"p0019-b0023\",\"p0019-b0024\",\"p0019-b0025\",\"p0019-b0026\",\"p0019-b0027\",\"p0019-b0029\",\"p0019-b0030\",\"p0019-b0031\",\"p0019-b0032\",\"p0019-b0033\",\"p0019-b0035\",\"p0019-b0035.2\",\"p0019-b0037\",\"p0019-b0039\",\"p0019-b0040\",\"p0019-b0041\",\"p0019-b0043\",\"p0019-b0045\",\"p0019-b0046\",\"p0019-b0047\",\"p0019-b0049\",\"p0019-b0051\",\"p0019-b0053\",\"p0019-b0055\",\"p0019-b0057\",\"p0019-b0057.2\",\"p0019-b0058\",\"p0019-b0058.2\",\"p0019-b0058.3\",\"p0019-b0060\",\"p0019-b0061\",\"p0019-b0062\",\"p0019-b0064\",\"p0019-b0067\",\"p0019-b0068\",\"p0019-b0071\",\"p0019-b0072\",\"p0019-b0025.2\",\"p0019-b0026.2\",\"p0019-b0027.2\",\"p0019-b0028\",\"p0019-b0030.2\",\"p0019-b0031.2\",\"p0019-b0032.2\",\"p0019-b0033.2\",\"p0019-b0034\",\"p0019-b0036\",\"p0019-b0037.2\",\"p0019-b0039.2\",\"p0019-b0042\",\"p0019-b0044\",\"p0019-b0046.2\",\"p0019-b0047.2\",\"p0019-b0048\",\"p0019-b0050\",\"p0019-b0052\",\"p0019-b0054\",\"p0019-b0056\",\"p0019-b0057.3\",\"p0019-b0058.4\",\"p0019-b0059\",\"p0019-b0061.2\",\"p0019-b0063\",\"p0019-b0064.2\",\"p0019-b0065\",\"p0019-b0067.2\",\"p0019-b0068.2\",\"p0019-b0069\",\"p0019-b0071.2\",\"p0019-b0004.2\",\"p0019-b0005\",\"p0019-b0007\",\"p0019-b0008.2\",\"p0019-b0009.2\",\"p0019-b0010.2\",\"p0019-b0011.2\",\"p0019-b0012.2\",\"p0019-b0013.2\",\"p0019-b0014.2\",\"p0019-b0015\",\"p0019-b0017\",\"p0019-b0019\",\"p0019-b0021\",\"p0019-b0022.2\",\"p0019-b0073\",\"p0019-b0074\"],\"page_images\":[{\"page\":19,\"sha256\":\"5dac6be3217ec287bc8578b014933a6e10315551e282e0ab06133fda0866ee4c\"}]}}\n\nNative text blocks of this page (id | text):\np0019-b0001 | (running) structure of atom 47\np0019-b0002 | Where m is the mass of electron, v is the\np0019-b0003 | e\np0019-b0004 | velocity and r is the radius of the orbit in\np0019-b0006 | which electron is moving.\np0019-b0008 | Thus an electron can move only in those\np0019-b0009 | orbits for which its angular momentum is\np0019-b0010 | integral multiple of h/2π. That means angular\np0019-b0011 | momentum is quantised. Radiation is emitted\np0019-b0012 | or obsorbed only when transition of electron\np0019-b0013 | takes place from one quantised value of\np0019-b0014 | angular momentum to another. Therefore,\np0019-b0016 | Maxwell’s electromagnetic theory does not\np0019-b0018 | apply here that is why only certain fixed orbits\np0019-b0020 | are allowed.\np0019-b0022 | The details regarding the derivation of\np0019-b0023 | energies of the stationary states used by Bohr,\np0019-b0024 | are quite complicated and will be discussed in\np0019-b0025 | higher classes. However, according to Bohr’s\np0019-b0026 | theory for hydrogen atom:\np0019-b0027 | a) The stationary states for electron are\np0019-b0029 | numbered n = 1,2,3.......... These integral\np0019-b0030 | numbers (Section 2.6.2) are known as\np0019-b0031 | Principal quantum numbers.\np0019-b0032 | b) The radii of the stationary states are\np0019-b0033 | expressed as:\np0019-b0035 | rₙ = n² a₀\np0019-b0035.2 | (2.12)\np0019-b0037 | where a₀ = 52.9 pm. Thus the radius of\np0019-b0039 | the first stationary state, called the bohr\np0019-b0040 | orbit, is 52.9 pm. Normally the electron\np0019-b0041 | in the hydrogen atom is found in this\np0019-b0043 | orbit (that is n=1). As n increases the\np0019-b0045 | value of r will increase. In other words\np0019-b0046 | the electron will be present away from\np0019-b0047 | the nucleus.\np0019-b0049 | c) The most important property associated\np0019-b0051 | with the electron, is the energy of its\np0019-b0053 | stationary state. It is given by the\np0019-b0055 | expression.\np0019-b0057 | \np0019-b0057.2 | \np0019-b0058 | Eₙ =−R H   1/n2\np0019-b0058.2 | n = 1,2,3....\np0019-b0058.3 | (2.13)\np0019-b0060 | where R is called rydberg constant and\np0019-b0061 | H\np0019-b0062 | its value is 2.18×10⁻¹⁸ J. The energy of the\np0019-b0064 | lowest state, also called as the ground state, is\np0019-b0067 | E₁ = –2.18×10⁻¹⁸ ( 1/1₂ ) = –2.18×10⁻¹⁸ J. The\np0019-b0068 | energy of the stationary state for n = 2, will\np0019-b0071 | be : E₂ = –2.18×10⁻¹⁸J ( 1/22 ) = –0.545×10–18\np0019-b0072 | J.\np0019-b0025.2 | Fig. 2.11 depicts the energies of different\np0019-b0026.2 | stationary states or energy levels of hydrogen\np0019-b0027.2 | atom. This representation is called an energy\np0019-b0028 | level diagram.\np0019-b0030.2 | When the electron is free from the influence\np0019-b0031.2 | of nucleus, the energy is taken as zero. The\np0019-b0032.2 | electron in this situation is associated with the\np0019-b0033.2 | stationary state of Principal Quantum number\np0019-b0034 | = n = ∞ and is called as ionized hydrogen atom.\np0019-b0036 | When the electron is attracted by the nucleus\np0019-b0037.2 | and is present in orbit n, the energy is emitted\np0019-b0039.2 | and its energy is lowered. That is the reason\np0019-b0042 | What does the negative electronic\np0019-b0044 | energy (Eₙ) for hydrogen atom mean?\np0019-b0046.2 | The energy of the electron in a hydrogen\np0019-b0047.2 | atom has a negative sign for all possible\np0019-b0048 | orbits (eq. 2.13). What does this negative\np0019-b0050 | sign convey? This negative sign means\np0019-b0052 | that the energy of the electron in the\np0019-b0054 | atom is lower than the energy of a free\np0019-b0056 | electron at rest. A free electron at rest\np0019-b0057.3 | is an electron that is infinitely far away\np0019-b0058.4 | from the nucleus and is assigned the\np0019-b0059 | energy value of zero. Mathematically, this\np0019-b0061.2 | corresponds to setting n equal to infinity\np0019-b0063 | in the equation (2.13) so that E =0. As the\np0019-b0064.2 | (table) ∞\np0019-b0065 | electron gets closer to the nucleus (as n\np0019-b0067.2 | d va e l c u r e e a a s n es d ) , m E o n r b e e c a o n m d e m s o la r r e g e n r e i g n a t a iv b e s . o l T u h t e e\np0019-b0068.2 | most negative energy value is given by\np0019-b0069 | n=1 which corresponds to the most stable\np0019-b0071.2 | orbit. We call this the ground state.\np0019-b0004.2 | (label) Niels Bohr\np0019-b0005 | (label) (1885–1962)\np0019-b0007 | (label) Niels Bohr, a Danish physicist\np0019-b0008.2 | (label) received his Ph.D. from the\np0019-b0009.2 | (label) University of Copenhagen in\np0019-b0010.2 | (label) 1911. He then spent a year\np0019-b0011.2 | (label) with J.J. Thomson and Ernest\np0019-b0012.2 | (label) Rutherford in England. In 1913,\np0019-b0013.2 | (label) he returned to Copenhagen where he remained for\np0019-b0014.2 | (label) the rest of his life. In 1920 he was named Director\np0019-b0015 | (label) of the Institute of theoretical Physics. After first\np0019-b0017 | (label) World War, Bohr worked energetically for peaceful\np0019-b0019 | (label) uses of atomic energy. He received the first Atoms\np0019-b0021 | (label) for Peace award in 1957. Bohr was awarded the\np0019-b0022.2 | (label) Nobel Prize in Physics in 192₂.\np0019-b0073 | (running) Reprint 2026-27\np0019-b0074 | (running) Unit 2.indd 47 9/9/2022 4:28:13 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "99cccdd4d5ba76bb4f9a5d2a11147c5c490c1f057e5a8441592f6c77a1613b55",
+    "base64_chars": 905840
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798812818.619586,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "f9625468b72d7e57517abba425c8690343ee1c193972a7fdfa47cd1532a10fa0",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19817,
+    "output_tokens": 11645,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page develops Bohr's quantised hydrogen states, their radii and energies, and the meaning of negative bound-state energy. It also includes a biographical box on Niels Bohr.",
+    "key_questions": [
+     "Why are only particular orbits allowed in Bohr's model?",
+     "How does the principal quantum number determine radius and energy?",
+     "Why is a bound electron's energy negative, and why is n = 1 most stable?",
+     "What does the n → ∞ limit represent?"
+    ],
+    "decisions": [
+     {
+      "decision": "Group fragmented native blocks into complete conceptual statements and equations.",
+      "reason": "Several symbols and sentences are split across OCR blocks."
+     },
+     {
+      "decision": "Treat the energy-level-diagram reference as a definition, not an actual figure.",
+      "reason": "Fig. 2.11 is referred to but is not drawn on this page."
+     },
+     {
+      "decision": "Separate the negative-energy question from its explanatory answer.",
+      "reason": "The question should be posed before addressing the zero reference and stability misconception."
+     },
+     {
+      "decision": "Use the image to resolve mathematical notation and biography dates.",
+      "reason": "The native text contains malformed superscripts, subscripts and interleaved text."
+     }
+    ],
+    "uncertain": [
+     "The paragraph above the negative-energy box ends with 'That is the reason' and continues beyond this page; no missing continuation has been supplied.",
+     "The page does not give reasons for individual biographical appointments or awards beyond the facts printed."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page develops Bohr's quantised hydrogen states, their radii and energies, and the meaning of negative bound-state energy. It also includes a biographical box on Niels Bohr.",
+     "key_questions": [
+      "Why are only particular orbits allowed in Bohr's model?",
+      "How does the principal quantum number determine radius and energy?",
+      "Why is a bound electron's energy negative, and why is n = 1 most stable?",
+      "What does the n → ∞ limit represent?"
+     ],
+     "decisions": [
+      {
+       "decision": "Group fragmented native blocks into complete conceptual statements and equations.",
+       "reason": "Several symbols and sentences are split across OCR blocks."
+      },
+      {
+       "decision": "Treat the energy-level-diagram reference as a definition, not an actual figure.",
+       "reason": "Fig. 2.11 is referred to but is not drawn on this page."
+      },
+      {
+       "decision": "Separate the negative-energy question from its explanatory answer.",
+       "reason": "The question should be posed before addressing the zero reference and stability misconception."
+      },
+      {
+       "decision": "Use the image to resolve mathematical notation and biography dates.",
+       "reason": "The native text contains malformed superscripts, subscripts and interleaved text."
+      }
+     ],
+     "uncertain": [
+      "The paragraph above the negative-energy box ends with 'That is the reason' and continues beyond this page; no missing continuation has been supplied.",
+      "The page does not give reasons for individual biographical appointments or awards beyond the facts printed."
+     ]
+    },
+    "page_summary": "Bohr permits discrete angular momenta and labels stationary states by n = 1, 2, 3, …. For hydrogen, rₙ = n²a₀ with a₀ = 52.9 pm, and Eₙ = −R_H/n² with R_H = 2.18 × 10⁻¹⁸ J. Bound-state energies are negative relative to a free electron at rest at infinity; n = 1 is the lowest-energy, most stable ground state.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "symbol",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0002",
+       "p0019-b0003",
+       "p0019-b0004",
+       "p0019-b0006"
+      ],
+      "where_on_page": "top left, opening continuation",
+      "content": "Where mₑ is the mass of electron, v is the velocity and r is the radius of the orbit in which electron is moving.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do mₑ, v and r describe?",
+        "answer": "They specify the electron's mass, its velocity and the radius of the orbit in which it moves.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where are these symbol meanings established?",
+        "answer": "The opening continuation explicitly identifies all three symbols.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are these quantities used in the angular-momentum condition?",
+        "answer": "For Bohr's circular orbit, the magnitude of angular momentum is mₑvr. In SI units mₑ is in kg, v in m s⁻¹ and r in m, giving angular momentum in kg m² s⁻¹.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "mass and velocity",
+       "radius of a circle",
+       "angular momentum of circular motion"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Identify symbols correctly before using the quantisation condition.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "radius",
+         "plain_meaning": "बीच से गोल रास्ते तक की दूरी",
+         "everyday_image": "साइकिल के पहिए के बीच से किनारे तक की तीली"
+        },
+        {
+         "term": "velocity",
+         "plain_meaning": "कितनी तेज और किस दिशा में चल रहा है",
+         "everyday_image": "सड़क पर चलती साइकिल की चाल और दिशा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To interpret the orbit equation, first identify what each symbol measures.",
+         "basis": "standard"
+        },
+        {
+         "step": "Mass, velocity and orbital radius supply the quantities used to describe the moving electron.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The electron moving around the nucleus in Bohr's circular-orbit model.",
+       "consequence": "The next statement restricts the angular momentum formed from these quantities.",
+       "visual_verb": "label the electron and draw a centre-to-orbit radius",
+       "level_extra": "Keep radius distinct from diameter; use SI units consistently.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0008",
+       "p0019-b0009",
+       "p0019-b0010",
+       "p0019-b0011",
+       "p0019-b0012",
+       "p0019-b0013",
+       "p0019-b0014",
+       "p0019-b0016",
+       "p0019-b0018",
+       "p0019-b0020"
+      ],
+      "where_on_page": "upper left, second paragraph",
+      "content": "Thus an electron can move only in those orbits for which its angular momentum is integral multiple of h/2π. That means angular momentum is quantised. Radiation is emitted or obsorbed [absorbed] only when transition of electron takes place from one quantised value of angular momentum to another. Therefore, Maxwell’s electromagnetic theory does not apply here that is why only certain fixed orbits are allowed.",
+      "content_type": "cause_effect",
+      "type_note": "The combined passage explains the consequences of quantisation; its definition and transition statement support that causal argument rather than separate types.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are arbitrary electron orbits excluded in Bohr's model?",
+        "answer": "An allowed orbit must have angular momentum equal to an integral multiple of h/2π. Intermediate angular-momentum values do not satisfy this condition.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does radiation enter this description?",
+        "answer": "Radiation is emitted or absorbed when the electron changes from one allowed angular-momentum value to another, rather than while it remains in a stationary orbit.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "What conflict with classical electromagnetic reasoning is being avoided?",
+        "answer": "Classically, a charge undergoing circular acceleration radiates energy. Bohr instead postulates non-radiating stationary states; classical radiation reasoning cannot be applied to that orbital motion.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "How is the quantisation condition written, and what are its units?",
+        "answer": "It is L = mₑvr = nh/(2π), where L is angular momentum, n is a positive integer and h is Planck's constant. Both L and h have units J s, equivalent to kg m² s⁻¹; n and 2π are dimensionless.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "angular momentum of circular motion",
+       "Planck's constant",
+       "classical radiation from accelerating charges"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Stationary states do not continuously radiate. Quantisation means discrete allowed values, not a continuous range.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quantised",
+         "plain_meaning": "सिर्फ तय अलग-अलग मान मिलते हैं, बीच के मनचाहे मान नहीं",
+         "everyday_image": "सीढ़ी के पायदान, ढलान की हर ऊँचाई नहीं"
+        },
+        {
+         "term": "integral multiple",
+         "plain_meaning": "किसी मान का 1, 2, 3 जैसे पूरे अंकों से गुणा",
+         "everyday_image": "एक-एक करके जुड़ते पूरे डिब्बे"
+        },
+        {
+         "term": "transition",
+         "plain_meaning": "एक allowed state से दूसरी में बदलाव",
+         "everyday_image": "एक पायदान से दूसरे पर जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The problem is that classical orbital radiation would not give stable stationary states.",
+         "basis": "standard"
+        },
+        {
+         "step": "Bohr restricts angular momentum to integral multiples of h/2π.",
+         "basis": "book"
+        },
+        {
+         "step": "Radiation accompanies transitions between allowed states rather than continuous motion within a stationary state.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Allowed electron orbits in Bohr's hydrogen model.",
+       "consequence": "A discrete state label n can now index the permitted orbits.",
+       "visual_verb": "remove intermediate orbits and jump between permitted rings",
+       "level_extra": "Do not generalise the book's statement into a claim that Maxwell's theory is invalid in all situations.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0022",
+       "p0019-b0023",
+       "p0019-b0024",
+       "p0019-b0025",
+       "p0019-b0026"
+      ],
+      "where_on_page": "left column, before list (a)",
+      "content": "The details regarding the derivation of energies of the stationary states used by Bohr, are quite complicated and will be discussed in higher classes. However, according to Bohr’s theory for hydrogen atom:",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "The derivation is deferred; the following results are the focus here.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     },
+     {
+      "item_id": "i4",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0027",
+       "p0019-b0029",
+       "p0019-b0030",
+       "p0019-b0031"
+      ],
+      "where_on_page": "left column, list (a)",
+      "content": "a) The stationary states for electron are numbered n = 1,2,3.......... These integral numbers (Section 2.6.2) are known as Principal quantum numbers.",
+      "content_type": "definition",
+      "type_note": "The integer sequence serves to define the principal quantum number rather than supply an isolated numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How are the stationary states identified?",
+        "answer": "Each stationary state is labelled by a positive integer n, called its principal quantum number.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which labels does the page explicitly permit?",
+        "answer": "The sequence starts at 1 and continues through 2, 3 and higher integral values.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this label useful beyond naming an orbit?",
+        "answer": "The page's radius and energy formulas both use n, so one label determines these two properties of a hydrogen stationary state.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "discrete stationary states",
+       "positive integers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "For these bound-state formulas n is a positive integer, not zero or a fraction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Principal quantum numbers",
+         "plain_meaning": "electron की allowed states को पहचानने वाले 1, 2, 3 जैसे नंबर",
+         "everyday_image": "इमारत की मंज़िलों के नंबर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Discrete stationary states need a way to distinguish one from another.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page labels them n = 1, 2, 3, … and calls these labels principal quantum numbers.",
+         "basis": "book"
+        },
+        {
+         "step": "The same label enters both the radius and energy expressions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "n = 1 is the first stationary state of hydrogen.",
+       "consequence": "Use n to calculate the orbit's radius and electronic energy.",
+       "visual_verb": "number successive allowed rings",
+       "level_extra": "n is dimensionless; infinity is the limiting ionisation case, not a finite bound-state label.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0032",
+       "p0019-b0033",
+       "p0019-b0035",
+       "p0019-b0035.2",
+       "p0019-b0037",
+       "p0019-b0039",
+       "p0019-b0040",
+       "p0019-b0041",
+       "p0019-b0043",
+       "p0019-b0045",
+       "p0019-b0046",
+       "p0019-b0047"
+      ],
+      "where_on_page": "middle left, list (b) and equation (2.12)",
+      "content": "b) The radii of the stationary states are expressed as:\nrₙ = n²a₀  (2.12)\nwhere a₀ = 52.9 pm. Thus the radius of the first stationary state, called the Bohr orbit, is 52.9 pm. Normally the electron in the hydrogen atom is found in this orbit (that is n=1). As n increases the value of r will increase. In other words the electron will be present away from the nucleus.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a quantitative radius law and its consequences, not a temporal process or a spatial parts-and-functions structure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the radius formula specify?",
+        "answer": "For hydrogen, the radius rₙ of stationary state n equals n² times a₀, where a₀ = 52.9 pm is the radius of the first Bohr orbit. n is dimensionless and rₙ and a₀ are lengths.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What identifies the first orbit and the normal state on this page?",
+        "answer": "Putting n = 1 in equation (2.12) gives r₁ = a₀ = 52.9 pm; the text says the hydrogen electron is normally found in this orbit.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can students see that the radius does not grow linearly with n?",
+        "answer": "Substitution gives r₂ = 4a₀ = 211.6 pm and r₃ = 9a₀ = 476.1 pm. Doubling n quadruples radius rather than doubling it. One pm is 10⁻¹² m.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a larger n put the electron farther from the nucleus in this model?",
+        "answer": "The radius is the nucleus-to-orbit distance, and the positive factor n² grows as n increases.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "principal quantum number",
+       "squares and proportionality",
+       "radius and length units"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Radius ratios are n₁²:n₂². This printed formula is for hydrogen; do not insert a different nuclear charge without changing the law.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Bohr orbit",
+         "plain_meaning": "यहाँ hydrogen की पहली allowed orbit, जिसका radius 52.9 pm है",
+         "everyday_image": "बीच के निशान के सबसे पास बना पहला गोल घेरा"
+        },
+        {
+         "term": "pm",
+         "plain_meaning": "बहुत छोटी दूरी की unit; 1 pm = 10⁻¹² m",
+         "everyday_image": "मीटर की पट्टी को बहुत छोटे हिस्सों में बाँटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "After naming the states, the next problem is to find how far each orbit lies from the nucleus.",
+         "basis": "standard"
+        },
+        {
+         "step": "The hydrogen radius law assigns rₙ = n²a₀.",
+         "basis": "book"
+        },
+        {
+         "step": "Larger n therefore means a larger radius and greater distance from the nucleus.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "First hydrogen orbit: 52.9 pm; calculated second orbit: 211.6 pm.",
+       "consequence": "The state label controls orbital size, and next controls energy.",
+       "visual_verb": "expand rings in the radius ratio 1:4:9",
+       "level_extra": "Exam trap: n doubles but radius becomes four times as large. Schematic equal ring spacing would misrepresent this law.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0049",
+       "p0019-b0051",
+       "p0019-b0053",
+       "p0019-b0055",
+       "p0019-b0057",
+       "p0019-b0057.2",
+       "p0019-b0058",
+       "p0019-b0058.2",
+       "p0019-b0058.3",
+       "p0019-b0060",
+       "p0019-b0061",
+       "p0019-b0062"
+      ],
+      "where_on_page": "lower left, list (c) and equation (2.13)",
+      "content": "c) The most important property associated with the electron, is the energy of its stationary state. It is given by the expression.\nEₙ = −R_H(1/n²)    n = 1,2,3....  (2.13)\nwhere R_H is called Rydberg constant and its value is 2.18×10⁻¹⁸ J.",
+      "content_type": "facts_numbers",
+      "type_note": "The naming of R_H is part of a quantitative energy law; the combined item is a formula with a stated constant.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each symbol in the hydrogen energy law mean?",
+        "answer": "Eₙ is the electron's energy in stationary state n; n = 1, 2, 3, … is the principal quantum number; R_H is the Rydberg constant used here, with value 2.18 × 10⁻¹⁸ J. Eₙ is consequently measured in joules.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What determines the dependence on state number?",
+        "answer": "Equation (2.13) contains 1/n², so the magnitude of the energy decreases as n increases while its sign remains negative for finite allowed n.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the formula be read without confusing energy with its magnitude?",
+        "answer": "First divide the positive constant by n², then attach the minus sign. A smaller magnitude with a minus sign means a higher energy, closer to zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "principal quantum number",
+       "inverse-square dependence",
+       "ordering negative numbers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "R_H here has energy units J; do not confuse it with a spectroscopic Rydberg constant quoted in inverse length.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "energy of its stationary state",
+         "plain_meaning": "उस allowed state में electron की energy का तय मान",
+         "everyday_image": "अलग-अलग पायदानों पर अलग तय ऊँचाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Orbit size alone does not tell us the energy of the electron.",
+         "basis": "standard"
+        },
+        {
+         "step": "Bohr's hydrogen energy law assigns Eₙ = −R_H/n².",
+         "basis": "book"
+        },
+        {
+         "step": "Increasing n reduces the absolute value and moves energy toward the zero reference.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Hydrogen stationary-state energies calculated below for n = 1 and n = 2.",
+       "consequence": "The negative sign demands a reference-level explanation, supplied in the right-hand box.",
+       "visual_verb": "place negative energy marks below a zero line",
+       "level_extra": "The equation describes the electron's total bound-state energy, not a negative kinetic energy.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0064",
+       "p0019-b0067",
+       "p0019-b0068",
+       "p0019-b0071",
+       "p0019-b0072"
+      ],
+      "where_on_page": "bottom left, energy substitutions",
+      "content": "The energy of the lowest state, also called as the ground state, is\nE₁ = −2.18×10⁻¹⁸ (1/1²) = −2.18×10⁻¹⁸ J. The energy of the stationary state for n = 2, will be : E₂ = −2.18×10⁻¹⁸ J (1/2²) = −0.545×10⁻¹⁸ J.",
+      "content_type": "facts_numbers",
+      "type_note": "These are numerical substitutions into the energy law, not a definition introduced by 'be'.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the two energies calculated on this page?",
+        "answer": "E₁ = −2.18 × 10⁻¹⁸ J is the ground-state energy; E₂ = −0.545 × 10⁻¹⁸ J is the energy of state n = 2.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How do the printed substitutions produce these values?",
+        "answer": "For n = 1 the denominator is 1² = 1. For n = 2 it is 2² = 4, so the coefficient 2.18 becomes 0.545 and the minus sign is retained.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "Which state has the higher energy?",
+        "answer": "The n = 2 state has higher energy because −0.545 × 10⁻¹⁸ J lies closer to zero than −2.18 × 10⁻¹⁸ J, despite having a smaller absolute value.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the numerical relation be checked quickly?",
+        "answer": "E₂/E₁ = 1/4. Both energies have the same negative sign; the ratio is positive and dimensionless.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "hydrogen energy formula",
+       "squares",
+       "scientific notation",
+       "ordering negative numbers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not call n = 2 lower in energy merely because its numerical magnitude is smaller.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "ground state",
+         "plain_meaning": "सबसे कम energy वाली state; hydrogen में n = 1",
+         "everyday_image": "सीढ़ी का सबसे नीचे वाला पायदान"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The formula must be converted into actual values for individual states.",
+         "basis": "standard"
+        },
+        {
+         "step": "Substitute n = 1 and n = 2, keeping the minus sign.",
+         "basis": "book"
+        },
+        {
+         "step": "Compare positions on the number line, not just absolute values.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The two printed hydrogen calculations, with denominators 1 and 4.",
+       "consequence": "Excited bound states can have higher energy while still having negative energy.",
+       "visual_verb": "substitute, divide and position both results on a number line",
+       "level_extra": "Yaad rakhna: lowest energy means most negative here, not closest to zero.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0004.2",
+       "p0019-b0005",
+       "p0019-b0007",
+       "p0019-b0008.2",
+       "p0019-b0009.2",
+       "p0019-b0010.2",
+       "p0019-b0011.2",
+       "p0019-b0012.2",
+       "p0019-b0013.2",
+       "p0019-b0014.2",
+       "p0019-b0015",
+       "p0019-b0017",
+       "p0019-b0019",
+       "p0019-b0021",
+       "p0019-b0022.2"
+      ],
+      "where_on_page": "top right, green biography box",
+      "content": "Niels Bohr (1885–1962)\nNiels Bohr, a Danish physicist received his Ph.D. from the University of Copenhagen in 1911. He then spent a year with J.J. Thomson and Ernest Rutherford in England. In 1913, he returned to Copenhagen where he remained for the rest of his life. In 1920 he was named Director of the Institute of theoretical Physics. After first World War, Bohr worked energetically for peaceful uses of atomic energy. He received the first Atoms for Peace award in 1957. Bohr was awarded the Nobel Prize in Physics in 1922.",
+      "content_type": "timeline",
+      "type_note": "Dates, appointments and awards form a biographical timeline; words such as 'then', 'after' and 'first' do not make it a mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "who",
+        "question": "Who is the scientist introduced by this box?",
+        "answer": "Niels Bohr was a Danish physicist who lived from 1885 to 1962.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "What sequence of education and appointments does the box give?",
+        "answer": "He received his Ph.D. from the University of Copenhagen in 1911, then spent a year with J.J. Thomson and Ernest Rutherford in England. He returned to Copenhagen in 1913 and was named Director of the Institute of theoretical Physics in 1920.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Which awards and later activity are recorded?",
+        "answer": "He received the Nobel Prize in Physics in 1922. After the first World War he worked for peaceful uses of atomic energy and received the first Atoms for Peace award in 1957.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does this biography belong beside the orbit formulas?",
+        "answer": "The main text presents those formulas as results of Bohr's theory for the hydrogen atom; the box identifies the scientist whose name the theory carries.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Bohr's model of hydrogen",
+       "scientific research and awards"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Historical context; the orbit and energy laws have much higher NEET/JEE priority.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "peaceful uses of atomic energy",
+         "plain_meaning": "atomic energy को लड़ाई के बजाय लोगों के काम में लगाना",
+         "everyday_image": "घर का बल्ब जलाने के लिए बिजली"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A named scientific model raises the question of who developed it.",
+         "basis": "standard"
+        },
+        {
+         "step": "The box places Bohr's education, research contacts and appointment on a dated timeline.",
+         "basis": "book"
+        },
+        {
+         "step": "It also records recognition of his physics and peaceful-atomic-energy work.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Copenhagen and England are the locations named in the biography.",
+       "consequence": "Connect the scientist's identity with the model without turning dates into the conceptual core.",
+       "visual_verb": "place education, appointment and award cards on a timeline",
+       "level_extra": "Keep the 1922 Nobel Prize distinct from the 1957 Atoms for Peace award.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "biography"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "inside biography box, portrait at upper left",
+      "content": "A framed photographic portrait of Niels Bohr appears beside his name and dates in the biography box. There are no arrows or internal scientific labels.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What visual material appears in the box?",
+        "answer": "It is a portrait photograph accompanying the scientist's biography, not a diagram of an atom.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which scientist is identified by the adjacent name?",
+        "answer": "The adjacent heading identifies the portrait as Niels Bohr.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this image support the lesson?",
+        "answer": "It can connect the scientist's face and name with the model being studied; it is not evidence for the mathematical orbit laws.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "identity of Niels Bohr"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Visual identification only.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To associate a named model with its scientist, pair Bohr's name with his portrait.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Upper-left corner of the green biography box.",
+       "consequence": "Provides a visual anchor for the biography.",
+       "visual_verb": "highlight the portrait and adjacent name",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "biography"
+     },
+     {
+      "item_id": "i10",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0025.2",
+       "p0019-b0026.2",
+       "p0019-b0027.2",
+       "p0019-b0028"
+      ],
+      "where_on_page": "right column below biography",
+      "content": "Fig. 2.11 depicts the energies of different stationary states or energy levels of hydrogen atom. This representation is called an energy level diagram.",
+      "content_type": "definition",
+      "type_note": "The paragraph names and defines a representation; the referenced figure itself is not present on this page.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is an energy level diagram?",
+        "answer": "It represents the energies of the different stationary states of the hydrogen atom.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which representation does the page identify by this name?",
+        "answer": "The text identifies Fig. 2.11 as showing these stationary-state energies and calls that representation an energy level diagram.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this differ from drawing concentric orbits?",
+        "answer": "An energy-level drawing positions states by their energies, whereas concentric orbit drawings show their distances from the nucleus. Vertical energy spacing must not be mistaken for orbital radius.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "stationary-state energies",
+       "orbital radius"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish energy-level spacing from spatial orbit spacing.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "energy level diagram",
+         "plain_meaning": "अलग states की energy को ऊँचाई से दिखाने वाला चित्र",
+         "everyday_image": "दीवार पर अलग ऊँचाइयों पर लगे निशान"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Several state energies are easier to compare when represented together.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book calls their representation an energy level diagram.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.11 is referenced here but is not visible on this page.",
+       "consequence": "Prepare to read states relative to the zero-energy limit.",
+       "visual_verb": "translate calculated energies into horizontal level marks",
+       "level_extra": "Do not invent labels or transitions for the unseen Fig. 2.11.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0030.2",
+       "p0019-b0031.2",
+       "p0019-b0032.2",
+       "p0019-b0033.2",
+       "p0019-b0034",
+       "p0019-b0036",
+       "p0019-b0037.2",
+       "p0019-b0039.2"
+      ],
+      "where_on_page": "middle right, paragraph above green question box",
+      "content": "When the electron is free from the influence of nucleus, the energy is taken as zero. The electron in this situation is associated with the stationary state of Principal Quantum number = n = ∞ and is called as ionized hydrogen atom. When the electron is attracted by the nucleus and is present in orbit n, the energy is emitted and its energy is lowered. That is the reason",
+      "content_type": "cause_effect",
+      "type_note": "The zero reference and ionised limit lead into the explanation of energy lowering when the electron becomes bound.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What reference is chosen for electronic energy?",
+        "answer": "The energy is taken as zero when the electron is free from the influence of the nucleus; the page associates this limit with n = ∞ and ionised hydrogen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the energy change when the electron becomes bound in orbit n?",
+        "answer": "The page states that energy is emitted and the electron's energy is lowered when it is attracted by the nucleus and is present in the orbit.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the infinity case a limit rather than an ordinary large orbit?",
+        "answer": "As n increases without bound, the radius law gives an unbounded radius and the energy law tends to zero. This describes separation, not a finite bound orbit.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does ionised hydrogen mean physically here?",
+        "answer": "The electron has been removed from the bound hydrogen atom; the remaining hydrogen ion is H⁺. The infinity notation describes the separated electron–nucleus limit, not a new neutral bound state.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "hydrogen radius and energy laws",
+       "bound and free electron",
+       "limit as n increases"
+      ],
+      "exam_importance": "high",
+      "exam_note": "E = 0 is the separated reference. Becoming bound releases energy; removing a bound electron requires energy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "ionized hydrogen atom",
+         "plain_meaning": "hydrogen जिसका electron अब nucleus से बँधा नहीं है",
+         "everyday_image": "अलग हो चुकी दो चीज़ों को दूर-दूर दिखाना"
+        },
+        {
+         "term": "n = ∞",
+         "plain_meaning": "n को बिना सीमा बढ़ाने का अलगाव वाला limit",
+         "everyday_image": "दूरी का निशान लगातार बाहर खिसकना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To say whether a bound state has low energy, first choose a comparison reference.",
+         "basis": "standard"
+        },
+        {
+         "step": "The free-electron limit is assigned zero energy and n = ∞.",
+         "basis": "book"
+        },
+        {
+         "step": "Binding lowers the energy with emission, placing the bound state below that reference.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A hydrogen electron at the separated limit compared with a finite-n bound state.",
+       "consequence": "Explains why the bound-state formula carries a negative sign.",
+       "visual_verb": "separate the electron toward infinity, then lower it into a bound energy level",
+       "level_extra": "Infinity is a limiting case; zero energy does not mean that the electron does not exist.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0042",
+       "p0019-b0044"
+      ],
+      "where_on_page": "right column, green box heading",
+      "content": "What does the negative electronic energy (Eₙ) for hydrogen atom mean?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What puzzle should the learner resolve?",
+        "answer": "The learner must interpret a negative energy relative to a specified zero, rather than treat the sign as an impossible physical quantity.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the box answer its opening question?",
+        "answer": "It compares the bound electron's energy with that of a free electron at rest infinitely far from the nucleus, assigned zero energy.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "negative numbers",
+       "hydrogen energy law",
+       "energy reference"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Conceptual interpretation of negative electronic energy.",
+      "tests_item_ids": [
+       "i6",
+       "i11",
+       "i13"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i13",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0019-b0046.2",
+       "p0019-b0047.2",
+       "p0019-b0048",
+       "p0019-b0050",
+       "p0019-b0052",
+       "p0019-b0054",
+       "p0019-b0056",
+       "p0019-b0057.3",
+       "p0019-b0058.4",
+       "p0019-b0059",
+       "p0019-b0061.2",
+       "p0019-b0063",
+       "p0019-b0064.2",
+       "p0019-b0065",
+       "p0019-b0067.2",
+       "p0019-b0068.2",
+       "p0019-b0069",
+       "p0019-b0071.2"
+      ],
+      "where_on_page": "lower right, green box answer",
+      "content": "The energy of the electron in a hydrogen atom has a negative sign for all possible orbits (eq. 2.13). What does this negative sign convey? This negative sign means that the energy of the electron in the atom is lower than the energy of a free electron at rest. A free electron at rest is an electron that is infinitely far away from the nucleus and is assigned the energy value of zero. Mathematically, this corresponds to setting n equal to infinity in the equation (2.13) so that E∞=0. As the electron gets closer to the nucleus (as n decreases), Eₙ becomes larger in absolute value and more and more negative. The most negative energy value is given by n=1 which corresponds to the most stable orbit. We call this the ground state.",
+      "content_type": "cause_effect",
+      "type_note": "The box explains the negative sign, its zero reference and the resulting stability order rather than merely listing numerical facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is the electronic energy negative in bound hydrogen states?",
+        "answer": "The reference is a free electron at rest infinitely far from the nucleus, assigned zero energy. The electron bound in the atom has less energy than that reference.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the energy formula give the free-electron reference?",
+        "answer": "As n tends to infinity, 1/n² tends to zero, so E∞ = 0 in equation (2.13).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "How do energy and its absolute value change as n decreases?",
+        "answer": "The energy becomes more negative, hence lower, while its absolute value becomes larger. The most negative value occurs at n = 1.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is n = 1 called the most stable ground state?",
+        "answer": "The page identifies it as the state with the most negative energy and calls that lowest-energy, most stable orbit the ground state.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How does the sign translate into the energy needed to remove the electron?",
+        "answer": "To reach the zero-energy separated limit from a bound state, energy must be supplied: ΔE = 0 − Eₙ, which is positive. A more negative starting energy requires more energy to remove the electron.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Does negative electronic energy mean negative kinetic energy?",
+        "answer": "No. The formula describes total electronic energy. Kinetic energy is positive; the attractive interaction contributes negative potential energy when zero is chosen at infinite separation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "zero reference for energy",
+       "ordering negative numbers",
+       "absolute value",
+       "hydrogen energy law",
+       "principal quantum number"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Major traps: more negative means lower energy; larger |Eₙ| does not mean higher Eₙ; bound excited states remain negative; n = 1 is most stable.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "negative electronic energy",
+         "plain_meaning": "अलग पड़े free electron के zero से नीचे की energy",
+         "everyday_image": "सड़क के zero निशान से नीचे बना गड्ढा"
+        },
+        {
+         "term": "absolute value",
+         "plain_meaning": "minus sign हटाकर zero से दूरी का मान",
+         "everyday_image": "zero से नीचे निशान तक नापी गई दूरी"
+        },
+        {
+         "term": "free electron at rest",
+         "plain_meaning": "यहाँ nucleus से बहुत दूर, बिना गति वाला electron",
+         "everyday_image": "खींचने वाली चीज़ से बहुत दूर रखी स्थिर गेंद"
+        },
+        {
+         "term": "most stable orbit",
+         "plain_meaning": "यहाँ सबसे कम energy वाली orbit, जिससे electron निकालने में सबसे ज्यादा energy चाहिए",
+         "everyday_image": "गहरे गड्ढे से गेंद बाहर उठाने में ज्यादा मेहनत"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A minus sign is meaningful only after choosing what counts as zero.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book assigns zero to a free electron at rest at infinite separation; bound electrons lie below it.",
+         "basis": "book"
+        },
+        {
+         "step": "Decreasing n makes the energy more negative, with n = 1 the lowest-energy ground state.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare E₁ = −2.18 × 10⁻¹⁸ J, E₂ = −0.545 × 10⁻¹⁸ J and E∞ = 0.",
+       "consequence": "Ionisation requires a positive energy input; the ground state is the most strongly bound state described here.",
+       "visual_verb": "anchor zero, lower the bound levels and measure upward to zero",
+       "level_extra": "Explicitly distinguish Eₙ from |Eₙ| and total energy from kinetic energy. Use the n → ∞ limit rather than treating infinity as a finite orbit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0019-b0001",
+     "p0019-b0073",
+     "p0019-b0074"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0019-b0039",
+       "p0019-b0060"
+      ],
+      "text_says": "bohr orbit; rydberg constant",
+      "image_shows": "Bohr orbit; Rydberg constant, with capitalised names."
+     },
+     {
+      "block_ids": [
+       "p0019-b0058",
+       "p0019-b0060",
+       "p0019-b0061",
+       "p0019-b0067",
+       "p0019-b0071"
+      ],
+      "text_says": "The energy expression and numerical denominators have flattened or misplaced subscripts and superscripts, including 'R H', '1/n2', '1/1₂' and '1/22'.",
+      "image_shows": "Eₙ = −R_H(1/n²); R_H has subscript H, and the numerical denominators are 1² and 2²."
+     },
+     {
+      "block_ids": [
+       "p0019-b0063",
+       "p0019-b0064.2"
+      ],
+      "text_says": "E =0 followed by a separate block tagged '(table) ∞'.",
+      "image_shows": "E∞ = 0 is one expression in the explanatory paragraph; there is no table."
+     },
+     {
+      "block_ids": [
+       "p0019-b0067.2"
+      ],
+      "text_says": "Interleaved, garbled characters obscure the sentence about decreasing n and absolute energy.",
+      "image_shows": "As n decreases, Eₙ becomes larger in absolute value and more and more negative."
+     },
+     {
+      "block_ids": [
+       "p0019-b0022.2"
+      ],
+      "text_says": "Nobel Prize in Physics in 192₂.",
+      "image_shows": "Nobel Prize in Physics in 1922, with all date digits on the baseline."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "agree",
+      "type_note": "The combined passage explains the consequences of quantisation; its definition and transition statement support that causal argument rather than separate types."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, facts_numbers"
+      ],
+      "status": "agree",
+      "type_note": "The integer sequence serves to define the principal quantum number rather than supply an isolated numerical fact."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, structure, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "This is a quantitative radius law and its consequences, not a temporal process or a spatial parts-and-functions structure."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "facts_numbers",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "The naming of R_H is part of a quantitative energy law; the combined item is a formula with a stated constant."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "facts_numbers",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "These are numerical substitutions into the energy law, not a definition introduced by 'be'."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to timeline, process"
+      ],
+      "status": "agree",
+      "type_note": "Dates, appointments and awards form a biographical timeline; words such as 'then', 'after' and 'first' do not make it a mechanism."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "definition",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to figure, definition"
+      ],
+      "status": "explained",
+      "type_note": "The paragraph names and defines a representation; the referenced figure itself is not present on this page."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "cause_effect",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "explained",
+      "type_note": "The zero reference and ionised limit lead into the explanation of energy lowering when the electron becomes bound."
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "cause_effect",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'E =0'"
+      ],
+      "status": "explained",
+      "type_note": "The box explains the negative sign, its zero reference and the resulting stability order rather than merely listing numerical facts."
+     }
+    ],
+    "type_summary": {
+     "agree": 3,
+     "code_silent": 3,
+     "explained": 6,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "51c4615a33318dc97c62d9352e11e1f83eb67f1405cb5a53a4889f7a0255b544",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 23783,
+    "output_tokens": 1446,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page develops Bohr’s allowed hydrogen states, radius and energy laws, and the zero reference explaining negative bound-state energies. The review also covers the biography, portrait and image-based corrections.",
+      "key_questions": [
+       "Are all visible statements, symbols and numerical examples captured accurately?",
+       "Are quantisation, energy ordering and the ionisation limit explained rather than restated?",
+       "Are book statements distinguished from added teaching explanations?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the grouping of fragmented source blocks into conceptual items.",
+        "reason": "The grouped items retain the visible content and explain the equations and their consequences coherently."
+       },
+       {
+        "decision": "Accept the energy-level-diagram reference as a definition rather than a visible figure.",
+        "reason": "Fig. 2.11 is mentioned but is not displayed on this page."
+       },
+       {
+        "decision": "Pass the understanding.",
+        "reason": "No blocking omission, factual error, incorrect basis label or inadequate conceptual explanation was found."
+       }
+      ],
+      "uncertain": [
+       "The continuation after 'That is the reason' is unavailable; the understanding correctly avoids reconstructing it."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites are supplied for the conceptual items."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The progression from quantisation to state labels, radius, energy and interpretation is coherent."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "The biography supplies a dated sequence; no historical law-development narrative requires reconstruction."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The hydrogen example connects state number, orbital size, numerical energies and stability."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The classical-radiation problem motivates Bohr’s postulate; no further model sequence is presented on this page."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Added explanations are standard and separately labelled outside the book."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Equations, numerical comparisons and major misconceptions receive sufficient teaching depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, grouping decisions, image corrections and uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "Grouping does not remove any visible teachable content."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations develop meanings, examples and consequences beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and explicit exam traps fit Class 11 and NEET preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible text, formulas, biography and portrait are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material and the derivation-deferral transition are treated as non-teaching content."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No actual table appears; the OCR table tag is correctly rejected."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "The portrait and adjacent identity are captured; no scientific arrows or diagram labels appear."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, constants, indices, units and numerical substitutions match the image."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions explain quantisation, radius scaling, energy ordering and binding."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Book and outside answers are appropriately identified and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content-type changes are justified; the question functions appropriately as an in-text prompt."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific mathematical and physical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Formula and misconception priorities are high, biography priority is low, and question links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "OCR disagreements in notation, capitalization, the date and garbled text are reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed 'obsorbed' is retained with 'absorbed' supplied in brackets."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Outside elaborations are separated from book-based answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core terms have accessible meanings and images; explanations include needs and consequences. The standalone heading is answered by its linked explanatory item."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this page contains no economics items."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include substantive reasons and declared purposes; no topic-video durations are supplied for assessment."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798813094.1497138
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 275.5,
+ "navin_verdict": null
+}

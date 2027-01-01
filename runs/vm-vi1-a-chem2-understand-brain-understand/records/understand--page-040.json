@@ -1,0 +1,2041 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-040",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "c9d13d7ab02abeeedfda27ac5c4e82bdc7ba1ee8f73376a24d614960a1e68da6",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-040",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-040",
+   "title": "Page 40 of 45",
+   "pages": [
+    40
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0040-b0003"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'parts'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0040-b0004"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1808'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0040-b0005"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'century'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0040-b0007"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'led to'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0040-b0009"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): pattern 'consists of'; 'consists of'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0040-b0012"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1909'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0040-b0016",
+     "p0040-b0017"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'about'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0040-b0018"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1913'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0040-b0025"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'about'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0040-b0027"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0040-b0029"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0040-b0031"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1926'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0040-b0047"
+    ],
+    "type": "classification",
+    "questions": [
+     "which",
+     "difference"
+    ],
+    "focus": "BIE proposes classification (strong): pattern 'divided into'; 'divided into'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0040-b0048"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): pattern 'composed of'; 'composed of'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0040-b0049"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0040-b0052"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0040-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0040-b0002",
+    "p0040-b0003",
+    "p0040-b0004",
+    "p0040-b0005",
+    "p0040-b0006",
+    "p0040-b0007",
+    "p0040-b0008",
+    "p0040-b0009",
+    "p0040-b0010",
+    "p0040-b0011",
+    "p0040-b0012",
+    "p0040-b0013",
+    "p0040-b0014",
+    "p0040-b0015",
+    "p0040-b0016",
+    "p0040-b0017",
+    "p0040-b0018",
+    "p0040-b0019",
+    "p0040-b0020",
+    "p0040-b0021",
+    "p0040-b0022",
+    "p0040-b0023",
+    "p0040-b0024",
+    "p0040-b0025",
+    "p0040-b0026",
+    "p0040-b0027",
+    "p0040-b0028",
+    "p0040-b0029",
+    "p0040-b0030",
+    "p0040-b0031",
+    "p0040-b0032",
+    "p0040-b0033",
+    "p0040-b0034",
+    "p0040-b0035",
+    "p0040-b0036",
+    "p0040-b0037",
+    "p0040-b0038",
+    "p0040-b0039",
+    "p0040-b0040",
+    "p0040-b0041",
+    "p0040-b0042",
+    "p0040-b0043",
+    "p0040-b0044",
+    "p0040-b0045",
+    "p0040-b0046",
+    "p0040-b0047",
+    "p0040-b0048",
+    "p0040-b0049",
+    "p0040-b0050",
+    "p0040-b0051",
+    "p0040-b0052",
+    "p0040-b0053"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0040-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0040-b0054",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0040-b0055",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 67 9/9/2022 4:28:23 PM",
+   "after": "structure of atom 69"
+  },
+  "source": {
+   "block_ids": [
+    "p0040-b0001",
+    "p0040-b0002",
+    "p0040-b0003",
+    "p0040-b0004",
+    "p0040-b0005",
+    "p0040-b0006",
+    "p0040-b0007",
+    "p0040-b0008",
+    "p0040-b0009",
+    "p0040-b0010",
+    "p0040-b0011",
+    "p0040-b0012",
+    "p0040-b0013",
+    "p0040-b0014",
+    "p0040-b0015",
+    "p0040-b0016",
+    "p0040-b0017",
+    "p0040-b0018",
+    "p0040-b0019",
+    "p0040-b0020",
+    "p0040-b0021",
+    "p0040-b0022",
+    "p0040-b0023",
+    "p0040-b0024",
+    "p0040-b0025",
+    "p0040-b0026",
+    "p0040-b0027",
+    "p0040-b0028",
+    "p0040-b0029",
+    "p0040-b0030",
+    "p0040-b0031",
+    "p0040-b0032",
+    "p0040-b0033",
+    "p0040-b0034",
+    "p0040-b0035",
+    "p0040-b0036",
+    "p0040-b0037",
+    "p0040-b0038",
+    "p0040-b0039",
+    "p0040-b0040",
+    "p0040-b0041",
+    "p0040-b0042",
+    "p0040-b0043",
+    "p0040-b0044",
+    "p0040-b0045",
+    "p0040-b0046",
+    "p0040-b0047",
+    "p0040-b0048",
+    "p0040-b0049",
+    "p0040-b0050",
+    "p0040-b0051",
+    "p0040-b0052",
+    "p0040-b0053",
+    "p0040-b0054",
+    "p0040-b0055"
+   ],
+   "page_images": [
+    {
+     "page": 40,
+     "sha256": "936228342256891aa30e61e1ee6cb6e11e3a5cf5ec71ecc57ef7012d2d63f16a"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-040\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-040\",\"title\":\"Page 40 of 45\",\"pages\":[40]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0040-b0003\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'parts'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0040-b0004\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1808'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0040-b0005\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'century'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0040-b0007\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'led to'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0040-b0009\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): pattern 'consists of'; 'consists of'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0040-b0012\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1909'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0040-b0016\",\"p0040-b0017\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'about'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0040-b0018\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1913'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0040-b0025\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'about'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0040-b0027\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0040-b0029\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0040-b0031\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1926'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0040-b0047\"],\"type\":\"classification\",\"questions\":[\"which\",\"difference\"],\"focus\":\"BIE proposes classification (strong): pattern 'divided into'; 'divided into'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0040-b0048\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): pattern 'composed of'; 'composed of'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0040-b0049\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0040-b0052\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0040-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0040-b0002\",\"p0040-b0003\",\"p0040-b0004\",\"p0040-b0005\",\"p0040-b0006\",\"p0040-b0007\",\"p0040-b0008\",\"p0040-b0009\",\"p0040-b0010\",\"p0040-b0011\",\"p0040-b0012\",\"p0040-b0013\",\"p0040-b0014\",\"p0040-b0015\",\"p0040-b0016\",\"p0040-b0017\",\"p0040-b0018\",\"p0040-b0019\",\"p0040-b0020\",\"p0040-b0021\",\"p0040-b0022\",\"p0040-b0023\",\"p0040-b0024\",\"p0040-b0025\",\"p0040-b0026\",\"p0040-b0027\",\"p0040-b0028\",\"p0040-b0029\",\"p0040-b0030\",\"p0040-b0031\",\"p0040-b0032\",\"p0040-b0033\",\"p0040-b0034\",\"p0040-b0035\",\"p0040-b0036\",\"p0040-b0037\",\"p0040-b0038\",\"p0040-b0039\",\"p0040-b0040\",\"p0040-b0041\",\"p0040-b0042\",\"p0040-b0043\",\"p0040-b0044\",\"p0040-b0045\",\"p0040-b0046\",\"p0040-b0047\",\"p0040-b0048\",\"p0040-b0049\",\"p0040-b0050\",\"p0040-b0051\",\"p0040-b0052\",\"p0040-b0053\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0040-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0040-b0054\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0040-b0055\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 67 9/9/2022 4:28:23 PM\",\"after\":\"structure of atom 69\"},\"source\":{\"block_ids\":[\"p0040-b0001\",\"p0040-b0002\",\"p0040-b0003\",\"p0040-b0004\",\"p0040-b0005\",\"p0040-b0006\",\"p0040-b0007\",\"p0040-b0008\",\"p0040-b0009\",\"p0040-b0010\",\"p0040-b0011\",\"p0040-b0012\",\"p0040-b0013\",\"p0040-b0014\",\"p0040-b0015\",\"p0040-b0016\",\"p0040-b0017\",\"p0040-b0018\",\"p0040-b0019\",\"p0040-b0020\",\"p0040-b0021\",\"p0040-b0022\",\"p0040-b0023\",\"p0040-b0024\",\"p0040-b0025\",\"p0040-b0026\",\"p0040-b0027\",\"p0040-b0028\",\"p0040-b0029\",\"p0040-b0030\",\"p0040-b0031\",\"p0040-b0032\",\"p0040-b0033\",\"p0040-b0034\",\"p0040-b0035\",\"p0040-b0036\",\"p0040-b0037\",\"p0040-b0038\",\"p0040-b0039\",\"p0040-b0040\",\"p0040-b0041\",\"p0040-b0042\",\"p0040-b0043\",\"p0040-b0044\",\"p0040-b0045\",\"p0040-b0046\",\"p0040-b0047\",\"p0040-b0048\",\"p0040-b0049\",\"p0040-b0050\",\"p0040-b0051\",\"p0040-b0052\",\"p0040-b0053\",\"p0040-b0054\",\"p0040-b0055\"],\"page_images\":[{\"page\":40,\"sha256\":\"936228342256891aa30e61e1ee6cb6e11e3a5cf5ec71ecc57ef7012d2d63f16a\"}]}}\n\nNative text blocks of this page (id | text):\np0040-b0001 | (running) 68 chemistry\np0040-b0002 | sUmmary\np0040-b0003 | atoms are the building blocks of elements. They are the smallest parts of an element that\np0040-b0004 | chemically react. The first atomic theory, proposed by John Dalton in 1808, regarded atom as\np0040-b0005 | the ultimate indivisible particle of matter. Towards the end of the nineteenth century, it was\np0040-b0006 | proved experimentally that atoms are divisible and consist of three fundamental particles:\np0040-b0007 | electrons, protons and neutrons. The discovery of sub-atomic particles led to the proposal\np0040-b0008 | of various atomic models to explain the structure of atom.\np0040-b0009 | Thomson in 1898 proposed that an atom consists of uniform sphere of positive electricity\np0040-b0010 | with electrons embedded into it. This model in which mass of the atom is considered to\np0040-b0011 | be evenly spread over the atom was proved wrong by Rutherford’s famous alpha-particle\np0040-b0012 | scattering experiment in 1909. Rutherford concluded that atom is made of a tiny positively\np0040-b0013 | charged nucleus, at its centre with electrons revolving around it in circular orbits.\np0040-b0014 | rutherford model, which resembles the solar system, was no doubt an improvement over\np0040-b0015 | thomson model but it could not account for the stability of the atom i.e., why the electron\np0040-b0016 | does not fall into the nucleus. Further, it was also silent about the electronic structure of\np0040-b0017 | atoms i.e., about the distribution and relative energies of electrons around the nucleus. The\np0040-b0018 | difficulties of the Rutherford model were overcome by Niels Bohr in 1913 in his model of the\np0040-b0019 | hydrogen atom. Bohr postulated that electron moves around the nucleus in circular orbits.\np0040-b0020 | Only certain orbits can exist and each orbit corresponds to a specific energy. Bohr calculated\np0040-b0021 | the energy of electron in various orbits and for each orbit predicted the distance between the\np0040-b0022 | electron and nucleus. bohr model, though offering a satisfactory model for explaining the\np0040-b0023 | spectra of the hydrogen atom, could not explain the spectra of multi-electron atoms. The\np0040-b0024 | reason for this was soon discovered. In Bohr model, an electron is regarded as a charged\np0040-b0025 | particle moving in a well defined circular orbit about the nucleus. The wave character of\np0040-b0026 | the electron is ignored in Bohr’s theory. An orbit is a clearly defined path and this path can\np0040-b0027 | completely be defined only if both the exact position and the exact velocity of the electron\np0040-b0028 | at the same time are known. This is not possible according to the Heisenberg uncertainty\np0040-b0029 | principle. Bohr model of the hydrogen atom, therefore, not only ignores the dual behaviour\np0040-b0030 | of electron but also contradicts Heisenberg uncertainty principle.\np0040-b0031 | Erwin Schrödinger, in 1926, proposed an equation called Schrödinger equation to\np0040-b0032 | describe the electron distributions in space and the allowed energy levels in atoms. This\np0040-b0033 | equation incorporates de Broglie’s concept of wave-particle duality and is consistent with\np0040-b0034 | Heisenberg uncertainty principle. When Schrödinger equation is solved for the electron in a\np0040-b0035 | hydrogen atom, the solution gives the possible energy states the electron can occupy [and\np0040-b0036 | the corresponding wave function(s) (ψ) (which in fact are the mathematical functions) of the\np0040-b0037 | electron associated with each energy state]. These quantized energy states and corresponding\np0040-b0038 | wave functions which are characterized by a set of three quantum numbers (principal\np0040-b0039 | quantum number n, azimuthal quantum number l and magnetic quantum number m)\np0040-b0040 | l\np0040-b0041 | arise as a natural consequence in the solution of the Schrödinger equation. The restrictions\np0040-b0042 | on the values of these three quantum numbers also come naturally from this solution. The\np0040-b0043 | quantum mechanical model of the hydrogen atom successfully predicts all aspects of the\np0040-b0044 | hydrogen atom spectrum including some phenomena that could not be explained by the\np0040-b0045 | Bohr model.\np0040-b0046 | According to the quantum mechanical model of the atom, the electron distribution of an\np0040-b0047 | atom containing a number of electrons is divided into shells. The shells, in turn, are thought\np0040-b0048 | to consist of one or more subshells and subshells are assumed to be composed of one or\np0040-b0049 | more orbitals, which the electrons occupy. While for hydrogen and hydrogen like systems\np0040-b0050 | (such as He⁺, Li²⁺ etc.) all the orbitals within a given shell have same energy, the energy of\np0040-b0051 | the orbitals in a multi-electron atom depends upon the values of n and l: The lower the value\np0040-b0052 | of (n + l ) for an orbital, the lower is its energy. If two orbitals have the same (n + l ) value,\np0040-b0053 | the orbital with lower value of n has the lower energy. In an atom many such orbitals are\np0040-b0054 | (running) Reprint 2026-27\np0040-b0055 | (running) Unit 2.indd 68 9/9/2022 4:28:23 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/jpeg",
+    "sha256": "0cc8e5779e4b27059945091da5ea2b24a474d7db3eae2acf1ecd69e65ef9adee",
+    "base64_chars": 671900
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798814995.205336,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "877fa0a13fea663d8f420253d62f82530513c491af917ff40aaf8342a2b40d14",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17910,
+    "output_tokens": 10087,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This summary traces the replacement of atomic models and connects quantum mechanics to shells, subshells, orbitals and orbital energies.",
+    "key_questions": [
+     "What problem did each successive atomic model solve, and what limitation remained?",
+     "Why is a definite electron orbit incompatible with wave behaviour and uncertainty?",
+     "How do quantum numbers organise electron states and determine orbital energy ordering?"
+    ],
+    "decisions": [
+     {
+      "decision": "Group native line fragments into complete conceptual statements.",
+      "reason": "Several proposed types apply to incomplete sentences; complete statements reveal the actual teaching structure."
+     },
+     {
+      "decision": "Separate model descriptions, limitations, quantum-number labels and energy-ordering rules.",
+      "reason": "These require different explanations and expose distinct examination traps."
+     },
+     {
+      "decision": "Preserve the unfinished final sentence without supplying its continuation.",
+      "reason": "The next page's content is not supplied."
+     }
+    ],
+    "uncertain": [
+     "The summary compresses the historical discovery of subatomic particles into a broad late-nineteenth-century statement; it should not be interpreted as dating the discovery of the neutron to that century."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This summary traces the replacement of atomic models and connects quantum mechanics to shells, subshells, orbitals and orbital energies.",
+     "key_questions": [
+      "What problem did each successive atomic model solve, and what limitation remained?",
+      "Why is a definite electron orbit incompatible with wave behaviour and uncertainty?",
+      "How do quantum numbers organise electron states and determine orbital energy ordering?"
+     ],
+     "decisions": [
+      {
+       "decision": "Group native line fragments into complete conceptual statements.",
+       "reason": "Several proposed types apply to incomplete sentences; complete statements reveal the actual teaching structure."
+      },
+      {
+       "decision": "Separate model descriptions, limitations, quantum-number labels and energy-ordering rules.",
+       "reason": "These require different explanations and expose distinct examination traps."
+      },
+      {
+       "decision": "Preserve the unfinished final sentence without supplying its continuation.",
+       "reason": "The next page's content is not supplied."
+      }
+     ],
+     "uncertain": [
+      "The summary compresses the historical discovery of subatomic particles into a broad late-nineteenth-century statement; it should not be interpreted as dating the discovery of the neutron to that century."
+     ]
+    },
+    "page_summary": "Atoms have internal structure. Thomson, Rutherford and Bohr models progressively addressed it but left experimental or conceptual problems. Schrödinger's quantum mechanical description incorporates duality and uncertainty, yields quantized states and quantum numbers, and organises electrons into shells, subshells and orbitals. Orbital energies differ between one-electron and multi-electron systems.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0002"
+      ],
+      "where_on_page": "top centre of shaded panel",
+      "content": "SUMMARY",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Chapter recap heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0003",
+       "p0040-b0004",
+       "p0040-b0005",
+       "p0040-b0006",
+       "p0040-b0007",
+       "p0040-b0008"
+      ],
+      "where_on_page": "first paragraph",
+      "content": "Atoms are the building blocks of elements. They are the smallest parts of an element that chemically react. The first atomic theory, proposed by John Dalton in 1808, regarded atom as the ultimate indivisible particle of matter. Towards the end of the nineteenth century, it was proved experimentally that atoms are divisible and consist of three fundamental particles: electrons, protons and neutrons. The discovery of sub-atomic particles led to the proposal of various atomic models to explain the structure of atom.",
+      "content_type": "timeline",
+      "type_note": "The complete passage traces the change from Dalton's indivisible atom to internal structure and the need for models; structure and cause-effect fragments belong to that development.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is an atom in this summary?",
+        "answer": "It is an element's building block and the smallest part of that element that chemically reacts.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Who proposed the first atomic theory, and when?",
+        "answer": "John Dalton proposed it in 1808, treating the atom as the ultimate indivisible particle of matter.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why were models of internal atomic structure needed?",
+        "answer": "Experimental evidence showed that atoms could be divided and contained subatomic particles, so an indivisible-particle picture no longer explained their structure.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "which",
+        "question": "Which three particles does the summary identify?",
+        "answer": "Electrons, protons and neutrons are the three fundamental constituents named here.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the compressed historical statement be interpreted accurately?",
+        "answer": "The late nineteenth century marked evidence against indivisibility; the neutron was discovered later, in 1932. The sentence combines the historical transition with the subsequently established constituent list.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Does divisibility mean that a smaller particle retains an element's chemical identity?",
+        "answer": "No. Electrons, protons and neutrons are constituents of atoms, not smaller samples of the same element with its chemical identity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "element and chemical reaction",
+       "difference between matter and its constituent particles"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Recall Dalton, 1808 and the three constituents; avoid misdating neutron discovery.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "atom",
+         "plain_meaning": "element का सबसे छोटा हिस्सा जो chemical reaction में भाग लेता है",
+         "everyday_image": "दीवार बनाने वाली ईंट जैसा building block; यह सिर्फ जोड़ने की उपमा है"
+        },
+        {
+         "term": "indivisible",
+         "plain_meaning": "जिसके और छोटे हिस्से न माने जाएँ",
+         "everyday_image": "बंद डिब्बे को एक ही टुकड़ा मानना"
+        },
+        {
+         "term": "sub-atomic particles",
+         "plain_meaning": "atom के अंदर के छोटे हिस्से: electrons, protons और neutrons",
+         "everyday_image": "डिब्बा खोलने पर उसके अंदर अलग-अलग पुर्जे मिलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An element needs a smallest chemical building block: the atom.",
+         "basis": "book"
+        },
+        {
+         "step": "Evidence of smaller constituents challenges the indivisible picture.",
+         "basis": "book"
+        },
+        {
+         "step": "Atomic models must explain how those constituents form an atom.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The transition from Dalton's atom to models containing subatomic particles.",
+       "consequence": "The next question is how positive and negative constituents are arranged.",
+       "visual_verb": "open an apparently indivisible atom into constituent particles",
+       "level_extra": "Separate chemical identity from physical divisibility; do not treat all constituent discoveries as simultaneous.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0009",
+       "p0040-b0010",
+       "p0040-b0011",
+       "p0040-b0012",
+       "p0040-b0013"
+      ],
+      "where_on_page": "second paragraph, opening",
+      "content": "Thomson in 1898 proposed that an atom consists of uniform sphere of positive electricity with electrons embedded into it. This model in which mass of the atom is considered to be evenly spread over the atom was proved wrong by Rutherford’s famous alpha-particle scattering experiment in 1909. Rutherford concluded that atom is made of a tiny positively charged nucleus, at its centre with electrons revolving around it in circular orbits.",
+      "content_type": "structure",
+      "type_note": "The dates support a structural replacement: diffuse positive matter versus a central tiny nucleus; the 1909 fragment is part of that comparison.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What arrangement did Thomson propose in 1898?",
+        "answer": "Positive electricity formed a uniform sphere, electrons were embedded within it, and atomic mass was considered evenly spread.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where did Rutherford locate the positive charge?",
+        "answer": "In a tiny nucleus at the atom's centre, with electrons revolving around it in circular orbits.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence displaced Thomson's arrangement?",
+        "answer": "Rutherford's alpha-particle scattering experiment in 1909 showed that the evenly spread model was wrong.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does scattering distinguish diffuse matter from a tiny nucleus?",
+        "answer": "Most alpha particles passing through with little deflection indicate mostly empty space; rare large deflections require concentrated positive charge and mass rather than a weakly spread distribution.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can the nucleus strongly deflect an alpha particle?",
+        "answer": "Both carry positive charge, so their electrostatic repulsion can strongly change the alpha particle's direction during a close encounter.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "positive and negative electric charge",
+       "electrostatic repulsion",
+       "alpha particles"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish Thomson's diffuse positive sphere from Rutherford's concentrated positive nucleus.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "uniform sphere of positive electricity",
+         "plain_meaning": "गोल हिस्से में positive charge बराबर फैला हुआ माना गया",
+         "everyday_image": "हलवे में रंग का हर जगह एक जैसा फैला होना"
+        },
+        {
+         "term": "embedded",
+         "plain_meaning": "किसी चीज़ के अंदर धँसा या लगा हुआ",
+         "everyday_image": "हलवे में लगी किशमिश"
+        },
+        {
+         "term": "nucleus",
+         "plain_meaning": "atom के बीच का बहुत छोटा positive हिस्सा",
+         "everyday_image": "बड़े खाली कमरे के बीच रखा छोटा भारी बिंदु"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A model must locate the atom's positive charge and electrons.",
+         "basis": "standard"
+        },
+        {
+         "step": "Scattering rejects an evenly spread distribution.",
+         "basis": "book"
+        },
+        {
+         "step": "A tiny central positive nucleus replaces the diffuse sphere.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Alpha-particle scattering by an atom.",
+       "consequence": "Locating the nucleus still leaves the stability of revolving electrons unexplained.",
+       "visual_verb": "replace a diffuse sphere with a tiny central nucleus and trace scattered particles",
+       "level_extra": "The scattering evidence supports the nucleus; it does not establish stable classical electron paths.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "summary"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0014",
+       "p0040-b0015",
+       "p0040-b0016",
+       "p0040-b0017"
+      ],
+      "where_on_page": "second paragraph, Rutherford limitations",
+      "content": "Rutherford model, which resembles the solar system, was no doubt an improvement over Thomson model but it could not account for the stability of the atom i.e., why the electron does not fall into the nucleus. Further, it was also silent about the electronic structure of atoms i.e., about the distribution and relative energies of electrons around the nucleus.",
+      "content_type": "cause_effect",
+      "type_note": "The passage identifies explanatory failures that motivate the next model, rather than merely listing facts about electrons.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why was Rutherford's model incomplete despite its improved structure?",
+        "answer": "It did not explain why electrons avoid falling into the nucleus, or their distribution and relative energies around it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does classical physics create the stability problem?",
+        "answer": "A revolving charged electron accelerates and, classically, should radiate energy. Losing energy would cause its orbit to shrink toward the nucleus.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does electronic structure mean in this passage?",
+        "answer": "It means how electrons are distributed around the nucleus and how their energies compare.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the solar-system analogy insufficient?",
+        "answer": "An orbiting electron is a charged particle, so classical electromagnetic radiation matters; simply copying planetary motion does not explain atomic stability.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rutherford nuclear atom",
+       "circular motion involves acceleration",
+       "charged particles and electromagnetic radiation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Learn both failures: stability and electronic distribution/relative energies.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "stability of the atom",
+         "plain_meaning": "atom का टिके रहना, electron का nucleus में न गिरना",
+         "everyday_image": "चलता हुआ ढाँचा बिखरे या सिकुड़े बिना बना रहना"
+        },
+        {
+         "term": "electronic structure",
+         "plain_meaning": "electrons कहाँ बँटे हैं और उनकी energies एक-दूसरे से कैसी हैं",
+         "everyday_image": "इमारत में कौन किस मंज़िल पर है और मंज़िलें कितनी ऊँची हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A nuclear atom needs an explanation for why its electrons remain outside the nucleus.",
+         "basis": "book"
+        },
+        {
+         "step": "Classical revolving charges lose energy by radiation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Rutherford's arrangement therefore needs a new stability and energy description.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "An electron revolving around the nucleus in Rutherford's picture.",
+       "consequence": "Bohr introduces restricted, definite-energy orbits.",
+       "visual_verb": "shrink a classical orbit and mark unanswered electron energies",
+       "level_extra": "The planetary resemblance is an analogy, not a valid explanation of atomic stability.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0018",
+       "p0040-b0019",
+       "p0040-b0020",
+       "p0040-b0021",
+       "p0040-b0022",
+       "p0040-b0023"
+      ],
+      "where_on_page": "second paragraph, Bohr model",
+      "content": "The difficulties of the Rutherford model were overcome by Niels Bohr in 1913 in his model of the hydrogen atom. Bohr postulated that electron moves around the nucleus in circular orbits. Only certain orbits can exist and each orbit corresponds to a specific energy. Bohr calculated the energy of electron in various orbits and for each orbit predicted the distance between the electron and nucleus. Bohr model, though offering a satisfactory model for explaining the spectra of the hydrogen atom, could not explain the spectra of multi-electron atoms.",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Who addressed Rutherford's difficulties, and when?",
+        "answer": "Niels Bohr proposed his hydrogen-atom model in 1913.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why was restricting the allowed orbits an important change?",
+        "answer": "Instead of allowing an arbitrary circular orbit, Bohr permitted only certain orbits, each with a specific energy, addressing the earlier model's unresolved atomic description.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does Bohr's stability postulate avoid classical collapse within his model?",
+        "answer": "Bohr assumes that an electron in an allowed stationary orbit does not continuously radiate energy. This is a postulate, not a result of classical electrodynamics.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What did Bohr calculate or predict for an allowed orbit?",
+        "answer": "He calculated the electron's energy and predicted its distance from the nucleus.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "exception",
+        "question": "What success and limitation are stated for spectra?",
+        "answer": "The model satisfactorily explained hydrogen's spectrum but not the spectra of multi-electron atoms.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Rutherford model limitations",
+       "electron energy",
+       "atomic spectrum"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember 1913, definite energies and radii, hydrogen success and multi-electron failure.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "specific energy",
+         "plain_meaning": "हर allowed orbit के लिए तय energy",
+         "everyday_image": "सीढ़ी के तय पायदान, बीच में मनचाही जगह पायदान नहीं"
+        },
+        {
+         "term": "spectra",
+         "plain_meaning": "atom से जुड़ी अलग-अलग wavelengths की lines का pattern",
+         "everyday_image": "अँधेरे background पर अलग रंगों की पतली धारियाँ"
+        },
+        {
+         "term": "multi-electron atoms",
+         "plain_meaning": "जिन atoms में एक से ज़्यादा electrons हों",
+         "everyday_image": "एक कमरे में अकेले व्यक्ति के बजाय कई लोग"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Rutherford's atom leaves stable electron energies unexplained.",
+         "basis": "book"
+        },
+        {
+         "step": "Bohr allows selected circular orbits with specific energies and distances.",
+         "basis": "book"
+        },
+        {
+         "step": "Hydrogen spectra are explained, but multi-electron spectra demand a better model.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The hydrogen atom, contrasted with multi-electron atoms.",
+       "consequence": "Success for hydrogen does not make the definite-orbit picture a complete theory.",
+       "visual_verb": "select allowed rings and attach separate energy levels",
+       "level_extra": "Quantized means selected allowed values, not an arbitrary continuum; keep model success separate from universal validity.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0024",
+       "p0040-b0025",
+       "p0040-b0026",
+       "p0040-b0027",
+       "p0040-b0028",
+       "p0040-b0029",
+       "p0040-b0030"
+      ],
+      "where_on_page": "second paragraph, final section",
+      "content": "The reason for this was soon discovered. In Bohr model, an electron is regarded as a charged particle moving in a well defined circular orbit about the nucleus. The wave character of the electron is ignored in Bohr’s theory. An orbit is a clearly defined path and this path can completely be defined only if both the exact position and the exact velocity of the electron at the same time are known. This is not possible according to the Heisenberg uncertainty principle. Bohr model of the hydrogen atom, therefore, not only ignores the dual behaviour of electron but also contradicts Heisenberg uncertainty principle.",
+      "content_type": "cause_effect",
+      "type_note": "The definite-orbit statement leads into a causal explanation of incompatibility with wave behaviour and uncertainty, rather than an isolated fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does a definite Bohr orbit conflict with uncertainty?",
+        "answer": "A fully defined path requires exact position and exact velocity simultaneously, which the Heisenberg uncertainty principle does not permit.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the uncertainty principle expressed for one spatial direction?",
+        "answer": "For position and momentum along the same direction, Δx Δpₓ ≥ ℏ/2. Here Δx is position uncertainty in metres, Δpₓ is momentum uncertainty in kg m s⁻¹, and ℏ is the reduced Planck constant in J s. For a non-relativistic electron of fixed mass, momentum uncertainty corresponds to velocity uncertainty.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What second conceptual omission does the page identify?",
+        "answer": "Bohr treats the electron as a charged particle on a path and ignores its wave character, so it does not incorporate the electron's dual behaviour.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Is uncertainty merely caused by an imperfect instrument?",
+        "answer": "No. It is a fundamental restriction on simultaneous position and momentum spreads, not simply a limit that better instruments remove.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bohr circular orbits",
+       "wave-particle duality",
+       "position, velocity and momentum"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish orbit from orbital; uncertainty is intrinsic, not a measurement defect.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "orbit",
+         "plain_meaning": "electron के घूमने का माना हुआ पूरा तय रास्ता",
+         "everyday_image": "गोल दौड़ने की track पर बनी तय line"
+        },
+        {
+         "term": "dual behaviour",
+         "plain_meaning": "electron में particle और wave दोनों तरह के गुण",
+         "everyday_image": "एक ही चीज़ की दो अलग पहचान; यह केवल पहचान की उपमा है"
+        },
+        {
+         "term": "Heisenberg uncertainty principle",
+         "plain_meaning": "position और उसी दिशा का momentum दोनों एक साथ बिल्कुल exact नहीं हो सकते",
+         "everyday_image": "दो साथ जुड़े sliders: एक spread घटे तो दूसरे की न्यूनतम spread बढ़े"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A definite orbit requires simultaneous exact location and motion.",
+         "basis": "book"
+        },
+        {
+         "step": "Uncertainty rules out that simultaneous exact description.",
+         "basis": "book"
+        },
+        {
+         "step": "A replacement must also include the electron's omitted wave character.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "An electron in a proposed fixed circular path around a hydrogen nucleus.",
+       "consequence": "The next model describes states and distributions rather than exact trajectories.",
+       "visual_verb": "erase the exact trajectory and broaden the position-momentum descriptions",
+       "level_extra": "Use corresponding position and momentum components; do not turn uncertainty into a claim that nothing about an electron can be known.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "summary"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0031",
+       "p0040-b0032",
+       "p0040-b0033",
+       "p0040-b0034",
+       "p0040-b0035",
+       "p0040-b0036",
+       "p0040-b0037"
+      ],
+      "where_on_page": "third paragraph, opening",
+      "content": "Erwin Schrödinger, in 1926, proposed an equation called Schrödinger equation to describe the electron distributions in space and the allowed energy levels in atoms. This equation incorporates de Broglie’s concept of wave-particle duality and is consistent with Heisenberg uncertainty principle. When Schrödinger equation is solved for the electron in a hydrogen atom, the solution gives the possible energy states the electron can occupy [and the corresponding wave function(s) (ψ) (which in fact are the mathematical functions) of the electron associated with each energy state].",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Who proposed the new equation, and when?",
+        "answer": "Erwin Schrödinger proposed it in 1926 to describe spatial electron distributions and allowed atomic energy levels.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does it answer the conceptual objections to Bohr's picture?",
+        "answer": "It incorporates de Broglie's wave-particle duality and is consistent with Heisenberg's uncertainty principle.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does solving it for hydrogen provide?",
+        "answer": "It provides possible electron energy states and a corresponding mathematical wave function, ψ, for each state.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a wave function relate to the spatial distribution?",
+        "answer": "The squared magnitude |ψ|² gives probability density. Multiplying by a small volume gives the approximate probability of finding the electron in that volume; ψ itself is not an electron path.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does ψ mean, and what units apply?",
+        "answer": "ψ, pronounced psi, is the electron's wave function. For a normalized three-dimensional position wave function in SI units, ψ has units m⁻³ᐟ² and |ψ|² has units m⁻³.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "wave-particle duality",
+       "uncertainty principle",
+       "energy states",
+       "probability"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know 1926, the two incorporated principles, and the distinction between ψ and |ψ|².",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electron distributions in space",
+         "plain_meaning": "जगह-जगह electron मिलने की संभावना का फैलाव",
+         "everyday_image": "नक्शे पर कुछ जगह गहरे और कुछ जगह हल्के बिंदु"
+        },
+        {
+         "term": "wave function(s) (ψ)",
+         "plain_meaning": "electron की state बताने वाला mathematical function; सीधे रास्ता नहीं",
+         "everyday_image": "किसी फैलाव को बनाने वाला गणित का नियम"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An electron model must include wave behaviour without violating uncertainty.",
+         "basis": "book"
+        },
+        {
+         "step": "Schrödinger's equation describes distributions and allowed energies consistently with both.",
+         "basis": "book"
+        },
+        {
+         "step": "Its hydrogen solutions pair allowed energies with wave functions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Solving the equation for the electron in hydrogen.",
+       "consequence": "Quantum states receive labels through quantum numbers.",
+       "visual_verb": "replace a path with a probability distribution and pair it with an energy",
+       "level_extra": "Do not identify ψ with probability or with an orbit; probability density is |ψ|².",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0038",
+       "p0040-b0039",
+       "p0040-b0040",
+       "p0040-b0041",
+       "p0040-b0042",
+       "p0040-b0043",
+       "p0040-b0044",
+       "p0040-b0045"
+      ],
+      "where_on_page": "third paragraph, quantum numbers and conclusion",
+      "content": "These quantized energy states and corresponding wave functions which are characterized by a set of three quantum numbers (principal quantum number n, azimuthal quantum number l and magnetic quantum number mₗ) arise as a natural consequence in the solution of the Schrödinger equation. The restrictions on the values of these three quantum numbers also come naturally from this solution. The quantum mechanical model of the hydrogen atom successfully predicts all aspects of the hydrogen atom spectrum including some phenomena that could not be explained by the Bohr model.",
+      "content_type": "classification",
+      "type_note": "This passage names the three labels that characterise states and distinguishes their roles; it is not merely a continuation of the date.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which quantum numbers characterise these states and wave functions?",
+        "answer": "The principal quantum number n, azimuthal quantum number l and magnetic quantum number mₗ.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do the roles of these three dimensionless labels differ?",
+        "answer": "n identifies the shell, l identifies the subshell and its angular-momentum type, and mₗ distinguishes the allowed spatial orientations within that subshell.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do their allowed values fit together?",
+        "answer": "n = 1, 2, 3, …; for each n, l = 0, 1, …, n − 1; for each l, mₗ runs from −l through 0 to +l in integer steps. These numbers have no physical units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are quantum numbers and their restrictions not arbitrary additions here?",
+        "answer": "They arise naturally from solutions of the Schrödinger equation rather than being separately imposed labels without mathematical origin.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What success does the summary claim for the hydrogen model?",
+        "answer": "It predicts all aspects of hydrogen's spectrum, including phenomena that Bohr's model could not explain.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Schrödinger wave functions",
+       "quantized states",
+       "integers and ranges"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recognise n, l and mₗ correctly; electron spin is not one of these three spatial labels.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quantized energy states",
+         "plain_meaning": "energy की सिर्फ कुछ allowed states, बीच की हर value नहीं",
+         "everyday_image": "सीढ़ी के अलग-अलग पायदान"
+        },
+        {
+         "term": "principal quantum number n",
+         "plain_meaning": "shell पहचानने वाला number",
+         "everyday_image": "पते में मंज़िल का number"
+        },
+        {
+         "term": "azimuthal quantum number l",
+         "plain_meaning": "shell के अंदर subshell पहचानने वाला number",
+         "everyday_image": "एक मंज़िल के अलग sections"
+        },
+        {
+         "term": "magnetic quantum number mₗ",
+         "plain_meaning": "subshell के अंदर orbital की orientation अलग बताने वाला number",
+         "everyday_image": "एक जैसी चीज़ों का अलग दिशाओं में रखा होना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Allowed wave functions need labels that distinguish their states.",
+         "basis": "standard"
+        },
+        {
+         "step": "Three quantum numbers and their restrictions emerge from the equation's solution.",
+         "basis": "book"
+        },
+        {
+         "step": "The quantum mechanical model extends the explanation of hydrogen spectra beyond Bohr.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Outside illustration: for n = 2, l can be 0 or 1; for l = 1, mₗ can be −1, 0 or +1.",
+       "consequence": "These labels organise shells, subshells and orbitals and support energy comparisons.",
+       "visual_verb": "branch n into allowed l values and l into allowed mₗ values",
+       "level_extra": "The printed m with a displaced l is mₗ, not two independent symbols. All three labels are dimensionless.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0046",
+       "p0040-b0047",
+       "p0040-b0048",
+       "p0040-b0049"
+      ],
+      "where_on_page": "last paragraph, opening",
+      "content": "According to the quantum mechanical model of the atom, the electron distribution of an atom containing a number of electrons is divided into shells. The shells, in turn, are thought to consist of one or more subshells and subshells are assumed to be composed of one or more orbitals, which the electrons occupy.",
+      "content_type": "classification",
+      "type_note": "The complete sentence gives a nested classification of electron states, not spatial parts of a material object.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which nested levels organise the electron distribution?",
+        "answer": "Shells contain one or more subshells; subshells contain one or more orbitals; electrons occupy orbitals.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do shell, subshell and orbital differ?",
+        "answer": "A shell groups states with the same n; a subshell groups states with the same n and l; an orbital is a spatial state specified by n, l and mₗ.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the hierarchy be made concrete?",
+        "answer": "For n = 2, the shell has 2s and 2p subshells. The 2s subshell has one orbital and the 2p subshell has three, so the shell has four spatial orbitals.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should shells not be drawn as literal solid layers?",
+        "answer": "They classify quantum states, not physical walls. Orbitals describe spatial wave functions rather than tracks or compartments made of material.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "n, l and mₗ",
+       "wave function versus electron trajectory"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not interchange shell, subshell and orbital or confuse an orbital with an orbit.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "shells",
+         "plain_meaning": "same n वाले electron states का बड़ा group",
+         "everyday_image": "पते की एक मंज़िल"
+        },
+        {
+         "term": "subshells",
+         "plain_meaning": "shell के अंदर same l वाला छोटा group",
+         "everyday_image": "मंज़िल के अंदर अलग section"
+        },
+        {
+         "term": "orbitals",
+         "plain_meaning": "electrons के लिए अलग spatial states, तय घूमने के रास्ते नहीं",
+         "everyday_image": "पते में अलग room का label; दीवारों की उपमा सच में लागू नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Many electron states need an organised address system.",
+         "basis": "standard"
+        },
+        {
+         "step": "Shells divide into subshells and subshells into orbitals.",
+         "basis": "book"
+        },
+        {
+         "step": "Electrons occupy orbitals within this hierarchy.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Outside illustration: 2nd shell → 2s and 2p → one s orbital and three p orbitals.",
+       "consequence": "Energy comparisons can now be made between the orbitals in these groups.",
+       "visual_verb": "nest shell, subshell and orbital labels",
+       "level_extra": "The address analogy organises labels; it must not imply hard physical partitions in the atom.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "summary"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0050",
+       "p0040-b0051"
+      ],
+      "where_on_page": "last paragraph, middle",
+      "content": "While for hydrogen and hydrogen like systems (such as He⁺, Li²⁺ etc.) all the orbitals within a given shell have same energy, the energy of the orbitals in a multi-electron atom depends upon the values of n and l:",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does orbital energy dependence differ between hydrogen-like and multi-electron systems?",
+        "answer": "In hydrogen and hydrogen-like systems, orbitals within the same shell have equal energy. In multi-electron atoms, orbital energies depend on both n and l.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What makes He⁺ and Li²⁺ hydrogen-like despite having different nuclei?",
+        "answer": "Each has one electron: He⁺ is helium with one electron removed, while Li²⁺ is lithium with two removed. The superscripts are net ionic charges in units of the elementary positive charge.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can different subshells of a multi-electron atom have different energies?",
+        "answer": "Electron–electron repulsion and differences in penetration and shielding make electrons in different subshells experience different effective nuclear attractions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this apply to 2s and 2p?",
+        "answer": "In the textbook one-electron description, 2s and 2p have the same energy within a given hydrogen-like species. In a multi-electron atom, 2s generally lies lower because its greater penetration allows stronger effective nuclear attraction.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does equal energy within a shell mean equal energy across different ions?",
+        "answer": "No. The statement compares orbitals within one species and one shell, not hydrogen with He⁺ or Li²⁺; their different nuclear charges change the energies.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "shell and subshell labels",
+       "ionic charge",
+       "electron shielding and penetration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Hydrogen-like means one electron, not a neutral atom or nuclear charge of one.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "hydrogen like systems",
+         "plain_meaning": "H की तरह सिर्फ एक electron वाले systems",
+         "everyday_image": "अलग आकार के घरों में एक-एक रहने वाला"
+        },
+        {
+         "term": "He⁺",
+         "plain_meaning": "helium का +1 ion, जिसमें एक electron बचता है",
+         "everyday_image": "दो में से एक वस्तु हटाकर एक बचना"
+        },
+        {
+         "term": "Li²⁺",
+         "plain_meaning": "lithium का +2 ion, जिसमें एक electron बचता है",
+         "everyday_image": "तीन में से दो वस्तुएँ हटाकर एक बचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Compare orbital energies while keeping the shell fixed.",
+         "basis": "standard"
+        },
+        {
+         "step": "One-electron systems have equal orbital energies within that shell.",
+         "basis": "book"
+        },
+        {
+         "step": "With several electrons, n and l both matter because interactions and shielding differ.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Hydrogen, He⁺ and Li²⁺; compare 2s with 2p within each species.",
+       "consequence": "Multi-electron atoms need an ordering rule beyond shell number alone.",
+       "visual_verb": "keep one-electron energy levels aligned and split multi-electron subshell levels",
+       "level_extra": "Equal-energy orbitals are called degenerate. Keep the comparison within a species.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "summary"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0040-b0052",
+       "p0040-b0053"
+      ],
+      "where_on_page": "last three lines",
+      "content": "The lower the value of (n + l) for an orbital, the lower is its energy. If two orbitals have the same (n + l) value, the orbital with lower value of n has the lower energy. In an atom many such orbitals are",
+      "content_type": "facts_numbers",
+      "type_note": "This is a quantitative ordering rule with a tie-break condition, not a causal explanation of energy.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the two steps of the orbital-energy rule?",
+        "answer": "Compare n + l first: the smaller sum gives lower energy. If the sums are equal, the orbital with smaller n has lower energy.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What is the basis supplied on this page for using this ordering?",
+        "answer": "The summary states the rule after saying that multi-electron orbital energies depend on n and l; it supplies neither a derivation nor numerical measurements here.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the rule compare 4s and 3d?",
+        "answer": "For 4s, n = 4 and l = 0, giving 4. For 3d, n = 3 and l = 2, giving 5. The rule therefore places 4s lower in the usual filling-order comparison.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is an equal-sum case resolved?",
+        "answer": "For 3p, n + l = 3 + 1 = 4; for 4s, n + l = 4 + 0 = 4. Since 3 is smaller than 4, the rule places 3p below 4s.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the sum be compared before n alone?",
+        "answer": "The stated rule makes n + l the primary criterion. Comparing n alone would incorrectly place 3d below 4s in the usual filling-order sequence.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Should this rule be treated as a universal fixed energy ordering in every atom and ion?",
+        "answer": "No. It is a useful approximate filling-order guide; actual orbital energies can change with occupation and ionisation, particularly for transition-metal s and d orbitals.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "n and l values",
+       "s, p and d correspond to l = 0, 1 and 2",
+       "multi-electron orbital energy"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Apply n + l first and lower n only for ties; avoid overextending the guide to all occupied atoms and ions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "(n + l)",
+         "plain_meaning": "principal और azimuthal quantum numbers का जोड़; इसकी कोई unit नहीं",
+         "everyday_image": "पहले कुल score से क्रम लगाना"
+        },
+        {
+         "term": "lower value of n",
+         "plain_meaning": "जोड़ बराबर हो तो छोटा shell number पहले",
+         "everyday_image": "score बराबर होने पर दूसरा तय नियम लगाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Multi-electron orbital energies cannot be ranked using n alone.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the smaller n + l sum as the lower-energy criterion.",
+         "basis": "book"
+        },
+        {
+         "step": "Resolve equal sums by selecting the smaller n.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Outside worked examples: 4s versus 3d, then 3p versus 4s.",
+       "consequence": "The rule supports the usual order used when building electron configurations; the printed final sentence continues on the next page.",
+       "visual_verb": "calculate sums, sort orbitals, then resolve a tie",
+       "level_extra": "n, l and n + l are dimensionless; this rule ranks energy but does not calculate an energy in joules.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "summary"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0040-b0001",
+     "p0040-b0054",
+     "p0040-b0055"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0040-b0039",
+       "p0040-b0040"
+      ],
+      "text_says": "magnetic quantum number m) followed by a separate l block.",
+      "image_shows": "The symbol is mₗ, with l as a subscript to m inside the parentheses."
+     },
+     {
+      "block_ids": [
+       "p0040-b0002",
+       "p0040-b0003",
+       "p0040-b0014",
+       "p0040-b0015",
+       "p0040-b0022"
+      ],
+      "text_says": "sUmmary, atoms, rutherford model, thomson model and bohr model.",
+      "image_shows": "SUMMARY, Atoms, Rutherford model, Thomson model and Bohr model, with ordinary title/name capitalisation."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to timeline, cause_effect"
+      ],
+      "status": "agree",
+      "type_note": "The complete passage traces the change from Dalton's indivisible atom to internal structure and the need for models; structure and cause-effect fragments belong to that development."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "structure",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to timeline, structure"
+      ],
+      "status": "explained",
+      "type_note": "The dates support a structural replacement: diffuse positive matter versus a central tiny nucleus; the 1909 fragment is part of that comparison."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'about'"
+      ],
+      "status": "explained",
+      "type_note": "The passage identifies explanatory failures that motivate the next model, rather than merely listing facts about electrons."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1913'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": "The definite-orbit statement leads into a causal explanation of incompatibility with wave behaviour and uncertainty, rather than an isolated fact."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1926'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": "This passage names the three labels that characterise states and distinguishes their roles; it is not merely a continuation of the date."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "classification",
+      "code_type": "classification",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to classification, structure"
+      ],
+      "status": "agree",
+      "type_note": "The complete sentence gives a nested classification of electron states, not spatial parts of a material object."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "explained",
+      "type_note": "This is a quantitative ordering rule with a tie-break condition, not a causal explanation of energy."
+     }
+    ],
+    "type_summary": {
+     "agree": 5,
+     "code_silent": 3,
+     "explained": 3
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "f4feac23dbec719923820ae2070bd69ad4abd214f599c5c180914426d322ed1d",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 21241,
+    "output_tokens": 1483,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page reviews successive atomic models and connects quantum mechanics to quantum numbers, orbital organisation and energy ordering. The submitted understanding captures the visible teaching content and opens it with explanations and worked comparisons.",
+      "key_questions": [
+       "What problem did each atomic model address, and what limitation remained?",
+       "Why must definite electron paths give way to quantum states?",
+       "How do quantum numbers organise orbitals and support energy comparisons?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible substantive content is covered, with appropriate explanations, source distinctions and exam cautions."
+       },
+       {
+        "decision": "Accept grouping across native text blocks.",
+        "reason": "The blocks split sentences and symbols; the regrouping restores complete concepts without losing content."
+       },
+       {
+        "decision": "Treat additional term-opening detail as a minor improvement.",
+        "reason": "The central explanations are adequate, although some supporting technical terms could be made more accessible."
+       }
+      ],
+      "uncertain": [
+       "The final printed sentence continues beyond the supplied page; its continuation cannot be reviewed.",
+       "The source compresses constituent-particle discovery chronology; the submission appropriately distinguishes neutron discovery from nineteenth-century evidence."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [
+      {
+       "item_id": "i10",
+       "what_is_missing": "For greater first-use accessibility, briefly open penetration, shielding and effective nuclear attraction: inward probability near the nucleus, screening by other electrons, and the resulting net attraction. These are listed as prerequisites, so this is an optional reinforcement rather than missing core coverage.",
+       "severity": "minor"
+      }
+     ],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Model changes open from explanatory problems; concrete prerequisites are identified."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Historical replacement leads coherently into state classification and energy comparisons."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Dates, motivating problems and consequences form a consistent timeline."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The shell–subshell–orbital hierarchy is explicit; n = 2 and orbital comparisons provide shared examples."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Successive models have stated motivations and limitations; the final model closes with its stated spectral success."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Explanations extend beyond paraphrase through mechanisms, conceptual distinctions and worked examples."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes identify scope, grouping decisions, reasons and historical uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive complete statement is omitted; the unfinished sentence is preserved without invention."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Content receives meanings, explanatory links, examples and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth fits Class 11 entrance preparation; optional wave-function units do not displace essential teaching."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "All visible substantive text and symbols are captured; no instructional figure is present."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only the summary heading and running material are non-teachable."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table is present."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No instructional diagram, branch or arrow is present."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "ψ, n, l, mₗ and n + l are correctly captured and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address mechanisms, evidence, limitations and application rather than recall alone."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard at this level."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the regrouped concepts, with reasons supplied for changes."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete concepts rather than broad subjects."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are sensible; no supplied assessment items require links."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Subscript fragmentation and capitalisation disagreements are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No printed typo is silently repaired; the historical compression is preserved and qualified separately."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based answers and outside elaborations occupy separate answer entries."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core terms receive plain meanings and images; explanations include needs, examples and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this page contains no economics items."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include why explanations; no topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [
+    {
+     "item_id": "i10",
+     "what_is_missing": "For greater first-use accessibility, briefly open penetration, shielding and effective nuclear attraction: inward probability near the nucleus, screening by other electrons, and the resulting net attraction. These are listed as prerequisites, so this is an optional reinforcement rather than missing core coverage.",
+     "kind": "shallow"
+    }
+   ],
+   "passed": true,
+   "finished_at": 1798815237.7230961
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 242.5,
+ "navin_verdict": null
+}

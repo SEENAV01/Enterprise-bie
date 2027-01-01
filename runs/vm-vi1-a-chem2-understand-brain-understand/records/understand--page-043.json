@@ -1,0 +1,2228 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-043",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "25807906cc4033836537ac5514ba949e10d84a0be4fc9187d81bc78ee1ef3b45",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-043",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-043",
+   "title": "Page 43 of 45",
+   "pages": [
+    43
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0043-b0002",
+     "p0043-b0003"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 3'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0043-b0006",
+     "p0043-b0006.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '4, m'; pattern 'n = 4'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0043-b0012"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 4'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0043-b0013"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0043-b0016"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0043-b0018"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '20 cm'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0043-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2.4 cm'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0043-b0022"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1.6 cm'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0043-b0027"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0043-b0030"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0043-b0033"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'whereas'; 'whereas'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0043-b0036"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'compared to'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0043-b0038"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0043-b0039",
+     "p0043-b0040"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): '%'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0043-b0044"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'outer'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0043-b0045"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0043-b0047"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0043-b0049"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '30 s'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0043-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0043-b0002",
+    "p0043-b0003",
+    "p0043-b0004",
+    "p0043-b0005",
+    "p0043-b0006",
+    "p0043-b0006.2",
+    "p0043-b0007",
+    "p0043-b0008",
+    "p0043-b0009",
+    "p0043-b0010",
+    "p0043-b0011",
+    "p0043-b0012",
+    "p0043-b0013",
+    "p0043-b0014",
+    "p0043-b0015",
+    "p0043-b0016",
+    "p0043-b0017",
+    "p0043-b0018",
+    "p0043-b0019",
+    "p0043-b0020",
+    "p0043-b0021",
+    "p0043-b0022",
+    "p0043-b0023",
+    "p0043-b0024",
+    "p0043-b0025",
+    "p0043-b0026",
+    "p0043-b0027",
+    "p0043-b0028",
+    "p0043-b0029",
+    "p0043-b0030",
+    "p0043-b0031",
+    "p0043-b0032",
+    "p0043-b0033",
+    "p0043-b0035",
+    "p0043-b0036",
+    "p0043-b0037",
+    "p0043-b0038",
+    "p0043-b0039",
+    "p0043-b0040",
+    "p0043-b0041",
+    "p0043-b0042",
+    "p0043-b0043",
+    "p0043-b0044",
+    "p0043-b0045",
+    "p0043-b0046",
+    "p0043-b0047",
+    "p0043-b0048",
+    "p0043-b0049",
+    "p0043-b0050"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0043-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0043-b0051",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0043-b0052",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 70 9/9/2022 4:28:24 PM",
+   "after": "72 chemistry"
+  },
+  "source": {
+   "block_ids": [
+    "p0043-b0001",
+    "p0043-b0002",
+    "p0043-b0003",
+    "p0043-b0004",
+    "p0043-b0005",
+    "p0043-b0006",
+    "p0043-b0006.2",
+    "p0043-b0007",
+    "p0043-b0008",
+    "p0043-b0009",
+    "p0043-b0010",
+    "p0043-b0011",
+    "p0043-b0012",
+    "p0043-b0013",
+    "p0043-b0014",
+    "p0043-b0015",
+    "p0043-b0016",
+    "p0043-b0017",
+    "p0043-b0018",
+    "p0043-b0019",
+    "p0043-b0020",
+    "p0043-b0021",
+    "p0043-b0022",
+    "p0043-b0023",
+    "p0043-b0024",
+    "p0043-b0025",
+    "p0043-b0026",
+    "p0043-b0027",
+    "p0043-b0028",
+    "p0043-b0029",
+    "p0043-b0030",
+    "p0043-b0031",
+    "p0043-b0032",
+    "p0043-b0033",
+    "p0043-b0035",
+    "p0043-b0036",
+    "p0043-b0037",
+    "p0043-b0038",
+    "p0043-b0039",
+    "p0043-b0040",
+    "p0043-b0041",
+    "p0043-b0042",
+    "p0043-b0043",
+    "p0043-b0044",
+    "p0043-b0045",
+    "p0043-b0046",
+    "p0043-b0047",
+    "p0043-b0048",
+    "p0043-b0049",
+    "p0043-b0050",
+    "p0043-b0051",
+    "p0043-b0052"
+   ],
+   "page_images": [
+    {
+     "page": 43,
+     "sha256": "f8521c1516dc23bfae6505ab9322a6addfa0420e6b1cc70b50b6cc6a0870cdc0"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-043\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-043\",\"title\":\"Page 43 of 45\",\"pages\":[43]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0043-b0002\",\"p0043-b0003\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 3'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0043-b0006\",\"p0043-b0006.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '4, m'; pattern 'n = 4'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0043-b0012\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 4'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0043-b0013\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0043-b0016\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0043-b0018\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '20 cm'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0043-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2.4 cm'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0043-b0022\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1.6 cm'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0043-b0027\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0043-b0030\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0043-b0033\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'whereas'; 'whereas'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0043-b0036\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'compared to'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0043-b0038\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0043-b0039\",\"p0043-b0040\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): '%'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0043-b0044\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'outer'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0043-b0045\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0043-b0047\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0043-b0049\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '30 s'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0043-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0043-b0002\",\"p0043-b0003\",\"p0043-b0004\",\"p0043-b0005\",\"p0043-b0006\",\"p0043-b0006.2\",\"p0043-b0007\",\"p0043-b0008\",\"p0043-b0009\",\"p0043-b0010\",\"p0043-b0011\",\"p0043-b0012\",\"p0043-b0013\",\"p0043-b0014\",\"p0043-b0015\",\"p0043-b0016\",\"p0043-b0017\",\"p0043-b0018\",\"p0043-b0019\",\"p0043-b0020\",\"p0043-b0021\",\"p0043-b0022\",\"p0043-b0023\",\"p0043-b0024\",\"p0043-b0025\",\"p0043-b0026\",\"p0043-b0027\",\"p0043-b0028\",\"p0043-b0029\",\"p0043-b0030\",\"p0043-b0031\",\"p0043-b0032\",\"p0043-b0033\",\"p0043-b0035\",\"p0043-b0036\",\"p0043-b0037\",\"p0043-b0038\",\"p0043-b0039\",\"p0043-b0040\",\"p0043-b0041\",\"p0043-b0042\",\"p0043-b0043\",\"p0043-b0044\",\"p0043-b0045\",\"p0043-b0046\",\"p0043-b0047\",\"p0043-b0048\",\"p0043-b0049\",\"p0043-b0050\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0043-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0043-b0051\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0043-b0052\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 70 9/9/2022 4:28:24 PM\",\"after\":\"72 chemistry\"},\"source\":{\"block_ids\":[\"p0043-b0001\",\"p0043-b0002\",\"p0043-b0003\",\"p0043-b0004\",\"p0043-b0005\",\"p0043-b0006\",\"p0043-b0006.2\",\"p0043-b0007\",\"p0043-b0008\",\"p0043-b0009\",\"p0043-b0010\",\"p0043-b0011\",\"p0043-b0012\",\"p0043-b0013\",\"p0043-b0014\",\"p0043-b0015\",\"p0043-b0016\",\"p0043-b0017\",\"p0043-b0018\",\"p0043-b0019\",\"p0043-b0020\",\"p0043-b0021\",\"p0043-b0022\",\"p0043-b0023\",\"p0043-b0024\",\"p0043-b0025\",\"p0043-b0026\",\"p0043-b0027\",\"p0043-b0028\",\"p0043-b0029\",\"p0043-b0030\",\"p0043-b0031\",\"p0043-b0032\",\"p0043-b0033\",\"p0043-b0035\",\"p0043-b0036\",\"p0043-b0037\",\"p0043-b0038\",\"p0043-b0039\",\"p0043-b0040\",\"p0043-b0041\",\"p0043-b0042\",\"p0043-b0043\",\"p0043-b0044\",\"p0043-b0045\",\"p0043-b0046\",\"p0043-b0047\",\"p0043-b0048\",\"p0043-b0049\",\"p0043-b0050\",\"p0043-b0051\",\"p0043-b0052\"],\"page_images\":[{\"page\":43,\"sha256\":\"f8521c1516dc23bfae6505ab9322a6addfa0420e6b1cc70b50b6cc6a0870cdc0\"}]}}\n\nNative text blocks of this page (id | text):\np0043-b0001 | (running) structure of atom 71\np0043-b0002 | (table) (e) n = 3, | l = 3, | ml = –3, | ms = + ½\np0043-b0003 | (table) (f) n = 3, | l = 1, | m = 0, | m = + ½\np0043-b0004 | (table) l | s\np0043-b0005 | 2.31 How many electrons in an atom may have the following quantum numbers?\np0043-b0006 | (a) n = 4, m = – ½\np0043-b0006.2 | (b) n = 3, l = 0\np0043-b0007 | s\np0043-b0008 | 2.32 Show that the circumference of the Bohr orbit for the hydrogen atom is an integral\np0043-b0009 | multiple of the de Broglie wavelength associated with the electron revolving around\np0043-b0010 | the orbit.\np0043-b0011 | 2.33 What transition in the hydrogen spectrum would have the same wavelength as the\np0043-b0012 | Balmer transition n = 4 to n = 2 of He⁺ spectrum ?\np0043-b0013 | 2.34 Calculate the energy required for the process\np0043-b0014 | (equation) He⁺ (g) → He²⁺ (g) + e⁻\np0043-b0015 | The ionization energy for the H atom in the ground state is 2.18 × 10⁻¹⁸ J atom⁻¹\np0043-b0016 | 2.35 If the diameter of a carbon atom is 0.15 nm, calculate the number of carbon atoms\np0043-b0017 | which can be placed side by side in a straight line across length of scale of length\np0043-b0018 | 20 cm long.\np0043-b0019 | 2.36 2 ×10⁸ atoms of carbon are arranged side by side. Calculate the radius of carbon\np0043-b0020 | atom if the length of this arrangement is 2.4 cm.\np0043-b0021 | 2.37 The diameter of zinc atom is 2.6 Å. Calculate (a) radius of zinc atom in pm and\np0043-b0022 | (b) number of atoms present in a length of 1.6 cm if the zinc atoms are arranged\np0043-b0023 | side by side lengthwise.\np0043-b0024 | 2.38 A certain particle carries 2.5 × 10⁻¹⁶C of static electric charge. Calculate the number\np0043-b0025 | of electrons present in it.\np0043-b0026 | 2.39 In Milikan’s experiment, static electric charge on the oil drops has been obtained\np0043-b0027 | by shining X-rays. If the static electric charge on the oil drop is –1.282 × 10⁻¹⁸C,\np0043-b0028 | calculate the number of electrons present on it.\np0043-b0029 | 2.40 In Rutherford’s experiment, generally the thin foil of heavy atoms, like gold, platinum\np0043-b0030 | etc. have been used to be bombarded by the α-particles. If the thin foil of light atoms\np0043-b0031 | like aluminium etc. is used, what difference would be observed from the above\np0043-b0032 | results ?\np0043-b0033 | 2.41 Symbols ⁷⁹₃₅Brand ⁷⁹Br can be written, whereas symbols ³⁵₇₉Br and ³⁵Br are not\np0043-b0035 | acceptable. Answer briefly.\np0043-b0036 | 2.42 An element with mass number 81 contains 31.7% more neutrons as compared to\np0043-b0037 | protons. Assign the atomic symbol.\np0043-b0038 | 2.43 An ion with mass number 37 possesses one unit of negative charge. If the ion\np0043-b0039 | conatins 11.1% more neutrons than the electrons, find the symbol of the ion.\np0043-b0040 | 2.44 An ion with mass number 56 contains 3 units of positive charge and 30.4% more\np0043-b0041 | neutrons than electrons. Assign the symbol to this ion.\np0043-b0042 | 2.45 Arrange the following type of radiations in increasing order of frequency: (a) radiation\np0043-b0043 | from microwave oven (b) amber light from traffic signal (c) radiation from FM radio\np0043-b0044 | (d) cosmic rays from outer space and (e) X-rays.\np0043-b0045 | 2.46 Nitrogen laser produces a radiation at a wavelength of 337.1 nm. If the number of\np0043-b0046 | photons emitted is 5.6 × 10²⁴, calculate the power of this laser.\np0043-b0047 | 2.47 Neon gas is generally used in the sign boards. If it emits strongly at 616 nm,\np0043-b0048 | calculate (a) the frequency of emission, (b) distance traveled by this radiation in\np0043-b0049 | 30 s (c) energy of quantum and (d) number of quanta present if it produces 2 J of\np0043-b0050 | energy.\np0043-b0051 | (running) Reprint 2026-27\np0043-b0052 | (running) Unit 2.indd 71 9/9/2022 4:28:24 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "e3e2a3d5ce862424224e17ab8e4e340b5bd5ea99f98085453e2c4d30c79a2f5b",
+    "base64_chars": 598248
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798815764.1004393,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "3b52b2ffdf2804a8411c49efe06f29aaef5f661b5531253e65228a66a0ebc2b6",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17948,
+    "output_tokens": 10512,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This exercise page applies quantum numbers, Bohr and de Broglie relations, atomic dimensions, charge quantisation, atomic symbols and photon relations.",
+    "key_questions": [
+     "How do quantum-number restrictions determine allowed states and electron counts?",
+     "How are hydrogen-like energies and wavelengths compared?",
+     "How do dimensions, charge and particle counts translate into equations?",
+     "Which radiation calculations require an emission time?"
+    ],
+    "decisions": [
+     {
+      "decision": "Retain each numbered exercise separately and supply worked reasoning as outside knowledge.",
+      "reason": "The page supplies questions, not solutions."
+     },
+     {
+      "decision": "Classify exercise questions and their supplied parts as none.",
+      "reason": "These are assessment prompts rather than expository statements; this overrides keyword-based content-type proposals."
+     },
+     {
+      "decision": "Add a continuation container for the two quantum-number sets at the top.",
+      "reason": "Their question stem is on the previous page and is unavailable."
+     }
+    ],
+    "uncertain": [
+     "The preceding question's exact instruction is unavailable; the visible sets can be checked for allowed quantum numbers.",
+     "Exercise 2.38 omits the charge sign; its wording supports calculating an electron-equivalent charge magnitude, not a total electron population.",
+     "Exercise 2.45 treats cosmic rays as a frequency-ranked radiation; actual cosmic rays are predominantly particles.",
+     "Exercise 2.46 gives no emission duration, so energy, but not a numerical power, is determined."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This exercise page applies quantum numbers, Bohr and de Broglie relations, atomic dimensions, charge quantisation, atomic symbols and photon relations.",
+     "key_questions": [
+      "How do quantum-number restrictions determine allowed states and electron counts?",
+      "How are hydrogen-like energies and wavelengths compared?",
+      "How do dimensions, charge and particle counts translate into equations?",
+      "Which radiation calculations require an emission time?"
+     ],
+     "decisions": [
+      {
+       "decision": "Retain each numbered exercise separately and supply worked reasoning as outside knowledge.",
+       "reason": "The page supplies questions, not solutions."
+      },
+      {
+       "decision": "Classify exercise questions and their supplied parts as none.",
+       "reason": "These are assessment prompts rather than expository statements; this overrides keyword-based content-type proposals."
+      },
+      {
+       "decision": "Add a continuation container for the two quantum-number sets at the top.",
+       "reason": "Their question stem is on the previous page and is unavailable."
+      }
+     ],
+     "uncertain": [
+      "The preceding question's exact instruction is unavailable; the visible sets can be checked for allowed quantum numbers.",
+      "Exercise 2.38 omits the charge sign; its wording supports calculating an electron-equivalent charge magnitude, not a total electron population.",
+      "Exercise 2.45 treats cosmic rays as a frequency-ranked radiation; actual cosmic rays are predominantly particles.",
+      "Exercise 2.46 gives no emission duration, so energy, but not a numerical power, is determined."
+     ]
+    },
+    "page_summary": "Exercises 2.31–2.47 and two continued quantum-number sets practise atomic structure and radiation calculations, including several important interpretation and unit-conversion traps.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "top, continued exercise",
+      "content": "Continued from the previous page: quantum-number sets (e) and (f). The preceding question stem is not visible.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Continuation context only.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i2",
+      "kind": "answer_option",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0002"
+      ],
+      "where_on_page": "top, set (e)",
+      "content": "(e) n = 3, l = 3, mₗ = −3, mₛ = +½",
+      "content_type": "none",
+      "type_note": "A supplied quantum-number set belonging to an exercise, not a standalone facts lesson.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Is this an allowed quantum-number set?",
+        "answer": "No. For principal quantum number n = 3, the orbital angular momentum quantum number l may be 0, 1 or 2, not 3. These quantum numbers are dimensionless.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the apparently consistent mₗ value not rescue the set?",
+        "answer": "Although mₗ = −3 would fit l = 3, l itself violates 0 ≤ l ≤ n − 1. All restrictions must hold simultaneously; mₛ denotes spin projection and may be ±½.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Allowed values of n, l, mₗ and mₛ"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Check n-to-l compatibility before checking mₗ.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i3",
+      "kind": "answer_option",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0003",
+       "p0043-b0004"
+      ],
+      "where_on_page": "top, set (f)",
+      "content": "(f) n = 3, l = 1, mₗ = 0, mₛ = +½",
+      "content_type": "none",
+      "type_note": "A supplied exercise set rather than an expository numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What state does this allowed set describe?",
+        "answer": "It describes an electron in a 3p orbital with magnetic quantum number zero and spin projection +½; all four quantum numbers are dimensionless.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are the four restrictions checked?",
+        "answer": "n = 3 is positive; l = 1 lies between 0 and 2; mₗ = 0 lies between −1 and +1; and mₛ = +½ is an allowed spin projection.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Quantum-number ranges",
+       "s and p subshell notation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish orbital identity from electron spin.",
+      "tests_item_ids": [
+       "i2"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i4",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0005",
+       "p0043-b0006",
+       "p0043-b0006.2",
+       "p0043-b0007"
+      ],
+      "where_on_page": "upper page, 2.31",
+      "content": "2.31 How many electrons in an atom may have the following quantum numbers?\n(a) n = 4, mₛ = −½\n(b) n = 3, l = 0",
+      "content_type": "none",
+      "type_note": "Electron-counting exercise; the supplied numbers are question data.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the maximum electron counts?",
+        "answer": "(a) 16 electrons; (b) 2 electrons. Here n labels the shell, l the subshell and mₛ the spin projection; the quantum numbers have no units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the specified and unspecified quantum numbers determine these counts?",
+        "answer": "For n = 4 there are Σ(2l + 1) = 1 + 3 + 5 + 7 = 16 orbitals, each accommodating one electron with the specified spin. For n = 3, l = 0 there is one 3s orbital; because spin is unspecified it accommodates two opposite-spin electrons.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Pauli exclusion principle",
+       "Number of orbitals in a shell and subshell"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not use 2n² when one spin projection is fixed.",
+      "tests_item_ids": [
+       "i2",
+       "i3"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i5",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0008",
+       "p0043-b0009",
+       "p0043-b0010"
+      ],
+      "where_on_page": "upper page, 2.32",
+      "content": "2.32 Show that the circumference of the Bohr orbit for the hydrogen atom is an integral multiple of the de Broglie wavelength associated with the electron revolving around the orbit.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do the Bohr and de Broglie relations establish the result?",
+        "answer": "Bohr quantisation gives mᵥvr = nh/(2π), where mᵥ here denotes electron mass. More conventionally, write mₑvr = nh/(2π). Since λ = h/(mₑv), rearranging gives 2πr = nλ. The radius r and wavelength λ are in metres, speed v in m s⁻¹, mass mₑ in kg, and Planck constant h in J s; n is a positive integer.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the integer condition physically useful?",
+        "answer": "An integer number of wavelengths fits around the closed orbit, allowing a standing-wave interpretation rather than a wave that fails to match itself after one circuit. This is a link between the Bohr model and matter waves, not the modern picture of an electron moving on a definite orbit.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bohr angular momentum quantisation",
+       "de Broglie wavelength"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Standard derivation: circumference, not radius, equals nλ.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i6",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0011",
+       "p0043-b0012"
+      ],
+      "where_on_page": "upper page, 2.33",
+      "content": "2.33 What transition in the hydrogen spectrum would have the same wavelength as the Balmer transition n = 4 to n = 2 of He⁺ spectrum?",
+      "content_type": "none",
+      "type_note": "A spectral-transition exercise, not an independently stated numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which hydrogen transition has the same wavelength in the standard hydrogen-like approximation?",
+        "answer": "The hydrogen transition n = 2 → n = 1, a Lyman-series emission, has the same wavelength.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is equality of wavelength established?",
+        "answer": "Use 1/λ = RZ²(1/n_f² − 1/n_i²), where λ is wavelength in metres, R is the Rydberg constant in m⁻¹, Z is nuclear charge number, and n_i and n_f are initial and final principal quantum numbers. For He⁺, 4(1/2² − 1/4²) = 3/4. For H, 1/1² − 1/2² = 3/4. The common-R approximation neglects small reduced-mass differences.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rydberg formula",
+       "Hydrogen-like ions",
+       "Lyman and Balmer series"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Include the Z² factor; equal wavelengths need not belong to the same series.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i7",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0013",
+       "p0043-b0014",
+       "p0043-b0015"
+      ],
+      "where_on_page": "upper page, 2.34",
+      "content": "2.34 Calculate the energy required for the process\nHe⁺(g) → He²⁺(g) + e⁻\nThe ionization energy for the H atom in the ground state is 2.18 × 10⁻¹⁸ J atom⁻¹.",
+      "content_type": "none",
+      "type_note": "An ionisation-energy calculation prompt rather than a process exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What energy is required for ground-state He⁺?",
+        "answer": "The required energy is 2² × 2.18 × 10⁻¹⁸ = 8.72 × 10⁻¹⁸ J per ion, approximately 5.25 × 10³ kJ mol⁻¹.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is hydrogen's ionisation energy multiplied by four?",
+        "answer": "He⁺ is a one-electron ion with nuclear charge number Z = 2. Hydrogen-like binding energies scale as Z²/n²; for ground-state ionisation n = 1. He²⁺ is the bare helium nucleus, e⁻ the removed electron, and (g) indicates the gaseous state. Energy must be supplied to take the electron from a negative bound-state energy to the zero-energy free state.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Hydrogen-like energy levels",
+       "Ground-state ionisation",
+       "Energy per particle versus per mole"
+      ],
+      "exam_importance": "high",
+      "exam_note": "This removes the remaining electron from He⁺, not the first electron from neutral He.",
+      "tests_item_ids": [
+       "i6"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i8",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0016",
+       "p0043-b0017",
+       "p0043-b0018"
+      ],
+      "where_on_page": "upper-middle, 2.35",
+      "content": "2.35 If the diameter of a carbon atom is 0.15 nm, calculate the number of carbon atoms which can be placed side by side in a straight line across length of scale of length 20 cm long.",
+      "content_type": "none",
+      "type_note": "A dimensional calculation exercise; its conditional wording is not a cause-effect lesson.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Approximately how many atoms fit along the scale?",
+        "answer": "Approximately 1.33 × 10⁹ carbon atoms, or 1.3 × 10⁹ to two significant figures.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the side-by-side model lead to the answer?",
+        "answer": "Touching atoms in a straight row each contribute one diameter d to the total length L, so the dimensionless count N = L/d. Convert L = 20 cm = 0.20 m and d = 0.15 nm = 1.5 × 10⁻¹⁰ m; then N = 0.20/(1.5 × 10⁻¹⁰).",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Diameter",
+       "Length-unit conversion",
+       "Scientific notation"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Divide by diameter, not radius; use matching units.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i9",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0019",
+       "p0043-b0020"
+      ],
+      "where_on_page": "middle, 2.36",
+      "content": "2.36 2 × 10⁸ atoms of carbon are arranged side by side. Calculate the radius of carbon atom if the length of this arrangement is 2.4 cm.",
+      "content_type": "none",
+      "type_note": "An inverse atomic-size calculation exercise.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What radius follows from the arrangement?",
+        "answer": "The radius is 6.0 × 10⁻¹¹ m = 60 pm = 0.060 nm.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "Why must the length per atom be halved?",
+        "answer": "For N touching atoms, total length L = N(2r), where r is atomic radius. Thus r = L/(2N) = 0.024/[2(2 × 10⁸)] m. Dividing L by N alone gives diameter, not radius.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Radius and diameter",
+       "Side-by-side length model"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The final factor of two is a common trap.",
+      "tests_item_ids": [
+       "i8"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i10",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0021",
+       "p0043-b0022",
+       "p0043-b0023"
+      ],
+      "where_on_page": "middle, 2.37",
+      "content": "2.37 The diameter of zinc atom is 2.6 Å. Calculate (a) radius of zinc atom in pm and (b) number of atoms present in a length of 1.6 cm if the zinc atoms are arranged side by side lengthwise.",
+      "content_type": "none",
+      "type_note": "An atomic-dimension exercise with two requested quantities.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the radius and atom count?",
+        "answer": "(a) Radius = 130 pm. (b) Number ≈ 6.15 × 10⁷ atoms, approximately 6.2 × 10⁷ to two significant figures.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do Å and pm enter the two calculations?",
+        "answer": "1 Å = 10⁻¹⁰ m = 100 pm, so diameter 2.6 Å = 260 pm and radius is 130 pm. For the row, N = L/d = 0.016 m/(2.6 × 10⁻¹⁰ m). Use the original diameter for counting, not the calculated radius.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Ångström and picometre conversions",
+       "Touching-atom row model"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Keep radius calculation separate from row-count calculation.",
+      "tests_item_ids": [
+       "i8",
+       "i9"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i11",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0024",
+       "p0043-b0025"
+      ],
+      "where_on_page": "middle, 2.38",
+      "content": "2.38 A certain particle carries 2.5 × 10⁻¹⁶ C of static electric charge. Calculate the number of electrons present in it.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What electron-equivalent count does this charge magnitude imply?",
+        "answer": "Using elementary charge magnitude e = 1.602 × 10⁻¹⁹ C gives |q|/e ≈ 1.56 × 10³ electrons. The given precision does not justify an exact integer count.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should this not automatically be called the total number of electrons?",
+        "answer": "Net charge measures an imbalance between positive and negative charges, not total electrons. A negative charge would indicate excess electrons; a positive charge would indicate an electron deficit. The question provides no sign or composition, so only the electron-equivalent magnitude can be inferred.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Elementary charge",
+       "Net charge versus total electron count"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use |q| = Ne and distinguish excess or deficit from total electrons.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i12",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0026",
+       "p0043-b0027",
+       "p0043-b0028"
+      ],
+      "where_on_page": "middle, 2.39",
+      "content": "2.39 In Milikan’s [Millikan’s] experiment, static electric charge on the oil drops has been obtained by shining X-rays. If the static electric charge on the oil drop is −1.282 × 10⁻¹⁸ C, calculate the number of electrons present on it.",
+      "content_type": "none",
+      "type_note": "A charge-quantisation exercise, not a conditional cause-effect exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How many excess electrons account for the drop's charge?",
+        "answer": "Eight excess electrons: N = (1.282 × 10⁻¹⁸)/(1.602 × 10⁻¹⁹) ≈ 8. The negative sign indicates an excess, not a deficit.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do X-rays help charge the drops?",
+        "answer": "X-rays ionise the surrounding gas, producing charged particles and electrons that can change a drop's charge. The measured net charge occurs in approximately integer multiples of the elementary charge; it does not count the many electrons already bound in the neutral oil molecules.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Charge quantisation",
+       "Ionisation by radiation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Answer eight excess electrons, not eight total electrons.",
+      "tests_item_ids": [
+       "i11"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i13",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0029",
+       "p0043-b0030",
+       "p0043-b0031",
+       "p0043-b0032"
+      ],
+      "where_on_page": "middle-lower, 2.40",
+      "content": "2.40 In Rutherford’s experiment, generally the thin foil of heavy atoms, like gold, platinum etc. have been used to be bombarded by the α-particles. If the thin foil of light atoms like aluminium etc. is used, what difference would be observed from the above results?",
+      "content_type": "none",
+      "type_note": "A conceptual scattering exercise rather than an explanatory cause-effect passage.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How would scattering change with a light-element foil?",
+        "answer": "For comparable thin-target conditions and incident α-particle energy, large-angle scattering and backscattering would be less prominent for aluminium than for gold or platinum; most particles would still pass through with little deflection.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do light nuclei produce less prominent large deflections?",
+        "answer": "An α-particle is a helium nucleus with charge +2e. Aluminium nuclei have lower positive nuclear charge than gold or platinum, so Coulomb repulsion is weaker at a comparable separation. The lighter target also recoils more readily, unlike the approximately fixed heavy nucleus used in the simple Rutherford picture.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rutherford scattering experiment",
+       "Coulomb repulsion",
+       "Nuclear charge"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Lower nuclear charge, not merely the foil being light, explains weaker scattering.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i14",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0033",
+       "p0043-b0035"
+      ],
+      "where_on_page": "lower-middle, 2.41",
+      "content": "2.41 Symbols ⁷⁹₃₅Br and ⁷⁹Br can be written, whereas symbols ³⁵₇₉Br and ³⁵Br are not acceptable. Answer briefly.",
+      "content_type": "none",
+      "type_note": "A notation-validation exercise, not a standalone comparison passage.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the upper and lower numbers mean?",
+        "answer": "In ᴬZX, the upper-left A is mass number, the dimensionless count of protons plus neutrons, and lower-left Z is atomic number, the proton count. Br denotes bromine, whose atomic number is 35; ⁷⁹₃₅Br therefore has 35 protons and 44 neutrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can 35 be omitted but not substituted for 79?",
+        "answer": "The element symbol Br already fixes Z = 35, so ⁷⁹Br still identifies the isotope. Writing ³⁵₇₉Br assigns the wrong atomic number and gives A < Z. In ³⁵Br, 35 is in the mass-number position, not an abbreviated atomic-number position; it does not denote the specified bromine-79 isotope or an accepted bromine nuclide.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Atomic number",
+       "Mass number",
+       "Isotope notation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The position of a number determines its meaning; Br already identifies Z.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i15",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0036",
+       "p0043-b0037"
+      ],
+      "where_on_page": "lower page, 2.42",
+      "content": "2.42 An element with mass number 81 contains 31.7% more neutrons as compared to protons. Assign the atomic symbol.",
+      "content_type": "none",
+      "type_note": "A particle-count calculation; 'compared to' specifies the percentage base rather than an expository comparison.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which atomic symbol is obtained?",
+        "answer": "⁸¹₃₅Br: 35 protons and 46 neutrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the percentage determine the proton count?",
+        "answer": "Let p and N be the dimensionless proton and neutron counts. '31.7% more than protons' gives N = 1.317p. Since mass number A = p + N = 81, p = 81/2.317 ≈ 35 and N = 46. The small mismatch reflects rounding of the stated percentage.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Mass number as proton plus neutron count",
+       "Percentage increase",
+       "Atomic-number identification"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The percentage denominator is the proton count.",
+      "tests_item_ids": [
+       "i14"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i16",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0038",
+       "p0043-b0039"
+      ],
+      "where_on_page": "lower page, 2.43",
+      "content": "2.43 An ion with mass number 37 possesses one unit of negative charge. If the ion contains 11.1% more neutrons than the electrons, find the symbol of the ion.",
+      "content_type": "none",
+      "type_note": "An ionic particle-count exercise; conditional wording does not make it a cause-effect exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the ion's symbol and composition?",
+        "answer": "³⁷₁₇Cl⁻, with 17 protons, 18 electrons and 20 neutrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are the charge and percentage used together?",
+        "answer": "Let E be electron count, p proton count and N neutron count. Charge −1 gives E = p + 1, so p = E − 1. Also N = 1.111E and p + N = 37. Thus 2.111E − 1 = 37, giving E ≈ 18, p = 17 and N = 20. Percentage rounding accounts for the approximation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Anion electron count",
+       "Mass number",
+       "Percentage base"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Neutrons are compared with electrons, not protons.",
+      "tests_item_ids": [
+       "i14",
+       "i15"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i17",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0040",
+       "p0043-b0041"
+      ],
+      "where_on_page": "lower page, 2.44",
+      "content": "2.44 An ion with mass number 56 contains 3 units of positive charge and 30.4% more neutrons than electrons. Assign the symbol to this ion.",
+      "content_type": "none",
+      "type_note": "An ion-identification numerical exercise rather than a standalone numerical statement.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which ion satisfies the information?",
+        "answer": "⁵⁶₂₆Fe³⁺, containing 26 protons, 23 electrons and 30 neutrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does positive charge change the equations?",
+        "answer": "For electron count E, proton count p = E + 3. Neutron count N = 1.304E and mass number p + N = 56. Therefore 2.304E + 3 = 56 and E ≈ 23. Hence p = 26 and N = 30; the rounded percentage is consistent with 30/23.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cation electron deficit",
+       "Mass number",
+       "Percentage increase"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A 3+ ion has three fewer electrons than protons.",
+      "tests_item_ids": [
+       "i14",
+       "i16"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i18",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0042",
+       "p0043-b0043",
+       "p0043-b0044"
+      ],
+      "where_on_page": "bottom section, 2.45",
+      "content": "2.45 Arrange the following type of radiations in increasing order of frequency: (a) radiation from microwave oven (b) amber light from traffic signal (c) radiation from FM radio (d) cosmic rays from outer space and (e) X-rays.",
+      "content_type": "none",
+      "type_note": "A radiation-ordering exercise, not a structure description; 'outer space' does not establish structure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What ordering is intended by the exercise?",
+        "answer": "The intended textbook order is FM radio < microwave oven radiation < amber visible light < X-rays < cosmic rays, or (c) < (a) < (b) < (e) < (d).",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does this ordering need a qualification?",
+        "answer": "For electromagnetic waves, frequency ν in Hz increases as wavelength λ in metres decreases because c = λν, with c the speed of light in m s⁻¹. However, cosmic rays are predominantly high-energy particles, not a single electromagnetic band with a uniquely ranked frequency. Their placement at the end is the exercise's intended convention, not a precise universal spectral ordering.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Electromagnetic spectrum",
+       "Frequency and wavelength relation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the intended ordering while avoiding the misconception that cosmic rays form a single electromagnetic band.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i19",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0045",
+       "p0043-b0046"
+      ],
+      "where_on_page": "bottom section, 2.46",
+      "content": "2.46 Nitrogen laser produces a radiation at a wavelength of 337.1 nm. If the number of photons emitted is 5.6 × 10²⁴, calculate the power of this laser.",
+      "content_type": "none",
+      "type_note": "A photon-energy and power calculation prompt, not a cause-effect exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What can actually be calculated from the supplied data?",
+        "answer": "Photon energy ε = hc/λ ≈ 5.90 × 10⁻¹⁹ J. Total emitted energy E = Nε ≈ 3.30 × 10⁶ J. Here h = 6.626 × 10⁻³⁴ J s, c ≈ 3.00 × 10⁸ m s⁻¹, λ = 337.1 × 10⁻⁹ m and N = 5.6 × 10²⁴ photons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a numerical power not determined?",
+        "answer": "Power is energy per time: P = E/Δt, measured in watts or J s⁻¹. No emission interval Δt is given. If the stated photon count were explicitly per second, the power would be 3.30 × 10⁶ W, but that rate must not be silently assumed.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Photon energy hc/λ",
+       "Energy versus power",
+       "Nanometre conversion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A photon count is not a photon emission rate; check dimensions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i20",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0043-b0047",
+       "p0043-b0048",
+       "p0043-b0049",
+       "p0043-b0050"
+      ],
+      "where_on_page": "bottom, 2.47",
+      "content": "2.47 Neon gas is generally used in the sign boards. If it emits strongly at 616 nm, calculate (a) the frequency of emission, (b) distance traveled by this radiation in 30 s (c) energy of quantum and (d) number of quanta present if it produces 2 J of energy.",
+      "content_type": "none",
+      "type_note": "A multipart radiation numerical exercise rather than a causal explanation or standalone fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the four requested results?",
+        "answer": "Using λ = 616 × 10⁻⁹ m: (a) frequency ν ≈ 4.87 × 10¹⁴ Hz; (b) distance ≈ 9.0 × 10⁹ m in 30 s; (c) energy per quantum ε ≈ 3.23 × 10⁻¹⁹ J; (d) photon count N ≈ 6.20 × 10¹⁸ for 2 J total energy.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are these quantities connected without confusing single-photon and total energy?",
+        "answer": "Use ν = c/λ; distance s = ct; ε = hν = hc/λ; and N = E_total/ε. Here c ≈ 3.00 × 10⁸ m s⁻¹, t = 30 s, h = 6.626 × 10⁻³⁴ J s, and E_total = 2 J. A quantum is one photon, whereas the 2 J is shared among many photons. The distance calculation assumes propagation at approximately the vacuum speed of light.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why does the 30 s interval not need to enter the photon-count calculation?",
+        "answer": "Part (d) already supplies total emitted energy. Dividing that total by energy per photon gives the count directly; an emission interval would be needed for a rate or power, not for this count.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wave speed relation",
+       "Distance equals speed times time",
+       "Photon energy",
+       "Total energy versus energy per photon"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Convert nm to m and keep frequency, photon energy and total energy distinct.",
+      "tests_item_ids": [
+       "i19"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0043-b0001",
+     "p0043-b0051",
+     "p0043-b0052"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0043-b0003",
+       "p0043-b0004"
+      ],
+      "text_says": "The subscripts l and s appear in a separate block after two plain m symbols.",
+      "image_shows": "Set (f) reads mₗ = 0 and mₛ = +½."
+     },
+     {
+      "block_ids": [
+       "p0043-b0006",
+       "p0043-b0007"
+      ],
+      "text_says": "The s of mₛ is detached into its own block.",
+      "image_shows": "Part (a) reads n = 4, mₛ = −½."
+     },
+     {
+      "block_ids": [
+       "p0043-b0033"
+      ],
+      "text_says": "⁷⁹₃₅Brand lacks separation before 'and'.",
+      "image_shows": "The isotope symbol ⁷⁹₃₅Br is followed by the separate word 'and'."
+     },
+     {
+      "block_ids": [
+       "p0043-b0039"
+      ],
+      "text_says": "conatins",
+      "image_shows": "contains"
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'n = 3'"
+      ],
+      "status": "role",
+      "type_note": "A supplied quantum-number set belonging to an exercise, not a standalone facts lesson."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'n = 3'"
+      ],
+      "status": "role",
+      "type_note": "A supplied exercise set rather than an expository numerical fact."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '4, m'",
+       "pattern 'n = 4'"
+      ],
+      "status": "role",
+      "type_note": "Electron-counting exercise; the supplied numbers are question data."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'n = 4'"
+      ],
+      "status": "role",
+      "type_note": "A spectral-transition exercise, not an independently stated numerical fact."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "none",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "role",
+      "type_note": "An ionisation-energy calculation prompt rather than a process exposition."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '20 cm'"
+      ],
+      "status": "role",
+      "type_note": "A dimensional calculation exercise; its conditional wording is not a cause-effect lesson."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '2.4 cm'"
+      ],
+      "status": "role",
+      "type_note": "An inverse atomic-size calculation exercise."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1.6 cm'"
+      ],
+      "status": "role",
+      "type_note": "An atomic-dimension exercise with two requested quantities."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "A charge-quantisation exercise, not a conditional cause-effect exposition."
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "A conceptual scattering exercise rather than an explanatory cause-effect passage."
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "none",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'whereas'",
+       "'whereas'"
+      ],
+      "status": "role",
+      "type_note": "A notation-validation exercise, not a standalone comparison passage."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "none",
+      "code_type": "comparison",
+      "strength": "weak",
+      "evidence": [
+       "'compared to'"
+      ],
+      "status": "role",
+      "type_note": "A particle-count calculation; 'compared to' specifies the percentage base rather than an expository comparison."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "An ionic particle-count exercise; conditional wording does not make it a cause-effect exposition."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'%'"
+      ],
+      "status": "role",
+      "type_note": "An ion-identification numerical exercise rather than a standalone numerical statement."
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "none",
+      "code_type": "structure",
+      "strength": "weak",
+      "evidence": [
+       "'outer'"
+      ],
+      "status": "role",
+      "type_note": "A radiation-ordering exercise, not a structure description; 'outer space' does not establish structure."
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "A photon-energy and power calculation prompt, not a cause-effect exposition."
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '30 s'"
+      ],
+      "status": "role",
+      "type_note": "A multipart radiation numerical exercise rather than a causal explanation or standalone fact."
+     }
+    ],
+    "type_summary": {
+     "role": 20
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "cb3a468e8fedd80fba31b34ff33a61769588e66f49d17e6fb705a509faee27fa",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 21091,
+    "output_tokens": 1540,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "This page applies atomic-structure concepts through exercises on quantum numbers, spectra, particle counts and radiation. The review checks source coverage, worked reasoning and handling of ambiguous printed questions.",
+      "key_questions": [
+       "Are all visible exercise parts captured and solved correctly?",
+       "Are assumptions and defects in the printed questions made explicit?",
+       "Do the solutions explain the reasoning and relevant exam traps?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the exercise-specific content-type overrides.",
+        "reason": "These items preserve assessment prompts and provide worked solutions rather than presenting keyword-selected expository concepts."
+       },
+       {
+        "decision": "Accept the qualifications concerning charge, cosmic rays and laser power.",
+        "reason": "They distinguish the intended exercise answers from conclusions that the supplied data cannot rigorously support."
+       },
+       {
+        "decision": "Find no blocking omissions or solution errors.",
+        "reason": "All visible substantive material is covered, and the calculations and conceptual explanations are appropriate for these learners."
+       }
+      ],
+      "uncertain": [
+       "The instruction preceding the continued quantum-number sets is unavailable; the submission appropriately avoids inventing it."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [
+      {
+       "item_id": "i5",
+       "problem": "The initial notation mᵥvr introduces an unnecessary, unconventional electron-mass symbol before immediately replacing it.",
+       "fix": "Use mₑvr = nh/(2π) consistently from the outset and define mₑ as electron mass.",
+       "severity": "minor"
+      }
+     ],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Exercise prompts supply the problems; answers recall the relevant relations before applying them."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Source exercise order is retained, with results followed by worked reasoning."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical development lesson is presented."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Multipart calculations use their shared data consistently, particularly in i20."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of competing systems requires this treatment."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Source prompts are preserved; supplied solutions and explanatory qualifications are marked outside."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Worked equations, units, interpretations and exam traps provide adequate teacher-level depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, classification decisions and genuine uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive exercise or requested subpart is cut short."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Solutions unpack the prompts through calculations and reasoning rather than paraphrase alone."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam guidance suit Class 11 and NEET preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Both continued sets and exercises 2.31–2.47, including symbols and equations, are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running heads and production/footer material are excluded."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Each continued quantum-number row has its own item with all four entries."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No substantive diagram is present."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Source symbols and numerical data are captured correctly and solution symbols are explained; i5 has a minor notation-cleanup suggestion."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Answers explain how the results follow and why common alternatives fail."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Outside solutions are correctly labelled and scientifically sound at this level."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Exercise roles and none overrides are reasonable; incidental keywords are not mistaken for explanatory content types."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete concepts such as Pauli exclusion, percentage bases and photon energy."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Importance ratings and links between related exercises are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Detached subscripts, merged text and the OCR spelling disagreement are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed Milikan’s is retained with Millikan’s supplied as the correction; contains follows the image rather than the OCR typo."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Answers consistently use outside basis rather than mixing supplied solutions with book claims."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Despite empty unpack containers, the substantive answers open the exercises through meanings, models, derivations and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "No economics content is present."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "No deep-designated items or topic-video durations are supplied; conceptual why explanations are nevertheless present."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [
+    {
+     "item_id": "i5",
+     "problem": "The initial notation mᵥvr introduces an unnecessary, unconventional electron-mass symbol before immediately replacing it.",
+     "fix": "Use mₑvr = nh/(2π) consistently from the outset and define mₑ as electron mass.",
+     "kind": "wrong"
+    }
+   ],
+   "passed": true,
+   "finished_at": 1798816016.762753
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 252.7,
+ "navin_verdict": null
+}

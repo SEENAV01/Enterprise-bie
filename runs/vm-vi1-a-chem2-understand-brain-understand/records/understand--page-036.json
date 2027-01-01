@@ -1,0 +1,2068 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-036",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "392cd7f03c2bbae190c42505b89846f2a600a201030a93aa2f4f3ea00d2cf4a2",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-036",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-036",
+   "title": "Page 36 of 45",
+   "pages": [
+    36
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0036-b0004"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are known as'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0036-b0007"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are called'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0036-b0013"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '4s'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0036-b0021"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0036-b0023"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Consequently'; 'consequently'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0036-b0041"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '4s'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0036-b0044"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0036-b0047"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0036-b0056"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'next'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0036-b0057",
+     "p0036-b0058"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '5s'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0036-b0059"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0036-b0060"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '6s'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0036-b0062"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0036-b0064",
+     "p0036-b0002.2",
+     "p0036-b0003.2",
+     "p0036-b0004.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'takes place'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0036-b0008.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Table'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0036-b0022"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0036-b0036"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0036-b0053.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '4s'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0036-b0054.2"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'differ'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0036-b0055.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '4s'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0036-b0057.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'results in'"
+   },
+   {
+    "part_id": "b22",
+    "item_ids": [
+     "p0036-b0060.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0036-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0036-b0002",
+    "p0036-b0003",
+    "p0036-b0004",
+    "p0036-b0005",
+    "p0036-b0006",
+    "p0036-b0007",
+    "p0036-b0008",
+    "p0036-b0009",
+    "p0036-b0011",
+    "p0036-b0013",
+    "p0036-b0015",
+    "p0036-b0017",
+    "p0036-b0019",
+    "p0036-b0020",
+    "p0036-b0021",
+    "p0036-b0023",
+    "p0036-b0025",
+    "p0036-b0027",
+    "p0036-b0029",
+    "p0036-b0031",
+    "p0036-b0033",
+    "p0036-b0035",
+    "p0036-b0037",
+    "p0036-b0039",
+    "p0036-b0041",
+    "p0036-b0042",
+    "p0036-b0043",
+    "p0036-b0044",
+    "p0036-b0045",
+    "p0036-b0046",
+    "p0036-b0047",
+    "p0036-b0049",
+    "p0036-b0051",
+    "p0036-b0053",
+    "p0036-b0054",
+    "p0036-b0055",
+    "p0036-b0056",
+    "p0036-b0057",
+    "p0036-b0058",
+    "p0036-b0059",
+    "p0036-b0060",
+    "p0036-b0061",
+    "p0036-b0062",
+    "p0036-b0063",
+    "p0036-b0064",
+    "p0036-b0002.2",
+    "p0036-b0003.2",
+    "p0036-b0004.2",
+    "p0036-b0005.2",
+    "p0036-b0006.2",
+    "p0036-b0007.2",
+    "p0036-b0008.2",
+    "p0036-b0010",
+    "p0036-b0012",
+    "p0036-b0014",
+    "p0036-b0016",
+    "p0036-b0018",
+    "p0036-b0019.2",
+    "p0036-b0020.2",
+    "p0036-b0022",
+    "p0036-b0024",
+    "p0036-b0026",
+    "p0036-b0028",
+    "p0036-b0030",
+    "p0036-b0032",
+    "p0036-b0034",
+    "p0036-b0036",
+    "p0036-b0038",
+    "p0036-b0040",
+    "p0036-b0042.2",
+    "p0036-b0043.2",
+    "p0036-b0044.2",
+    "p0036-b0045.2",
+    "p0036-b0046.2",
+    "p0036-b0048",
+    "p0036-b0050",
+    "p0036-b0052",
+    "p0036-b0053.2",
+    "p0036-b0054.2",
+    "p0036-b0055.2",
+    "p0036-b0056.2",
+    "p0036-b0057.2",
+    "p0036-b0058.2",
+    "p0036-b0059.2",
+    "p0036-b0060.2",
+    "p0036-b0061.2",
+    "p0036-b0062.2",
+    "p0036-b0063.2",
+    "p0036-b0064.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0036-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0036-b0065",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0036-b0066",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 63 9/9/2022 4:28:21 PM",
+   "after": "structure of atom 65"
+  },
+  "source": {
+   "block_ids": [
+    "p0036-b0001",
+    "p0036-b0002",
+    "p0036-b0003",
+    "p0036-b0004",
+    "p0036-b0005",
+    "p0036-b0006",
+    "p0036-b0007",
+    "p0036-b0008",
+    "p0036-b0009",
+    "p0036-b0011",
+    "p0036-b0013",
+    "p0036-b0015",
+    "p0036-b0017",
+    "p0036-b0019",
+    "p0036-b0020",
+    "p0036-b0021",
+    "p0036-b0023",
+    "p0036-b0025",
+    "p0036-b0027",
+    "p0036-b0029",
+    "p0036-b0031",
+    "p0036-b0033",
+    "p0036-b0035",
+    "p0036-b0037",
+    "p0036-b0039",
+    "p0036-b0041",
+    "p0036-b0042",
+    "p0036-b0043",
+    "p0036-b0044",
+    "p0036-b0045",
+    "p0036-b0046",
+    "p0036-b0047",
+    "p0036-b0049",
+    "p0036-b0051",
+    "p0036-b0053",
+    "p0036-b0054",
+    "p0036-b0055",
+    "p0036-b0056",
+    "p0036-b0057",
+    "p0036-b0058",
+    "p0036-b0059",
+    "p0036-b0060",
+    "p0036-b0061",
+    "p0036-b0062",
+    "p0036-b0063",
+    "p0036-b0064",
+    "p0036-b0002.2",
+    "p0036-b0003.2",
+    "p0036-b0004.2",
+    "p0036-b0005.2",
+    "p0036-b0006.2",
+    "p0036-b0007.2",
+    "p0036-b0008.2",
+    "p0036-b0010",
+    "p0036-b0012",
+    "p0036-b0014",
+    "p0036-b0016",
+    "p0036-b0018",
+    "p0036-b0019.2",
+    "p0036-b0020.2",
+    "p0036-b0022",
+    "p0036-b0024",
+    "p0036-b0026",
+    "p0036-b0028",
+    "p0036-b0030",
+    "p0036-b0032",
+    "p0036-b0034",
+    "p0036-b0036",
+    "p0036-b0038",
+    "p0036-b0040",
+    "p0036-b0042.2",
+    "p0036-b0043.2",
+    "p0036-b0044.2",
+    "p0036-b0045.2",
+    "p0036-b0046.2",
+    "p0036-b0048",
+    "p0036-b0050",
+    "p0036-b0052",
+    "p0036-b0053.2",
+    "p0036-b0054.2",
+    "p0036-b0055.2",
+    "p0036-b0056.2",
+    "p0036-b0057.2",
+    "p0036-b0058.2",
+    "p0036-b0059.2",
+    "p0036-b0060.2",
+    "p0036-b0061.2",
+    "p0036-b0062.2",
+    "p0036-b0063.2",
+    "p0036-b0064.2",
+    "p0036-b0065",
+    "p0036-b0066"
+   ],
+   "page_images": [
+    {
+     "page": 36,
+     "sha256": "14b1c0536b366cad45cc319d29e629efc0fa61bb0233b85c50298b42bc27c2f1"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-036\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-036\",\"title\":\"Page 36 of 45\",\"pages\":[36]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0036-b0004\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are known as'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0036-b0007\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are called'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0036-b0013\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '4s'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0036-b0021\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0036-b0023\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Consequently'; 'consequently'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0036-b0041\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '4s'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0036-b0044\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0036-b0047\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0036-b0056\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'next'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0036-b0057\",\"p0036-b0058\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '5s'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0036-b0059\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0036-b0060\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '6s'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0036-b0062\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0036-b0064\",\"p0036-b0002.2\",\"p0036-b0003.2\",\"p0036-b0004.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'takes place'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0036-b0008.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Table'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0036-b0022\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0036-b0036\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0036-b0053.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '4s'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0036-b0054.2\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'differ'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0036-b0055.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '4s'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0036-b0057.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'results in'\"},{\"part_id\":\"b22\",\"item_ids\":[\"p0036-b0060.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0036-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0036-b0002\",\"p0036-b0003\",\"p0036-b0004\",\"p0036-b0005\",\"p0036-b0006\",\"p0036-b0007\",\"p0036-b0008\",\"p0036-b0009\",\"p0036-b0011\",\"p0036-b0013\",\"p0036-b0015\",\"p0036-b0017\",\"p0036-b0019\",\"p0036-b0020\",\"p0036-b0021\",\"p0036-b0023\",\"p0036-b0025\",\"p0036-b0027\",\"p0036-b0029\",\"p0036-b0031\",\"p0036-b0033\",\"p0036-b0035\",\"p0036-b0037\",\"p0036-b0039\",\"p0036-b0041\",\"p0036-b0042\",\"p0036-b0043\",\"p0036-b0044\",\"p0036-b0045\",\"p0036-b0046\",\"p0036-b0047\",\"p0036-b0049\",\"p0036-b0051\",\"p0036-b0053\",\"p0036-b0054\",\"p0036-b0055\",\"p0036-b0056\",\"p0036-b0057\",\"p0036-b0058\",\"p0036-b0059\",\"p0036-b0060\",\"p0036-b0061\",\"p0036-b0062\",\"p0036-b0063\",\"p0036-b0064\",\"p0036-b0002.2\",\"p0036-b0003.2\",\"p0036-b0004.2\",\"p0036-b0005.2\",\"p0036-b0006.2\",\"p0036-b0007.2\",\"p0036-b0008.2\",\"p0036-b0010\",\"p0036-b0012\",\"p0036-b0014\",\"p0036-b0016\",\"p0036-b0018\",\"p0036-b0019.2\",\"p0036-b0020.2\",\"p0036-b0022\",\"p0036-b0024\",\"p0036-b0026\",\"p0036-b0028\",\"p0036-b0030\",\"p0036-b0032\",\"p0036-b0034\",\"p0036-b0036\",\"p0036-b0038\",\"p0036-b0040\",\"p0036-b0042.2\",\"p0036-b0043.2\",\"p0036-b0044.2\",\"p0036-b0045.2\",\"p0036-b0046.2\",\"p0036-b0048\",\"p0036-b0050\",\"p0036-b0052\",\"p0036-b0053.2\",\"p0036-b0054.2\",\"p0036-b0055.2\",\"p0036-b0056.2\",\"p0036-b0057.2\",\"p0036-b0058.2\",\"p0036-b0059.2\",\"p0036-b0060.2\",\"p0036-b0061.2\",\"p0036-b0062.2\",\"p0036-b0063.2\",\"p0036-b0064.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0036-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0036-b0065\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0036-b0066\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 63 9/9/2022 4:28:21 PM\",\"after\":\"structure of atom 65\"},\"source\":{\"block_ids\":[\"p0036-b0001\",\"p0036-b0002\",\"p0036-b0003\",\"p0036-b0004\",\"p0036-b0005\",\"p0036-b0006\",\"p0036-b0007\",\"p0036-b0008\",\"p0036-b0009\",\"p0036-b0011\",\"p0036-b0013\",\"p0036-b0015\",\"p0036-b0017\",\"p0036-b0019\",\"p0036-b0020\",\"p0036-b0021\",\"p0036-b0023\",\"p0036-b0025\",\"p0036-b0027\",\"p0036-b0029\",\"p0036-b0031\",\"p0036-b0033\",\"p0036-b0035\",\"p0036-b0037\",\"p0036-b0039\",\"p0036-b0041\",\"p0036-b0042\",\"p0036-b0043\",\"p0036-b0044\",\"p0036-b0045\",\"p0036-b0046\",\"p0036-b0047\",\"p0036-b0049\",\"p0036-b0051\",\"p0036-b0053\",\"p0036-b0054\",\"p0036-b0055\",\"p0036-b0056\",\"p0036-b0057\",\"p0036-b0058\",\"p0036-b0059\",\"p0036-b0060\",\"p0036-b0061\",\"p0036-b0062\",\"p0036-b0063\",\"p0036-b0064\",\"p0036-b0002.2\",\"p0036-b0003.2\",\"p0036-b0004.2\",\"p0036-b0005.2\",\"p0036-b0006.2\",\"p0036-b0007.2\",\"p0036-b0008.2\",\"p0036-b0010\",\"p0036-b0012\",\"p0036-b0014\",\"p0036-b0016\",\"p0036-b0018\",\"p0036-b0019.2\",\"p0036-b0020.2\",\"p0036-b0022\",\"p0036-b0024\",\"p0036-b0026\",\"p0036-b0028\",\"p0036-b0030\",\"p0036-b0032\",\"p0036-b0034\",\"p0036-b0036\",\"p0036-b0038\",\"p0036-b0040\",\"p0036-b0042.2\",\"p0036-b0043.2\",\"p0036-b0044.2\",\"p0036-b0045.2\",\"p0036-b0046.2\",\"p0036-b0048\",\"p0036-b0050\",\"p0036-b0052\",\"p0036-b0053.2\",\"p0036-b0054.2\",\"p0036-b0055.2\",\"p0036-b0056.2\",\"p0036-b0057.2\",\"p0036-b0058.2\",\"p0036-b0059.2\",\"p0036-b0060.2\",\"p0036-b0061.2\",\"p0036-b0062.2\",\"p0036-b0063.2\",\"p0036-b0064.2\",\"p0036-b0065\",\"p0036-b0066\"],\"page_images\":[{\"page\":36,\"sha256\":\"14b1c0536b366cad45cc319d29e629efc0fa61bb0233b85c50298b42bc27c2f1\"}]}}\n\nNative text blocks of this page (id | text):\np0036-b0001 | (running) 64 chemistry\np0036-b0002 | argon can be written as (Na, [Ne]3s¹) to (Ar,\np0036-b0003 | [Ne] 3s²3p⁶). The electrons in the completely\np0036-b0004 | filled shells are known as core electrons and\np0036-b0005 | the electrons that are added to the electronic\np0036-b0006 | shell with the highest principal quantum\np0036-b0007 | number are called valence electrons. For\np0036-b0008 | example, the electrons in Ne are the core\np0036-b0009 | electrons and the electrons from Na to Ar are\np0036-b0011 | the valence electrons. In potassium (K) and\np0036-b0013 | calcium (Ca), the 4s orbital, being lower in\np0036-b0015 | energy than the 3d orbitals, is occupied by\np0036-b0017 | one and two electrons respectively.\np0036-b0019 | A new pattern is followed beginning with\np0036-b0020 | scandium (Sc). The 3d orbital, being lower\np0036-b0021 | in energy than the 4p orbital, is filled first.\np0036-b0023 | Consequently, in the next ten elements,\np0036-b0025 | scandium (Sc), titanium (Ti), vanadium (V),\np0036-b0027 | chromium (Cr), manganese (Mn), iron (Fe),\np0036-b0029 | cobalt (Co), nickel (Ni), copper (Cu) and zinc\np0036-b0031 | (Zn), the five 3d orbitals are progressively\np0036-b0033 | occupied. We may be puzzled by the fact\np0036-b0035 | that chromium and copper have five and ten\np0036-b0037 | electrons in 3d orbitals rather than four and\np0036-b0039 | nine as their position would have indicated\np0036-b0041 | with two-electrons in the 4s orbital. The\np0036-b0042 | reason is that fully filled orbitalsandhalf-\np0036-b0043 | filled orbitalshaveextrastability(thatis,\np0036-b0044 | lower energy). Thus p³, p⁶, d⁵, d¹⁰,f⁷, f¹⁴ etc.\np0036-b0045 | configurations,whichareeitherhalf-filled\np0036-b0046 | or fully filled, are more stable. Chromium\np0036-b0047 | and copper therefore adopt the d⁵ and\np0036-b0049 | d¹⁰ configuration (Section 2.6.7)[caution:\np0036-b0051 | exceptions do exist]\np0036-b0053 | With the saturation of the 3d orbitals,\np0036-b0054 | the filling of the 4p orbital starts at gallium\np0036-b0055 | (Ga) and is complete at krypton (Kr). In the\np0036-b0056 | next eighteen elements from rubidium (Rb)\np0036-b0057 | to xenon (Xe), the pattern of filling the 5s,\np0036-b0058 | 4d and 5p orbitals are similar to that of 4s,\np0036-b0059 | 3d and 4p orbitals as discussed above. Then\np0036-b0060 | comes the turn of the 6s orbital. In caesium\np0036-b0061 | (Cs) and the barium (Ba), this orbital contains\np0036-b0062 | one and two electrons, respectively. Then from\np0036-b0063 | lanthanum (La) to mercury (Hg), the filling up\np0036-b0064 | of electrons takes place in 4f and 5d orbitals.\np0036-b0002.2 | After this, fillingof6p,then7sandfinally5f\np0036-b0003.2 | and 6d orbitals takes place. The elements\np0036-b0004.2 | after uranium (U) are all short-lived and all of\np0036-b0005.2 | them are produced artificially. The electronic\np0036-b0006.2 | configurations of the known elements (as\np0036-b0007.2 | determined by spectroscopic methods) are\np0036-b0008.2 | tabulated in Table 2.6 (page 66).\np0036-b0010 | One may ask what is the utility of knowing\np0036-b0012 | the electron configuration? The modern\np0036-b0014 | approach to the chemistry, infact, depends\np0036-b0016 | almost entirely on electronic distribution to\np0036-b0018 | understand and explain chemical behaviour.\np0036-b0019.2 | For example, questions like why two or more\np0036-b0020.2 | atoms combine to form molecules, why some\np0036-b0022 | elements are metals while others are non-\np0036-b0024 | metals, why elements like helium and argon\np0036-b0026 | are not reactive but elements like the halogens\np0036-b0028 | are reactive, find simple explanation from the\np0036-b0030 | electronic configuration. These questions have\np0036-b0032 | no answer in the Daltonian model of atom.\np0036-b0034 | A detailed understanding of the electronic\np0036-b0036 | structure of atom is, therefore, very essential\np0036-b0038 | for getting an insight into the various aspects\np0036-b0040 | of modern chemical knowledge.\np0036-b0042.2 | 2.6.6stabilityofcompletelyfilledand\np0036-b0043.2 | Halffilledsubshells\np0036-b0044.2 | The ground state electronic configuration of\np0036-b0045.2 | theatomofanelementalwayscorrespondsto\np0036-b0046.2 | the state of the lowest total electronic energy.\np0036-b0048 | The electronic configurations of most of the\np0036-b0050 | atoms follow the basic rules given in Section\np0036-b0052 | 2.6.5. However, in certain elements such as\np0036-b0053.2 | Cu, or Cr, where the two subshells (4s and\np0036-b0054.2 | 3d) differ slightly in their energies, an electron\np0036-b0055.2 | shifts from a subshell of lower energy (4s) to a\np0036-b0056.2 | subshell of higher energy (3d), provided such\np0036-b0057.2 | a shift results in all orbitals of the subshell\np0036-b0058.2 | of higher energy getting either completely\np0036-b0059.2 | filledorhalffilled.Thevalenceelectronic\np0036-b0060.2 | configurations of Cr and Cu, therefore, are\np0036-b0061.2 | 3d⁵ 4s¹ and 3d¹⁰ 4s¹ respectively and not 3d⁴\np0036-b0062.2 | 4s² and 3d⁹ 4s². It has been found that there is\np0036-b0063.2 | extra stability associated with these electronic\np0036-b0064.2 | configurations.\np0036-b0065 | (running) Reprint 2026-27\np0036-b0066 | (running) Unit 2.indd 64 9/9/2022 4:28:21 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "b27581b8fefe656ae9edebd97a7189da0570aa1d79c6b2307b928812c2f9f14e",
+    "base64_chars": 854604
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798814718.0938191,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "74d73893ad1812631ea6a23eccebeab659f5b090a61e0ce22a5ad22d15b547d8",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19241,
+    "output_tokens": 11902,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page continues electronic configurations across the periodic table and introduces the extra stability of half-filled and completely filled subshells. It connects configurations to chemical behaviour and explains the Cr and Cu exceptions.",
+    "key_questions": [
+     "How are core and valence electrons distinguished?",
+     "How does subshell filling proceed from K through the heavier elements?",
+     "Why do Cr and Cu depart from the straightforward filling prediction?",
+     "Why is lowest total electronic energy the deciding criterion?",
+     "How does electronic configuration help explain chemical behaviour?"
+    ],
+    "decisions": [
+     {
+      "decision": "Group fragmented native lines into complete conceptual items.",
+      "reason": "The blocks split sentences and configurations; complete units preserve their meaning."
+     },
+     {
+      "decision": "Separate the initial Cr/Cu puzzle from its later total-energy explanation.",
+      "reason": "This preserves reading order while building the normal rule before explaining its exceptions."
+     },
+     {
+      "decision": "Treat the reference to Table 2.6 as a statement about evidence, not as a figure.",
+      "reason": "The table itself is not present on this page."
+     },
+     {
+      "decision": "Qualify the highest-n definition of valence electrons and the transuranium statement in outside explanations.",
+      "reason": "The printed introductory statements need limits to prevent overgeneralisation."
+     }
+    ],
+    "uncertain": [
+     "The printed cross-reference is Section 2.6.7, although the section introduced here is 2.6.6; it is preserved without guessing the intended reference.",
+     "No table or diagram is present; the page-image identifier therefore has no separate figure item."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page continues electronic configurations across the periodic table and introduces the extra stability of half-filled and completely filled subshells. It connects configurations to chemical behaviour and explains the Cr and Cu exceptions.",
+     "key_questions": [
+      "How are core and valence electrons distinguished?",
+      "How does subshell filling proceed from K through the heavier elements?",
+      "Why do Cr and Cu depart from the straightforward filling prediction?",
+      "Why is lowest total electronic energy the deciding criterion?",
+      "How does electronic configuration help explain chemical behaviour?"
+     ],
+     "decisions": [
+      {
+       "decision": "Group fragmented native lines into complete conceptual items.",
+       "reason": "The blocks split sentences and configurations; complete units preserve their meaning."
+      },
+      {
+       "decision": "Separate the initial Cr/Cu puzzle from its later total-energy explanation.",
+       "reason": "This preserves reading order while building the normal rule before explaining its exceptions."
+      },
+      {
+       "decision": "Treat the reference to Table 2.6 as a statement about evidence, not as a figure.",
+       "reason": "The table itself is not present on this page."
+      },
+      {
+       "decision": "Qualify the highest-n definition of valence electrons and the transuranium statement in outside explanations.",
+       "reason": "The printed introductory statements need limits to prevent overgeneralisation."
+      }
+     ],
+     "uncertain": [
+      "The printed cross-reference is Section 2.6.7, although the section introduced here is 2.6.6; it is preserved without guessing the intended reference.",
+      "No table or diagram is present; the page-image identifier therefore has no separate figure item."
+     ]
+    },
+    "page_summary": "Core and valence electrons, successive subshell filling, the utility of electronic configurations, and the total-energy explanation of the half-filled Cr and completely filled Cu 3d subshells.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0002",
+       "p0036-b0003",
+       "p0036-b0004",
+       "p0036-b0005",
+       "p0036-b0006",
+       "p0036-b0007",
+       "p0036-b0008",
+       "p0036-b0009",
+       "p0036-b0011"
+      ],
+      "where_on_page": "Upper left, opening continuation",
+      "content": "argon can be written as (Na, [Ne]3s¹) to (Ar, [Ne] 3s²3p⁶). The electrons in the completely filled shells are known as core electrons and the electrons that are added to the electronic shell with the highest principal quantum number are called valence electrons. For example, the electrons in Ne are the core electrons and the electrons from Na to Ar are the valence electrons.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What distinction is being made between core and valence electrons?",
+        "answer": "The filled inner-shell electrons form the core; electrons added to the shell with the highest principal quantum number are called valence electrons here. From Na to Ar, the Ne electron arrangement is retained as the core while electrons are added to the outer shell.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which configurations illustrate this distinction?",
+        "answer": "Na is written [Ne]3s¹ and Ar is written [Ne]3s²3p⁶: the bracketed part is unchanged while the explicitly written outer-shell population grows.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the notation read and the number of outer electrons obtained?",
+        "answer": "[Ne] abbreviates 1s²2s²2p⁶, containing ten electrons. In 3s¹, 3 is the principal quantum number, s identifies the subshell and the superscript gives its electron count. Thus Na has one outer electron and Ar has eight. These labels and counts have no physical units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "What limit should be attached to the highest-n description?",
+        "answer": "It is sufficient for these main-group examples. In transition-element chemistry, incompletely filled (n−1)d subshells can also participate in bonding, so chemically relevant valence electrons should not automatically be restricted to the highest-n shell.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Principal quantum number n and electron shells",
+       "s and p subshells",
+       "Electron-count superscripts",
+       "Noble-gas shorthand"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Identify the Ne core and count Na–Ar outer electrons; do not carry the simple highest-n rule uncritically into transition metals.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "core electrons",
+         "plain_meaning": "अंदर के भरे shells में मौजूद electrons",
+         "everyday_image": "अलमारी के अंदर सँभालकर रखी चीज़ें"
+        },
+        {
+         "term": "valence electrons",
+         "plain_meaning": "यहाँ सबसे बड़े n वाले बाहरी shell के electrons",
+         "everyday_image": "अलमारी की सबसे सामने वाली जगह पर रखी चीज़ें"
+        },
+        {
+         "term": "[Ne]",
+         "plain_meaning": "Ne जैसे दस electrons का छोटा लिखा हुआ नाम",
+         "everyday_image": "लंबी सूची की जगह उसका बंद पैकेट दिखाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare Na through Ar, first separate the unchanged inner arrangement from the electrons being added.",
+         "basis": "standard"
+        },
+        {
+         "step": "The Ne core remains while the highest-n shell receives the additional electrons.",
+         "basis": "book"
+        },
+        {
+         "step": "This separates the core from the outer-shell electrons called valence electrons here.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Na: [Ne]3s¹; Ar: [Ne]3s²3p⁶.",
+       "consequence": "Noble-gas shorthand makes changing outer configurations visible without repeatedly writing the core.",
+       "visual_verb": "Keep the Ne core fixed and add dots to 3s and 3p.",
+       "level_extra": "NEET/JEE: distinguish a shell from a subshell; the third shell need not be completely filled for Ar to have a closed 3s²3p⁶ valence configuration.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0013",
+       "p0036-b0015",
+       "p0036-b0017"
+      ],
+      "where_on_page": "Upper left, end of first paragraph",
+      "content": "In potassium (K) and calcium (Ca), the 4s orbital, being lower in energy than the 3d orbitals, is occupied by one and two electrons respectively.",
+      "content_type": "cause_effect",
+      "type_note": "The statement explains 4s occupation by its lower energy, rather than merely reporting electron counts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does filling after Ar begin in 4s rather than 3d?",
+        "answer": "For K and Ca, the page places 4s below 3d in energy, so 4s receives the added electrons.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does 4s occupation change from K to Ca?",
+        "answer": "K has one electron in 4s and Ca has two; the second electron completes that orbital.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is principal quantum number alone insufficient to predict filling?",
+        "answer": "In a many-electron atom, subshell energies depend on penetration and shielding as well as n. Thus an orbital with n = 4 can initially be occupied before one with n = 3.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Aufbau principle",
+       "Ar noble-gas core",
+       "Maximum two electrons per orbital"
+      ],
+      "exam_importance": "high",
+      "exam_note": "K is [Ar]4s¹ and Ca is [Ar]4s²; avoid assuming that all n = 3 subshells fill before n = 4.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "lower in energy",
+         "plain_meaning": "electron रखने पर कम energy वाला विकल्प",
+         "everyday_image": "ऊँची सीढ़ी की जगह पहले नीचे की सीढ़ी पर खड़ा होना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "After Ar, decide whether the next electron enters 4s or 3d.",
+         "basis": "standard"
+        },
+        {
+         "step": "In K and Ca, 4s is lower in energy than 3d.",
+         "basis": "book"
+        },
+        {
+         "step": "K and Ca therefore occupy 4s with one and two electrons respectively.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "K and Ca immediately after Ar.",
+       "consequence": "The subsequent filling problem is which available subshell is occupied after 4s.",
+       "visual_verb": "Place one dot and then a paired second dot in a 4s box below empty 3d boxes.",
+       "level_extra": "Do not treat the energy ordering of subshells as a fixed ladder for every atom and ion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0019",
+       "p0036-b0020",
+       "p0036-b0021",
+       "p0036-b0023",
+       "p0036-b0025",
+       "p0036-b0027",
+       "p0036-b0029",
+       "p0036-b0031",
+       "p0036-b0033"
+      ],
+      "where_on_page": "Left column, beginning of second paragraph",
+      "content": "A new pattern is followed beginning with scandium (Sc). The 3d orbital, being lower in energy than the 4p orbital, is filled first. Consequently, in the next ten elements, scandium (Sc), titanium (Ti), vanadium (V), chromium (Cr), manganese (Mn), iron (Fe), cobalt (Co), nickel (Ni), copper (Cu) and zinc (Zn), the five 3d orbitals are progressively occupied.",
+      "content_type": "process",
+      "type_note": "The ten-element list describes progressive 3d occupation across the series; its energy cause is retained within that process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does filling proceed after Ca?",
+        "answer": "Beginning with Sc, electrons progressively occupy the five 3d orbitals before filling 4p, because the page places 3d below 4p in energy.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "Across which elements is this 3d filling described?",
+        "answer": "It extends across Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu and Zn, in that order.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can the 3d subshell accommodate ten electrons?",
+        "answer": "A d subshell contains five orbitals, each able to hold two electrons with opposite spins, giving a capacity of ten.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does progressive filling imply a perfectly regular 3d count with 4s² in every element?",
+        "answer": "No. The following passage identifies Cr and Cu as exceptions to that straightforward prediction.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "4s occupation in K and Ca",
+       "Five orbitals in a d subshell",
+       "Pauli exclusion principle",
+       "Aufbau principle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the Sc–Zn sequence and distinguish the five 3d orbitals from the single 3d subshell.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "progressively occupied",
+         "plain_meaning": "series में आगे बढ़ने पर electrons का धीरे-धीरे जुड़ना",
+         "everyday_image": "पाँच दो-सीट वाली बेंचों पर लोग भरते जाना"
+        },
+        {
+         "term": "3d orbitals",
+         "plain_meaning": "n = 3 के d subshell के पाँच orbitals",
+         "everyday_image": "एक कमरे में रखी पाँच अलग दो-सीट बेंचें"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "With 4s occupied, the next choice is between available 3d and 4p states.",
+         "basis": "standard"
+        },
+        {
+         "step": "3d lies lower than 4p and is filled first.",
+         "basis": "book"
+        },
+        {
+         "step": "The Sc–Zn sequence progressively populates the five 3d orbitals.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Sc → Ti → V → Cr → Mn → Fe → Co → Ni → Cu → Zn.",
+       "consequence": "The general pattern creates the prediction against which Cr and Cu become puzzles.",
+       "visual_verb": "Advance an element marker across the ten names while populating five 3d boxes.",
+       "level_extra": "Use orbital boxes to connect the ten-electron capacity to the ten-element series, without imposing 4s² on Cr and Cu.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0035",
+       "p0036-b0037",
+       "p0036-b0039",
+       "p0036-b0041",
+       "p0036-b0042",
+       "p0036-b0043",
+       "p0036-b0044",
+       "p0036-b0045",
+       "p0036-b0046",
+       "p0036-b0047",
+       "p0036-b0049",
+       "p0036-b0051"
+      ],
+      "where_on_page": "Middle left, Cr/Cu puzzle and stability explanation",
+      "content": "We may be puzzled by the fact that chromium and copper have five and ten electrons in 3d orbitals rather than four and nine as their position would have indicated with two-electrons in the 4s orbital. The reason is that fully filled orbitals and half-filled orbitals have extra stability (that is, lower energy). Thus p³, p⁶, d⁵, d¹⁰, f⁷, f¹⁴ etc. configurations, which are either half-filled or fully filled, are more stable. Chromium and copper therefore adopt the d⁵ and d¹⁰ configuration (Section 2.6.7)[caution: exceptions do exist]",
+      "content_type": "cause_effect",
+      "type_note": "The electron counts establish a puzzle whose answer is the extra stability of half-filled and completely filled subshells.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are Cr and Cu unexpected under the simple filling prediction?",
+        "answer": "Keeping two electrons in 4s would suggest four 3d electrons in Cr and nine in Cu. The page instead gives five and ten, associated with the extra stability of half-filled and fully filled arrangements.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are the listed stable arrangements grouped?",
+        "answer": "p³, d⁵ and f⁷ are half-filled subshells; p⁶, d¹⁰ and f¹⁴ are completely filled subshells. The page links these arrangements with lower energy and hence greater stability.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does orbital capacity explain the superscripts?",
+        "answer": "p, d and f subshells have three, five and seven orbitals respectively. One electron in each orbital gives the half-filled counts 3, 5 and 7; two per orbital gives 6, 10 and 14. Superscripts are electron counts, not charges, and have no units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must extra stability not be used as an automatic promotion rule?",
+        "answer": "The energy of the whole configuration must decrease for a rearrangement to be favoured. A half-filled or filled subshell is not sufficient by itself to guarantee that moving an electron is energetically worthwhile.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "exception",
+        "question": "What warning accompanies this stability statement?",
+        "answer": "The book explicitly cautions that exceptions exist, so the listed stability pattern is not presented as an exceptionless rule.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Predicted 3d and 4s occupation",
+       "Hund's rule",
+       "p, d and f orbital capacities",
+       "Lower energy as greater stability"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recognise half-filled and filled counts and the Cr/Cu exceptions; do not claim any half-filled subshell automatically forces electron promotion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "half-filled",
+         "plain_meaning": "subshell के हर orbital में एक-एक electron होना",
+         "everyday_image": "हर दो-सीट बेंच पर एक व्यक्ति बैठा होना"
+        },
+        {
+         "term": "fully filled",
+         "plain_meaning": "subshell के हर orbital में दो electrons होना",
+         "everyday_image": "सभी बेंचों की दोनों सीटें भर जाना"
+        },
+        {
+         "term": "extra stability",
+         "plain_meaning": "कुल energy कम होने से arrangement का ज्यादा टिकाऊ होना",
+         "everyday_image": "गेंद का गहरे कटोरे में टिक जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The simple prediction leaves Cr at d⁴ and Cu at d⁹ with two 4s electrons.",
+         "basis": "book"
+        },
+        {
+         "step": "The observed d⁵ and d¹⁰ arrangements gain the extra stability associated with half-filled and filled subshells.",
+         "basis": "book"
+        },
+        {
+         "step": "Check the total energy rather than treating the pattern as an unconditional rule.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Cr: d⁵; Cu: d¹⁰; comparison examples p³/p⁶ and f⁷/f¹⁴.",
+       "consequence": "The later subsection explains why moving one 4s electron can lower the total energy.",
+       "visual_verb": "Compare d⁴ with d⁵ and d⁹ with d¹⁰ in five orbital boxes.",
+       "level_extra": "A half-filled d subshell has five singly occupied orbitals, not some orbitals completely filled and the rest empty.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0053",
+       "p0036-b0054",
+       "p0036-b0055",
+       "p0036-b0056",
+       "p0036-b0057",
+       "p0036-b0058",
+       "p0036-b0059",
+       "p0036-b0060",
+       "p0036-b0061",
+       "p0036-b0062",
+       "p0036-b0063",
+       "p0036-b0064",
+       "p0036-b0002.2",
+       "p0036-b0003.2"
+      ],
+      "where_on_page": "Lower left continuing at upper right",
+      "content": "With the saturation of the 3d orbitals, the filling of the 4p orbital starts at gallium (Ga) and is complete at krypton (Kr). In the next eighteen elements from rubidium (Rb) to xenon (Xe), the pattern of filling the 5s, 4d and 5p orbitals are similar to that of 4s, 3d and 4p orbitals as discussed above. Then comes the turn of the 6s orbital. In caesium (Cs) and the barium (Ba), this orbital contains one and two electrons, respectively. Then from lanthanum (La) to mercury (Hg), the filling up of electrons takes place in 4f and 5d orbitals. After this, filling of 6p, then 7s and finally 5f and 6d orbitals takes place.",
+      "content_type": "process",
+      "type_note": "These blocks collectively trace successive subshell occupation across periods, rather than isolated numerical facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the pattern continue after 3d is filled?",
+        "answer": "4p fills from Ga to Kr. Rb through Xe then follows the analogous 5s, 4d, 5p pattern, replacing the earlier 4s, 3d, 4p sequence.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When do the higher subshells enter the sequence given on the page?",
+        "answer": "6s is occupied by one electron in Cs and two in Ba. The La–Hg region involves filling 4f and 5d, followed by 6p, then 7s, and finally the 5f and 6d region.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the Rb–Xe pattern span eighteen elements?",
+        "answer": "The capacities of 5s, 4d and 5p are 2, 10 and 6 electrons respectively, totalling eighteen. These capacities follow from one, five and three orbitals, each holding two electrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the broad statements about 4f/5d and 5f/6d be used?",
+        "answer": "They map regions of filling across the periodic table, not an exact electron-by-electron configuration for every atom. Nearby subshell energies produce individual exceptions, so exact configurations require the element-specific data.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "4s–3d–4p filling pattern",
+       "s, p, d and f subshell capacities",
+       "Period order in the periodic table"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know Ga–Kr, Rb–Xe and Cs/Ba landmarks and the entry of f subshells; do not infer all heavy-element configurations from a rigid sequence.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "saturation",
+         "plain_meaning": "यहाँ subshell की electron रखने की पूरी क्षमता भर जाना",
+         "everyday_image": "बस की सारी सीटें भर जाना"
+        },
+        {
+         "term": "pattern of filling",
+         "plain_meaning": "किस subshell में electrons पहले और किसमें बाद में जुड़ते हैं",
+         "everyday_image": "एक ट्रे भरने पर अगली ट्रे की तरफ बढ़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Once 3d is saturated, identify the next available subshell.",
+         "basis": "book"
+        },
+        {
+         "step": "4p fills from Ga to Kr, and the corresponding higher-period sequence becomes 5s, 4d, 5p.",
+         "basis": "book"
+        },
+        {
+         "step": "Heavier periods introduce 6s and the 4f/5d region, followed by 6p, 7s and the 5f/6d region.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Ga–Kr: 4p; Rb–Xe: 5s/4d/5p; Cs/Ba: 6s¹/6s²; La–Hg: 4f and 5d region.",
+       "consequence": "Subshell capacities and energy ordering account for the repeating but lengthening patterns across periods.",
+       "visual_verb": "Highlight successive periodic-table regions while advancing through labelled subshell boxes.",
+       "level_extra": "Numbers before s, p, d and f denote n, not electron counts; capacities are supplied by superscripts or orbital boxes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0004.2",
+       "p0036-b0005.2",
+       "p0036-b0006.2",
+       "p0036-b0007.2",
+       "p0036-b0008.2"
+      ],
+      "where_on_page": "Upper right, end of first paragraph",
+      "content": "The elements after uranium (U) are all short-lived and all of them are produced artificially. The electronic configurations of the known elements (as determined by spectroscopic methods) are tabulated in Table 2.6 (page 66).",
+      "content_type": "facts_numbers",
+      "type_note": "This records statements about transuranium elements and the experimental source of configuration data; Table 2.6 is only referenced, not displayed.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the page state about elements after uranium?",
+        "answer": "It describes them as short-lived and artificially produced.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence underlies the tabulated electronic configurations?",
+        "answer": "The page says the configurations are determined by spectroscopic methods and collected in Table 2.6 on page 66.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can spectroscopy provide information about electron arrangements?",
+        "answer": "Atoms absorb or emit light at energies corresponding to differences between their electronic states. Interpreting these spectral lines helps identify energy levels and electronic configurations.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "What qualification is needed for the statement about artificial production?",
+        "answer": "Transuranium elements are radioactive and are chiefly obtained by artificial production, but trace natural occurrence of some, including neptunium and plutonium, is known. Their lifetimes also vary widely; 'short-lived' is a broad introductory description.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "U as the symbol for uranium",
+       "Radioactive decay",
+       "Atomic emission and absorption spectra"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Remember spectroscopy as the stated experimental basis; keep the printed transuranium generalisation separate from its scientific qualification.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "spectroscopic methods",
+         "plain_meaning": "atom की निकाली या सोखी हुई रोशनी से उसके energy levels समझने के तरीके",
+         "everyday_image": "अलग-अलग रंगों की रेखाओं वाला पहचान-पत्र"
+        },
+        {
+         "term": "short-lived",
+         "plain_meaning": "radioactive बदलाव के कारण सीमित समय तक बना रहने वाला",
+         "everyday_image": "ऐसी चीज़ जो समय के साथ दूसरे रूप में बदल जाती है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Predicted configurations need experimental checking.",
+         "basis": "standard"
+        },
+        {
+         "step": "Spectroscopic observations reveal electronic energy differences.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book reports configurations determined by spectroscopy in Table 2.6.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Elements beyond U; the referenced configuration table is on page 66, not this page.",
+       "consequence": "Configurations are experimentally informed descriptions, not merely results of applying a mnemonic.",
+       "visual_verb": "Connect spectral lines to an energy-level sketch and then to a configuration entry.",
+       "level_extra": "Do not invent rows of the absent table; distinguish the textbook statement from the qualification about trace natural transuranium elements.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0010",
+       "p0036-b0012",
+       "p0036-b0014",
+       "p0036-b0016",
+       "p0036-b0018",
+       "p0036-b0019.2",
+       "p0036-b0020.2",
+       "p0036-b0022",
+       "p0036-b0024",
+       "p0036-b0026",
+       "p0036-b0028",
+       "p0036-b0030",
+       "p0036-b0032",
+       "p0036-b0034",
+       "p0036-b0036",
+       "p0036-b0038",
+       "p0036-b0040"
+      ],
+      "where_on_page": "Right column, middle paragraph",
+      "content": "One may ask what is the utility of knowing the electron configuration? The modern approach to the chemistry, infact, depends almost entirely on electronic distribution to understand and explain chemical behaviour. For example, questions like why two or more atoms combine to form molecules, why some elements are metals while others are non-metals, why elements like helium and argon are not reactive but elements like the halogens are reactive, find simple explanation from the electronic configuration. These questions have no answer in the Daltonian model of atom. A detailed understanding of the electronic structure of atom is, therefore, very essential for getting an insight into the various aspects of modern chemical knowledge.",
+      "content_type": "cause_effect",
+      "type_note": "The main point is why electronic structure explains chemical behaviour; the comparisons are examples of that explanatory role.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why learn configurations instead of treating them as lists to memorise?",
+        "answer": "The page identifies electronic distribution as the basis for explaining molecular formation, metallic versus non-metallic character, and the contrast in reactivity between He/Ar and halogens.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does electronic structure improve on the Daltonian model for these questions?",
+        "answer": "The page says electronic configuration supplies explanations for these chemical differences, whereas the Daltonian model does not answer them.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are He and Ar much less reactive than halogens?",
+        "answer": "He has a filled 1s² shell, while Ar has a closed 3s²3p⁶ valence arrangement. Halogens have ns²np⁵, one electron short of a closed valence arrangement, making electron gain or sharing favourable in many reactions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do electrons connect molecule formation and metallic character?",
+        "answer": "Bond formation involves redistribution or sharing of electrons that can lower total energy. Readiness to lose and delocalise valence electrons is important in metallic behaviour, while non-metals commonly gain or share electrons.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is Dalton's model unable to supply these electronic explanations?",
+        "answer": "It does not describe the atom's internal electron arrangement, so it lacks the structural variable needed to distinguish filled valence arrangements from readily changing ones.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Valence electrons",
+       "Filled valence arrangements",
+       "Atoms and molecules",
+       "Metals, non-metals and halogens",
+       "Dalton's atomic model"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use configurations to explain noble-gas inertness and halogen reactivity; distinguish explanatory understanding from rote configuration writing.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electronic distribution",
+         "plain_meaning": "atom में electrons किस shell और subshell में हैं",
+         "everyday_image": "घर के कमरों में लोग कहाँ-कहाँ बैठे हैं, उसका नक्शा"
+        },
+        {
+         "term": "chemical behaviour",
+         "plain_meaning": "कोई element किससे और कितनी आसानी से reaction करता है",
+         "everyday_image": "एक चीज़ आसानी से मिलकर बदलती है, दूसरी वैसी ही रहती है"
+        },
+        {
+         "term": "halogens",
+         "plain_meaning": "Group 17 के elements, जैसे F और Cl",
+         "everyday_image": "पूरी होने से एक खाने कम वाली कतार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to explain why atoms combine and why elements differ in reactivity and metallic character.",
+         "basis": "book"
+        },
+        {
+         "step": "Electron arrangements determine which changes in electron distribution can be energetically favourable.",
+         "basis": "standard"
+        },
+        {
+         "step": "Electronic structure therefore explains chemical differences that the Daltonian model leaves unanswered.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Contrast He and Ar with halogens, then connect electron sharing to molecules and electron delocalisation to metals.",
+       "consequence": "The configuration-writing rules become tools for understanding chemistry rather than isolated memory work.",
+       "visual_verb": "Compare closed valence boxes with a halogen's one-electron vacancy, then connect them to different reactions.",
+       "level_extra": "The octet picture is an introductory guide, not a universal claim that every reaction is driven solely by completing eight electrons.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0042.2",
+       "p0036-b0043.2"
+      ],
+      "where_on_page": "Right column, blue subsection heading",
+      "content": "2.6.6 Stability of Completely Filled and Half Filled Subshells",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Names the subsection explaining the Cr and Cu exceptions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i9",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0044.2",
+       "p0036-b0045.2",
+       "p0036-b0046.2"
+      ],
+      "where_on_page": "Right column, immediately below subsection heading",
+      "content": "The ground state electronic configuration of the atom of an element always corresponds to the state of the lowest total electronic energy.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What makes an electronic configuration the ground-state configuration?",
+        "answer": "It is the arrangement corresponding to the lowest total electronic energy of the atom, rather than a higher-energy arrangement.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which word in the criterion prevents judging stability from one electron alone?",
+        "answer": "The page specifies 'total' electronic energy, making the energy of the complete electron arrangement the deciding quantity.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can a configuration with an electron in a nominally higher subshell still be more stable?",
+        "answer": "Changing occupation changes electron–electron interactions as well as individual subshell occupations. The complete arrangement can have lower energy even when one part of the rearrangement appears to cost energy.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Ground and excited states",
+       "Energy ordering of orbitals",
+       "Electron–electron repulsion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Ground state means minimum total electronic energy, not unquestioning adherence to an approximate orbital-order mnemonic.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "ground state",
+         "plain_meaning": "atom की सबसे कम कुल electronic energy वाली हालत",
+         "everyday_image": "गेंद का उपलब्ध सबसे नीचे वाले गड्ढे में रुकना"
+        },
+        {
+         "term": "total electronic energy",
+         "plain_meaning": "पूरे electron arrangement की energy, केवल एक electron की नहीं",
+         "everyday_image": "एक सामान की कीमत नहीं, पूरे बिल का जोड़ देखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Competing configurations require a criterion for deciding which is the ground state.",
+         "basis": "standard"
+        },
+        {
+         "step": "Compare their total electronic energies.",
+         "basis": "book"
+        },
+        {
+         "step": "The lowest-energy arrangement is the ground state.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The competing predicted and actual configurations of Cr and Cu discussed immediately below.",
+       "consequence": "A rearrangement that lowers total energy is not a violation of the ground-state principle.",
+       "visual_verb": "Compare complete-configuration energy bars and select the lower bar.",
+       "level_extra": "Keep one-orbital energy and total atomic electronic energy conceptually separate.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0036-b0048",
+       "p0036-b0050",
+       "p0036-b0052",
+       "p0036-b0053.2",
+       "p0036-b0054.2",
+       "p0036-b0055.2",
+       "p0036-b0056.2",
+       "p0036-b0057.2",
+       "p0036-b0058.2",
+       "p0036-b0059.2",
+       "p0036-b0060.2",
+       "p0036-b0061.2",
+       "p0036-b0062.2",
+       "p0036-b0063.2",
+       "p0036-b0064.2"
+      ],
+      "where_on_page": "Lower right, remainder of subsection",
+      "content": "The electronic configurations of most of the atoms follow the basic rules given in Section 2.6.5. However, in certain elements such as Cu, or Cr, where the two subshells (4s and 3d) differ slightly in their energies, an electron shifts from a subshell of lower energy (4s) to a subshell of higher energy (3d), provided such a shift results in all orbitals of the subshell of higher energy getting either completely filled or half filled. The valence electronic configurations of Cr and Cu, therefore, are 3d⁵4s¹ and 3d¹⁰4s¹ respectively and not 3d⁴4s² and 3d⁹4s². It has been found that there is extra stability associated with these electronic configurations.",
+      "content_type": "cause_effect",
+      "type_note": "The subshell comparison and electron-shift process jointly explain why the actual Cr/Cu configurations differ from the simple prediction.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can the simple filling prediction fail in Cr and Cu?",
+        "answer": "Their 4s and 3d subshell energies differ only slightly. The page explains that shifting one 4s electron into 3d produces a half-filled or completely filled 3d subshell with extra stability.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do the predicted configurations change?",
+        "answer": "For Cr, the predicted 3d⁴4s² becomes 3d⁵4s¹. For Cu, the predicted 3d⁹4s² becomes 3d¹⁰4s¹. In each case, one electron is reassigned from 4s to 3d.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the rearrangement be checked without changing the atom's electron count?",
+        "answer": "Cr has six electrons outside [Ar]: 4 + 2 = 5 + 1. Cu has eleven: 9 + 2 = 10 + 1. Including the eighteen-electron [Ar] core gives neutral Cr and Cu totals of 24 and 29 respectively.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is moving an electron to a higher subshell consistent with lowest total energy?",
+        "answer": "The small subshell energy cost must be considered together with changes in the energy of the complete electron arrangement. The stable configuration is the one with the lower total, not necessarily the one suggested by a fixed single-electron ordering.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should 'half filled' and 'completely filled' be represented here?",
+        "answer": "Cr's 3d⁵ has one electron in each of five d orbitals, with parallel spins in the ground-state orbital-box representation. Cu's 3d¹⁰ has a pair in each of the five orbitals. The 4s orbital retains one electron in both atoms.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Should this electron shift be interpreted as a universal rule or a literal time-resolved event?",
+        "answer": "No. It is a way of comparing candidate configurations for these atoms, not a claim that an isolated ground-state atom first forms the predicted configuration and then visibly transfers an electron. Other elements require their own energy balance.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Lowest total electronic energy criterion",
+       "Predicted 3d⁴4s² and 3d⁹4s² configurations",
+       "Hund's rule and Pauli exclusion principle",
+       "Half-filled and completely filled subshells",
+       "Conservation of electron count"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Write Cr as [Ar]3d⁵4s¹ and Cu as [Ar]3d¹⁰4s¹. Preserve the electron total and explain the exceptions using total-energy stability.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "differ slightly in their energies",
+         "plain_meaning": "दोनों subshells की energies के बीच छोटा अंतर होना",
+         "everyday_image": "लगभग बराबर ऊँचाई की दो सीढ़ियाँ"
+        },
+        {
+         "term": "an electron shifts",
+         "plain_meaning": "दो arrangements की तुलना में 4s का एक electron 3d में गिना जाना",
+         "everyday_image": "कुल लोगों की संख्या बदले बिना एक व्यक्ति का दूसरी बेंच पर बैठना"
+        },
+        {
+         "term": "3d⁵4s¹ and 3d¹⁰4s¹",
+         "plain_meaning": "Cr में पाँच 3d और एक 4s electron; Cu में दस 3d और एक 4s electron",
+         "everyday_image": "पाँच बेंचों पर एक-एक या दो-दो व्यक्ति, पास की बेंच पर एक व्यक्ति"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The ordinary prediction leaves Cr at 3d⁴4s² and Cu at 3d⁹4s².",
+         "basis": "book"
+        },
+        {
+         "step": "Because the 4s–3d energy difference is small, changing occupation can produce the specially stable 3d⁵ or 3d¹⁰ arrangement.",
+         "basis": "book"
+        },
+        {
+         "step": "The lower total-energy configurations are therefore 3d⁵4s¹ for Cr and 3d¹⁰4s¹ for Cu.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Cr: 3d⁴4s² → 3d⁵4s¹; Cu: 3d⁹4s² → 3d¹⁰4s¹, shown as comparisons rather than a timed atomic pathway.",
+       "consequence": "The apparent exceptions reinforce the minimum-total-energy criterion rather than contradicting it.",
+       "visual_verb": "Move one dot from 4s to 3d in each comparison, keep the electron counter fixed, and lower the total-energy bar.",
+       "level_extra": "Explicitly contrast the small promotion cost with the overall stability gain; do not confuse a half-filled subshell with paired occupation of half its orbitals.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0036-b0001",
+     "p0036-b0065",
+     "p0036-b0066"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0036-b0042",
+       "p0036-b0043",
+       "p0036-b0044",
+       "p0036-b0045",
+       "p0036-b0002.2",
+       "p0036-b0059.2"
+      ],
+      "text_says": "Several words are fused, including 'orbitalsandhalf-', 'orbitalshaveextrastability', 'configurations,whichareeitherhalf-filled', 'fillingof6p,then7sandfinally5f' and 'filledorhalffilled.Thevalenceelectronic'.",
+      "image_shows": "These phrases are printed with normal word spacing; the configurations retain their superscripts."
+     },
+     {
+      "block_ids": [
+       "p0036-b0042.2",
+       "p0036-b0043.2"
+      ],
+      "text_says": "2.6.6stabilityofcompletelyfilledand Halffilledsubshells",
+      "image_shows": "2.6.6 Stability of Completely Filled and Half Filled Subshells, a blue heading split over two lines."
+     },
+     {
+      "block_ids": [
+       "p0036-b0045.2"
+      ],
+      "text_says": "theatomofanelementalwayscorrespondsto",
+      "image_shows": "the atom of an element always corresponds to"
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'are known as'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "cause_effect",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '4s'"
+      ],
+      "status": "explained",
+      "type_note": "The statement explains 4s occupation by its lower energy, rather than merely reporting electron counts."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "process",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Consequently'",
+       "'consequently'"
+      ],
+      "status": "explained",
+      "type_note": "The ten-element list describes progressive 3d occupation across the series; its energy cause is retained within that process."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "agree",
+      "type_note": "The electron counts establish a puzzle whose answer is the extra stability of half-filled and completely filled subshells."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "process",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '5s'"
+      ],
+      "status": "explained",
+      "type_note": "These blocks collectively trace successive subshell occupation across periods, rather than isolated numerical facts."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'after'"
+      ],
+      "status": "explained",
+      "type_note": "This records statements about transuranium elements and the experimental source of configuration data; Table 2.6 is only referenced, not displayed."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": "The main point is why electronic structure explains chemical behaviour; the comparisons are examples of that explanatory role."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "agree",
+      "type_note": "The subshell comparison and electron-shift process jointly explain why the actual Cr/Cu configurations differ from the simple prediction."
+     }
+    ],
+    "type_summary": {
+     "agree": 4,
+     "code_silent": 2,
+     "explained": 4
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "96e32c3c43bae2c80cbf2f4d6a165dd1da17650701292c68b2d5e897bfa8f3f6",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 22931,
+    "output_tokens": 1399,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page develops electronic-configuration patterns and explains the Cr/Cu exceptions through minimum total electronic energy. The understanding covers the visible material and connects configuration writing to chemical behaviour.",
+      "key_questions": [
+       "How are core and valence electrons distinguished?",
+       "How does subshell occupation progress across the stated element ranges?",
+       "Why do Cr and Cu favour configurations different from the simple prediction?",
+       "Why must stability be judged using total electronic energy?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the grouping of fragmented blocks into conceptual items.",
+        "reason": "All substantive statements, element lists, configurations and qualifications remain represented and explained."
+       },
+       {
+        "decision": "Accept the table reference as facts rather than a figure.",
+        "reason": "Table 2.6 is referenced but not displayed on this page."
+       },
+       {
+        "decision": "Accept the separately labelled scientific qualifications.",
+        "reason": "They clarify the limits of introductory statements without silently replacing the book's wording."
+       }
+      ],
+      "uncertain": [
+       "The intended destination of the printed Section 2.6.7 reference cannot be established from this page; the understanding appropriately preserves it."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Items identify the configuration or explanatory problem and supply concrete prerequisites."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The sequence develops normal filling, its exceptions, and the total-energy criterion."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical timeline is taught; Dalton's model appears as an explanatory contrast."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The initial Cr/Cu puzzle and later energy explanation form explicit layers using shared examples."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The simple filling prediction is followed by its Cr/Cu shortfall and refinement."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Electron counts, orbital capacities, energy reasoning and exam traps provide adequate textbook-level depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions with reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "Grouping does not remove substantive content; all explicitly listed stable configurations are unpacked."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Statements are developed through meanings, examples, mechanisms and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth fits Class 11 and NEET/JEE preparation without requiring advanced atomic theory."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible teachable text, heading and symbolic configurations are captured; no figure is present."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running page and production matter is classified as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table rows are visible."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No source diagram, labels or arrows require capture."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Configurations and electron counts are accurate; notation and superscripts are explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Answers address why and how, including conservation of electron count and total-energy comparisons."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are standard."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the conceptual groupings; departures from proposed types are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific concepts such as orbital capacity, Hund's rule and noble-gas notation."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are sensible; no unsupported assessment links are asserted."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Native-text spacing and heading discrepancies are reported against the image."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The questionable printed cross-reference is retained and flagged rather than silently corrected."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book explanations and outside qualifications occupy separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teachable items include accessible meanings, everyday images, reasoning, examples and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is chemistry, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items supply why explanations; no topic-video durations are submitted."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798814995.2010868
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 277.1,
+ "navin_verdict": null
+}

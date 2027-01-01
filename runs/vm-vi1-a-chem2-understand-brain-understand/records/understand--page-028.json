@@ -1,0 +1,2389 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-028",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "c0f5b7f78b151a9e13add34eb751d15cf4e9ae2a1d188f6d1f7772226b418910",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-028",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-028",
+   "title": "Page 28 of 45",
+   "pages": [
+    28
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0028-b0002"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0028-b0006"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2, l'; pattern 'n = 2'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0028-b0038"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1925'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0028-b0043",
+     "p0028-b0044"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'similar'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0028-b0055"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0028-b0056"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'on the other hand'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0028-b0057"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'refers to'; 'refers to'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0028-b0066"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0028-b0067"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'thus'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0028-b0010.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are called'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0028-b0037"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2l'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0028-b0039.2",
+     "p0028-b0040.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'l = 0'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0028-b0050"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2l'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0028-b0051.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (weak): 'means'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0028-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0028-b0002",
+    "p0028-b0003",
+    "p0028-b0004",
+    "p0028-b0005",
+    "p0028-b0006",
+    "p0028-b0007",
+    "p0028-b0008",
+    "p0028-b0010",
+    "p0028-b0011",
+    "p0028-b0012",
+    "p0028-b0014",
+    "p0028-b0016",
+    "p0028-b0018",
+    "p0028-b0019",
+    "p0028-b0020",
+    "p0028-b0022",
+    "p0028-b0024",
+    "p0028-b0026",
+    "p0028-b0028",
+    "p0028-b0030",
+    "p0028-b0032",
+    "p0028-b0034",
+    "p0028-b0036",
+    "p0028-b0038",
+    "p0028-b0039",
+    "p0028-b0040",
+    "p0028-b0041",
+    "p0028-b0042",
+    "p0028-b0043",
+    "p0028-b0044",
+    "p0028-b0046",
+    "p0028-b0049",
+    "p0028-b0051",
+    "p0028-b0052",
+    "p0028-b0053",
+    "p0028-b0054",
+    "p0028-b0055",
+    "p0028-b0056",
+    "p0028-b0057",
+    "p0028-b0058",
+    "p0028-b0060",
+    "p0028-b0061",
+    "p0028-b0062",
+    "p0028-b0063",
+    "p0028-b0064",
+    "p0028-b0065",
+    "p0028-b0066",
+    "p0028-b0067",
+    "p0028-b0068",
+    "p0028-b0002.2",
+    "p0028-b0003.2",
+    "p0028-b0005.2",
+    "p0028-b0006.2",
+    "p0028-b0008.2",
+    "p0028-b0009",
+    "p0028-b0010.2",
+    "p0028-b0011.2",
+    "p0028-b0012.3",
+    "p0028-b0013",
+    "p0028-b0014.3",
+    "p0028-b0015",
+    "p0028-b0017.2",
+    "p0028-b0018.2",
+    "p0028-b0019.2",
+    "p0028-b0021",
+    "p0028-b0023",
+    "p0028-b0025",
+    "p0028-b0027",
+    "p0028-b0029",
+    "p0028-b0031",
+    "p0028-b0033",
+    "p0028-b0035",
+    "p0028-b0037",
+    "p0028-b0038.2",
+    "p0028-b0039.2",
+    "p0028-b0040.2",
+    "p0028-b0041.2",
+    "p0028-b0043.2",
+    "p0028-b0045",
+    "p0028-b0046.2",
+    "p0028-b0047",
+    "p0028-b0048",
+    "p0028-b0050",
+    "p0028-b0051.2",
+    "p0028-b0059"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0028-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0028-b0069",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0028-b0070",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 55 9/9/2022 4:28:17 PM",
+   "after": "structure of atom 57"
+  },
+  "source": {
+   "block_ids": [
+    "p0028-b0001",
+    "p0028-b0002",
+    "p0028-b0003",
+    "p0028-b0004",
+    "p0028-b0005",
+    "p0028-b0006",
+    "p0028-b0007",
+    "p0028-b0008",
+    "p0028-b0010",
+    "p0028-b0011",
+    "p0028-b0012",
+    "p0028-b0014",
+    "p0028-b0016",
+    "p0028-b0018",
+    "p0028-b0019",
+    "p0028-b0020",
+    "p0028-b0022",
+    "p0028-b0024",
+    "p0028-b0026",
+    "p0028-b0028",
+    "p0028-b0030",
+    "p0028-b0032",
+    "p0028-b0034",
+    "p0028-b0036",
+    "p0028-b0038",
+    "p0028-b0039",
+    "p0028-b0040",
+    "p0028-b0041",
+    "p0028-b0042",
+    "p0028-b0043",
+    "p0028-b0044",
+    "p0028-b0046",
+    "p0028-b0049",
+    "p0028-b0051",
+    "p0028-b0052",
+    "p0028-b0053",
+    "p0028-b0054",
+    "p0028-b0055",
+    "p0028-b0056",
+    "p0028-b0057",
+    "p0028-b0058",
+    "p0028-b0060",
+    "p0028-b0061",
+    "p0028-b0062",
+    "p0028-b0063",
+    "p0028-b0064",
+    "p0028-b0065",
+    "p0028-b0066",
+    "p0028-b0067",
+    "p0028-b0068",
+    "p0028-b0002.2",
+    "p0028-b0003.2",
+    "p0028-b0005.2",
+    "p0028-b0006.2",
+    "p0028-b0008.2",
+    "p0028-b0009",
+    "p0028-b0010.2",
+    "p0028-b0011.2",
+    "p0028-b0012.3",
+    "p0028-b0013",
+    "p0028-b0014.3",
+    "p0028-b0015",
+    "p0028-b0017.2",
+    "p0028-b0018.2",
+    "p0028-b0019.2",
+    "p0028-b0021",
+    "p0028-b0023",
+    "p0028-b0025",
+    "p0028-b0027",
+    "p0028-b0029",
+    "p0028-b0031",
+    "p0028-b0033",
+    "p0028-b0035",
+    "p0028-b0037",
+    "p0028-b0038.2",
+    "p0028-b0039.2",
+    "p0028-b0040.2",
+    "p0028-b0041.2",
+    "p0028-b0043.2",
+    "p0028-b0045",
+    "p0028-b0046.2",
+    "p0028-b0047",
+    "p0028-b0048",
+    "p0028-b0050",
+    "p0028-b0051.2",
+    "p0028-b0059",
+    "p0028-b0069",
+    "p0028-b0070"
+   ],
+   "page_images": [
+    {
+     "page": 28,
+     "sha256": "654b75994cde82dbdc5afa76958763e5561c239a65a58d465213ada52c0f56e1"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-028\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-028\",\"title\":\"Page 28 of 45\",\"pages\":[28]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0028-b0002\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0028-b0006\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2, l'; pattern 'n = 2'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0028-b0038\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1925'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0028-b0043\",\"p0028-b0044\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'similar'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0028-b0055\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'therefore'; 'therefore'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0028-b0056\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'on the other hand'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0028-b0057\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'refers to'; 'refers to'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0028-b0066\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0028-b0067\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'thus'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0028-b0010.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are called'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0028-b0037\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2l'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0028-b0039.2\",\"p0028-b0040.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'l = 0'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0028-b0050\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2l'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0028-b0051.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (weak): 'means'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0028-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0028-b0002\",\"p0028-b0003\",\"p0028-b0004\",\"p0028-b0005\",\"p0028-b0006\",\"p0028-b0007\",\"p0028-b0008\",\"p0028-b0010\",\"p0028-b0011\",\"p0028-b0012\",\"p0028-b0014\",\"p0028-b0016\",\"p0028-b0018\",\"p0028-b0019\",\"p0028-b0020\",\"p0028-b0022\",\"p0028-b0024\",\"p0028-b0026\",\"p0028-b0028\",\"p0028-b0030\",\"p0028-b0032\",\"p0028-b0034\",\"p0028-b0036\",\"p0028-b0038\",\"p0028-b0039\",\"p0028-b0040\",\"p0028-b0041\",\"p0028-b0042\",\"p0028-b0043\",\"p0028-b0044\",\"p0028-b0046\",\"p0028-b0049\",\"p0028-b0051\",\"p0028-b0052\",\"p0028-b0053\",\"p0028-b0054\",\"p0028-b0055\",\"p0028-b0056\",\"p0028-b0057\",\"p0028-b0058\",\"p0028-b0060\",\"p0028-b0061\",\"p0028-b0062\",\"p0028-b0063\",\"p0028-b0064\",\"p0028-b0065\",\"p0028-b0066\",\"p0028-b0067\",\"p0028-b0068\",\"p0028-b0002.2\",\"p0028-b0003.2\",\"p0028-b0005.2\",\"p0028-b0006.2\",\"p0028-b0008.2\",\"p0028-b0009\",\"p0028-b0010.2\",\"p0028-b0011.2\",\"p0028-b0012.3\",\"p0028-b0013\",\"p0028-b0014.3\",\"p0028-b0015\",\"p0028-b0017.2\",\"p0028-b0018.2\",\"p0028-b0019.2\",\"p0028-b0021\",\"p0028-b0023\",\"p0028-b0025\",\"p0028-b0027\",\"p0028-b0029\",\"p0028-b0031\",\"p0028-b0033\",\"p0028-b0035\",\"p0028-b0037\",\"p0028-b0038.2\",\"p0028-b0039.2\",\"p0028-b0040.2\",\"p0028-b0041.2\",\"p0028-b0043.2\",\"p0028-b0045\",\"p0028-b0046.2\",\"p0028-b0047\",\"p0028-b0048\",\"p0028-b0050\",\"p0028-b0051.2\",\"p0028-b0059\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0028-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0028-b0069\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0028-b0070\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 55 9/9/2022 4:28:17 PM\",\"after\":\"structure of atom 57\"},\"source\":{\"block_ids\":[\"p0028-b0001\",\"p0028-b0002\",\"p0028-b0003\",\"p0028-b0004\",\"p0028-b0005\",\"p0028-b0006\",\"p0028-b0007\",\"p0028-b0008\",\"p0028-b0010\",\"p0028-b0011\",\"p0028-b0012\",\"p0028-b0014\",\"p0028-b0016\",\"p0028-b0018\",\"p0028-b0019\",\"p0028-b0020\",\"p0028-b0022\",\"p0028-b0024\",\"p0028-b0026\",\"p0028-b0028\",\"p0028-b0030\",\"p0028-b0032\",\"p0028-b0034\",\"p0028-b0036\",\"p0028-b0038\",\"p0028-b0039\",\"p0028-b0040\",\"p0028-b0041\",\"p0028-b0042\",\"p0028-b0043\",\"p0028-b0044\",\"p0028-b0046\",\"p0028-b0049\",\"p0028-b0051\",\"p0028-b0052\",\"p0028-b0053\",\"p0028-b0054\",\"p0028-b0055\",\"p0028-b0056\",\"p0028-b0057\",\"p0028-b0058\",\"p0028-b0060\",\"p0028-b0061\",\"p0028-b0062\",\"p0028-b0063\",\"p0028-b0064\",\"p0028-b0065\",\"p0028-b0066\",\"p0028-b0067\",\"p0028-b0068\",\"p0028-b0002.2\",\"p0028-b0003.2\",\"p0028-b0005.2\",\"p0028-b0006.2\",\"p0028-b0008.2\",\"p0028-b0009\",\"p0028-b0010.2\",\"p0028-b0011.2\",\"p0028-b0012.3\",\"p0028-b0013\",\"p0028-b0014.3\",\"p0028-b0015\",\"p0028-b0017.2\",\"p0028-b0018.2\",\"p0028-b0019.2\",\"p0028-b0021\",\"p0028-b0023\",\"p0028-b0025\",\"p0028-b0027\",\"p0028-b0029\",\"p0028-b0031\",\"p0028-b0033\",\"p0028-b0035\",\"p0028-b0037\",\"p0028-b0038.2\",\"p0028-b0039.2\",\"p0028-b0040.2\",\"p0028-b0041.2\",\"p0028-b0043.2\",\"p0028-b0045\",\"p0028-b0046.2\",\"p0028-b0047\",\"p0028-b0048\",\"p0028-b0050\",\"p0028-b0051.2\",\"p0028-b0059\",\"p0028-b0069\",\"p0028-b0070\"],\"page_images\":[{\"page\":28,\"sha256\":\"654b75994cde82dbdc5afa76958763e5561c239a65a58d465213ada52c0f56e1\"}]}}\n\nNative text blocks of this page (id | text):\np0028-b0001 | (running) 56 chemistry\np0028-b0002 | Each orbital in an atom, therefore, is\np0028-b0003 | defined by a set of values for n, l and m. An\np0028-b0004 | l\np0028-b0005 | orbital described by the quantum numbers\np0028-b0006 | n = 2, l = 1, m = 0 is an orbital in the p sub-\np0028-b0007 | l\np0028-b0008 | shell of the second shell. The following chart\np0028-b0010 | gives the relation between the subshell and\np0028-b0011 | the number of orbitals associated with it.\np0028-b0012 | (table) Value of l | 0 | 1 | 2 | 3 | 4 | 5\np0028-b0014 | (table) Subshell notation | s | p | d | f | g | h\np0028-b0016 | (table) number of orbitals | 1 | 3 | 5 | 7 | 9 | 11/tum\np0028-b0018 | Electron spin ‘s’ : The three quan\np0028-b0019 | numbers labelling an atomic orbital can be\np0028-b0020 | used equally well to define its energy, shape\np0028-b0022 | and orientation. But all these quantum\np0028-b0024 | numbers are not enough to explain the line\np0028-b0026 | spectra observed in the case of multi-electron\np0028-b0028 | atoms, that is, some of the lines actually occur\np0028-b0030 | in doublets (two lines closely spaced), triplets\np0028-b0032 | (three lines, closely spaced) etc. This suggests\np0028-b0034 | the presence of a few more energy levels than\np0028-b0036 | predicted by the three quantum numbers.\np0028-b0038 | In 1925, George Uhlenbeck and Samuel\np0028-b0039 | Goudsmit proposed the presence of the fourth\np0028-b0040 | quantum number known as the electron\np0028-b0041 | spin quantum number (m ). An electron\np0028-b0042 | s\np0028-b0043 | spins around its own axis, much in a similar\np0028-b0044 | way as earth spins around its own axis while\np0028-b0046 | revolving around the sun. In other words,\np0028-b0049 | an electron has, besides charge and mass,\np0028-b0051 | intrinsic spin angular quantum number. Spin\np0028-b0052 | (table) orbit, orbital and its importance\np0028-b0053 | Orbit and orbital are not synonymous. An orbit, as proposed by Bohr, is a circular path around the\np0028-b0054 | nucleus in which an electron moves. A precise description of this path of the electron is impossible\np0028-b0055 | according to Heisenberg uncertainty principle. Bohr orbits, therefore, have no real meaning and\np0028-b0056 | their existence can never be demonstrated experimentally. An atomic orbital, on the other hand,\np0028-b0057 | is a quantum mechanical concept and refers to the one electron wave function ψ in an atom. It is\np0028-b0058 | characterized by three quantum numbers (n, l and m) and its value depends upon the coordinates\np0028-b0060 | of the electron. ψ has, by itself, no physical meaning. It is the square of the wave function i.e., |ψ|²\np0028-b0061 | which has a physical meaning. |ψ|² at any point in an atom gives the value of probability density\np0028-b0062 | at that point. Probability density (|ψ|²) is the probability per unit volume and the product of |ψ|²\np0028-b0063 | and a small volume (called a volume element) yields the probability of finding the electron in that\np0028-b0064 | volume (the reason for specifying a small volume element is that |ψ|² varies from one region to\np0028-b0065 | another in space but its value can be assumed to be constant within a small volume element).\np0028-b0066 | The total probability of finding the electron in a given volume can then be calculated by the sum\np0028-b0067 | of all the products of |ψ|² and the corresponding volume elements. It is thus possible to get the\np0028-b0068 | (table) probable distribution of an electron in an orbital.\np0028-b0002.2 | angular momentum of the electron — a vector\np0028-b0003.2 | quantity, can have two orientations relative to\np0028-b0005.2 | the chosen axis. These two orientations are\np0028-b0006.2 | distinguished by the spin quantum numbers\np0028-b0008.2 | m which can take the values of +½ or –½.\np0028-b0009 | s\np0028-b0010.2 | These are called the two spin states of the\np0028-b0011.2 | electron and are normally represented by\np0028-b0012.3 | two arrows, ↑ (spin up) and ↓ (spin down). Two\np0028-b0013 | electrons that have different m values (one +½\np0028-b0014.3 | s\np0028-b0015 | and the other –½) are said to have opposite\np0028-b0017.2 | spins. An orbital cannot hold more than two\np0028-b0018.2 | electrons and these two electrons should have\np0028-b0019.2 | opposite spins.\np0028-b0021 | To sum up, the four quantum numbers\np0028-b0023 | provide the following information :\np0028-b0025 | i) n defines the shell, determines the size\np0028-b0027 | of the orbital and also to a large extent\np0028-b0029 | the energy of the orbital.\np0028-b0031 | ii) There are n subshells in the nth shell. l\np0028-b0033 | identifies the subshell and determines\np0028-b0035 | the shape of the orbital (see section\np0028-b0037 | 2.6.2). There are (2l+1) orbitals of each\np0028-b0038.2 | type in a subshell, that is, one s orbital\np0028-b0039.2 | (l = 0), three p orbitals (l = 1) and five\np0028-b0040.2 | d orbitals (l = 2) per subshell. To some\np0028-b0041.2 | extent l also determines the energy of\np0028-b0043.2 | the orbital in a multi-electron atom.\np0028-b0045 | iii) m designates the orientation of the\np0028-b0046.2 | l\np0028-b0047 | orbital. For a given value of l, m has\np0028-b0048 | l\np0028-b0050 | (2l+1) values, the same as the number\np0028-b0051.2 | of orbitals per subshell. It means that\np0028-b0059 | (table) l\np0028-b0069 | (running) Reprint 2026-27\np0028-b0070 | (running) Unit 2.indd 56 9/9/2022 4:28:17 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "7d81d82d60b408c38b0f0aea896e3054baf7e920c717decd8db6ec62028a4247",
+    "base64_chars": 806112
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798813611.0763764,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "84ed2dc3736ae28f05d8fe3d99154af5956bc3892b524cae215585f4a7f00ff0",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18760,
+    "output_tokens": 12542,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page completes the orbital labels, introduces electron spin, summarises quantum numbers, and distinguishes an orbital wave function from an orbit and from probability density.",
+    "key_questions": [
+     "How do n, l and m_l identify an orbital?",
+     "Why is an additional electron quantum number needed?",
+     "How do spin states constrain orbital occupancy?",
+     "How does a wave function give a probability distribution without defining a path?"
+    ],
+    "decisions": [
+     {
+      "decision": "Reassembled split subscripts and column-spanning paragraphs using the image.",
+      "reason": "The native text separates m_l and m_s and interrupts the spin paragraph with the bottom box."
+     },
+     {
+      "decision": "Explicitly qualified the spinning-Earth analogy in an outside explanation.",
+      "reason": "Intrinsic electron spin is not literal rotation of a small classical sphere."
+     },
+     {
+      "decision": "Separated probability density, small-volume probability and total probability.",
+      "reason": "Their distinction is a central examination misconception."
+     }
+    ],
+    "uncertain": [
+     "The sentence beginning 'It means that' continues on the next page; its missing conclusion is not reconstructed."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page completes the orbital labels, introduces electron spin, summarises quantum numbers, and distinguishes an orbital wave function from an orbit and from probability density.",
+     "key_questions": [
+      "How do n, l and m_l identify an orbital?",
+      "Why is an additional electron quantum number needed?",
+      "How do spin states constrain orbital occupancy?",
+      "How does a wave function give a probability distribution without defining a path?"
+     ],
+     "decisions": [
+      {
+       "decision": "Reassembled split subscripts and column-spanning paragraphs using the image.",
+       "reason": "The native text separates m_l and m_s and interrupts the spin paragraph with the bottom box."
+      },
+      {
+       "decision": "Explicitly qualified the spinning-Earth analogy in an outside explanation.",
+       "reason": "Intrinsic electron spin is not literal rotation of a small classical sphere."
+      },
+      {
+       "decision": "Separated probability density, small-volume probability and total probability.",
+       "reason": "Their distinction is a central examination misconception."
+      }
+     ],
+     "uncertain": [
+      "The sentence beginning 'It means that' continues on the next page; its missing conclusion is not reconstructed."
+     ]
+    },
+    "page_summary": "An orbital is specified by n, l and m_l, with 2l+1 orbitals per subshell. Spin introduces m_s = ±½ and permits at most two oppositely spinning electrons in one orbital. An orbital is a wave function, not a trajectory; |ψ|² is probability density, which must be multiplied by volume and summed to obtain probability.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0002",
+       "p0028-b0003",
+       "p0028-b0004",
+       "p0028-b0005",
+       "p0028-b0006",
+       "p0028-b0007",
+       "p0028-b0008",
+       "p0028-b0010",
+       "p0028-b0011"
+      ],
+      "where_on_page": "upper left, above table",
+      "content": "Each orbital in an atom, therefore, is defined by a set of values for n, l and m_l. An orbital described by the quantum numbers n = 2, l = 1, m_l = 0 is an orbital in the p subshell of the second shell. The following chart gives the relation between the subshell and the number of orbitals associated with it.",
+      "content_type": "definition",
+      "type_note": "The passage identifies an orbital by its labels and illustrates that definition; 'therefore' does not make it a causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What labels specify an atomic orbital?",
+        "answer": "The set n, l and m_l specifies the orbital: shell, subshell and orientation respectively.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which example demonstrates the labelling scheme?",
+        "answer": "n = 2 places the orbital in the second shell, l = 1 makes it a p orbital, and m_l = 0 selects an orbital within that subshell.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "Why is a shell and subshell label not sufficient?",
+        "answer": "A p subshell contains three orbitals; a further label m_l distinguishes their orientations. All three labels are dimensionless quantum numbers.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "shell and subshell",
+       "meaning of n, l and m_l"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Identify an orbital from a quantum-number set; do not confuse an orbital with an electron.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quantum numbers",
+         "plain_meaning": "electron की state या orbital पहचानने वाले तय labels",
+         "everyday_image": "घर का पता: मंज़िल, कमरा और कमरे की पहचान"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A shell contains different subshells and orbitals, so one label does not specify an orbital.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use n, l and m_l together to identify it.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "n = 2, l = 1, m_l = 0: one 2p orbital.",
+       "consequence": "The next table counts how many orbitals each subshell offers.",
+       "visual_verb": "narrow shell to subshell to one orbital",
+       "level_extra": "m_s is not required to specify an orbital; it labels the electron's spin state.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "table",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [],
+      "where_on_page": "upper-left table",
+      "content": "Relation between value of l, subshell notation and number of orbitals. Six columns correspond to l = 0, 1, 2, 3, 4, 5; the three rows are transcribed below.",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Subshell notation and orbital counts.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "table_row",
+      "parent_item_id": "i2",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0012"
+      ],
+      "where_on_page": "table, row 1",
+      "content": "Value of l | Column 1: 0 | Column 2: 1 | Column 3: 2 | Column 4: 3 | Column 5: 4 | Column 6: 5",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which l values head the table?",
+        "answer": "The six successive values are 0 through 5, each identifying a different subshell type.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does l differ from n?",
+        "answer": "n identifies the shell; l identifies a subshell and its orbital shape.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are allowed l values restricted within a shell?",
+        "answer": "For a given n, l runs from 0 to n−1. The table does not mean every shell contains all six listed subshell types.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "principal quantum number n"
+      ],
+      "exam_importance": "high",
+      "exam_note": "l starts at zero, not one.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Value of l",
+         "plain_meaning": "subshell का type बताने वाला number",
+         "everyday_image": "अलग डिब्बों पर लगे अलग number"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A shell needs labels for its different subshell types.",
+         "basis": "standard"
+        },
+        {
+         "step": "The table organises these types by l = 0 through 5.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The n = 2 shell allows l = 0 and 1.",
+       "consequence": "Each l column can be matched to a letter and an orbital count.",
+       "visual_verb": "align number columns",
+       "level_extra": "All quantum-number labels here have no physical unit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "table_row",
+      "parent_item_id": "i2",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0014"
+      ],
+      "where_on_page": "table, row 2",
+      "content": "Subshell notation | l = 0: s | l = 1: p | l = 2: d | l = 3: f | l = 4: g | l = 5: h",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which letters correspond to l = 0 through 5?",
+        "answer": "The correspondence is 0→s, 1→p, 2→d, 3→f, 4→g and 5→h.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What distinguishes p from d in this table?",
+        "answer": "p denotes l = 1 whereas d denotes l = 2; they are different subshell types.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do we decode a label such as 2p?",
+        "answer": "The leading 2 supplies n and p supplies l = 1; the notation has not yet selected a particular m_l.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "subshell label l"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Translate between s, p, d, f and numerical l.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Subshell notation",
+         "plain_meaning": "subshell के लिए इस्तेमाल होने वाला छोटा letter-name",
+         "everyday_image": "डिब्बे के number के साथ उसका छोटा नाम"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Subshells need readable names as well as numerical labels.",
+         "basis": "standard"
+        },
+        {
+         "step": "Pair each l with the corresponding letter in the same column.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "l = 3 means f, not the third shell.",
+       "consequence": "The letter identifies a type, not the number of electrons.",
+       "visual_verb": "match numbers to letters",
+       "level_extra": "Do not confuse shell number with subshell type.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "table_row",
+      "parent_item_id": "i2",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0016"
+      ],
+      "where_on_page": "table, row 3",
+      "content": "number of orbitals | l = 0, s: 1 | l = 1, p: 3 | l = 2, d: 5 | l = 3, f: 7 | l = 4, g: 9 | l = 5, h: 11",
+      "content_type": "facts_numbers",
+      "type_note": "This row gives numerical counts rather than names of classes.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How many orbitals occur in each listed subshell?",
+        "answer": "s, p, d, f, g and h have 1, 3, 5, 7, 9 and 11 orbitals respectively.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What rule on the page supports these counts?",
+        "answer": "The later summary states that a subshell contains 2l+1 orbitals, reproducing every entry.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "Why does the count equal 2l+1?",
+        "answer": "m_l takes integer values from −l through 0 to +l: l negative values, one zero and l positive values.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "l-to-letter mapping",
+       "counting integers including zero"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Orbital counts are not electron capacities.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "number of orbitals",
+         "plain_meaning": "एक subshell में अलग orbital कितने हैं",
+         "everyday_image": "एक कतार में सीटें गिनना, बैठे लोग नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Knowing a subshell type still leaves several orbital orientations.",
+         "basis": "book"
+        },
+        {
+         "step": "Count the 2l+1 possible m_l labels to count its orbitals.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "For f, l = 3 gives 2×3+1 = 7 orbitals.",
+       "consequence": "With two electrons per orbital, capacity is twice this count.",
+       "visual_verb": "count orbital boxes",
+       "level_extra": "Derived electron capacities: 2, 6, 10, 14, 18, 22; distinguish these from the printed orbital counts.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0018",
+       "p0028-b0019",
+       "p0028-b0020",
+       "p0028-b0022",
+       "p0028-b0024",
+       "p0028-b0026",
+       "p0028-b0028",
+       "p0028-b0030",
+       "p0028-b0032",
+       "p0028-b0034",
+       "p0028-b0036"
+      ],
+      "where_on_page": "left, immediately below table",
+      "content": "Electron spin ‘s’ : The three quantum numbers labelling an atomic orbital can be used equally well to define its energy, shape and orientation. But all these quantum numbers are not enough to explain the line spectra observed in the case of multi-electron atoms, that is, some of the lines actually occur in doublets (two lines closely spaced), triplets (three lines, closely spaced) etc. This suggests the presence of a few more energy levels than predicted by the three quantum numbers.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "What problem motivates introducing spin?",
+        "answer": "Some multi-electron spectral lines occur in closely spaced groups that the three orbital quantum numbers do not adequately explain.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do doublets and triplets suggest additional levels?",
+        "answer": "The grouped spectral lines suggest more closely spaced energy levels than the three-number description predicts.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can a spectrum reveal differences between energy levels?",
+        "answer": "A transition exchanges a photon whose energy matches the level separation, hν = |ΔE|. Nearby transition energies can therefore give nearby spectral lines; this does not imply that every triplet is simply three spin orientations.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "line spectra",
+       "energy-level transitions",
+       "three orbital quantum numbers"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Understand the observational need for spin, without treating all spectral multiplicity as a direct count of spin states.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "doublets",
+         "plain_meaning": "बहुत पास दिखने वाली दो spectral lines",
+         "everyday_image": "दूर से एक दिखती दो पास-पास लकीरें"
+        },
+        {
+         "term": "triplets",
+         "plain_meaning": "बहुत पास दिखने वाली तीन spectral lines",
+         "everyday_image": "एक छोटे समूह में तीन पतली लकीरें"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The three labels describe orbitals, but observed spectral lines include closely spaced groups.",
+         "basis": "book"
+        },
+        {
+         "step": "These groups indicate additional energy-level detail requiring a richer description.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Line spectra of multi-electron atoms.",
+       "consequence": "The next paragraph introduces a fourth quantum number.",
+       "visual_verb": "resolve one apparent line into close lines",
+       "level_extra": "In hν = |ΔE|, h is Planck's constant (J s), ν is frequency (s⁻¹), and ΔE is an energy difference (J).",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0038",
+       "p0028-b0039",
+       "p0028-b0040",
+       "p0028-b0041",
+       "p0028-b0042"
+      ],
+      "where_on_page": "lower left, start of spin proposal paragraph",
+      "content": "In 1925, George Uhlenbeck and Samuel Goudsmit proposed the presence of the fourth quantum number known as the electron spin quantum number (m_s).",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When and by whom was the fourth quantum number proposed?",
+        "answer": "George Uhlenbeck and Samuel Goudsmit proposed it in 1925.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does this proposal enter here?",
+        "answer": "It follows the failure of three orbital quantum numbers to explain all the observed spectral detail in multi-electron atoms.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the fourth label extend the orbital description?",
+        "answer": "m_s adds an electron spin-state label without replacing the n, l and m_l labels of the orbital.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "spectral-line grouping",
+       "orbital quantum numbers"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Know the attribution; the meaning and values of m_s matter more.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electron spin quantum number",
+         "plain_meaning": "electron की spin state पहचानने वाला label m_s",
+         "everyday_image": "एक ही सीट पर बैठने वाले के पास एक और पहचान-tag"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Three orbital labels leave observed spectral detail unexplained.",
+         "basis": "book"
+        },
+        {
+         "step": "In 1925 an additional electron label was proposed.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Uhlenbeck and Goudsmit, 1925.",
+       "consequence": "Its two allowed values are introduced next.",
+       "visual_verb": "add a fourth label on a timeline",
+       "level_extra": "Separate the three orbital labels from four electron labels.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0043",
+       "p0028-b0044",
+       "p0028-b0046",
+       "p0028-b0049",
+       "p0028-b0051",
+       "p0028-b0002.2",
+       "p0028-b0003.2",
+       "p0028-b0005.2",
+       "p0028-b0006.2",
+       "p0028-b0008.2",
+       "p0028-b0009",
+       "p0028-b0010.2",
+       "p0028-b0011.2",
+       "p0028-b0012.3"
+      ],
+      "where_on_page": "lower-left paragraph continuing at top right",
+      "content": "An electron spins around its own axis, much in a similar way as earth spins around its own axis while revolving around the sun. In other words, an electron has, besides charge and mass, intrinsic spin angular quantum number. Spin angular momentum of the electron — a vector quantity, can have two orientations relative to the chosen axis. These two orientations are distinguished by the spin quantum numbers m_s which can take the values of +½ or –½. These are called the two spin states of the electron and are normally represented by two arrows, ↑ (spin up) and ↓ (spin down).",
+      "content_type": "definition",
+      "type_note": "The Earth comparison supports the definition of intrinsic spin and its two states; it is not the passage's main classification.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the two electron spin states?",
+        "answer": "Relative to a chosen axis, m_s is +½ or −½; these states are represented by ↑ and ↓.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What property is being described by those arrows?",
+        "answer": "The page identifies spin angular momentum as a vector with two possible orientations relative to the chosen axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "What does the Earth analogy compare?",
+        "answer": "It compares spinning about one's own axis with Earth's rotation while Earth also revolves around the Sun.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Where does the Earth analogy fail?",
+        "answer": "Electron spin is intrinsic quantum angular momentum, not literal rotation of a tiny material ball. The phrase 'intrinsic spin angular quantum number' should not be mistaken for the physical vector itself.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How do s and m_s differ?",
+        "answer": "For an electron, s = ½ is fixed. m_s = ±½ labels the component along a chosen axis, S_z = m_sℏ. m_s is dimensionless; S_z has angular-momentum units J s, with ℏ = h/(2π).",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector and chosen axis",
+       "angular momentum",
+       "orbital versus electron"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Two spin projections, not two values of the electron's fixed s; arrows are not orbital trajectories.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "intrinsic",
+         "plain_meaning": "electron की अपनी बुनियादी property, बाहर से घुमाने पर मिली चीज़ नहीं",
+         "everyday_image": "पहचान का अपना स्थायी हिस्सा"
+        },
+        {
+         "term": "spin up",
+         "plain_meaning": "चुनी हुई axis के लिए m_s = +½ वाली state",
+         "everyday_image": "ऊपर वाला arrow एक label की तरह"
+        },
+        {
+         "term": "spin down",
+         "plain_meaning": "उसी axis के लिए m_s = −½ वाली state",
+         "everyday_image": "नीचे वाला arrow, रास्ता दिखाने वाला तीर नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An orbital description does not include the electron's intrinsic spin.",
+         "basis": "standard"
+        },
+        {
+         "step": "Relative to a chosen axis, electron spin has two states, labelled m_s = ±½.",
+         "basis": "book"
+        },
+        {
+         "step": "Represent these states with arrows without interpreting them as literal rotation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "↑ and ↓ shown relative to the same chosen axis.",
+       "consequence": "Two electrons in one orbital can be distinguished by opposite m_s.",
+       "visual_verb": "label two projections beside a fixed axis",
+       "level_extra": "Name the classical-spin misconception explicitly; do not animate an electron as a spinning planet.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0013",
+       "p0028-b0014.3",
+       "p0028-b0015",
+       "p0028-b0017.2",
+       "p0028-b0018.2",
+       "p0028-b0019.2"
+      ],
+      "where_on_page": "upper right, end of spin paragraph",
+      "content": "Two electrons that have different m_s values (one +½ and the other –½) are said to have opposite spins. An orbital cannot hold more than two electrons and these two electrons should have opposite spins.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the occupancy limit for an orbital?",
+        "answer": "At most two electrons can occupy it, and if two are present their m_s values must be opposite.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What notation expresses opposite spins?",
+        "answer": "One electron has m_s = +½ and the other −½, represented together as ↑↓.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a third electron excluded from the same orbital?",
+        "answer": "The Pauli exclusion principle forbids two electrons in an atom from sharing all four quantum numbers. The orbital fixes n, l and m_l, leaving only the two distinct m_s values.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How should orbital boxes be checked?",
+        "answer": "A box with ↑↓ is allowed; ↑↑ in one box and any three-electron box violate this condition. A singly occupied orbital is also possible.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "three orbital labels",
+       "m_s = ±½"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Pauli exclusion application; distinguish maximum occupancy from actual occupancy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "opposite spins",
+         "plain_meaning": "एक electron का m_s +½ और दूसरे का −½",
+         "everyday_image": "एक ही box में उलटी दिशा के दो arrow-label"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electrons in the same orbital already share three orbital labels.",
+         "basis": "standard"
+        },
+        {
+         "step": "Pauli exclusion requires different fourth labels.",
+         "basis": "standard"
+        },
+        {
+         "step": "Only two m_s values exist, so one orbital holds at most two electrons with opposite spins.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "One orbital box: ↑↓, not ↑↑.",
+       "consequence": "Subshell electron capacity is 2(2l+1).",
+       "visual_verb": "fill a box with opposite arrows and reject a third",
+       "level_extra": "Opposite spins alone do not mean that electrons must occupy the same orbital.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0021",
+       "p0028-b0023"
+      ],
+      "where_on_page": "right column, before numbered summary",
+      "content": "To sum up, the four quantum numbers provide the following information :",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     },
+     {
+      "item_id": "i11",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0025",
+       "p0028-b0027",
+       "p0028-b0029"
+      ],
+      "where_on_page": "right column, point i",
+      "content": "i) n defines the shell, determines the size of the orbital and also to a large extent the energy of the orbital.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What information does n supply?",
+        "answer": "It identifies the shell and controls orbital size and, to a large extent, orbital energy.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What qualification does the book attach to the energy statement?",
+        "answer": "It says 'to a large extent', rather than claiming that n alone determines energy in every atom.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should energy not be assigned from n alone in multi-electron atoms?",
+        "answer": "Electron shielding and penetration make subshell identity relevant as well; orbital energies can depend on l.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "shells",
+       "orbital energy and size"
+      ],
+      "exam_importance": "high",
+      "exam_note": "n mainly sets size and energy; avoid the n-only energy claim for multi-electron atoms.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "shell",
+         "plain_meaning": "एक ही n वाले orbitals का समूह",
+         "everyday_image": "एक ही मंज़िल के अलग कमरे"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Several orbitals must be grouped by their main shell label.",
+         "basis": "standard"
+        },
+        {
+         "step": "n supplies this label and determines size and much of the energy information.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "n = 2 denotes the second shell.",
+       "consequence": "l supplies finer information within that shell.",
+       "visual_verb": "group orbitals under n",
+       "level_extra": "n is dimensionless; orbital size is a spatial extent, not a circular path radius.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0031",
+       "p0028-b0033",
+       "p0028-b0035",
+       "p0028-b0037",
+       "p0028-b0038.2",
+       "p0028-b0039.2",
+       "p0028-b0040.2",
+       "p0028-b0041.2",
+       "p0028-b0043.2"
+      ],
+      "where_on_page": "right column, point ii",
+      "content": "ii) There are n subshells in the nᵗʰ shell. l identifies the subshell and determines the shape of the orbital (see section 2.6.2). There are (2l+1) orbitals of each type in a subshell, that is, one s orbital (l = 0), three p orbitals (l = 1) and five d orbitals (l = 2) per subshell. To some extent l also determines the energy of the orbital in a multi-electron atom.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does l tell us, and how many subshells belong to shell n?",
+        "answer": "l identifies the subshell and orbital shape, and contributes to orbital energy in multi-electron atoms. The nᵗʰ shell contains n subshells.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which examples verify the orbital-count formula?",
+        "answer": "2l+1 gives one orbital for s at l = 0, three for p at l = 1 and five for d at l = 2.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the subshell and total orbital counts be distinguished?",
+        "answer": "For n = 3 the allowed l values are 0, 1, 2: three subshells. Their orbital counts are 1+3+5 = 9, so three subshells does not mean three orbitals.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "n and l",
+       "subshell versus orbital",
+       "2l+1"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Differentiate n subshells from n² orbitals in a shell; the latter is a derived extension.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "shape of the orbital",
+         "plain_meaning": "electron की probability फैलने का spatial pattern",
+         "everyday_image": "धुंध का फैलाव, ठोस डिब्बे की दीवार नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A shell label does not distinguish its orbital shapes.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use l to select a subshell, then count 2l+1 orbitals within it.",
+         "basis": "book"
+        },
+        {
+         "step": "Keep subshell count separate from orbital count when calculating shell contents.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Third shell: 3s, 3p, 3d; 1+3+5 = 9 orbitals.",
+       "consequence": "n and l together describe shell and shape, while m_l distinguishes orientation.",
+       "visual_verb": "branch shell into subshells and count boxes",
+       "level_extra": "For NEET/JEE, derive n² orbitals and 2n² maximum electrons rather than confusing the three counts.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0045",
+       "p0028-b0046.2",
+       "p0028-b0047",
+       "p0028-b0048",
+       "p0028-b0050",
+       "p0028-b0051.2"
+      ],
+      "where_on_page": "right column, point iii, above box",
+      "content": "iii) m_l designates the orientation of the orbital. For a given value of l, m_l has (2l+1) values, the same as the number of orbitals per subshell. It means that",
+      "content_type": "facts_numbers",
+      "type_note": "The complete visible claim gives orientation and the numerical count of m_l values; the final phrase is an unfinished continuation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What information does m_l give?",
+        "answer": "It designates orbital orientation, with 2l+1 possible values for a given l.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What count links m_l to orbitals?",
+        "answer": "The page equates the number of allowed m_l values with the number of orbitals in the subshell.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the counting work for a d subshell?",
+        "answer": "For l = 2, m_l = −2, −1, 0, +1, +2: five values and hence five orbitals. m_l is dimensionless.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "l",
+       "orientation relative to axes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "m_l = 0 is allowed; negative labels do not mean negative orbital counts.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "orientation",
+         "plain_meaning": "चुनी हुई axes के मुकाबले orbital की दिशा की पहचान",
+         "everyday_image": "एक जैसा सामान अलग दिशा में रखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "One subshell may contain several orbitals of the same type.",
+         "basis": "book"
+        },
+        {
+         "step": "m_l distinguishes their orientations and supplies 2l+1 labels.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "p subshell: m_l = −1, 0, +1.",
+       "consequence": "Completes the three-number orbital description; the printed sentence continues beyond this page.",
+       "visual_verb": "enumerate orientations on an axis",
+       "level_extra": "Do not assert a simple one-to-one identification of each m_l value with p_x, p_y and p_z.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0052"
+      ],
+      "where_on_page": "green bottom box, heading",
+      "content": "Orbit, orbital and its importance",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i15",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0053",
+       "p0028-b0054",
+       "p0028-b0055",
+       "p0028-b0056",
+       "p0028-b0057",
+       "p0028-b0058",
+       "p0028-b0059"
+      ],
+      "where_on_page": "green box, opening portion",
+      "content": "Orbit and orbital are not synonymous. An orbit, as proposed by Bohr, is a circular path around the nucleus in which an electron moves. A precise description of this path of the electron is impossible according to Heisenberg uncertainty principle. Bohr orbits, therefore, have no real meaning and their existence can never be demonstrated experimentally. An atomic orbital, on the other hand, is a quantum mechanical concept and refers to the one electron wave function ψ in an atom. It is characterized by three quantum numbers (n, l and m_l) and its value depends upon the coordinates of the electron.",
+      "content_type": "comparison",
+      "type_note": "The box contrasts orbit with orbital; the uncertainty argument and wave-function definition are explained within that comparison.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What does each term describe?",
+        "answer": "An orbit is Bohr's circular electron path around a nucleus. An orbital is a one-electron wave function ψ, labelled by n, l and m_l and dependent on electron coordinates.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the decisive difference between them?",
+        "answer": "An orbit assigns a trajectory; an orbital is a quantum-mechanical description rather than a prescribed path.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the box reject a precise electron path?",
+        "answer": "It invokes the Heisenberg uncertainty principle and states that Bohr orbits cannot be experimentally demonstrated as precise paths.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How does uncertainty undermine the classical path picture?",
+        "answer": "A precise trajectory requires simultaneously exact position and momentum. The relation ΔxΔp_x ≥ ℏ/2 prevents that combination; this is a quantum limitation, not merely poor experimental instruments.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does coordinate dependence mean?",
+        "answer": "ψ(x,y,z) assigns a wave-function value to each position. For a normalised spatial wave function in SI units, ψ has units m⁻³ᐟ²; the three quantum numbers label which function is being used.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bohr model",
+       "position and momentum",
+       "Heisenberg uncertainty principle",
+       "spatial coordinates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "An orbital is not a fixed electron path or a hard-walled container.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "orbit",
+         "plain_meaning": "Bohr model में electron का तय गोल रास्ता",
+         "everyday_image": "गोल दौड़-track; यह model की तस्वीर है"
+        },
+        {
+         "term": "orbital",
+         "plain_meaning": "एक electron को describe करने वाली wave function ψ",
+         "everyday_image": "रास्ते की लकीर की जगह जगह-जगह बदलने वाला mathematical map"
+        },
+        {
+         "term": "coordinates",
+         "plain_meaning": "किस जगह की बात है, यह बताने वाले x, y, z",
+         "everyday_image": "कमरे में किसी बिंदु का पूरा पता"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A precise path would require precise position and momentum together.",
+         "basis": "standard"
+        },
+        {
+         "step": "Uncertainty rules out this classical description.",
+         "basis": "book"
+        },
+        {
+         "step": "Quantum mechanics instead uses the orbital wave function, whose values depend on position.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Contrast a circular Bohr path with ψ(x,y,z) for a labelled atomic orbital.",
+       "consequence": "To extract a measurable positional prediction, use |ψ|² rather than ψ alone.",
+       "visual_verb": "replace trajectory line with a spatial function map",
+       "level_extra": "In ΔxΔp_x ≥ ℏ/2, Δx is position uncertainty (m), Δp_x momentum uncertainty (kg m s⁻¹), and ℏ has units J s.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0060",
+       "p0028-b0061",
+       "p0028-b0062",
+       "p0028-b0063",
+       "p0028-b0064",
+       "p0028-b0065"
+      ],
+      "where_on_page": "green box, middle portion",
+      "content": "of the electron. ψ has, by itself, no physical meaning. It is the square of the wave function i.e., |ψ|² which has a physical meaning. |ψ|² at any point in an atom gives the value of probability density at that point. Probability density (|ψ|²) is the probability per unit volume and the product of |ψ|² and a small volume (called a volume element) yields the probability of finding the electron in that volume (the reason for specifying a small volume element is that |ψ|² varies from one region to another in space but its value can be assumed to be constant within a small volume element).",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does |ψ|² mean physically?",
+        "answer": "It is probability density: probability per unit volume at a position. ψ alone has no direct physical meaning in the sense stated by the book.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What operation turns density into probability?",
+        "answer": "The page multiplies |ψ|² by a small volume element to give the probability of finding the electron within that volume.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the volume element be small?",
+        "answer": "The density varies across space; in a sufficiently small element it can be treated as approximately constant.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How should the formula and units be interpreted?",
+        "answer": "For a small finite element ΔV, ΔP ≈ |ψ|²ΔV; in differential form dP = |ψ|²dV. Probability is dimensionless, dV has units m³, and |ψ|² has units m⁻³. The bars mean modulus: |ψ|² = ψ*ψ, which is non-negative.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Why is density at a point not the same as probability at that point?",
+        "answer": "A point has zero volume in the continuous spatial description. A finite probability refers to a region, not simply the numerical density at one mathematical point.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "wave function ψ",
+       "volume",
+       "probability",
+       "density as amount per volume"
+      ],
+      "exam_importance": "high",
+      "exam_note": "ψ, |ψ|² and |ψ|²dV are different quantities; probability density is not radial probability.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "probability density",
+         "plain_meaning": "हर unit volume में electron मिलने की probability कितनी है",
+         "everyday_image": "बारिश की map पर एक जगह की गहराई; कुल पानी के लिए area भी चाहिए"
+        },
+        {
+         "term": "volume element",
+         "plain_meaning": "space का इतना छोटा हिस्सा कि density लगभग एक जैसी मान सकें",
+         "everyday_image": "बड़े कमरे को बहुत छोटे cubes में बाँटना"
+        },
+        {
+         "term": "|ψ|²",
+         "plain_meaning": "wave function के modulus का square, जो probability density देता है",
+         "everyday_image": "map की हर जगह पर एक non-negative density value"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A wave-function value must be converted into a positional prediction.",
+         "basis": "standard"
+        },
+        {
+         "step": "|ψ|² gives density, not yet the probability for a finite region.",
+         "basis": "book"
+        },
+        {
+         "step": "Multiply by a sufficiently small volume element to obtain its probability.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare two equally small cubes: the cube with greater |ψ|² has greater finding probability.",
+       "consequence": "A whole-region probability needs the contributions of all its small elements.",
+       "visual_verb": "shade tiny cubes by density then multiply by cube volume",
+       "level_extra": "Density can exceed 1 in chosen inverse-volume units; an integrated probability cannot exceed 1.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0028-b0066",
+       "p0028-b0067",
+       "p0028-b0068"
+      ],
+      "where_on_page": "green box, closing lines",
+      "content": "The total probability of finding the electron in a given volume can then be calculated by the sum of all the products of |ψ|² and the corresponding volume elements. It is thus possible to get the probable distribution of an electron in an orbital.",
+      "content_type": "process",
+      "type_note": "This describes the calculation of a regional probability by summing local contributions; the conclusion is part of that procedure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the probability for a larger region obtained?",
+        "answer": "Sum the products of local |ψ|² values and their corresponding small volume elements throughout that region.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is this summation needed instead of a single density-times-volume product?",
+        "answer": "It is needed when the density changes across the region, so one constant density cannot represent the whole volume.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why add probabilities rather than density values alone?",
+        "answer": "Each density must first be weighted by its element's volume to represent that element's probability; summing unweighted densities does not calculate the probability of a region.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How is the procedure expressed mathematically?",
+        "answer": "P(V) ≈ Σ_i |ψ(r_i)|²ΔV_i, approaching P(V) = ∫_V |ψ|²dV for infinitesimal elements. V denotes the chosen region, r_i an element's position, and P is dimensionless. For a normalised wave function the integral over all space is 1.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "probability density",
+       "small-volume probability",
+       "addition over non-overlapping regions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Connect spatial distribution to summed probability; detailed integration is not required to grasp the NCERT statement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "probable distribution",
+         "plain_meaning": "अलग-अलग जगह electron मिलने की संभावना का फैलाव",
+         "everyday_image": "किस इलाके में कितनी संभावना है, यह दिखाने वाली shaded map"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A large region can contain different probability densities.",
+         "basis": "book"
+        },
+        {
+         "step": "Calculate each small element's contribution separately.",
+         "basis": "book"
+        },
+        {
+         "step": "Add all contributions to obtain the region's total finding probability.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Partition a chosen atomic region into small cubes and add their probabilities.",
+       "consequence": "The orbital predicts a distribution, not a deterministic electron route.",
+       "visual_verb": "partition volume and accumulate weighted contributions",
+       "level_extra": "The all-space probability is 1 for a normalised orbital; a plotted orbital boundary does not enclose a hard wall.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0028-b0001",
+     "p0028-b0069",
+     "p0028-b0070"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0028-b0016",
+       "p0028-b0018"
+      ],
+      "text_says": "The orbital-count row ends '11/tum' and the next paragraph starts 'The three quan'.",
+      "image_shows": "The table ends at 11; the paragraph reads 'The three quantum numbers'."
+     },
+     {
+      "block_ids": [
+       "p0028-b0052",
+       "p0028-b0059",
+       "p0028-b0068"
+      ],
+      "text_says": "The box heading, a detached l subscript and the final sentence are tagged as table material.",
+      "image_shows": "These belong to a prose box titled 'Orbit, orbital and its importance'; l is the subscript in m_l, not a table cell."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "The passage identifies an orbital by its labels and illustrates that definition; 'therefore' does not make it a causal mechanism."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": "This row gives numerical counts rather than names of classes."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1925'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'are called'"
+      ],
+      "status": "agree",
+      "type_note": "The Earth comparison supports the definition of intrinsic spin and its two states; it is not the passage's main classification."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '2l'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '2l'"
+      ],
+      "status": "agree",
+      "type_note": "The complete visible claim gives orientation and the numerical count of m_l values; the final phrase is an unfinished continuation."
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "comparison",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, cause_effect"
+      ],
+      "status": "explained",
+      "type_note": "The box contrasts orbit with orbital; the uncertainty argument and wave-function definition are explained within that comparison."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "process",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'thus'"
+      ],
+      "status": "explained",
+      "type_note": "This describes the calculation of a regional probability by summing local contributions; the conclusion is part of that procedure."
+     }
+    ],
+    "type_summary": {
+     "agree": 4,
+     "code_silent": 7,
+     "explained": 3,
+     "follows_parent": 3
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "5326c7d1911796e5c35000bc5a995949ca5054340d0943c6591b2c56cf26903d",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 23375,
+    "output_tokens": 1355,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page connects orbital quantum numbers, electron spin and occupancy with the wave-function interpretation of an orbital. The submitted understanding covers the visible teaching content with appropriate NEET-level explanations.",
+      "key_questions": [
+       "How do orbital labels differ from electron spin labels?",
+       "Why does one orbital accommodate at most two electrons?",
+       "How does probability density yield probability without specifying an electron path?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible content is covered, table rows are separately captured, and explanations distinguish book statements from standard outside knowledge."
+       },
+       {
+        "decision": "Accept the combined comparison and probability-calculation items.",
+        "reason": "Their constituent definitions, causal arguments and calculation steps remain explicitly explained rather than merged away."
+       }
+      ],
+      "uncertain": [
+       "The continuation after 'It means that' is not visible and is appropriately left unreconstructed.",
+       "No topic-video durations are supplied, so duration alignment cannot be assessed."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites are supplied through questions and unpack chains."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order proceeds from orbital identification to spin, occupancy and spatial probability."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "The spectral problem precedes the dated spin proposal and its implications."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Shell, subshell, orbital and probability layers are distinguished with linked examples."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The limitations of three orbital labels and of precise Bohr trajectories are explained."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard explanatory extensions are appropriately distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Includes mechanisms, examples, numerical applications and examination misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and the unfinished continuation."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is omitted or substantively truncated."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations develop meaning and consequences beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth suits NEET; mathematical extensions are labelled and contextualised."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Captures prose, table, box, symbols and spin arrows."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material and genuine organisational text are non-teaching."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Each table row is separate, with every entry and its column association."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No standalone diagram is present; both spin arrows are interpreted."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Subscripts, quantum-number values, orbital counts and probability notation are accurately interpreted."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how, including exclusion and volume weighting."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are sensible and outside explanations are standard."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the teaching purpose; departures from proposals are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete concepts such as transitions, axes, volume and probability."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are appropriate; no unsupported assessment links are supplied."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "OCR corruption and erroneous table tagging are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed spin wording is retained, with the physical angular-momentum distinction explained separately."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based answers and outside explanations remain separate."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teachable items include plain meanings, images, explanatory chains, examples and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this page contains chemistry, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explanatory why chains; no video durations are provided to check."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798813901.0261521
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 289.9,
+ "navin_verdict": null
+}

@@ -1,0 +1,3149 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-002",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "ea54a85ca1c8fbc34ec48d503346b39cb0b4d95ec5150f30783e95fe57f2b6b6",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-002",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc"
+  },
+  "unit": {
+   "unit_id": "page-002",
+   "title": "Page 2 of 45",
+   "pages": [
+    2
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0002-b0009"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'particles :'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0002-b0010"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'unlike'; 'unlike'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0002-b0012"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1830'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0002-b0021"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1850s'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0002-b0026"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0002-b0059"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'after'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0002-b0061"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0002-b0010.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0002-b0020"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0002-b0039.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0002-b0049"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0002-b0055"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'similar'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0002-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0002-b0002",
+    "p0002-b0003",
+    "p0002-b0004",
+    "p0002-b0005",
+    "p0002-b0006",
+    "p0002-b0007",
+    "p0002-b0008",
+    "p0002-b0009",
+    "p0002-b0010",
+    "p0002-b0011",
+    "p0002-b0012",
+    "p0002-b0013",
+    "p0002-b0014",
+    "p0002-b0015",
+    "p0002-b0016",
+    "p0002-b0017",
+    "p0002-b0018",
+    "p0002-b0019",
+    "p0002-b0021",
+    "p0002-b0022",
+    "p0002-b0023",
+    "p0002-b0024",
+    "p0002-b0026",
+    "p0002-b0028",
+    "p0002-b0030",
+    "p0002-b0032",
+    "p0002-b0034",
+    "p0002-b0036",
+    "p0002-b0038",
+    "p0002-b0039",
+    "p0002-b0040",
+    "p0002-b0042",
+    "p0002-b0044",
+    "p0002-b0046",
+    "p0002-b0048",
+    "p0002-b0050",
+    "p0002-b0052",
+    "p0002-b0054",
+    "p0002-b0056",
+    "p0002-b0058",
+    "p0002-b0059",
+    "p0002-b0060",
+    "p0002-b0061",
+    "p0002-b0010.2",
+    "p0002-b9001",
+    "p0002-b9002",
+    "p0002-b9003",
+    "p0002-b9004",
+    "p0002-b9005",
+    "p0002-b9006",
+    "p0002-b9007",
+    "p0002-b9008",
+    "p0002-b0020",
+    "p0002-b0023.2",
+    "p0002-b0024.2",
+    "p0002-b0025",
+    "p0002-b0027",
+    "p0002-b0029",
+    "p0002-b0031",
+    "p0002-b0033",
+    "p0002-b0035",
+    "p0002-b0037",
+    "p0002-b0038.2",
+    "p0002-b0039.2",
+    "p0002-b0040.2",
+    "p0002-b0041",
+    "p0002-b0043",
+    "p0002-b0045",
+    "p0002-b0047",
+    "p0002-b0049",
+    "p0002-b0051",
+    "p0002-b0053",
+    "p0002-b0055",
+    "p0002-b0057",
+    "p0002-b0058.2",
+    "p0002-b0059.2",
+    "p0002-b0060.2",
+    "p0002-b0060.3",
+    "p0002-b0061.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0002-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0002-b0062",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0002-b0063",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 29 9/9/2022 4:28:07 PM",
+   "after": "structure of atom 31"
+  },
+  "source": {
+   "block_ids": [
+    "p0002-b0001",
+    "p0002-b0002",
+    "p0002-b0003",
+    "p0002-b0004",
+    "p0002-b0005",
+    "p0002-b0006",
+    "p0002-b0007",
+    "p0002-b0008",
+    "p0002-b0009",
+    "p0002-b0010",
+    "p0002-b0011",
+    "p0002-b0012",
+    "p0002-b0013",
+    "p0002-b0014",
+    "p0002-b0015",
+    "p0002-b0016",
+    "p0002-b0017",
+    "p0002-b0018",
+    "p0002-b0019",
+    "p0002-b0021",
+    "p0002-b0022",
+    "p0002-b0023",
+    "p0002-b0024",
+    "p0002-b0026",
+    "p0002-b0028",
+    "p0002-b0030",
+    "p0002-b0032",
+    "p0002-b0034",
+    "p0002-b0036",
+    "p0002-b0038",
+    "p0002-b0039",
+    "p0002-b0040",
+    "p0002-b0042",
+    "p0002-b0044",
+    "p0002-b0046",
+    "p0002-b0048",
+    "p0002-b0050",
+    "p0002-b0052",
+    "p0002-b0054",
+    "p0002-b0056",
+    "p0002-b0058",
+    "p0002-b0059",
+    "p0002-b0060",
+    "p0002-b0061",
+    "p0002-b0010.2",
+    "p0002-b9001",
+    "p0002-b9002",
+    "p0002-b9003",
+    "p0002-b9004",
+    "p0002-b9005",
+    "p0002-b9006",
+    "p0002-b9007",
+    "p0002-b9008",
+    "p0002-b0020",
+    "p0002-b0023.2",
+    "p0002-b0024.2",
+    "p0002-b0025",
+    "p0002-b0027",
+    "p0002-b0029",
+    "p0002-b0031",
+    "p0002-b0033",
+    "p0002-b0035",
+    "p0002-b0037",
+    "p0002-b0038.2",
+    "p0002-b0039.2",
+    "p0002-b0040.2",
+    "p0002-b0041",
+    "p0002-b0043",
+    "p0002-b0045",
+    "p0002-b0047",
+    "p0002-b0049",
+    "p0002-b0051",
+    "p0002-b0053",
+    "p0002-b0055",
+    "p0002-b0057",
+    "p0002-b0058.2",
+    "p0002-b0059.2",
+    "p0002-b0060.2",
+    "p0002-b0060.3",
+    "p0002-b0061.2",
+    "p0002-b0062",
+    "p0002-b0063"
+   ],
+   "page_images": [
+    {
+     "page": 2,
+     "sha256": "14fdbf6666972a5311cd7185212a2bf6aca27b6864d6726c4fb9a71bd4c1d7ce"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc",
+ "review_prefix_sha256": "19509b10f88fc925953682f6274d6161146ad22a64638951e01fa7046bb955bb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-002\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"2e2f5050428c90d8be90c1e1149e4e601269f02bd99ec80870de8eed0106d8cc\"},\"unit\":{\"unit_id\":\"page-002\",\"title\":\"Page 2 of 45\",\"pages\":[2]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0002-b0009\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'particles :'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0002-b0010\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'unlike'; 'unlike'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0002-b0012\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1830'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0002-b0021\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1850s'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0002-b0026\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0002-b0059\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'after'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0002-b0061\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0002-b0010.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0002-b0020\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0002-b0039.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0002-b0049\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0002-b0055\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'similar'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0002-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0002-b0002\",\"p0002-b0003\",\"p0002-b0004\",\"p0002-b0005\",\"p0002-b0006\",\"p0002-b0007\",\"p0002-b0008\",\"p0002-b0009\",\"p0002-b0010\",\"p0002-b0011\",\"p0002-b0012\",\"p0002-b0013\",\"p0002-b0014\",\"p0002-b0015\",\"p0002-b0016\",\"p0002-b0017\",\"p0002-b0018\",\"p0002-b0019\",\"p0002-b0021\",\"p0002-b0022\",\"p0002-b0023\",\"p0002-b0024\",\"p0002-b0026\",\"p0002-b0028\",\"p0002-b0030\",\"p0002-b0032\",\"p0002-b0034\",\"p0002-b0036\",\"p0002-b0038\",\"p0002-b0039\",\"p0002-b0040\",\"p0002-b0042\",\"p0002-b0044\",\"p0002-b0046\",\"p0002-b0048\",\"p0002-b0050\",\"p0002-b0052\",\"p0002-b0054\",\"p0002-b0056\",\"p0002-b0058\",\"p0002-b0059\",\"p0002-b0060\",\"p0002-b0061\",\"p0002-b0010.2\",\"p0002-b9001\",\"p0002-b9002\",\"p0002-b9003\",\"p0002-b9004\",\"p0002-b9005\",\"p0002-b9006\",\"p0002-b9007\",\"p0002-b9008\",\"p0002-b0020\",\"p0002-b0023.2\",\"p0002-b0024.2\",\"p0002-b0025\",\"p0002-b0027\",\"p0002-b0029\",\"p0002-b0031\",\"p0002-b0033\",\"p0002-b0035\",\"p0002-b0037\",\"p0002-b0038.2\",\"p0002-b0039.2\",\"p0002-b0040.2\",\"p0002-b0041\",\"p0002-b0043\",\"p0002-b0045\",\"p0002-b0047\",\"p0002-b0049\",\"p0002-b0051\",\"p0002-b0053\",\"p0002-b0055\",\"p0002-b0057\",\"p0002-b0058.2\",\"p0002-b0059.2\",\"p0002-b0060.2\",\"p0002-b0060.3\",\"p0002-b0061.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0002-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0002-b0062\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0002-b0063\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 29 9/9/2022 4:28:07 PM\",\"after\":\"structure of atom 31\"},\"source\":{\"block_ids\":[\"p0002-b0001\",\"p0002-b0002\",\"p0002-b0003\",\"p0002-b0004\",\"p0002-b0005\",\"p0002-b0006\",\"p0002-b0007\",\"p0002-b0008\",\"p0002-b0009\",\"p0002-b0010\",\"p0002-b0011\",\"p0002-b0012\",\"p0002-b0013\",\"p0002-b0014\",\"p0002-b0015\",\"p0002-b0016\",\"p0002-b0017\",\"p0002-b0018\",\"p0002-b0019\",\"p0002-b0021\",\"p0002-b0022\",\"p0002-b0023\",\"p0002-b0024\",\"p0002-b0026\",\"p0002-b0028\",\"p0002-b0030\",\"p0002-b0032\",\"p0002-b0034\",\"p0002-b0036\",\"p0002-b0038\",\"p0002-b0039\",\"p0002-b0040\",\"p0002-b0042\",\"p0002-b0044\",\"p0002-b0046\",\"p0002-b0048\",\"p0002-b0050\",\"p0002-b0052\",\"p0002-b0054\",\"p0002-b0056\",\"p0002-b0058\",\"p0002-b0059\",\"p0002-b0060\",\"p0002-b0061\",\"p0002-b0010.2\",\"p0002-b9001\",\"p0002-b9002\",\"p0002-b9003\",\"p0002-b9004\",\"p0002-b9005\",\"p0002-b9006\",\"p0002-b9007\",\"p0002-b9008\",\"p0002-b0020\",\"p0002-b0023.2\",\"p0002-b0024.2\",\"p0002-b0025\",\"p0002-b0027\",\"p0002-b0029\",\"p0002-b0031\",\"p0002-b0033\",\"p0002-b0035\",\"p0002-b0037\",\"p0002-b0038.2\",\"p0002-b0039.2\",\"p0002-b0040.2\",\"p0002-b0041\",\"p0002-b0043\",\"p0002-b0045\",\"p0002-b0047\",\"p0002-b0049\",\"p0002-b0051\",\"p0002-b0053\",\"p0002-b0055\",\"p0002-b0057\",\"p0002-b0058.2\",\"p0002-b0059.2\",\"p0002-b0060.2\",\"p0002-b0060.3\",\"p0002-b0061.2\",\"p0002-b0062\",\"p0002-b0063\"],\"page_images\":[{\"page\":2,\"sha256\":\"14fdbf6666972a5311cd7185212a2bf6aca27b6864d6726c4fb9a71bd4c1d7ce\"}]}}\n\nNative text blocks of this page (id | text):\np0002-b0001 | (running) 30 chemistry\np0002-b0002 | 2.1 Discovery of sUb-atomic\np0002-b0003 | Particles\np0002-b0004 | An insight into the structure of atom was\np0002-b0005 | obtained from the experiments on electrical\np0002-b0006 | discharge through gases. Before we discuss\np0002-b0007 | these results we need to keep in mind a\np0002-b0008 | basic rule regarding the behaviour of charged\np0002-b0009 | particles : “Like charges repel each other and\np0002-b0010 | unlike charges attract each other”.\np0002-b0011 | 2.1.1 Discovery of electron\np0002-b0012 | In 1830, Michael Faraday showed that if\np0002-b0013 | electricity is passed through a solution of an\np0002-b0014 | electrolyte, chemical reactions occurred at the\np0002-b0015 | electrodes, which resulted in the liberation\np0002-b0016 | and deposition of matter at the electrodes.\np0002-b0017 | He formulated certain laws which you will\np0002-b0018 | study in Class XII. These results suggested\np0002-b0019 | the particulate nature of electricity.\np0002-b0021 | In mid 1850s many scientists mainly\np0002-b0022 | Faraday began to study electrical discharge\np0002-b0023 | in partially evacuated tubes, known as\np0002-b0024 | cathode ray discharge tubes. It is depicted\np0002-b0026 | in Fig. 2.1. A cathode ray tube is made of\np0002-b0028 | glass containing two thin pieces of metal,\np0002-b0030 | called electrodes, sealed in it. The electrical\np0002-b0032 | discharge through the gases could be\np0002-b0034 | observed only at very low pressures and at\np0002-b0036 | very high voltages. The pressure of different\np0002-b0038 | gases could be adjusted by evacuation of the\np0002-b0039 | glass tubes. When sufficiently high voltage\np0002-b0040 | is applied across the electrodes, current\np0002-b0042 | starts flowing through a stream of particles\np0002-b0044 | moving in the tube from the negative\np0002-b0046 | electrode (cathode) to the positive electrode\np0002-b0048 | (anode). These were called cathode rays or\np0002-b0050 | cathode ray particles. The flow of current\np0002-b0052 | from cathode to anode was further checked\np0002-b0054 | by making a hole in the anode and coating\np0002-b0056 | the tube behind anode with phosphorescent\np0002-b0058 | material zinc sulphide. When these rays,\np0002-b0059 | after passing through anode, strike the zinc\np0002-b0060 | sulphide coating, a bright spot is developed\np0002-b0061 | on the coating [Fig. 2.1(b)].\np0002-b0010.2 | (caption) Fig. 2.1(a) A cathode ray discharge tube\np0002-b9001 | (label) pump\np0002-b9002 | (label) anode\np0002-b9003 | (label) High voltage\np0002-b9004 | (label) Fluorescent\np0002-b9005 | (label) coaling\np0002-b9006 | (label) cathode\np0002-b9007 | (label) anode\np0002-b9008 | (label) High voltage\np0002-b0020 | (caption) Fig. 2.1(b) A cathode ray discharge tube with perforated anode\np0002-b0023.2 | The results of these experiments are\np0002-b0024.2 | summarised below.\np0002-b0025 | (i) The cathode rays start from cathode and\np0002-b0027 | move towards the anode.\np0002-b0029 | (ii) These rays themselves are not visible\np0002-b0031 | but their behaviour can be observed\np0002-b0033 | with the help of certain kind of materials\np0002-b0035 | (fluorescent or phosphorescent) which\np0002-b0037 | glow when hit by them. Television\np0002-b0038.2 | picture tubes are cathode ray tubes\np0002-b0039.2 | and television pictures result due to\np0002-b0040.2 | fluorescence on the television screen\np0002-b0041 | coated with certain fluorescent or\np0002-b0043 | phosphorescent materials.\np0002-b0045 | (iii) In the absence of electrical or magnetic\np0002-b0047 | field, these rays travel in straight lines\np0002-b0049 | (Fig. 2.2).\np0002-b0051 | (iv) In the presence of electrical or magnetic\np0002-b0053 | field, the behaviour of cathode rays are\np0002-b0055 | similar to that expected from negatively\np0002-b0057 | charged particles, suggesting that\np0002-b0058.2 | the cathode rays consist of negatively\np0002-b0059.2 | charged particles, called electrons.\np0002-b0060.2 | (v)\np0002-b0060.3 | The characteristics of cathode rays\np0002-b0061.2 | (electrons) do not depend upon the\np0002-b0062 | (running) Reprint 2026-27\np0002-b0063 | (running) Unit 2.indd 30 9/9/2022 4:28:08 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "0146c67c3aa3f1c96b3d6871c837f0cbd56328e996fe3a697b806312c851e20c",
+    "base64_chars": 714360
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798810822.834211,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "57a383cbce5e8134950ba086e47085dcaf6ea7effbafd33b02f522d33e52185b",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18134,
+    "output_tokens": 17053,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page introduces experimental evidence for sub-atomic particles through Faraday's work and cathode ray discharge tubes. It develops the apparatus, detection method and observations leading to negatively charged electrons.",
+    "key_questions": [
+     "Why were low gas pressure and high voltage needed?",
+     "How does a perforated anode and a glowing coating reveal an invisible particle stream?",
+     "What distinguishes evidence for particle motion from evidence for negative charge?",
+     "How are the two discharge-tube diagrams connected to the experimental observations?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate apparatus, operating conditions, particle motion and detection into teachable items.",
+      "reason": "Students must connect each experimental feature to the question it answers."
+     },
+     {
+      "decision": "Treat charge behaviour as comparison and field behaviour as evidence-based cause and effect.",
+      "reason": "Keyword-based proposals do not consistently reflect the concepts actually taught."
+     },
+     {
+      "decision": "Record point (v) as an incomplete statement without supplying its continuation.",
+      "reason": "The dependencies being excluded are not visible on this page."
+     },
+     {
+      "decision": "Distinguish electron flow from conventional current in an explicitly outside explanation.",
+      "reason": "The page's wording about current direction can otherwise create a misconception."
+     }
+    ],
+    "uncertain": [
+     "Point (v) continues on the next page.",
+     "Several diagram labels are incompletely extracted; their complete wording is readable in the image."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page introduces experimental evidence for sub-atomic particles through Faraday's work and cathode ray discharge tubes. It develops the apparatus, detection method and observations leading to negatively charged electrons.",
+     "key_questions": [
+      "Why were low gas pressure and high voltage needed?",
+      "How does a perforated anode and a glowing coating reveal an invisible particle stream?",
+      "What distinguishes evidence for particle motion from evidence for negative charge?",
+      "How are the two discharge-tube diagrams connected to the experimental observations?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate apparatus, operating conditions, particle motion and detection into teachable items.",
+       "reason": "Students must connect each experimental feature to the question it answers."
+      },
+      {
+       "decision": "Treat charge behaviour as comparison and field behaviour as evidence-based cause and effect.",
+       "reason": "Keyword-based proposals do not consistently reflect the concepts actually taught."
+      },
+      {
+       "decision": "Record point (v) as an incomplete statement without supplying its continuation.",
+       "reason": "The dependencies being excluded are not visible on this page."
+      },
+      {
+       "decision": "Distinguish electron flow from conventional current in an explicitly outside explanation.",
+       "reason": "The page's wording about current direction can otherwise create a misconception."
+      }
+     ],
+     "uncertain": [
+      "Point (v) continues on the next page.",
+      "Several diagram labels are incompletely extracted; their complete wording is readable in the image."
+     ]
+    },
+    "page_summary": "Faraday's experiments suggested the particulate nature of electricity. In partially evacuated glass tubes, high voltage produces cathode rays moving from the negative cathode towards the positive anode. A perforated anode and luminescent coating reveal the otherwise invisible rays. Their straight-line motion without fields and response to electric or magnetic fields support their identification as negatively charged particles called electrons.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0002",
+       "p0002-b0003"
+      ],
+      "where_on_page": "upper left",
+      "content": "2.1 DISCOVERY OF SUB-ATOMIC PARTICLES",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0004",
+       "p0002-b0005",
+       "p0002-b0006",
+       "p0002-b0007",
+       "p0002-b0008",
+       "p0002-b0009",
+       "p0002-b0010"
+      ],
+      "where_on_page": "left column, opening paragraph",
+      "content": "An insight into the structure of atom was obtained from the experiments on electrical discharge through gases. Before we discuss these results we need to keep in mind a basic rule regarding the behaviour of charged particles : “Like charges repel each other and unlike charges attract each other”.",
+      "content_type": "comparison",
+      "type_note": "The phrase 'particles :' does not define particles; the passage contrasts interactions of like and unlike charges.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do like and unlike charges interact?",
+        "answer": "Two charges of the same sign repel, whereas charges of opposite signs attract.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the difference between attraction and repulsion?",
+        "answer": "Attraction is a force tending to bring objects together; repulsion is a force tending to separate them.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why recall this rule before examining cathode rays?",
+        "answer": "If a beam is attracted towards a positively charged plate and repelled from a negatively charged plate, its response can be used to identify its charge as negative.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which kind of experiment supplied insight into atomic structure?",
+        "answer": "Experiments on electrical discharge through gases supplied the experimental starting point described here.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "positive and negative electric charge",
+       "force as a push or pull"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use the charge-interaction rule to interpret electric-field deflection, not to assign a charge from the word 'ray'.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Like charges",
+         "plain_meaning": "एक जैसे sign वाले charges, जैसे दोनों positive",
+         "everyday_image": "दो + वाले गोले एक-दूसरे से दूर जाते दिखें"
+        },
+        {
+         "term": "unlike charges",
+         "plain_meaning": "अलग sign वाले charges, एक positive और एक negative",
+         "everyday_image": "एक + और एक − वाला गोला पास आते दिखें"
+        },
+        {
+         "term": "electrical discharge",
+         "plain_meaning": "gas में से electric charge का बहना",
+         "everyday_image": "बिजली की चिंगारी में हवा से होकर charge गुजरता है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The problem is to infer what invisible particles are like from observable behaviour.",
+         "basis": "standard"
+        },
+        {
+         "step": "Like charges repel and unlike charges attract.",
+         "basis": "book"
+        },
+        {
+         "step": "The direction of a charged beam's response to an electric field can therefore reveal its charge sign.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Charged particles in a discharge-tube experiment.",
+       "consequence": "Provides the rule needed to interpret the later evidence for negatively charged electrons.",
+       "visual_verb": "Separate like-charge pairs and bring opposite-charge pairs together.",
+       "level_extra": "Recall both +/+ and −/− are like-charge pairs.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0011"
+      ],
+      "where_on_page": "left column, below opening paragraph",
+      "content": "2.1.1 Discovery of Electron",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Subsection heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0012",
+       "p0002-b0013",
+       "p0002-b0014",
+       "p0002-b0015",
+       "p0002-b0016",
+       "p0002-b0017",
+       "p0002-b0018",
+       "p0002-b0019"
+      ],
+      "where_on_page": "left column, first paragraph under electron heading",
+      "content": "In 1830, Michael Faraday showed that if electricity is passed through a solution of an electrolyte, chemical reactions occurred at the electrodes, which resulted in the liberation and deposition of matter at the electrodes. He formulated certain laws which you will study in Class XII. These results suggested the particulate nature of electricity.",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When and by whom was the electrolyte observation made?",
+        "answer": "The page places Michael Faraday's demonstration in 1830.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "What sequence did Faraday observe?",
+        "answer": "Passing electricity through an electrolyte solution caused chemical reactions at the electrodes, with liberation and deposition of matter there.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is this observation included before the discharge-tube experiments?",
+        "answer": "The results suggested the particulate nature of electricity, providing an earlier experimental step towards understanding electrical carriers.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does particulate nature mean here?",
+        "answer": "It means that electric charge is associated with discrete carriers rather than being treated merely as an unspecified continuous substance.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can an electrolyte solution conduct electricity?",
+        "answer": "Mobile ions in the solution carry charge; electrode reactions transfer charge between the solution and the external circuit.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "electric current",
+       "solutions",
+       "chemical reactions"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Know the observation and its inference; the Class XII laws are referred to but not stated here.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electrolyte",
+         "plain_meaning": "ऐसा पदार्थ जिसके solution में चल सकने वाले ions से current बह सके",
+         "everyday_image": "पानी में घुले नमक के ions"
+        },
+        {
+         "term": "electrodes",
+         "plain_meaning": "conducting हिस्से जहाँ circuit और solution के बीच charge का लेन-देन होता है",
+         "everyday_image": "solution में डूबी दो metal strips"
+        },
+        {
+         "term": "liberation and deposition",
+         "plain_meaning": "किसी पदार्थ का निकलना और किसी सतह पर जमा होना",
+         "everyday_image": "एक तरफ bubbles निकलें, दूसरी तरफ metal की परत जमे"
+        },
+        {
+         "term": "particulate nature",
+         "plain_meaning": "charge को छोटे अलग-अलग carriers से जोड़कर समझना",
+         "everyday_image": "लगातार बहती चीज़ को पास जाकर अलग-अलग दानों की तरह देखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To understand electricity, examine whether it produces measurable changes in matter.",
+         "basis": "standard"
+        },
+        {
+         "step": "Faraday observed electrode reactions with liberation and deposition when electricity passed through an electrolyte.",
+         "basis": "book"
+        },
+        {
+         "step": "These results suggested a particulate nature of electricity.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Electrolyte solution with electrodes, as in the experiment described.",
+       "consequence": "Establishes an early experimental link between electricity and matter before gas-discharge studies.",
+       "visual_verb": "Pass current, release bubbles and build a deposit at electrode surfaces.",
+       "level_extra": "Do not identify this electrolyte observation itself as the direct discovery of the electron.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0021",
+       "p0002-b0022",
+       "p0002-b0023",
+       "p0002-b0024",
+       "p0002-b0026",
+       "p0002-b0028",
+       "p0002-b0030"
+      ],
+      "where_on_page": "left column, middle",
+      "content": "In mid 1850s many scientists mainly Faraday began to study electrical discharge in partially evacuated tubes, known as cathode ray discharge tubes. It is depicted in Fig. 2.1. A cathode ray tube is made of glass containing two thin pieces of metal, called electrodes, sealed in it.",
+      "content_type": "structure",
+      "type_note": "The date provides context, but the main teaching describes the discharge tube and its components, not a numerical fact or a figure alone.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the apparatus used to study discharge through gases?",
+        "answer": "It is a partially evacuated glass tube with two thin metal electrodes sealed inside, called a cathode ray discharge tube.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the electrodes located?",
+        "answer": "The metal electrodes are sealed into the glass tube, with their inner portions exposed to the gas inside.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When did the studies described here begin?",
+        "answer": "In the mid 1850s, many scientists, mainly Faraday, began studying electrical discharge in these partially evacuated tubes.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the electrodes be sealed into the tube?",
+        "answer": "An airtight arrangement allows the gas pressure to be reduced and controlled while the electrodes remain electrically connected to an external supply.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "gas pressure",
+       "metal as an electrical conductor",
+       "electric circuit"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recognise the glass tube, electrodes and partial evacuation as apparatus features.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "partially evacuated",
+         "plain_meaning": "जिसमें से काफी gas निकाल दी गई हो, लेकिन पूरी तरह खाली न हो",
+         "everyday_image": "pump से हवा निकाले हुए डिब्बे में थोड़ी हवा बाकी है"
+        },
+        {
+         "term": "cathode ray discharge tubes",
+         "plain_meaning": "कम gas pressure पर electrical discharge देखने की sealed glass tubes",
+         "everyday_image": "दो metal सिरों वाली बंद काँच की नली"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To study charge moving through gas, the gas and electrodes need a controlled enclosure.",
+         "basis": "standard"
+        },
+        {
+         "step": "The glass tube contains two sealed metal electrodes and is partially evacuated.",
+         "basis": "book"
+        },
+        {
+         "step": "This arrangement permits gas-discharge experiments under controlled conditions.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Fig. 2.1(a), the basic discharge tube.",
+       "consequence": "The next question is which pressure and voltage conditions make discharge observable.",
+       "visual_verb": "Assemble the glass tube and seal two metal electrodes into it.",
+       "level_extra": "Partial evacuation is not the same as a completely gas-free tube.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0032",
+       "p0002-b0034",
+       "p0002-b0036",
+       "p0002-b0038"
+      ],
+      "where_on_page": "left column, apparatus paragraph",
+      "content": "The electrical discharge through the gases could be observed only at very low pressures and at very high voltages. The pressure of different gases could be adjusted by evacuation of the glass tubes.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why are low pressure and high voltage important in this experiment?",
+        "answer": "They are the operating conditions under which the page states that electrical discharge through the gas could be observed.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is gas pressure adjusted?",
+        "answer": "Gas is removed from the glass tube by evacuation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "How does removing gas help particles travel through the tube?",
+        "answer": "Lower gas density reduces the frequency of collisions, so charged particles can travel farther between collisions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "What does a high voltage contribute?",
+        "answer": "The resulting electric field accelerates charged particles, allowing them to acquire energy and sustain the gas-discharge processes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "gas pressure and particle density",
+       "voltage as potential difference",
+       "collisions between particles"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember the pair: very low pressure and very high voltage. No numerical values are given on this page.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "evacuation",
+         "plain_meaning": "pump लगाकर tube से gas निकालना",
+         "everyday_image": "बंद डिब्बे से हवा खींचता pump"
+        },
+        {
+         "term": "high voltage",
+         "plain_meaning": "दो electrodes के बीच बड़ा potential difference",
+         "everyday_image": "दो सिरों के बीच बड़ा electrical धक्का"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A particle stream must gain energy without being interrupted too frequently by gas collisions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Evacuation lowers gas density and increases the distance travelled between collisions.",
+         "basis": "standard"
+        },
+        {
+         "step": "High voltage accelerates charged particles; the page specifies low pressure and high voltage for the discharge.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Vacuum pump and high-voltage source in both diagrams.",
+       "consequence": "Explains why an ordinary gas-filled tube connected to a small voltage does not reproduce this setup.",
+       "visual_verb": "Remove gas dots, lengthen free paths and accelerate charged particles.",
+       "level_extra": "Do not invent pressure or voltage values; distinguish lower pressure from stronger voltage.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0039",
+       "p0002-b0040",
+       "p0002-b0042",
+       "p0002-b0044",
+       "p0002-b0046",
+       "p0002-b0048",
+       "p0002-b0050"
+      ],
+      "where_on_page": "left column, lower middle",
+      "content": "When sufficiently high voltage is applied across the electrodes, current starts flowing through a stream of particles moving in the tube from the negative electrode (cathode) to the positive electrode (anode). These were called cathode rays or cathode ray particles.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the particle stream arise in the operating tube?",
+        "answer": "With sufficiently high voltage across the electrodes, a stream of particles moves from the negative cathode towards the positive anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is the stream described here produced?",
+        "answer": "It is produced when sufficiently high voltage is applied in the low-pressure discharge-tube conditions described immediately before this statement.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the stream and its electrodes called?",
+        "answer": "The stream is called cathode rays or cathode ray particles; the negative electrode is the cathode and the positive electrode is the anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Is electron motion from cathode to anode the direction of conventional current?",
+        "answer": "No. Conventional current is defined in the direction of positive-charge motion. The electron-flow contribution is therefore opposite to conventional current; the page is describing the moving cathode ray particles.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "negative and positive charge",
+       "electric field accelerates charged particles",
+       "low-pressure discharge conditions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Cathode rays travel cathode → anode. Do not confuse electron flow with conventional current.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "cathode",
+         "plain_meaning": "इस discharge tube का negative electrode",
+         "everyday_image": "tube के एक सिरे पर − लगा metal हिस्सा"
+        },
+        {
+         "term": "anode",
+         "plain_meaning": "इस discharge tube का positive electrode",
+         "everyday_image": "दूसरे सिरे पर + लगा metal हिस्सा"
+        },
+        {
+         "term": "cathode rays",
+         "plain_meaning": "cathode से anode की ओर जाने वाले particles की stream",
+         "everyday_image": "एक दिशा में चलते छोटे बिंदुओं की कतार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The experiment needs to identify what carries charge across the tube.",
+         "basis": "standard"
+        },
+        {
+         "step": "At sufficiently high voltage, particles move from the negative cathode to the positive anode.",
+         "basis": "book"
+        },
+        {
+         "step": "This moving particle stream is named cathode rays, not a beam of visible light.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Inside the discharge tube between cathode and anode.",
+       "consequence": "The next experimental need is to detect this stream without seeing the particles directly.",
+       "visual_verb": "Move particles from the − cathode towards the + anode.",
+       "level_extra": "Cathode/anode signs stated here belong to this discharge-tube arrangement; keep electron motion distinct from conventional current.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0052",
+       "p0002-b0054",
+       "p0002-b0056",
+       "p0002-b0058",
+       "p0002-b0059",
+       "p0002-b0060",
+       "p0002-b0061"
+      ],
+      "where_on_page": "left column, bottom",
+      "content": "The flow of current from cathode to anode was further checked by making a hole in the anode and coating the tube behind anode with phosphorescent material zinc sulphide. When these rays, after passing through anode, strike the zinc sulphide coating, a bright spot is developed on the coating [Fig. 2.1(b)].",
+      "content_type": "process",
+      "type_note": "The figure reference accompanies a detection procedure: perforate the anode, coat the tube and observe an impact spot.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How was passage of the rays towards and beyond the anode checked?",
+        "answer": "A hole was made in the anode and zinc sulphide was placed on the tube behind it. Rays passing through the hole struck the coating and produced a bright spot.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does the bright spot appear?",
+        "answer": "The spot develops when rays that have passed through the perforated anode strike the zinc sulphide coating.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a hole needed in the anode?",
+        "answer": "It lets a portion of the particle stream continue beyond the metal electrode and reach the detection surface.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a glowing coating reveal invisible rays?",
+        "answer": "Incident particles transfer energy to the luminescent material, which emits visible light. The visible spot is a detector response, not the electron stream itself becoming visible.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "cathode ray direction",
+       "anode",
+       "light emission after energy transfer"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know zinc sulphide, the perforated anode and the spot behind the anode as linked parts of the evidence.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "perforated anode",
+         "plain_meaning": "ऐसा anode जिसमें rays निकलने के लिए छेद हो",
+         "everyday_image": "दरवाजे के छोटे छेद से आगे जाती सीधी धारा"
+        },
+        {
+         "term": "zinc sulphide",
+         "plain_meaning": "यहाँ इस्तेमाल की गई coating जो rays लगने पर चमकती है",
+         "everyday_image": "अँधेरी जगह में टकराने की जगह पर चमकता निशान"
+        },
+        {
+         "term": "phosphorescent material",
+         "plain_meaning": "energy मिलने पर चमक दिखाने वाला पदार्थ",
+         "everyday_image": "अँधेरे में चमकने वाला sticker"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Invisible rays need an observable detector response.",
+         "basis": "standard"
+        },
+        {
+         "step": "A hole in the anode lets rays reach zinc sulphide behind it.",
+         "basis": "book"
+        },
+        {
+         "step": "Impact produces a bright spot, locating where the rays strike.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.1(b), coating on the inner end of the tube beyond the anode.",
+       "consequence": "Connects the invisible stream with visible experimental evidence.",
+       "visual_verb": "Pass through the anode hole, strike the coating and light a spot.",
+       "level_extra": "The hole is in the anode, and the detector is behind it; the bright spot is not the cathode itself.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper right, Fig. 2.1(a)",
+      "content": "A horizontal glass discharge tube contains a blue cathode at the left marked − and a red anode at the right marked +. A top side arm connects upwards to a vacuum pump. External wires connect the two electrodes to a high-voltage supply drawn below the tube.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What complete arrangement is shown?",
+        "answer": "A glass discharge tube is connected both to a vacuum pump for pressure control and to a high-voltage source through two electrodes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which connections control pressure and electrical conditions?",
+        "answer": "The upper side arm leads to the vacuum pump; the lower external circuit connects the electrodes to the high-voltage supply.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should a learner trace the apparatus before describing the rays?",
+        "answer": "First identify the enclosed gas and the pump connection, then the negative cathode and positive anode, and finally the external supply connecting them. This separates pressure control from electrical acceleration.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "glass discharge tube",
+       "electrodes",
+       "pressure and voltage"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Be able to identify apparatus components and electrode polarity from a schematic.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The experiment needs separate control of gas pressure and electrode potential difference.",
+         "basis": "standard"
+        },
+        {
+         "step": "The diagram connects the tube to a pump and the electrodes to a high-voltage supply.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.1(a).",
+       "consequence": "Provides the base apparatus later modified with a perforated anode.",
+       "visual_verb": "Trace the pump branch and then trace the external circuit.",
+       "level_extra": "The upward arrow is a pump connection, not a cathode ray path.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.1(a), top side arm",
+      "content": "To vacuum pump — the upward arrow above the tube's side arm marks the connection to the pump.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the top side arm connect to?",
+        "answer": "It connects the enclosed gas space to a vacuum pump.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which experimental variable is controlled through this connection?",
+        "answer": "The gas pressure is adjusted by evacuating the tube through the pump connection.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does pumping reduce pressure?",
+        "answer": "Removing gas particles reduces their number per unit volume and hence their collisions with the tube walls.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "gas pressure",
+       "evacuation"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Identify the pressure-control connection.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "vacuum pump",
+         "plain_meaning": "tube से gas बाहर खींचने वाला pump",
+         "everyday_image": "बंद डिब्बे से हवा निकालती मशीन"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Low pressure is needed, so gas must be removed through the pump connection.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Top of Fig. 2.1(a).",
+       "consequence": "Lowers the gas pressure.",
+       "visual_verb": "Pull gas particles upwards out of the side arm.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.1(a), left electrode",
+      "content": "cathode; − — the left blue electrode is the negative electrode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the cathode label identify?",
+        "answer": "It identifies the negative electrode at the left end of the tube.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which side is the starting side of the cathode rays?",
+        "answer": "The cathode side is the starting side; the rays move towards the anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its polarity shown?",
+        "answer": "A circled minus sign is drawn beside the left electrode.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "negative charge",
+       "electrode"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Cathode is negative in this apparatus.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To read the beam direction, locate the negative starting electrode marked cathode.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Left end of Fig. 2.1(a).",
+       "consequence": "Anchors cathode-to-anode motion.",
+       "visual_verb": "Highlight the − sign and left electrode together.",
+       "level_extra": "The − sign specifies polarity, not a numerical measurement; it has no unit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9002"
+      ],
+      "where_on_page": "Fig. 2.1(a), right electrode",
+      "content": "anode; + — the right red electrode is the positive electrode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the anode label identify?",
+        "answer": "It identifies the positive electrode at the right end of the tube.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which electrode do the cathode rays move towards?",
+        "answer": "They move towards the positively marked anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this polarity consistent with negatively charged particles?",
+        "answer": "Opposite charges attract, so a positive electrode attracts negatively charged particles.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "unlike charges attract",
+       "electrode"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Anode is positive in this apparatus.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Identify the destination side by the + sign and the anode label.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Right end of Fig. 2.1(a).",
+       "consequence": "Completes the direction cathode → anode.",
+       "visual_verb": "Highlight the + sign and right electrode.",
+       "level_extra": "The + sign is a polarity symbol without a unit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9003"
+      ],
+      "where_on_page": "Fig. 2.1(a), bottom circuit",
+      "content": "High voltage — the supply symbol below the tube is connected by wires to the cathode and anode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is labelled High voltage?",
+        "answer": "The external electrical supply connected across the two tube electrodes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two parts receive the applied potential difference?",
+        "answer": "The cathode and anode receive the potential difference through the external wires.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the supply affect charged particles?",
+        "answer": "It establishes an electric field that can accelerate them inside the tube.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "potential difference",
+       "electric circuit"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Identify the voltage source separately from the vacuum pump.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The tube needs high voltage, so both electrodes are connected across the external supply.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Below Fig. 2.1(a).",
+       "consequence": "Provides the electrical operating condition.",
+       "visual_verb": "Trace wires from the supply to both electrodes.",
+       "level_extra": "Voltage is measured in volts; no magnitude is printed.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "caption",
+      "parent_item_id": "i9",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0010.2"
+      ],
+      "where_on_page": "below upper diagram",
+      "content": "Fig. 2.1(a) A cathode ray discharge tube",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Caption naming the apparatus taught in i9.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i15",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "right middle, Fig. 2.1(b)",
+      "content": "A modified discharge tube has a blue negative cathode on the left and a red positive perforated anode near the right end. A vacuum-pump side arm extends upwards. The high-voltage supply below connects the electrodes. Beyond the anode, the curved inner end of the tube has a fluorescent coating indicated by a leader arrow; the coating is shown in yellow. The anode aperture allows cathode rays to continue to the coated end.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What modification does the lower diagram show?",
+        "answer": "It adds a perforated anode and a luminescent coating at the end of the tube behind that anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which parts provide the experimental test for passage beyond the anode?",
+        "answer": "The opening in the anode provides a path through it, and the coating beyond it provides the visible response when rays arrive.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the experimental evidence be traced through this diagram?",
+        "answer": "Follow the rays from the cathode towards the anode, through the aperture and onto the coated end; then connect impact with the bright spot described in the text.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How do the label and prose describe the coating?",
+        "answer": "The diagram labels it 'Fluorescent coating'; the prose specifies phosphorescent zinc sulphide. Both descriptions are retained as printed.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "basic discharge tube",
+       "cathode-to-anode motion",
+       "luminescent detection"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Be able to explain the purpose of each modification, not merely name it.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To test an invisible beam, let it reach a detector beyond the electrode.",
+         "basis": "standard"
+        },
+        {
+         "step": "A perforated anode allows rays to reach the coated end.",
+         "basis": "book"
+        },
+        {
+         "step": "The impact spot reveals where those rays arrive.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.1(b).",
+       "consequence": "Supplies the visual evidence underlying observations (i) and (ii).",
+       "visual_verb": "Build the aperture, extend the ray path and illuminate the coated end.",
+       "level_extra": "Do not place the coating before the anode or mistake the yellow coating for the beam.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "diagram_label",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9001"
+      ],
+      "where_on_page": "Fig. 2.1(b), upper side arm",
+      "content": "To vacuum pump — the upward side arm connects the lower discharge tube to a vacuum pump.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the upper connection lead to?",
+        "answer": "It leads from the tube to the vacuum pump.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which operating condition does this preserve in the modified tube?",
+        "answer": "It permits adjustment to the very low gas pressure needed for the discharge experiment.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the pump act on the gas?",
+        "answer": "It removes gas from the tube rather than supplying the high voltage.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "evacuation",
+       "gas pressure"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Pressure control remains necessary after modifying the anode.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The modified tube still needs low pressure, so its gas space remains connected to a pump.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Top of Fig. 2.1(b).",
+       "consequence": "Maintains the pressure condition while the beam is detected.",
+       "visual_verb": "Draw gas out through the upper branch.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "diagram_label",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9004",
+       "p0002-b9005"
+      ],
+      "where_on_page": "Fig. 2.1(b), arrow to curved right end",
+      "content": "Fluorescent coating — the leader arrow points to the coating on the inside of the tube's curved right end, beyond the perforated anode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the coating label identify?",
+        "answer": "It identifies the luminescent detection surface at the right end of the tube.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which side of the anode carries this coating?",
+        "answer": "It is beyond the anode, where particles passing through the aperture can strike it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it help observe cathode rays?",
+        "answer": "It glows where the otherwise invisible rays strike, converting their arrival into a visible spot.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "perforated anode",
+       "invisible rays and visible detector response"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Native extraction 'coaling' is not the printed label; the image reads 'coating'.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Fluorescent coating",
+         "plain_meaning": "अंदर लगी ऐसी परत जो rays लगने पर चमक दिखाए",
+         "everyday_image": "टकराने की जगह बताती चमकती दीवार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The rays themselves are invisible.",
+         "basis": "book"
+        },
+        {
+         "step": "A coating that glows on impact provides a visible detector.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Curved inner end of Fig. 2.1(b).",
+       "consequence": "Makes the impact position observable.",
+       "visual_verb": "Light only the impact region of the coating.",
+       "level_extra": "The prose identifies zinc sulphide as the phosphorescent material; retain the diagram's label as printed.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram_label",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9006"
+      ],
+      "where_on_page": "Fig. 2.1(b), left electrode",
+      "content": "cathode; − — the blue electrode at the left is the negative cathode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is labelled cathode in the modified tube?",
+        "answer": "The blue electrode at the left end, marked with a minus sign.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which electrode begins the ray path?",
+        "answer": "The cathode begins the ray path towards the perforated anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the modification alter cathode polarity?",
+        "answer": "It does not alter the depicted polarity: the cathode remains negative, while the changes are at and beyond the anode.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "cathode",
+       "negative polarity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The ray source side is unchanged in the modified apparatus.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To trace the detector experiment, begin at the negative cathode before following the rays to the aperture.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Left of Fig. 2.1(b).",
+       "consequence": "Keeps source and detector distinct.",
+       "visual_verb": "Start a particle-path arrow at the blue cathode.",
+       "level_extra": "The − sign denotes polarity and has no unit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9007"
+      ],
+      "where_on_page": "Fig. 2.1(b), near right end",
+      "content": "anode; + — the positive electrode near the right end is perforated, allowing rays to pass towards the coated end.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the anode label identify here?",
+        "answer": "The positive perforated electrode positioned before the coated right end.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which modification distinguishes this anode from the basic diagram?",
+        "answer": "It has an opening through which rays can pass.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the opening lie along the ray path?",
+        "answer": "Only rays directed through the opening can reach the detector behind the electrode without striking the metal.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "anode",
+       "ray direction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The perforation belongs to the anode, not the cathode.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "A detector behind the anode needs access to the incoming rays.",
+         "basis": "standard"
+        },
+        {
+         "step": "The anode opening supplies that path.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Near the right end of Fig. 2.1(b).",
+       "consequence": "Allows the beam to reach the coated glass behind the anode.",
+       "visual_verb": "Pass particles through the anode aperture.",
+       "level_extra": "The + symbol marks positive polarity without a unit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b9008"
+      ],
+      "where_on_page": "Fig. 2.1(b), lower circuit",
+      "content": "High voltage — the external supply below the tube connects the cathode and perforated anode.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the labelled lower component?",
+        "answer": "It is the high-voltage supply connected to the two electrodes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which operating requirement remains the same in the modified tube?",
+        "answer": "A sufficiently high voltage must still be applied across the electrodes.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this supply support the detector test?",
+        "answer": "It establishes the electric field needed for the charged-particle motion that is then detected beyond the anode.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "potential difference",
+       "external circuit"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Perforating the anode does not remove the high-voltage requirement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The detection modification still needs the original discharge conditions, including high voltage.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Below Fig. 2.1(b).",
+       "consequence": "Maintains the electrical conditions for the beam.",
+       "visual_verb": "Trace the supply connections to cathode and anode.",
+       "level_extra": "Voltage is measured in volts, but no value is specified.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "caption",
+      "parent_item_id": "i15",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0020"
+      ],
+      "where_on_page": "below lower diagram",
+      "content": "Fig. 2.1(b) A cathode ray discharge tube with perforated anode",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Names the modification explained in i15.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i22",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0023.2",
+       "p0002-b0024.2"
+      ],
+      "where_on_page": "right column, below diagrams",
+      "content": "The results of these experiments are summarised below.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Transition into experimental observations.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     },
+     {
+      "item_id": "i23",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0025",
+       "p0002-b0027"
+      ],
+      "where_on_page": "right column, observation (i)",
+      "content": "(i) The cathode rays start from cathode and move towards the anode.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What direction do cathode rays take?",
+        "answer": "Their direction is from the cathode towards the anode.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What detector arrangement supports this direction?",
+        "answer": "Rays passing through a hole in the anode produce a spot on the coating behind it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can this direction be remembered without confusing the electrode names?",
+        "answer": "First identify the negative cathode as the source side, then trace towards the positive anode and the detector beyond its opening.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "cathode and anode in a discharge tube",
+       "perforated-anode detector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Direct question: cathode rays originate at the cathode, not the anode.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The direction of an invisible beam must be inferred experimentally.",
+         "basis": "standard"
+        },
+        {
+         "step": "The coating beyond the anode records rays travelling from the cathode through the anode aperture.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Cathode → anode → coated end in Fig. 2.1(b).",
+       "consequence": "Fixes the source-to-detector direction for the remaining observations.",
+       "visual_verb": "Draw one arrow from cathode to anode.",
+       "level_extra": "Do not reverse the electron stream to match conventional current.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0029",
+       "p0002-b0031",
+       "p0002-b0033",
+       "p0002-b0035",
+       "p0002-b0037",
+       "p0002-b0038.2",
+       "p0002-b0039.2",
+       "p0002-b0040.2",
+       "p0002-b0041",
+       "p0002-b0043"
+      ],
+      "where_on_page": "right column, observation (ii)",
+      "content": "(ii) These rays themselves are not visible but their behaviour can be observed with the help of certain kind of materials (fluorescent or phosphorescent) which glow when hit by them. Television picture tubes are cathode ray tubes and television pictures result due to fluorescence on the television screen coated with certain fluorescent or phosphorescent materials.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why use fluorescent or phosphorescent materials to study cathode rays?",
+        "answer": "The rays themselves are invisible, but these materials glow when hit by them, allowing their behaviour to be observed indirectly.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the page connect this effect to television pictures?",
+        "answer": "Television picture tubes use cathode rays to produce fluorescence on a screen coated with luminescent materials.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the coating convert particle impact into light?",
+        "answer": "Particle impacts transfer energy to the coating; excited states in the material release some of that energy as visible light.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does this statement describe every modern television screen?",
+        "answer": "No. It describes cathode-ray-tube televisions; modern LCD and OLED displays do not use this picture-tube mechanism.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "cathode rays as particles",
+       "energy transfer",
+       "visible light"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The glow is emitted by the coating, not by directly visible electrons. The application is CRT television.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "fluorescence",
+         "plain_meaning": "energy मिलने पर material से light निकलने का असर",
+         "everyday_image": "screen की परत पर hit होते ही चमकता बिंदु"
+        },
+        {
+         "term": "television picture tubes",
+         "plain_meaning": "पुराने CRT televisions की तस्वीर बनाने वाली tubes",
+         "everyday_image": "पीछे से भारी और गहरा पुराना television"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Invisible rays cannot be followed directly by the eye.",
+         "basis": "book"
+        },
+        {
+         "step": "Fluorescent or phosphorescent materials glow where rays strike.",
+         "basis": "book"
+        },
+        {
+         "step": "A coated CRT television screen uses this visible response to produce pictures.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Luminescent discharge-tube coating and CRT television screen.",
+       "consequence": "Demonstrates indirect observation and a practical application of the same detection principle.",
+       "visual_verb": "Strike a coated screen and illuminate selected points.",
+       "level_extra": "Do not generalise the CRT explanation to LCD or OLED screens; fluorescent and phosphorescent materials both provide detectable light here.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0045",
+       "p0002-b0047",
+       "p0002-b0049"
+      ],
+      "where_on_page": "right column, observation (iii)",
+      "content": "(iii) In the absence of electrical or magnetic field, these rays travel in straight lines (Fig. 2.2).",
+      "content_type": "facts_numbers",
+      "type_note": "A reference to Fig. 2.2 does not make this a figure; it states the condition for straight-line propagation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Under what condition do cathode rays travel in straight lines?",
+        "answer": "They travel in straight lines in the absence of electric and magnetic fields.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What does this page provide as support for the trajectory statement?",
+        "answer": "It lists straight-line propagation as an experimental result and refers to Fig. 2.2, which is not shown on this page.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a straight path expected when there is no deflecting field?",
+        "answer": "Without a transverse force, a moving particle has no sideways acceleration, so its direction remains unchanged between collisions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "Does straight-line motion alone establish that cathode rays have negative charge?",
+        "answer": "No. The sign of charge requires additional evidence, such as the direction of electric-field deflection.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "straight-line motion",
+       "force changes motion",
+       "electric and magnetic fields"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The field-free condition is essential. The referenced Fig. 2.2 is not on this page.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electrical or magnetic field",
+         "plain_meaning": "ऐसा क्षेत्र जहाँ moving charged particles पर electric या magnetic असर पड़ सकता है",
+         "everyday_image": "सीधे जा रहे रास्ते के पास रखा मोड़ने वाला प्रभाव"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To interpret deflection, establish the beam's path before adding a field.",
+         "basis": "standard"
+        },
+        {
+         "step": "In the absence of electrical or magnetic fields, the observed path is straight.",
+         "basis": "book"
+        },
+        {
+         "step": "A changed path after adding a suitable field can then be linked to its force on the particles.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Field-free region of a cathode ray apparatus; Fig. 2.2 is referenced.",
+       "consequence": "Provides the baseline for the next observation about field response.",
+       "visual_verb": "Extend a straight beam with field controls switched off.",
+       "level_extra": "Straight travel establishes a baseline, not the sign of charge.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0051",
+       "p0002-b0053",
+       "p0002-b0055",
+       "p0002-b0057",
+       "p0002-b0058.2",
+       "p0002-b0059.2"
+      ],
+      "where_on_page": "right column, observation (iv)",
+      "content": "(iv) In the presence of electrical or magnetic field, the behaviour of cathode rays are similar to that expected from negatively charged particles, suggesting that the cathode rays consist of negatively charged particles, called electrons.",
+      "content_type": "cause_effect",
+      "type_note": "The comparison supports an inference: field response provides evidence that cathode rays consist of negatively charged electrons.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why were cathode ray particles identified as negatively charged?",
+        "answer": "Their behaviour in electrical or magnetic fields matched that expected of negatively charged particles.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the page move from observation to the name electron?",
+        "answer": "It uses field behaviour to infer negative charge and calls the negatively charged particles making up cathode rays electrons.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How would an electric field demonstrate the sign of their charge?",
+        "answer": "The electron beam is attracted towards a positive plate and repelled from a negative plate. This is the response expected from negative charges.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is 'the beam bends' alone insufficient to identify negative charge?",
+        "answer": "Both positive and negative charges can be deflected. The direction of deflection relative to the known field is needed to determine the sign.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Must a magnetic field deflect a beam in every orientation?",
+        "answer": "No. A magnetic field parallel to the particle velocity produces no magnetic force; deflection depends on the field's orientation relative to motion.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "like charges repel and unlike charges attract",
+       "field-free straight-line trajectory",
+       "electric and magnetic forces on charged particles"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish evidence for charge from evidence for its negative sign. Cathode rays consist of electrons.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electrons",
+         "plain_meaning": "negative charge वाले छोटे particles जिनसे cathode rays बनती हैं",
+         "everyday_image": "− sign वाले छोटे बिंदुओं की चलती stream"
+        },
+        {
+         "term": "negatively charged particles",
+         "plain_meaning": "ऐसे particles जो positive charge की ओर खिंचें और negative charge से दूर धकेले जाएँ",
+         "everyday_image": "+ plate की तरफ मुड़ती बिंदुओं की कतार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A straight invisible beam does not by itself reveal its charge sign.",
+         "basis": "standard"
+        },
+        {
+         "step": "In electrical or magnetic fields, cathode rays behave as expected for negative particles.",
+         "basis": "book"
+        },
+        {
+         "step": "The particles composing the rays are therefore identified as negatively charged electrons.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Cathode ray beam subjected to an electric or magnetic field.",
+       "consequence": "Supplies evidence for the existence and negative charge of a constituent of the cathode ray stream.",
+       "visual_verb": "Switch on a transverse electric field and bend the beam towards the positive plate.",
+       "level_extra": "Deflection direction, not deflection alone, establishes charge sign; magnetic deflection also depends on orientation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0060.2",
+       "p0002-b0060.3",
+       "p0002-b0061.2"
+      ],
+      "where_on_page": "right column, bottom, observation (v)",
+      "content": "(v) The characteristics of cathode rays (electrons) do not depend upon the",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What new result begins at the bottom of the page?",
+        "answer": "A statement that cathode ray characteristics are independent of something begins here, but the factors concerned are not printed on this page.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What can be concluded from the visible fragment alone?",
+        "answer": "The page equates cathode rays with electrons and begins an independence statement. It does not provide the complete claim or its supporting comparison here.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this incomplete result be handled in teaching?",
+        "answer": "Keep it open until the continuation is available; do not ask students to memorise an independence statement without knowing which factor is being varied.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "cathode rays consist of electrons",
+       "meaning of dependence on an experimental variable"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Incomplete result: do not construct a full exam claim from this fragment.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "characteristics",
+         "plain_meaning": "किसी चीज़ की पहचान बताने वाली properties",
+         "everyday_image": "एक ही चीज़ को अलग जगह रखकर उसके गुण जाँचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "After identifying electrons, ask which experimental changes affect their characteristics.",
+         "basis": "standard"
+        },
+        {
+         "step": "This page begins a statement of independence but leaves the factor unnamed.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Observation (v), continued beyond the bottom of the page.",
+       "consequence": "Requires the next page before the result can be taught completely.",
+       "visual_verb": "Hold the unfinished statement open with a continuation marker.",
+       "level_extra": "Do not infer the missing factors from memory.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0002-b0001",
+     "p0002-b0062",
+     "p0002-b0063"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0002-b0002",
+       "p0002-b0003",
+       "p0002-b0011"
+      ],
+      "text_says": "The extracted headings use mixed case, including 'sUb-atomic', and lowercase 'electron'.",
+      "image_shows": "The main heading reads 'DISCOVERY OF SUB-ATOMIC PARTICLES'; the subsection reads 'Discovery of Electron'."
+     },
+     {
+      "block_ids": [
+       "p0002-b9001"
+      ],
+      "text_says": "pump",
+      "image_shows": "The complete lower-diagram label is 'To vacuum pump'. The upper diagram also has a separate 'To vacuum pump' label."
+     },
+     {
+      "block_ids": [
+       "p0002-b9004",
+       "p0002-b9005"
+      ],
+      "text_says": "Fluorescent / coaling",
+      "image_shows": "Fluorescent coating"
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "comparison",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, comparison"
+      ],
+      "status": "explained",
+      "type_note": "The phrase 'particles :' does not define particles; the passage contrasts interactions of like and unlike charges."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1830'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "structure",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1850s'"
+      ],
+      "status": "explained",
+      "type_note": "The date provides context, but the main teaching describes the discharge tube and its components, not a numerical fact or a figure alone."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "process",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'after'"
+      ],
+      "status": "agree",
+      "type_note": "The figure reference accompanies a detection procedure: perforate the anode, coat the tube and observe an impact spot."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 2'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 2'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'due to'",
+       "'due to'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "facts_numbers",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "A reference to Fig. 2.2 does not make this a figure; it states the condition for straight-line propagation."
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "cause_effect",
+      "code_type": "comparison",
+      "strength": "weak",
+      "evidence": [
+       "'similar'"
+      ],
+      "status": "explained",
+      "type_note": "The comparison supports an inference: field response provides evidence that cathode rays consist of negatively charged electrons."
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 5,
+     "code_silent": 9,
+     "explained": 4,
+     "follows_parent": 9
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "bde745782bcc1e9715ff47dfd94f32b5b70e15d9cee29121854fea8cd46c6efc",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 25938,
+    "output_tokens": 1357,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page connects Faraday's observations with discharge-tube apparatus, detection of cathode rays and evidence for negatively charged electrons. The understanding captures both diagrams and separates experimental observations from additional explanations.",
+      "key_questions": [
+       "Why are low pressure and high voltage needed?",
+       "How do the perforated anode and coating detect invisible rays?",
+       "Which observation establishes negative charge rather than merely straight-line motion?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "The visible teaching content is covered with appropriate explanations, prerequisites and exam cautions."
+       },
+       {
+        "decision": "Accept the incomplete treatment of observation (v).",
+        "reason": "The source ends mid-sentence; supplying its missing factors would exceed this page."
+       },
+       {
+        "decision": "Accept the revised content types.",
+        "reason": "They follow the actual teaching function rather than isolated keywords or figure references."
+       }
+      ],
+      "uncertain": [
+       "Observation (v) cannot be completed from this page alone."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Experimental needs and concrete prerequisites accompany the concepts."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The sequence proceeds from historical evidence to apparatus, conditions, detection and inference."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "The 1830 and mid-1850s observations remain chronological; unstated Faraday laws are not invented."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Related layers share the discharge-tube example; no quantitative measures require a shared calculation."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The basic apparatus leads to the detection problem and its perforated-anode modification."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Coverage includes mechanisms, inference limits and relevant exam misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible complete claim is cut short; the source's unfinished claim is explicitly retained."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Teaching goes beyond paraphrase through functions, mechanisms and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam cautions suit Class 11 and NEET preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible prose, observations, captions and both diagrams are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only headings, captions already taught through figures, transitions and running matter are non-teachable."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table appears."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Electrodes, polarities, pump branches, supply connections and coating leader are explained."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Polarity symbols are correctly interpreted; no equations appear."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions explain apparatus functions, operating conditions and evidential reasoning."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are standard."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types match the concepts; justified overrides avoid keyword-driven misclassification."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific concepts such as pressure, voltage, charge and energy transfer."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities are sensible; no separate assessment items require links."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Extraction discrepancies are reported, and the coating terminology difference is retained."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed wording is preserved; extraction errors are identified rather than presented as printed typos."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book answers and additional explanatory answers are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms, images, needs, mechanisms and consequences collectively open the teachable content."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is chemistry, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explanatory why chains; no topic-video durations are supplied."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811201.9878888
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 379.2,
+ "navin_verdict": null
+}

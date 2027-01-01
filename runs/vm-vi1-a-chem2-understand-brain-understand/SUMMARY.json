@@ -1,0 +1,581 @@
+{
+  "cost": {
+    "cap": {
+      "by_section_inr": {
+        "connect": 0.0,
+        "preflight": 0.0,
+        "understand": 0.0
+      },
+      "calls_allowed": 120,
+      "calls_refused": 0,
+      "cap_inr": 1.0,
+      "spent_inr": 0.0,
+      "spent_usd": 0.0,
+      "stop_reason": null,
+      "stopped": false,
+      "usd_inr": 94.59
+    },
+    "inr_per_page": 0.0,
+    "note": "Ledger cost is an estimate: exact token counts times the dated price table in bie/model_gateway/live/pricing.py (plus the AICredits 10% markup), converted at usd_inr. It is not the bill. Write the provider dashboard amount for this run into real_bill_inr (and docs/roadmap/COST_LOG.md) to compare.",
+    "pages": 45,
+    "real_bill_inr": null,
+    "sections": {
+      "connect": {
+        "calls": 2,
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "name": "Section 1 · chapter map",
+        "usd": 0.0
+      },
+      "preflight": {
+        "calls": 4,
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "name": "preflight",
+        "usd": 0.0
+      },
+      "understand": {
+        "calls": 114,
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "name": "Section 1 · page reading",
+        "usd": 0.0
+      }
+    },
+    "subscription": {
+      "calls": 120,
+      "failed_calls": 0,
+      "input_tokens": 2809805,
+      "minutes": 280.1,
+      "note": "paid by the ChatGPT plan, no rupees; time is the sum of call times",
+      "output_tokens": 803690,
+      "reasoning_tokens": 5267
+    },
+    "total_inr": 0.0,
+    "total_usd": 0.0,
+    "usd_inr": 94.59
+  },
+  "estimate": {
+    "maker_billing": "subscription",
+    "measured_share_inr": 0.0,
+    "pages": 45,
+    "price_scale": 0.0,
+    "reviewer_billing": "subscription",
+    "sections": {
+      "connect": {
+        "basis": "measured",
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "source": "run 39627682253 maker + run 39617164262 reviewer share"
+      },
+      "understand": {
+        "basis": "measured",
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "source": "run 39620281561, 14 pages"
+      }
+    },
+    "total_inr": 0.0,
+    "usd_inr": 94.59
+  },
+  "fake": false,
+  "ledger_calls": 120,
+  "ledger_cost_usd": 0.0,
+  "level": {
+    "band": "senior_secondary",
+    "disagreement": null,
+    "evidence": {
+      "long_share": 0.0713,
+      "marker": "class xi",
+      "reason": "the text says 'class xi'",
+      "sentence_words": 17.6,
+      "setting": "course.level = neet_11_12",
+      "very_long_share": 0.0125,
+      "words": 19338
+    },
+    "profile": "neet_11_12",
+    "source": "course"
+  },
+  "maker": "codex",
+  "map_status": "passed",
+  "models": {
+    "codex": "gpt-6.1-sol",
+    "codex-checker": "gpt-6.1-sol"
+  },
+  "pages": [
+    {
+      "cost_usd": 0.0,
+      "page": 1,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 336.5,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 2,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 379.2,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 3,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 350.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 4,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 468.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 5,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 385.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 6,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 331.7,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 7,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 313.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 8,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 254.5,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 9,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 353.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 10,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 424.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 11,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 256.8,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 12,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 326.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 13,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 330.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 14,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 271.7,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 15,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 216.6,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 16,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 383.3,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 17,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 428.3,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 18,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 360.4,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 19,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 275.5,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 20,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 318.3,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 21,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 265.8,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 22,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 266.6,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 23,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 227.0,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 24,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 237.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 25,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 250.3,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 26,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 302.7,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 27,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 409.6,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 28,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 289.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 29,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 333.2,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 30,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 406.4,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 31,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 356.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 32,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 334.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 33,
+      "reused": false,
+      "rounds": 3,
+      "seconds": 460.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 34,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 460.6,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 35,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 374.9,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 36,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 277.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 37,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 230.5,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 38,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 719.7,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 39,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 815.4,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 40,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 242.5,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 41,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 564.8,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 42,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 672.0,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 43,
+      "reused": false,
+      "rounds": 1,
+      "seconds": 252.7,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 44,
+      "reused": false,
+      "rounds": 3,
+      "seconds": 551.1,
+      "status": "passed"
+    },
+    {
+      "cost_usd": 0.0,
+      "page": 45,
+      "reused": false,
+      "rounds": 2,
+      "seconds": 314.4,
+      "status": "passed"
+    }
+  ],
+  "plan_usage_after": {
+    "codex": {
+      "rateLimitResetCredits.availableCount": 0,
+      "rateLimits.planType": "prolite",
+      "rateLimits.primary.resetsAt": 1799374011,
+      "rateLimits.primary.usedPercent": 6,
+      "rateLimits.primary.windowDurationMins": 10080,
+      "rateLimitsByLimitId.codex.planType": "prolite",
+      "rateLimitsByLimitId.codex.primary.resetsAt": 1799374011,
+      "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+      "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+    },
+    "codex-checker": {
+      "rateLimitResetCredits.availableCount": 0,
+      "rateLimits.planType": "prolite",
+      "rateLimits.primary.resetsAt": 1799374010,
+      "rateLimits.primary.usedPercent": 6,
+      "rateLimits.primary.windowDurationMins": 10080,
+      "rateLimitsByLimitId.codex.planType": "prolite",
+      "rateLimitsByLimitId.codex.primary.resetsAt": 1799374010,
+      "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+      "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+    }
+  },
+  "preflight": {
+    "passed": true,
+    "routes": {
+      "codex": {
+        "input_tokens": 3347,
+        "login": {
+          "logged_in": true,
+          "mode": "Logged in using ChatGPT"
+        },
+        "model": "gpt-6.1-sol",
+        "output_tokens": 15,
+        "plan_usage_before": {
+          "rateLimitResetCredits.availableCount": 0,
+          "rateLimits.planType": "prolite",
+          "rateLimits.primary.resetsAt": 1799374010,
+          "rateLimits.primary.usedPercent": 1,
+          "rateLimits.primary.windowDurationMins": 10080,
+          "rateLimitsByLimitId.codex.planType": "prolite",
+          "rateLimitsByLimitId.codex.primary.resetsAt": 1799374010,
+          "rateLimitsByLimitId.codex.primary.usedPercent": 1,
+          "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+        },
+        "returned_model": "gpt-6.1-sol",
+        "status": "ok",
+        "via": "codex",
+        "vision": "ok"
+      },
+      "codex-checker": {
+        "input_tokens": 3347,
+        "login": {
+          "logged_in": true,
+          "mode": "Logged in using ChatGPT"
+        },
+        "model": "gpt-6.1-sol",
+        "output_tokens": 15,
+        "plan_usage_before": {
+          "rateLimitResetCredits.availableCount": 0,
+          "rateLimits.planType": "prolite",
+          "rateLimits.primary.resetsAt": 1799374010,
+          "rateLimits.primary.usedPercent": 2,
+          "rateLimits.primary.windowDurationMins": 10080,
+          "rateLimitsByLimitId.codex.planType": "prolite",
+          "rateLimitsByLimitId.codex.primary.resetsAt": 1799374010,
+          "rateLimitsByLimitId.codex.primary.usedPercent": 2,
+          "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+        },
+        "returned_model": "gpt-6.1-sol",
+        "status": "ok",
+        "via": "codex",
+        "vision": "ok"
+      }
+    }
+  },
+  "quality": {
+    "cost_usd": 0.0,
+    "cost_usd_per_page": 0.0,
+    "deeper_questions": 1117,
+    "items": 942,
+    "items_from_image": 942,
+    "items_unpacked": 805,
+    "map_passed": true,
+    "naksha_tokens_estimate": 54245,
+    "outside_answers": 1175,
+    "pages": 45,
+    "pages_passed": 45,
+    "pages_reused": 0,
+    "real_world_filled": 0,
+    "real_world_from_ai": 0,
+    "real_world_from_library": 0,
+    "real_world_needed": 0,
+    "real_world_ok": 0,
+    "teachable_items": 862,
+    "teacher_questions": 2811,
+    "terms_opened": 908,
+    "type_check": {
+      "agree": 184,
+      "code_silent": 213,
+      "differs_weak": 1,
+      "explained": 117,
+      "follows_parent": 331,
+      "role": 96
+    },
+    "why_steps": 1851
+  },
+  "reviewer": "codex",
+  "reviewer_independence": "same_model_temporary",
+  "reviewer_route": "codex-checker",
+  "rulebook": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+  "section": "understand",
+  "status": "ok"
+}
