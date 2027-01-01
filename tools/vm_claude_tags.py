@@ -701,6 +701,12 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     return {**out, "pictures": len(pictures), **({"haalat": states} if states else {}), **({"nahi": bina} if bina else {}), **({"baaki": bad[:40]} if bad else {})}
 
 
+def pichhe_likho(out: Path, source: str) -> None:
+    """The run that this one goes on from, named where whoever reads this one finds it (``vm_studio.PICHHE``)."""
+    import vm_studio
+    (out / vm_studio.PICHHE).write_text(json.dumps({"schema": "bie.pichhe/1", "run": source.rstrip("/").rsplit("/", 1)[-1]}), encoding="utf-8")
+
+
 def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sitting: str = "") -> dict:
     """The states of the heading's pictures (``bie/brain/chitra_haalat.py``), put into ``pictures`` ("haalat", "kab"): asked once for all films, in the session that wrote the orders. A picture of an earlier run whose states were told already, for these very
     lines, keeps them; one that was ordered before there were states is asked about now, and is not drawn again for it."""
@@ -938,7 +944,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 soch_file = read_json(work / "soch.json", "soch.json")[0] or {}
                 (work / "soch.json").write_text(json.dumps({**soch_file, "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
                 if bas_kyun:                                # its slips, words, orders and pictures are read from the run it goes on from
-                    (out / vm_studio.PICHHE).write_text(json.dumps({"schema": "bie.pichhe/1", "run": args.chhaya.rstrip("/").rsplit("/", 1)[-1]}), encoding="utf-8")
+                    pichhe_likho(out, args.chhaya)
             except (Exception, SystemExit) as exc:       # the plan's limit too: the notes stand as they were
                 summary["gehra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
         if thought and not problems and not bas_kyun:
@@ -950,6 +956,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
                                                 (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {}, args.from_run or getattr(args, "chhaya", "") or "")
+                if summary["chitra"].get("kept") and getattr(args, "chhaya", ""):      # the pictures that stay lie in the run it goes on from, drawn and placed: the step that draws finds them there
+                    pichhe_likho(out, args.chhaya)
             except (Exception, SystemExit) as exc:       # each film orders its own then, as before
                 summary["chitra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     except SystemExit as exc:

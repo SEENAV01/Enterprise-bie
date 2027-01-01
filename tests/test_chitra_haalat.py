@@ -226,6 +226,20 @@ class EachStateIsAnEditOfTheFirst(unittest.TestCase):
             said, world = self.go(painter, two, three, other)                          # told otherwise, the state alone is drawn anew
             self.assertEqual((len(painter.orders), len(painter.edits), said["kept"]), (0, 1, 1))
 
+    def test_the_pictures_of_the_run_before_the_slips_are_found_and_only_the_states_are_drawn(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, one, slips, two = (Path(tmp) / x for x in ("old", "vm-one", "vm-slips", "two"))
+            before = json.loads(json.dumps(self.SUCHI))
+            for k in ("haalat", "kab"):
+                before["pictures"][0].pop(k)
+            self.go(Painter(), old, one, before)                                        # drawn when nobody asked for states yet
+            slips.mkdir()
+            vm_claude_tags.pichhe_likho(slips, str(one))
+            painter = Painter()
+            said, world = self.go(painter, slips, two)
+            self.assertEqual((painter.orders, len(painter.edits), said["kept"], world["haalat"][0]["naam"]), ([], 1, 1, "band"))
+            self.assertEqual((two / "chitra" / "ghar-chhaata.jpg").read_bytes(), (one / "chitra" / "ghar-chhaata.jpg").read_bytes())
+
     def test_a_state_that_never_shows_is_left_out_and_said(self):
         with tempfile.TemporaryDirectory() as tmp:
             said, world = self.go(Painter(weak=9), Path(tmp) / "run", Path(tmp) / "one")
