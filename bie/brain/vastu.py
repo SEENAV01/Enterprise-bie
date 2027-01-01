@@ -522,7 +522,7 @@ STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
     env = dict(defaults(card), **props)
     env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
-    env["UL"] = lambda v, *_: 1.0                               # the way a scale counts: -1 on one whose plus side is turned round (naap.rekha "ulta"); what stands on it has its numbers so too
+    env["UL"] = lambda v, *_: 1.0                               # the way a scale counts: -1 on one whose plus side is turned round; what stands on it has its numbers so too
     env.update({name: (lambda v, *_: float(v)) for name in card.get("taar") or []})      # a thread it may be given; without one a value is itself
     env.update(parent or {})
     for name, spec in (card.get("maan") or {}).items():         # how many letters a text has as it is written ("p1_l")

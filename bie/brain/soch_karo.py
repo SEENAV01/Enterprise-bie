@@ -3777,6 +3777,18 @@ def bina(coded: dict, gone, places, kahan: dict | None = None, texts: list = ())
     return {**coded, "karo": karo, "bane": {n for n in coded["bane"] if n not in gone}, "baaki": {n: w for n, w in coded["baaki"].items() if n not in gone}} if karo["duniya"] else {}
 
 
+def pehle_ke(code: dict, purani: dict) -> tuple:
+    """(code's form with the lines a maker had written in an earlier run of the same film, where code still cannot; those lines). Of that run's things only those come that his lines name."""
+    import json
+    his = {int(n): (purani.get("lines") or {})[str(n)] for n in code["baaki"] if (purani.get("lines") or {}).get(str(n))}
+    if not his:
+        return code, {}
+    named = json.dumps(list(his.values()), ensure_ascii=False)
+    things = {w: dict(spec, cheezein=[x for x in spec.get("cheezein") or [] if json.dumps(str(x.get("naam")), ensure_ascii=False)[1:-1] in named]) for w, spec in (purani.get("duniya") or {}).items() if w in code["karo"]["duniya"]}
+    karo = milao(dict(code, bane=set(map(int, code["karo"]["lines"])) - set(his)), {"duniya": things, "lines": {str(n): e for n, e in his.items()}})
+    return dict(code, karo=karo, bane=set(code["bane"]) | set(his), baaki={n: w for n, w in code["baaki"].items() if int(n) not in his}), his
+
+
 def milao(code: dict, given: dict) -> dict:
     """Code's form with a maker's lines in it: his are the lines code could not do, and the things he adds to a world for them.
     What code wrote stays as it wrote it, whatever came back."""

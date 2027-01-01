@@ -1713,6 +1713,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         form, carried = str(getattr(args, "form", "") or ""), None
         by_cards: list = []                              # a fresh film's measuring worlds, drawn by BIE's cards
         coded: dict = {}                                 # the lines of those worlds that code wrote from the soch
+        # a film gone on from has its measuring lines too: without them it came back with no scale, no board and no ball, its names on an empty ground (rehearsal of 2.4 g V2, 1 January 2027)
+        purani = (vm_studio.maybe_json(args.resume_from, "karo.json") or {}) if getattr(args, "resume_from", "") and form == "code" else {}
+        moved: dict = {}
         if form and (form != "code" or not chhaya_from or brain != "claude"):
             raise SystemExit("form: \"code\" only, for a film made from its chhaya with Claude as the maker")
         if chhaya_from:                                  # the film from its chhaya (a stage tags run): checked first
@@ -1720,7 +1723,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                 [str(x.get("roman") or "") for x in question.get("teacher_lines") or []])
             carried = shadow.pop("carried", None)
             (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
-            if form == "code" and not carried and not getattr(args, "resume_from", ""):      # the measuring lines code wrote in that run (soch-karo.json)
+            if form == "code" and not carried and (not getattr(args, "resume_from", "") or purani):      # the measuring lines code wrote in that run (soch-karo.json)
                 from bie.brain import soch_karo
                 stored = vm_studio.maybe_json(chhaya_from, "soch-karo.json") or {}
                 from vm_claude_tags import line_points
@@ -1763,7 +1766,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
             outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith(chhaya_film.APNI)}
-            if form == "code" and (FRESH_CARDS or coded) and not getattr(args, "resume_from", ""):
+            if form == "code" and (FRESH_CARDS or coded) and (not getattr(args, "resume_from", "") or coded):
                 by_cards = [x for x in chhaya_film.measuring(shadow) if FRESH_CARDS or x in coded["karo"]["duniya"]]
                 gone = {chhaya_film.norm(x) for x in by_cards}
                 outline["worlds"] = {k: v for k, v in outline["worlds"].items() if chhaya_film.norm(k) not in gone}
@@ -2066,6 +2069,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             whole = dict(coded, baaki=soch_karo.adhoori(coded)) if coded else {}
             if coded:
                 whole["bane"] = {int(n) for n in coded["karo"]["lines"]} - set(whole["baaki"])      # what code shows stays as code shows it
+                whole, his = soch_karo.pehle_ke(whole, {} if moved else purani)      # what a maker wrote for such a line in the run before is not asked for again
+                if his:
+                    (work / "karo.json").write_text(json.dumps(whole["karo"], ensure_ascii=False, indent=1), encoding="utf-8")
             if not coded or whole["baaki"]:
                 step("karo", karo_task(work, only, whole or None))
             said = [{"roman": str(x.get("roman") or "")} for x in question.get("teacher_lines") or []]
