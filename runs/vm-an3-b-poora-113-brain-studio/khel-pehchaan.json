@@ -1,0 +1,397 @@
+{
+ "schema": "bie.pehchaan-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.pehchaan/1",
+   "point": "11.3-k1",
+   "naam": "Paudhe ke kaunse hisse khana banate",
+   "parchi": {
+    "schema": "bie.pehchaan/1",
+    "point": "11.3-k1",
+    "naam": "Paudhe ke kaunse hisse khana banate",
+    "cheez": "hissa",
+    "lakshan": [
+     {
+      "id": "hara",
+      "naam": "Rang",
+      "poochho": "Kya yeh hissa hara hai, iski cells mein chloroplast hain?",
+      "maan": {
+       "haan": "hara, chloroplast",
+       "nahi": "hara nahi"
+      },
+      "shabd": [
+       "hara",
+       "chloroplast",
+       "chlorophyll"
+      ]
+     },
+     {
+      "id": "roshni",
+      "naam": "Roshni",
+      "poochho": "Kya is hisse tak roshni pahunchti hai?",
+      "maan": {
+       "haan": "roshni milti",
+       "nahi": "andhere mein"
+      },
+      "shabd": [
+       "roshni",
+       "dhoop"
+      ]
+     },
+     {
+      "id": "khana",
+      "naam": "Khana",
+      "poochho": "Kya yeh hissa dhoop mein khana banata hai?",
+      "maan": {
+       "haan": "banata hai",
+       "nahi": "nahi banata"
+      },
+      "shabd": [
+       "khana",
+       "photosynthesis"
+      ]
+     },
+     {
+      "id": "organ",
+      "naam": "Organ",
+      "poochho": "Yeh paudhe ka kaunsa organ hai?",
+      "maan": {
+       "patti": "patti",
+       "tana": "tana",
+       "phool": "phool ka hissa",
+       "phal": "phal",
+       "jad": "jad"
+      },
+      "shabd": [
+       "organ",
+       "patti",
+       "tana",
+       "phool",
+       "phal",
+       "jad"
+      ]
+     },
+     {
+      "id": "kaante",
+      "naam": "Pattiyan kaante bani?",
+      "poochho": "Kya is paudhe ki pattiyan badal kar kaante ban gayi hain?",
+      "maan": {
+       "haan": "kaante ban gayi",
+       "nahi": "kaante nahi"
+      },
+      "shabd": [
+       "kaante"
+      ]
+     }
+    ],
+    "samooh": [
+     {
+      "id": "patti",
+      "naam": "Hari patti",
+      "misaal": "aam ki patti",
+      "hai": {
+       "hara": "haan",
+       "roshni": "haan",
+       "khana": "haan",
+       "organ": "patti",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "11.3-k1 line 12",
+       "11.3-k2 line 17",
+       "11.3-k1 line 17"
+      ],
+      "apna": [
+       "kaante",
+       "hara",
+       "roshni"
+      ],
+      "roop": "one broad flat green leaf in sunlight"
+     },
+     {
+      "id": "tana",
+      "naam": "Hara tana",
+      "misaal": "naya paudha",
+      "hai": {
+       "hara": "haan",
+       "roshni": "haan",
+       "khana": "haan",
+       "organ": "tana",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "11.3-k2 line 3",
+       "11.3-k2 line 6"
+      ],
+      "apna": [
+       "kaante",
+       "hara",
+       "roshni"
+      ],
+      "roop": "a young soft green stem with green leaves in sunlight"
+     },
+     {
+      "id": "sepals",
+      "naam": "Sepals",
+      "misaal": "phool ke neeche",
+      "hai": {
+       "hara": "haan",
+       "roshni": "haan",
+       "khana": "haan",
+       "organ": "phool",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "11.3-k2 line 4",
+       "11.3-k2 line 6"
+      ],
+      "apna": [
+       "kaante",
+       "hara",
+       "roshni"
+      ],
+      "roop": "small green leaf-like sepals under a flower"
+     },
+     {
+      "id": "phal",
+      "naam": "Kachcha phal",
+      "misaal": "hara tamatar",
+      "hai": {
+       "hara": "haan",
+       "roshni": "haan",
+       "khana": "haan",
+       "organ": "phal",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "11.3-k2 line 3",
+       "11.3-k11 line 3"
+      ],
+      "apna": [
+       "kaante"
+      ],
+      "roop": "a small unripe green tomato on its stalk"
+     },
+     {
+      "id": "nagphani",
+      "naam": "Nagphani ka tana",
+      "misaal": "Opuntia",
+      "hai": {
+       "hara": "haan",
+       "roshni": "haan",
+       "khana": "haan",
+       "organ": "tana",
+       "kaante": "haan"
+      },
+      "srot": [
+       "11.3-k2 line 12",
+       "11.3-k2 line 14",
+       "11.3-k2 line 10"
+      ],
+      "apna": [
+       "roshni"
+      ],
+      "roop": "a flat thick green cactus pad with spines"
+     },
+     {
+      "id": "tamatar",
+      "naam": "Paka tamatar",
+      "misaal": "laal tamatar",
+      "hai": {
+       "hara": "nahi",
+       "roshni": "haan",
+       "khana": "nahi",
+       "organ": "phal",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "11.3-k11 line 5",
+       "11.3-k11 line 7"
+      ],
+      "apna": [
+       "kaante",
+       "roshni",
+       "organ"
+      ],
+      "roop": "a ripe bright red tomato"
+     },
+     {
+      "id": "jad",
+      "naam": "Jad",
+      "misaal": "mitti ke andar",
+      "hai": {
+       "hara": "nahi",
+       "roshni": "nahi",
+       "khana": "nahi",
+       "organ": "jad",
+       "kaante": "nahi"
+      },
+      "srot": [
+       "kitab: roots lie in the dark soil and are not green",
+       "11.3-k1 line 17"
+      ],
+      "apna": [
+       "hara",
+       "roshni",
+       "khana",
+       "kaante"
+      ],
+      "roop": "a pale brown root in dark soil"
+     }
+    ],
+    "gawaah": [
+     {
+      "sivay": [
+       "tamatar",
+       "jad"
+      ],
+      "lakshan": "khana",
+      "maan": "haan",
+      "srot": "11.3-k2 line 19"
+     },
+     {
+      "sivay": [
+       "tamatar",
+       "jad"
+      ],
+      "lakshan": "hara",
+      "maan": "haan",
+      "srot": "11.3-k1 line 20"
+     },
+     {
+      "sirf": [
+       "nagphani"
+      ],
+      "lakshan": "kaante",
+      "maan": "haan",
+      "srot": "11.3-k2 line 10"
+     }
+    ]
+   },
+   "hukm": [
+    {
+     "kaun": [
+      "patti",
+      "tana",
+      "sepals",
+      "phal"
+     ],
+     "hukm": "One picture, 16:9, divided exactly into four equal quarters by one thin white line across the middle and one down the middle. A real photograph in each quarter:\n- TOP LEFT: one broad flat green leaf in sunlight\n- TOP RIGHT: a young soft green stem with green leaves in sunlight\n- BOTTOM LEFT: small green leaf-like sepals under a flower\n- BOTTOM RIGHT: a small unripe green tomato on its stalk\nEach quarter: one thing alone, whole, large, in the middle, close enough that its own marks are clearly seen, true in shape, colour and number of parts; the same soft daylight and the same plain pale ground in all four.\nDO NOT paint: letters, numbers, labels, arrows, frames, hands or people."
+    },
+    {
+     "kaun": [
+      "nagphani",
+      "tamatar",
+      "jad"
+     ],
+     "hukm": "One picture, 16:9, divided exactly into four equal quarters by one thin white line across the middle and one down the middle. A real photograph in each quarter:\n- TOP LEFT: a flat thick green cactus pad with spines\n- TOP RIGHT: a ripe bright red tomato\n- BOTTOM LEFT: a pale brown root in dark soil\n- BOTTOM RIGHT: the same plain ground, empty\nEach quarter: one thing alone, whole, large, in the middle, close enough that its own marks are clearly seen, true in shape, colour and number of parts; the same soft daylight and the same plain pale ground in all four.\nDO NOT paint: letters, numbers, labels, arrows, frames, hands or people."
+    }
+   ],
+   "kadam": [
+    {
+     "kism": "pehchaano",
+     "sahi": "nagphani",
+     "namuna": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "tana",
+      "kaante": "haan"
+     },
+     "raasta": [
+      "organ",
+      "kaante"
+     ]
+    },
+    {
+     "kism": "farq",
+     "do": [
+      "patti",
+      "tana"
+     ],
+     "vikalp": [
+      "hara",
+      "roshni",
+      "khana",
+      "organ"
+     ],
+     "sahi": [
+      "organ"
+     ]
+    },
+    {
+     "kism": "pehchaano",
+     "sahi": "phal",
+     "namuna": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "phal",
+      "kaante": "nahi"
+     },
+     "raasta": [
+      "organ",
+      "hara"
+     ]
+    },
+    {
+     "kism": "badlo",
+     "kaun": "nagphani",
+     "lakshan": "kaante",
+     "maan": "nahi",
+     "sahi": "tana",
+     "vikalp": [
+      "patti",
+      "tana",
+      "sepals",
+      "nagphani"
+     ]
+    },
+    {
+     "kism": "pehchaano",
+     "sahi": "tana",
+     "namuna": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "tana",
+      "kaante": "nahi"
+     },
+     "raasta": [
+      "organ",
+      "kaante"
+     ]
+    },
+    {
+     "kism": "farq",
+     "do": [
+      "sepals",
+      "phal"
+     ],
+     "vikalp": [
+      "hara",
+      "roshni",
+      "khana",
+      "organ"
+     ],
+     "sahi": [
+      "organ"
+     ]
+    },
+    {
+     "kism": "badlo",
+     "kaun": "phal",
+     "lakshan": "organ",
+     "maan": "patti",
+     "sahi": "patti",
+     "vikalp": [
+      "patti",
+      "tana",
+      "sepals",
+      "phal"
+     ]
+    }
+   ]
+  }
+ ]
+}

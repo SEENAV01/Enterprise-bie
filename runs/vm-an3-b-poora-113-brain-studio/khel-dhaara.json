@@ -1,0 +1,152 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.3-k7",
+   "naam": "Bijlighar aur floor",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.3-k7",
+    "naam": "Bijlighar aur floor",
+    "drishya": "inside a chloroplast seen from the side, left to right: the air outside, a stack of green thylakoid membranes in sunlight, the jelly-like stroma with its enzymes",
+    "cheez": {
+     "CO₂": {
+      "nishan": "",
+      "rang": "grey"
+     },
+     "ATP": {
+      "nishan": "ATP",
+      "rang": "orange"
+     },
+     "ADP": {
+      "nishan": "ADP",
+      "rang": "#d9b38c"
+     },
+     "NADPH": {
+      "nishan": "NADPH",
+      "rang": "green"
+     },
+     "NADP⁺": {
+      "nishan": "NADP⁺",
+      "rang": "#9fd39f"
+     },
+     "sugar": {
+      "nishan": "",
+      "rang": "white",
+      "ling": "f"
+     }
+    },
+    "jagah": {
+     "hawa": {
+      "naam": "Hawa",
+      "kahan": "Hawa",
+      "roop": "the open air outside the leaf",
+      "hai": {
+       "CO₂": 10
+      }
+     },
+     "stroma": {
+      "naam": "Stroma",
+      "kahan": "Stroma",
+      "roop": "a thick pale green jelly filling the chloroplast",
+      "hai": {
+       "ADP": 6,
+       "NADP⁺": 4,
+       "ATP": 0,
+       "NADPH": 0,
+       "sugar": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Thylakoid membrane",
+      "kahan": "Thylakoid membrane",
+      "roop": "a stack of flat green sacs like a pile of coins",
+      "bina": [
+       "roshni"
+      ],
+      "leta": {
+       "ADP@stroma": 3,
+       "NADP⁺@stroma": 2
+      },
+      "deta": {
+       "ATP@stroma": 3,
+       "NADPH@stroma": 2
+      },
+      "kam_zyada": "paani aur Pi ka hisaab light reaction mein aage aata hai",
+      "srot": "11.3-k7 line 12"
+     },
+     {
+      "naam": "Enzyme",
+      "kahan": "Enzyme",
+      "roop": "a round protein floating in the stroma",
+      "leta": {
+       "CO₂@hawa": 1,
+       "ATP@stroma": 3,
+       "NADPH@stroma": 2
+      },
+      "deta": {
+       "ADP@stroma": 3,
+       "NADP⁺@stroma": 2,
+       "sugar@stroma": 1
+      },
+      "kam_zyada": "ek CO₂ sugar ka ek hissa banata hai; poora glucose chhe CO₂ se",
+      "srot": "11.3-k7 line 26"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "sugar@stroma",
+      "hota": "badhta",
+      "srot": "11.3-k7 line 22"
+     }
+    ],
+    "galat": [
+     {
+      "n": 2,
+      "band": "Enzyme"
+     }
+    ],
+    "bolte": {
+     "Chloroplast": null,
+     "Cheeni mill": null,
+     "Bijlighar": "Thylakoid membrane",
+     "Machines": "Enzyme",
+     "Roshni": null,
+     "upar": null,
+     "membranes": "Thylakoid membrane",
+     "Jaal": null,
+     "Chlorophyll": "Thylakoid membrane",
+     "Energy ki chingari": null,
+     "ATP": "ATP",
+     "stroma": "stroma",
+     "Glucose": "sugar",
+     "NADPH": "NADPH",
+     "Hydrogen": null,
+     "molecule": null,
+     "doosra molecule": null,
+     "Stroma": "stroma",
+     "Enzyme": "Enzyme",
+     "CO2": "CO₂",
+     "hawa": "hawa",
+     "enzyme": "Enzyme",
+     "Starch": null,
+     "Starch granule": null,
+     "poora granule": null,
+     "stroma ke enzymes": "Enzyme",
+     "membrane": "Thylakoid membrane",
+     "phir wapas": null,
+     "stroma ka beech": "stroma",
+     "bahar": "hawa",
+     "Floor": "stroma",
+     "Cheeni": "sugar"
+    }
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: inside a chloroplast seen from the side, left to right: the air outside, the jelly-like stroma with its enzymes.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Hawa: the open air outside the leaf (room for about 10 small balls, each as wide as a fiftieth of the picture)\n- Stroma: a thick pale green jelly filling the chloroplast (room for about 28 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Thylakoid membrane: a stack of flat green sacs like a pile of coins; it stands between and touches Stroma\n- Enzyme: a round protein floating in the stroma; it stands between and touches Hawa and Stroma\nDO NOT paint: CO₂, ATP, ADP, NADPH, NADP⁺, sugar, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [],
+   "khel_nahi": "2 parts that can be shut; a choice needs three"
+  }
+ ]
+}

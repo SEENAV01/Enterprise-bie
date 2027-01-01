@@ -1,0 +1,26 @@
+{"schema": "bie.banavat-heading/1", "nahi": "",
+"banavat": [
+{"schema": "bie.banavat/1", "cheez": "Chloroplast", "kahan_se": "Chapter 11, section 11.3, Figure 11.2 aur uska paragraph",
+ "hisse": [
+  {"naam": "Bahari membrane", "aur": ["Outer membrane"], "kaam": "chloroplast ka bahari gher"},
+  {"naam": "Andar wali membrane", "aur": ["Inner membrane"], "kaam": "gher ki andar ki parat", "andar": "Bahari membrane"},
+  {"naam": "Stroma", "aur": ["matrix"], "kaam": "enzymatic reactions se sugar, phir starch", "andar": "Andar wali membrane"},
+  {"naam": "Grana", "aur": ["Granum", "membranes (grana aur stroma lamellae)"], "kaam": "roshni ki energy pakadna, ATP aur NADPH banana", "andar": "Stroma"},
+  {"naam": "Thylakoid", "aur": [], "kaam": "grana ki chapti thailiyan", "andar": "Grana"},
+  {"naam": "Stroma lamellae", "aur": ["Stromal lamella"], "kaam": "grana ko jodti membranes, membrane system ka hissa", "andar": "Stroma"},
+  {"naam": "Ribosomes", "aur": ["Ribosome"], "kaam": "protein banana (70S)", "andar": "Stroma"},
+  {"naam": "Starch granule", "aur": [], "kaam": "starch jama", "andar": "Stroma"},
+  {"naam": "Lipid droplet", "aur": [], "kaam": "lipid ki boond", "andar": "Stroma"}],
+ "deewar": [{"hissa": "Andar wali membrane", "ek": ["Bahari membrane"], "doosri": ["Stroma", "Grana", "Stroma lamellae", "Ribosomes", "Starch granule", "Lipid droplet"], "aarpaar": []}]},
+{"schema": "bie.banavat/1", "cheez": "Patti", "kahan_se": "Chapter 11, section 11.3 (mesophyll cells ka paragraph) aur script h11-3b",
+ "hisse": [
+  {"naam": "upar ki epidermis", "aur": [], "kaam": "bahari patli parat"},
+  {"naam": "mesophyll", "aur": ["Mesophyll"], "kaam": "chloroplast se bhari cells, khana banana"},
+  {"naam": "neeche ki epidermis", "aur": [], "kaam": "bahari patli parat"}],
+ "kram": [{"naam": "patti ki moti mein upar se neeche", "hisse": ["upar ki epidermis", "mesophyll", "neeche ki epidermis"]}]},
+{"schema": "bie.banavat/1", "cheez": "Mesophyll cell", "kahan_se": "Chapter 11, section 11.3: chloroplasts align along the walls of the mesophyll cells",
+ "hisse": [
+  {"naam": "Cell wall", "aur": ["upar ki deewar", "neeche ki deewar", "baayein deewar", "daayein deewar"], "kaam": "mazboot bahari deewar"},
+  {"naam": "vacuole", "aur": ["Vacuole"], "kaam": "paani se bhari badi thaili, beech ki jagah", "andar": "Cell wall"},
+  {"naam": "Chloroplast", "aur": [], "kaam": "deewaron ke saath lag kar optimum roshni lena", "andar": "Cell wall"}]}
+]}

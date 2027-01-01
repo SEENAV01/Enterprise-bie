@@ -1,0 +1,1028 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-jasoos-ki-file",
+   "world": "Jasoos ki file",
+   "prompt": "Photoreal photograph, 16:9, seen from slightly above, of an old brown paper detective's case file lying open on a plain dark wooden desk, soft warm lamp light from the upper left. The open file stands whole in the middle at 50 % across and 45 % down, with plain bare desk all round it and nothing on top of its edges. Its left page, the first page, is at 35 % across and 45 % down; its right page, the last page, at 65 % across and 45 % down; both pages are plain brown paper with clear empty space. On the left page a small glass jar of water holds a thin green water-plant stem at 30 % across and 40 % down, the water's surface clearly visible at 30 % across and 32 % down. The lowest quarter is only plain desk wood. No faces, no writing, no text, no labels, no numbers.",
+   "films": [
+    "h11-3a"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "Oxygen",
+    "aakhri panna, van Niel",
+    "pehla panna, Priestley"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "hara tana",
+     "Jasoos ki file",
+     "paani ki sataah"
+    ],
+    "parts": [
+     "Jasoos ki file"
+    ],
+    "kahan": {
+     "hara tana": "thin green stem in jar on left page",
+     "Jasoos ki file": "open brown case file, whole, middle of desk",
+     "paani ki sataah": "water surface in jar, 30 % across, 32 % down"
+    }
+   },
+   "ek_hi": "faces and clues joining are BIE's own cards",
+   "haalat_hukm": "af77d7684e07"
+  },
+  {
+   "id": "ghar-zoom-ke-padaav",
+   "world": "Zoom ke padaav",
+   "prompt": "Photoreal structural-biology image, 16:9, on a plain soft light-grey ground with even soft light from above. Four round windows stand in a row, each clearly apart, all at 45 % down. At 14 % across: a close photoreal view of a broad dark-green leaf surface with veins. At 38 % across: one elongated-round pale-green plant mesophyll cell with a thick pale-brown wall, a large pale-blue vacuole in the middle and green chloroplasts along its walls. At 62 % across: one flat lentil-shaped green chloroplast, broad face and thin edge, matte. At 86 % across: the inside of a chloroplast cut open, pale-yellow stroma with dark-green stacked grana. The top band above the windows, to 20 % down, is plain ground; the lowest quarter is plain ground too. No text, labels, arrows or numbers.",
+   "films": [
+    "h11-3a"
+   ],
+   "bie_ke": [
+    "chlorophyll",
+    "Poora paudha",
+    "Roshni",
+    "Paudha",
+    "paudhe"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Mesophyll cell",
+     "Patti",
+     "upar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chloroplast": "lentil-shaped chloroplast in third window, 62 % across",
+     "Mesophyll cell": "single mesophyll cell in second window, 38 % across",
+     "Patti": "leaf surface in first round window, 14 % across",
+     "upar": "plain band above the windows, 12 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-poora-paudha",
+   "world": "Poora paudha",
+   "prompt": "Photoreal photograph, 16:9, of a whole young flowering plant seen from the front, on a plain pale sky background, soft sunlight from above; the soil is cut away in front so the roots show. The green young stem rises in the middle at 50 % across, 40 % down. Broad dark-green leaves with veins spread high; one large leaf stands clearly apart at the upper left at 32 % across and 22 % down, whole, with plain sky all round it, nothing over it. A pink open flower at 70 % across and 28 % down, its small green sepals just below it at 70 % across and 36 % down. A small round green unripe fruit at 28 % across and 48 % down. The soil line lies at 58 % down; brown roots spread in the cut-away soil at 50 % across and 68 % down. Below that only plain soil. No text, labels or arrows.",
+   "films": [
+    "h11-3a",
+    "h11-3c",
+    "h11-3h"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "kam",
+    "kam wali taraf",
+    "Registan",
+    "Roshni",
+    "Zoom ke padaav",
+    "zyada",
+    "zyada wali taraf",
+    "Aaj ka safar",
+    "Cheeni mill",
+    "Chloroplast",
+    "Sawaal ka dabba",
+    "Sirf patti?",
+    "tana, sepals, phal",
+    "Thylakoid"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "upar se halki dhoop hare hisson par girti rahe",
+    "dive_from": "",
+    "turn_after": "Cheeni mill",
+    "names": [
+     "Hara tana",
+     "hare hisse",
+     "Jad",
+     "Kachcha phal",
+     "Patti",
+     "patti ka chehra",
+     "Paudha",
+     "Phool",
+     "Sepals",
+     "upar"
+    ],
+    "parts": [
+     "Patti"
+    ],
+    "kahan": {
+     "Hara tana": "green young stem, 50 % across, 40 % down",
+     "hare hisse": "green leaves and stem of the plant",
+     "Jad": "brown roots in cut soil, 68 % down",
+     "Kachcha phal": "small green fruit, 28 % across, 48 % down",
+     "Patti": "large broad leaf alone, upper left, 32 % across, 22 % down",
+     "patti ka chehra": "broad flat face of that leaf, 32 % across, 22 % down",
+     "Paudha": "whole flowering plant, middle of picture",
+     "Phool": "pink flower, 70 % across, 28 % down",
+     "Sepals": "the same small green sepals below the flower",
+     "upar": "plain sky above plant, 8 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "khila"
+    },
+    {
+     "naam": "kali",
+     "hai": "The pink flower is not open: in its place a small closed pointed pink bud, tightly wrapped by the green sepals that fold up around it and cover it."
+    }
+   ],
+   "kab": {
+    "h11-3a": {
+     "30": [
+      2
+     ],
+     "31": [
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "aec4b7f148bd"
+  },
+  {
+   "id": "ghar-registan",
+   "world": "Registan",
+   "prompt": "Photoreal photograph, 16:9, of a wide sandy desert under a harsh bright sun, seen at eye level; the sun blazes high in a clear pale sky. In the middle at 55 % across and 45 % down stands an Opuntia cactus: flat, thick, dark-green pad-like stems, with clusters of pale yellow-white spines; one flat pad clearly faces the viewer at 55 % across and 40 % down, a spine cluster clearly visible on it at 60 % across and 35 % down. At the left, clearly apart, at 20 % across and 50 % down, a small broad-leaved plant wilts, its broad green leaf drooping. The lowest quarter is only plain sand. No text, labels or arrows.",
+   "films": [
+    "h11-3a"
+   ],
+   "bie_ke": [
+    "Chlorophyll",
+    "kam",
+    "kam wali taraf",
+    "Paani",
+    "Poora paudha",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "tez dhoop girti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chapta tana",
+     "Kaante",
+     "Nagphani",
+     "Patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chapta tana": "flat thick green pad, 55 % across, 40 % down",
+     "Kaante": "cluster of yellow-white spines, 60 % across, 35 % down",
+     "Nagphani": "Opuntia cactus in the middle, 55 % across",
+     "Patti": "drooping broad leaf of wilting plant, left"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "kaante"
+    },
+    {
+     "naam": "patti",
+     "hai": "On the facing cactus pad, where the spine cluster was, one small flat green leaf grows out instead; no spines left there."
+    }
+   ],
+   "kab": {
+    "h11-3a": {
+     "35": [
+      2,
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "5b3cfa9e8127"
+  },
+  {
+   "id": "ghar-patti-ka-cross-section",
+   "world": "Patti ka cross-section",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, of a leaf cut across and seen from the side, filling the width, soft light from above, plain pale ground above and below. From top to bottom: a thin upper epidermis of transparent whitish cells at 25 % down; below it, the mesophyll, packed green cells full of small green chloroplasts, at 42 % down; then a thin lower epidermis of transparent whitish cells at 60 % down. Each layer in its own true colour, matte natural surfaces. Above the leaf, to 18 % down, plain ground; below 66 % down only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3b",
+    "h11-3h"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Mesophyll cell",
+    "zyada",
+    "zyada wali taraf",
+    "Poora paudha"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Epidermis",
+     "Mesophyll",
+     "Patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Epidermis": "thin whitish cell layers, top 25 % and bottom 60 % down",
+     "Mesophyll": "packed green cells, 50 % across, 42 % down",
+     "Patti": "whole leaf cut across, 50 % across, 42 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ka-cross-section-paas-se",
+   "world": "Patti ka cross-section paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a very close view of a small part of a leaf's cross-section, soft light from above. Layers lie one above the other across the whole width: at 25 % down a thin layer of transparent whitish epidermis cells; at 45 % down thick green mesophyll cells full of green chloroplasts, broad and clear; at 62 % down another thin whitish epidermis layer. The narrow boundaries between layers are wide and clear, each layer in its own colour, matte. The top right corner, at 85 % across and 10 % down, is plain pale ground. Below 68 % only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3b"
+   ],
+   "bie_ke": [
+    "Patti ka cross-section"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Patti ka cross-section",
+    "turn_after": "",
+    "names": [
+     "bade shabd ki jagah",
+     "Epidermis",
+     "Mesophyll",
+     "mesophyll aur poori patti",
+     "Patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "bade shabd ki jagah": "plain ground top right, 85 % across, 10 % down",
+     "Epidermis": "thin whitish cell layers at 25 % and 62 % down",
+     "Mesophyll": "green cells layer, 50 % across, 45 % down",
+     "mesophyll aur poori patti": "green middle layer within whole leaf, 45 % down",
+     "Patti": "the cut leaf piece filling the width, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-mesophyll-cell",
+   "world": "Mesophyll cell",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, one elongated-round pale-green plant mesophyll cell seen from the front, soft light falling straight down from above, plain pale ground round it. A thick pale-brown cell wall runs all round the cell from 20 % to 80 % across and 18 % to 70 % down. A large pale-blue water-filled vacuole fills the middle at 50 % across and 44 % down. Flat lentil-shaped green chloroplasts lie along the inside of the walls, and one chloroplast stands alone in plain cytoplasm at 50 % across and 24 % down, whole, nothing in front of it. Thin neighbouring green cells show at both far edges. Above the cell, at 7 % down, plain bright ground. Below 74 % only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3b",
+    "h11-3c",
+    "h11-3h"
+   ],
+   "bie_ke": [
+    "Garmi ki dopahar",
+    "kam",
+    "kam wali taraf",
+    "Patti ka cross-section",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf",
+    "Poora paudha",
+    "baayein deewar ki or, phir",
+    "baayein deewar, daayein deewar",
+    "Roshni ka paimaana",
+    "upar ki deewar, neeche ki deewar, baayein deewar, daayein deewar"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "roshni upar se neeche girti rahe",
+    "dive_from": "",
+    "turn_after": "Garmi ki dopahar",
+    "names": [
+     "baayein deewar",
+     "Cell wall",
+     "Chloroplast",
+     "Mesophyll cell",
+     "upar",
+     "upar (roshni)",
+     "upar ki deewar",
+     "Vacuole",
+     "neeche ki deewar",
+     "Mesophyll"
+    ],
+    "parts": [
+     "Chloroplast"
+    ],
+    "kahan": {
+     "baayein deewar": "the left part of the cell wall",
+     "Cell wall": "thick pale-brown wall all round the cell",
+     "Chloroplast": "lone chloroplast below top wall, 50 % across, 24 % down",
+     "Mesophyll cell": "the single cell, 50 % across, 44 % down",
+     "upar": "plain bright ground above cell, 7 % down",
+     "upar (roshni)": "plain bright ground above cell where light enters",
+     "upar ki deewar": "the top part of the cell wall",
+     "Vacuole": "large pale-blue vacuole, 50 % across, 44 % down",
+     "neeche ki deewar": "the bottom part of the cell wall",
+     "Mesophyll": "neighbouring green cells at both far edges"
+    }
+   },
+   "ek_hi": "chloroplasts moved and water waves are BIE's own",
+   "haalat_hukm": "52dbf1358d62"
+  },
+  {
+   "id": "ghar-thylakoid-membrane",
+   "world": "Thylakoid membrane",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, of a thylakoid membrane seen from the side, running across the whole width at 50 % down, soft light from above. The membrane is a thin pink-green lipid bilayer with large protein complexes set in it in a row, matte natural surfaces. Above it, from 10 % to 42 % down, pale-yellow stroma, plain and clear; below it, from 58 % to 72 % down, the darker lumen. The membrane's left end ends cleanly at 8 % across and 50 % down. The stroma at the top right, 80 % across and 15 % down, is plain. Below 74 % only plain lumen. No loose molecules, no text, labels or arrows.",
+   "films": [
+    "h11-3b",
+    "h11-3g",
+    "h11-3h"
+   ],
+   "bie_ke": [
+    "Chlorophyll",
+    "Roshni",
+    "ATP",
+    "Cheeni mill",
+    "Chloroplast ke do hisse",
+    "Electron"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Cheeni mill",
+    "names": [
+     "thylakoid membrane",
+     "upar",
+     "bade shabd ki jagah",
+     "stroma (upar)",
+     "thylakoid membrane ka baayan sira",
+     "thylakoid membrane ka beech"
+    ],
+    "parts": [],
+    "kahan": {
+     "thylakoid membrane": "pink-green membrane across width, 50 % down",
+     "upar": "top of stroma, 50 % across, 10 % down",
+     "bade shabd ki jagah": "plain stroma top right, 80 % across, 15 % down",
+     "stroma (upar)": "pale-yellow stroma above membrane, 25 % down",
+     "thylakoid membrane ka baayan sira": "left end of membrane, 8 % across, 50 % down",
+     "thylakoid membrane ka beech": "middle of membrane, 50 % across, 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sardi-ki-subah",
+   "world": "Sardi ki subah",
+   "prompt": "Photoreal photograph, 16:9, of an Indian home courtyard on a winter morning, soft golden low sunlight coming from the right. A child in a plain woollen sweater sits on a woven mat at 45 % across and 55 % down, whole, facing right toward the sun, with plain courtyard floor all round, nothing in front; the child's face turned to the light at 50 % across and 42 % down. The low morning sun stands alone in a clear pale sky at 85 % across and 15 % down. Generic child, no real face. The lowest quarter is plain courtyard floor. No text.",
+   "films": [
+    "h11-3b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bachcha",
+     "bachche ka dhoop ki taraf munh",
+     "munh",
+     "Sooraj"
+    ],
+    "parts": [
+     "Bachcha",
+     "Sooraj"
+    ],
+    "kahan": {
+     "Bachcha": "child on mat, 45 % across, 55 % down",
+     "bachche ka dhoop ki taraf munh": "child's face turned right to sun, 50 % across",
+     "munh": "child's face, 50 % across, 42 % down",
+     "Sooraj": "low morning sun, 85 % across, 15 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-garmi-ki-dopahar",
+   "world": "Garmi ki dopahar",
+   "prompt": "Photoreal photograph, 16:9, of the same Indian home courtyard at a hot summer noon, harsh bright sun high above. A wall on the left throws a shade strip at 28 % across and 55 % down; a child in plain cotton clothes sits in that shade, turned sideways to the light, at 30 % across and 52 % down. The sunlit courtyard floor spreads at 60 % across and 60 % down. The blazing sun stands alone in the sky at 75 % across and 10 % down. On a plain area of the upper left wall, at 15 % across and 22 % down, one photoreal flat lentil-shaped green chloroplast, whole, shown large, with plain wall round it. Generic child, no real face. The lowest quarter is plain floor. No text.",
+   "films": [
+    "h11-3b",
+    "h11-3c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "aangan",
+     "Bachcha",
+     "bachche ka side hona",
+     "chhaon wali side",
+     "Sooraj",
+     "Chloroplast"
+    ],
+    "parts": [
+     "Chloroplast"
+    ],
+    "kahan": {
+     "aangan": "sunlit courtyard floor, 60 % across, 60 % down",
+     "Bachcha": "child sitting in shade, 30 % across, 52 % down",
+     "bachche ka side hona": "child turned sideways in shade, 30 % across",
+     "chhaon wali side": "wall's shade strip, 28 % across, 55 % down",
+     "Sooraj": "noon sun, 75 % across, 10 % down",
+     "Chloroplast": "lone green chloroplast on wall, 15 % across, 22 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-masoor-aur-chloroplast",
+   "world": "Masoor aur chloroplast",
+   "prompt": "Photoreal image, 16:9, three things shown large in one row on a plain soft light-grey ground, soft even light, each clearly apart at 45 % down. At 20 % across a round red ball. At 50 % across a single flat round orange masoor lentil, turned so its broad face and thin edge both show. At 80 % across a photoreal matte green chloroplast of the same flat lentil shape, broad face and thin edge, whole, with plain ground all round it. Below 70 % only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3c"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Gend",
+     "Masoor ka daana",
+     "masoor ki shakal"
+    ],
+    "parts": [
+     "Chloroplast"
+    ],
+    "kahan": {
+     "Chloroplast": "green lentil-shaped chloroplast, 80 % across, 45 % down",
+     "Gend": "red ball, 20 % across, 45 % down",
+     "Masoor ka daana": "orange lentil, 50 % across, 45 % down",
+     "masoor ki shakal": "flat lentil shape, 50 % across"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "tircha"
+    },
+    {
+     "naam": "chehra upar",
+     "hai": "The green chloroplast lies flat, its broad round face turned straight up toward the top, seen from above as a wide disc."
+    },
+    {
+     "naam": "kinaara upar",
+     "hai": "The green chloroplast stands upright on its thin edge, only a narrow green sliver pointing up, the broad face turned sideways."
+    }
+   ],
+   "kab": {
+    "h11-3c": {
+     "12": [
+      2
+     ],
+     "13": [
+      2,
+      3
+     ]
+    }
+   },
+   "haalat_hukm": "5832552f1de8"
+  },
+  {
+   "id": "ghar-rail-ki-patriyan",
+   "world": "Rail ki patriyan",
+   "prompt": "Photoreal photograph, 16:9, of two straight steel railway rails seen from between them, running away into the distance across flat open land, soft daylight. The two grey metal rails, whole, start at 35 % and 65 % across near 70 % down and meet the flat horizon at 50 % across and 30 % down; the track as a whole is centred at 50 % across and 50 % down, with plain gravel and grass round it and nothing standing on it. Plain pale sky above the horizon. The lowest quarter is plain gravel ground. No trains, signs or text.",
+   "films": [
+    "h11-3c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "do patriyan",
+     "door ka kshitij",
+     "patriyan",
+     "Rail ki patriyan"
+    ],
+    "parts": [
+     "Rail ki patriyan"
+    ],
+    "kahan": {
+     "do patriyan": "left rail 35 %, right rail 65 % across",
+     "door ka kshitij": "flat horizon, 50 % across, 30 % down",
+     "patriyan": "the rails, 50 % across, 50 % down",
+     "Rail ki patriyan": "two rails running to horizon, centre 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-farsh-aur-deewar",
+   "world": "Farsh aur deewar",
+   "prompt": "Photoreal photograph, 16:9, of the corner of an empty room seen from the side: a brown floor runs flat across the picture with its line at 60 % down, and a plain white wall rises straight up from it; they meet in a clean sharp corner at 50 % across and 60 % down. Soft daylight from the left. The corner, floor and wall stand at 50 % across and 50 % down, nothing else in the room. The lowest quarter is only plain brown floor. No marks, text or numbers.",
+   "films": [
+    "h11-3c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Farsh aur deewar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Farsh aur deewar": "floor meeting white wall, corner 50 % across, 60 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-do-cell-saath",
+   "world": "Do cell saath",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, two elongated-round pale-green mesophyll cells side by side, clearly apart, soft light from above, plain pale ground. The left cell at 25 % across and 42 % down, the right at 75 % across and 42 % down, each with a thick pale-brown cell wall from 18 % to 66 % down and a large pale-blue vacuole in the middle. In the left cell flat lentil-shaped green chloroplasts lie on the top and bottom walls, faces flat; one of them lies alone on the top wall at 25 % across and 22 % down, whole, nothing in front. In the right cell the chloroplasts line the side walls, edges upward. Above both cells plain ground to 12 % down. Below 72 % only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3c",
+    "h11-3h"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf",
+    "Mesophyll cell"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "dono cells par upar se roshni girti rahe",
+    "dive_from": "",
+    "turn_after": "Garmi ki dopahar",
+    "names": [
+     "bagal ki deewarein",
+     "cell ka beech",
+     "Cell wall",
+     "Chloroplast",
+     "chloroplast ke chehre",
+     "kam roshni wali cell aur tez roshni wali cell ke kinaare",
+     "kam roshni wali cell ka beech",
+     "neeche ki deewar",
+     "upar",
+     "upar-neeche ki deewarein"
+    ],
+    "parts": [
+     "Chloroplast"
+    ],
+    "kahan": {
+     "bagal ki deewarein": "side walls of right cell, 58 % and 92 % across",
+     "cell ka beech": "vacuole middle of right cell, 75 % across",
+     "Cell wall": "thick pale-brown walls of both cells",
+     "Chloroplast": "lone chloroplast on left cell's top wall, 25 % across",
+     "chloroplast ke chehre": "flat faces of chloroplasts on left cell walls",
+     "kam roshni wali cell aur tez roshni wali cell ke kinaare": "facing side walls between the two cells, 50 % across",
+     "kam roshni wali cell ka beech": "middle of left cell, 25 % across, 42 % down",
+     "neeche ki deewar": "bottom wall of left cell, 64 % down",
+     "upar": "plain ground above cells, 8 % down",
+     "upar-neeche ki deewarein": "top and bottom walls, 20 % and 64 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-exam-ka-kaagaz",
+   "world": "Exam ka kaagaz",
+   "prompt": "Photoreal photograph, 16:9, from above, of a white exam sheet on a plain wooden desk, soft daylight. The sheet lies at 50 % across and 42 % down, its top part plain and empty at 50 % across and 18 % down. In its middle, at 50 % across and 42 % down, a soft pencil-shaded drawing of one flat lentil-shaped chloroplast, whole, with blank paper all round. A student's hand holding a pencil rests at the right, at 78 % across and 50 % down, whole, not covering the drawing. Generic hand. Below 70 % only plain desk. No writing, text, letters or numbers.",
+   "films": [
+    "h11-3c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Kaagaz aur haath",
+     "kaagaz ka beech",
+     "kaagaz ka upar"
+    ],
+    "parts": [
+     "Chloroplast",
+     "Kaagaz aur haath"
+    ],
+    "kahan": {
+     "Chloroplast": "pencil chloroplast drawing, middle of sheet",
+     "Kaagaz aur haath": "white sheet with hand holding pencil, right",
+     "kaagaz ka beech": "middle of sheet, 50 % across, 42 % down",
+     "kaagaz ka upar": "empty top part of sheet, 18 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-chloroplast-ke-andar",
+   "world": "Chloroplast ke andar",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, of one large chloroplast cut in half lengthwise, spanning 10 % to 90 % across and 14 % to 68 % down, soft light, plain pale ground round it. Outside, the dark-green outer membrane at 14 % down; just inside it the green inner membrane at 18 % down. Inside the inner membrane, pale-yellow jelly-like stroma fills the space, clearly seen at 50 % across and 60 % down. In the stroma stand dark-green grana, stacks of flat green thylakoid discs like coins: the first granum at 35 % across and 42 % down, its top thylakoid clear at 35 % across and 36 % down, the second granum at 65 % across and 42 % down; thin flat green stroma lamellae join them at 50 % across and 42 % down. Matte, true shapes. Below 72 % only plain ground. No text, labels or arrows.",
+   "films": [
+    "h11-3d",
+    "h11-3g"
+   ],
+   "bie_ke": [
+    "Roshni"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "",
+    "dive_from": "Chloroplast ke andar paas se",
+    "turn_after": "Do imaaratein",
+    "names": [
+     "Andar wali membrane",
+     "Bahari membrane",
+     "Chloroplast",
+     "doosra granum",
+     "Granum",
+     "pehla granum",
+     "Stroma",
+     "Stroma lamellae",
+     "Thylakoid"
+    ],
+    "parts": [],
+    "kahan": {
+     "Andar wali membrane": "green inner membrane just inside, 18 % down",
+     "Bahari membrane": "dark-green outer membrane, top edge 14 % down",
+     "Chloroplast": "half-cut chloroplast, 50 % across, 41 % down",
+     "doosra granum": "second granum, 65 % across, 42 % down",
+     "Granum": "first granum stack, 35 % across, 42 % down",
+     "pehla granum": "first granum, 35 % across, 42 % down",
+     "Stroma": "pale-yellow stroma, 50 % across, 60 % down",
+     "Stroma lamellae": "thin lamellae between grana, 50 % across, 42 % down",
+     "Thylakoid": "top disc of first granum, 35 % across, 36 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "saaf"
+    },
+    {
+     "naam": "khaali",
+     "hai": "The space inside the inner membrane is clear and colourless, not yellow; the green grana and lamellae stand sharp in it."
+    },
+    {
+     "naam": "dhundhla",
+     "hai": "Everything inside the two membranes is a soft grey-green blur: the grana and lamellae only faint shapeless shadows, no yellow stroma."
+    }
+   ],
+   "kab": {
+    "h11-3d": {
+     "1": [
+      3
+     ],
+     "3": [
+      3,
+      2
+     ],
+     "7": [
+      2,
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "dca30c2b3f23"
+  },
+  {
+   "id": "ghar-ubla-anda",
+   "world": "Ubla anda",
+   "prompt": "Photoreal photograph, 16:9, close up of a half-peeled boiled egg held in a hand, plain soft background, soft daylight. The egg at 50 % across and 45 % down, its white shell broken open on one side; between the shell and the white of the egg, a thin transparent membrane peels away clearly at 58 % across and 40 % down. Generic hand. Below 70 % only plain background. No text.",
+   "films": [
+    "h11-3d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "ande ki jhilli",
+     "Ubla anda"
+    ],
+    "parts": [],
+    "kahan": {
+     "ande ki jhilli": "thin clear membrane peeling, 58 % across, 40 % down",
+     "Ubla anda": "half-peeled boiled egg, 50 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sikkon-ka-dher",
+   "world": "Sikkon ka dher",
+   "prompt": "Photoreal image, 16:9, on a plain wooden table, soft light. At 35 % across and 45 % down a neat stack of silver coins, one on top of the other; its top coin clear at 35 % across and 32 % down. Beside it, clearly apart, at 68 % across and 45 % down, a photoreal matte dark-green stack of flat green thylakoid discs, a granum, the same stacked form, with plain ground round it. The table top spreads to 65 % down; below 70 % only plain table. No text, labels or arrows.",
+   "films": [
+    "h11-3d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "dher",
+     "ek sikka",
+     "mez",
+     "Sikkon ka dher",
+     "Thylakoid"
+    ],
+    "parts": [],
+    "kahan": {
+     "dher": "the coin stack, 35 % across",
+     "ek sikka": "top coin of stack, 35 % across, 32 % down",
+     "mez": "plain wooden table, 50 % across, 62 % down",
+     "Sikkon ka dher": "stack of silver coins, 35 % across, 45 % down",
+     "Thylakoid": "green thylakoid stack, 68 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-halka-microscope",
+   "world": "Halka microscope",
+   "prompt": "Photoreal photograph, 16:9, of an ordinary black-and-white light microscope standing on a plain lab bench at 28 % across and 45 % down, soft light. At the right, clearly apart, at 70 % across and 42 % down, a round eyepiece view on plain dark ground: a chloroplast seen through the light microscope, with small dark-green grains inside it. Below 70 % only plain bench. No text, labels or arrows.",
+   "films": [
+    "h11-3d",
+    "h11-3e"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Granum",
+     "Microscope"
+    ],
+    "parts": [],
+    "kahan": {
+     "Granum": "green grains in round eyepiece view, 70 % across",
+     "Microscope": "light microscope on bench, 28 % across, 45 % down"
+    }
+   },
+   "ek_hi": "the grain growing is BIE's zoom",
+   "haalat_hukm": "f44ccf1e7a1e"
+  },
+  {
+   "id": "ghar-do-imaaratein",
+   "world": "Do imaaratein",
+   "prompt": "Photoreal photograph, 16:9, of two tall grey-blue buildings facing each other across a street, seen from the street, soft daylight, plain pale sky. The first building at 25 % across and 40 % down, the second at 75 % across and 40 % down; high between them an enclosed skybridge joins them at 50 % across and 30 % down, clear against the sky. The lowest quarter is plain street. No signs, text or logos.",
+   "films": [
+    "h11-3d"
+   ],
+   "bie_ke": [
+    "Granum"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "imaarat",
+     "Imaaratein aur pul",
+     "pul"
+    ],
+    "parts": [],
+    "kahan": {
+     "imaarat": "first building, 25 % across, 40 % down",
+     "Imaaratein aur pul": "two buildings joined by skybridge, middle",
+     "pul": "skybridge between buildings, 50 % across, 30 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-chloroplast-ke-andar-paas-se",
+   "world": "Chloroplast ke andar paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a very close view of a small part of a chloroplast cut open, soft light. Layers lie one above the other across the width: at 14 % down the thin dark-green outer membrane; at 22 % down, with a wide clear gap between, the green inner membrane; below it pale-yellow stroma, and crossing it at 50 % down thin flat green stroma lamellae, long and clear. Each layer in its own colour, matte natural surfaces. Below 68 % only plain pale-yellow stroma. No text, labels or arrows.",
+   "films": [
+    "h11-3d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Chloroplast ke andar",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Stroma lamellae"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chloroplast": "cut chloroplast part filling the frame",
+     "Stroma lamellae": "thin green lamellae across stroma, 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-figure-11-2",
+   "world": "Figure 11.2",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, of one oval chloroplast cut in section, in the middle from 25 % to 75 % across and 18 % to 66 % down, on a wide plain white ground with empty room all round for lines and labels; soft even light. Dark-green outer membrane at the top edge 18 % down; green inner membrane just inside at 21 % down. Pale-yellow stroma fills it, clear at 50 % across and 56 % down. Dark-green grana, stacks of flat discs, at 40 % across and 40 % down, joined by thin green stroma lamellae at 50 % across and 40 % down. A small dark-blue two-part ribosome at 58 % across and 30 % down; an orange oval starch granule with rings inside at 62 % across and 52 % down; a smooth round brownish-yellow lipid droplet at 38 % across and 56 % down. Matte. No text, lines or labels.",
+   "films": [
+    "h11-3e"
+   ],
+   "bie_ke": [
+    "Lipid",
+    "starch",
+    "kaam?",
+    "label",
+    "us hisse"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Andar wali membrane",
+     "bahar ka kinaare",
+     "Bahari membrane",
+     "Figure 11.2",
+     "Granum",
+     "Lipid droplet",
+     "Ribosome",
+     "Starch granule",
+     "Stroma",
+     "Stroma lamellae"
+    ],
+    "parts": [],
+    "kahan": {
+     "Andar wali membrane": "inner membrane, just inside, 21 % down",
+     "bahar ka kinaare": "outer right edge of chloroplast, 76 % across",
+     "Bahari membrane": "outer membrane, top edge, 18 % down",
+     "Figure 11.2": "whole oval chloroplast section, middle",
+     "Granum": "green granum stacks, 40 % across, 40 % down",
+     "Lipid droplet": "brownish-yellow droplet, 38 % across, 56 % down",
+     "Ribosome": "small dark-blue ribosome, 58 % across, 30 % down",
+     "Starch granule": "orange starch granule, 62 % across, 52 % down",
+     "Stroma": "pale-yellow stroma, 50 % across, 56 % down",
+     "Stroma lamellae": "lamellae between grana, 50 % across, 40 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "peela"
+    },
+    {
+     "naam": "safed",
+     "hai": "The stroma inside the chloroplast is plain white and empty-looking, not pale yellow; all other parts stay the same."
+    }
+   ],
+   "kab": {
+    "h11-3e": {
+     "1": [
+      2
+     ],
+     "23": [
+      2,
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "65876cc9df5a"
+  },
+  {
+   "id": "ghar-electron-microscope",
+   "world": "Electron microscope",
+   "prompt": "Photoreal photograph, 16:9, of a lab: a large grey-white column-like electron microscope stands at 25 % across and 42 % down; at the right, clearly apart, a monitor screen at 72 % across and 40 % down shows a grainy black-and-white electron micrograph of a chloroplast section, its membranes and stacked grana visible, the chloroplast in the screen's middle. The plain pale wall at the top right, 75 % across and 12 % down, is empty. Soft lab light. Below 70 % only plain bench and floor. No text, logos or numbers.",
+   "films": [
+    "h11-3e"
+   ],
+   "bie_ke": [
+    "Figure 11.2"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Kata aam",
+    "names": [
+     "bade shabd ki jagah",
+     "Chloroplast",
+     "Electron micrograph",
+     "Electron microscope",
+     "screen"
+    ],
+    "parts": [],
+    "kahan": {
+     "bade shabd ki jagah": "plain wall top right, 75 % across, 12 % down",
+     "Chloroplast": "chloroplast section in micrograph, 72 % across, 40 % down",
+     "Electron micrograph": "black-and-white photo on screen, 72 % across",
+     "Electron microscope": "column electron microscope, 25 % across, 42 % down",
+     "screen": "monitor screen, 72 % across, 40 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "photo"
+    },
+    {
+     "naam": "diagram",
+     "hai": "The monitor screen now shows a clean sharp line drawing of the chloroplast section on white, instead of the grainy black-and-white photo."
+    }
+   ],
+   "kab": {
+    "h11-3e": {
+     "10": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "36f5097be099"
+  },
+  {
+   "id": "ghar-kata-aam",
+   "world": "Kata aam",
+   "prompt": "Photoreal photograph, 16:9, of a ripe yellow mango cut through the middle into two halves lying on a plain wooden table, the seed showing inside; soft daylight. The two halves at 50 % across and 50 % down, the cut face of the left half clearly seen at 42 % across and 50 % down. A kitchen knife lies above them at 50 % across and 25 % down. Below 70 % only plain table. No text.",
+   "films": [
+    "h11-3e"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Aam",
+     "aam ka kata hissa"
+    ],
+    "parts": [],
+    "kahan": {
+     "Aam": "two mango halves, 50 % across, 50 % down",
+     "aam ka kata hissa": "cut face with seed, 42 % across, 50 % down"
+    }
+   }
+  }
+ ],
+ "nahi": {}
+}

@@ -1,0 +1,457 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.pehchaan/1",
+   "point": "11.3-k1",
+   "naam": "Paudhe ke kaunse hisse khana banate",
+   "cheez": "hissa",
+   "lakshan": [
+    {
+     "id": "hara",
+     "naam": "Rang",
+     "poochho": "Kya yeh hissa hara hai, iski cells mein chloroplast hain?",
+     "maan": {
+      "haan": "hara, chloroplast",
+      "nahi": "hara nahi"
+     },
+     "shabd": [
+      "hara",
+      "chloroplast",
+      "chlorophyll"
+     ]
+    },
+    {
+     "id": "roshni",
+     "naam": "Roshni",
+     "poochho": "Kya is hisse tak roshni pahunchti hai?",
+     "maan": {
+      "haan": "roshni milti",
+      "nahi": "andhere mein"
+     },
+     "shabd": [
+      "roshni",
+      "dhoop"
+     ]
+    },
+    {
+     "id": "khana",
+     "naam": "Khana",
+     "poochho": "Kya yeh hissa dhoop mein khana banata hai?",
+     "maan": {
+      "haan": "banata hai",
+      "nahi": "nahi banata"
+     },
+     "shabd": [
+      "khana",
+      "photosynthesis"
+     ]
+    },
+    {
+     "id": "organ",
+     "naam": "Organ",
+     "poochho": "Yeh paudhe ka kaunsa organ hai?",
+     "maan": {
+      "patti": "patti",
+      "tana": "tana",
+      "phool": "phool ka hissa",
+      "phal": "phal",
+      "jad": "jad"
+     },
+     "shabd": [
+      "organ",
+      "patti",
+      "tana",
+      "phool",
+      "phal",
+      "jad"
+     ]
+    },
+    {
+     "id": "kaante",
+     "naam": "Pattiyan kaante bani?",
+     "poochho": "Kya is paudhe ki pattiyan badal kar kaante ban gayi hain?",
+     "maan": {
+      "haan": "kaante ban gayi",
+      "nahi": "kaante nahi"
+     },
+     "shabd": [
+      "kaante"
+     ]
+    }
+   ],
+   "samooh": [
+    {
+     "id": "patti",
+     "naam": "Hari patti",
+     "misaal": "aam ki patti",
+     "hai": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "patti",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "11.3-k1 line 12",
+      "11.3-k2 line 17",
+      "11.3-k1 line 17"
+     ],
+     "apna": [
+      "kaante",
+      "hara",
+      "roshni"
+     ],
+     "roop": "one broad flat green leaf in sunlight"
+    },
+    {
+     "id": "tana",
+     "naam": "Hara tana",
+     "misaal": "naya paudha",
+     "hai": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "tana",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "11.3-k2 line 3",
+      "11.3-k2 line 6"
+     ],
+     "apna": [
+      "kaante",
+      "hara",
+      "roshni"
+     ],
+     "roop": "a young soft green stem with green leaves in sunlight"
+    },
+    {
+     "id": "sepals",
+     "naam": "Sepals",
+     "misaal": "phool ke neeche",
+     "hai": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "phool",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "11.3-k2 line 4",
+      "11.3-k2 line 6"
+     ],
+     "apna": [
+      "kaante",
+      "hara",
+      "roshni"
+     ],
+     "roop": "small green leaf-like sepals under a flower"
+    },
+    {
+     "id": "phal",
+     "naam": "Kachcha phal",
+     "misaal": "hara tamatar",
+     "hai": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "phal",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "11.3-k2 line 3",
+      "11.3-k11 line 3"
+     ],
+     "apna": [
+      "kaante"
+     ],
+     "roop": "a small unripe green tomato on its stalk"
+    },
+    {
+     "id": "nagphani",
+     "naam": "Nagphani ka tana",
+     "misaal": "Opuntia",
+     "hai": {
+      "hara": "haan",
+      "roshni": "haan",
+      "khana": "haan",
+      "organ": "tana",
+      "kaante": "haan"
+     },
+     "srot": [
+      "11.3-k2 line 12",
+      "11.3-k2 line 14",
+      "11.3-k2 line 10"
+     ],
+     "apna": [
+      "roshni"
+     ],
+     "roop": "a flat thick green cactus pad with spines"
+    },
+    {
+     "id": "tamatar",
+     "naam": "Paka tamatar",
+     "misaal": "laal tamatar",
+     "hai": {
+      "hara": "nahi",
+      "roshni": "haan",
+      "khana": "nahi",
+      "organ": "phal",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "11.3-k11 line 5",
+      "11.3-k11 line 7"
+     ],
+     "apna": [
+      "kaante",
+      "roshni",
+      "organ"
+     ],
+     "roop": "a ripe bright red tomato"
+    },
+    {
+     "id": "jad",
+     "naam": "Jad",
+     "misaal": "mitti ke andar",
+     "hai": {
+      "hara": "nahi",
+      "roshni": "nahi",
+      "khana": "nahi",
+      "organ": "jad",
+      "kaante": "nahi"
+     },
+     "srot": [
+      "kitab: roots lie in the dark soil and are not green",
+      "11.3-k1 line 17"
+     ],
+     "apna": [
+      "hara",
+      "roshni",
+      "khana",
+      "kaante"
+     ],
+     "roop": "a pale brown root in dark soil"
+    }
+   ],
+   "gawaah": [
+    {
+     "sivay": [
+      "tamatar",
+      "jad"
+     ],
+     "lakshan": "khana",
+     "maan": "haan",
+     "srot": "11.3-k2 line 19"
+    },
+    {
+     "sivay": [
+      "tamatar",
+      "jad"
+     ],
+     "lakshan": "hara",
+     "maan": "haan",
+     "srot": "11.3-k1 line 20"
+    },
+    {
+     "sirf": [
+      "nagphani"
+     ],
+     "lakshan": "kaante",
+     "maan": "haan",
+     "srot": "11.3-k2 line 10"
+    }
+   ]
+  },
+  {
+   "point": "11.3-k2",
+   "nahi": "chhaantna",
+   "kyun": "11.3-k1 ki table mein hai"
+  },
+  {
+   "point": "11.3-k3",
+   "nahi": "aur",
+   "kyun": "optimum roshni ka koi niyam ya number source nahi deta"
+  },
+  {
+   "point": "11.3-k4",
+   "nahi": "jodna",
+   "kyun": "chloroplast ko roshni ke hisaab se sahi deewar par lagana"
+  },
+  {
+   "point": "11.3-k5",
+   "nahi": "chhaantna",
+   "kyun": "hisse membrane ya dravya ki tokri mein"
+  },
+  {
+   "point": "11.3-k6",
+   "nahi": "jodna",
+   "kyun": "figure par label sahi hisse se jodna"
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.3-k7",
+   "naam": "Bijlighar aur floor",
+   "drishya": "inside a chloroplast seen from the side, left to right: the air outside, a stack of green thylakoid membranes in sunlight, the jelly-like stroma with its enzymes",
+   "cheez": {
+    "CO₂": {
+     "nishan": "",
+     "rang": "grey"
+    },
+    "ATP": {
+     "nishan": "ATP",
+     "rang": "orange"
+    },
+    "ADP": {
+     "nishan": "ADP",
+     "rang": "#d9b38c"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "green"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#9fd39f"
+    },
+    "sugar": {
+     "nishan": "",
+     "rang": "white",
+     "ling": "f"
+    }
+   },
+   "jagah": {
+    "hawa": {
+     "naam": "Hawa",
+     "kahan": "Hawa",
+     "roop": "the open air outside the leaf",
+     "hai": {
+      "CO₂": 10
+     }
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "a thick pale green jelly filling the chloroplast",
+     "hai": {
+      "ADP": 6,
+      "NADP⁺": 4,
+      "ATP": 0,
+      "NADPH": 0,
+      "sugar": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Thylakoid membrane",
+     "kahan": "Thylakoid membrane",
+     "roop": "a stack of flat green sacs like a pile of coins",
+     "bina": [
+      "roshni"
+     ],
+     "leta": {
+      "ADP@stroma": 3,
+      "NADP⁺@stroma": 2
+     },
+     "deta": {
+      "ATP@stroma": 3,
+      "NADPH@stroma": 2
+     },
+     "kam_zyada": "paani aur Pi ka hisaab light reaction mein aage aata hai",
+     "srot": "11.3-k7 line 12"
+    },
+    {
+     "naam": "Enzyme",
+     "kahan": "Enzyme",
+     "roop": "a round protein floating in the stroma",
+     "leta": {
+      "CO₂@hawa": 1,
+      "ATP@stroma": 3,
+      "NADPH@stroma": 2
+     },
+     "deta": {
+      "ADP@stroma": 3,
+      "NADP⁺@stroma": 2,
+      "sugar@stroma": 1
+     },
+     "kam_zyada": "ek CO₂ sugar ka ek hissa banata hai; poora glucose chhe CO₂ se",
+     "srot": "11.3-k7 line 26"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "sugar@stroma",
+     "hota": "badhta",
+     "srot": "11.3-k7 line 22"
+    }
+   ],
+   "galat": [
+    {
+     "n": 2,
+     "band": "Enzyme"
+    }
+   ],
+   "bolte": {
+    "Chloroplast": null,
+    "Cheeni mill": null,
+    "Bijlighar": "Thylakoid membrane",
+    "Machines": "Enzyme",
+    "Roshni": null,
+    "upar": null,
+    "membranes": "Thylakoid membrane",
+    "Jaal": null,
+    "Chlorophyll": "Thylakoid membrane",
+    "Energy ki chingari": null,
+    "ATP": "ATP",
+    "stroma": "stroma",
+    "Glucose": "sugar",
+    "NADPH": "NADPH",
+    "Hydrogen": null,
+    "molecule": null,
+    "doosra molecule": null,
+    "Stroma": "stroma",
+    "Enzyme": "Enzyme",
+    "CO2": "CO₂",
+    "hawa": "hawa",
+    "enzyme": "Enzyme",
+    "Starch": null,
+    "Starch granule": null,
+    "poora granule": null,
+    "stroma ke enzymes": "Enzyme",
+    "membrane": "Thylakoid membrane",
+    "phir wapas": null,
+    "stroma ka beech": "stroma",
+    "bahar": "hawa",
+    "Floor": "stroma",
+    "Cheeni": "sugar"
+   }
+  },
+  {
+   "point": "11.3-k8",
+   "nahi": "jodna",
+   "kyun": "mill ke hisse chloroplast ke hisson se jodna"
+  },
+  {
+   "point": "11.3-k9",
+   "nahi": "aur",
+   "kyun": "naam ki pehchaan; chain mein band karne layak teen hisse nahi"
+  },
+  {
+   "point": "11.3-k10",
+   "nahi": "aur",
+   "kyun": "naam ka bhram; chain mein band karne layak teen hisse nahi"
+  },
+  {
+   "point": "11.3-k11",
+   "nahi": "chhaantna",
+   "kyun": "11.3-k1 ki table mein hai"
+  }
+ ],
+ "bane": [
+  "11.3-k1",
+  "11.3-k7"
+ ],
+ "problems": []
+}

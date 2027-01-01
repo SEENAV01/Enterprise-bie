@@ -1,0 +1,304 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.3",
+ "films": {
+  "h11-3a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Roshni ka paimaana": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Roshni ka paimaana",
+        "card": "naap.rekha",
+        "maan": {
+         "se": 0,
+         "tak": 10,
+         "kadam": 5,
+         "ank": 0,
+         "naam": "roshni kitni",
+         "chaudai": 64,
+         "naam_neeche": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 50.54
+       },
+       {
+        "naam": "Kam",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 1,
+         "naam": "kam",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Roshni ka paimaana"
+       },
+       {
+        "naam": "Optimum",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 5,
+         "naam": "optimum",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Roshni ka paimaana"
+       },
+       {
+        "naam": "Bahut zyada",
+        "card": "naap.nishan",
+        "maan": {
+         "maan": 9,
+         "naam": "bahut zyada (maximum)",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Roshni ka paimaana"
+       },
+       {
+        "naam": "Suyi",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 5,
+         "naam": "roshni",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Roshni ka paimaana"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "19": [
+      {
+       "badlo": "Roshni ka paimaana",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "sabse zyada nahi"
+      },
+      {
+       "badlo": "Roshni ka paimaana",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "sabse theek matra"
+      },
+      {
+       "kaato": "Roshni ka paimaana",
+       "shabd": "sabse zyada nahi"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Roshni ka paimaana",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Kaam"
+      },
+      {
+       "badlo": "Optimum",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "optimum"
+      },
+      {
+       "bada": "OPTIMUM",
+       "shabd": "optimum"
+      },
+      {
+       "bada": "OPTIMUM",
+       "shabd": "optimum"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Suyi",
+       "maan": {
+        "maan": 1.0,
+        "dikhe": 1,
+        "ank_neeche": 1,
+        "naam_kahan": 4
+       },
+       "shabd": "itni kam"
+      },
+      {
+       "badlo": "Kam",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "itni kam"
+      },
+      {
+       "badlo": "Suyi",
+       "maan": {
+        "maan": 9.0
+       },
+       "shabd": "itni zyada"
+      },
+      {
+       "badlo": "Bahut zyada",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "itni zyada"
+      },
+      {
+       "likho": "kam",
+       "par": "Suyi",
+       "shabd": "itni kam",
+       "hate": "itni zyada"
+      },
+      {
+       "likho": "kam",
+       "par": "Suyi",
+       "shabd": "itni kam",
+       "hate": "itni zyada"
+      },
+      {
+       "likho": "bahut zyada",
+       "par": "Suyi",
+       "shabd": "itni zyada"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Kam",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Exam"
+      },
+      {
+       "badlo": "Optimum",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Exam"
+      },
+      {
+       "badlo": "Bahut zyada",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Exam"
+      },
+      {
+       "badlo": "Suyi",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Exam"
+      },
+      {
+       "badlo": "Optimum",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "baareek baat"
+      },
+      {
+       "likho": "maximum",
+       "par": "Optimum",
+       "shabd": "baareek baat"
+      },
+      {
+       "likho": "✕ optimum = maximum",
+       "par": "Optimum",
+       "shabd": "maximum"
+      },
+      {
+       "likho": "✕ optimum ≠ maximum",
+       "par": "Optimum",
+       "shabd": "maximum"
+      }
+     ]
+    }
+   },
+   "bane": [
+    19,
+    20,
+    21,
+    23
+   ],
+   "baaki": {},
+   "naapne": 4
+  },
+  "h11-3c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3e": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3f": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3g": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-3h": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  }
+ }
+}
