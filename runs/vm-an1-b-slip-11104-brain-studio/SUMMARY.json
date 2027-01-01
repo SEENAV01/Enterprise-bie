@@ -1,0 +1,259 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-10-4,khel,k1,k2,k3,k4,k5,k6,k7,k8",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-a-soch-11104-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-10-4a": {
+   "lines": 39,
+   "ankahi": 9,
+   "pal": 63,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 7,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 5
+  },
+  "h11-10-4b": {
+   "lines": 41,
+   "ankahi": 2,
+   "pal": 69,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-10-4c": {
+   "lines": 28,
+   "ankahi": 1,
+   "pal": 50,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 5
+  },
+  "h11-10-4d": {
+   "lines": 42,
+   "ankahi": 1,
+   "pal": 66,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  }
+ },
+ "karo": {
+  "h11-10-4a": {
+   "naapne": 3,
+   "bane": 2,
+   "baaki": {
+    "4": [
+     "the voice names C₄, C₃ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   }
+  },
+  "h11-10-4b": {
+   "naapne": 4,
+   "bane": 2,
+   "baaki": {
+    "24": [
+     "'roka': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "41": [
+     "'kam': 2 teer are asked for and none stand there: list each as a thing of its own"
+    ]
+   }
+  },
+  "h11-10-4c": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-10-4d": {
+   "naapne": 4,
+   "bane": 3,
+   "baaki": {
+    "30": [
+     "'seedhe reaction ko kam': a teer is asked for and none stands there: list it, with its card",
+     "'poore paudhe': a teer is asked for and none stands there: list it, with its card"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 150,
+  "happening": 103,
+  "happening_percent": 68.7,
+  "still": 47,
+  "trips": 42,
+  "changes": 6,
+  "worlds": 23,
+  "worlds_flowing": 8,
+  "asks": 10,
+  "asks_by_action": 9,
+  "misaal": 13,
+  "kahani": 2,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 34,
+   "dikhna": 31,
+   "khulna-band": 20,
+   "bharna-khaali": 16,
+   "chamakna": 14,
+   "roop badalna": 12,
+   "ginna": 7,
+   "ghoomna": 3,
+   "tootna": 3,
+   "dhoondhna": 2,
+   "mitna": 2,
+   "naapna": 2,
+   "bas dikhana": 1,
+   "failna": 1,
+   "le jaana": 1,
+   "pakadna-chhodna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 150,
+ "films": [
+  "h11-10-4a",
+  "h11-10-4b",
+  "h11-10-4c",
+  "h11-10-4d"
+ ],
+ "khel": {
+  "dhaara": 0,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 6,
+  "rakhe": 0,
+  "wahi": [],
+  "bane": 4,
+  "khele": 4,
+  "nahi": {
+   "chunna": 1,
+   "chhaantna": 1
+  },
+  "kadam": 4,
+  "problems": [],
+  "steps": [
+   {
+    "round": 0,
+    "usage": {
+     "input_tokens": 208468,
+     "output_tokens": 16745
+    },
+    "bane": 1,
+    "problems": 12,
+    "why": [
+     "khel-h11-10-4a.json 11.10.4-k2: duniya: he sets how many (pore opening) and nothing here is one of them: a count on a bare line can be 37.6. Write the chain that makes it, with ginti, or show the things themselves",
+     "khel-h11-10-4b.json 11.10.4-k3: chunav: the same choice is right in 100% of the situations, so it is remembered and not thought: let a number with badle change which one is true (for a sign: which way is plus)",
+     "khel-h11-10-4b.json 11.10.4-k3: chunav: situations refused: choosing 'closed stomata, less CO₂' for kami goes on the screen as the true one does: nothing is learnt from it (2); abs(p - z) > 0.4 does not hold (1); choosing 'too little water for the reaction' for kami goes on the screen as the true one does: nothing is learnt from it (1)",
+     "khel-h11-10-4c.json 11.10.4-k4: gawaah 1: 11.10.4-k4 line 13 does not say 30: \"Toh wahi limiting factor hai, aur roshni badhane se raftaar nahi badhegi.\"",
+     "khel-h11-10-4c.json 11.10.4-k4: chunav: chunav kaun: kya: hi: 'Raftaar': say speed, or velocity where it has a direction",
+     "khel-h11-10-4c.json 11.10.4-k4: chunav: soch roshni-hamesha: kahe: hi: 'raftaar': say speed, or velocity where it has a direction",
+     "khel-h11-10-4c.json 11.10.4-k4: chunav: kahe: hi: 'raftaar': say speed, or velocity where it has a direction",
+     "khel-h11-10-4c.json 11.10.4-k4: chunav: jeet: hi: 'raftaar': say speed, or velocity where it has a direction",
+     "khel-h11-10-4c.json 11.10.4-k5: gawaah 1: 11.10.4-k5 line 7 does not say 50: \"Sugar ke liye paani kam pad jaaye, iski ummeed bahut kam hai, kyunki dedh litre \"",
+     "khel-h11-10-4c.json 11.10.4-k5: chunav: only 0 situations may be given; at least 4 are needed: give the world's numbers badle",
+     "khel-h11-10-4c.json 11.10.4-k5: chunav: the wrong idea chammach-khaali is met in no situation",
+     "khel-h11-10-4c.json 11.10.4-k5: chunav: situations refused: choosing 'falls: its own water runs short' for wajah goes on the screen as the true one does: nothing is learnt from it (8); choosing 'falls: stomata shrink, less CO₂' for wajah goes on the screen as the true one does: nothing is learnt from it (1); (paani < 2.6) + (paani == 3) does not hold (1)"
+    ]
+   },
+   {
+    "round": 1,
+    "usage": {
+     "input_tokens": 257074,
+     "output_tokens": 5616
+    },
+    "bane": 2,
+    "problems": 3,
+    "why": [
+     "khel-h11-10-4a.json 11.10.4-k2: gawaah 1: 11.10.4-k2 line 19 does not say 0: \"CO₂ ka andar aana aur paani ka bahar udna, dono ek hi darwaze se hote hain.\"",
+     "khel-h11-10-4a.json 11.10.4-k2: duniya: the wrong idea alag-chhed is met in no situation",
+     "khel-h11-10-4c.json 11.10.4-k5: chunav: the same choice is right in 89% of the situations, so it is remembered and not thought: let a number with badle change which one is true (for a sign: which way is plus)"
+    ]
+   },
+   {
+    "round": 2,
+    "usage": {
+     "input_tokens": 285252,
+     "output_tokens": 2473
+    },
+    "bane": 4,
+    "problems": 0,
+    "why": []
+   }
+  ]
+ },
+ "gehra": {
+  "cards": 46,
+  "kyun": 12,
+  "kept": 46,
+  "calls": 0
+ },
+ "shabd": {
+  "words": 0,
+  "english": 0,
+  "calls": 0
+ },
+ "chitra": {
+  "worlds": 21,
+  "kept": 0,
+  "asked": 21,
+  "calls": 1,
+  "pictures": 20,
+  "nahi": {
+   "Bharat ka naksha": "naksha BIE ke approved base se; image model se nahi"
+  }
+ },
+ "usage": {
+  "input_tokens": 846338,
+  "output_tokens": 35963
+ },
+ "minutes": 6.3,
+ "kachcha": {
+  "h11-10-4a": [
+   3,
+   2
+  ],
+  "h11-10-4b": [
+   4,
+   2
+  ],
+  "h11-10-4d": [
+   4,
+   3
+  ]
+ }
+}

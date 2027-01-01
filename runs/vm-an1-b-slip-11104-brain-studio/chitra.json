@@ -1,0 +1,773 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-stroma-aur-garmi",
+   "world": "Stroma aur garmi",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, the inside of a chloroplast seen close up in soft even light, matte natural surfaces. The whole frame is stroma, a pale translucent green fluid with faint thylakoid stacks far in the blurred background. Five rounded globular enzyme proteins in their true structural shape, light orange, float apart from each other in the middle band, between 30 and 70 % across and 35 to 60 % down, each whole with clear fluid all round it. In the right corner at 85 % across and 40 % down stands one glass thermometer with red mercury, upright, whole, with plain stroma round it. The lowest quarter is only more plain stroma. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "enzymes stroma mein hilte-dulte rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Enzymes",
+     "Thermometer"
+    ],
+    "parts": [
+     "Thermometer",
+     "Enzymes"
+    ],
+    "kahan": {
+     "Enzymes": "light orange globular proteins floating, middle 30-70 % across, 45 % down",
+     "Thermometer": "glass thermometer, red mercury, right corner 85 % across, 40 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-dhoop-mein-paudha",
+   "world": "Dhoop mein paudha",
+   "prompt": "Photoreal photograph, 16:9, a green plant in an open field under harsh midday sun, seen from the side at eye level, hot white light, pale hazy sky filling the top third. The plant with green stem and leaves stands in the middle at 45 % across and 45 % down, whole, in dry brown soil. On the right at 78 % across and 55 % down stands a grey metal bucket, whole, its open top tilted a little toward the viewer so the water inside is seen only low near the bottom, with a wet line high on its inner wall where the water once stood. The soil below is dry and cracked and fills the lowest quarter plainly. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": true,
+    "air": false,
+    "flow": "dhoop ki garam lehrein uthti rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Baalti",
+     "Paudha"
+    ],
+    "parts": [],
+    "kahan": {
+     "Baalti": "grey metal bucket, low water, right 78 % across, 55 % down",
+     "Paudha": "green plant in dry soil, middle 45 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-paudhe-mein-paani",
+   "world": "Paudhe mein paani",
+   "prompt": "Photoreal museum-style cutaway of a whole green plant, 16:9, cut in half lengthwise, soft studio light, plain pale background. Brown soil at 60 to 72 % down across the width with thin light-brown roots spreading in it, centred 50 % across and 66 % down. The cut stem rises through the middle at 50 % across, 45 % down, showing thin pale-yellow xylem tubes with a thin blue stream of water inside. At the top, broad green leaves at 35 to 65 % across, 18 % down; the veins of the right leaf carry a faint blue thread at 62 % across, 20 % down. On the underside of the left leaf, one large stoma (two bean-shaped green guard cells round a dark pore) at 30 % across, 28 % down, whole, plain leaf round it. A small glass thermometer with red mercury beside the right leaf at 78 % across, 22 % down. Open pale air to the right at 85 % across, 45 % down. The lowest quarter is plain soil. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a",
+    "h11-10-4c",
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Bhaap",
+    "kam",
+    "kam wali taraf",
+    "Patti ki sateh",
+    "zyada",
+    "zyada wali taraf",
+    "Boondein",
+    "PS II",
+    "Sugar"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "jad se patti tak paani ki dhaar nalliyon mein upar chadhti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bahar ki hawa",
+     "dhaar patti",
+     "Jad",
+     "Mitti",
+     "Nalliyan",
+     "Paani ki dhaar",
+     "Patti",
+     "Patti ka thermometer",
+     "Paudha",
+     "Stomata"
+    ],
+    "parts": [
+     "Stomata"
+    ],
+    "kahan": {
+     "bahar ki hawa": "open pale air right of plant, 85 % across, 45 % down",
+     "dhaar patti": "blue thread in right leaf's veins, 62 % across, 20 % down",
+     "Jad": "thin light-brown roots in soil, 50 % across, 66 % down",
+     "Mitti": "brown soil band across bottom, 66 % down",
+     "Nalliyan": "pale-yellow cut xylem tubes in stem, 50 % across, 45 % down",
+     "Paani ki dhaar": "thin blue stream inside xylem tubes, 50 % across, 45 % down",
+     "Patti": "broad green leaves at top, 35-65 % across, 18 % down",
+     "Patti ka thermometer": "small thermometer beside right leaf, 78 % across, 22 % down",
+     "Paudha": "whole half-cut green plant, centre of frame",
+     "Stomata": "one large stoma on left leaf underside, 30 % across, 28 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-ps-ii-paas-se",
+   "world": "PS II paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a piece of thylakoid membrane seen edge-on from the side, soft light, matte natural surfaces. The membrane is a thick lipid band running across the frame at 45 % down. In its middle at 45 % across and 45 % down sits the large PS II protein complex in its true structural shape, deep green, whole, spanning the membrane. Above the membrane, 15 to 30 % down, is the stroma, pale green fluid, open and plain. Below it, 58 to 72 % down, is the lumen, a slightly darker watery space, open and plain. The top-right corner at 85 % across and 15 % down fades into soft pale haze, the outside of the leaf, with plain empty room there. The lowest quarter is only more plain lumen. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a",
+    "h11-10-4b",
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Electron",
+    "kam",
+    "kam wali taraf",
+    "O₂",
+    "Paani",
+    "Paudhe mein paani",
+    "zyada",
+    "zyada wali taraf",
+    "Purani soch",
+    "toote paani"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "patti ke bahar",
+     "PS II",
+     "lumen (neeche)",
+     "stroma (upar)"
+    ],
+    "parts": [],
+    "kahan": {
+     "patti ke bahar": "pale haze top-right corner, 85 % across, 15 % down",
+     "PS II": "deep green protein complex in membrane, 45 % across, 45 % down",
+     "lumen (neeche)": "watery space below membrane, 65 % down",
+     "stroma (upar)": "pale green fluid above membrane, 22 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ki-sateh",
+   "world": "Patti ki sateh",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, the surface of a green leaf seen from a high angle, cut halfway so its inside shows, soft light, matte natural surfaces. Across the middle at 45 % down runs the leaf's epidermis. At its centre, 50 % across and 45 % down, two bean-shaped green guard cells lie side by side around a dark open stomatal pore, whole, with plain epidermis round them; a few smaller stomata lie far apart on the surface at 20 % and 80 % across, 45 % down. Above, 10 to 28 % down, is open dry outside air, pale and plain, drier and hazier at the upper left, 15 % across, 15 % down. Below the surface, 58 to 72 % down, is the leaf's inner air space with rounded green cells. In the upper right, at 82 % across and 18 % down, one soft grey thought-cloud floats alone in the air, whole, with nothing inside it. The lowest quarter is plain green tissue. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a",
+    "h11-10-4b",
+    "h11-10-4c",
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Bhaap",
+    "CO₂",
+    "kam",
+    "kam wali taraf",
+    "O₂",
+    "Paudhe mein paani",
+    "zyada",
+    "zyada wali taraf",
+    "Paani",
+    "Sugar",
+    "Roshni",
+    "Fasal ke patte",
+    "seedhi patti"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "pore khula ho to bhaap andar se bahar nikalti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bahar ki hawa",
+     "bahar ki sookhi hawa",
+     "Guard cells",
+     "Patti",
+     "patti ke andar",
+     "Stomatal pore",
+     "Stomata",
+     "Purani soch"
+    ],
+    "parts": [
+     "Guard cells",
+     "Purani soch"
+    ],
+    "kahan": {
+     "bahar ki hawa": "open pale air above leaf, 20 % down",
+     "bahar ki sookhi hawa": "drier hazier air upper left, 15 % across, 15 % down",
+     "Guard cells": "two bean-shaped green cells, centre 50 % across, 45 % down",
+     "Patti": "green leaf surface across middle, 45 % down",
+     "patti ke andar": "inner air space and cells, 65 % down",
+     "Stomatal pore": "dark pore between guard cells, 50 % across, 45 % down",
+     "Stomata": "pore with guard cells, several along surface, 45 % down",
+     "Purani soch": "grey empty thought-cloud, upper right 82 % across, 18 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sookha-gamla",
+   "world": "Sookha gamla",
+   "prompt": "Photoreal photograph, 16:9, a hot summer afternoon on a window sill, strong sunlight falling from above through the window, warm light. A brown clay pot with dry cracked soil stands in the middle at 50 % across and 58 % down, holding a broad-leaved green plant whose leaves hang limp and wilted, 50 % across, 38 % down. One drooping leaf on the right at 66 % across, 42 % down stands clear, whole, with plain wall behind it. Beside the pot at 75 % across, 60 % down, a clear drinking glass with only a little water low in it and a dried water mark high on its side. In the upper left, at 20 % across and 25 % down, a round clean cutaway magnification disc showing inside a leaf cell, with a few light-orange globular enzyme proteins floating apart. Sunlit sky at the top, 10 % down. The lowest quarter is plain sill. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a",
+    "h11-10-4b",
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": true,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Enzymes",
+     "Gamle ka paudha",
+     "dhoop (upar)",
+     "Patti",
+     "pattiyan",
+     "zameen"
+    ],
+    "parts": [
+     "Patti",
+     "Enzymes"
+    ],
+    "kahan": {
+     "Enzymes": "light-orange proteins in cutaway disc, 20 % across, 25 % down",
+     "Gamle ka paudha": "clay pot with wilted plant, middle 50 % across, 50 % down",
+     "dhoop (upar)": "bright sunlight through window at top, 10 % down",
+     "Patti": "one drooping leaf standing clear, 66 % across, 42 % down",
+     "pattiyan": "limp hanging leaves of plant, 50 % across, 38 % down",
+     "zameen": "window sill under pot, 68 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ke-andar-paas-se",
+   "world": "Patti ke andar paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a tiny piece of the inside of a leaf seen very close, cut cleanly, soft diffuse light, matte natural surfaces. Moist pale-green cell walls lie one above another like layers, running across the frame from 20 % to 70 % down, each layer in its own slightly different green with a wet sheen of water. Between the layers the thin spaces are shown wide, clear and empty. The centre of the wall layers is at 50 % across and 45 % down, all whole and in view. The lowest quarter is only more plain pale tissue. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a"
+   ],
+   "bie_ke": [
+    "Patti ki sateh"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Patti ki sateh",
+    "turn_after": "",
+    "names": [
+     "Cell deewar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Cell deewar": "moist pale-green wall layers stacked, 50 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ke-andar",
+   "world": "Patti ke andar",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, the inside of a green leaf seen close, soft light, matte natural surfaces. Along the top edge at 50 % across, 10 % down, two bean-shaped green guard cells close the leaf surface. Below, the middle of the frame, 25 to 70 % across and 30 to 65 % down, is one large leaf cell cut open: its moist pale-green wall with a wet sheen, and inside it a clear watery cell fluid; in that fluid, light-orange globular enzyme proteins float apart, each whole with clear fluid round it, around 45 % across, 48 % down. In the right corner at 85 % across and 30 % down, a round white dial meter with one black needle and no markings, whole, set against plain leaf tissue. The lowest quarter is plain green tissue. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4a",
+    "h11-10-4b"
+   ],
+   "bie_ke": [
+    "H2O",
+    "Paani",
+    "CO₂",
+    "kam",
+    "kam wali taraf",
+    "Patti ki sateh",
+    "Sugar",
+    "zyada",
+    "zyada wali taraf",
+    "Ghuli cheezein"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "ghuli cheezein paani mein tairti rahein",
+    "dive_from": "Patti ke andar paas se",
+    "turn_after": "",
+    "names": [
+     "cell ke andar ka ghol",
+     "Patti",
+     "CO₂ ka meter",
+     "Enzymes",
+     "Guard cells"
+    ],
+    "parts": [
+     "Enzymes"
+    ],
+    "kahan": {
+     "cell ke andar ka ghol": "clear watery fluid inside cell wall, 45 % across, 48 % down",
+     "Patti": "inside of green leaf filling frame",
+     "CO₂ ka meter": "round white dial, black needle, 85 % across, 30 % down",
+     "Enzymes": "light-orange proteins floating in cell fluid, 45 % across, 48 % down",
+     "Guard cells": "two bean-shaped cells at top edge, 50 % across, 10 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-water-stress-wala-paudha",
+   "world": "Water stress wala paudha",
+   "prompt": "Photoreal photograph, 16:9, a green plant in dry, deeply cracked brown soil under harsh afternoon sun, seen from the side at eye level. The plant stands in the middle at 50 % across and 42 % down, whole, its leaves drooping and partly curled; one leaf on the left at 38 % across, 38 % down stands clear. The cracked soil spreads from 60 % down to the bottom, centred 50 % across, 66 % down, darker and damp only in a thin band deep at a cut edge on the right. The upper left corner at 15 % across, 18 % down is plain pale sky, left empty, and the upper right corner too. The lowest quarter is only more cracked soil. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4b"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Paani",
+    "Sugar",
+    "zyada",
+    "zyada wali taraf",
+    "Tanaav ka chehra"
+   ],
+   "need": {
+    "people": false,
+    "levels": true,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Mitti",
+     "Patti",
+     "Paudha"
+    ],
+    "parts": [],
+    "kahan": {
+     "Mitti": "dry cracked brown soil, 50 % across, 66 % down",
+     "Patti": "one drooping leaf standing clear, 38 % across, 38 % down",
+     "Paudha": "drooping green plant, middle 50 % across, 42 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-tani-cell",
+   "world": "Tani cell",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, one leaf cell seen close, soft light, matte natural surfaces, on plain pale background. The cell fills the middle at 55 % across and 45 % down: a green cell wall, and inside it a large vacuole full of blue water pressing the wall outward, with a faint line inside the wall where the water stood when the cell was fuller. On the left at 15 % across and 50 % down, a small brown clay pot with a broad-leaved green plant, whole, with plain ground round it. The lowest quarter is plain pale ground. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": true,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Cycle ki tyre",
+    "names": [
+     "Gamle ka paudha",
+     "Patti ka cell"
+    ],
+    "parts": [],
+    "kahan": {
+     "Gamle ka paudha": "small clay pot with plant, left 15 % across, 50 % down",
+     "Patti ka cell": "green cell with blue vacuole, middle 55 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-cycle-ki-tyre",
+   "world": "Cycle ki tyre",
+   "prompt": "Photoreal photograph, 16:9, a bicycle wheel seen from the side, standing upright against a plain pale wall, soft daylight. The wheel with its black tyre fills the middle at 45 % across and 45 % down, whole, the tyre full and firm. On the right at 82 % across and 48 % down stands a hand air pump, its hose reaching to the valve, whole. A clean cutaway window in the upper part of the tyre at 45 % across, 20 % down shows its inside, the inflated tube. The lowest quarter is plain floor. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Cycle ki tyre",
+     "tani tyre",
+     "tyre ki hawa"
+    ],
+    "parts": [],
+    "kahan": {
+     "Cycle ki tyre": "black tyre of bicycle wheel, middle 45 % across, 45 % down",
+     "tani tyre": "the firm full tyre, 45 % across, 45 % down",
+     "tyre ki hawa": "cutaway of inflated tube, 45 % across, 20 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-ac-wala-kamra",
+   "world": "AC wala kamra",
+   "prompt": "Photoreal photograph, 16:9, an Indian home room on a hot summer afternoon seen from the front, pale yellow walls, warm daylight. On the left wall high at 18 % across, 20 % down, a white split AC, with faint cool blue mist drifting from it at 25 % across, 32 % down. On the right at 82 % across, 45 % down, a brown wooden door half open, bright outside seen through it at 92 % across, 40 % down, with pale green hazy air there. On the back wall at 55 % across, 18 % down, a round white wall clock with black hands and no numerals. A bulb hangs from the ceiling at 45 % across, 6 % down. In the middle at 45 % across, 52 % down, a child sits on a chair holding a hand fan. An elderly family member stands at 68 % across, 45 % down, pointing at the door, face and mouth seen. People generic, in plain home clothes. The lowest quarter is plain floor. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4c",
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Bhaap",
+    "kam",
+    "kam wali taraf",
+    "patti ke andar",
+    "zyada",
+    "zyada wali taraf",
+    "ghutan",
+    "Stomatal pore"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": true,
+    "flow": "AC se thandak ke neele lehre kamre mein chalte rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "AC",
+     "Bachcha",
+     "Bulb",
+     "Darwaza",
+     "darwaze ke bahar",
+     "Ghadi",
+     "Ghar ke bade",
+     "Kamra",
+     "kamre ke andar",
+     "kursi",
+     "Taazi hawa",
+     "Thandak"
+    ],
+    "parts": [
+     "Thandak",
+     "Darwaza",
+     "Ghadi",
+     "Taazi hawa",
+     "Ghar ke bade",
+     "Bulb"
+    ],
+    "kahan": {
+     "AC": "white split AC on left wall, 18 % across, 20 % down",
+     "Bachcha": "child with hand fan, 45 % across, 52 % down",
+     "Bulb": "ceiling bulb, 45 % across, 6 % down",
+     "Darwaza": "brown wooden door half open, 82 % across, 45 % down",
+     "darwaze ke bahar": "bright outside through door, 92 % across, 40 % down",
+     "Ghadi": "round white clock on back wall, 55 % across, 18 % down",
+     "Ghar ke bade": "elder pointing at door, 68 % across, 45 % down",
+     "Kamra": "whole pale-yellow room seen from front",
+     "kamre ke andar": "open room space, 40 % across, 40 % down",
+     "kursi": "chair under the child, 45 % across, 60 % down",
+     "Taazi hawa": "pale green hazy air at doorway, 92 % across, 40 % down",
+     "Thandak": "faint blue cool mist below AC, 25 % across, 32 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-makke-ka-paudha",
+   "world": "Makke ka paudha",
+   "prompt": "Photoreal photograph, 16:9, a tall maize plant with long green leaves in a field on a hot day, seen from the side, bright sunlight. The plant stands in the middle at 45 % across, 38 % down, whole. The soil at its foot is cut away cleanly at 45 % across, 66 % down, showing its light-brown roots. Beside the roots at 30 % across, 64 % down, a clear water bottle with blue water stands on the soil. To the right at 65 % across, 62 % down, two large steel spoons lie side by side on a cloth, and at 82 % across, 55 % down, a brass two-pan balance stands, whole. Each thing clearly apart. The lowest quarter is plain soil. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4c"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "Sugar",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Sabzi ki dukaan",
+    "names": [
+     "Bottle",
+     "Chammach",
+     "Jad",
+     "Makke ka paudha",
+     "Tarazu"
+    ],
+    "parts": [],
+    "kahan": {
+     "Bottle": "clear water bottle near roots, 30 % across, 64 % down",
+     "Chammach": "two steel spoons on cloth, 65 % across, 62 % down",
+     "Jad": "cut-away roots at plant's foot, 45 % across, 66 % down",
+     "Makke ka paudha": "tall maize plant, middle 45 % across, 38 % down",
+     "Tarazu": "brass two-pan balance, 82 % across, 55 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sabzi-ki-dukaan",
+   "world": "Sabzi ki dukaan",
+   "prompt": "Photoreal photograph, 16:9, an Indian street vegetable cart in daylight, seen from the front. The wooden cart spans 20 to 80 % across at 60 % down, piled in front with bundles of dark green spinach, centred 50 % across, 55 % down; one spinach bundle at 35 % across, 52 % down shows its stalks clearly. Behind the cart at 62 % across, 32 % down stands a generic vegetable seller in plain everyday clothes, whole, his raised hand at 55 % across, 30 % down sprinkling water over the spinach, with plain street behind him. The lowest quarter is plain road. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Palak",
+     "palak ka tanna",
+     "Sabziwala",
+     "Sabziwala ka haath"
+    ],
+    "parts": [
+     "Sabziwala"
+    ],
+    "kahan": {
+     "Palak": "dark green spinach bundles on cart, 50 % across, 55 % down",
+     "palak ka tanna": "spinach stalks of front bundle, 35 % across, 52 % down",
+     "Sabziwala": "vegetable seller behind cart, 62 % across, 32 % down",
+     "Sabziwala ka haath": "raised hand sprinkling water, 55 % across, 30 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sookha-khet",
+   "world": "Sookha khet",
+   "prompt": "Photoreal photograph, 16:9, an Indian field of maize and rice on a drought-day noon, harsh sun, hazy hot air, seen from the field's edge. Crop rows fill 10 to 90 % across at 40 % down, their long green leaves rolled lengthwise; a rice plant with a green-golden ear of grain at 30 % across, 38 % down. Open hazy air above at 15 % down. Along the left edge an irrigation channel of brown earth runs toward the viewer, centred 15 % across, 60 % down, with only a little blue water low in it and a dry wet-mark higher on its sides. In front at 65 % across, 50 % down stands a generic farmer in a white kurta and head safa, face and mouth seen. Dry brown soil fills the lowest quarter plainly. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Bhaap",
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf",
+    "Purani soch"
+   ],
+   "need": {
+    "people": true,
+    "levels": true,
+    "air": false,
+    "flow": "dopahar ki garam lehrein uthti rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Baali",
+     "bahar ki hawa",
+     "Fasal ke patte",
+     "khet",
+     "Kisan",
+     "Mitti",
+     "Naali"
+    ],
+    "parts": [
+     "Naali"
+    ],
+    "kahan": {
+     "Baali": "green-golden rice ear, 30 % across, 38 % down",
+     "bahar ki hawa": "hazy hot air above field, 15 % down",
+     "Fasal ke patte": "rolled long green crop leaves, 50 % across, 40 % down",
+     "khet": "maize and rice field, whole frame",
+     "Kisan": "farmer in white kurta and safa, 65 % across, 50 % down",
+     "Mitti": "dry brown soil in front, 70 % down",
+     "Naali": "channel with low water, 15 % across, 60 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-c4-patti-ka-kata-hissa",
+   "world": "C₄ patti ka kata hissa",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a C4 leaf cut in half seen from the side, soft light, matte natural surfaces. At the top, 10 % down, open pale outside air. The upper leaf surface runs at 22 % down; in it at 50 % across a stoma, two green bean-shaped guard cells round a narrow pore, whole, plain surface round it. Below, green mesophyll cells fill 30 to 70 % down, one clear mesophyll cell at 25 % across, 45 % down. In the middle at 55 % across, 50 % down, a vein ringed by large dark-green bundle sheath cells; inside one bundle sheath cell at 60 % across, 50 % down, large violet RuBisCO enzymes in their true structural shape. The lowest quarter is plain green tissue. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Bhaap",
+    "Bharat ka naksha",
+    "CO₂",
+    "kam",
+    "kam wali taraf",
+    "patti ke andar",
+    "Sugar",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "CO₂ mesophyll se bundle sheath mein pahunchti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bahar ki hawa",
+     "Bundle sheath cell",
+     "Mesophyll cell",
+     "RuBisCO",
+     "Stomata"
+    ],
+    "parts": [
+     "Stomata"
+    ],
+    "kahan": {
+     "bahar ki hawa": "pale outside air above leaf, 10 % down",
+     "Bundle sheath cell": "dark-green cells ringing vein, 55 % across, 50 % down",
+     "Mesophyll cell": "green mesophyll cell, 25 % across, 45 % down",
+     "RuBisCO": "violet enzymes inside bundle sheath, 60 % across, 50 % down",
+     "Stomata": "stoma with guard cells on top surface, 50 % across, 22 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sookhe-ilaake-ka-khet",
+   "world": "Sookhe ilaake ka khet",
+   "prompt": "Photoreal photograph, 16:9, a dry field in Rajasthan under hot clear sun, sandy ground, seen from the field's edge. Rows of crops run away from the viewer. On the left at 25 % across, 40 % down, a row of sorghum, green with heads of brown grain on top. In the middle at 50 % across, 40 % down, a row of pearl millet with long grey ears. On the right at 75 % across, 45 % down, a row left as bare sandy ground with plain room. Each row clearly apart. Pale sky at top. The lowest quarter is plain sandy ground. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Makke ka paudha"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bajra",
+     "Jowar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Bajra": "pearl millet row with grey ears, 50 % across, 40 % down",
+     "Jowar": "sorghum row with brown grain heads, 25 % across, 40 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-c3-patti-ke-andar",
+   "world": "C₃ patti ke andar",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a C3 leaf cut in half seen from the side, soft light, matte natural surfaces. The upper surface runs at 20 % down; in it at 50 % across a closed stoma, two green bean-shaped guard cells pressed together, whole. Below, the inside of the leaf, 30 to 70 % down, is green mesophyll with open air spaces; inside a mesophyll cell at 50 % across, 50 % down, large violet RuBisCO enzymes in true structural shape, with clear space round them. The lowest quarter is plain green tissue. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "O₂"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "RuBisCO",
+     "Stomata"
+    ],
+    "parts": [],
+    "kahan": {
+     "RuBisCO": "violet enzymes in mesophyll cell, 50 % across, 50 % down",
+     "Stomata": "closed stoma on top surface, 50 % across, 20 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-greenhouse",
+   "world": "Greenhouse",
+   "prompt": "Photoreal photograph, 16:9, inside a glass greenhouse in daylight, transparent glass walls and roof, seen down the central aisle. A row of tomato plants with red tomatoes runs along the middle, centred 45 % across, 45 % down, slightly limp. On the left glass-framed wall at 15 % across, 30 % down, a round white dial meter with a needle and no markings. In the right corner at 85 % across, 58 % down, a metal water tap on a pipe, shut, dry. The soil under the plants is brown and cracked, 50 % across, 66 % down. The air inside is clear and open at 50 % across, 20 % down. The lowest quarter is plain cracked soil. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "CO₂"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Greenhouse",
+     "Greenhouse ka CO₂ meter",
+     "greenhouse ki hawa",
+     "Nal",
+     "Tamatar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Greenhouse": "glass greenhouse, walls and roof, whole frame",
+     "Greenhouse ka CO₂ meter": "white dial meter on left wall, 15 % across, 30 % down",
+     "greenhouse ki hawa": "clear open air inside, 50 % across, 20 % down",
+     "Nal": "shut metal tap on pipe, 85 % across, 58 % down",
+     "Tamatar": "tomato row with red fruit, 45 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-hari-patti",
+   "world": "Hari patti",
+   "prompt": "Photoreal photograph, 16:9, one large broad green leaf in bright sunlight, seen face-on, in the middle at 50 % across and 42 % down, whole, with fine veins, against open clear blue sky. Plain open sky round it on all sides, with wide empty room at left at 15 % across and right at 85 % across, 40 % down. The lowest quarter is only more plain sky. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-10-4d"
+   ],
+   "bie_ke": [
+    "Chaar factor"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Hari patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Hari patti": "large green leaf in sunlight, 50 % across, 42 % down"
+    }
+   }
+  }
+ ],
+ "nahi": {
+  "Bharat ka naksha": "naksha BIE ke approved base se; image model se nahi"
+ }
+}
