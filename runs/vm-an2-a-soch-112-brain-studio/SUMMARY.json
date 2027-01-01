@@ -1,0 +1,358 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 18,
+   "usage": {
+    "input_tokens": 618675,
+    "output_tokens": 98586
+   },
+   "minutes": 13.6,
+   "problems": 68,
+   "reply": "o make food) use glucose as the food, so the carbon check balances: 6 CO₂ → 1 glucose.\n- **Film 2f, line 24** counts 8 and 10 neutrons for oxygen-16 and oxygen-18. The line does not say these numbers, so they are given as maan rows.\n\nNo line needed a \"naya\" row; every line fitted the existing names."
+  },
+  {
+   "round": 1,
+   "turns": 55,
+   "usage": {
+    "input_tokens": 395293,
+    "output_tokens": 12007
+   },
+   "minutes": 1.6,
+   "problems": 8,
+   "reply": "hows.\n  - In `banavat.json`, \"jar ke bahar\" is now a part of the bell jar.\n\nOne fix may come back. The glucose step in 2e line 12 has a hisaab starting from the [CH₂O] unit. That unit has no SMILES, because it is not a real molecule. So BIE's carbon check may not be able to count carbon on its side."
+  },
+  {
+   "round": 2,
+   "turns": 8,
+   "usage": {
+    "input_tokens": 422709,
+    "output_tokens": 1649
+   },
+   "minutes": 0.4,
+   "problems": 1,
+   "reply": " notes (2b).\n  - \"anupaat\" is now \"ratio\" in the 11.2-k9 kyun (2e).\n  - \"gunak\" is now \"coefficient\" in the 11.2-k13 khel (2g).\n- **Film 2f, line 35:** the three maan rows (glucose's carbon, hydrogen and oxygen atoms) now hold only the plain numbers 6, 12 and 6. They no longer have words in the sum."
+  },
+  {
+   "round": 3,
+   "turns": 2,
+   "usage": {
+    "input_tokens": 433063,
+    "output_tokens": 362
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": "has \"6 C × 1\" as its sum, so the answer 6 C comes out with its unit. I have not run BIE's check on it.\n\nThe hydrogen and oxygen rows on the same line still have plain sums (12 and 6), because BIE did not name them this time. If it flags them next, they need the same change: \"12 H × 1\" and \"6 O × 1\"."
+  }
+ ],
+ "film": "h11-2",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "soch": {
+  "h11-2a": {
+   "lines": 44,
+   "ankahi": 8,
+   "pal": 75,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 9,
+   "kyun": 3,
+   "galat": 2,
+   "khel": 1,
+   "notes": 6
+  },
+  "h11-2b": {
+   "lines": 30,
+   "ankahi": 2,
+   "pal": 56,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 2,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-2c": {
+   "lines": 43,
+   "ankahi": 1,
+   "pal": 62,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 4,
+   "galat": 2,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-2d": {
+   "lines": 47,
+   "ankahi": 0,
+   "pal": 70,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 2,
+   "kyun": 4,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-2e": {
+   "lines": 37,
+   "ankahi": 0,
+   "pal": 57,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 0,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-2f": {
+   "lines": 42,
+   "ankahi": 1,
+   "pal": 66,
+   "maan": 5,
+   "chhupe": 0,
+   "kise": 7,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 6
+  },
+  "h11-2g": {
+   "lines": 34,
+   "ankahi": 0,
+   "pal": 52,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 4,
+   "galat": 1,
+   "khel": 1,
+   "notes": 5
+  }
+ },
+ "karo": {
+  "h11-2a": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-2b": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-2c": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-2d": {
+   "naapne": 4,
+   "bane": 2,
+   "baaki": {
+    "45": [
+     "Absorption curve runs over the words 'roshni ka rang' of Graph ke axes"
+    ],
+    "46": [
+     "Absorption curve runs over the words 'roshni ka rang' of Graph ke axes"
+    ]
+   }
+  },
+  "h11-2e": {
+   "naapne": 18,
+   "bane": 16,
+   "baaki": {
+    "9": [
+     "'beech ke kadam nahi': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "17": [
+     "'CO₂ aur paani': say in tak the very line that is written on Empirical board, not \"CO₂ aur H₂O dono par '?'\""
+    ]
+   }
+  },
+  "h11-2f": {
+   "naapne": 15,
+   "bane": 7,
+   "baaki": {
+    "1": [
+     "'hare paudhe': say in tak the very line that is written on Saancha board, not 'A ke khaane chamkein'"
+    ],
+    "2": [
+     "'H₂O': say in tak the very line that is written on Saancha board, not 'H₂A ki jagah H₂O chamke'",
+     "the voice names H₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "18": [
+     "'H₂O se': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "36": [
+     "'6O₂': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "37": [
+     "nothing happens on the screen"
+    ],
+    "39": [
+     "nothing happens on the screen"
+    ],
+    "41": [
+     "nothing happens on the screen"
+    ],
+    "42": [
+     "nothing happens on the screen"
+    ]
+   }
+  },
+  "h11-2g": {
+   "naapne": 8,
+   "bane": 3,
+   "baaki": {
+    "1": [
+     "'paani dono taraf': say in tak the very line that is written on Sahi board, not '12H₂O aur 6H₂O dono chamkein'"
+    ],
+    "2": [
+     "'12H₂O': say in tak the very line that is written on Sahi board, not 'baayein 12H₂O chamke'",
+     "'6H₂O': say in tak the very line that is written on Sahi board, not 'daayein 6H₂O chamke'",
+     "the voice names H₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "3": [
+     "'seedhe chhe kyun nahi': say in tak the very line that is written on Sahi board, not \"12H₂O par '?'\""
+    ],
+    "10": [
+     "'12H₂O': say in tak the very line that is written on Sahi board, not '12H₂O chamke; ✓'",
+     "the voice names H₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "11": [
+     "'6H₂O': say in tak the very line that is written on Sahi board, not \"6H₂O par '?'\"",
+     "the voice names H₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 277,
+  "happening": 92,
+  "happening_percent": 33.2,
+  "still": 185,
+  "trips": 44,
+  "changes": 17,
+  "worlds": 34,
+  "worlds_flowing": 3,
+  "asks": 20,
+  "asks_by_action": 10,
+  "misaal": 6,
+  "kahani": 19,
+  "prayog": 22,
+  "kriya": {
+   "chamakna": 84,
+   "dikhna": 73,
+   "aana-jaana": 44,
+   "bas dikhana": 29,
+   "judna": 13,
+   "mitna": 11,
+   "roop badalna": 8,
+   "dhoondhna": 5,
+   "ginna": 5,
+   "failna": 2,
+   "khulna-band": 2,
+   "tootna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 4,
+ "lines": 277,
+ "films": [
+  "h11-2a",
+  "h11-2b",
+  "h11-2c",
+  "h11-2d",
+  "h11-2e",
+  "h11-2f",
+  "h11-2g"
+ ],
+ "gehra": {
+  "cards": 81,
+  "kyun": 24,
+  "kept": 0,
+  "calls": 11,
+  "dastakhat": {
+   "h11-2d.k7.n2": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "'sugar banti hai' promises too much: the stroma (Calvin cycle) makes a 3-carbon sugar (triose phosphate) and starch; most sucrose is made in the cytoplasm. Chlorophyll sits in the thylakoid membranes, not loose 'andar'.",
+     "theek": "Patti → cell → chloroplast → thylakoid mein chlorophyll; stroma mein 3-carbon sugar banti hai, aur wahin starch ban kar jama hoti hai."
+    },
+    "ab": "sahi"
+   },
+   "h11-2g.k14.n2": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "A condition is missing: the candle burns only if the plant in light makes more O2 than it and the candle use together. A small plant cannot keep up with a flame that is burning; in the experiment the candle is lit again after some days.",
+     "theek": "Shuru ka jar: roshni mein paudha kuch dinon mein oxygen lautata hai to mombatti phir jalti; andhere mein nahi lautata, oxygen ghat kar kam reh jaati hai to mombatti nahi jalti; paudha bhi saans leta hai."
+    },
+    "ab": "sahi"
+   }
+  },
+  "gehre": 24,
+  "pehli_nazar": {
+   "sahi": 57,
+   "kachcha": 20,
+   "galat": 4
+  },
+  "badle": 24,
+  "vivaad": [],
+  "giraye": 0
+ },
+ "shabd": {
+  "words": 254,
+  "english": 277,
+  "calls": 1
+ },
+ "parda": {
+  "texts": 141,
+  "asked": 141,
+  "calls": 2
+ },
+ "panna": {
+  "texts": 335,
+  "asked": 335,
+  "calls": 1
+ },
+ "usage": {
+  "input_tokens": 3638881,
+  "output_tokens": 201838
+ },
+ "minutes": 28.6,
+ "kachcha": {
+  "h11-2d": [
+   4,
+   2
+  ],
+  "h11-2e": [
+   18,
+   16
+  ],
+  "h11-2f": [
+   15,
+   7
+  ],
+  "h11-2g": [
+   8,
+   3
+  ]
+ }
+}
