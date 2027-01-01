@@ -42,6 +42,10 @@ GHATE = re.compile(r"(?i)\b(utr\w*|ghat\w*|gir\w*|neeche|khaali\s+ho\w*|khatam|s
 BADHE = re.compile(r"(?i)\b(chadh\w*|badh\w*|bhar\w*|upar|oonch\w*|uth\w*)\b")
 SAU = re.compile(r"(?i)\b(sau|100|percent|pratishat|fisad[i]?)\b|%")
 UTHE = re.compile(r"(?i)\b(uth\w*|ud\w*|nikl\w*|chadh\w*)\b")
+BATE = re.compile(r"(?i)\b(do\s+mein\s+(?:bat|bant|toot)\w*|(?:ek\s+se\s+)?do\s+ban\w*|ek\s+se\s+do|dugn\w*|doubl\w*|vibhaj\w*|divid\w*)\b")      # what divides: one becomes two, two become four
+JEEV_CELL = re.compile(r"(?i)\b(cells?|koshika\w*|bacteri\w*|jeevanu\w*|yeast|zygote|amoeba\w*|spores?)\b")
+BARTAN = re.compile(r"(?i)\b(test ?tube\w*|parakhnali\w*|ghol|solution|indicator|litmus|jaar|beaker|iodine|starch|benedict\w*)\b")
+RANG_BOL = re.compile(r"(?i)\b(teal|peel\w*|sunehr\w*|neel\w*|laal|hara|hari|hare|baingan\w*|narang\w*|gulab\w*|bhoor\w*|safed|kaal[aei]|berang|saaf)\b")
 ANJAANI = ("koshika", "kan", "anu")             # what no one has seen with his own eyes needs its name
 KAI_SAU = re.compile(r"(?i)\b(do|teen|chaar|char|paanch|chhe|chhah|saat|aath|nau|kai|\d+)\s+sau\b")      # three hundred are not a hundred
 BANE = re.compile(r"(?i)\b(ban\w*|paida|taiyaar)\b")
@@ -432,9 +436,42 @@ class Likhne:
             out = [{"dabaav": here, "disha": "bahar", "zor": 2}]
         return (out, "") if out else (None, f"{naam}: {dikhe or 'nothing is said of what is seen'}")
 
+    def bate(self, p: dict, w: dict, row: dict) -> list:
+        """A thing that divides, one into two and these into four, in the place where it is; [] when the moment tells of no dividing, or of what is too large to be drawn so."""
+        naam, dikhe = str(p.get("cheez") or ""), str(p.get("dikhe") or "")
+        if not BATE.search(dikhe) or not (JEEV_CELL.search(naam) or str((self.kosh.get(norm(naam)) or {}).get("scale")) == "koshika"):
+            return []
+        said = [ANK[x] for x in re.findall(r"[a-z]+", dikhe.lower()) if x in ANK] + [int(x) for x in re.findall(r"(?<![\w.])(\d{1,2})(?![\w.])", f"{dikhe} {p.get('tak') or ''}")]
+        par = kahan_bola(dikhe, w, [naam]) or (naam if tasveer_karo.kahan(w, naam) else "") or self.nayi(w, row, naam)
+        key = (norm(row.get("duniya")), norm(naam), norm(par))
+        shuru = [ANK[x] for x in re.findall(r"[a-z]+", dikhe[:BATE.search(dikhe).start()].lower()) if x in ANK]      # how many there are before they divide is said before it: "do jeevanu do mein bantein"
+        pehle = self.khade.get(key, 0) or next((n for n in reversed(shuru) if n in (1, 2, 4)), 1)
+        kitne = max([n for n in said if n <= ZYADA and n > pehle] or [min(8, pehle * 2)])
+        kitne = next(k for k in (pehle * 2, pehle * 4, pehle * 8) if k >= min(kitne, 8))
+        if kitne > ZYADA:
+            return []
+        line = int(row.get("n") or 0)
+        e = {"ginti": naam, "par": par, "pehle": pehle, "kitne": kitne, "phoote": 1}
+        if self.phir_bhi(line, naam):
+            self.khade[key] = kitne
+            e["rahe"] = self.tab_tak[key] = line + 1
+        return [e]
+
+    def rang_badle(self, p: dict) -> list:
+        """What is in a vessel takes another colour, in a test tube in the corner; [] when the moment does not say both colours."""
+        said = f"{p.get('se') or ''} {p.get('dikhe') or ''} {p.get('tak') or ''}"
+        rang = list(dict.fromkeys(tasveer_karo.rang_ka(x) for x in RANG_BOL.findall(said)))
+        if not BARTAN.search(f"{p.get('cheez') or ''} {p.get('dikhe') or ''}") or len(rang) < 2:
+            return []
+        words = [x for x in RANG_BOL.findall(said)]
+        return [{"paimana": str(p.get("cheez"))[:24], "roop": "parakhnali", "kitne": .75, "rang": [words[0], next(x for x in words if tasveer_karo.rang_ka(x) == rang[1])]}]
+
     def ek(self, p: dict, w: dict, row: dict, text: str) -> tuple:
         """([entries], "") for a moment that code can write, ([], "") for one that the drawn states show already, (None, why) for what it cannot."""
         k, n, naam = str(p.get("kriya") or ""), int(row.get("n") or 0), str(p.get("cheez") or "")
+        if k != "aana-jaana" and not (k in ROOP and self.sthir(n, p, w)):
+            if got := self.bate(p, w, row) or self.rang_badle(p):
+                return got, ""
         if k in CHALNA:
             return self.chale(p, w, row)
         if k == "ginna":

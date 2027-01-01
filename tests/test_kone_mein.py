@@ -170,6 +170,37 @@ class WhereItIsMet(unittest.TestCase):
         self.assertEqual((gyaan.taraf("O₂", "PS II"), gyaan.taraf("Paani", "Tanki")), ("lumen", ""))
 
 
+class WhatDividesAndWhatTakesAnotherColour(unittest.TestCase):
+    def likho(self, *rows):
+        maps = {"worlds": {"Talaab ki boond": {"picture": "p", "at": {"Jeevanu": [40, 40], "paani": [70, 60]}}}}
+        kosh = [{"naam": "Jeevanu", "scale": "koshika", "rang": "hara"}, {"naam": "Test tube", "scale": "lab"}]
+        tags = {"duniya": [{"naam": "Talaab ki boond", "scale": "koshika"}], "lines": [{"n": n, "duniya": "Talaab ki boond", "kriya": p["kriya"], "shabd": p["shabd"]} for n, (_, p) in enumerate(rows, 1)]}
+        got = pal_karo.likho({"lines": [{"n": n, "pal": [p]} for n, (_, p) in enumerate(rows, 1)]}, tags, [t for t, _ in rows], maps, kosh)
+        return {n: [{k: v for k, v in e.items() if k != "shabd"} for e in es] for n, es in got["lines"].items()}, got
+
+    def test_one_becomes_two_and_two_become_four(self):
+        got, _ = self.likho(("Ek jeevanu do mein bant jaata hai", pal("bant", "Jeevanu", "tootna", "jeevanu do mein bante")), ("Phir do se chaar", pal("chaar", "Jeevanu", "tootna", "dono jeevanu do mein bantein, chaar")))
+        self.assertEqual(got["1"], [{"ginti": "Jeevanu", "par": "Jeevanu", "pehle": 1, "kitne": 2, "phoote": 1, "rahe": 2}])
+        self.assertEqual((got["2"][0]["pehle"], got["2"][0]["kitne"]), (2, 4))
+
+    def test_a_stone_does_not_divide(self):
+        w = pal_karo.Likhne({"worlds": {}}, [{"naam": "Patthar", "scale": "roz"}])
+        self.assertEqual(w.bate(pal("toota", "Patthar", "tootna", "patthar do mein toote"), {"at": {}, "apni": {}}, {"n": 1}), [])
+
+    def test_a_liquid_goes_from_one_colour_to_another(self):
+        got, _ = self.likho(("Ghol neela ho jaata hai", pal("neela", "Test tube", "roop badalna", "bhoora ghol neela-kaala ho jaaye")))
+        self.assertEqual(got["1"], [{"paimana": "Test tube", "roop": "parakhnali", "kitne": .75, "rang": ["bhoora", "neela"]}])
+        w = pal_karo.Likhne({"worlds": {}}, [])
+        self.assertEqual(w.rang_badle(pal("neela", "Test tube", "roop badalna", "ghol neela ho")), [])      # from which colour is not said
+        self.assertEqual(w.rang_badle(pal("neela", "Phool", "roop badalna", "phool laal se neela ho")), [])
+
+    def test_the_test_tube_takes_its_colour_on_the_card(self):
+        star = vastu.cards()["naap.star"]
+        seen = lambda mila: {p["rang"]: p["op"] for p in vastu.draw(star, dict(vastu.defaults(star), roop=7, bhara=.7, rang="#9a6a3c", rang2="#3a7bdc", mila=mila)) if p["rang"] in ("#9a6a3c", "#3a7bdc")}
+        self.assertEqual(seen(0), {"#9a6a3c": 1.0})
+        self.assertGreater(seen(1)["#3a7bdc"], .99)
+
+
 class WhatIsUsedUp(unittest.TestCase):
     def test_it_goes_there_and_is_gone_and_nothing_that_the_line_does_not_say_comes_of_it(self):
         got, _ = likho([("Paani tanki mein kharch hota hai", GHAR, pal("kharch", "Paani", "tootna", "paani gayab ho jaaye"))])

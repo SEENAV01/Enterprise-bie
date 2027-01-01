@@ -22,8 +22,8 @@
    "type": "number",
    "default": 1,
    "min": 1,
-   "max": 6,
-   "kya": "what it looks like: 1 a thermometer, 2 a battery, 3 a bottle, 4 a glass, 5 a spoon, 6 a bucket"
+   "max": 7,
+   "kya": "what it looks like: 1 a thermometer, 2 a battery, 3 a bottle, 4 a glass, 5 a spoon, 6 a bucket, 7 a test tube"
   },
   "naam": {
    "type": "text",
@@ -35,6 +35,19 @@
    "type": "color",
    "default": "blue",
    "kya": "the colour of what is in it"
+  },
+  "rang2": {
+   "type": "color",
+   "default": "blue",
+   "kya": "the colour that it takes"
+  },
+  "mila": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how far it has taken its other colour",
+   "dheere": true
   }
  },
  "banao": [
@@ -478,6 +491,68 @@
    ],
    "mota": 0.42,
    "rang": "#c9d6dd"
+  },
+  {
+   "kab": "abs(roop - 7) < 0.5",
+   "rect": [
+    "-3.1",
+    "-12",
+    "6.2",
+    "21.4"
+   ],
+   "gol": 3.1,
+   "bhara": 1,
+   "rang": "#dff1fa",
+   "op": 0.2
+  },
+  {
+   "kab": "(abs(roop - 7) < 0.5) * (bhara > 0.01)",
+   "rect": [
+    "-2.7",
+    "9 - 20 * bhara",
+    "5.4",
+    "20 * bhara"
+   ],
+   "gol": 2.7,
+   "bhara": 1,
+   "rang": "rang",
+   "op": "1 - 0.9 * mila"
+  },
+  {
+   "kab": "(abs(roop - 7) < 0.5) * (bhara > 0.01) * (mila > 0.01)",
+   "rect": [
+    "-2.7",
+    "9 - 20 * bhara",
+    "5.4",
+    "20 * bhara"
+   ],
+   "gol": 2.7,
+   "bhara": 1,
+   "rang": "rang2",
+   "op": "mila"
+  },
+  {
+   "kab": "abs(roop - 7) < 0.5",
+   "rect": [
+    "-3.1",
+    "-12",
+    "6.2",
+    "21.4"
+   ],
+   "gol": 3.1,
+   "mota": 0.36,
+   "rang": "#dff1fa"
+  },
+  {
+   "kab": "abs(roop - 7) < 0.5",
+   "line": [
+    "-3.9",
+    "-12",
+    "3.9",
+    "-12"
+   ],
+   "mota": 0.7,
+   "rang": "#dff1fa"
   },
   {
    "kab": "abs(roop - 5) < 0.5",
