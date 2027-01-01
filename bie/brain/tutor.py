@@ -92,10 +92,12 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
         if lines:
             things.append({"id": key, "naam": str(kosh.get(names[0]) or names[0]), "lines": lines, "sawaal": mine})
             for world, m in ((maps or {}).get("worlds") or {}).items():
-                for spot, (x, y) in (m.get("at") or {}).items():
-                    if any(_shabd(spot) == _shabd(a) for a in names):
+                for spot, at in (m.get("at") or {}).items():
+                    if at and any(_shabd(spot) == _shabd(a) for a in names):
                         box = ((m.get("areas") or {}).get(spot) or {}).get("box")
-                        kahan.setdefault(world, {})[key] = [round(float(v), 1) for v in (box or (x - 5, y - 7, x + 5, y + 7))]
+                        many = at if isinstance(at[0], (list, tuple)) else [at]                    # two pores on one leaf: each can be touched
+                        boxes = [[round(float(v), 1) for v in ((box if box and len(many) == 1 else None) or (x - 5, y - 7, x + 5, y + 7))] for x, y in many]
+                        kahan.setdefault(world, {})[key] = boxes[0] if len(boxes) == 1 else boxes
     of = {i: [c["id"] for c in things if i in c["sawaal"]] for i in (q["id"] for q in asked)}
     names = {key: " ".join([*(c.get("names") or []), *(str(kosh.get(x) or "") for x in c.get("names") or [])]) for key, c in (film.get("cheezein") or {}).items()}
     for q in asked:

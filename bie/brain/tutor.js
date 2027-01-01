@@ -22,16 +22,18 @@ const ask=el('button','','Ask');ask.id='poochho';$('again').after(ask);
 let here=null,pick='',back=null;
 const C=Object.fromEntries(D.cheez.map(c=>[c.id,c])),S=Object.fromEntries(D.sawaal.map(q=>[q.id,q]));
 const spots=n=>D.kahan[D.duniya[n]]||{};
+let ungli=null;const dibbe=b=>b?Array.isArray(b[0])?b:[b]:[];      // a thing may stand in several places; the one nearest the finger is ringed
+const paasKa=b=>dibbe(b).slice().sort((p,q)=>ungli?Math.hypot(ungli[0]-(p[0]+p[2])/2,ungli[1]-(p[1]+p[3])/2)-Math.hypot(ungli[0]-(q[0]+q[2])/2,ungli[1]-(q[1]+q[3])/2):0)[0];
 // the things of this line first, then those that stand on its picture and were spoken of before; nothing that is still to come
 const cheezein=n=>{const now=D.cheez.filter(c=>c.lines.includes(n)),seen=D.cheez.filter(c=>!now.includes(c)&&spots(n)[c.id]&&c.lines[0]<=n);return[...now,...seen].slice(0,D.kitni);};
 // what the film has told, and what it comes to within three lines: who stops there asks just that
 const sawaal=(n,id)=>D.sawaal.filter(q=>q.n<=n+D.aage&&(!id||C[id].sawaal.includes(q.id))).sort((a,b)=>Math.abs(n-a.n)-Math.abs(n-b.n));
 function khol(on){box.hidden=!on;if(!on)ring.hidden=true;film.classList.toggle('tkhula',on);dispatchEvent(new Event('resize'));}      // the picture makes room, and its words with it
-function gol(){const b=here&&pick&&spots(here.n)[pick];if(!b){ring.hidden=true;return;}const r=$('world').getBoundingClientRect(),v=$('stage').getBoundingClientRect(),x0=Math.max(v.left,r.left+r.width*b[0]/100),y0=Math.max(v.top,r.top+r.height*b[1]/100),x1=Math.min(v.right,r.left+r.width*b[2]/100),y1=Math.min(v.bottom,r.top+r.height*b[3]/100);
+function gol(){const b=here&&pick&&paasKa(spots(here.n)[pick]);if(!b){ring.hidden=true;return;}const r=$('world').getBoundingClientRect(),v=$('stage').getBoundingClientRect(),x0=Math.max(v.left,r.left+r.width*b[0]/100),y0=Math.max(v.top,r.top+r.height*b[1]/100),x1=Math.min(v.right,r.left+r.width*b[2]/100),y1=Math.min(v.bottom,r.top+r.height*b[3]/100);
   const bada=!!document.fullscreenElement||r.right>innerWidth-60&&innerWidth>innerHeight;box.classList.toggle('tbaayein',bada&&(x0+x1)/2>innerWidth*.56);      // the panel is never on the thing it speaks of
   ring.hidden=x1-x0<8||y1-y0<8;Object.assign(ring.style,{left:x0+'px',top:y0+'px',width:x1-x0+'px',height:y1-y0+'px'});}
-function kaunsi(x,y){const r=$('world').getBoundingClientRect(),px=(x-r.left)/r.width*100,py=(y-r.top)/r.height*100,at=spots(here.n);let best='',size=1e9;
-  for(const c of cheezein(here.n)){const b=at[c.id];if(!b||px<b[0]-2||px>b[2]+2||py<b[1]-3||py>b[3]+3)continue;const a=(b[2]-b[0])*(b[3]-b[1])*(1+Math.hypot(px-(b[0]+b[2])/2,(py-(b[1]+b[3])/2)*.5625)/20);if(a<size){size=a;best=c.id;}}return best;}
+function kaunsi(x,y){const r=$('world').getBoundingClientRect(),px=(x-r.left)/r.width*100,py=(y-r.top)/r.height*100,at=spots(here.n);let best='',size=1e9;ungli=[px,py];
+  for(const c of cheezein(here.n))for(const b of dibbe(at[c.id])){if(px<b[0]-2||px>b[2]+2||py<b[1]-3||py>b[3]+3)continue;const a=(b[2]-b[0])*(b[3]-b[1])*(1+Math.hypot(px-(b[0]+b[2])/2,(py-(b[1]+b[3])/2)*.5625)/20);if(a<size){size=a;best=c.id;}}return best;}
 // --- a doubt in the learner's own words: which of the questions that are ready is it? Code alone; where it is not sure it asks "do you mean", and never answers another question than the one chosen
 const PUR=new Set('hai hain ho hota hoti hote tha thi the ka ki ke ko se mein me mai par pe aur ya to toh bhi hi yeh ye woh wo voh is us iska uska apna ek do kuch kuchh kar karta karti karte kare raha rahi rahe gaya gayi gaye jata jati jate jaata jaati jaate jaye jaaye sir bhai please batao bataiye samajh samjha aaya aya a an the is are was were does do did of to in on it its this that and or for with what why how where which when who'.split(' '));
 const KISM=[['kyun_nahi',/\bky[uo]+n?\b.*\bna?hi+n?\b|\bna?hi+n?\b.*\bky[uo]+n?\b|\bwhy\b.*\b(not|n.t|no)\b/],['agar_na',/\b(agar|yadi|if)\b|\bke bina\b|\bwithout\b|\bna ho\b/],['farak',/\b(fa?ra?[kq]|antar|alag|differen\w*|ek jais\w*|same)\b/],['number',/\b(kitn[aei]|kitne|how (many|much)|number)\b/],['kahan_se',/\bkaha+n? se\b|\bwhere\b.*\bfrom\b/],['kahan_gaya',/\bkaha+n?\b|\bwhere\b/],['kyun',/\bky[uo]+n?\b|\bkis ?liye\b|\bwhy\b/],['shabd',/\b(matlab|mtlb|meaning|mean|means|kise kehte)\b/],['kya',/\b(kya|what|kaam|kaun)\b/]];
