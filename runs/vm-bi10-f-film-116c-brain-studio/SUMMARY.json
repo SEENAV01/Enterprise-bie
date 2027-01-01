@@ -1,0 +1,252 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "new words",
+   "reply": "I added line 11's Devanagari voice to voices.json (10 and 12 stand) and English for lines 10–12 to english.json; no fixes.json, as the chhaya words \"zyada negative\", \"Chemistry mein\" and \"zyada negative\" are still said.",
+   "turns": 9,
+   "usage": {
+    "input_tokens": 251110,
+    "output_tokens": 2479
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 3,
+     "Edit": 2,
+     "Bash": 1,
+     "Glob": 1,
+     "Grep": 1
+    },
+    "reads": {
+     "work/voices.json": 1,
+     "work/english.json": 1,
+     "work/fixes.json": 1
+    },
+    "writes": {
+     "Edit work/voices.json": 1,
+     "Edit work/english.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "shabd @ work/chhaya.json": 1
+    },
+    "read_in_pieces": {},
+    "context": {
+     "first": 33450,
+     "last": 47735,
+     "max": 47735,
+     "per_call": [
+      33450,
+      36690,
+      42914,
+      44151,
+      46170,
+      47735
+     ]
+    }
+   },
+   "notional_usd": 0.35170179999999995,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 218809,
+    "cache_creation_input_tokens": 32289,
+    "output_tokens": 2479
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi10-e-kyun-116c-brain-studio",
+  "lines": 32,
+  "worlds": 4,
+  "things": 17
+ },
+ "dhaara": {
+  "shots": {
+   "Dhaara: PS II se PS I tak electron": 29
+  },
+  "unseen": 9
+ },
+ "form": {
+  "by": "code",
+  "shots": 3,
+  "worlds": 1,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 0,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "PS I",
+   "Thylakoid membrane"
+  ],
+  "dekha": 0,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "dusri_lines": {
+  "was": 30,
+  "now": 32,
+  "without_picture": []
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi6-i-film-116c-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 31,
+  "english": 29,
+  "of": 32,
+  "words": [
+   "mazboot",
+   "pahadi",
+   "motor",
+   "chalu",
+   "kheench",
+   "fixed",
+   "wire"
+  ]
+ },
+ "reworded": {
+  "lines": [
+   10,
+   11,
+   12
+  ]
+ },
+ "times": {
+  "claude: new words": 0.49,
+  "eyes": 0.14,
+  "code: form": 0.04,
+  "build 1": 1.21,
+  "look 1": 1.27,
+  "notes page": 0.17,
+  "render mp4": 7.92,
+  "mp4": 0.36
+ },
+ "notional_usd": 0.3517,
+ "pictures": {
+  "wanted": 1,
+  "made": 1,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 1,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 2,
+  "passed": 2,
+  "failed": [],
+  "unchecked": 71
+ },
+ "first_build": {
+  "problems": [],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.5
+ },
+ "first_look": {
+  "problems": 1
+ },
+ "mook": {
+  "nahi": "the look's page stood still"
+ },
+ "session_steps": 1,
+ "panna": {
+  "kyun": [
+   3,
+   3
+  ],
+  "vaakya": 30,
+  "chhune": 2,
+  "kadam": 1,
+  "kami": [
+   "pictures of the film that no sentence is read with: roller-coaster"
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": "1",
+  "seam": 0.04,
+  "redone": false,
+  "minutes": [
+   3.31,
+   3.65
+  ]
+ },
+ "mp4_frame": {
+  "apne_frame": false,
+  "minutes": 7.92,
+  "frames": 5693,
+  "atka": [
+   "the browser's own frames stood still; taken again with screenshots",
+   "the browser's own frames stood still; taken again with screenshots"
+  ]
+ },
+ "problems": [
+  "the look's page did not move on its clock (twice): the still-screen checks are not counted; the frames are not to be trusted for motion"
+ ],
+ "film": "h11-6c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 1
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "dhaara-1",
+   "roller-coaster"
+  ],
+  "ids": {
+   "dhaara-1": "7b5ce2295711d299b326c6a41987a540cbc9151a",
+   "roller-coaster": "36db8ce32a81e250ff656191215a9b98f8d383e6"
+  }
+ },
+ "usage": {
+  "input_tokens": 251110,
+  "output_tokens": 2479
+ },
+ "minutes": 12.0
+}

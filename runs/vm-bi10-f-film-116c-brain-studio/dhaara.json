@@ -1,0 +1,4219 @@
+{
+ "schema": "bie.dhaara-shot/1",
+ "khel": [
+  {
+   "id": "dhaara-1",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.6-k5",
+    "naam": "PS II se PS I tak electron",
+    "drishya": "a thylakoid membrane seen from the side, stroma above and lumen below, left to right: the first acceptor beside PS II, plastoquinone in the membrane, cytochrome b6f, plastocyanin along the lumen side, PS I with P700 and its own acceptor inside, red 700 nm light falling on PS I",
+    "cheez": {
+     "e⁻": {
+      "nishan": "",
+      "rang": "#ffd23f",
+      "naam": "electron"
+     },
+     "H₂O": {
+      "nishan": "",
+      "rang": "#7fc8f8"
+     },
+     "O₂": {
+      "nishan": "",
+      "rang": "#e63946"
+     },
+     "H⁺": {
+      "nishan": "",
+      "rang": "red"
+     }
+    },
+    "jagah": {
+     "p680": {
+      "naam": "P680",
+      "kahan": "P680",
+      "roop": "the reaction centre pigment pair inside PS II",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 4
+      },
+      "chhota": true
+     },
+     "ps2acc": {
+      "naam": "Pehla acceptor",
+      "kahan": "PS II ka acceptor",
+      "roop": "the first electron acceptor sitting inside PS II, near its stroma side",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "jhilli": {
+      "naam": "Membrane",
+      "kahan": "Thylakoid membrane",
+      "roop": "a wide pale lipid band",
+      "hai": {}
+     },
+     "lumen": {
+      "naam": "Lumen",
+      "kahan": "Lumen",
+      "roop": "the watery space below the membrane",
+      "hai": {
+       "H₂O": 12,
+       "O₂": 0,
+       "H⁺": 0
+      }
+     },
+     "b6f": {
+      "naam": "Beech ki seat",
+      "kahan": "b6f ki seat",
+      "roop": "a small binding pocket on the stroma face of cytochrome b6f",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "b6fpaas": {
+      "naam": "Lumen wali seat",
+      "kahan": "b6f ka lumen sira",
+      "roop": "a small pocket on the lumen face of cytochrome b6f",
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "p700": {
+      "naam": "P700",
+      "kahan": "P700",
+      "roop": "the reaction centre pigment pair inside PS I",
+      "hai": {
+       "e⁻": 1
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "ps1acc": {
+      "naam": "Doosra acceptor",
+      "kahan": "PS I ka acceptor",
+      "roop": "the acceptor molecule sitting inside PS I, near its stroma side",
+      "hai": {
+       "e⁻": 0
+      },
+      "seat": {
+       "e⁻": 1
+      },
+      "chhota": true
+     },
+     "aage": {
+      "naam": "Aage",
+      "hai": {
+       "e⁻": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Paani todne wala hissa",
+      "kahan": "Water splitting complex",
+      "roop": "a small manganese cluster on the lumen side of PS II",
+      "leta": {
+       "H₂O@lumen": 2
+      },
+      "deta": {
+       "O₂@lumen": 1,
+       "H⁺@lumen": 4,
+       "e⁻@p680": 4
+      },
+      "srot": "kitab: NCERT XI 13.6 splitting of water"
+     },
+     {
+      "naam": "PS II",
+      "kahan": "PS II",
+      "roop": "a large photosystem complex spanning the membrane, its first acceptor inside it",
+      "bina": [
+       "roshni"
+      ],
+      "nm": 680,
+      "leta": {
+       "e⁻@p680": 1
+      },
+      "deta": {
+       "e⁻@ps2acc": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "PQ",
+      "chalta": {
+       "jagah": "jhilli",
+       "roop": "anu",
+       "rang": "orange"
+      },
+      "leta": {
+       "e⁻@ps2acc": 1
+      },
+      "deta": {
+       "e⁻@b6f": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "Cytochrome b6f",
+      "kahan": "Cytochrome b6f",
+      "roop": "a large protein complex spanning the membrane",
+      "leta": {
+       "e⁻@b6f": 1
+      },
+      "deta": {
+       "e⁻@b6fpaas": 1
+      },
+      "srot": "11.6-k5 line 2"
+     },
+     {
+      "naam": "PC",
+      "chalta": {
+       "jagah": "lumen",
+       "roop": "protein",
+       "rang": "blue"
+      },
+      "leta": {
+       "e⁻@b6fpaas": 1
+      },
+      "deta": {
+       "e⁻@p700": 1
+      },
+      "srot": "11.6-k5 line 25"
+     },
+     {
+      "naam": "PS I",
+      "kahan": "PS I",
+      "roop": "a large photosystem complex spanning the membrane, its acceptor inside it",
+      "bina": [
+       "roshni"
+      ],
+      "nm": 700,
+      "leta": {
+       "e⁻@p700": 1
+      },
+      "deta": {
+       "e⁻@ps1acc": 1
+      },
+      "srot": "11.6-k5 line 6"
+     },
+     {
+      "naam": "Ferredoxin",
+      "kahan": "Ferredoxin",
+      "roop": "a small iron-sulphur protein on the stroma side of PS I",
+      "sirf_dikhao": true,
+      "leta": {
+       "e⁻@ps1acc": 1
+      },
+      "deta": {
+       "e⁻@aage": 1
+      },
+      "srot": "11.6-k5 line 12"
+     }
+    ],
+    "samooh": {
+     "kadi": {
+      "naam": "Electron kadi",
+      "hisse": [
+       "PQ",
+       "Cytochrome b6f",
+       "PC"
+      ]
+     }
+    },
+    "star": {
+     "naam": "redox potential scale",
+     "of": "e⁻",
+     "upar": "zyada energy",
+     "neeche": "kam energy",
+     "upar_bhi": "redox potential zyada negative",
+     "neeche_bhi": "redox potential kam negative",
+     "kahan": {
+      "p680": 0.5,
+      "p680*": 3.5,
+      "ps2acc": 3,
+      "b6f": 2,
+      "b6fpaas": 1.5,
+      "p700": 0,
+      "p700*": 5,
+      "ps1acc": 4
+     },
+     "girta": true,
+     "srot": "11.6-k5 line 8"
+    },
+    "sach": [
+     {
+      "kya": "H₂O@lumen",
+      "hota": "ghatta",
+      "srot": "kitab: NCERT XI 13.6 splitting of water"
+     },
+     {
+      "kya": "e⁻@p700",
+      "hota": "utna hi",
+      "srot": "11.6-k5 line 28"
+     }
+    ],
+    "bolte": {
+     "Electron kadi": "kadi",
+     "PS I (P 700)": "PS I",
+     "Electron": "e⁻",
+     "PQ": "PQ",
+     "Cytochrome b6f": "Cytochrome b6f",
+     "PC": "PC",
+     "Laal roshni 700 nm": "PS I",
+     "stroma (upar)": null,
+     "P700": "p700",
+     "PS I ke pigment": "p700",
+     "PS I ka acceptor": "ps1acc",
+     "Redox axis": "star",
+     "PS II ka acceptor": "ps2acc",
+     "Aage ka teer": null,
+     "Energy meter": null,
+     "poora": null,
+     "ek-tihaai": null,
+     "Roller coaster ki patri": null,
+     "Roller coaster gaadi": null,
+     "pehli choti": null,
+     "doosri pahadi": null,
+     "Doosri motor": null,
+     "doosri pahadi ka ek-chauthaai": null,
+     "beech ki ghaati": null,
+     "doosri choti": null,
+     "Khaali jagah": "p700",
+     "lumen ki taraf (PC aane ki jagah)": "lumen",
+     "PS II": "PS II"
+    }
+   },
+   "world": {
+    "picture": "dhaara-1",
+    "at": {
+     "P680": [
+      11.2,
+      55.2
+     ],
+     "PS II ka acceptor": [
+      15.0,
+      37.2
+     ],
+     "Thylakoid membrane": [
+      32.7,
+      49.6
+     ],
+     "Lumen": [
+      50.0,
+      86.0
+     ],
+     "b6f ki seat": [
+      56.4,
+      30.6
+     ],
+     "b6f ka lumen sira": [
+      52.1,
+      70.5
+     ],
+     "P700": [
+      85.3,
+      55.3
+     ],
+     "PS I ka acceptor": [
+      86.2,
+      37.4
+     ],
+     "Water splitting complex": [
+      13.1,
+      70.3
+     ],
+     "PS II": [
+      14.5,
+      44.2
+     ],
+     "Cytochrome b6f": [
+      48.9,
+      47.7
+     ],
+     "PS I": [
+      84.6,
+      45.6
+     ],
+     "Ferredoxin": [
+      85.7,
+      22.1
+     ]
+    },
+    "areas": {
+     "PS II ka acceptor": {
+      "poly": [
+       [
+        14.7,
+        33.1
+       ],
+       [
+        14.5,
+        33.3
+       ],
+       [
+        14.4,
+        33.3
+       ],
+       [
+        13.9,
+        34.2
+       ],
+       [
+        13.8,
+        34.2
+       ],
+       [
+        13.6,
+        34.4
+       ],
+       [
+        13.1,
+        34.4
+       ],
+       [
+        12.8,
+        35.0
+       ],
+       [
+        12.8,
+        35.3
+       ],
+       [
+        12.7,
+        35.6
+       ],
+       [
+        12.7,
+        36.4
+       ],
+       [
+        12.3,
+        37.2
+       ],
+       [
+        12.3,
+        38.1
+       ],
+       [
+        12.5,
+        38.3
+       ],
+       [
+        12.5,
+        38.9
+       ],
+       [
+        13.0,
+        39.2
+       ],
+       [
+        13.4,
+        40.0
+       ],
+       [
+        13.4,
+        40.3
+       ],
+       [
+        13.6,
+        40.6
+       ],
+       [
+        13.8,
+        40.6
+       ],
+       [
+        14.5,
+        41.4
+       ],
+       [
+        15.0,
+        41.4
+       ],
+       [
+        16.1,
+        40.3
+       ],
+       [
+        16.6,
+        40.3
+       ],
+       [
+        17.0,
+        39.7
+       ],
+       [
+        17.0,
+        39.4
+       ],
+       [
+        17.2,
+        39.2
+       ],
+       [
+        17.2,
+        38.6
+       ],
+       [
+        17.7,
+        37.8
+       ],
+       [
+        17.7,
+        36.4
+       ],
+       [
+        16.7,
+        35.0
+       ],
+       [
+        16.7,
+        34.4
+       ],
+       [
+        16.2,
+        33.6
+       ],
+       [
+        15.6,
+        33.6
+       ],
+       [
+        15.2,
+        33.1
+       ]
+      ],
+      "box": [
+       12.3,
+       33.1,
+       17.7,
+       41.4
+      ],
+      "share": 0.3,
+      "by": "sam"
+     },
+     "Lumen": {
+      "poly": [
+       [
+        99.8,
+        64.4
+       ],
+       [
+        96.6,
+        64.4
+       ],
+       [
+        94.1,
+        72.8
+       ],
+       [
+        87.7,
+        78.1
+       ],
+       [
+        84.1,
+        70.8
+       ],
+       [
+        76.4,
+        71.1
+       ],
+       [
+        71.7,
+        63.9
+       ],
+       [
+        58.0,
+        63.6
+       ],
+       [
+        52.2,
+        77.2
+       ],
+       [
+        44.8,
+        73.6
+       ],
+       [
+        38.0,
+        64.2
+       ],
+       [
+        34.1,
+        63.9
+       ],
+       [
+        27.2,
+        68.1
+       ],
+       [
+        22.5,
+        66.9
+       ],
+       [
+        17.0,
+        78.3
+       ],
+       [
+        11.9,
+        80.6
+       ],
+       [
+        3.8,
+        70.0
+       ],
+       [
+        4.4,
+        64.4
+       ],
+       [
+        1.1,
+        64.7
+       ],
+       [
+        0.0,
+        99.7
+       ],
+       [
+        99.8,
+        99.7
+       ]
+      ],
+      "box": [
+       0.0,
+       63.6,
+       99.8,
+       99.7
+      ],
+      "share": 29.7,
+      "by": "grow"
+     },
+     "b6f ki seat": {
+      "poly": [
+       [
+        53.1,
+        29.7
+       ],
+       [
+        53.1,
+        30.3
+       ],
+       [
+        53.0,
+        30.6
+       ],
+       [
+        53.0,
+        31.7
+       ],
+       [
+        53.1,
+        31.9
+       ],
+       [
+        53.1,
+        32.8
+       ],
+       [
+        53.3,
+        33.3
+       ],
+       [
+        53.6,
+        33.9
+       ],
+       [
+        54.1,
+        34.2
+       ],
+       [
+        55.0,
+        35.8
+       ],
+       [
+        55.3,
+        36.1
+       ],
+       [
+        56.9,
+        36.1
+       ],
+       [
+        57.0,
+        35.8
+       ],
+       [
+        57.5,
+        35.8
+       ],
+       [
+        58.1,
+        35.3
+       ],
+       [
+        58.1,
+        35.0
+       ],
+       [
+        58.6,
+        34.2
+       ],
+       [
+        58.6,
+        33.3
+       ],
+       [
+        58.9,
+        32.5
+       ],
+       [
+        58.9,
+        30.8
+       ],
+       [
+        58.6,
+        30.3
+       ],
+       [
+        58.6,
+        30.0
+       ],
+       [
+        58.4,
+        30.0
+       ],
+       [
+        58.1,
+        29.4
+       ],
+       [
+        57.7,
+        29.4
+       ],
+       [
+        57.2,
+        28.9
+       ],
+       [
+        56.9,
+        28.9
+       ],
+       [
+        56.7,
+        28.6
+       ],
+       [
+        56.2,
+        28.6
+       ],
+       [
+        56.1,
+        28.3
+       ],
+       [
+        55.6,
+        28.3
+       ],
+       [
+        55.2,
+        28.9
+       ],
+       [
+        54.4,
+        28.3
+       ],
+       [
+        54.2,
+        28.6
+       ],
+       [
+        53.8,
+        28.6
+       ]
+      ],
+      "box": [
+       53.0,
+       28.3,
+       58.9,
+       36.1
+      ],
+      "share": 0.4,
+      "by": "sam"
+     },
+     "b6f ka lumen sira": {
+      "poly": [
+       [
+        54.5,
+        65.8
+       ],
+       [
+        54.4,
+        65.8
+       ],
+       [
+        54.1,
+        65.3
+       ],
+       [
+        53.9,
+        65.3
+       ],
+       [
+        53.3,
+        66.1
+       ],
+       [
+        53.0,
+        65.8
+       ],
+       [
+        52.3,
+        65.8
+       ],
+       [
+        52.2,
+        65.6
+       ],
+       [
+        51.6,
+        65.6
+       ],
+       [
+        51.4,
+        65.8
+       ],
+       [
+        50.8,
+        65.8
+       ],
+       [
+        50.6,
+        66.1
+       ],
+       [
+        50.3,
+        66.1
+       ],
+       [
+        50.0,
+        66.4
+       ],
+       [
+        49.1,
+        68.1
+       ],
+       [
+        49.1,
+        68.9
+       ],
+       [
+        48.9,
+        69.2
+       ],
+       [
+        48.9,
+        70.8
+       ],
+       [
+        49.1,
+        71.1
+       ],
+       [
+        49.1,
+        71.9
+       ],
+       [
+        49.8,
+        73.1
+       ],
+       [
+        51.2,
+        73.1
+       ],
+       [
+        52.0,
+        72.2
+       ],
+       [
+        53.8,
+        72.2
+       ],
+       [
+        53.9,
+        71.9
+       ],
+       [
+        54.2,
+        71.9
+       ],
+       [
+        54.5,
+        71.4
+       ],
+       [
+        54.7,
+        71.4
+       ],
+       [
+        55.0,
+        70.6
+       ],
+       [
+        55.0,
+        68.3
+       ],
+       [
+        54.8,
+        68.1
+       ],
+       [
+        54.8,
+        67.5
+       ],
+       [
+        54.5,
+        66.9
+       ]
+      ],
+      "box": [
+       48.9,
+       65.3,
+       55.0,
+       73.1
+      ],
+      "share": 0.4,
+      "by": "sam"
+     },
+     "P700": {
+      "poly": [
+       [
+        84.1,
+        49.2
+       ],
+       [
+        82.8,
+        50.0
+       ],
+       [
+        82.7,
+        50.3
+       ],
+       [
+        82.7,
+        51.1
+       ],
+       [
+        82.2,
+        51.9
+       ],
+       [
+        81.2,
+        52.5
+       ],
+       [
+        81.1,
+        53.6
+       ],
+       [
+        81.6,
+        55.0
+       ],
+       [
+        81.4,
+        56.7
+       ],
+       [
+        82.2,
+        58.1
+       ],
+       [
+        82.0,
+        59.4
+       ],
+       [
+        82.3,
+        60.3
+       ],
+       [
+        82.7,
+        60.6
+       ],
+       [
+        83.9,
+        60.3
+       ],
+       [
+        84.7,
+        61.4
+       ],
+       [
+        85.6,
+        61.4
+       ],
+       [
+        87.0,
+        59.7
+       ],
+       [
+        88.3,
+        59.2
+       ],
+       [
+        88.9,
+        57.8
+       ],
+       [
+        88.9,
+        56.1
+       ],
+       [
+        88.3,
+        55.0
+       ],
+       [
+        88.3,
+        53.3
+       ],
+       [
+        88.1,
+        52.8
+       ],
+       [
+        87.5,
+        52.2
+       ],
+       [
+        87.0,
+        51.4
+       ],
+       [
+        86.7,
+        50.3
+       ],
+       [
+        86.4,
+        50.0
+       ],
+       [
+        85.2,
+        50.3
+       ]
+      ],
+      "box": [
+       81.1,
+       49.2,
+       88.9,
+       61.4
+      ],
+      "share": 0.7,
+      "by": "sam"
+     },
+     "PS I ka acceptor": {
+      "poly": [
+       [
+        83.3,
+        35.3
+       ],
+       [
+        83.1,
+        35.8
+       ],
+       [
+        83.1,
+        36.4
+       ],
+       [
+        83.0,
+        36.7
+       ],
+       [
+        83.0,
+        37.2
+       ],
+       [
+        83.3,
+        37.8
+       ],
+       [
+        83.3,
+        38.1
+       ],
+       [
+        83.4,
+        38.3
+       ],
+       [
+        83.8,
+        38.3
+       ],
+       [
+        84.1,
+        38.6
+       ],
+       [
+        85.2,
+        40.6
+       ],
+       [
+        86.1,
+        41.4
+       ],
+       [
+        86.4,
+        41.1
+       ],
+       [
+        86.7,
+        41.1
+       ],
+       [
+        87.2,
+        40.6
+       ],
+       [
+        88.4,
+        40.6
+       ],
+       [
+        89.4,
+        38.3
+       ],
+       [
+        89.4,
+        37.5
+       ],
+       [
+        89.2,
+        36.9
+       ],
+       [
+        88.9,
+        36.4
+       ],
+       [
+        88.6,
+        36.4
+       ],
+       [
+        88.3,
+        36.1
+       ],
+       [
+        87.8,
+        35.3
+       ],
+       [
+        87.7,
+        34.4
+       ],
+       [
+        87.2,
+        34.2
+       ],
+       [
+        86.6,
+        33.1
+       ],
+       [
+        86.1,
+        33.1
+       ],
+       [
+        85.9,
+        33.3
+       ],
+       [
+        85.3,
+        33.3
+       ],
+       [
+        84.4,
+        34.4
+       ],
+       [
+        83.8,
+        34.4
+       ]
+      ],
+      "box": [
+       83.0,
+       33.1,
+       89.4,
+       41.4
+      ],
+      "share": 0.4,
+      "by": "sam"
+     },
+     "Water splitting complex": {
+      "poly": [
+       [
+        9.2,
+        68.3
+       ],
+       [
+        9.1,
+        74.2
+       ],
+       [
+        9.5,
+        75.0
+       ],
+       [
+        10.0,
+        75.3
+       ],
+       [
+        10.9,
+        74.7
+       ],
+       [
+        11.9,
+        76.4
+       ],
+       [
+        12.8,
+        76.4
+       ],
+       [
+        13.4,
+        75.6
+       ],
+       [
+        14.1,
+        75.8
+       ],
+       [
+        14.8,
+        75.8
+       ],
+       [
+        15.0,
+        75.6
+       ],
+       [
+        16.6,
+        75.8
+       ],
+       [
+        17.0,
+        75.0
+       ],
+       [
+        17.0,
+        74.2
+       ],
+       [
+        17.3,
+        73.3
+       ],
+       [
+        17.3,
+        71.9
+       ],
+       [
+        16.9,
+        70.8
+       ],
+       [
+        16.9,
+        69.2
+       ],
+       [
+        16.6,
+        68.6
+       ],
+       [
+        16.6,
+        66.9
+       ],
+       [
+        16.2,
+        66.1
+       ],
+       [
+        15.6,
+        66.1
+       ],
+       [
+        15.0,
+        66.7
+       ],
+       [
+        13.8,
+        65.0
+       ],
+       [
+        13.0,
+        63.3
+       ],
+       [
+        12.3,
+        63.3
+       ],
+       [
+        11.6,
+        64.2
+       ],
+       [
+        11.4,
+        65.0
+       ],
+       [
+        11.6,
+        66.4
+       ],
+       [
+        11.1,
+        67.5
+       ],
+       [
+        10.8,
+        67.8
+       ],
+       [
+        9.5,
+        67.5
+       ]
+      ],
+      "box": [
+       9.1,
+       63.3,
+       17.3,
+       76.4
+      ],
+      "share": 0.8,
+      "by": "sam"
+     },
+     "PS II": {
+      "poly": [
+       [
+        16.2,
+        18.9
+       ],
+       [
+        13.9,
+        19.7
+       ],
+       [
+        12.5,
+        23.6
+       ],
+       [
+        10.0,
+        21.9
+       ],
+       [
+        7.5,
+        25.0
+       ],
+       [
+        5.6,
+        25.0
+       ],
+       [
+        2.8,
+        29.2
+       ],
+       [
+        2.2,
+        31.9
+       ],
+       [
+        2.3,
+        36.4
+       ],
+       [
+        3.4,
+        38.9
+       ],
+       [
+        3.9,
+        43.3
+       ],
+       [
+        3.1,
+        46.4
+       ],
+       [
+        3.8,
+        49.7
+       ],
+       [
+        3.8,
+        55.8
+       ],
+       [
+        3.1,
+        57.2
+       ],
+       [
+        3.6,
+        62.2
+       ],
+       [
+        5.3,
+        65.6
+       ],
+       [
+        5.9,
+        69.2
+       ],
+       [
+        8.8,
+        71.1
+       ],
+       [
+        9.7,
+        75.0
+       ],
+       [
+        12.3,
+        76.1
+       ],
+       [
+        16.7,
+        75.6
+       ],
+       [
+        17.3,
+        72.5
+       ],
+       [
+        19.2,
+        69.2
+       ],
+       [
+        22.7,
+        65.6
+       ],
+       [
+        25.2,
+        58.3
+       ],
+       [
+        23.8,
+        52.2
+       ],
+       [
+        24.4,
+        48.6
+       ],
+       [
+        23.4,
+        44.4
+       ],
+       [
+        25.2,
+        38.6
+       ],
+       [
+        25.6,
+        30.3
+       ],
+       [
+        24.7,
+        27.2
+       ],
+       [
+        22.7,
+        25.0
+       ],
+       [
+        20.8,
+        25.8
+       ],
+       [
+        18.6,
+        24.7
+       ]
+      ],
+      "box": [
+       2.2,
+       18.9,
+       25.6,
+       76.1
+      ],
+      "share": 10.1,
+      "by": "sam"
+     },
+     "Cytochrome b6f": {
+      "poly": [
+       [
+        54.5,
+        23.1
+       ],
+       [
+        49.5,
+        25.0
+       ],
+       [
+        48.4,
+        27.2
+       ],
+       [
+        46.7,
+        26.7
+       ],
+       [
+        45.2,
+        28.3
+       ],
+       [
+        43.1,
+        26.9
+       ],
+       [
+        40.9,
+        30.6
+       ],
+       [
+        40.9,
+        35.0
+       ],
+       [
+        42.8,
+        40.3
+       ],
+       [
+        43.4,
+        44.7
+       ],
+       [
+        43.0,
+        48.1
+       ],
+       [
+        42.0,
+        49.4
+       ],
+       [
+        41.9,
+        51.9
+       ],
+       [
+        40.6,
+        55.0
+       ],
+       [
+        41.1,
+        60.3
+       ],
+       [
+        40.3,
+        63.3
+       ],
+       [
+        42.7,
+        69.2
+       ],
+       [
+        44.2,
+        70.6
+       ],
+       [
+        45.5,
+        73.3
+       ],
+       [
+        48.4,
+        71.7
+       ],
+       [
+        50.0,
+        73.1
+       ],
+       [
+        53.8,
+        72.2
+       ],
+       [
+        57.7,
+        63.9
+       ],
+       [
+        58.3,
+        57.2
+       ],
+       [
+        57.3,
+        55.3
+       ],
+       [
+        56.9,
+        48.1
+       ],
+       [
+        57.8,
+        44.7
+       ],
+       [
+        57.5,
+        40.0
+       ],
+       [
+        58.6,
+        37.2
+       ],
+       [
+        58.9,
+        30.8
+       ],
+       [
+        56.1,
+        27.8
+       ],
+       [
+        56.6,
+        25.6
+       ]
+      ],
+      "box": [
+       40.3,
+       23.1,
+       58.9,
+       73.3
+      ],
+      "share": 7.3,
+      "by": "dibba"
+     },
+     "PS I": {
+      "poly": [
+       [
+        75.3,
+        27.5
+       ],
+       [
+        72.5,
+        36.1
+       ],
+       [
+        74.2,
+        41.9
+       ],
+       [
+        73.8,
+        45.3
+       ],
+       [
+        74.8,
+        48.3
+       ],
+       [
+        73.6,
+        53.9
+       ],
+       [
+        73.8,
+        60.8
+       ],
+       [
+        72.5,
+        63.6
+       ],
+       [
+        73.9,
+        68.3
+       ],
+       [
+        77.2,
+        70.0
+       ],
+       [
+        78.9,
+        68.9
+       ],
+       [
+        82.0,
+        71.1
+       ],
+       [
+        83.9,
+        70.0
+       ],
+       [
+        85.6,
+        72.2
+       ],
+       [
+        90.0,
+        71.9
+       ],
+       [
+        94.4,
+        63.6
+       ],
+       [
+        93.9,
+        60.0
+       ],
+       [
+        94.7,
+        57.5
+       ],
+       [
+        93.8,
+        55.3
+       ],
+       [
+        93.6,
+        47.5
+       ],
+       [
+        95.0,
+        43.9
+       ],
+       [
+        95.2,
+        40.8
+       ],
+       [
+        94.4,
+        38.1
+       ],
+       [
+        95.3,
+        35.8
+       ],
+       [
+        95.3,
+        31.4
+       ],
+       [
+        92.3,
+        25.8
+       ],
+       [
+        88.8,
+        26.4
+       ],
+       [
+        85.8,
+        30.8
+       ],
+       [
+        81.4,
+        25.8
+       ],
+       [
+        80.0,
+        26.4
+       ],
+       [
+        78.6,
+        25.3
+       ]
+      ],
+      "box": [
+       72.5,
+       25.3,
+       95.3,
+       72.2
+      ],
+      "share": 8.1,
+      "by": "sam"
+     },
+     "Ferredoxin": {
+      "poly": [
+       [
+        84.2,
+        16.1
+       ],
+       [
+        83.0,
+        17.8
+       ],
+       [
+        82.7,
+        17.5
+       ],
+       [
+        82.2,
+        17.8
+       ],
+       [
+        81.4,
+        19.4
+       ],
+       [
+        81.4,
+        20.6
+       ],
+       [
+        81.9,
+        21.4
+       ],
+       [
+        81.7,
+        23.1
+       ],
+       [
+        82.7,
+        24.4
+       ],
+       [
+        83.0,
+        27.8
+       ],
+       [
+        84.4,
+        28.6
+       ],
+       [
+        85.2,
+        30.0
+       ],
+       [
+        86.1,
+        30.0
+       ],
+       [
+        86.9,
+        29.4
+       ],
+       [
+        87.3,
+        28.6
+       ],
+       [
+        87.3,
+        27.8
+       ],
+       [
+        88.0,
+        26.7
+       ],
+       [
+        88.9,
+        26.1
+       ],
+       [
+        89.4,
+        25.3
+       ],
+       [
+        89.4,
+        24.4
+       ],
+       [
+        89.7,
+        23.9
+       ],
+       [
+        90.0,
+        22.2
+       ],
+       [
+        89.7,
+        21.7
+       ],
+       [
+        89.5,
+        20.3
+       ],
+       [
+        89.2,
+        19.7
+       ],
+       [
+        88.4,
+        19.7
+       ],
+       [
+        87.7,
+        18.6
+       ],
+       [
+        87.7,
+        16.7
+       ],
+       [
+        87.0,
+        16.1
+       ],
+       [
+        86.6,
+        16.1
+       ],
+       [
+        86.1,
+        16.7
+       ],
+       [
+        85.5,
+        16.7
+       ],
+       [
+        85.0,
+        16.1
+       ]
+      ],
+      "box": [
+       81.4,
+       16.1,
+       90.0,
+       30.0
+      ],
+      "share": 0.8,
+      "by": "sam"
+     },
+     "P680": {
+      "poly": [
+       [
+        19.4,
+        49.2
+       ],
+       [
+        18.3,
+        47.2
+       ],
+       [
+        17.6,
+        47.2
+       ],
+       [
+        15.2,
+        50.0
+       ],
+       [
+        13.5,
+        51.0
+       ],
+       [
+        11.9,
+        48.6
+       ],
+       [
+        11.1,
+        48.6
+       ],
+       [
+        10.0,
+        50.3
+       ],
+       [
+        9.9,
+        52.0
+       ],
+       [
+        7.8,
+        56.9
+       ],
+       [
+        9.8,
+        61.7
+       ],
+       [
+        10.8,
+        62.8
+       ],
+       [
+        12.2,
+        62.2
+       ],
+       [
+        13.0,
+        60.8
+       ],
+       [
+        14.2,
+        60.1
+       ],
+       [
+        16.1,
+        60.7
+       ],
+       [
+        16.9,
+        61.9
+       ],
+       [
+        17.8,
+        62.2
+       ],
+       [
+        19.8,
+        57.2
+       ],
+       [
+        19.5,
+        55.1
+       ],
+       [
+        20.0,
+        52.4
+       ],
+       [
+        19.4,
+        51.3
+       ]
+      ],
+      "box": [
+       7.8,
+       47.2,
+       20.0,
+       62.8
+      ],
+      "share": 2.6,
+      "by": "sam",
+      "mid": [
+       [
+        13.9,
+        55.0
+       ],
+       [
+        13.9,
+        55.0
+       ]
+      ]
+     },
+     "Thylakoid membrane": {
+      "poly": [
+       [
+        0.0,
+        35.3
+       ],
+       [
+        1.1,
+        35.0
+       ],
+       [
+        97.5,
+        34.4
+       ],
+       [
+        99.8,
+        35.0
+       ],
+       [
+        99.8,
+        63.9
+       ],
+       [
+        97.0,
+        64.2
+       ],
+       [
+        0.3,
+        64.7
+       ],
+       [
+        0.0,
+        64.4
+       ]
+      ],
+      "box": [
+       0.0,
+       34.4,
+       99.8,
+       64.7
+      ],
+      "share": 17.4,
+      "by": "grow",
+      "mid": [
+       [
+        2.0,
+        49.9
+       ],
+       [
+        33.3,
+        49.5
+       ],
+       [
+        33.7,
+        51.5
+       ],
+       [
+        96.8,
+        49.3
+       ]
+      ]
+     }
+    }
+   },
+   "ghar": "PS I paas se",
+   "naqshe": [
+    "Redox scale"
+   ],
+   "sikhe": {},
+   "naam_ke": {
+    "PS I paas se": {
+     "P700": "P700",
+     "PS I ka acceptor": "PS I ka acceptor",
+     "lumen ki taraf (PC aane ki jagah)": "Lumen"
+    }
+   }
+  }
+ ],
+ "nahi": [],
+ "soch": {
+  "schema": "bie.soch-heading/1",
+  "heading": "11.6",
+  "motion": "",
+  "films": {
+   "h11-6c": {
+    "schema": "bie.chhaya-soch/1",
+    "film": "h11-6c",
+    "baatein": [
+     {
+      "point": "11.6-k5",
+      "shart": "Jab PS I par 700 nm roshni pade aur PS II se electron kadi mein aate rahein; scale par upar = zyada negative redox potential = electron ki zyada energy.",
+      "kyun": [
+       {
+        "n": 15,
+        "baat": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai."
+       },
+       {
+        "n": 14,
+        "baat": "Zyada negative potential wala acceptor electron ko dheela pakadta hai, isliye woh aasaani se aage jaata hai."
+       },
+       {
+        "n": 28,
+        "baat": "PS II ka electron PC ke zariye P700 tak aata hai, isliye wahi khaali jagah bharta hai."
+       }
+      ],
+      "galat": [
+       {
+        "n": 10,
+        "soch": "Greater redox potential matlab bada positive number.",
+        "sach": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai."
+       },
+       {
+        "n": 15,
+        "soch": "Kadi ek dhalaan ya sadak hai jis par electron fisalta hai.",
+        "sach": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai."
+       },
+       {
+        "n": 23,
+        "soch": "Kadi ek fixed wire hai jisme electron behte hain.",
+        "sach": "PC lumen mein tair kar khud PS I tak jaata hai."
+       },
+       {
+        "n": 30,
+        "soch": "P700 ek baar electron de kar khatam ho jaata hai.",
+        "sach": "PS II ka electron use har baar phir poora kar deta hai."
+       }
+      ],
+      "khel": {
+       "chaal": "pehle socho",
+       "lakshya": "Roller coaster ki gaadi ko doosri, oonchi choti tak pahunchao.",
+       "badle": "doosri motor ka switch, aur gaadi ko diya dhakka",
+       "sahi": "motor chalu karte hi chain gaadi ko doosri choti tak kheench le jaati hai",
+       "galtiyan": [
+        {
+         "kare": "motor band rakh kar gaadi chhod deta hai",
+         "dikhe": "gaadi pahadi par thoda chadh kar wapas ghaati mein lud jaati hai",
+         "wajah": "utarte hue energy ja chuki; oonchi choti ko nayi energy chahiye"
+        },
+        {
+         "kare": "gaadi ko pehli choti se zor se dhakelta hai, motor band",
+         "dikhe": "gaadi phir bhi doosri choti se neeche ruk kar laut-ti hai",
+         "wajah": "doosri choti pehli se oonchi hai"
+        }
+       ],
+       "phir": "ab gaadi ki jagah electron: PS I par roshni band ho to kya electron PS I ke acceptor tak chadhega?",
+       "ganit": {
+        "lakshya": "Redox scale par PS I acceptor ko sahi jagah lagao.",
+        "badle": "acceptor ka nishaan scale par upar-neeche",
+        "sahi": "nishaan PS II acceptor se upar, zyada negative taraf tikta hai"
+       }
+      },
+      "notes": [
+       {
+        "khaana": "seedhi baat",
+        "kya": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai."
+       },
+       {
+        "khaana": "exam",
+        "kya": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive."
+       },
+       {
+        "khaana": "kadam",
+        "kya": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar."
+       },
+       {
+        "khaana": "doubt",
+        "kya": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai."
+       }
+      ]
+     }
+    ],
+    "saamaan": {
+     "Redox scale": [
+      {
+       "naam": "Redox axis",
+       "card": "naap.rekha",
+       "maan": {
+        "se": 0,
+        "tak": 10,
+        "ank": 0,
+        "khadi": 1,
+        "naam": "redox potential scale"
+       }
+      },
+      {
+       "naam": "PS II ka acceptor",
+       "card": "naap.nishan",
+       "par": "Redox axis",
+       "maan": {
+        "maan": 5,
+        "naam": "PS II acceptor",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "PS I ka acceptor",
+       "card": "naap.nishan",
+       "par": "Redox axis",
+       "maan": {
+        "maan": 8,
+        "naam": "PS I acceptor",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Electron",
+       "card": "naap.bindu",
+       "par": "Redox axis",
+       "maan": {
+        "maan": 8,
+        "naam": "e⁻",
+        "ank": 0
+       }
+      },
+      {
+       "naam": "Aage ka teer",
+       "card": "naap.teer",
+       "par": "Redox axis",
+       "maan": {
+        "maan": 2,
+        "disha": 0,
+        "naam": "aasaani se aage",
+        "ank": 0,
+        "se_par": 8
+       }
+      },
+      {
+       "naam": "Positive ka teer",
+       "card": "naap.teer",
+       "par": "Redox axis",
+       "maan": {
+        "maan": 4,
+        "disha": 270,
+        "naam": "zyada positive",
+        "ank": 0,
+        "se_par": 5
+       }
+      }
+     ]
+    },
+    "gehra": {
+     "h11-6c.k5.k1": {
+      "pehle": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai.",
+      "q": "PS II se kadi ke raaste aaye electron ko PS I par doosra light dhakka kyun chahiye?",
+      "baat": "Kadi ka har agla carrier zyada positive redox potential ka hai; har kadam par electron ki energy nikalti hai, isliye PS I tak itni energy nahi bachti ki NADP⁺ ko reduce kare.",
+      "aur": {
+       "q": "Kadi mein electron se jo energy nikalti hai, woh jaati kahan hai?",
+       "a": "Kadi ke beech cytochrome b6f complex is energy se H⁺ ions ko thylakoid membrane ke paar lumen mein pahunchata hai. Lumen mein H⁺ zyada ho jaate hain; yeh gradient ATP synthase se H⁺ ko wapas bahar bhejta hai, aur usi se ADP + iP se ATP banta hai.",
+       "tal": "proton gradient aur ATP"
+      },
+      "srot": "Taiz & Zeiger, Plant Physiology and Development, ch. 7 (Photosynthesis: The Light Reactions) — cytochrome b6f, Q-cycle, ATP synthase",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.k2": {
+      "pehle": "Zyada negative potential wala acceptor electron ko dheela pakadta hai, isliye woh aasaani se aage jaata hai.",
+      "q": "PS I ke acceptor se electron itni aasaani se aage kyun chala jaata hai?",
+      "baat": "PS I ka acceptor bahut negative redox potential ka hai: wahan electron ki energy zyada hai aur pakad dheeli, isliye woh agle, kam negative carrier ki taraf aasaani se chala jaata hai.",
+      "aur": {
+       "q": "Kam negative (zyada positive) carrier ki taraf electron apne aap kyun jaata hai?",
+       "a": "Zyada positive potential wala carrier electron ko zyada zor se kheenchta hai, wahan electron ki energy kam hoti hai. Zyada energy se kam energy ki taraf jaana apne aap hota hai, jaise paani dhalaan se neeche; potential ka jitna farak, utni energy free hoti hai (ΔG = −nFΔE).",
+       "tal": "potential farak se free energy"
+      },
+      "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.k3": {
+      "pehle": "PS II ka electron PC ke zariye P700 tak aata hai, isliye wahi khaali jagah bharta hai.",
+      "q": "Roshni se electron chhodne ke baad P700 ki khaali jagah kaun bharta hai, aur kyun wahi?",
+      "baat": "PS II se nikla electron kadi (plastoquinone, cytochrome b6f) se hote hue PC (plastocyanin) tak aata hai, aur PC use P700⁺ ko de deta hai; isliye wahi khaali jagah bharta hai.",
+      "aur": {
+       "q": "PC apna electron P700⁺ ko hi kyun deta hai, ulta kyun nahi?",
+       "a": "Electron kho kar P700⁺ ek positive charge wala, bahut zor se electron kheenchne wala molecule ban jaata hai: uska redox potential PC se zyada positive hai. Isliye electron PC ke copper (Cu⁺ → Cu²⁺) se P700⁺ ki taraf, neeche ki energy ki taraf, jaata hai.",
+       "tal": "P700⁺ ka positive potential"
+      },
+      "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.g1": {
+      "pehle": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai.",
+      "lagta": "Chemistry mein greater reduction potential sach mein zyada positive hota hai, aur \"greater\" shabd sunkar bada number hi yaad aata hai.",
+      "sach": "Kitaab ka 'greater' Z scheme mein oopar hone ka arth deta hai, jahan zyada negative potential hai. Acceptor ka potential P700 se zyada negative hai: standard chemistry mein yeh kam redox potential hai.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.g2": {
+      "pehle": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai.",
+      "lagta": "Book khud \"downhill\" likhti hai, aur figure mein teer ek dhalaan ki tarah upar se neeche utarte dikhte hain.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.g3": {
+      "pehle": "PC lumen mein tair kar khud PS I tak jaata hai.",
+      "lagta": "Figure mein ek hi rectangle aur lagataar teer dikhte hain, aur ghar ki bijli bhi wire mein behte electrons se hi chalti hai.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.g4": {
+      "pehle": "PS II ka electron use har baar phir poora kar deta hai.",
+      "lagta": "P700 sach mein apna electron acceptor ko de deta hai, aur dene ke baad ek pal ke liye uske paas ek electron kam hota hai.",
+      "sach": "Non-cyclic flow mein PS II ka electron use phir poora kar deta hai; cyclic flow mein uska apna electron laut aata hai.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.n1": {
+      "pehle": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.n2": {
+      "pehle": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.n3": {
+      "pehle": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar.",
+      "faisla": "sahi"
+     },
+     "h11-6c.k5.n4": {
+      "pehle": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai.",
+      "faisla": "sahi"
+     }
+    },
+    "lines": [
+     {
+      "n": 1,
+      "ankahi": [
+       "Membrane mein PS II, kadi aur PS I ek hi level par hain; koi chadhai ya dhalaan nahi dikhe."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "kadi ke doosre sire",
+        "cheez": "Electron kadi",
+        "kriya": "dhoondhna",
+        "dikhe": "camera kadi ke saath chal kar uske doosre sire par aaye",
+        "tak": "PS I (P 700)",
+        "se": "PS II"
+       },
+       {
+        "shabd": "PS I baitha",
+        "cheez": "PS I (P 700)",
+        "kriya": "chamakna",
+        "dikhe": "PS I ka ghera chamke, label: PS I"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 2,
+      "ankahi": [
+       "Electron abhi PS I tak nahi pahuncha; woh kadi ke beech mein hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek molecule se agle",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron PQ se b6f par kood kar aage badhe",
+        "tak": "Cytochrome b6f",
+        "se": "PQ"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 3,
+      "ankahi": [
+       "Dono ghatnaayein ek saath; electron kadi mein chalta hi rahe."
+      ],
+      "kise": {
+       "usi": "jab PS II ka electron kadi mein aage badh raha hai"
+      },
+      "pal": [
+       {
+        "shabd": "usi waqt",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "kadi mein electron aage badhta rahe, label: usi waqt",
+        "tak": "PC",
+        "se": "Cytochrome b6f"
+       },
+       {
+        "shabd": "roshni padti",
+        "cheez": "Laal roshni 700 nm",
+        "kriya": "aana-jaana",
+        "dikhe": "upar se laal kiran PS I par gire",
+        "tak": "PS I (P 700)",
+        "se": "stroma (upar)"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 4,
+      "ankahi": [
+       "Energy pigment se pigment hokar reaction centre tak pahunchti hai; kiran seedhe P700 ko nahi chhooti."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "P700",
+        "cheez": "P700",
+        "kriya": "dikhna",
+        "dikhe": "PS I ke beech P700, label: P700 = reaction centre"
+       },
+       {
+        "shabd": "700 nm",
+        "cheez": "Laal roshni 700 nm",
+        "kriya": "dikhna",
+        "dikhe": "laal lehar par label: 700 nm"
+       },
+       {
+        "shabd": "pahunchti",
+        "cheez": "Laal roshni 700 nm",
+        "kriya": "aana-jaana",
+        "dikhe": "energy ki chamak PS I ke pigmenton se hokar P700 tak",
+        "tak": "P700",
+        "se": "PS I ke pigment"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 5,
+      "ankahi": [
+       "Excite ka matlab: electron ko energy mili aur woh kendra se door ki kaksha mein gaya; abhi P700 se nikla nahi."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "energy se",
+        "cheez": "P700",
+        "kriya": "chamakna",
+        "dikhe": "P700 chamke"
+       },
+       {
+        "shabd": "excite",
+        "cheez": "Electron",
+        "kriya": "roop badalna",
+        "dikhe": "P700 ka ek electron tez chamak kar oonchi kaksha mein uchhle",
+        "tak": "oonchi kaksha"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 6,
+      "ankahi": [
+       "Yeh acceptor PS I ke andar hi hai, kadi ka koi molecule nahi."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "andar hi baitha",
+        "cheez": "PS I ka acceptor",
+        "kriya": "dikhna",
+        "dikhe": "PS I ke andar acceptor, label: doosra acceptor"
+       },
+       {
+        "shabd": "le leta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "excited electron P700 se acceptor par jaaye",
+        "tak": "PS I ka acceptor",
+        "se": "P700"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 7,
+      "ankahi": [
+       "Electron na bana na mita; sirf jagah badli, kul ginti wahi."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek electron zyada",
+        "cheez": "PS I ka acceptor",
+        "kriya": "ginna",
+        "dikhe": "acceptor par label: +1 e⁻",
+        "tak": "+1 e⁻"
+       },
+       {
+        "shabd": "ek electron kam",
+        "cheez": "P700",
+        "kriya": "ginna",
+        "dikhe": "P700 par label: −1 e⁻",
+        "tak": "−1 e⁻"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 8,
+      "ankahi": [
+       "Yeh scale ek naap hai, membrane mein oonchai nahi; membrane wali picture bagal mein waisi hi rahe."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "redox potential scale",
+        "cheez": "Redox axis",
+        "kriya": "dikhna",
+        "dikhe": "bagal mein khadi scale, label: redox potential scale"
+       },
+       {
+        "shabd": "PS II wala",
+        "cheez": "PS II ka acceptor",
+        "kriya": "dikhna",
+        "dikhe": "PS II acceptor ka nishaan scale par"
+       },
+       {
+        "shabd": "usse bhi upar",
+        "cheez": "PS I ka acceptor",
+        "kriya": "dikhna",
+        "dikhe": "PS I acceptor ka nishaan, PS II wale se upar"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 9,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "naam se nahi",
+        "cheez": "PS I ka acceptor",
+        "kriya": "bas dikhana",
+        "dikhe": "PS I acceptor ke nishaan par label: greater redox potential wala acceptor"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 10,
+      "ankahi": [
+       "Yeh matlab sirf is scale ka hai: upar zyada negative; Chemistry wala ulta matlab agli line mein aata hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "scale par upar",
+        "cheez": "PS I ka acceptor",
+        "kriya": "chamakna",
+        "dikhe": "PS I acceptor ka nishaan chamke, label: greater = upar"
+       },
+       {
+        "shabd": "zyada negative",
+        "cheez": "Redox axis",
+        "kriya": "dikhna",
+        "dikhe": "axis ke upar wale sire par label: zyada negative"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 11,
+      "ankahi": [
+       "Dono matlab apni-apni jagah sach hain: redox potential batata hai molecule electron ko kitna kheenchta hai.",
+       "Zyada positive zor se pakadta hai; zyada negative electron aasaani se chhodta hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "Chemistry mein",
+        "cheez": "Redox axis",
+        "kriya": "bas dikhana",
+        "dikhe": "scale ke bagal mein chhota note, label: Chemistry mein: greater = zyada positive"
+       },
+       {
+        "shabd": "zyada positive",
+        "cheez": "Positive ka teer",
+        "kriya": "dikhna",
+        "dikhe": "scale par neeche ki or teer, label: zyada positive = mazboot pakad"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 12,
+      "ankahi": [
+       "Shabd 'greater' par nahi, sign par bharosa; upar wala acceptor ka sign minus taraf."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "sign se pakka",
+        "cheez": "PS I ka acceptor",
+        "kriya": "chamakna",
+        "dikhe": "PS I acceptor ka nishaan chamke"
+       },
+       {
+        "shabd": "zyada negative",
+        "cheez": "PS I ka acceptor",
+        "kriya": "bas dikhana",
+        "dikhe": "nishaan par label: sign se pakka: zyada negative"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 13,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "scale par upar",
+        "cheez": "PS I ka acceptor",
+        "kriya": "chamakna",
+        "dikhe": "acceptor ka nishaan chamke"
+       },
+       {
+        "shabd": "zyada energy",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "nishaan par electron, label: zyada energy"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 14,
+      "ankahi": [
+       "Aage kise diya jaata hai, yeh line nahi kehti; teer sirf aage ki or, khaali."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "yahin se",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "PS I acceptor ke nishaan par electron chamke"
+       },
+       {
+        "shabd": "aasaani se aage",
+        "cheez": "Aage ka teer",
+        "kriya": "dikhna",
+        "dikhe": "acceptor se aage ki or chhota teer, label: aasaani se aage"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 15,
+      "ankahi": [
+       "Kadi alag-alag molecules hai, koi dhalaan ya sadak nahi; energy har kadam par thodi ghatti hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "doosra dhakka",
+        "cheez": "PS I (P 700)",
+        "kriya": "chamakna",
+        "dikhe": "PS I chamke, label: doosra dhakka"
+       },
+       {
+        "shabd": "ek molecule se agle",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron PQ → b6f → PC kood-kood kar chale",
+        "tak": "PC",
+        "se": "PQ"
+       },
+       {
+        "shabd": "energy ka ek hissa",
+        "cheez": "Energy meter",
+        "kriya": "bharna-khaali",
+        "dikhe": "har molecule par meter thoda ghate, label: energy ka ek hissa diya",
+        "tak": "ek-tihaai",
+        "se": "poora",
+        "chuna": "teen kadam, har kadam saaf dikhe"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 16,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aage badhne",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "PS I ke paas kam meter wala electron"
+       },
+       {
+        "shabd": "dobara energy",
+        "cheez": "Laal roshni 700 nm",
+        "kriya": "chamakna",
+        "dikhe": "PS I par laal roshni chamke, label: roshni se dobara energy"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 17,
+      "ankahi": [
+       "Gaadi pehli choti par pehle se thi; yeh line sirf utarna dikhaaye."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "roller coaster",
+        "cheez": "Roller coaster ki patri",
+        "kriya": "dikhna",
+        "dikhe": "poori patri: pehli choti, ghaati, oonchi doosri pahadi"
+       },
+       {
+        "shabd": "utar kar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi pehli choti se utar kar doosri pahadi ke paon tak aaye",
+        "tak": "doosri pahadi",
+        "se": "pehli choti"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 18,
+      "ankahi": [
+       "Gaadi pehli choti ki oonchai se bahut neeche hi ruk jaaye."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "motor band",
+        "cheez": "Doosri motor",
+        "kriya": "bas dikhana",
+        "dikhe": "motor ruki, label: doosri motor: band"
+       },
+       {
+        "shabd": "thoda chadh kar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi pahadi par thoda chadhe, ek pal ruke",
+        "tak": "doosri pahadi ka ek-chauthaai",
+        "se": "doosri pahadi",
+        "chuna": "saaf dikhe ki aadhe se bhi kam"
+       },
+       {
+        "shabd": "wapas laut",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "aana-jaana",
+        "dikhe": "gaadi wapas ghaati mein lude",
+        "tak": "beech ki ghaati"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 19,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "motor chalu",
+        "cheez": "Doosri motor",
+        "kriya": "ghoomna",
+        "dikhe": "motor ghoome (saamne se), label: doosri motor: chalu"
+       },
+       {
+        "shabd": "kheench kar",
+        "cheez": "Roller coaster gaadi",
+        "kriya": "le jaana",
+        "dikhe": "chain gaadi ko kheench kar upar le jaaye",
+        "tak": "doosri choti",
+        "se": "beech ki ghaati"
+       },
+       {
+        "shabd": "pehli se bhi oonchi",
+        "cheez": "Roller coaster ki patri",
+        "kriya": "chamakna",
+        "dikhe": "doosri choti chamke, pehli choti se oonchi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 20,
+      "ankahi": [
+       "Gaadi ko patri chahiye; electron ko nahi, woh molecule se molecule jaata hai."
+      ],
+      "kise": {
+       "yahi": "doosri motor ka kaam, gaadi ko phir upar kheenchna"
+      },
+      "pal": [
+       {
+        "shabd": "PS I par roshni",
+        "cheez": "Laal roshni 700 nm",
+        "kriya": "chamakna",
+        "dikhe": "kone mein motor aur PS I par roshni saath chamkein, label: roshni = doosri motor"
+       },
+       {
+        "shabd": "phir se energy",
+        "cheez": "Energy meter",
+        "kriya": "bharna-khaali",
+        "dikhe": "electron ka meter phir bhar jaaye",
+        "tak": "poora",
+        "se": "ek-tihaai"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 21,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek electron de diya",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron P700 se acceptor ki or jaata dikhe",
+        "tak": "PS I ka acceptor",
+        "se": "P700"
+       },
+       {
+        "shabd": "jagah khaali",
+        "cheez": "Khaali jagah",
+        "kriya": "chamakna",
+        "dikhe": "P700 mein khaali ghera chamke"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 22,
+      "ankahi": [
+       "Abhi yeh na dikhe ki yahi electron khaali jagah bharega; sirf clue."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "clue",
+        "cheez": "Electron",
+        "kriya": "chamakna",
+        "dikhe": "kadi mein PS II ka electron chamke, label: clue"
+       },
+       {
+        "shabd": "PS I ki taraf",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron b6f se PC par aage badhe",
+        "tak": "PC",
+        "se": "Cytochrome b6f"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 23,
+      "ankahi": [
+       "PC membrane mein jada nahi; lumen mein tairta hai."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khud PS I tak",
+        "cheez": "PC",
+        "kriya": "aana-jaana",
+        "dikhe": "PC apni jagah se hil kar lumen mein tair kar PS I tak jaaye",
+        "tak": "PS I (P 700)",
+        "se": "Cytochrome b6f"
+       },
+       {
+        "shabd": "fixed wire nahi",
+        "cheez": "Electron kadi",
+        "kriya": "bas dikhana",
+        "dikhe": "label: koi fixed wire nahi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 24,
+      "ankahi": [
+       "Kaun bharega, abhi na dikhe; PC aur electron door rahein."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "khaali jagah",
+        "cheez": "Khaali jagah",
+        "kriya": "chamakna",
+        "dikhe": "P700 ki khaali jagah dheeme-dheeme chamakti rahe, khaali"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 25,
+      "ankahi": [
+       "Jawab abhi na dikhe; sirf apna socha milane ka bulawa."
+      ],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "Aapne socha hoga",
+        "cheez": "Electron",
+        "kriya": "dikhna",
+        "dikhe": "kadi ka electron khaali jagah ke paas dhundhla dikhe"
+       },
+       {
+        "shabd": "jawab usse milao",
+        "cheez": "Khaali jagah",
+        "kriya": "bas dikhana",
+        "dikhe": "label: apna jawab milao"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 26,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "aakhri molecule",
+        "cheez": "PC",
+        "kriya": "chamakna",
+        "dikhe": "kadi ka aakhri molecule chamke"
+       },
+       {
+        "shabd": "plastocyanin",
+        "cheez": "PC",
+        "kriya": "dikhna",
+        "dikhe": "bade shabd: PLASTOCYANIN"
+       },
+       {
+        "shabd": "PC",
+        "cheez": "PC",
+        "kriya": "dikhna",
+        "dikhe": "label: PC"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 27,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "PS II wala electron",
+        "cheez": "Electron",
+        "kriya": "pakadna-chhodna",
+        "dikhe": "PC par PS II ka electron baitha dikhe"
+       },
+       {
+        "shabd": "P700 tak aata",
+        "cheez": "PC",
+        "kriya": "le jaana",
+        "dikhe": "PC electron lekar P700 ke paas aaye",
+        "tak": "P700",
+        "se": "lumen ki taraf (PC aane ki jagah)"
+       },
+       {
+        "shabd": "reaction centre ka pigment",
+        "cheez": "P700",
+        "kriya": "bas dikhana",
+        "dikhe": "label: P700 = PS I ke reaction centre ka pigment"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 28,
+      "ankahi": [],
+      "kise": {
+       "wahi": "PC ka laaya PS II wala electron"
+      },
+      "pal": [
+       {
+        "shabd": "Wahi electron",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron PC se utar kar P700 ki khaali jagah mein baith jaaye",
+        "tak": "Khaali jagah",
+        "se": "PC"
+       },
+       {
+        "shabd": "bhar deta",
+        "cheez": "Khaali jagah",
+        "kriya": "mitna",
+        "dikhe": "khaali ghera bujh jaaye, PC khaali; label: bharpaai"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 29,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "ek electron deta",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "P700 se electron acceptor par jaaye",
+        "tak": "PS I ka acceptor",
+        "se": "P700"
+       },
+       {
+        "shabd": "ek electron kam",
+        "cheez": "P700",
+        "kriya": "ginna",
+        "dikhe": "P700 par label: −1 e⁻",
+        "tak": "−1 e⁻"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 30,
+      "ankahi": [],
+      "kise": {},
+      "pal": [
+       {
+        "shabd": "phir poora",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "PS II ka electron PC se P700 mein aaye, label: P700 poora",
+        "tak": "P700",
+        "se": "PC"
+       },
+       {
+        "shabd": "baar-baar",
+        "cheez": "P700",
+        "kriya": "ginna",
+        "dikhe": "chakra chale: −1 e⁻ → electron aaye → poora",
+        "tak": "3 chakkar",
+        "chuna": "teen baar se dohraav saaf, film lambi nahi"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 31,
+      "ankahi": [],
+      "kise": {
+       "yahi": "PC se P700 ki khaali jagah bharne wala jod",
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "pichhli film",
+        "cheez": "PS II",
+        "kriya": "bas dikhana",
+        "dikhe": "PS II aur PS I ke beech khula ? wala nishaan"
+       },
+       {
+        "shabd": "ek hi safar",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "ek electron PS II se kadi hokar PS I tak, ? mit jaaye",
+        "tak": "PS I (P 700)",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     },
+     {
+      "n": 32,
+      "ankahi": [],
+      "kise": {
+       "dono": "PS II aur PS I"
+      },
+      "pal": [
+       {
+        "shabd": "Pehle PS II",
+        "cheez": "PS II",
+        "kriya": "chamakna",
+        "dikhe": "PS II chamke"
+       },
+       {
+        "shabd": "phir kadi",
+        "cheez": "Electron kadi",
+        "kriya": "chamakna",
+        "dikhe": "kadi chamke"
+       },
+       {
+        "shabd": "phir PS I",
+        "cheez": "PS I (P 700)",
+        "kriya": "chamakna",
+        "dikhe": "PS I chamke"
+       },
+       {
+        "shabd": "ek line mein",
+        "cheez": "Electron",
+        "kriya": "aana-jaana",
+        "dikhe": "electron teeno par ek line mein chale, upar label: dono photosystem jude",
+        "tak": "PS I (P 700)",
+        "se": "PS II"
+       }
+      ],
+      "maan": []
+     }
+    ]
+   }
+  }
+ },
+ "lines_md": "== h11-6c: THE ELECTRON TRANSPORT (32 lines) ==\n1. [11.6-k5] Ab kadi ke doosre sire par chalo, jahan PS I baitha hai.\n   (explain · screen: Membrane ki picture: kadi ka doosra sira aur wahan PS I ka ghera; membrane mein sab ek hi level par, koi chadhai-utaar nahi. Kadi mein PS II ka electron ek molecule se agle molecule par aage badhta, aur usi waqt PS I par 700 nm ki laal roshni (dono saath-saath, label 'usi waqt'). Phir har ghatna alag, apne shabd par: (1) roshni ki energy P700 tak pahunchti, P700 chamakta; (2) P700 ka ek electron excite hota; (3) PS I ke andar hi baitha doosra acceptor woh electron le leta; (4) badlaav ki ginti: acceptor par '+1 e⁻', P700 par '−1 e⁻'. Picture ke bagal mein alag graph: vertical axis 'redox potential scale' (upar = zyada negative = electron ki zyada energy); PS II ka acceptor ek nishaan par, PS I ka acceptor usse upar. Label 'exam ke shabd (naam nahi): greater redox potential wala acceptor', aur chhota note, dono jagah apne matlab ke saath: 'yahan (is scale par): greater = upar = zyada negative' aur uske neeche 'Chemistry mein: greater = zyada positive (mazboot pakad)'. Phir us acceptor par label 'sign se pakka: redox potential zyada negative'. Graph par us acceptor ke paas 'scale par upar = zyada energy', phir uske aage ka teer 'yahan se aasaani se aage'. Phir membrane ki picture mein electron ke saath ek chhota energy meter: kadi ke har molecule par pahunch kar meter thoda ghatta (label 'energy ka ek hissa diya'); kadi alag-alag molecules hai, koi dhalaan ya sadak nahi; PS I ke paas label 'aage badhne ko roshni se dobara energy'. Phir bagal mein roller coaster ka prayog, har ghatna apne shabd par: (1) gaadi pehli choti se utar kar doosri, aur oonchi pahadi ke paas pahunchti; (2) label 'doosri motor: band', gaadi pahadi par thoda chadhti, ek pal rukti aur wapas laut aati; (3) label 'doosri motor: chalu', motor ghoomti, uski chain gaadi ko kheench kar doosri choti tak le jaati, jo pehli choti se bhi oonchi; (4) jod ka label 'PS I par roshni = doosri motor: electron ko phir energy'. Phir membrane ki picture par P700 mein ek electron ki khaali jagah ka chamakta ghera. Clue: kadi mein PS I ki taraf badhta PS II ka electron; kadi ka aakhri molecule apni jagah se hil kar khud PS I tak jaata (label 'koi fixed wire nahi'). Sawaal 'Ruko, pehle khud socho: khaali jagah kaun bharega?', bada '?' aur chhoti ghadi (teen second ruk). Phir label 'apna jawab milao'. Kadi ka aakhri molecule, label 'plastocyanin (PC)': pehle PC par PS II ka electron, aur P700 mein khaali jagah; phir PC electron lekar P700 (label 'P700 = PS I ke reaction centre ka pigment') tak aata; wahi electron P700 ki khaali jagah mein baith jaata, aur PC khaali; label 'bharpaai'. Phir chhota chakra baar-baar: P700 '−1 e⁻' → PS II ka electron aata → P700 poora. Aakhir mein ek line: PS II → kadi → PS I, aur upar 'dono photosystem jude'.)\n2. [11.6-k5] PS II ka electron abhi kadi mein ek molecule se agle molecule tak aage badh hi raha hota hai.\n   (explain)\n3. [11.6-k5] Theek usi waqt PS I par bhi roshni padti hai.\n   (explain)\n4. [11.6-k5] PS I ke reaction centre, yaani P700, tak 700 nm wavelength wali laal roshni ki energy pahunchti hai.\n   (explain)\n5. [11.6-k5] Is energy se P700 ka ek electron excite ho jaata hai.\n   (explain)\n6. [11.6-k5] PS I ke andar hi baitha ek doosra acceptor molecule yeh excited electron le leta hai.\n   (explain)\n7. [11.6-k5] Ab acceptor ke paas ek electron zyada hai, aur P700 ke paas ek electron kam.\n   (explain)\n8. [11.6-k5] Ab redox potential scale par dekho: PS II wala acceptor yahan hai, aur PS I wala acceptor usse bhi upar.\n   (explain)\n9. [11.6-k5] Exam ke liye is acceptor ko naam se nahi, in shabdon se pehchano: greater redox potential wala acceptor.\n   (explain)\n10. [11.6-k5] Yahan greater ka matlab hai is scale par upar hona, yaani zyada negative.\n   (explain)\n11. [11.6-k5] Par Chemistry mein greater redox potential ka matlab ulta hai: zyada positive, yaani electron par zyada mazboot pakad.\n   (explain)\n12. [11.6-k5] Toh sign se pakka karo: is acceptor ka redox potential zyada negative hai.\n   (explain)\n13. [11.6-k5] Yeh acceptor scale par upar hai, isliye yahan electron ke paas zyada energy hoti hai.\n   (explain)\n14. [11.6-k5] Aur yahin se electron aasaani se aage diya ja sakta hai.\n   (explain)\n15. [11.6-k5] Yeh doosra dhakka isliye zaroori hai, kyunki kadi mein ek molecule se agle molecule tak jaate hue electron apni energy ka ek hissa de chuka hota hai.\n   (explain)\n16. [11.6-k5] Ab aage badhne ke liye use roshni se dobara energy chahiye.\n   (explain)\n17. [11.6-k5] Ise roller coaster ke ek prayog se dekho: gaadi pehli choti se utar kar doosri pahadi ke paas aayi hai.\n   (explain)\n18. [11.6-k5] Agar doosri motor band ho, toh gaadi is oonchi pahadi par thoda chadh kar wapas laut aati hai.\n   (explain)\n19. [11.6-k5] Ab doosri motor chalu karo: uski chain gaadi ko kheench kar doosri choti tak le jaati hai, jo pehli se bhi oonchi hai.\n   (explain)\n20. [11.6-k5] PS I par roshni yahi kaam karti hai: woh electron ko phir se energy deti hai.\n   (explain)\n21. [11.6-k5] Ab socho, P700 ne apna ek electron de diya, toh P700 mein ek electron ki jagah khaali ho gayi.\n   (explain)\n22. [11.6-k5] Ek clue par dhyan do: PS II ka electron kadi mein PS I ki taraf aage badh raha hai.\n   (explain)\n23. [11.6-k5] Aur kadi ka aakhri molecule khud PS I tak jaata hai; yeh kadi koi fixed wire nahi hai.\n   (explain)\n24. [11.6-k5] Ruko, pehle khud socho: PS I ki yeh khaali jagah kaun bharta hoga?\n   (explain)\n25. [11.6-k5] Aapne socha hoga ki PS II se aaya electron hi use bharta hai; ab dekho kya hota hai, aur apna jawab usse milao.\n   (explain)\n26. [11.6-k5] Kadi ka aakhri molecule plastocyanin hai, jise chhote mein PC kehte hain.\n   (explain)\n27. [11.6-k5] PC, PS II wala electron lekar P700 tak aata hai, jo PS I ke reaction centre ka pigment hai.\n   (explain)\n28. [11.6-k5] Wahi electron P700 ki khaali jagah bhar deta hai.\n   (explain)\n29. [11.6-k5] Toh P700 ek electron deta hai, aur uske paas ek electron kam ho jaata hai.\n   (explain)\n30. [11.6-k5] PS II se aaya electron use phir poora kar deta hai, aur yeh baar-baar chalta rehta hai.\n   (explain)\n31. [11.6-k5] Yahi woh jod hai jo pichhli film ne khula chhoda tha: dono photosystem electron ke ek hi safar se jude hain.\n   (explain)\n32. [11.6-k5] Pehle PS II, phir kadi, phir PS I; dono ek line mein, ek ke baad ek kaam karte hain.\n   (explain)\n",
+ "bina": [],
+ "raaste": [
+  [
+   "PQ",
+   "Cytochrome b6f",
+   "PC"
+  ],
+  [
+   "pehli choti",
+   "beech ki ghaati",
+   "doosri pahadi"
+  ],
+  [
+   "beech ki ghaati",
+   "doosri pahadi",
+   "beech ki ghaati"
+  ],
+  [
+   "PC",
+   "P700",
+   "PS I ka acceptor"
+  ],
+  [
+   "PS II",
+   "Electron kadi",
+   "PS I (P 700)"
+  ],
+  [
+   "PS II",
+   "Electron kadi",
+   "PS I (P 700)"
+  ]
+ ],
+ "shots": {
+  "Dhaara: PS II se PS I tak electron": {
+   "id": "dhaara-1",
+   "point": "11.6-k5",
+   "lines": {
+    "1": [
+     {
+      "shabd": "kadi ke doosre sire",
+      "cheez": "Electron kadi",
+      "kriya": "dhoondhna",
+      "dikhe": "camera kadi ke saath chal kar uske doosre sire par aaye",
+      "tak": "PS I (P 700)",
+      "se": "PS II"
+     },
+     {
+      "shabd": "PS I baitha",
+      "cheez": "PS I (P 700)",
+      "kriya": "chamakna",
+      "dikhe": "PS I ka ghera chamke, label: PS I"
+     }
+    ],
+    "2": [
+     {
+      "shabd": "ek molecule se agle",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "PS II ka electron PQ se b6f par kood kar aage badhe",
+      "tak": "Cytochrome b6f",
+      "se": "PQ"
+     }
+    ],
+    "3": [
+     {
+      "shabd": "usi waqt",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "kadi mein electron aage badhta rahe, label: usi waqt",
+      "tak": "PC",
+      "se": "Cytochrome b6f"
+     },
+     {
+      "shabd": "roshni padti",
+      "cheez": "Laal roshni 700 nm",
+      "kriya": "aana-jaana",
+      "dikhe": "upar se laal kiran PS I par gire",
+      "tak": "PS I (P 700)",
+      "se": "stroma (upar)"
+     }
+    ],
+    "4": [
+     {
+      "shabd": "P700",
+      "cheez": "P700",
+      "kriya": "dikhna",
+      "dikhe": "PS I ke beech P700, label: P700 = reaction centre"
+     },
+     {
+      "shabd": "700 nm",
+      "cheez": "Laal roshni 700 nm",
+      "kriya": "dikhna",
+      "dikhe": "laal lehar par label: 700 nm"
+     },
+     {
+      "shabd": "pahunchti",
+      "cheez": "Laal roshni 700 nm",
+      "kriya": "aana-jaana",
+      "dikhe": "energy ki chamak PS I ke pigmenton se hokar P700 tak",
+      "tak": "P700",
+      "se": "PS I ke pigment"
+     }
+    ],
+    "5": [
+     {
+      "shabd": "energy se",
+      "cheez": "P700",
+      "kriya": "chamakna",
+      "dikhe": "P700 chamke"
+     },
+     {
+      "shabd": "excite",
+      "cheez": "Electron",
+      "kriya": "roop badalna",
+      "dikhe": "P700 ka ek electron tez chamak kar oonchi kaksha mein uchhle",
+      "tak": "oonchi kaksha"
+     }
+    ],
+    "6": [
+     {
+      "shabd": "andar hi baitha",
+      "cheez": "PS I ka acceptor",
+      "kriya": "dikhna",
+      "dikhe": "PS I ke andar acceptor, label: doosra acceptor"
+     },
+     {
+      "shabd": "le leta",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "excited electron P700 se acceptor par jaaye",
+      "tak": "PS I ka acceptor",
+      "se": "P700"
+     }
+    ],
+    "7": [
+     {
+      "shabd": "ek electron zyada",
+      "cheez": "PS I ka acceptor",
+      "kriya": "ginna",
+      "dikhe": "acceptor par label: +1 e⁻",
+      "tak": "+1 e⁻"
+     },
+     {
+      "shabd": "ek electron kam",
+      "cheez": "P700",
+      "kriya": "ginna",
+      "dikhe": "P700 par label: −1 e⁻",
+      "tak": "−1 e⁻"
+     }
+    ],
+    "8": [
+     {
+      "shabd": "redox potential scale",
+      "cheez": "Redox axis",
+      "kriya": "dikhna",
+      "dikhe": "bagal mein khadi scale, label: redox potential scale"
+     },
+     {
+      "shabd": "PS II wala",
+      "cheez": "PS II ka acceptor",
+      "kriya": "dikhna",
+      "dikhe": "PS II acceptor ka nishaan scale par"
+     },
+     {
+      "shabd": "usse bhi upar",
+      "cheez": "PS I ka acceptor",
+      "kriya": "dikhna",
+      "dikhe": "PS I acceptor ka nishaan, PS II wale se upar"
+     }
+    ],
+    "9": [
+     {
+      "shabd": "naam se nahi",
+      "cheez": "PS I ka acceptor",
+      "kriya": "bas dikhana",
+      "dikhe": "PS I acceptor ke nishaan par label: greater redox potential wala acceptor"
+     }
+    ],
+    "10": [
+     {
+      "shabd": "scale par upar",
+      "cheez": "PS I ka acceptor",
+      "kriya": "chamakna",
+      "dikhe": "PS I acceptor ka nishaan chamke, label: greater = upar"
+     },
+     {
+      "shabd": "zyada negative",
+      "cheez": "Redox axis",
+      "kriya": "dikhna",
+      "dikhe": "axis ke upar wale sire par label: zyada negative"
+     }
+    ],
+    "11": [
+     {
+      "shabd": "Chemistry mein",
+      "cheez": "Redox axis",
+      "kriya": "bas dikhana",
+      "dikhe": "scale ke bagal mein chhota note, label: Chemistry mein: greater = zyada positive"
+     },
+     {
+      "shabd": "zyada positive",
+      "cheez": "Positive ka teer",
+      "kriya": "dikhna",
+      "dikhe": "scale par neeche ki or teer, label: zyada positive = mazboot pakad"
+     }
+    ],
+    "12": [
+     {
+      "shabd": "sign se pakka",
+      "cheez": "PS I ka acceptor",
+      "kriya": "chamakna",
+      "dikhe": "PS I acceptor ka nishaan chamke"
+     },
+     {
+      "shabd": "zyada negative",
+      "cheez": "PS I ka acceptor",
+      "kriya": "bas dikhana",
+      "dikhe": "nishaan par label: sign se pakka: zyada negative"
+     }
+    ],
+    "13": [
+     {
+      "shabd": "scale par upar",
+      "cheez": "PS I ka acceptor",
+      "kriya": "chamakna",
+      "dikhe": "acceptor ka nishaan chamke"
+     },
+     {
+      "shabd": "zyada energy",
+      "cheez": "Electron",
+      "kriya": "dikhna",
+      "dikhe": "nishaan par electron, label: zyada energy"
+     }
+    ],
+    "14": [
+     {
+      "shabd": "yahin se",
+      "cheez": "Electron",
+      "kriya": "chamakna",
+      "dikhe": "PS I acceptor ke nishaan par electron chamke"
+     },
+     {
+      "shabd": "aasaani se aage",
+      "cheez": "Aage ka teer",
+      "kriya": "dikhna",
+      "dikhe": "acceptor se aage ki or chhota teer, label: aasaani se aage"
+     }
+    ],
+    "15": [
+     {
+      "shabd": "doosra dhakka",
+      "cheez": "PS I (P 700)",
+      "kriya": "chamakna",
+      "dikhe": "PS I chamke, label: doosra dhakka"
+     },
+     {
+      "shabd": "ek molecule se agle",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron PQ → b6f → PC kood-kood kar chale",
+      "tak": "PC",
+      "se": "PQ"
+     },
+     {
+      "shabd": "energy ka ek hissa",
+      "cheez": "Energy meter",
+      "kriya": "bharna-khaali",
+      "dikhe": "har molecule par meter thoda ghate, label: energy ka ek hissa diya",
+      "tak": "ek-tihaai",
+      "se": "poora",
+      "chuna": "teen kadam, har kadam saaf dikhe"
+     }
+    ],
+    "16": [
+     {
+      "shabd": "aage badhne",
+      "cheez": "Electron",
+      "kriya": "dikhna",
+      "dikhe": "PS I ke paas kam meter wala electron"
+     },
+     {
+      "shabd": "dobara energy",
+      "cheez": "Laal roshni 700 nm",
+      "kriya": "chamakna",
+      "dikhe": "PS I par laal roshni chamke, label: roshni se dobara energy"
+     }
+    ],
+    "20": [
+     {
+      "shabd": "PS I par roshni",
+      "cheez": "Laal roshni 700 nm",
+      "kriya": "chamakna",
+      "dikhe": "kone mein motor aur PS I par roshni saath chamkein, label: roshni = doosri motor"
+     },
+     {
+      "shabd": "phir se energy",
+      "cheez": "Energy meter",
+      "kriya": "bharna-khaali",
+      "dikhe": "electron ka meter phir bhar jaaye",
+      "tak": "poora",
+      "se": "ek-tihaai"
+     }
+    ],
+    "21": [
+     {
+      "shabd": "ek electron de diya",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron P700 se acceptor ki or jaata dikhe",
+      "tak": "PS I ka acceptor",
+      "se": "P700"
+     },
+     {
+      "shabd": "jagah khaali",
+      "cheez": "Khaali jagah",
+      "kriya": "chamakna",
+      "dikhe": "P700 mein khaali ghera chamke"
+     }
+    ],
+    "22": [
+     {
+      "shabd": "clue",
+      "cheez": "Electron",
+      "kriya": "chamakna",
+      "dikhe": "kadi mein PS II ka electron chamke, label: clue"
+     },
+     {
+      "shabd": "PS I ki taraf",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron b6f se PC par aage badhe",
+      "tak": "PC",
+      "se": "Cytochrome b6f"
+     }
+    ],
+    "23": [
+     {
+      "shabd": "khud PS I tak",
+      "cheez": "PC",
+      "kriya": "aana-jaana",
+      "dikhe": "PC apni jagah se hil kar lumen mein tair kar PS I tak jaaye",
+      "tak": "PS I (P 700)",
+      "se": "Cytochrome b6f"
+     },
+     {
+      "shabd": "fixed wire nahi",
+      "cheez": "Electron kadi",
+      "kriya": "bas dikhana",
+      "dikhe": "label: koi fixed wire nahi"
+     }
+    ],
+    "24": [
+     {
+      "shabd": "khaali jagah",
+      "cheez": "Khaali jagah",
+      "kriya": "chamakna",
+      "dikhe": "P700 ki khaali jagah dheeme-dheeme chamakti rahe, khaali"
+     }
+    ],
+    "25": [
+     {
+      "shabd": "Aapne socha hoga",
+      "cheez": "Electron",
+      "kriya": "dikhna",
+      "dikhe": "kadi ka electron khaali jagah ke paas dhundhla dikhe"
+     },
+     {
+      "shabd": "jawab usse milao",
+      "cheez": "Khaali jagah",
+      "kriya": "bas dikhana",
+      "dikhe": "label: apna jawab milao"
+     }
+    ],
+    "26": [
+     {
+      "shabd": "aakhri molecule",
+      "cheez": "PC",
+      "kriya": "chamakna",
+      "dikhe": "kadi ka aakhri molecule chamke"
+     },
+     {
+      "shabd": "plastocyanin",
+      "cheez": "PC",
+      "kriya": "dikhna",
+      "dikhe": "bade shabd: PLASTOCYANIN"
+     },
+     {
+      "shabd": "PC",
+      "cheez": "PC",
+      "kriya": "dikhna",
+      "dikhe": "label: PC"
+     }
+    ],
+    "27": [
+     {
+      "shabd": "PS II wala electron",
+      "cheez": "Electron",
+      "kriya": "pakadna-chhodna",
+      "dikhe": "PC par PS II ka electron baitha dikhe"
+     },
+     {
+      "shabd": "P700 tak aata",
+      "cheez": "PC",
+      "kriya": "le jaana",
+      "dikhe": "PC electron lekar P700 ke paas aaye",
+      "tak": "P700",
+      "se": "lumen ki taraf (PC aane ki jagah)"
+     },
+     {
+      "shabd": "reaction centre ka pigment",
+      "cheez": "P700",
+      "kriya": "bas dikhana",
+      "dikhe": "label: P700 = PS I ke reaction centre ka pigment"
+     }
+    ],
+    "28": [
+     {
+      "shabd": "Wahi electron",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron PC se utar kar P700 ki khaali jagah mein baith jaaye",
+      "tak": "Khaali jagah",
+      "se": "PC"
+     },
+     {
+      "shabd": "bhar deta",
+      "cheez": "Khaali jagah",
+      "kriya": "mitna",
+      "dikhe": "khaali ghera bujh jaaye, PC khaali; label: bharpaai"
+     }
+    ],
+    "29": [
+     {
+      "shabd": "ek electron deta",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "P700 se electron acceptor par jaaye",
+      "tak": "PS I ka acceptor",
+      "se": "P700"
+     },
+     {
+      "shabd": "ek electron kam",
+      "cheez": "P700",
+      "kriya": "ginna",
+      "dikhe": "P700 par label: −1 e⁻",
+      "tak": "−1 e⁻"
+     }
+    ],
+    "30": [
+     {
+      "shabd": "phir poora",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "PS II ka electron PC se P700 mein aaye, label: P700 poora",
+      "tak": "P700",
+      "se": "PC"
+     },
+     {
+      "shabd": "baar-baar",
+      "cheez": "P700",
+      "kriya": "ginna",
+      "dikhe": "chakra chale: −1 e⁻ → electron aaye → poora",
+      "tak": "3 chakkar",
+      "chuna": "teen baar se dohraav saaf, film lambi nahi"
+     }
+    ],
+    "31": [
+     {
+      "shabd": "pichhli film",
+      "cheez": "PS II",
+      "kriya": "bas dikhana",
+      "dikhe": "PS II aur PS I ke beech khula ? wala nishaan"
+     },
+     {
+      "shabd": "ek hi safar",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "ek electron PS II se kadi hokar PS I tak, ? mit jaaye",
+      "tak": "PS I (P 700)",
+      "se": "PS II"
+     }
+    ],
+    "32": [
+     {
+      "shabd": "Pehle PS II",
+      "cheez": "PS II",
+      "kriya": "chamakna",
+      "dikhe": "PS II chamke"
+     },
+     {
+      "shabd": "phir kadi",
+      "cheez": "Electron kadi",
+      "kriya": "chamakna",
+      "dikhe": "kadi chamke"
+     },
+     {
+      "shabd": "phir PS I",
+      "cheez": "PS I (P 700)",
+      "kriya": "chamakna",
+      "dikhe": "PS I chamke"
+     },
+     {
+      "shabd": "ek line mein",
+      "cheez": "Electron",
+      "kriya": "aana-jaana",
+      "dikhe": "electron teeno par ek line mein chale, upar label: dono photosystem jude",
+      "tak": "PS I (P 700)",
+      "se": "PS II"
+     }
+    ]
+   },
+   "points": {
+    "1": "11.6-k5",
+    "2": "11.6-k5",
+    "3": "11.6-k5",
+    "4": "11.6-k5",
+    "5": "11.6-k5",
+    "6": "11.6-k5",
+    "7": "11.6-k5",
+    "8": "11.6-k5",
+    "9": "11.6-k5",
+    "10": "11.6-k5",
+    "11": "11.6-k5",
+    "12": "11.6-k5",
+    "13": "11.6-k5",
+    "14": "11.6-k5",
+    "15": "11.6-k5",
+    "16": "11.6-k5",
+    "20": "11.6-k5",
+    "21": "11.6-k5",
+    "22": "11.6-k5",
+    "23": "11.6-k5",
+    "24": "11.6-k5",
+    "25": "11.6-k5",
+    "26": "11.6-k5",
+    "27": "11.6-k5",
+    "28": "11.6-k5",
+    "29": "11.6-k5",
+    "30": "11.6-k5",
+    "31": "11.6-k5",
+    "32": "11.6-k5"
+   },
+   "seekha": {}
+  }
+ },
+ "baaki": [
+  {
+   "n": 4,
+   "shabd": "700 nm",
+   "kyun": "light is a beam in this world: how long its waves are is not to be seen on it",
+   "chain par": true
+  },
+  {
+   "n": 17,
+   "shabd": "roller coaster",
+   "kyun": "Roller coaster ki patri is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 17,
+   "shabd": "utar kar",
+   "kyun": "Roller coaster gaadi is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 18,
+   "shabd": "motor band",
+   "kyun": "Doosri motor is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 18,
+   "shabd": "thoda chadh kar",
+   "kyun": "Roller coaster gaadi is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 18,
+   "shabd": "wapas laut",
+   "kyun": "Roller coaster gaadi is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 19,
+   "shabd": "motor chalu",
+   "kyun": "Doosri motor is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 19,
+   "shabd": "kheench kar",
+   "kyun": "Roller coaster gaadi is nothing of this world",
+   "chain par": false
+  },
+  {
+   "n": 19,
+   "shabd": "pehli se bhi oonchi",
+   "kyun": "Roller coaster ki patri is nothing of this world",
+   "chain par": false
+  }
+ ],
+ "pal": {
+  "1": [
+   {
+    "shabd": "kadi ke doosre sire",
+    "cheez": "Electron kadi",
+    "kriya": "dhoondhna",
+    "dikhe": "camera kadi ke saath chal kar uske doosre sire par aaye",
+    "tak": "PS I (P 700)",
+    "se": "PS II"
+   },
+   {
+    "shabd": "PS I baitha",
+    "cheez": "PS I (P 700)",
+    "kriya": "chamakna",
+    "dikhe": "PS I ka ghera chamke, label: PS I"
+   }
+  ],
+  "2": [
+   {
+    "shabd": "ek molecule se agle",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "PS II ka electron PQ se b6f par kood kar aage badhe",
+    "tak": "Cytochrome b6f",
+    "se": "PQ"
+   }
+  ],
+  "3": [
+   {
+    "shabd": "usi waqt",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "kadi mein electron aage badhta rahe, label: usi waqt",
+    "tak": "PC",
+    "se": "Cytochrome b6f"
+   },
+   {
+    "shabd": "roshni padti",
+    "cheez": "Laal roshni 700 nm",
+    "kriya": "aana-jaana",
+    "dikhe": "upar se laal kiran PS I par gire",
+    "tak": "PS I (P 700)",
+    "se": "stroma (upar)"
+   }
+  ],
+  "4": [
+   {
+    "shabd": "P700",
+    "cheez": "P700",
+    "kriya": "dikhna",
+    "dikhe": "PS I ke beech P700, label: P700 = reaction centre"
+   },
+   {
+    "shabd": "700 nm",
+    "cheez": "Laal roshni 700 nm",
+    "kriya": "dikhna",
+    "dikhe": "laal lehar par label: 700 nm"
+   },
+   {
+    "shabd": "pahunchti",
+    "cheez": "Laal roshni 700 nm",
+    "kriya": "aana-jaana",
+    "dikhe": "energy ki chamak PS I ke pigmenton se hokar P700 tak",
+    "tak": "P700",
+    "se": "PS I ke pigment"
+   }
+  ],
+  "5": [
+   {
+    "shabd": "energy se",
+    "cheez": "P700",
+    "kriya": "chamakna",
+    "dikhe": "P700 chamke"
+   },
+   {
+    "shabd": "excite",
+    "cheez": "Electron",
+    "kriya": "roop badalna",
+    "dikhe": "P700 ka ek electron tez chamak kar oonchi kaksha mein uchhle",
+    "tak": "oonchi kaksha"
+   }
+  ],
+  "6": [
+   {
+    "shabd": "andar hi baitha",
+    "cheez": "PS I ka acceptor",
+    "kriya": "dikhna",
+    "dikhe": "PS I ke andar acceptor, label: doosra acceptor"
+   },
+   {
+    "shabd": "le leta",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "excited electron P700 se acceptor par jaaye",
+    "tak": "PS I ka acceptor",
+    "se": "P700"
+   }
+  ],
+  "7": [
+   {
+    "shabd": "ek electron zyada",
+    "cheez": "PS I ka acceptor",
+    "kriya": "ginna",
+    "dikhe": "acceptor par label: +1 e⁻",
+    "tak": "+1 e⁻"
+   },
+   {
+    "shabd": "ek electron kam",
+    "cheez": "P700",
+    "kriya": "ginna",
+    "dikhe": "P700 par label: −1 e⁻",
+    "tak": "−1 e⁻"
+   }
+  ],
+  "8": [
+   {
+    "shabd": "redox potential scale",
+    "cheez": "Redox axis",
+    "kriya": "dikhna",
+    "dikhe": "bagal mein khadi scale, label: redox potential scale"
+   },
+   {
+    "shabd": "PS II wala",
+    "cheez": "PS II ka acceptor",
+    "kriya": "dikhna",
+    "dikhe": "PS II acceptor ka nishaan scale par"
+   },
+   {
+    "shabd": "usse bhi upar",
+    "cheez": "PS I ka acceptor",
+    "kriya": "dikhna",
+    "dikhe": "PS I acceptor ka nishaan, PS II wale se upar"
+   }
+  ],
+  "9": [
+   {
+    "shabd": "naam se nahi",
+    "cheez": "PS I ka acceptor",
+    "kriya": "bas dikhana",
+    "dikhe": "PS I acceptor ke nishaan par label: greater redox potential wala acceptor"
+   }
+  ],
+  "10": [
+   {
+    "shabd": "scale par upar",
+    "cheez": "PS I ka acceptor",
+    "kriya": "chamakna",
+    "dikhe": "PS I acceptor ka nishaan chamke, label: greater = upar"
+   },
+   {
+    "shabd": "zyada negative",
+    "cheez": "Redox axis",
+    "kriya": "dikhna",
+    "dikhe": "axis ke upar wale sire par label: zyada negative"
+   }
+  ],
+  "11": [
+   {
+    "shabd": "Chemistry mein",
+    "cheez": "Redox axis",
+    "kriya": "bas dikhana",
+    "dikhe": "scale ke bagal mein chhota note, label: Chemistry mein: greater = zyada positive"
+   },
+   {
+    "shabd": "zyada positive",
+    "cheez": "Positive ka teer",
+    "kriya": "dikhna",
+    "dikhe": "scale par neeche ki or teer, label: zyada positive = mazboot pakad"
+   }
+  ],
+  "12": [
+   {
+    "shabd": "sign se pakka",
+    "cheez": "PS I ka acceptor",
+    "kriya": "chamakna",
+    "dikhe": "PS I acceptor ka nishaan chamke"
+   },
+   {
+    "shabd": "zyada negative",
+    "cheez": "PS I ka acceptor",
+    "kriya": "bas dikhana",
+    "dikhe": "nishaan par label: sign se pakka: zyada negative"
+   }
+  ],
+  "13": [
+   {
+    "shabd": "scale par upar",
+    "cheez": "PS I ka acceptor",
+    "kriya": "chamakna",
+    "dikhe": "acceptor ka nishaan chamke"
+   },
+   {
+    "shabd": "zyada energy",
+    "cheez": "Electron",
+    "kriya": "dikhna",
+    "dikhe": "nishaan par electron, label: zyada energy"
+   }
+  ],
+  "14": [
+   {
+    "shabd": "yahin se",
+    "cheez": "Electron",
+    "kriya": "chamakna",
+    "dikhe": "PS I acceptor ke nishaan par electron chamke"
+   },
+   {
+    "shabd": "aasaani se aage",
+    "cheez": "Aage ka teer",
+    "kriya": "dikhna",
+    "dikhe": "acceptor se aage ki or chhota teer, label: aasaani se aage"
+   }
+  ],
+  "15": [
+   {
+    "shabd": "doosra dhakka",
+    "cheez": "PS I (P 700)",
+    "kriya": "chamakna",
+    "dikhe": "PS I chamke, label: doosra dhakka"
+   },
+   {
+    "shabd": "ek molecule se agle",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "electron PQ → b6f → PC kood-kood kar chale",
+    "tak": "PC",
+    "se": "PQ"
+   },
+   {
+    "shabd": "energy ka ek hissa",
+    "cheez": "Energy meter",
+    "kriya": "bharna-khaali",
+    "dikhe": "har molecule par meter thoda ghate, label: energy ka ek hissa diya",
+    "tak": "ek-tihaai",
+    "se": "poora",
+    "chuna": "teen kadam, har kadam saaf dikhe"
+   }
+  ],
+  "16": [
+   {
+    "shabd": "aage badhne",
+    "cheez": "Electron",
+    "kriya": "dikhna",
+    "dikhe": "PS I ke paas kam meter wala electron"
+   },
+   {
+    "shabd": "dobara energy",
+    "cheez": "Laal roshni 700 nm",
+    "kriya": "chamakna",
+    "dikhe": "PS I par laal roshni chamke, label: roshni se dobara energy"
+   }
+  ],
+  "17": [
+   {
+    "shabd": "roller coaster",
+    "cheez": "Roller coaster ki patri",
+    "kriya": "dikhna",
+    "dikhe": "poori patri: pehli choti, ghaati, oonchi doosri pahadi"
+   },
+   {
+    "shabd": "utar kar",
+    "cheez": "Roller coaster gaadi",
+    "kriya": "aana-jaana",
+    "dikhe": "gaadi pehli choti se utar kar doosri pahadi ke paon tak aaye",
+    "tak": "doosri pahadi",
+    "se": "pehli choti"
+   }
+  ],
+  "18": [
+   {
+    "shabd": "motor band",
+    "cheez": "Doosri motor",
+    "kriya": "bas dikhana",
+    "dikhe": "motor ruki, label: doosri motor: band"
+   },
+   {
+    "shabd": "thoda chadh kar",
+    "cheez": "Roller coaster gaadi",
+    "kriya": "aana-jaana",
+    "dikhe": "gaadi pahadi par thoda chadhe, ek pal ruke",
+    "tak": "doosri pahadi ka ek-chauthaai",
+    "se": "doosri pahadi",
+    "chuna": "saaf dikhe ki aadhe se bhi kam"
+   },
+   {
+    "shabd": "wapas laut",
+    "cheez": "Roller coaster gaadi",
+    "kriya": "aana-jaana",
+    "dikhe": "gaadi wapas ghaati mein lude",
+    "tak": "beech ki ghaati"
+   }
+  ],
+  "19": [
+   {
+    "shabd": "motor chalu",
+    "cheez": "Doosri motor",
+    "kriya": "ghoomna",
+    "dikhe": "motor ghoome (saamne se), label: doosri motor: chalu"
+   },
+   {
+    "shabd": "kheench kar",
+    "cheez": "Roller coaster gaadi",
+    "kriya": "le jaana",
+    "dikhe": "chain gaadi ko kheench kar upar le jaaye",
+    "tak": "doosri choti",
+    "se": "beech ki ghaati"
+   },
+   {
+    "shabd": "pehli se bhi oonchi",
+    "cheez": "Roller coaster ki patri",
+    "kriya": "chamakna",
+    "dikhe": "doosri choti chamke, pehli choti se oonchi"
+   }
+  ],
+  "20": [
+   {
+    "shabd": "PS I par roshni",
+    "cheez": "Laal roshni 700 nm",
+    "kriya": "chamakna",
+    "dikhe": "kone mein motor aur PS I par roshni saath chamkein, label: roshni = doosri motor"
+   },
+   {
+    "shabd": "phir se energy",
+    "cheez": "Energy meter",
+    "kriya": "bharna-khaali",
+    "dikhe": "electron ka meter phir bhar jaaye",
+    "tak": "poora",
+    "se": "ek-tihaai"
+   }
+  ],
+  "21": [
+   {
+    "shabd": "ek electron de diya",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "electron P700 se acceptor ki or jaata dikhe",
+    "tak": "PS I ka acceptor",
+    "se": "P700"
+   },
+   {
+    "shabd": "jagah khaali",
+    "cheez": "Khaali jagah",
+    "kriya": "chamakna",
+    "dikhe": "P700 mein khaali ghera chamke"
+   }
+  ],
+  "22": [
+   {
+    "shabd": "clue",
+    "cheez": "Electron",
+    "kriya": "chamakna",
+    "dikhe": "kadi mein PS II ka electron chamke, label: clue"
+   },
+   {
+    "shabd": "PS I ki taraf",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "electron b6f se PC par aage badhe",
+    "tak": "PC",
+    "se": "Cytochrome b6f"
+   }
+  ],
+  "23": [
+   {
+    "shabd": "khud PS I tak",
+    "cheez": "PC",
+    "kriya": "aana-jaana",
+    "dikhe": "PC apni jagah se hil kar lumen mein tair kar PS I tak jaaye",
+    "tak": "PS I (P 700)",
+    "se": "Cytochrome b6f"
+   },
+   {
+    "shabd": "fixed wire nahi",
+    "cheez": "Electron kadi",
+    "kriya": "bas dikhana",
+    "dikhe": "label: koi fixed wire nahi"
+   }
+  ],
+  "24": [
+   {
+    "shabd": "khaali jagah",
+    "cheez": "Khaali jagah",
+    "kriya": "chamakna",
+    "dikhe": "P700 ki khaali jagah dheeme-dheeme chamakti rahe, khaali"
+   }
+  ],
+  "25": [
+   {
+    "shabd": "Aapne socha hoga",
+    "cheez": "Electron",
+    "kriya": "dikhna",
+    "dikhe": "kadi ka electron khaali jagah ke paas dhundhla dikhe"
+   },
+   {
+    "shabd": "jawab usse milao",
+    "cheez": "Khaali jagah",
+    "kriya": "bas dikhana",
+    "dikhe": "label: apna jawab milao"
+   }
+  ],
+  "26": [
+   {
+    "shabd": "aakhri molecule",
+    "cheez": "PC",
+    "kriya": "chamakna",
+    "dikhe": "kadi ka aakhri molecule chamke"
+   },
+   {
+    "shabd": "plastocyanin",
+    "cheez": "PC",
+    "kriya": "dikhna",
+    "dikhe": "bade shabd: PLASTOCYANIN"
+   },
+   {
+    "shabd": "PC",
+    "cheez": "PC",
+    "kriya": "dikhna",
+    "dikhe": "label: PC"
+   }
+  ],
+  "27": [
+   {
+    "shabd": "PS II wala electron",
+    "cheez": "Electron",
+    "kriya": "pakadna-chhodna",
+    "dikhe": "PC par PS II ka electron baitha dikhe"
+   },
+   {
+    "shabd": "P700 tak aata",
+    "cheez": "PC",
+    "kriya": "le jaana",
+    "dikhe": "PC electron lekar P700 ke paas aaye",
+    "tak": "P700",
+    "se": "lumen ki taraf (PC aane ki jagah)"
+   },
+   {
+    "shabd": "reaction centre ka pigment",
+    "cheez": "P700",
+    "kriya": "bas dikhana",
+    "dikhe": "label: P700 = PS I ke reaction centre ka pigment"
+   }
+  ],
+  "28": [
+   {
+    "shabd": "Wahi electron",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "electron PC se utar kar P700 ki khaali jagah mein baith jaaye",
+    "tak": "Khaali jagah",
+    "se": "PC"
+   },
+   {
+    "shabd": "bhar deta",
+    "cheez": "Khaali jagah",
+    "kriya": "mitna",
+    "dikhe": "khaali ghera bujh jaaye, PC khaali; label: bharpaai"
+   }
+  ],
+  "29": [
+   {
+    "shabd": "ek electron deta",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "P700 se electron acceptor par jaaye",
+    "tak": "PS I ka acceptor",
+    "se": "P700"
+   },
+   {
+    "shabd": "ek electron kam",
+    "cheez": "P700",
+    "kriya": "ginna",
+    "dikhe": "P700 par label: −1 e⁻",
+    "tak": "−1 e⁻"
+   }
+  ],
+  "30": [
+   {
+    "shabd": "phir poora",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "PS II ka electron PC se P700 mein aaye, label: P700 poora",
+    "tak": "P700",
+    "se": "PC"
+   },
+   {
+    "shabd": "baar-baar",
+    "cheez": "P700",
+    "kriya": "ginna",
+    "dikhe": "chakra chale: −1 e⁻ → electron aaye → poora",
+    "tak": "3 chakkar",
+    "chuna": "teen baar se dohraav saaf, film lambi nahi"
+   }
+  ],
+  "31": [
+   {
+    "shabd": "pichhli film",
+    "cheez": "PS II",
+    "kriya": "bas dikhana",
+    "dikhe": "PS II aur PS I ke beech khula ? wala nishaan"
+   },
+   {
+    "shabd": "ek hi safar",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "ek electron PS II se kadi hokar PS I tak, ? mit jaaye",
+    "tak": "PS I (P 700)",
+    "se": "PS II"
+   }
+  ],
+  "32": [
+   {
+    "shabd": "Pehle PS II",
+    "cheez": "PS II",
+    "kriya": "chamakna",
+    "dikhe": "PS II chamke"
+   },
+   {
+    "shabd": "phir kadi",
+    "cheez": "Electron kadi",
+    "kriya": "chamakna",
+    "dikhe": "kadi chamke"
+   },
+   {
+    "shabd": "phir PS I",
+    "cheez": "PS I (P 700)",
+    "kriya": "chamakna",
+    "dikhe": "PS I chamke"
+   },
+   {
+    "shabd": "ek line mein",
+    "cheez": "Electron",
+    "kriya": "aana-jaana",
+    "dikhe": "electron teeno par ek line mein chale, upar label: dono photosystem jude",
+    "tak": "PS I (P 700)",
+    "se": "PS II"
+   }
+  ]
+ }
+}
