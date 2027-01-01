@@ -7,7 +7,7 @@ Updated: 2 January 2027, 01:10 (the film of stage 1 rehearsed on its new picture
 - **Works 1.2 to 1.4 are done but for one picture** (job `an1-i-poora-11104`, 13.5 minutes): the form is read, fifteen pictures are drawn. One state is scientifically wrong still (a leaf's cell shrinks away from its wall) and is ordered anew once this change is in.
 - **Work 1.5, the rehearsal, is done:** three times, every line looked at. Four faults found and mended (NIYAM TG-239, TG-240; `SEEKH_LOG.md`, 2 January, 01:10). The silent viewer has not judged.
 - **Next:** this PR's checks; a small job for that one picture; the film (1.7); the silent viewer's count (1.8, at least 37 of 41).
-- **Astra's Kaam 42 is looked at:** its showing passes, its understanding fails on questions it has not seen (12 of 40). It is not joined; part 2 is out. Kaam 43 waits.
+- **Astra's Kaam 42:** its second part came at 01:46 and is joined (02:01), laid on no film yet: its showing passes, a child's own words are understood in 36 of 66 unseen questions (12 of 40 before). Another way stands in the list for later. Kaam 43 (Limits and Derivatives) is out.
 - **Navin (00:28 and 00:35):** the live 3D stoma ran at 120 frames a second on his tablet; he asked why a thing's first model takes time when its states and behaviour are in code already. The card holds its name, states and numbers, not its shape; the idea of a few basic shapes that take numbers stands in the list for later.
 
 ## Earlier (2 January 2027, 00:22): stage 1, its pictures and form are on the VM
