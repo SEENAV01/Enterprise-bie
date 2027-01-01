@@ -123,7 +123,7 @@
   "h": "min(abs(L), mota * 3.2) * s",
   "w": "mota * 1.7 * min(1, abs(L) / (mota * 3.2))",
   "tedha": "abs(d) > 0.35",
-  "kitna": "agar(bina_sign, abs(maan), maan)",
+  "kitna": "agar(bina_sign, abs(maan), maan * UL(0))",
   "seedha": "tedha * (abs(c) <= 0.35)",
   "daayein": "L * c >= 0",
   "sx": "L * c + agar(seedha, 0, agar(daayein, 1.1, 0 - 1.1))",

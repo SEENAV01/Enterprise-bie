@@ -3641,6 +3641,26 @@ def _bheed(spec: dict, got: dict, ready: list) -> dict:
     return out
 
 
+ULTI = re.compile(r"(?i)\bult[iae]\b|\bpalat|\+\s*(?:ab\s+)?(?:neeche|baa[yi])")
+
+
+def palto(lines: dict, rows: list, things: list) -> None:
+    """"Neeche ko plus chuno": the scale itself is turned round, every number on it and of what stands on it with the other sign, no thing moved (``naap.rekha`` "ulta"); the next line that does not say so again has it as it was. Only the signs
+    on the board were turned before, over a scale that still counted upwards (2.4 g line 23)."""
+    scales, turned = {x["naam"] for x in things if x.get("card") == "naap.rekha"}, ""
+    for row in rows:
+        own = lines.get(str(row["n"]))
+        if own is None:
+            continue
+        said = next((p for p in row.get("pal") or [] if p.get("cheez") in scales and p.get("kriya") in ("ghoomna", "roop badalna") and ULTI.search(str(p.get("dikhe") or ""))), None)
+        if turned and not (said and said["cheez"] == turned):
+            own.insert(0, {"badlo": turned, "maan": {"ulta": 0}, "shabd": own[0].get("shabd", "") if own else ""})
+            turned = ""
+        if said and not turned:
+            turned = said["cheez"]
+            own.append({"badlo": turned, "maan": {"ulta": 1}, "shabd": said["shabd"]})
+
+
 def jhat(lines: dict, things: list, kiska: dict, model: dict | None) -> None:
     """An arrow of an acceleration that never changes goes to another value at once: "Agar a bhi zero ho jaata" ran it down through −8.5 and −2.06 m/s², and back again on the next line, as if gravity had those values on its way (2.4 g lines 21 and 22)."""
     from .saancha import gati
@@ -3681,6 +3701,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
             continue
         karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
         zameen.roshni(got["n"], rows, karo["duniya"][name])
+        palto(got["n"], rows, got["vastu"]["cheezein"])
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
         soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})
         baaki.update(got["baaki"])

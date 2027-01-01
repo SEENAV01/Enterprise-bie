@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from bie.brain import manch, saamaan, soch, soch_karo, vastu  # noqa: E402
+from bie.brain import manch, naap_aankh, saamaan, soch, soch_karo, vastu  # noqa: E402
 from tests.test_saamaan import LINE, MARK, MODEL, W, pal, there  # noqa: E402
 
 KHADI = {**LINE, "maan": dict(LINE["maan"], khadi=1)}
@@ -174,6 +174,21 @@ class TheFirstPhysicsFilmOnTheScreen(unittest.TestCase):
         lines = {"1": [{"badlo": "Girne ka teer", "maan": {"maan": 0.0}, "shabd": "a"}]}
         soch_karo.jhat(lines, [self.GIRNA], {"Girne ka teer": "ball"}, swing)
         self.assertNotIn("jhat", lines["1"][0])                                        # this one does change, and its change is seen
+
+    def test_plus_the_other_way_turns_the_scale_and_all_that_stands_on_it(self):
+        rows = [("Gend chhat par hai", pal("chhat", "A (chhat)", seen="A dikhe")), ("Ab neeche ko plus maano", pal("neeche", LINE["naam"], "ghoomna", "line ulti ghoome, + ab neeche")), ("Phir wahi purani line", pal("wahi", LINE["naam"], "chamakna", "line chamke"))]
+        got, why, after = film(rows, [KHADI, MARK, GEND, CHAAL])
+        self.assertEqual([int(after[n][LINE["naam"]]["maan"].get("ulta", 0)) for n in (1, 2, 3)], [0, 1, 0])      # for that line alone
+        likha_hai = lambda world, c: [g["text"] for g in naap_aankh._marks(world, c) if g["kind"] == "text" and g["op"] > 0]
+        up, down = (likha_hai(after[n], LINE["naam"]) for n in (1, 2))
+        self.assertTrue("25" in up and "+" not in up, up)
+        self.assertTrue("−25" in down and "25" not in down and "+" in down and "0" in down, down)
+        self.assertEqual([likha_hai(after[n], "A (chhat)")[0] for n in (1, 2)], ["25", "−25"])
+        self.assertEqual(vastu.spot(after[1], "A (chhat)"), vastu.spot(after[2], "A (chhat)"))                       # no thing has moved
+        world = copy.deepcopy(after[2])
+        vastu.change(world, "Gend ka teer", {"maan": 20, "dikhe": 1, "ank": 1})
+        self.assertTrue(any("−20" in t for t in likha_hai(world, "Gend ka teer")), likha_hai(world, "Gend ka teer"))
+        self.assertIn("F = 5 N", [g.get("text") for g in vastu.draw(world["Gend ka teer"]["card"], {"maan": 5, "naam": "F", "ikai": "N", "per": 1, "ank": 1})])      # an arrow on no scale is as it was
 
     def test_a_cross_leaves_the_letter_to_be_read(self):
         box = {"naam": "t ka khaana", "card": "naap.dabba", "maan": {"naam": "t", "neeche": "time"}}

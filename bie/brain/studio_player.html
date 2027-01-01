@@ -1802,7 +1802,7 @@ function thRaah(K,a,b,now,tak){const E=tak!=null&&Math.abs(thTaar(K)(tak)-b)<=1e
   for(const p of S)for(const q of E){const d=Math.abs(q-p);if(d<=1e-9)continue;const c=[q<p?1:0,d,p,q];if(!best||c[0]<best[0]||(c[0]===best[0]&&c[1]<best[1]))best=c;}return best?[best[2],best[3]]:null;}
 function thFns(T){const o={};for(const k in T||{})o[k]=thTaar(T[k]);return o;}
 const thSame=v=>v;
-function thEnv(C,props,up,t,badal){const e=Object.assign({},props,{t:t||0,badal:badal?1:0});for(const k of C.taar||[])e[k]=thSame;Object.assign(e,up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(thBina(e[k]));e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
+function thEnv(C,props,up,t,badal){const e=Object.assign({UL:()=>1},props,{t:t||0,badal:badal?1:0});for(const k of C.taar||[])e[k]=thSame;Object.assign(e,up||{});for(const k in C.maan||{})if(C.maan[k].type==='text'){const q=thTukde(thBina(e[k]));e[k+'_l']=[...q.join(' ')].length;e[k+'_m']=Math.max(0,...q.map(x=>[...x].length));}for(const k in C.hisaab||{})e[k]=thNum(C.hisaab[k],e);return e;}
 function thScale(C,e){const out={};for(const a in C.naksha||{})out[a]=v=>thNum(C.naksha[a],Object.assign({},e,{v}));return out;}
 // the pieces with every number worked out (vastu.draw)
 function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?Math.max(0,Math.min(400,Math.trunc(thNum(D.n,e0)))):1;

@@ -9317,8 +9317,9 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Seen:** all 46 lines of film 2.4 g in its own place, from the MP4 rendered with the mended clock (branch jaan83). The sum is right, each number comes when it is said, and the ball, the scale and the board say the same. It went to Navin as a test film (08:45); no verdict yet.
 - **Six places where the picture was not what its line explains,** each closed as a rule and none of them for this film only (TG-202 to TG-207, branch jaan84): the roof's height drawn beside the scale and not on the building; "zameen" that lit the y axis; bushes turned over behind the subtitles; "v = ?" where the line asks why it is nought; an a of free fall that ran through −2.06 and −8.48; a cross over the one letter it was for. No check of BIE had named any of them; the silent viewer had asked about two (line 4: "is the bar the building's height?"; line 22: "is a changing?").
 - **Built beside it (TG-201):** a wrong thought in a cloud that breaks on the word that denies it. Of ten lines of 2.2 to 2.4 that the code reads as a wrong thought, five have a cloud now; one is too long to be read at a glance, and four are not denied in so many words, which is right for three of them.
-- **Measured:** 19 of 831 measuring lines changed, all looked at; one more is whole by code (12 left for a maker, 13 before).
-- **Still to be built for this film:** "neeche ko plus chuno" turns only the signs on the board, the scale itself stays as it was (line 23); the arrow of a stands at the ball where the form wants it alone at the right (line 13); the right half of the picture is empty until the board comes (lines 1 to 12).
+- **Measured:** 21 of 831 measuring lines changed, all looked at; one more is whole by code (12 left for a maker, 13 before).
+- **A scale can be turned round (TG-209):** "neeche ko plus chuno" gives every number on the scale, and of what stands on it, the other sign, and no thing moves. It is a property of the card, for any axis of any chapter.
+- **Still to be built for this film:** the arrow of a stands at the ball where the form wants it alone at the right (line 13); the right half of the picture is empty until the board comes (lines 1 to 12).
 
 ## 1 January 2027, 07:50 · What was still left to a maker in all of 2.2, 2.3 and 2.4: 20 lines of 831, now 13
 
