@@ -1,0 +1,2592 @@
+{
+ "chapter_title": "2. Motion in a Straight Line",
+ "parts": [
+  {
+   "section": "2.3",
+   "goal": "Ramp par neeche jaati ball har pal tez hoti jaati hai. Uski velocity ke is badhne ko hum kaise naapein: har metre par kitna badha, ya har second mein kitna badha?",
+   "misaal": "Galileo ka ramp: ball, uske upar velocity ka teer (teer ki lambai speed, nok direction), neeche x-axis jiska plus hamesha daayein; ramp jis taraf neeche jhukta hai, acceleration usi taraf, aur har second teer mein 2 m/s ka ek tukda judta ya ghatta hai",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p003-i12",
+     "kind": "base",
+     "term": "velocity",
+     "fact": "Velocity batati hai ki position kitni tezi se aur kis direction mein badal rahi hai; unit m/s (m s⁻¹)."
+    },
+    {
+     "id": "f2",
+     "item": "p003-i12",
+     "kind": "base",
+     "term": "positive direction",
+     "fact": "Seedhi line par ek direction ko positive chunte hain; us taraf chalne par velocity positive, opposite taraf negative."
+    },
+    {
+     "id": "f3",
+     "item": "p004-i4",
+     "kind": "base",
+     "term": "speed",
+     "fact": "Speed velocity ka size hai, bina sign ke; speed kabhi negative nahi hoti."
+    },
+    {
+     "id": "f4",
+     "item": "p004-i1",
+     "kind": "base",
+     "term": "instantaneous velocity",
+     "fact": "Instantaneous velocity ek pal ki velocity hai: us pal ke aas-paas time interval ko chhota aur chhota karke mili velocity; x–t graph par us pal ka slope."
+    },
+    {
+     "id": "f5",
+     "item": "p003-i12",
+     "kind": "base",
+     "term": "rate of change",
+     "fact": "Rate of change: kisi ek unit (jaise ek metre ya ek second) mein kitna badlaav."
+    },
+    {
+     "id": "f6",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Chalte object ki velocity aam taur par uski motion ke dauraan badalti rehti hai."
+    },
+    {
+     "id": "f7",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: is badlaav ko distance ke saath velocity badalne ke rate se bataayein ya time ke saath; yeh Galileo ke samay mein bhi ek sawaal tha."
+    },
+    {
+     "id": "f8",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Pehle socha gaya ki is badlaav ko distance ke saath velocity badalne ke rate se bataya ja sakta hai."
+    },
+    {
+     "id": "f9",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "free fall",
+     "fact": "Free fall: aisa girna jismein gravity ke alawa kisi aur force ka asar nahi lete, hawa ka bhi nahi."
+    },
+    {
+     "id": "f10",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "inclined plane",
+     "fact": "Inclined plane: zameen se tirchhi rakhi sapaat surface, yaani ramp; incline yaani jhukna."
+    },
+    {
+     "id": "f11",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Girna itni jaldi khatam hota hai ki Galileo ke samay ki ghadiyon se uska time naapna mushkil tha; ramp par ball girne jaisi tarah, par dheere, tez hoti hai; Galileo ne bartan se behte paani ko tol kar time naapa (water clock)."
+    },
+    {
+     "id": "f12",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Gravity ball ko seedha neeche khinchti hai; is khinchaav ke do hisse: ek ramp ke saath, ek ramp ke perpendicular (surface ke andar ki taraf); surface perpendicular hisse ko rok deti hai, ramp ke saath wala chhota hissa ball ko chalata hai; seedhe, chikne ramp par, jahan hawa aur rolling ki rukawat bahut kam ho, yeh hissa ramp ke neeche ki taraf hi rehta hai, ball upar jaaye ya neeche."
+    },
+    {
+     "id": "f13",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Free fall aur inclined plane ki studies se Galileo ne paaya: free fall mein sab objects ke liye time ke saath velocity badalne ka rate constant hai."
+    },
+    {
+     "id": "f14",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Distance ke saath velocity ka badlaav constant nahi; girne ka distance badhne ke saath woh ghatta jaata hai."
+    },
+    {
+     "id": "f15",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "acceleration",
+     "fact": "Isi se acceleration ka idea aaya: time ke saath velocity badalne ka rate; free fall aur is ramp par yeh constant hai, par kai motion mein acceleration khud badalta hai."
+    },
+    {
+     "id": "f16",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Daayein neeche jhuka ramp, daayein positive: ball rest se; 1, 2, 3, 4 s par velocity 2, 4, 6, 8 m/s (har second +2 m/s); ramp ke nishaanon se naapa: tab tak ball 1, 4, 9, 16 m ja chuki; yeh numbers formula se aage nikalenge."
+    },
+    {
+     "id": "f17",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pehle 1 m mein velocity 2 m/s badhi; 1 se 4 m (3 m) mein 2 m/s, lagbhag 0.67 m/s har metre; 4 se 9 m (5 m) mein 2 m/s, 0.4 m/s har metre; har number us stretch ka average."
+    },
+    {
+     "id": "f18",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Har metre wala badhna isliye ghatta hai kyunki tez ball aage ka har metre kam time mein paar karti hai, aur kam time mein velocity kam judti hai."
+    },
+    {
+     "id": "f19",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Zameen ke paas, hawa ka asar chhod kar, free fall mein koi bhi object har second lagbhag 9.8 m/s velocity badhata hai."
+    },
+    {
+     "id": "f20",
+     "item": "p003-i13",
+     "kind": "word",
+     "term": "average acceleration",
+     "fact": "Average acceleration (ā, a ke upar line): chune gaye time interval mein velocity ka kul badlaav, us time interval se divide."
+    },
+    {
+     "id": "f21",
+     "item": "p003-i13",
+     "kind": "base",
+     "term": "time interval",
+     "fact": "Time interval: do palon t₁ aur t₂ ke beech ka samay, t₂ − t₁."
+    },
+    {
+     "id": "f22",
+     "item": "p003-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Time se divide isliye: do cars ki velocity 10 m/s badli, ek ki 1 s mein, doosri ki 10 s mein; pehli ka badlaav tez, doosri ka dheema."
+    },
+    {
+     "id": "f23",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt (equation 2.2); v₂ aur v₁ palon t₂ aur t₁ ki instantaneous velocities, ya seedhe velocities."
+    },
+    {
+     "id": "f24",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "Δv",
+     "fact": "Δ (delta) yaani badlaav: Δv = v₂ − v₁, aakhri velocity minus pehli velocity; Δt = t₂ − t₁."
+    },
+    {
+     "id": "f25",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "Average acceleration har ek unit time mein velocity ka average badlaav hai."
+    },
+    {
+     "id": "f26",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "m s⁻²",
+     "fact": "Acceleration ki SI unit m s⁻²: (m/s) ÷ s, metre per second per second, padhte hain metre per second square; har second velocity kitne m/s badli."
+    },
+    {
+     "id": "f27",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ramp par t₁ = 1 s par v₁ = 2 m/s, t₂ = 3 s par v₂ = 6 m/s: Δv = 4 m/s, Δt = 2 s, ā = 2 m s⁻²."
+    },
+    {
+     "id": "f28",
+     "item": "p003-i14",
+     "kind": "base",
+     "term": "signed subtraction",
+     "fact": "Δv nikalte waqt sign saath rakhte hain: 6 m/s se 2 m/s hone par Δv = 2 − 6 = −4 m/s; average acceleration velocity ke badlaav se nikalta hai, sirf speed ke badlaav se nahi."
+    },
+    {
+     "id": "f29",
+     "item": "p003-i15",
+     "kind": "base",
+     "term": "slope",
+     "fact": "Line ka slope = rise ÷ run: kitna upar gayi, kitna aage chal kar."
+    },
+    {
+     "id": "f30",
+     "item": "p004-i19",
+     "kind": "word",
+     "term": "velocity–time graph",
+     "fact": "Velocity–time graph (v–t graph): vertical axis (neeche se upar jaane wali line) par signed velocity, horizontal axis par time."
+    },
+    {
+     "id": "f31",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "v–t graph par average acceleration un do points ko jodne wali seedhi line ka slope hai: time t₁ par velocity v₁ wala point (t₁, v₁) aur time t₂ par velocity v₂ wala point (t₂, v₂)."
+    },
+    {
+     "id": "f32",
+     "item": "p003-i15",
+     "kind": "extra",
+     "term": "secant",
+     "fact": "Points (1 s, 2 m/s) aur (3 s, 6 m/s): rise 4 m/s, run 2 s, slope 2 m s⁻²; graph ke do points ko jodne wali line secant bhi kehlati hai; interval ke average ke liye yahi line, kisi ek end ka slope nahi."
+    },
+    {
+     "id": "f33",
+     "item": "p003-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "Dono end ki velocities barabar hon toh average acceleration zero, phir bhi beech mein velocity badli ho sakti hai."
+    },
+    {
+     "id": "f34",
+     "item": "p004-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Poore trip ka average ek pal ki baat nahi batata; accelerator ko dheere-dheere zyada dabane wale driver ki car ka acceleration badalta rehta hai."
+    },
+    {
+     "id": "f35",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "Instantaneous acceleration",
+     "fact": "Instantaneous acceleration: ek pal par velocity kitni tezi se badal rahi hai; instantaneous velocity ki tarah define hota hai."
+    },
+    {
+     "id": "f36",
+     "item": "p004-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "a = lim (Δt → 0) Δv/Δt = dv/dt (equation 2.3); a instantaneous acceleration, v velocity, t time, Δv time Δt mein velocity ka badlaav."
+    },
+    {
+     "id": "f37",
+     "item": "p004-i2",
+     "kind": "word",
+     "term": "dv/dt",
+     "fact": "dv/dt: ek pal par velocity badalne ka rate, time ke saath velocity ka derivative; lim yaani limit: Δt ko chhota karte jaane par ratio jis value ke paas pahunchta hai."
+    },
+    {
+     "id": "f38",
+     "item": "p004-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Car ki velocity v = t² (v m/s mein, t s mein), t = 2 s par: 2 se 3 s ka ratio 5, 2 se 2.1 s ka 4.1, 2 se 2.01 s ka 4.01 m s⁻²; ratio 4 m s⁻² ke paas pahunchta hai."
+    },
+    {
+     "id": "f39",
+     "item": "p004-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Δt ko zero rakh kar divide nahi karte, zero bata zero ka koi matlab nahi; v(t) diya ho toh calculus: t² ka dv/dt = 2t, t = 2 s par 4 m s⁻²."
+    },
+    {
+     "id": "f40",
+     "item": "p004-i3",
+     "kind": "book",
+     "term": "tangent",
+     "fact": "Kisi pal ka acceleration us pal par v–t curve ke tangent ka slope hai."
+    },
+    {
+     "id": "f41",
+     "item": "p004-i3",
+     "kind": "word",
+     "term": "tangent",
+     "fact": "Tangent: doosra point pehle ke paas laate jaao toh jodne wali line jis line ke paas pahunchti hai, woh us point ka tangent hai; chikne curve par woh us point par curve ko bas chhooti dikhti hai."
+    },
+    {
+     "id": "f42",
+     "item": "p004-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "v–t graph ki height velocity hai, slope acceleration; daayein upar jaata tangent positive a, neeche jaata negative, flat zero."
+    },
+    {
+     "id": "f43",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Velocity mein magnitude aur direction dono hain; velocity ka badlaav ek mein ya dono mein ho sakta hai."
+    },
+    {
+     "id": "f44",
+     "item": "p004-i4",
+     "kind": "word",
+     "term": "magnitude",
+     "fact": "Magnitude: size, kitna bada; velocity ki magnitude speed hai."
+    },
+    {
+     "id": "f45",
+     "item": "p004-i4",
+     "kind": "word",
+     "term": "direction",
+     "fact": "Direction: kis taraf chal rahe hain."
+    },
+    {
+     "id": "f46",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Acceleration speed (magnitude) ke badalne se, direction ke badalne se, ya dono se ho sakta hai."
+    },
+    {
+     "id": "f47",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Barabar speed se turn leti car bhi accelerate karti hai, kyunki direction badalti hai; seedhi line par direction sirf reverse hokar badalti hai; is chapter mein motion seedhi line par hai."
+    },
+    {
+     "id": "f48",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Velocity ki tarah acceleration bhi positive, negative ya zero ho sakta hai."
+    },
+    {
+     "id": "f49",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Acceleration ka sign chuni hui positive direction se tay hota hai; kisi time interval mein a zero rahe toh us poore samay velocity nahi badalti; sirf ek pal a = 0 ho toh bas us pal velocity badal nahi rahi hoti, aage-peeche badal sakti hai."
+    },
+    {
+     "id": "f50",
+     "item": "p004-i8",
+     "kind": "word",
+     "term": "Position-time graph",
+     "fact": "Position–time graph (x–t graph): time ke saath object kahan hai, yeh dikhane wala graph."
+    },
+    {
+     "id": "f51",
+     "item": "p004-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "x–t graph ka kisi pal par slope us pal ki velocity hai; acceleration dekhne ke liye dekho ki slope baayein se daayein kaise badalta hai."
+    },
+    {
+     "id": "f52",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "x",
+     "fact": "Teeno panels mein vertical axis x: position, metre (m) mein."
+    },
+    {
+     "id": "f53",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "t",
+     "fact": "Horizontal axis t: time, second (s) mein, daayein badhta."
+    },
+    {
+     "id": "f54",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "0",
+     "fact": "0 har panel ka origin dikhata hai."
+    },
+    {
+     "id": "f55",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Positive a",
+     "fact": "Panel (a): curve neeche jaata, lowest point, phir upar, katori jaisa; slope negative se zero se positive: velocity badhti, a positive."
+    },
+    {
+     "id": "f56",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Negative a",
+     "fact": "Panel (b): curve upar jaata, highest point, phir neeche, chhatri jaisa; slope positive se zero se negative: velocity ghatti, a negative."
+    },
+    {
+     "id": "f57",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "a = 0",
+     "fact": "Panel (c): upar jaati seedhi line; slope har jagah ek, velocity constant, a zero."
+    },
+    {
+     "id": "f58",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "(a), (b), (c)",
+     "fact": "Panels ke naam: teen cases, positive, negative aur zero acceleration."
+    },
+    {
+     "id": "f59",
+     "item": "p004-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "x–t graph positive acceleration mein curves upward, negative mein curves downward, aur zero acceleration mein seedhi line hai."
+    },
+    {
+     "id": "f60",
+     "item": "p004-i5",
+     "kind": "word",
+     "term": "curves upward",
+     "fact": "Curves upward: time badhne ke saath graph ka slope badhta jaaye."
+    },
+    {
+     "id": "f61",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Panel (a) jaisi motion: daayein neeche jhuke ramp par baayein upar bheji ball baayein chalti, dheemi hoti, ek pal rukti, daayein laut aati; panel (c): flat floor par daayein barabar velocity se chalti ball."
+    },
+    {
+     "id": "f62",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "(a) ke lowest point aur (b) ke highest point par velocity zero, par acceleration zero nahi."
+    },
+    {
+     "id": "f63",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Page par upar jaata graph zaroori nahi positive acceleration ho: (b) negative a ke saath upar jaata hai, (c) zero a ke saath."
+    },
+    {
+     "id": "f64",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "x–t curve ball ka raasta nahi; ball seedhi line par hi chalti hai; ek pal par object ek hi position par, isliye har t ke liye x ki ek hi value."
+    },
+    {
+     "id": "f65",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Acceleration time ke saath badal sakta hai, par is chapter mein sirf constant acceleration wali motion padhi jaati hai."
+    },
+    {
+     "id": "f66",
+     "item": "p004-i6",
+     "kind": "word",
+     "term": "constant acceleration",
+     "fact": "Constant acceleration: time ke saath acceleration ki value aur direction nahi badalti."
+    },
+    {
+     "id": "f67",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Constant acceleration mein kisi bhi interval ka average acceleration wahi constant value hai; t = 0 par velocity v₀ aur time t par velocity v ho, toh yahi baat equation deti hai."
+    },
+    {
+     "id": "f68",
+     "item": "p004-i7",
+     "kind": "word",
+     "term": "v₀",
+     "fact": "v₀ (v-naught): t = 0 par, yaani shuru ki velocity."
+    },
+    {
+     "id": "f69",
+     "item": "p004-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "t = 0 par v₀ aur t par v: ā = (v − v₀)/(t − 0), isliye v = v₀ + at (equation 2.4); ā average acceleration, a constant acceleration."
+    },
+    {
+     "id": "f70",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "at: t time mein velocity ka signed badlaav; v velocity hai, speed nahi: v₀ = +2 m/s, a = +2 m s⁻², t = 3 s se v = 8 m/s; v₀ = +6 m/s, a = −2 m s⁻², t = 4 s se v = −2 m/s (baayein 2 m/s)."
+    },
+    {
+     "id": "f71",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "v–t graph par v = v₀ + at ek seedhi line: t = 0 par height v₀, slope a."
+    },
+    {
+     "id": "f72",
+     "item": "p004-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Constant acceleration ke kuch simple cases mein v–t graph kaisa dikhta hai, yeh is figure (Fig. 2.3) mein hai."
+    },
+    {
+     "id": "f73",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "(a), (b), (c), (d)",
+     "fact": "Chaar panels: (a) positive velocity, positive acceleration; (b) positive velocity, negative acceleration; (c) negative velocity, negative acceleration; (d) negative acceleration ke saath direction reverse."
+    },
+    {
+     "id": "f74",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "0",
+     "fact": "0 har panel ka origin; origin se jaane wala time axis zero velocity ki line hai: upar velocity positive, neeche negative."
+    },
+    {
+     "id": "f75",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "v₀",
+     "fact": "v₀: panels (a), (b) aur (d) mein t = 0 par positive shuru ki velocity, m s⁻¹ mein."
+    },
+    {
+     "id": "f76",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "v",
+     "fact": "v: panels (a) aur (b) mein positive aakhri velocity, m s⁻¹ mein."
+    },
+    {
+     "id": "f77",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t",
+     "fact": "t: panels (a), (b) aur (c) mein aakhri time, second mein."
+    },
+    {
+     "id": "f78",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "dashed lines",
+     "fact": "Dashed lines sirf guide: aakhri point ki velocity aur uska time dikhati hain; axes ke teer unke badhne ki taraf."
+    },
+    {
+     "id": "f79",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "−v₀",
+     "fact": "−v₀: panel (c) mein t = 0 par origin ke neeche; yahan v₀ sirf size hai, shuru ki signed velocity −v₀ hai, aur v = v₀ + at mein shuru ki velocity ke liye yahi −v₀ jaata hai, sign ek hi baar."
+    },
+    {
+     "id": "f80",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "−v",
+     "fact": "−v: panel (c) mein t par aur panel (d) mein t₂ par negative aakhri velocity."
+    },
+    {
+     "id": "f81",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t₁",
+     "fact": "t₁: panel (d) mein jahan line time axis ko kaatti hai; velocity zero, direction reverse."
+    },
+    {
+     "id": "f82",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t₂",
+     "fact": "t₂: panel (d) ka baad ka aakhri time, t₂ > t₁, jahan velocity −v."
+    },
+    {
+     "id": "f83",
+     "item": "p004-i19",
+     "kind": "book",
+     "term": "",
+     "fact": "Har seedhi line constant acceleration dikhati hai; (a) ka slope positive, (b), (c), (d) ka negative."
+    },
+    {
+     "id": "f84",
+     "item": "p004-i19",
+     "kind": "extra",
+     "term": "",
+     "fact": "Har panel mein do baatein padho: line axis ke upar ya neeche (velocity ka sign, direction) aur slope kis taraf (acceleration ka sign)."
+    },
+    {
+     "id": "f85",
+     "item": "p004-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "(a): object positive direction mein, positive acceleration ke saath: velocity positive aur badhti, speed badhti."
+    },
+    {
+     "id": "f86",
+     "item": "p004-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "(a) ramp par: daayein neeche jhuka ramp, daayein 2 m/s se chalti ball, a = +2 m s⁻², 2 s baad 6 m/s; teer lamba."
+    },
+    {
+     "id": "f87",
+     "item": "p004-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "(b): object positive direction mein, negative acceleration ke saath: line axis ke upar par neeche jaati, speed ghatti."
+    },
+    {
+     "id": "f88",
+     "item": "p004-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "(b) ramp par: daayein upar uthta ramp, daayein 6 m/s se bheji ball, a = −2 m s⁻², 2 s baad 2 m/s; teer chhota."
+    },
+    {
+     "id": "f89",
+     "item": "p004-i15",
+     "kind": "word",
+     "term": "retardation",
+     "fact": "Retardation: speed ka ghatna; (b) mein negative acceleration retardation hai, par har case mein nahi, aur neeche jaati line apne-aap negative direction nahi."
+    },
+    {
+     "id": "f90",
+     "item": "p004-i16",
+     "kind": "book",
+     "term": "",
+     "fact": "(c): object negative direction mein, negative acceleration ke saath: line axis ke neeche, −v₀ se −v tak aur neeche."
+    },
+    {
+     "id": "f91",
+     "item": "p004-i16",
+     "kind": "extra",
+     "term": "",
+     "fact": "(c) ramp par: daayein upar uthta ramp, baayein 2 m/s se ludhakti ball, v = −2 m/s, a = −2 m s⁻²; 2 s baad −6 m/s; number ghata par size 2 se 6, speed badhi; v aur a ka sign ek ho toh speed badhti, dono negative hon tab bhi."
+    },
+    {
+     "id": "f92",
+     "item": "p004-i17",
+     "kind": "book",
+     "term": "",
+     "fact": "(d): object t₁ tak positive direction mein, phir usi negative acceleration ke saath turns back."
+    },
+    {
+     "id": "f93",
+     "item": "p004-i17",
+     "kind": "word",
+     "term": "turns back",
+     "fact": "Turns back: direction reverse karna, pehli direction chhod kar opposite taraf chalna."
+    },
+    {
+     "id": "f94",
+     "item": "p004-i17",
+     "kind": "book",
+     "term": "",
+     "fact": "(d) mein 0 se t₁ tak motion positive x-direction mein, t₁ se t₂ tak opposite direction mein; line ka slope nahi badalta: velocity reverse hoti hai, acceleration nahi."
+    },
+    {
+     "id": "f95",
+     "item": "p004-i17",
+     "kind": "extra",
+     "term": "",
+     "fact": "(d) ramp par: daayein upar uthta ramp, daayein 6 m/s, a = −2 m s⁻²: velocity 6, 4, 2, t₁ = 3 s par 0, t₂ = 5 s par −4 m/s; reversal ke pal bhi a = −2 m s⁻², kyunki gravity ka ramp ke saath wala hissa ab bhi neeche khinchta hai."
+    },
+    {
+     "id": "f96",
+     "item": "p004-i17",
+     "kind": "extra",
+     "term": "",
+     "fact": "Seedha upar phenki ball, upar positive: sabse upar ek pal v = 0, par a lagbhag −9.8 m s⁻²."
+    },
+    {
+     "id": "f97",
+     "item": "p004-i17",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek pal v = 0 se object ruka nahi rehta; ruka tabhi rahe jab a zero ho aur zero hi rahe; v aur a ka sign ek ho toh speed badhti, opposite ho toh ghatti; motion ko v aur a ke sign ke pair se pehchano, sirf slope se nahi."
+    },
+    {
+     "id": "f98",
+     "item": "p004-i18",
+     "kind": "book",
+     "term": "",
+     "fact": "Kisi bhi chalte object ke v–t graph mein curve ke neeche ka area us time interval ka displacement hai; general proof calculus se; constant velocity u ke liye dekh sakte hain (Fig. 2.4)."
+    },
+    {
+     "id": "f99",
+     "item": "p004-i18",
+     "kind": "word",
+     "term": "displacement",
+     "fact": "Displacement: aakhri position minus shuru ki position, sign ke saath; position ka kul badlaav."
+    },
+    {
+     "id": "f100",
+     "item": "p004-i18",
+     "kind": "base",
+     "term": "distance",
+     "fact": "Distance (total path length): kul chala hua raasta; kabhi negative nahi, aur kabhi ghatta nahi."
+    },
+    {
+     "id": "f101",
+     "item": "p004-i18",
+     "kind": "word",
+     "term": "area under the curve",
+     "fact": "Area under the curve: chune gaye time mein graph aur time axis ke beech ka signed area; axis ke upar positive, neeche negative."
+    },
+    {
+     "id": "f102",
+     "item": "p005-i1",
+     "kind": "word",
+     "term": "v–t curve",
+     "fact": "v–t curve: time ke saath velocity dikhane wala graph, seedhi line ho ya curve."
+    },
+    {
+     "id": "f103",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "v",
+     "fact": "v: vertical velocity axis, m s⁻¹ mein."
+    },
+    {
+     "id": "f104",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "u",
+     "fact": "u: constant velocity, line ki height aur rectangle ki height, m s⁻¹ mein."
+    },
+    {
+     "id": "f105",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "0",
+     "fact": "0: origin."
+    },
+    {
+     "id": "f106",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "t",
+     "fact": "t: horizontal time axis, teer daayein, second mein."
+    },
+    {
+     "id": "f107",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "T",
+     "fact": "T: time interval ka end, rectangle ki width, second mein."
+    },
+    {
+     "id": "f108",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "shaded rectangle",
+     "fact": "Line ke neeche shaded rectangle: height u, base T."
+    },
+    {
+     "id": "f109",
+     "item": "p005-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "v–t line time axis ke parallel; t = 0 se T tak area rectangle ka area: u × T = uT, jo is time interval ka displacement hai."
+    },
+    {
+     "id": "f110",
+     "item": "p005-i5",
+     "kind": "word",
+     "term": "parallel to the time axis",
+     "fact": "Parallel to the time axis: time badhta hai, par graph ki height nahi badalti."
+    },
+    {
+     "id": "f111",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Example: 5 m/s ki velocity 4 s tak: rectangle ka area 20, object 20 m aage."
+    },
+    {
+     "id": "f112",
+     "item": "p005-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: yahan area distance ke barabar kaise? Dono axes ki quantities ke dimensions dekho."
+    },
+    {
+     "id": "f113",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Height velocity (m s⁻¹), base time (s): m s⁻¹ × s = m; graph ka area apni axes ki units leta hai, kaagaz ke square cm nahi."
+    },
+    {
+     "id": "f114",
+     "item": "p005-i6",
+     "kind": "word",
+     "term": "dimensions",
+     "fact": "Dimensions: koi quantity kis cheez se bani hai, jaise length, time."
+    },
+    {
+     "id": "f115",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Panel (d) ramp wala: 0 se 3 s area ½ × 3 × 6 = +9 m, 3 se 5 s area ½ × 2 × 4 = 4 m, gina −4 m; displacement +5 m, distance 13 m; signed area displacement, size jodne se distance."
+    },
+    {
+     "id": "f116",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Is chapter ki several, yaani kai, figures ke x–t, v–t aur a–t graphs mein kuch points par sharp kinks hain; wahan functions differentiable nahi."
+    },
+    {
+     "id": "f117",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "sharp kinks",
+     "fact": "Sharp kink: graph mein nukila kona, jiske baayein aur daayein ka slope alag ho."
+    },
+    {
+     "id": "f118",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "differentiable",
+     "fact": "Differentiable: jahan ek saaf, ek hi slope (derivative) nikal sake; kink par do slope, isliye nahi."
+    },
+    {
+     "id": "f119",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Kisi bhi asli situation mein functions har point par differentiable aur graphs smooth hote hain."
+    },
+    {
+     "id": "f120",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Physically: acceleration aur velocity ek pal mein achanak value nahi badal sakte; badlaav hamesha continuous hai."
+    },
+    {
+     "id": "f121",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "continuous",
+     "fact": "Continuous: bina jump ke, lagataar."
+    },
+    {
+     "id": "f122",
+     "item": "p005-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Brake example: flat line ke baad nukile kone se neeche jaati line; model mein kone par acceleration zero se seedhe negative; asal mein brake dabane mein thoda time, kona chhota gol bend; x–t ka kink = velocity ka achanak badalna, v–t ka kink = acceleration ka achanak badalna; kink ek simple model."
+    },
+    {
+     "id": "f123",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "a–t graph",
+     "fact": "a–t graph: time ke saath acceleration dikhane wala graph."
+    },
+    {
+     "id": "f124",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Car seedhi sadak par ek hi direction mein, isliye speed ka badlaav hi velocity ka badlaav; 0 se 100 km per hour 10 s mein: km per hour ÷ 3.6 = m/s, 100 km per hour lagbhag 27.8 m/s; har second lagbhag 2.8 m/s, average acceleration lagbhag 2.8 m s⁻²; yeh average hai; brake mein velocity ghatti, acceleration motion ki opposite direction mein."
+    },
+    {
+     "id": "f125",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pocket money analogy: ₹100, ₹150, ₹200 har mahine; velocity har second kitne metre, pocket money har mahine kitne rupaye; pocket money har mahine ₹50 badhti, jaise ramp par velocity har second 2 m/s; isliye 'har' do baar; ghatne par −₹50, negative acceleration jaisa."
+    },
+    {
+     "id": "f126",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "Instantaneous acceleration",
+     "fact": "Instantaneous acceleration: instant yaani ek pal; ek pal ka acceleration, yaani us pal par velocity kitni tezi se badal rahi hai."
+    },
+    {
+     "id": "f127",
+     "item": "p004-i3",
+     "kind": "base",
+     "term": "Equation (2.3)",
+     "fact": "Equation 2.3: a = dv/dt, yaani Δt chhota karte jaane par Δv/Δt jis value ke paas pahunchta hai."
+    },
+    {
+     "id": "f128",
+     "item": "p004-i7",
+     "kind": "base",
+     "term": "Rearranging a linear equation",
+     "fact": "Equation ke dono taraf ko ek hi number se guna karo, ya dono taraf ek hi cheez jodo, toh barabari bani rehti hai: a = (v − v₀)/t ko t se guna karke at = v − v₀, phir v₀ jodkar v = v₀ + at."
+    },
+    {
+     "id": "f129",
+     "item": "p004-i8",
+     "kind": "base",
+     "term": "Concavity",
+     "fact": "Concavity: curve kis taraf khula hai; katori jaisa curve upar ki taraf khula (slope badhta), chhatri jaisa neeche ki taraf khula (slope ghatta)."
+    },
+    {
+     "id": "f130",
+     "item": "p005-i1",
+     "kind": "base",
+     "term": "coordinate axes",
+     "fact": "Coordinate axes: graph ki do lines, vertical aur horizontal, jo origin 0 par milti hain; har point ki ek value horizontal axis se, ek vertical axis se padhte hain."
+    },
+    {
+     "id": "f131",
+     "item": "p003-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Kisi time interval par average acceleration ā ki definition: velocity ka badlaav divided by time interval."
+    },
+    {
+     "id": "f132",
+     "item": "p004-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Is figure ke teen x–t panels: (a) curve neeche jaakar lowest point, phir upar, Positive a; (b) upar jaakar highest point, phir neeche, Negative a; (c) upar jaati seedhi line, a = 0; har panel mein vertical x-axis, daayein jaata t-axis, origin 0."
+    },
+    {
+     "id": "f133",
+     "item": "p005-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Is figure ka v–t graph: vertical v-axis, horizontal t-axis jiska teer daayein; velocity u par horizontal line, 0 se T tak; uske neeche shaded rectangle, height u, base T."
+    },
+    {
+     "id": "f134",
+     "item": "p005-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kink par graph toota nahi, yaani continuous hai, phir bhi wahan slope ek nahi, isliye differentiable nahi: continuous hona aur differentiable hona ek baat nahi."
+    },
+    {
+     "id": "f135",
+     "item": "p004-i18",
+     "kind": "extra",
+     "term": "",
+     "fact": "Example: ball 3 m aage jaakar 1 m wapas aaye: distance 3 + 1 = 4 m, displacement +2 m, kyunki woh shuru se 2 m aage khatam hoti hai."
+    }
+   ],
+   "points": [
+    {
+     "id": "2.3-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "In the last film we saw that velocity tells how fast the position changes, and in which direction.",
+      "On a straight line we choose one direction as positive; moving that way the velocity is positive, and moving the opposite way it is negative.",
+      "Speed is the size of the velocity without its sign, so speed is never negative.",
+      "The velocity at one instant is the instantaneous velocity, and on an x–t graph it is the slope at that instant.",
+      "Remember: velocity carries two things, how fast and which way.",
+      "Ahead we will see what we do when the velocity itself starts to change.",
+      "Picture a ball let go on a ramp; as it rolls down, it gets faster every moment.",
+      "So how should we measure this growth of its velocity: how much it grows per metre, or how much it grows per second?"
+     ],
+     "says": [
+      "Pichhli film mein humne dekha ki velocity batati hai ki position kitni tezi se badal rahi hai, aur kis direction mein.",
+      "Seedhi line par hum ek direction ko positive chunte hain; us taraf chalne par velocity positive hoti hai, aur opposite taraf chalne par negative.",
+      "Speed velocity ka size hai, bina sign ke; isliye speed kabhi negative nahi hoti.",
+      "Ek pal ki velocity instantaneous velocity hai, aur x–t graph par woh us pal ka slope hai.",
+      "Yaad rakhein: velocity mein do baatein hoti hain, kitni tez aur kis taraf.",
+      "Aage hum dekhenge ki jab velocity khud badalne lage, tab hum kya karte hain.",
+      "Socho, ek ball ko ramp par chhod diya; neeche jaate hue woh har pal tez hoti jaati hai.",
+      "Toh uski velocity ke is badhne ko hum kaise naapein: har metre par kitna badha, ya har second mein kitna badha?"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "ask"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f6",
+      "f7"
+     ],
+     "screen": "Seedhi line par chalti ball, upar velocity ka teer; x-axis ka plus daayein, opposite taraf minus; speed = teer ki lambai, bina sign; x–t graph par ek pal ka slope; card 'Yaad rakhein: kitni tez + kis taraf'; ramp par chhodi ball jo neeche tez hoti hai; sawaal ka card: har metre par ya har second mein?",
+     "terms": [],
+     "outside_book": "Velocity, sign wali direction, speed aur instantaneous velocity ki yaad yahan poori di gayi hai, kyunki script mein inhe pehle kisi point ne record nahi kiya.",
+     "prepares": [
+      "p013-i17",
+      "p013-i10",
+      "p013-i11",
+      "p013-i12"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k2",
+     "kind": "story",
+     "teaches": [
+      "p003-i12"
+     ],
+     "recalls": [],
+     "english": [
+      "Almost every moving thing keeps changing its velocity. Think of a bus leaving a stop, a ball thrown up, or a falling mango.",
+      "How to describe this change troubled people even about four hundred years ago, in Galileo's time.",
+      "It was first thought that the change could be described by the rate of change of velocity with distance.",
+      "That is easy to believe. The farther a thing falls, the faster it gets.",
+      "Galileo wanted to test this on falling things. But a fall ends so quickly that the clocks of his time could hardly time it.",
+      "Think of a fall where we count no force except gravity, not even the air. Such a fall is called free fall.",
+      "So Galileo rolled balls down a gently tilted flat board, that is, a ramp.",
+      "A flat surface kept tilted to the ground is called an inclined plane. Incline means to tilt.",
+      "Gravity pulls the ball straight down. Think of this pull in two parts: one along the ramp, and one perpendicular to it, that is, straight into the ramp's surface.",
+      "The surface holds back the perpendicular part, so the ball does not sink into the ramp. Only the part along the ramp moves the ball.",
+      "This part is smaller than the whole pull. So the ball speeds up just as in a fall, only more slowly, and its time can be measured.",
+      "Galileo measured time by weighing the water that flowed out of a vessel. This is called a water clock.",
+      "From these studies of free fall and inclined planes Galileo reached a clear conclusion. Let us first reach it ourselves."
+     ],
+     "says": [
+      "Lagbhag har chalti cheez ki velocity badalti rehti hai. Stop se chalti bus socho, upar phenki ball, ya girta hua aam.",
+      "Is badlaav ko kaise batayein, yeh sawaal lagbhag chaar sau saal pehle, Galileo ke samay mein bhi logon ko uljhata tha.",
+      "Pehle yeh socha gaya ki is badlaav ko distance ke saath velocity badalne ke rate se bataya ja sakta hai.",
+      "Aisa lagna aasaan hai. Cheez jitna zyada girti hai, utni tez hoti jaati hai.",
+      "Galileo ise girti cheezon par jaanchna chahte the. Par girna itni jaldi khatam hota hai ki us samay ki ghadiyon se uska time naapna mushkil tha.",
+      "Socho ek aisa girna, jismein gravity ke alawa kisi force ka asar nahi lete, hawa ka bhi nahi. Aise girne ko free fall kehte hain.",
+      "Isliye Galileo ne balls ko ek halke se tirchhe, sapaat board par ludhkaya, yaani ramp par.",
+      "Zameen se tirchhi rakhi sapaat surface ko inclined plane kehte hain. Incline ka matlab hi jhukna hai.",
+      "Gravity ball ko seedha neeche khinchti hai. Is khinchaav ko do hisson mein socho: ek ramp ke saath, aur ek ramp ke perpendicular, yaani seedha ramp ki surface ke andar ki taraf.",
+      "Surface perpendicular wale hisse ko rok deti hai, isliye ball ramp mein nahi dhansti. Ball ko sirf ramp ke saath wala hissa chalata hai.",
+      "Yeh hissa poore khinchaav se chhota hai. Isliye ball girne jaisi hi tarah tez hoti hai, bas dheere, aur uska time naapa ja sakta hai.",
+      "Galileo ne time ek bartan se behte paani ko tol kar naapa. Ise water clock kehte hain.",
+      "Free fall aur inclined plane ki in studies se Galileo ek saaf nateeje par pahunche. Chalo, pehle hum khud wahan tak pahunchte hain."
+     ],
+     "roles": [
+      "known",
+      "link",
+      "plain",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "why",
+      "why",
+      "why",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12"
+     ],
+     "screen": "Stop se chalti bus, upar phenki ball, girta aam, har ek ke upar badalta velocity ka teer; Galileo ka kamra (lagbhag 400 saal pehle); seedha girti ball jo jaldi zameen chhoo leti hai; free fall: sirf neeche ka gravity teer, hawa ka teer kata hua; tirchha board (ramp, inclined plane); gravity ka seedha neeche teer, uske do hisse: ramp ke saath (lamba nahi, chhota) aur ramp ke perpendicular, surface ka rokta teer; water clock: bartan se behta paani, taraazu par tola jaata.",
+     "terms": [
+      {
+       "term": "free fall",
+       "meaning": "Aisa girna jismein gravity ke alawa kisi aur force ka, hawa ka bhi, asar nahi lete."
+      },
+      {
+       "term": "inclined plane",
+       "meaning": "Zameen se tirchhi rakhi sapaat surface, yaani ramp."
+      }
+     ],
+     "outside_book": "Girna jaldi khatam hone se time naapne ki mushkil, gravity ke ramp ke saath aur perpendicular hisse, aur Galileo ka water clock book ke bahar se jode gaye hain.",
+     "prepares": [
+      "p013-i1"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k3",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "Take a ramp that slopes down to the right. We choose the rightward direction as positive.",
+      "We will call this Galileo's ramp. Above the ball we draw its velocity arrow. The arrow's length is the speed, and its tip shows the direction. This ramp and this arrow will stay with us through the whole heading.",
+      "We let the ball go from rest. After 1 second its velocity is 2 m/s, after 2 seconds 4, after 3 seconds 6, and after 4 seconds 8 m/s.",
+      "Look at these readings carefully. How big a piece is added to the arrow every second?",
+      "Every second a piece of 2 m/s is added to the arrow, and the same piece each time.",
+      "Now look at how much distance the ball has gone. Measured with marks on the ramp, by these instants it has gone 1 m, 4 m, 9 m and 16 m. How these numbers come from a formula, we will see ahead.",
+      "Stop and think first: in the first metre the velocity grew by 2 m/s; will it grow by 2 m/s in every later metre too?",
+      "You may have thought yes, but from 1 m to 4 m the velocity grows by 2 m/s over 3 metres. That is about 0.67 m/s per metre.",
+      "From 4 m to 9 m it grows by 2 m/s over 5 metres, only 0.4 m/s per metre. Remember, each of these numbers is the average over its stretch.",
+      "The growth per metre falls because the ball is faster later on. Think, the faster ball crosses each later metre in less time. And in less time, less velocity is added.",
+      "This is what Galileo found, and what we have just seen. In free fall, for all objects, the rate of change of velocity with time stays constant.",
+      "You see, the change of velocity with distance is not constant. It decreases as the distance of fall increases.",
+      "Near the Earth, leaving out the air, any object in free fall gains about 9.8 m/s of velocity every second.",
+      "That is why we measure the change of velocity against time. The rate of change of velocity with time is called acceleration.",
+      "In free fall and on this ramp this rate is constant. But not in every motion: in many motions the acceleration itself keeps changing.",
+      "For the exam, remember: acceleration is the change of velocity per second, not per metre."
+     ],
+     "says": [
+      "Ek ramp lo jo daayein taraf neeche jhukta hai. Hum daayein ki direction ko positive chunte hain.",
+      "Ise hum Galileo ka ramp kahenge. Ball ke upar hum uski velocity ka teer banate hain. Teer ki lambai speed hai, aur uski nok direction dikhati hai. Poore heading mein yahi ramp aur yahi teer hamare saath chalenge.",
+      "Hum ball ko rest se chhodte hain. 1 second baad uski velocity 2 m/s hai, 2 second baad 4, 3 second baad 6, aur 4 second baad 8 m/s.",
+      "In readings ko dhyan se dekho. Har second teer mein kitna bada tukda judta hai?",
+      "Har second teer mein 2 m/s ka tukda judta hai, aur har baar utna hi.",
+      "Ab dekho ki ball kitna distance ja chuki hai. Ramp par lage nishaanon se naapo, toh in palon tak woh 1 m, 4 m, 9 m aur 16 m ja chuki hoti hai. Yeh numbers formula se kaise nikalte hain, yeh aage hum dekhenge.",
+      "Ruko, pehle khud socho: pehle 1 metre mein velocity 2 m/s badhi; kya aage ke har metre mein bhi 2 m/s badhegi?",
+      "Aapne socha hoga ki haan, par 1 m se 4 m tak velocity 3 metre mein 2 m/s badhti hai. Yaani lagbhag 0.67 m/s har metre.",
+      "4 m se 9 m tak woh 5 metre mein 2 m/s badhti hai, sirf 0.4 m/s har metre. Yaad rakho, yeh har number apne stretch ka average hai.",
+      "Har metre wala badhna isliye ghatta hai kyunki ball aage tez hai. Socho, tez ball aage ka har metre kam time mein paar karti hai. Aur kam time mein velocity kam judti hai.",
+      "Yahi Galileo ne paaya, aur yahi humne abhi dekha. Free fall mein sab objects ke liye time ke saath velocity badalne ka rate constant rehta hai.",
+      "Aap dekh rahe ho, distance ke saath velocity ka badlaav constant nahi hai. Girne ka distance badhne ke saath woh ghatta jaata hai.",
+      "Zameen ke paas, hawa ka asar chhod kar, free fall mein koi bhi object har second lagbhag 9.8 m/s velocity badhata hai.",
+      "Isliye hum velocity ka badlaav time ke hisaab se naapte hain. Time ke saath velocity badalne ke rate ko hi acceleration kehte hain.",
+      "Free fall mein aur is ramp par yeh rate constant hai. Par har motion mein aisa nahi; kai motion mein acceleration khud badalta rehta hai.",
+      "Exam ke liye yaad rakho: acceleration ka matlab hai har second velocity ka badlaav, har metre ka nahi."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "why",
+      "fact",
+      "fact",
+      "fact",
+      "term",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f2",
+      "f1",
+      "f3",
+      "f16",
+      "f17",
+      "f18",
+      "f13",
+      "f14",
+      "f19",
+      "f15"
+     ],
+     "screen": "Daayein neeche jhuka ramp, naam 'Galileo ka ramp', neeche x-axis, plus daayein; ball ke upar velocity ka teer (lambai = speed, nok = direction); table: t = 0, 1, 2, 3, 4 s; v = 0, 2, 4, 6, 8 m/s; '?' phir har second teer mein +2 m/s ka tukda; ramp par nishaan aur x = 0, 1, 4, 9, 16 m; '?' aur chhoti ghadi (ruko); per metre column: 2, lagbhag 0.67, 0.4 (m/s) har metre, tag 'stretch ka average'; girti ball: har second +9.8 m/s; shabd 'acceleration = velocity ka badlaav / time'; chhota tag 'constant: free fall, yeh ramp'.",
+     "terms": [
+      {
+       "term": "acceleration",
+       "meaning": "Time ke saath velocity badalne ka rate: har second velocity kitni badli."
+      }
+     ],
+     "outside_book": "Ramp ke numbers (har second +2 m/s; nishaanon se naape 1, 4, 9, 16 m; per metre 2, 0.67, 0.4) aur per metre wale badlaav ke ghatne ka kaaran teacher ka apna worked example hai; 9.8 m/s har second bhi bahar se joda gaya.",
+     "prepares": [
+      "p013-i1",
+      "p012-i16"
+     ],
+     "answer": "Nahi. Velocity har second barabar, 2 m/s, badhti hai, par har metre mein kam-kam: pehle metre mein 2, phir lagbhag 0.67, phir 0.4 m/s har metre, kyunki tez ball aage ke metre kam time mein paar karti hai.",
+     "watch_out": "Galat idea: velocity har metre mein barabar badhti hai, ya acceleration = velocity ka badlaav har metre. Galat kyunki baad ke metre kam time mein paar hote hain; barabar badhna barabar time mein hota hai."
+    },
+    {
+     "id": "2.3-k4",
+     "kind": "explain",
+     "teaches": [
+      "p003-i13",
+      "p003-i14"
+     ],
+     "recalls": [],
+     "english": [
+      "Now let us write this rate as a formula. It will work for any stretch of time.",
+      "Choose two instants, t₁ and t₂. The time that passes between them is t₂ − t₁.",
+      "This time is called the time interval.",
+      "At t₁ the velocity is v₁, and at t₂ it is v₂. These are the instantaneous velocities at those instants, or simply the velocities.",
+      "Now the sign for change. The Greek letter Δ, delta, means change. Δv = v₂ − v₁, the final velocity minus the first velocity. And Δt = t₂ − t₁.",
+      "Think of two cars whose velocity changed by 10 m/s. One changed in 1 second, the other in 10 seconds. So is the change the same for both?",
+      "No, the change is not the same for both. The first car's velocity changed fast, the second's slowly. That is why we divide Δv by the time.",
+      "Divide the change of velocity by the time interval. What you get is called the average acceleration. It is written ā, that is, a with a line on top.",
+      "So ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt. This is equation 2.2.",
+      "In words, it is the average change of velocity in each unit of time.",
+      "Now look at our Galileo's ramp: at t₁ = 1 s the velocity is 2 m/s, and at t₂ = 3 s it is 6 m/s.",
+      "So Δv = 6 − 2 = 4 m/s, and Δt = 3 − 1 = 2 s. ā is 4 divided by 2, that is, 2 metre per second squared.",
+      "The unit comes from this very division. Divide metre per second by second, and you get metre per second per second.",
+      "It is written m s⁻² and read metre per second squared. This is the SI unit of acceleration.",
+      "2 m s⁻² simply means that every second 2 m/s is added to the velocity, just like the 2 m/s piece added to the arrow on the ramp every second.",
+      "Keep the signs when you subtract. If the velocity goes from 6 m/s to 2 m/s, Δv = 2 − 6 = −4 m/s.",
+      "Average acceleration comes from the change of velocity, with its sign. Not from the change of speed alone."
+     ],
+     "says": [
+      "Ab is rate ko ek formula mein likhte hain. Yeh formula kisi bhi samay ke tukde par kaam karega.",
+      "Do pal chuno, t₁ aur t₂. Inke beech jo samay beeta, woh t₂ − t₁ hai.",
+      "Isi samay ko time interval kehte hain.",
+      "t₁ par velocity v₁ hai, aur t₂ par v₂. Yeh un palon ki instantaneous velocities hain, ya seedhe kahein toh velocities.",
+      "Ab badlaav ka nishaan dekho. Greek letter Δ, yaani delta, ka matlab hai badlaav. Δv = v₂ − v₁, yaani aakhri velocity minus pehli velocity. Aur Δt = t₂ − t₁.",
+      "Socho, do cars ki velocity 10 m/s badli. Ek ki 1 second mein, doosri ki 10 second mein. Toh kya dono ka badlaav ek jaisa hai?",
+      "Nahi, dono ka badlaav ek jaisa nahi hai. Pehli car ki velocity tezi se badli, doosri ki dheere. Isliye Δv ko time se divide karte hain.",
+      "Velocity ke badlaav ko time interval se divide karo. Jo milta hai, use average acceleration kehte hain. Ise ā likhte hain, yaani a ke upar ek line.",
+      "Toh ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt. Yahi equation 2.2 hai.",
+      "Shabdon mein, yeh har ek unit time mein velocity ka average badlaav hai.",
+      "Ab apna Galileo ka ramp dekho: t₁ = 1 s par velocity 2 m/s hai, aur t₂ = 3 s par 6 m/s.",
+      "Toh Δv = 6 − 2 = 4 m/s, aur Δt = 3 − 1 = 2 s. ā hai 4 bata 2, yaani 2 metre per second square.",
+      "Unit isi divide se aati hai. Metre per second ko second se divide karo, toh metre per second per second milta hai.",
+      "Ise m s⁻² likhte hain aur metre per second square padhte hain. Yahi acceleration ki SI unit hai.",
+      "2 m s⁻² ka seedha matlab hai ki har second velocity mein 2 m/s judta hai, bilkul ramp ke teer mein har second jude 2 m/s ke tukde ki tarah.",
+      "Subtract karte waqt sign saath rakho. Agar velocity 6 m/s se 2 m/s ho jaaye, toh Δv = 2 − 6 = −4 m/s.",
+      "Average acceleration velocity ke badlaav se nikalta hai, sign ke saath. Sirf speed ke badlaav se nahi."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "fact",
+      "picture",
+      "fact",
+      "why",
+      "term",
+      "fact",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f131",
+      "f20",
+      "f21",
+      "f23",
+      "f24",
+      "f22",
+      "f25",
+      "f27",
+      "f26",
+      "f16",
+      "f28"
+     ],
+     "screen": "Time line par do pal t₁ aur t₂, beech mein t₂ − t₁, naam 'time interval'; har pal par velocity ka teer v₁, v₂; Δ = badlaav, Δv = v₂ − v₁, Δt = t₂ − t₁; do cars: +10 m/s, ek 1 s mein, ek 10 s mein; ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt (2.2); Galileo ka ramp: 1 s par 2 m/s, 3 s par 6 m/s; Δv = 4 m/s, Δt = 2 s, ā = 2 m s⁻²; (m/s) ÷ s = m s⁻², 'SI unit'; ramp ke teer mein har second +2 m/s; 6 m/s se 2 m/s: Δv = 2 − 6 = −4 m/s.",
+     "terms": [
+      {
+       "term": "time interval",
+       "meaning": "Do palon ke beech ka samay, t₂ − t₁."
+      },
+      {
+       "term": "average acceleration",
+       "meaning": "Kisi time interval mein velocity ka kul badlaav, us time se divide; ā = Δv/Δt."
+      },
+      {
+       "term": "Δv",
+       "meaning": "Velocity ka badlaav: aakhri velocity minus pehli velocity, sign ke saath."
+      },
+      {
+       "term": "m s⁻²",
+       "meaning": "Acceleration ki SI unit, metre per second square: har second velocity kitne m/s badli."
+      }
+     ],
+     "outside_book": "Do cars wala kaaran, ramp ka number wala example, 2 m s⁻² ka teer wala matlab aur sign ke saath subtraction teacher ne jode hain.",
+     "prepares": [
+      "p012-i15",
+      "p014-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k5",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "Recall Galileo's ramp: the ball's velocity went 2, 4, 6 m/s, growing by 2 m/s every second.",
+      "Now think of a child's pocket money. It is given every month: 100 rupees in January, 150 in February, 200 in March.",
+      "Velocity tells how many metres every second. Pocket money tells how many rupees every month.",
+      "And the pocket money grows by 50 rupees every month, just as on the ramp the velocity grows by 2 m/s every second.",
+      "That is why 'every' comes twice in both. 50 rupees per month, every month. And 2 metre per second, every second, that is, 2 m s⁻².",
+      "If the pocket money fell by 50 rupees each month, the growth would be −50 rupees per month, every month. That is like a negative acceleration."
+     ],
+     "says": [
+      "Galileo ka ramp yaad karo: ball ki velocity 2, 4, 6 m/s hoti gayi, har second 2 m/s badhti hui.",
+      "Ab ek bachche ki pocket money socho. Use har mahine paise milte hain: January mein 100 rupaye, February mein 150, March mein 200.",
+      "Velocity batati hai har second kitne metre. Pocket money batati hai har mahine kitne rupaye.",
+      "Aur pocket money har mahine 50 rupaye badhti hai, bilkul waise jaise ramp par velocity har second 2 m/s badhti hai.",
+      "Isliye dono mein 'har' do baar aata hai. 50 rupaye per mahina, har mahine. Aur 2 metre per second, har second, yaani 2 m s⁻².",
+      "Agar pocket money har mahine 50 rupaye ghatti, toh badhna hota −50 rupaye per mahina, har mahine. Yahi negative acceleration jaisa hai."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "why",
+      "picture"
+     ],
+     "uses": [
+      "f16",
+      "f125",
+      "f26"
+     ],
+     "screen": "Kone mein Galileo ka ramp, teer 2, 4, 6 m/s; teen mahino ke lifaafe: ₹100, ₹150, ₹200; do tag saath-saath: 'velocity: har second kitne metre' aur 'pocket money: har mahine kitne rupaye'; lifaafon ke beech '+₹50' aur teeron ke beech '+2 m/s'; 'per mahina, har mahine' beside 'm/s, har second = m s⁻²'; ghatti pocket money: −₹50.",
+     "terms": [],
+     "outside_book": "Pocket money ki analogy teacher ki apni hai.",
+     "prepares": [],
+     "answer": "Pocket money = velocity (har mahine kitne rupaye, jaise har second kitne metre); har mahine uska ₹50 badhna = acceleration (jaise ramp par har second 2 m/s); ghatna = negative acceleration.",
+     "watch_out": "Pocket money mahine mein ek baar jump se badhti hai, jabki velocity har pal lagataar badalti hai; pocket money ki koi direction nahi, par velocity aur acceleration ka sign direction batata hai."
+    },
+    {
+     "id": "2.3-k6",
+     "kind": "real_world",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "Car advertisements often say a car goes from 0 to 100 km per hour in 10 seconds.",
+      "Think of the car on a straight road, moving in one direction only. Then the change of its speed is the change of its velocity.",
+      "First we change the unit to m/s. Dividing km per hour by 3.6 gives m/s, so 100 km per hour is about 27.8 m/s.",
+      "So in 10 seconds the velocity grew by 27.8 m/s. So what is this car's average acceleration?",
+      "This car's average acceleration is about 2.8 m s⁻², because about 2.8 m/s is added every second.",
+      "Remember, this is only an average value. In one second the car may add more velocity, in another less.",
+      "Braking is also a change of velocity. There the velocity falls, and the acceleration is in the direction opposite to the motion."
+     ],
+     "says": [
+      "Car ke advertisement aksar kehte hain ki car 0 se 100 km per hour tak 10 second mein pahunchti hai.",
+      "Socho, car seedhi sadak par ek hi direction mein chal rahi hai. Tab uski speed ka badlaav hi uski velocity ka badlaav hai.",
+      "Pehle hum unit ko m/s mein badalte hain. km per hour ko 3.6 se divide karo toh m/s milta hai, isliye 100 km per hour lagbhag 27.8 m/s hai.",
+      "Yaani 10 second mein velocity 27.8 m/s badhi. Toh is car ka average acceleration kitna hai?",
+      "Is car ka average acceleration lagbhag 2.8 m s⁻² hai, kyunki har second lagbhag 2.8 m/s judta hai.",
+      "Yaad rakho, yeh sirf average value hai. Kisi second mein car velocity zyada badha sakti hai, kisi mein kam.",
+      "Brake lagana bhi velocity ka badlaav hai. Wahan velocity ghatti hai, aur acceleration motion ki opposite direction mein hota hai."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f124"
+     ],
+     "screen": "Car ka advertisement: '0 → 100 km/h, 10 s'; seedhi sadak, ek hi direction ka teer; 100 ÷ 3.6 ≈ 27.8 m/s; '?'; har second ≈ +2.8 m/s, ā ≈ 2.8 m s⁻²; har second ka alag tukda (kisi mein bada, kisi mein chhota); brake lagati car: velocity ka teer aage aur chhota hota, acceleration ka teer peeche ki taraf.",
+     "terms": [],
+     "outside_book": "Car ke 0 se 100 km per hour ka example aur 3.6 se divide wala conversion bahar se joda gaya.",
+     "prepares": [
+      "p012-i15"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k7",
+     "kind": "explain",
+     "teaches": [
+      "p003-i15"
+     ],
+     "recalls": [],
+     "english": [
+      "We can read the same rate from a graph too.",
+      "Come, let us make a graph. On the line going from bottom to top, that is, the vertical axis, we put the velocity with its sign. On the horizontal axis we put the time.",
+      "Such a graph is called a velocity–time graph, that is, a v–t graph.",
+      "Plot the two readings of Galileo's ramp: at time 1 s the velocity is 2 m/s, and at time 3 s it is 6 m/s. We write them (1 s, 2 m/s) and (3 s, 6 m/s): time first, then velocity.",
+      "Now join these two points with a straight line.",
+      "Recall that the slope of a line is its rise divided by its run. Rise means how much it went up, run means how far it went across.",
+      "So what is the slope of this line?",
+      "The slope of this line is 2 m s⁻². The rise is 6 − 2 = 4 m/s, and the run is 3 − 1 = 2 s. 4 m/s divided by 2 s is just Δv/Δt.",
+      "So on a v–t graph, the average acceleration is the slope of the straight line joining two points: the point (t₁, v₁) and the point (t₂, v₂).",
+      "Such a line joining two points of a graph is also called a secant.",
+      "When you want the average over an interval, take this joining line. Do not take the graph's slope at one end.",
+      "And think of this too: if the velocities at the two ends are equal, the average acceleration is zero. Yet the velocity may still have changed in between."
+     ],
+     "says": [
+      "Yahi rate hum ek graph se bhi padh sakte hain.",
+      "Chalo, hum ek graph banate hain. Neeche se upar jaane wali line, yaani vertical axis, par hum velocity rakhte hain, sign ke saath. Horizontal axis par hum time rakhte hain.",
+      "Aise graph ko velocity–time graph, yaani v–t graph, kehte hain.",
+      "Galileo ka ramp wali do readings lagao: time 1 s par velocity 2 m/s, aur time 3 s par 6 m/s. Inhe hum (1 s, 2 m/s) aur (3 s, 6 m/s) likhte hain: pehle time, phir velocity.",
+      "Ab in do points ko ek seedhi line se jodo.",
+      "Yaad karo, kisi line ka slope uska rise divided by run hota hai. Rise yaani kitna upar gayi, run yaani kitna aage chali.",
+      "Toh is line ka slope kitna hai?",
+      "Is line ka slope 2 m s⁻² hai. Rise hai 6 − 2 = 4 m/s, aur run hai 3 − 1 = 2 s. 4 m/s bata 2 s, yaani wahi Δv/Δt.",
+      "Isliye v–t graph par average acceleration do points ko jodne wali seedhi line ka slope hai: (t₁, v₁) wala point aur (t₂, v₂) wala point.",
+      "Graph ke do points ko jodne wali aisi line ko secant bhi kehte hain.",
+      "Jab aapko interval ka average chahiye, toh yahi jodne wali line lo. Kisi ek end par graph ka slope mat lo.",
+      "Aur yeh bhi socho: agar dono end ki velocities barabar hon, toh average acceleration zero hoga. Phir bhi beech mein velocity badli ho sakti hai."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "term",
+      "picture",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "term",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f30",
+      "f16",
+      "f32",
+      "f29",
+      "f31",
+      "f33"
+     ],
+     "screen": "Khaali v–t graph: vertical axis v (m/s), horizontal axis t (s); kone mein Galileo ka ramp; points (1 s, 2 m/s) aur (3 s, 6 m/s) lagte hue, tag 'pehle time, phir velocity'; unhe jodti seedhi line; rise 4 m/s (upar ka teer), run 2 s (aage ka teer); '?'; slope = 4 ÷ 2 = 2 m s⁻² = Δv/Δt; points ke naam (t₁, v₁), (t₂, v₂); naam 'secant'; ek aur graph jo upar jaakar dono end par barabar height par, secant flat: ā = 0.",
+     "terms": [
+      {
+       "term": "velocity–time graph",
+       "meaning": "Vertical axis par signed velocity aur horizontal axis par time wala graph, v–t graph."
+      },
+      {
+       "term": "secant",
+       "meaning": "Graph ke do points ko jodne wali seedhi line."
+      }
+     ],
+     "outside_book": "Slope ka rise ÷ run, 'secant' naam aur barabar end velocities par bhi beech ka badlaav teacher ne jode hain.",
+     "prepares": [
+      "p014-i17",
+      "p014-i18"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k8",
+     "kind": "explain",
+     "teaches": [
+      "p004-i1",
+      "p004-i2"
+     ],
+     "recalls": [],
+     "english": [
+      "An average over a whole trip leaves one thing out. It does not tell how fast the velocity is changing at one chosen instant.",
+      "Think of a driver who presses the accelerator harder and harder. That car's acceleration keeps changing.",
+      "We met the same problem with velocity. There we made the time interval around the instant smaller and smaller.",
+      "Here too we will do the same, and find how fast the velocity is changing at one instant.",
+      "Instant means one moment. So the acceleration of one instant is called instantaneous acceleration. It is defined just like instantaneous velocity.",
+      "Take a car whose velocity is v = t², where v is in m/s and t is in seconds. Now look at the instant t = 2 s.",
+      "From 2 s to 3 s the velocity goes from 4 to 9 m/s. So Δv/Δt is 5 m s⁻².",
+      "From 2 s to 2.1 s it goes from 4 to 4.41 m/s. The ratio is 0.41 divided by 0.1, that is, 4.1 m s⁻².",
+      "From 2 s to 2.01 s the ratio comes out 4.01 m s⁻². See, Δt kept getting smaller, and the ratio went 5, 4.1, 4.01. So which value is this ratio heading to?",
+      "This ratio is heading to 4 m s⁻². The smaller Δt, the closer the ratio is to 4.",
+      "The value the ratio closes in on is written with 'lim', that is, limit. a = lim (Δt → 0) Δv/Δt = dv/dt. This is equation 2.3.",
+      "Here a is the instantaneous acceleration, v the velocity, t the time, and Δv the change of velocity in the time Δt.",
+      "dv/dt is called the derivative of velocity with respect to time. That is, the rate of change of velocity at one instant.",
+      "We do not put Δt equal to zero and divide. Zero divided by zero has no meaning. We only see which value the ratio is heading to.",
+      "When v(t) is given, calculus does this in one step. Ahead you will learn that the dv/dt of t² is 2t, which is 4 m s⁻² at t = 2 s."
+     ],
+     "says": [
+      "Poore trip ka average ek baat nahi batata. Kisi ek chune hue pal par velocity kitni tezi se badal rahi hai, yeh usse pata nahi chalta.",
+      "Ek driver ko socho jo accelerator ko dheere-dheere zyada dabata jaata hai. Us car ka acceleration badalta rehta hai.",
+      "Yahi mushkil velocity mein bhi aayi thi. Wahan humne us pal ke aas-paas time interval ko chhota, aur chhota kiya tha.",
+      "Yahan bhi hum wahi karenge, aur nikaalenge ki ek pal par velocity kitni tezi se badal rahi hai.",
+      "Instant yaani ek pal. Isliye ek pal ke acceleration ko instantaneous acceleration kehte hain. Yeh bilkul instantaneous velocity ki tarah define hota hai.",
+      "Ek car lo jiski velocity v = t² hai, jahan v m/s mein aur t second mein hai. Ab t = 2 s wala pal dekho.",
+      "2 s se 3 s tak velocity 4 se 9 m/s hoti hai. Toh Δv/Δt 5 m s⁻² hai.",
+      "2 s se 2.1 s tak woh 4 se 4.41 m/s hoti hai. Ratio hai 0.41 bata 0.1, yaani 4.1 m s⁻².",
+      "2 s se 2.01 s tak ratio 4.01 m s⁻² aata hai. Dekho, Δt chhota hota gaya, aur ratio 5, 4.1, 4.01 hota gaya. Toh yeh ratio kis value ki taraf ja raha hai?",
+      "Yeh ratio 4 m s⁻² ki taraf ja raha hai. Δt jitna chhota, ratio 4 ke utna paas.",
+      "Ratio jis value ke paas pahunchta hai, use 'lim', yaani limit, se likhte hain. a = lim (Δt → 0) Δv/Δt = dv/dt. Yahi equation 2.3 hai.",
+      "Yahan a instantaneous acceleration hai, v velocity, t time, aur Δv time Δt mein velocity ka badlaav.",
+      "dv/dt ko time ke saath velocity ka derivative kehte hain. Yaani ek pal par velocity badalne ka rate.",
+      "Hum Δt ko zero rakh kar divide nahi karte. Zero bata zero ka koi matlab nahi hai. Hum bas dekhte hain ki ratio kis value ki taraf ja raha hai.",
+      "Jab v(t) diya ho, toh calculus yeh kaam ek kadam mein karta hai. Aage aap seekhoge ki t² ka dv/dt 2t hota hai, jo t = 2 s par 4 m s⁻² hai."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "known",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "term",
+      "why",
+      "link"
+     ],
+     "uses": [
+      "f34",
+      "f4",
+      "f126",
+      "f35",
+      "f38",
+      "f36",
+      "f37",
+      "f39"
+     ],
+     "screen": "Accelerator par dheere-dheere zyada dabta pair, car ka velocity teer alag-alag tezi se badhta; 'instant = ek pal'; formula v = t² (v m/s, t s); table: Δt = 1 s → ratio 5; Δt = 0.1 s → 4.1; Δt = 0.01 s → 4.01 m s⁻²; '?' phir teer '→ 4'; a = lim (Δt → 0) Δv/Δt = dv/dt (2.3); symbols ke tag: a, v, t, Δv; '0 ÷ 0' par kata nishaan; dv/dt of t² = 2t → 4 m s⁻².",
+     "terms": [
+      {
+       "term": "Instantaneous acceleration",
+       "meaning": "Instant yaani ek pal: ek pal par velocity kitni tezi se badal rahi hai."
+      },
+      {
+       "term": "dv/dt",
+       "meaning": "Time ke saath velocity ka derivative: ek pal par velocity badalne ka rate."
+      },
+      {
+       "term": "limit",
+       "meaning": "Δt ko chhota karte jaane par ratio jis value ke paas pahunchta hai."
+      }
+     ],
+     "outside_book": "v = t² wala number ka example, 0/0 ka kaaran aur t² ka dv/dt = 2t teacher ne jode hain.",
+     "prepares": [
+      "p012-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k9",
+     "kind": "explain",
+     "teaches": [
+      "p004-i3"
+     ],
+     "recalls": [],
+     "english": [
+      "Recall what we just saw: a = dv/dt, the value Δv/Δt closes in on as Δt gets smaller. This is equation 2.3.",
+      "Now see the same thing on this car's v–t graph.",
+      "We join the points at 2 s and 3 s; this line has a slope of 5 m s⁻².",
+      "Now slide the 3 s point towards 2 s: first to 2.1 s, then to 2.01 s. You will see the slope become 4.1, then 4.01.",
+      "In the end, when this point sits right beside 2 s, what does the line become?",
+      "In the end the line closes in on one particular line. This line is called the tangent at the point of 2 s.",
+      "On this smooth curve the tangent seems to just touch the curve at 2 s. But remember, the true meaning of the tangent is this closing-in joining line.",
+      "So the acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+      "Here the slope of the tangent at 2 s is 4 m s⁻², the same value we got from dv/dt.",
+      "Keep the two readings of a v–t graph apart. Its height is the velocity, and its slope is the acceleration.",
+      "A tangent going up to the right means positive acceleration. One going down means negative, and a flat tangent means zero acceleration at that instant."
+     ],
+     "says": [
+      "Yaad karo, abhi humne dekha: a = dv/dt, yaani Δt chhota karte jaane par Δv/Δt jis value ke paas pahunchta hai. Yahi equation 2.3 hai.",
+      "Ab yahi baat is car ke v–t graph par dekho.",
+      "Hum 2 s aur 3 s wale points ko jodte hain; is line ka slope 5 m s⁻² hai.",
+      "Ab 3 s wale point ko 2 s ki taraf khiskao: pehle 2.1 s par, phir 2.01 s par. Aap dekhoge ki slope 4.1, phir 4.01 ho jaata hai.",
+      "Aakhir mein, jab yeh point 2 s ke bilkul paas ho, toh line kya banti hai?",
+      "Aakhir mein line ek khaas line ke paas pahunch jaati hai. Isi line ko 2 s wale point ka tangent kehte hain.",
+      "Is chikne curve par tangent 2 s par curve ko bas chhoo kar nikalta dikhta hai. Par yaad rakho, tangent ki asli pehchaan yahi paas aati jodne wali line hai.",
+      "Isliye kisi pal ka acceleration us pal par v–t curve ke tangent ka slope hai.",
+      "Yahan 2 s par tangent ka slope 4 m s⁻² hai, wahi value jo humein dv/dt se mili.",
+      "Aap v–t graph ki do readings alag rakho. Uski height velocity hai, aur uska slope acceleration.",
+      "Daayein upar jaata tangent yaani positive acceleration. Neeche jaata tangent negative, aur flat tangent us pal zero acceleration."
+     ],
+     "roles": [
+      "known",
+      "link",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f127",
+      "f38",
+      "f41",
+      "f40",
+      "f42"
+     ],
+     "screen": "Chhota card a = dv/dt (2.3); v = t² ka v–t curve; 2 s aur 3 s ke points ko jodti line, tag slope 5; 3 s wala point 2.1 s, phir 2.01 s par khisakta, slope 4.1, 4.01; '?'; jodti line ek line ke paas pahunchti, naam 'tangent', slope 4 m s⁻²; do tag: 'height = velocity', 'slope = acceleration'; teen chhote tangent: upar (a > 0), neeche (a < 0), flat (a = 0).",
+     "terms": [
+      {
+       "term": "tangent",
+       "meaning": "Doosra point paas laate jaao toh jodne wali line jis line ke paas pahunchti hai; chikne curve par woh us point ko bas chhooti dikhti hai."
+      }
+     ],
+     "outside_book": "",
+     "prepares": [
+      "p014-i17",
+      "p014-i18",
+      "p014-i19",
+      "p014-i20",
+      "p014-i21",
+      "p014-i22",
+      "p014-i26",
+      "p014-i27"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k10",
+     "kind": "explain",
+     "teaches": [
+      "p004-i4"
+     ],
+     "recalls": [],
+     "english": [
+      "Now we give names to the two things of velocity that we saw at the start.",
+      "How fast the ball is, that is told by the size of its velocity.",
+      "This size is called magnitude. The magnitude of velocity is the speed.",
+      "And which way the ball is going is called its direction.",
+      "Recall Galileo's ramp: the arrow's length is the magnitude, and its tip is the direction.",
+      "So you see, velocity changes when the arrow gets longer or shorter, or points another way, or both happen.",
+      "Therefore acceleration can come from a change of speed, a change of direction, or a change of both.",
+      "Now think, a car is taking a turn at a steady speed. Is it accelerating?",
+      "Yes, it is accelerating, because its direction is changing.",
+      "In this chapter the motion is along a straight line. So here the direction can change only by reversing.",
+      "Like velocity, acceleration can be positive, negative or zero.",
+      "Its sign only tells whether it points along the positive direction we chose, or opposite to it.",
+      "Our ramp is straight and smooth, and the resistance of air and rolling is very small. On such a ramp the ball's acceleration stays down the ramp, whether the ball is going up or coming down.",
+      "If the acceleration stays zero over a time interval, the velocity does not change in that whole time: the same speed, the same direction.",
+      "But if a = 0 only at one instant, the velocity is just not changing at that instant. Before and after it, it can change.",
+      "Whether negative acceleration always means slowing down, we will see in the graphs ahead."
+     ],
+     "says": [
+      "Ab hum velocity ki un do baaton ko naam dete hain jo humne shuru mein dekhi thin.",
+      "Ball kitni tez hai, yeh velocity ka size batata hai.",
+      "Is size ko magnitude kehte hain. Velocity ki magnitude hi speed hai.",
+      "Aur ball kis taraf ja rahi hai, ise uski direction kehte hain.",
+      "Galileo ka ramp yaad karo: teer ki lambai magnitude hai, aur uski nok direction.",
+      "Toh aap dekhte ho, velocity tab badalti hai jab teer lamba ya chhota ho, ya doosri taraf point kare, ya dono ho.",
+      "Isliye acceleration speed ke badalne se, direction ke badalne se, ya dono ke badalne se ho sakta hai.",
+      "Ab socho, ek car barabar speed se turn le rahi hai. Kya woh accelerate kar rahi hai?",
+      "Haan, woh accelerate kar rahi hai, kyunki uski direction badal rahi hai.",
+      "Is chapter mein motion seedhi line par hai. Isliye yahan direction sirf reverse hokar hi badal sakti hai.",
+      "Velocity ki tarah acceleration bhi positive, negative ya zero ho sakta hai.",
+      "Uska sign sirf yeh batata hai ki woh hamari chuni hui positive direction mein point karta hai ya uski opposite.",
+      "Hamara ramp seedha aur chikna hai, aur hawa aur rolling ki rukawat bahut kam hai. Aise ramp par ball ka acceleration ramp ke neeche ki taraf hi rehta hai, ball upar ja rahi ho ya neeche aa rahi ho.",
+      "Agar kisi time interval mein acceleration zero rahe, toh us poore samay velocity nahi badalti: wahi speed, wahi direction.",
+      "Par sirf ek pal a = 0 ho, toh bas us pal velocity badal nahi rahi hoti. Uske aage-peeche woh badal sakti hai.",
+      "Negative acceleration ka matlab hamesha dheema hona hai ya nahi, yeh hum aage ke graphs mein dekhenge."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "term",
+      "term",
+      "picture",
+      "plain",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "why",
+      "picture",
+      "fact",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f43",
+      "f44",
+      "f3",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f12",
+      "f49"
+     ],
+     "screen": "Velocity ka teer: tag 'lambai = magnitude (speed)', 'nok = direction'; Galileo ka ramp par teer lamba, phir chhota, phir opposite taraf; barabar speed se turn leti car, upar se, '?' phir teer ki direction badalti; seedhi line par sirf reverse hota teer; seedha chikna ramp: ball upar jaati aur neeche aati, dono mein acceleration ka teer ramp ke neeche; do chhote graph: poore interval mein a = 0 (velocity flat) aur sirf ek pal a = 0; card: 'negative a = dheema?' aage ke liye.",
+     "terms": [
+      {
+       "term": "magnitude",
+       "meaning": "Size, kitna bada; velocity ki magnitude speed hai."
+      },
+      {
+       "term": "direction",
+       "meaning": "Kis taraf chal rahe hain."
+      }
+     ],
+     "outside_book": "Turn leti car, seedhe chikne ramp ki shart, aur ek pal ke a = 0 aur poore interval ke a = 0 ka farq teacher ne jode hain; is chapter mein calculation seedhi line ki hi hai.",
+     "prepares": [
+      "p012-i17",
+      "p012-i16"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k11",
+     "kind": "figure",
+     "teaches": [
+      "p004-i5",
+      "p004-i8"
+     ],
+     "recalls": [],
+     "english": [
+      "First let us see how acceleration shows on a position-time graph.",
+      "A graph that shows where the object is at each time is called a position-time graph, that is, an x–t graph.",
+      "Let us walk through this figure part by part. It has three panels, (a), (b), (c), that is, three cases: positive, negative and zero acceleration.",
+      "In each panel the vertical axis is x, the position, in metres. The horizontal axis is t, the time, in seconds, growing to the right. 0 marks the origin.",
+      "Recall that the slope of an x–t graph at an instant is the velocity at that instant.",
+      "So to see acceleration, see how this slope changes from left to right.",
+      "One more thing to see is which way the curve opens. This is called concavity: a bowl opens upward, an umbrella opens downward.",
+      "Panel (a) is marked Positive a. The curve goes down to a lowest point and then goes up, just like a bowl.",
+      "Its slope is negative first, zero at the lowest point, then positive. So the velocity keeps growing, and a is positive.",
+      "When the slope of a graph keeps growing with time, we say the graph curves upward.",
+      "Think of Galileo's ramp sloping down to the right. Send the ball up to the left: it moves left, slows, stops for an instant, and comes back right. That is panel (a).",
+      "So at the lowest point of (a) the velocity is zero. Is the acceleration zero there too?",
+      "No, at the lowest point of (a) the acceleration is not zero. The slope is still growing there, from negative to positive, so a is positive.",
+      "Panel (b) is marked Negative a. The curve goes up to a highest point and then comes down, like an umbrella.",
+      "Its slope goes from positive to zero to negative. The velocity keeps falling, so a is negative, and the graph curves downward. At its highest point too the velocity is zero, but a is not.",
+      "Panel (c) is marked a = 0. It is a straight line going up, whose slope is the same everywhere. So the velocity is constant, like a ball moving right at a steady velocity on a flat floor.",
+      "We often think that a graph going up on the page means positive acceleration, but it is not so. (b) goes up with negative a, and (c) goes up with zero a.",
+      "One more thing: this curve is not the ball's path. The ball moves only along a straight line; the curve only shows its position against time.",
+      "At one instant an object is at only one position. So on an x–t graph there is only one value of x for each t."
+     ],
+     "says": [
+      "Pehle dekhte hain ki acceleration position-time graph par kaise dikhta hai.",
+      "Time ke saath object kahan hai, yeh dikhane wale graph ko position-time graph, yaani x–t graph, kehte hain.",
+      "Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain. Iske teen panels hain, (a), (b), (c), yaani teen cases: positive, negative aur zero acceleration.",
+      "Har panel mein vertical axis x hai, yaani position, metre mein. Horizontal axis t hai, yaani time, second mein, jo daayein badhta hai. 0 origin ko dikhata hai.",
+      "Yaad karo, x–t graph ka kisi pal par slope us pal ki velocity hai.",
+      "Isliye acceleration dekhne ke liye dekho ki yeh slope baayein se daayein kaise badalta hai.",
+      "Ek aur baat dekhni hai: curve kis taraf khula hai. Isi ko concavity kehte hain: katori upar ki taraf khuli hoti hai, chhatri neeche ki taraf.",
+      "Panel (a) par Positive a likha hai. Curve neeche jaakar ek lowest point tak pahunchta hai, phir upar jaata hai, bilkul katori jaisa.",
+      "Iska slope pehle negative hai, lowest point par zero, phir positive. Yaani velocity badhti jaati hai, isliye a positive hai.",
+      "Jab graph ka slope time ke saath badhta jaaye, toh kehte hain ki graph curves upward.",
+      "Galileo ka ramp socho, jo daayein neeche jhukta hai. Ball ko baayein upar bhejo: woh baayein chalti hai, dheemi hoti hai, ek pal rukti hai, aur daayein laut aati hai. Yahi panel (a) hai.",
+      "Toh (a) ke lowest point par velocity zero hai. Kya wahan acceleration bhi zero hai?",
+      "Nahi, (a) ke lowest point par acceleration zero nahi hai. Slope wahan bhi badh raha hai, negative se positive ki taraf, isliye a positive hi hai.",
+      "Panel (b) par Negative a likha hai. Curve upar jaakar ek highest point tak pahunchta hai, phir neeche aata hai, chhatri jaisa.",
+      "Iska slope positive se zero, phir negative hota hai. Velocity ghatti jaati hai, isliye a negative hai, aur graph curves downward. Iske highest point par bhi velocity zero hai, par a zero nahi.",
+      "Panel (c) par a = 0 likha hai. Yeh upar jaati seedhi line hai, jiska slope har jagah ek hai. Isliye velocity constant hai, jaise flat floor par daayein barabar velocity se chalti ball.",
+      "Aksar hum sochte hain ki page par upar jaata graph positive acceleration hai, par aisa nahi hai. (b) negative a ke saath upar jaata hai, aur (c) zero a ke saath.",
+      "Ek aur baat: yeh curve ball ka raasta nahi hai. Ball seedhi line par hi chalti hai; curve bas time ke saath uski position dikhata hai.",
+      "Ek pal par object ek hi position par hota hai. Isliye x–t graph par har t ke liye x ki ek hi value hoti hai."
+     ],
+     "roles": [
+      "link",
+      "term",
+      "link",
+      "fact",
+      "known",
+      "why",
+      "term",
+      "fact",
+      "why",
+      "term",
+      "picture",
+      "ask",
+      "answer",
+      "fact",
+      "why",
+      "fact",
+      "galat",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f50",
+      "f58",
+      "f132",
+      "f52",
+      "f53",
+      "f54",
+      "f51",
+      "f129",
+      "f55",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f56",
+      "f57",
+      "f63",
+      "f64"
+     ],
+     "screen": "BIE ka apna figure, teen panels (a), (b), (c) ek-ek karke; har panel mein axes x (m) upar aur t (s) daayein, origin 0; chhoti katori (upar khuli) aur chhatri (neeche khuli), tag 'concavity'; (a) katori jaisa curve, chhote tangent negative → flat → positive, tag 'Positive a'; inset: daayein neeche jhuka Galileo ka ramp, ball baayein upar jaakar lautti; lowest point par '?' phir 'v = 0, a > 0'; (b) chhatri jaisa curve, tangent positive → flat → negative, tag 'Negative a', highest point par 'v = 0, a < 0'; (c) upar jaati seedhi line, tag 'a = 0', inset flat floor par chalti ball; galat idea ka card 'upar jaata graph = positive a?' kata hua; curve ke saath seedhi line par chalti ball; vertical dashed line curve ko ek hi point par kaatti.",
+     "terms": [
+      {
+       "term": "Position-time graph",
+       "meaning": "Time ke saath object kahan hai, yeh dikhane wala graph, x–t graph."
+      },
+      {
+       "term": "concavity",
+       "meaning": "Curve kis taraf khula hai: katori jaisa upar, chhatri jaisa neeche."
+      },
+      {
+       "term": "curves upward",
+       "meaning": "Time badhne ke saath graph ka slope badhta jaaye; shape katori jaisi."
+      }
+     ],
+     "outside_book": "Katori aur chhatri ki tasveer, ramp aur flat floor wali ball, curve ka raasta na hona aur ek t par ek hi x teacher ne jode hain.",
+     "prepares": [
+      "p012-i16",
+      "p012-i17",
+      "p013-i18",
+      "p013-i4",
+      "p013-i5",
+      "p013-i6",
+      "p013-i19",
+      "p013-i20",
+      "p013-i21",
+      "p013-i22",
+      "p013-i23",
+      "p014-i11",
+      "p014-i12",
+      "p014-i14",
+      "p014-i15",
+      "p014-i24",
+      "p014-i25"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k12",
+     "kind": "explain",
+     "teaches": [
+      "p004-i6",
+      "p004-i7"
+     ],
+     "recalls": [],
+     "english": [
+      "Acceleration can itself change with time, as for the car whose accelerator is being pressed.",
+      "But in this chapter we study only motion with constant acceleration.",
+      "Think of an acceleration whose value does not change with time, and whose direction does not change either. This is called constant acceleration.",
+      "Galileo's ramp is an example of it: there the same piece is added to the arrow every second.",
+      "Then the velocity changes by the same amount in every equal time. So the average over any interval is that same constant value.",
+      "Now the velocity at t = 0 is called v₀, read v-naught. The velocity at a later time t is v.",
+      "So ā = (v − v₀)/(t − 0). And since ā is the same constant a, a = (v − v₀)/t.",
+      "Recall: multiply both sides of an equation by the same number, and the equality still holds. Add the same thing to both sides, and it still holds.",
+      "Multiply both sides by t: at = v − v₀. Now add v₀ to both sides: v = v₀ + at. This is equation 2.4.",
+      "In words: a changes the velocity by a every second. So in t seconds the change is at, and it is added to v₀.",
+      "On the ramp sloping down to the right, a ball moving right at 2 m/s has a = +2 m s⁻². After 3 s, v = 2 + 2 × 3 = 8 m/s.",
+      "Now take a ramp rising to the right. Send the ball right at 6 m/s; here a = −2 m s⁻².",
+      "So what will the ball's velocity be after 4 s?",
+      "After 4 s the ball's velocity will be −2 m/s, because v = 6 − 2 × 4 = −2 m/s.",
+      "This minus sign tells that the ball is now moving left at 2 m/s. In this equation v is velocity, not speed.",
+      "On a v–t graph, v = v₀ + at is a straight line. Its height at t = 0 is v₀, and its slope is a."
+     ],
+     "says": [
+      "Acceleration khud bhi time ke saath badal sakta hai, jaise dabte accelerator wali car ka.",
+      "Par is chapter mein hum sirf constant acceleration wali motion padhenge.",
+      "Socho, acceleration ki value time ke saath na badle, aur uski direction bhi na badle. Ise constant acceleration kehte hain.",
+      "Galileo ka ramp iska namoona hai: wahan har second teer mein barabar tukda judta hai.",
+      "Tab har barabar time mein velocity utni hi badalti hai. Isliye kisi bhi interval ka average wahi constant value hota hai.",
+      "Ab t = 0 par velocity ko v₀ kehte hain, jise v-naught padhte hain. Baad ke time t par velocity v hai.",
+      "Toh ā = (v − v₀)/(t − 0). Aur kyunki ā wahi constant a hai, a = (v − v₀)/t.",
+      "Yaad karo, equation ke dono taraf ko ek hi number se guna karo, toh barabari bani rehti hai. Dono taraf ek hi cheez jodo, tab bhi.",
+      "Dono taraf t se guna karo: at = v − v₀. Ab dono taraf v₀ jodo: v = v₀ + at. Yahi equation 2.4 hai.",
+      "Shabdon mein: a har second velocity ko a jitna badalta hai. Toh t second mein badlaav at hai, jo v₀ mein judta hai.",
+      "Daayein neeche jhuke ramp par daayein 2 m/s se chalti ball ka a = +2 m s⁻² hai. 3 s baad v = 2 + 2 × 3 = 8 m/s.",
+      "Ab daayein upar uthta ramp lo. Ball ko daayein 6 m/s se bhejo; yahan a = −2 m s⁻² hai.",
+      "Toh 4 s baad ball ki velocity kya hogi?",
+      "4 s baad ball ki velocity −2 m/s hogi, kyunki v = 6 − 2 × 4 = −2 m/s.",
+      "Yeh minus sign batata hai ki ball ab baayein 2 m/s se chal rahi hai. Is equation mein v velocity hai, speed nahi.",
+      "v–t graph par v = v₀ + at ek seedhi line hai. Iski t = 0 par height v₀ hai, aur slope a."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "picture",
+      "why",
+      "term",
+      "fact",
+      "known",
+      "fact",
+      "why",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f128",
+      "f70",
+      "f71"
+     ],
+     "screen": "Accelerator wali car ka badalta a (chhota tag); card 'is chapter: sirf constant acceleration'; Galileo ka ramp, har second teer mein barabar tukda; v₀ (t = 0) aur v (t) ke teer; ā = (v − v₀)/(t − 0) → a = (v − v₀)/t; dono taraf × t: at = v − v₀; dono taraf + v₀: v = v₀ + at (2.4); do ramp: daayein neeche jhuka (2 + 2 × 3 = 8 m/s) aur daayein upar uthta (v₀ = 6 m/s, a = −2 m s⁻²); '?' phir 6 − 2 × 4 = −2 m/s, teer baayein; v–t par seedhi line, t = 0 par height v₀, slope a.",
+     "terms": [
+      {
+       "term": "constant acceleration",
+       "meaning": "Time ke saath acceleration ki value aur direction na badalna."
+      },
+      {
+       "term": "v₀",
+       "meaning": "Shuru mein, t = 0 par, velocity (v-naught)."
+      }
+     ],
+     "outside_book": "Equation ko dono taraf guna karke aur jodkar badalne ki yaad, aur dono ramp ke number wale examples teacher ne jode hain.",
+     "prepares": [
+      "p012-i15",
+      "p012-i16"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k13",
+     "kind": "figure",
+     "teaches": [
+      "p004-i13",
+      "p004-i19"
+     ],
+     "recalls": [],
+     "english": [
+      "Let us see how the v–t graph looks for some simple cases of constant acceleration.",
+      "This figure has four panels, (a), (b), (c), (d). We will read these too, one part at a time.",
+      "In each panel the vertical axis is the velocity and the horizontal axis is the time. 0 marks the origin.",
+      "The time axis is itself the line of zero velocity. Above it the velocity is positive, and below it negative.",
+      "v₀ marks a positive starting velocity at t = 0, in panels (a), (b) and (d).",
+      "In (a) and (b), v marks the positive final velocity, and t the final time.",
+      "The dashed lines are only guides. They show where the final point is: its velocity on one side, its time below.",
+      "In (c), −v₀ is below the origin, at t = 0. Here v₀ is only the size, and the starting velocity is −v₀.",
+      "So in v = v₀ + at, write this −v₀ for the starting velocity. The sign goes in only once. At time t, −v is the final velocity.",
+      "In (d), the line cuts the time axis at t₁, where the velocity is zero. Then at the later time t₂ it ends at −v.",
+      "Each line is straight, so each shows a constant acceleration. (a) goes up, so its a is positive. (b), (c), (d) go down, so theirs is negative.",
+      "To read each panel, ask two things. Is the line above or below the axis: this gives the direction. And which way is its slope: this gives the acceleration.",
+      "With each panel we will also see Galileo's ramp, keeping right as positive."
+     ],
+     "says": [
+      "Chalo dekhte hain ki constant acceleration ke kuch simple cases mein v–t graph kaisa dikhta hai.",
+      "Is figure mein chaar panels hain, (a), (b), (c), (d). Inhe bhi ek-ek hissa karke padhenge.",
+      "Har panel mein vertical axis velocity hai aur horizontal axis time. 0 origin ko dikhata hai.",
+      "Time axis khud zero velocity ki line hai. Uske upar velocity positive hai, aur neeche negative.",
+      "v₀ t = 0 par positive shuru ki velocity dikhata hai, panels (a), (b) aur (d) mein.",
+      "(a) aur (b) mein v positive aakhri velocity dikhata hai, aur t aakhri time.",
+      "Dashed lines sirf guide hain. Yeh dikhati hain ki aakhri point kahan hai: ek taraf uski velocity, neeche uska time.",
+      "(c) mein −v₀ origin ke neeche hai, t = 0 par. Yahan v₀ sirf size hai, aur shuru ki velocity −v₀ hai.",
+      "Isliye v = v₀ + at mein shuru ki velocity ke liye yahi −v₀ likho. Sign sirf ek baar lagta hai. Time t par −v aakhri velocity hai.",
+      "(d) mein line time axis ko t₁ par kaatti hai, jahan velocity zero hai. Phir baad ke time t₂ par woh −v par khatam hoti hai.",
+      "Har line seedhi hai, isliye har ek constant acceleration dikhati hai. (a) upar jaati hai, toh uska a positive hai. (b), (c), (d) neeche jaati hain, toh unka negative.",
+      "Har panel padhne ke liye do baatein poochho. Line axis ke upar hai ya neeche: yeh direction batata hai. Aur slope kis taraf hai: yeh acceleration batata hai.",
+      "Har panel ke saath hum Galileo ka ramp bhi dekhenge, daayein ko positive rakh kar."
+     ],
+     "roles": [
+      "link",
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "picture"
+     ],
+     "uses": [
+      "f72",
+      "f73",
+      "f74",
+      "f75",
+      "f76",
+      "f77",
+      "f78",
+      "f79",
+      "f80",
+      "f81",
+      "f82",
+      "f83",
+      "f84",
+      "f2"
+     ],
+     "screen": "BIE ka apna figure: chaar panels (a), (b), (c), (d); har panel mein axes v (upar) aur t (daayein), origin 0; time axis par tag 'v = 0', upar '+', neeche '−'; labels ek-ek karke jab bole jaayein: v₀, v, t, dashed guide lines, (c) mein −v₀ aur −v, tag 'v₀ = size, shuru ki velocity = −v₀', (d) mein t₁ (line axis kaatti) aur t₂ par −v; har line ke slope par chhota teer (a upar, b-d neeche); do sawaal ka card: 'line upar ya neeche? → direction', 'slope kis taraf? → acceleration'; kone mein Galileo ka ramp, plus daayein.",
+     "terms": [],
+     "outside_book": "Do sawaal se har panel padhne ka tareeka aur panel (c) ke −v₀ ko formula mein ek hi baar sign ke saath rakhna teacher ne joda hai.",
+     "prepares": [
+      "p014-i1",
+      "p014-i3"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k14",
+     "kind": "explain",
+     "teaches": [
+      "p004-i14",
+      "p004-i15"
+     ],
+     "recalls": [],
+     "english": [
+      "First we look at panel (a). Here the object moves in the positive direction, and the acceleration is positive too.",
+      "The line is above the axis, so the velocity is positive. And the line goes up, so the velocity grows.",
+      "So is the speed in (a) growing too?",
+      "Yes, the speed in (a) is growing too, because a positive velocity is growing further.",
+      "Take Galileo's ramp sloping down to the right. A ball moving right at 2 m/s reaches 6 m/s after 2 s, and its arrow keeps getting longer.",
+      "Now we come to panel (b). The object is still in the positive direction, but the acceleration is negative.",
+      "Look, the line is still above the axis, but it goes down.",
+      "So is the object in (b) moving in the negative direction?",
+      "No, in (b) the object is not moving in the negative direction. The line is above the axis, so the velocity is positive; only the speed is falling.",
+      "Now the ramp rises to the right. A ball sent right at 6 m/s is down to 2 m/s after 2 s, and its arrow keeps getting shorter.",
+      "A decrease of speed is called retardation. Here the negative acceleration is a retardation.",
+      "Note the word 'here'. A line going down does not by itself mean motion in the negative direction. And negative acceleration does not always mean slowing down; you will see this in (c)."
+     ],
+     "says": [
+      "Pehle hum panel (a) dekhte hain. Yahan object positive direction mein chal raha hai, aur acceleration bhi positive hai.",
+      "Line axis ke upar hai, toh velocity positive hai. Aur line upar jaati hai, toh velocity badhti hai.",
+      "Toh kya (a) mein speed bhi badh rahi hai?",
+      "Haan, (a) mein speed bhi badh rahi hai, kyunki positive velocity aur badh rahi hai.",
+      "Galileo ka ramp lo, jo daayein neeche jhukta hai. Daayein 2 m/s se chalti ball 2 s baad 6 m/s par pahunchti hai, aur uska teer lamba hota jaata hai.",
+      "Ab hum panel (b) par aate hain. Object ab bhi positive direction mein hai, par acceleration negative hai.",
+      "Dekho, line ab bhi axis ke upar hai, par neeche jaati hai.",
+      "Toh kya (b) mein object negative direction mein chal raha hai?",
+      "Nahi, (b) mein object negative direction mein nahi chal raha. Line axis ke upar hai, isliye velocity positive hai; bas speed ghat rahi hai.",
+      "Ab ramp daayein upar uthta hai. Daayein 6 m/s se bheji ball 2 s baad 2 m/s rah jaati hai, aur uska teer chhota hota jaata hai.",
+      "Speed ke ghatne ko retardation kehte hain. Yahan negative acceleration retardation hai.",
+      "'Yahan' shabd par dhyan do. Neeche jaati line apne-aap negative direction ki motion nahi hai. Aur negative acceleration ka matlab hamesha dheema hona nahi hai; yeh aap (c) mein dekhoge."
+     ],
+     "roles": [
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f85",
+      "f86",
+      "f87",
+      "f88",
+      "f89"
+     ],
+     "screen": "Panel (a) bada: line axis ke upar, upar jaati; '?' phir tag 'speed badhti'; saath mein daayein neeche jhuka Galileo ka ramp, ball daayein, teer 2 se 6 m/s tak lamba; panel (b) bada: line axis ke upar, neeche jaati; '?'; tag 'v > 0'; daayein upar uthta ramp, ball daayein, teer 6 se 2 m/s tak chhota; shabd 'retardation'; tag 'yahan' par gol nishaan.",
+     "terms": [
+      {
+       "term": "retardation",
+       "meaning": "Speed ka ghatna; (b) mein negative acceleration retardation hai, par har case mein nahi."
+      }
+     ],
+     "outside_book": "Dono panels ke ramp wale number teacher ne jode hain.",
+     "prepares": [
+      "p012-i15",
+      "p012-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k15",
+     "kind": "explain",
+     "teaches": [
+      "p004-i16"
+     ],
+     "recalls": [],
+     "english": [
+      "Now look at panel (c). Here both signs are negative: the object moves in the negative direction, and the acceleration is negative too.",
+      "The line is below the axis, so the velocity is negative. And it goes further down, from −v₀ to −v.",
+      "We often think that a velocity going down means an object slowing down. But here it is not so.",
+      "Take Galileo's ramp again, rising to the right. The ball is already rolling left at 2 m/s. So its velocity is −2 m/s, that is, −v₀ = −2 m/s, and a = −2 m s⁻².",
+      "After 2 s its velocity is −2 + (−2) × 2 = −6 m/s.",
+      "So in (c), is the speed growing or falling?",
+      "In (c) the speed is growing. The number went from −2 to −6, so it decreased, but its size went from 2 to 6.",
+      "The ball's arrow points left and keeps getting longer. The ball rolls down the ramp, faster and faster.",
+      "So when v and a have the same sign, the speed increases, even when both are negative."
+     ],
+     "says": [
+      "Ab panel (c) dekho. Yahan dono sign negative hain: object negative direction mein chal raha hai, aur acceleration bhi negative hai.",
+      "Line axis ke neeche hai, toh velocity negative hai. Aur woh aur neeche jaati hai, −v₀ se −v tak.",
+      "Aksar hum sochte hain ki neeche jaati velocity ka matlab hai dheemi hoti cheez. Par yahan aisa nahi hai.",
+      "Galileo ka ramp phir lo, jo daayein upar uthta hai. Ball pehle se baayein 2 m/s se ludhak rahi hai. Toh uski velocity −2 m/s hai, yaani −v₀ = −2 m/s, aur a = −2 m s⁻².",
+      "2 s baad uski velocity −2 + (−2) × 2 = −6 m/s hai.",
+      "Toh (c) mein speed badh rahi hai ya ghat rahi hai?",
+      "(c) mein speed badh rahi hai. Number −2 se −6 hua, yaani ghata, par uska size 2 se 6 hua.",
+      "Ball ka teer baayein point karta hai aur lamba hota jaata hai. Ball ramp se neeche, aur tez, aur tez ludhakti hai.",
+      "Toh jab v aur a ka sign ek ho, speed badhti hai, chahe dono negative hon."
+     ],
+     "roles": [
+      "fact",
+      "plain",
+      "galat",
+      "picture",
+      "fact",
+      "ask",
+      "answer",
+      "picture",
+      "fact"
+     ],
+     "uses": [
+      "f90",
+      "f79",
+      "f91",
+      "f3"
+     ],
+     "screen": "Panel (c) bada: line axis ke neeche, −v₀ se −v tak aur neeche; galat idea ka card 'neeche jaati velocity = dheema?' kata hua; daayein upar uthta Galileo ka ramp, ball baayein neeche ludhakti, tag −v₀ = −2 m/s, teer baayein aur lamba; '?'; number line: −2 se −6 (ghata), size 2 se 6 (badha); tag 'v aur a ka sign ek → speed badhti'.",
+     "terms": [],
+     "outside_book": "Panel (c) ka ramp wala number example teacher ne joda hai.",
+     "prepares": [
+      "p012-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k16",
+     "kind": "checkpoint",
+     "teaches": [
+      "p004-i17"
+     ],
+     "recalls": [],
+     "english": [
+      "Now look at panel (d), the last one. Here the object moves in the positive direction till time t₁. Then it leaves that direction and starts moving the opposite way, that is, it reverses its direction.",
+      "This very reversing of direction is called turns back.",
+      "And note, even as the direction reverses, the acceleration stays the same negative value.",
+      "Recall: Galileo's ramp rose to the right, and we sent the ball right at 6 m/s, with a = −2 m s⁻².",
+      "Think, when will its velocity become zero?",
+      "Its velocity will become zero at t₁ = 3 s: 6, 4, 2, then zero. Exactly here the line cuts the time axis.",
+      "Stop and think first: at this instant the ball is not moving; so is its acceleration zero too?",
+      "You may have thought yes, but no, at this instant too its acceleration is −2 m s⁻², because the part of gravity along the ramp still pulls it down.",
+      "If a were zero at that instant and stayed zero, the ball would stay there; but it is not, so the velocity goes on to −2 m/s, then −4 m/s.",
+      "At t₂ = 5 s it is −4 m/s: the ball is coming back left, and getting faster.",
+      "From 0 to t₁ it moves in the positive x-direction, and from t₁ to t₂ in the opposite direction.",
+      "Yet the slope of the line never changes: the velocity reverses its direction, the acceleration does not.",
+      "A ball thrown straight up does the same: choose up as positive, and at the top its velocity is zero for an instant, but its acceleration is about −9.8 m s⁻².",
+      "So one constant acceleration can slow an object down, stop it for an instant, and speed it up in the opposite direction."
+     ],
+     "says": [
+      "Ab aakhri panel (d) dekho. Yahan object time t₁ tak positive direction mein chalta hai. Phir woh pehli direction chhod kar opposite taraf chalne lagta hai, yaani apni direction reverse karta hai.",
+      "Direction ke isi reverse hone ko turns back kehte hain.",
+      "Aur dhyan do, direction reverse hone par bhi acceleration wahi negative rehta hai.",
+      "Yaad karo, Galileo ka ramp daayein upar uthta tha, aur humne ball ko 6 m/s se daayein bheja tha, a = −2 m s⁻² ke saath.",
+      "Socho, uski velocity kab zero hogi?",
+      "Uski velocity t₁ = 3 s par zero hogi: 6, 4, 2, phir zero. Theek yahin line time axis ko kaatti hai.",
+      "Ruko, pehle khud socho: is pal ball chal nahi rahi; toh kya uska acceleration bhi zero hai?",
+      "Aapne socha hoga ki haan, par nahi, is pal bhi uska acceleration −2 m s⁻² hi hai, kyunki gravity ka ramp ke saath wala hissa ab bhi use neeche ki taraf khinch raha hai.",
+      "Agar a us pal zero hota aur zero hi rehta, toh ball wahin ruki rehti; par aisa nahi hai, isliye velocity aage −2 m/s, phir −4 m/s ho jaati hai.",
+      "t₂ = 5 s par yeh −4 m/s hai: ball baayein laut rahi hai, aur tez ho rahi hai.",
+      "0 se t₁ tak woh positive x-direction mein chalti hai, aur t₁ se t₂ tak opposite direction mein.",
+      "Phir bhi line ka slope kabhi nahi badalta: velocity ki direction reverse hoti hai, acceleration ki nahi.",
+      "Seedha upar phenki ball bhi yahi karti hai: upar ko positive chuno, toh sabse upar ek pal uski velocity zero hai, par acceleration lagbhag −9.8 m s⁻².",
+      "Toh ek hi constant acceleration object ko dheema kar sakta hai, ek pal rok sakta hai, aur opposite direction mein tez kar sakta hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "fact",
+      "picture",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f92",
+      "f93",
+      "f95",
+      "f97",
+      "f94",
+      "f96",
+      "f12"
+     ],
+     "screen": "Panel (d) bada; velocity ka teer pehle daayein, phir baayein, tag 'direction reverse = turns back'; daayein upar uthta Galileo ka ramp, ball daayein 6 m/s; '?' phir teer chhota hota 6, 4, 2; t₁ = 3 s par teer gayab, ball ek pal ruki, line time axis par; '?' aur chhoti ghadi (ruko); ball par acceleration ka teer ramp ke neeche, −2 m s⁻², ab bhi maujood; phir teer baayein badhta: −2, −4 m/s (t₂ = 5 s); tag '0 se t₁: +x direction', 't₁ se t₂: opposite'; line ka slope poore samay ek jaisa; upar phenki ball sabse upar: v = 0, a ≈ −9.8 m s⁻².",
+     "terms": [
+      {
+       "term": "turns back",
+       "meaning": "Direction reverse karna: pehli direction chhod kar opposite taraf chalna."
+      }
+     ],
+     "outside_book": "Ramp ke numbers (6 m/s, t₁ = 3 s, t₂ = 5 s), 'zero ho aur zero hi rahe' ki baat aur upar phenki ball ka −9.8 m s⁻² teacher ne jode hain.",
+     "prepares": [
+      "p012-i16",
+      "p012-i17"
+     ],
+     "answer": "Nahi. Reversal ke pal v = 0 hai, par a = −2 m s⁻² hi hai, kyunki gravity ka ramp ke saath wala hissa ab bhi neeche khinchta hai; isi liye velocity negative hoti jaati hai aur ball lautti hai.",
+     "watch_out": "Galat idea: v = 0 toh a = 0. Galat kyunki acceleration velocity ke badalne ka rate hai, velocity ka size nahi; agar a zero hota aur zero hi rehta toh ball wahin ruki rehti."
+    },
+    {
+     "id": "2.3-k17",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "Now let us join all four panels in one rule.",
+      "Read the direction from the sign of v, and the acceleration from the sign of the slope.",
+      "When the signs are the same, as in (a) and (c), the speed increases; when they are opposite, as in (b), it decreases.",
+      "In (d) the signs are opposite till t₁, so the ball slows down, and the same after t₁, so it speeds up backwards.",
+      "So recognise a motion by the pair, the sign of v and the sign of a, never by the slope alone."
+     ],
+     "says": [
+      "Ab chaaron panels ko ek niyam mein jodte hain.",
+      "Direction v ke sign se padho, aur acceleration slope ke sign se.",
+      "Jab sign ek jaise hon, jaise (a) aur (c) mein, toh speed badhti hai; jab opposite hon, jaise (b) mein, toh speed ghatti hai.",
+      "(d) mein t₁ tak sign opposite hain, toh ball dheemi hoti hai, aur t₁ ke baad ek jaise, toh woh peeche ki taraf tez hoti hai.",
+      "Isliye motion ko pair se pehchano, v ka sign aur a ka sign, kabhi sirf slope se nahi."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f42",
+      "f84",
+      "f97"
+     ],
+     "screen": "Chaaron panels chhote, ek saath; har panel ke neeche do sign: (a) +v, +a → speed badhti; (b) +v, −a → ghatti; (c) −v, −a → badhti; (d) t₁ tak +v, −a → ghatti, t₁ ke baad −v, −a → badhti; card 'pair dekho: v ka sign + a ka sign'.",
+     "terms": [],
+     "outside_book": "",
+     "prepares": [
+      "p012-i17",
+      "p014-i17",
+      "p014-i18"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k18",
+     "kind": "figure",
+     "teaches": [
+      "p004-i18",
+      "p005-i1"
+     ],
+     "recalls": [],
+     "english": [
+      "A v–t graph hides one more wonderful thing: the area under it.",
+      "First let us make two words firm. Distance is the total length of path covered; it is never negative, and it never decreases.",
+      "Final position minus initial position, with its sign, that is, the net change of position: this is called displacement.",
+      "Think, a ball goes 3 m ahead and then comes 1 m back. What are its distance and its displacement?",
+      "Its distance is 3 + 1 = 4 m, and its displacement is +2 m, because it ends 2 m ahead of where it started.",
+      "Now look at the part between the graph and the time axis over a chosen time. Count the part above the axis as positive, and the part below as negative. This signed area is called the area under the curve.",
+      "For any moving object, the area under the v–t curve over a time interval is its displacement in that interval.",
+      "The general proof of this is done with calculus. But for an object moving with a constant velocity u, we can see it ourselves.",
+      "A v–t curve is the graph that shows velocity against time, whether it is a straight line or a curve.",
+      "Recall that a graph has two axes, vertical and horizontal, which meet at the origin 0. Each point has one value read from the horizontal axis and one from the vertical axis.",
+      "Now we look at the parts of this figure one by one.",
+      "The vertical axis is v, the velocity, in m s⁻¹. The horizontal axis is t, the time, in seconds, and its arrow points right.",
+      "The graph's line stays at the height u from 0 to T, so the velocity is u the whole time.",
+      "T shows the end of the time interval on the time axis.",
+      "Now look at the part under the line. What is its shape?",
+      "Its shape is a rectangle: this is the shaded rectangle. Its height is u, and its base is T."
+     ],
+     "says": [
+      "v–t graph mein ek aur kamaal ki baat chhupi hai: uske neeche ka area.",
+      "Pehle hum do shabd pakke kar lete hain. Distance kul chala hua raasta hai; woh kabhi negative nahi hota, aur kabhi ghatta nahi.",
+      "Aakhri position minus shuru ki position, sign ke saath, yaani position ka kul badlaav: isi ko displacement kehte hain.",
+      "Socho, ek ball 3 m aage jaakar 1 m wapas aati hai. Uska distance aur displacement kitna hai?",
+      "Uska distance 3 + 1 = 4 m hai, aur displacement +2 m hai, kyunki woh shuru se 2 m aage khatam hoti hai.",
+      "Ab chune gaye time mein graph aur time axis ke beech ka hissa dekho. Axis ke upar wala hissa positive gino, neeche wala negative. Is signed area ko area under the curve kehte hain.",
+      "Kisi bhi chalte object ke liye, kisi time interval mein v–t curve ke neeche ka area us interval ka displacement hai.",
+      "Iska general proof calculus se hota hai. Par constant velocity u se chalte object ke liye hum ise khud dekh sakte hain.",
+      "v–t curve time ke saath velocity dikhane wala graph hai, chahe woh seedhi line ho ya curve.",
+      "Yaad karo, graph ki do axes hoti hain, vertical aur horizontal, jo origin 0 par milti hain. Har point ki ek value horizontal axis se padhte hain, aur ek vertical axis se.",
+      "Ab hum is figure ke hisse ek-ek karke dekhte hain.",
+      "Vertical axis v hai, yaani velocity, m s⁻¹ mein. Horizontal axis t hai, yaani time, second mein, aur uska teer daayein hai.",
+      "Graph ki line 0 se T tak u ki height par hi rehti hai, yaani velocity poore samay u hai.",
+      "T time axis par time interval ka end dikhata hai.",
+      "Ab line ke neeche ka hissa dekho. Iski shape kya hai?",
+      "Iski shape rectangle ki hai: yahi shaded rectangle hai. Iski height u hai, aur base T."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "term",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "fact",
+      "term",
+      "known",
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer"
+     ],
+     "uses": [
+      "f98",
+      "f100",
+      "f99",
+      "f135",
+      "f101",
+      "f102",
+      "f130",
+      "f133",
+      "f103",
+      "f106",
+      "f105",
+      "f104",
+      "f107",
+      "f108"
+     ],
+     "screen": "Seedhi line par chalti ball: shuru aur aakhri position, displacement ka signed teer; ball 3 m aage, 1 m peeche: '?' phir distance 4 m, displacement +2 m; v–t graph ke neeche upar wala hissa '+' aur neeche wala '−', naam 'area under the curve'; card 'area = displacement'; do axes origin 0 par milti, ek point ki do values; BIE ka apna figure: axes v (m s⁻¹) aur t (s, teer daayein), u ki height par flat line 0 se T tak, time axis par T; '?'; line ke neeche shaded rectangle (height u, base T), har label jab bola jaaye.",
+     "terms": [
+      {
+       "term": "distance",
+       "meaning": "Kul chala hua raasta; kabhi negative nahi, kabhi ghatta nahi."
+      },
+      {
+       "term": "displacement",
+       "meaning": "Aakhri position minus shuru ki position, sign ke saath."
+      },
+      {
+       "term": "area under the curve",
+       "meaning": "Chune gaye time mein graph aur time axis ke beech ka signed area."
+      },
+      {
+       "term": "v–t curve",
+       "meaning": "Time ke saath velocity dikhane wala graph, line ho ya curve."
+      }
+     ],
+     "outside_book": "Distance aur displacement ka farq, 3 m aage aur 1 m peeche wala example, aur graph ki do axes ki yaad yahan poori di gayi hai, kyunki script mein pehle kisi point ne inhe record nahi kiya.",
+     "prepares": [
+      "p013-i2",
+      "p013-i13",
+      "p013-i14",
+      "p013-i15"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k19",
+     "kind": "question",
+     "teaches": [
+      "p005-i5",
+      "p005-i6"
+     ],
+     "recalls": [],
+     "english": [
+      "Look, in this graph time keeps going on, but the line's height stays the same.",
+      "Such a line is called parallel to the time axis, that is, it runs alongside the time axis.",
+      "Under it, from t = 0 to t = T, what is the area of the rectangle?",
+      "Under it, from t = 0 to t = T, the area of the rectangle is u × T = uT.",
+      "And uT is exactly the displacement in this time: velocity u for the time T.",
+      "For example, the velocity is 5 m/s and it lasts 4 s. Then the rectangle's area comes out 20, and the object goes 20 m ahead.",
+      "But an area is usually in square metres. Look carefully at what the two axes measure.",
+      "How did an area here become equal to a distance?",
+      "An area here became equal to a distance because the height is a velocity, in m s⁻¹, and the base is a time, in seconds. And m s⁻¹ × s = m.",
+      "What a quantity is made of, length, time or something else, is called its dimensions. A graph's area takes the dimensions of its two axes, not of the paper.",
+      "Now the sign: in panel (d), from 0 to 3 s the line is above the axis, and the triangle there has area ½ × 3 × 6 = 9 m.",
+      "From 3 s to 5 s the line is below the axis, with area ½ × 2 × 4 = 4 m, which is counted as −4 m.",
+      "So the displacement is 9 − 4 = +5 m, while the distance covered is 9 + 4 = 13 m.",
+      "The signed area gives the displacement; adding the sizes of the areas gives the distance."
+     ],
+     "says": [
+      "Dekho, is graph mein time badhta jaata hai, par line ki height wahi rehti hai.",
+      "Aisi line ko parallel to the time axis kehte hain, yaani woh time axis ke saath-saath chalti hai.",
+      "Iske neeche, t = 0 se t = T tak, rectangle ka area kya hai?",
+      "Iske neeche, t = 0 se t = T tak, rectangle ka area u × T = uT hai.",
+      "Aur uT hi is time ka displacement hai: velocity u, time T tak.",
+      "Jaise, velocity 5 m/s ho aur 4 s tak rahe. Toh rectangle ka area 20 aata hai, aur object 20 m aage jaata hai.",
+      "Par area toh aam taur par square metre mein hota hai. Dhyan se dekho ki dono axes kya naapte hain.",
+      "Yahan ek area distance ke barabar kaise ho gaya?",
+      "Yahan ek area distance ke barabar isliye ho gaya, kyunki height velocity hai, m s⁻¹ mein, aur base time hai, second mein. Aur m s⁻¹ × s = m.",
+      "Koi quantity kis cheez se bani hai, length, time ya kuch aur, ise uske dimensions kehte hain. Graph ka area apni do axes ke dimensions leta hai, kaagaz ke nahi.",
+      "Ab sign: panel (d) mein 0 se 3 s tak line axis ke upar hai, aur wahan ke triangle ka area ½ × 3 × 6 = 9 m hai.",
+      "3 s se 5 s tak line axis ke neeche hai, area ½ × 2 × 4 = 4 m, jo −4 m gina jaata hai.",
+      "Toh displacement 9 − 4 = +5 m hai, jabki chala hua distance 9 + 4 = 13 m hai.",
+      "Signed area se displacement milta hai; areas ke size jodne se distance milta hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "term",
+      "link",
+      "fact",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f110",
+      "f109",
+      "f111",
+      "f112",
+      "f113",
+      "f114",
+      "f115"
+     ],
+     "screen": "Flat v–t line, time badhta par height wahi; tag 'parallel to the time axis'; '?' phir rectangle u × T = uT; example: height 5 m/s, base 4 s, area 20 → 20 m; card 'area = square metre?'; axes ki units chamakti: m s⁻¹ aur s; '?'; m s⁻¹ × s = m; tag 'dimensions'; panel (d): 0 se 3 s upar wala triangle +9 m, 3 se 5 s neeche wala triangle −4 m; displacement +5 m, distance 13 m.",
+     "terms": [
+      {
+       "term": "parallel to the time axis",
+       "meaning": "Time badhta hai, par graph ki height nahi badalti."
+      },
+      {
+       "term": "dimensions",
+       "meaning": "Koi quantity kis cheez se bani hai, jaise length ya time."
+      }
+     ],
+     "outside_book": "5 m/s × 4 s ka example aur panel (d) ke triangles ka signed area (+9 m, −4 m) teacher ne jode hain.",
+     "prepares": [
+      "p013-i2",
+      "p013-i3",
+      "p013-i13",
+      "p013-i14",
+      "p013-i15"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k20",
+     "kind": "explain",
+     "teaches": [
+      "p005-i7"
+     ],
+     "recalls": [],
+     "english": [
+      "Several figures of this chapter have graphs that show position, velocity and acceleration against time.",
+      "A graph that shows acceleration against time is called an a–t graph, just as we have x–t and v–t graphs.",
+      "You will see that these x–t, v–t and a–t graphs have sharp corners at some points.",
+      "At such a sharp corner the slope on the left and the slope on the right are different. These corners are called sharp kinks.",
+      "If one clear, single slope can be found at a point, the function is differentiable there. At a kink there are two slopes, so it is not differentiable there.",
+      "So is the graph broken at a kink?",
+      "No, the graph is not broken at a kink; a graph that goes on without a jump is called continuous. Yet at the kink there is no single slope. So being continuous and being differentiable are not the same thing.",
+      "Take a car moving at a steady velocity when the driver brakes. We draw its v–t graph as a flat line that turns, at a sharp corner, into a line going down.",
+      "In this model, at that corner the slope, that is, the acceleration, jumps from zero straight to a negative value in no time at all.",
+      "But can a real car's acceleration change suddenly in one instant?",
+      "No, a real car's acceleration cannot change suddenly in one instant. Pressing the brake takes a little time, so that corner is really a small rounded bend.",
+      "That is why, in any real situation, the functions are differentiable at every point, and the graphs are smooth.",
+      "Physically this means that acceleration and velocity cannot change their values suddenly at an instant. The change is always continuous.",
+      "A kink in an x–t graph means the velocity changing suddenly. A kink in a v–t graph means the acceleration changing suddenly.",
+      "So a kink is a simple model of a quick change, which makes our calculation easy. It is not what truly happens at that instant."
+     ],
+     "says": [
+      "Is chapter ki kai figures mein aise graph hain jo time ke saath position, velocity aur acceleration dikhate hain.",
+      "Time ke saath acceleration dikhane wale graph ko a–t graph kehte hain, jaise hamare paas x–t aur v–t graph hain.",
+      "Aap dekhoge ki in x–t, v–t aur a–t graphs mein kuch points par nukile kone hain.",
+      "Aise nukile kone ke baayein aur daayein ka slope alag hota hai. Inhe sharp kinks kehte hain.",
+      "Kisi point par ek saaf, ek hi slope nikal sake, toh function wahan differentiable hai. Kink par do slope hain, isliye wahan woh differentiable nahi.",
+      "Toh kya kink par graph toota hua hai?",
+      "Nahi, kink par graph toota hua nahi hai; bina jump ke chalte graph ko continuous kehte hain. Phir bhi kink par slope ek nahi hai. Toh continuous hona aur differentiable hona ek baat nahi hai.",
+      "Ek car lo jo barabar velocity se chal rahi hai, aur driver brake lagata hai. Hum uska v–t graph flat line ki tarah banate hain, jo ek nukile kone par neeche jaati line ban jaati hai.",
+      "Is model mein us kone par slope, yaani acceleration, bina kisi time ke zero se seedhe negative value par jump karta hai.",
+      "Par kya asli car ka acceleration ek pal mein achanak badal sakta hai?",
+      "Nahi, asli car ka acceleration ek pal mein achanak nahi badal sakta. Brake dabane mein thoda time lagta hai, isliye woh kona asal mein ek chhota gol bend hai.",
+      "Isi liye kisi bhi asli situation mein functions har point par differentiable hote hain, aur graphs smooth hote hain.",
+      "Physically iska matlab hai ki acceleration aur velocity ek pal mein achanak apni value nahi badal sakte. Badlaav hamesha continuous hota hai.",
+      "x–t graph ka kink matlab velocity ka achanak badalna. v–t graph ka kink matlab acceleration ka achanak badalna.",
+      "Isliye kink jaldi hone wale badlaav ka ek simple model hai, jisse hamara hisaab aasaan hota hai. Woh us pal ka asli haal nahi hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "term",
+      "ask",
+      "answer",
+      "picture",
+      "why",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f116",
+      "f123",
+      "f117",
+      "f118",
+      "f121",
+      "f134",
+      "f122",
+      "f119",
+      "f120"
+     ],
+     "screen": "Teen chhote graphs x–t, v–t, a–t, naam 'a–t graph' jab bola jaaye; har ek mein ek nukila kona chamakta; kone ke dono taraf alag slope ke do chhote teer, naam 'sharp kinks'; tag 'ek hi slope = differentiable'; '?' phir tag 'toota nahi = continuous, par differentiable nahi'; brake lagati car ka v–t: flat line aur nukila kona; '?'; zoom karne par kona ek chhota gol bend; tag 'continuous: bina jump ke'; do tag: 'x–t kink → velocity achanak', 'v–t kink → acceleration achanak'.",
+     "terms": [
+      {
+       "term": "a–t graph",
+       "meaning": "Time ke saath acceleration dikhane wala graph."
+      },
+      {
+       "term": "sharp kinks",
+       "meaning": "Graph mein nukile kone, jinke dono taraf slope alag ho."
+      },
+      {
+       "term": "differentiable",
+       "meaning": "Jahan ek saaf, ek hi slope nikal sake."
+      },
+      {
+       "term": "continuous",
+       "meaning": "Bina jump ke, lagataar."
+      }
+     ],
+     "outside_book": "Brake ka example, gol bend, continuous aur differentiable ka farq, aur x–t ya v–t ke kink ka physical matlab teacher ne jode hain.",
+     "prepares": [
+      "p013-i1",
+      "p014-i1",
+      "p014-i2",
+      "p014-i3",
+      "p014-i4",
+      "p014-i5",
+      "p014-i6",
+      "p014-i7",
+      "p014-i8",
+      "p014-i9"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k21",
+     "kind": "summary",
+     "teaches": [],
+     "recalls": [],
+     "english": [
+      "So, the question we began with: should the growth of the ball's velocity be measured per metre or per second?",
+      "The growth of velocity is measured per second, because per second it stays the same, 2 m/s on our ramp, while per metre it keeps falling.",
+      "This rate is acceleration, in m s⁻²; its average is Δv/Δt, the slope of the joining line, and at an instant it is dv/dt, the slope of the tangent.",
+      "Its sign comes from the chosen positive direction, and together with the sign of v it tells whether the speed will grow or fall.",
+      "With constant acceleration, v = v₀ + at, and the signed area under the v–t graph is the displacement."
+     ],
+     "says": [
+      "Toh shuruaat ka sawaal: ball ki velocity ka badhna har metre par naapein ya har second mein?",
+      "Velocity ka badhna har second mein naapte hain, kyunki har second woh ek jaisa rehta hai, hamare ramp par 2 m/s, jabki har metre par woh ghatta jaata hai.",
+      "Yahi rate acceleration hai, m s⁻² mein; uska average Δv/Δt hai, jodne wali line ka slope, aur ek pal par dv/dt, tangent ka slope.",
+      "Uska sign chuni hui positive direction se aata hai, aur v ke sign ke saath milkar yeh batata hai ki speed badhegi ya ghategi.",
+      "Constant acceleration mein v = v₀ + at, aur v–t graph ke neeche ka signed area displacement hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f7",
+      "f13",
+      "f14",
+      "f23",
+      "f36",
+      "f40",
+      "f49",
+      "f97",
+      "f69",
+      "f98"
+     ],
+     "screen": "Shuru ka ramp aur ball phir se; table ka 'har second +2 m/s' chamakta, 'har metre' wala column dheema; card: acceleration = Δv/Δt (secant) aur dv/dt (tangent), unit m s⁻²; (v ka sign, a ka sign) ka pair; v = v₀ + at; v–t ke neeche signed area = displacement.",
+     "terms": [],
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": "Ab agar acceleration constant rahe, toh kya hum pehle se bata sakte hain ki ball kisi bhi pal kahan hogi, aur kitna distance chal kar uski velocity kitni hogi? Yeh aage hum dekhenge."
+  }
+ ]
+}

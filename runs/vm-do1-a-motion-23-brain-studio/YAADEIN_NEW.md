@@ -1,0 +1,6 @@
+- 2.3: Misaal ka naam ('Galileo ka ramp') picture lines mein bolo; tasveer dikhana kaafi nahi, baad ke kadam naam lekar use yaad karein.
+- 2.3: Ordered pair ka kram ek hi rakho (pehle time, phir velocity); book ka ulta kram na dohrao.
+- 2.3: Har 'zero' aur har model ke saath uski shart usi line mein: ek pal ya poora interval, seedha chikna ramp, ek direction wali sadak.
+- 2.3: English line mein beech ka akela akshar aur full stop ('T.', 's.') sentence nahi todta, Hinglish mein todta hai; aisi jagah line ka kram badlo.
+- 2.3: Term ko apni alag line do ('isi ko ... kehte hain'), aur usse pehle idea ki plain line; ek hi sentence mein dono nahi.
+- 2.3: Sawaal 'Toh' se shuru ho aur jawab na ho, toh jod toot jaata hai; sawaal ke pehle shabd hi jawab ke pehle shabd banein.
