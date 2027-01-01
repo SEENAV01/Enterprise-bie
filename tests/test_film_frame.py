@@ -159,6 +159,13 @@ class KeepInFrame(unittest.TestCase):
         self.assertEqual(len(boxes), 2)
         self.assertTrue(all(b[2] < 40 for b in boxes))
 
+    def test_what_is_counted_in_a_corner_is_not_cut_by_a_lean(self):
+        # 11.10.4 b, line 6 (1 January 2027): the camera leaned to the plant, and of three drops in the free corner the last stood half outside
+        t = {"text": "x", "zoom": {"x": 50, "y": 44, "scale": 1.25}, "dher": [{"what": "drop", "size": 1.1, "kitne": 3, "spots": [[81.7, 20.0], [86.0, 20.0], [90.3, 20.0]]}]}
+        ff.keep_in_frame({"sentences": [t]}, 1.3)
+        z = t["zoom"]
+        self.assertTrue(z.get("light") or inside_safe([88, 16, 92.4, 24], z["x"], z["y"], z["scale"]), z)
+
     def test_a_point_at_the_edge_is_a_way_in(self):
         self.assertIsNone(ff.near([22.5, 2.0]))
         self.assertIsNotNone(ff.near([22.5, 40.0]))
