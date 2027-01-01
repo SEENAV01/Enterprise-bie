@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 16:20: a red gate that a rehearsal should have shown (PR #729)
+
+- **Run:** the canonical gate of PR #729: two tests of `test_dabbe_chitra` failed with "No module named 'scipy'".
+- **Taught:** the rehearsal "as on the gates' machine" hid OpenCV only; the new cutting of small pictures used scipy, which that machine has not.
+- **Changed in BIE:** `dabbe_chitra` cuts with numpy and Pillow alone (the joined pieces by `manch._label`, the opening by a cross written out; the same result as scipy on 40 random masks). The rehearsal now hides OpenCV, scipy and soundfile.
+  The player loop's test reads the steps from the page's own list, so a new step cannot make it fail.
+- **Measured:** the two tests pass without scipy (18 s, with it 9 s). Lost: one round of the gates, about 80 minutes.
+
 ## 1 January 2027, 15:25 · The two ways that were missing whole in Biology: living things that move by themselves, and a flower from its formula (TG-230)
 
 - **Why:** two of the ways that Biology's 270 ideas need did not exist at all: how cilia, a flagellum and an amoeba move (5 ideas), and a flower's formula that draws its diagram (2).
