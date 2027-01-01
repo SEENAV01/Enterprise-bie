@@ -1,0 +1,6030 @@
+# Pages · 3. Motion in a Plane
+
+## Page 1 · passed after 1 round(s)
+
+Motion in two or three dimensions requires vectors rather than a single directional sign. The chapter first develops vector tools and then applies them to planar motion, constant acceleration, projectile motion and uniform circular motion. Scalars have magnitude only, are specified by a number with an appropriate unit, and follow ordinary algebra.
+
+- **p001-i1** · heading · none · both
+  - CHAPTER THREE
+MOTION IN A PLANE
+- **p001-i2** · other · none · both
+  - 3.1 Introduction
+3.2 Scalars and vectors
+3.3 Multiplication of vectors by real numbers
+3.4 Addition and subtraction of vectors — graphical method
+3.5 Resolution of vectors
+3.6 Vector addition — analytical method
+3.7 Motion in a plane
+3.8 Motion in a plane with constant acceleration
+3.9 Projectile motion
+3.10 Uniform circular motion
+Summary
+Points to ponder
+Exercises
+- **p001-i3** · heading · none · both
+  - 3.1 INTRODUCTION
+- **p001-i4** · paragraph · cause_effect · both · exam high
+  - In the last chapter we developed the concepts of position, displacement, velocity and acceleration that are needed to describe the motion of an object along a straight line. We found that the directional aspect of these quantities can be taken care of by + and – signs, as in one dimension only two directions are possible. But in order to describe motion of an object in two dimensions (a plane) or three dimensions (space), we need to use vectors to describe the above-mentioned physical quantities. Therefore, it is first necessary
+    - what: Which earlier ideas does the chapter recall before introducing vectors? → Position, displacement, velocity and acceleration were developed to describe motion along a straight line.
+    - why: Why could direction be handled by + and – signs in the earlier chapter? → On a straight line there are just two possible directions, so the two signs can distinguish them.
+      - how: How does choosing a positive direction make the signs meaningful? → Choose one orientation of the line as positive; the reverse orientation is negative. The sign describes orientation relative to this choice, not whether a quantity is large or small. _(outside the book)_
+      - why: Why does this two-sign description cease to be sufficient in a plane? → A plane permits directions other than a chosen direction and its reverse. For example, east and north cannot both be identified by a single positive sign along one line. A vector representation retains the additional directional information. _(outside the book)_
+    - how: How does the book propose describing the corresponding quantities in two or three dimensions? → It introduces vectors for these quantities, making the language of vectors a prerequisite for the subsequent treatment of motion.
+  - **khola (unpack):**
+    - position yaani चुने हुए origin के मुकाबले वस्तु कहाँ है · image: दरवाज़े से कमरे में गेंद की जगह बताना
+    - displacement yaani शुरुआत से आखिरी जगह तक की सीधी दूरी और उसकी दिशा साथ में · image: घर से स्कूल तक सीधा तीर
+    - velocity yaani समय के साथ position कितनी और किस दिशा में बदलती है · image: साइकिल का पूर्व की ओर बढ़ना
+    - acceleration yaani समय के साथ velocity का बदलना · image: साइकिल को तेज़ करने या मोड़ने पर velocity बदलना
+    - a plane yaani सपाट जगह जिसमें दो अलग दिशाओं में जगह बताई जा सके · image: कमरे का सपाट फर्श
+    - space yaani ऐसी जगह जिसमें आगे-पीछे, दाएँ-बाएँ और ऊपर-नीचे जगह बदल सकती है · image: कमरे में उड़ता गुब्बारा
+    - + and – signs yaani चुनी हुई line पर दो उलटी दिशाओं के निशान; इनकी अपनी कोई unit नहीं होती · image: सीधी सड़क पर आगे और वापस जाना
+    - kyon: A description of motion must retain where the object is and how its motion changes. _[book]_ → Along a line, the two opposite directions can be encoded by + and –. _[book]_ → For motion in a plane or space, the book therefore introduces vectors. _[book]_
+    - example / jagah: Outside illustration: compare walking east or west along a corridor with walking east or north across a floor.
+    - aage: Vector language must be learned before extending the earlier motion concepts.
+    - screen par: Expand a line with two direction arrows into a floor with arrows pointing in several directions.
+    - is level ke liye: NEET/JEE trap: a negative component does not make a vector a scalar; signs depend on the chosen axes.
+  - prerequisites: Position relative to an origin; Displacement; Velocity; Acceleration; Positive and negative directions on a straight line
+- **p001-i5** · paragraph · cause_effect · both · exam medium
+  - to learn the language of vectors. What is a vector? How to add, subtract and multiply vectors ? What is the result of multiplying a vector by a real number ? We shall learn this to enable us to use vectors for defining velocity and acceleration in a plane. We then discuss motion of an object
+    - what: Which questions set the agenda for learning vectors? → The book asks what a vector is, how vectors are added, subtracted and multiplied, and what happens when a vector is multiplied by a real number.
+    - why: Why are these mathematical tools introduced before planar motion? → They will allow velocity and acceleration in a plane to be defined using vectors.
+      - how: How does this connect to the earlier difficulty with direction? → Vector operations let us combine or compare quantities without discarding their directions, which a calculation using magnitudes alone would do. _(outside the book)_
+  - **khola (unpack):**
+    - vectors yaani ऐसी quantities जिनमें कितना के साथ किस दिशा में भी बताना पड़ता है · image: लंबाई और दिशा वाला तीर
+    - real number yaani number line पर आने वाला number, जिसमें positive, negative और zero भी हैं · image: रूलर जैसी number line पर निशान
+    - kyon: Motion in a plane requires a way to handle direction. _[book]_ → The book first develops vector meaning and operations. _[book]_ → Those tools are then used to define velocity and acceleration in a plane. _[book]_
+    - example / jagah: Outside illustration: two successive walks in different directions require more than adding their lengths to describe the final displacement.
+    - aage: The chapter's vector sections are tools for its later kinematics sections.
+    - screen par: Connect vector-tool cards to velocity and acceleration arrows on a floor.
+    - is level ke liye: Do not supply a single universal 'vector multiplication' rule here; the page poses the question but does not develop the operations.
+  - prerequisites: Directional information in motion; Addition and subtraction of numbers; Real numbers
+- **p001-i6** · paragraph · facts_numbers · both · exam medium
+  - in a plane. As a simple case of motion in a plane, we shall discuss motion with constant acceleration and treat in detail the projectile motion. Circular motion is a familiar class of motion that has a special significance in daily-life situations. We shall discuss uniform circular motion in some detail.
+    - what: Which cases of planar motion will the chapter study? → It will study motion with constant acceleration, treat projectile motion in detail, and discuss uniform circular motion.
+    - evidence: What indicates the everyday relevance of the chapter's circular-motion topic? → The introduction explicitly calls circular motion a familiar class of motion with special significance in daily-life situations.
+      - how: How can a learner picture these topics before seeing their equations? → A thrown ball provides an introductory picture of projectile motion, while a point on a steadily rotating wheel provides a picture of uniform circular motion. Their mathematical treatments come later. _(outside the book)_
+  - **khola (unpack):**
+    - constant acceleration yaani ऐसी acceleration जिसकी मात्रा और दिशा समय के साथ न बदलें · image: बराबर समय पर velocity में एक जैसा बदलाव दिखाते तीर
+    - projectile motion yaani फेंकी हुई वस्तु की वह motion जिसे आदर्श model में हवा का असर छोड़कर gravity से समझते हैं · image: हवा में जाती फेंकी हुई गेंद
+    - uniform circular motion yaani गोल रास्ते पर एक जैसी speed से चलना · image: एक जैसी चाल से घूमते पहिए पर लगा रंगीन निशान
+    - kyon: The vector tools need applications to motion in a plane. _[book]_ → The chapter selects constant-acceleration motion and projectile motion for detailed study. _[book]_ → It also studies uniform circular motion, a familiar daily-life class. _[book]_
+    - example / jagah: Outside illustrations: a thrown ball and a marked point on a steadily rotating wheel.
+    - aage: These examples organise the applications that follow the vector toolkit.
+    - screen par: Trace a thrown ball's curved path and a wheel marker's circular path.
+    - is level ke liye: Preview trap: uniform circular motion means constant speed, not constant velocity. The derivation belongs to the later section.
+  - prerequisites: Motion in two dimensions; Acceleration; A circular path
+- **p001-i7** · paragraph · facts_numbers · both · exam low
+  - The equations developed in this chapter for motion in a plane can be easily extended to the case of three dimensions.
+    - what: What wider use does the book claim for its planar-motion equations? → The equations developed for a plane can be extended to motion in three dimensions.
+    - evidence: Does this page provide the three-dimensional equations? → No. It states their extensibility but does not print the equations here.
+      - how: How can the extension be pictured at this stage? → A position on a floor needs two coordinates; locating a point above that floor also needs a height coordinate. Component-based descriptions can include this third direction. _(outside the book)_
+  - **khola (unpack):**
+    - three dimensions yaani जगह बताने के लिए तीन अलग दिशाओं में जानकारी चाहिए · image: कमरे में गेंद की जगह बताने में फर्श की जगह के साथ ऊँचाई भी बताना
+    - kyon: Some motion leaves a single plane and must be described in space. _[standard]_ → The planar equations provide a framework that the book says can be extended to three dimensions. _[book]_
+    - example / jagah: Outside illustration: a ball at a specified height above a room's floor.
+    - aage: The planar treatment is a foundation rather than a restriction of vector methods to flat motion.
+    - screen par: Raise a point off a coordinate plane and add a vertical direction.
+    - is level ke liye: Distinguish spatial dimension from the physical dimensions used in dimensional analysis.
+  - prerequisites: A plane as two-dimensional; Space as three-dimensional; Coordinates
+- **p001-i8** · heading · none · both
+  - 3.2 SCALARS AND VECTORS
+- **p001-i9** · paragraph · classification · both · exam high
+  - In physics, we can classify quantities as scalars or vectors. Basically, the difference is that a direction is associated with a vector but not with a scalar. A scalar
+    - which: Into which two kinds does the page classify physical quantities? → It classifies them as scalars and vectors.
+    - difference: What distinction does the page use between the two kinds? → Direction is associated with a vector but not with a scalar.
+      - why: Why is this distinction more useful than merely asking whether a quantity has a number? → Both types can involve numerical magnitudes. The issue is whether that information is sufficient: a mass reading is complete without a direction, whereas a displacement description needs direction as well. _(outside the book)_
+  - **khola (unpack):**
+    - scalars yaani ऐसी quantities जिन्हें पूरा बताने के लिए दिशा नहीं चाहिए · image: तराज़ू पर दिखता बैग का mass
+    - direction yaani किस ओर · image: घर से स्कूल की ओर जाता तीर
+    - kyon: Ask whether a measurement is complete without saying which way. _[standard]_ → The page separates quantities without associated direction from those with associated direction. _[book]_ → These two groups are called scalars and vectors. _[book]_
+    - example / jagah: Outside teaching pair: a bag's mass compared with displacement from home towards school.
+    - aage: The learner must check the kind of quantity before choosing how to combine it.
+    - screen par: Sort measurement cards into a number-only group and a direction-arrow group.
+    - is level ke liye: Direction is the introductory distinction on this page; a full mathematical treatment of vectors comes later.
+  - prerequisites: Physical quantities; Magnitude; Direction
+- **p001-i10** · definition · definition · both · exam high
+  - quantity is a quantity with magnitude only. It is specified completely by a single number, along with the proper
+    - what: What is a scalar quantity? → A scalar has magnitude only and is completely specified by a single number with the proper unit.
+    - evidence: Which two parts of the definition tell us what a complete scalar specification requires? → The page says 'magnitude only' and then requires a single number 'along with the proper unit'; a direction is not part of this specification.
+      - why: Why is a bare number generally insufficient for a dimensional scalar measurement? → The unit tells us the measurement scale. Saying a bag has mass '5' is incomplete, while '5 kg' specifies the mass on the kilogram scale. _(outside the book)_
+      - how: How should the learner avoid confusing magnitude-only with a rule about signs? → Scalar means that spatial direction is not required; it does not mean every reported scalar value must be positive. A temperature such as −5 °C is still scalar. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani quantity कितनी है, उसकी मात्रा · image: बैग का mass कितना है यह दिखाता तराज़ू
+    - unit yaani माप किस तय पैमाने में बताया गया है · image: तराज़ू की reading के साथ लिखा kg
+    - kyon: A reading such as '5' needs a measurement scale to identify a dimensional quantity. _[standard]_ → For a scalar, a number with its proper unit completes the specification. _[book]_ → No spatial direction needs to be attached. _[book]_
+    - example / jagah: Outside illustration: a bag's mass of 5 kg; the direction in which the bag is facing is irrelevant.
+    - aage: Scalar descriptions use magnitude and units without adding an arrow direction.
+    - screen par: Attach kg to a scale reading and contrast it with an unnecessary direction arrow.
+    - is level ke liye: NEET trap: negative Celsius temperature is scalar; numerical sign alone does not establish vector character.
+  - prerequisites: Measurement; Numbers and units; Direction
+- **p001-i11** · example · classification · both · exam high
+  - unit. Examples are : the distance between two points, mass of an object, the temperature of a body and the time at which a certain event happened. The rules for
+    - which: Which examples of scalars does the page give? → The distance between two points, the mass of an object, the temperature of a body, and the time at which an event happened.
+    - difference: How does the distance example differ from displacement? → Distance gives a length without a direction. Displacement specifies the change in position with direction; reversing the start and end reverses displacement, not their separation distance. _(outside the book)_
+      - why: Why do mass, temperature and event time belong in the same scalar list? → A mass reading, a temperature reading or a clock reading can be specified without a spatial direction. Adding 'east' or 'north' is not needed to complete those readings. _(outside the book)_
+  - **khola (unpack):**
+    - distance between two points yaani दो जगहों के बीच की दूरी, दिशा बताए बिना · image: मेज़ के दो निशानों के बीच रूलर रखना
+    - mass yaani वस्तु का mass, जिसे तराज़ू पर kg जैसे unit में मापते हैं · image: तराज़ू पर रखा स्कूल बैग
+    - temperature yaani वस्तु कितनी गर्म या ठंडी है उसका माप · image: बुखार जाँचता thermometer
+    - time at which a certain event happened yaani कोई घटना घड़ी के किस समय हुई · image: घंटी बजते वक्त घड़ी देखना
+    - kyon: Test whether a direction is needed to complete each reading. _[standard]_ → Distance, mass, temperature and event time do not need a spatial direction. _[standard]_ → The book lists all four as scalar examples. _[book]_
+    - example / jagah: The page's complete list: distance between two points; mass of an object; temperature of a body; time of an event.
+    - aage: These examples give concrete tests for the scalar definition.
+    - screen par: Show a ruler, weighing scale, thermometer and clock, each without a direction arrow.
+    - is level ke liye: Typical exam contrast: distance is scalar, displacement is vector. The unit metre alone cannot distinguish them.
+  - prerequisites: Scalar definition; Distance and displacement; Mass; Temperature; Clock time
+- **p001-i12** · paragraph · facts_numbers · both · exam high
+  - combining scalars are the rules of ordinary algebra. Scalars can be added, subtracted, multiplied and divided
+    - what: What rules govern combining scalars? → The rules of ordinary algebra apply. The page names addition, subtraction, multiplication and division.
+    - evidence: Which printed statement establishes that scalar arithmetic needs no directional construction? → The book explicitly says that the rules for combining scalars are those of ordinary algebra.
+      - how: How is this rule used without treating units carelessly? → For addition or subtraction, use compatible quantities and consistent units: for instance, 2 kg + 3 kg = 5 kg. Multiplication and division also combine units, as in 6 m divided by 2 s giving 3 m/s. _(outside the book)_
+      - why: Why does ordinary algebra not mean that arbitrary scalar measurements can be added? → A sum must compare the same kind of quantity on compatible scales; adding a mass directly to a time does not define a meaningful physical sum merely because both are scalars. _(outside the book)_
+  - **khola (unpack):**
+    - ordinary algebra yaani numbers के जोड़, घटाव, गुणा और भाग के जाने-पहचाने नियम · image: दो थैलों के mass की readings जोड़ना
+    - kyon: Scalar measurements may need to be combined to answer a physical question. _[standard]_ → The book says ordinary algebra governs these operations. _[book]_ → Physical use still requires compatible units for sums and correct unit handling for products or quotients. _[standard]_
+    - example / jagah: Outside illustration: combine masses of 2 kg and 3 kg to obtain 5 kg; do not add 2 kg to 3 s.
+    - aage: Scalar calculations require no vector direction construction, but units remain essential.
+    - screen par: Combine two mass readings, then cross out an attempted mass-plus-time sum.
+    - is level ke liye: Use dimensional consistency as an exam check. The printed sentence is incomplete at the page boundary; no unseen qualifier is quoted.
+  - prerequisites: Scalar definition; Addition and subtraction; Multiplication and division; Compatible units
+
+## Page 2 · passed after 1 round(s)
+
+Scalars follow ordinary arithmetic with appropriate units. Vectors require magnitude, direction and the vector addition laws. Position is measured from an origin; displacement joins initial to final position and is independent of path. Equal free vectors have the same magnitude and direction even at different locations.
+
+- **p002-i1** · example · facts_numbers · both · exam medium
+  - just as the ordinary numbers*. For example, if the length and breadth of a rectangle are 1.0 m and 0.5 m respectively, then its perimeter is the sum of the lengths of the four sides, 1.0 m + 0.5 m +1.0 m + 0.5 m = 3.0 m. The length of each side is a scalar and the perimeter is also a scalar.
+    - what: What does the rectangle example establish? → Lengths of the four sides are added as ordinary numbers with the common unit metre, giving the scalar perimeter 3.0 m.
+    - evidence: Which calculation supplies the evidence? → 1.0 + 0.5 + 1.0 + 0.5 = 3.0, with every term expressed in metres.
+      - why: Why do the different directions of the rectangle's sides not cancel their lengths? → A side length is a scalar measurement, not a directed displacement. Perimeter counts the total boundary length rather than the net change in position. _(outside the book)_
+  - **khola (unpack):**
+    - perimeter yaani चारों तरफ की boundary की कुल लंबाई · image: फोटो के frame के चारों तरफ लगी पट्टी
+    - kyon: To find the boundary length, count each side rather than its direction. _[standard]_ → All four scalar lengths add to 3.0 m. _[book]_
+    - example / jagah: Rectangle of length 1.0 m and breadth 0.5 m.
+    - aage: Scalar addition does not involve arranging arrows.
+    - screen par: Trace each side and accumulate its length.
+    - is level ke liye: Contrast perimeter with the displacement after one complete circuit.
+  - prerequisites: length measurement in metres; rectangle has two pairs of equal sides; scalar magnitude
+- **p002-i2** · example · facts_numbers · both · exam medium
+  - Take another example: the maximum and minimum temperatures on a particular day are 35.6 °C and 24.2 °C respectively. Then, the difference between the two temperatures is 11.4 °C.
+    - what: What scalar operation is demonstrated? → Subtracting the minimum temperature from the maximum gives the day's temperature difference.
+    - evidence: What numbers verify the result? → 35.6 °C − 24.2 °C = 11.4 °C.
+      - how: How should units be handled before subtracting measurements? → Express the measurements in the same unit so their numerical difference refers to the same scale. _(outside the book)_
+  - **khola (unpack):**
+    - difference yaani बड़ी reading से छोटी reading घटाने पर बचा अंतर · image: सुबह और दोपहर की thermometer readings का अंतर
+    - kyon: To describe the day's temperature range, compare the highest and lowest readings. _[standard]_ → Subtract 24.2 °C from 35.6 °C to obtain 11.4 °C. _[book]_
+    - example / jagah: Maximum and minimum temperatures on one day.
+    - aage: Scalar subtraction follows ordinary arithmetic.
+    - screen par: Mark two readings and highlight the gap.
+    - is level ke liye: Keep the distinction between a temperature and a temperature interval.
+  - prerequisites: decimal subtraction; temperature readings in °C
+- **p002-i3** · example · facts_numbers · both · exam high
+  - Similarly, if a uniform solid cube of aluminium of side 10 cm has a mass of 2.7 kg, then its volume is 10⁻³ m³ (a scalar) and its density is 2.7×10³ kg m⁻³ (a scalar).
+    - what: Which quantities and units occur in the example? → Side length is 10 cm, mass is 2.7 kg, volume is 10⁻³ m³, and density is 2.7×10³ kg m⁻³. Volume and density are identified as scalars.
+    - evidence: How are the stated volume and density verified? → Convert 10 cm to 0.10 m. Volume = (0.10 m)³ = 10⁻³ m³; density = mass/volume = 2.7/10⁻³ = 2.7×10³ kg m⁻³. _(outside the book)_
+      - why: Why must the length conversion occur before using cubic metres? → Cubing the numerical length also cubes its unit. Using 10 directly gives 1000 cm³, not 1000 m³. _(outside the book)_
+  - **khola (unpack):**
+    - uniform yaani पूरे टुकड़े में material एक-जैसा फैला है · image: बिना खाली जगह वाला एक-जैसा धातु का टुकड़ा
+    - density yaani एक unit volume में कितना mass है · image: बराबर size के धातु और foam के टुकड़ों का अलग भारीपन
+    - kyon: To find how much space the cube occupies, express its side in metres and cube it. _[standard]_ → To find mass per unit volume, divide 2.7 kg by 10⁻³ m³. _[standard]_ → Neither result needs a spatial direction, so both are scalars. _[standard]_
+    - example / jagah: The book's uniform aluminium cube.
+    - aage: Scalar multiplication and division can generate quantities with different units.
+    - screen par: Convert the edge, build the cube, then divide mass by volume.
+    - is level ke liye: Explain kg m⁻³ as kilograms per cubic metre.
+  - prerequisites: centimetre-to-metre conversion; volume of a cube; density equals mass divided by volume; powers of ten
+- **p002-i4** · definition · definition · both · exam high
+  - A vector quantity is a quantity that has both a magnitude and a direction and obeys the triangle law of addition or equivalently the parallelogram law of addition. So, a vector is specified by giving its magnitude by a number and its direction. Some physical quantities that are represented by vectors are displacement, velocity, acceleration and force.
+    - what: What extra information is needed when a number alone cannot describe a physical quantity? → A vector is specified by magnitude and direction, and must obey the triangle law or equivalently the parallelogram law of addition.
+    - evidence: Which physical quantities on the page exemplify vectors? → Displacement, velocity, acceleration and force.
+      - why: Why must the addition-law condition not be omitted? → Magnitude and an associated direction alone do not establish vector behaviour. The quantity must combine according to vector addition rather than ordinary scalar addition. _(outside the book)_
+      - how: How do the two addition laws express the same resultant? → Placing two arrows head-to-tail gives a resultant from the first tail to the last tip. Placing the same arrows at a common tail makes that resultant the parallelogram diagonal. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani quantity कितनी बड़ी है, उसकी संख्या वाली size · image: तीर की लंबाई
+    - direction yaani किस ओर है · image: घर से स्कूल की ओर इशारा
+    - vector quantity yaani जिसमें size और दिशा दोनों चाहिए और जो vector addition मानती है · image: बक्से को कितना और किस ओर धक्का दिया
+    - kyon: To describe a push or change of position, an amount alone leaves out its direction. _[standard]_ → A vector supplies magnitude and direction. _[book]_ → Its combinations must also follow the triangle or parallelogram law. _[book]_
+    - example / jagah: Displacement, velocity, acceleration and force.
+    - aage: Vector arithmetic needs geometric addition rules.
+    - screen par: Join arrows head-to-tail and reveal the equivalent diagonal.
+    - is level ke liye: Name the incomplete-definition trap explicitly.
+  - prerequisites: scalar magnitude; direction of an arrow; triangle and parallelogram
+- **p002-i5** · symbol · definition · both · exam high
+  - To represent a vector, we use a bold face type in this book. Thus, a velocity vector can be represented by a symbol 𝐯. Since bold face is difficult to produce, when written by hand, a vector is often represented by an arrow placed over a letter, say v⃗. Thus, both 𝐯 and v⃗ represent the velocity vector. The magnitude of a vector is often called its absolute value, indicated by |𝐯| = v. Thus, a vector is represented by a bold face, e.g. by 𝐀, 𝐚, 𝐩, 𝐪, 𝐫, ... 𝐱, 𝐲, with respective magnitudes denoted by light face A, a, p, q, r, ... x, y.
+    - what: What do bold type, an overhead arrow and vertical bars mean? → Bold 𝐯 and v⃗ denote the velocity vector. |𝐯| denotes its magnitude, written v in light face; the same convention applies to the other listed letters.
+    - evidence: What explicit notation links vector and magnitude? → The page gives |𝐯| = v and pairs bold A, a, p, q, r, … x, y with light-face magnitudes of the same letters.
+      - how: How do the units of a vector and its magnitude compare? → They have the same physical unit. For velocity both use m s⁻¹; the magnitude removes direction, not the unit. A generic letter such as A has no fixed physical unit until the quantity is identified. _(outside the book)_
+      - why: Why should v and 𝐯 not be treated as interchangeable? → The light-face magnitude is a non-negative scalar; the vector also carries direction. Equal magnitudes therefore need not mean equal vectors. _(outside the book)_
+  - **khola (unpack):**
+    - absolute value yaani vector की केवल magnitude, दिशा हटाकर बची size · image: तीर किस ओर हो यह छोड़कर उसकी लंबाई नापना
+    - bold face yaani मोटे अक्षर से vector दिखाना · image: किताब में मोटा v और notebook में ऊपर तीर वाला v
+    - kyon: A written symbol must distinguish an arrow-like quantity from its numerical size. _[standard]_ → Bold type or an overhead arrow marks the vector; bars select magnitude. _[book]_
+    - example / jagah: 𝐯 or v⃗ for velocity; |𝐯| = v for its magnitude.
+    - aage: The notation supports the later distinction between equal magnitudes and equal vectors.
+    - screen par: Strip the direction from an arrow and retain its length.
+    - is level ke liye: Magnitude is non-negative and retains physical units.
+  - prerequisites: vector magnitude and direction; symbolic notation
+- **p002-i6** · heading · none · both
+  - 3.2.1 Position and Displacement Vectors
+- **p002-i7** · definition · definition · both · exam high
+  - To describe the position of an object moving in a plane, we need to choose a convenient point, say O as origin. Let P and P′ be the positions of the object at time t and t′, respectively [Fig. 3.1(a)]. We join O and P by a straight line. Then, O⃗P is the position vector of the object at time t. An arrow is marked at the head of this line. It is represented by a symbol 𝐫, i.e. O⃗P = 𝐫. Point P′ is represented by another position vector, O⃗P′ denoted by 𝐫′. The length of the vector 𝐫 represents the magnitude of the vector and its direction is the direction in which P lies as seen from O.
+    - what: How can a point's location be specified without confusing it with the route taken to reach it? → Choose O as origin and draw the directed straight segment from O to the point: O⃗P = 𝐫 at time t and O⃗P′ = 𝐫′ at time t′.
+    - evidence: What fixes the position vector's magnitude and direction? → Its length gives magnitude, and its direction is the direction of P as seen from O.
+      - why: Why must the origin be chosen first? → Position is relative to a reference point. Changing that reference generally changes the arrow from the reference to the object even if the object stays still. _(outside the book)_
+      - how: How should the symbols and units be read? → O is the origin; P and P′ are positions, not numerical quantities. 𝐫 and 𝐫′ are position vectors measured in length units, normally metres; t and t′ are times measured in seconds in SI. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani वह reference point जहाँ से जगह बताना शुरू करते हैं · image: घर को starting reference मानकर दुकान की जगह बताना
+    - position vector yaani origin से object तक का सीधा तीर · image: map में घर से दुकान तक खींचा तीर
+    - kyon: To answer 'where is the object?', choose a reference point O. _[book]_ → Draw the arrow from O to P; its length and direction specify position. _[book]_ → Use the same origin to describe the later position P′. _[book]_
+    - example / jagah: Fig. 3.1(a), O to P and O to P′.
+    - aage: Two position vectors can now be compared to describe a change of position.
+    - screen par: Anchor both tails at O and draw arrows to the two points.
+    - is level ke liye: Prime marks distinguish later labels; they are not powers.
+  - prerequisites: origin of coordinate axes; directed line segment; vector magnitude and direction
+- **p002-i8** · definition · definition · both · exam high
+  - If the object moves from P to P′, the vector P⃗P′ (with tail at P and tip at P′) is called the displacement vector corresponding to motion from point P (at time t) to point P′ (at time t′).
+    - what: What arrow describes the object's change of position? → The displacement vector points from the initial position P at time t to the final position P′ at time t′.
+    - evidence: Which endpoints distinguish displacement from position? → P⃗P′ has its tail at P and tip at P′, whereas the position vectors start at O.
+      - how: How is displacement related to the two position vectors? → With a common fixed origin, displacement is Δ𝐫 = 𝐫′ − 𝐫, measured in metres in SI. It is final position vector minus initial position vector. _(outside the book)_
+      - why: Why does reversing initial and final positions change the displacement? → Reversal swaps tail and tip. The arrow reverses direction while retaining the same magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - displacement vector yaani शुरू की जगह से आखिर की जगह तक का सीधा तीर · image: चलने का घुमाव छोड़कर घर से पहुँची जगह तक सीधी डोरी
+    - tail yaani तीर का शुरू वाला सिरा · image: तीर खींचने में pencil की पहली जगह
+    - tip yaani तीर का नोक वाला आखिरी सिरा · image: जहाँ तीर पहुँचकर इशारा करता है
+    - kyon: To describe the change rather than the location, identify initial and final points. _[standard]_ → Draw the arrow from P to P′, not from O. _[book]_ → Its orientation records which point came first. _[standard]_
+    - example / jagah: P at t and P′ at t′ in Fig. 3.1(a).
+    - aage: The route can be separated from the net change of position.
+    - screen par: Join P to P′ and highlight tail then tip.
+    - is level ke liye: Connect to Δ𝐫 = 𝐫′ − 𝐫 as a standard extension.
+  - prerequisites: position vector; initial and final positions; arrow tail and tip
+- **p002-i9** · diagram · figure · image · exam high
+  - Fig. 3.1(a): x and y axes meet at O. A blue curved trajectory passes through P and P′, with an arrow indicating motion toward P′ and onward. Black arrows from O to P and from O to P′ are labelled 𝐫 and 𝐫′. A black arrow from P to P′ represents displacement.
+    - what: What three descriptions are superposed in panel (a)? → The drawing shows a curved course of motion, two origin-based position vectors and the direct displacement between the two positions.
+    - which: Which arrow is not rooted at O? → The displacement arrow starts at P and ends at P′.
+      - how: How should the diagram be built to avoid confusing trajectory and displacement? → First place O and the two positions, then add the origin-to-point arrows, and finally contrast the straight P-to-P′ arrow with the curved trajectory. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To separate location from movement, keep the reference origin visible. _[standard]_ → Contrast the two origin-based arrows with the endpoint-to-endpoint displacement. _[book]_
+    - example / jagah: Fig. 3.1(a).
+    - aage: A curved trajectory does not require a curved displacement vector.
+    - screen par: Overlay straight arrows on the curved trajectory.
+    - is level ke liye: Do not infer numerical lengths from this schematic drawing.
+  - prerequisites: position vector; displacement vector; coordinate axes
+- **p002-i10** · diagram_label · figure · image · exam medium
+  - O: origin from which both position vectors start.
+    - what: What does O mark? → The common reference point at the intersection of the axes.
+    - which: Which arrows share this tail? → 𝐫 and 𝐫′ start at O.
+      - why: Why keep O common to both? → A common reference makes the two locations directly comparable. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: O in panel (a).
+    - aage: Both position arrows use one reference.
+    - screen par: Pin the common tail.
+  - prerequisites: origin
+- **p002-i11** · diagram_label · figure · image · exam low
+  - x: horizontal coordinate axis, arrow pointing right.
+    - what: What does x label? → The horizontal axis through O.
+    - which: Which end shows increasing x? → The rightward arrowhead.
+      - how: How is this axis used? → It provides the horizontal reference for describing locations in the plane. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Horizontal axis of panel (a).
+    - aage: Provides a reference direction.
+    - screen par: Trace rightward from O.
+  - prerequisites: coordinate axes
+- **p002-i12** · diagram_label · figure · image · exam low
+  - y: vertical coordinate axis, arrow pointing upward.
+    - what: What does y label? → The vertical axis through O.
+    - which: Which direction is positive y? → Upward as indicated by its arrowhead.
+      - how: How does y complement x? → It supplies the second perpendicular reference direction for locations in a plane. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Vertical axis of panel (a).
+    - aage: Completes the planar reference.
+    - screen par: Trace upward from O.
+  - prerequisites: coordinate axes
+- **p002-i13** · diagram_label · figure · image · exam medium
+  - P: position at time t; tip of 𝐫 and tail of displacement P⃗P′.
+    - what: What position does P identify? → The object's position at the earlier labelled time t.
+    - which: Which vector ends here and which begins here? → 𝐫 ends at P; displacement P⃗P′ begins at P.
+      - how: How does P help distinguish the arrows? → It is an endpoint of the origin-based position vector but the starting point of the change-of-position arrow. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: P in panel (a).
+    - aage: Fixes displacement's tail.
+    - screen par: Highlight P as one arrow ends and another begins.
+  - prerequisites: position and displacement vectors
+- **p002-i14** · diagram_label · figure · image · exam medium
+  - P′: position at time t′; common tip of 𝐫′ and displacement P⃗P′.
+    - what: What does P′ identify? → The object's later position at t′.
+    - which: Which arrows terminate at P′? → The later position vector 𝐫′ and the displacement P⃗P′.
+      - why: Why do these arrows differ despite sharing a tip? → Their tails differ: one starts at O and the other at P. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: P′ in panel (a).
+    - aage: Fixes the final endpoint.
+    - screen par: Compare the two tails leading to P′.
+  - prerequisites: arrow endpoints
+- **p002-i15** · diagram_label · figure · image · exam medium
+  - 𝐫: position vector O⃗P at time t.
+    - what: What does 𝐫 denote? → The directed segment from O to P.
+    - which: Which location does it specify? → P, the position at time t.
+      - how: How is its magnitude read? → As the length of the straight segment OP, in length units.
+  - **khola (unpack):**
+    - example / jagah: Arrow O to P.
+    - aage: Identifies initial position relative to O.
+    - screen par: Draw from O to P.
+  - prerequisites: position vector
+- **p002-i16** · diagram_label · figure · image · exam medium
+  - 𝐫′: position vector O⃗P′ at time t′.
+    - what: What does 𝐫′ denote? → The directed segment from O to P′.
+    - which: Which time does this vector correspond to? → The later labelled time t′.
+      - how: How does its construction differ from that of 𝐫? → The origin remains O while the tip changes from P to P′.
+  - **khola (unpack):**
+    - example / jagah: Arrow O to P′.
+    - aage: Allows comparison of two positions.
+    - screen par: Move the tip while retaining O.
+  - prerequisites: position vector
+- **p002-i17** · diagram · figure · image · exam high
+  - Fig. 3.1(b): axes x and y meet at O. A straight black displacement arrow points from P to Q. Alternative routes between these fixed endpoints are PABCQ, PDQ and PBEFQ. A, B and C mark the lower/right curved route; D marks the upper-left curved route; E and F mark the outer polygonal detour.
+    - what: What comparison is made visually in panel (b)? → Different courses of motion connect the same initial P and final Q while sharing the same straight displacement P⃗Q.
+    - which: Which courses are explicitly named? → PABCQ, PDQ and PBEFQ.
+      - why: Why is there only one displacement arrow for several routes? → Displacement is determined by the two endpoints rather than the intervening route.
+  - **khola (unpack):**
+    - courses of motion yaani चलने के अलग-अलग रास्ते · image: घर से दुकान तक अलग गलियों से जाना
+    - kyon: To compare journeys fairly, hold P and Q fixed. _[standard]_ → Change the route through A–F without moving the endpoints. _[book]_ → The straight P-to-Q displacement stays unchanged. _[book]_
+    - example / jagah: Fig. 3.1(b).
+    - aage: Sets up the path-length inequality.
+    - screen par: Trace each route, then retain the same straight arrow.
+    - is level ke liye: Route labels identify waypoints, not vector components.
+  - prerequisites: displacement vector; path length
+- **p002-i18** · diagram_label · figure · image · exam medium
+  - O: coordinate origin below and to the left of the routes.
+    - what: What does O identify here? → The origin of the displayed coordinate axes.
+    - which: Which point starts the displacement instead of O? → P starts the arrow P⃗Q.
+      - why: Why distinguish O from P? → The reference origin and the initial position have different roles and need not coincide. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (b), O.
+    - aage: Separates coordinate reference from journey start.
+    - screen par: Highlight O and P separately.
+  - prerequisites: origin; initial position
+- **p002-i19** · diagram_label · figure · image · exam low
+  - x: rightward horizontal coordinate axis.
+    - what: What is labelled x? → The horizontal axis through O.
+    - which: Which way does its arrow point? → To the right.
+      - how: How should it be distinguished from a route? → It is a reference axis, not a course from P to Q. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (b), horizontal axis.
+    - aage: Orients the drawing.
+    - screen par: Trace rightward.
+  - prerequisites: coordinate axes
+- **p002-i20** · diagram_label · figure · image · exam low
+  - y: upward vertical coordinate axis.
+    - what: What is labelled y? → The vertical axis through O.
+    - which: Which way is its positive direction drawn? → Upward.
+      - how: How does it relate to the journeys? → It orients their positions but is not itself one of the P-to-Q routes. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (b), vertical axis.
+    - aage: Completes the coordinate reference.
+    - screen par: Trace upward.
+  - prerequisites: coordinate axes
+- **p002-i21** · diagram_label · figure · image · exam medium
+  - P: common initial point of the alternative journeys and tail of displacement P⃗Q.
+    - what: What does P mark in panel (b)? → The common initial position of the journeys.
+    - which: Which vector begins there? → The straight displacement P⃗Q.
+      - why: Why keep this point fixed while changing routes? → A common start and finish isolate the effect of route choice on path length rather than on displacement. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: P in panel (b).
+    - aage: All route comparisons have a common start.
+    - screen par: Pin P before tracing routes.
+  - prerequisites: initial position
+- **p002-i22** · diagram_label · figure · image · exam medium
+  - Q: common final point of the journeys and tip of displacement P⃗Q.
+    - what: What does Q mark? → The common final position.
+    - which: Which routes terminate here? → PABCQ, PDQ and PBEFQ.
+      - how: How does Q help determine displacement? → Together with P it fixes the direct arrow's length and direction. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Q in panel (b).
+    - aage: All route comparisons have a common finish.
+    - screen par: Bring all route traces to Q.
+  - prerequisites: final position
+- **p002-i23** · diagram_label · figure · image · exam low
+  - A: intermediate point on the curved course PABCQ, near its lowest part.
+    - what: What does A identify? → A waypoint on the curved route from P to Q.
+    - which: Which named route contains A? → PABCQ.
+      - why: Why does passing A not add another displacement endpoint? → It is an intermediate point; the full journey's displacement still joins P to Q. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: A on PABCQ.
+    - aage: Shows that an indirect path can dip below the direct arrow.
+    - screen par: Trace P to A onward toward Q.
+  - prerequisites: path and endpoints
+- **p002-i24** · diagram_label · figure · image · exam low
+  - B: intermediate point appearing in both PABCQ and PBEFQ.
+    - what: What does B mark? → An intermediate route point used in two named journeys.
+    - which: Which routes include B? → PABCQ and PBEFQ.
+      - how: How can the journeys share B but differ in length? → Their other segments differ, so sharing a waypoint does not fix total path length. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: B in panel (b).
+    - aage: A shared intermediate point does not define the whole journey.
+    - screen par: Highlight B on both traces.
+  - prerequisites: path length
+- **p002-i25** · diagram_label · figure · image · exam low
+  - C: intermediate point on the right-hand curved portion of PABCQ before reaching Q.
+    - what: What does C identify? → A waypoint on the rightward curved part of a route.
+    - which: Which route contains C? → PABCQ.
+      - why: Why is the excursion through C not part of the straight displacement arrow? → Displacement ignores intermediate excursions and connects only P to Q.
+  - **khola (unpack):**
+    - example / jagah: C on PABCQ.
+    - aage: The bulge changes the route, not the endpoint arrow.
+    - screen par: Trace the bulge and contrast the straight arrow.
+  - prerequisites: path independence of displacement
+- **p002-i26** · diagram_label · figure · image · exam low
+  - D: intermediate point on the alternative curved route PDQ.
+    - what: What does D mark? → A point on the upper-left alternative course between P and Q.
+    - which: Which route uses D? → PDQ.
+      - how: How does taking PDQ change displacement? → It does not change displacement because its initial and final positions remain P and Q.
+  - **khola (unpack):**
+    - example / jagah: D on PDQ.
+    - aage: A visibly different curve retains the same displacement.
+    - screen par: Trace P through D to Q.
+  - prerequisites: fixed endpoints
+- **p002-i27** · diagram_label · figure · image · exam low
+  - E: outer right-hand waypoint on polygonal course PBEFQ.
+    - what: What does E identify? → The right-hand vertex of the polygonal detour.
+    - which: Which route contains E? → PBEFQ.
+      - why: Why does the detour not require a new full-journey displacement? → Its endpoints are still P and Q, so the same arrow describes the net position change.
+  - **khola (unpack):**
+    - example / jagah: E on PBEFQ.
+    - aage: Path may consist of several straight segments.
+    - screen par: Turn the path at E.
+  - prerequisites: polygonal path; displacement
+- **p002-i28** · diagram_label · figure · image · exam low
+  - F: upper waypoint of PBEFQ, joined to E and Q.
+    - what: What does F identify? → The upper vertex of the polygonal alternative path.
+    - which: Which route segments meet at F? → EF and FQ on PBEFQ.
+      - how: How should the journey through F be compared with displacement? → Count all travelled segments for path length, but use only the direct P-to-Q arrow for displacement. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: F on PBEFQ.
+    - aage: A detour can overshoot before returning toward the final point.
+    - screen par: Trace E to F to Q.
+  - prerequisites: path length and displacement
+- **p002-i29** · caption · none · both
+  - Fig. 3.1 (a) Position and displacement vectors. (b) Displacement vector P⃗Q and different courses of motion.
+- **p002-i30** · paragraph · cause_effect · both · exam high
+  - It is important to note that displacement vector is the straight line joining the initial and final positions and does not depend on the actual path undertaken by the object between the two positions. For example, in Fig. 3.1(b), given the initial and final positions as P and Q, the displacement vector is the same P⃗Q for different paths of journey, say PABCQ, PDQ, and PBEFQ.
+    - why: Why can different journeys have the same displacement? → Displacement joins the initial and final positions directly and does not depend on the actual path.
+    - how: How does the figure establish the comparison? → It keeps P and Q fixed while displaying PABCQ, PDQ and PBEFQ, all represented by the same displacement P⃗Q.
+      - consequence: What follows if a journey returns to its starting position? → The endpoint separation is zero, so displacement is zero even though a nonzero distance may have been travelled. _(outside the book)_
+  - **khola (unpack):**
+    - actual path yaani object सच में जिस रास्ते पर चला · image: गलियों में मुड़ते हुए चली पूरी राह
+    - kyon: To isolate net change of position, record only where the journey starts and ends. _[standard]_ → Displacement joins those points directly. _[book]_ → Changing intermediate turns leaves that arrow unchanged. _[book]_
+    - example / jagah: PABCQ, PDQ and PBEFQ in Fig. 3.1(b).
+    - aage: Distance and displacement answer different questions.
+    - screen par: Erase each route while retaining P⃗Q.
+    - is level ke liye: Use a closed journey as the zero-displacement, nonzero-distance trap.
+  - prerequisites: initial and final positions; displacement; path length
+- **p002-i31** · paragraph · cause_effect · both · exam high
+  - Therefore, the magnitude of displacement is either less or equal to the path length of an object between two points. This fact was emphasised in the previous chapter also while discussing motion along a straight line.
+    - why: Why can displacement magnitude not exceed travelled path length? → The direct straight separation is the shortest connection between the endpoints; a curved route or detour cannot be shorter. _(outside the book)_
+    - how: How is the book's relationship written mathematically? → |Δ𝐫| ≤ s, where Δ𝐫 is displacement and s is total path length; both are measured in metres in SI. _(outside the book)_
+      - exception: When is equality attained? → When the journey follows the direct straight segment without reversal; pauses do not add path length. _(outside the book)_
+      - consequence: Why is saying 'straight-line motion gives equality' incomplete? → A reversal along the same line adds distance while reducing net endpoint separation. Straightness alone is insufficient. _(outside the book)_
+    - what: What earlier result does the page explicitly recall? → Displacement magnitude is less than or equal to path length, a fact already discussed for motion along a straight line.
+  - **khola (unpack):**
+    - path length yaani पूरे चले हुए रास्ते की लंबाई · image: हर मोड़ पर चली दूरी को जोड़ना
+    - kyon: To compare net separation with total travel, measure both as lengths. _[standard]_ → A direct straight connection is shortest between fixed endpoints. _[standard]_ → Therefore displacement magnitude cannot exceed path length. _[book]_
+    - example / jagah: Recall motion along a straight line, including possible reversal.
+    - aage: Gives a quick check on answers in displacement problems.
+    - screen par: Straighten a bent route into the endpoint segment.
+    - is level ke liye: State the equality condition and the straight-line-reversal trap.
+  - prerequisites: distance as total path length; magnitude of displacement; straight-line motion with reversal
+- **p002-i32** · heading · none · both
+  - 3.2.2 Equality of Vectors
+- **p002-i33** · definition · definition · both · exam high
+  - Two vectors 𝐀 and 𝐁 are said to be equal if, and only if, they have the same magnitude and the same direction.**
+    - what: What must match for two vectors to be equal? → Both magnitude and direction must be the same.
+    - evidence: What does 'if, and only if' add to the statement? → It makes the two matching conditions both necessary and sufficient: equal vectors meet them, and vectors meeting them are equal. _(outside the book)_
+      - why: Why is equal magnitude alone insufficient? → Two equally long arrows can point in different directions and therefore represent different directed quantities. _(outside the book)_
+      - how: How can the same-direction condition still fail to ensure equality? → Parallel arrows pointing the same way may have different lengths, so their magnitudes must also be checked. _(outside the book)_
+  - **khola (unpack):**
+    - equal vectors yaani दो तीर जिनकी लंबाई और दिशा दोनों एक-जैसी हों · image: एक ही ओर रखी बराबर लंबी दो pencils
+    - kyon: To decide whether two vector representations describe the same quantity, test both pieces of information. _[standard]_ → Their magnitudes must match. _[book]_ → Their directions must also match. _[book]_
+    - example / jagah: Vectors 𝐀 and 𝐁 discussed below the heading.
+    - aage: For free vectors, different drawing locations do not prevent equality.
+    - screen par: Match arrow lengths and orientations.
+    - is level ke liye: Avoid saying merely 'parallel and equal length': opposite-pointing parallel arrows are not equal.
+  - prerequisites: vector magnitude; vector direction
+- **p002-i34** · paragraph · process · both · exam high
+  - Figure 3.2(a) shows two equal vectors 𝐀 and 𝐁. We can easily check their equality. Shift 𝐁 parallel to itself until its tail Q coincides with that of 𝐀, i.e. Q coincides with O. Then, since their tips S and P also coincide, the two vectors are said to be equal. In general, equality is indicated
+    - how: How is equality checked by superposition? → Shift 𝐁 parallel to itself until its tail Q meets 𝐀's tail O. If its tip S then meets tip P, the two arrows coincide and are equal.
+    - when: When is the tip comparison performed? → After the tails have been made coincident without changing the direction of 𝐁.
+      - why: Why does coincidence of both ends test both equality conditions? → With a shared tail, a shared tip fixes both the same length and the same direction. _(outside the book)_
+      - how: How must the shift be restricted? → Translate the arrow without rotating it or changing its length; rotating would alter the direction being tested. _(outside the book)_
+  - **khola (unpack):**
+    - coincides yaani दोनों बिल्कुल एक ही जगह आ जाएँ · image: दो tracing sheets पर बने dots को एक के ऊपर एक रखना
+    - kyon: To compare arrows drawn in different places, first remove the location difference. _[standard]_ → Translate 𝐁 until Q meets O. _[book]_ → Matching tips then demonstrates equal length and direction. _[standard]_
+    - example / jagah: The page's verbal description of Fig. 3.2(a), with tails Q, O and tips S, P.
+    - aage: Explains why location does not matter for free-vector equality.
+    - screen par: Slide one arrow onto the other without turning it.
+    - is level ke liye: The closing sentence continues; do not invent the missing printed equality notation.
+  - prerequisites: equal vectors; parallel translation; arrow tail and tip
+- **p002-i35** · box_note · comparison · both · exam high
+  - * Addition and subtraction of scalars make sense only for quantities with same units. However, you can multiply and divide scalars of different units.
+    - compare: How do unit restrictions differ between the operations? → Addition and subtraction require quantities expressed in the same units, whereas multiplication and division can involve different units.
+    - difference: What distinguishes the result's units in the two cases? → Adding compatible measurements preserves their unit; multiplying or dividing combines units into product or quotient units. _(outside the book)_
+      - why: Why can a mass not simply be added to a length? → They measure different physical kinds of quantity, so there is no common measurement scale for their sum. _(outside the book)_
+      - how: How does the cube example illustrate the allowed division? → Dividing mass in kilograms by volume in cubic metres produces density in kg m⁻³. _(outside the book)_
+  - **khola (unpack):**
+    - same units yaani दोनों readings एक ही तरह की unit में लिखी हों · image: दो लंबाइयों को जोड़ने से पहले दोनों को cm में लिखना
+    - kyon: To add measurements meaningfully, they must share a physical scale. _[standard]_ → Use the same units for addition and subtraction. _[book]_ → Different units may combine through multiplication or division, as in density. _[book]_
+    - example / jagah: Rectangle lengths in metres and cube density in kg m⁻³.
+    - aage: Scalar arithmetic still obeys physical unit rules.
+    - screen par: Align units before adding; stack mass over volume for division.
+    - is level ke liye: Same dimensions permit conversion, but mere numerical addability does not make a physical sum meaningful.
+  - prerequisites: physical units; addition and division; density
+- **p002-i36** · box_note · definition · both · exam high
+  - **In our study, vectors do not have fixed locations. So displacing a vector parallel to itself leaves the vector unchanged. Such vectors are called free vectors. However, in some physical applications, location or line of application of a vector is important. Such vectors are called localised vectors.
+    - what: What are free vectors and localised vectors? → Free vectors have no fixed locations and remain unchanged on parallel displacement. For localised vectors, location or line of application is important.
+    - evidence: What assumption justifies the equality-check translation? → The page explicitly says that vectors in this study do not have fixed locations and can be displaced parallel to themselves unchanged.
+      - why: Why can location matter in a physical application? → A force applied at different points of a body can produce different turning effects. Its magnitude and direction alone do not determine that effect. _(outside the book)_
+      - how: How should the free-vector convention be used without overgeneralising it? → Ignore location for the vector comparisons in this study, but retain application-point or line information when the physical problem requires it. _(outside the book)_
+  - **khola (unpack):**
+    - free vectors yaani जिन्हें बिना घुमाए दूसरी जगह सरकाने पर vector नहीं बदलता · image: कागज़ पर बने तीर की tracing को सीधा सरकाना
+    - localised vectors yaani जहाँ vector किस जगह या किस line पर लगा है, यह भी मायने रखता है · image: दरवाज़े को hinge के पास या handle के पास धक्का देना
+    - line of application yaani जिस सीधी line के साथ असर लगाया जाता है · image: धक्का देने की दिशा में हाथ से आगे बढ़ती सीधी line
+    - kyon: To compare vectors at different drawing locations, decide whether location is part of the physical description. _[standard]_ → For free vectors a parallel shift leaves the vector unchanged. _[book]_ → Some applications require location or line of application, giving localised vectors. _[book]_
+    - example / jagah: Free-vector translation in the equality test; door pushing is a standard explanatory example of location-sensitive force effects.
+    - aage: Sets the limit of shifting vectors freely in physical problems.
+    - screen par: Slide an arrow unchanged, then move a door-pushing point.
+    - is level ke liye: Distinguish mathematical vector equality from equivalence of physical effects.
+  - prerequisites: parallel translation; vector equality; point of application of a force
+
+## Page 3 · passed after 1 round(s)
+
+Equal vectors require equal magnitude and direction. Positive scalar multiplication preserves direction, negative multiplication reverses it, and a dimensioned scalar changes the physical dimensions. Graphical addition places vectors head-to-tail; the diagrams show commutative and associative addition.
+
+- **p003-i1** · diagram · figure · image · exam high
+  - Fig. 3.2(a): arrows OP and QS represent A and B, with equal lengths and the same direction despite different starting points. Fig. 3.2(b): arrows O′P′ and Q′S′ represent A′ and B′, with equal lengths but different directions.
+    - what: What puzzle does this figure resolve? → Two arrows can start at different points and still represent equal vectors; equal length alone, however, does not establish equality.
+    - which: Which pair is equal? → A and B in panel (a) are equal. A′ and B′ in panel (b) are unequal.
+      - how: How can the equality test be visualised? → Translate one arrow without rotating it until the tails coincide, then compare the heads. Coincident heads mean that both length and direction match. _(outside the book)_
+  - **khola (unpack):**
+    - equal vectors yaani ऐसे vectors जिनकी magnitude और direction दोनों एक जैसी हों · image: कागज़ पर अलग जगह बने दो बराबर लंबे, एक तरफ इशारा करते तीर
+    - kyon: Need: decide whether two differently placed arrows represent the same vector. _[standard]_ → Compare their lengths and directions rather than their locations. _[book]_ → A direction mismatch makes equal-length arrows unequal vectors. _[book]_
+    - example / jagah: Fig. 3.2(a) versus Fig. 3.2(b).
+    - aage: Parallel translation can be used in later graphical addition without altering the vector.
+    - screen par: slide arrows without rotating and align their tails
+    - is level ke liye: Distinguish equality of vectors from equality of their magnitudes.
+  - prerequisites: vector magnitude; direction represented by an arrow
+- **p003-i2** · diagram_label · figure · image · exam medium
+  - A labels the arrow O→P; B labels the arrow Q→S. These are vector quantities; their physical units are not specified.
+    - what: What does A identify? → The vector directed from O to P.
+    - which: Which arrow represents B? → The arrow from Q to S.
+      - how: How do the labels support comparison? → They distinguish the arrows while their equal lengths and common direction show equality.
+  - **khola (unpack):**
+    - example / jagah: OP and QS.
+    - aage: A and B may be equal despite separate tails.
+    - screen par: trace O to P and Q to S
+  - prerequisites: arrow tail and head
+- **p003-i3** · diagram_label · figure · image · exam medium
+  - O marks A's tail; P marks A's head. Q marks B's tail; S marks B's head. These letters name points and carry no physical units.
+    - what: What do the point letters mark? → They locate the starting and ending points of the two arrows.
+    - which: Which endpoints are arrowheads? → P and S are the heads; O and Q are the tails.
+      - how: How would the arrows be aligned for comparison? → Move Q onto O while keeping QS parallel to itself; the matching vectors then have matching heads. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The four endpoints in Fig. 3.2(a).
+    - aage: Different initial points do not prevent equality.
+    - screen par: highlight tails and heads in contrasting colours
+  - prerequisites: arrow tail and head
+- **p003-i4** · diagram_label · figure · image · exam high
+  - A′ labels O′→P′: O′ is its tail and P′ its head. B′ labels Q′→S′: Q′ is its tail and S′ its head. The prime marks distinguish these vectors and points from those in panel (a); they are not derivatives here.
+    - what: What do the primed labels identify? → They identify the two vectors and their separate endpoints in the unequal-vector panel.
+    - which: Which vector is steeper? → A′, directed from O′ to P′, is steeper than B′.
+      - why: Why does translating B′ not make it equal to A′? → Its direction remains different, so its head does not meet P′ when the tails are aligned.
+  - **khola (unpack):**
+    - example / jagah: A′ and B′ in Fig. 3.2(b).
+    - aage: Matching tails and lengths still leaves different heads when directions differ.
+    - screen par: translate B′ to O′ and expose the separated heads
+    - is level ke liye: The prime is a label, not a differentiation instruction.
+  - prerequisites: arrow direction; parallel translation
+- **p003-i5** · caption · figure · both · exam high
+  - Fig. 3.2 (a) Two equal vectors A and B. (b) Two vectors A′ and B′ are unequal though they are of the same length.
+    - what: What contrast does the caption emphasise? → Equal vectors in (a) are contrasted with equal-length but unequal vectors in (b).
+    - which: Which panel disproves an equality-of-length test? → Panel (b), because its arrows have equal length but represent unequal vectors.
+      - why: Why does that test fail? → It ignores direction, which differs between A′ and B′.
+  - **khola (unpack):**
+    - example / jagah: The paired panels of Fig. 3.2.
+    - aage: A single scalar length cannot specify a vector.
+    - screen par: compare equal lengths and different inclinations
+  - prerequisites: magnitude and direction
+- **p003-i6** · paragraph · comparison · both · exam high
+  - as A = B. Note that in Fig. 3.2(b), vectors A′ and B′ have the same magnitude but they are not equal because they have different directions. Even if we shift B′ parallel to itself so that its tail Q′ coincides with the tail O′ of A′, the tip S′ of B′ does not coincide with the tip P′ of A′.
+    - compare: How do A = B and |A′| = |B′| differ? → The first expresses vector equality; the second gives only equal magnitudes and does not ensure equal directions. _(outside the book)_
+    - difference: What difference makes A′ and B′ unequal? → Their directions differ despite equal magnitudes.
+      - how: How does parallel shifting reveal this? → After Q′ is moved onto O′ without changing direction, S′ still fails to coincide with P′.
+  - **khola (unpack):**
+    - parallel to itself yaani तीर को बिना घुमाए दूसरी जगह खिसकाना · image: मेज़ पर रखी पेंसिल को उसका रुख बदले बिना सरकाना
+    - kyon: Need: compare arrows starting at different points. _[standard]_ → Shift B′ parallel to itself until the tails coincide. _[book]_ → The heads remain separated because the directions differ. _[book]_
+    - example / jagah: Q′ moved onto O′ in Fig. 3.2(b).
+    - aage: A vector can be repositioned for addition but must not be rotated.
+    - screen par: slide and superpose tails
+    - is level ke liye: A = B implies |A| = |B|; the converse is not generally valid.
+  - prerequisites: vector magnitude; parallel translation; arrow endpoints
+- **p003-i7** · heading · none · both
+  - 3.3 MULTIPLICATION OF VECTORS BY REAL NUMBERS
+- **p003-i8** · paragraph · cause_effect · both · exam high
+  - Multiplying a vector A with a positive number λ gives a vector whose magnitude is changed by the factor λ but the direction is the same as that of A:
+    - why: Why introduce multiplication by a positive scalar? → It describes a change in the size of a vector without a change in its direction. _(outside the book)_
+    - how: How does λ change A? → The new magnitude is λ times the original magnitude and the direction is unchanged when λ is positive.
+      - exception: Does positive multiplication necessarily make the arrow longer? → No. For 0 < λ < 1 it becomes shorter; λ = 1 preserves its length; λ > 1 lengthens it. _(outside the book)_
+  - **khola (unpack):**
+    - factor λ yaani जिस संख्या से vector की लंबाई गुणा होती है · image: फोटो को बड़ा या छोटा करना, पर उसका रुख वही रखना
+    - kyon: Need: describe the same direction with a different magnitude. _[standard]_ → Multiply the magnitude by a positive factor λ. _[book]_ → Keep the arrow pointing in its original direction. _[book]_
+    - example / jagah: The following 2A example.
+    - aage: Magnitude scaling and direction reversal must be treated separately.
+    - screen par: stretch and shrink an arrow along its line
+    - is level ke liye: Include the often-missed interval 0 < λ < 1.
+  - prerequisites: magnitude and direction of a vector; positive real numbers
+- **p003-i9** · equation · facts_numbers · both · exam high
+  - |λA| = λ|A| if λ > 0. A is a vector; |A| is its magnitude; λ is the positive real multiplier, dimensionless in this real-number statement. Both sides have A's units.
+    - what: What does each pair of bars mean? → The bars take the magnitude: the left side is the magnitude after multiplication, while |A| is the original magnitude. _(outside the book)_
+    - evidence: What condition is printed with the equation? → λ > 0, so the multiplier on the right is positive.
+      - why: Why must the condition not be dropped when λ can be negative? → A magnitude cannot be negative. For a general real scalar k, the corresponding magnitude rule is |kA| = |k||A|. _(outside the book)_
+  - **khola (unpack):**
+    - |A| yaani A की सिर्फ magnitude, direction नहीं · image: तीर की लंबाई को पैमाने से नापना
+    - kyon: Need: calculate a length after scaling. _[standard]_ → For positive λ, multiply the old magnitude by λ. _[book]_ → For a general signed scalar, use its absolute value to keep magnitude non-negative. _[standard]_
+    - example / jagah: |2A| = 2|A|.
+    - aage: The scalar sign determines direction, not a negative magnitude.
+    - screen par: measure original and scaled arrows
+    - is level ke liye: Generalise to |kA| = |k||A| without confusing vector and scalar notation.
+  - prerequisites: absolute value; vector magnitude; scalar multiplication
+- **p003-i10** · example · cause_effect · both · exam high
+  - For example, if A is multiplied by 2, the resultant vector 2A is in the same direction as A and has a magnitude twice of |A| as shown in Fig. 3.3(a).
+    - how: How is 2A drawn from A? → Draw an arrow twice as long and pointing in the same direction.
+    - why: Why is there no reversal? → The multiplier 2 is positive, so the positive-scalar rule preserves direction.
+  - **khola (unpack):**
+    - kyon: Need: represent twice the original vector. _[standard]_ → Use the positive multiplier 2 to double magnitude without reversal. _[book]_
+    - example / jagah: Fig. 3.3(a).
+    - aage: The numerical multiplier directly gives the length ratio.
+    - screen par: double an arrow
+  - prerequisites: positive scalar multiplication
+- **p003-i11** · paragraph · cause_effect · both · exam high
+  - Multiplying a vector A by a negative number −λ gives another vector whose direction is opposite to the direction of A and whose magnitude is λ times |A|. Multiplying a given vector A by negative numbers, say −1 and −1.5, gives vectors as shown in Fig 3.3(b).
+    - how: How does a negative multiplier affect a vector? → It reverses the direction and scales the magnitude by the positive size of the multiplier.
+    - why: Why does −A not mean a negative magnitude? → The minus sign identifies the opposite direction; its magnitude remains |A|. _(outside the book)_
+      - compare: How do −A and −1.5A compare with A? → Both point opposite to A. Their magnitudes are respectively |A| and 1.5|A|.
+      - what: What is the sign convention in the phrase 'negative number −λ'? → λ is taken positive, so −λ is the actual negative multiplier. _(outside the book)_
+  - **khola (unpack):**
+    - opposite direction yaani उसी सीध में उलटी तरफ इशारा करना · image: उसी सड़क पर वापस लौटने वाला तीर
+    - kyon: Need: represent an arrow pointing back along the original line. _[standard]_ → A negative multiplier reverses direction. _[book]_ → Its positive size determines the new length, so −1 and −1.5 give different lengths. _[book]_
+    - example / jagah: −A and −1.5A in Fig. 3.3(b).
+    - aage: The negative of a vector supplies the idea needed for subtraction.
+    - screen par: reverse an arrow and then scale its length
+    - is level ke liye: For nonzero A, A and −A are antiparallel, with equal magnitudes.
+  - prerequisites: positive scalar multiplication; magnitude is non-negative
+- **p003-i12** · diagram · figure · image · exam high
+  - Panel (a) shows A and a parallel, same-direction arrow 2A of twice its length. Panel (b) shows A pointing up-right, with −A and −1.5A pointing down-left; −A has A's length and −1.5A has 1.5 times its length. Panel tags are (a) and (b).
+    - what: What does the figure display? → It displays both length scaling by a positive number and reversal by negative numbers.
+    - which: Which arrows oppose A? → −A and −1.5A in panel (b).
+      - how: How should the two changes be read separately? → Read arrowhead orientation for direction and compare segment lengths for magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The two panels of Fig. 3.3.
+    - aage: Positive and negative multipliers can be distinguished visually.
+    - screen par: overlay length guides and highlight arrowheads
+    - is level ke liye: The arrows are separated for visibility; starting points are not part of this comparison.
+  - prerequisites: scalar multiplication; arrowhead direction
+- **p003-i13** · diagram_label · figure · image · exam medium
+  - A identifies the shorter up-right arrow. 2A identifies the longer, same-direction arrow. The numeral 2 is dimensionless; 2A has A's units.
+    - what: What does the label 2A mean? → A vector with twice A's magnitude and the same direction.
+    - which: Which arrow is the reference? → The shorter arrow labelled A.
+      - how: How is the factor visible? → The 2A arrow has twice the segment length of A.
+  - **khola (unpack):**
+    - example / jagah: Panel (a).
+    - aage: The length ratio is 2:1.
+    - screen par: mark two copies of A along 2A
+  - prerequisites: positive scalar multiplication
+- **p003-i14** · diagram_label · figure · image · exam high
+  - A labels the up-right reference arrow. −A labels an equal-length down-left arrow. −1.5A labels a down-left arrow 1.5 times as long as A. The multipliers −1 and −1.5 are dimensionless.
+    - what: What do the minus signs communicate? → Both labelled vectors point opposite to A.
+    - which: Which reversed arrow is longer? → −1.5A, whose magnitude is 1.5|A|.
+      - why: Why is −A not shorter than A? → Its multiplier has absolute value one, so its length is unchanged. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (b).
+    - aage: Magnitude uses the size of the multiplier; orientation uses its sign.
+    - screen par: reverse and compare lengths
+  - prerequisites: negative scalar multiplication
+- **p003-i15** · caption · figure · both · exam medium
+  - Fig. 3.3 (a) Vector A and the resultant vector after multiplying A by a positive number 2. (b) Vector A and resultant vectors after multiplying it by a negative number −1 and −1.5.
+    - what: What links the two panels? → Both start with A and display the result of multiplying it by specified real numbers.
+    - which: Which multipliers belong to each panel? → Panel (a) uses 2; panel (b) uses −1 and −1.5.
+      - how: How does changing the sign affect the construction? → Positive multiplication retains direction; negative multiplication reverses it.
+  - **khola (unpack):**
+    - example / jagah: Fig. 3.3.
+    - aage: The figure summarises both scalar-sign cases.
+    - screen par: switch between positive and negative panels
+  - prerequisites: scalar multiplication
+- **p003-i16** · paragraph · facts_numbers · both · exam high
+  - The factor λ by which a vector A is multiplied could be a scalar having its own physical dimension. Then, the dimension of λA is the product of the dimensions of λ and A.
+    - what: Must a scalar multiplier be dimensionless? → No. The page explicitly allows λ to have its own physical dimension.
+    - evidence: What dimensional rule is stated? → The dimension of the product vector is the product of the dimensions of the scalar and the original vector.
+      - why: Why does 'scalar' not mean 'dimensionless'? → Scalar describes the absence of vector direction; dimensionality concerns the physical kind of quantity. These are separate properties. _(outside the book)_
+  - **khola (unpack):**
+    - scalar yaani ऐसी मात्रा जिसे बताने के लिए vector वाली direction नहीं चाहिए · image: घड़ी पर पढ़ा समय
+    - physical dimension yaani मात्रा किस तरह की है, जैसे length या time · image: मीटर वाली दूरी और सेकंड वाला समय अलग खाने में रखना
+    - kyon: Need: multiply a vector by a physical quantity rather than just a pure number. _[standard]_ → Allow the scalar to carry its own dimensions. _[book]_ → Multiply the dimensions as well as the quantities. _[book]_
+    - example / jagah: Velocity multiplied by duration in the following sentence.
+    - aage: Scalar multiplication can produce a vector of a different physical dimension.
+    - screen par: multiply unit tags beside an arrow
+    - is level ke liye: Use [λA] = [λ][A]; scalar/vector character and dimensions are independent classifications.
+  - prerequisites: scalar versus vector; physical dimensions; multiplication of units
+- **p003-i17** · example · cause_effect · both · exam high
+  - For example, if we multiply a constant velocity vector by duration (of time), we get a displacement vector.
+    - how: How can a dimensioned scalar turn velocity into displacement? → Multiply the constant velocity vector by the elapsed time.
+    - why: Why do the dimensions become those of displacement? → Velocity has dimensions LT⁻¹ and time has T, so their product has L. In SI, (m s⁻¹)×s = m. _(outside the book)_
+      - when: When does the stated direct multiplication apply? → The page specifies a constant velocity vector.
+      - exception: What if velocity varies during the interval? → An arbitrary instantaneous velocity multiplied by the whole interval need not give displacement; average velocity over that interval can be used instead. _(outside the book)_
+  - **khola (unpack):**
+    - duration yaani किसी काम के शुरू से अंत तक बीता समय · image: स्टॉपवॉच पर यात्रा के सेकंड
+    - kyon: Need: find a displacement from steady motion. _[standard]_ → Multiply the constant velocity vector by the time interval. _[book]_ → The time factor cancels the inverse-time dimension of velocity. _[standard]_
+    - example / jagah: A steady journey in a fixed direction; Δr = vΔt for constant v (standard notation).
+    - aage: The product remains a vector while its dimension changes from velocity to length.
+    - screen par: extend a motion arrow as a clock advances
+    - is level ke liye: Velocity is in m s⁻¹, duration in s and displacement in m; positive duration preserves the velocity direction for nonzero velocity.
+  - prerequisites: constant velocity; elapsed time; displacement; dimensions of velocity
+- **p003-i18** · heading · none · both
+  - 3.4 ADDITION AND SUBTRACTION OF VECTORS — GRAPHICAL METHOD
+- **p003-i19** · paragraph · definition · both · exam high
+  - As mentioned in section 4.2 [apparently section 3.2], vectors, by definition, obey the triangle law or equivalently, the parallelogram law of addition. We shall now describe this law of addition using the graphical method. Let us consider two vectors A and B that
+    - what: What need does vector addition address? → It combines directed quantities into one resultant while respecting their directions, rather than merely adding lengths. _(outside the book)_
+    - evidence: What addition laws does the page name? → The triangle law and the equivalent parallelogram law.
+      - how: How are the two laws equivalent? → Place translated copies of the same vectors either head-to-tail or as adjacent sides from a common tail. Both constructions give the same resultant diagonal. _(outside the book)_
+  - **khola (unpack):**
+    - graphical method yaani तीरों को सही लंबाई और direction में बनाकर नतीजा निकालना · image: रास्ते के दो हिस्सों के बाद शुरुआत से अंत तक सीधा तीर खींचना
+    - kyon: Need: combine quantities whose directions matter. _[standard]_ → Use a vector addition law, rather than ordinary addition of magnitudes. _[standard]_ → The book names the equivalent triangle and parallelogram laws. _[book]_
+    - example / jagah: The construction in Fig. 3.4.
+    - aage: The next lines turn the named law into a drawing procedure.
+    - screen par: transform a head-to-tail triangle into a parallelogram
+    - is level ke liye: Do not assume |A+B| = |A|+|B| for arbitrary directions.
+  - prerequisites: magnitude and direction; translation of a vector; triangle; parallelogram
+- **p003-i20** · paragraph · facts_numbers · both · exam medium
+  - lie in a plane as shown in Fig. 3.4(a). The lengths of the line segments representing these vectors are proportional to the magnitude of the vectors.
+    - what: What does a drawn arrow's length encode? → Its vector's magnitude, using proportional lengths.
+    - evidence: What spatial setting is specified? → A and B lie in a plane, as shown in Fig. 3.4(a).
+      - why: Why must a common scale be used? → Without one common conversion between physical magnitude and drawing length, a measured resultant would not represent the vector sum correctly. _(outside the book)_
+  - **khola (unpack):**
+    - proportional yaani magnitude जितनी गुना हो, तीर की लंबाई भी उतनी गुना हो · image: नक्शे पर एक ही scale से सभी दूरियाँ बनाना
+    - kyon: Need: turn physical magnitudes into drawable lengths. _[standard]_ → Choose segment lengths proportional to those magnitudes. _[book]_ → Keep the same scale when drawing and measuring the resultant. _[standard]_
+    - example / jagah: Fig. 3.4(a).
+    - aage: The resultant's drawn length can be converted back to a physical magnitude.
+    - screen par: attach a scale ruler to arrows
+    - is level ke liye: Direction and scale are independent requirements for a correct drawing.
+  - prerequisites: proportionality; drawing scale; coplanar vectors
+- **p003-i21** · paragraph · process · both · exam high
+  - To find the sum A + B, we place vector B so that its tail is at the head of the vector A, as in Fig. 3.4(b). Then, we join the tail of A to the head of B. This line OQ represents a vector R, that is, the sum of the vectors A and B. Since, in this procedure of vector addition, vectors are
+    - how: How is A+B constructed? → Place B's tail at A's head, then draw the resultant from A's tail to B's head.
+    - when: When is the final joining arrow drawn? → After B has been positioned with its tail at A's head.
+      - why: Why must B be shifted without rotation or stretching? → Rotation or stretching would change the vector being added; parallel translation preserves its magnitude and direction. _(outside the book)_
+      - which: Which directed segment is the sum in panel (b)? → O→Q, labelled R = A+B, rather than Q→O.
+  - **khola (unpack):**
+    - resultant R yaani दोनों vectors का मिला हुआ एक vector · image: दो रास्ते चलने के बाद शुरुआत से आखिरी जगह तक सीधा तीर
+    - kyon: Need: replace two directed steps by a single net step. _[standard]_ → Put B's tail at A's head. _[book]_ → Join the initial tail to the final head to obtain R. _[book]_
+    - example / jagah: O→P→Q and resultant O→Q in Fig. 3.4(b).
+    - aage: R preserves the combined vector effect without separately displaying both steps.
+    - screen par: translate B, attach head-to-tail, and draw O→Q
+    - is level ke liye: Name the common trap: drawing the closing side backwards produces −R.
+  - prerequisites: vector equality under translation; arrow tail and head; common drawing scale
+- **p003-i22** · diagram · figure · image · exam high
+  - Fig. 3.4(a) shows separate vectors A pointing up-right and B pointing down-left. In (b), O→P is A, P→Q is B and the blue O→Q is R = A+B. In (c), Q→S is B, S→P is A and blue Q→P is R = B+A, giving the same resultant direction and length as (b). In (d), the black head-to-tail chain is A along the upper edge to the upper-right vertex, B down to the lower-right vertex and C leftward to the lower-left vertex. Blue diagonals show A+B and B+C; the blue arrow from the initial upper-left vertex to the final lower-left vertex is labelled both (A+B)+C and A+(B+C). Panel tags are (a), (b), (c), (d).
+    - what: What progression do the four panels show? → They show the input vectors, addition as A+B, addition in the reversed order B+A, and grouping three vectors in two ways.
+    - which: Which panels support commutativity and associativity? → Panels (b) and (c) give equal resultants for reversed order; panel (d) illustrates equal results for the two groupings.
+      - how: How does panel (d) demonstrate associativity? → First combine A and B and then add C, or first combine B and C and then add A. Both constructions run from the same initial point to the same final point.
+      - why: Why does regrouping not change that net arrow? → The intermediate shortcuts replace parts of the same head-to-tail chain; neither changes its start or finish. _(outside the book)_
+  - **khola (unpack):**
+    - commutative law yaani जोड़ने का क्रम बदलने से vector sum नहीं बदलता · image: पहले दाएँ फिर आगे जाना, या पहले आगे फिर दाएँ जाकर उसी जगह पहुँचना
+    - associative law yaani पहले किन दो vectors को जोड़ें, इससे आखिरी sum नहीं बदलता · image: तीन रास्तों में पहले दो का shortcut लें या आखिरी दो का, मंज़िल वही
+    - kyon: Need: check whether order and grouping alter a graphical sum. _[standard]_ → Panels (b) and (c) reverse the order and retain the resultant. _[book]_ → Panel (d) changes the intermediate grouping but retains the final arrow. _[book]_
+    - example / jagah: Fig. 3.4(b), (c), and (d).
+    - aage: Vectors can be reordered and grouped to simplify a sum.
+    - screen par: build both triangles and animate two shortcuts through the three-vector chain
+    - is level ke liye: State A+B = B+A and (A+B)+C = A+(B+C); distinguish order from grouping.
+  - prerequisites: head-to-tail addition; parallel translation; vector equality
+- **p003-i23** · diagram_label · figure · image · exam medium
+  - A labels the up-right input arrow in (a), O→P in (b), S→P in (c), and the upper edge from the upper-left to upper-right vertex in (d). Its physical quantity and units are unspecified.
+    - what: What stays the same across the arrows labelled A? → They represent the same vector, with the same magnitude and direction, at different positions.
+    - which: Which edge represents A when B is added first? → S→P in panel (c).
+      - how: How can A change position without changing the sum being studied? → Parallel translation preserves the vector while allowing the required head-to-tail placement. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: All four occurrences of A.
+    - aage: The same vector participates in different constructions.
+    - screen par: highlight and translate A between panels
+  - prerequisites: vector translation
+- **p003-i24** · diagram_label · figure · image · exam medium
+  - B labels the down-left input arrow in (a), P→Q in (b), Q→S in (c), and the right edge from the upper-right to lower-right vertex in (d). Its units must be compatible with A for addition.
+    - what: What does B identify in the addition triangle? → The second directed side P→Q in panel (b).
+    - which: Which arrow is B when it comes first? → Q→S in panel (c).
+      - how: How is B repositioned for A+B? → Its tail is placed at the head of A.
+  - **khola (unpack):**
+    - example / jagah: P→Q and Q→S.
+    - aage: Changing order does not require reversing B.
+    - screen par: move B without turning it
+    - is level ke liye: Addition requires compatible physical quantities and units.
+  - prerequisites: head-to-tail addition
+- **p003-i25** · diagram_label · figure · image · exam high
+  - O is the tail of A and of R; P is A's head and B's tail; Q is B's head and R's head. R = A+B labels the blue arrow O→Q. R is the resultant vector and has the same physical units as A and B; O, P and Q name points.
+    - what: What does R = A+B label? → The blue arrow from O to Q, the net vector for the two-step chain.
+    - which: Which point is the head-to-tail junction? → P, where A ends and B begins.
+      - why: Why is the resultant not drawn Q→O? → The sum points from the chain's initial tail to its final head. Reversing it would represent the negative of that resultant. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Triangle OPQ.
+    - aage: The direction of the joining segment is essential.
+    - screen par: trace O→P→Q and reveal O→Q
+    - is level ke liye: Do not confuse a closed-triangle return arrow with the resultant.
+  - prerequisites: head-to-tail rule; negative of a vector
+- **p003-i26** · diagram_label · figure · image · exam high
+  - Q is B's tail and the resultant's tail; S is B's head and A's tail; P is A's head and the resultant's head. R = B+A labels blue Q→P. R has the units of the added vectors; Q, S and P name points.
+    - what: What chain is shown in panel (c)? → Q→S follows B and S→P follows A.
+    - which: Which arrow combines that chain? → The blue Q→P labelled R = B+A.
+      - how: How does this connect to panel (b)? → The same input vectors are added in reverse order, and the resultant has the same magnitude and direction.
+  - **khola (unpack):**
+    - example / jagah: Triangle QSP.
+    - aage: The two triangles illustrate A+B = B+A.
+    - screen par: compare the two blue resultants after translation
+  - prerequisites: head-to-tail rule; vector equality
+- **p003-i27** · diagram_label · figure · image · exam medium
+  - C labels the black bottom-edge arrow from the lower-right vertex to the lower-left vertex, the third vector after A and B.
+    - what: What does C add to the construction? → It supplies the third vector needed to compare alternative groupings.
+    - which: Which way does C point? → From the lower-right endpoint of B toward the lower-left final point.
+      - how: How is it joined to A+B? → Its tail is already at the head of the A+B diagonal, completing the chain to the final point.
+  - **khola (unpack):**
+    - example / jagah: Bottom side of Fig. 3.4(d).
+    - aage: A three-step chain permits an associativity test.
+    - screen par: append C to the A+B diagonal
+  - prerequisites: two-vector resultant
+- **p003-i28** · diagram_label · figure · image · exam high
+  - (A+B) labels the blue diagonal from the upper-left initial vertex to the lower-right vertex, replacing the first two sides A followed by B.
+    - what: What does the (A+B) diagonal replace? → The consecutive upper and right sides A and B.
+    - which: Which vector follows this intermediate resultant? → C, from its head to the final lower-left point.
+      - how: How does it express one grouping? → It first forms A+B, then adds C to obtain (A+B)+C.
+  - **khola (unpack):**
+    - example / jagah: The descending blue diagonal.
+    - aage: Two additions can be performed as (A+B)+C.
+    - screen par: replace A and B with their diagonal
+  - prerequisites: triangle law
+- **p003-i29** · diagram_label · figure · image · exam high
+  - (B+C) labels the blue diagonal directed from the upper-right vertex to the lower-left final vertex, replacing B followed by C.
+    - what: What does the (B+C) diagonal replace? → The consecutive right and bottom sides B and C.
+    - which: Which vector precedes this intermediate resultant? → A, which ends at the upper-right vertex.
+      - how: How does it give the other grouping? → First form B+C, then add that vector after A to obtain A+(B+C).
+  - **khola (unpack):**
+    - example / jagah: The blue diagonal ending at the lower-left vertex.
+    - aage: The alternative intermediate vector is B+C.
+    - screen par: replace B and C with their diagonal
+  - prerequisites: triangle law
+- **p003-i30** · diagram_label · figure · image · exam high
+  - A+(B+C) and (A+B)+C both label the blue resultant from the upper-left initial vertex to the lower-left final vertex. The common arrow expresses A+(B+C) = (A+B)+C. All sums have the units of the input vectors.
+    - what: What does the doubly labelled final arrow mean? → Both groupings produce one and the same resultant.
+    - which: Which law is represented? → The associative law of vector addition.
+      - why: Why do the endpoints settle the comparison? → Both constructions begin and end at the same points, so their directed displacement arrows coincide. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: decide whether grouping matters for three vectors. _[standard]_ → Construct the two grouped sums. _[book]_ → Both follow the same initial-to-final arrow. _[book]_
+    - example / jagah: Left blue arrow in panel (d).
+    - aage: Parentheses can be chosen to simplify a multi-vector sum.
+    - screen par: merge the two grouped resultants into one arrow
+    - is level ke liye: Do not confuse an associative statement with an interchange of vector order.
+  - prerequisites: intermediate vector sums; vector equality
+- **p003-i31** · caption · figure · both · exam high
+  - Fig. 3.4 (a) Vectors A and B. (b) Vectors A and B added graphically. (c) Vectors B and A added graphically. (d) Illustrating the associative law of vector addition.
+    - what: What reading order does the caption provide? → Inputs first, then the two addition orders, then three-vector grouping.
+    - which: Which panel explicitly concerns associativity? → Panel (d).
+      - how: How should panels (b) and (c) be compared? → Compare the directed resultants after recognising that the same vectors have been placed in opposite orders. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 3.4(a–d).
+    - aage: The figure links the construction to algebraic properties of addition.
+    - screen par: step through panels and compare blue arrows
+  - prerequisites: graphical addition; order and grouping
+
+## Page 4 · passed after 1 round(s)
+
+Vector addition is commutative and associative. Equal and opposite vectors produce a null vector, whose magnitude is zero and whose direction cannot be specified. Returning to the starting position illustrates null displacement. Subtraction means adding the negative vector. The parallelogram and triangle methods produce the same resultant.
+
+- **p004-i1** · paragraph · facts_numbers · both · exam high
+  - arranged head to tail, this graphical method is called the head-to-tail method. The two vectors and their resultant form three sides of a triangle, so this method is also known as triangle method of vector addition. If we find the resultant of B + A as in Fig. 3.4(c), the same vector R is obtained. Thus, vector addition is commutative:
+    - what: What problem do the head-to-tail and triangle methods solve? → They give a graphical way to obtain the resultant of two vectors: place the vectors head to tail, and the two vectors and their resultant form a triangle.
+    - evidence: What evidence does the page give that vector addition is commutative? → It states that constructing B + A in Fig. 3.4(c) gives the same resultant R as A + B.
+      - how: How should a learner move a vector when reversing the order of addition? → Translate its arrow without changing its length or direction, then place its tail at the preceding arrow's head. Changing the arrangement is not permission to rotate or resize a vector. _(outside the book)_
+  - **khola (unpack):**
+    - head-to-tail method yaani एक arrow की नोक पर अगले arrow का पिछला सिरा रखना · image: घर से दुकान और दुकान से स्कूल तक दो जुड़े रास्ते
+    - resultant yaani दो या अधिक vectors के कुल असर को दिखाने वाला एक vector · image: दो रास्ते चलने के बाद शुरू से आखिरी जगह तक सीधा arrow
+    - commutative yaani जोड़ने का क्रम बदलने पर भी कुल vector वही रहना · image: पहले पूर्व फिर उत्तर जाना, या पहले उत्तर फिर पूर्व जाना
+    - kyon: Need: replace two successive vector effects by one overall effect. _[standard]_ → Arrange arrows head to tail; the two arrows and their resultant form a triangle. _[book]_ → Reversing the addition order still gives R, so vector addition is commutative. _[book]_
+    - example / jagah: Standard illustration: an eastward displacement followed by a northward displacement.
+    - aage: The order of adding vectors can be chosen for convenience.
+    - screen par: Translate arrows head to tail and overlay the two resultants.
+    - is level ke liye: First use the everyday route picture; then require equality of both magnitude and direction in the exam layer.
+  - prerequisites: Vector magnitude and direction; Head and tail of an arrow; Resultant of two vectors
+- **p004-i2** · equation · facts_numbers · both · exam high
+  - A + B = B + A    (3.1)
+    - what: What does equation (3.1) assert? → The vector obtained by adding B to A equals the vector obtained by adding A to B. A and B denote the vectors being added.
+    - evidence: What supports this equality on the page? → The preceding text says the reversed-order construction gives the same resultant R.
+      - why: Why is this stronger than equality of the two resultant magnitudes? → Vector equality requires equal direction as well as equal magnitude. Here + is vector addition, not addition of arrow lengths. A and B must represent compatible quantities; their units depend on that quantity, such as metres for displacement. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: express independence of addition order compactly. _[standard]_ → Write the same two vectors in reversed order and equate their vector sums. _[book]_
+    - example / jagah: Equation (3.1) describes the reversed head-to-tail construction.
+    - aage: Vectors can be reordered within a sum.
+    - screen par: Swap the order of A and B while keeping the resultant fixed.
+    - is level ke liye: Vector equality is not a rule for adding magnitudes.
+  - prerequisites: Equality of vectors; Vector addition
+- **p004-i3** · paragraph · facts_numbers · both · exam high
+  - The addition of vectors also obeys the associative law as illustrated in Fig. 3.4(d). The result of adding vectors A and B first and then adding vector C is the same as the result of adding B and C first and then adding vector A :
+    - what: What new problem is answered by the associative law? → For three vectors, it tells us that adding A and B first and then C gives the same final vector as adding B and C first and then A.
+    - evidence: Where does the page identify support for the law? → It cites Fig. 3.4(d) and states the equality of the two grouping procedures.
+      - how: How is associativity different from commutativity? → Associativity changes which pair is added first, represented by brackets. Commutativity changes the order of vectors. They are distinct properties, even though both may be used in simplifying a sum. _(outside the book)_
+  - **khola (unpack):**
+    - associative law yaani तीन vectors में पहले कौन-सी जोड़ी जोड़ें, इससे आखिरी vector नहीं बदलता · image: तीन जुड़े रास्तों में पहले दो का सीधा रास्ता बनाना या आखिरी दो का
+    - kyon: Need: add three vectors when a two-vector construction handles a pair at a time. _[standard]_ → Replace one pair by its resultant, then add the remaining vector. _[standard]_ → Either grouping gives the same final sum. _[book]_
+    - example / jagah: Three successive displacements can be grouped in either way.
+    - aage: A convenient pair can be combined first without changing the final sum.
+    - screen par: Collapse alternative pairs of arrows into intermediate resultants.
+    - is level ke liye: Identify whether an exam equality changes brackets, order or both.
+  - prerequisites: Addition of two vectors; Resultant as a single vector; Meaning of brackets in a sum
+- **p004-i4** · equation · facts_numbers · both · exam high
+  - (A + B) + C = A + (B + C)    (3.2)
+    - what: What do the brackets in equation (3.2) specify? → On the left A and B are added first; on the right B and C are added first. The equation states that the resulting vectors are equal.
+    - evidence: Which stated law does this equation express? → It expresses the associative law described immediately above it.
+      - how: How should its symbols and units be interpreted? → A, B and C are compatible vectors; + combines vectors and the brackets choose an intermediate sum. Each vector and intermediate resultant has the units of the quantity being added, such as metres for displacement. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: specify which pair is combined first. _[standard]_ → Brackets identify that pair; equation (3.2) equates the outcomes. _[book]_
+    - example / jagah: A chain of three displacement arrows.
+    - aage: Intermediate resultants can differ while the final vector remains the same.
+    - screen par: Move the bracket highlight from A + B to B + C.
+    - is level ke liye: Do not interpret the equality as saying the two intermediate pair sums are equal.
+  - prerequisites: Vector addition; Grouping with brackets
+- **p004-i5** · question · none · both · exam high
+  - What is the result of adding two equal and opposite vectors ?
+    - what: What is the answer to the question? → The resultant is the null vector or zero vector.
+      - why: Why is the resultant zero? → The two vectors have the same magnitude and opposite directions, so their contributions cancel.
+  - prerequisites: Equal magnitudes; Opposite vector directions
+- **p004-i6** · definition · definition · both · exam high
+  - Consider two vectors A and –A shown in Fig. 3.3(b). Their sum is A + (–A). Since the magnitudes of the two vectors are the same, but the directions are opposite, the resultant vector has zero magnitude and is represented by 0 called a null vector or a zero vector :
+    - what: What is a null vector? → It is a vector with zero magnitude, also called a zero vector and represented by the vector symbol 0.
+    - evidence: What construction produces it here? → Adding A to −A produces it because the magnitudes are equal and the directions opposite.
+      - why: Why does equal magnitude alone not ensure a null resultant? → Equal arrows pointing in the same direction reinforce each other. Cancellation requires the second arrow to undo the first, which needs opposite direction as well as equal magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - null vector yaani ऐसा vector जिसकी magnitude शून्य हो · image: जितना आगे गए उतना ही वापस आकर शुरुआती जगह पर पहुँचना
+    - −A yaani A जितनी magnitude, पर ठीक उलटी दिशा वाला vector · image: एक ही रास्ते पर जाने और लौटने के arrows
+    - kyon: Need: describe the net effect when one vector exactly reverses another. _[standard]_ → A and −A have equal magnitudes and opposite directions. _[book]_ → Their sum has zero magnitude and is called the null vector. _[book]_
+    - example / jagah: An outward displacement followed by an equal return displacement.
+    - aage: Vector addition needs a zero-vector result, not just nonzero arrows.
+    - screen par: Place opposite arrows head to tail until the endpoint meets the start.
+    - is level ke liye: Name the trap: equal magnitude does not imply cancellation unless directions are opposite.
+  - prerequisites: Negative of a vector; Vector addition; Vector magnitude
+- **p004-i7** · equation · facts_numbers · both · exam high
+  - A − A = 0     |0| = 0    (3.3)
+    - what: What are the two statements in equation (3.3)? → Subtracting A from itself gives the zero vector, and the magnitude of the zero vector equals zero.
+    - evidence: What explanation supports A − A = 0? → The preceding paragraph explains that A and −A have equal magnitudes and opposite directions, producing zero resultant magnitude.
+      - how: How do the two printed zeros in |0| = 0 differ? → The zero inside the magnitude bars denotes a vector; the zero on the right is its scalar magnitude. Magnitude bars produce a scalar. For displacement both represent zero measured in metres, but only the first object is a vector. _(outside the book)_
+  - **khola (unpack):**
+    - |0| yaani zero vector की magnitude · image: बंद हो चुके रास्ते के शुरू और अंत के बीच सीधी दूरी शून्य
+    - kyon: Need: distinguish a vector result from the size of that result. _[standard]_ → A − A is a zero vector; taking its magnitude gives the scalar zero. _[book]_
+    - example / jagah: Zero displacement expressed first as a vector and then as a magnitude.
+    - aage: The vector and scalar meanings of zero must be tracked in equations.
+    - screen par: Highlight the vector zero, then wrap magnitude bars around it.
+    - is level ke liye: A is a vector with the units of its physical quantity; no particular unit is fixed by this general identity.
+  - prerequisites: Null vector; Magnitude notation; Vector versus scalar
+- **p004-i8** · paragraph · cause_effect · both · exam high
+  - Since the magnitude of a null vector is zero, its direction cannot be specified.
+    - why: Why can the null vector's direction not be specified? → The page links its unspecified direction to its zero magnitude.
+      - how: How does the arrow picture explain this? → A nonzero arrow has separated endpoints and therefore a direction from tail to head. For a zero-length arrow the endpoints coincide, so no particular direction is selected. _(outside the book)_
+      - exception: Does an unspecified direction mean a zero vector fails to be a vector? → No. It is the zero result required by vector cancellation and addition; lack of a specified direction is its special zero-magnitude case. _(outside the book)_
+  - **khola (unpack):**
+    - direction cannot be specified yaani कोई एक तय दिशा नहीं बताई जा सकती · image: जहाँ खड़े थे वहीं हों तो शुरू से अंत का arrow किस ओर बनाएँ?
+    - kyon: Need: decide where to point the arrow for a zero result. _[standard]_ → Its length is zero, so head and tail coincide. _[standard]_ → Its direction cannot be specified. _[book]_
+    - example / jagah: The resultant of A and −A.
+    - aage: Zero magnitude should not be confused with a nonzero vector pointing in an unknown direction.
+    - screen par: Shrink an arrow to a point and remove the direction marker.
+    - is level ke liye: Resolve the apparent conflict between a vector having direction and the special zero-vector case.
+  - prerequisites: Null vector; Arrow representation of vectors
+- **p004-i9** · paragraph · facts_numbers · both · exam medium
+  - The null vector also results when we multiply a vector A by the number zero. The main properties of 0 are :
+    - what: What other operation gives the null vector? → Multiplying a vector A by the scalar number zero gives the null vector.
+    - evidence: Where is this stated algebraically? → The property 0 A = 0 in equation (3.4) records this result.
+      - why: Why does multiplying by zero remove the vector's magnitude? → Scalar multiplication scales magnitude by the absolute value of the scalar. A scale factor of zero makes the magnitude zero, giving the null vector. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: determine the result when a vector is scaled down completely. _[standard]_ → A zero scale factor produces zero magnitude. _[standard]_ → The resulting vector is the null vector. _[book]_
+    - example / jagah: Scale a displacement arrow by zero.
+    - aage: A null vector can arise by scalar multiplication as well as cancellation.
+    - screen par: Scale an arrow continuously down to zero.
+  - prerequisites: Scalar multiplication of a vector; Null vector
+- **p004-i10** · equation · facts_numbers · both · exam high
+  - A + 0 = A
+λ 0 = 0
+0 A = 0    (3.4)
+    - what: What are the three properties of the null vector listed here? → Adding the null vector to A leaves A unchanged; multiplying the null vector by λ gives the null vector; multiplying A by scalar zero also gives the null vector.
+    - evidence: Which line makes the null vector the additive identity? → A + 0 = A shows that adding it does not change the original vector.
+      - how: How are λ and the different zeros interpreted? → λ is a scalar multiplier, conventionally dimensionless in this algebraic identity. In λ 0 both zeros are vector zeros; in 0 A the first zero is a scalar and the result is a vector zero. A and its zero vector carry the units of the physical quantity represented. _(outside the book)_
+      - why: Why does λ 0 remain zero even when λ is negative? → Scalar multiplication changes the magnitude to |λ| times zero, which is still zero; it cannot create a nonzero arrow from a zero vector. _(outside the book)_
+  - **khola (unpack):**
+    - λ yaani vector को कितना गुना करना है, यह बताने वाला scalar · image: फोटो को बड़ा या छोटा करने का scale factor
+    - kyon: Need: keep vector algebra consistent when a zero vector occurs. _[standard]_ → Adding no net vector effect leaves A unchanged. _[standard]_ → Scaling a zero vector, or scaling A by zero, gives the null vector. _[book]_
+    - example / jagah: A displacement followed by no displacement still has resultant A.
+    - aage: These identities simplify vector expressions containing zero.
+    - screen par: Add a zero-length arrow, then scale zero and nonzero arrows.
+    - is level ke liye: Yaad rakhna: A + 0 preserves A, whereas 0 A erases its magnitude.
+  - prerequisites: Null vector; Vector addition; Scalar multiplication
+- **p004-i11** · question · none · both · exam high
+  - What is the physical meaning of a zero vector?
+    - what: What physical interpretation is supplied here? → An object that goes from P to P′ and returns to P has null displacement.
+      - why: Why can displacement be zero although the object moved? → The initial and final positions coincide.
+  - prerequisites: Displacement; Null vector
+- **p004-i12** · example · cause_effect · both · exam high
+  - Consider the position and displacement vectors in a plane as shown in Fig. 3.1(a). Now suppose that an object which is at P at time t, moves to P′ and then comes back to P. Then, what is its displacement? Since the initial and final positions coincide, the displacement is a “null vector”.
+    - why: Why does the round trip produce a null displacement? → The object finishes at P, the same position where it started, so the initial and final positions coincide.
+    - how: How are P, P′ and t used in the example? → P is the object's position at time t and its return position; P′ is the intermediate position it visits.
+      - difference: How does the total distance differ from displacement on this trip? → If P′ differs from P, the travelled distance is positive because the object covers a path out and back. Displacement depends on final position minus initial position, not on total path length, so it is zero. _(outside the book)_
+      - how: How does this connect to vector cancellation? → The net outward displacement and net return displacement have equal magnitudes and opposite directions. Their sum is the null vector, regardless of details of the paths between the endpoints. _(outside the book)_
+  - **khola (unpack):**
+    - positions coincide yaani शुरू और आखिर की जगह एक ही हो · image: घर से निकलकर वापस उसी दरवाज़े पर आना
+    - displacement yaani शुरू की जगह से आखिरी जगह तक दिशा सहित सीधा बदलाव · image: घूमे हुए रास्ते के बजाय शुरू से अंत तक सीधा arrow
+    - kyon: Need: describe the net position change after an outward and return journey. _[standard]_ → The object returns to P, so its initial and final positions coincide. _[book]_ → Its displacement is the null vector even though it made a journey. _[book]_
+    - example / jagah: P → P′ → P; everyday analogue: home → shop → home.
+    - aage: A zero vector can describe a measurable net physical result rather than absence of activity.
+    - screen par: Move a point out and back while separately tracing path length and net displacement.
+    - is level ke liye: P and P′ are point labels, not quantities with units; t is time, conventionally measured in seconds. Displacement has units of length.
+  - prerequisites: Position and displacement; Initial and final positions; Difference between distance and displacement
+- **p004-i13** · definition · definition · both · exam high
+  - Subtraction of vectors can be defined in terms of addition of vectors. We define the difference of two vectors A and B as the sum of two vectors A and –B :
+    - what: How is subtraction defined using the addition method already learned? → To subtract B from A, add −B to A.
+    - evidence: Which pair must be added to construct the difference? → The page explicitly names A and −B as the two vectors whose sum is the difference A − B.
+      - how: How is −B made from B? → Keep B's magnitude and reverse its direction. Then use the ordinary head-to-tail addition rule with A followed by −B. _(outside the book)_
+      - why: Why is subtracting vector magnitudes not a general substitute? → Magnitude subtraction ignores direction. A vector difference depends on both arrows, so its magnitude is not generally |A| − |B|. _(outside the book)_
+  - **khola (unpack):**
+    - Subtraction of vectors yaani दूसरे vector को उलटकर पहले vector में जोड़ना · image: एक रास्ते के arrow में दूसरे रास्ते का वापसी वाला arrow जोड़ना
+    - difference yaani A में से B घटाने पर मिलने वाला पूरा vector · image: साथ से शुरू हुए दो arrows की नोकों के बीच दिशा वाला जोड़
+    - kyon: Need: find A − B using a construction already known for addition. _[standard]_ → Replace the subtraction of B by addition of −B. _[book]_ → Construct the sum of A and −B to obtain the difference vector. _[book]_
+    - example / jagah: Figure 3.5(b) shows the construction.
+    - aage: One addition procedure can handle both vector sums and differences.
+    - screen par: Reverse B, translate −B to A's head and draw the resultant.
+    - is level ke liye: The minus sign reverses direction; it does not make a magnitude negative.
+  - prerequisites: Negative of a vector; Head-to-tail addition; Vector magnitude and direction
+- **p004-i14** · equation · facts_numbers · both · exam high
+  - A − B = A + (−B)    (3.5)
+    - what: What does equation (3.5) instruct us to do? → Preserve A and add the negative of B to obtain A − B.
+    - evidence: What definition is recorded by this equality? → It records the preceding definition of vector subtraction in terms of vector addition.
+      - how: How should the minus signs and symbols be read? → A and B are compatible vectors; the first minus denotes subtraction and −B denotes B's additive inverse. A, B, −B and the difference have the same physical units, such as metres for displacements. _(outside the book)_
+      - why: Why can the order not be reversed as in addition? → B − A is the negative of A − B. Except when the difference is zero, reversing the order reverses the difference vector rather than preserving it. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: turn a subtraction into a known vector operation. _[standard]_ → Equation (3.5) changes subtract B into add −B. _[book]_
+    - example / jagah: Use this identity before drawing Figure 3.5(b).
+    - aage: Sign and order determine the direction of the answer.
+    - screen par: Transform the subtraction sign into addition of a reversed arrow.
+    - is level ke liye: Exam trap: A − B and B − A have equal magnitudes but opposite directions when nonzero.
+  - prerequisites: Negative vector; Definition of subtraction
+- **p004-i15** · paragraph · comparison · both · exam high
+  - It is shown in Fig 3.5. The vector −B is added to vector A to get R₂ = (A − B). The vector R₁ = A + B is also shown in the same figure for comparison.
+    - compare: What is held fixed and what changes between the two constructions? → Both use A. Adding B gives R₁ = A + B, whereas adding −B gives R₂ = A − B.
+    - difference: Which resultant is the subtraction result? → R₂ is the subtraction result; R₁ is included to show addition for comparison.
+      - how: How can the two arrows be checked without relying only on their labels? → Follow A from its tail to its head, then follow either B or −B from that head. The resultant must run from A's tail to the endpoint of the chosen second arrow. _(outside the book)_
+  - **khola (unpack):**
+    - R₁ yaani A और B को जोड़ने का resultant · image: पहले रास्ते के बाद दूसरे रास्ते को उसकी बताई दिशा में चलना
+    - R₂ yaani A में −B जोड़ने का resultant · image: पहले रास्ते के बाद दूसरे रास्ते की उलटी दिशा में चलना
+    - kyon: Need: avoid confusing the sum arrow with the difference arrow in one drawing. _[standard]_ → Hold A fixed and switch the second arrow between B and −B. _[book]_ → The endpoints give distinct resultants R₁ and R₂. _[book]_
+    - example / jagah: Figure 3.5(b).
+    - aage: A difference vector can be longer than the corresponding sum vector, as drawn here.
+    - screen par: Toggle B and −B at the head of A and trace each resultant.
+    - is level ke liye: R₁ and R₂ are vectors with the same units as A and B; the subscripts distinguish cases, not components.
+  - prerequisites: Vector subtraction; Head-to-tail addition
+- **p004-i16** · paragraph · process · both · exam high
+  - We can also use the parallelogram method to find the sum of two vectors. Suppose we have two vectors A and B. To add these vectors, we bring their tails to a common origin O as shown in Fig. 3.6(a). Then we draw a line from the head of A parallel to B and another line from the head of B parallel to A to complete a parallelogram OQSP. Now we join the point of the intersection of these two lines to the origin O. The resultant vector R is directed from the common origin O along the diagonal (OS) of the parallelogram [Fig. 3.6(b)].
+    - how: How is the parallelogram method constructed? → Place the tails of A and B at O. From A's head draw a line parallel to B; from B's head draw a line parallel to A. Their intersection completes OQSP. Draw the resultant from O along diagonal OS.
+    - when: When is this construction used? → It is an alternative graphical method for finding the sum of two vectors.
+      - why: Why does the diagonal OS give A + B? → The opposite side parallel to B is a translated copy of B beginning at A's head. Following A and then this copy of B reaches S, so the head-to-tail resultant runs from O to S. _(outside the book)_
+      - which: Which direction along the diagonal must the resultant have? → It points from the common origin O towards the opposite vertex S.
+        - why: Why is choosing any diagonal not sufficient? → The other diagonal connects the two vector heads rather than the common start to the final head-to-tail endpoint. It therefore does not represent the sum of the two vectors from O. _(outside the book)_
+  - **khola (unpack):**
+    - common origin O yaani वह एक जगह जहाँ दोनों arrows के पिछले सिरे रखें · image: एक चौराहे से निकलते दो रास्ते
+    - parallelogram yaani चार भुजाओं का आकार जिसमें सामने वाली भुजाएँ parallel हों · image: तिरछा खींचा हुआ आयत जैसा फ्रेम
+    - diagonal (OS) yaani O से सामने वाले कोने S तक की सीधी रेखा · image: चार कोनों वाले मैदान को एक कोने से सामने वाले कोने तक काटना
+    - kyon: Need: add two vectors that are drawn from a common starting point. _[standard]_ → Complete parallel copies through their heads to form the parallelogram. _[book]_ → The diagonal from O to S reaches the endpoint obtained by head-to-tail addition. _[standard]_
+    - example / jagah: The page's verbal construction of OQSP; Fig. 3.6 is referenced but not shown here.
+    - aage: The sum can be found from adjacent sides with a common tail.
+    - screen par: Place tails together, extend parallels and draw the directed diagonal.
+    - is level ke liye: Build the construction slowly; O, Q, S and P are point names without units, while A, B and R carry the relevant physical units.
+  - prerequisites: Head-to-tail addition; Parallel lines; Parallelogram opposite sides; Diagonal of a parallelogram
+- **p004-i17** · paragraph · comparison · both · exam high
+  - In Fig.3.6(c), the triangle law is used to obtain the resultant of A and B and we see that the two methods yield the same result. Thus, the two methods are equivalent.
+    - compare: How do the starting arrangements of the methods compare? → The triangle method places vectors head to tail, whereas the parallelogram method begins with their tails at a common origin.
+    - difference: Do the different arrangements change the answer? → No. The page states that the two methods produce the same resultant and are equivalent.
+      - why: Why are the methods geometrically equivalent? → One triangle inside the completed parallelogram consists of A, a translated copy of B and the diagonal from the common tail. That is exactly the head-to-tail construction for A + B. _(outside the book)_
+  - **khola (unpack):**
+    - equivalent yaani तरीके अलग हों, पर मिलने वाला पूरा resultant वही हो · image: एक ही मंज़िल तक पहुँचाने वाले दो सही नक्शे
+    - kyon: Need: check whether the new graphical method changes the vector sum. _[standard]_ → A translated parallelogram side provides the second arrow of the triangle construction. _[standard]_ → Both methods give the same resultant. _[book]_
+    - example / jagah: The comparison described for Fig. 3.6(c).
+    - aage: Choose either construction according to the given arrow arrangement.
+    - screen par: Highlight the head-to-tail triangle inside the parallelogram.
+    - is level ke liye: Equivalence means equal magnitude and direction, not merely equal diagonal length.
+  - prerequisites: Triangle method; Parallelogram method; Translation of a vector
+- **p004-i18** · diagram · figure · image · exam high
+  - Panel (a) shows three separate arrows. A points right and slightly upward. B points down-left along a steep diagonal. −B points up-right along a parallel diagonal and has the same length as B. The panel is marked (a).
+    - what: What information does panel (a) supply before the construction? → It displays A, B and the reversed vector −B separately, fixing their magnitudes and directions for the next panel.
+    - which: Which two arrows have equal magnitude and opposite direction? → B and −B form that pair.
+      - how: How should the reversed vector be recognised? → Compare both arrow length and arrowhead direction: −B has B's length but its arrowhead points the other way. Its position on the sheet is not part of its identity as a translated free vector. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: prepare the vector to be added when subtracting B. _[standard]_ → The figure displays both B and its opposite −B. _[book]_
+    - example / jagah: Fig. 3.5(a).
+    - aage: −B can now be translated to A's head for subtraction.
+    - screen par: Compare the arrowheads of B and −B.
+    - is level ke liye: No numerical scale or fixed physical unit is supplied.
+  - prerequisites: Arrow representation of a vector; Negative vector
+- **p004-i19** · diagram_label · figure · image · exam medium
+  - A labels the arrow pointing right and slightly upward.
+    - what: What does A label? → It identifies the shallow rightward vector used as the first vector in the sum and difference constructions.
+    - which: Which end is A's head? → The right-hand, slightly higher end bearing the arrowhead.
+      - how: How is A carried into panel (b)? → Translate the arrow without changing its length or direction. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The shallow arrow in panel (a).
+    - aage: Identifies the vector from which B is subtracted.
+    - screen par: Highlight A from tail to head.
+    - is level ke liye: A is a vector label; units depend on the physical application.
+  - prerequisites: Vector arrowhead and tail
+- **p004-i20** · diagram_label · figure · image · exam medium
+  - B labels the steep arrow directed down-left.
+    - what: What does B identify? → It identifies the vector to be added for A + B and subtracted for A − B.
+    - which: Which way does B point? → From its upper-right tail towards its lower-left arrowhead.
+      - how: How is B used differently in subtraction? → Its direction is reversed to form −B before addition to A.
+  - **khola (unpack):**
+    - example / jagah: The down-left arrow in panel (a).
+    - aage: Its arrowhead fixes which translated arrow is B in panel (b).
+    - screen par: Trace B towards the lower-left arrowhead.
+    - is level ke liye: B has the same units as A when they are combined.
+  - prerequisites: Arrow direction; Vector subtraction
+- **p004-i21** · diagram_label · figure · image · exam high
+  - −B labels the steep arrow directed up-right, opposite to B.
+    - what: What does −B mean in this panel? → It is the negative of B, shown with the opposite arrow direction.
+    - which: Which arrowhead belongs to −B? → The upper-right arrowhead on the rightmost steep arrow.
+      - why: Why should the minus sign not be read as negative length? → A vector's magnitude is nonnegative. Negating the vector keeps its magnitude and reverses its direction. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The up-right arrow in panel (a).
+    - aage: This is the arrow needed for A − B.
+    - screen par: Reverse a copy of B and retain its length.
+    - is level ke liye: −B and B have equal magnitudes and the same physical units.
+  - prerequisites: Negative of a vector
+- **p004-i22** · diagram · figure · image · exam high
+  - Panel (b) compares subtraction and addition from one starting point. A is a black arrow from the left vertex to the central-right vertex. From A's head, black B points down-left to the lower vertex and black −B points up-right to the upper vertex; B and −B lie on one straight line in opposite directions. A blue arrow R₁ = A + B runs from A's tail down-right to B's head. A blue arrow R₂ = A − B runs from A's tail up-right to −B's head. The panel is marked (b).
+    - what: What does panel (b) demonstrate? → It uses head-to-tail addition to show R₁ = A + B and R₂ = A − B in the same drawing.
+    - which: Which endpoint belongs to the subtraction result? → The upper vertex at the head of −B belongs to R₂.
+      - how: How can a learner reconstruct the subtraction arrow step by step? → Follow A to its head, then follow −B to the upper vertex. Join A's original tail to that upper vertex and direct the new arrow towards it.
+      - why: Why is the longer blue arrow not necessarily the sum? → Whether a resultant is a sum or difference depends on the direction of the second vector, not its displayed length. In this geometry −B reinforces A's upward-right tendency more than B does. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: see why A + B and A − B need not point to the same endpoint. _[standard]_ → From A's head, B and −B lead to opposite endpoints. _[book]_ → Joining the original tail to each endpoint gives R₁ and R₂ respectively. _[book]_
+    - example / jagah: Fig. 3.5(b), with blue resultants and black component arrows.
+    - aage: The same head-to-tail rule constructs both answers once the correct second vector is chosen.
+    - screen par: Build A, append B and −B, then draw both blue resultants.
+    - is level ke liye: Treat arrow lengths as qualitative; no numerical scale or angle is supplied.
+  - prerequisites: Head-to-tail addition; Negative vector; Vector subtraction
+- **p004-i23** · diagram_label · figure · image · exam medium
+  - A labels the black arrow from the left starting vertex to the central-right vertex.
+    - what: What is the role of A in this panel? → It is the common first vector for both the sum and the difference constructions.
+    - which: Which vertex is A's head? → The central-right vertex where the tails of B and −B are placed.
+      - how: How does A determine the starting point of each resultant? → Both resultants begin at A's original tail, because that is the start of either head-to-tail chain. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The central shallow arrow of panel (b).
+    - aage: Both blue arrows share A's tail.
+    - screen par: Highlight A's tail and then its head.
+    - is level ke liye: A retains its direction and magnitude from panel (a).
+  - prerequisites: Head-to-tail vector chain
+- **p004-i24** · diagram_label · figure · image · exam medium
+  - B labels the black arrow directed down-left from A's head to the lower vertex.
+    - what: What is B doing in this panel? → It is added after A to construct the sum R₁.
+    - which: Which vertex is B's head? → The lower vertex, also reached by the arrow R₁.
+      - how: How can B be recognised after translation? → It still has the down-left direction and length of B in panel (a), even though its tail has moved to A's head.
+  - **khola (unpack):**
+    - example / jagah: The downward branch from A's head.
+    - aage: Following this branch selects the sum rather than the difference.
+    - screen par: Trace A and then the lower B branch.
+    - is level ke liye: B and R₁ share an endpoint, not a starting point.
+  - prerequisites: Translation of a vector; Vector addition
+- **p004-i25** · diagram_label · figure · image · exam high
+  - −B labels the black arrow directed up-right from A's head to the upper vertex.
+    - what: What does the upper branch represent? → It is −B, the vector added to A when subtracting B.
+    - which: Which resultant reaches −B's head? → R₂ reaches the upper vertex at −B's head.
+      - how: How is this branch related to the lower B branch? → They begin at the same point and extend in opposite directions with equal lengths, representing B and its negative.
+  - **khola (unpack):**
+    - example / jagah: The upper branch from A's head.
+    - aage: The difference endpoint lies at the top of the panel.
+    - screen par: Reverse B about its tail to form the upper branch.
+    - is level ke liye: Reversal preserves magnitude and units.
+  - prerequisites: Negative vector; Vector subtraction
+- **p004-i26** · diagram_label · figure · image · exam high
+  - R₁ = A + B labels the blue arrow from A's tail to the lower vertex at B's head.
+    - what: What does R₁ represent? → It represents the vector sum A + B.
+    - which: Which arrow carries this label? → The blue arrow directed from the left vertex down-right towards the lower vertex.
+      - why: Why is this the sum even though it points differently from A? → The sum joins the start of the A-then-B chain to its final endpoint; it need not point in the direction of either individual vector. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Lower blue arrow in panel (b).
+    - aage: Provides the comparison sum alongside the subtraction answer.
+    - screen par: Join A's tail to B's head.
+    - is level ke liye: R₁ has the units of A and B; subscript 1 identifies this resultant.
+  - prerequisites: Resultant of a head-to-tail chain
+- **p004-i27** · diagram_label · figure · image · exam high
+  - R₂ = A − B labels the blue arrow from A's tail to the upper vertex at −B's head.
+    - what: What does R₂ represent? → It represents the difference A − B, obtained by adding −B to A.
+    - which: Which arrow is R₂? → The long upper blue arrow from the left starting vertex towards the upper-right endpoint.
+      - how: How is its direction determined? → Draw from the original tail of A towards the final head of −B after placing −B at A's head.
+  - **khola (unpack):**
+    - example / jagah: Upper blue arrow in panel (b).
+    - aage: Completes the graphical answer to subtracting B from A.
+    - screen par: Join A's tail to −B's head and add the arrowhead.
+    - is level ke liye: R₂ has the units of A and B; subscript 2 identifies the difference resultant.
+  - prerequisites: Vector subtraction as addition of a negative
+- **p004-i28** · caption · figure · both · exam medium
+  - Fig. 3.5 (a) Two vectors A and B, − B is also shown. (b) Subtracting vector B from vector A – the result is R₂. For comparison, addition of vectors A and B, i.e. R₁ is also shown.
+    - what: What is the teaching purpose of the two panels? → Panel (a) identifies A, B and −B; panel (b) constructs subtraction and includes addition for comparison.
+    - which: Which resultant is the main subtraction answer? → R₂ is the result of subtracting B from A; R₁ is the comparison sum.
+      - how: How should the caption guide a first reading of the figure? → Identify the three given arrows in panel (a), then track A followed by −B in panel (b) before comparing it with A followed by B. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: distinguish the purpose of each panel and each resultant. _[standard]_ → The caption names the input vectors, subtraction result and comparison sum. _[book]_
+    - example / jagah: Fig. 3.5(a) and (b).
+    - aage: Connects the algebra A − B = A + (−B) to its graphical construction.
+    - screen par: Link each phrase of the caption to its arrow.
+  - prerequisites: Addition and subtraction of vectors; Negative vector
+
+## Page 5 · passed after 1 round(s)
+
+The parallelogram and triangle laws produce the same vector sum. Rain falling at 35 m s⁻¹ with a westward wind of 12 m s⁻¹ has resultant speed 37 m s⁻¹, directed 19° west of downward vertical; the umbrella must face 19° east of upward vertical. A coplanar vector A can be resolved as A = λa + μb along two non-colinear vectors.
+
+- **p005-i1** · diagram · figure · image · exam high
+  - Panel (a): A = OP points horizontally right and B = OQ points upwards-right, with common tail O. Panel (b): dashed QS parallel to OP and dashed PS parallel to OQ complete parallelogram OPSQ; the blue diagonal OS is R. Panel (c): A = OP followed by B = PS gives R = OS; dashed OQ and QS retain the parallelogram. Arrowheads distinguish the directed vectors from construction lines.
+    - what: What problem does this construction solve? → It finds the vector sum of two vectors with different directions by representing both magnitude and direction geometrically. _(outside the book)_
+    - which: Which directed line represents the resultant? → OS, the diagonal from the common tail O to the opposite vertex S, represents A + B.
+      - why: Why does moving B from OQ to PS preserve the sum? → The translated arrow has the same length and direction. Following OP and then PS therefore gives the same net displacement OS as the parallelogram diagonal. _(outside the book)_
+  - **khola (unpack):**
+    - resultant yaani दो arrows का मिलाकर एक जैसा असर देने वाला arrow · image: दो लगातार चालों की जगह शुरुआत से अंत तक एक सीधा रास्ता
+    - common origin yaani दोनों arrows के शुरू होने की एक ही जगह · image: एक चौराहे से निकलते दो रास्ते
+    - kyon: Need one vector for the combined effect of A and B. _[standard]_ → Complete their parallelogram and draw its diagonal from the common tail. _[book]_ → Translate B to the head of A to expose the equivalent triangle. _[book]_
+    - example / jagah: Fig. 3.6, OP followed by PS.
+    - aage: The same addition rule will combine rain and wind velocities.
+    - screen par: translate B and trace the unchanged diagonal
+    - is level ke liye: Translation preserves a free vector; rotation would not.
+  - prerequisites: vector magnitude and direction; head-to-tail vector addition; parallel sides of a parallelogram
+- **p005-i2** · diagram_label · figure · image · exam medium
+  - A labels OP in all three panels, pointing from O to P.
+    - what: What does A name? → The horizontal rightward vector OP, not merely its length.
+    - which: Which points are its tail and head? → O is its tail and P is its head.
+      - how: How is A used in the triangle? → It is the first directed side; B begins at its head P.
+  - **khola (unpack):**
+    - kyon: To follow the sum, first trace A from O to P. _[book]_
+    - example / jagah: Fig. 3.6
+    - aage: P is the joining point in the triangle.
+    - screen par: trace O to P
+  - prerequisites: vector tail and head
+- **p005-i3** · diagram_label · figure · image · exam medium
+  - B labels OQ in panels (a) and (b), and PS in panel (c). Both directed segments point upwards-right.
+    - what: What does B represent? → The second vector, shown at a common tail first and translated to P afterwards.
+    - which: Which segments represent the same B? → OQ and PS are the equal, parallel directed sides.
+      - why: Why can their positions differ? → A free vector is specified by magnitude and direction rather than by its position on the drawing. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To make a head-to-tail chain, move B without changing its length or direction. _[standard]_
+    - example / jagah: OQ becomes PS.
+    - aage: The triangle uses the original two vectors.
+    - screen par: slide the arrow
+  - prerequisites: equal vectors
+- **p005-i4** · diagram_label · figure · image · exam high
+  - R labels blue OS in panels (b) and (c). O is the starting point; P is the head of A; Q is the head of B at the common origin; S is the opposite vertex and head of R. Panel identifiers are (a), (b), (c).
+    - what: What does R connect? → It connects the initial point O directly to the final point S.
+    - which: Which vertex is shared by the two triangle sides? → P is the head of A and the tail of the translated B.
+      - why: Why not draw the resultant from P to Q? → That joins the heads of the common-tail vectors rather than recording the net effect of following A and B. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To replace the two-step route, connect its initial and final points O and S. _[standard]_
+    - example / jagah: Blue diagonal in Fig. 3.6.
+    - aage: R = A + B.
+    - screen par: connect start to finish
+    - is level ke liye: Point letters have no units; vector units depend on the quantity represented.
+  - prerequisites: head-to-tail addition
+- **p005-i5** · caption · figure · both · exam medium
+  - Fig. 3.6 (a) Two vectors A and B with their tails brought to a common origin. (b) The sum A + B obtained using the parallelogram method. (c) The parallelogram method of vector addition is equivalent to the triangle method.
+    - what: What sequence does the caption describe? → Common-tail placement, parallelogram addition, then the equivalent triangle arrangement.
+    - which: Which methods are equivalent? → The parallelogram and triangle methods yield the same vector sum.
+      - how: How is equivalence seen rather than memorised? → Compare the identical endpoints of the blue resultant before and after translating B. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To compare methods, keep the vectors fixed and change only their placement. _[standard]_ → The common resultant shows their equivalence. _[book]_
+    - example / jagah: Panels (b) and (c).
+    - aage: Either construction can solve a vector-sum problem.
+    - screen par: compare panels
+  - prerequisites: Fig. 3.6 construction
+- **p005-i6** · question · none · both · exam high
+  - Example 3.1 Rain is falling vertically with a speed of 35 m s⁻¹. Winds starts [Wind starts] blowing after sometime with a speed of 12 m s⁻¹ in east to west direction. In which direction should a boy waiting at a bus stop hold his umbrella ?
+    - what: What must be found? → The direction in which the stationary boy should orient his umbrella when the rain acquires a westward component.
+      - how: How should the problem be set up? → Combine the downward rain velocity and westward wind contribution, then face the umbrella against that resultant motion. _(outside the book)_
+  - prerequisites: perpendicular velocity vectors; east and west; stationary observer
+- **p005-i7** · diagram · figure · image · exam high
+  - From a common upper-right point, v_w points left and v_r points vertically down. Blue R points down-left. θ is marked between R and downward v_r. A compass to the right has N up, S down, W left and E right.
+    - what: What physical picture is encoded? → The rain combines downward motion with a westward contribution, making its resultant slant downwards to the west.
+    - which: Which angle is θ? → The acute angle between the blue resultant and the downward vertical.
+      - how: How does the drawing become a right-triangle calculation? → Translate the horizontal velocity to the end of the vertical velocity; their perpendicular directions make the resultant the hypotenuse. _(outside the book)_
+  - **khola (unpack):**
+    - vertical yaani सीधे ऊपर-नीचे की दिशा · image: लटकती डोरी की दिशा
+    - kyon: Need the direction rain actually moves after wind begins. _[standard]_ → Combine downward and westward arrows to form down-left R. _[book]_
+    - example / jagah: Boy waiting at a bus stop.
+    - aage: The triangle supplies both resultant speed and tilt angle.
+    - screen par: combine perpendicular arrows
+    - is level ke liye: Use the compass to identify east–west, not to rename vertical motion as north–south.
+  - prerequisites: perpendicular vectors; Pythagoras theorem; compass directions
+- **p005-i8** · diagram_label · figure · image · exam high
+  - v_w labels the leftward wind arrow; v_r labels the downward rain arrow; R labels the blue down-left resultant; θ labels the angle between R and v_r. Velocities have units m s⁻¹; θ is an angle, reported here in degrees.
+    - what: What do the subscripts identify? → r identifies rain and w identifies wind; R represents their combined velocity.
+    - which: Which component lies opposite θ in the velocity triangle? → The horizontal wind component v_w is opposite θ and the vertical rain component v_r is adjacent. _(outside the book)_
+      - why: Why does the angle reference matter? → Measuring from the horizontal would interchange the tangent ratio and give the complementary angle. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To calculate the marked angle, identify its adjacent and opposite components before forming a ratio. _[standard]_
+    - example / jagah: Fig. 3.7
+    - aage: tan θ = v_w/v_r.
+    - screen par: highlight opposite and adjacent
+    - is level ke liye: Bold velocities are vectors; unbold v_r and v_w in the numerical formula are magnitudes.
+  - prerequisites: right-triangle tangent
+- **p005-i9** · diagram_label · figure · image · exam medium
+  - N labels the upward compass arm; S the downward arm; W the leftward arm; E the rightward arm.
+    - what: What does the compass establish? → It makes the leftward wind direction west and the opposite horizontal direction east.
+    - which: Which direction must the umbrella face horizontally? → East, opposite the wind's westward contribution.
+      - why: Why are the two drawings not the same spatial plane? → A compass describes horizontal geographic directions, whereas rain falls vertically; the rain diagram uses a vertical east–west plane. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To state the tilt geographically, identify the wind as westward and the facing direction as eastward. _[book]_
+    - example / jagah: Compass beside Fig. 3.7.
+    - aage: The answer needs east as well as the angle.
+    - screen par: mark west and reverse to east
+  - prerequisites: horizontal versus vertical directions
+- **p005-i10** · caption · none · both
+  - Fig. 3.7
+- **p005-i11** · example · facts_numbers · both · exam high
+  - Answer The velocity of the rain and the wind are represented by the vectors v_r and v_w in Fig. 3.7 and are in the direction specified by the problem. Using the rule of vector addition, we see that the resultant of v_r and v_w is R as shown in the figure. The magnitude of R is R = √(v_r² + v_w²) = √(35² + 12²) m s⁻¹ = 37 m s⁻¹.
+    - what: What speed results from the two contributions? → The resultant speed is 37 m s⁻¹, with v_r = 35 m s⁻¹ and v_w = 12 m s⁻¹.
+    - evidence: What numerical calculation verifies 37? → 35² + 12² = 1225 + 144 = 1369, whose positive square root is 37. _(outside the book)_
+      - why: Why not add 35 and 12 to obtain 47? → They act in perpendicular directions. Their vector sum is the hypotenuse of a right triangle, not a sum of collinear magnitudes. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani arrow कितना बड़ा है, दिशा को अलग रखकर · image: रास्ता किस ओर है उससे अलग उसकी लंबाई
+    - kyon: Need the rain's combined speed rather than either contribution alone. _[standard]_ → The two velocities are perpendicular, so square their magnitudes and add. _[standard]_ → Taking the square root gives 37 m s⁻¹. _[book]_
+    - example / jagah: 35–12–37 right-triangle velocity calculation.
+    - aage: Magnitude alone does not determine umbrella orientation; direction is next.
+    - screen par: build the right triangle and evaluate
+    - is level ke liye: R in the scalar equation is the magnitude of vector R; every speed term has units m s⁻¹.
+  - prerequisites: Pythagoras theorem; velocity versus speed; perpendicular vector addition
+- **p005-i12** · equation · facts_numbers · both · exam high
+  - The direction θ that R makes with the vertical is given by tan θ = v_w/v_r = 12/35 = 0.343. Or, θ = tan⁻¹(0.343) = 19°.
+    - what: What direction has been calculated? → The resultant is inclined about 19° to the downward vertical, towards the west.
+    - evidence: Which ratio determines the marked angle? → The page uses wind speed divided by vertical rain speed, 12/35 = 0.343, followed by inverse tangent.
+      - why: Why is wind speed the numerator? → The angle is measured from the vertical; the horizontal wind component is opposite it and the vertical component is adjacent. _(outside the book)_
+      - how: How should tan⁻¹ be interpreted? → It means the inverse tangent function that returns an angle, not the reciprocal of tangent. _(outside the book)_
+  - **khola (unpack):**
+    - tan⁻¹ yaani दिए गए ratio से angle निकालने वाला inverse tangent · image: angle से ratio जाने के रास्ते को उल्टा चलना
+    - kyon: Need the tilt, not just the speed. _[standard]_ → Measure from the vertical, making tan θ = horizontal/vertical. _[standard]_ → Use inverse tangent to obtain approximately 19°. _[book]_
+    - example / jagah: Fig. 3.7, θ beside the vertical arrow.
+    - aage: This angle fixes the umbrella's tilt, but its facing direction must be reversed.
+    - screen par: mark angle and highlight the ratio
+    - is level ke liye: 19° is rounded; 0.343 is also rounded.
+  - prerequisites: opposite and adjacent sides; tangent and inverse tangent
+- **p005-i13** · paragraph · cause_effect · both · exam high
+  - Therefore, the boy should hold his umbrella in the vertical plane at an angle of about 19° with the vertical towards the east.
+    - why: Why must the umbrella tilt east when rain moves west? → The rain approaches the boy from above and east. The umbrella must cover that incoming side, opposite the downward-westward rain velocity. _(outside the book)_
+    - how: How should the boy orient it? → Tilt the umbrella about 19° from the vertical towards the east in the vertical plane.
+      - exception: Would a moving boy necessarily use the same tilt? → No. For a moving boy, the relevant direction is the rain velocity relative to him, obtained by subtracting his velocity from the rain velocity. _(outside the book)_
+  - **khola (unpack):**
+    - towards the east yaani umbrella का ऊपरी हिस्सा east की ओर झुकाना · image: जिस ओर से बारिश आ रही है उसी ओर छाता आगे करना
+    - kyon: Need protection from the arriving rain, not an arrow following falling drops. _[standard]_ → Down-west motion means arrival from above-east. _[standard]_ → Face the umbrella east at the calculated 19°. _[book]_
+    - example / jagah: Stationary boy at the bus stop.
+    - aage: The angle agrees with the velocity line, but the upward-facing orientation is opposite the velocity arrow.
+    - screen par: reverse the incoming arrow and tilt the umbrella
+    - is level ke liye: Separate 'moves towards' from 'comes from'.
+  - prerequisites: direction of incoming motion; stationary observer; resultant rain velocity
+- **p005-i14** · heading · none · both
+  - 3.5 RESOLUTION OF VECTORS
+- **p005-i15** · paragraph · definition · both · exam high
+  - Let a and b be any two non-zero vectors in a plane with different directions and let A be another vector in the same plane (Fig. 3.8). A can be expressed as a sum of two vectors — one obtained by multiplying a by a real number and the other obtained by multiplying b by another real number.
+    - what: What need does resolution answer? → Instead of combining two known vectors, we seek two vectors along chosen directions whose sum gives a known vector A. _(outside the book)_
+    - evidence: What conditions are stated for the chosen vectors? → They are non-zero and coplanar with A; Fig. 3.8 calls a and b non-colinear.
+      - why: Why must their lines not be colinear? → Scaling two colinear vectors still gives vectors on one line, so their sums cannot represent an arbitrary vector in the plane. _(outside the book)_
+      - exception: Must these directions be perpendicular? → No. Any two non-colinear directions in the plane suffice; perpendicular directions are a convenient special case. _(outside the book)_
+  - **khola (unpack):**
+    - non-zero vectors yaani ऐसे arrows जिनकी लंबाई zero नहीं है · image: रास्ता दिखाने के लिए कुछ लंबाई वाला तीर
+    - non-colinear yaani जिनकी दिशाएँ एक ही सीधी line के साथ नहीं हैं · image: चौराहे पर दो अलग तिरछे रास्ते
+    - resolution yaani एक vector को चुनी दिशाओं वाले हिस्सों के जोड़ में लिखना · image: एक जगह पहुँचने की सीधी चाल को दो चालों में बाँटना
+    - kyon: Need to describe a known vector using selected directions. _[standard]_ → Choose two non-colinear vectors in its plane. _[book]_ → Scale them so their sum reproduces A. _[book]_
+    - example / jagah: Fig. 3.8 uses oblique directions a and b.
+    - aage: Resolution reverses the addition construction.
+    - screen par: split a known arrow into two directional arrows
+    - is level ke liye: For a fixed non-colinear pair, the two coefficients are unique.
+  - prerequisites: scalar multiplication of vectors; coplanar vectors; vector addition; colinear vectors
+- **p005-i16** · paragraph · process · both · exam high
+  - real number. To see this, let O and P be the tail and head of the vector A. Then, through O, draw a straight line parallel to a, and through P, a straight line parallel to b. Let them intersect at Q. Then, we have
+    - how: How are the required component directions constructed? → Draw through A's tail O a line parallel to a, and through its head P a line parallel to b. Their intersection is Q.
+    - when: When is this construction used? → Use it when a known vector is to be resolved along two selected non-colinear directions in the same plane. _(outside the book)_
+      - why: Why use full lines rather than rays in the given directions? → A required component may point opposite its reference vector; full lines allow negative scalar coefficients. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need components that both follow the chosen directions and join to make A. _[standard]_ → Intersect a parallel through O with a parallel through P. _[book]_ → The path O to Q to P has the same endpoints as A. _[standard]_
+    - example / jagah: Fig. 3.8(b).
+    - aage: The triangle law now writes A as OQ + QP.
+    - screen par: draw parallels and locate their intersection
+    - is level ke liye: Non-colinear directions ensure a unique intersection.
+  - prerequisites: drawing parallel lines; vector tail and head
+- **p005-i17** · equation · facts_numbers · both · exam high
+  - A = OP = OQ + QP  (3.6). All directed segments denote vectors.
+    - what: What does this equality state? → The direct vector OP equals the sum of the successive vectors OQ and QP.
+    - evidence: Which vector rule establishes it? → The triangle rule gives the vector from the first tail to the final head when two vectors are joined head-to-tail. _(outside the book)_
+      - why: Why would OQ + PQ be incorrect? → PQ points away from P rather than arriving at P; it is the negative of the required second vector QP. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need to verify the constructed pieces recover A. _[standard]_ → Follow OQ and then QP; their net directed displacement is OP. _[standard]_
+    - example / jagah: Triangle OQP.
+    - aage: The constructed pieces can now be expressed as multiples of a and b.
+    - screen par: trace O–Q–P and overlay OP
+    - is level ke liye: Each term has the units of A; point names themselves have no units.
+  - prerequisites: triangle law; negative vector
+- **p005-i18** · equation · facts_numbers · both · exam high
+  - But since OQ is parallel to a, and QP is parallel to b, we can write: OQ = λa, and QP = μb  (3.7), where λ and μ are real numbers.
+    - what: What are λ and μ? → They are real scalar multipliers used to obtain the required directed components from a and b.
+    - evidence: What geometric fact allows these scalar multiples? → The construction makes OQ parallel to a and QP parallel to b.
+      - how: How does a multiplier encode length and direction? → Its absolute value scales length; a positive sign preserves direction, a negative sign reverses it, and zero gives the zero vector. _(outside the book)_
+      - why: Why are λ and μ not themselves component vectors? → A scalar coefficient alone does not supply a direction; the full products λa and μb are the vectors. _(outside the book)_
+  - **khola (unpack):**
+    - real numbers yaani यहाँ arrow को scale करने वाले positive, negative या zero numbers · image: तीर को छोटा-बड़ा करना या उल्टा घुमा देना
+    - kyon: Need to express each constructed component using a chosen reference vector. _[standard]_ → Parallel vectors differ by a real scalar multiplier. _[standard]_ → Write OQ = λa and QP = μb. _[book]_
+    - example / jagah: λ is read lambda; μ is read mu.
+    - aage: Substitution yields the algebraic resolution formula.
+    - screen par: scale and reverse a reference arrow
+    - is level ke liye: With reference vectors of the same physical units as A, λ and μ are dimensionless. No particular physical quantity is specified here.
+  - prerequisites: scalar multiplication; parallel and antiparallel vectors
+- **p005-i19** · equation · facts_numbers · both · exam high
+  - Therefore, A = λa + μb  (3.8).
+    - what: What does the resolution formula express? → A is the sum of two scaled vectors along the selected directions a and b.
+    - evidence: How does it follow from the preceding equations? → Replace OQ and QP in Eq. (3.6) with λa and μb from Eq. (3.7). _(outside the book)_
+      - why: Why cannot the magnitudes generally be added directly? → The component vectors are not generally collinear; vector addition must retain their directions. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need one compact expression for the construction. _[standard]_ → Substitute the two directed scalar multiples into the triangle sum. _[standard]_ → Obtain A = λa + μb. _[book]_
+    - example / jagah: Fig. 3.8(b).
+    - aage: Provides the algebraic basis for component methods.
+    - screen par: substitute and recombine arrows
+    - is level ke liye: The reference vectors need not be unit vectors.
+  - prerequisites: substitution in equations; vector addition; scalar multiplication
+- **p005-i20** · diagram · figure · image · exam high
+  - Panel (a) shows separate reference arrows a pointing down-right and b pointing up-left, not colinear. Panel (b) shows black A from O to P, blue λa from O to Q down-right, and blue μb from Q to P up-left. The two blue arrows form a head-to-tail path whose resultant is A. Panel identifiers are (a) and (b).
+    - what: What does the diagram demonstrate? → A can be assembled from components along two oblique reference directions.
+    - which: Which arrows are the actual components? → The blue vectors OQ = λa and QP = μb, not the separate reference arrows alone.
+      - how: How can the component sum be checked visually? → Trace O to Q and Q to P; the initial and final points coincide with those of A. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need to see whether non-perpendicular components work. _[standard]_ → Place scaled arrows along a and b head-to-tail. _[book]_ → Their direct resultant is the given A. _[book]_
+    - example / jagah: Triangle OQP in Fig. 3.8.
+    - aage: General resolution is broader than horizontal–vertical resolution.
+    - screen par: trace components then overlay A
+    - is level ke liye: Components along oblique directions are not generally the perpendicular projections onto those directions.
+  - prerequisites: triangle addition; parallel vectors; scalar multiplication
+- **p005-i21** · diagram_label · figure · image · exam medium
+  - a labels the down-right reference arrow.
+    - what: What role does a play? → It supplies one reference direction and scale for resolving A. _(outside the book)_
+    - which: Which constructed side follows it? → OQ = λa is parallel to a.
+      - how: How is a turned into the required component? → Multiply it by the appropriate real scalar λ.
+  - **khola (unpack):**
+    - kyon: To obtain the first component, scale a to match OQ. _[book]_
+    - example / jagah: Fig. 3.8(a).
+    - aage: The component is λa.
+    - screen par: align and scale a
+  - prerequisites: scalar multiplication
+- **p005-i22** · diagram_label · figure · image · exam medium
+  - b labels the up-left reference arrow, non-colinear with a.
+    - what: What does b supply? → The second independent direction for the resolution. _(outside the book)_
+    - which: Which constructed side follows b? → QP = μb is parallel to b.
+      - why: Why not choose b on the line of a? → Then the two scaled vectors could not span arbitrary directions in the plane. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need a second direction to represent the part not along a. _[standard]_ → Choose non-colinear b and scale it to QP. _[book]_
+    - example / jagah: Fig. 3.8(a).
+    - aage: The second component is μb.
+    - screen par: align b with QP
+  - prerequisites: non-colinear directions
+- **p005-i23** · diagram_label · figure · image · exam medium
+  - A labels the black arrow OP, from O at the lower vertex to P at the upper vertex.
+    - what: Which vector is given before resolving? → A, represented by OP, is the vector whose components are sought.
+    - which: Which endpoints must the component path preserve? → It must start at O and finish at P.
+      - how: How can one check that the components reconstruct A? → Compare their net start-to-finish arrow with OP in both direction and length. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To split A without changing it, preserve its tail O and head P. _[standard]_
+    - example / jagah: Black OP.
+    - aage: The component sum must equal OP.
+    - screen par: fix the endpoints
+  - prerequisites: vector equality
+- **p005-i24** · diagram_label · figure · image · exam high
+  - λa labels the blue arrow OQ pointing down-right.
+    - what: What is λa? → The component vector from O to Q along the reference direction a.
+    - which: Which point is its head? → Q is its head and is the joining point for the second component.
+      - why: Why retain a in the label instead of writing just λ? → λ is a scalar; multiplication by a supplies the vector's direction and reference scale. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need a directed first leg, so use the full product λa. _[standard]_
+    - example / jagah: Blue OQ.
+    - aage: The second leg must begin at Q.
+    - screen par: trace O to Q
+  - prerequisites: scalar versus vector
+- **p005-i25** · diagram_label · figure · image · exam high
+  - μb labels the blue arrow QP pointing up-left towards P.
+    - what: What is μb? → The component vector from Q to P parallel to b.
+    - which: Which way does its arrow point? → From Q to P, towards the head of A.
+      - why: Why does reversing it spoil the construction? → Reversing gives −μb and no longer completes the path from O to P. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need the second leg to finish at A's head. _[standard]_ → Trace μb from Q to P. _[book]_
+    - example / jagah: Blue QP.
+    - aage: The two components close the required head-to-tail path.
+    - screen par: trace Q to P
+  - prerequisites: negative vectors; head-to-tail addition
+- **p005-i26** · diagram_label · figure · image · exam medium
+  - O names the tail of A and λa; Q names the head of λa and tail of μb; P names the head of A and μb.
+    - what: What role does Q have? → It joins the two component vectors head-to-tail.
+    - which: Which points define the direct resultant? → O and P define A.
+      - how: How is Q determined? → It is the intersection of the line through O parallel to a and the line through P parallel to b.
+  - **khola (unpack):**
+    - kyon: Need a joining point satisfying both chosen directions. _[standard]_ → Use the intersection Q of the two parallel construction lines. _[book]_
+    - example / jagah: OQP triangle.
+    - aage: Vertex order gives OP = OQ + QP.
+    - screen par: mark intersection and endpoints
+    - is level ke liye: Point labels have no physical units.
+  - prerequisites: parallel-line construction
+- **p005-i27** · caption · figure · both · exam high
+  - Fig. 3.8 (a) Two non-colinear vectors a and b. (b) Resolving a vector A in terms of vectors a and b.
+    - what: What does each panel contribute? → Panel (a) specifies the reference vectors; panel (b) shows their scaled versions reconstructing A.
+    - which: Which condition is made explicit here? → a and b are non-colinear.
+      - why: Why is that condition important? → Two directions on the same line cannot resolve a general vector outside that line. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need two usable reference directions. _[standard]_ → The caption specifies non-colinear a and b and then displays the resolution. _[book]_
+    - example / jagah: Fig. 3.8(a) to (b).
+    - aage: A is represented in terms of the selected pair.
+    - screen par: link references to scaled components
+  - prerequisites: non-colinear vectors; vector resolution
+- **p005-i28** · definition · definition · both · exam high
+  - We say that A has been resolved into two component vectors λa and μb along a and b
+    - what: What are component vectors? → They are the vectors λa and μb whose sum gives A along the chosen directions.
+    - evidence: What shows these are components of A? → Eq. (3.8) states their vector sum equals A, and Fig. 3.8 shows the corresponding head-to-tail path.
+      - how: How is resolution related to addition? → Addition starts with pieces and finds the whole; resolution starts with the whole and chosen directions and finds the pieces. _(outside the book)_
+      - why: Why do components depend on the chosen directions? → Changing the reference directions changes the triangle needed to reproduce the same A, so the component vectors generally change. _(outside the book)_
+  - **khola (unpack):**
+    - component vectors yaani चुनी दिशाओं में वे arrows जिनका जोड़ मूल arrow देता है · image: एक मंज़िल तक पहुँचाने वाली दो लगातार चालें
+    - kyon: Need names for the two directed pieces representing A. _[standard]_ → Their sum equals A and they lie along the chosen directions. _[book]_ → Call them component vectors and the operation resolution. _[book]_
+    - example / jagah: λa and μb in Fig. 3.8.
+    - aage: Establishes component language for later vector calculations.
+    - screen par: separate and recombine the two pieces
+    - is level ke liye: A fixed vector can have different component pairs for different choices of directions.
+  - prerequisites: vector sum; scalar multiplication; chosen non-colinear directions
+
+## Page 6 · passed after 1 round(s)
+
+Unit vectors î, ĵ and k̂ have magnitude 1 and specify perpendicular coordinate directions. In a plane, A = Aₓî + Aᵧĵ, with signed scalar components Aₓ = A cos θ and Aᵧ = A sin θ. Conversely, A = √(Aₓ² + Aᵧ²), while tan θ = Aᵧ/Aₓ requires attention to quadrant and zero components.
+
+- **p006-i1** · paragraph · process · both · exam high
+  - respectively. Using this method one can resolve a given vector into two component vectors along a set of two vectors – all the three lie in the same plane. It is convenient to resolve a general vector along the axes of a rectangular coordinate system using vectors of unit magnitude.
+    - how: How does resolution replace one vector by simpler vectors? → It expresses the given vector as the sum of two component vectors along chosen directions in its plane.
+    - when: When is rectangular resolution useful here? → When describing a vector along coordinate axes, the page chooses perpendicular directions and vectors of unit magnitude.
+      - why: Why choose perpendicular axes rather than arbitrary directions? → Perpendicular axes make each signed projection independently readable and connect resolution directly to right-triangle trigonometry. _(outside the book)_
+  - **khola (unpack):**
+    - resolve yaani एक vector को ऐसे हिस्सों में लिखना जिनका जोड़ वही vector बने · image: तिरछे रास्ते की जगह पहले दाएँ और फिर आगे चलना
+    - kyon: A slanted vector is awkward to handle directly along fixed axes. _[standard]_ → Replace it by two coplanar component vectors whose sum reproduces it. _[book]_ → Choose rectangular axes to use right-triangle relations. _[standard]_
+    - example / jagah: A displacement diagonally across a room can be described along its two perpendicular walls.
+    - aage: A direction-only vector is needed for each axis.
+    - screen par: split a diagonal arrow into perpendicular arrows
+    - is level ke liye: Recall the parallelogram law before resolving; resolution does not create additional physical vectors acting independently.
+  - prerequisites: vector addition; coplanar vectors; perpendicular coordinate axes
+- **p006-i2** · definition · definition · both · exam high
+  - These are called unit vectors that we discuss now. A unit vector is a vector of unit magnitude and points in a particular direction. It has no dimension and unit. It is used to specify a direction only. Unit vectors along the x-, y- and z-axes of a rectangular coordinate system are denoted by î, ĵ and k̂, respectively, as shown in Fig. 3.9(a).
+    - what: What information does a unit vector carry? → It has magnitude one and identifies a particular direction; it has no physical dimension or unit.
+    - evidence: What identifies the three Cartesian unit vectors on this page? → The text and Fig. 3.9(a) associate î with the x-axis, ĵ with the y-axis and k̂ with the z-axis.
+      - why: Why does 'unit vector' not mean a vector of one metre? → Here 'unit' means numerical magnitude one, not a measurement unit. Physical dimensions belong to the scalar multiplying the direction vector. _(outside the book)_
+  - **khola (unpack):**
+    - unit vector yaani मात्रा 1 वाला vector जो सिर्फ दिशा बताता है · image: दिशा दिखाने वाला तीर, दूरी बताने वाला माप नहीं
+    - rectangular coordinate system yaani एक-दूसरे से समकोण पर रखी axes से जगह बताने का तरीका · image: कमरे के कोने पर मिलती फर्श की दो किनारियाँ और ऊपर जाती दीवार
+    - kyon: We need a direction marker separate from physical magnitude. _[standard]_ → A dimensionless vector of magnitude one provides that marker. _[book]_ → Associate one such marker with each coordinate-axis direction. _[book]_
+    - example / jagah: Use î for the positive x-direction and ĵ for the positive y-direction.
+    - aage: A scalar coefficient can supply magnitude, sign and physical units.
+    - screen par: place equal-length direction arrows on the axes
+    - is level ke liye: A unit vector need not be restricted to a coordinate axis; n̂ can point along any specified direction.
+  - prerequisites: magnitude and direction of a vector; physical dimensions and units; Cartesian axes
+- **p006-i3** · equation · facts_numbers · both · exam high
+  - Since these are unit vectors, we have |î| = |ĵ| = |k̂| = 1. (3.9)
+    - what: What do the bars in Eq. (3.9) measure? → They give the magnitude of each unit vector, not its direction; each magnitude is the dimensionless number 1.
+    - evidence: What justifies all three equalities? → The preceding definition makes each of î, ĵ and k̂ a vector of unit magnitude.
+      - why: Why does equal magnitude not make î, ĵ and k̂ equal vectors? → Equality of vectors requires matching direction as well as magnitude. These arrows point along different axes. _(outside the book)_
+  - **khola (unpack):**
+    - |î| yaani î की सिर्फ मात्रा, उसकी दिशा नहीं · image: तीर किस तरफ है उसे छोड़कर उसकी लंबाई देखना
+    - kyon: Direction markers should not alter a scalar's magnitude. _[standard]_ → Each chosen marker has magnitude exactly one. _[book]_
+    - example / jagah: The three short axis arrows in Fig. 3.9(a).
+    - aage: Multiplying by a unit vector attaches direction without an extra magnitude factor.
+    - screen par: compare three equal arrow lengths
+    - is level ke liye: The number 1 here has no metre, second or other physical unit.
+  - prerequisites: unit vector; vector equality; magnitude notation
+- **p006-i4** · paragraph · facts_numbers · both · exam medium
+  - These unit vectors are perpendicular to each other. In this text, they are printed in bold face with a cap (^) to distinguish them from other vectors. Since we are dealing with motion in two dimensions in this chapter, we require use of only two unit vectors.
+    - what: What geometric and printing conventions are specified? → The Cartesian unit vectors are mutually perpendicular and are printed in bold with a cap; planar motion uses two of them.
+    - evidence: What limits the number required in this chapter? → The text explicitly restricts the motion being considered to two dimensions.
+      - why: Why can two coordinate unit vectors suffice? → For a vector confined to the chosen coordinate plane, two perpendicular projections specify it without a third independent component. _(outside the book)_
+  - **khola (unpack):**
+    - cap (^) yaani अक्षर के ऊपर का निशान जो यहाँ unit vector पहचानाता है · image: अक्षर के सिर पर छोटी टोपी
+    - kyon: Ordinary vectors and direction-only vectors need distinguishable notation. _[standard]_ → The book marks unit vectors with bold type and a cap. _[book]_ → Two perpendicular directions suffice for its planar treatment. _[book]_
+    - example / jagah: The x–y plane uses î and ĵ.
+    - aage: The next expression separates a vector into a scalar and a capped direction vector.
+    - screen par: highlight caps and mark a right angle
+    - is level ke liye: Do not infer perpendicularity merely from the presence of caps.
+  - prerequisites: perpendicular lines; two-dimensional plane; unit vector notation
+- **p006-i5** · equation · facts_numbers · both · exam high
+  - If we multiply a unit vector, say n̂ by a scalar, the result is a vector λ = λn̂. In general, a vector A can be written as A = |A|n̂ (3.10), where n̂ is a unit vector along A.
+    - what: What do the symbols in the scalar–unit-vector representation mean? → In bold λ = λn̂, the left λ is a vector and the right λ a scalar multiplier. In A = |A|n̂, |A| is A's magnitude and n̂ is its direction-only unit vector.
+    - evidence: What states that n̂ points along A? → The sentence immediately after Eq. (3.10) identifies n̂ as a unit vector along A.
+      - how: How do signs and physical units enter this representation? → A positive scalar preserves n̂'s direction, a negative scalar reverses it, and the scalar carries the physical units. For a nonzero A, n̂ = A/|A|; the zero vector has no unique direction. _(outside the book)_
+  - **khola (unpack):**
+    - scalar yaani ऐसी मात्रा जिसमें अपने आप दिशा नहीं होती · image: दूरी का अंक अलग, दिशा का तीर अलग
+    - n̂ yaani चुनी हुई दिशा में मात्रा 1 वाला vector · image: तिरछे रखे तीर की दिशा दिखाने वाला छोटा तीर
+    - kyon: A direction-only marker cannot specify the size of a physical vector. _[standard]_ → Multiply it by a scalar to obtain a vector. _[book]_ → Choose the magnitude and the unit vector along A to reproduce A. _[book]_
+    - example / jagah: Illustrative displacement: (5 m)î has magnitude 5 m in the positive x-direction.
+    - aage: The same idea can be used separately for x- and y-components.
+    - screen par: stretch a unit arrow and reverse it for a negative multiplier
+    - is level ke liye: The hat does not force the vector onto an axis; normalization of a zero vector is undefined.
+  - prerequisites: scalar multiplication of vectors; unit vector; magnitude of a vector
+- **p006-i6** · paragraph · process · both · exam high
+  - We can now resolve a vector A in terms of component vectors that lie along unit vectors î and ĵ. Consider a vector A that lies in x-y plane as shown in Fig. 3.9(b). We draw lines from the head of A perpendicular to the coordinate axes as in Fig. 3.9(b), and get vectors A₁ and A₂ such that A₁ + A₂ = A. Since A₁ is parallel to î and A₂ is parallel to ĵ, we have:
+    - how: How are A₁ and A₂ constructed? → From A's head, draw perpendiculars to both coordinate axes. The directed axis projections give A₁ along x and A₂ along y, with their vector sum equal to A.
+    - when: When does this two-axis construction describe the entire vector? → The text applies it to a vector A lying in the x–y plane.
+      - why: Why is the sum the diagonal rather than the sum of the two lengths? → Vector addition combines directions: placing one component head-to-tail with the other reaches A's head. Adding their lengths would instead give the length of the two-leg route. _(outside the book)_
+  - **khola (unpack):**
+    - component vectors yaani चुनी हुई दिशाओं में वे vector जिनका जोड़ मूल vector देता है · image: कमरे में तिरछा जाने का दाएँ वाला और आगे वाला हिस्सा
+    - head yaani vector के तीर वाला अंतिम सिरा · image: दिशा दिखाने वाले तीर की नोक
+    - kyon: To work along axes we need the amount of A in each axis direction. _[standard]_ → Drop perpendiculars from its head to locate those projections. _[book]_ → Their component vectors add to the original diagonal. _[book]_
+    - example / jagah: Fig. 3.9(b), from O to the upper-right endpoint.
+    - aage: Write each axis vector as its scalar coefficient times the corresponding unit vector.
+    - screen par: drop perpendiculars and slide components head-to-tail
+    - is level ke liye: Dashed projection lines are construction aids, not extra vectors.
+  - prerequisites: head and tail of a vector; perpendicular projection; parallelogram law
+- **p006-i7** · equation · facts_numbers · both · exam high
+  - A₁ = Aₓî, A₂ = Aᵧĵ (3.11), where Aₓ and Aᵧ are real numbers. Thus, A = Aₓî + Aᵧĵ (3.12).
+    - what: What does every symbol represent? → A is the original vector, A₁ and A₂ are its component vectors, Aₓ and Aᵧ are real scalar coefficients, and î and ĵ are the dimensionless x- and y-direction unit vectors.
+    - evidence: How does Eq. (3.12) follow from the preceding construction? → Substitute A₁ = Aₓî and A₂ = Aᵧĵ into A₁ + A₂ = A.
+      - how: How are physical units preserved? → Aₓ and Aᵧ have the same physical units as A; multiplication by dimensionless unit vectors changes neither those units nor the component magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - Aₓî yaani x की मात्रा और x की दिशा को साथ रखने वाला vector · image: दाएँ जाने की दूरी का अंक, दाएँ वाले तीर के साथ
+    - kyon: Each projected vector needs both size and direction. _[standard]_ → Use a real coefficient and its axis unit vector. _[book]_ → Add the two component vectors to recover A. _[book]_
+    - example / jagah: Illustrative displacement: A = (3 m)î + (4 m)ĵ.
+    - aage: The coefficient and the component vector must be distinguished carefully.
+    - screen par: attach unit-vector arrows to coefficients and add
+    - is level ke liye: Coefficients may be negative; both terms must carry the same physical dimension.
+  - prerequisites: scalar multiplication by unit vectors; vector addition; axis projections
+- **p006-i8** · definition · definition · both · exam high
+  - This is represented in Fig. 3.9(c). The quantities Aₓ and Aᵧ are called x-, and y- components of the vector A. Note that Aₓ is itself not a vector, but Aₓî is a vector, and so is Aᵧĵ.
+    - what: What is the difference between Aₓ and Aₓî? → Aₓ is the scalar x-component; Aₓî includes the x-direction unit vector and is a component vector.
+    - evidence: Where does the page explicitly warn about this distinction? → Immediately after naming Aₓ and Aᵧ as components, it says Aₓ is not itself a vector but Aₓî is.
+      - why: Why can a scalar component be negative without being a vector? → Its sign is a number interpreted relative to a chosen positive axis. The unit vector supplies the actual direction in the vector expression. _(outside the book)_
+  - **khola (unpack):**
+    - x-component yaani x दिशा के हिसाब से मिली धन, ऋण या शून्य संख्या · image: दाएँ को plus मानें तो बाएँ जाने का अंक minus होगा
+    - kyon: The word component can hide a scalar–vector distinction. _[standard]_ → The book calls the real coefficients Aₓ and Aᵧ components. _[book]_ → Multiplication by î or ĵ turns those coefficients into component vectors. _[book]_
+    - example / jagah: Illustrative displacement: Aₓ = −3 m, whereas Aₓî = (−3 m)î points opposite to î.
+    - aage: Trigonometric component formulas return signed scalars, not separate arrows.
+    - screen par: separate a signed number from its direction arrow
+    - is level ke liye: Do not call Aₓ the nonnegative length of a projection; its magnitude is |Aₓ|.
+  - prerequisites: scalar and vector quantities; axis unit vectors; signed numbers
+- **p006-i9** · equation · facts_numbers · both · exam high
+  - Using simple trigonometry, we can express Aₓ and Aᵧ in terms of the magnitude of A and the angle θ it makes with the x-axis: Aₓ = A cos θ; Aᵧ = A sin θ. (3.13)
+    - what: What do A and θ mean in Eq. (3.13)? → A is the magnitude of vector A, and θ is its angle with the x-axis; Aₓ and Aᵧ are the resulting scalar components.
+    - evidence: What geometric relation supports these equations? → The page invokes simple trigonometry and Fig. 3.9(c), where A is the diagonal and the components lie along the axes.
+      - why: Why does the x-component use cosine here? → For the first-quadrant triangle shown, x is adjacent to the angle measured from x, so cos θ = Aₓ/A; y is opposite, so sin θ = Aᵧ/A. If the reference angle were measured from y, the associations would change. _(outside the book)_
+      - how: How should units be read in these formulas? → Aₓ, Aᵧ and A share physical units; sine and cosine are dimensionless. The angle may be expressed consistently in degrees or radians, with radians the SI angle unit. _(outside the book)_
+  - **khola (unpack):**
+    - θ yaani यहाँ x-axis से vector तक का angle · image: फर्श की सीधी किनारी से तिरछे रास्ते का खुलाव
+    - kyon: We know a vector's size and orientation but need its axis amounts. _[standard]_ → The perpendicular projections form a right triangle in the diagram. _[book]_ → Adjacent and opposite ratios yield cosine and sine respectively. _[standard]_
+    - example / jagah: Illustrative displacement: A = 10 m at 30° gives Aₓ = 5√3 m and Aᵧ = 5 m.
+    - aage: Component signs follow the signs of the trigonometric functions.
+    - screen par: build the right triangle and highlight adjacent and opposite sides
+    - is level ke liye: Do not memorize 'horizontal means cos' without checking where the angle is measured.
+  - prerequisites: right-triangle sine and cosine; angle reference axis; scalar components
+- **p006-i10** · paragraph · cause_effect · both · exam high
+  - As is clear from Eq. (3.13), a component of a vector can be positive, negative or zero depending on the value of θ.
+    - why: Why can a component be negative or zero? → Its expression contains cos θ or sin θ; the page states that its sign or zero value therefore depends on θ.
+    - how: How should the sign be interpreted geometrically? → Positive means along the selected positive axis, negative means opposite to it, and zero means no projection on that axis. _(outside the book)_
+      - how: How can sign checks detect an incorrect answer? → A vector in quadrant II must have Aₓ < 0 and Aᵧ > 0. A vector on positive y has Aₓ = 0 and Aᵧ = A. _(outside the book)_
+  - **khola (unpack):**
+    - negative component yaani चुनी हुई positive दिशा के उलट वाला हिस्सा · image: दाएँ plus मानने पर बाएँ उठाया कदम minus
+    - kyon: An arrow may point against a chosen positive axis. _[standard]_ → Signed trigonometric projections retain that directional information. _[standard]_ → Components can consequently be positive, negative or zero. _[book]_
+    - example / jagah: Illustrative displacement: at 120°, Aₓ = −A/2 and Aᵧ = √3A/2.
+    - aage: Signs must be retained when recovering the direction.
+    - screen par: rotate an arrow through four quadrants while changing projection signs
+    - is level ke liye: A zero component does not imply a zero vector.
+  - prerequisites: sine and cosine signs; coordinate quadrants; positive axis direction
+- **p006-i11** · list_point · comparison · both · exam high
+  - Now, we have two ways to specify a vector A in a plane. It can be specified by: (i) its magnitude A and the direction θ it makes with the x-axis; or (ii) its components Aₓ and Aᵧ. If A and θ are given, Aₓ and Aᵧ can be obtained using Eq. (3.13). If Aₓ and Aᵧ are given, A and θ can be obtained as follows:
+    - compare: How do the two descriptions specify the same planar vector? → One supplies magnitude A and direction θ; the other supplies the two components Aₓ and Aᵧ. The page says either can be converted into the other.
+    - difference: What differs in the information directly supplied? → Magnitude–direction form directly gives size and orientation, whereas component form directly gives signed amounts along the two axes. _(outside the book)_
+      - how: How do we begin converting between them? → From A and θ use Eq. (3.13); from components the page next derives magnitude by squaring and adding, and direction from their ratio.
+  - **khola (unpack):**
+    - specify a vector yaani इतनी जानकारी देना कि vector की मात्रा और दिशा तय हो जाए · image: रास्ता बताने के लिए कितनी दूर और किस ओर, दोनों बताना
+    - kyon: Problems may provide direction and size or two axis amounts. _[standard]_ → Both pairs describe the same planar vector. _[book]_ → Conversion allows use of whichever description the calculation needs. _[standard]_
+    - example / jagah: Illustrative displacement: (3 m)î + (4 m)ĵ can also be described by 5 m and its direction from x.
+    - aage: Inverse formulas are needed to recover size and orientation.
+    - screen par: switch between an angle–length display and two projections
+    - is level ke liye: Direction is undefined for the zero vector, although both components are well defined as zero.
+  - prerequisites: vector components; magnitude and direction; trigonometric projections
+- **p006-i12** · equation · facts_numbers · both · exam high
+  - Aₓ² + Aᵧ² = A² cos² θ + A² sin² θ = A². Or, A = √(Aₓ² + Aᵧ²). (3.14)
+    - what: What is recovered by Eq. (3.14)? → The magnitude A of the original vector is obtained from its perpendicular scalar components Aₓ and Aᵧ.
+    - evidence: What algebra supports the square-root formula? → The page substitutes A cos θ and A sin θ into Aₓ² + Aᵧ² and obtains A².
+      - why: Why does this simplification work and why take the positive root? → The identity cos² θ + sin² θ = 1 removes the angle. Magnitude is nonnegative, so A is the nonnegative square root, even when a component is negative. _(outside the book)_
+      - how: How do dimensions check the formula? → Both squared components have the square of A's physical unit; taking the square root returns A's unit. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude A yaani vector कितना बड़ा है, दिशा छोड़कर उसकी मात्रा · image: तिरछे तीर की लंबाई
+    - kyon: Two axis amounts do not directly show the diagonal's length. _[standard]_ → Square and add the two projection formulas. _[book]_ → The trigonometric identity leaves A², whose nonnegative root gives magnitude. _[standard]_
+    - example / jagah: Illustrative displacement: Aₓ = −3 m, Aᵧ = 4 m gives A = √(9 + 16) m = 5 m.
+    - aage: Magnitude loses component signs, so a separate direction calculation is necessary.
+    - screen par: square the projections, add, and reveal the diagonal length
+    - is level ke liye: Check A ≥ |Aₓ| and A ≥ |Aᵧ|; equality occurs if the other component vanishes.
+  - prerequisites: Pythagoras' theorem; cos² θ + sin² θ = 1; nonnegative magnitude
+- **p006-i13** · equation · facts_numbers · both · exam high
+  - And tan θ = Aᵧ/Aₓ, θ = tan⁻¹(Aᵧ/Aₓ). (3.15)
+    - what: What does Eq. (3.15) calculate? → It relates the vector's direction angle θ to the ratio of its y- and x-components.
+    - evidence: What preceding relations lead to the tangent ratio? → Eq. (3.13) gives Aᵧ = A sin θ and Aₓ = A cos θ, the two component expressions used in the ratio.
+      - how: How does division remove the magnitude? → For a nonzero vector with Aₓ ≠ 0, dividing A sin θ by A cos θ cancels A and gives tan θ. The ratio is dimensionless because the components have the same units. _(outside the book)_
+      - why: Why is a calculator's inverse-tangent answer not sufficient in every quadrant? → Tangent has the same value for angles differing by 180°. Check both component signs: for example, Aₓ < 0 and Aᵧ > 0 requires quadrant II, even if principal arctan returns a negative angle. _(outside the book)_
+        - exception: What if Aₓ is zero? → Do not divide by zero. A positive Aᵧ gives 90° and a negative Aᵧ gives 270° (or −90°). If both components vanish, direction is undefined. _(outside the book)_
+  - **khola (unpack):**
+    - tan⁻¹ yaani दिए हुए tangent के अनुपात से angle निकालने वाला inverse function · image: ढलान का अनुपात जानकर तीर कितना झुका है ढूँढ़ना
+    - kyon: Magnitude alone does not tell which way the vector points. _[standard]_ → Take the component ratio to remove magnitude and obtain tangent. _[standard]_ → Use component signs and axis cases to select the actual direction. _[standard]_
+    - example / jagah: Illustrative displacement: (−3 m)î + (4 m)ĵ lies in quadrant II; its direction is approximately 126.9°, not −53.1°.
+    - aage: Components determine a nonzero vector completely only when direction recovery preserves quadrant information.
+    - screen par: compare opposite-quadrant arrows with the same slope and select by signs
+    - is level ke liye: Handle Aₓ = 0 separately and distinguish inverse tangent from cotangent.
+  - prerequisites: tangent and inverse tangent; coordinate quadrants; division by zero; signed components
+- **p006-i14** · diagram · figure · image · exam medium
+  - Three coordinate axes meet at O. Positive x points right, positive y upward and positive z obliquely down-left. Short arrows î, ĵ and k̂ point along the respective positive axes. Panel identifier: (a). The oblique z-axis is a perspective drawing of the third perpendicular direction.
+    - what: What does panel (a) establish? → It locates the three Cartesian unit vectors on their corresponding coordinate axes.
+    - which: Which unit vector belongs to each axis? → î belongs to x, ĵ to y and k̂ to z.
+      - how: How should the sloping z-axis be interpreted? → It represents the third spatial direction in perspective; its angle on the paper is not the actual angle between axes in space. _(outside the book)_
+  - **khola (unpack):**
+    - z-axis yaani x और y से अलग तीसरी सीधी दिशा बताने वाली axis · image: कमरे के कोने की तीसरी किनारी
+    - kyon: Three spatial directions need distinct markers. _[standard]_ → Place one unit vector on each axis from the common origin. _[book]_
+    - example / jagah: Fig. 3.9(a).
+    - aage: The planar panels retain only x and y.
+    - screen par: grow three axes from one origin
+    - is level ke liye: Distinguish the long coordinate axes from the short unit-vector arrows.
+  - prerequisites: three-dimensional coordinate axes; unit vectors
+- **p006-i15** · diagram_label · figure · image · exam low
+  - O marks the common origin of the x-, y- and z-axes.
+    - what: What does O mark? → The point where the three coordinate axes meet.
+    - which: Which arrows share this reference point? → The displayed axis directions and unit vectors are drawn from the same origin.
+      - why: Why use a common origin? → It gives the coordinate directions a shared reference for drawing components. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani जहाँ से axes की गिनती शुरू होती है · image: मापने की पट्टी का शुरुआती निशान
+    - kyon: Coordinates need a shared starting point. _[standard]_ → O labels that point. _[book]_
+    - example / jagah: Intersection in panel (a).
+    - aage: All three positive directions can be compared from O.
+    - screen par: highlight the intersection
+  - prerequisites: coordinate origin
+- **p006-i16** · diagram_label · figure · image · exam low
+  - x labels the horizontal axis pointing right from O.
+    - what: What does x label? → The horizontal coordinate axis.
+    - which: Which way is positive x in this figure? → Rightward from O, as indicated by the arrowhead.
+      - how: How does it set component signs? → A projection to the right is positive x; one to the left is negative x. _(outside the book)_
+  - **khola (unpack):**
+    - x-axis yaani इस चित्र में दाएँ-बाएँ की दिशा बताने वाली axis · image: मेज की बाएँ-दाएँ जाती किनारी
+    - kyon: A sign needs a positive reference direction. _[standard]_ → The rightward axis arrow supplies it for x. _[book]_
+    - example / jagah: Right edge of panel (a).
+    - aage: î uses this positive direction.
+    - screen par: trace the rightward axis
+  - prerequisites: positive axis direction
+- **p006-i17** · diagram_label · figure · image · exam low
+  - y labels the vertical axis pointing upward from O.
+    - what: What does y label? → The vertical coordinate axis.
+    - which: Which way is positive y? → Upward from O.
+      - how: How is a downward projection signed? → It is negative relative to this upward positive y-direction. _(outside the book)_
+  - **khola (unpack):**
+    - y-axis yaani इस चित्र में ऊपर-नीचे की दिशा बताने वाली axis · image: दीवार पर ऊपर जाती सीधी किनारी
+    - kyon: The second direction needs its own positive reference. _[standard]_ → The upward arrow sets positive y. _[book]_
+    - example / jagah: Upper edge of panel (a).
+    - aage: ĵ points in this direction.
+    - screen par: trace the upward axis
+  - prerequisites: positive axis direction
+- **p006-i18** · diagram_label · figure · image · exam low
+  - z labels the third axis, drawn obliquely down-left from O.
+    - what: What does z label? → The third coordinate axis.
+    - which: Which unit vector follows positive z? → k̂ follows the down-left drawn axis direction.
+      - why: Why is z slanted on the page? → Perspective is used to show a third spatial direction on a flat drawing. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A flat page must depict a third spatial direction. _[standard]_ → The sloping line labelled z supplies that perspective cue. _[standard]_
+    - example / jagah: Lower-left axis in panel (a).
+    - aage: k̂ supplies the third Cartesian direction.
+    - screen par: trace the sloping axis
+  - prerequisites: three-dimensional axes
+- **p006-i19** · diagram_label · figure · image · exam medium
+  - î labels the short unit-vector arrow along positive x.
+    - what: What does î identify? → The unit vector along x.
+    - which: Which arrow is î rather than the entire axis? → The short rightward arrow starting at O.
+      - how: How is it used in components? → Multiplication by Aₓ attaches the x-direction to that scalar component.
+  - **khola (unpack):**
+    - kyon: The x-component needs an explicit direction. _[standard]_ → The short arrow î provides the unit x-direction. _[book]_
+    - example / jagah: Short arrow beside O in panel (a).
+    - aage: Aₓî is an x-directed component vector.
+    - screen par: highlight the short rightward arrow
+  - prerequisites: unit vector; x-axis
+- **p006-i20** · diagram_label · figure · image · exam medium
+  - ĵ labels the short unit-vector arrow along positive y.
+    - what: What does ĵ identify? → The unit vector along y.
+    - which: Which displayed direction belongs to ĵ? → The short upward arrow from O.
+      - how: How does ĵ help represent a vector? → The scalar y-component multiplies ĵ to form Aᵧĵ.
+  - **khola (unpack):**
+    - kyon: A y-component needs its own direction marker. _[standard]_ → ĵ marks the positive unit y-direction. _[book]_
+    - example / jagah: Short upward arrow in panel (a).
+    - aage: Aᵧĵ is the y-directed component vector.
+    - screen par: highlight the short upward arrow
+  - prerequisites: unit vector; y-axis
+- **p006-i21** · diagram_label · figure · image · exam medium
+  - k̂ labels the short unit-vector arrow along positive z.
+    - what: What does k̂ identify? → The unit vector along z.
+    - which: Which arrow is k̂? → The short down-left arrow from O along the drawn z-axis.
+      - why: Why is k̂ absent from the following planar resolution? → The vector being resolved lies in the x–y plane, so only its x- and y-directions are needed.
+  - **khola (unpack):**
+    - kyon: Three-dimensional coordinates need a third direction marker. _[standard]_ → k̂ supplies that z-direction, although the next construction is planar. _[book]_
+    - example / jagah: Short sloping arrow in panel (a).
+    - aage: The full Cartesian set is distinguished from the planar subset.
+    - screen par: highlight k̂, then fade it for the x–y plane
+  - prerequisites: unit vector; z-axis; x–y plane
+- **p006-i22** · diagram · figure · image · exam high
+  - A blue vector A runs from O to an upper-right endpoint in the x–y plane. A₁ is a rightward arrow along x from O to the vertical projection of the endpoint; A₂ is an upward arrow along y from O to its horizontal projection. Dashed vertical and horizontal lines join these projections to A's head, forming a rectangle. Panel identifier: (b).
+    - what: What relationship does panel (b) show? → A is the diagonal associated with the perpendicular component vectors A₁ and A₂.
+    - which: Which lines locate the projections? → The dashed horizontal and vertical lines from A's head meet the y- and x-axes respectively.
+      - how: How does the rectangle verify vector addition? → Translating the upward component to the end of the rightward component reaches A's head, demonstrating A₁ + A₂ = A. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A diagonal must be related to axis-directed pieces. _[standard]_ → Perpendicular projection completes a rectangle. _[book]_ → The rectangle displays the component sum as its diagonal. _[standard]_
+    - example / jagah: Fig. 3.9(b).
+    - aage: Panel (c) replaces A₁ and A₂ with unit-vector expressions.
+    - screen par: draw the diagonal and drop both dashed projections
+    - is level ke liye: Both components are positive in this pictured example, not necessarily in every problem.
+  - prerequisites: perpendicular projections; head-to-tail addition
+- **p006-i23** · diagram_label · figure · image · exam low
+  - O marks the common tail of A, A₁ and A₂.
+    - what: What does O mark here? → The common origin of the vector and both component arrows.
+    - which: Which arrow leaves O diagonally? → The blue original vector A.
+      - how: How does this common tail help? → It makes the parallelogram construction directly visible. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The components must be compared with the original arrow. _[standard]_ → Draw them from O to expose the rectangle relation. _[standard]_
+    - example / jagah: Lower-left corner of panel (b).
+    - aage: The diagonal and both projections share one reference.
+    - screen par: pulse the common tail
+  - prerequisites: vector tail; origin
+- **p006-i24** · diagram_label · figure · image · exam low
+  - x labels the horizontal rightward coordinate axis.
+    - what: What does x identify? → The horizontal axis used for the first component.
+    - which: Which component lies on this axis? → A₁ lies along x.
+      - how: How is its endpoint found? → Drop the vertical perpendicular from A's head to x.
+  - **khola (unpack):**
+    - kyon: The horizontal component needs an axis. _[standard]_ → The x label identifies that reference line. _[book]_
+    - example / jagah: Right edge of panel (b).
+    - aage: A₁ will become Aₓî.
+    - screen par: trace x toward its arrowhead
+  - prerequisites: x-axis; projection
+- **p006-i25** · diagram_label · figure · image · exam low
+  - y labels the vertical upward coordinate axis.
+    - what: What does y identify? → The vertical axis used for the second component.
+    - which: Which component lies along y? → A₂ lies along y.
+      - how: How is its endpoint located? → The horizontal perpendicular from A's head meets y there.
+  - **khola (unpack):**
+    - kyon: The vertical component needs an axis reference. _[standard]_ → The y label identifies the upward direction. _[book]_
+    - example / jagah: Top of panel (b).
+    - aage: A₂ will become Aᵧĵ.
+    - screen par: trace y upward
+  - prerequisites: y-axis; projection
+- **p006-i26** · diagram_label · figure · image · exam medium
+  - A labels the original blue vector from O to the upper-right corner.
+    - what: What is the blue diagonal? → The original vector A being resolved.
+    - which: Which two arrows reproduce it by addition? → A₁ and A₂.
+      - how: How does its head control the construction? → Both perpendicular projection lines start from that endpoint.
+  - **khola (unpack):**
+    - kyon: We must retain the vector being decomposed. _[standard]_ → The blue diagonal remains A while its projections are constructed. _[book]_
+    - example / jagah: Diagonal of panel (b).
+    - aage: The component sum must reach exactly this head.
+    - screen par: highlight A's head
+  - prerequisites: vector arrow; vector sum
+- **p006-i27** · diagram_label · figure · image · exam medium
+  - A₁ labels the horizontal component vector from O to the foot of the vertical dashed line.
+    - what: What does A₁ represent? → The component vector along x.
+    - which: Which unit vector is parallel to A₁? → î is parallel to it.
+      - how: How is A₁ written algebraically? → A₁ = Aₓî.
+  - **khola (unpack):**
+    - kyon: The horizontal contribution must have a direction. _[standard]_ → A₁ is the axis-directed vector, later written Aₓî. _[book]_
+    - example / jagah: Horizontal component in panel (b).
+    - aage: Connects geometric and unit-vector notation.
+    - screen par: replace A₁ with Aₓî
+  - prerequisites: component vector; î
+- **p006-i28** · diagram_label · figure · image · exam medium
+  - A₂ labels the upward component vector from O to the foot of the horizontal dashed line.
+    - what: What does A₂ represent? → The component vector along y.
+    - which: Which unit vector is parallel to A₂? → ĵ is parallel to it.
+      - how: How is A₂ expressed using a scalar? → A₂ = Aᵧĵ.
+  - **khola (unpack):**
+    - kyon: The vertical contribution needs size and direction together. _[standard]_ → A₂ supplies this vector and is written Aᵧĵ. _[book]_
+    - example / jagah: Vertical component in panel (b).
+    - aage: Together A₁ and A₂ give A.
+    - screen par: replace A₂ with Aᵧĵ
+  - prerequisites: component vector; ĵ
+- **p006-i29** · diagram · figure · both · exam high
+  - The same blue diagonal A is drawn from O in the x–y plane. Its horizontal component arrow is labelled Aₓî and its vertical component arrow Aᵧĵ. Dashed perpendiculars connect both component endpoints to A's head. A small angle arc θ lies at O between positive x and A. Panel identifier: (c).
+    - what: What does panel (c) add to panel (b)? → It replaces A₁ and A₂ by Aₓî and Aᵧĵ and marks the angle θ from x to A.
+    - which: Which geometric parts support Eq. (3.13)? → The diagonal, the two perpendicular components and the angle at O form the shown right-triangle geometry.
+      - how: How does the picture link the whole page? → It puts the original vector, signed-coefficient unit-vector representation and reference angle in one construction. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The symbolic formula needs a geometric interpretation. _[standard]_ → Replace component names with scalar-times-unit-vector labels. _[book]_ → Mark θ to connect projection geometry with sine and cosine. _[book]_
+    - example / jagah: Fig. 3.9(c).
+    - aage: One picture supports forward and inverse conversion formulas.
+    - screen par: morph panel (b) into panel (c)
+    - is level ke liye: The illustrated first quadrant is an example; signed-component formulas extend beyond it.
+  - prerequisites: unit-vector component representation; angle from x-axis
+- **p006-i30** · diagram_label · figure · image · exam low
+  - O marks the common tail and the vertex of angle θ.
+    - what: What does O mark in panel (c)? → The common origin of the vector and components, and the angle's vertex.
+    - which: Which angle is measured there? → θ between positive x and A.
+      - why: Why place the angle there? → The vector and reference-axis direction share that tail, so their relative orientation is visible there. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Direction needs a reference ray and vertex. _[standard]_ → O is their common starting point in the diagram. _[book]_
+    - example / jagah: Lower-left corner of panel (c).
+    - aage: θ is read from positive x.
+    - screen par: highlight the vertex
+  - prerequisites: angle vertex; origin
+- **p006-i31** · diagram_label · figure · image · exam medium
+  - x labels the positive horizontal axis and the reference direction for θ.
+    - what: What is x used for here? → It identifies the horizontal coordinate axis and angle reference.
+    - which: Which component is parallel to x? → Aₓî.
+      - how: How does this reference select the cosine component? → In the shown triangle, the horizontal side is adjacent to θ, making its ratio to A the cosine. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: An angle is incomplete without its reference direction. _[standard]_ → The marked x-axis supplies that reference. _[book]_
+    - example / jagah: Right endpoint of panel (c).
+    - aage: Aₓ = A cos θ.
+    - screen par: trace the angle's reference ray
+  - prerequisites: reference angle; adjacent side
+- **p006-i32** · diagram_label · figure · image · exam low
+  - y labels the positive vertical coordinate axis.
+    - what: What does y mark? → The vertical coordinate direction.
+    - which: Which labelled component follows y? → Aᵧĵ.
+      - how: How does the vertical projection relate to θ? → It gives the opposite-side amount relative to the marked angle from x, so Aᵧ = A sin θ. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The second projection needs a perpendicular reference. _[standard]_ → The upward y-axis provides it. _[book]_
+    - example / jagah: Top of panel (c).
+    - aage: The vertical component is expressed using ĵ.
+    - screen par: highlight y and its projection
+  - prerequisites: y-axis; opposite side in a right triangle
+- **p006-i33** · diagram_label · figure · image · exam medium
+  - A labels the original vector, the blue diagonal from O.
+    - what: What is A in this panel? → The vector whose two component vectors are shown.
+    - which: Which two terms sum to this arrow? → Aₓî and Aᵧĵ.
+      - how: How is its magnitude recovered? → The page gives A = √(Aₓ² + Aᵧ²).
+  - **khola (unpack):**
+    - kyon: The component expressions must reproduce a definite whole. _[standard]_ → The blue diagonal is that whole vector A. _[book]_
+    - example / jagah: Diagonal in panel (c).
+    - aage: Its length and orientation can be calculated from components.
+    - screen par: reassemble the diagonal
+  - prerequisites: vector versus magnitude; component addition
+- **p006-i34** · diagram_label · figure · image · exam high
+  - θ labels the angle from the positive x-axis to A in the displayed first quadrant.
+    - what: What does θ measure? → The vector's angle with the x-axis.
+    - which: Which two rays bound the marked angle? → The positive x-direction and A from O.
+      - why: Why must the marked reference be read carefully? → Measuring instead from y interchanges which projected side is adjacent and which is opposite. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Orientation must be tied to a selected axis. _[standard]_ → The arc shows that θ is tied to positive x. _[book]_
+    - example / jagah: Small arc at the foot of the diagonal.
+    - aage: Horizontal uses cosine and vertical uses sine for this θ.
+    - screen par: sweep the arc from x to A
+    - is level ke liye: The trigonometric arguments are dimensionless angles; use the correct calculator mode.
+  - prerequisites: angle; sine and cosine reference
+- **p006-i35** · diagram_label · figure · image · exam high
+  - Aₓî labels the horizontal component vector, from O to the vertical projection of A's head.
+    - what: What does Aₓî label? → The x-directed component vector, corresponding to A₁ in panel (b).
+    - which: Which part of this expression is a scalar? → Aₓ is the real coefficient; î supplies direction.
+      - how: How does the angle determine the coefficient? → Aₓ = A cos θ.
+  - **khola (unpack):**
+    - kyon: The horizontal projection needs size and direction together. _[standard]_ → Aₓî displays both in a single label. _[book]_
+    - example / jagah: Bottom arrow in panel (c).
+    - aage: It is one vector term in A = Aₓî + Aᵧĵ.
+    - screen par: highlight coefficient then direction marker
+    - is level ke liye: A negative coefficient would reverse the arrow relative to î.
+  - prerequisites: scalar component; unit-vector multiplication
+- **p006-i36** · diagram_label · figure · both · exam high
+  - Aᵧĵ labels the vertical component vector, from O to the horizontal projection of A's head.
+    - what: What does Aᵧĵ identify? → The y-directed component vector, corresponding to A₂ in panel (b).
+    - which: Which factor supplies direction? → ĵ supplies the unit y-direction; Aᵧ is the scalar coefficient.
+      - how: How is the coefficient obtained from A and θ? → Aᵧ = A sin θ.
+  - **khola (unpack):**
+    - kyon: The vertical amount alone is not a component vector. _[standard]_ → Multiplication by ĵ supplies the displayed direction. _[book]_
+    - example / jagah: Left arrow in panel (c).
+    - aage: It provides the second term in the vector sum.
+    - screen par: highlight the upward component and its hat
+    - is level ke liye: Its coefficient has the physical units of A; ĵ is dimensionless.
+  - prerequisites: scalar component; ĵ
+- **p006-i37** · caption · figure · both · exam medium
+  - Fig. 3.9 (a) Unit vectors î, ĵ and k̂ lie along the x-, y-, and z-axes. (b) A vector A is resolved into its components Aₓ and Aᵧ along x-, and y- axes. (c) A₁ and A₂ expressed in terms of î and ĵ.
+    - what: What sequence does the caption describe? → It moves from axis unit vectors to geometric resolution and then to unit-vector expressions for the components.
+    - which: Which panel expresses A₁ and A₂ using unit vectors? → Panel (c), with Aₓî and Aᵧĵ.
+      - how: How should the caption's component names be reconciled with panel (b)? → A₁ and A₂ in the drawing are component vectors; Aₓ and Aᵧ named in the caption are their scalar coefficients, as the surrounding text explicitly distinguishes.
+  - **khola (unpack):**
+    - kyon: Several notations refer to the same construction. _[standard]_ → The three panels connect axes, geometric components and unit-vector components. _[book]_
+    - example / jagah: The complete Fig. 3.9.
+    - aage: Provides a visual recap of Cartesian resolution.
+    - screen par: connect corresponding arrows across the three panels
+    - is level ke liye: Recall A₁ = Aₓî and A₂ = Aᵧĵ when switching between panels.
+  - prerequisites: Cartesian unit vectors; scalar and vector components
+
+## Page 7 · passed after 1 round(s)
+
+A vector in space has three rectangular components, a unit-vector expansion and a magnitude given by the three-dimensional Pythagorean relation. Vector addition and subtraction reduce to signed addition and subtraction of corresponding components. Example 3.2 asks for the magnitude and direction of a two-vector resultant.
+
+- **p007-i1** · paragraph · structure · both · exam high
+  - So far we have considered a vector lying in an x-y plane. The same procedure can be used to resolve a general vector A into three components along x-, y-, and z-axes in three dimensions. If α, β, and γ are the angles* between A and the x-, y-, and z-axes, respectively [Fig. 3.9(d)], we have
+    - what: What new need arises when a vector is not confined to the x-y plane? → The vector must be resolved along three axes rather than two.
+    - where: Where are the three components directed? → Along the x-, y- and z-axes; α, β and γ refer to the angles of A with these axes respectively.
+      - how: How does this extend the earlier planar picture? → Recall two perpendicular components in a plane, then add a third perpendicular direction to represent the part outside that plane. _(outside the book)_
+  - **khola (unpack):**
+    - components yaani अलग-अलग axes की दिशा में vector के हिस्से · image: कमरे में दाएँ, ऊपर और आगे जाना
+    - kyon: A planar description cannot represent an arbitrary spatial direction. _[standard]_ → Resolve the vector along x, y and z. _[book]_
+    - example / jagah: A displacement toward an upper corner of a room.
+    - aage: Three axis angles lead to three projection formulae.
+    - screen par: Resolve a spatial arrow into three perpendicular arrows.
+    - is level ke liye: Distinguish a component scalar from its directed component vector.
+  - prerequisites: Resolution into two perpendicular components; Three mutually perpendicular coordinate axes
+- **p007-i2** · diagram · figure · image · exam high
+  - Three axes meet at a common origin: x points right, y upward, and z obliquely down-left. A blue vector A runs from the origin to the opposite corner of a dotted rectangular parallelepiped. Blue arrows along the axes show its rectangular components. Dotted edges connect component endpoints to the vector tip. Angles α, β and γ are drawn between A and the respective axes. Dimension arrows repeat Aₓ along the lower edge, A_y along the right vertical edge, and A_z along the right oblique edge.
+    - what: What does the dotted box make visible? → It connects the three axial components to the single diagonal vector A.
+    - which: Which arrows represent the vector and its components? → The interior diagonal is A; the axial blue arrows and repeated dimension marks represent Aₓ, A_y and A_z.
+      - how: How should the perspective sketch be interpreted? → The three axes are perpendicular in space even though their drawn angles on paper are not all right angles. Dotted lines are construction lines, not additional vectors to add. _(outside the book)_
+  - **khola (unpack):**
+    - resolved yaani एक arrow को axes वाले हिस्सों में दिखाना · image: डिब्बे के कोने तक जाने में लंबाई, चौड़ाई और ऊँचाई
+    - kyon: A spatial arrow is difficult to read directly from a flat page. _[standard]_ → Complete a box whose edges follow the component directions. _[standard]_ → Read the diagonal as the combined vector. _[standard]_
+    - example / jagah: The diagonal of a rectangular room.
+    - aage: The figure supports projection and magnitude relations.
+    - screen par: Build the box edge by edge, then draw its diagonal.
+    - is level ke liye: Repeated component labels denote equal lengths at different positions, not extra components.
+  - prerequisites: Rectangular components; Perspective representation of a box
+- **p007-i3** · diagram_label · figure · image · exam medium
+  - x: positive x-axis pointing right from the origin.
+    - what: What does x label? → The rightward coordinate axis.
+    - which: Which component belongs to this axis? → Aₓ is the component along x.
+      - how: How is its positive sense recognised? → The axis arrowhead gives its positive direction. _(outside the book)_
+  - **khola (unpack):**
+    - x-axis yaani x वाला रास्ता · image: फर्श पर दाईं ओर खींची रेखा
+    - example / jagah: Rightward axis in the figure.
+    - aage: Provides the reference for α and Aₓ.
+    - screen par: Highlight the rightward axis.
+  - prerequisites: Coordinate axes
+- **p007-i4** · diagram_label · figure · image · exam medium
+  - y: positive y-axis pointing upward.
+    - what: What does y identify? → The upward coordinate axis.
+    - which: Which component follows y? → A_y lies along this axis.
+      - how: How is this direction distinguished from A? → It follows a coordinate axis, whereas A points toward the opposite box corner.
+  - **khola (unpack):**
+    - y-axis yaani y की दिशा वाली रेखा · image: कमरे की ऊँचाई की दिशा
+    - example / jagah: Vertical axis in the diagram.
+    - aage: Defines the y projection.
+    - screen par: Highlight upward.
+  - prerequisites: Coordinate axes
+- **p007-i5** · diagram_label · figure · image · exam medium
+  - z: positive z-axis drawn obliquely down-left.
+    - what: What does z identify? → The third coordinate axis, drawn down-left in perspective.
+    - which: Which component follows it? → A_z is directed along z.
+      - why: Why does the oblique drawing not mean z is physically nonperpendicular? → A flat perspective view represents three mutually perpendicular spatial directions using oblique lines. _(outside the book)_
+  - **khola (unpack):**
+    - z-axis yaani तीसरी, गहराई वाली दिशा · image: कमरे में आगे जाने की दिशा
+    - example / jagah: Oblique axis in the box sketch.
+    - aage: Supplies the third component.
+    - screen par: Extend the depth axis.
+  - prerequisites: Three-dimensional coordinates
+- **p007-i6** · diagram_label · figure · image · exam medium
+  - A: the blue vector from the common origin to the opposite box corner.
+    - what: What is A in the drawing? → The single spatial vector being resolved.
+    - which: Which line represents it? → The blue interior diagonal ending at the upper-right interior corner.
+      - how: How is it related to the component arrows? → Their directed vector sum reproduces its displacement from origin to tip. _(outside the book)_
+  - **khola (unpack):**
+    - A yaani पूरा vector · image: शुरुआत से मंजिल तक सीधा arrow
+    - example / jagah: Box diagonal.
+    - aage: This is the whole reconstructed from components.
+    - screen par: Trace origin to tip.
+    - is level ke liye: Its units depend on the physical quantity represented.
+  - prerequisites: Vector arrow notation
+- **p007-i7** · diagram_label · figure · image · exam medium
+  - Aₓ: x-component, labelled on the rightward blue axial arrow and repeated on the lower horizontal dimension arrow.
+    - what: What does Aₓ denote? → The x-component of A.
+    - which: Which two marks carry this label? → The x-axis blue arrow and the lower horizontal dimension.
+      - why: Why is it labelled twice? → Parallel edges of the construction box have equal lengths; the second label makes that dimension easier to see. _(outside the book)_
+  - **khola (unpack):**
+    - Aₓ yaani A का x-दिशा वाला हिस्सा · image: कुल सफर का दाईं ओर वाला हिस्सा
+    - example / jagah: Horizontal box edges.
+    - aage: Links to A cos α.
+    - screen par: Project horizontally.
+    - is level ke liye: Units match A.
+  - prerequisites: Projection onto an axis
+- **p007-i8** · diagram_label · figure · image · exam medium
+  - A_y: y-component, labelled beside the blue upward arrow and repeated beside the right vertical dimension arrow.
+    - what: What does A_y denote? → The component of A along y.
+    - which: Which marks show this component? → The upward blue axial arrow and the vertical dimension on the right.
+      - how: How should a displaced dimension arrow be interpreted? → It indicates the same vertical extent without changing the component's value. _(outside the book)_
+  - **khola (unpack):**
+    - A_y yaani A का y-दिशा वाला हिस्सा · image: सीढ़ी चढ़ने में मिली ऊँचाई
+    - example / jagah: Vertical box edges.
+    - aage: Links to A cos β.
+    - screen par: Project vertically.
+    - is level ke liye: Units match A.
+  - prerequisites: Rectangular projections
+- **p007-i9** · diagram_label · figure · image · exam medium
+  - A_z: z-component, labelled near the down-left blue arrow and repeated on the lower-right oblique dimension.
+    - what: What does A_z identify? → The component along the z-axis.
+    - which: Which construction edges represent it? → The oblique depth edges parallel to z.
+      - how: How does this component complete the spatial description? → It accounts for the part not contained in the x-y plane. _(outside the book)_
+  - **khola (unpack):**
+    - A_z yaani A का z-दिशा वाला हिस्सा · image: डिब्बे की गहराई
+    - example / jagah: Depth edges of the box.
+    - aage: Links to A cos γ.
+    - screen par: Project along depth.
+    - is level ke liye: Units match A.
+  - prerequisites: Three perpendicular components
+- **p007-i10** · diagram_label · figure · image · exam high
+  - α: angle between A and the positive x-axis.
+    - what: What does α measure? → The angle between A and x.
+    - which: Which projection uses α? → Aₓ = A cos α.
+      - why: Why does it use cosine? → The axial projection is the adjacent side relative to the vector's angle with that axis. _(outside the book)_
+  - **khola (unpack):**
+    - α yaani A और x-axis के बीच का angle · image: फर्श की एक तय रेखा से arrow का झुकाव
+    - example / jagah: Angle arc beside x.
+    - aage: Determines x projection.
+    - screen par: Sweep from x to A.
+    - is level ke liye: Dimensionless angle, expressible in radians or degrees.
+  - prerequisites: Cosine in a right triangle
+- **p007-i11** · diagram_label · figure · image · exam high
+  - β: angle between A and the positive y-axis.
+    - what: What does β measure? → The angle between A and y.
+    - which: Which component uses β? → A_y = A cos β.
+      - how: How does the choice of reference axis affect the formula? → Using the angle with y makes the y projection the cosine projection, not a sine projection. _(outside the book)_
+  - **khola (unpack):**
+    - β yaani A का y-axis से angle · image: सीधी ऊपर वाली रेखा से झुकाव
+    - example / jagah: Angle arc near y.
+    - aage: Determines y projection.
+    - screen par: Sweep from y to A.
+    - is level ke liye: Dimensionless; radians or degrees may be used.
+  - prerequisites: Axial projection
+- **p007-i12** · diagram_label · figure · image · exam high
+  - γ: angle between A and the positive z-axis.
+    - what: What does γ measure? → The angle between A and z.
+    - which: Which projection uses γ? → A_z = A cos γ.
+      - why: Why is γ not obtained by subtracting α and β from a straight angle? → The three angles are spatial axis angles, not adjacent angles in one plane. _(outside the book)_
+  - **khola (unpack):**
+    - γ yaani A का z-axis से angle · image: गहराई की रेखा से arrow का झुकाव
+    - example / jagah: Arc toward z.
+    - aage: Determines z projection.
+    - screen par: Sweep in the A-z plane.
+    - is level ke liye: Dimensionless; radians or degrees.
+  - prerequisites: Spatial angles
+- **p007-i13** · caption · figure · both
+  - (d). Fig. 3.9(d) A vector A resolved into components along x-, y-, and z-axes.
+- **p007-i14** · equation · facts_numbers · both · exam high
+  - Aₓ = A cos α, A_y = A cos β, A_z = A cos γ  (3.16a)
+    - what: What do the symbols and units mean? → A is the magnitude of vector A; Aₓ, A_y and A_z are its signed axial components and have the same physical units as A. α, β and γ are the respective axis angles; cosine ratios are dimensionless. _(outside the book)_
+    - evidence: Which printed relation associates each component with its angle? → Equation (3.16a) pairs x with α, y with β and z with γ.
+      - why: Why do all three formulae use cosine? → Each angle is measured from the axis whose projection is sought, so the axial part equals the vector magnitude times the cosine of that angle. _(outside the book)_
+        - consequence: What happens for an obtuse axis angle? → Its cosine is negative, giving a negative component along that positive axis; the vector magnitude remains nonnegative. _(outside the book)_
+  - **khola (unpack):**
+    - projection yaani किसी axis पर vector की दिशा वाला हिस्सा · image: दीवार पर टेढ़ी छड़ी की छाया
+    - kyon: We need the amount of a vector along a chosen axis. _[standard]_ → Use the right triangle containing the vector and its axial projection. _[standard]_ → Adjacent side divided by hypotenuse is cosine. _[standard]_
+    - example / jagah: The three projections in Fig. 3.9(d).
+    - aage: Axis angles determine signed components.
+    - screen par: Drop a perpendicular to each axis.
+    - is level ke liye: For nonzero A, squaring and adding yields cos²α + cos²β + cos²γ = 1; the angles are not independent.
+  - prerequisites: Cosine; Signed components; Magnitude of a vector
+- **p007-i15** · equation · facts_numbers · both · exam high
+  - In general, we have A = Aₓ î + A_y ĵ + A_z k̂  (3.16b). The other-column fragment in b0040 is R_z = A_z + B_z (3.22), represented with the three-dimensional sum below.
+    - what: What distinguishes Aₓ from Aₓ î? → Aₓ is a signed scalar; Aₓ î is a vector in the x direction. î, ĵ and k̂ are dimensionless unit vectors along positive x, y and z, so component vectors have A's units. _(outside the book)_
+    - evidence: Where is the reconstruction stated? → Equation (3.16b) expresses A as the sum of its three component vectors.
+      - how: How do the unit vectors reconstruct direction? → Each scalar fixes how much to move along its named axis; adding those directed contributions reaches A's tip. _(outside the book)_
+  - **khola (unpack):**
+    - unit vectors yaani दिशा दिखाने वाले, magnitude 1 के vectors · image: तीन दिशाओं में लगे एक-एक कदम के निशान
+    - kyon: Component numbers alone omit direction. _[standard]_ → Attach the appropriate unit vector to each component. _[standard]_ → Add the directed parts to recover A. _[book]_
+    - example / jagah: A displacement in a room.
+    - aage: Provides the algebraic form used for addition.
+    - screen par: Attach direction arrows to component numbers.
+    - is level ke liye: Unit-vector hats are essential; the extracted text loses them.
+  - prerequisites: Unit vectors; Scalar multiplication of a vector
+- **p007-i16** · equation · facts_numbers · both · exam high
+  - The magnitude of vector A is A = √(Aₓ² + A_y² + A_z²)  (3.16c)
+    - what: What quantity does this equation calculate? → It calculates the nonnegative magnitude A from the three rectangular components.
+    - evidence: Which equation gives the magnitude? → Equation (3.16c) gives the square root of the sum of the three component squares.
+      - why: Why does the magnitude involve squares rather than an ordinary sum? → Perpendicular components combine through Pythagoras: first combine two into a planar diagonal, then combine that diagonal with the perpendicular third component. _(outside the book)_
+        - how: How do signs and units behave? → Squaring removes component signs; each squared term has units of A squared, and the square root restores A's units. This formula requires mutually perpendicular components. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani vector कितना बड़ा है, दिशा छोड़कर · image: सीधे arrow की लंबाई
+    - kyon: Components describe separate directions but we need one total length. _[standard]_ → Use Pythagoras twice on perpendicular directions. _[standard]_ → Take the positive square root. _[standard]_
+    - example / jagah: The diagonal of the component box.
+    - aage: Component arithmetic can produce both a vector and its magnitude.
+    - screen par: Build two successive right triangles.
+    - is level ke liye: Reversing a component sign can change direction without changing magnitude.
+  - prerequisites: Pythagorean theorem; Perpendicular vectors
+- **p007-i17** · equation · facts_numbers · both · exam high
+  - A position vector r can be expressed as r = x î + y ĵ + z k̂ (3.17), where x, y, and z are the components of r along x-, y-, z-axes, respectively. The c = cₓ î + c_y ĵ + c_z k̂ (3.23a) fragment in b0056 belongs to the right-column multi-vector example.
+    - what: What do x, y and z mean here? → They are the components of position vector r along the respective axes.
+    - evidence: Where is this position-vector representation given? → Equation (3.17) writes r as x î + y ĵ + z k̂.
+      - how: How does a point become a position vector? → Choose an origin and draw an arrow from it to the point. Its signed coordinates multiply the corresponding dimensionless unit vectors; x, y, z and r have length units, normally metres in SI. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani origin से किसी जगह तक का arrow · image: कमरे के तय कोने से मेज तक का रास्ता
+    - kyon: A location needs a reference origin. _[standard]_ → Use its three coordinates as directed axial contributions. _[standard]_
+    - example / jagah: A point inside a room measured from one corner.
+    - aage: Positions can be handled by component algebra.
+    - screen par: Locate a point and draw its origin arrow.
+    - is level ke liye: Distinguish position vector from displacement between two positions.
+  - prerequisites: Coordinates of a point; Origin; Unit vectors
+- **p007-i18** · heading · none · both
+  - 3.6 VECTOR ADDITION – ANALYTICAL METHOD
+- **p007-i19** · paragraph · comparison · both · exam medium
+  - Although the graphical method of adding vectors helps us in visualising the vectors and the resultant vector, it is sometimes tedious and has limited accuracy. It is much easier to add vectors by combining their respective components.
+    - compare: What does each method offer? → The graphical method visualises vectors and their resultant; the analytical method combines corresponding components more easily.
+    - difference: What limitation motivates the analytical method? → Drawing-based addition can be tedious and has limited accuracy.
+      - why: Why can component arithmetic improve accuracy? → It avoids estimating lengths and directions from a scale drawing; numerical accuracy is then determined by the input values and calculation. _(outside the book)_
+  - **khola (unpack):**
+    - analytical method yaani drawing नापने के बजाय components से हिसाब करना · image: स्केच में दूरी नापने के बजाय दिए हुए माप जोड़ना
+    - kyon: Graphical addition can be tedious and inaccurate. _[book]_ → Combine corresponding components instead. _[book]_
+    - example / jagah: Adding two displacement arrows without measuring a drawing.
+    - aage: Motivates the algebra immediately following.
+    - screen par: Replace ruler measurements with component sums.
+    - is level ke liye: Analytical does not mean adding vector magnitudes.
+  - prerequisites: Graphical vector addition; Resultant vector; Rectangular components
+- **p007-i20** · equation · facts_numbers · both · exam high
+  - Consider two vectors A and B in x-y plane with components Aₓ, A_y and Bₓ, B_y: A = Aₓ î + A_y ĵ (3.18); B = Bₓ î + B_y ĵ.
+    - what: What is the starting data for analytical addition? → Both vectors are expressed in the same x-y axes through their corresponding components.
+    - evidence: How is the planar restriction represented? → The displayed expansions contain î and ĵ terms, with no k̂ term.
+      - why: Why must both use the same axes? → Coefficients can be combined as corresponding components only when their basis directions agree. Components retain the physical units of their vectors; addition requires like physical quantities. _(outside the book)_
+  - **khola (unpack):**
+    - corresponding components yaani एक ही axis वाले हिस्से · image: दो सफरों के दाईं ओर वाले कदम अलग से जोड़ना
+    - kyon: Two differently directed vectors cannot be added as ordinary magnitudes. _[standard]_ → Write both using common axial directions. _[book]_
+    - example / jagah: Two planar displacement vectors.
+    - aage: Sets up R = A + B.
+    - screen par: Align both component sets to common axes.
+    - is level ke liye: Subscripts identify direction, not vector magnitude.
+  - prerequisites: Unit-vector expansion; Common coordinate system
+- **p007-i21** · equation · facts_numbers · both · exam high
+  - Let R be their sum. We have R = A + B = (Aₓ î + A_y ĵ) + (Bₓ î + B_y ĵ) (3.19a). Since vectors obey the commutative and associative laws, we can arrange and regroup the vectors in Eq. (3.19a) as convenient to us: R = (Aₓ + Bₓ) î + (A_y + B_y) ĵ (3.19b).
+    - what: What is R? → R is the vector sum A + B, expressed using their components.
+    - evidence: What justifies the printed regrouping? → The page explicitly invokes the commutative and associative laws of vector addition.
+      - how: How does the regrouping work? → Reorder terms to put the two î terms together and the two ĵ terms together; factor each shared unit vector. The scalar coefficients and R retain the input vectors' units. _(outside the book)_
+        - why: Why are an x term and a y term not combined into one coefficient? → They multiply different direction vectors, so a single scalar sum would discard directional information. _(outside the book)_
+  - **khola (unpack):**
+    - regroup yaani एक दिशा वाले terms को साथ रखना · image: रुपयों और सिक्कों को अलग ढेरों में रखना
+    - kyon: The original sum contains four directed terms. _[book]_ → Commutativity and associativity allow rearrangement and regrouping. _[book]_ → Common direction vectors can be factored. _[standard]_
+    - example / jagah: The transition from (3.19a) to (3.19b).
+    - aage: Makes the resultant's components directly readable.
+    - screen par: Colour-code and collect like-direction terms.
+    - is level ke liye: Commutative changes order; associative changes grouping.
+  - prerequisites: Commutativity and associativity of vector addition; Distributive multiplication; Unit vectors
+- **p007-i22** · equation · facts_numbers · both · exam high
+  - Since R = Rₓ î + R_y ĵ (3.20), we have, Rₓ = Aₓ + Bₓ, R_y = A_y + B_y (3.21).
+    - what: What are the two resultant components? → Rₓ is Aₓ + Bₓ and R_y is A_y + B_y.
+    - evidence: Which equations identify them? → Equation (3.20) names the coefficients of î and ĵ; comparison with (3.19b) gives (3.21).
+      - why: Why may coefficients be equated separately? → The perpendicular basis directions are independent: an x contribution cannot substitute for a y contribution. Each coefficient has the same units as the original vectors. _(outside the book)_
+  - **khola (unpack):**
+    - Rₓ, R_y yaani resultant के x और y वाले हिस्से · image: दो यात्राओं के बाद कुल दाएँ और कुल ऊपर पहुँचना
+    - kyon: The regrouped expression must be read as a resultant vector. _[standard]_ → Compare coefficients of each unit vector. _[standard]_
+    - example / jagah: Adding planar displacements.
+    - aage: Turns vector addition into two scalar sums.
+    - screen par: Match coefficients by colour.
+    - is level ke liye: If a component sum is zero, there is no resultant contribution on that axis.
+  - prerequisites: Independent perpendicular directions; Comparing unit-vector coefficients
+- **p007-i23** · paragraph · cause_effect · both · exam high
+  - Thus, each component of the resultant vector R is the sum of the corresponding components of A and B.
+    - why: Why does each resultant component depend on corresponding components? → Regrouping the vector sum collects the terms belonging to each direction separately.
+      - how: How should opposite-directed components be handled? → Choose positive axes and use negative values for opposite-directed components, so cancellation occurs automatically in the scalar sum. _(outside the book)_
+  - **khola (unpack):**
+    - resultant yaani कई vectors का मिला हुआ एक vector · image: कई कदमों के बाद शुरुआत से आखिरी जगह तक arrow
+    - kyon: We need the net effect in each direction. _[standard]_ → Add the signed contributions on that same axis. _[book]_
+    - example / jagah: Rightward and leftward displacements cancelling.
+    - aage: The rule extends to three dimensions and many vectors.
+    - screen par: Combine and cancel axial arrows.
+    - is level ke liye: Zero x component does not necessarily mean zero resultant.
+  - prerequisites: Signed numbers; Resultant components
+- **p007-i24** · equation · facts_numbers · both · exam high
+  - In three dimensions, we have A = Aₓ î + A_y ĵ + A_z k̂; B = Bₓ î + B_y ĵ + B_z k̂; R = A + B = Rₓ î + R_y ĵ + R_z k̂, with Rₓ = Aₓ + Bₓ, R_y = A_y + B_y, R_z = A_z + B_z (3.22).
+    - what: What changes in three-dimensional addition? → A third component sum, R_z = A_z + B_z, accompanies the x and y sums.
+    - evidence: Where is the three-dimensional rule stated? → The three unit-vector expansions and equation (3.22) explicitly list all three corresponding component sums.
+      - how: How can magnitude and direction be recovered after these sums? → Use |R| = √(Rₓ² + R_y² + R_z²). For nonzero R, divide each component by |R| to obtain the cosines of its axis angles. Components carry the original quantity's units; unit vectors and angle cosines are dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - R_z yaani मिले हुए vector का z वाला हिस्सा · image: कुल आगे-पीछे का बदलाव
+    - kyon: Spatial vectors can have a nonzero third component. _[standard]_ → Apply the same corresponding-component rule to z. _[book]_
+    - example / jagah: Combining spatial displacements.
+    - aage: The planar method generalises without a new addition law.
+    - screen par: Add a third component column.
+    - is level ke liye: For R = 0, direction angles are undefined.
+  - prerequisites: Planar component addition; Three-dimensional magnitude; Direction cosines
+- **p007-i25** · equation · facts_numbers · both · exam high
+  - This method can be extended to addition and subtraction of any number of vectors. For example, if vectors a, b and c are given as a = aₓ î + a_y ĵ + a_z k̂; b = bₓ î + b_y ĵ + b_z k̂; c = cₓ î + c_y ĵ + c_z k̂ (3.23a), then, a vector T = a + b − c has components: Tₓ = aₓ + bₓ − cₓ; T_y = a_y + b_y − c_y; T_z = a_z + b_z − c_z. (3.23b)
+    - what: What does subtracting c do to each component? → The x, y and z components of c are subtracted from the corresponding component sums of a and b.
+    - evidence: Which printed relations establish the extension? → Equation (3.23a) specifies the three vectors; (3.23b) gives the three components of T = a + b − c.
+      - why: Why does the minus sign apply to every component? → Subtracting c means adding −c; reversing a vector reverses each directed component, so all three coefficients change sign. _(outside the book)_
+        - how: How should an already negative component be subtracted? → Retain parentheses: subtracting a negative coefficient adds its positive value. All coefficients and T must have compatible physical units; the unit vectors remain dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - subtraction yaani दूसरे vector को उलटकर जोड़ना · image: आगे लिए कदमों को पीछे लेकर रद्द करना
+    - kyon: A net combination can contain both added and subtracted vectors. _[book]_ → Replace each subtracted vector by its opposite. _[standard]_ → Combine signed coefficients axis by axis. _[book]_
+    - example / jagah: The printed combination T = a + b − c.
+    - aage: The same method handles arbitrarily many vectors.
+    - screen par: Reverse c, then collect three component columns.
+    - is level ke liye: Keep parentheses around negative input components before simplifying.
+  - prerequisites: Negative of a vector; Signed arithmetic; Component addition
+- **p007-i26** · question · none · both · exam high
+  - Example 3.2 Find the magnitude and direction of the resultant of two vectors A and B in terms of their magnitudes and angle θ between them.
+    - what: What information is supplied and what is required? → The magnitudes of A and B and their included angle θ are supplied; the resultant's magnitude and direction are required.
+      - how: How can analytical addition solve it? → Choose x along A and place B at angle θ in their plane. Then Rₓ = A + B cos θ and R_y = B sin θ. Hence |R| = √(A² + B² + 2AB cos θ). A, B and |R| have matching units; θ is an angle. _(outside the book)_
+        - how: How is the direction specified without a quadrant error? → Measure φ from A toward the side containing B and use the signs of Rₓ and R_y, equivalently φ = atan2(B sin θ, A + B cos θ). The tangent ratio alone, tan φ = B sin θ/(A + B cos θ), needs quadrant checking. If R is zero, its direction is undefined. _(outside the book)_
+  - prerequisites: Component addition; Planar magnitude; Sine and cosine; Direction of a vector from its components
+- **p007-i27** · box_note · structure · both · exam high
+  - * Note that angles α, β, and γ are angles in space. They are between pairs of lines, which are not coplanar.
+    - what: What caution is the footnote giving? → The three angles are angles in space, not a set to be interpreted as a single planar arrangement.
+    - where: Where is each angle measured? → Between A and the corresponding coordinate axis at their common origin.
+      - how: How should the non-coplanarity wording be understood precisely? → The complete configuration is not generally coplanar. Each individual pair of intersecting lines does lie in a plane, but the three axis-angle planes are generally different. Therefore α, β and γ are not a planar triangle's angles. _(outside the book)_
+  - **khola (unpack):**
+    - coplanar yaani एक ही सपाट plane में होने वाले · image: एक मेज की सतह पर रखी रेखाएँ
+    - kyon: The flat sketch can tempt a planar angle-sum interpretation. _[standard]_ → Each axis angle must instead be viewed in its own plane with A. _[standard]_ → Use projection relations rather than planar angle sums. _[standard]_
+    - example / jagah: The α, β and γ arcs at the origin of Fig. 3.9(d).
+    - aage: Protects the interpretation of direction angles.
+    - screen par: Rotate between the three axis-angle planes.
+    - is level ke liye: The printed wording is preserved; clarify its collective spatial meaning.
+  - prerequisites: Coplanar lines; Angles between intersecting lines; Three-dimensional axes
+
+## Page 8 · passed after 1 round(s)
+
+Using the parallelogram construction, the page derives R = √(A² + B² + 2AB cos θ), the sine-law ratios, and formulas for the resultant direction. Example 3.3 gives a boat's resultant velocity as approximately 22 km/h at 23.4° east of north. Section 3.7 then introduces describing motion in two dimensions using vectors.
+
+- **p008-i1** · diagram · figure · image · exam high
+  - Parallelogram OQSP: OP is vector A, OQ is vector B, and diagonal OS is resultant R. OP points right, OQ points upward and right, and OS lies between them. QS and PS are dashed translated sides. OP is extended to N; SN is perpendicular to this extension. PM is perpendicular to OS at M. α is the angle between OP and OS; θ is the angle between OP and OQ and is also marked between PN and PS; β is the angle between SP and SO at S. Right-angle marks occur at M and N.
+    - what: What problem does this construction solve? → It converts the geometric addition of A and B into right triangles from which the magnitude and direction of R can be calculated.
+    - which: Which lines are the vectors and which are auxiliary constructions? → OP, OQ and OS represent A, B and R; SN and PM are perpendiculars used in the derivation.
+      - why: Why draw the perpendiculars? → They provide right triangles, so Pythagoras and sine, cosine and tangent can relate the diagonal to known sides and angles. _(outside the book)_
+  - **khola (unpack):**
+    - normal yaani किसी line पर 90° बनाने वाली दिशा · image: फर्श पर सीधा खड़ा डंडा
+    - kyon: The diagonal must be calculated, not merely drawn. _[standard]_ → Drop perpendiculars to obtain right triangles with usable side projections. _[book]_
+    - example / jagah: Triangles OSN, PSN and OPM in Fig. 3.10.
+    - aage: The same construction supplies both magnitude and direction.
+    - screen par: construct the parallelogram and drop perpendiculars
+    - is level ke liye: Translate a vector without changing its magnitude or direction.
+  - prerequisites: parallelogram law of vector addition; right-triangle trigonometry
+- **p008-i2** · diagram_label · figure · image · exam medium
+  - O: common starting point of OP, OQ and OS.
+    - what: What does O mark? → The common tail from which both vectors and their resultant are drawn.
+    - which: Which arrows start here? → OP, OQ and OS.
+      - why: Why use a common tail? → The included angle between the vectors is then visible directly. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The starting corner of the parallelogram.
+    - aage: Angles are measured from a consistent origin.
+    - screen par: highlight the common tail
+  - prerequisites: tail of a vector
+- **p008-i3** · diagram_label · figure · image · exam medium
+  - P: endpoint of OP and starting point of the translated vector PS.
+    - what: What does P mark? → The head of A and the tail of its adjoining translated B.
+    - which: Which perpendicular starts at P? → PM, perpendicular to OS.
+      - how: How does P help the magnitude derivation? → It splits ON into OP + PN, separating A from the horizontal projection of B.
+  - **khola (unpack):**
+    - example / jagah: P lies between O and N in the drawing.
+    - aage: ON can be written as A + B cos θ.
+    - screen par: split ON at P
+  - prerequisites: vector translation
+- **p008-i4** · diagram_label · figure · image · exam low
+  - Q: endpoint of OQ; QS is parallel to OP.
+    - what: What does Q mark? → The head of vector B drawn from O.
+    - which: Which side leaves Q? → QS, the translated side corresponding to OP.
+      - why: Why draw QS parallel to OP? → This completes the parallelogram whose opposite corner gives the resultant head. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Upper left corner Q.
+    - aage: QS meets PS at S.
+    - screen par: translate OP to Q
+  - prerequisites: opposite sides of a parallelogram
+- **p008-i5** · diagram_label · figure · image · exam medium
+  - S: common endpoint of QS, PS and resultant OS.
+    - what: What does S mark? → The corner opposite O and the head of the resultant.
+    - which: Which perpendicular descends from S? → SN, normal to OP extended.
+      - how: How is S located? → Complete the translated sides from P and Q; their intersection is S. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Head of the blue diagonal.
+    - aage: OS is the hypotenuse of triangle OSN.
+    - screen par: join O to S
+  - prerequisites: parallelogram construction
+- **p008-i6** · diagram_label · figure · image · exam medium
+  - N: foot of SN on OP extended; ∠SNO = 90°.
+    - what: What is N? → The point where the perpendicular from S meets the horizontal extension of OP.
+    - which: Which triangles are right-angled at N? → OSN and PSN.
+      - how: How does N make projections useful? → It separates the horizontal length ON from vertical length SN. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Lower right foot of the dotted vertical.
+    - aage: OS² = ON² + SN².
+    - screen par: drop S vertically onto N
+  - prerequisites: perpendicular projection
+- **p008-i7** · diagram_label · figure · image · exam medium
+  - M: foot of PM on OS; PM ⟂ OS.
+    - what: What is M? → The intersection of OS with the perpendicular drawn from P.
+    - which: Which triangles share PM? → OPM and PSM.
+      - how: How does the common PM help? → It equals A sin α in one triangle and B sin β in the other.
+  - **khola (unpack):**
+    - example / jagah: Right-angle mark on OS.
+    - aage: A sin α = B sin β.
+    - screen par: drop P onto OS
+  - prerequisites: sine in a right triangle
+- **p008-i8** · diagram_label · figure · image · exam high
+  - A: vector along OP; A without boldface denotes its magnitude.
+    - what: What does A label? → The first vector, represented by OP.
+    - which: Which direction is used as the reference for α? → The direction of A along OP.
+      - how: How should its units be interpreted? → A has the units of the physical vector being added; these must match B and R. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Horizontal arrow OP.
+    - aage: A contributes directly to the horizontal component.
+    - screen par: highlight OP
+  - prerequisites: magnitude versus vector
+- **p008-i9** · diagram_label · figure · image · exam high
+  - B: vector along OQ, also represented by the parallel equal side PS.
+    - what: What does B label? → The second vector along OQ.
+    - which: Which translated side also has magnitude B? → PS.
+      - how: How is B resolved relative to OP? → Its components are B cos θ parallel to OP and B sin θ perpendicular to it.
+  - **khola (unpack):**
+    - example / jagah: OQ translated to PS.
+    - aage: Its projections determine PN and SN.
+    - screen par: translate and resolve B
+  - prerequisites: vector components
+- **p008-i10** · diagram_label · figure · image · exam high
+  - R: resultant vector along OS.
+    - what: What does R represent? → The vector sum of A and B.
+    - which: Which line gives its magnitude? → The length OS.
+      - why: Why is the diagonal used? → Following OP then PS gives the same net displacement as going directly from O to S. _(outside the book)_
+  - **khola (unpack):**
+    - resultant yaani दो vectors को जोड़ने पर मिलने वाला एक vector · image: दो मोड़ वाले रास्ते की जगह शुरू से अंत तक सीधा तीर
+    - example / jagah: Blue OS.
+    - aage: A single vector represents the combined effect.
+    - screen par: replace two arrows by the diagonal
+  - prerequisites: head-to-tail vector addition
+- **p008-i11** · diagram_label · figure · image · exam high
+  - α: angle between OP (A) and OS (R).
+    - what: What is α? → The direction angle of R measured from A.
+    - which: Which lines enclose it? → OP and OS.
+      - how: How is it obtained from triangle OSN? → Use sin α = SN/OS or tan α = SN/ON.
+  - **khola (unpack):**
+    - example / jagah: Angle immediately above OP.
+    - aage: Specifies the resultant direction relative to A.
+    - screen par: sweep from OP to OS
+    - is level ke liye: Angles may be expressed in degrees or radians consistently.
+  - prerequisites: angle measurement
+- **p008-i12** · diagram_label · figure · image · exam high
+  - θ: angle between OP and OQ at O, repeated between PN and PS at P.
+    - what: What angle is θ? → The included angle between A and B when their tails coincide.
+    - which: Which repeated angle helps resolve B? → The angle between PN and PS.
+      - why: Why are these angles equal? → PS is parallel to OQ and PN has the same direction as OP. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The wider angle at O.
+    - aage: The plus-sign cosine formula uses θ.
+    - screen par: transfer the angle along parallel sides
+    - is level ke liye: Name the supplementary-angle trap explicitly.
+  - prerequisites: angles between parallel lines
+- **p008-i13** · diagram_label · figure · image · exam medium
+  - β: angle between SP and SO at S.
+    - what: What does β measure? → The angle between the reversed B side SP and reversed resultant SO.
+    - which: Which side is opposite β in triangle OPS? → OP, of magnitude A. _(outside the book)_
+      - how: How is β used? → PM = B sin β, leading to A/sin β = B/sin α.
+  - **khola (unpack):**
+    - example / jagah: Narrow angle at S.
+    - aage: Completes the sine-law ratio.
+    - screen par: highlight β and opposite OP
+  - prerequisites: opposite side of a triangle angle
+- **p008-i14** · caption · none · both
+  - Fig. 3.10
+- **p008-i15** · equation · facts_numbers · both · exam high
+  - Answer Let OP and OQ represent the two vectors A and B making an angle θ (Fig. 3.10). Then, using the parallelogram method of vector addition, OS represents the resultant vector R: R = A + B.
+    - what: What does R = A + B mean? → R is the vector sum represented by the parallelogram diagonal OS.
+    - evidence: What construction supports this relation? → OP and OQ are adjacent sides and OS joins their common tail to the opposite corner.
+      - why: Why does this not mean R = A + B for magnitudes? → Direction matters in vector addition; scalar magnitudes add directly only when the vectors point in the same direction. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Two directed quantities require a combined directed quantity. _[standard]_ → Use adjacent sides and their diagonal to represent the sum. _[book]_
+    - example / jagah: OP + PS gives OS.
+    - aage: A formula for the diagonal length is now needed.
+    - screen par: add arrows head to tail
+    - is level ke liye: A, B and R share the physical quantity's units; θ is an angle.
+  - prerequisites: vector versus scalar; parallelogram law
+- **p008-i16** · equation · facts_numbers · both · exam high
+  - SN is normal to OP and PM is normal to OS. From the geometry of the figure, OS² = ON² + SN²; but ON = OP + PN = A + B cos θ; SN = B sin θ. OS² = (A + B cos θ)² + (B sin θ)²; or, R² = A² + B² + 2AB cos θ. R = √(A² + B² + 2AB cos θ) (3.24a).
+    - what: What does Eq. (3.24a) calculate? → The magnitude R of the sum of vectors with magnitudes A and B and included angle θ.
+    - evidence: What geometric evidence gives the formula? → Triangle OSN gives OS² = ON² + SN², with ON = A + B cos θ and SN = B sin θ.
+      - how: How does the expansion simplify? → Expanding gives A² + 2AB cos θ + B² cos² θ + B² sin² θ. The last two terms combine to B² using sin² θ + cos² θ = 1. _(outside the book)_
+        - why: Why is the square root positive? → R is a magnitude and therefore nonnegative. _(outside the book)_
+      - exception: What useful limiting checks should a student make? → For θ = 0°, R = A + B; for 90°, R = √(A² + B²); for 180°, R = |A − B|. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani vector कितना बड़ा है, दिशा को अलग रखकर · image: तीर की लंबाई
+    - kyon: We need the diagonal length from two known vectors. _[standard]_ → Resolve B into horizontal and vertical projections and apply Pythagoras. _[book]_ → Combine the squared sine and cosine terms to obtain the magnitude formula. _[standard]_
+    - example / jagah: Right triangle OSN.
+    - aage: The resultant magnitude becomes calculable for an arbitrary included angle.
+    - screen par: project, square, expand and combine
+    - is level ke liye: A, B, R and diagram lengths carry the same represented units; squared terms carry squared units. The pictured acute-angle geometry is not a restriction on the vector formula.
+  - prerequisites: Pythagoras' theorem; sine and cosine projections; sin² θ + cos² θ = 1; expanding a squared binomial
+- **p008-i17** · equation · facts_numbers · both · exam high
+  - In Δ OSN, SN = OS sin α = R sin α, and in Δ PSN, SN = PS sin θ = B sin θ. Therefore, R sin α = B sin θ; or, R/sin θ = B/sin α (3.24b).
+    - what: What does Eq. (3.24b) relate? → It relates the resultant and B to the sines of θ and α.
+    - evidence: What common length supports the equality? → SN is R sin α in OSN and B sin θ in PSN.
+      - how: How are the ratios obtained? → Equate the two expressions for SN and divide by sin α sin θ, when those factors are nonzero. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The direction α must be related to known quantities. _[standard]_ → Express the same perpendicular SN using each triangle. _[book]_ → Equate the expressions to connect α to B, R and θ. _[book]_
+    - example / jagah: The shared height SN.
+    - aage: Leads directly to the sine formula for direction.
+    - screen par: highlight the same height in two triangles
+    - is level ke liye: Ratios have the units of the vector magnitudes; collinear zero-sine cases need separate treatment.
+  - prerequisites: sine as opposite/hypotenuse; algebraic rearrangement
+- **p008-i18** · equation · facts_numbers · both · exam high
+  - Similarly, PM = A sin α = B sin β; or, A/sin β = B/sin α (3.24c). Combining Eqs. (3.24b) and (3.24c), we get R/sin θ = A/sin β = B/sin α (3.24d).
+    - what: What additional relation does PM provide? → It gives A/sin β = B/sin α, completing the three-way ratio.
+    - evidence: What justifies using both expressions for PM? → The page identifies PM as perpendicular to OS and writes it as A sin α and B sin β.
+      - how: How do the two previous ratios combine? → Both equal B/sin α, so R/sin θ and A/sin β are also equal.
+        - why: Why can sin θ appear although the triangle's angle at P is supplementary to θ? → sin(180° − θ) = sin θ, so the sine-law denominator is unchanged. _(outside the book)_
+  - **khola (unpack):**
+    - Law of sines yaani triangle की side और सामने वाले angle के sine का ratio एक जैसा होता है · image: हर side को उसके सामने वाले कोने से जोड़ी बनाकर दिखाना
+    - kyon: We need a relation containing the third side A as well. _[standard]_ → Use PM as the shared perpendicular in two more right triangles. _[book]_ → Join ratios through their common B/sin α value. _[book]_
+    - example / jagah: Triangles OPM and PSM.
+    - aage: The three magnitudes and their associated angles form one sine-law relation.
+    - screen par: pair sides with opposite angles
+    - is level ke liye: A, B and R share units; sine factors are dimensionless.
+  - prerequisites: sine in right triangles; supplementary angles
+- **p008-i19** · equation · facts_numbers · both · exam high
+  - Using Eq. (3.24d), we get: sin α = (B/R) sin θ (3.24e), where R is given by Eq. (3.24a). Or, tan α = SN/(OP + PN) = B sin θ/(A + B cos θ) (3.24f).
+    - what: What do these formulas determine? → The direction α of R relative to A.
+    - evidence: Where do the sine and tangent formulas come from? → The sine formula follows from Eq. (3.24d); the tangent formula is the perpendicular SN divided by the horizontal length OP + PN.
+      - how: How should an angle be selected in a general vector problem? → Use the signs of the components and the diagram to choose the quadrant; a calculator's principal inverse-sine or inverse-tangent value alone can be ambiguous. _(outside the book)_
+        - exception: What if a denominator vanishes? → If R = 0, the resultant has no defined direction. If the horizontal component is zero but the vertical component is nonzero, the resultant is perpendicular to A and the tangent ratio is undefined. _(outside the book)_
+  - **khola (unpack):**
+    - direction yaani vector किस तरफ इशारा कर रहा है · image: compass पर घूमता तीर
+    - kyon: Magnitude alone does not specify a vector. _[standard]_ → Use the height-to-resultant or height-to-base ratio to obtain α. _[book]_ → Check the diagram and component signs when choosing the angle. _[standard]_
+    - example / jagah: The small α angle from OP to OS.
+    - aage: Magnitude and direction together specify R.
+    - screen par: rotate the resultant from the reference axis
+    - is level ke liye: The ratios are dimensionless; specify an angle unit and reference direction in the answer.
+  - prerequisites: sine law; tangent as opposite/adjacent; component signs and quadrants
+- **p008-i20** · definition · definition · both · exam high
+  - Equation (3.24a) gives the magnitude of the resultant and Eqs. (3.24e) and (3.24f) its direction. Equation (3.24a) is known as the Law of cosines and Eq. (3.24d) as the Law of sines.
+    - what: Which law supplies magnitude and which relates side-angle ratios? → The Law of cosines gives the magnitude formula; the Law of sines gives R/sin θ = A/sin β = B/sin α.
+    - evidence: Which equation numbers identify these laws? → The page names Eq. (3.24a) the Law of cosines and Eq. (3.24d) the Law of sines.
+      - how: How should they be used together? → Calculate R with the cosine law, then use a direction relation to determine the resultant's orientation.
+  - **khola (unpack):**
+    - Law of cosines yaani दो sides और उनके बीच के angle से resultant की लंबाई निकालने का नियम · image: दो डंडों का खुलाव बदलने पर उनके सिरों की दूरी बदलना
+    - kyon: A vector answer needs both size and orientation. _[standard]_ → Separate the magnitude calculation from the direction calculation. _[book]_
+    - example / jagah: The motorboat calculation immediately following.
+    - aage: Provides a reusable two-step solution method.
+    - screen par: sort formulas into magnitude and direction
+  - prerequisites: resultant magnitude formula; sine-law ratios
+- **p008-i21** · question · facts_numbers · both · exam high
+  - Example 3.3 A motorboat is racing towards north at 25 km/h and the water current in that region is 10 km/h in the direction of 60° east of south. Find the resultant velocity of the boat.
+    - what: What quantities are given and what is required? → The boat velocity is 25 km/h north and the current velocity is 10 km/h at 60° east of south; the resultant velocity is required.
+    - evidence: What in the wording makes this a vector problem? → Both speeds have specified directions, and the requested quantity is resultant velocity.
+      - how: How should '60° east of south' be drawn? → Start from the south direction and turn 60° toward east, placing the current in the southeast quadrant. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Motorboat moving in a water current.
+    - aage: Requires both resultant speed and direction.
+    - screen par: draw the two given velocities
+    - is level ke liye: Treat the boat's given velocity as its contribution relative to the water in this standard setup.
+  - prerequisites: cardinal directions; velocity as a vector; vector addition
+- **p008-i22** · paragraph · figure · both · exam high
+  - Answer The vector v_b representing the velocity of the motorboat and the vector v_c representing the water current are shown in Fig. 3.11 in directions specified by the problem. Using the parallelogram method of addition the resultant R is obtained in the direction shown in the figure.
+    - what: What is being represented? → The boat and current velocities are represented by v_b and v_c, and their diagonal gives R.
+    - which: Which direction does the resultant point in the figure? → It points east of north.
+      - why: Why can the boat's resultant speed be smaller than 25 km/h? → The current has a southward component opposing part of the northward boat velocity while also adding an eastward component. _(outside the book)_
+  - **khola (unpack):**
+    - water current yaani पानी खुद जिस तरफ बह रहा है · image: पानी पर रखी पत्ती का बह जाना
+    - kyon: The boat moves while the water also carries it. _[standard]_ → Add the two velocity arrows using a parallelogram. _[book]_
+    - example / jagah: Fig. 3.11.
+    - aage: The current alters both the speed and the direction.
+    - screen par: complete the velocity parallelogram
+  - prerequisites: parallelogram method; velocity components
+- **p008-i23** · diagram · figure · image · exam high
+  - Compass axes show N upward, S downward, E rightward and W leftward. v_b points north from the axes' intersection. v_c points southeast, 60° east of south. Dotted translated vectors complete a parallelogram. Its blue diagonal R points northeast, closer to north than east. θ is the angle between v_b and v_c, spanning 120°; φ is the smaller angle between north and R.
+    - what: What does this velocity diagram show? → It shows the boat's northward vector, the southeast current vector and their northeast resultant.
+    - which: Which angle enters the cosine law? → θ, the 120° angle between the two original velocity vectors.
+      - how: How is 120° obtained from 60° east of south? → North and south are 180° apart, so turning 60° from south toward east leaves 180° − 60° = 120° from north. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The stated compass angle must become an angle between vectors. _[standard]_ → Place both velocity tails at the compass centre and identify θ = 120°. _[standard]_ → Complete the parallelogram to locate R and its northward reference angle φ. _[book]_
+    - example / jagah: The compass construction in Fig. 3.11.
+    - aage: Prevents using cos 60° in the plus-sign resultant formula.
+    - screen par: sweep south-to-current, then north-to-current
+    - is level ke liye: Keep θ separate from φ throughout the calculation.
+  - prerequisites: compass directions; supplementary angles; parallelogram law
+- **p008-i24** · diagram_label · figure · image · exam medium
+  - N: north, upward along the vertical axis.
+    - what: What does N mean? → North, the upward reference direction.
+    - which: Which velocity follows N? → v_b.
+      - how: How is N used in the answer? → The resultant angle φ is measured eastward from north.
+  - **khola (unpack):**
+    - example / jagah: Top compass arrow.
+    - aage: Defines the reference for φ.
+    - screen par: highlight north
+  - prerequisites: cardinal directions
+- **p008-i25** · diagram_label · figure · image · exam medium
+  - S: south, downward along the vertical axis.
+    - what: What does S mean here? → South, opposite to north; it is a compass label rather than point S of Fig. 3.10.
+    - which: Which given angle starts from south? → The current's 60° east-of-south angle.
+      - why: Why must south be identified first? → Otherwise the stated bearing may be measured from the wrong axis. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Bottom compass arrow.
+    - aage: Fixes the current's southeast orientation.
+    - screen par: start the angle sweep at south
+  - prerequisites: compass bearings
+- **p008-i26** · diagram_label · figure · image · exam medium
+  - E: east, rightward along the horizontal axis.
+    - what: What does E indicate? → East, to the right.
+    - which: Which vectors have eastward components? → The current and the resultant.
+      - why: Why does R lie east of north? → The current adds an eastward contribution to the boat's northward motion. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Right compass arrow.
+    - aage: Determines the side of north on which R lies.
+    - screen par: project the current eastward
+  - prerequisites: vector components
+- **p008-i27** · diagram_label · figure · image · exam low
+  - W: west, leftward along the horizontal axis.
+    - what: What does W mean? → West, opposite east.
+    - which: Which horizontal axis direction is opposite the current's horizontal contribution? → West. _(outside the book)_
+      - how: How does W help check a sketch? → A westward resultant would contradict the current's eastward component in this setup. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Left compass arrow.
+    - aage: Completes the direction frame.
+    - screen par: contrast west with east
+  - prerequisites: cardinal directions
+- **p008-i28** · diagram_label · figure · image · exam high
+  - v_b: motorboat velocity, 25 km/h north.
+    - what: What does v_b represent? → The motorboat's northward velocity contribution.
+    - which: Which magnitude belongs to it? → 25 km/h.
+      - how: How does it enter the sum? → It is added vectorially to the current velocity v_c.
+  - **khola (unpack):**
+    - example / jagah: Northward arrow.
+    - aage: Provides the principal northward contribution.
+    - screen par: draw the boat velocity north
+  - prerequisites: velocity units
+- **p008-i29** · diagram_label · figure · image · exam high
+  - v_c: current velocity, 10 km/h at 60° east of south.
+    - what: What does v_c represent? → The water-current velocity.
+    - which: Which quadrant contains it? → The southeast quadrant.
+      - how: How does it alter the northward motion? → Its southward component reduces the northward component and its eastward component adds sideways motion. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Southeast arrow.
+    - aage: R is tilted eastward and is slower than 25 km/h.
+    - screen par: split the current into east and south
+  - prerequisites: resolving a velocity
+- **p008-i30** · diagram_label · figure · image · exam high
+  - R: resultant velocity, directed northeast.
+    - what: What does this R represent? → The resultant of v_b and v_c.
+    - which: Which line represents it? → The blue diagonal from the common tail to the opposite parallelogram corner.
+      - how: How is it fully reported? → Give a speed in km/h and a bearing relative to north. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Blue northeast diagonal.
+    - aage: It is the unknown calculated below.
+    - screen par: trace the diagonal
+  - prerequisites: vector magnitude and direction
+- **p008-i31** · diagram_label · figure · image · exam high
+  - θ: angle between v_b and v_c; θ = 120°.
+    - what: What is θ in this example? → The included angle between the boat and current velocities.
+    - which: Which numerical angle is substituted for θ? → 120°.
+      - why: Why not 60°? → The 60° bearing is measured from south, whereas v_b points north. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Sweep from north to the current arrow.
+    - aage: cos θ = −1/2.
+    - screen par: mark the full 120° sweep
+  - prerequisites: supplementary angles
+- **p008-i32** · diagram_label · figure · image · exam high
+  - φ: angle between v_b (north) and R.
+    - what: What does φ measure? → The resultant's deviation eastward from north.
+    - which: Which vector magnitude is paired with sin φ in the solution? → v_c.
+      - how: How does φ differ from θ? → φ locates the resultant relative to the boat vector, while θ separates the two given vectors.
+  - **khola (unpack):**
+    - example / jagah: Small arc beside the north axis.
+    - aage: The final numerical angle has a defined compass meaning.
+    - screen par: sweep from north to R
+  - prerequisites: reference angles; sine-law pairing
+- **p008-i33** · diagram_label · figure · image · exam high
+  - 60°: angle from south toward east to v_c.
+    - what: What does the 60° label specify? → The given bearing of the current relative to south.
+    - which: Which two rays bound it? → The south axis and the current arrow.
+      - how: How is it converted to θ? → Subtract it from 180° to obtain 120°. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Arc between south and v_c.
+    - aage: Fixes both signs of the current components.
+    - screen par: rotate 60° eastward from south
+  - prerequisites: angle subtraction
+- **p008-i34** · caption · none · both
+  - Fig. 3.11
+- **p008-i35** · equation · facts_numbers · both · exam high
+  - We can obtain the magnitude of R using the Law of cosine: R = √(v_b² + v_c² + 2v_bv_c cos 120°) = √(25² + 10² + 2 × 25 × 10(−1/2)) ≅ 22 km/h.
+    - what: What resultant speed does the book obtain? → Approximately 22 km/h.
+    - evidence: Which substitution produces this result? → Use v_b = 25 km/h, v_c = 10 km/h and cos 120° = −1/2 in the resultant-magnitude formula.
+      - how: How does the arithmetic work before rounding? → The radicand is 625 + 100 − 250 = 475, so R = √475 ≈ 21.8 km/h, rounded to approximately 22 km/h. _(outside the book)_
+        - why: Why is the cross term negative? → The included angle is obtuse, making its cosine negative; the two velocities partly oppose one another. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The diagonal's length is needed. _[standard]_ → Substitute the two speeds and their 120° included angle into the cosine law. _[book]_ → The negative cross term reduces the resulting squared speed to 475. _[standard]_
+    - example / jagah: Example 3.3.
+    - aage: R is now available for the sine-law direction calculation.
+    - screen par: substitute and evaluate under the radical
+    - is level ke liye: v_b, v_c and R are speeds in km/h here; squared terms have units (km/h)².
+  - prerequisites: resultant cosine formula; cos 120°; square roots
+- **p008-i36** · equation · facts_numbers · both · exam high
+  - To obtain the direction, we apply the Law of sines: R/sin θ = v_c/sin φ, or, sin φ = (v_c/R) sin θ = (10 × sin 120°)/21.8 = (10√3)/(2 × 21.8) ≅ 0.397. φ ≅ 23.4°.
+    - what: What direction does the calculation give? → φ ≅ 23.4°, measured from north toward the resultant on its eastern side in Fig. 3.11.
+    - evidence: What ratio is evaluated? → sin φ = 10 sin 120°/21.8 ≅ 0.397.
+      - how: How is the final angle found? → Use sin 120° = √3/2 and take the inverse sine of approximately 0.397, selecting the acute angle consistent with the northeast resultant. _(outside the book)_
+        - why: Why is a component check useful? → Eastward velocity is 10 sin 60° = 5√3 km/h and northward velocity is 25 − 10 cos 60° = 20 km/h. Their positive values confirm the northeast quadrant, and tan φ = 5√3/20 gives the same angle. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The speed does not yet tell us where the boat travels. _[standard]_ → Use the sine law with the current opposite φ to find sin φ. _[book]_ → Read φ from the north axis on the diagram to state the bearing. _[book]_
+    - example / jagah: The smaller angle in Fig. 3.11.
+    - aage: Completes the resultant velocity, including direction.
+    - screen par: pair v_c with φ and rotate from north
+    - is level ke liye: The sine ratio is dimensionless. A numerical angle without its reference direction is incomplete.
+  - prerequisites: sine law; sin 120°; inverse sine; compass bearings
+- **p008-i37** · heading · none · both
+  - 3.7 MOTION IN A PLANE
+- **p008-i38** · paragraph · definition · both · exam medium
+  - In this section we shall see how to describe motion in two dimensions using vectors.
+    - what: What is the next section about? → Describing motion in two dimensions with vectors.
+    - evidence: What scope does the opening sentence establish? → It explicitly specifies two-dimensional motion and vectors as the descriptive tool.
+      - why: Why do vectors suit motion in a plane? → They retain direction as well as magnitude and can represent changes along two independent directions. _(outside the book)_
+  - **khola (unpack):**
+    - two dimensions yaani एक ही plane में दो अलग दिशाओं में जगह बदल सकना · image: मेज़ पर खिलौना आगे और दाएँ दोनों तरफ चलना
+    - kyon: A single line cannot describe every path on a flat surface. _[standard]_ → Use vectors to describe motion in two dimensions. _[book]_
+    - example / jagah: The compass plane used for the boat example.
+    - aage: The vector tools just developed will support planar kinematics.
+    - screen par: move an object across a plane
+    - is level ke liye: This page announces the topic; detailed kinematics is not yet supplied.
+  - prerequisites: motion along a straight line; vector components
+
+## Page 9 · passed after 1 round(s)
+
+Position is r = x î + y ĵ. Displacement is Δr = r′ − r = îΔx + ĵΔy and points from the initial to the final position. Average velocity is Δr/Δt and has the same direction as displacement. Instantaneous velocity is the limit as Δt approaches zero, dr/dt, directed tangent to the path.
+
+- **p009-i1** · heading · none · text
+  - 3.7.1 Position Vector and Displacement
+- **p009-i2** · definition · definition · both · exam high
+  - The position vector r of a particle P located in a plane with reference to the origin of an x-y reference frame (Fig. 3.12) is given by r = x î + y ĵ, where x and y are components of r along x-, and y- axes or simply they are the coordinates of the object.
+    - what: What information locates P in this plane? → The coordinates x and y locate P relative to the origin and are the components of its position vector along the two axes.
+    - evidence: How does the page connect position and coordinates? → It writes r = x î + y ĵ and explicitly identifies x and y as both components and coordinates.
+      - why: Why must an origin be specified before giving a position vector? → The arrow starts at the chosen origin. Changing that reference point changes the arrow to the same particle, so position is not specified independently of a reference frame. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani चुने हुए origin से particle तक जाने वाला arrow · image: कमरे के एक कोने से रखे हुए बैग तक खींचा arrow
+    - reference frame yaani जगह बताने के लिए चुना origin और axes · image: फर्श पर बने दो सीधे, एक-दूसरे पर खड़े रास्ते
+    - coordinates yaani axes के हिसाब से जगह बताने वाले x और y के मान · image: बैग तक पहुँचने के लिए दाएँ और आगे की दूरी बताना
+    - kyon: To describe where a particle is, first choose an origin and axes. _[standard]_ → Use its two coordinates as the components of the origin-to-particle vector. _[book]_
+    - example / jagah: A bag on a room floor located from a chosen corner; explanatory analogy.
+    - aage: Two positions can now be represented by vectors and subtracted to describe a change.
+    - screen par: draw an arrow from the origin and project its tip onto both axes
+    - is level ke liye: Coordinates are signed components, not automatically positive distances.
+  - prerequisites: Cartesian x-y coordinates; a vector has magnitude and direction; unit vectors along coordinate axes
+- **p009-i3** · equation · facts_numbers · both · exam high
+  - r = x î + y ĵ. Here r is the position vector; x and y are its Cartesian components; î and ĵ are unit vectors along the positive x- and y-axes. SI units: r, x and y in m; unit vectors dimensionless.
+    - what: What does each term in this vector equation represent? → x î is the x-directed part of position and y ĵ is its y-directed part; their vector sum reaches P from the origin. _(outside the book)_
+    - evidence: Which equation on the page expresses planar position? → The displayed relation is r = x î + y ĵ.
+      - how: How can a student check that this equation has consistent units? → Each coordinate has length units, while the unit vectors supply direction without units; both terms therefore have the length units of r. _(outside the book)_
+  - **khola (unpack):**
+    - î and ĵ yaani x और y की positive दिशा बताने वाले unit arrows · image: नक्शे पर दिशा बताने वाले बराबर छोटे arrows
+    - kyon: A coordinate alone gives a signed amount, not a complete vector expression. _[standard]_ → Multiply each coordinate by its axis unit vector and add the two directed parts. _[standard]_
+    - example / jagah: The horizontal and vertical projections in Fig. 3.12(a).
+    - aage: The same basis permits subtraction component by component.
+    - screen par: add perpendicular component arrows
+    - is level ke liye: Standard extension: |r| = √(x² + y²); r is not the scalar sum x + y.
+  - prerequisites: vector addition; Cartesian unit vectors
+- **p009-i4** · diagram · figure · image · exam high
+  - Panel (a): perpendicular x- and y-axes meet at O. A blue arrow r runs from O to P in the first quadrant. Dashed horizontal and vertical projections from P form a rectangle with the axes. Directed component arrows on the axes are labelled x î and y ĵ.
+    - what: What does this panel show geometrically? → It represents one position vector as the diagonal associated with its two perpendicular Cartesian components.
+    - which: Which lines locate the component endpoints? → The dashed projections from P meet the axes at the endpoints of x î and y ĵ.
+      - how: How should this figure be built rather than memorised? → Choose O and the axes, locate P, drop perpendicular projections to the axes, then join O to P to identify the resultant vector. _(outside the book)_
+  - **khola (unpack):**
+    - components yaani एक arrow के axes की दिशाओं वाले हिस्से · image: तिरछे रखे सामान तक दाएँ और फिर आगे चलना
+    - kyon: We need to see how two coordinates can specify one arrow. _[standard]_ → The perpendicular projections separate the same position into two axis-directed components. _[book]_
+    - example / jagah: Fig. 3.12(a), the first-quadrant construction.
+    - aage: The diagonal is a vector sum, not a path the particle is required to follow.
+    - screen par: project P and assemble the diagonal
+    - is level ke liye: Do not interpret the component construction as the actual trajectory.
+  - prerequisites: perpendicular projections; vector addition
+- **p009-i5** · diagram_label · figure · image · exam medium
+  - O marks the common origin of the x- and y-axes and the tail of r.
+    - what: What is O? → It is the reference origin from which the position arrow is drawn.
+    - which: Which arrow starts at O? → The position vector r starts at O and ends at P.
+      - why: Why retain O when comparing positions? → Using the same origin permits subtraction of position vectors in one coordinate frame. _(outside the book)_
+  - **khola (unpack):**
+    - O yaani वह चुनी जगह जहाँ से position गिनते हैं · image: कमरे का चुना हुआ कोना
+    - kyon: A position needs a reference; O supplies that reference. _[standard]_
+    - example / jagah: Intersection of the axes.
+    - aage: Both coordinates refer to the same origin.
+    - screen par: anchor
+  - prerequisites: coordinate origin
+- **p009-i6** · diagram_label · figure · image · exam medium
+  - x labels the rightward horizontal axis; y labels the upward vertical axis.
+    - what: What do x and y mark here? → They mark the two perpendicular coordinate directions.
+    - which: Which direction is positive on each axis? → The arrowheads show positive x to the right and positive y upward.
+      - how: How do these directions help interpret signs? → A positive component follows the corresponding positive-axis arrow; a negative component points oppositely. _(outside the book)_
+  - **khola (unpack):**
+    - axes yaani जगह और दिशा बताने वाली reference lines · image: फर्श की दो सीधी, एक-दूसरे पर खड़ी लकीरें
+    - kyon: Signed components need fixed positive directions; axis arrowheads provide them. _[standard]_
+    - example / jagah: The axes of Fig. 3.12(a).
+    - aage: The same directions are used for position and displacement components.
+    - screen par: orient
+  - prerequisites: signed coordinates
+- **p009-i7** · diagram_label · figure · image · exam medium
+  - P labels the particle's position at the head of r.
+    - what: What does P represent? → P is the point occupied by the particle in the plane.
+    - which: Which point determines both projections? → P determines the dashed projections to both axes.
+      - how: How is P located from coordinates? → Select its x coordinate and y coordinate; the corresponding perpendicular coordinate lines intersect at P. _(outside the book)_
+  - **khola (unpack):**
+    - P yaani जहाँ particle है, वह point · image: नक्शे पर अपनी जगह का dot
+    - kyon: The location must be distinguished from its describing arrow; P is the location and r reaches it. _[standard]_
+    - example / jagah: Head of the blue arrow.
+    - aage: Moving P changes the position vector.
+    - screen par: locate
+  - prerequisites: coordinates of a point
+- **p009-i8** · diagram_label · figure · image · exam high
+  - r labels the directed blue segment OP, the position vector.
+    - what: What is the arrow r? → It joins the reference origin to the particle's location.
+    - which: Which way is r directed? → Its arrowhead is at P, so its direction is from O to P.
+      - why: Why is r not merely a distance? → Its arrow specifies direction as well as length; a distance alone would not locate P in a plane. _(outside the book)_
+  - **khola (unpack):**
+    - r yaani origin से P तक का directed arrow · image: कोने से बैग की ओर तीर
+    - kyon: Length alone leaves many possible locations; the directed arrow selects a position. _[standard]_
+    - example / jagah: OP in Fig. 3.12(a).
+    - aage: Its change, not its magnitude alone, gives vector displacement.
+    - screen par: point
+  - prerequisites: vector versus scalar
+- **p009-i9** · diagram_label · figure · image · exam high
+  - x î labels the horizontal component arrow from O to the vertical projection of P on the x-axis.
+    - what: What does x î represent? → It is the x-axis-directed component of r.
+    - which: Which projection fixes its endpoint? → The vertical dashed line from P meets the x-axis at its endpoint.
+      - how: How does x differ from x î? → x is a signed scalar coordinate, whereas multiplication by î makes an axis-directed vector. _(outside the book)_
+  - **khola (unpack):**
+    - x î yaani x दिशा वाला position का हिस्सा · image: बैग तक जाने में दाएँ वाला कदम
+    - kyon: Separate the horizontal contribution by projecting P vertically to the x-axis. _[standard]_
+    - example / jagah: Horizontal component in panel (a).
+    - aage: Changing x changes the horizontal part of position.
+    - screen par: project horizontally
+  - prerequisites: unit vector multiplication
+- **p009-i10** · diagram_label · figure · image · exam high
+  - y ĵ labels the vertical component arrow from O to the horizontal projection of P on the y-axis.
+    - what: What does y ĵ represent? → It is the y-axis-directed component of r.
+    - which: Which projection fixes its endpoint? → The horizontal dashed line through P meets the y-axis at its endpoint.
+      - how: How does this combine with x î? → Vector addition of the perpendicular component vectors gives the diagonal OP. _(outside the book)_
+  - **khola (unpack):**
+    - y ĵ yaani y दिशा वाला position का हिस्सा · image: बैग तक जाने में आगे वाला कदम
+    - kyon: The horizontal part alone does not reach P; its remaining vertical part is y ĵ. _[standard]_
+    - example / jagah: Vertical component in panel (a).
+    - aage: Both components are needed to recover the general planar position.
+    - screen par: project vertically
+  - prerequisites: vector addition
+- **p009-i11** · equation · facts_numbers · both · exam high
+  - Suppose a particle moves along the curve shown by the thick line and is at P at time t and P′ at time t′ [Fig. 3.12(b)]. Then, the displacement is: Δr = r′ − r (3.25), and is directed from P to P′. r and r′ are initial and final position vectors; Δr is displacement, all in m. t and t′ are times in s.
+    - what: What change does Δr measure? → It measures the vector change from position r at P to position r′ at P′.
+    - evidence: What fixes its direction and subtraction order? → Equation (3.25) is r′ − r, and the text states that displacement points from P to P′.
+      - why: Why is this final minus initial? → The vector relation r + Δr = r′ follows by moving from O to P and then from P to P′; rearranging gives Δr = r′ − r. _(outside the book)_
+      - difference: How does displacement differ from the curved distance travelled? → Displacement joins the endpoints directly and depends on them; distance travelled follows the actual path and is a scalar length. _(outside the book)_
+  - **khola (unpack):**
+    - displacement yaani शुरू की जगह से आखिर की जगह तक का सीधा directed बदलाव · image: मुड़े रास्ते के बजाय शुरुआत और अंत को जोड़ता तीर
+    - r′ yaani बाद की जगह का position vector · image: उसी कोने से अब बैग की नई जगह तक तीर
+    - kyon: Knowing the two positions leaves the question of what changed. _[standard]_ → Subtract the initial position vector from the final one to obtain Δr. _[book]_ → Its arrow points from the starting point P to the endpoint P′, not along the curve. _[book]_
+    - example / jagah: Motion between P and P′ on Fig. 3.12(b).
+    - aage: Velocity over the interval uses this vector change rather than path length.
+    - screen par: subtract position arrows and join their tips
+    - is level ke liye: For a return to the starting position, displacement is zero even if distance travelled is not.
+  - prerequisites: position vector; vector subtraction; distance versus displacement
+- **p009-i12** · equation · facts_numbers · both · exam high
+  - We can write Eq. (3.25) in a component form: Δr = (x′ î + y′ ĵ) − (x î + y ĵ) = îΔx + ĵΔy, where Δx = x′ − x, Δy = y′ − y (3.26). x, y and x′, y′ are initial and final coordinates; Δx and Δy are displacement components. All coordinates and displacement components have SI unit m; î and ĵ are dimensionless.
+    - what: What are the two scalar components of displacement? → They are Δx = x′ − x and Δy = y′ − y.
+    - evidence: How is component subtraction displayed? → The page expands both position vectors and groups their x- and y-directed terms as îΔx + ĵΔy.
+      - how: How do the brackets affect the subtraction? → The minus sign acts on both terms of the initial position vector, giving (x′ − x)î and (y′ − y)ĵ. _(outside the book)_
+        - why: Why can matching components be subtracted independently? → Both position vectors use the same fixed Cartesian basis, so coefficients of the same unit vector can be combined algebraically. _(outside the book)_
+  - **khola (unpack):**
+    - Δx and Δy yaani x और y coordinates में अलग-अलग बदलाव · image: नई जगह तक दाएँ कितना बदला और आगे कितना बदला
+    - kyon: Vector subtraction needs a computable form when coordinates are supplied. _[standard]_ → Write both positions in the same î, ĵ basis. _[book]_ → Subtract matching coordinates to obtain the displacement components. _[book]_
+    - example / jagah: Fig. 3.12(b), the dashed coordinate differences.
+    - aage: The velocity calculation can also be done component by component.
+    - screen par: expand brackets and collect matching directions
+    - is level ke liye: Standard extension: |Δr| = √[(Δx)² + (Δy)²], generally not |r′| − |r|.
+  - prerequisites: distributive law with a minus sign; position vector components; common Cartesian basis
+- **p009-i13** · heading · none · text
+  - Velocity
+- **p009-i14** · definition · definition · both · exam high
+  - The average velocity (v̄) of an object is the ratio of the displacement and the corresponding time interval.
+    - what: What does average velocity describe? → It describes displacement per corresponding time interval, retaining the vector nature of displacement.
+    - evidence: What numerator does the definition specify? → It specifies displacement, not the length of the path.
+      - why: Why must displacement and time refer to the same interval? → The ratio is meant to describe the net change during that interval; using a different time would not be the rate of that change. _(outside the book)_
+  - **khola (unpack):**
+    - average velocity yaani पूरे चुने समय में displacement को समय से बाँटने पर मिलने वाला vector · image: पूरी यात्रा के शुरू और अंत को जोड़कर समय से तुलना करना
+    - kyon: Displacement alone does not say how much time the change took. _[standard]_ → Divide that displacement by its corresponding elapsed time. _[book]_
+    - example / jagah: The interval from P at t to P′ at t′.
+    - aage: This gives an interval-based quantity; a later limit defines velocity at an instant.
+    - screen par: pair displacement with its elapsed time
+    - is level ke liye: The bar marks averaging over an interval; it does not mean vector magnitude.
+  - prerequisites: displacement; elapsed time; a ratio as a rate
+- **p009-i15** · equation · facts_numbers · both · exam high
+  - v̄ = Δr/Δt = (Δx î + Δy ĵ)/Δt = î(Δx/Δt) + ĵ(Δy/Δt) (3.27). Or, v̄ = v̄ₓ î + v̄ᵧ ĵ. v̄ is average velocity, v̄ₓ and v̄ᵧ its Cartesian components, all in m s⁻¹; Δr, Δx and Δy are displacement quantities in m; Δt = t′ − t is elapsed time in s; î and ĵ are dimensionless.
+    - what: How are the average velocity components calculated? → The x component is Δx/Δt and the y component is Δy/Δt.
+    - evidence: What shows that average velocity is a vector? → Equation (3.27) expresses it as the sum of two axis-directed component vectors.
+      - how: How does division by time act on displacement? → The same scalar time interval divides each displacement component, leaving its unit-vector direction unchanged. _(outside the book)_
+      - why: Why is this not generally obtained by averaging two endpoint speeds? → The definition uses net vector displacement over elapsed time; endpoint speed values do not by themselves specify that displacement. _(outside the book)_
+  - **khola (unpack):**
+    - Δt yaani शुरू और अंत के बीच बीता समय · image: stopwatch पर बीते seconds
+    - v̄ₓ and v̄ᵧ yaani average velocity के x और y दिशा वाले signed मान · image: एक ही समय में दाएँ और आगे का अलग-अलग बदलाव
+    - kyon: A planar rate needs both directional components. _[standard]_ → Divide each displacement component by the same elapsed time. _[book]_ → Add the resulting directed component vectors to obtain v̄. _[book]_
+    - example / jagah: The displacement between P and P′ in Fig. 3.12(b).
+    - aage: The vector's direction is inherited from displacement for a positive elapsed interval.
+    - screen par: divide both components by one clock interval
+    - is level ke liye: Standard extension: |v̄| = |Δr|/Δt, not generally average speed.
+  - prerequisites: displacement components; scalar multiplication and division of vectors
+- **p009-i16** · paragraph · cause_effect · both · exam high
+  - Since v̄ = Δr/Δt, the direction of the average velocity is the same as that of Δr (Fig. 3.12).
+    - why: Why do displacement and average velocity point the same way? → For a forward elapsed interval, Δt is a positive scalar, so dividing by it rescales the displacement vector without reversing or rotating it. _(outside the book)_
+    - how: How is the direction found in the diagram? → Use the direction from P to P′; the average velocity direction arrow is parallel to that displacement.
+      - exception: What if displacement is zero? → Average velocity is then the zero vector for a nonzero elapsed interval; a zero vector has no unique direction. _(outside the book)_
+  - **khola (unpack):**
+    - direction of average velocity yaani पूरे interval के net बदलाव की दिशा · image: शुरू और अंत को जोड़ने वाले तीर के समानांतर तीर
+    - kyon: We need the direction of a rate vector, not just its value. _[standard]_ → A positive time interval changes the scale of Δr but not its direction. _[standard]_ → Therefore average velocity points along displacement. _[book]_
+    - example / jagah: Direction arrow above the chord PP′ in Fig. 3.12(b).
+    - aage: For a curved path this direction need not be the instantaneous direction at P.
+    - screen par: rescale without rotating
+    - is level ke liye: Name the zero-displacement exception to direction statements.
+  - prerequisites: positive scalar division of a vector; average velocity
+- **p009-i17** · diagram · figure · image · exam high
+  - Panel (b): a blue curved path runs through P and P′ with arrowheads indicating motion toward P′ and beyond. Black vectors r = OP and r′ = OP′ share O. The straight directed segment from P to P′ is Δr. Dashed projections to the x-axis bracket Δx; dashed horizontal projections to the y-axis bracket Δy. An arrow above the path labelled Direction of v̄ is parallel to PP′. Axes x and y meet at O.
+    - what: What relationships does panel (b) combine? → It connects initial and final position vectors, their displacement, the displacement components, the curved path and the direction of average velocity.
+    - which: Which arrow is the displacement rather than a position vector? → The arrow starting at P and ending at P′ is Δr; r and r′ start at O.
+      - how: How does this diagram show vector subtraction? → Following r from O to P and then Δr to P′ gives the same endpoint as r′, illustrating r + Δr = r′. _(outside the book)_
+  - **khola (unpack):**
+    - path yaani particle सच में जिस रास्ते से चलता है · image: फर्श पर खिलौना गाड़ी का मुड़ा रास्ता
+    - kyon: On a curved route, path and net change can be confused. _[standard]_ → Draw the path separately from the straight arrow joining the endpoints. _[book]_ → Compare the chord with the two origin-based position vectors. _[standard]_
+    - example / jagah: Fig. 3.12(b).
+    - aage: The figure prepares the comparison between a finite chord and a limiting tangent.
+    - screen par: trace the curve, then draw the endpoint chord
+    - is level ke liye: The plotted curve is a path in the x-y plane, not a position-time graph.
+  - prerequisites: position vector; vector subtraction; Cartesian projections
+- **p009-i18** · diagram_label · figure · image · exam medium
+  - O is the shared origin; x labels the rightward horizontal axis and y the upward vertical axis.
+    - what: What reference system is used? → Both positions are measured in one x-y frame with origin O.
+    - which: Which directions are positive? → Rightward is positive x and upward is positive y.
+      - why: Why must the frame be shared? → Subtracting components is meaningful here because corresponding components refer to the same directions and origin. _(outside the book)_
+  - **khola (unpack):**
+    - shared origin yaani दोनों positions गिनने का एक ही शुरुआती point · image: दो चीज़ों की जगह एक ही कमरे के कोने से बताना
+    - kyon: Comparing positions needs one coordinate reference, so both arrows begin at O. _[standard]_
+    - example / jagah: Lower-left corner of panel (b).
+    - aage: Component differences are directly comparable.
+    - screen par: anchor both arrows
+  - prerequisites: Cartesian frame
+- **p009-i19** · diagram_label · figure · image · exam high
+  - P labels the initial point at time t; P′ labels the later point at time t′.
+    - what: What do P and P′ identify? → They identify the particle's positions at the two ends of the time interval.
+    - which: Which is the later endpoint? → P′ is the later endpoint corresponding to t′.
+      - how: How do these points fix displacement? → They fix its tail at P and its head at P′ irrespective of the intervening route. _(outside the book)_
+  - **khola (unpack):**
+    - P and P′ yaani एक particle की शुरू और बाद की जगह · image: खिलौना गाड़ी की पहले और बाद की तस्वीर
+    - kyon: A change needs two endpoint positions; P and P′ provide them. _[standard]_
+    - example / jagah: Two labelled points on the blue curve.
+    - aage: The subtraction order follows the time order.
+    - screen par: mark before and after
+  - prerequisites: initial and final positions
+- **p009-i20** · diagram_label · figure · image · exam high
+  - r labels OP, the initial position vector; r′ labels OP′, the final position vector.
+    - what: What do r and r′ describe? → They describe the two endpoint positions relative to O.
+    - which: Which arrow reaches P′? → r′ reaches the final point P′.
+      - why: Why are neither of these the displacement? → Their tails are at O, whereas the displacement for this interval starts at P. _(outside the book)_
+  - **khola (unpack):**
+    - r and r′ yaani एक ही origin से दो अलग समय की जगहों तक arrows · image: एक कोने से गाड़ी की दो जगहों तक तीर
+    - kyon: To compare endpoint positions, draw each from O before taking their difference. _[standard]_
+    - example / jagah: Two black rays in panel (b).
+    - aage: Their tip-to-tip vector is Δr.
+    - screen par: compare common-tail arrows
+  - prerequisites: position vector
+- **p009-i21** · diagram_label · figure · image · exam high
+  - Δr labels the straight arrow P → P′. Direction of v̄ labels a separate arrow above the curve parallel to Δr.
+    - what: What do these two arrows communicate? → One gives the displacement itself; the other indicates the parallel direction of average velocity.
+    - which: Which arrow connects the endpoint positions? → Δr connects P directly to P′.
+      - why: Why is the velocity direction arrow drawn away from the chord? → An arrow indicating direction can be placed separately for clarity; its parallel orientation is what matters, not its drawn location or scale. _(outside the book)_
+  - **khola (unpack):**
+    - Direction of v̄ yaani average velocity किस ओर है, यह बताता arrow · image: रास्ते से थोड़ा ऊपर बना direction sign
+    - kyon: The velocity direction needs to be distinguished from the curved path; the parallel arrow identifies the chord direction. _[standard]_
+    - example / jagah: Chord and arrow above P and P′.
+    - aage: Finite-interval velocity is linked to a secant direction.
+    - screen par: align parallel arrows
+  - prerequisites: average velocity direction
+- **p009-i22** · diagram_label · figure · image · exam high
+  - Δx labels the horizontal separation of the dashed projections of P and P′ onto the x-axis. Δy labels the vertical separation of the dashed horizontal projections of P and P′ onto the y-axis.
+    - what: What do the brackets Δx and Δy measure? → They show the differences between endpoint coordinates in the two axis directions.
+    - which: Which component is shown beneath the x-axis? → Δx is shown beneath the x-axis; Δy is shown beside the y-axis.
+      - how: How should their signs be determined in another motion? → Use final coordinate minus initial coordinate; the positive separations pictured here do not imply that displacement components must be positive. _(outside the book)_
+  - **khola (unpack):**
+    - coordinate differences yaani हर axis पर बाद का मान घटा पहले का मान · image: दो निशानों के बीच दाएँ और ऊपर का अलग gap
+    - kyon: To compute the chord vector, compare endpoint projections separately along each axis. _[standard]_
+    - example / jagah: Dashed-line brackets in panel (b).
+    - aage: These are the numerators for average velocity components.
+    - screen par: bracket projected gaps
+  - prerequisites: coordinate differences; signed components
+- **p009-i23** · caption · figure · both · exam medium
+  - Fig. 3.12 (a) Position vector r. (b) Displacement Δr and average velocity v̄ of a particle.
+    - what: What is the contrast between the panels? → Panel (a) describes one position; panel (b) describes a change between two positions and its interval velocity.
+    - which: Which panel supports the average velocity direction statement? → Panel (b) shows the displacement and the parallel direction of average velocity.
+      - how: How does the pair support the teaching sequence? → First establish an origin-to-point vector, then compare two such vectors to obtain displacement and a rate. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A change is understood by first knowing how a single position is represented, then comparing two positions. _[standard]_
+    - example / jagah: Panels (a) and (b) of Fig. 3.12.
+    - aage: Provides the geometry used in the limiting construction below.
+    - screen par: compare the panels
+  - prerequisites: position vector; average velocity
+- **p009-i24** · definition · definition · both · exam high
+  - The velocity (instantaneous velocity) is given by the limiting value of the average velocity as the time interval approaches zero: v = lim[Δt→0] Δr/Δt = dr/dt (3.28). v is instantaneous velocity in m s⁻¹; r is position in m; t is time in s; Δr and Δt are finite changes before taking the limit; dr/dt is the time derivative of position.
+    - what: What problem does instantaneous velocity answer? → It specifies velocity at an instant through the limiting average velocity as the time interval approaches zero.
+    - evidence: How does the page express this limit mathematically? → Equation (3.28) identifies lim[Δt→0] Δr/Δt with dr/dt.
+      - why: Why not simply put Δt = 0 in the average velocity formula? → That would make the ratio undefined. A limit studies ratios for nonzero intervals as those intervals shrink, and may approach a definite value. _(outside the book)_
+      - how: How does shrinking the interval improve the description at P? → It reduces the portion of the subsequent motion included, so the result describes the local rate at P rather than an average over a finite stretch. _(outside the book)_
+  - **khola (unpack):**
+    - instantaneous velocity yaani किसी एक पल पर motion का rate और direction · image: चलती गाड़ी उस पल किस ओर और कितनी तेजी से जा रही है
+    - limiting value yaani interval छोटा करते जाने पर ratio जिस मान के पास पहुँचता है · image: छोटे-छोटे समय के video frames से एक पल की चाल पकड़ना
+    - dr/dt yaani समय के साथ position बदलने का उस पल का rate · image: बहुत पास की दो तस्वीरों से उसी पल का बदलाव समझना
+    - kyon: A finite-interval average can hide changes of motion within the interval. _[standard]_ → Shrink the interval around the instant of interest and examine the average velocity. _[standard]_ → The limiting value is instantaneous velocity, dr/dt. _[book]_
+    - example / jagah: Fig. 3.13(a)–(d).
+    - aage: Its direction becomes tangent to a smooth path at the position considered.
+    - screen par: shrink the interval while tracking the ratio
+    - is level ke liye: Standard extension for fixed Cartesian axes: vₓ = dx/dt and vᵧ = dy/dt.
+  - prerequisites: average velocity; meaning of a mathematical limit; derivative as an instantaneous rate
+- **p009-i25** · paragraph · process · both · exam high
+  - The meaning of the limiting process can be easily understood with the help of Fig 3.13(a) to (d). In these figures, the thick line represents the path of an object, which is at P at time t. P₁, P₂ and P₃ represent the positions of the object after times Δt₁, Δt₂, and Δt₃. Δr₁, Δr₂, and Δr₃ are the displacements of the object in times Δt₁, Δt₂, and [continues on next page].
+    - how: How is the limiting process represented? → The particle starts at the same P while later positions P₁, P₂ and P₃ move progressively closer to it in the sequence of figures.
+    - when: When are these later positions reached? → They correspond to elapsed times Δt₁, Δt₂ and Δt₃ after the particle is at P at time t.
+      - why: Why keep P fixed while moving the other endpoint? → The construction seeks velocity at that particular starting position and time; fixing P lets successive chord directions be compared at the same point. _(outside the book)_
+  - **khola (unpack):**
+    - P₁, P₂ and P₃ yaani P के बाद छोटे होते time intervals पर particle की जगहें · image: एक चलती गाड़ी की P के और पास आती बाद की तस्वीरें
+    - kyon: To find velocity at P, compare averages beginning at that same point. _[standard]_ → Use later positions reached after successively shorter intervals. _[book]_ → The resulting displacement directions approach the local tangent direction. _[book]_
+    - example / jagah: Bottom sequence, Fig. 3.13.
+    - aage: This provides a geometrical meaning for the derivative definition.
+    - screen par: hold P fixed and bring later points closer
+    - is level ke liye: The panels compare choices of interval; they are not a sequence of three different starting positions.
+  - prerequisites: finite displacement; average velocity; shrinking time intervals
+- **p009-i26** · diagram · figure · image · exam high
+  - Four x-y diagrams show the same curved blue path near P. In (a), r = OP and r₁ = OP₁ bound displacement Δr₁ from P to P₁; an arrow labelled Direction of v̄ is parallel to that chord. In (b), P₂ is closer to P; r₂ = OP₂ and Δr₂ = PP₂ replace r₁ and Δr₁, with a steeper average-velocity direction. In (c), P₃ is closer still; r₃ = OP₃ and Δr₃ = PP₃ show a further approach to the tangent direction. In (d), r = OP remains and Direction of v indicates the tangent at P. Path arrowheads show forward motion toward the right. Each panel has O at the axes' intersection, x rightward and y upward.
+    - what: What changes across the four panels? → The later endpoint approaches P, so the finite-displacement chord direction approaches the tangent direction shown in the final panel.
+    - which: Which panel represents the instantaneous direction? → Panel (d) shows Direction of v along the tangent at P rather than a finite chord.
+      - how: How does this justify the direction of instantaneous velocity? → Average velocity is parallel to each chord. For a smooth path, the limiting chord direction at P is the tangent, so the limiting velocity has that direction. _(outside the book)_
+        - why: Why does a shrinking displacement not imply that velocity tends to zero? → The time interval shrinks too; the ratio of displacement to time may approach a finite nonzero vector even though displacement itself approaches zero. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani P के बिलकुल पास path की local दिशा में सीधी line · image: मुड़े रास्ते पर उसी पल आगे निकलती सीधी दिशा
+    - secant yaani curve के दो अलग points को जोड़ने वाली line · image: मुड़े रास्ते की दो जगहों के बीच सीधी डोरी
+    - kyon: A curved path does not have one finite-chord direction for all intervals. _[standard]_ → Bring the later endpoint closer to P and watch the chord rotate. _[book]_ → Its limiting direction is the tangent, giving the direction of instantaneous velocity. _[book]_
+    - example / jagah: Panels (a) through (d), read left to right.
+    - aage: Velocity is local and tangent-directed, not generally along the position vector.
+    - screen par: shorten the chord and rotate it into the tangent
+    - is level ke liye: The figure concerns direction; the drawn arrow lengths do not establish a speed trend.
+  - prerequisites: secant and tangent; average velocity direction; limit of a ratio
+- **p009-i27** · diagram_label · figure · image · exam medium
+  - O marks the origin in (a), (b), (c) and (d); x marks each rightward horizontal axis and y each upward vertical axis.
+    - what: What remains common about the reference axes? → All four panels use the same orientation of an x-y frame with origin O.
+    - which: Which vectors are drawn from these origins? → r in every panel and r₁, r₂ or r₃ in the first three panels are origin-based position vectors.
+      - why: Why is the repeated frame useful? → It allows the changing chord direction to be compared without confusing it with a rotation of the reference axes. _(outside the book)_
+  - **khola (unpack):**
+    - fixed axes yaani तुलना के दौरान दिशा न बदलने वाली axes · image: फर्श की वही दो लकीरें, गाड़ी कहीं भी जाए
+    - kyon: To compare chord directions fairly, retain the same reference orientation. _[standard]_
+    - example / jagah: Axes repeated in all four panels.
+    - aage: The direction change belongs to the chord, not to the frame.
+    - screen par: keep axes fixed
+  - prerequisites: Cartesian axes
+- **p009-i28** · diagram_label · figure · image · exam medium
+  - P marks the same point of interest on the curved path in panels (a), (b), (c) and (d).
+    - what: What does P identify throughout the sequence? → It identifies the particle's position at the time t for which velocity is being examined.
+    - which: Which endpoint of the chords remains fixed? → The initial endpoint P stays fixed.
+      - why: Why not shift P between panels? → The construction must refer to one instant; shifting P would change the point whose local velocity is sought. _(outside the book)_
+  - **khola (unpack):**
+    - point of interest yaani जिस जगह और पल की velocity जाननी है · image: video में चुना हुआ एक frame
+    - kyon: A local velocity needs a specified point and time, so P stays fixed. _[standard]_
+    - example / jagah: P on each blue curve.
+    - aage: The final tangent is the tangent at this P.
+    - screen par: pin P
+  - prerequisites: instantaneous velocity at a point
+- **p009-i29** · diagram_label · figure · image · exam high
+  - P₁ labels the later endpoint in (a), P₂ the closer later endpoint in (b), and P₃ the still closer later endpoint in (c).
+    - what: What do the subscripted points represent? → They represent later positions associated with the three elapsed time intervals.
+    - which: Which later point is closest to P in the displayed sequence? → P₃ is closest in panel (c).
+      - how: How should the progression be interpreted? → It compares increasingly short intervals from the same starting instant, rather than describing a particle travelling successively from P₁ backwards to P₂ and P₃. _(outside the book)_
+  - **khola (unpack):**
+    - later endpoints yaani उसी शुरुआत के बाद चुने गए अलग-अलग छोटे समयों की जगहें · image: एक ही video से पास-पास के बाद वाले frames चुनना
+    - kyon: A shorter averaging interval uses a later position nearer to the starting point in this construction. _[standard]_
+    - example / jagah: P₁, P₂ and P₃ in panels (a)–(c).
+    - aage: The corresponding chords become local to P.
+    - screen par: bring the later endpoint inward
+  - prerequisites: elapsed time; limiting construction
+- **p009-i30** · diagram_label · figure · image · exam high
+  - r labels OP in all four panels. r₁ labels OP₁ in (a), r₂ labels OP₂ in (b), and r₃ labels OP₃ in (c). These are position vectors, measured in m.
+    - what: What distinguishes r from the subscripted vectors? → r locates the common initial point P; each subscripted vector locates a different later endpoint.
+    - which: Which vectors share a tail? → Within each panel, r and the later position vector both start at O.
+      - how: How do these determine the corresponding displacement? → Subtract r from the later position vector to obtain the arrow from P to that later endpoint. _(outside the book)_
+  - **khola (unpack):**
+    - r₁, r₂ and r₃ yaani बाद की चुनी जगहों तक origin से position arrows · image: एक कोने से गाड़ी के अलग frames की जगहों तक तीर
+    - kyon: Represent each endpoint from the same origin, then compare it with r to obtain the local change. _[standard]_
+    - example / jagah: Black rays from O in the first three panels.
+    - aage: Later vectors approach r as the endpoint approaches P.
+    - screen par: compare rays
+    - is level ke liye: The direction of r need not coincide with velocity.
+  - prerequisites: position vector subtraction
+- **p009-i31** · diagram_label · figure · image · exam high
+  - Δr₁ labels P → P₁ in (a), Δr₂ labels P → P₂ in (b), and Δr₃ labels P → P₃ in (c). They are displacement vectors in m for the respective elapsed intervals.
+    - what: What are these short vectors? → They are displacements from the fixed starting point to each later endpoint.
+    - which: Which geometrical directions give the corresponding average velocity directions? → The directions of Δr₁, Δr₂ and Δr₃ give the three average velocity directions.
+      - why: Why compare directions rather than displacement lengths alone? → Velocity divides displacement by time; displacement length alone cannot determine the limiting rate, while chord direction directly determines the direction of each average velocity. _(outside the book)_
+  - **khola (unpack):**
+    - Δr₁, Δr₂ and Δr₃ yaani P से हर बाद वाली जगह तक net बदलाव के arrows · image: पास आते दो निशानों के बीच छोटी होती डोरी
+    - kyon: Each averaging interval needs its own displacement; the three chords provide those vector changes. _[standard]_
+    - example / jagah: Short black arrows adjoining P.
+    - aage: Their directions approach the tangent.
+    - screen par: shorten chords
+    - is level ke liye: Pair each displacement with its own Δt before comparing velocities.
+  - prerequisites: displacement; average velocity
+- **p009-i32** · diagram_label · figure · image · exam high
+  - Direction of v̄ labels arrows parallel to the chords in (a), (b) and (c). Direction of v labels the tangent-directed arrow in (d).
+    - what: What does the change from v̄ to v signify? → The first three arrows indicate finite-interval average velocity directions; the last indicates instantaneous velocity direction.
+    - which: Which arrow is tangent-directed? → The arrow labelled Direction of v in panel (d).
+      - how: How do the direction arrows connect the equation to the geometry? → Each average direction follows Δr/Δt, and their limiting orientation follows dr/dt at P. _(outside the book)_
+  - **khola (unpack):**
+    - Direction of v yaani उस एक पल की velocity की दिशा · image: मुड़े रास्ते पर उस पल आगे जाता सीधा तीर
+    - kyon: As the averaging interval shrinks, its direction approaches the local tangent direction. _[book]_
+    - example / jagah: The four arrows above the blue paths.
+    - aage: Instantaneous velocity is locally tangent, rather than generally radial from O.
+    - screen par: rotate toward tangent
+  - prerequisites: average versus instantaneous velocity; tangent
+- **p009-i33** · caption · figure · both · exam high
+  - Fig. 3.13 As the time interval Δt approaches zero, the average velocity approaches the velocity v. The direction of v is parallel to the line tangent to the path.
+    - what: What conclusion should be retained from the sequence? → Average velocity approaches instantaneous velocity as the interval approaches zero, and instantaneous velocity is tangent-directed.
+    - which: Which line determines the direction of v? → The line tangent to the path at the point considered.
+      - why: Why is a tangent a local rather than a whole-path description? → It gives the direction of a smooth curve near one point; a curved route may have different tangent directions elsewhere. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A velocity at one instant needs a local direction rather than a finite-route average. _[standard]_ → The shrinking-interval limit gives the tangent-directed velocity. _[book]_
+    - example / jagah: The final tangent arrow in Fig. 3.13(d).
+    - aage: Completes the page's transition from coordinate position to instantaneous motion.
+    - screen par: resolve the secant into the tangent limit
+    - is level ke liye: For a smooth path and nonzero velocity, use the tangent direction; zero velocity has no unique direction.
+  - prerequisites: limit; tangent to a path
+
+## Page 10 · passed after 1 round(s)
+
+Instantaneous velocity is tangent to the path, with components obtained by differentiating coordinates. Speed and direction follow from these components. Acceleration is change in velocity per unit time; instantaneous acceleration is its zero-interval limit, with components equal to first derivatives of velocity and second derivatives of position.
+
+- **p010-i1** · paragraph · cause_effect · both · exam high
+  - Δt₃, respectively. The direction of the average velocity v̄ is shown in figures (a), (b) and (c) for three decreasing values of Δt, i.e. Δt₁, Δt₂, and Δt₃, (Δt₁ > Δt₂ > Δt₃). As Δt → 0, Δr → 0 and is along the tangent to the path [Fig. 3.13(d)]. Therefore, the direction of velocity at any point on the path of an object is tangential to the path at that point and is in the direction of motion.
+    - why: How can we find a direction of motion at one point rather than over a whole interval? → The page considers successively smaller time intervals. In the zero-interval limit the displacement direction approaches the tangent, giving the instantaneous velocity direction.
+      - how: Why does shrinking displacement give a tangent direction? → For a smooth path, the line joining two nearby positions approaches the tangent as the second position approaches the first. Dividing displacement by a positive time interval does not change its direction. _(outside the book)_
+        - exception: Does Δr → 0 mean that velocity must become zero? → No. Both displacement and elapsed time shrink; their ratio can have a nonzero limit. At a point where velocity is zero, its direction is not defined. _(outside the book)_
+  - **khola (unpack):**
+    - tangential yaani उस बिंदु पर रास्ते को छूती सीधी line की दिशा में · image: मोड़ पर चलती साइकिल की उसी पल की आगे की दिशा
+    - kyon: A curved journey needs a direction at one instant, not merely an interval's overall direction. _[standard]_ → Shrink the time interval so the joining displacement approaches the local tangent. _[book]_ → The limiting velocity points along that tangent in the direction of motion. _[book]_
+    - example / jagah: The curved path in Fig. 3.14 on this page.
+    - aage: Velocity components must describe the local tangent vector, not the entire curved route.
+    - screen par: shrink a chord into a tangent
+    - is level ke liye: Δt has unit s and Δr has unit m; velocity has unit m s⁻¹. Explain the limit of a ratio rather than substituting 0/0.
+  - prerequisites: displacement vector; average velocity as displacement divided by time; tangent to a smooth curve; limits
+- **p010-i2** · equation · facts_numbers · both · exam high
+  - We can express v in a component form: v = dr/dt = lim_(Δt→0)[(Δx/Δt) î + (Δy/Δt) ĵ] = î lim_(Δt→0)(Δx/Δt) + ĵ lim_(Δt→0)(Δy/Δt). (3.29)
+    - what: How can a vector derivative be calculated using scalar coordinates? → The page splits displacement into x and y components and takes the limiting rate of change of each component separately.
+    - evidence: Which step displays the independent component limits? → The last line places î and ĵ outside their respective limits of Δx/Δt and Δy/Δt.
+      - why: Why can the unit vectors be taken outside these limits? → In fixed Cartesian axes, î and ĵ do not change with time. Only the scalar coordinates change, so differentiation acts on those coordinates. _(outside the book)_
+  - **khola (unpack):**
+    - component form yaani एक vector को x और y दिशाओं के हिस्सों में लिखना · image: तिरछी चाल को दाईं ओर और आगे की चाल में बाँटना
+    - kyon: A curved motion is difficult to describe with one scalar displacement. _[standard]_ → Resolve displacement along fixed x and y axes. _[standard]_ → Take the time-rate limit separately for each component. _[book]_
+    - example / jagah: Position specified by x(t) and y(t).
+    - aage: Two ordinary derivatives determine planar velocity.
+    - screen par: split and differentiate
+    - is level ke liye: r is position in m; x, y, Δx and Δy are lengths in m; t and Δt are in s; v is velocity in m s⁻¹; î and ĵ are dimensionless fixed unit vectors.
+  - prerequisites: Cartesian position vector r = xî + yĵ; unit vectors; derivative as a limit
+- **p010-i3** · equation · facts_numbers · both · exam high
+  - Or, v = î dx/dt + ĵ dy/dt = vₓî + vᵧĵ, where vₓ = dx/dt, vᵧ = dy/dt. (3.30a) So, if the expressions for the coordinates x and y are known as functions of time, we can use these equations to find vₓ and vᵧ.
+    - what: What must be done when x(t) and y(t) are supplied? → Differentiate x with respect to time to obtain vₓ and y with respect to time to obtain vᵧ, then attach their respective unit vectors.
+    - evidence: Which relations connect coordinate functions to velocity components? → Equation 3.30a explicitly identifies vₓ with dx/dt and vᵧ with dy/dt.
+      - how: How should negative component derivatives be interpreted? → A negative derivative means motion toward decreasing coordinate on that axis; it does not make the magnitude of velocity negative. _(outside the book)_
+  - **khola (unpack):**
+    - functions of time yaani ऐसे नियम जिनमें समय डालने पर coordinate मिलता है · image: घड़ी के हर समय के सामने रास्ते पर जगह लिखना
+    - kyon: Knowing position is not yet knowing how fast it changes. _[standard]_ → Differentiate each coordinate with respect to time. _[book]_ → Combine the resulting signed components into velocity. _[book]_
+    - example / jagah: Any planar trajectory supplied through coordinate equations.
+    - aage: The components can next be used to calculate speed and angle.
+    - screen par: differentiate two coordinate tracks
+    - is level ke liye: vₓ and vᵧ are signed velocity components in m s⁻¹; x and y are in m and t is in s. Unit vectors have no units.
+  - prerequisites: differentiation of a time function; signed Cartesian components; vector addition
+- **p010-i4** · equation · facts_numbers · both · exam high
+  - The magnitude of v is then v = √(vₓ² + vᵧ²). (3.30b)
+    - what: How is speed recovered from perpendicular velocity components? → Square both components, add them and take the nonnegative square root.
+    - evidence: What geometric relation supports this formula? → The perpendicular components form the two sides of a right triangle, so the velocity magnitude is its hypotenuse by Pythagoras. _(outside the book)_
+      - why: Why not add the two signed components directly? → They act along different perpendicular directions. Their scalar sum is not the length of the resultant vector. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani vector कितना बड़ा है, दिशा को अलग रखकर · image: तीर किस ओर है नहीं, उसकी लंबाई कितनी है
+    - kyon: Two components describe direction-dependent motion but a speed reading needs one size. _[standard]_ → Use the right triangle formed by perpendicular components. _[standard]_ → Its hypotenuse gives √(vₓ² + vᵧ²). _[book]_
+    - example / jagah: The right triangle in Fig. 3.14.
+    - aage: Speed is nonnegative even when a component is negative.
+    - screen par: construct a right triangle
+    - is level ke liye: v denotes speed, while bold v denotes velocity; all three scalar quantities v, vₓ and vᵧ have unit m s⁻¹.
+  - prerequisites: Pythagorean theorem; perpendicular vector components; speed as magnitude of velocity
+- **p010-i5** · equation · facts_numbers · both · exam high
+  - and the direction of v is given by the angle θ: tan θ = vᵧ/vₓ, θ = tan⁻¹(vᵧ/vₓ). (3.30c) vₓ, vᵧ and angle θ are shown in Fig. 3.14 for a velocity vector v at point p.
+    - what: How do components specify velocity direction? → The ratio vᵧ/vₓ is the tangent of the angle made by velocity with the x-axis.
+    - evidence: How is this ratio visible in Fig. 3.14? → The vertical component is opposite θ and the horizontal component is adjacent to θ in the drawn right triangle.
+      - why: Why is a calculator's inverse tangent not sufficient in every quadrant? → Opposite vectors have the same component ratio. Component signs must select the quadrant; if vₓ is zero, use the vertical direction rather than divide by zero. If both components vanish, direction is undefined. _(outside the book)_
+  - **khola (unpack):**
+    - angle θ yaani x-axis से velocity के तीर तक का कोण · image: सीधी सड़क से तिरछे रास्ते की ओर मुड़ना
+    - kyon: Magnitude alone does not tell which way an object is moving. _[standard]_ → Use the vertical-to-horizontal component ratio to find the tangent of the angle. _[book]_ → Check signs to choose the correct direction in the plane. _[standard]_
+    - example / jagah: Angle marked between v and vₓî in Fig. 3.14.
+    - aage: Magnitude and a correctly selected angle fully specify nonzero planar velocity.
+    - screen par: rotate and check the quadrant
+    - is level ke liye: θ is an angle, normally expressed in radians or degrees; tan θ and vᵧ/vₓ are dimensionless. tan⁻¹ here means inverse tangent, not reciprocal tangent.
+  - prerequisites: trigonometric tangent; inverse tangent; coordinate quadrants
+- **p010-i6** · heading · none · both
+  - Acceleration
+- **p010-i7** · definition · definition · both · exam high
+  - The average acceleration ā of an object for a time interval Δt moving in x-y plane is the change in velocity divided by the time interval: ā = Δv/Δt = Δ(vₓî + vᵧĵ)/Δt = (Δvₓ/Δt)î + (Δvᵧ/Δt)ĵ. (3.31a) Or, ā = āₓî + āᵧĵ. (3.31b)
+    - what: What measures how velocity changes during an interval? → Average acceleration divides the vector change in velocity by the elapsed time. Its components are the corresponding component changes divided by that same interval.
+    - evidence: Where does the page distinguish a vector change from a change of speed? → Equation 3.31a uses Δv and expands it through both x and y velocity components, rather than using a difference of velocity magnitudes.
+      - how: How is Δv calculated and can it be nonzero at constant speed? → Subtract initial velocity from final velocity as vectors. A change of direction can make this difference nonzero even when the two speeds are equal. _(outside the book)_
+  - **khola (unpack):**
+    - average acceleration yaani एक पूरे समय-अंतराल में velocity बदलने की औसत दर · image: साइकिल तेज करने या मोड़ने से उसके velocity तीर का बदलना
+    - kyon: A moving object's velocity may change between two observations. _[standard]_ → Find the vector change, including both components. _[book]_ → Divide each change by the elapsed time to obtain average acceleration. _[book]_
+    - example / jagah: An object moving in the x-y plane between two observed velocities.
+    - aage: This interval-based quantity becomes instantaneous acceleration through a limit.
+    - screen par: subtract velocity arrows and divide
+    - is level ke liye: ā is average acceleration and āₓ, āᵧ are its components, all in m s⁻². Δv, Δvₓ, Δvᵧ are velocity changes in m s⁻¹; Δt is in s. Bars indicate interval averages.
+  - prerequisites: velocity vector; vector subtraction; time interval; Cartesian components
+- **p010-i8** · diagram · figure · image · exam high
+  - A blue curved path lies in an x-y coordinate plane. A blue arrow on the lower part indicates motion toward P. At P a black velocity vector v points up and right tangent to the path. A horizontal component vₓî from P and a vertical component vᵧĵ at its right end form a right triangle whose diagonal is v. θ lies between the horizontal component and v. O marks the coordinate origin.
+    - what: What does the diagram combine in one picture? → It shows a tangent velocity on a curved path and resolves that velocity into horizontal and vertical components.
+    - which: Which arrows form the component triangle? → The horizontal vₓî and vertical vᵧĵ form the perpendicular sides; v is the diagonal resultant.
+      - how: How should the triangle be interpreted without confusing it with the trajectory? → The triangle is a velocity-vector construction based at P, not an extra route the object travels. Its sides represent velocity components, not coordinate displacements. _(outside the book)_
+  - **khola (unpack):**
+    - components yaani एक ही velocity के अलग दिशाओं में हिस्से · image: तिरछे खिंचे धागे की horizontal और vertical पहुँच
+    - kyon: A curved path needs a local velocity arrow. _[standard]_ → Draw the tangent arrow at P. _[book]_ → Project it onto the axes to connect geometry with component formulas. _[standard]_
+    - example / jagah: Fig. 3.14, tangent at P.
+    - aage: The same triangle explains speed, angle and component projection formulas.
+    - screen par: draw tangent then project
+    - is level ke liye: The component triangle is not a displacement triangle or the object's actual route.
+  - prerequisites: tangent direction; head-to-tail vector addition; Cartesian axes
+- **p010-i9** · diagram_label · figure · image · exam low
+  - O: origin at the intersection of the x and y axes.
+    - what: What does O mark? → It marks the coordinate origin, not the point at which the velocity triangle is drawn.
+    - which: Which lines meet at O? → The horizontal x-axis and vertical y-axis.
+      - how: How does an origin help describe motion? → It supplies the reference from which x and y coordinates are measured. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani जहाँ से coordinates गिनना शुरू करते हैं · image: फीते का zero निशान
+    - kyon: Positions need a reference point. _[standard]_ → O provides the shared zero for both coordinates. _[standard]_
+    - example / jagah: Bottom-left of Fig. 3.14.
+    - aage: Separates the coordinate reference from the moving object's position.
+    - screen par: mark zero
+    - is level ke liye: O is a point label with no unit.
+  - prerequisites: Cartesian origin
+- **p010-i10** · diagram_label · figure · image · exam medium
+  - x: horizontal coordinate axis, with positive direction to the right.
+    - what: What does x label? → The horizontal coordinate axis of the plane.
+    - which: Which way is positive x? → The axis arrow points right.
+      - how: How does this set the sign of horizontal velocity? → Motion toward increasing x gives positive vₓ; motion toward decreasing x gives negative vₓ. _(outside the book)_
+  - **khola (unpack):**
+    - x-axis yaani दाएँ-बाएँ coordinate की reference line · image: फर्श पर दाईं ओर खींची सीधी line
+    - kyon: Horizontal motion needs a signed reference. _[standard]_ → Use the rightward x-axis arrow as positive. _[book]_
+    - example / jagah: Horizontal axis in Fig. 3.14.
+    - aage: Fixes the reference for vₓ and angle θ.
+    - screen par: trace rightward
+    - is level ke liye: x is a position coordinate in m, not a velocity.
+  - prerequisites: signed coordinate axis
+- **p010-i11** · diagram_label · figure · image · exam medium
+  - y: vertical coordinate axis, with positive direction upward.
+    - what: What does y label? → The vertical coordinate axis.
+    - which: Which direction is positive y? → Upward, as indicated by its arrow.
+      - how: How is upward velocity represented? → It has a positive y-component along ĵ in this coordinate choice. _(outside the book)_
+  - **khola (unpack):**
+    - y-axis yaani ऊपर-नीचे coordinate की reference line · image: दीवार पर ऊपर जाती सीधी line
+    - kyon: Vertical motion needs a second independent coordinate. _[standard]_ → Choose the upward y-axis shown. _[book]_
+    - example / jagah: Vertical axis in Fig. 3.14.
+    - aage: Fixes the reference for vᵧ.
+    - screen par: trace upward
+    - is level ke liye: y is a position coordinate in m.
+  - prerequisites: signed coordinate axis
+- **p010-i12** · diagram_label · figure · image · exam medium
+  - P: point on the curved path at which the velocity vector and its components are drawn.
+    - what: What is special about P in this drawing? → P is the selected position where the local tangent velocity is shown.
+    - which: Which vector begins at P? → The velocity vector v and its horizontal component construction begin there.
+      - why: Why specify a point on the path? → A curved path has different tangent directions at different positions, so the instantaneous direction is local. _(outside the book)_
+  - **khola (unpack):**
+    - P yaani रास्ते पर चुनी हुई उसी पल की जगह · image: मोड़ पर साइकिल की एक रुकी हुई तस्वीर
+    - kyon: The direction varies along a curve. _[standard]_ → Select P to discuss one instantaneous velocity. _[book]_
+    - example / jagah: Upper part of the blue curve.
+    - aage: The tangent construction belongs to this position.
+    - screen par: freeze at P
+    - is level ke liye: P is a point label, not a physical quantity with units.
+  - prerequisites: point on a trajectory; instantaneous velocity
+- **p010-i13** · diagram_label · figure · image · exam high
+  - v: velocity vector tangent to the path at P, pointing up and right.
+    - what: What does the diagonal arrow represent? → The instantaneous velocity vector at P.
+    - which: Which direction does it select? → The tangent direction at P in the direction of motion.
+      - how: How is this arrow related to the two component arrows? → It is their vector sum, represented by the diagonal of the right-triangle construction. _(outside the book)_
+  - **khola (unpack):**
+    - velocity vector v yaani कितनी तेजी से और किस ओर चल रहे हैं, उसका तीर · image: मोड़ पर साइकिल के आगे की ओर लगा तीर
+    - kyon: A position vector does not give local motion direction. _[standard]_ → Use the tangent velocity arrow at P. _[book]_
+    - example / jagah: Diagonal of the component triangle.
+    - aage: Distinguishes velocity direction from position direction.
+    - screen par: highlight tangent arrow
+    - is level ke liye: v has unit m s⁻¹.
+  - prerequisites: vector resultant; tangent
+- **p010-i14** · diagram_label · figure · image · exam high
+  - vₓî: horizontal vector component of velocity, directed from P to the right.
+    - what: What does vₓî represent? → The x-directed vector component of velocity.
+    - which: Which side of the triangle carries it? → The horizontal side adjacent to θ.
+      - how: How does it differ from vₓ alone? → vₓ is a signed scalar component; multiplication by the unit vector î gives an x-directed vector. _(outside the book)_
+  - **khola (unpack):**
+    - vₓî yaani velocity का x दिशा वाला vector हिस्सा · image: तिरछे तीर की फर्श पर पड़ती horizontal छाया
+    - kyon: The diagonal velocity needs a horizontal part. _[standard]_ → Project onto î to obtain the side adjacent to θ. _[standard]_
+    - example / jagah: Horizontal component side in Fig. 3.14.
+    - aage: Leads to vₓ = v cos θ.
+    - screen par: project horizontally
+    - is level ke liye: vₓî has unit m s⁻¹; î is dimensionless.
+  - prerequisites: scalar versus vector; unit vector î
+- **p010-i15** · diagram_label · figure · image · exam high
+  - vᵧĵ: vertical vector component of velocity, directed upward from the right end of the horizontal component.
+    - what: What does vᵧĵ represent? → The y-directed vector component of velocity.
+    - which: Which side of the triangle carries it? → The vertical side opposite θ.
+      - why: Why is it drawn at the end of the horizontal component? → This head-to-tail placement makes their sum run from P to the tip of v; it does not indicate a second stage of travel. _(outside the book)_
+  - **khola (unpack):**
+    - vᵧĵ yaani velocity का y दिशा वाला vector हिस्सा · image: तिरछे तीर की ऊपर की पहुँच
+    - kyon: The horizontal component alone cannot reach the velocity tip. _[standard]_ → Add the vertical component head-to-tail. _[standard]_
+    - example / jagah: Vertical component side in Fig. 3.14.
+    - aage: Leads to vᵧ = v sin θ.
+    - screen par: stack vertically
+    - is level ke liye: vᵧĵ has unit m s⁻¹; ĵ is dimensionless.
+  - prerequisites: head-to-tail vector addition; unit vector ĵ
+- **p010-i16** · diagram_label · figure · image · exam high
+  - θ: angle between the positive horizontal direction and velocity v at P.
+    - what: What does θ measure? → The inclination of velocity relative to the x-axis.
+    - which: Which two lines enclose the marked angle? → The horizontal component line and the diagonal velocity arrow.
+      - how: How does choosing this reference determine the trigonometric functions? → The x-component is adjacent to θ and uses cosine, while the y-component is opposite θ and uses sine. _(outside the book)_
+  - **khola (unpack):**
+    - θ yaani horizontal दिशा से velocity का झुकाव · image: फर्श से ऊपर झुकी सीढ़ी का कोण
+    - kyon: Direction requires a reference line. _[standard]_ → Measure θ from the horizontal to v. _[book]_
+    - example / jagah: Small arc at P in Fig. 3.14.
+    - aage: Sets the correct adjacent and opposite sides.
+    - screen par: sweep an angle arc
+    - is level ke liye: Angle may be expressed in radians or degrees; it is not a length.
+  - prerequisites: right-triangle trigonometry
+- **p010-i17** · caption · figure · both · exam high
+  - Fig. 3.14 The components vₓ and vᵧ of velocity v and the angle θ it makes with x-axis. Note that vₓ = v cos θ, vᵧ = v sin θ.
+    - what: What additional formulas does the caption give? → It gives the horizontal projection v cos θ and the vertical projection v sin θ.
+    - which: Which component uses cosine for the angle shown? → vₓ uses cosine because θ is measured from the x-axis.
+      - how: How are the projection formulas obtained? → Divide adjacent and opposite sides by the hypotenuse in the velocity triangle: cos θ = vₓ/v and sin θ = vᵧ/v. _(outside the book)_
+  - **khola (unpack):**
+    - v cos θ yaani velocity की horizontal दिशा में पहुँच · image: तिरछी छड़ी की फर्श पर छाया
+    - kyon: Speed and direction must be converted into components. _[standard]_ → Use cosine along the angle's reference axis and sine perpendicular to it. _[standard]_
+    - example / jagah: Fig. 3.14 component triangle.
+    - aage: Provides the reverse of calculating speed and angle from components.
+    - screen par: project the diagonal onto axes
+    - is level ke liye: v, vₓ and vᵧ have unit m s⁻¹; sine and cosine are dimensionless.
+  - prerequisites: cosine and sine; velocity magnitude
+- **p010-i18** · definition · definition · both · exam high
+  - The acceleration (instantaneous acceleration) is the limiting value of the average acceleration as the time interval approaches zero: a = lim_(Δt→0) Δv/Δt. (3.32a)
+    - what: How can acceleration refer to one instant rather than an interval? → Take the limiting value of average acceleration as the measurement interval approaches zero.
+    - evidence: Which expression specifies the zero-interval limit? → Equation 3.32a applies lim_(Δt→0) to the vector ratio Δv/Δt.
+      - why: Why not simply set Δt equal to zero in the fraction? → The fraction describes a nonzero interval. Its limit is evaluated as the interval shrinks, which defines dv/dt where this derivative exists; direct division by zero is undefined. _(outside the book)_
+  - **khola (unpack):**
+    - instantaneous acceleration yaani उसी पल velocity बदलने की दर · image: वीडियो के बहुत पास-पास दो frames में velocity तीर का फर्क
+    - kyon: An interval average may hide changing acceleration. _[standard]_ → Shrink the velocity-measurement interval. _[book]_ → Its limiting average gives acceleration at the instant. _[book]_
+    - example / jagah: Velocity changing along a curved path.
+    - aage: Allows acceleration to be calculated by differentiating velocity components.
+    - screen par: shrink the time gap
+    - is level ke liye: a has unit m s⁻², Δv has unit m s⁻¹ and Δt has unit s. Existence of the derivative is assumed.
+  - prerequisites: average acceleration; derivative as a limit
+- **p010-i19** · equation · facts_numbers · both · exam high
+  - Since Δv = Δvₓî + Δvᵧĵ, we have a = î lim_(Δt→0)(Δvₓ/Δt) + ĵ lim_(Δt→0)(Δvᵧ/Δt). Or, a = aₓî + aᵧĵ. (3.32b) where, aₓ = dvₓ/dt, aᵧ = dvᵧ/dt. (3.32c)*
+    - what: How is acceleration calculated from velocity components? → Differentiate vₓ to obtain aₓ and vᵧ to obtain aᵧ, then form aₓî + aᵧĵ.
+    - evidence: Which step justifies calculating the components separately? → The page expands Δv into component changes and applies a separate time limit to each.
+      - why: Why need acceleration not point along velocity? → Acceleration follows changes of components, whereas velocity follows their current values. These are different pairs of numbers and generally need not have the same direction. _(outside the book)_
+  - **khola (unpack):**
+    - aₓ and aᵧ yaani x और y दिशाओं में velocity बदलने की दरें · image: साइकिल की दाईं ओर और आगे की चाल अलग-अलग बदलना
+    - kyon: A changing velocity has two independently changing components. _[standard]_ → Differentiate each component with respect to time. _[book]_ → Combine their derivatives as the acceleration vector. _[book]_
+    - example / jagah: Planar motion specified by vₓ(t) and vᵧ(t).
+    - aage: Links vector acceleration to ordinary scalar calculus.
+    - screen par: differentiate and recombine
+    - is level ke liye: aₓ and aᵧ are signed components in m s⁻²; vₓ and vᵧ are in m s⁻¹; t is in s; î and ĵ are dimensionless.
+  - prerequisites: fixed Cartesian unit vectors; velocity components; time derivatives
+- **p010-i20** · paragraph · process · both · exam high
+  - As in the case of velocity, we can understand graphically the limiting process used in defining acceleration on a graph showing the path of the object’s motion. This is shown in Figs. 3.15(a) to (d). P represents the position of the object at time t and P₁, P₂, P₃ positions after time Δt₁, Δt₂, Δt₃, respectively (Δt₁ > Δt₂ > Δt₃). The velocity vectors at points P, P₁, P₂, P₃ are also shown in Figs. 3.15(a), (b) and (c). In each case of Δt, Δv is obtained using the triangle law of vector addition. By definition, the direction of average acceleration is the same as that of Δv. We see that as Δt decreases, the direction of Δv changes and consequently, the direction of the acceleration changes. Finally, in the limit Δt → 0 [Fig. 3.15(d)], the average acceleration becomes the instantaneous acceleration and has the direction as shown.
+    - how: How does the graphical construction approach instantaneous acceleration? → Compare velocity at P with velocity at progressively nearer later positions P₁, P₂ and P₃. Construct each Δv using the triangle law, then let the elapsed interval approach zero.
+    - when: When does average acceleration become instantaneous acceleration? → In the limit as the elapsed time interval approaches zero.
+      - why: Why does average acceleration have the direction of Δv? → For a positive elapsed interval, dividing a vector by Δt rescales its length without changing its direction. _(outside the book)_
+      - how: How can the triangle law be used to subtract velocities? → Write Δv = v_later − v_initial, or equivalently v_initial + Δv = v_later. With velocity tails together, Δv runs from the initial velocity tip to the later velocity tip. _(outside the book)_
+        - exception: Must the direction change whenever Δt decreases? → The page describes the illustrated curved-motion construction. It is not a universal rule; for constant nonzero acceleration the velocity-change direction stays fixed as the interval shrinks. _(outside the book)_
+  - **khola (unpack):**
+    - triangle law of vector addition yaani तीरों को सिर से पूँछ जोड़कर उनका जोड़ बनाना · image: पहले दाएँ फिर ऊपर चलने को एक तिरछे तीर से दिखाना
+    - Δv yaani बाद की velocity में से पहले की velocity घटाने पर बचा vector · image: दो तीरों की पूँछ मिलाने पर उनकी नोकों को जोड़ता तीर
+    - kyon: The direction of acceleration cannot be read from velocity alone. _[standard]_ → Construct velocity differences over decreasing intervals. _[book]_ → Their scaled limit gives instantaneous acceleration and its direction. _[book]_
+    - example / jagah: The textual construction referring to Figs. 3.15(a)–(d), which are not displayed on this page.
+    - aage: Separates tangent velocity from acceleration determined by how that velocity changes.
+    - screen par: align tails, connect tips, shrink interval
+    - is level ke liye: P is at t; Pᵢ is at t + Δtᵢ. Each Δtᵢ is in s, and Δv is in m s⁻¹. Do not reconstruct an exact acceleration arrow from the unavailable figure.
+  - prerequisites: triangle law of vector addition; vector subtraction; average acceleration; limits; tangent velocity
+- **p010-i21** · equation · facts_numbers · both · exam high
+  - * In terms of x and y, aₓ and aᵧ can be expressed as aₓ = d/dt(dx/dt) = d²x/dt², aᵧ = d/dt(dy/dt) = d²y/dt².
+    - what: How can acceleration be found directly from coordinates? → Differentiate each coordinate twice with respect to time to obtain its acceleration component.
+    - evidence: Which equalities connect the two differentiation stages? → The footnote writes aₓ = d/dt(dx/dt) and aᵧ = d/dt(dy/dt), then identifies them with second derivatives.
+      - why: Why are two derivatives required? → The first derivative measures how position changes, giving velocity; the second measures how that velocity changes, giving acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - second derivative yaani समय के हिसाब से derivative लेकर फिर उसका derivative लेना · image: पहले जगह का बदलना देखना, फिर उस बदलने की दर का बदलना देखना
+    - kyon: A position formula must give acceleration without separately supplied velocity. _[standard]_ → Differentiate once for velocity. _[book]_ → Differentiate again for acceleration. _[book]_
+    - example / jagah: Footnote attached to equation 3.32c.
+    - aage: Provides the complete coordinate → velocity → acceleration calculation chain.
+    - screen par: differentiate twice
+    - is level ke liye: x and y are in m, t is in s, and d²x/dt² and d²y/dt² have unit m s⁻². The superscript 2 denotes derivative order.
+  - prerequisites: coordinate derivatives giving velocity; velocity derivatives giving acceleration; second-derivative notation
+
+## Page 11 · passed after 1 round(s)
+
+Figure 3.15 constructs instantaneous acceleration from velocity differences over decreasing time intervals. The page contrasts the possible directions of velocity and acceleration in one and several dimensions, solves Example 3.4 by differentiating a position vector, and derives v = v₀ + at and its Cartesian components for constant acceleration. It then introduces the average-velocity route to displacement.
+
+- **p011-i1** · diagram · figure · image · exam high
+  - Four x-y plots show the same curved blue trajectory. In (a), (b), and (c), the initial point P and velocity v are fixed, while the later points P₁, P₂, P₃ approach P and their tangent velocities are v′. Beneath each plot, v and v′ are placed tail-to-tail; a blue Δv arrow joins the tip of v to the tip of v′. The time intervals satisfy Δt₁ > Δt₂ > Δt₃. Panel (d) shows the limiting acceleration a at P, directed obliquely up-left while v is tangent up-right. Blue arrows marked Direction of a indicate the acceleration direction; arrowheads on the path indicate motion.
+    - what: What problem does the four-panel construction solve? → It shows how average acceleration over successively smaller time intervals approaches the acceleration at a particular point.
+    - which: Which arrows must be compared to find the velocity change? → The initial tangent velocity v and the later tangent velocity v′ are compared using the small vector diagrams beneath the trajectories.
+      - how: How does the lower construction perform vector subtraction? → Translate the velocities without rotating them until their tails coincide. The arrow from the tip of v to the tip of v′ is v′ − v. Dividing by the positive elapsed time preserves this arrow's direction. _(outside the book)_
+        - why: Why should the shrinking Δv arrows not be interpreted as acceleration tending to zero? → Acceleration is the limiting ratio Δv/Δt, not Δv alone. Both numerator and denominator shrink, and their ratio can approach a nonzero vector. _(outside the book)_
+  - **khola (unpack):**
+    - instantaneous acceleration yaani एक खास पल पर velocity कितनी तेजी से और किस दिशा में बदल रही है · image: साइकिल मोड़ते समय एक पल की दिशा बदलना
+    - kyon: A finite interval gives a change averaged over part of the path. _[standard]_ → Bring the later point toward P to make the interval smaller. _[book]_ → The limiting average acceleration is the acceleration at P. _[book]_
+    - example / jagah: The successive points P₁, P₂ and P₃ on the drawn curved path.
+    - aage: Acceleration is determined by velocity change, not by the direction of motion alone.
+    - screen par: Slide the later point toward P, translate velocity arrows, and join their tips.
+    - is level ke liye: NEET/JEE trap: do not subtract velocity magnitudes when the directions differ.
+  - prerequisites: velocity tangent to a trajectory; vector subtraction; average acceleration
+- **p011-i2** · diagram_label · figure · both · exam medium
+  - O marks each coordinate origin; x labels each horizontal axis and y each vertical axis. Panel (c) also shows x (m) near the lower part of the trajectory, identifying x measured in metres.
+    - what: What do O, x and y locate? → They provide the coordinate frame for the particle's planar trajectory: origin, horizontal coordinate and vertical coordinate. _(outside the book)_
+    - which: Which printed label explicitly supplies a length unit? → The label x (m) supplies metres for x.
+      - how: How should these plots be read? → They show position in the x-y plane, not position against time; the curve is a spatial trajectory. _(outside the book)_
+  - **khola (unpack):**
+    - x-y plane yaani दो एक-दूसरे पर सीधी दिशाओं से बनी समतल जगह · image: कागज़ पर दाएँ-बाएँ और ऊपर-नीचे जगह बताना
+    - kyon: To describe where a particle moves, choose two coordinate directions. _[standard]_ → The plotted curve then records position rather than time on an axis. _[standard]_
+    - example / jagah: The four coordinate frames in Fig. 3.15.
+    - aage: A tangent here gives the direction of velocity, not a numerical speed from a time-axis slope.
+    - screen par: Trace the axes and follow the spatial curve.
+    - is level ke liye: Distinguish path plots from kinematic time graphs.
+  - prerequisites: Cartesian coordinates
+- **p011-i3** · diagram_label · figure · image · exam medium
+  - P is the initial point in panels (a)–(d). P₁, P₂ and P₃ are the later points in panels (a), (b) and (c), respectively; they lie successively closer to P.
+    - what: What do the labelled points represent? → They identify the fixed initial location and the later locations used to compare velocities.
+    - which: Which later point corresponds to the smallest interval? → P₃ corresponds to Δt₃, the smallest of the three intervals.
+      - how: How does their approach to P help isolate an instantaneous quantity? → It reduces the portion of motion included in the comparison, approaching a measurement local to P. _(outside the book)_
+  - **khola (unpack):**
+    - time interval yaani दो पलों के बीच बीता समय · image: स्टॉपवॉच शुरू और बंद करने के बीच का समय
+    - kyon: A later velocity requires a later point on the path. _[standard]_ → The diagram brings that point closer to P as the interval decreases. _[book]_
+    - example / jagah: P₁ → P₂ → P₃ toward P.
+    - aage: The limiting comparison belongs to P.
+    - screen par: Move a dot back along the curve toward P.
+  - prerequisites: elapsed time; position on a trajectory
+- **p011-i4** · diagram_label · figure · image · exam high
+  - v labels the initial tangent velocity at P in each panel and its translated copy below. v′ labels the tangent velocity at P₁, P₂ or P₃ in panels (a)–(c) and its translated copy in the corresponding lower vector diagram.
+    - what: What distinction does the prime make? → v′ is the later velocity, whereas v is the initial velocity used in the comparison.
+    - which: Which direction does each velocity arrow follow? → The arrows lie along the local tangent to the path at their respective points.
+      - why: Why are arrows copied beneath the path? → Vectors can be translated for subtraction while preserving their lengths and directions; putting their tails together makes their difference visible. _(outside the book)_
+  - **khola (unpack):**
+    - tangent velocity yaani उस जगह रास्ते को छूती सीधी दिशा में velocity · image: मोड़ पर उस पल साइकिल जिस ओर जा रही है
+    - kyon: Velocity must describe the direction of motion at each point. _[standard]_ → Different points can have different tangent directions, so compare full arrows. _[standard]_
+    - example / jagah: Black arrows at P and P₁ in panel (a).
+    - aage: Direction change contributes to velocity change.
+    - screen par: Copy each tangent arrow below without rotating it.
+    - is level ke liye: The prime is a later-state label, not differentiation.
+  - prerequisites: velocity as a vector; tangent to a curve
+- **p011-i5** · diagram_label · figure · image · exam high
+  - Δv labels the blue tip-to-tip velocity-difference arrows beneath panels (a), (b) and (c). Direction of a labels blue acceleration-direction arrows beside the paths in all four panels. a labels the acceleration arrow in the lower diagram of panel (d). (a), (b), (c), (d) identify the successive finite-interval constructions and the limiting construction.
+    - what: What does the blue difference arrow represent? → It represents the vector change from the initial velocity to the later velocity.
+    - which: Which panel displays the limiting acceleration rather than a finite Δv construction? → Panel (d) displays a beside the velocity arrow.
+      - why: Why does the direction of Δv determine average-acceleration direction? → Average acceleration is Δv divided by a positive time interval; this changes the magnitude scale but not the direction. _(outside the book)_
+  - **khola (unpack):**
+    - Δv yaani बाद की velocity में से पहले की velocity घटाने पर बचा vector · image: दो साथ रखे तीरों की नोकों को जोड़ने वाला तीर
+    - kyon: Acceleration requires the change in velocity, not a second position arrow. _[standard]_ → Join velocity tips in the subtraction order and divide by elapsed time. _[standard]_
+    - example / jagah: The blue arrows beneath panels (a)–(c).
+    - aage: Acceleration need not follow the tangent velocity.
+    - screen par: Join the tips in the correct direction and highlight a.
+    - is level ke liye: Δv has unit m s⁻¹; a has unit m s⁻². Arrow lengths for different quantities should not be numerically compared.
+  - prerequisites: vector subtraction; division of a vector by a scalar
+- **p011-i6** · caption · figure · both · exam high
+  - Fig. 3.15 The average acceleration for three time intervals (a) Δt₁, (b) Δt₂, and (c) Δt₃, (Δt₁ > Δt₂ > Δt₃). (d) In the limit Δt → 0, the average acceleration becomes the acceleration.
+    - what: What ordering of intervals is specified? → Panel (a) uses the largest interval, panel (b) an intermediate interval, and panel (c) the smallest.
+    - which: Which limiting operation connects the panels to instantaneous acceleration? → The elapsed interval approaches zero, turning average acceleration into acceleration at the instant.
+      - how: How is the limit expressed mathematically? → a = lim(Δt → 0) Δv/Δt = dv/dt; this is a limiting ratio rather than substitution of zero into a denominator. _(outside the book)_
+  - **khola (unpack):**
+    - limit Δt → 0 yaani समय का अंतर लगातार छोटा करते हुए नतीजा देखना · image: वीडियो के दो फ्रेमों के बीच का समय छोटा करते जाना
+    - kyon: A finite interval averages changes across multiple instants. _[standard]_ → The caption shrinks that interval to obtain acceleration at one instant. _[book]_
+    - example / jagah: Fig. 3.15(a)–(d).
+    - aage: This supplies the conceptual basis for differentiating velocity in the example.
+    - screen par: Shrink a time bracket toward zero.
+    - is level ke liye: Time intervals are in seconds; the limit yields acceleration in m s⁻².
+  - prerequisites: average acceleration; meaning of a limit
+- **p011-i7** · paragraph · comparison · both · exam high
+  - Note that in one dimension, the velocity and the acceleration of an object are always along the same straight line (either in the same direction or in the opposite direction). However, for motion in two or three dimensions, velocity and acceleration vectors may have any angle between 0° and 180° between them.
+    - compare: How do the allowed directions differ in one and several dimensions? → In one dimension the vectors lie on the same line, in the same or opposite directions. In two or three dimensions their angle may range from 0° to 180°.
+    - difference: What extra kind of velocity change becomes possible beyond one dimension? → The direction can turn away from the original line, so velocity can change without merely increasing or decreasing its signed value along one fixed axis. _(outside the book)_
+      - why: Why is acceleration not necessarily along velocity? → Acceleration follows the change of the velocity vector. On a curved path that change can include a component perpendicular to the current velocity. _(outside the book)_
+        - exception: What qualification is needed when either vector is zero? → A zero vector has no defined direction, so an angle between the two vectors is not defined at such an instant. _(outside the book)_
+  - **khola (unpack):**
+    - same straight line yaani एक ही सीधी लाइन पर, तीर एक ओर भी हो सकते हैं और उल्टी ओर भी · image: सीधे गलियारे में आगे चलना और पीछे की ओर खिंचाव लगना
+    - kyon: Ask whether acceleration must point where the particle moves. _[standard]_ → A single dimension restricts changes to one line. _[standard]_ → Several dimensions allow velocity direction itself to change. _[standard]_
+    - example / jagah: Panel (d) has tangent velocity up-right and acceleration up-left.
+    - aage: Vector components are essential for planar motion.
+    - screen par: Rotate an acceleration arrow relative to a fixed velocity arrow.
+    - is level ke liye: For nonzero speed, the parallel acceleration component controls instantaneous speed change; the perpendicular component changes direction.
+  - prerequisites: one-dimensional motion; vector direction; acceleration as velocity change
+- **p011-i8** · example · facts_numbers · both · exam high
+  - Example 3.4 The position of a particle is given by r = 3.0t î + 2.0t² ĵ + 5.0 k̂ where t is in seconds and the coefficients have the proper units for r to be in metres. (a) Find v(t) and a(t) of the particle. (b) Find the magnitude and direction of v(t) at t = 1.0 s.
+    - what: What information and unknowns are supplied? → The position vector is given as a function of time. The required quantities are velocity and acceleration functions, followed by velocity magnitude and direction at one second.
+    - evidence: What in the expression indicates motion in a plane despite three unit vectors? → The k̂ coefficient is constant, so the z coordinate does not change. Only x and y vary with time. _(outside the book)_
+      - how: How should the coefficients and symbols be interpreted dimensionally? → r is position in metres and t is time in seconds; î, ĵ and k̂ are dimensionless unit vectors along x, y and z. The coefficients of t, t² and the constant term have units m s⁻¹, m s⁻² and m, respectively. _(outside the book)_
+      - why: Why obtain the time-dependent functions before putting t = 1.0 s? → Differentiation needs the dependence on time. Substituting a single time first would leave a position value and discard that dependence. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani origin से particle तक का दिशा वाला तीर · image: कमरे के कोने से खिलौने तक तीर खींचना
+    - coefficients have the proper units yaani हर जोड़ वाला हिस्सा metres में आए, इसलिए आगे के अंकों की units वैसी रखी गई हैं · image: अलग सामान जोड़ने से पहले एक जैसी माप रखना
+    - kyon: The position formula tells where the particle is, but not directly how it is moving. _[standard]_ → Differentiate it to obtain velocity and differentiate again for acceleration. _[standard]_ → Use the velocity components at one second to find magnitude and direction. _[book]_
+    - example / jagah: Example 3.4: x = 3.0t, y = 2.0t², z = 5.0.
+    - aage: The constant z coordinate does not contribute to motion.
+    - screen par: Split the vector into three coordinate strips.
+    - is level ke liye: Keep coefficient units distinct from the units of the complete terms.
+  - prerequisites: Cartesian unit vectors; derivative of t and t²; position vector
+- **p011-i9** · equation · facts_numbers · both · exam high
+  - Answer: v(t) = dr/dt = d/dt(3.0t î + 2.0t² ĵ + 5.0 k̂) = 3.0 î + 4.0t ĵ. a(t) = dv/dt = +4.0 ĵ. In the right-column portions of the interleaved blocks: In terms of components: vₓ = v₀ₓ + aₓt; vᵧ = v₀ᵧ + aᵧt (3.33b), treated separately below.
+    - what: What are the velocity and acceleration functions? → The velocity is 3.0 î + 4.0t ĵ and the acceleration is +4.0 ĵ.
+    - evidence: What operations in the solution establish those functions? → The answer differentiates the position vector with respect to time and then differentiates the resulting velocity.
+      - how: How does componentwise differentiation give the result? → For fixed Cartesian unit vectors, differentiate each scalar coefficient: d(3.0t)/dt = 3.0, d(2.0t²)/dt = 4.0t and d(5.0)/dt = 0. A second derivative leaves only the constant +4.0 y component. _(outside the book)_
+        - why: Why does a constant x velocity produce no x acceleration? → Acceleration measures the rate of change of velocity; the derivative of the constant x component 3.0 m s⁻¹ is zero. _(outside the book)_
+  - **khola (unpack):**
+    - dr/dt yaani समय बदलने पर position vector कितनी तेजी से बदलता है · image: हर अगले पल खिलौना कहाँ पहुँचा, यह देखना
+    - kyon: We need motion information rather than position alone. _[standard]_ → The first derivative removes the fixed z position and gives velocity. _[standard]_ → The second derivative removes constant x velocity and gives y acceleration. _[standard]_
+    - example / jagah: Differentiate 2.0t² twice: 4.0t, then 4.0.
+    - aage: Acceleration is constant although the velocity direction changes.
+    - screen par: Differentiate each coordinate term in a separate row.
+    - is level ke liye: Velocity components have units m s⁻¹ and acceleration components m s⁻²; d/dt is differentiation with respect to seconds.
+  - prerequisites: power rule for differentiation; fixed Cartesian unit vectors
+- **p011-i10** · equation · facts_numbers · both · exam high
+  - a = 4.0 m s⁻² along y-direction. At t = 1.0 s, v = 3.0 î + 4.0 ĵ. It’s [Its] magnitude is v = √(3² + 4²) = 5.0 m s⁻¹ and direction is
+    - what: What are the acceleration and speed results? → Acceleration has magnitude 4.0 m s⁻² along positive y; the speed at one second is 5.0 m s⁻¹.
+    - evidence: Which velocity components produce the stated speed? → At one second the components are 3.0 and 4.0, and the printed calculation uses √(3² + 4²).
+      - how: Why is the speed not 3.0 + 4.0? → The two velocity components are perpendicular, so the magnitude follows the Pythagorean theorem rather than direct scalar addition. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani vector कितना बड़ा है, दिशा हटाकर उसकी माप · image: तीर की लंबाई, वह किस ओर है उससे अलग
+    - kyon: A velocity vector must be converted into a single speed value. _[standard]_ → Substitute one second and form the right triangle with legs 3 and 4. _[book]_ → Its hypotenuse gives speed 5.0 m s⁻¹. _[book]_
+    - example / jagah: The 3–4–5 velocity triangle in Example 3.4.
+    - aage: Speed and velocity are different descriptions of the same instantaneous motion.
+    - screen par: Build a right triangle and highlight its hypotenuse.
+    - is level ke liye: The acceleration direction is +y because its component is positive.
+  - prerequisites: magnitude of a Cartesian vector; substitution into a function
+- **p011-i11** · equation · facts_numbers · both · exam high
+  - θ = tan⁻¹(vᵧ/vₓ) = tan⁻¹(4/3) ≅ 53° with x-axis.
+    - what: What direction is found for the velocity at one second? → The velocity makes approximately 53° with the x-axis.
+    - evidence: What component ratio gives this angle? → The solution uses vᵧ/vₓ = 4/3 inside the inverse tangent.
+      - how: How is the correct quadrant identified? → Both components are positive, so the velocity lies in the first quadrant and the acute inverse-tangent result is appropriate. _(outside the book)_
+        - why: Why should the same inverse-tangent procedure be used cautiously in other quadrants? → A ratio alone does not distinguish opposite vectors. Component signs or a quadrant-aware angle calculation are needed for a general direction. _(outside the book)_
+  - **khola (unpack):**
+    - θ yaani velocity के तीर का +x दिशा से बना angle · image: दाएँ जाते तीर को ऊपर की ओर घुमाकर दिशा दिखाना
+    - kyon: Speed alone does not tell where the particle is moving. _[standard]_ → The perpendicular components supply tan θ = vᵧ/vₓ. _[standard]_ → Their positive signs select a first-quadrant angle of about 53°. _[standard]_
+    - example / jagah: vₓ = 3.0 m s⁻¹ and vᵧ = 4.0 m s⁻¹.
+    - aage: The example now specifies both magnitude and direction of velocity.
+    - screen par: Sweep an angle from +x to the velocity arrow.
+    - is level ke liye: The ratio is dimensionless; θ is reported in degrees.
+  - prerequisites: tangent ratio; vector quadrants; inverse trigonometric functions
+- **p011-i12** · heading · none · both
+  - 3.8 MOTION IN A PLANE WITH CONSTANT ACCELERATION
+- **p011-i13** · paragraph · facts_numbers · both · exam high
+  - Suppose that an object is moving in x-y plane and its acceleration a is constant. Over an interval of time, the average acceleration will equal this constant value. Now, let the velocity of the object be v₀ at time t = 0 and v at time t. Then, by definition
+    - what: What condition is imposed before deriving the equations? → The object moves in the x-y plane with a constant acceleration vector. Its velocities are v₀ at zero time and v at time t.
+    - evidence: What relationship between average and constant acceleration is stated? → Average acceleration over a time interval equals the constant acceleration value.
+      - why: Why does constant vector acceleration require more than a fixed acceleration magnitude? → A constant vector must retain both its magnitude and its direction. In fixed Cartesian axes its components are consequently constant. _(outside the book)_
+        - how: How does the constancy simplify a finite-time velocity change? → The same rate of velocity change applies throughout the interval, so its accumulated change is the acceleration vector multiplied by elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - constant acceleration yaani acceleration की माप और दिशा दोनों समय के साथ न बदलें · image: हर बराबर समय में velocity में एक जैसा तीर जोड़ना
+    - v₀ yaani शुरुआती पल t = 0 पर velocity · image: स्टॉपवॉच चालू करते समय चलने की velocity
+    - kyon: General motion can have a changing acceleration, making finite-time predictions harder. _[standard]_ → Assume the acceleration vector stays fixed. _[book]_ → Its interval average then equals the same vector, allowing a simple velocity equation. _[book]_
+    - example / jagah: Example 3.4 already has the constant acceleration +4.0 ĵ.
+    - aage: The vector velocity equation can be derived directly from average acceleration.
+    - screen par: Add equal velocity-change arrows at equal time steps.
+    - is level ke liye: Check the constant-vector condition before applying the formulas.
+  - prerequisites: average acceleration; constant vectors; initial and final velocities
+- **p011-i14** · equation · facts_numbers · both · exam high
+  - a = (v − v₀)/(t − 0) = (v − v₀)/t. Or, v = v₀ + at (3.33a).
+    - what: What does equation 3.33a predict? → It predicts the velocity vector at time t by adding at to the initial velocity vector.
+    - evidence: What preceding equality establishes the result? → With constant acceleration, a equals the finite velocity change divided by the elapsed time from 0 to t.
+      - how: How is the velocity equation obtained algebraically? → Multiply the acceleration equation by t to obtain at = v − v₀, then add v₀ to both sides. _(outside the book)_
+        - why: Why must the addition be vector addition? → The initial velocity and acceleration need not point in the same direction; their components, rather than their magnitudes alone, must be combined. _(outside the book)_
+  - **khola (unpack):**
+    - at yaani बीते समय में velocity में जुड़ने वाला बदलाव का vector · image: हर सेकंड जुड़ते बराबर तीरों का कुल तीर
+    - kyon: We need final velocity without repeatedly differentiating a position function. _[standard]_ → Constant acceleration makes the velocity change equal to at. _[standard]_ → Adding that change to v₀ gives v. _[book]_
+    - example / jagah: The constant y acceleration in Example 3.4 changes only its y velocity.
+    - aage: The vector equation can be resolved along x and y for calculations.
+    - screen par: Place at at the head of v₀ to form v.
+    - is level ke liye: v and v₀ have units m s⁻¹; a has m s⁻² and t has s, so at has m s⁻¹. The finite quotient uses t ≠ 0; the rearranged equation also holds at t = 0.
+  - prerequisites: vector addition; average acceleration; constant acceleration
+- **p011-i15** · equation · facts_numbers · both · exam high
+  - In terms of components: vₓ = v₀ₓ + aₓt; vᵧ = v₀ᵧ + aᵧt (3.33b). The remaining native text for these equations is interleaved in blocks covered by i9.
+    - what: What are the separate component equations? → The x velocity changes by aₓt from v₀ₓ, and the y velocity changes by aᵧt from v₀ᵧ.
+    - evidence: What labels distinguish the initial components? → The zero and axis subscripts in v₀ₓ and v₀ᵧ distinguish initial velocities from the later components vₓ and vᵧ.
+      - how: How does resolving the vector equation produce these two equations? → Write each vector in î and ĵ components and equate the coefficients of the same unit vector. The x equation contains x components and the y equation y components, sharing the same elapsed time. _(outside the book)_
+        - why: Why does zero acceleration along one axis not force zero velocity along that axis? → With aₓ = 0, the x equation gives vₓ = v₀ₓ. The velocity stays at its initial value, which may be nonzero. _(outside the book)_
+  - **khola (unpack):**
+    - components yaani vector के चुनी हुई x और y दिशाओं वाले हिस्से · image: तिरछे रास्ते को दाएँ और ऊपर की दूरी में बाँटना
+    - kyon: Vector addition is easier numerically along fixed axes. _[standard]_ → Resolve the velocity equation into separate x and y relations. _[book]_ → Combine the resulting velocity components if magnitude or direction is needed. _[standard]_
+    - example / jagah: Example 3.4 has aₓ = 0 and aᵧ = 4.0 m s⁻².
+    - aage: Planar velocity calculations reduce to two coordinated one-dimensional calculations.
+    - screen par: Project each vector onto x and y and align matching terms.
+    - is level ke liye: All velocity components are in m s⁻¹ and acceleration components in m s⁻²; component signs encode direction.
+  - prerequisites: Cartesian vector components; equation 3.33a
+- **p011-i16** · paragraph · facts_numbers · both · exam high
+  - Let us now find how the position r changes with time. We follow the method used in the one-dimensional case. Let r₀ and r be the position vectors of the particle at time 0 and t and let the velocities at these instants be v₀ and v. Then, over this time interval t, the average velocity is (v₀ + v)/2. The displacement is the average velocity multiplied by the time interval:
+    - what: What new prediction is being sought after velocity? → The text now seeks how position changes with time, using initial and final position vectors r₀ and r.
+    - evidence: What average-velocity and displacement relations are stated? → Average velocity is (v₀ + v)/2 over the interval, and displacement is average velocity multiplied by that interval.
+      - why: Why is the arithmetic mean of endpoint velocities valid here? → Under constant acceleration each velocity component varies linearly with time. The time average of a linear function equals the arithmetic mean of its endpoints. _(outside the book)_
+        - how: How should displacement and the position symbols be interpreted? → Displacement is r − r₀, not r alone. r and r₀ are position vectors in metres; the average velocity is in m s⁻¹ and multiplying it by t in seconds gives a displacement in metres. _(outside the book)_
+        - exception: Can the endpoint mean be used for arbitrary accelerated motion? → Not generally. If velocity does not vary linearly with time, its endpoint mean need not equal its time average. _(outside the book)_
+  - **khola (unpack):**
+    - displacement yaani शुरुआती जगह से अंतिम जगह तक position का vector बदलाव · image: घर से घूमकर दूसरी जगह पहुँचे तो घर से वहाँ तक सीधा तीर
+    - average velocity yaani कुल displacement को कुल समय से भाग देने पर मिली velocity · image: पूरा सफर नहीं, शुरू से अंत तक का तीर प्रति सेकंड
+    - kyon: Knowing final velocity does not yet tell the final position. _[standard]_ → For constant acceleration, use the average of initial and final velocity vectors. _[book]_ → Multiply average velocity by elapsed time to obtain displacement. _[book]_
+    - example / jagah: The bottom-right paragraph begins the next position-time derivation.
+    - aage: This sets up the position equation continued on the following page; no further printed equation appears here.
+    - screen par: Average the endpoint velocity arrows and multiply by a time bracket.
+    - is level ke liye: Do not replace average velocity by average speed, or use the endpoint mean without checking the acceleration condition.
+  - prerequisites: average velocity as displacement divided by time; constant acceleration; initial and final position vectors
+
+## Page 12 · passed after 1 round(s)
+
+For constant acceleration, r = r₀ + v₀t + ½at² separates into independent coordinate equations. Example 3.5 uses x = 84 m to find t = 6 s, y = 36.0 m and speed approximately 26 m s⁻¹. Ideal projectile motion combines unaccelerated horizontal motion with vertical acceleration −g, with launch components v₀ cos θ₀ and v₀ sin θ₀.
+
+- **p012-i1** · equation · facts_numbers · both · exam high
+  - r − r₀ = ((v + v₀)/2)t = (((v₀ + at) + v₀)/2)t = v₀t + ½at². Or, r = r₀ + v₀t + ½at² (3.34a).
+    - what: How can we predict position after a time t when acceleration is constant? → Add the initial position r₀ to the displacement v₀t + ½at². Here r and r₀ are position vectors in metres, v and v₀ are final and initial velocity vectors in m s⁻¹, a is constant acceleration in m s⁻², and t is elapsed time in seconds. _(outside the book)_
+    - evidence: What derivation is displayed for Eq. (3.34a)? → The page multiplies the mean velocity (v + v₀)/2 by t, substitutes v = v₀ + at, and simplifies to v₀t + ½at² before adding r₀.
+      - why: Why is the arithmetic mean of endpoint velocities valid here? → Constant acceleration makes each velocity component change linearly with time. Its time average is therefore the mean of its initial and final values; this need not hold for varying acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani origin से वस्तु कहाँ है, यह बताने वाला vector · image: घर से मैदान की जगह तक खींचा तीर
+    - constant acceleration yaani बराबर समय में velocity का बराबर vector बदलाव · image: हर सेकंड velocity के तीर में एक जैसा छोटा तीर जोड़ना
+    - kyon: To locate the particle later, first find its displacement from its starting position. _[standard]_ → With constant acceleration, mean velocity times time gives v₀t + ½at². _[book]_ → Adding the starting position gives the new position vector. _[book]_
+    - example / jagah: The starting point for Example 3.5.
+    - aage: The same vector relation can be resolved along coordinate axes.
+    - screen par: Add the initial-position, initial-velocity displacement and acceleration displacement arrows.
+    - is level ke liye: Check units: both v₀t and at² have units of length.
+  - prerequisites: displacement as change in position; vector addition; v = v₀ + at for constant acceleration; average velocity
+- **p012-i2** · paragraph · facts_numbers · both · exam medium
+  - It can be easily verified that the derivative of Eq. (3.34a), i.e. dr/dt gives Eq.(3.33a) and it also satisfies the condition that at t=0, r = r₀.
+    - what: What two checks does the page apply to the position equation? → Differentiation must recover the velocity equation, and substitution of t = 0 must recover the initial position r₀.
+    - evidence: What are the results of carrying out these checks? → For constant a, dr/dt = v₀ + at because r₀ is constant and d(t²)/dt = 2t. At t = 0, both time-dependent terms vanish, leaving r₀. _(outside the book)_
+      - why: Why check the initial position as well as the derivative? → Differentiation removes an additive constant. The initial-position condition fixes that constant, so checking velocity alone cannot determine the correct starting point. _(outside the book)_
+  - **khola (unpack):**
+    - initial condition yaani शुरू के समय वस्तु की दी हुई हालत · image: यात्रा शुरू होने पर नक्शे में लगाया शुरुआती निशान
+    - kyon: A candidate position law must describe the correct motion and the correct starting point. _[standard]_ → Its derivative checks velocity; t = 0 checks the starting position. _[book]_
+    - example / jagah: Verification of Eq. (3.34a).
+    - aage: Initial conditions are part of a physical solution, not optional decoration.
+    - screen par: Differentiate the equation, then set the clock to zero.
+    - is level ke liye: Two position functions differing by a constant vector have the same velocity.
+  - prerequisites: velocity as dr/dt; derivative of t²; initial conditions
+- **p012-i3** · equation · facts_numbers · both · exam high
+  - Equation (3.34a) can be written in component form as x = x₀ + v₀ₓt + ½aₓt²; y = y₀ + v₀ᵧt + ½aᵧt² (3.34b).
+    - what: What do the two component equations calculate? → They calculate the x- and y-coordinates at the same elapsed time t, using the starting coordinate, initial velocity component and acceleration component along the corresponding axis.
+    - evidence: How can the scalar equations be checked against the vector equation? → Write r = xî + yĵ, r₀ = x₀î + y₀ĵ, v₀ = v₀ₓî + v₀ᵧĵ and a = aₓî + aᵧĵ. Equating coefficients of î and ĵ gives the printed pair. Coordinates have units m, velocity components m s⁻¹, acceleration components m s⁻², and t has units s; î and ĵ are dimensionless unit vectors. _(outside the book)_
+      - how: How should signs be assigned? → Choose positive coordinate directions first. Each component is positive or negative according to its direction along that axis; the vector formula does not require every term to be positive. _(outside the book)_
+  - **khola (unpack):**
+    - component yaani किसी एक axis की दिशा वाला हिस्सा · image: तिरछे रास्ते को दाएँ और आगे की चाल में बाँटना
+    - kyon: A particle in a plane needs two coordinates to locate it. _[standard]_ → Resolve each vector in the position equation along x and y. _[standard]_ → Each coordinate then has its own constant-acceleration equation. _[book]_
+    - example / jagah: Example 3.5 uses the x-equation to find time and the y-equation to find height.
+    - aage: A two-dimensional calculation becomes two linked scalar calculations.
+    - screen par: Project each vector onto two perpendicular axes.
+    - is level ke liye: Components are signed quantities; t is shared by both equations.
+  - prerequisites: Cartesian coordinates; resolving vectors into components; constant-acceleration position equation
+- **p012-i4** · paragraph · cause_effect · both · exam high
+  - One immediate interpretation of Eq.(3.34b) is that the motions in x- and y-directions can be treated independently of each other. That is, motion in a plane (two-dimensions) can be treated as two separate simultaneous one-dimensional motions with constant acceleration along two perpendicular directions. This is an important result and is useful in analysing motion of objects in two dimensions. A similar result holds for three dimensions. The choice of perpendicular directions is convenient in many physical situations, as we shall see in section 3.9 for projectile motion.
+    - why: Why can the two coordinate motions be calculated independently? → In Eq. (3.34b), x uses the x initial conditions and aₓ, while y uses the y initial conditions and aᵧ. Each equation can therefore be solved along its own perpendicular direction.
+    - how: How are the separate calculations joined into one physical event? → The motions occur simultaneously, so the x and y values at a common t specify the particle's position at that instant. The page says the same component approach extends to three dimensions.
+      - why: Does independence mean that horizontal and vertical motion have unrelated clocks? → No. Independence concerns the component equations, not time. They describe one particle, and both components must be evaluated at the same elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - independently yaani हर axis की चाल का हिसाब उसके अपने components से करना · image: एक ही गेंद की साथ-साथ चलती दो परछाइयाँ
+    - simultaneous yaani एक ही समय पर होने वाला · image: एक घड़ी के सामने दोनों परछाइयों को देखना
+    - kyon: Tracking a curved path directly can be difficult. _[standard]_ → The coordinate equations separate the motion along perpendicular axes. _[book]_ → Combining their values at one time reconstructs the planar motion. _[standard]_
+    - example / jagah: The projectile introduced in section 3.9.
+    - aage: One component can determine time, which can then be used in the other.
+    - screen par: Animate one particle with two synchronized axis projections.
+    - is level ke liye: Independence does not mean equal velocities or equal accelerations.
+  - prerequisites: perpendicular coordinate axes; component position equations; simultaneous events
+- **p012-i5** · question · none · both · exam high
+  - Example 3.5 A particle starts from origin at t = 0 with a velocity 5.0î m/s and moves in x-y plane under action of a force which produces a constant acceleration of (3.0î + 2.0ĵ) m/s². (a) What is the y-coordinate of the particle at the instant its x-coordinate is 84 m ? (b) What is the speed of the particle at this time ?
+    - what: Which initial conditions and targets are specified? → The particle starts at the origin, with initial velocity only along +x and acceleration components 3.0 m s⁻² along x and 2.0 m s⁻² along y. We need y and speed when x reaches 84 m.
+    - how: What solution strategy should be chosen before substituting numbers? → Use the given x-coordinate to find the elapsed time, substitute that same time into y(t), then calculate the velocity components and their magnitude. _(outside the book)_
+  - prerequisites: component position equations; speed as velocity magnitude; origin as zero position
+- **p012-i6** · example · facts_numbers · both · exam high
+  - Answer From Eq. (3.34a) for r₀ = 0, the position of the particle is given by r(t) = v₀t + ½at² = 5.0ît + (1/2)(3.0î + 2.0ĵ)t² = (5.0t + 1.5t²)î + 1.0t²ĵ. Therefore, x(t) = 5.0t + 1.5t²; y(t) = +1.0t². Given x(t) = 84 m, t = ? 5.0t + 1.5t² = 84 ⇒ t = 6 s. At t = 6 s, y = 1.0(6)² = 36.0 m.
+    - what: What coordinate functions and answer follow from the data? → Resolving r(t) gives x(t) = 5.0t + 1.5t² and y(t) = 1.0t². Setting x to 84 m gives t = 6 s, at which y = 36.0 m.
+    - evidence: How can the reported time be checked? → At t = 6 s, the x displacement is 5.0 × 6 + 1.5 × 36 = 30 + 54 = 84 m, matching the required event. _(outside the book)_
+      - why: Why does y(t) have no term linear in time? → The initial velocity is 5.0î m s⁻¹, so its y-component is zero. The y displacement arises from the acceleration term, ½ × 2.0 × t². _(outside the book)_
+      - how: How should the second root of the time equation be handled? → The quadratic factors as (t − 6)(1.5t + 14) = 0, giving t = 6 s or −28/3 s. The negative value lies before the specified start at t = 0; the requested subsequent event uses 6 s. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani वह चुनी हुई जगह जहाँ x और y दोनों शून्य हैं · image: ग्राफ में दोनों axes के मिलने का निशान
+    - kyon: We know x at the required event, but do not yet know its time. _[book]_ → Solve the x-coordinate equation for the elapsed time. _[book]_ → Use that same time in y(t) to obtain 36.0 m. _[book]_
+    - example / jagah: Example 3.5(a): x = 84 m at t = 6 s.
+    - aage: The event time is now available for calculating velocity and speed.
+    - screen par: Resolve the position arrow, solve the x equation, and transfer the clock reading to y.
+    - is level ke liye: With t in seconds, numerical coordinate expressions return metres; do not confuse this upward-accelerating example with a gravity-only projectile.
+  - prerequisites: substitution into vector position equation; quadratic equations; initial velocity components
+- **p012-i7** · example · facts_numbers · both · exam high
+  - Now, the velocity v = dr/dt = (5.0 + 3.0t)î + 2.0tĵ. At t = 6 s, v = 23.0î + 12.0ĵ. speed = |v| = √(23² + 12²) ≅ 26 m s⁻¹.
+    - what: What velocity and speed are obtained at the event? → At 6 s the velocity components are 23.0 and 12.0 m s⁻¹ along +x and +y. The velocity is their vector combination, while its magnitude, the speed, is approximately 26 m s⁻¹.
+    - evidence: How is the speed evaluated numerically? → The perpendicular components give |v| = √(529 + 144) = √673 m s⁻¹, approximately 25.94 m s⁻¹, rounded to 26 m s⁻¹. _(outside the book)_
+      - why: Why are the component velocities not simply added to obtain speed? → The components point along perpendicular axes. Their resultant magnitude follows the Pythagorean relation, not scalar addition; 23 + 12 would wrongly treat them as pointing in the same direction. _(outside the book)_
+      - how: How does differentiation produce the velocity function? → Differentiate each position component: d(5.0t + 1.5t²)/dt = 5.0 + 3.0t and d(1.0t²)/dt = 2.0t. The fixed unit vectors do not change. _(outside the book)_
+  - **khola (unpack):**
+    - speed yaani velocity vector की लंबाई, दिशा बताए बिना चलने की तेजी · image: गाड़ी का speedometer तेजी बताता है, दिशा नहीं
+    - kyon: The question asks how fast the particle moves, not just where it is. _[book]_ → Differentiate position to obtain velocity at the known time. _[book]_ → Combine the perpendicular components by their vector magnitude. _[book]_
+    - example / jagah: Example 3.5(b), at the same t = 6 s found in part (a).
+    - aage: Position coordinates cannot be used in place of velocity components when calculating speed.
+    - screen par: Build a right triangle with sides 23 and 12 and highlight its resultant.
+    - is level ke liye: The unit vectors î and ĵ indicate directions and have no units; velocity components here are in m s⁻¹.
+  - prerequisites: derivative of a position function; Pythagorean theorem; velocity vector and speed
+- **p012-i8** · heading · none · both
+  - 3.9 PROJECTILE MOTION
+- **p012-i9** · definition · definition · both · exam medium
+  - As an application of the ideas developed in the previous sections, we consider the motion of a projectile. An object that is in flight after being thrown or projected is called a projectile. Such a projectile might be a football, a cricket ball, a baseball or any other object.
+    - what: What makes an object a projectile in the page's description? → It is in flight after being thrown or projected. The term describes its motion after launch rather than a special material or shape.
+    - evidence: Which examples does the book give? → A football, a cricket ball and a baseball are named; the definition can apply to other projected objects too.
+      - how: How does a thrown ball connect this topic to component motion? → An obliquely thrown ball changes both horizontal and vertical position during the same flight. Resolving its motion lets us apply the earlier coordinate method. _(outside the book)_
+  - **khola (unpack):**
+    - projectile yaani फेंके या launch किए जाने के बाद हवा में चलती वस्तु · image: हाथ से छूटकर हवा में जाती क्रिकेट की गेंद
+    - kyon: A thrown ball provides a familiar case of motion in a plane. _[standard]_ → The object in flight after projection is called a projectile. _[book]_
+    - example / jagah: Football, cricket ball and baseball in flight.
+    - aage: The next step is to specify which forces and accelerations will be included.
+    - screen par: Release a ball and highlight the flight after it leaves the hand.
+    - is level ke liye: The launch action and subsequent flight are different stages; the flight model is specified separately.
+  - prerequisites: motion in a plane; horizontal and vertical directions; a launched object's flight
+- **p012-i10** · paragraph · cause_effect · both · exam high
+  - The motion of a projectile may be thought of as the result of two separate, simultaneously occurring components of motions. One component is along a horizontal direction without any acceleration and the other along the vertical direction with constant acceleration due to the force of gravity.
+    - why: Why do horizontal and vertical motions behave differently in this model? → The page assigns no acceleration horizontally and constant acceleration due to gravity vertically. Thus the two perpendicular components have different acceleration conditions.
+    - how: How is the overall flight described using these components? → Treat the horizontal and vertical motions separately but let them occur simultaneously; their combined positions describe the projectile's motion.
+      - why: Does zero horizontal acceleration imply zero horizontal velocity? → No. Acceleration measures change in velocity. With zero horizontal acceleration the initial horizontal velocity stays constant, and can be nonzero. _(outside the book)_
+      - consequence: What happens to acceleration at the highest point? → In the ideal model, vertical velocity is momentarily zero at the highest point, but gravity still gives downward acceleration. Zero velocity at an instant does not mean zero acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - horizontal direction yaani ज़मीन के समानांतर चुनी हुई दिशा · image: समतल मेज़ के किनारे की दिशा
+    - vertical direction yaani सीधे ऊपर-नीचे की दिशा · image: हाथ से छूटी चीज़ के नीचे गिरने की दिशा
+    - kyon: We need a simpler way to track a ball's flight. _[standard]_ → Separate its simultaneous horizontal and vertical motions. _[book]_ → Use zero horizontal acceleration and constant gravity-driven vertical acceleration. _[book]_
+    - example / jagah: An idealised ball thrown at an angle.
+    - aage: The general component equations simplify when aₓ = 0 and aᵧ = −g.
+    - screen par: Separate a moving ball into a steady horizontal projection and a vertically accelerating projection.
+    - is level ke liye: This description uses the negligible-air-resistance assumption stated immediately below.
+  - prerequisites: independent component motion; difference between velocity and acceleration; gravity
+- **p012-i11** · paragraph · timeline · both · exam low
+  - It was Galileo who first stated this independency of the horizontal and the vertical components of projectile motion in his Dialogue on the great world systems (1632).
+    - when: Which dated work does the page associate with this principle? → It attributes the first statement of horizontal–vertical independence to Galileo in Dialogue on the great world systems, dated 1632.
+    - why: Why is this historical note placed here? → It identifies the historical source credited for the component-independence idea being used to analyse projectile motion. _(outside the book)_
+      - how: How does that idea simplify the flight problem? → It replaces one planar-motion calculation with separate horizontal and vertical calculations evaluated at the same time.
+  - **khola (unpack):**
+    - independency yaani दो directions की चाल का अलग-अलग हिसाब किया जा सकना · image: एक गेंद के लिए दो axes पर अलग, साथ चलते निशान
+    - kyon: The method just introduced has a historical attribution. _[standard]_ → The page credits Galileo's 1632 work with stating component independence. _[book]_
+    - example / jagah: Dialogue on the great world systems (1632).
+    - aage: Links the historical statement to the component method used next.
+    - screen par: Place Galileo's attribution at 1632 on a short timeline beside the two component arrows.
+  - prerequisites: horizontal–vertical independence
+- **p012-i12** · paragraph · facts_numbers · both · exam high
+  - In our discussion, we shall assume that the air resistance has negligible effect on the motion of the projectile. Suppose that the projectile is launched with velocity v₀ that makes an angle θ₀ with the x-axis as shown in Fig. 3.16.
+    - what: What assumption and launch data define the discussion? → Air resistance is assumed to have negligible effect. The projectile starts with velocity v₀ making an angle θ₀ with the x-axis.
+    - evidence: What on this page establishes the launch-angle convention? → The text explicitly measures θ₀ from the x-axis and refers to Fig. 3.16; the figure itself is not present on this page.
+      - why: Why does neglecting air resistance matter? → Drag can alter horizontal as well as vertical motion. Neglecting it permits the gravity-only idealisation rather than assuming that a real ball necessarily follows it exactly. _(outside the book)_
+      - how: How are v₀ and θ₀ measured? → The initial speed, the magnitude of v₀, is measured in m s⁻¹; the launch angle is measured in degrees or radians relative to the chosen +x direction, with a consistent angle convention for trigonometry. _(outside the book)_
+  - **khola (unpack):**
+    - negligible yaani इस model में इतना कम असर कि हिसाब में छोड़ सकें · image: हिसाब सरल करने के लिए बहुत छोटा असर अलग रखना
+    - launched yaani शुरुआती velocity देकर छोड़ा गया · image: हाथ से गेंद को तिरछा फेंकना
+    - kyon: A real ball experiences air resistance as well as gravity. _[standard]_ → The book neglects air resistance to set up its ideal motion model. _[book]_ → Initial velocity and its angle then specify the launch. _[book]_
+    - example / jagah: The launch described for Fig. 3.16, which is referenced but not shown here.
+    - aage: Resolve the launch velocity and use gravity as the acceleration after projection.
+    - screen par: Mark a launch arrow and its angle from the horizontal; fade the drag arrow.
+    - is level ke liye: Negligible drag is an assumption, not a claim that air exerts no force in real life.
+  - prerequisites: air resistance as a force; initial velocity; angle with the x-axis
+- **p012-i13** · equation · cause_effect · both · exam high
+  - After the object has been projected, the acceleration acting on it is that due to gravity which is directed vertically downward: a = −gĵ. Or, aₓ = 0, aᵧ = −g (3.35).
+    - why: Why is the projectile acceleration written −gĵ? → The page takes the acceleration after projection to be due to gravity and directed vertically downward, with zero horizontal component and vertical component −g.
+    - how: How does the sign convention produce the minus sign? → With +ĵ chosen upward, downward acceleration points opposite to ĵ. The positive magnitude g therefore appears as −g in aᵧ. Acceleration and g have units m s⁻²; ĵ is a dimensionless upward unit vector. _(outside the book)_
+      - why: Does downward acceleration mean the projectile must already be moving downward? → No. During ascent its velocity can be upward while acceleration remains downward. Acceleration describes how velocity changes, not necessarily its current direction. _(outside the book)_
+      - consequence: What does this imply for the velocity components? → Using constant-acceleration kinematics gives vₓ = v₀ₓ and vᵧ = v₀ᵧ − gt. The horizontal velocity remains constant while the vertical velocity changes at a constant rate. _(outside the book)_
+  - **khola (unpack):**
+    - g yaani gravity से होने वाले acceleration की positive मात्रा · image: गिरती गेंद की velocity में नीचे की ओर बढ़ोतरी
+    - kyon: To use coordinate equations we need the acceleration along each axis. _[standard]_ → After launch, the ideal model assigns the acceleration to downward gravity. _[book]_ → With upward-positive y, its components are 0 and −g. _[book]_
+    - example / jagah: The ascending, highest and descending parts of an ideal projectile flight.
+    - aage: The same acceleration vector is used throughout the flight in this constant-g model.
+    - screen par: Keep equal downward acceleration arrows attached to successive flight positions.
+    - is level ke liye: If downward is chosen positive instead, the component sign changes; physics does not.
+  - prerequisites: upward positive y convention; gravity; acceleration components; v = v₀ + at
+- **p012-i14** · equation · facts_numbers · both · exam high
+  - The components of initial velocity v₀ are: v₀ₓ = v₀ cos θ₀; v₀ᵧ = v₀ sin θ₀ (3.36).
+    - what: What are the initial horizontal and vertical velocity components? → For the launch angle θ₀ measured from the x-axis, the page gives v₀ₓ = v₀ cos θ₀ and v₀ᵧ = v₀ sin θ₀.
+    - evidence: How does a right triangle verify these expressions? → The initial velocity vector has magnitude v₀ and acts as the hypotenuse. Its x projection is adjacent to θ₀, giving cosine; its y projection is opposite, giving sine. v₀, v₀ₓ and v₀ᵧ have units m s⁻¹; sine and cosine are dimensionless. _(outside the book)_
+      - why: Why must the angle reference be checked instead of memorising x equals cosine? → The adjacent component takes cosine. If an angle were measured from the vertical instead, the vertical component would be adjacent and take cosine. The printed pair relies on θ₀ being measured from x. _(outside the book)_
+      - how: How can limiting angles check the component formulas? → At θ₀ = 0, the launch is horizontal, giving v₀ₓ = v₀ and v₀ᵧ = 0. At 90°, it is vertical, giving v₀ₓ = 0 and v₀ᵧ = v₀. _(outside the book)_
+  - **khola (unpack):**
+    - components of initial velocity yaani launch के समय velocity के x और y दिशा वाले हिस्से · image: तिरछे तीर की फर्श और दीवार पर पड़ती projections
+    - kyon: The flight equations require separate initial velocities along x and y. _[standard]_ → Resolve the launch arrow using the angle measured from x. _[standard]_ → The adjacent projection is v₀ cos θ₀ and the opposite projection is v₀ sin θ₀. _[book]_
+    - example / jagah: The oblique launch specified just above Eq. (3.35).
+    - aage: Together with aₓ = 0 and aᵧ = −g, these provide initial data for projectile kinematics.
+    - screen par: Drop perpendicular projections from the launch arrow and label adjacent and opposite sides.
+    - is level ke liye: Check v₀ₓ² + v₀ᵧ² = v₀²; do not add component magnitudes to obtain initial speed.
+  - prerequisites: right-triangle sine and cosine; vector projections; angle measured from x-axis
+
+## Page 13 · passed after 2 round(s)
+
+For launch from the origin, x = v₀ cosθ₀ t and y = v₀ sinθ₀ t − gt²/2. Horizontal velocity stays constant while vertical velocity changes under gravity. Eliminating time gives a parabola. At the apex vᵧ = 0, but horizontal velocity remains; tₘ = v₀ sinθ₀/g, same-level flight time T_f = 2tₘ, and hₘ = (v₀ sinθ₀)²/(2g). Horizontal range is introduced as the horizontal distance to the descending crossing of the launch level.
+
+- **p013-i1** · diagram · figure · image · exam high
+  - An object is projected from O. The x-axis points right and the y-axis points upward. A straight initial-velocity arrow v₀ makes angle θ₀ with +x. Dashed horizontal and vertical projections form a right triangle with legs v₀ cosθ₀ and v₀ sinθ₀. A blue trajectory bends below the initial-velocity direction. A separate acceleration arrow points downward, a = −gĵ.
+    - what: What problem does this diagram help solve? → It separates the initial launch velocity into horizontal and vertical components so that the two coordinate motions can be calculated.
+    - which: Which arrows represent velocity and acceleration? → The slanted arrow from O represents initial velocity; the separate downward arrow represents gravitational acceleration.
+      - why: Why does the path bend below the launch direction? → Downward acceleration changes the vertical velocity while horizontal velocity is unchanged in the ideal projectile model. _(outside the book)_
+  - **khola (unpack):**
+    - projection angle yaani फेंकते समय velocity और horizontal के बीच का angle · image: तिरछी ऊपर फेंकी गई गेंद
+    - kyon: To locate a thrown object, first split its launch into horizontal and vertical parts. _[standard]_ → Gravity acts downward, so the two parts evolve differently. _[standard]_
+    - example / jagah: A ball thrown obliquely upward, idealising away air resistance.
+    - aage: Provides the initial components used in Eq. (3.37).
+    - screen par: Resolve the slanted arrow into perpendicular projections, then bend the trajectory.
+    - is level ke liye: The projection triangle represents velocity components, not distances travelled.
+  - prerequisites: Resolving a vector into perpendicular components; Velocity and acceleration as different vectors
+- **p013-i2** · diagram_label · figure · image · exam medium
+  - O marks the launch origin; x labels the rightward horizontal axis; y labels the upward vertical axis.
+    - what: What does O identify? → It identifies the initial position chosen as the reference-frame origin.
+    - which: Which directions are positive? → Rightward is +x and upward is +y.
+      - how: How does this choice affect the gravity sign? → Downward acceleration has a negative y-component because upward was chosen positive. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani वह जगह जहाँ से position गिनना शुरू करते हैं · image: दूरी नापने की tape का zero निशान
+    - kyon: Positions need a reference point. _[standard]_ → Choosing launch as O makes both initial coordinates zero. _[book]_
+    - example / jagah: Launch point in Fig. 3.16.
+    - aage: Initial position terms disappear.
+    - screen par: Pin O and extend the two axes.
+    - is level ke liye: x and y are positions measured in metres; O is a point, not a measured quantity.
+  - prerequisites: Cartesian coordinate axes
+- **p013-i3** · diagram_label · figure · image · exam high
+  - v₀ labels the initial velocity vector from O; θ₀ labels its angle above +x.
+    - what: What do v₀ and θ₀ specify? → They specify the initial speed and launch direction, the two parameters used in the position equations.
+    - which: Which line defines θ₀? → θ₀ lies between the initial-velocity arrow and the positive horizontal axis.
+      - how: How are their units distinguished? → v₀ is measured in m s⁻¹; θ₀ is an angle expressed in degrees or radians. _(outside the book)_
+  - **khola (unpack):**
+    - initial speed yaani शुरू में गेंद कितनी तेज चल रही है · image: हाथ से छूटते ही गेंद की speed
+    - kyon: A launch needs both speed and direction. _[standard]_ → v₀ and θ₀ supply the component values. _[book]_
+    - example / jagah: The instant a ball leaves the hand.
+    - aage: Initial conditions determine the subsequent ideal trajectory.
+    - screen par: Highlight the launch arrow and sweep its angle.
+    - is level ke liye: Keep θ₀ fixed while the velocity direction θ changes.
+  - prerequisites: Vector magnitude and direction
+- **p013-i4** · diagram_label · figure · both · exam high
+  - v₀ cosθ₀ labels the horizontal leg of the initial-velocity projection triangle.
+    - what: What does this leg measure? → It measures the initial horizontal velocity component v₀ₓ.
+    - which: Which trigonometric ratio gives this component? → Cosine gives the adjacent side divided by the hypotenuse, hence v₀ₓ = v₀ cosθ₀. _(outside the book)_
+      - why: Why is this not a horizontal displacement? → The triangle resolves a velocity vector, so its sides have velocity units, m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - horizontal component yaani velocity का दाएँ-बाएँ वाला हिस्सा · image: गेंद के आगे बढ़ने का हिस्सा
+    - kyon: Horizontal motion needs a horizontal initial velocity. _[standard]_ → Projecting v₀ onto x gives v₀ cosθ₀. _[standard]_
+    - example / jagah: Bottom leg of the dashed triangle.
+    - aage: Multiplication by time gives x.
+    - screen par: Drop the perpendicular and light up the adjacent leg.
+    - is level ke liye: Unit: m s⁻¹.
+  - prerequisites: Cosine in a right triangle
+- **p013-i5** · diagram_label · figure · image · exam high
+  - v₀ sinθ₀ labels the vertical leg of the initial-velocity projection triangle.
+    - what: What does the vertical leg represent? → It represents the initial upward component v₀ᵧ.
+    - which: Which trigonometric ratio is needed? → The leg opposite θ₀ equals the hypotenuse multiplied by sinθ₀. _(outside the book)_
+      - how: How does this component affect the rise? → It supplies the initial upward velocity that gravity reduces to zero at the apex. _(outside the book)_
+  - **khola (unpack):**
+    - vertical component yaani velocity का ऊपर-नीचे वाला हिस्सा · image: फेंकी गेंद का ऊपर उठना
+    - kyon: The rise needs an initial upward component. _[standard]_ → Resolving perpendicular to x gives v₀ sinθ₀. _[standard]_
+    - example / jagah: Left vertical dimension in Fig. 3.16.
+    - aage: Sets the initial condition for free-fall-like vertical motion.
+    - screen par: Project the arrow upward onto y.
+    - is level ke liye: Unit: m s⁻¹; do not confuse initial vertical velocity with its later value.
+  - prerequisites: Sine in a right triangle
+- **p013-i6** · diagram_label · figure · image · exam high
+  - a = −gĵ labels the downward acceleration vector.
+    - what: What does −gĵ express? → Acceleration has magnitude g and acts opposite the upward y unit vector ĵ. _(outside the book)_
+    - which: Which component of acceleration is absent? → There is no horizontal component in the displayed acceleration vector.
+      - why: Why does the acceleration not turn upward during ascent? → Gravity acts downward whether the projectile is rising or falling; velocity direction does not determine gravitational acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - ĵ yaani +y की तरफ दिशा बताने वाला unit vector · image: ऊपर की ओर लगा दिशा का तीर
+    - kyon: The velocity change needs a signed acceleration. _[standard]_ → With upward positive, downward gravity is −gĵ. _[standard]_
+    - example / jagah: A ball throughout its flight.
+    - aage: aₓ = 0 and aᵧ = −g explain the component equations.
+    - screen par: Keep a downward acceleration arrow fixed as the ball moves.
+    - is level ke liye: a and g have units m s⁻²; ĵ is dimensionless.
+  - prerequisites: Unit vectors; Sign convention for vertical motion
+- **p013-i7** · caption · none · both
+  - Fig 3.16 Motion of an object projected with velocity v₀ at angle θ₀.
+- **p013-i8** · equation · facts_numbers · both · exam medium
+  - If we take the initial position to be the origin of the reference frame as shown in Fig. 3.16, we have : x₀ = 0, y₀ = 0
+    - what: What does choosing the launch point as origin accomplish? → It sets the initial x- and y-coordinates to zero, simplifying the position equations.
+    - evidence: What represents this choice on the page? → Fig. 3.16 places the launch at O, and the text states x₀ = 0 and y₀ = 0.
+      - why: Why does zero position not imply zero velocity? → Position specifies location relative to an origin; velocity specifies the rate and direction of position change. A moving object can pass through the origin. _(outside the book)_
+  - **khola (unpack):**
+    - initial position yaani शुरू में object कहाँ है · image: दौड़ की starting line
+    - kyon: To predict position, choose where coordinate measurement starts. _[standard]_ → Putting that point at launch removes the initial-coordinate offsets. _[standard]_
+    - example / jagah: O in Fig. 3.16.
+    - aage: The next position equations contain no x₀ or y₀ terms.
+    - screen par: Reset both coordinate counters to zero at launch.
+    - is level ke liye: x₀ and y₀ are initial coordinates in metres; subscript 0 means initial.
+  - prerequisites: Position coordinates; Initial conditions
+- **p013-i9** · equation · facts_numbers · both · exam high
+  - Then, Eq.(3.34b) becomes : x = v₀ₓt = (v₀ cosθ₀)t and y = (v₀ sinθ₀)t − (½)gt² (3.37)
+    - what: How can the projectile's location at time t be predicted? → Use constant horizontal motion for x and uniformly accelerated vertical motion for y, with initial components v₀ cosθ₀ and v₀ sinθ₀. _(outside the book)_
+    - evidence: What initial-condition check do these equations satisfy? → At t = 0 both expressions give zero, matching the selected origin. _(outside the book)_
+      - why: Why is there a t² term in y but not in x? → Vertical acceleration is −g, whereas horizontal acceleration is zero in this model. _(outside the book)_
+      - how: How should the symbols and units be read? → x and y are coordinates in m; t is elapsed time in s; v₀ and v₀ₓ are initial speed and horizontal velocity in m s⁻¹; g is gravitational acceleration magnitude in m s⁻²; θ₀ is the launch angle. _(outside the book)_
+  - **khola (unpack):**
+    - coordinates yaani चुने हुए zero से कितनी आगे और कितनी ऊपर जगह है · image: दीवार पर गेंद की जगह बताने के लिए दो दूरियाँ
+    - kyon: A single curved path is difficult to calculate directly. _[standard]_ → Calculate horizontal position with zero acceleration and vertical position with −g. _[standard]_ → The two coordinates locate the same object at the same time. _[standard]_
+    - example / jagah: An ideal ball launched from O.
+    - aage: These equations generate the trajectory, flight time and maximum height.
+    - screen par: Advance one clock while updating x and y together.
+    - is level ke liye: The time t is shared by both component motions; do not assign separate flight clocks.
+  - prerequisites: s = ut + ½at²; Initial velocity components; Chosen origin
+- **p013-i10** · equation · facts_numbers · both · exam high
+  - The components of velocity at time t can be obtained using Eq.(3.33b) : vₓ = v₀ₓ = v₀ cosθ₀; vᵧ = v₀ sinθ₀ − gt (3.38)
+    - what: What changes in the velocity during flight? → The horizontal component remains v₀ cosθ₀ while the vertical component changes as v₀ sinθ₀ − gt.
+    - evidence: What does the absence or presence of t show? → vₓ has no time-dependent term; vᵧ contains −gt, so it decreases with elapsed time. _(outside the book)_
+      - how: How does the sign of vᵧ distinguish ascent and descent? → With upward positive, vᵧ is positive during ascent, zero at the apex and negative during descent. _(outside the book)_
+  - **khola (unpack):**
+    - components of velocity yaani चलने की velocity के horizontal और vertical हिस्से · image: गेंद का आगे बढ़ना और ऊपर-नीचे चलना अलग देखकर समझना
+    - kyon: To know the direction of motion, update both velocity components. _[standard]_ → Only the vertical component receives a gravitational change −gt. _[standard]_
+    - example / jagah: Velocity arrows at successive points in Fig. 3.17.
+    - aage: Setting vᵧ to zero locates the highest point in time.
+    - screen par: Keep the horizontal arrow fixed and shorten then reverse the vertical arrow.
+    - is level ke liye: vₓ, vᵧ, v₀ₓ and v₀ are in m s⁻¹; gt has the same unit.
+  - prerequisites: v = u + at; Signed vertical velocity
+- **p013-i11** · paragraph · cause_effect · both · exam high
+  - Equation (3.37) gives the x-, and y-coordinates of the position of a projectile at time t in terms of two parameters — initial speed v₀ and projection angle θ₀. Notice that the choice of mutually perpendicular x-, and y-directions for the analysis of the projectile motion has resulted in a simplification. One of the components of velocity, i.e. x-component remains constant throughout the motion and only the y-component changes, like an object in free fall in vertical direction. This is shown graphically at few instants in Fig. 3.17.
+    - why: Why choose perpendicular horizontal and vertical directions? → The horizontal velocity then stays constant while the vertical motion follows free-fall-like change, simplifying the analysis.
+    - how: How do initial speed and projection angle enter the prediction? → They determine v₀ cosθ₀ and v₀ sinθ₀, which appear in the coordinate equations at every time t.
+      - why: Why does horizontal motion not delay the vertical fall? → In the ideal model the component equations are independent; the vertical acceleration is not changed by adding horizontal velocity. _(outside the book)_
+  - **khola (unpack):**
+    - parameters yaani शुरू में तय की गई वे quantities जिनसे motion तय होता है · image: गेंद फेंकते समय speed और angle चुनना
+    - free fall yaani gravity के असर से होने वाला motion · image: हाथ से छोड़ी हुई गेंद
+    - kyon: A curved motion needs a simpler calculation route. _[standard]_ → Resolve along axes aligned horizontally and vertically. _[book]_ → One velocity component stays constant; the other follows vertical free fall. _[book]_
+    - example / jagah: Successive velocity triangles in Fig. 3.17.
+    - aage: Two familiar one-dimensional motions explain one two-dimensional path.
+    - screen par: Split the moving ball into synchronised horizontal and vertical projections.
+    - is level ke liye: Standard model: negligible air resistance and approximately uniform downward g.
+  - prerequisites: Perpendicular vector components; Vertical free fall
+- **p013-i12** · equation · cause_effect · both · exam high
+  - Note that at the point of maximum height, vᵧ = 0 and therefore, θ = tan⁻¹(vᵧ/vₓ) = 0
+    - why: Why is the velocity horizontal at the highest point? → The vertical component is zero there, so the angle given by tan⁻¹(vᵧ/vₓ) is zero.
+    - how: How can the projectile still move when vᵧ is zero? → Its nonzero horizontal component remains, so zero vertical velocity does not mean zero total velocity. _(outside the book)_
+      - exception: When would the displayed ratio not apply at the apex? → For a purely vertical launch, vₓ is also zero at the apex, so vᵧ/vₓ is undefined there. _(outside the book)_
+  - **khola (unpack):**
+    - maximum height yaani गेंद की उड़ान की सबसे ऊँची जगह · image: ऊपर जाकर नीचे लौटती गेंद का मोड़
+    - kyon: Find the instant where upward motion changes to downward motion. _[standard]_ → At that turning point the vertical component is zero. _[book]_ → The remaining horizontal component makes θ zero. _[book]_
+    - example / jagah: Top of Fig. 3.17.
+    - aage: The apex condition determines tₘ.
+    - screen par: Erase only the vertical arrow at the apex.
+    - is level ke liye: θ is the instantaneous direction angle; tan⁻¹ means inverse tangent, not reciprocal tangent.
+  - prerequisites: Tangent of a vector direction angle; Components versus total velocity
+- **p013-i13** · heading · none · both
+  - Equation of path of a projectile
+- **p013-i14** · paragraph · process · both · exam high
+  - What is the shape of the path followed by the projectile? This can be seen by eliminating the time between the expressions for x and y as given in Eq. (3.37). We obtain:
+    - how: How do we obtain an equation for the path rather than position versus time? → Eliminate the common time variable between x(t) and y(t) to relate y directly to x.
+    - when: When can this substitution be made using x(t)? → When v₀ cosθ₀ is nonzero, solve t = x/(v₀ cosθ₀) and substitute it into y(t). _(outside the book)_
+      - why: Why eliminate time? → The shape is the relation between horizontal and vertical coordinates, independent of how the path is parameterised by time. _(outside the book)_
+  - **khola (unpack):**
+    - eliminating the time yaani दो equations से t हटाकर सीधे x और y का रिश्ता निकालना · image: घड़ी हटाकर केवल गेंद की खींची हुई राह देखना
+    - kyon: To identify shape, relate height to horizontal position. _[standard]_ → Use x to express the shared time and substitute into y. _[standard]_
+    - example / jagah: Eq. (3.37) leading to Eq. (3.39).
+    - aage: The resulting equation is quadratic in x.
+    - screen par: Substitute the expression for t and cancel it from the equations.
+    - is level ke liye: A vertical launch cannot use division by v₀ cosθ₀.
+  - prerequisites: Solving a linear equation; Substitution between equations
+- **p013-i15** · equation · facts_numbers · both · exam high
+  - y = (tanθ₀)x − [g/{2(v₀ cosθ₀)²}]x² (3.39)
+    - what: What does the trajectory equation predict? → It gives vertical coordinate y at horizontal coordinate x for the specified launch. _(outside the book)_
+    - evidence: How is the coefficient of x² obtained? → Substituting t = x/(v₀ cosθ₀) into −gt²/2 gives −gx²/[2(v₀ cosθ₀)²]. _(outside the book)_
+      - why: Why is the linear coefficient tanθ₀? → The first vertical term becomes v₀ sinθ₀ x/(v₀ cosθ₀), leaving x tanθ₀. _(outside the book)_
+  - **khola (unpack):**
+    - equation of path yaani हर आगे की दूरी x पर ऊँचाई y बताने वाला रिश्ता · image: गेंद की राह को graph पर खींचना
+    - kyon: We need height without keeping time as a separate input. _[standard]_ → Substitute the horizontal-time expression into both vertical terms. _[standard]_ → Simplify to one linear and one negative quadratic term. _[standard]_
+    - example / jagah: The blue trajectory in Fig. 3.17.
+    - aage: A quadratic relation identifies the path as a parabola.
+    - screen par: Build the straight launch-line term, then subtract the gravity term.
+    - is level ke liye: x and y are in m; tanθ₀ is dimensionless; g/[2(v₀ cosθ₀)²] has unit m⁻¹.
+  - prerequisites: Eq. (3.37); tanθ = sinθ/cosθ; Squaring a fraction
+- **p013-i16** · paragraph · cause_effect · both · exam high
+  - Now, since g, θ₀ and v₀ are constants, Eq. (3.39) is of the form y = ax + bx², in which a and b are constants. This is the equation of a parabola, i.e. the path of the projectile is a parabola (Fig. 3.17).
+    - why: Why is the trajectory identified as a parabola? → With g, θ₀ and v₀ constant, Eq. (3.39) has the quadratic form y = ax + bx² with constant coefficients.
+    - how: How do a and b correspond to the projectile equation? → a = tanθ₀ and b = −g/[2(v₀ cosθ₀)²]. The negative b makes the graph open downward. _(outside the book)_
+      - exception: What limits the parabolic idealisation? → The standard derivation assumes negligible air resistance and constant downward gravitational acceleration; a purely vertical launch is a separate straight-line case. _(outside the book)_
+  - **khola (unpack):**
+    - parabola yaani quadratic equation से बनने वाला मुड़ा हुआ graph · image: तिरछी फेंकी गेंद की ऊपर उठकर नीचे लौटती राह
+    - kyon: The path shape needs an algebraic test. _[standard]_ → Fixed launch parameters make both coefficients constant. _[book]_ → A quadratic coordinate relation gives a parabola. _[book]_
+    - example / jagah: Fig. 3.17.
+    - aage: The ideal path has an apex and same-level symmetry.
+    - screen par: Match the trajectory equation to y = ax + bx² and trace its curve.
+    - is level ke liye: Here a is dimensionless and b has unit m⁻¹.
+  - prerequisites: Quadratic graphs; Trajectory equation
+- **p013-i17** · diagram · figure · image · exam high
+  - A blue parabolic trajectory rises from O, reaches an apex and falls through the horizontal launch level. Velocity vectors tangent to the path are resolved into horizontal and vertical arrows at launch, during ascent, at the apex, during descent and at return to the launch level. Horizontal arrows have the same magnitude. Vertical arrows point upward on ascent, vanish at the apex and point downward on descent. The launch and same-level return angles are θ₀ and −θ₀.
+    - what: What does the sequence of velocity triangles show? → It shows constant horizontal velocity and changing vertical velocity along a parabolic path.
+    - which: Which vector is tangent to the trajectory? → The resultant velocity v is tangent; the horizontal and vertical arrows are its components. _(outside the book)_
+      - how: How does the diagram show same-level symmetry? → At return to the launch level, the horizontal component is unchanged and the vertical component is the negative of its initial value, giving angle −θ₀.
+  - **khola (unpack):**
+    - resultant velocity yaani दो components मिलाकर बनी असली velocity · image: आगे और ऊपर दोनों तरह चलती गेंद का तिरछा तीर
+    - kyon: The path alone does not show how velocity changes. _[standard]_ → Draw components at successive positions. _[book]_ → Their changing vertical part rotates the resultant from upward to downward. _[standard]_
+    - example / jagah: Successive arrow triangles in Fig. 3.17.
+    - aage: Connects trajectory geometry to time-to-apex and flight symmetry.
+    - screen par: Carry a constant horizontal arrow along the curve while reversing the vertical arrow.
+    - is level ke liye: Velocity is horizontal at the apex, but acceleration is still downward.
+  - prerequisites: Vector addition; Velocity components; Parabolic trajectory
+- **p013-i18** · diagram_label · figure · image · exam medium
+  - O labels the launch point at the intersection of rightward x and upward y axes.
+    - what: What level does the horizontal axis represent? → It is the launch level y = 0. _(outside the book)_
+    - which: Which crossing is used for flight time? → The descending crossing of the launch level, not the initial point O.
+      - why: Why distinguish these crossings? → Both have y = 0, but one is launch at t = 0 and the other is return after a positive elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - launch level yaani जिस ऊँचाई से गेंद शुरू हुई · image: हाथ की ऊँचाई पर खींची horizontal line
+    - kyon: Return must be measured relative to a level. _[standard]_ → The x-axis marks the original height. _[standard]_
+    - example / jagah: Horizontal axis of Fig. 3.17.
+    - aage: Defines the same-level endpoint for T_f.
+    - screen par: Highlight both intersections with y = 0.
+    - is level ke liye: x and y are in metres; O is a point label.
+  - prerequisites: Coordinate origin; Meaning of y = 0
+- **p013-i19** · diagram_label · figure · image · exam high
+  - v₀ labels the initial slanted velocity; θ₀ is its angle above x; v₀ᵧĵ labels the upward initial component; v₀ₓî labels the rightward initial component.
+    - what: What do the initial component labels mean? → v₀ₓî and v₀ᵧĵ are the horizontal and vertical vector parts whose sum is the initial velocity. _(outside the book)_
+    - which: Which unit vectors identify their directions? → î identifies +x and ĵ identifies +y. _(outside the book)_
+      - how: How do the components relate to the launch angle? → v₀ₓ = v₀ cosθ₀ and v₀ᵧ = v₀ sinθ₀.
+  - **khola (unpack):**
+    - î yaani +x की दिशा बताने वाला unit vector · image: दाईं तरफ लगा दिशा का तीर
+    - kyon: Each component needs both magnitude and direction. _[standard]_ → The x and y subscripts select components; î and ĵ give their axis directions. _[standard]_
+    - example / jagah: Launch triangle at O.
+    - aage: Sets the baseline for comparing later arrows.
+    - screen par: Add the two initial component arrows tip to tail.
+    - is level ke liye: Velocity components have units m s⁻¹; unit vectors and angles are not velocities.
+  - prerequisites: Initial velocity resolution; Unit vectors
+- **p013-i20** · diagram_label · figure · image · exam high
+  - v labels the upward-right resultant velocity; vᵧĵ labels its upward vertical component; v₀ₓî labels its rightward horizontal component.
+    - what: What is different from the launch triangle? → The vertical component has decreased while the horizontal component remains v₀ₓ.
+    - which: Which way does the resultant point during ascent? → It points upward and forward along the trajectory.
+      - why: Why does its upward tilt decrease? → Gravity reduces vᵧ while vₓ stays fixed, so the ratio vᵧ/vₓ decreases. _(outside the book)_
+  - **khola (unpack):**
+    - ascent yaani गेंद का ऊपर जाने वाला हिस्सा · image: फेंकने के बाद ऊपर चढ़ती गेंद
+    - kyon: Track how the rising ball changes direction. _[standard]_ → Reduce only its upward velocity component. _[standard]_
+    - example / jagah: Left side of the parabolic arc.
+    - aage: Leads toward a horizontal velocity at the apex.
+    - screen par: Shorten the upward leg while preserving the horizontal leg.
+    - is level ke liye: v denotes the resultant vector; its components are measured in m s⁻¹.
+  - prerequisites: Velocity-component equations
+- **p013-i21** · diagram_label · figure · image · exam high
+  - vᵧ = 0 is written above the apex; v = v₀ₓî labels the horizontal velocity arrow; θ = 0 labels its direction angle.
+    - what: What survives at the apex? → The horizontal component v₀ₓî remains as the whole velocity.
+    - which: Which component becomes zero? → Only vᵧ is shown as zero.
+      - why: Why is the ball not at rest? → For an oblique launch it still has nonzero horizontal velocity. _(outside the book)_
+  - **khola (unpack):**
+    - θ = 0 yaani उस समय velocity horizontal है · image: सबसे ऊपर सीधा आगे बढ़ती गेंद
+    - kyon: At the highest point upward motion stops momentarily. _[standard]_ → Horizontal motion continues, leaving a horizontal velocity arrow. _[book]_
+    - example / jagah: Top of the blue curve.
+    - aage: Visual basis for setting vᵧ = 0 in the rise-time calculation.
+    - screen par: Collapse the vertical leg to zero.
+    - is level ke liye: For an oblique projectile this is the minimum-speed point, not a zero-speed point.
+  - prerequisites: Apex condition; Vector components
+- **p013-i22** · diagram_label · figure · image · exam high
+  - v labels a downward-right resultant; vᵧĵ labels the downward vertical component; v₀ₓî labels the unchanged rightward component.
+    - what: What changes after the apex? → The vertical velocity points downward while horizontal velocity remains rightward.
+    - which: Which sign does vᵧ have here? → It is negative because +y points upward. _(outside the book)_
+      - how: How can vᵧĵ point downward if ĵ points upward? → The scalar coefficient vᵧ is negative, so multiplying it by ĵ reverses the direction. _(outside the book)_
+  - **khola (unpack):**
+    - descent yaani गेंद का नीचे लौटने वाला हिस्सा · image: ऊँचाई से नीचे आती गेंद
+    - kyon: After upward motion ends, gravity continues acting. _[standard]_ → Vertical velocity becomes negative and grows in downward magnitude. _[standard]_
+    - example / jagah: Right side of Fig. 3.17.
+    - aage: The resultant points increasingly downward.
+    - screen par: Grow the downward leg of the velocity triangle.
+    - is level ke liye: Do not replace the signed vᵧ with its magnitude without changing the vector notation.
+  - prerequisites: Signed components; Unit vectors
+- **p013-i23** · diagram_label · figure · image · exam high
+  - v₀ₓî labels the horizontal component at return; vᵧĵ = −v₀ᵧĵ labels the downward vertical component; v labels the downward-right resultant; θ = −θ₀ labels its angle below +x.
+    - what: What relation holds between the launch and return vertical velocities? → At the same level the return vertical velocity is the negative of the initial vertical velocity.
+    - which: Which launch property is unchanged at return? → The horizontal velocity component remains v₀ₓî.
+      - why: Why is the return angle −θ₀? → The horizontal component is unchanged and the vertical component reverses sign, so the velocity triangle is reflected about the horizontal. _(outside the book)_
+  - **khola (unpack):**
+    - θ = −θ₀ yaani लौटते समय velocity horizontal से उतने ही angle पर नीचे है · image: ऊपर झुके तीर का horizontal के नीचे आईने जैसा तीर
+    - kyon: Compare launch and return at the same height. _[standard]_ → Keep the horizontal component and reverse the vertical component. _[book]_ → The direction angle therefore changes from θ₀ to −θ₀. _[standard]_
+    - example / jagah: Rightmost velocity triangle in Fig. 3.17.
+    - aage: Supports equal ascent and descent durations for same-level flight.
+    - screen par: Reflect the launch triangle across the horizontal.
+    - is level ke liye: These paired-angle statements apply at equal heights in the ideal model.
+  - prerequisites: Same-level trajectory symmetry; Velocity direction angle
+- **p013-i24** · caption · none · both
+  - Fig. 3.17 The path of a projectile is a parabola.
+- **p013-i25** · heading · none · both
+  - Time of maximum height
+- **p013-i26** · question · none · both
+  - How much time does the projectile take to reach the maximum height ? Let this time be denoted by tₘ.
+  - prerequisites: Vertical velocity at the apex
+- **p013-i27** · equation · facts_numbers · both · exam high
+  - Since at this point, vᵧ = 0, we have from Eq. (3.38): vᵧ = v₀ sinθ₀ − gtₘ = 0. Or, tₘ = v₀ sinθ₀/g (3.40a)
+    - what: What determines the time to maximum height? → The initial vertical component divided by g gives tₘ.
+    - evidence: What condition produces the formula? → At maximum height vᵧ = 0; hence v₀ sinθ₀ − gtₘ = 0.
+      - why: Why is horizontal velocity absent? → The apex is determined by the vertical turning point, so only the vertical velocity equation is needed. _(outside the book)_
+      - how: How can units check the answer? → Velocity divided by acceleration has unit (m s⁻¹)/(m s⁻²) = s, appropriate for tₘ. _(outside the book)_
+  - **khola (unpack):**
+    - tₘ yaani शुरू से सबसे ऊपर पहुँचने तक का समय · image: गेंद छोड़ते ही stopwatch चलाकर सबसे ऊपर रोकना
+    - kyon: We need the time when ascent ends. _[standard]_ → Set the vertical velocity equal to zero. _[book]_ → Solve the resulting equation for tₘ. _[book]_
+    - example / jagah: The rising part of Fig. 3.17.
+    - aage: This time is substituted into y(t) for maximum height.
+    - screen par: Set the vertical velocity counter to zero and isolate tₘ.
+    - is level ke liye: Valid for an initially upward vertical component; tₘ is in seconds.
+  - prerequisites: vᵧ = v₀ sinθ₀ − gt; Solving a linear equation
+- **p013-i28** · equation · facts_numbers · both · exam high
+  - The total time T_f during which the projectile is in flight can be obtained by putting y = 0 in Eq. (3.37). We get : T_f = 2(v₀ sinθ₀)/g (3.40b)
+    - what: What flight interval does this formula describe? → It gives the total time from launch until return to the launch level y = 0. _(outside the book)_
+    - evidence: What equation is used to obtain it? → The page puts y = 0 in the vertical position equation (3.37).
+      - how: How do we distinguish launch from return? → Factor 0 = t[v₀ sinθ₀ − gt/2]. The root t = 0 is launch; the other root is T_f = 2v₀ sinθ₀/g. _(outside the book)_
+      - exception: What if the landing height is different? → Use the actual final y-coordinate in the vertical position equation; this same-level formula and the relation T_f = 2tₘ need not hold. _(outside the book)_
+  - **khola (unpack):**
+    - T_f yaani शुरू से वापस launch की ऊँचाई पर आने तक का पूरा समय · image: गेंद फेंककर उसी ऊँचाई पर पकड़ने तक stopwatch चलना
+    - kyon: We need a later time when the projectile is back at its starting height. _[standard]_ → Set y = 0 and solve the vertical position equation. _[book]_ → Reject the launch root t = 0 and retain the return root. _[standard]_
+    - example / jagah: From O to the right-hand crossing of the horizontal axis.
+    - aage: For same-level flight the result is twice the ascent time.
+    - screen par: Factor the equation and separate the launch and return roots.
+    - is level ke liye: T_f is measured in s; explicitly check the final level before using the formula.
+  - prerequisites: Vertical position equation; Factoring a quadratic; Same-level return
+- **p013-i29** · definition · definition · both · exam high
+  - T_f is known as the time of flight of the projectile.
+    - what: What is time of flight? → It is the total interval during which the projectile is in flight.
+    - evidence: What notation does this page use? → It names the total interval T_f and gives Eq. (3.40b) for the illustrated same-level flight.
+      - how: How is it different from time to maximum height? → Time to maximum height ends at the apex; time of flight continues through descent to the endpoint. _(outside the book)_
+  - **khola (unpack):**
+    - time of flight yaani object के हवा में रहने का पूरा समय · image: गेंद के छूटने से फिर पकड़ने तक का समय
+    - kyon: A full flight includes ascent and descent. _[standard]_ → Name the whole interval T_f rather than using the apex time. _[book]_
+    - example / jagah: Complete arc in Fig. 3.17.
+    - aage: Provides the time interval later used to calculate horizontal range.
+    - screen par: Run the clock across the whole arc.
+    - is level ke liye: The definition is general; the displayed formula has a same-level condition.
+  - prerequisites: Elapsed time; Apex and return points
+- **p013-i30** · paragraph · cause_effect · both · exam high
+  - We note that T_f = 2tₘ, which is expected because of the symmetry of the parabolic path.
+    - why: Why is total flight time twice the ascent time here? → The page attributes T_f = 2tₘ to the symmetry of the parabolic path.
+    - how: How does geometry imply equal ascent and descent times? → For equal-height endpoints, the apex divides the horizontal span into equal halves. Since horizontal velocity is constant, equal horizontal distances take equal times. _(outside the book)_
+      - exception: When should this symmetry argument not be used for total flight time? → When the flight ends at a different height, the two portions are not the symmetric equal-height pair. _(outside the book)_
+  - **khola (unpack):**
+    - symmetry yaani बीच की line के दोनों तरफ हिस्सों का आईने जैसा मिलना · image: कागज़ मोड़ने पर दोनों आधे मिल जाना
+    - kyon: Compare the two same-level halves of the trajectory. _[standard]_ → Their horizontal spans are equal by parabolic symmetry. _[standard]_ → Constant horizontal velocity makes their times equal. _[standard]_
+    - example / jagah: Launch and return points in Fig. 3.17.
+    - aage: T_f = tₘ + tₘ.
+    - screen par: Reflect one half of the arc and align two equal clock intervals.
+    - is level ke liye: A geometrically symmetric path alone is not enough; constant horizontal velocity connects distance symmetry to time symmetry.
+  - prerequisites: Parabola symmetry; Constant horizontal velocity; Same-level endpoints
+- **p013-i31** · heading · none · both
+  - Maximum height of a projectile
+- **p013-i32** · equation · facts_numbers · both · exam high
+  - The maximum height hₘ reached by the projectile can be calculated by substituting t = tₘ in Eq. (3.37) : y = hₘ = (v₀ sinθ₀)[(v₀ sinθ₀)/g] − (g/2)[(v₀ sinθ₀)/g]²
+    - what: How can the height at the apex be calculated? → Evaluate the vertical position y at t = tₘ, using the rise time already obtained.
+    - evidence: Where is tₘ substituted? → The factor v₀ sinθ₀/g replaces t in the first term and replaces t inside the square in the second term.
+      - how: How do the two terms simplify? → Writing uᵧ = v₀ sinθ₀, they become uᵧ²/g and uᵧ²/(2g); their difference is uᵧ²/(2g). _(outside the book)_
+  - **khola (unpack):**
+    - hₘ yaani launch point से सबसे ऊपर तक की vertical ऊँचाई · image: गेंद की शुरुआत से उसके सबसे ऊँचे बिंदु तक खड़ा माप
+    - kyon: Knowing when the apex occurs does not yet give its height. _[standard]_ → Insert that time into y(t). _[book]_ → Simplify the upward-motion and gravity contributions. _[standard]_
+    - example / jagah: Vertical distance from launch level to the apex.
+    - aage: Produces Eq. (3.41).
+    - screen par: Replace both occurrences of t and simplify the two terms.
+    - is level ke liye: hₘ is measured in m, relative to the selected launch origin.
+  - prerequisites: Vertical position equation; tₘ formula; Squaring fractions
+- **p013-i33** · equation · facts_numbers · both · exam high
+  - Or, hₘ = (v₀ sinθ₀)²/(2g) (3.41)
+    - what: What determines the maximum rise? → The square of the initial vertical velocity component divided by 2g determines hₘ.
+    - evidence: How is the result supported by the preceding calculation? → Substituting tₘ into y(t) gives (v₀ sinθ₀)²/g minus half that amount, leaving Eq. (3.41). _(outside the book)_
+      - why: Why is using v₀²/(2g) generally incorrect for an oblique launch? → Only the vertical component produces the rise; the horizontal component remains in motion and does not contribute to the vertical stopping distance. _(outside the book)_
+      - how: How does doubling the initial vertical component affect height at fixed g? → It multiplies maximum height by four because the component is squared. _(outside the book)_
+  - **khola (unpack):**
+    - (v₀ sinθ₀)² yaani शुरू की vertical velocity का पूरा square · image: केवल ऊपर उठाने वाले हिस्से को मापना
+    - kyon: The rise ends when the vertical component becomes zero. _[standard]_ → Its initial value and downward g determine how far it can rise. _[standard]_ → The position calculation yields the square dependence in Eq. (3.41). _[book]_
+    - example / jagah: Highest point of an ideal obliquely thrown ball.
+    - aage: Larger upward launch components produce disproportionately greater rise.
+    - screen par: Highlight the vertical component and raise a height marker to the apex.
+    - is level ke liye: Unit check: (m² s⁻²)/(m s⁻²) = m. Height above ground requires adding launch height if the origin is not at ground.
+  - prerequisites: Initial vertical velocity; Maximum-height substitution
+- **p013-i34** · heading · none · both
+  - Horizontal range of a projectile
+- **p013-i35** · definition · definition · both · exam high
+  - The horizontal distance travelled by a projectile from its initial position (x = y = 0) to the position where it passes y = 0 during its fall is called the horizontal
+    - what: What distance is being defined under this heading? → The horizontal distance from the launch point to the descending crossing of the launch level is the horizontal range.
+    - evidence: What specifies the endpoint? → The text identifies the position where the projectile passes y = 0 during its fall, distinguishing it from launch.
+      - why: Why is range not the length of the curved path? → Range measures separation along the horizontal axis, whereas path length follows the entire curve. _(outside the book)_
+  - **khola (unpack):**
+    - horizontal range yaani शुरू से उसी ऊँचाई पर लौटने तक की आगे वाली दूरी · image: गेंद की curved राह के नीचे जमीन के समानांतर रखा माप
+    - kyon: To ask how far forward the projectile reaches, choose the descending return point. _[standard]_ → Measure its horizontal separation from launch, not the curved route. _[book]_
+    - example / jagah: Horizontal span from O to the descending y = 0 crossing in Fig. 3.17.
+    - aage: Introduces the next subsection; the definition continues on the following page.
+    - screen par: Draw a horizontal bracket beneath the trajectory between the two same-level endpoints.
+    - is level ke liye: Range has unit m. The word 'during its fall' selects the later crossing.
+  - prerequisites: Horizontal distance versus curved path length; Launch-level return
+
+## Page 14 · passed after 2 round(s)
+
+For a projectile returning to its launch level, R = v₀² sin 2θ₀/g and the maximum range is v₀²/g at 45°. Angles equally above and below 45° give equal ranges. A stone thrown horizontally from 490 m takes 10 s and strikes at about 99 m s⁻¹. A ball thrown at 28 m s⁻¹ at 30° reaches 10.0 m, returns in 2.9 s and travels 69 m horizontally. Uniform circular motion has constant speed but changing velocity and hence acceleration.
+
+- **p014-i1** · equation · facts_numbers · both · exam high
+  - range, R. It is the distance travelled during the time of flight T_f. Therefore, the range R is R = (v₀ cos θ₀)(T_f) = (v₀ cos θ₀)(2v₀ sin θ₀)/g. Or, R = v₀² sin 2θ₀/g. (3.42a)
+    - what: What does the range formula calculate, and what do its symbols mean? → R is the horizontal range, T_f the time of flight, v₀ the projection speed, θ₀ the projection angle and g the gravitational acceleration magnitude. The page obtains R by multiplying v₀ cos θ₀ by T_f.
+    - evidence: What mathematical steps produce equation (3.42a)? → Substitute T_f = 2v₀ sin θ₀/g into R = (v₀ cos θ₀)T_f. The product becomes v₀²(2 sin θ₀ cos θ₀)/g, giving v₀² sin 2θ₀/g.
+      - why: Why can horizontal distance be calculated with a single constant velocity? → In ideal projectile motion without air resistance, gravity has no horizontal component. Horizontal acceleration is zero, so v₀ cos θ₀ remains constant. _(outside the book)_
+      - exception: When must the compact range formula not be used directly? → It assumes return to the launch level, constant downward g and negligible air resistance. For landing at a different height, first find the actual flight time from vertical motion and then use horizontal velocity multiplied by that time. Range is horizontal displacement, not distance along the curved path. _(outside the book)_
+      - what: What units should be attached to the symbols? → R is in metres, T_f in seconds, v₀ in m s⁻¹ and g in m s⁻². θ₀ is an angle, expressed consistently in degrees or radians; the trigonometric factors are dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - range yaani फेंकने की जगह से गिरने की जगह तक की horizontal दूरी · image: गेंद के मुड़े रास्ते के बजाय जमीन पर दोनों जगहों के बीच फीता बिछाना
+    - time of flight yaani फेंकने से वापस तय level पर आने तक हवा में बिताया समय · image: गेंद छोड़ते ही stopwatch चालू करना और लौटते ही रोकना
+    - kyon: Need to locate where the projectile lands: recall its constant horizontal velocity. _[standard]_ → Multiply horizontal velocity by the available flight time. _[book]_ → Substitute the same-level flight time and combine the sine and cosine using the double-angle identity. _[book]_
+    - example / jagah: The cricket-ball throw in Example 3.8.
+    - aage: Range depends on both launch speed and launch angle; the next question is which angle maximises it.
+    - screen par: Project the curved flight onto a horizontal ruler and multiply the horizontal velocity by elapsed time.
+    - is level ke liye: Check dimensions: (m² s⁻²)/(m s⁻²) = m. Do not use this same-level formula for the cliff example.
+  - prerequisites: Resolution of launch velocity into horizontal and vertical components; Time of flight for return to the launch level; Identity sin 2θ = 2 sin θ cos θ
+- **p014-i2** · equation · cause_effect · both · exam high
+  - Equation (3.42a) shows that for a given projection velocity v₀, R is maximum when sin 2θ₀ is maximum, i.e., when θ₀ = 45°. The maximum horizontal range is, therefore, R_m = v₀²/g. (3.42b)
+    - why: Why is 45° the maximum-range angle here? → For fixed projection speed, v₀²/g is fixed, so the largest range occurs at the largest value of sin 2θ₀. This occurs at θ₀ = 45°.
+    - how: How does the maximum-range expression follow? → At θ₀ = 45°, sin 2θ₀ = sin 90° = 1, leaving R_m = v₀²/g.
+      - exception: What must remain fixed, and what assumption limits this conclusion? → The launch speed, not the complete velocity vector, remains fixed while the angle changes. The 45° result belongs to ideal same-level projectile motion; it is not a universal optimum for unequal launch and landing heights. _(outside the book)_
+      - what: What does the subscript m mean and what are the units? → R_m denotes maximum horizontal range in metres. v₀ is launch speed in m s⁻¹ and g is in m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - maximum horizontal range yaani उसी launch speed से मिलने वाली सबसे बड़ी horizontal दूरी · image: एक ही ताकत से अलग angles पर गेंद फेंककर सबसे दूर गिरने वाली जगह चुनना
+    - kyon: Need the longest throw at fixed speed: identify which factor in the range formula can change. _[standard]_ → Only the angle factor sin 2θ₀ varies; its maximum is reached at 45°. _[book]_ → Setting this factor to one leaves the maximum range v₀²/g. _[book]_
+    - example / jagah: Comparing launch angles while keeping the initial speed unchanged.
+    - aage: Angles on either side of 45° can share a range, which Example 3.6 proves.
+    - screen par: Vary the launch angle while keeping the speed arrow's length fixed.
+    - is level ke liye: Doubling launch speed gives four times the maximum range under the same ideal conditions.
+  - prerequisites: Horizontal range formula; Maximum value of the sine function
+- **p014-i3** · question · none · both · exam high
+  - Example 3.6 Galileo, in his book Two new sciences, stated that “for elevations which exceed or fall short of 45° by equal amounts, the ranges are equal”. Prove this statement.
+    - what: What does Galileo's statement ask us to establish? → Two projection angles, one α above 45° and one α below 45°, must be shown to produce equal horizontal ranges.
+    - how: How should the proof be set up? → Use the range formula with θ₀ = 45° + α and θ₀ = 45° − α, and compare their double-angle sine factors.
+  - prerequisites: Horizontal range formula; Meaning of angles equally above and below 45°
+- **p014-i4** · example · cause_effect · both · exam high
+  - Answer For a projectile launched with velocity v₀ at an angle θ₀, the range is given by R = v₀² sin 2θ₀/g. Now, for angles, (45° + α) and (45° − α), 2θ₀ is (90° + 2α) and (90° − 2α), respectively. The values of sin (90° + 2α) and sin (90° − 2α) are the same, equal to that of cos 2α. Therefore, ranges are equal for elevations which exceed or fall short of 45° by equal amounts α.
+    - how: How does the trigonometric proof establish equal ranges? → Doubling the two angles gives 90° + 2α and 90° − 2α. Their sines are both cos 2α. The range expressions therefore have identical angle factors and give equal ranges.
+    - why: Why are equal angle factors sufficient? → The common launch speed and common g make v₀²/g the same in both range expressions. Once the sine factors match, the complete ranges match. _(outside the book)_
+      - compare: Does equal range imply that the complete flights are identical? → No. For distinct complementary angles at the same speed, the steeper throw has a larger vertical component, greater maximum height and longer flight time, while its horizontal component is smaller. These differences can compensate to produce the same range. _(outside the book)_
+      - what: What does α represent? → α is the equal angular departure from 45°, measured in degrees in this proof. The two launch angles sum to 90°. _(outside the book)_
+  - **khola (unpack):**
+    - elevations yaani horizontal से ऊपर की ओर फेंकने के angles · image: गेंद फेंकते हाथ को थोड़ा कम या ज्यादा ऊपर उठाना
+    - α yaani 45° से दोनों तरफ angle का बराबर फर्क · image: 45° के निशान से protractor पर दोनों तरफ बराबर कदम
+    - kyon: Need to test Galileo's claim: write both launch angles as 45° plus or minus the same α. _[book]_ → Double the angles because range contains sin 2θ₀; both sine values reduce to cos 2α. _[book]_ → The unchanged speed factor then makes both ranges equal. _[book]_
+    - example / jagah: The paired angles 45° + α and 45° − α in Galileo's statement.
+    - aage: The same landing position can be reached by two different ideal trajectories.
+    - screen par: Overlay a shallow and a steep trajectory ending at the same horizontal mark.
+    - is level ke liye: Name the complementary-angle relation; contrast equal range with unequal flight times and heights.
+  - prerequisites: Horizontal range formula; Identities sin(90° + β) = cos β and sin(90° − β) = cos β; Horizontal and vertical velocity components
+- **p014-i5** · question · none · both · exam high
+  - Example 3.7 A hiker stands on the edge of a cliff 490 m above the ground and throws a stone horizontally with an initial speed of 15 m s⁻¹. Neglecting air resistance, find the time taken by the stone to reach the ground, and the speed with which it hits the ground. (Take g = 9.8 m s⁻²).
+    - what: What is given and what must be found? → The cliff height is 490 m, the horizontal launch speed is 15 m s⁻¹ and g is 9.8 m s⁻². The required quantities are time to reach the ground and impact speed, with air resistance neglected.
+    - how: How does the word horizontally determine the initial components? → The entire initial speed is horizontal, so v₀x = 15 m s⁻¹ and v₀y = 0. Zero initial vertical velocity does not mean zero vertical acceleration. _(outside the book)_
+  - prerequisites: Meaning of a horizontal launch; Components of velocity; Constant-acceleration displacement equation
+- **p014-i6** · example · facts_numbers · both · exam high
+  - Answer We choose the origin of the x-, and y-axis at the edge of the cliff and t = 0 s at the instant the stone is thrown. Choose the positive direction of x-axis to be along the initial velocity and the positive direction of y-axis to be the vertically upward direction. The x-, and y-components of the motion can be treated independently. The equations of motion are: x(t) = x₀ + v₀x t; y(t) = y₀ + v₀y t + (1/2)a_y t². Here, x₀ = y₀ = 0, v₀y = 0, a_y = −g = −9.8 m s⁻², v₀x = 15 m s⁻¹.
+    - what: How are the coordinates and initial conditions defined? → The launch point is the origin and launch is t = 0. Positive x follows the horizontal throw, positive y points upward, initial positions and vertical velocity are zero, and vertical acceleration is −9.8 m s⁻².
+    - evidence: Which equations encode the independent components? → The page uses x(t) = x₀ + v₀x t for horizontal motion and y(t) = y₀ + v₀y t + a_y t²/2 for vertical motion.
+      - why: Why is there a quadratic time term vertically but not horizontally? → Gravity acts vertically, so vertical velocity changes with time. With air resistance neglected there is no horizontal force, so horizontal acceleration is zero and the horizontal displacement is linear in time. _(outside the book)_
+      - what: What do the component symbols and units mean? → x(t), y(t), x₀ and y₀ are positions in metres; v₀x and v₀y are initial velocity components in m s⁻¹; a_y is vertical acceleration in m s⁻²; t is elapsed time in seconds. The subscript 0 denotes the initial instant. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani वह जगह जहाँ से x और y की गिनती शुरू करते हैं · image: फीते का zero cliff के किनारे रखना
+    - independently yaani एक ही motion के horizontal और vertical हिसाब अलग करना · image: एक गेंद की जमीन पर और दीवार पर पड़ती परछाइयाँ अलग देखना
+    - kyon: Need a consistent way to describe a falling stone: place the coordinate origin at launch and choose positive directions. _[book]_ → Resolve the one motion into horizontal and vertical components with a shared time. _[standard]_ → Use constant horizontal velocity and downward vertical acceleration to write the two equations. _[book]_
+    - example / jagah: The 490 m cliff in Example 3.7.
+    - aage: With upward positive, the ground has a negative y-coordinate, enabling the flight-time calculation.
+    - screen par: Anchor axes at the cliff edge and split the launch arrow into its components.
+    - is level ke liye: Independent components do not mean different clocks; both describe the same stone at the same instant.
+  - prerequisites: Cartesian coordinate origin and sign convention; Velocity-component notation; Equations for constant acceleration
+- **p014-i7** · example · facts_numbers · both · exam high
+  - The stone hits the ground when y(t) = −490 m. −490 m = −(1/2)(9.8)t². This gives t = 10 s. The velocity components are v_x = v₀x and v_y = v₀y − gt so that when the stone hits the ground: v₀x [v_x] = 15 m s⁻¹; v₀y [v_y] = 0 − 9.8 × 10 = −98 m s⁻¹.
+    - what: What are the flight time and impact velocity components? → The flight lasts 10 s. The horizontal impact component is 15 m s⁻¹ and the vertical impact component is −98 m s⁻¹.
+    - evidence: What substitution gives the time? → At ground contact the vertical position is −490 m, so −490 = −(9.8/2)t². Thus t² = 100 s² and the future impact occurs at t = 10 s.
+      - how: How are the impact components calculated after finding time? → The horizontal component stays at its initial value, 15 m s⁻¹. The vertical component is v₀y − gt = 0 − 9.8 × 10 = −98 m s⁻¹.
+      - why: Why is the negative vertical component not a negative speed? → The minus sign describes downward direction relative to the chosen upward axis. Speed is the nonnegative magnitude of the complete velocity vector. _(outside the book)_
+      - exception: What notation error in the printed impact lines should the learner recognise? → The impact components should be v_x and v_y. The printed v₀y cannot equal −98 m s⁻¹ because the initial vertical component was zero. _(outside the book)_
+  - **khola (unpack):**
+    - y(t) = −490 m yaani stone launch point से 490 m नीचे पहुँच गया · image: cliff के zero mark से जमीन तक नीचे की दूरी
+    - v_y yaani उस समय ऊपर या नीचे की ओर velocity का हिस्सा · image: गिरती गेंद के साथ नीचे की ओर बढ़ता arrow
+    - kyon: Need the impact time: mark the ground at y = −490 m using the chosen origin. _[book]_ → Insert that position into vertical motion and solve for the future time, 10 s. _[book]_ → Use this same time in the velocity equations to obtain both impact components. _[book]_
+    - example / jagah: The stone just before reaching the ground below the cliff.
+    - aage: The two perpendicular impact components must now be combined to find speed.
+    - screen par: Run one shared clock while the vertical velocity arrow lengthens downward.
+    - is level ke liye: At fixed drop height and zero initial vertical velocity, horizontal launch speed does not enter the fall-time equation.
+  - prerequisites: Initial conditions in Example 3.7; Solving a quadratic time equation; Velocity under constant acceleration; Signed components versus magnitude
+- **p014-i8** · equation · facts_numbers · both · exam high
+  - Therefore, the speed of the stone is √(v_x² + v_y²) = √(15² + 98²) = 99 m s⁻¹.
+    - what: What impact speed does the calculation give? → Combining the components gives approximately 99 m s⁻¹.
+    - evidence: Which numerical expression supports this result? → The page evaluates √(15² + 98²), the magnitude formed from the horizontal and vertical impact components.
+      - why: Why are the components squared and added rather than added directly? → They point along perpendicular axes. Pythagoras gives the length of their resultant; scalar addition of component magnitudes would not give the velocity magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - speed yaani पूरी velocity की लंबाई, direction हटाकर · image: दो perpendicular arrows से बने तिरछे arrow की लंबाई
+    - kyon: Need one impact speed, but the calculation has two perpendicular velocity components. _[standard]_ → Use the square root of the sum of their squares to obtain approximately 99 m s⁻¹. _[book]_
+    - example / jagah: The velocity triangle of the cliff-thrown stone at impact.
+    - aage: Component-based motion yields a single measurable impact speed.
+    - screen par: Join the horizontal and downward component arrows into a right triangle.
+    - is level ke liye: The sign of v_y controls direction, but its square contributes positively to speed.
+  - prerequisites: Impact components from Example 3.7; Pythagorean magnitude of a vector
+- **p014-i9** · question · none · both · exam high
+  - Example 3.8 A cricket ball is thrown at a speed of 28 m s⁻¹ in a direction 30 [30° intended] above the horizontal. Calculate (a) the maximum height, (b) the time taken by the ball to return to the same level, and (c) the distance from the thrower to the point where the ball returns to the same level.
+    - what: What does each requested quantity measure? → Part (a) asks for the greatest vertical rise, part (b) for the full time until return to the launch level, and part (c) for the horizontal range to that return point.
+    - how: How should the phrase same level guide the solution? → It identifies the return event for which the standard same-level flight-time and range formulas apply, under ideal projectile assumptions. _(outside the book)_
+  - prerequisites: Oblique projection; Maximum height; Same-level time of flight; Horizontal range
+- **p014-i10** · example · facts_numbers · both · exam high
+  - Answer (a) The maximum height is given by h_m = (v₀ sin θ₀)²/(2g) = (28 sin 30°)²/[2(9.8)] m = (14 × 14)/(2 × 9.8) = 10.0 m.
+    - what: What maximum height is obtained and what do the symbols mean? → The maximum height h_m is 10.0 m. The formula uses launch speed v₀ = 28 m s⁻¹, launch angle θ₀ = 30° and g = 9.8 m s⁻².
+    - evidence: How is the numerical result checked? → The initial vertical component is 28 sin 30° = 14 m s⁻¹. Squaring it and dividing by 2 × 9.8 gives 196/19.6 = 10.0 m.
+      - why: Why does maximum height depend on the vertical component rather than the entire launch speed? → Height changes through vertical motion. At the highest point v_y = 0, so v_y² = v₀y² − 2gh gives h_m = v₀y²/(2g). The horizontal component remains nonzero and does not determine this vertical rise. _(outside the book)_
+  - **khola (unpack):**
+    - maximum height yaani launch level से गेंद की सबसे ऊँची जगह तक की vertical दूरी · image: गेंद के सबसे ऊँचे point से launch level तक सीधा फीता लटकाना
+    - kyon: Need the greatest rise: isolate the upward launch component, 14 m s⁻¹. _[book]_ → At the top the vertical component becomes zero, so use the vertical stopping-distance relation. _[standard]_ → Substitute the component into h_m = v₀y²/(2g) to obtain 10.0 m. _[book]_
+    - example / jagah: The highest point of the 28 m s⁻¹ cricket-ball throw.
+    - aage: The same vertical component is used next to calculate the full flight time.
+    - screen par: Shrink the upward velocity component to zero and measure the vertical rise.
+    - is level ke liye: Use 14², not 28²; the height is relative to the launch level.
+  - prerequisites: Vertical launch component v₀ sin θ₀; Velocity-displacement equation under constant acceleration; sin 30° = 1/2
+- **p014-i11** · example · facts_numbers · both · exam high
+  - (b) The time taken to return to the same level is T_f = (2v₀ sin θ₀)/g = (2 × 28 sin 30°)/9.8 = 28/9.8 s = 2.9 s.
+    - what: What time interval is T_f and what is its value? → T_f is the full time from launch until the ball returns to the same level. The page gives 2.9 s.
+    - evidence: What substitution produces the flight time? → Using v₀ sin θ₀ = 14 m s⁻¹ gives T_f = 2 × 14/9.8 s = 28/9.8 s, rounded to 2.9 s.
+      - why: Why is there a factor of two? → For ideal return to the same level, the upward and downward times are equal. The rise time is v₀y/g, so the full flight takes 2v₀y/g. _(outside the book)_
+  - **khola (unpack):**
+    - return to the same level yaani गेंद वापस उसी ऊँचाई पर पहुँचे जहाँ से फेंकी गई थी · image: thrower के हाथ की ऊँचाई पर एक horizontal line खींचना
+    - kyon: Need the whole airtime rather than just the rise time. _[standard]_ → For same-level return, double v₀y/g and substitute v₀y = 14 m s⁻¹. _[standard]_ → The quotient 28/9.8 s rounds to 2.9 s. _[book]_
+    - example / jagah: The cricket ball crossing its original height on descent.
+    - aage: This full flight time is the time available for horizontal travel.
+    - screen par: Split a flight clock into equal ascent and descent intervals.
+    - is level ke liye: Retain unrounded intermediate values when calculating another quantity.
+  - prerequisites: Time to the top under downward acceleration; Same-level symmetry of ideal projectile motion
+- **p014-i12** · example · facts_numbers · both · exam high
+  - (c) The distance from the thrower to the point where the ball returns to the same level is R = v₀² sin 2θ₀/g = (28 × 28 × sin 60°)/9.8 = 69 m.
+    - what: What distance is represented by 69 m? → It is the horizontal range from the thrower to the point where the ball returns to its launch level.
+    - evidence: Which numbers enter the range expression? → The launch speed is squared as 28 × 28, the doubled angle is 60°, and the result is divided by 9.8 to obtain about 69 m.
+      - how: How can the result be checked using the component method? → Multiply v₀x = 28 cos 30° by the unrounded flight time 28/9.8 s. This equals the double-angle expression and gives approximately 69 m. _(outside the book)_
+  - **khola (unpack):**
+    - sin 2θ₀ yaani launch angle को दोगुना करके उसका sine लेना · image: 30° के दो बराबर हिस्से मिलाकर 60° बनाना
+    - kyon: Need the landing distance, not the curved path length. _[standard]_ → Same-level return allows R = v₀² sin 2θ₀/g. _[standard]_ → Insert 28 m s⁻¹ and the doubled angle 60° to obtain 69 m. _[book]_
+    - example / jagah: The horizontal separation between the cricket-ball launch and return points.
+    - aage: The height, time and range describe three distinct aspects of the same trajectory.
+    - screen par: Drop the endpoints onto a horizontal ruler and mark 69 m.
+    - is level ke liye: A 60° launch at this same speed would have the same ideal range, but a different height and flight time.
+  - prerequisites: Same-level range formula; Double launch angle; Horizontal velocity multiplied by flight time
+- **p014-i13** · heading · none · both
+  - 3.10 UNIFORM CIRCULAR MOTION
+- **p014-i14** · definition · definition · both · exam high
+  - When an object follows a circular path at a constant speed, the motion of the object is called uniform circular motion. The word “uniform” refers to the speed, which is uniform (constant) throughout the motion.
+    - what: What two conditions define uniform circular motion? → The object must follow a circular path and maintain constant speed along it.
+    - evidence: What does the book explicitly say is uniform? → The book specifies that 'uniform' refers to speed, which remains constant throughout the motion.
+      - why: Why must we distinguish constant speed from constant velocity here? → Speed is only the magnitude of velocity. On a circular path the direction of motion changes, so a constant speed does not make the velocity constant. _(outside the book)_
+  - **khola (unpack):**
+    - uniform circular motion yaani circle पर चलते हुए speed बराबर रखना · image: एक बिंदु को गोल track पर बिना तेज या धीमा हुए घूमते देखना
+    - constant speed yaani चलने की तेजी न बदले, भले direction बदले · image: गोल मोड़ पर घूमते समय speedometer की reading एक जैसी रहना
+    - kyon: Need to name motion that turns continuously without speeding up or slowing down. _[standard]_ → Combine a circular path with constant speed: this is uniform circular motion. _[book]_ → Keep 'uniform' attached to speed, leaving open whether velocity changes. _[book]_
+    - example / jagah: An ideal object moving steadily around a circular track.
+    - aage: The next passage explains why this constant-speed motion is nevertheless accelerated.
+    - screen par: Move a dot around a circle at equal distances per equal time interval.
+    - is level ke liye: Constant speed alone does not define circular motion; the path must also be circular.
+  - prerequisites: Difference between speed and velocity; Circular path and radius
+- **p014-i15** · paragraph · cause_effect · both · exam high
+  - Suppose an object is moving with uniform speed v in a circle of radius R as shown in Fig. 3.18. Since the velocity of the object is changing continuously in direction, the object undergoes acceleration. Let us find the magnitude and the direction of this acceleration.
+    - why: Why is the object accelerated even though its speed is constant? → Its velocity changes continuously in direction while it moves around the circle. The page identifies this changing velocity as the reason the object undergoes acceleration.
+    - how: How does a direction change count as a velocity change? → Velocity is a vector. Two velocity arrows of equal length but different directions are different vectors, so their difference over elapsed time is nonzero. _(outside the book)_
+      - what: What do v and R mean here, and how does R differ from its earlier use? → Here v denotes the object's uniform speed and R the circle's radius. Earlier on the page R denoted projectile range; the surrounding definition determines the meaning of the reused symbol.
+      - what: What units belong to these quantities? → Speed v is measured in m s⁻¹, radius R in metres and acceleration in m s⁻². _(outside the book)_
+      - consequence: What does the page leave to be determined next? → It sets up the next task: finding the magnitude and direction of the acceleration. It does not yet give that derivation or display Fig. 3.18 on this page.
+  - **khola (unpack):**
+    - acceleration yaani समय के साथ velocity बदलना; direction बदलने से भी होता है · image: एक ही तेजी से मोड़ लेती cycle का आगे वाला arrow घूमना
+    - radius R yaani circle के बीच से उसके रास्ते तक की दूरी · image: घड़ी के बीच से किनारे तक फैली सुई
+    - kyon: Puzzle: can something accelerate without getting faster? _[standard]_ → In a circle the speed stays fixed but the velocity direction changes continuously. _[book]_ → A changing velocity means acceleration, so its magnitude and direction must be investigated. _[book]_
+    - example / jagah: The ideal object moving with speed v around a circle of radius R.
+    - aage: Introduces the need to determine circular-motion acceleration in the following discussion.
+    - screen par: Rotate equal-length velocity arrows at successive points and compare their directions.
+    - is level ke liye: Recall the vector definition of acceleration before naming any new acceleration formula; this page introduces the puzzle rather than deriving the result.
+  - prerequisites: Velocity as a vector; Acceleration as change of velocity per unit time; Uniform circular motion; Radius of a circle
+
+## Page 15 · passed after 1 round(s)
+
+Velocity is tangent to a circular path. Even at constant speed its direction changes, producing an inward velocity change and hence centripetal acceleration. Similar position and velocity triangles give |Δv|/v = |Δr|/R. Taking Δt → 0 and using the limiting equality of chord speed and path speed prepares the final acceleration formula.
+
+- **p015-i1** · diagram · figure · image · exam high
+  - Blue circular arcs show motion from P to P′ about centre C. In (a1), r = CP and r′ = CP′ enclose Δθ; Δr joins P to P′. Tangent arrows v at P and v′ at P′ point along the motion. In (a2), the translated velocity vectors form triangle GHI: G→H is v, G→I is v′, and H→I is Δv; the angle at G is Δθ. In (b1) the two positions are closer together, and (b2) shows the correspondingly smaller velocity triangle. In (c), at the limiting single position P, r points from C to P, v is tangent, and a points from P towards C. The blue arrows show the direction of travel.
+    - what: What problem does this sequence of diagrams solve? → It shows how a change in direction of velocity produces inward acceleration even when the magnitudes of the two velocities are equal. _(outside the book)_
+    - which: Which parts show the real path and which show a vector construction? → Panels (a1), (b1) and (c) show the circular path; panels (a2) and (b2) translate velocities into triangles to find their difference.
+      - how: How should the figure be built to avoid mistaking the direction of Δv? → First draw the two tangent velocities, then translate them without rotating them to a common origin. The arrow from the tip of v to the tip of v′ is Δv, not the reverse. _(outside the book)_
+      - why: Why does panel (c) show only one position? → It represents the limit Δt → 0, in which average acceleration becomes instantaneous acceleration at P.
+  - **khola (unpack):**
+    - uniform circular motion yaani एक ही speed से गोल रास्ते पर चलना · image: घड़ी की सुई के सिरे का गोल रास्ता
+    - kyon: The puzzle is how constant speed can coexist with acceleration; compare two tangent velocity arrows. _[standard]_ → Their difference points inward, and shrinking the interval gives the instantaneous inward acceleration. _[book]_
+    - example / jagah: The successive positions P and P′ in Fig. 3.18.
+    - aage: The diagram supplies both the direction argument and the similar triangles used for magnitude.
+    - screen par: Move P′ towards P while translating the two tangent arrows into a velocity triangle.
+    - is level ke liye: Distinguish vectors drawn at the particle from translated vectors used only for subtraction.
+  - prerequisites: Vector subtraction; Tangent and radius of a circle; Average acceleration
+- **p015-i2** · diagram_label · figure · image · exam medium
+  - C labels the centre of the circle in panels (a1), (b1) and (c).
+    - what: What does C locate? → It locates the fixed centre from which the position vectors are drawn.
+    - which: Which acceleration arrow is directed towards C? → The arrow a in panel (c) points from P towards C.
+      - why: Why is the centre needed in this construction? → It defines the radial direction, so inward acceleration can be distinguished from the tangent direction of motion. _(outside the book)_
+  - **khola (unpack):**
+    - centre yaani गोल रास्ते के बीच का बिंदु · image: घड़ी में सुई का जुड़ा हुआ सिरा
+    - kyon: To specify inward, first locate the circle's centre C. _[standard]_
+    - example / jagah: C in all three path panels.
+    - aage: CP provides the reference for radial direction.
+    - screen par: Anchor C and draw radii.
+  - prerequisites: Centre and radius of a circle
+- **p015-i3** · diagram_label · figure · image · exam medium
+  - P labels the first position of the object in (a1) and (b1), and the instantaneous position in (c).
+    - what: What does P identify? → It identifies the point where the position vector r ends and the tangent velocity v is drawn.
+    - which: Which vectors meet at P in panel (c)? → The outward position vector r ends at P; v and the inward acceleration a are drawn there.
+      - how: How does choosing P fix the instantaneous directions? → The radius through P fixes the normal direction and the tangent at P fixes the velocity direction. _(outside the book)_
+  - **khola (unpack):**
+    - P yaani वह जगह जहाँ अभी object है · image: गोल track पर लगाया एक निशान
+    - kyon: To ask for velocity at an instant, mark the particle's position P and draw the tangent there. _[standard]_
+    - example / jagah: Panel (c), point P.
+    - aage: Instantaneous velocity and acceleration are associated with the same point.
+    - screen par: Pin P and draw perpendicular arrows.
+  - prerequisites: Position vector; Tangent to a circle
+- **p015-i4** · diagram_label · figure · image · exam medium
+  - P′ labels the later position reached after time Δt.
+    - what: What does the prime in P′ distinguish? → It distinguishes the second position from P in the finite-interval construction.
+    - which: Which panel has P′ closer to P? → Panel (b1), corresponding to the smaller time interval.
+      - how: How is P′ used to find instantaneous acceleration? → Bring it towards P by shrinking the elapsed time and then take the limiting velocity-change rate.
+  - **khola (unpack):**
+    - P′ yaani थोड़ी देर बाद object की नई जगह · image: घड़ी के सिरे की अगली जगह
+    - kyon: A change requires two instants, so mark the later position P′ and compare it with P. _[standard]_
+    - example / jagah: Panels (a1) and (b1).
+    - aage: The pair of positions determines Δr and the pair of velocities determines Δv.
+    - screen par: Slide P′ back towards P.
+  - prerequisites: Elapsed time; Two positions on a trajectory
+- **p015-i5** · diagram_label · figure · image · exam high
+  - r labels the position vector directed from C to P; its magnitude is the circle's radius R, measured in metres.
+    - what: What is the direction of r? → It runs from the chosen origin C to the position P, outward from the centre.
+    - which: Which velocity is perpendicular to r? → The tangent velocity v at P.
+      - why: Why should r not be drawn towards C? → A position vector points from the origin to the object; the inward arrow in panel (c) instead represents acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - r yaani C से object तक जाने वाला position arrow · image: घड़ी के बीच से सिरे तक सुई
+    - kyon: To locate the particle relative to C, draw r from C to P. _[standard]_
+    - example / jagah: CP in Fig. 3.18.
+    - aage: Its magnitude remains R during the circular motion.
+    - screen par: Draw an outward radius.
+    - is level ke liye: r is a vector; R is a scalar length.
+  - prerequisites: Position vector and its origin
+- **p015-i6** · diagram_label · figure · image · exam medium
+  - r′ labels the position vector C→P′; |r′| = R, in metres.
+    - what: What changes between r and r′? → Their directions differ by Δθ, while both are radii of the same circle.
+    - which: Which velocity is perpendicular to r′? → The later tangent velocity v′ at P′.
+      - why: Why does equal radius not imply equal position vectors? → Vectors are equal only if both their magnitudes and their directions agree. _(outside the book)_
+  - **khola (unpack):**
+    - r′ yaani नई जगह P′ तक C से जाने वाला arrow · image: कुछ देर बाद घूमी हुई घड़ी की सुई
+    - kyon: To compare positions, rotate the radius without changing its length; its direction changes. _[standard]_
+    - example / jagah: CP′ in (a1) and (b1).
+    - aage: The difference r′ − r is nonzero for distinct nearby positions.
+    - screen par: Rotate the radius.
+  - prerequisites: Vector equality; Radius of a circle
+- **p015-i7** · diagram_label · figure · image · exam high
+  - Δr labels the displacement vector r′ − r along the straight chord from P to P′; unit m.
+    - what: What does Δr measure? → It gives the vector change in position, joining the initial point directly to the final point. _(outside the book)_
+    - which: Which drawn length is |Δr|? → The straight base PP′ of the position triangle, not the blue arc.
+      - why: Why is distinguishing chord and arc essential? → Their lengths differ for finite intervals; they can be substituted in the magnitude derivation only approximately for small intervals and exactly in the relevant limit. _(outside the book)_
+  - **khola (unpack):**
+    - Δr yaani पुरानी जगह से नई जगह तक सीधा displacement arrow · image: गोल मैदान पर दो निशानों के बीच सीधी डोरी
+    - kyon: To calculate position change, join P directly to P′ rather than following the path. _[standard]_ → For nearby points the chord approximates the arc, allowing a limiting speed relation. _[book]_
+    - example / jagah: PP′ in the position triangles.
+    - aage: Connects the similar-triangle result to the time limit.
+    - screen par: Contrast a straight chord with the curved arc.
+    - is level ke liye: Name the displacement–distance trap explicitly.
+  - prerequisites: Displacement versus distance; Chord and arc
+- **p015-i8** · diagram_label · figure · image · exam high
+  - Δθ labels the angle between r and r′ and the equal angle between v and v′; measured in radians.
+    - what: What rotation does Δθ describe? → It describes the angular separation of the two radii and also of the corresponding tangent velocities.
+    - which: Which two angles are marked equal? → The angle at C in the position triangle and the angle at G in the velocity triangle.
+      - why: Why do these angles agree? → Each velocity is obtained by turning its corresponding radius through the same right angle in the direction of motion, preserving the angle between the pair. _(outside the book)_
+  - **khola (unpack):**
+    - Δθ yaani दो arrows के बीच दिशा बदलने का angle · image: घड़ी की सुई जितना घूमी
+    - kyon: To compare triangle shapes, turn both radii through the same right angle; their separation angle stays unchanged. _[standard]_
+    - example / jagah: Angles P CP′ and HGI.
+    - aage: Provides the included equal angle for similarity.
+    - screen par: Rotate both radii by 90 degrees.
+    - is level ke liye: Radian is the SI angular measure and is dimensionless.
+  - prerequisites: Angles between vectors; Perpendicular lines
+- **p015-i9** · diagram_label · figure · image · exam high
+  - v labels the velocity at P and its translated copy in each velocity triangle; its magnitude v is the constant speed, unit m s⁻¹.
+    - what: What does the arrow v specify beyond speed? → It specifies the tangent direction of motion as well as the magnitude of velocity.
+    - which: Which triangle side is the copy of v in (a2)? → G→H.
+      - how: How can the arrow be copied into the triangle? → Translate it without changing its length or direction; a free-vector construction does not require the arrow to remain at P. _(outside the book)_
+  - **khola (unpack):**
+    - v yaani कितनी तेज और किस दिशा में object चल रहा है · image: गोल track पर चलते साइकिल का आगे की ओर arrow
+    - kyon: To compare velocities, keep both their sizes and directions when copying their arrows. _[standard]_
+    - example / jagah: Tangent at P and side GH.
+    - aage: The velocity triangle has side length v.
+    - screen par: Translate the tangent arrow.
+    - is level ke liye: Distinguish bold vector v from scalar speed v.
+  - prerequisites: Speed and velocity; Translation of vectors
+- **p015-i10** · diagram_label · figure · image · exam high
+  - v′ labels the velocity at P′ and its translated copy G→I in (a2); |v′| = v, unit m s⁻¹.
+    - what: What is different about v′ compared with v? → It is tangent at the later point P′ and therefore has a different direction.
+    - which: Which feature stays the same in uniform motion? → The magnitudes of v and v′ are equal.
+      - why: Why can equal-speed velocities produce a nonzero difference? → Vector subtraction compares directions as well as lengths; arrows of equal length but different direction do not cancel. _(outside the book)_
+  - **khola (unpack):**
+    - v′ yaani P′ पर बाद की velocity · image: मोड़ के बाद साइकिल का मुड़ा हुआ आगे का arrow
+    - kyon: To test whether velocity is constant, compare directions as well as lengths; the later tangent has turned. _[standard]_
+    - example / jagah: P′ and side GI.
+    - aage: Nonzero Δv can occur without a speed change.
+    - screen par: Turn an equal-length velocity arrow.
+  - prerequisites: Vector equality; Uniform speed
+- **p015-i11** · diagram_label · figure · image · exam high
+  - Δv labels the change in velocity v′ − v. In (a2) the arrow is H→I; unit m s⁻¹.
+    - what: What does Δv represent? → It is the vector which, added to the initial velocity v, gives the final velocity v′. _(outside the book)_
+    - which: Which way does its arrow point in (a2)? → From H, the tip of v, to I, the tip of v′.
+      - how: How can its direction be checked? → Follow G→H and then H→I; the combined displacement must equal G→I. _(outside the book)_
+  - **khola (unpack):**
+    - Δv yaani नई velocity में से पुरानी velocity घटाने पर मिलने वाला arrow · image: दो समान जगह से बने arrows के सिरों को जोड़ना
+    - kyon: To find acceleration we need the change in velocity, so join the old velocity tip to the new one. _[standard]_
+    - example / jagah: Side HI of triangle GHI.
+    - aage: Average acceleration has this same direction.
+    - screen par: Join the two velocity tips.
+    - is level ke liye: Δv is not the scalar speed difference.
+  - prerequisites: Triangle law of vector addition
+- **p015-i12** · diagram_label · figure · image · exam medium
+  - G labels the common tail of the translated velocity vectors v and v′.
+    - what: What is G in this construction? → It is the shared starting point of GH and GI in velocity space, not another point on the circular path. _(outside the book)_
+    - which: Which angle is measured at G? → Δθ, the angle between v and v′.
+      - why: Why place both tails at G? → A common origin makes the difference vector directly visible between their tips. _(outside the book)_
+  - **khola (unpack):**
+    - G yaani दोनों velocity arrows की एक जैसी शुरुआती जगह · image: एक ही बिंदु से निकले दो तीर
+    - kyon: To compare two arrows, put their tails together without rotating them. _[standard]_
+    - example / jagah: Vertex G in (a2).
+    - aage: The opposite side joins their tips.
+    - screen par: Align the tails.
+  - prerequisites: Translation of vectors
+- **p015-i13** · diagram_label · figure · image · exam medium
+  - H labels the tip of the translated initial velocity v = G→H.
+    - what: What ends at H? → The initial velocity arrow copied from P.
+    - which: Which vector starts at H? → The change vector Δv directed towards I.
+      - how: How does H help implement subtraction? → Subtracting the initial vector from the final vector gives an arrow starting at the initial vector's tip. _(outside the book)_
+  - **khola (unpack):**
+    - H yaani पुरानी velocity के arrow का सिरा · image: पहले तीर की नोक
+    - kyon: To draw final minus initial, begin at the initial arrow's tip H. _[standard]_
+    - example / jagah: Upper right of (a2).
+    - aage: Fixes the sign of HI.
+    - screen par: Highlight the old tip.
+  - prerequisites: Vector subtraction
+- **p015-i14** · diagram_label · figure · image · exam medium
+  - I labels the tip of the translated later velocity v′ = G→I and the endpoint of Δv = H→I.
+    - what: What ends at I? → The later velocity v′ and the change vector Δv.
+    - which: Which route checks the triangle law? → G→H→I has the same resultant as G→I. _(outside the book)_
+      - how: How does this locate the new velocity tip? → Adding Δv to v must finish at the tip of v′, so both routes end at I. _(outside the book)_
+  - **khola (unpack):**
+    - I yaani नई velocity के arrow का सिरा · image: दूसरे तीर की नोक
+    - kyon: To check the change arrow, verify that adding it reaches the new tip I. _[standard]_
+    - example / jagah: Upper left of (a2).
+    - aage: Completes the triangle used in the magnitude proof.
+    - screen par: Trace both routes to I.
+  - prerequisites: Head-to-tail vector addition
+- **p015-i15** · diagram_label · figure · image · exam high
+  - a labels instantaneous acceleration at P, directed towards C; unit m s⁻².
+    - what: What direction does a have? → It points towards the centre of the circle.
+    - which: Which vector is perpendicular to a here? → The tangent velocity v.
+      - why: Why does a not point along v? → The speed is constant; the acceleration changes the direction of velocity rather than increasing its magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - a yaani velocity को बदलने की दर वाला arrow · image: गोल घूमते पत्थर के लिए बीच की ओर दिशा
+    - kyon: To keep turning at constant speed, velocity must change sideways; its instantaneous change points inward. _[standard]_
+    - example / jagah: Panel (c).
+    - aage: Instantaneous acceleration is radial and perpendicular to velocity.
+    - screen par: Draw the inward arrow at P.
+    - is level ke liye: Do not interpret acceleration as necessarily speeding up.
+  - prerequisites: Acceleration as velocity-change rate
+- **p015-i16** · caption · figure · both · exam high
+  - Fig. 3.18 Velocity and acceleration of an object in uniform circular motion. The time interval Δt decreases from (a) to (c) where it is zero. The acceleration is directed, at each point of the path, towards the centre of the circle.
+    - what: What change links the three panels? → They represent progressively smaller time intervals, ending in the instantaneous limit.
+    - which: Which panel represents the instantaneous result? → Panel (c), where Δt is represented as zero in the caption.
+      - how: How should 'zero' be understood in an acceleration calculation? → As the limit Δt → 0, not as division by an actual zero time interval. _(outside the book)_
+  - **khola (unpack):**
+    - Δt yaani दो observations के बीच बीता समय · image: दो snapshots के बीच का छोटा gap
+    - kyon: To obtain a value at one instant, compare successively closer observations. _[standard]_ → The figure shrinks the interval until its limiting acceleration is inward at P. _[book]_
+    - example / jagah: The progression (a) → (b) → (c).
+    - aage: Prepares the instantaneous-acceleration definition.
+    - screen par: Shrink the time gap.
+    - is level ke liye: Δt has SI unit second.
+  - prerequisites: Limit of an average rate
+- **p015-i17** · paragraph · cause_effect · both · exam high
+  - Let r and r′ be the position vectors and v and v′ the velocities of the object when it is at point P and P′ as shown in Fig. 3.18(a). By definition, velocity at a point is along the tangent at that point in the direction of motion. The velocity vectors v and v′ are as shown in Fig. 3.18(a1). Δv is obtained in Fig. 3.18 (a2) using the triangle law of vector addition. Since the path is circular, v is perpendicular to r and so is v′ to r′.
+    - why: Why is velocity perpendicular to the position vector in this figure? → Velocity is tangent to the circle, and the position vector is a radius drawn from C.
+    - how: How is Δv found using the triangle law? → The initial velocity and its change form a head-to-tail route equal to the final velocity, as shown by triangle GHI.
+      - why: Why does a tangent represent instantaneous motion rather than the finite chord PP′? → The direction of the displacement between successively closer points tends to the tangent direction at the starting point. _(outside the book)_
+      - how: How is speed kept separate from velocity in this argument? → Equal lengths of v and v′ express equal speed, while the rotated tangent directions express changing velocity. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani किसी बिंदु पर गोल रास्ते की उसी पल की सीधी दिशा · image: घूमती चकरी से छूटा कण जिस सीधी दिशा में निकलता है
+    - triangle law yaani एक arrow के सिर पर दूसरा लगाकर कुल arrow निकालना · image: दो छोटे रास्तों के बदले शुरू से अंत तक सीधा रास्ता
+    - kyon: To understand acceleration at constant speed, recall that velocity includes direction. _[standard]_ → At P and P′ the velocities follow different tangents, each perpendicular to its own radius. _[book]_ → Their vector difference must therefore be constructed, rather than subtracting their speeds. _[standard]_
+    - example / jagah: The two tangent arrows in Fig. 3.18(a1).
+    - aage: Sets up the inward Δv argument and the equal-angle geometry.
+    - screen par: Draw tangents and translate their arrows.
+    - is level ke liye: NEET trap: zero change of speed is not zero change of velocity.
+  - prerequisites: Instantaneous velocity; Tangent perpendicular to radius; Triangle law of vectors
+- **p015-i18** · paragraph · cause_effect · both · exam high
+  - Therefore, Δv is perpendicular to Δr. Since average acceleration is along Δv (ā = Δv/Δt), the average acceleration ā is perpendicular to Δr. If we place Δv on the line that bisects the angle between r and r′, we see that it is directed towards the centre of the circle. Figure 3.18(b) shows the same quantities for smaller time interval. Δv and hence ā is again directed towards the centre.
+    - why: Why does average acceleration have the direction of Δv? → It is Δv divided by the positive elapsed time Δt.
+    - how: How is its inward sense identified? → Place Δv on the angular-bisector line between the two radii; its arrow points towards C, and average acceleration follows it.
+      - why: Why does Δv lie perpendicular to Δr in uniform circular motion? → The two equal-radius position vectors and their equal-speed tangents are related by the same 90-degree rotation and scale factor. Their difference vectors are therefore also related by that rotation. _(outside the book)_
+      - how: How should the finite-interval inward direction be distinguished from the radius at P? → For a finite interval it is along the inward angular-bisector direction, corresponding to the midpoint of the arc. It becomes the inward radius at P only in the instantaneous limit. _(outside the book)_
+  - **khola (unpack):**
+    - average acceleration yaani पूरे time gap में velocity के बदलाव को समय से भाग देना · image: दो snapshots की velocity का फर्क लेकर बीच के समय से बाँटना
+    - bisects yaani angle को दो बराबर हिस्सों में बाँटना · image: खुली कैंची के दोनों पत्तों के बीच की बराबर दिशा
+    - kyon: To find acceleration direction, first determine the direction of the velocity change. _[standard]_ → Δv is perpendicular to the chord and points inward along the bisector. _[book]_ → Dividing by Δt changes its size, not its direction. _[standard]_
+    - example / jagah: Velocity triangles (a2) and (b2).
+    - aage: An inward limiting acceleration follows as the angular interval shrinks.
+    - screen par: Place Δv on the bisector and shrink the chord.
+    - is level ke liye: ā and a have SI unit m s⁻²; Δv has m s⁻¹ and Δt has s.
+  - prerequisites: Average acceleration; Vector subtraction; Angle bisector; Positive elapsed time
+- **p015-i19** · paragraph · cause_effect · both · exam high
+  - In Fig. 3.18(c), Δt → 0 and the average acceleration becomes the instantaneous acceleration. It is directed towards the centre*. Thus, we find that the acceleration of an object in uniform circular motion is always directed towards the centre of the circle. Let us now find the magnitude of the acceleration.
+    - why: Why does the limiting construction give acceleration at P? → As Δt tends to zero, the average acceleration becomes instantaneous acceleration, shown in panel (c).
+    - how: How is the direction described at every point? → It is towards the centre of the circle at each point of the path.
+      - exception: Does this inward-only conclusion apply unchanged to non-uniform circular motion? → No. If speed changes, there is also a tangential acceleration component; this page's inward-only statement concerns uniform circular motion. _(outside the book)_
+  - **khola (unpack):**
+    - instantaneous acceleration yaani एक ही पल पर velocity बदलने की दर · image: चलती फिल्म के एक frame पर बनाया acceleration arrow
+    - kyon: An interval average does not yet specify acceleration at one point. _[standard]_ → Taking Δt → 0 brings the two positions together and gives inward instantaneous acceleration. _[book]_
+    - example / jagah: Fig. 3.18(c).
+    - aage: Direction is settled; the next task is its magnitude.
+    - screen par: Merge P′ into P and retain the inward arrow.
+    - is level ke liye: Uniform circular motion has constant speed but not a constant acceleration vector.
+  - prerequisites: Average versus instantaneous acceleration; Limit Δt → 0
+- **p015-i20** · equation · facts_numbers · both · exam high
+  - The magnitude of a is, by definition, given by |a| = lim_(Δt→0) |Δv|/Δt. Here a is instantaneous acceleration (m s⁻²), Δv is change in velocity (m s⁻¹), and Δt is elapsed time (s); vertical bars denote vector magnitude.
+    - what: What quantity does this limit calculate? → It calculates the magnitude of the instantaneous rate of change of the velocity vector.
+    - evidence: What on the page distinguishes this from average acceleration? → The limit Δt → 0 is explicitly present; the earlier average acceleration uses a finite Δt.
+      - why: Why is |Δv| used rather than Δ|v|? → The first is the magnitude of a vector change, whereas the second is just the change in speed and is zero here. _(outside the book)_
+  - **khola (unpack):**
+    - |Δv| yaani velocity के change वाले arrow की लंबाई · image: दो velocity arrows की नोकों के बीच की दूरी
+    - kyon: To find acceleration magnitude, measure vector change rather than speed change. _[standard]_ → Divide by the time gap and take the limit as that gap shrinks. _[book]_
+    - example / jagah: Magnitude of HI in the velocity triangle.
+    - aage: Turns the geometric relation for |Δv| into an acceleration calculation.
+    - screen par: Measure the difference arrow and divide by the shrinking interval.
+    - is level ke liye: Dimensional check: (m s⁻¹)/s = m s⁻².
+  - prerequisites: Magnitude of a vector; Definition of acceleration; Limit
+- **p015-i21** · paragraph · cause_effect · both · exam high
+  - Let the angle between position vectors r and r′ be Δθ. Since the velocity vectors v and v′ are always perpendicular to the position vectors, the angle between them is also Δθ. Therefore, the triangle CPP′ formed by the position vectors and the triangle GHI formed by the velocity vectors v, v′ and Δv are similar (Fig. 3.18a). Therefore, the ratio of the base-length to side-length for one of the triangles is equal to that of the other triangle. That is:
+    - why: Why are the triangles similar? → Their corresponding included angles are Δθ, and their two sides are equal radii in one triangle and equal-speed velocity magnitudes in the other. _(outside the book)_
+    - how: How does the page use that similarity? → It equates the ratio of the base length to the side length in the position triangle with the corresponding ratio in the velocity triangle.
+      - which: Which sides correspond? → The chord PP′ corresponds to HI, while the radii CP and CP′ correspond to the velocity sides GH and GI.
+      - why: Why can triangles involving different physical units be similar? → Similarity concerns shape. Each within-triangle ratio is dimensionless, so comparing |Δv|/v with |Δr|/R is consistent. _(outside the book)_
+  - **khola (unpack):**
+    - similar yaani shape एक जैसा, size अलग हो सकता है · image: एक ही फोटो की छोटी और बड़ी copy
+    - kyon: To connect a velocity change to a known path length, compare the two triangle shapes. _[standard]_ → Equal included angles and corresponding equal-side pairs establish their similarity. _[standard]_ → The corresponding base-to-side ratios are therefore equal. _[book]_
+    - example / jagah: Triangles CPP′ and GHI in Fig. 3.18(a).
+    - aage: Produces the exact finite-interval relation |Δv|/v = |Δr|/R.
+    - screen par: Rotate and scale one triangle to match the other.
+    - is level ke liye: Explicitly include the equal-side information; one equal angle alone does not establish similarity.
+  - prerequisites: Similar triangles; Equal-speed velocity magnitudes; Radius–tangent perpendicularity
+- **p015-i22** · equation · facts_numbers · both · exam high
+  - |Δv|/v = |Δr|/R. Or, |Δv| = v|Δr|/R. Here |Δv| is the velocity-change magnitude (m s⁻¹), v is constant speed (m s⁻¹), |Δr| is chord displacement magnitude (m), and R is the circle's radius (m).
+    - what: What does the ratio relation quantify? → The fractional velocity change equals the chord length as a fraction of the radius.
+    - evidence: What supports the equality? → The similar position and velocity triangles have these quantities as corresponding bases and sides.
+      - how: How does the second form follow? → Multiply both sides of the first equation by the constant speed v. _(outside the book)_
+      - why: Why is this not yet an acceleration formula? → It relates two finite changes but does not yet divide the velocity change by elapsed time or take the instantaneous limit. _(outside the book)_
+  - **khola (unpack):**
+    - R yaani गोल रास्ते के centre से किनारे तक की तय दूरी · image: गोल मेज के बीच से किनारे तक की लंबाई
+    - kyon: To calculate |Δv| without subtracting components, use the corresponding triangle ratios. _[book]_ → Multiplying by v expresses the velocity change in terms of the chord length and radius. _[standard]_
+    - example / jagah: Base HI compared with PP′.
+    - aage: Supplies the substitution needed inside the acceleration limit.
+    - screen par: Match corresponding sides and rearrange.
+    - is level ke liye: Both ratios are dimensionless; do not replace |Δr| with the arc length before the limiting step.
+  - prerequisites: Corresponding sides of similar triangles; Algebraic rearrangement
+- **p015-i23** · equation · facts_numbers · both · exam high
+  - Therefore, |a| = lim_(Δt→0) |Δv|/Δt = lim_(Δt→0) v|Δr|/(RΔt) = (v/R) lim_(Δt→0) |Δr|/Δt. Here a is acceleration (m s⁻²), v is constant speed (m s⁻¹), R is constant radius (m), Δr is displacement (m), and Δt is elapsed time (s).
+    - what: What substitution is made in the limit? → The velocity-change magnitude is replaced by v|Δr|/R from the similar-triangle relation.
+    - evidence: What earlier equation justifies this step? → The page has established |Δv|/v = |Δr|/R.
+      - why: Why can v/R be taken outside the limit? → Uniform circular motion keeps both speed v and radius R constant while Δt is varied. _(outside the book)_
+      - how: How has this simplified the remaining problem? → Only the limiting displacement magnitude per time remains to be evaluated; the velocity-triangle part is complete. _(outside the book)_
+  - **khola (unpack):**
+    - lim yaani gap छोटा करते जाने पर जिस value की ओर जवाब जाता है · image: किसी निशान के और पास जाते छोटे-छोटे कदम
+    - kyon: To evaluate acceleration, replace the unknown |Δv| by its geometric expression. _[book]_ → Factor out constant v/R, leaving a displacement-per-time limit. _[book]_
+    - example / jagah: The three equal expressions in the right-column derivation.
+    - aage: The last required ingredient is lim |Δr|/Δt = v.
+    - screen par: Substitute the chord expression and pull out the constant factor.
+    - is level ke liye: Dimensional check: v/R has unit s⁻¹, so multiplying by a speed gives acceleration.
+  - prerequisites: Acceleration magnitude limit; Similar-triangle ratio; Constant factors in limits
+- **p015-i24** · paragraph · cause_effect · both · exam high
+  - If Δt is small, Δθ will also be small and then arc PP′ can be approximately taken to be |Δr|:
+    - why: Why does a small time interval give a small angular interval? → For fixed finite speed on a fixed circle, a shorter elapsed time gives a shorter travelled arc and a smaller swept angle. _(outside the book)_
+    - how: How does that permit the approximation? → For a small angular interval, the arc PP′ can be approximated by its straight chord |Δr|.
+      - why: Why must the approximation not be extended to a large arc? → Curvature makes a finite arc longer than the chord, and the difference becomes significant for large separations. _(outside the book)_
+  - **khola (unpack):**
+    - arc yaani गोल रास्ते का मुड़ा हुआ हिस्सा · image: चूड़ी के किनारे का छोटा टुकड़ा
+    - kyon: The remaining limit uses a chord, but speed gives distance along the curved path. _[standard]_ → Shrink Δt so the swept angle is small. _[book]_ → The short arc is then approximately its chord, connecting path speed with displacement rate. _[book]_
+    - example / jagah: Blue arc PP′ and straight chord PP′ in panel (b1).
+    - aage: Justifies the limiting displacement-per-time equality.
+    - screen par: Zoom into the arc until it nearly overlaps the chord.
+    - is level ke liye: For a finite interval, distance travelled and displacement magnitude remain distinct.
+  - prerequisites: Arc length and chord length; Constant speed as distance per time
+- **p015-i25** · equation · facts_numbers · both · exam high
+  - |Δr| ≅ vΔt; |Δr|/Δt ≅ v. Or, lim_(Δt→0) |Δr|/Δt = v. Here Δr is displacement (m), Δt is time interval (s), and v is speed (m s⁻¹). The first two relations are approximate for small intervals; the last is the limiting equality.
+    - what: What is the value of the remaining limit? → It equals the instantaneous speed v.
+    - evidence: What geometric step supports this value? → For small Δt, the chord |Δr| approximates the arc travelled, whose length at constant speed is vΔt.
+      - how: How does an approximate equation lead to an exact limiting statement? → As the angular separation tends to zero, the chord-to-arc length ratio tends to one, so their rates approach the same value. _(outside the book)_
+  - **khola (unpack):**
+    - ≅ yaani लगभग बराबर, पूरी तरह बराबर नहीं · image: बहुत छोटे गोल किनारे को सीधी scale से नापना
+    - kyon: To finish the acceleration calculation, evaluate the chord displacement per unit time. _[book]_ → Use the short-arc approximation and then let the interval tend to zero. _[book]_
+    - example / jagah: The three equations near the bottom of the right column.
+    - aage: Provides v for substitution into the previous acceleration expression.
+    - screen par: Replace the approximate sign with a limiting equality.
+    - is level ke liye: The block extractor calls some fragments a table, but the image shows a sequence of equations.
+  - prerequisites: Speed and distance travelled; Small-angle chord–arc approximation; Limits
+- **p015-i26** · paragraph · cause_effect · both · exam high
+  - Therefore, the centripetal acceleration a_c is :
+    - why: Why is this acceleration called centripetal? → The page has established that it is directed towards the centre of the circle.
+    - how: How is its magnitude ready to be obtained from the preceding steps? → The page has written |a| as (v/R) times a limit and has evaluated that limit as v.
+      - consequence: What standard result follows by combining those steps? → The magnitude is a_c = v²/R. This is the immediate algebraic inference; the final formula itself is not printed on this page. _(outside the book)_
+  - **khola (unpack):**
+    - centripetal acceleration yaani centre की ओर वाला acceleration · image: गोल घूमते object पर बीच की ओर बना arrow
+    - kyon: The direction proof gives an acceleration towards the centre. _[book]_ → The magnitude calculation is ready to combine its constant factor with the evaluated speed limit. _[book]_
+    - example / jagah: The inward arrow in Fig. 3.18(c).
+    - aage: Connects the geometric proof to the named centripetal acceleration.
+    - screen par: Combine the two established expressions.
+    - is level ke liye: Do not confuse centripetal acceleration with an additional type of force; this page establishes a kinematic acceleration.
+  - prerequisites: Inward instantaneous acceleration; Limit |Δr|/Δt = v
+- **p015-i27** · box_note · cause_effect · both · exam high
+  - * In the limit Δt→0, Δr becomes perpendicular to r. In this limit Δv→0 and is consequently also perpendicular to v. Therefore, the acceleration is directed towards the centre, at each point of the circular path.
+    - how: How does the displacement direction behave in the limit? → It approaches the tangent direction, perpendicular to the radius r.
+    - why: Why is the limiting acceleration perpendicular to velocity? → The limiting velocity-change direction is perpendicular to v, and acceleration is the limiting rate of that change.
+      - why: Why must Δv→0 not be read as a proof that acceleration is zero? → Δt also tends to zero; their ratio can approach a finite nonzero value even though the numerator tends to zero. _(outside the book)_
+      - how: How should perpendicularity be interpreted when a vector tends to zero? → It describes the limiting direction of the nonzero difference vectors as the interval shrinks. The zero vector at the endpoint has no defined direction. _(outside the book)_
+      - why: Why does perpendicularity alone not identify inward rather than outward? → Both radial senses are perpendicular to the tangent; the earlier velocity-triangle subtraction fixes the inward sense. _(outside the book)_
+  - **khola (unpack):**
+    - perpendicular yaani दो दिशाओं के बीच 90° का angle · image: कॉपी के पन्ने का सीधा कोना
+    - kyon: To connect the finite triangles to a direction at one point, examine their limiting directions. _[standard]_ → The chord becomes tangent and the velocity-change direction becomes normal to velocity. _[book]_ → The previous subtraction construction selects the inward normal, giving centripetal acceleration. _[standard]_
+    - example / jagah: Footnote explaining panel (c).
+    - aage: Closes the direction proof while preventing the zero-change misconception.
+    - screen par: Shrink both difference arrows while preserving their limiting orientations.
+    - is level ke liye: Δv→0 and Δt→0 are compatible with finite |Δv|/Δt; distinguish a limit from evaluating 0/0.
+  - prerequisites: Limiting direction of a chord; Velocity-change vector; Limit of a quotient
+
+## Page 16 · passed after 1 round(s)
+
+Uniform circular motion has inward acceleration a_c = v²/R = ω²R = 4π²ν²R. The page defines ω = Δθ/Δt, derives v = Rω, defines T and ν = 1/T, and obtains v = 2πR/T and ω = 2πν. An insect making 7 revolutions in 100 s on a circle of radius 12 cm has ω = 0.44 rad/s, v = 5.3 cm/s and acceleration magnitude 2.3 cm/s², with changing acceleration direction.
+
+- **p016-i1** · equation · facts_numbers · both · exam high
+  - a_c = (v/R)v = v²/R (3.43)
+    - what: What acceleration magnitude is required for circular motion at speed v? → The centripetal acceleration magnitude is v²/R, where v is speed and R is the circle's radius.
+    - evidence: What mathematical step gives the final expression in Eq. (3.43)? → Multiplying v/R by v gives v²/R.
+      - how: How do units and scaling help interpret this formula? → With v in m s⁻¹ and R in m, a_c is in m s⁻². At fixed radius, doubling speed quadruples acceleration; at fixed speed, doubling radius halves it. _(outside the book)_
+  - **khola (unpack):**
+    - a_c yaani centre की ओर होने वाले acceleration का magnitude · image: गोल घूमते खिलौने पर centre की ओर बना तीर
+    - R yaani circle के centre से रास्ते तक की दूरी · image: घड़ी की सुई की लंबाई
+    - v yaani रास्ते पर एक second में तय दूरी की दर · image: गोल track पर चलते खिलौने की speed
+    - kyon: A body moving around a circle must keep changing its velocity direction. _[standard]_ → The acceleration needed for this turning has magnitude v²/R. _[book]_
+    - example / jagah: An object moving at steady speed on a circular track.
+    - aage: Constant speed does not imply zero acceleration.
+    - screen par: Turn the velocity arrow while pointing an acceleration arrow inward.
+    - is level ke liye: Check dimensions and the square dependence on speed.
+  - prerequisites: acceleration as change of velocity per unit time; speed and radius of circular motion
+- **p016-i2** · paragraph · cause_effect · both · exam high
+  - Thus, the acceleration of an object moving with speed v in a circle of radius R has a magnitude v²/R and is always directed towards the centre. This is why this acceleration is called centripetal acceleration (a term proposed by Newton). “Centripetal” comes from a Greek term which means ‘centre-seeking’. Since v and R are constant, the magnitude of the centripetal acceleration is also constant. However, the direction changes — pointing always towards the centre. Therefore, a centripetal acceleration is not a constant vector.
+    - why: Why does steady circular motion still have acceleration? → Velocity includes direction. Turning around the circle changes velocity even when its magnitude remains fixed. _(outside the book)_
+    - how: How can acceleration point towards the centre yet fail to be a constant vector? → Its magnitude stays fixed because v and R are fixed, but the direction towards the centre changes as the object moves.
+      - compare: What is the difference between a constant magnitude and a constant vector? → A constant vector needs both unchanged magnitude and unchanged direction. Equal-length inward arrows at different positions need not be parallel. _(outside the book)_
+    - what: What meaning and naming attribution does the page give for centripetal? → It means 'centre-seeking', and the page credits Newton with proposing the term centripetal acceleration.
+      - exception: What caution applies to the page's etymological statement? → Although the page says Greek, the standard etymology of centripetal is Latin: centrum, centre, and petere, to seek. The physical meaning 'centre-seeking' remains appropriate. _(outside the book)_
+  - **khola (unpack):**
+    - centripetal yaani centre की ओर · image: गोल रास्ते से बीच की ओर इशारा करता तीर
+    - constant vector yaani जिसका magnitude और direction दोनों न बदलें · image: एक ही लंबाई और एक ही दिशा में रखे तीर
+    - kyon: The puzzle is whether a fixed acceleration magnitude makes the acceleration constant. _[standard]_ → At fixed v and R, v²/R stays fixed. _[book]_ → The inward direction changes around the circle, so the acceleration vector changes. _[book]_
+    - example / jagah: Compare inward arrows at the rightmost and topmost points of a circle.
+    - aage: The insect example must answer the vector question separately from calculating magnitude.
+    - screen par: Move equal-length inward arrows around the circumference.
+    - is level ke liye: At opposite points the acceleration directions are opposite despite equal magnitudes.
+  - prerequisites: vector magnitude and direction; velocity versus speed; a_c = v²/R
+- **p016-i3** · paragraph · timeline · both · exam low
+  - A thorough analysis of centripetal acceleration was first published in 1673 by the Dutch scientist Christiaan Huygens (1629-1695) but it was probably known to Newton also some years earlier.
+    - when: When and by whom was the thorough analysis first published? → The page credits Dutch scientist Christiaan Huygens, who lived from 1629 to 1695, with publication in 1673.
+    - why: Why must publication credit be distinguished from earlier knowledge here? → The page gives a definite publication date for Huygens but describes Newton's earlier knowledge only as probable.
+      - how: How should the historical claim be stated without overstating it? → State Huygens's publication as definite and retain the word 'probably' for Newton's earlier knowledge.
+  - **khola (unpack):**
+    - published yaani काम लिखकर दूसरों के पढ़ने के लिए सामने लाना · image: अपना हल लिखकर कक्षा में बाँटना
+    - kyon: The history asks who publicly presented the analysis and when. _[standard]_ → Huygens published it in 1673; Newton probably knew it earlier. _[book]_
+    - example / jagah: A short timeline showing probable earlier Newton knowledge and the 1673 publication.
+    - aage: Do not turn a qualified historical statement into a definite priority claim.
+    - screen par: Place the publication on a timeline.
+  - prerequisites: meaning of centripetal acceleration; distinction between publication and prior knowledge
+- **p016-i4** · definition · definition · both · exam high
+  - We have another way of describing the velocity and the acceleration of an object in uniform circular motion. As the object moves from P to P′ in time Δt (= t′ – t), the line CP (Fig. 3.18) turns through an angle Δθ as shown in the figure. Δθ is called angular distance. We define the angular speed ω (Greek letter omega) as the time rate of change of angular displacement: ω = Δθ/Δt (3.44).
+    - what: What alternative measure describes progress around a circle? → The radius line CP turns through angular distance Δθ while the object travels from P to P′; angular speed describes the rate of this angular change.
+    - evidence: Which equation expresses the definition of angular speed? → Equation (3.44) gives ω = Δθ/Δt, with Δt = t′ − t and ω denoted by the Greek letter omega.
+      - how: How should the symbols and units be interpreted? → C is the centre, P and P′ are positions, t and t′ are their times in seconds, and Δ denotes a change. Measure Δθ in radians and Δt in seconds to obtain ω in rad s⁻¹. _(outside the book)_
+      - why: Why is a finite-interval ratio sufficient here? → For uniform circular motion, angular speed is constant, so equal times correspond to equal angular changes. The finite-interval ratio gives the same constant rate. _(outside the book)_
+  - **khola (unpack):**
+    - angular distance yaani centre से जुड़ी line कितना कोण घूमी · image: घड़ी की सुई का मुड़ना
+    - angular speed yaani एक second में कितने angle से घूमना · image: तेज़ घूमती और धीमी घूमती घड़ी की सुइयों की तुलना
+    - Δt yaani शुरू और बाद के समय का फर्क · image: stopwatch पर बीता समय
+    - kyon: To describe turning without first measuring the whole arc, track the radius line. _[standard]_ → Its angular change is Δθ during Δt. _[book]_ → The ratio Δθ/Δt defines angular speed. _[book]_
+    - example / jagah: The moving radius of a clock hand or an object on a circular track.
+    - aage: Angular motion can now be linked to distance along the circle.
+    - screen par: Sweep a radius and mark the angle and elapsed time.
+    - is level ke liye: For nonuniform motion, an instantaneous rate needs a limiting interval; this page treats uniform motion.
+  - prerequisites: angle at the centre of a circle; elapsed time; uniform circular motion; rate as change divided by time
+- **p016-i5** · equation · facts_numbers · both · exam high
+  - Now, if the distance travelled by the object during the time Δt is Δs, i.e. PP′ is Δs, then: v = Δs/Δt; but Δs = RΔθ. Therefore: v = R(Δθ/Δt) = Rω; v = Rω (3.45).
+    - what: How are linear and angular speed related? → Linear speed is v = Rω: radius multiplied by angular speed.
+    - evidence: What intermediate equalities establish this relation? → The page uses v = Δs/Δt and Δs = RΔθ, giving v = R(Δθ/Δt) = Rω.
+      - why: Why does Δs equal RΔθ, and what does PP′ mean here? → In radian measure, angle equals arc length divided by radius. Thus PP′ denotes distance along the arc, not the straight chord between the endpoints. _(outside the book)_
+      - how: How do units and a radius comparison clarify the relation? → Δs and R have length units, Δθ is in radians, Δt is in seconds, ω is in rad s⁻¹ and v is in length per second. For equal ω, a larger radius gives larger linear speed because more arc is covered per unit time. _(outside the book)_
+  - **khola (unpack):**
+    - Δs yaani गोल रास्ते के किनारे तय की गई दूरी · image: गोल plate के किनारे धागा बिछाना
+    - linear speed yaani रास्ते पर दूरी तय करने की दर · image: एक ही घूमते पंखे में बाहर वाला बिंदु ज़्यादा रास्ता तय करता है
+    - kyon: We need to turn an angular change into distance travelled. _[standard]_ → The arc distance is RΔθ, so dividing by Δt gives RΔθ/Δt. _[book]_ → Replace Δθ/Δt by ω to obtain v = Rω. _[book]_
+    - example / jagah: Points at different radii on a rotating disc.
+    - aage: Substituting v = Rω into v²/R produces the angular-speed form of acceleration.
+    - screen par: Unroll the arc, then divide arc length and angle by the same time.
+    - is level ke liye: Treat v as speed; the velocity vector is tangential, not radial.
+  - prerequisites: radian measure; arc length; speed = distance/time; ω = Δθ/Δt
+- **p016-i6** · equation · facts_numbers · both · exam high
+  - We can express centripetal acceleration a_c in terms of angular speed: a_c = v²/R = ω²R²/R = ω²R; a_c = ω²R (3.46).
+    - what: What form of centripetal acceleration uses angular speed? → Equation (3.46) gives a_c = ω²R.
+    - evidence: How does the page obtain this expression? → Substituting v = ωR into v²/R gives ω²R²/R, which simplifies to ω²R.
+      - how: How does the radius dependence differ from that of v²/R? → At fixed ω, acceleration grows with R; at fixed v, it falls as R increases. These are different constraints, not conflicting formulas. With ω in rad s⁻¹ and R in m, acceleration is in m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - ω²R yaani angular speed का square, फिर radius से गुणा · image: घूमती disc पर centre से दूर रखे बिंदु
+    - kyon: When angular speed is given, a formula requiring v adds an unnecessary calculation. _[standard]_ → Replace v by ωR in v²/R. _[book]_ → Cancel one radius factor to obtain ω²R. _[book]_
+    - example / jagah: Different points on a disc rotating with the same angular speed.
+    - aage: The insect's acceleration can be calculated directly from ω and R.
+    - screen par: Substitute ωR and cancel the common radius.
+    - is level ke liye: Name the held-fixed quantity in proportionality questions.
+  - prerequisites: a_c = v²/R; v = Rω; squaring a product
+- **p016-i7** · definition · definition · both · exam high
+  - The time taken by an object to make one revolution is known as its time period T and the number of revolution [revolutions] made in one second is called its frequency ν (=1/T).
+    - what: What do period and frequency measure? → Period T measures the time for one revolution; frequency ν measures how many revolutions occur in one second.
+    - evidence: What equation connects the definitions? → The page states ν = 1/T.
+      - why: Why are period and frequency reciprocals? → If each revolution takes T seconds, one second contains 1/T revolutions in steady motion. T has unit s, whereas ν has unit s⁻¹ or hertz (Hz). _(outside the book)_
+      - difference: How is frequency different from angular speed? → Frequency counts revolutions per second; angular speed measures radians per second. One full revolution corresponds to 2π radians. _(outside the book)_
+  - **khola (unpack):**
+    - time period yaani एक पूरा चक्कर लगाने में लगा समय · image: गोल track का एक चक्कर stopwatch से नापना
+    - frequency yaani एक second में पूरे हुए चक्करों की संख्या · image: घूमते पहिए के निशान को हर बार गिनना
+    - kyon: Steady repeated motion can be described by timing one cycle or counting cycles. _[standard]_ → T times one revolution; ν counts revolutions per second. _[book]_ → These reciprocal descriptions obey ν = 1/T. _[book]_
+    - example / jagah: Count and time the insect's revolutions.
+    - aage: Measured revolution counts can be converted to angular and linear speeds.
+    - screen par: Time one lap, then count laps during a fixed interval.
+    - is level ke liye: For N revolutions in time t, ν = N/t and T = t/N.
+  - prerequisites: one complete revolution; rate and reciprocal
+- **p016-i8** · equation · facts_numbers · both · exam high
+  - However, during this time the distance moved by the object is s = 2πR. Therefore, v = 2πR/T = 2πRν (3.47). In terms of frequency ν, we have ω = 2πν; v = 2πRν; a_c = 4π²ν²R (3.48).
+    - what: What formulas express circular motion in terms of period or frequency? → The page gives v = 2πR/T = 2πRν, ω = 2πν and a_c = 4π²ν²R.
+    - evidence: What distance and elapsed time justify the speed formula? → One full revolution covers circumference s = 2πR in time T, so speed is circumference divided by T.
+      - how: How do the frequency formulas follow from the earlier relations? → One revolution is 2π radians, so ν revolutions per second give ω = 2πν. Then v = Rω gives 2πRν and a_c = ω²R gives 4π²ν²R. _(outside the book)_
+      - what: What are the symbol meanings and consistent SI units? → s is distance and R radius in m; T is period in s; ν is frequency in Hz; ω is angular speed in rad s⁻¹; v is speed in m s⁻¹; a_c is acceleration in m s⁻². π is the dimensionless circle constant. _(outside the book)_
+  - **khola (unpack):**
+    - s = 2πR yaani एक पूरे चक्कर में तय दूरी circle की पूरी boundary है · image: गोल ढक्कन के चारों ओर लिपटा धागा
+    - kyon: Revolution counts need to be translated into distance and angle per second. _[standard]_ → Each revolution supplies distance 2πR and angle 2π radians. _[standard]_ → Multiplying by ν gives the speeds; squaring ω in ω²R gives the acceleration. _[standard]_
+    - example / jagah: A rotating wheel or the insect's circular groove.
+    - aage: All the circular-motion quantities can be obtained from radius and a timed revolution count.
+    - screen par: Unwrap one circumference and convert revolutions into radians.
+    - is level ke liye: At fixed R, doubling frequency doubles speed but quadruples acceleration.
+  - prerequisites: circumference 2πR; ν = 1/T; v = Rω; a_c = ω²R
+- **p016-i9** · question · none · both · exam high
+  - Example 3.9 An insect trapped in a circular groove of radius 12 cm moves along the groove steadily and completes 7 revolutions in 100 s. (a) What is the angular speed, and the linear speed of the motion? (b) Is the acceleration vector a constant vector? What is its magnitude?
+    - what: What information and unknowns does the example provide? → The radius is 12 cm and the insect completes 7 revolutions in 100 s at steady speed. It asks for angular speed, linear speed, whether acceleration is a constant vector and its magnitude.
+      - how: How should the solution be organised? → Convert revolution count and elapsed time into frequency or period, calculate the two speeds, then analyse acceleration direction separately from its magnitude. _(outside the book)_
+  - prerequisites: frequency from revolution counts; v = Rω; a_c = ω²R; vector constancy
+- **p016-i10** · example · facts_numbers · both · exam high
+  - Answer This is an example of uniform circular motion. Here R = 12 cm. The angular speed ω is given by ω = 2π/T = 2π × 7/100 = 0.44 rad/s. The linear speed v is: v = ωR = 0.44 s⁻¹ × 12 cm = 5.3 cm s⁻¹.
+    - what: What speeds does the worked answer obtain? → It obtains angular speed 0.44 rad/s and linear speed 5.3 cm s⁻¹ for radius 12 cm.
+    - evidence: What numerical substitutions support the answers? → The angular-speed calculation uses 2π × 7/100, and the linear-speed calculation multiplies 0.44 s⁻¹ by 12 cm.
+      - how: How are period and frequency extracted from the given timing? → Frequency is 7/100 = 0.07 Hz and period is 100/7 s, not 100 s. Thus ω = 2πν ≈ 0.4398 rad/s and v ≈ 5.278 cm/s, rounded to the printed answers. _(outside the book)_
+      - why: Why can the calculation retain centimetres? → Radius in cm multiplied by a rate in s⁻¹ produces speed in cm/s. SI conversion would give about 0.053 m/s; either system is valid if used consistently. _(outside the book)_
+  - **khola (unpack):**
+    - steadily yaani यहाँ speed बदले बिना चलते रहना · image: हर बराबर समय में बराबर arc तय करता खिलौना
+    - kyon: The given 100 s describes seven turns, so first find the rate of turning. _[standard]_ → Seven turns give angular speed 2π × 7/100 rad/s. _[book]_ → Multiply angular speed by 12 cm to get linear speed. _[book]_
+    - example / jagah: The insect in the 12 cm radius groove.
+    - aage: The calculated ω can be reused directly for acceleration.
+    - screen par: Count seven laps, divide by elapsed time, then multiply by radius.
+    - is level ke liye: Show T = 100/7 s alongside ν = 0.07 Hz to prevent the period trap.
+  - prerequisites: ν = number of revolutions/time; ω = 2πν; v = Rω; unit consistency
+- **p016-i11** · example · cause_effect · both · exam high
+  - The direction of velocity v is along the tangent to the circle at every point. The acceleration is directed towards the centre of the circle. Since this direction changes continuously, acceleration here is not a constant vector. However, the magnitude of acceleration is constant: a = ω²R = (0.44 s⁻¹)² (12 cm) = 2.3 cm s⁻².
+    - why: Why is the insect's acceleration not a constant vector? → It points towards the centre, and that direction changes continuously as the insect moves around the groove.
+    - how: How is the constant acceleration magnitude calculated? → Using a = ω²R gives (0.44 s⁻¹)² × 12 cm = 2.3 cm s⁻².
+      - compare: How do the velocity and acceleration directions compare? → Velocity is tangential to the circle, while acceleration points inward towards its centre.
+        - why: Why does this acceleration change direction of motion without changing speed? → The tangent is perpendicular to the inward radius, so the acceleration is perpendicular to instantaneous velocity. It turns the velocity rather than giving a tangential acceleration that changes its magnitude. _(outside the book)_
+      - what: What does a denote here and what is its SI value? → The symbol a denotes the centripetal acceleration magnitude, written a_c earlier. The printed 2.3 cm s⁻² is 0.023 m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani उस बिंदु पर circle के रास्ते की सीधी दिशा · image: गोल मोड़ पर उसी पल आगे की ओर इशारा करता तीर
+    - magnitude of acceleration yaani acceleration कितना बड़ा है, direction से अलग उसकी मात्रा · image: घूमते तीर की लंबाई वही रहे, दिशा बदलती जाए
+    - kyon: The numerical value alone cannot decide whether the acceleration vector is constant. _[standard]_ → Its inward direction changes with the insect's position. _[book]_ → Its magnitude remains ω²R = 2.3 cm s⁻² because angular speed and radius remain fixed. _[book]_
+    - example / jagah: The insect at successive positions on its circular groove.
+    - aage: The complete answer gives both the changing direction and the fixed numerical magnitude.
+    - screen par: Advance the insect while rotating perpendicular velocity and acceleration arrows.
+    - is level ke liye: Display the same acceleration-arrow length at several positions and keep tangent and radial directions distinct.
+  - prerequisites: tangent and radius of a circle; constant vector versus constant magnitude; a_c = ω²R; squared units
+
+## Page 17 · passed after 1 round(s)
+
+Summary points 1–13 cover scalars, vectors, scalar multiplication, graphical addition, addition laws, the zero vector, subtraction, resolution, unit vectors, Cartesian components, analytical addition, position and displacement, and average velocity with the limiting idea of instantaneous velocity.
+
+- **p017-i1** · heading · none · both
+  - SUMMARY
+- **p017-i2** · definition · definition · both · exam high
+  - 1. Scalar quantities are quantities with magnitudes only. Examples are distance, speed, mass and temperature.
+    - what: What information specifies a scalar? → Its magnitude, without an associated spatial direction; the listed examples are distance, speed, mass and temperature.
+    - evidence: Which examples on the page identify this category? → Distance and speed describe how much travel or how fast, while mass and temperature are also listed as scalar quantities.
+      - why: Why does a numerical sign not turn temperature into a vector? → A negative temperature indicates a position on a temperature scale, not a direction in physical space. A scalar need not be positive. _(outside the book)_
+  - **khola (unpack):**
+    - Scalar quantities yaani जिन्हें बताने के लिए कितना है कहना काफी है, किस ओर है नहीं · image: थैले पर लिखा 5 kg
+    - magnitude yaani किसी quantity की मात्रा या आकार · image: मीटर पर दिखती चाल की रीडिंग
+    - kyon: First ask whether a measurement needs a direction to be complete. _[standard]_ → Distance, speed, mass and temperature belong to the magnitude-only category. _[book]_
+    - example / jagah: A bag's mass needs a value in kg, not an east or west direction.
+    - aage: Magnitude-only quantities can be separated from the vectors introduced next.
+    - screen par: sort measurement cards into magnitude-only and direction-needed groups
+    - is level ke liye: SI examples: distance m, speed m s⁻¹, mass kg, temperature K; these units are standard context.
+  - prerequisites: measurement as a numerical value with a unit; spatial direction
+- **p017-i3** · definition · definition · both · exam high
+  - 2. Vector quantities are quantities with magnitude and direction both. Examples are displacement, velocity and acceleration. They obey special rules of vector algebra.
+    - what: What distinguishes vectors from scalars? → Vectors have both magnitude and direction and obey vector algebra; the page lists displacement, velocity and acceleration.
+    - evidence: Which motion quantities does the page classify as vectors? → Displacement, velocity and acceleration, unlike the scalar examples distance and speed.
+      - why: Why is ordinary addition of magnitudes insufficient? → Equal movements in opposite directions can cancel, whereas equal movements in the same direction reinforce. The directions must enter the addition. _(outside the book)_
+      - how: How should the phrase magnitude and direction be qualified in an exam? → Having an associated direction alone is not a sufficient test: the quantity must also follow vector transformation and addition rules. _(outside the book)_
+  - **khola (unpack):**
+    - Vector quantities yaani जिनमें कितना और किस ओर, दोनों बताना पड़ता है · image: नक्शे पर लंबाई और दिशा वाला तीर
+    - vector algebra yaani दिशा का ध्यान रखकर vectors जोड़ने और बदलने के नियम · image: आगे और पीछे के कदमों का असर जोड़ना
+    - kyon: A traveller needs to know both how far and which way to move. _[standard]_ → Displacement, velocity and acceleration carry magnitude and direction. _[book]_ → Their combination therefore uses vector algebra. _[book]_
+    - example / jagah: Walking equal distances east and west gives zero net displacement, not zero distance.
+    - aage: Arrows and components become necessary tools for combining motion quantities.
+    - screen par: reverse an arrow while preserving its length
+    - is level ke liye: Standard SI units: displacement m, velocity m s⁻¹, acceleration m s⁻².
+  - prerequisites: scalar quantities; spatial direction
+- **p017-i4** · list_point · facts_numbers · both · exam high
+  - 3. A vector A multiplied by a real number λ is also a vector, whose magnitude is λ [|λ|] times the magnitude of the vector A and whose direction is the same or opposite depending upon whether λ is positive or negative.
+    - what: What changes when a vector is multiplied by a real number? → The page describes a change in length and says that positive λ preserves the direction while negative λ reverses it.
+    - evidence: Which part of the statement determines reversal? → Its explicit distinction between positive and negative λ determines whether the resulting vector points the same way or the opposite way.
+      - why: Why must the magnitude factor be |λ| rather than λ? → Magnitude is non-negative, so |λA| = |λ||A|. A negative multiplier supplies reversal, not a negative length. For λ = 0 the result is the zero vector, with no specified direction. _(outside the book)_
+      - how: How do the symbols and units work? → A is the original vector and λ a real scalar. For the pure-number multiplier used here λ is dimensionless, so λA has the same units as A. _(outside the book)_
+  - **khola (unpack):**
+    - real number λ yaani वह संख्या जिससे vector को छोटा, बड़ा या उलटा करते हैं · image: तीर को दुगना खींचना या पलटना
+    - kyon: We need to describe twice a displacement or the same displacement in reverse. _[standard]_ → Multiplication changes arrow length and uses the sign to choose its sense. _[standard]_ → A length cannot be negative, so the length factor is |λ|. _[standard]_
+    - example / jagah: Illustrative: if A is 2 m east, −3A is 6 m west.
+    - aage: The case −A supplies the opposite vector needed for subtraction.
+    - screen par: stretch and reverse an arrow
+    - is level ke liye: Explicitly correct the printed magnitude wording; handle zero separately.
+  - prerequisites: vector magnitude and direction; absolute value; positive and negative real numbers
+- **p017-i5** · list_point · process · both · exam high
+  - 4. Two vectors A and B may be added graphically using head-to-tail method or parallelogram method.
+    - how: How does each graphical method construct the sum? → In head-to-tail addition, place B's tail at A's head and join A's tail to B's head. In the parallelogram method, use a common tail, complete the parallelogram and take its diagonal from that tail. _(outside the book)_
+    - when: When are these methods useful? → They are useful when combining vectors whose directions are given geometrically or when a scale drawing makes the resultant easy to visualise. _(outside the book)_
+      - why: Why do both constructions give the same vector? → Moving an arrow parallel to itself preserves its magnitude and direction; both constructions end at the point reached by following A and then B. _(outside the book)_
+    - what: Which graphical tools does the page name? → The head-to-tail method and the parallelogram method for adding A and B.
+  - **khola (unpack):**
+    - head-to-tail method yaani पहले तीर के सिर पर दूसरे तीर की शुरुआत रखना · image: एक रास्ते के बाद अगला रास्ता जोड़ना
+    - parallelogram method yaani दो तीर एक जगह से शुरू करके बने parallelogram का diagonal लेना · image: तिरछे चौखटे के एक कोने से सामने के कोने तक जाना
+    - kyon: Two directed moves need one equivalent net move. _[standard]_ → Put the moves end to end and join the start to the final end. _[standard]_ → A parallel copy gives the equivalent parallelogram construction. _[standard]_
+    - example / jagah: Illustrative: 3 m east followed by 4 m north gives a 5 m resultant.
+    - aage: The same geometric sum will later be calculated through components.
+    - screen par: translate arrows and draw the resultant
+    - is level ke liye: Preserve length and direction when shifting arrows; do not rotate them.
+  - prerequisites: arrows representing vectors; parallel lines; parallelogram
+- **p017-i6** · list_point · facts_numbers · both · exam high
+  - 5. Vector addition is commutative : A + B = B + A. It also obeys the associative law : (A + B) + C = A + (B + C).
+    - what: What do the two addition laws allow? → Commutativity allows interchange of A and B; associativity allows regrouping A, B and C without changing their vector sum.
+    - evidence: How are the laws encoded by the equations? → A + B = B + A changes order; (A + B) + C = A + (B + C) changes the bracketed pair.
+      - why: Why does the final endpoint remain unchanged? → Each component is added as an ordinary signed number. Reordering or regrouping those additions leaves each total component unchanged. _(outside the book)_
+      - how: What do A, B and C represent, and what unit restriction applies? → They are vectors of compatible physical quantities; quantities being added must have compatible units. These laws do not imply that vector subtraction is commutative. _(outside the book)_
+  - **khola (unpack):**
+    - commutative yaani जोड़ने का क्रम बदलने पर भी कुल vector वही · image: पहले पूर्व फिर उत्तर, या पहले उत्तर फिर पूर्व
+    - associative law yaani कौन से दो vectors पहले जोड़ें, उससे कुल नहीं बदलता · image: तीन रास्तों को अलग-अलग जोड़ों में मिलाना
+    - kyon: A long vector sum needs flexibility in its calculation. _[standard]_ → Order and grouping may change without changing the sum. _[book]_
+    - example / jagah: Use the two routes around a parallelogram to compare A + B and B + A.
+    - aage: Several vectors can be regrouped into convenient cancelling pairs.
+    - screen par: reorder and regroup arrows while retaining the endpoint
+    - is level ke liye: The path may change even though the resultant does not.
+  - prerequisites: vector addition; commutative and associative addition of numbers
+- **p017-i7** · definition · definition · both · exam high
+  - 6. A null or zero vector is a vector with zero magnitude. Since the magnitude is zero, we don’t have to specify its direction. It has the properties : A + 0 = A; λ0 = 0; 0 A = 0.
+    - what: What is a null vector? → It has zero magnitude, needs no specified direction, and acts as the additive identity: A + 0 = A. Scaling it gives zero, and multiplying A by scalar zero gives zero.
+    - evidence: Which printed properties establish its algebraic role? → A + 0 = A leaves a vector unchanged, λ0 = 0 leaves the zero vector zero, and 0 A = 0 produces the zero vector.
+      - why: Why is no direction required? → An arrow of zero length has coincident tail and head, so no displacement direction can be extracted from it. _(outside the book)_
+      - how: How should scalar zero and vector zero be distinguished? → In 0 A the multiplier is scalar zero; the result is a zero vector. In A + 0 the added zero is a vector of the same physical kind as A. λ is a dimensionless real multiplier here. _(outside the book)_
+  - **khola (unpack):**
+    - null or zero vector yaani ऐसा vector जिसकी लंबाई शून्य है · image: घर से चलकर वापस घर पहुँचना
+    - kyon: A round trip needs a vector description of no net change. _[standard]_ → Zero magnitude gives the null vector, without a specified direction. _[book]_ → Adding this vector leaves the original vector unchanged. _[book]_
+    - example / jagah: Return to the starting point: displacement is zero although distance travelled need not be.
+    - aage: Cancellation can yield a zero resultant without making the separate vectors zero.
+    - screen par: close a route and collapse its resultant arrow
+    - is level ke liye: Distinguish zero displacement from zero distance.
+  - prerequisites: vector magnitude; scalar multiplication; additive identity
+- **p017-i8** · definition · definition · both · exam high
+  - 7. The subtraction of vector B from A is defined as the sum of A and −B : A − B = A + (−B).
+    - what: What operation replaces vector subtraction? → To subtract B from A, add the opposite vector −B to A.
+    - evidence: Which identity fixes the order of subtraction? → A − B = A + (−B) reverses B, the vector being subtracted, rather than A.
+      - how: How is the difference constructed graphically? → Reverse B without changing its length, then add it head-to-tail to A. With A and B drawn from a common tail, A − B points from B's head to A's head. _(outside the book)_
+      - why: Why is subtracting magnitudes generally incorrect? → The difference must retain directional information. For nonparallel vectors its magnitude is not generally |A| − |B|; A and B must also represent compatible quantities and units. _(outside the book)_
+  - **khola (unpack):**
+    - subtraction yaani जिस vector को घटाना है उसका उलटा vector जोड़ना · image: एक तीर पलटकर उसे रास्ते में जोड़ना
+    - kyon: We need the directed difference between two vectors. _[standard]_ → Replace subtraction of B by addition of −B. _[book]_ → The existing graphical addition rule now supplies the difference. _[standard]_
+    - example / jagah: Illustrative: 3 m east minus 4 m north gives a vector towards the south-east, of magnitude 5 m.
+    - aage: Position-vector subtraction will give displacement.
+    - screen par: reverse B and connect the resulting arrows
+    - is level ke liye: A − B = −(B − A); subtraction is not commutative.
+  - prerequisites: opposite vector; head-to-tail addition
+- **p017-i9** · list_point · facts_numbers · both · exam high
+  - 8. A vector A can be resolved into component [components] along two given vectors a and b lying in the same plane : A = λ a + μ b where λ and μ are real numbers.
+    - what: What does resolution express? → It writes A as the sum λa + μb, using real coefficients λ and μ along two given coplanar vectors.
+    - evidence: Where are the components represented in the equation? → The two terms λa and μb combine to reproduce A; λ and μ are the real multipliers stated below the equation.
+      - why: Why must the two reference directions be independent? → Two nonzero, nonparallel vectors span a plane and give a unique decomposition for a vector in that plane. Parallel reference vectors reach only one line and cannot represent a general planar vector. _(outside the book)_
+      - how: How do the coefficients differ from components along unit axes? → λ and μ scale the actual reference vectors, which need not have unit length or be perpendicular. Units of each coefficient times its reference vector must match those of A; when a and b share A's units, the coefficients are dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - resolved yaani एक vector को चुनी दिशाओं के हिस्सों के जोड़ में लिखना · image: तिरछे रास्ते को दो दिशाओं की चाल से बनाना
+    - same plane yaani एक ही सपाट सतह में मौजूद · image: मेज पर खींचे तीर
+    - kyon: A slanting vector needs to be described using chosen reference directions. _[standard]_ → Scale two independent reference vectors until their sum reaches its endpoint. _[standard]_ → This gives A = λa + μb. _[book]_
+    - example / jagah: A movement across a tabletop can be described by two nonparallel directions on that tabletop.
+    - aage: Choosing perpendicular unit reference vectors leads to Cartesian components.
+    - screen par: split an arrow into two reference-direction arrows
+    - is level ke liye: Do not apply the perpendicular-component Pythagorean formula to arbitrary oblique components.
+  - prerequisites: vector addition; scalar multiplication; coplanar and parallel directions
+- **p017-i10** · definition · definition · both · exam high
+  - 9. A unit vector associated with a vector A has magnitude 1 and is along the vector A: n̂ = A/|A|. The unit vectors î, ĵ, k̂ are vectors of unit magnitude and point in the direction of the x-, y-, and z-axes, respectively in a right-handed coordinate system.
+    - what: What information does a unit vector retain? → It has magnitude 1 and points along its associated vector. The page gives n̂ = A/|A| and names î, ĵ and k̂ for the x-, y- and z-directions.
+    - evidence: How does the printed fraction express normalisation? → It divides the vector A by its magnitude |A| to form the associated unit vector n̂.
+      - why: Why does normalisation remove size but preserve direction? → For nonzero A, division by the positive scalar |A| makes the magnitude |A|/|A| = 1 without reversal. The units cancel, leaving a dimensionless unit vector. _(outside the book)_
+      - how: How are the zero case and right-handed axes handled? → A = 0 cannot be normalised because division by zero is undefined and no direction is specified. For right-handed axes, curling the right-hand fingers from positive x towards positive y makes the thumb point along positive z. _(outside the book)_
+  - **khola (unpack):**
+    - unit vector yaani एक लंबाई का vector जो दिशा बताता है · image: अलग लंबाई वाले तीरों के साथ एक जैसा दिशा-सूचक छोटा तीर
+    - right-handed coordinate system yaani तीन axes की दिशा तय करने का दाएँ हाथ वाला नियम · image: दाएँ हाथ की उँगलियाँ मोड़कर अंगूठे की दिशा देखना
+    - kyon: We need a way to specify direction separately from size. _[standard]_ → Divide a nonzero vector by its positive magnitude. _[standard]_ → The resulting unit vector has magnitude 1 along the original direction. _[book]_
+    - example / jagah: Illustrative: A = (3î + 4ĵ) m gives n̂ = (3/5)î + (4/5)ĵ.
+    - aage: A vector can be assembled as signed component magnitudes multiplying axis unit vectors.
+    - screen par: shrink an arrow to unit length without rotating it
+    - is level ke liye: A unit vector need not be an axis vector; hats mark unit vectors, not physical units.
+  - prerequisites: vector magnitude; division by a scalar; Cartesian axes; zero vector
+- **p017-i11** · list_point · facts_numbers · both · exam high
+  - 10. A vector A can be expressed as A = Aₓî + Aᵧĵ, where Aₓ, Aᵧ are its components along x-, and y-axes. If vector A makes an angle θ with the x-axis, then Aₓ = A cos θ, Aᵧ = A sin θ and A = |A| = √(Aₓ² + Aᵧ²), tan θ = Aᵧ/Aₓ.
+    - what: What do the symbols and units represent? → A is the vector, A = |A| its magnitude, Aₓ and Aᵧ its signed Cartesian components, and î and ĵ dimensionless axis unit vectors. Components and magnitude share A's physical units. θ is its direction angle, expressed consistently in degrees or radians. _(outside the book)_
+    - evidence: Which relationships connect components, length and angle? → The page gives Aₓ = A cos θ, Aᵧ = A sin θ, A = √(Aₓ² + Aᵧ²) and tan θ = Aᵧ/Aₓ, together with A = Aₓî + Aᵧĵ.
+      - why: Why do cosine, sine and Pythagoras apply? → The x- and y-components are perpendicular projections. Relative to the angle from positive x, the x-projection is adjacent and the y-projection opposite; their right triangle gives the magnitude formula. _(outside the book)_
+      - how: How is the correct direction recovered without a quadrant error? → Use the signs of both components to choose the quadrant; an ordinary inverse tangent of their ratio alone is ambiguous by 180°. When Aₓ = 0 use the y-component's sign to select ±y; when both components vanish, no direction is specified. _(outside the book)_
+  - **khola (unpack):**
+    - components yaani चुनी axes पर vector के signed हिस्से · image: तिरछे तीर की फर्श की दो दिशाओं पर पड़ती छाया
+    - θ yaani positive x-axis से vector की दिशा का angle · image: नक्शे की दाईं दिशा से घूमता तीर
+    - kyon: A slanting arrow must become numbers that can be calculated with. _[standard]_ → Project it on perpendicular axes to obtain cosine and sine components. _[standard]_ → Recombine those perpendicular components to recover magnitude and direction. _[standard]_
+    - example / jagah: Illustrative: Aₓ = −3 m and Aᵧ = 4 m give magnitude 5 m in quadrant II, not quadrant IV.
+    - aage: Vector calculations can proceed separately along x and y.
+    - screen par: project an arrow and build its right triangle
+    - is level ke liye: Aₓ and Aᵧ are signed scalar components; Aₓî and Aᵧĵ are vector components.
+  - prerequisites: unit vectors î and ĵ; right-triangle trigonometry; Pythagorean theorem; signed coordinates
+- **p017-i12** · list_point · facts_numbers · both · exam high
+  - 11. Vectors can be conveniently added using analytical method. If sum of two vectors A and B, that lie in x-y plane, is R, then : R = Rₓî + Rᵧĵ, where, Rₓ = Aₓ + Bₓ, and Rᵧ = Aᵧ + Bᵧ.
+    - what: What is added in the analytical method? → The x-components add to Rₓ = Aₓ + Bₓ and the y-components to Rᵧ = Aᵧ + Bᵧ; the resultant is R = Rₓî + Rᵧĵ.
+    - evidence: Which equations prevent mixing x and y components? → The separate equations for Rₓ and Rᵧ group only corresponding components along the same axis.
+      - why: Why can addition be performed independently on each axis? → Expanding A + B in the common basis gives (Aₓ + Bₓ)î + (Aᵧ + Bᵧ)ĵ. Independent basis directions let the coefficients be collected separately. _(outside the book)_
+      - how: How are units and signs handled? → A, B and R must have compatible physical units; their components carry those same units, while î and ĵ are dimensionless. Add signed components first, then calculate √(Rₓ² + Rᵧ²) and determine the correct quadrant. _(outside the book)_
+  - **khola (unpack):**
+    - analytical method yaani चित्र से नापने की जगह components की गणना से जोड़ना · image: पूर्व-पश्चिम और उत्तर-दक्षिण कदम अलग गिनना
+    - kyon: A scale drawing may not provide sufficient numerical precision. _[standard]_ → Resolve both vectors on the same axes. _[standard]_ → Add matching signed components to form R. _[book]_
+    - example / jagah: Illustrative: A = (3î + 4ĵ) m and B = (−3î + 2ĵ) m give R = 6ĵ m.
+    - aage: Individual components may cancel even when neither vector is zero.
+    - screen par: align and add matching component arrows
+    - is level ke liye: Do not add vector magnitudes unless the directional special case permits it.
+  - prerequisites: Cartesian components; vector addition; signed-number addition
+- **p017-i13** · list_point · facts_numbers · both · exam high
+  - 12. The position vector of an object in x-y plane is given by r = xî + yĵ and the displacement from position r to position r′ is given by Δr = r′ − r = (x′ − x)î + (y′ − y)ĵ = Δxî + Δyĵ.
+    - what: What do position and displacement describe here? → Position is r = xî + yĵ; displacement from r to r′ is their difference, Δr = r′ − r, with components Δx = x′ − x and Δy = y′ − y.
+    - evidence: Which equation identifies the subtraction order? → Δr = r′ − r explicitly subtracts the initial position r from the final position r′.
+      - why: Why does subtracting position vectors give the connecting arrow? → The initial position vector followed by the displacement reaches the final position: r + Δr = r′. Rearranging gives Δr = r′ − r, independent of the route travelled. _(outside the book)_
+      - how: How are symbols, origin and units interpreted? → r and r′ run from a chosen origin to the initial and final points. x, y and x′, y′ are coordinates; primes mark final values, not derivatives. Δ denotes final minus initial. Positions, coordinates and displacements have SI unit m; î and ĵ are dimensionless. A fixed shift of origin changes positions but cancels from displacement. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani चुने origin से वस्तु तक का तीर · image: नक्शे के तय शुरुआती निशान से घर तक तीर
+    - displacement yaani शुरुआती जगह से आखिरी जगह तक सीधा बदलाव वाला तीर · image: घूमकर जाने पर भी दोनों जगहों को सीधा जोड़ना
+    - Δ yaani आखिरी value में से शुरुआती value घटाने का निशान · image: पहले और बाद की रीडिंग का अंतर
+    - kyon: Two locations must be converted into a directed change of location. _[standard]_ → Subtract the initial position vector from the final one. _[book]_ → Corresponding coordinate differences become displacement components. _[book]_
+    - example / jagah: Illustrative: from (1, 2) m to (4, 6) m, Δr = (3î + 4ĵ) m and |Δr| = 5 m.
+    - aage: Dividing displacement by elapsed time gives average velocity.
+    - screen par: draw two origin arrows and connect their heads
+    - is level ke liye: Distance travelled is not determined solely by these two position vectors.
+  - prerequisites: Cartesian coordinates; vector subtraction; unit vectors
+- **p017-i14** · list_point · facts_numbers · both · exam high
+  - 13. If an object undergoes a displacement Δr in time Δt, its average velocity is given by v̄ = Δr/Δt. The velocity of an object at time t is the limiting value of the average velocity as Δt tends to zero :
+    - what: What are average velocity and velocity at an instant? → Average velocity is displacement Δr divided by the corresponding time interval Δt. Velocity at time t is the limiting value of average velocity as Δt tends to zero.
+    - evidence: What on this page distinguishes the two ideas? → The displayed average uses a finite interval, followed by the statement that velocity at t is obtained through the limit as Δt tends to zero.
+      - why: Why is a limiting operation needed? → A finite-interval average can hide changes during the interval. Shrinking that interval around the instant isolates the local rate of position change, provided the limit exists; it is not substitution of Δt = 0 into a fraction. _(outside the book)_
+      - how: How are direction, units and speed distinguished? → v̄ is a vector in the direction of Δr for positive elapsed time. Δr is measured in m and Δt in s, giving m s⁻¹. Average speed instead uses total distance, so a round trip may have zero average velocity but nonzero average speed. _(outside the book)_
+  - **khola (unpack):**
+    - average velocity yaani पूरे समय में displacement कितनी तेजी से हुआ · image: घर से अंतिम जगह तक के तीर को कुल समय से बाँटना
+    - limiting value yaani समय का अंतर बहुत छोटा करते जाने पर जिस value के पास पहुँचें · image: वीडियो में पास-पास के frames के बीच बदलाव देखना
+    - kyon: Knowing displacement is not enough to tell how quickly position changed. _[standard]_ → Divide displacement by elapsed time to obtain average velocity. _[book]_ → Shrink the interval towards zero to obtain velocity at an instant. _[book]_
+    - example / jagah: Illustrative: Δr = (3î + 4ĵ) m in 2 s gives v̄ = (1.5î + 2ĵ) m s⁻¹, with magnitude 2.5 m s⁻¹.
+    - aage: The next page can express instantaneous velocity mathematically using the limit.
+    - screen par: shorten successive time intervals and compare displacement arrows
+    - is level ke liye: The magnitude of average velocity need not equal average speed.
+  - prerequisites: displacement; elapsed time; ratio as a rate; idea of a limit
+
+## Page 18 · passed after 1 round(s)
+
+Summary of velocity as a position derivative and path tangent; average and instantaneous acceleration; vector and component equations for constant acceleration; independence of perpendicular motions; and projectile position, velocity and parabolic trajectory.
+
+- **p018-i1** · equation · facts_numbers · both · exam high
+  - v = lim(Δt → 0) Δr/Δt = dr/dt. It can be written in unit vector notation as: v = vₓ î + vᵧ ĵ + v_z k̂ where vₓ = dx/dt, vᵧ = dy/dt, v_z = dz/dt.
+    - what: How can we describe motion at an instant rather than over a whole interval? → The page defines instantaneous velocity by shrinking the displacement-over-time interval to zero, giving v = dr/dt. Its components are the derivatives of the corresponding coordinates.
+    - evidence: Which equations express the same velocity in component form? → v = vₓ î + vᵧ ĵ + v_z k̂, with vₓ = dx/dt, vᵧ = dy/dt and v_z = dz/dt, resolves the vector into the three coordinate directions.
+      - how: Why can differentiation be performed separately on each coordinate? → In fixed Cartesian axes, î, ĵ and k̂ do not change with time. Differentiating r = xî + yĵ + zk̂ therefore differentiates x, y and z separately. _(outside the book)_
+    - what: What do the symbols mean and what are their SI units? → r is position and Δr displacement, in m; x, y, z are coordinates in m; t and Δt are time and time interval in s. v and its signed components have units m s⁻¹. î, ĵ and k̂ are dimensionless unit vectors along the positive axes. Δ indicates a finite change; d/dt denotes a time derivative; lim denotes the limiting operation. _(outside the book)_
+  - **khola (unpack):**
+    - instantaneous velocity yaani ठीक उस पल position कितनी तेजी से और किस दिशा में बदल रही है · image: चलती गेंद के किसी एक पल पर दिशा वाला तीर
+    - unit vector yaani दिशा बताने वाला लंबाई 1 का vector · image: नक्शे पर दिशा दिखाने वाला छोटा तय तीर
+    - component yaani एक तय दिशा में vector का हिस्सा · image: तिरछे चले कदम का आगे वाला और बगल वाला हिस्सा
+    - kyon: An interval average may hide how motion changes inside that interval. _[standard]_ → Shrink the interval to obtain dr/dt. _[book]_ → Resolve that derivative along fixed axes to calculate individual components. _[standard]_
+    - example / jagah: Standard illustration: track the horizontal and vertical coordinates of a tossed ball.
+    - aage: A vector velocity can be calculated using separate coordinate derivatives.
+    - screen par: shrink the time interval and resolve the velocity arrow
+    - is level ke liye: NEET/JEE: components can be negative; speed is the magnitude of velocity, not one chosen component.
+  - prerequisites: position vector in Cartesian coordinates; displacement divided by elapsed time; derivative as a limiting rate; Cartesian unit vectors
+- **p018-i2** · paragraph · facts_numbers · both · exam high
+  - When position of an object is plotted on a coordinate system, v is always tangent to the curve representing the path of the object.
+    - what: Which direction does instantaneous velocity point along a curved path? → It points along the tangent to the path at the object's current position.
+    - evidence: Which geometric relation is stated on the page? → The page explicitly identifies v as tangent to the curve representing the path.
+      - why: Why does the displacement direction approach a tangent? → Displacement joins two nearby positions by a chord. As their time separation tends to zero, the chord direction approaches the local tangent, provided the path is smooth and velocity is nonzero. _(outside the book)_
+      - exception: What qualification is needed when the velocity is zero? → A zero vector has no direction, so a definite velocity direction cannot be assigned at that instant. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani किसी बिंदु पर curve की उसी पल वाली दिशा की सीधी रेखा · image: मोड़ पर साइकिल जिस दिशा में उस पल बढ़ रही है
+    - kyon: A curved path needs a direction at each position, not one direction for the whole journey. _[standard]_ → Bring two positions closer so their joining chord approaches the tangent. _[standard]_ → The limiting velocity therefore follows the local tangent. _[book]_
+    - example / jagah: Standard illustration: a moving object on a smooth curved track.
+    - aage: Turning changes velocity direction even when speed is unchanged.
+    - screen par: slide a second point towards the first and rotate the chord into a tangent
+    - is level ke liye: Distinguish the position vector from the tangent velocity vector.
+  - prerequisites: instantaneous velocity as a displacement limit; chord and tangent of a curve
+- **p018-i3** · equation · definition · both · exam high
+  - 14. If the velocity of an object changes from v to v′ in time Δt, then its average acceleration is given by: ā = (v − v′)/Δt [ā = (v′ − v)/Δt] = Δv/Δt.
+    - what: How do we measure the average change of velocity over an interval? → Average acceleration is the vector change in velocity divided by elapsed time.
+    - evidence: What notation on the page identifies the average quantity? → The bar on ā and the expression Δv/Δt identify acceleration averaged over a finite interval.
+      - how: How should Δv be formed for the stated change from v to v′? → Subtract initial velocity from final velocity: Δv = v′ − v. The printed numerator v − v′ reverses the sign and is a typo in this context. _(outside the book)_
+      - why: Why is subtracting speeds not generally sufficient? → Velocity includes direction. Two velocities with equal magnitudes may differ as vectors, so a turn can produce nonzero average acceleration even without a speed change. _(outside the book)_
+    - what: What are the symbols and units? → v and v′ are initial and final velocities in m s⁻¹; Δv is their vector difference in m s⁻¹; Δt is elapsed time in s; ā is average acceleration in m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - average acceleration yaani पूरे time interval में velocity के कुल बदलाव को समय से भाग देना · image: मोड़ से पहले और बाद के दो velocity तीरों का फर्क
+    - kyon: To compare velocity changes over unequal intervals, a rate is needed. _[standard]_ → Find the vector difference final minus initial. _[standard]_ → Divide by elapsed time to obtain average acceleration. _[book]_
+    - example / jagah: Standard illustration: a vehicle turning while its speed stays steady.
+    - aage: Acceleration measures velocity change, including directional change.
+    - screen par: subtract velocity arrows and divide by the interval
+    - is level ke liye: Explicitly correct the printed reversed numerator; vector subtraction is the central exam step.
+  - prerequisites: vector subtraction; initial and final velocity; elapsed time
+- **p018-i4** · equation · facts_numbers · both · exam high
+  - The acceleration a at any time t is the limiting value of ā as Δt → 0: a = lim(Δt → 0) Δv/Δt = dv/dt. In component form, we have: a = aₓ î + aᵧ ĵ + a_z k̂ where, aₓ = dvₓ/dt, aᵧ = dvᵧ/dt, a_z = dv_z/dt.
+    - what: How is acceleration at a particular instant obtained? → Take the limit of average acceleration as the interval tends to zero, yielding a = dv/dt.
+    - evidence: What component equations support separate treatment of the axes? → The page gives aₓ = dvₓ/dt, aᵧ = dvᵧ/dt and a_z = dv_z/dt, assembled as a = aₓî + aᵧĵ + a_zk̂.
+      - how: How is acceleration related to position? → Since velocity is the first time derivative of position, acceleration is its second time derivative: a = d²r/dt² in fixed Cartesian coordinates. _(outside the book)_
+    - what: What are the meanings and units in these equations? → a is instantaneous acceleration; aₓ, aᵧ, a_z are signed Cartesian components, all in m s⁻². v and vₓ, vᵧ, v_z are velocity and its components in m s⁻¹; t and Δt are in s. The unit vectors are dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - acceleration yaani ठीक उस पल velocity बदलने की दर · image: गाड़ी का तेज होना, धीमा होना या मुड़ना
+    - kyon: An average does not specify the acceleration at one instant. _[standard]_ → Shrink the averaging interval to obtain dv/dt. _[book]_ → Differentiate each fixed-axis velocity component separately. _[book]_
+    - example / jagah: Standard illustration: differentiating a given time-dependent velocity vector.
+    - aage: The same rate-of-change idea applies successively to position and velocity.
+    - screen par: differentiate each component and assemble the acceleration arrow
+    - is level ke liye: Zero acceleration requires all Cartesian acceleration components to vanish.
+  - prerequisites: average acceleration; time derivative; Cartesian vector components
+- **p018-i5** · equation · facts_numbers · both · exam high
+  - 15. If an object is moving in a plane with constant acceleration a = |a| = √(aₓ² + aᵧ²) and its position vector at time t = 0 is r₀, then at any other time t, it will be at a point given by: r = r₀ + v₀t + ½at² and its velocity is given by: v = v₀ + at where v₀ is the velocity at time t = 0.
+    - what: How can later position and velocity be predicted from initial data? → For constant acceleration, use r = r₀ + v₀t + ½at² and v = v₀ + at, taking r₀ and v₀ at t = 0.
+    - evidence: Which condition and magnitude relation accompany these equations? → The page specifies constant acceleration in a plane and gives its magnitude a = |a| = √(aₓ² + aᵧ²).
+      - why: Why does the displacement contribution from acceleration contain ½t²? → With constant vector acceleration, the added velocity grows linearly from zero to at. Its average over the interval is ½at, so its displacement contribution is ½at². _(outside the book)_
+      - exception: Is a constant acceleration magnitude enough to use these equations? → No. The acceleration vector must be constant, so both its magnitude and direction remain fixed. A constant magnitude with changing direction does not satisfy this condition. _(outside the book)_
+    - what: What are the symbols and SI units? → r and r₀ are current and initial position vectors in m; v and v₀ are current and initial velocity vectors in m s⁻¹; a is acceleration in m s⁻²; a without vector emphasis or |a| is its nonnegative magnitude. aₓ and aᵧ are components in m s⁻²; t is elapsed time from the initial instant in s. _(outside the book)_
+  - **khola (unpack):**
+    - constant acceleration yaani acceleration का आकार और दिशा दोनों समय के साथ न बदलें · image: हर बराबर समय में velocity तीर में एक जैसा तीर जुड़ना
+    - initial position yaani जिस पल से समय गिनते हैं उस पल की position · image: यात्रा शुरू करने की निशान लगी जगह
+    - kyon: Prediction needs an initial position, initial velocity and a rule for velocity change. _[standard]_ → Constant acceleration adds at to the velocity. _[book]_ → Accumulating that linearly growing velocity gives the additional displacement ½at². _[standard]_
+    - example / jagah: Standard illustration: ideal motion under a fixed downward gravitational acceleration.
+    - aage: These vector equations generate the separate x and y equations below.
+    - screen par: add equal velocity increments and accumulate displacement
+    - is level ke liye: Distinguish scalar a = |a| from vector a; all terms in the position equation must have units of length.
+  - prerequisites: constant acceleration in one dimension; vector addition; magnitude from perpendicular components; initial conditions
+- **p018-i6** · equation · facts_numbers · both · exam high
+  - In component form: x = x₀ + v₀ₓt + ½aₓt²; y = y₀ + v₀ᵧt + ½aᵧt²; vₓ = v₀ₓ + aₓt; vᵧ = v₀ᵧ + aᵧt.
+    - what: Which equations determine the horizontal and vertical coordinates and velocities? → Each axis has its own constant-acceleration pair: position equals initial position plus initial component times t plus half its acceleration component times t²; velocity equals its initial component plus its acceleration component times t.
+    - evidence: What feature of the displayed formulas shows axis-by-axis calculation? → The x equations contain x-direction initial data and aₓ, while the y equations contain y-direction initial data and aᵧ. Both sets use the same t.
+      - how: How are these obtained from the vector equations? → Resolve both sides along the fixed perpendicular axes and equate coefficients of î and ĵ. This gives two scalar equations from each vector equation. _(outside the book)_
+    - what: What do all the component symbols mean? → x, y are current coordinates and x₀, y₀ their values at t = 0, in m. vₓ, vᵧ are current signed velocity components and v₀ₓ, v₀ᵧ initial components, in m s⁻¹. aₓ, aᵧ are constant signed acceleration components in m s⁻²; t is elapsed time in s. _(outside the book)_
+  - **khola (unpack):**
+    - component form yaani एक vector equation को हर दिशा की अलग equation में लिखना · image: तिरछे रास्ते की आगे और बगल की चाल अलग गिनना
+    - kyon: A planar position needs two coordinates rather than one. _[standard]_ → Resolve the vector equations along x and y. _[standard]_ → Calculate both components using the same elapsed time. _[book]_
+    - example / jagah: Standard illustration: first resolve an oblique initial velocity, then use each component in its own equation.
+    - aage: A two-dimensional calculation becomes two coordinated one-dimensional calculations.
+    - screen par: split the vector equation into two aligned columns
+    - is level ke liye: Choose axis signs before substitution; initial components may differ and may be negative.
+  - prerequisites: vector equations for constant acceleration; resolving a vector along Cartesian axes; signed coordinates
+- **p018-i7** · paragraph · facts_numbers · both · exam high
+  - Motion in a plane can be treated as superposition of two separate simultaneous one-dimensional motions along two perpendicular directions.
+    - what: How can a single motion in a plane be made easier to study? → Treat it as two one-dimensional motions along perpendicular directions and combine their results.
+    - evidence: Which words prevent us from treating the two motions as successive journeys? → The page calls the component motions separate but simultaneous: both happen during the same time interval.
+      - how: How are the separately calculated motions recombined? → At a chosen time, use the x and y coordinates together to locate one point, and add the perpendicular velocity components as vectors to obtain one velocity. _(outside the book)_
+      - why: Why does separate treatment not mean that every possible force problem is uncoupled? → Cartesian decomposition is a kinematic representation. If a force makes one acceleration component depend on another coordinate or velocity component, the equations may still be coupled. Here constant components allow straightforward separate calculation. _(outside the book)_
+  - **khola (unpack):**
+    - superposition yaani दो दिशाओं के motion को साथ जोड़कर असली motion पाना · image: आगे चलते हुए साथ में बगल की ओर बढ़ना
+    - simultaneous yaani एक ही समय पर होने वाले · image: गेंद का आगे जाना और नीचे गिरना साथ-साथ
+    - kyon: A curved motion is difficult to describe as one straight-line journey. _[standard]_ → Separate it into perpendicular component motions. _[book]_ → Recombine their positions at the same time, not at successive times. _[standard]_
+    - example / jagah: Standard illustration: an ideal horizontally launched ball advances while falling.
+    - aage: Projectile motion can have uniform horizontal motion and accelerated vertical motion together.
+    - screen par: synchronise perpendicular projections and recombine them
+    - is level ke liye: Do not add x-motion time to y-motion time; they describe the same flight.
+  - prerequisites: perpendicular Cartesian axes; vector addition; one-dimensional kinematics
+- **p018-i8** · definition · definition · both · exam high
+  - 16. An object that is in flight after being projected is called a projectile. If an object is projected with initial velocity v₀ making an angle θ₀ with x-axis and if we assume its initial position to coincide with the origin of the coordinate system, then the position and velocity of the projectile at time t are given by:
+    - what: What is the moving object called after it has been projected and is in flight? → The page calls it a projectile.
+    - evidence: What launch data and initial position does this summary choose? → The initial velocity v₀ makes angle θ₀ with the x-axis, and the initial position is the coordinate origin.
+      - how: How must the physical model and axes be understood for the following equations? → Take x horizontal and y upward, neglect air resistance, and use a uniform downward gravitational acceleration. The model then has aₓ = 0 and aᵧ = −g. _(outside the book)_
+    - what: What are the launch symbols and units? → v₀ is the initial velocity vector; its scalar magnitude v₀ is initial speed in m s⁻¹. θ₀ is its angle to the positive x-axis, expressed in radians or degrees consistently. The origin has x₀ = y₀ = 0 m, and t in s is measured from launch. _(outside the book)_
+  - **khola (unpack):**
+    - projectile yaani फेंके या छोड़े जाने के बाद उड़ता हुआ object · image: हाथ से निकल चुकी गेंद
+    - origin yaani वह चुनी हुई जगह जहाँ दोनों coordinates शून्य हैं · image: गेंद छोड़ने की जगह पर लगाया zero का निशान
+    - initial velocity yaani शुरू के पल की चाल और दिशा बताने वाला vector · image: हाथ से निकलती गेंद का पहला दिशा-तीर
+    - kyon: A thrown object needs a launch point and launch direction to predict its motion. _[standard]_ → Choose the launch point as origin and specify v₀ and θ₀. _[book]_ → Under the ideal gravity model, use zero horizontal and downward vertical acceleration. _[standard]_
+    - example / jagah: Standard illustration: a ball thrown obliquely after it leaves the hand.
+    - aage: The launch velocity resolves into v₀ cos θ₀ and v₀ sin θ₀.
+    - screen par: release the ball, mark the origin and resolve the launch arrow
+    - is level ke liye: The model concerns free flight, not the contact interval while the hand is pushing.
+  - prerequisites: initial velocity; angle and vector components; coordinate origin; constant-acceleration component equations
+- **p018-i9** · equation · facts_numbers · both · exam high
+  - x = (v₀ cos θ₀)t; y = (v₀ sin θ₀)t − (1/2)gt²; vₓ = v₀ₓ = v₀ cos θ₀; vᵧ = v₀ sin θ₀ − gt.
+    - what: How are the projectile's coordinates and velocity components found at time t? → The horizontal coordinate grows as (v₀ cos θ₀)t, while the vertical coordinate is (v₀ sin θ₀)t − ½gt². Horizontal velocity remains v₀ cos θ₀, and vertical velocity becomes v₀ sin θ₀ − gt.
+    - evidence: Which equations display the different horizontal and vertical behaviour? → vₓ = v₀ₓ contains no time-dependent term, whereas vᵧ contains −gt. Likewise x is linear in t but y contains a negative t² term.
+      - why: Why is there a minus sign on the gravitational terms? → The positive y direction is upward, while gravity acts downward. Thus aᵧ = −g, with g the positive magnitude of gravitational acceleration. _(outside the book)_
+      - how: How do these follow from constant-acceleration equations? → Set x₀ = y₀ = 0, v₀ₓ = v₀ cos θ₀, v₀ᵧ = v₀ sin θ₀, aₓ = 0 and aᵧ = −g in the component equations. _(outside the book)_
+      - consequence: Does the projectile stop at its highest point? → At the highest point vᵧ = 0, but vₓ remains v₀ cos θ₀. For a launch with nonzero horizontal component, the projectile still moves horizontally and its acceleration remains downward. _(outside the book)_
+    - what: What are the symbols and units? → x and y are coordinates in m; t is time after launch in s; v₀ is initial speed and v₀ₓ, vₓ, vᵧ are signed velocity components in m s⁻¹. θ₀ is launch angle; sin θ₀ and cos θ₀ are dimensionless. g is the positive gravitational acceleration magnitude in m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - g yaani नीचे की ओर gravity से होने वाले acceleration का positive आकार · image: छोड़ी हुई गेंद का नीचे की ओर तेजी पकड़ना
+    - kyon: One flight has both horizontal travel and vertical rise or fall. _[standard]_ → In the ideal model, gravity changes only the vertical velocity. _[standard]_ → Insert the launch components into the constant-acceleration equations to track both motions together. _[standard]_
+    - example / jagah: Standard illustration: follow a tossed ball through ascent, the apex and descent.
+    - aage: The same t links both coordinates and can be eliminated to obtain the path equation.
+    - screen par: advance horizontally in equal steps while changing the vertical velocity arrow
+    - is level ke liye: NEET/JEE: distinguish zero vertical velocity, nonzero total velocity and nonzero acceleration at the apex.
+  - prerequisites: projectile setup; sine and cosine resolution; constant-acceleration component equations; signed vertical acceleration
+- **p018-i10** · equation · facts_numbers · both · exam high
+  - The path of a projectile is parabolic and is given by: y = (tan θ₀)x − gx²/[2(v₀ cos θ₀)²].
+    - what: What equation describes the path without explicitly using time? → The page gives y = (tan θ₀)x − gx²/[2(v₀ cos θ₀)²] and identifies the path as parabolic.
+    - evidence: What feature of the equation identifies a parabola? → For nonzero v₀ cos θ₀, y is a linear term in x plus a quadratic term with a fixed negative coefficient. This is the form of a downward-opening parabola. _(outside the book)_
+      - how: How does eliminating time produce the equation? → Solve x = (v₀ cos θ₀)t for t = x/(v₀ cos θ₀). Substitute into y = (v₀ sin θ₀)t − ½gt². The first term becomes x tan θ₀ and the second becomes −gx²/[2(v₀ cos θ₀)²]. _(outside the book)_
+      - exception: When can this particular y-as-a-function-of-x formula not be used? → For a purely vertical launch v₀ cos θ₀ = 0, division by the horizontal component is impossible. The motion can still be described by the time equations, but its path is vertical rather than this nondegenerate parabola. _(outside the book)_
+    - what: What are the symbols and units in the path equation? → x and y are horizontal and vertical coordinates in m; v₀ is launch speed in m s⁻¹; θ₀ is launch angle; g is gravitational acceleration magnitude in m s⁻². The trigonometric factors are dimensionless. Both x tan θ₀ and gx²/[2(v₀ cos θ₀)²] have units m. _(outside the book)_
+  - **khola (unpack):**
+    - parabolic yaani parabola जैसा मुड़ा हुआ रास्ता, जिसकी equation में coordinate का square आता है · image: तिरछी फेंकी गेंद का ऊपर जाकर नीचे लौटता चाप
+    - kyon: To draw the path directly, position must be related to position rather than to time. _[standard]_ → Use the horizontal equation to express the shared time in terms of x. _[standard]_ → Substitution into the vertical equation gives a quadratic relation, hence the parabolic path. _[standard]_
+    - example / jagah: Standard illustration: plot the ideal trajectory of an obliquely thrown ball.
+    - aage: The time-parametrised motion becomes a spatial curve.
+    - screen par: eliminate time and trace the downward-opening parabola
+    - is level ke liye: Derive the formula rather than memorising its denominator; note the nonzero horizontal-component condition.
+  - prerequisites: projectile coordinate equations; eliminating a common variable; tan θ = sin θ/cos θ; quadratic graph
+- **p018-i11** · paragraph · definition · both · exam high
+  - The maximum height that a projectile attains is :
+    - what: What quantity does the final line introduce? → It introduces the maximum height attained by the projectile.
+    - evidence: Does this page state its formula? → No. The visible page ends at the introductory colon, before the formula.
+      - how: How is the highest point identified using the equations already given? → For an initially upward launch, find the instant when vᵧ becomes zero as the vertical motion changes from rising to falling. The vertical position at that instant is the maximum height for the origin-at-launch setup. _(outside the book)_
+  - **khola (unpack):**
+    - maximum height yaani गेंद उड़ान में सबसे ऊपर जितनी ऊँचाई तक पहुँचती है · image: फेंकी गेंद के चाप का सबसे ऊँचा बिंदु
+    - kyon: The projectile rises, so we need to identify where rising ends. _[standard]_ → Downward acceleration reduces the upward vertical velocity to zero. _[standard]_ → That turning instant identifies the top of the flight for an initially upward launch. _[standard]_
+    - example / jagah: Standard illustration: freeze a tossed ball at the apex.
+    - aage: This prepares the maximum-height result continued on the next page.
+    - screen par: shrink the upward velocity component to zero at the apex
+    - is level ke liye: Keep height above the chosen origin distinct from height above an unrelated ground level.
+  - prerequisites: vertical velocity during projectile motion; positive upward coordinate; turning point of vertical motion
+
+## Page 19 · passed after 1 round(s)
+
+Projectile maximum height, ascent time and level-ground range are followed by uniform circular motion and its angular-speed and frequency relations. A reference table gives vector definitions, dimensions, SI units and projectile/circular-motion formulas.
+
+- **p019-i1** · equation · facts_numbers · both · exam high
+  - h_m = (v₀ sinθ₀)²/(2g)
+    - what: How high above launch level does the projectile rise? → The maximum height is h_m = (v₀ sinθ₀)²/(2g).
+    - evidence: What do the symbols measure? → h_m is maximum rise in metres; v₀ is initial speed in m s⁻¹; θ₀ is launch angle above the horizontal, measured in radians or degrees; g is the magnitude of gravitational acceleration in m s⁻². _(outside the book)_
+      - why: Why does only the initial vertical component enter? → Gravity reduces the upward component u_y = v₀ sinθ₀ to zero at the highest point. Substitution into v_y² = u_y² − 2gh gives the formula; horizontal velocity does not determine vertical rise. _(outside the book)_
+  - **khola (unpack):**
+    - maximum height yaani छोड़ने की जगह से सबसे ऊपर तक की ऊँचाई · image: ऊपर फेंकी गेंद का सबसे ऊँचा बिंदु
+    - kyon: To find the top, track the upward component rather than the whole velocity. _[standard]_ → At the top that component is zero, giving h_m = u_y²/(2g). _[standard]_
+    - example / jagah: An obliquely thrown ball, neglecting air resistance.
+    - aage: Doubling the initial vertical component quadruples maximum height.
+    - screen par: Shrink the vertical velocity arrow to zero while retaining the horizontal arrow.
+    - is level ke liye: Assume uniform downward gravity and negligible air resistance; height is measured from launch level.
+  - prerequisites: Resolving initial velocity into components; Constant-acceleration relation v² = u² + 2as
+- **p019-i2** · equation · facts_numbers · both · exam high
+  - The time taken to reach this height is: t_m = v₀ sinθ₀/g.
+    - what: What time does t_m represent? → It is the time taken to reach maximum height: t_m = v₀ sinθ₀/g.
+    - evidence: What are its symbols and units? → t_m is ascent time in seconds; v₀ is initial speed in m s⁻¹, θ₀ the launch angle and g gravitational acceleration magnitude in m s⁻². _(outside the book)_
+      - how: How does the top condition determine this time? → Set v_y = v₀ sinθ₀ − gt to zero. Gravity removes g units of upward velocity each second, so the required time is the initial upward component divided by g. _(outside the book)_
+  - **khola (unpack):**
+    - time taken to reach this height yaani सबसे ऊपर पहुँचने में लगा समय · image: गेंद छोड़ने से उसके ऊपर रुकने तक stopwatch चलाना
+    - kyon: We need the instant when upward motion ends. _[standard]_ → Set vertical velocity to zero in its time equation. _[standard]_
+    - example / jagah: Timing the ascent of a thrown ball.
+    - aage: For return to launch height, total flight time is 2t_m.
+    - screen par: Run a clock until the vertical arrow vanishes.
+    - is level ke liye: The factor of two applies to return at the same height, not arbitrary landing levels.
+  - prerequisites: Vertical velocity of a projectile; v = u + at
+- **p019-i3** · definition · definition · both · exam high
+  - The horizontal distance travelled by a projectile from its initial position to the position it passes y = 0 during its fall is called the range, R of the projectile. It is: R = (v₀²/g) sin2θ₀.
+    - what: Which distance is the range? → It is horizontal distance from the initial position to the descending crossing of y = 0, given here by R = v₀² sin2θ₀/g.
+    - evidence: Which wording fixes the endpoint? → The endpoint is where the projectile 'passes y = 0 during its fall', not the highest point or an arbitrary landing height.
+      - how: How does this formula follow from component motion? → For return to launch level, flight time is 2v₀ sinθ₀/g. Multiplying by constant horizontal velocity v₀ cosθ₀ gives R; use 2sinθ₀cosθ₀ = sin2θ₀. R is in metres, v₀ in m s⁻¹, g in m s⁻², and θ₀ is the launch angle. _(outside the book)_
+        - consequence: What angle results follow at fixed initial speed? → The largest range occurs at 45°, and complementary launch angles give the same range, under the same-level, no-drag assumptions. _(outside the book)_
+  - **khola (unpack):**
+    - range yaani उसी ऊँचाई पर वापस आने तक आगे की सीधी दूरी · image: गेंद के छोड़ने और गिरने की जगहों के बीच जमीन पर मापी दूरी
+    - kyon: To predict how far the ball travels, first find how long it remains above launch level. _[standard]_ → Horizontal speed stays constant, so multiply it by that flight time. _[standard]_ → Combining the components produces sin2θ₀. _[standard]_
+    - example / jagah: A ball launched and caught at the same height.
+    - aage: Range is not the curved path length.
+    - screen par: Project launch and return points onto a horizontal ruler.
+    - is level ke liye: Compare complementary angles and distinguish level-ground range from range on a slope.
+  - prerequisites: Horizontal velocity remains constant in ideal projectile motion; Ascent time; Double-angle identity for sine
+- **p019-i4** · paragraph · definition · both · exam high
+  - 17. When an object follows a circular path at constant speed, the motion of the object is called uniform circular motion. The magnitude of its acceleration is a_c = v²/R. The direction of a_c is always towards the centre of the circle.
+    - what: What makes circular motion uniform? → The object follows a circular path at constant speed. Its acceleration has magnitude v²/R and points towards the centre.
+    - evidence: What conditions and quantities are specified? → The page specifies a circular path and constant speed, and gives both the magnitude and inward direction of acceleration.
+      - why: How can speed be constant while acceleration is nonzero? → Velocity includes direction. The tangent direction changes continuously around a circle, so velocity changes even when its magnitude stays fixed. The instantaneous change points inward; a_c is in m s⁻², v is speed in m s⁻¹ and R is radius in metres. _(outside the book)_
+        - how: Why does the inward acceleration scale as v²/R? → Over a short interval, the velocity vectors turn through the same small angle as the radius. Thus |Δv|/v approaches Δs/R = vΔt/R, giving |Δv|/Δt = v²/R. _(outside the book)_
+  - **khola (unpack):**
+    - uniform circular motion yaani गोल रास्ते पर बराबर speed से घूमना · image: बराबर चाल से घूमती घड़ी की सुई का सिरा
+    - centripetal acceleration yaani बीच की ओर वाला acceleration जो चलने की दिशा मोड़ता है · image: डोरी से बँधी गेंद को गोल घुमाना
+    - kyon: A moving object must keep turning to remain on a circle. _[standard]_ → Turning changes velocity even at fixed speed. _[standard]_ → The required acceleration points towards the centre. _[book]_
+    - example / jagah: A point on a steadily rotating wheel.
+    - aage: Doubling speed quadruples a_c at fixed radius; changing inward direction means the acceleration vector is not constant.
+    - screen par: Rotate tangent velocity arrows and draw inward acceleration arrows.
+    - is level ke liye: Centripetal describes acceleration direction; it is not an additional independent kind of force.
+  - prerequisites: Velocity as a vector; Acceleration as rate of change of velocity; Tangent and radius of a circle
+- **p019-i5** · paragraph · facts_numbers · both · exam high
+  - The angular speed ω, is the rate of change of angular distance. It is related to velocity v by v = ωR. The acceleration is a_c = ω²R.
+    - what: How are angular and linear motion related? → Angular speed is angular distance covered per unit time; v = ωR and a_c = ω²R.
+    - evidence: What do these symbols and units represent? → ω is angular speed in rad s⁻¹, R is radius in metres, v is linear speed in m s⁻¹, and a_c is inward acceleration in m s⁻². _(outside the book)_
+      - how: Why does radius convert angular speed into linear speed? → Arc length is s = Rθ for θ in radians. Dividing by time at fixed radius gives v = Rω; substituting this into v²/R gives ω²R. _(outside the book)_
+        - compare: How does changing radius affect acceleration? → At fixed ω, a_c increases with R; at fixed v, it decreases as 1/R. The condition held fixed must be stated. _(outside the book)_
+  - **khola (unpack):**
+    - angular speed yaani एक सेकंड में घूमने वाला angle · image: घड़ी की सुई एक ही समय में कितना मुड़ती है
+    - kyon: To compare turning with distance travelled, measure the swept angle. _[standard]_ → The same angle sweeps a longer arc at larger radius, giving v = ωR. _[standard]_ → Replacing v in the inward-acceleration formula gives ω²R. _[standard]_
+    - example / jagah: Inner and outer points of the same rotating disc.
+    - aage: Points sharing angular speed can have different linear speeds.
+    - screen par: Sweep equal angles at two radii and compare arc lengths.
+    - is level ke liye: Use radians in v = ωR; radians are dimensionless in dimensional analysis.
+  - prerequisites: Radian measure and arc length; Centripetal acceleration
+- **p019-i6** · equation · facts_numbers · both · exam high
+  - If T is the time period of revolution of the object in circular motion and ν is its frequency, we have ω = 2πν, v = 2πνR, a_c = 4π²ν²R.
+    - what: What do period and frequency describe? → T is the time period of revolution and ν is frequency; the page gives ω = 2πν, v = 2πνR and a_c = 4π²ν²R.
+    - evidence: What are the units and the period-frequency connection? → T is time for one revolution in seconds; ν is revolutions per second in Hz or s⁻¹, with ν = 1/T. ω is in rad s⁻¹, v in m s⁻¹, R in metres and a_c in m s⁻². _(outside the book)_
+      - how: Why does 2π enter these formulas? → One revolution sweeps 2π radians and covers circumference 2πR. Multiplying each by revolutions per second gives angular and linear speed; squaring ω in a_c = ω²R yields 4π²ν²R. _(outside the book)_
+  - **khola (unpack):**
+    - time period yaani एक पूरा चक्कर लगाने का समय · image: सुई के एक बार वापस उसी निशान पर आने तक समय गिनना
+    - frequency yaani एक सेकंड में पूरे चक्करों की गिनती · image: घूमते पहिए का निशान हर सेकंड कितनी बार सामने आता है
+    - kyon: To use a count of revolutions, convert each turn into angle or distance. _[standard]_ → Each turn contributes 2π radians and 2πR metres. _[standard]_ → The acceleration follows from the square of angular speed. _[standard]_
+    - example / jagah: A steadily spinning wheel with a marked point.
+    - aage: At fixed radius, doubling frequency quadruples inward acceleration.
+    - screen par: Count turns beside a clock and convert turns into radians.
+    - is level ke liye: Equivalent period forms are ω = 2π/T, v = 2πR/T and a_c = 4π²R/T².
+  - prerequisites: One revolution equals 2π radians; Circumference of a circle; Angular speed and centripetal acceleration
+- **p019-i7** · table · figure · both
+  - Reference table. Columns: Physical Quantity | Symbol | Dimensions | Unit | Remark. Sections: position vector, displacement, velocity, acceleration, projectile motion and circular motion.
+- **p019-i8** · table_row · facts_numbers · both · exam medium
+  - Physical Quantity: Position vector | Symbol: r (vector) | Dimensions: [L] | Unit: m | Remark: Vector. It may be denoted by any other symbol as well.
+    - what: How is position recorded in this table? → The position vector is r, with dimension [L] and unit metre; the remark allows other symbols.
+    - evidence: Why does the row call it a vector? → A position vector specifies direction as well as distance from a chosen origin to the point. _(outside the book)_
+      - how: How does choosing the origin matter? → The arrow begins at the chosen origin and ends at the object, so changing the origin changes the position vector assigned to the same object. _(outside the book)_
+  - **khola (unpack):**
+    - position vector yaani चुनी हुई शुरुआत से चीज़ तक जाने वाला arrow · image: घर से मेज तक खींचा दिशा वाला तीर
+    - kyon: Locating an object needs a reference point. _[standard]_ → An arrow from that point specifies distance and direction together. _[standard]_
+    - example / jagah: Locating a ball relative to a room corner.
+    - aage: Two position vectors can be subtracted to obtain displacement.
+    - screen par: Draw an arrow from the origin to a point.
+    - is level ke liye: Dimensions describe the measured quantity, not whether it is scalar or vector.
+  - prerequisites: Vector magnitude and direction; Coordinate origin; Length dimension L
+- **p019-i9** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Displacement | Symbol: Δr (vector) | Dimensions: [L] | Unit: m | Remark: - do - [same vector remark as above].
+    - what: What quantity is Δr? → It is displacement, a vector with dimension [L] and unit metre.
+    - evidence: What does the change symbol mean here? → Δr = r_final − r_initial, the change in the object's position vector. _(outside the book)_
+      - why: Why is displacement different from distance travelled? → Subtracting the endpoints gives a directed straight-line change, whereas distance counts the entire path. A round trip can therefore have zero displacement but positive distance. _(outside the book)_
+  - **khola (unpack):**
+    - displacement yaani शुरू की जगह से आखिरी जगह तक दिशा सहित बदलाव · image: घूमकर घर लौटने पर शुरुआत और अंत एक ही जगह
+    - kyon: To describe change of place, compare endpoints. _[standard]_ → Subtract their position vectors rather than adding the travelled path. _[standard]_
+    - example / jagah: Walking around a room and returning to the starting point.
+    - aage: Displacement divided by elapsed time gives average velocity.
+    - screen par: Join initial and final positions with one arrow.
+    - is level ke liye: The magnitude of displacement cannot exceed distance travelled.
+  - prerequisites: Position vector; Vector subtraction
+- **p019-i10** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Velocity | Symbol: blank | Dimensions: [LT⁻¹] | Unit: m s⁻¹ | Remark: average and instantaneous forms follow.
+    - what: What dimensions and units do velocity forms share? → Velocity has dimensions [LT⁻¹] and SI unit m s⁻¹.
+    - evidence: How do these dimensions follow from its measurement? → Velocity measures position change per time, so length divided by time gives LT⁻¹. _(outside the book)_
+      - why: Why do these units not distinguish speed from velocity? → Dimensions track length and time but not direction. Speed and velocity can share units while differing in scalar or vector character. _(outside the book)_
+  - **khola (unpack):**
+    - Dimensions yaani माप में length और time किस power में आते हैं · image: metre को second से बाँटने वाला माप
+    - kyon: To compare rates, identify what changes and the time taken. _[standard]_ → Length per time gives LT⁻¹ for either velocity form. _[standard]_
+    - example / jagah: Reporting a ball's velocity in metres per second.
+    - aage: The following two rows share units but use different time limits.
+    - screen par: Divide a displacement ruler by a clock interval.
+    - is level ke liye: L and T denote dimensions, not particular SI units.
+  - prerequisites: Displacement; Time interval; Dimensional notation
+- **p019-i11** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Velocity — (a) Average | Symbol: v̄ (vector) | Dimensions: [LT⁻¹] (shared) | Unit: m s⁻¹ (shared) | Remark: = Δr/Δt, vector.
+    - what: How is average velocity defined? → v̄ = Δr/Δt; it is a vector, with dimensions [LT⁻¹] and unit m s⁻¹.
+    - evidence: What do numerator and denominator represent? → Δr is displacement in metres and Δt is the elapsed time in seconds for that same interval. _(outside the book)_
+      - why: Why can a moving object's average velocity be zero? → If the endpoints coincide, displacement is zero; dividing zero displacement by a positive elapsed time gives zero average velocity despite motion along the path. _(outside the book)_
+  - **khola (unpack):**
+    - Average yaani पूरे चुने हुए समय के लिए निकला एक rate · image: पूरी सैर के शुरू और अंत को देखकर हिसाब
+    - kyon: A whole journey needs one rate describing net position change. _[standard]_ → Divide displacement by the entire elapsed interval. _[standard]_
+    - example / jagah: A complete lap returning to its starting point.
+    - aage: Average velocity may be zero when average speed is positive.
+    - screen par: Replace a curved journey by its endpoint arrow and divide by total time.
+    - is level ke liye: A vector average is not generally the average of speed magnitudes.
+  - prerequisites: Displacement; Elapsed time
+- **p019-i12** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Velocity — (b) Instantaneous | Symbol: v (vector) | Dimensions: [LT⁻¹] (shared) | Unit: m s⁻¹ (shared) | Remark: = dr/dt, vector.
+    - what: What is instantaneous velocity? → It is the vector v = dr/dt; its dimensions are [LT⁻¹] and unit m s⁻¹.
+    - evidence: What does the derivative mean? → It is the limit of Δr/Δt as the interval tends to zero, measuring the rate of change of position at one instant. _(outside the book)_
+      - how: How does its direction arise on a curved path? → As endpoints approach each other, the displacement chord approaches the tangent, so instantaneous velocity points along the path's tangent in the direction of motion. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous yaani ठीक उस पल का · image: चलती गेंद की एक पल की तस्वीर
+    - kyon: A journey average cannot tell the motion at a particular instant. _[standard]_ → Shrink the measuring interval to obtain the local rate dr/dt. _[standard]_
+    - example / jagah: Velocity at the top of an oblique projectile path.
+    - aage: The velocity there can be horizontal and nonzero.
+    - screen par: Shrink a chord into a tangent arrow.
+    - is level ke liye: Differentiate position components separately in two dimensions.
+  - prerequisites: Average velocity; Limit as a time interval tends to zero
+- **p019-i13** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Acceleration | Symbol: blank | Dimensions: [LT⁻²] | Unit: m s⁻² | Remark: average and instantaneous forms follow.
+    - what: What dimensions and units does acceleration have? → Its dimensions are [LT⁻²] and its SI unit is m s⁻².
+    - evidence: How can these dimensions be checked? → Divide velocity dimensions LT⁻¹ by another time dimension T to obtain LT⁻². _(outside the book)_
+      - why: Why must direction changes count in acceleration? → Acceleration measures change of the velocity vector, so either a magnitude change or a direction change contributes. _(outside the book)_
+  - **khola (unpack):**
+    - Acceleration yaani velocity कितनी जल्दी बदलती है · image: साइकिल की चाल बढ़ना या उसका मुड़ना
+    - kyon: To describe changing motion, compare velocity vectors. _[standard]_ → Their change per time introduces one more inverse-time factor. _[standard]_
+    - example / jagah: A ball falling under gravity.
+    - aage: Both following forms have the same dimensions.
+    - screen par: Compare two velocity arrows and highlight their difference.
+    - is level ke liye: Nonzero acceleration does not require increasing speed.
+  - prerequisites: Velocity vector; Dimensions of velocity
+- **p019-i14** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Acceleration — (a) Average | Symbol: ā (vector) | Dimensions: [LT⁻²] (shared) | Unit: m s⁻² (shared) | Remark: = Δv/Δt, vector.
+    - what: How is average acceleration obtained? → ā = Δv/Δt; it is a vector with dimensions [LT⁻²] and unit m s⁻².
+    - evidence: What change must be measured? → Subtract initial velocity from final velocity as vectors; Δv has units m s⁻¹ and Δt is elapsed time in seconds. _(outside the book)_
+      - how: How is Δv constructed when directions differ? → Place the velocity vectors at a common tail; the arrow from the initial vector's tip to the final vector's tip is Δv. Dividing by positive time preserves that direction. _(outside the book)_
+  - **khola (unpack):**
+    - Average acceleration yaani पूरे interval में velocity के बदलाव का rate · image: मोड़ से पहले और बाद के चलने के तीरों की तुलना
+    - kyon: We need one measure for velocity change over an interval. _[standard]_ → Subtract velocity vectors and divide by elapsed time. _[standard]_
+    - example / jagah: Comparing velocities at two points on a circular path.
+    - aage: Vector subtraction is essential even at constant speed.
+    - screen par: Subtract velocity arrows tip to tip.
+    - is level ke liye: Average acceleration depends on endpoint velocities, not the detailed intermediate history.
+  - prerequisites: Vector subtraction; Velocity; Time interval
+- **p019-i15** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Acceleration — (b) Instantaneous | Symbol: a (vector) | Dimensions: [LT⁻²] (shared) | Unit: m s⁻² (shared) | Remark: = dv/dt, vector.
+    - what: What is instantaneous acceleration? → It is a = dv/dt, a vector with dimensions [LT⁻²] and unit m s⁻².
+    - evidence: What does dv/dt measure? → It is the limit of Δv/Δt for a vanishingly short interval, measuring velocity change at an instant. _(outside the book)_
+      - why: Why need acceleration not point along velocity? → Velocity gives the present direction of motion; acceleration gives the direction of velocity change. In uniform circular motion these directions are perpendicular. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous acceleration yaani ठीक उस पल velocity बदलने का rate · image: घूमती गेंद का उसी पल बीच की तरफ मुड़ना
+    - kyon: A finite-time average can hide local changes. _[standard]_ → Shrink the interval to obtain dv/dt. _[standard]_
+    - example / jagah: The inward acceleration at a point on a circle.
+    - aage: A nonzero instantaneous acceleration can coexist with constant speed.
+    - screen par: Shrink the time interval between velocity arrows.
+    - is level ke liye: Acceleration is the second time derivative of position.
+  - prerequisites: Average acceleration; Instantaneous rate of change
+- **p019-i16** · table_row · none · both
+  - Physical Quantity: Projectile motion | Symbol: blank | Dimensions: blank | Unit: blank | Remark: the following three rows list time of maximum height, maximum height and horizontal range.
+- **p019-i17** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Projectile motion — (a) Time of max. height | Symbol: t_m | Dimensions: [T] | Unit: s | Remark: = v₀ sinθ₀/g.
+    - what: Which time is tabulated? → t_m is time of maximum height, equal to v₀ sinθ₀/g, with dimension [T] and unit second.
+    - evidence: How does the formula pass a units check? → v₀ sinθ₀ is vertical launch speed in m s⁻¹; g is in m s⁻². Their quotient is seconds. θ₀ is the launch angle. _(outside the book)_
+      - how: How is the relevant instant selected? → Use v_y = 0 at the top in v_y = v₀ sinθ₀ − gt. _(outside the book)_
+  - **khola (unpack):**
+    - t_m yaani सबसे ऊपर पहुँचने का समय · image: ऊपर जाती गेंद के साथ चलती घड़ी
+    - kyon: Identify when upward motion stops. _[standard]_ → Divide initial upward speed by the rate at which gravity removes it. _[standard]_
+    - example / jagah: A ball's upward phase.
+    - aage: The quotient has the dimension of time.
+    - screen par: Cancel units in the formula.
+    - is level ke liye: Retain the vertical component sinθ₀ rather than using full launch speed.
+  - prerequisites: Projectile vertical component; Time to maximum height
+- **p019-i18** · table_row · facts_numbers · image · exam high
+  - Physical Quantity: Projectile motion — (b) Max. height | Symbol: h_m | Dimensions: [L] | Unit: m | Remark: = (v₀ sinθ₀)²/(2g).
+    - what: What height and units are listed? → Maximum height h_m = (v₀ sinθ₀)²/(2g), with dimension [L] and unit metre.
+    - evidence: How do its dimensions reduce to length? → The square of v₀ sinθ₀ has dimensions L²T⁻² and g has dimensions LT⁻²; dividing gives L. v₀ is initial speed, θ₀ launch angle and g gravitational acceleration magnitude. _(outside the book)_
+      - why: Why is the initial vertical speed squared? → The vertical constant-acceleration relation connects squared speeds to displacement; setting the final vertical speed to zero gives the maximum rise. _(outside the book)_
+  - **khola (unpack):**
+    - h_m yaani छोड़ने की जगह से ऊपर की सबसे बड़ी ऊँचाई · image: गेंद के सबसे ऊँचे बिंदु तक खड़ा ruler
+    - kyon: Find vertical rise until upward velocity becomes zero. _[standard]_ → Use squared-speed kinematics and check the resulting length unit. _[standard]_
+    - example / jagah: An ideal projectile above its launch point.
+    - aage: Height depends quadratically on the initial upward component.
+    - screen par: Mark the vertical rise and cancel formula units.
+    - is level ke liye: Maximum height is not total path length or absolute altitude.
+  - prerequisites: Maximum-height formula; Dimensions of speed and acceleration
+- **p019-i19** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Projectile motion — (c) Horizontal range | Symbol: R | Dimensions: [L] | Unit: m | Remark: = v₀² sin2θ₀/g.
+    - what: What range relation is tabulated? → R = v₀² sin2θ₀/g, with dimension [L] and unit metre.
+    - evidence: What does sin2θ₀ mean, and do the units fit? → It means sin(2θ₀), not sin²θ₀. θ₀ is launch angle; v₀ is initial speed in m s⁻¹ and g in m s⁻², so v₀²/g has unit metre. _(outside the book)_
+      - how: How do both launch components enter? → The vertical component fixes flight time and the horizontal component fixes horizontal distance per second. Their product produces the double-angle sine. _(outside the book)_
+  - **khola (unpack):**
+    - Horizontal range yaani उसी level पर लौटने तक आगे की दूरी · image: गेंद के नीचे जमीन पर बिछा tape
+    - kyon: Determine the time until the projectile returns to launch height. _[standard]_ → Multiply by horizontal speed to get a length. _[standard]_
+    - example / jagah: Throwing and catching a ball at equal heights.
+    - aage: The formula combines vertical flight time with horizontal motion.
+    - screen par: Multiply a horizontal speed arrow by a flight-time clock.
+    - is level ke liye: R denotes range here, whereas it denotes radius in the circular-motion summary.
+  - prerequisites: Same-level projectile range; Double-angle sine identity
+- **p019-i20** · table_row · none · both
+  - Physical Quantity: Circular motion | Symbol: blank | Dimensions: blank | Unit: blank | Remark: angular speed and centripetal acceleration follow.
+- **p019-i21** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Circular motion — (a) Angular speed | Symbol: ω | Dimensions: [T⁻¹] | Unit: rad/s | Remark: = Δθ/Δt = v/r.
+    - what: How is angular speed expressed in the table? → ω = Δθ/Δt = v/r, with dimensions [T⁻¹] and unit rad/s.
+    - evidence: Why is there no length dimension? → Angle in radians is arc length divided by radius, so it is dimensionless. v/r also cancels length. Δθ is angular distance in radians, Δt time in seconds, v speed in m s⁻¹ and r radius in metres. _(outside the book)_
+      - how: When does the finite-interval ratio equal instantaneous angular speed? → In uniform circular motion angular speed is constant, so Δθ/Δt equals its instantaneous value for an interval. For varying motion the finite ratio is an average; the instantaneous rate is its limit. _(outside the book)_
+  - **khola (unpack):**
+    - rad/s yaani हर second में घूमे गए radians · image: घड़ी की सुई के घूमे angle को समय से बाँटना
+    - kyon: Measure turning rather than distance travelled. _[standard]_ → Divide swept angle by time, or linear speed by radius. _[standard]_
+    - example / jagah: A marked point on a uniformly rotating disc.
+    - aage: Angular speed has inverse-time dimensions.
+    - screen par: Sweep an angle and cancel radius from arc length.
+    - is level ke liye: The table uses lowercase r for radius; the summary uses uppercase R.
+  - prerequisites: Radian angle; Arc length; Uniform circular motion
+- **p019-i22** · table_row · facts_numbers · both · exam high
+  - Physical Quantity: Circular motion — (b) Centripetal acceleration | Symbol: a_c | Dimensions: [LT⁻²] | Unit: m s⁻² | Remark: = v²/r.
+    - what: What magnitude is tabulated for centripetal acceleration? → a_c = v²/r, with dimensions [LT⁻²] and unit m s⁻².
+    - evidence: Does v²/r have acceleration dimensions? → Yes. Speed v has dimensions LT⁻¹ and radius r has dimension L; squaring speed and dividing by radius gives LT⁻². a_c is the inward acceleration magnitude. _(outside the book)_
+      - why: Why is a smaller circle more demanding at the same speed? → The velocity direction must turn more rapidly on a smaller radius, so the required inward acceleration increases as 1/r. _(outside the book)_
+  - **khola (unpack):**
+    - Centripetal yaani circle के बीच की तरफ · image: घूमती गेंद से डोरी के सहारे बीच की ओर तीर
+    - kyon: To remain on a circle the velocity must keep turning. _[standard]_ → At fixed speed a smaller radius requires quicker turning and larger v²/r. _[standard]_
+    - example / jagah: A ball moving in a horizontal circle at steady speed.
+    - aage: Acceleration has ordinary acceleration units despite constant speed.
+    - screen par: Tighten a circular path while enlarging inward arrows.
+    - is level ke liye: State whether v or ω is fixed before comparing radii.
+  - prerequisites: Velocity-direction change in circular motion; Dimensions of speed and length
+
+## Page 20 · passed after 2 round(s)
+
+Seven points review distance versus displacement, average speed versus average velocity, axis-independent vector equations, circular acceleration, velocity addition versus relative velocity, and the role of initial conditions. Exercises 3.1–3.6 test scalar/vector classification, permissible algebra, conceptual statements and the triangle and reverse-triangle inequalities.
+
+- **p020-i1** · heading · none · both
+  - POINTS TO PONDER
+- **p020-i2** · list_point · comparison · both · exam high
+  - 1. The path length traversed by an object between two points is, in general, not the same as the magnitude of displacement. The displacement depends only on the end points; the path length (as the name implies) depends on the actual path. The two quantities are equal only if the object does not change its direction during the course of motion. In all other cases, the path length is greater than the magnitude of displacement.
+    - compare: What does each measure retain about a journey? → Path length retains the actual route, whereas displacement depends on the starting and ending points.
+    - difference: When do their magnitudes differ? → They are equal when motion does not change direction; otherwise path length is greater than displacement magnitude.
+      - why: Why does turning or retracing increase distance without equally increasing displacement? → Each travelled segment adds positively to distance, but displacement segments add as vectors. Changes of direction can make their contributions partly cancel rather than all extend the endpoint separation. _(outside the book)_
+        - how: How can a round trip expose this distinction immediately? → Returning to the starting point makes displacement zero while the length of the route travelled remains positive. For an illustrative 3 m outward and 3 m return journey, distance is 6 m and displacement is zero. _(outside the book)_
+  - **khola (unpack):**
+    - path length yaani जिस पूरे रास्ते पर चले, उसकी कुल लम्बाई · image: घर से दुकान तक घुमावदार गली से चलना
+    - magnitude of displacement yaani शुरू और आखिर की जगह के बीच सीधी दूरी · image: नक्शे पर घर और दुकान को सीधी रेखा से जोड़ना
+    - kyon: A journey needs both a measure of how much was travelled and a measure of the net change of position. _[standard]_ → Adding route lengths counts every segment, while vector addition retains only the endpoint change. _[standard]_ → The measures coincide for unchanged direction and otherwise path length is larger. _[book]_
+    - example / jagah: Illustrative walk: 3 m east followed by 3 m west.
+    - aage: Dividing both quantities by the same positive duration gives the next point's average-speed inequality.
+    - screen par: Trace the route, then stretch a straight arrow between its endpoints.
+    - is level ke liye: Separate a straight-line round trip from straight-line motion without reversal; displacement is a vector, its magnitude is a scalar.
+  - prerequisites: Distance as accumulated path length; Displacement as final position minus initial position; Vector addition
+- **p020-i3** · list_point · facts_numbers · both · exam high
+  - 2. In view of point 1 above, the average speed of an object is greater than or equal to the magnitude of the average velocity over a given time interval. The two are equal only if the path length is equal to the magnitude of displacement.
+    - what: What inequality relates the two averages? → Over the same time interval, average speed is at least the magnitude of average velocity. Equality requires path length to equal displacement magnitude.
+    - evidence: Which earlier statement supports this result? → Point 1 gives path length greater than or equal to displacement magnitude, with equality when the direction of motion does not change.
+      - how: How does the distance inequality produce the speed inequality? → For duration Δt > 0, average speed = L/Δt and |average velocity| = |Δr|/Δt. Dividing L ≥ |Δr| by the same positive Δt preserves the inequality. L and |Δr| are in metres, Δt in seconds, and both averages in m s⁻¹. _(outside the book)_
+      - why: Why is 'over the same interval' essential? → The comparison follows from a common positive denominator. Comparing averages from different journeys or time intervals does not follow from this argument. _(outside the book)_
+  - **khola (unpack):**
+    - average speed yaani कुल रास्ते की लम्बाई को कुल समय से भाग देने पर मिली चाल · image: पूरी सैर के किलोमीटर को लगे समय से भाग देना
+    - average velocity yaani शुरू से आखिर तक position के बदलाव को कुल समय से भाग देना · image: चक्कर लगाकर घर लौटने पर net बदलाव शून्य
+    - kyon: A whole journey needs one average measure rather than a changing instantaneous reading. _[standard]_ → Use path length for average speed and displacement for average velocity, with the same duration. _[standard]_ → The path-length inequality therefore becomes an inequality between the two averages. _[standard]_
+    - example / jagah: Illustrative 6 m round trip completed in 3 s: average speed 2 m s⁻¹, average velocity zero.
+    - aage: A nonzero average speed can accompany zero average velocity.
+    - screen par: Divide a route-length bar and an endpoint-arrow length by the same clock interval.
+    - is level ke liye: Pauses do not spoil equality if subsequent motion retains the same direction; reversal does.
+  - prerequisites: i2: path length and displacement magnitude; Average speed; Average velocity; Division of inequalities by a positive number
+- **p020-i4** · list_point · facts_numbers · both · exam medium
+  - 3. The vector equations (3.33a) and (3.34a) do not involve any choice of axes. Of course, you can always resolve them along any two independent axes.
+    - what: What remains unchanged when different axes are chosen? → The referenced vector equations themselves do not depend on the choice of axes; they may be resolved along any two independent axes.
+    - evidence: What on this page supports treating vector equations independently of coordinates? → Point 3 explicitly contrasts axis-independent vector equations with the optional operation of resolving them into components.
+      - why: Why can component values change while a vector equation remains valid? → A vector describes a physical quantity with magnitude and direction. Axes are a way of describing that quantity with numbers; rotating them changes the numbers, not the physical vector relation. _(outside the book)_
+      - how: How should axes be chosen for calculation? → Choose independent axes spanning the plane, often perpendicular ones aligned with useful directions. Resolve every vector consistently and solve the corresponding component equations. _(outside the book)_
+  - **khola (unpack):**
+    - resolve yaani एक vector को चुनी हुई दिशाओं के हिस्सों में लिखना · image: तिरछे कदम में आगे और बगल की चाल अलग दिखाना
+    - independent axes yaani ऐसी दो axes जो एक ही सीधी दिशा में न हों · image: फर्श पर दो अलग दिशाओं में खींची रेखाएँ
+    - kyon: A physical motion must be describable even if the observer chooses a different coordinate grid. _[standard]_ → Vector relations describe that motion without requiring a particular grid. _[book]_ → Resolving along independent axes supplies component equations for calculation. _[standard]_
+    - example / jagah: Describe the same diagonal displacement using a fixed grid and then a rotated grid.
+    - aage: Coordinate choice is a calculation tool, not an additional physical assumption.
+    - screen par: Rotate the coordinate grid while holding the physical arrow fixed.
+    - is level ke liye: Independent does not mean necessarily perpendicular; perpendicular axes are the usual convenient choice.
+  - prerequisites: Vector components; Independent directions in a plane; Coordinate axes
+- **p020-i5** · list_point · cause_effect · both · exam high
+  - 4. The kinematic equations for uniform acceleration do not apply to the case of uniform circular motion since in this case the magnitude of acceleration is constant but its direction is changing.
+    - why: Why are constant-acceleration kinematic equations not valid over a finite interval of uniform circular motion? → Although acceleration magnitude is constant, its direction changes, so the acceleration vector is not constant.
+    - how: How does a circular path force acceleration direction to change? → In uniform circular motion acceleration points towards the centre. As the object moves, the inward direction from its new position rotates continuously. _(outside the book)_
+      - what: What must 'uniform acceleration' mean when applying vector kinematic equations? → Both magnitude and direction of acceleration must remain fixed over the interval. Constancy of magnitude alone is insufficient. _(outside the book)_
+        - why: Why is constant speed compatible with acceleration? → Velocity includes direction. Its tangent direction changes along the circle even when its magnitude stays fixed, so velocity changes and acceleration is nonzero. _(outside the book)_
+  - **khola (unpack):**
+    - uniform acceleration yaani acceleration की मात्रा और दिशा, दोनों समय के साथ वही रहें · image: हर बराबर समय में एक ही दिशा में बराबर velocity जुड़ना
+    - uniform circular motion yaani गोल रास्ते पर चाल एक जैसी रखते हुए चलना · image: घड़ी की सुई के सिरे का गोल घूमना
+    - kyon: Before using a kinematic formula, check what it requires to stay constant. _[standard]_ → Uniform circular motion has constant acceleration magnitude but a changing direction. _[book]_ → It fails the constant-vector-acceleration condition of those equations. _[standard]_
+    - example / jagah: Compare inward acceleration arrows at the top and right-hand points of a circle.
+    - aage: Circular motion needs its own changing-direction description rather than finite-interval constant-acceleration substitution.
+    - screen par: Move the particle around a circle while rotating equal-length inward arrows.
+    - is level ke liye: For fixed radius R, |a| = v²/R, with v in m s⁻¹, R in m and |a| in m s⁻²; constant value does not fix direction.
+  - prerequisites: Acceleration as rate of change of velocity; Constant-acceleration kinematic equations; Uniform circular motion; Vector magnitude and direction
+- **p020-i6** · list_point · facts_numbers · both · exam high
+  - 5. An object subjected to two velocities v₁ and v₂ has a resultant velocity v = v₁ + v₂. Take care to distinguish it from velocity of object 1 relative to velocity of object 2 : v₁₂ = v₁ − v₂. Here v₁ and v₂ are velocities with reference to some common reference frame. (All velocity symbols are vectors.)
+    - what: What are the two formulas and what do their symbols mean? → Resultant velocity is v = v₁ + v₂. Velocity of object 1 relative to object 2 is v₁₂ = v₁ − v₂, with the object velocities specified relative to a common reference frame.
+    - evidence: What distinction does the page explicitly warn about? → It separates combining two velocity contributions into a resultant from subtracting two object velocities to obtain a relative velocity.
+      - how: How can addition describe a moving person on a moving platform? → For ordinary non-relativistic motion, the person's velocity relative to the ground is the vector sum of their velocity relative to the platform and the platform's velocity relative to the ground. The frame labels make clear which contributions are being composed. _(outside the book)_
+      - why: Why is relative velocity a subtraction? → The relative position is r₁ − r₂. Its rate of change is v₁ − v₂, which removes the motion of object 2 from the common-frame description. All velocities have SI unit m s⁻¹. _(outside the book)_
+        - difference: What happens when the two vectors are equal? → Their sum is twice either vector, while the relative velocity is zero. Reversing observer and observed object reverses the relative-velocity vector: v₂₁ = −v₁₂. _(outside the book)_
+  - **khola (unpack):**
+    - resultant velocity yaani मिलकर काम कर रही velocity contributions का vector जोड़ · image: चलती ट्रेन में आगे चलते यात्री की जमीन से दिखती चाल
+    - relative velocity yaani एक चीज़ से देखने पर दूसरी की position कितनी तेजी से बदलती है · image: साथ-साथ बराबर चाल से चलती दो साइकिलें
+    - reference frame yaani जिसके मुकाबले position और velocity माप रहे हैं · image: सड़क पर खड़े व्यक्ति और बस में बैठे व्यक्ति का अलग नजरिया
+    - kyon: First decide whether the question combines contributions or compares two moving objects. _[standard]_ → The resultant adds velocity contributions; the relative velocity subtracts common-frame object velocities. _[book]_ → Explicit frame and object labels prevent a sign error. _[standard]_
+    - example / jagah: Illustrative same-direction object velocities 5 and 3 m s⁻¹ give relative velocity 2 m s⁻¹, whereas their vector sum is 8 m s⁻¹.
+    - aage: The same numbers give different answers because the physical questions differ.
+    - screen par: Join arrows head-to-tail for addition, then reverse the second arrow for subtraction.
+    - is level ke liye: Do not treat the sum of arbitrary object velocities as the physical velocity of a third object; a composition problem needs compatible frame labels.
+  - prerequisites: Vector addition and subtraction; Reference frames; Relative position; Velocity as rate of change of position
+- **p020-i7** · list_point · cause_effect · both · exam high
+  - 6. The resultant acceleration of an object in circular motion is towards the centre only if the speed is constant.
+    - why: Why is the net acceleration purely inward when speed is constant? → Changing velocity direction requires an inward component, but unchanged speed gives no tangential component. The resultant is therefore inward. _(outside the book)_
+    - how: How does changing speed alter the net acceleration direction? → A tangential acceleration appears in addition to the inward radial acceleration. Their vector sum is generally tilted away from the inward radius. _(outside the book)_
+      - what: What condition does the page state for the resultant to point towards the centre? → The speed must be constant.
+      - how: How can the two components be quantified? → For a fixed circular radius R, inward acceleration magnitude is aᵣ = v²/R and signed tangential acceleration is aₜ = dv/dt. R is in m, speed v in m s⁻¹ and both accelerations in m s⁻². Because the components are perpendicular, net magnitude is √(aᵣ² + aₜ²). _(outside the book)_
+  - **khola (unpack):**
+    - resultant acceleration yaani acceleration के सारे हिस्सों का vector जोड़ · image: साइकिल मोड़ते हुए पैडल तेज करने पर दो बदलाव साथ होना
+    - tangential acceleration yaani रास्ते की tangent दिशा वाला हिस्सा जो चाल बदलता है · image: मोड़ पर साइकिल की रफ्तार बढ़ाना
+    - kyon: Circular motion can involve a direction change and also a speed change. _[standard]_ → The inward component accounts for turning, while the tangential component accounts for speed change. _[standard]_ → With constant speed the tangential component vanishes, leaving an inward resultant. _[standard]_
+    - example / jagah: A cyclist turning at steady speed compared with a cyclist accelerating through the same bend.
+    - aage: Do not label the total acceleration 'towards the centre' without checking speed variation.
+    - screen par: Add a tangential arrow to an inward arrow and reveal the tilted resultant.
+    - is level ke liye: At a particular instant, zero rate of speed change gives zero tangential acceleration even if speed is not constant throughout the whole journey.
+  - prerequisites: Uniform circular motion; Tangential velocity; Perpendicular vector components
+- **p020-i8** · list_point · cause_effect · both · exam high
+  - 7. The shape of the trajectory of the motion of an object is not determined by the acceleration alone but also depends on the initial conditions of motion ( initial position and initial velocity). For example, the trajectory of an object moving under the same acceleration due to gravity can be a straight line or a parabola depending on the initial conditions.
+    - why: Why does specifying acceleration not uniquely specify the trajectory? → Acceleration specifies how velocity changes, not the starting velocity or position. Different starting values can therefore give different motions under the same acceleration. _(outside the book)_
+    - how: How does the book illustrate the role of initial conditions? → Under the same acceleration due to gravity, the path can be a straight line or a parabola depending on initial conditions, including initial position and velocity.
+      - how: How can two launches under gravity produce the two shapes? → In the ideal uniform-gravity, no-air-resistance model, a purely vertical launch has no horizontal motion and follows a vertical line. A launch with nonzero horizontal velocity has horizontal motion alongside vertical acceleration and follows a parabola. _(outside the book)_
+        - difference: Do initial position and velocity affect trajectory shape in identical ways in this model? → No. In a spatially uniform gravitational field, changing the initial position translates the path, whereas changing the initial velocity can alter its orientation, extent and whether it is a vertical line or a parabola. _(outside the book)_
+  - **khola (unpack):**
+    - trajectory yaani चलती चीज़ जिन जगहों से गुजरती है, उनसे बना रास्ता · image: फेंकी गेंद का हवा में बना रास्ता
+    - initial conditions yaani शुरुआत में चीज़ कहाँ थी और किस velocity से चल रही थी · image: गेंद कहाँ से और किस दिशा में फेंकी गई
+    - kyon: To predict a path, knowing how velocity changes is not enough; its starting value is also needed. _[standard]_ → Position and velocity at the start supply the missing initial conditions. _[book]_ → Different launches under the same gravity can consequently give a line or a parabola. _[book]_
+    - example / jagah: Drop a ball and launch another horizontally from the same height in the ideal projectile model.
+    - aage: A motion problem needs initial data as well as an acceleration law.
+    - screen par: Hold downward acceleration arrows fixed while changing the initial-velocity arrow and tracing new paths.
+    - is level ke liye: In the ideal model x = x₀ + uₓt and y = y₀ + uᵧt − ½gt²: positions are in m, velocity components in m s⁻¹, t in s and g in m s⁻².
+  - prerequisites: Initial position and initial velocity; Acceleration due to gravity; Independent horizontal and vertical motion; Projectile motion
+- **p020-i9** · heading · none · both
+  - EXERCISES
+- **p020-i10** · question · classification · both · exam high
+  - 3.1 State, for each of the following physical quantities, if it is a scalar or a vector : volume, mass, speed, acceleration, density, number of moles, velocity, angular frequency, displacement, angular velocity.
+    - which: Which quantities belong to each class? → Scalars: volume, mass, speed, density, number of moles and angular frequency. Vectors: acceleration, velocity, displacement and angular velocity. _(outside the book)_
+    - difference: What is the classification criterion? → A scalar is specified by a magnitude with its unit and follows scalar algebra. A vector needs magnitude and direction and follows vector addition. Merely being associated with directed motion does not make a quantity a vector. _(outside the book)_
+      - what: What do volume, mass, density and number of moles measure? → Volume measures occupied space; mass measures inertia. Density is mass per unit volume: equal-sized filled containers can have different masses because their contents have different densities. Number of moles measures amount of substance by counting specified entities in fixed-size groups: one mole contains 6.02214076 × 10²³ entities. Like counting eggs by dozens, the grouping does not supply a spatial direction. _(outside the book)_
+      - compare: How do speed, velocity, displacement and acceleration differ? → Displacement gives the net position change with direction; velocity gives its rate of change. Speed gives only how fast something moves. Acceleration gives the rate of change of velocity, so it can arise from changing speed, direction or both. _(outside the book)_
+      - why: Why are angular frequency and angular velocity classified differently? → Angular frequency gives how rapidly the angular phase advances. For periodic motion, ω = 2πf, where f is the number of cycles per second. It does not specify a spatial rotation axis. Angular velocity describes rotation with an axis and sense as well as an angular rate. _(outside the book)_
+        - how: How does the right-hand rule actually assign an angular-velocity direction? → Imagine a horizontal turntable. Curl the fingers of your right hand in its direction of rotation. If it turns anticlockwise when viewed from above, the thumb points upward; reversing the rotation makes the thumb point downward. These opposite axial directions distinguish the angular-velocity vectors even when the angular rates have the same magnitude. The vector is not tangent to the rim; each rim point's linear velocity is tangent. _(outside the book)_
+      - what: What SI units apply to the listed quantities? → Volume: m³; mass: kg; speed and velocity: m s⁻¹; acceleration: m s⁻²; density: kg m⁻³; number of moles: mol; angular frequency and angular velocity: rad s⁻¹; displacement: m. Units alone do not determine scalar/vector character. _(outside the book)_
+  - **khola (unpack):**
+    - density yaani एक तय volume में कितना mass है · image: एक जैसे आकार की तेल और पानी की भरी बोतलों का mass तुलना करना
+    - number of moles yaani तय संख्या वाले particle-समूहों में substance की मात्रा गिनना · image: अंडे एक-एक की जगह दर्जन में गिनना; mole का समूह बहुत बड़ा है
+    - angular frequency yaani चक्कर या दोहराव की angular phase कितनी तेजी से आगे बढ़ती है · image: घूमते पहिए पर निशान कितनी जल्दी फिर उसी जगह आता है
+    - angular velocity yaani किस axis के चारों ओर, किस sense में और कितनी तेजी से rotation हो रहा है · image: घूमती थाली के sense में दाएँ हाथ की उँगलियाँ मोड़कर अंगूठे की दिशा देखना
+    - kyon: Ask what measurement each quantity needs: a size or count alone, or a spatial direction as well. _[standard]_ → Density and amount of substance require no direction; angular velocity requires the rotation axis and sense. _[standard]_ → Check the vector-addition requirement rather than judging from a directional-sounding name or a unit. _[standard]_
+    - example / jagah: Compare equal-volume containers, count entities in mole-sized groups, and reverse a turntable while keeping its angular-rate magnitude fixed.
+    - aage: A magnitude, signed number or rate is not automatically a vector; the physical meaning and addition rule decide.
+    - screen par: Sort quantities into two groups, then curl right-hand fingers around a rotating disc and reverse the thumb arrow.
+    - is level ke liye: Angular velocity is an axial vector. Its axis direction must not be confused with the tangential linear velocity of a point on the rim.
+  - prerequisites: Scalar and vector definitions; Vector addition rule; Mass and volume; Periodic motion and frequency; Rotation about an axis
+- **p020-i11** · question · classification · both · exam high
+  - 3.2 Pick out the two scalar quantities in the following list : force, angular momentum, work, current, linear momentum, electric field, average velocity, magnetic moment, relative velocity.
+    - which: Which two are scalars, and how are the others classified? → Work and current are scalars. Force, angular momentum, linear momentum, electric field, average velocity, magnetic moment and relative velocity are vectors. _(outside the book)_
+    - difference: How does scalar current differ from a vector such as electric field? → Current through an oriented surface is an algebraic rate of charge flow. Electric field is a vector assigned at a point and combines by vector addition. Current density, unlike current, is a vector. _(outside the book)_
+      - why: Why does assigning a direction of flow not turn current into a vector? → Changing the chosen positive flow direction changes current's sign, but currents in differently oriented wires do not combine using the parallelogram law. Directional language alone is insufficient for vector status. _(outside the book)_
+      - what: What do linear and angular momentum represent? → Linear momentum is mass times velocity, p = mv, and measures translational motion. Angular momentum describes motion about a chosen origin: for a particle, L = r × p, where r runs from that origin to the particle. It depends on momentum and how the particle's line of motion is placed relative to the origin. Their units are kg m s⁻¹ and kg m² s⁻¹ respectively. _(outside the book)_
+        - how: What does angular momentum's direction mean in a simple example? → For a particle moving anticlockwise around a horizontal circle, viewed from above and measured about its centre, r points outward and p is tangent. Curl right-hand fingers from r towards p; the thumb points upward, perpendicular to the circle. Reversing the motion reverses L. This axial direction records the sense of circulation, not the particle's instantaneous travel direction. _(outside the book)_
+      - what: What is magnetic moment, and what does its direction represent? → Magnetic moment describes the strength and orientation of a magnetic dipole. For a small planar current loop, μ = IA n̂: I is current in A, A is loop area in m², and n̂ is a unit normal. Its unit is A m². Curl right-hand fingers with conventional current around the loop; the thumb gives μ. For a bar magnet, the corresponding dipole direction is from its south pole towards its north pole. _(outside the book)_
+        - compare: Why can scalar current produce a vector magnetic moment, while work stays scalar? → For the loop, its oriented area supplies the spatial direction that current alone lacks. Work, by contrast, is the scalar product of force and displacement; for a constant force, W = F · s. Positive or negative work records the force's contribution along the displacement, not a direction of a work vector. Work is measured in joules. _(outside the book)_
+      - what: What do the remaining vectors describe? → Force describes a directed interaction, measured in N. Electric field gives force per unit positive test charge, measured in N C⁻¹. Average velocity is displacement divided by elapsed time, while relative velocity is one object's velocity as measured from another; both have unit m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - angular momentum yaani चुने हुए origin के बारे में motion का घूमने वाला पहलू बताने वाली quantity · image: डोरी से बँधी गेंद का हाथ के चारों ओर घूमना
+    - magnetic moment yaani छोटे magnet या current loop की magnetic ताकत और orientation बताने वाली quantity · image: compass की सुई का अपना north सिरा एक दिशा में रखना
+    - work yaani force से displacement के दौरान जुड़ा energy transfer · image: डिब्बे को आगे धकेलकर खिसकाना
+    - current yaani एक जगह से हर second कितना charge गुजरता है · image: नली के एक काट से पानी गुजरने की दर जैसी charge की गिनती
+    - kyon: Do not classify a quantity merely because its example contains motion in a direction. _[standard]_ → Angular momentum and magnetic moment retain an oriented axis, whereas work and current are scalar results. _[standard]_ → Use right-hand directions for the axial vectors and scalar algebra for work and current. _[standard]_
+    - example / jagah: Compare a circulating ball and a current loop with charge passing a wire cross-section and work done pushing a box.
+    - aage: A scalar can contribute to a vector formula when another factor supplies direction; current and magnetic moment therefore need not share a classification.
+    - screen par: Curl fingers around circular motion and a current loop, then lift perpendicular axial arrows.
+    - is level ke liye: Angular momentum depends on the chosen origin. For the simple current loop, reverse current to reverse magnetic moment without changing its magnitude.
+  - prerequisites: Scalar and vector definitions; Vector addition rule; Elementary meanings of work and electric current; Right-hand rule; Position vector and momentum
+- **p020-i12** · question · classification · both · exam high
+  - 3.3 Pick out the only vector quantity in the following list : Temperature, pressure, impulse, time, power, total path length, energy, gravitational potential, coefficient of friction, charge.
+    - which: Which is the only vector? → Impulse is the only vector. Temperature, pressure, time, power, total path length, energy, gravitational potential, coefficient of friction and charge are scalars. _(outside the book)_
+    - difference: How is impulse different from energy or power? → Impulse is the change in momentum and retains its vector direction. Energy is a scalar, and power is the rate of energy transfer, also scalar, even when motion and forces occur in particular directions. _(outside the book)_
+      - why: Why is impulse a vector? → Impulse is the time integral of force, or equivalently the change in momentum. Adding force contributions over time follows vector addition. A bat changing a ball's momentum provides a concrete example. Its SI unit is N s, equivalently kg m s⁻¹. _(outside the book)_
+      - what: What does gravitational potential mean in plain language? → Gravitational potential at a point is gravitational potential energy per unit test mass, relative to a chosen reference. It tells the energy-per-kilogram level associated with that location. Near Earth's surface, raising an object by height h increases potential by approximately gh in a uniform-field model. The potential change is in J kg⁻¹; no direction must be attached to that energy-per-mass number. _(outside the book)_
+        - difference: How is gravitational potential different from gravitational field? → Potential assigns a scalar energy-per-mass value to each position. Gravitational field gives force per unit mass and has a direction, downward near Earth's surface. Imagine moving a book from a low shelf to a higher shelf: its gravitational potential increases, while the local gravitational field still points downward. Field strength has unit N kg⁻¹, equivalent to m s⁻², not J kg⁻¹. _(outside the book)_
+      - what: What does coefficient of friction measure? → In the elementary dry-friction model, it is a dimensionless scalar describing friction relative to normal contact force. During sliding, Fₖ = μₖN; at the limiting static condition, Fₛ,max = μₛN. A rougher or smoother contact pair can have a different coefficient. The coefficient gives a ratio, not a direction. _(outside the book)_
+        - how: How can a scalar coefficient be involved in a directed friction force? → When a book slides across a table, the contact geometry and relative sliding determine friction's direction, while μₖN gives its magnitude in the model. Static friction adjusts up to μₛN and opposes the tendency of relative slipping; it is not necessarily equal to μₛN. _(outside the book)_
+      - why: Why are pressure and signed charge not vectors? → Pressure is a scalar that determines normal force per area in the elementary fluid description; the surface normal supplies force direction. A charge's positive or negative sign specifies its type, not a spatial direction. _(outside the book)_
+      - what: What do the remaining scalar quantities and their units represent? → Temperature describes thermal state, in K; pressure is normal force per area, in Pa; time measures duration, in s; power is energy transfer per time, in W; total path length counts the whole travelled route, in m; energy is measured in J; charge is measured in C. None requires a spatial direction as part of its value. _(outside the book)_
+  - **khola (unpack):**
+    - impulse yaani force के कुछ समय तक लगने से momentum में हुआ बदलाव · image: बैट की चोट से गेंद की velocity बदलना
+    - gravitational potential yaani चुने reference के मुकाबले उस जगह हर kilogram की gravitational potential energy · image: किताब को नीचे की shelf से ऊपर की shelf पर रखना
+    - coefficient of friction yaani contact के लिए friction और normal force के अनुपात को बताने वाला बिना unit का number · image: किताब को चिकनी और खुरदरी मेज पर खिसकाने की तुलना
+    - kyon: Separate a force or momentum change from a scalar energy level or a contact ratio. _[standard]_ → Impulse retains the direction of momentum change; potential gives energy per mass and friction coefficient gives a ratio. _[standard]_ → The latter remain scalars even though gravity and friction forces have directions. _[standard]_
+    - example / jagah: Raise a book between shelves, then slide it across a table; distinguish energy level, downward field, friction coefficient and friction-force arrow.
+    - aage: Related quantities can belong to different classes: potential versus field, and friction coefficient versus friction force.
+    - screen par: Raise a book beside scalar energy-level labels, then slide it while drawing a friction arrow opposite relative motion.
+    - is level ke liye: Potential depends on the reference chosen. Friction coefficient is dimensionless, and μₛN is the maximum static friction, not its value in every situation.
+  - prerequisites: Scalar and vector definitions; Momentum and impulse; Potential energy; Force per unit mass; Normal contact force and friction
+- **p020-i13** · question · classification · both · exam high
+  - 3.4 State with reasons, whether the following algebraic operations with scalar and vector physical quantities are meaningful : (a) adding any two scalars, (b) adding a scalar to a vector of the same dimensions, (c) multiplying any vector by any scalar, (d) multiplying any two scalars, (e) adding any two vectors, (f) adding a component of a vector to the same vector.
+    - which: Which operations are meaningful, and under what conditions? → (a) Not for arbitrary scalars: addition requires compatible quantities of the same dimensions in consistent units. (b) No: a scalar cannot be added directly to a vector. (c) Yes: multiplying a vector by a scalar is defined. (d) Yes: multiplying scalars is defined. (e) Not for arbitrary physical vectors: addition requires compatible quantities of the same dimensions in consistent units. (f) Yes for a component vector, but not for a scalar component coordinate. _(outside the book)_
+    - difference: How do the restrictions on addition differ from those on multiplication? → Addition combines like physical quantities and requires matching dimensions and compatible mathematical types. Multiplication forms a product quantity with product dimensions. Thus mass plus time is not meaningful, whereas mass times time is a defined scalar product quantity even without a familiar special name. _(outside the book)_
+      - why: Why do equal dimensions not allow adding a scalar to a vector in part (b)? → Dimensions describe the physical units, not the mathematical object. A scalar length and a displacement vector both have length dimensions, but the scalar supplies no vector direction for vector addition. _(outside the book)_
+      - how: How does scalar multiplication affect a vector in part (c)? → The result is a vector with product dimensions. A positive scalar preserves direction, a negative scalar reverses it, and a zero scalar gives the zero vector. For example, time times velocity has length dimensions. _(outside the book)_
+      - difference: What distinction controls the answer to part (f)? → Aₓ is a scalar coordinate, whereas Aₓ î is a component vector along the x-axis. Aₓ î can be added to A as another vector of the same physical kind; Aₓ alone cannot be added directly to A. _(outside the book)_
+  - prerequisites: Physical dimensions and units; Scalar multiplication of vectors; Vector components and unit vectors
+- **p020-i14** · question · classification · both · exam high
+  - 3.5 Read each statement below carefully and state with reasons, if it is true or false : (a) The magnitude of a vector is always a scalar, (b) each component of a vector is always a scalar, (c) the total path length is always equal to the magnitude of the displacement vector of a particle. (d) the average speed of a particle (defined as total path length divided by the time taken to cover the path) is either greater or equal to the magnitude of average velocity of the particle over the same interval of time, (e) Three vectors not lying in a plane can never add up to give a null vector.
+    - which: Which statements are true and which are false? → (a) True. (b) False as an unqualified 'always' statement when component vectors are included; scalar-coordinate components require the convention explained separately. (c) False. (d) True for the same positive time interval. (e) True. _(outside the book)_
+    - difference: How do magnitude, scalar component and component vector differ in parts (a) and (b)? → Magnitude is a nonnegative scalar independent of coordinate orientation. A scalar component such as Aₓ is a signed projection coordinate and changes when axes rotate. A component vector such as Aₓ î includes its axis direction and is a vector. Thus 'component is always scalar' is not valid without specifying the scalar-coordinate convention. _(outside the book)_
+      - why: Why is (c) false and (d) true? → A returning journey has positive path length but zero displacement, disproving (c). In general L ≥ |Δr|; division by the same duration Δt > 0 gives L/Δt ≥ |Δr|/Δt, proving (d). Here L is path length in m, Δr is displacement in m and Δt is elapsed time in s; both averages have unit m s⁻¹. _(outside the book)_
+      - how: How does zero vector sum imply coplanarity in part (e)? → If A + B + C = 0, then C = −(A + B). Thus C lies in the span of A and B, which is contained in a plane. Three noncoplanar vectors cannot have zero sum. Equivalently, three vectors summing to zero can form a closed triangle. _(outside the book)_
+  - prerequisites: Vector magnitude; Scalar components and component vectors; Distance versus displacement; Average speed and average velocity; Coplanar vectors; Null vector
+- **p020-i15** · question · facts_numbers · both · exam high
+  - 3.6 Establish the following vector inequalities geometrically or otherwise : (a) |a + b| ≤ |a| + |b| (b) |a + b| ≥ ||a| − |b||. Here a and b are printed as bold vector symbols.
+    - what: What do the inequalities state, and what do the symbols mean? → For vectors a and b that can be added, the resultant magnitude lies between the absolute difference and sum of their magnitudes: ||a| − |b|| ≤ |a + b| ≤ |a| + |b|. Vertical bars around a vector mean magnitude; outer bars in the lower bound mean scalar absolute value. All terms have the same units as the original vectors; no particular physical quantity or SI unit is specified. _(outside the book)_
+    - evidence: What geometric evidence establishes the upper bound? → Place b head-to-tail after a. The third side from the first tail to the final head is a + b. The straight side is no longer than the two-segment route, giving |a + b| ≤ |a| + |b|. A degenerate straight triangle supplies the equality case. _(outside the book)_
+      - how: How does the upper bound establish the lower bound? → Write a = (a + b) − b. The triangle inequality gives |a| ≤ |a + b| + |b|, so |a + b| ≥ |a| − |b|. Interchange a and b to obtain |a + b| ≥ |b| − |a|. Together these give |a + b| ≥ ||a| − |b||. _(outside the book)_
+      - when: When is equality reached? → For nonzero vectors, the upper bound is reached when they are parallel in the same direction; the lower bound when they are antiparallel. If either vector is zero, both bounds equal the other vector's magnitude. Equal and opposite vectors give a zero resultant. _(outside the book)_
+      - how: How can both bounds be established algebraically? → Let A = |a|, B = |b| and θ be the angle between nonzero vectors. Then |a + b|² = A² + B² + 2AB cos θ. Since −1 ≤ cos θ ≤ 1, (A − B)² ≤ |a + b|² ≤ (A + B)². Nonnegative square roots give both inequalities. The zero-vector cases follow directly. _(outside the book)_
+  - prerequisites: Head-to-tail vector addition; Triangle inequality for side lengths; Absolute value; Angle between vectors; Cosine rule
+
+## Page 21 · passed after 1 round(s)
+
+Exercises 3.7–3.13 and the end of the preceding exercise apply vector addition, path-independent displacement, average motion quantities, regular-hexagon geometry and projectile motion. Figures 3.19 and 3.20 supply essential endpoint and route geometry.
+
+- **p021-i1** · question · none · both · exam high
+  - Continued from the previous page: vector magnitude inequalities involving a and b. When does the equality sign above apply?
+    - what: What can be answered from this visible continuation? → The visible options bound |a−b| above by |a|+|b| and below by ||a|−|b||; their equality conditions can be determined without reconstructing the missing options. _(outside the book)_
+      - how: How do the equality conditions follow geometrically? → Apply the triangle inequality to a+(−b). The upper bound is reached when nonzero a and b are oppositely directed; the lower bound is reached when they have the same direction. If either vector is zero, both bounds are equalities. _(outside the book)_
+  - prerequisites: vector magnitude; vector subtraction; triangle inequality
+- **p021-i2** · answer_option · none · both · exam high
+  - (c) |a−b| ≤ |a| + |b|
+    - what: What does this inequality compare? → It compares the magnitude of a vector difference with the sum of the individual magnitudes. The bold a and b are vectors; vertical bars denote magnitude, in the units of those vectors. _(outside the book)_
+      - why: Why is it valid, and when is equality possible? → The resultant of a and −b cannot be longer than the two vectors placed head to tail. Equality requires them to point in the same direction, so nonzero a and b must be opposite; a zero vector also gives equality. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani vector कितना बड़ा है, direction को अलग रखकर · image: तीर की लंबाई
+    - kyon: A vector difference is a sum with the second arrow reversed. _[standard]_ → The direct resultant cannot exceed the two-arrow route. _[standard]_
+    - example / jagah: Two arrows placed head to tail.
+    - aage: Opposite original vectors maximise the magnitude of their difference for fixed magnitudes.
+    - screen par: reverse b and straighten the two arrows
+    - is level ke liye: Include zero-vector equality as a degenerate case.
+  - prerequisites: head-to-tail vector addition
+- **p021-i3** · answer_option · none · both · exam high
+  - (d) |a−b| ≥ ||a| − |b||
+    - what: What is the lower bound here? → The magnitude of a−b is at least the absolute difference of the two magnitudes. The outer bars on the right make the scalar difference nonnegative. _(outside the book)_
+      - how: How can the bound be proved? → From a=(a−b)+b, |a|−|b|≤|a−b|. Interchanging a and b gives |b|−|a|≤|a−b|. Together these establish the absolute-value bound. Equality holds for same-direction nonzero vectors, or when either vector is zero. _(outside the book)_
+  - **khola (unpack):**
+    - ||a| − |b|| yaani दोनों लंबाइयों के फर्क का बिना minus वाला मान · image: दो साथ रखी पेंसिलों की लंबाई का फर्क
+    - kyon: The difference vector must supply any shortfall between the two original lengths. _[standard]_ → Taking both possible length orderings gives an absolute difference. _[standard]_
+    - example / jagah: Two parallel arrows starting at a common point.
+    - aage: Same-direction vectors give the smallest possible difference magnitude.
+    - screen par: align arrows and mark the gap
+    - is level ke liye: The lower bound is zero when the two magnitudes are equal, but the actual vector difference need not be zero.
+  - prerequisites: absolute value; triangle inequality
+- **p021-i4** · question · none · both · exam high
+  - 3.7 Given a + b + c + d = 0, which of the following statements are correct :
+    - what: What does the given equation mean? → The vector sum of a, b, c and d is the null vector. It constrains their combined effect rather than requiring each vector to vanish. _(outside the book)_
+      - how: How should the statements be tested efficiently? → Rearrange the same equation into a+c=−(b+d), a=−(b+c+d), and b+c=−(a+d). These forms establish (b), (c) and (d); statement (a) is false. _(outside the book)_
+  - prerequisites: null vector; vector addition; triangle inequality; collinear vectors
+- **p021-i5** · answer_option · none · both · exam high
+  - (a) a, b, c, and d must each be a null vector,
+    - what: Is this statement correct? → No. Zero resultant does not imply zero individual vectors. _(outside the book)_
+      - why: Why is cancellation enough to disprove it? → Choose a nonzero a, let b=−a, and choose c=d=0. The required sum is zero although a and b are nonzero. _(outside the book)_
+  - **khola (unpack):**
+    - null vector yaani जिस vector का magnitude zero हो · image: वापस उसी जगह आने पर शुरू से आखिर तक का तीर zero
+    - kyon: We must distinguish an individual contribution from the total. _[standard]_ → Equal and opposite contributions cancel without individually vanishing. _[standard]_
+    - example / jagah: a and −a as one cancelling pair.
+    - aage: Reject option (a).
+    - screen par: cancel opposite arrows
+    - is level ke liye: Use a counterexample to disprove a 'must' statement.
+  - prerequisites: opposite vectors; null vector
+- **p021-i6** · answer_option · none · both · exam high
+  - (b) The magnitude of (a + c) equals the magnitude of (b + d),
+    - what: Is equality of these magnitudes required? → Yes. Rearranging the given equation gives a+c=−(b+d). _(outside the book)_
+      - why: Why does the minus sign not change the magnitude? → Multiplying a vector by −1 reverses its direction without changing its length. The two sums therefore have equal magnitudes, although they need not be equal vectors. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude of (a + c) yaani a और c जोड़ने पर बने तीर की लंबाई · image: दो रास्तों के बाद शुरू से अंत तक सीधा तीर
+    - kyon: Group the four contributions into two resultant vectors. _[standard]_ → A zero total requires the two resultants to be negatives of one another. _[standard]_
+    - example / jagah: Two grouped sides of a closed vector polygon.
+    - aage: Accept option (b).
+    - screen par: group and reverse resultants
+    - is level ke liye: Do not replace magnitude of a sum with sum of magnitudes.
+  - prerequisites: negative of a vector; vector magnitude
+- **p021-i7** · answer_option · none · both · exam high
+  - (c) The magnitude of a can never be greater than the sum of the magnitudes of b, c, and d,
+    - what: What inequality tests this statement? → The claim is |a|≤|b|+|c|+|d|, and it is correct. _(outside the book)_
+      - how: How does zero resultant imply this bound? → Since a=−(b+c+d), |a|=|b+c+d|. Applying the triangle inequality twice gives |b+c+d|≤|b+c|+|d|≤|b|+|c|+|d|. _(outside the book)_
+  - **khola (unpack):**
+    - sum of the magnitudes yaani हर तीर की लंबाई को अलग-अलग लेकर जोड़ना · image: टेढ़े रास्ते के हर हिस्से की लंबाई जोड़ना
+    - kyon: The three other vectors must together cancel a. _[standard]_ → Their resultant cannot exceed their combined individual lengths. _[standard]_
+    - example / jagah: A closed four-arrow route.
+    - aage: Accept option (c).
+    - screen par: compare the direct arrow with three joined arrows
+    - is level ke liye: Equality requires nonzero b, c and d to be aligned in one direction, opposite a.
+  - prerequisites: triangle inequality for vectors
+- **p021-i8** · answer_option · none · both · exam high
+  - (d) b + c must lie in the plane of a and d if a and d are not collinear, and in the line of a and d, if they are collinear ?
+    - what: Is the resultant b+c constrained to the stated plane or line? → Yes, because b+c=−(a+d). A sum of a and d belongs to their span, and reversing it does not take it outside that span. _(outside the book)_
+      - why: Why does this not require b and c individually to lie in that plane? → Their components perpendicular to the plane can be equal and opposite, cancelling in the sum. Only b+c is constrained. If a and d are collinear, their sum and its negative are along that line or are zero. _(outside the book)_
+  - **khola (unpack):**
+    - collinear yaani एक ही सीधी line की direction में · image: एक सीधी पटरी पर आगे या पीछे जाते तीर
+    - kyon: We need to locate b+c without knowing b and c separately. _[standard]_ → Replace it by −(a+d), whose plane or line is known. _[standard]_ → Opposite out-of-plane components may cancel, so no individual-plane claim follows. _[standard]_
+    - example / jagah: Two arrows on a tabletop; their resultant stays in the tabletop plane.
+    - aage: Accept option (d), including a zero resultant as a degenerate case.
+    - screen par: cancel perpendicular components and project the resultant
+    - is level ke liye: If both a and d are zero, no unique line is defined, but b+c=0 still satisfies the intended span statement.
+  - prerequisites: non-collinear vectors define a plane; vector components; collinear vectors
+- **p021-i9** · question · none · both · exam high
+  - 3.8 Three girls skating on a circular ice ground of radius 200 m start from a point P on the edge of the ground and reach a point Q diametrically opposite to P following different paths as shown in Fig. 3.19. What is the magnitude of the displacement vector for each ? For which girl is this equal to the actual length of path skate [skated] ?
+    - what: What is the displacement magnitude of each girl? → All three travel between the same diametrically opposite endpoints, so each displacement magnitude is PQ=2R=400 m, directed from P to Q. _(outside the book)_
+      - why: Why is displacement equal to distance only for girl B? → Displacement depends only on endpoints. B follows the straight diameter from P to Q without reversal, so her distance is 400 m. The curved paths of A and C are longer; their exact lengths cannot be calculated from this sketch. _(outside the book)_
+  - prerequisites: diameter equals twice radius; distance and displacement
+- **p021-i10** · diagram · figure · image · exam high
+  - A circular ground has Q at its top and P at its bottom, endpoints of a vertical diameter. Three paths run from P to Q: a curved blue path on the left labelled A, the straight black diameter labelled B, and a winding blue path on the right. Upward arrowheads show travel from P toward Q. The right-hand path represents the third girl, C, but no C label is visibly printed.
+    - what: What common feature must be read before comparing the routes? → All three paths share P as their start and Q as their finish, with P and Q at opposite ends of a diameter.
+    - which: Which route is straight? → The central route labelled B lies along PQ; the left and right routes curve away from it.
+      - why: Why should the displacement arrows overlap? → A displacement arrow joins the initial and final positions, not the intermediate positions. All three displacement arrows therefore coincide with the upward diameter PQ. _(outside the book)_
+  - **khola (unpack):**
+    - diametrically opposite yaani circle के centre से गुजरने वाली line के दोनों सिरों पर · image: गोल घड़ी पर 12 और 6 की जगह
+    - kyon: Different routes make travelled lengths difficult to compare visually. _[standard]_ → Mark common endpoints and replace each route by one straight displacement arrow. _[standard]_
+    - example / jagah: The circular skating ground in Fig. 3.19.
+    - aage: All displacement magnitudes are equal, although route lengths differ.
+    - screen par: overlay three endpoint arrows
+    - is level ke liye: Equality of distance and displacement magnitude requires straight travel without backtracking.
+  - prerequisites: initial and final positions; displacement vector
+- **p021-i11** · diagram_label · figure · both · exam medium
+  - Q: final position shared by the three girls, at the top end of the diameter.
+    - what: What does Q mark? → Q marks the destination on the edge of the circular ground.
+    - which: Which point is opposite Q? → P is the diametrically opposite starting point.
+      - how: How does Q determine displacement? → It is the endpoint of the arrow drawn from P, so PQ specifies the displacement. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Top endpoint of PQ.
+    - aage: The final point is common to every route.
+    - screen par: mark the finish
+  - prerequisites: endpoint of a vector
+- **p021-i12** · diagram_label · figure · image · exam medium
+  - P: common starting position, at the bottom end of the diameter.
+    - what: What does P identify? → P identifies the starting point on the circular boundary.
+    - which: Which routes start here? → All three illustrated routes begin at P.
+      - how: How is the displacement direction read? → The displacement begins at P and ends at Q, so its direction is upward in this drawing. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Bottom endpoint of PQ.
+    - aage: P anchors the tail of each displacement arrow.
+    - screen par: anchor the arrow tail
+  - prerequisites: initial position
+- **p021-i13** · diagram_label · figure · image · exam medium
+  - A: the girl following the curved left-hand path from P to Q.
+    - what: What does A identify? → A identifies the curved path to the left of the straight diameter.
+    - which: Which endpoints does A share with B? → Both begin at P and finish at Q.
+      - why: Why is A's distance greater than 400 m? → The curved route is longer than the straight segment joining its endpoints, while the displacement magnitude remains 400 m. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Left blue route.
+    - aage: A has distance greater than displacement magnitude.
+    - screen par: trace the bend
+  - prerequisites: path length versus endpoint separation
+- **p021-i14** · diagram_label · figure · image · exam high
+  - B: the girl travelling straight from P to Q along the diameter.
+    - what: What does B identify? → B identifies the straight central route joining P and Q.
+    - which: Which route has distance equal to displacement magnitude? → B's route does, because it goes directly from P to Q without reversing. _(outside the book)_
+      - why: Why is straightness alone not the complete equality condition? → Backtracking along a straight line adds distance without increasing the final endpoint separation. The depicted B route has no such reversal. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Central black diameter.
+    - aage: B travels exactly 400 m.
+    - screen par: trace the direct diameter
+  - prerequisites: distance and displacement
+- **p021-i15** · caption · none · both
+  - Fig. 3.19
+- **p021-i16** · question · none · both · exam high
+  - 3.9 A cyclist starts from the centre O of a circular park of radius 1 km, reaches the edge P of the park, then cycles along the circumference, and returns to the centre along QO as shown in Fig. 3.20. If the round trip takes 10 min, what is the (a) net displacement, (b) average velocity, and (c) average speed of the cyclist ?
+    - what: What are the net displacement and average velocity? → Both are zero: the cyclist starts and ends at O. Average velocity is the zero displacement vector divided by the total time of 10 min. _(outside the book)_
+      - how: How is average speed calculated for the intended minor arc? → The distance is OP+arc PQ+QO=1+π/2+1=2+π/2 km. Hence average speed=(2+π/2)/10 km min⁻¹≈0.357 km min⁻¹=21.4 km h⁻¹≈5.95 m s⁻¹. _(outside the book)_
+      - why: Why is average speed not zero? → Distance counts the whole route rather than endpoint separation. If the major arc were intended instead, the distance would be 2+3π/2 km and the average speed about 11.19 m s⁻¹, while displacement and average velocity would still be zero. _(outside the book)_
+  - prerequisites: arc length rθ with θ in radians; average speed; average velocity; unit conversion
+- **p021-i17** · diagram · figure · image · exam high
+  - A circular park has centre O, boundary point P to the right and boundary point Q at the top. Blue perpendicular radii OP and OQ meet at O. A rightward arrow along OP indicates outward travel O→P; a downward arrow along QO indicates return Q→O. The black circumference connects P and Q, but carries no route-direction arrow.
+    - what: What geometry does the drawing supply? → OP and OQ are perpendicular radii, and O is both the departure and return point.
+    - which: Which arc is used in the conventional solution? → The minor arc PQ subtends π/2 radians, so its length is πr/2. The diagram leaves the alternative major arc visually unmarked. _(outside the book)_
+      - how: How should the route be built to prevent a distance error? → Trace O→P, then the chosen circumference arc P→Q, then Q→O. Add two radii and the arc rather than replacing the route by chord PQ. _(outside the book)_
+  - **khola (unpack):**
+    - circumference yaani circle की गोल बाहरी boundary · image: गोल थाली का किनारा
+    - round trip yaani चलकर फिर शुरू वाली जगह लौटना · image: घर से दुकान जाकर घर वापस आना
+    - kyon: To find speed, the entire route must be counted. _[standard]_ → Separate the route into outward radius, arc and inward radius. _[standard]_ → Compare that nonzero distance with the zero endpoint separation. _[standard]_
+    - example / jagah: Cyclist's route in the circular park.
+    - aage: Distance and displacement give different averages for the same trip.
+    - screen par: trace three legs and collapse the endpoint arrow
+    - is level ke liye: Use radians in s=rθ; explicitly identify the chosen arc.
+  - prerequisites: radius; quarter circle; distance versus displacement
+- **p021-i18** · diagram_label · figure · image · exam medium
+  - O: centre of the park, start and finish of the cyclist's trip.
+    - what: What does O locate? → O locates the centre where the two radii meet.
+    - which: Which route legs touch O? → OP starts at O and QO finishes there.
+      - why: Why does O determine the net displacement? → The final position equals the initial position O, making their vector difference zero. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Centre of circular park.
+    - aage: The route is closed.
+    - screen par: highlight coincident start and finish
+  - prerequisites: initial and final position
+- **p021-i19** · diagram_label · figure · image · exam medium
+  - P: point on the right boundary reached after travelling outward from O along radius OP.
+    - what: What does P mark? → P marks the end of the outward radial leg on the right edge of the park.
+    - which: Which path begins after reaching P? → The circumference part of the journey begins at P.
+      - how: How much distance does reaching P contribute? → OP equals the park radius, so it contributes 1 km to the total distance. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Right-hand endpoint of OP.
+    - aage: One radius must be included before counting the arc.
+    - screen par: move outward along OP
+  - prerequisites: radius
+- **p021-i20** · diagram_label · figure · image · exam medium
+  - Q: top boundary point from which the cyclist returns to O along radius QO.
+    - what: What does Q mark? → Q marks the top point where circumference travel ends and inward radial travel begins.
+    - which: Which direction is indicated along QO? → The arrow points downward, from Q toward O.
+      - how: How does QO affect distance and displacement? → It adds another 1 km of distance and brings the cyclist back to the starting position, making the total displacement zero. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Top endpoint of OQ.
+    - aage: The final radial leg closes the trip.
+    - screen par: return inward along QO
+  - prerequisites: radius; closed route
+- **p021-i21** · caption · none · both
+  - Fig. 3.20
+- **p021-i22** · question · none · both · exam high
+  - 3.10 On an open ground, a motorist follows a track that turns to his left by an angle of 60° after every 500 m. Starting from a given turn, specify the displacement of the motorist at the third, sixth and eighth turn. Compare the magnitude of the displacement with the total path length covered by the motorist in each case.
+    - what: What shape is generated by the repeated turns? → Equal 500 m legs with successive left exterior turns of 60° trace a regular hexagon. Six legs return the motorist to the starting turn; later legs repeat the route. _(outside the book)_
+      - how: How can the three displacements be specified with directions? → Take the first leg as +x and left as +y. After three legs, Δr=(500,500√3) m: magnitude 1000 m, 60° left of the first leg. After six legs, Δr=0 with no direction. After eight legs, the position matches that after two legs, so Δr=(750,250√3) m: magnitude 500√3 m≈866 m, 30° left of the first leg. _(outside the book)_
+      - compare: How do these compare with the path lengths? → At the third, sixth and eighth turns the distances are 1500 m, 3000 m and 4000 m respectively. The corresponding displacement-magnitude-to-distance ratios are 2/3, 0 and √3/8. _(outside the book)_
+        - why: Why should one not add 60° to the displacement direction at every turn? → The turn rotates the next leg, not the accumulated displacement. Add leg vectors or use the hexagon's endpoint geometry to find the resultant. _(outside the book)_
+  - prerequisites: vector components; exterior angle of a regular polygon; sine and cosine of 30° and 60°; distance versus displacement
+- **p021-i23** · question · none · both · exam high
+  - 3.11 A passenger arriving in a new town wishes to go from the station to a hotel located 10 km away on a straight road from the station. A dishonest cabman takes him along a circuitous path 23 km long and reaches the hotel in 28 min. What is (a) the average speed of the taxi, (b) the magnitude of average velocity ? Are the two equal ?
+    - what: Which quantities go into the two averages? → Average speed uses the travelled distance 23 km; the magnitude of average velocity uses the 10 km endpoint separation. Both use the same elapsed time of 28 min. _(outside the book)_
+      - how: What are the numerical results? → Average speed=23/(28/60)=345/7 km h⁻¹≈49.3 km h⁻¹≈13.69 m s⁻¹. Magnitude of average velocity=10/(28/60)=150/7 km h⁻¹≈21.4 km h⁻¹≈5.95 m s⁻¹. The average velocity points from the station toward the hotel. _(outside the book)_
+      - why: Why are these averages unequal? → The circuitous route is longer than the straight endpoint separation. Dividing both by the same positive time preserves that inequality; their ratio is 23/10=2.3. _(outside the book)_
+  - prerequisites: average speed equals total distance over total time; average velocity equals displacement over time; minutes-to-hours conversion
+- **p021-i24** · question · none · both · exam high
+  - 3.12 The ceiling of a long hall is 25 m high. What is the maximum horizontal distance that a ball thrown with a speed of 40 m s⁻¹ can go without hitting the ceiling of the hall ?
+    - what: What assumptions and symbols are needed? → Use ideal projectile motion without air resistance, launch and landing at floor level, launch speed u=40 m s⁻¹, ceiling height h=25 m, launch angle θ above horizontal, and downward gravitational acceleration of magnitude g in m s⁻². The horizontal range R and maximum height H are measured in metres. _(outside the book)_
+      - why: Why is the usual 45° launch not allowed? → For an unconstrained level-ground projectile, range is greatest at 45°. Its height here would be u²/(4g)≈40.8 m for g=9.8 m s⁻², exceeding the 25 m ceiling. _(outside the book)_
+      - how: How does the ceiling determine the limiting range? → Use H=u²sin²θ/(2g)≤h. Since the allowed limiting angle is below 45°, range R=u²sin2θ/g increases up to that angle. Set H=h: u_y=√(2gh), u_x=√(u²−2gh), time of flight T=2u_y/g, and R=2√[2gh(u²−2gh)]/g. With g=9.8 m s⁻², θ≈33.6° and R≈150.5 m; with g=10 m s⁻², R≈148.3 m. _(outside the book)_
+        - exception: Does exact equality with the ceiling literally avoid hitting it? → A point projectile whose peak equals 25 m just touches the ceiling. If touching is excluded strictly, take a slightly smaller angle: the range is slightly less than the limiting value. The usual textbook calculation treats the grazing trajectory as the limiting maximum. _(outside the book)_
+  - prerequisites: independent horizontal and vertical projectile motion; maximum height formula; level-ground range formula; trigonometric components
+- **p021-i25** · question · none · both · exam high
+  - 3.13 A cricketer can throw a ball to a maximum horizontal distance of 100 m. How much high above the ground can the cricketer throw the same ball ?
+    - what: What does the given maximum horizontal distance tell us? → Assuming ideal motion with launch and landing at the same level, the maximum range is R_max=u²/g=100 m, where u is the cricketer's available launch speed and g is gravitational acceleration. _(outside the book)_
+      - how: How high can the same launch speed send the ball? → Throwing vertically upward puts the whole launch speed into vertical motion, giving H_max=u²/(2g)=R_max/2=50 m, taking release height as ground level. _(outside the book)_
+      - why: Why is 25 m a tempting but incorrect answer to this question? → The trajectory that achieves the 100 m maximum range is launched at 45° and rises to u²/(4g)=25 m. The question asks how high the cricketer can throw, allowing a vertical throw; that maximum height is 50 m. _(outside the book)_
+  - prerequisites: maximum range at 45°; vertical throw maximum height; same launch speed assumption
+
+## Page 22 · passed after 1 round(s)
+
+Exercises 3.14–3.22 apply centripetal acceleration, differentiation and integration of vector motion, projections onto rotated directions, definitions of average velocity and acceleration, scalar invariance, and angular observation geometry.
+
+- **p022-i1** · question · none · both · exam high
+  - 3.14 A stone tied to the end of a string 80 cm long is whirled in a horizontal circle with a constant speed. If the stone makes 14 revolutions in 25 s, what is the magnitude and direction of acceleration of the stone ?
+    - what: What quantities are given and what must be found? → The string is 80 cm long, and the stone completes 14 revolutions in 25 s at constant speed. The question asks for the magnitude and direction of acceleration.
+    - how: How is the acceleration calculated? → Taking the string length as the circular radius, r = 0.80 m. The revolution frequency is f = 14/25 = 0.56 s⁻¹, so angular speed ω = 2πf = 1.12π rad s⁻¹. Hence a = ω²r = (1.12π)²(0.80) ≈ 9.90 m s⁻², directed radially inward towards the centre. _(outside the book)_
+      - why: Why is the acceleration nonzero when the speed is constant? → Velocity includes direction as well as speed. The tangent direction changes continuously around the circle, so velocity changes even though its magnitude does not. With no tangential change of speed, the acceleration is entirely centripetal. _(outside the book)_
+      - how: Which units and symbols matter in this calculation? → The radius r is in metres, frequency f is revolutions per second, angular speed ω is in radians per second, and acceleration a is in m s⁻². Convert 80 cm to 0.80 m before substituting; 14/25 is a frequency, not an angular speed until multiplied by 2π. _(outside the book)_
+  - prerequisites: velocity as a vector; radius and circumference of a circle; frequency and angular speed; centripetal acceleration a = v²/r = ω²r; centimetre-to-metre conversion
+- **p022-i2** · question · none · both · exam high
+  - 3.15 An aircraft executes a horizontal loop of radius 1.00 km with a steady speed of 900 km/h. Compare its centripetal acceleration with the acceleration due to gravity.
+    - what: What comparison is requested? → The aircraft's centripetal acceleration for a horizontal loop of radius 1.00 km at 900 km/h is to be compared with acceleration due to gravity.
+    - how: How is the comparison made numerically? → Convert r = 1.00 km to 1000 m and v = 900 km/h to 250 m s⁻¹. Then a_c = v²/r = 250²/1000 = 62.5 m s⁻². Using g = 9.8 m s⁻², a_c/g ≈ 6.38, so the centripetal acceleration is about 6.4g. _(outside the book)_
+      - why: Why is 6.4g a comparison of magnitudes rather than a statement that gravity supplies the centripetal acceleration? → The loop is horizontal, so centripetal acceleration points horizontally towards its centre, whereas gravity points vertically downward. Their magnitudes can be compared even though their directions differ. The aircraft's forces must combine to produce the required horizontal net acceleration. _(outside the book)_
+  - prerequisites: centripetal acceleration; conversion from km/h to m/s; acceleration due to gravity; ratios of quantities with the same units
+- **p022-i3** · question · none · both · exam high
+  - 3.16 Read each statement below carefully and state, with reasons, if it is true or false :
+(a) The net acceleration of a particle in circular motion is always along the radius of the circle towards the centre
+(b) The velocity vector of a particle at a point is always along the tangent to the path of the particle at that point
+(c) The acceleration vector of a particle in uniform circular motion averaged over one cycle is a null vector
+    - what: Which three distinctions does this exercise test? → It asks about the direction of net acceleration in circular motion, the direction of instantaneous velocity along a path, and the vector average of acceleration over a complete cycle of uniform circular motion.
+    - why: Why is statement (a) false? → In nonuniform circular motion, acceleration has both a radially inward component a_r = v²/r and a tangential component a_t = dv/dt. Their vector sum need not point along the radius. The statement becomes true for uniform circular motion, where a_t = 0. _(outside the book)_
+    - why: Why is statement (b) true? → Instantaneous velocity is the limit of displacement divided by a shrinking time interval. The direction of the shrinking chord approaches the tangent to a smooth path at the point. For nonzero velocity, this gives the tangent direction; at rest the zero velocity vector has no unique direction. _(outside the book)_
+    - how: How can statement (c) be true although centripetal acceleration is nonzero throughout the motion? → Average acceleration over a period T is [v(t + T) − v(t)]/T. After one complete uniform circular cycle the velocity vector returns to its initial value, so the average is the null vector. The instantaneous acceleration has changing direction, and its vector contributions cancel over the cycle. _(outside the book)_
+      - difference: How does the average acceleration vector differ from the average acceleration magnitude? → The average vector over one uniform circular cycle is zero, but the magnitude v²/r is constant and positive. Averaging magnitudes discards direction and does not produce the magnitude of the vector average. _(outside the book)_
+  - prerequisites: instantaneous velocity and tangent; radial and tangential components; uniform versus nonuniform circular motion; average acceleration as change in velocity divided by elapsed time; null vector
+- **p022-i4** · question · none · both · exam high
+  - 3.17 The position of a particle is given by
+r = 3.0t î − 2.0t² ĵ + 4.0 k̂ m
+where t is in seconds and the coefficients have the proper units for r to be in metres.
+(a) Find the v and a of the particle? (b) What is the magnitude and direction of velocity of the particle at t = 2.0 s ?
+    - what: What do the symbols and coefficients in the position expression mean? → r denotes the position vector in metres; t is time in seconds; î, ĵ and k̂ are dimensionless Cartesian unit vectors along x, y and z. The coefficient 3.0 has units m s⁻¹, −2.0 has units m s⁻², and 4.0 has units m, so each position component has units of length. _(outside the book)_
+    - how: How are velocity and acceleration obtained? → Differentiate each component with respect to time: v = dr/dt = 3.0î − 4.0tĵ m s⁻¹, with the coefficients carrying their implied units. Differentiate again: a = dv/dt = −4.0ĵ m s⁻². Thus v_x = 3.0 m s⁻¹, v_y = −(4.0 m s⁻²)t, and v_z = 0. _(outside the book)_
+      - why: Why does the k̂ component disappear from both derivatives? → The particle's z coordinate remains 4.0 m at every time. A constant coordinate has zero time derivative, so there is neither z velocity nor z acceleration. A nonzero position component does not require motion along that axis. _(outside the book)_
+    - how: What are the magnitude and direction of velocity at 2.0 s? → At t = 2.0 s, v = (3.0î − 8.0ĵ) m s⁻¹. Its magnitude is √(3² + 8²) = √73 ≈ 8.54 m s⁻¹. Since v_x > 0 and v_y < 0, the direction is in the fourth quadrant: tan⁻¹(8/3) ≈ 69.4° below the positive x-axis, or the unit direction (3î − 8ĵ)/√73. _(outside the book)_
+  - prerequisites: Cartesian position components; unit vectors; derivatives of constants, t and t²; velocity and acceleration as time derivatives; magnitude and quadrant of a vector
+- **p022-i5** · question · none · both · exam high
+  - 3.18 A particle starts from the origin at t = 0 s with a velocity of 10.0 ĵ m/s and moves in the x-y plane with a constant acceleration of (8.0î + 2.0ĵ) m s⁻². (a) At what time is the x-coordinate of the particle 16 m? What is the y-coordinate of the particle at that time? (b) What is the speed of the particle at the time ?
+    - what: What initial conditions apply separately along x and y? → Initially x₀ = y₀ = 0, v₀x = 0 and v₀y = 10.0 m s⁻¹. The constant components of acceleration are a_x = 8.0 m s⁻² and a_y = 2.0 m s⁻²; î and ĵ identify the positive x and y directions. _(outside the book)_
+    - how: How is the time at x = 16 m found, and what is y then? → Use x = v₀x t + ½a_x t² = (4.0 m s⁻²)t². Setting x = 16 m gives t² = 4 s², so t = 2.0 s for motion after the stated start. Then y = v₀y t + ½a_y t² = (10.0)(2.0) + (1.0)(2.0)² = 24 m. _(outside the book)_
+      - why: Why must the same time be used in both component equations? → The x and y coordinates describe one particle at one instant. Their equations can be solved independently along perpendicular axes, but time is shared; once x fixes the instant, y must be evaluated at that instant rather than solved with a separate time. _(outside the book)_
+    - how: How is the speed calculated at that instant? → At t = 2.0 s, v_x = v₀x + a_x t = 16 m s⁻¹ and v_y = v₀y + a_y t = 14 m s⁻¹. Speed is the magnitude, √(16² + 14²) = √452 ≈ 21.3 m s⁻¹, not the sum 16 + 14. _(outside the book)_
+  - prerequisites: independent perpendicular components with a shared time; constant-acceleration displacement equation; constant-acceleration velocity equation; Pythagorean magnitude of velocity
+- **p022-i6** · question · none · both · exam high
+  - 3.19 î and ĵ are unit vectors along x- and y- axis respectively. What is the magnitude and direction of the vectors î + ĵ, and î − ĵ ? What are the components of a vector A = 2î + 3ĵ along the directions of î + ĵ and î − ĵ? [You may use graphical method]
+    - what: What are the magnitudes and directions of the two specified vectors? → Since î and ĵ are perpendicular unit vectors, |î + ĵ| = |î − ĵ| = √2. The direction of î + ĵ is 45° above the positive x-axis, and that of î − ĵ is 45° below it. These two directions are perpendicular. _(outside the book)_
+    - how: How are the signed scalar components of A along these directions found? → First normalise the direction vectors: e₊ = (î + ĵ)/√2 and e₋ = (î − ĵ)/√2. Projection gives A₊ = A·e₊ = (2 + 3)/√2 = 5/√2 and A₋ = A·e₋ = (2 − 3)/√2 = −1/√2. The page specifies no physical unit for A, so these components carry whatever unit A has. _(outside the book)_
+      - why: Why is normalisation necessary, and what does the negative component mean? → A projection is a dot product with a unit direction, not with an arbitrary-length direction vector. Using î ± ĵ without dividing by √2 would give incorrectly scaled components. The negative component means that part of A points opposite to the chosen î − ĵ direction. _(outside the book)_
+      - difference: How do scalar components, vector components and expansion coefficients differ here? → The scalar components along the unit axes are 5/√2 and −1/√2. Their vector contributions are (5/2)(î + ĵ) and −(1/2)(î − ĵ), which sum to 2î + 3ĵ. If one writes A = α(î + ĵ) + β(î − ĵ), the coefficients are α = 5/2 and β = −1/2; these are not the signed lengths along unit axes. _(outside the book)_
+    - how: How would a graphical method represent the same result? → Draw A from the origin to (2, 3), then draw perpendicular axes along y = x and y = −x. Drop perpendiculars from the tip of A to these axes. The signed distances from the origin to the projection points give the two scalar components, with the second projection on the negative side of its chosen axis. _(outside the book)_
+  - prerequisites: Cartesian unit vectors; Pythagorean vector magnitude; dot product and scalar projection; normalising a vector; signed components
+- **p022-i7** · question · none · both · exam high
+  - 3.20 For any arbitrary motion in space, which of the following relations are true :
+(a) v_average = (1/2) (v(t₁) + v(t₂))
+(b) v_average = [r(t₂) − r(t₁)]/(t₂ − t₁)
+(c) v(t) = v(0) + a t
+(d) r(t) = r(0) + v(0)t + (1/2) a t²
+(e) a_average = [v(t₂) − v(t₁)]/(t₂ − t₁)
+(The ‘average’ stands for average of the quantity over the time interval t₁ to t₂)
+    - which: Which relations hold for arbitrary motion? → Relations (b) and (e) hold generally for a nonzero time interval. They are the definitions of average velocity and average acceleration. Relations (a), (c) and (d) are not generally valid for arbitrary motion; they are standard results under constant vector acceleration. _(outside the book)_
+    - why: Why are (b) and (e) general? → Average velocity is net displacement divided by elapsed time, and average acceleration is net change in velocity divided by elapsed time. These definitions do not assume a straight path or constant acceleration. r is position in metres, v is velocity in m s⁻¹, a is acceleration in m s⁻², and t₁ and t₂ are endpoint times in seconds. _(outside the book)_
+    - how: How do constant-acceleration relations (c) and (d) arise? → If vector a is constant, integrating dv/dt = a from 0 to t gives v(t) = v(0) + at. Integrating this velocity gives r(t) = r(0) + v(0)t + ½at². If a varies with time, it must remain inside the corresponding integral; merely inserting an instantaneous value into these formulas is not valid. _(outside the book)_
+      - why: Why is averaging only the endpoint velocities insufficient in arbitrary motion? → The time average depends on the velocity throughout the interval, not just its endpoints. For a counterexample, take one-dimensional v_x(t) = Ct², where C has units m s⁻³, over 0 to T. The true average is CT²/3 from displacement divided by time, whereas the endpoint mean is CT²/2. Constant acceleration makes velocity linear in time, for which the endpoint mean does equal the time average. _(outside the book)_
+      - difference: How does average velocity differ from average speed? → Average velocity uses vector displacement, so opposite displacements can cancel. Average speed uses total path length and does not cancel return travel. For a complete circular revolution average velocity is zero, while average speed is the circumference divided by the period. _(outside the book)_
+  - prerequisites: displacement versus distance; average velocity and acceleration; time-dependent vectors; constant vector acceleration; integration as accumulated change
+- **p022-i8** · question · none · both · exam high
+  - 3.21 Read each statement below carefully and state, with reasons and examples, if it is true or false :
+A scalar quantity is one that
+(a) is conserved in a process
+(b) can never take negative values
+(c) must be dimensionless
+(d) does not vary from one point to another in space
+(e) has the same value for observers with different orientations of axes.
+    - what: What property distinguishes a scalar in this exercise? → A scalar has a single value, with its appropriate unit if dimensional, that does not change merely because the coordinate axes are rotated. Its scalar character does not imply conservation, positivity, absence of dimensions, or spatial uniformity. Thus (a)–(d) are false and (e) is true. _(outside the book)_
+    - why: Why is conservation not a defining property of scalars in (a)? → Being scalar describes how a quantity behaves under changes of axis orientation; conservation describes whether its value remains constant through a process. Kinetic energy is scalar but can decrease in an inelastic collision, so not every scalar is conserved. Conversely, momentum is a vector and can be conserved in an isolated system. _(outside the book)_
+    - why: Why are (b) and (c) false? → A scalar can have a sign: electric charge can be positive or negative while remaining scalar. A scalar can also have dimensions: mass has the dimension of mass and is measured in kilograms. Neither non-negativity nor dimensionlessness defines a scalar. _(outside the book)_
+    - why: Why is (d) false? → A scalar field assigns a scalar value to each point, and those values can differ. For example, temperature can differ between two locations in a room; pressure can differ with depth in water. Spatial variation does not make the local quantity a vector. _(outside the book)_
+    - how: How can statement (e) be tested without changing the physical situation? → Keep the same event and physical reference frame but rotate the measuring axes. A mass or local temperature reading stays the same, while components of a velocity vector generally change. This is axis-orientation invariance, not a claim that every scalar has the same value for observers in different states of motion. _(outside the book)_
+  - prerequisites: scalar and vector quantities; physical dimensions and units; positive and negative physical quantities; conservation versus change; rotation of coordinate axes
+- **p022-i9** · question · none · both · exam medium
+  - 3.22 An aircraft is flying at a height of 3400 m above the ground. If the angle subtended at a ground observation point by the aircraft positions 10.0 s a part [apart] is 30°, wat [what] is the speed of the aircraft ?
+    - what: What observations does the page supply? → The height is 3400 m, the two observed aircraft positions are 10.0 s apart, and their lines of sight subtend 30° at a ground observation point. The speed is requested.
+    - why: Why is a unique speed not determined by these data alone? → The angle is between two lines of sight, not a stated displacement angle at the aircraft. The horizontal distance between the positions depends on their individual directions relative to the vertical and on the flight track. The observer's relation to that track and the positions is not specified. Even assuming straight horizontal uniform flight, an additional geometric condition is required. _(outside the book)_
+    - how: What result follows under the usual additional assumption that one position is directly overhead? → Assume straight horizontal uniform flight in a vertical plane through the observer, with one of the two positions directly overhead. The right triangle then gives travelled distance d = h tan 30° = 3400/√3 ≈ 1963 m. Dividing by Δt = 10.0 s gives v ≈ 196 m s⁻¹, about 707 km/h. Here h is height in metres, d is horizontal distance in metres, and Δt is elapsed time in seconds. _(outside the book)_
+      - evidence: What alternative geometry demonstrates the ambiguity? → For straight uniform horizontal flight with the two positions symmetrically placed about the overhead point, each line of sight makes 15° with the vertical. Then d = 2h tan 15° and v = 2(3400)tan 15°/10.0 ≈ 182 m s⁻¹. Both this arrangement and the one-overhead arrangement satisfy the stated height, time separation and subtended angle, but yield different speeds. _(outside the book)_
+      - why: Why should the observer's angular rate not simply be multiplied by the height? → The relation between sight angle and horizontal position is trigonometric and depends on where the aircraft is relative to the observer. Height is not generally the radius of a circular path about the observer, so v = hΔθ/Δt is not an exact formula for straight horizontal flight. _(outside the book)_
+  - prerequisites: angle subtended by two lines of sight; right-triangle tangent; distance divided by elapsed time; straight uniform flight assumption; degrees versus radians

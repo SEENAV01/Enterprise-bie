@@ -1,0 +1,3143 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-005",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "b3560f4b0d0e8d894275c9dba03bc8b937249897a30d7145100ae6c232fa7009",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-005",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-005",
+   "title": "Page 5 of 22",
+   "pages": [
+    5
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0005-b0002"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0005-b0006",
+     "p0005-b0008"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '35 m'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0005-b0026"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0005-b0030.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0005-b0036"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Figure'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0005-b0038"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '37 m'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0005-b0043"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'w = 1'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0005-b0048"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0005-b0049"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'about'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0005-b0011"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0005-b0018"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0005-b0021"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0005-b0022"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'A = O'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0005-b0029"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0005-b0044"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0005-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0005-b0002",
+    "p0005-b0005",
+    "p0005-b0006",
+    "p0005-b0008",
+    "p0005-b0010",
+    "p0005-b0012",
+    "p0005-b0014",
+    "p0005-b0026",
+    "p0005-b0028",
+    "p0005-b0030",
+    "p0005-b0030.2",
+    "p0005-b0031",
+    "p0005-b0031.2",
+    "p0005-b0032",
+    "p0005-b0033",
+    "p0005-b0034",
+    "p0005-b0035",
+    "p0005-b0035.2",
+    "p0005-b0036",
+    "p0005-b0038",
+    "p0005-b0039",
+    "p0005-b0040",
+    "p0005-b0041",
+    "p0005-b0042",
+    "p0005-b0043",
+    "p0005-b0045",
+    "p0005-b0046",
+    "p0005-b0047",
+    "p0005-b0048",
+    "p0005-b0049",
+    "p0005-b0050",
+    "p0005-b0050.2",
+    "p0005-b0005.2",
+    "p0005-b0007",
+    "p0005-b0009",
+    "p0005-b0011",
+    "p0005-b0013",
+    "p0005-b0015",
+    "p0005-b0016",
+    "p0005-b0017",
+    "p0005-b0018",
+    "p0005-b0019",
+    "p0005-b0020",
+    "p0005-b0021",
+    "p0005-b0022",
+    "p0005-b0022.2",
+    "p0005-b0023",
+    "p0005-b0024",
+    "p0005-b0025",
+    "p0005-b0025.2",
+    "p0005-b0027",
+    "p0005-b0029",
+    "p0005-b0029.2",
+    "p0005-b0044",
+    "p0005-b0048.2",
+    "p0005-b0049.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0005-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0005-b0037",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0005-b0051",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "32 PHYSICS"
+  },
+  "source": {
+   "block_ids": [
+    "p0005-b0001",
+    "p0005-b0002",
+    "p0005-b0005",
+    "p0005-b0006",
+    "p0005-b0008",
+    "p0005-b0010",
+    "p0005-b0012",
+    "p0005-b0014",
+    "p0005-b0026",
+    "p0005-b0028",
+    "p0005-b0030",
+    "p0005-b0030.2",
+    "p0005-b0031",
+    "p0005-b0031.2",
+    "p0005-b0032",
+    "p0005-b0033",
+    "p0005-b0034",
+    "p0005-b0035",
+    "p0005-b0035.2",
+    "p0005-b0036",
+    "p0005-b0037",
+    "p0005-b0038",
+    "p0005-b0039",
+    "p0005-b0040",
+    "p0005-b0041",
+    "p0005-b0042",
+    "p0005-b0043",
+    "p0005-b0045",
+    "p0005-b0046",
+    "p0005-b0047",
+    "p0005-b0048",
+    "p0005-b0049",
+    "p0005-b0050",
+    "p0005-b0050.2",
+    "p0005-b0005.2",
+    "p0005-b0007",
+    "p0005-b0009",
+    "p0005-b0011",
+    "p0005-b0013",
+    "p0005-b0015",
+    "p0005-b0016",
+    "p0005-b0017",
+    "p0005-b0018",
+    "p0005-b0019",
+    "p0005-b0020",
+    "p0005-b0021",
+    "p0005-b0022",
+    "p0005-b0022.2",
+    "p0005-b0023",
+    "p0005-b0024",
+    "p0005-b0025",
+    "p0005-b0025.2",
+    "p0005-b0027",
+    "p0005-b0029",
+    "p0005-b0029.2",
+    "p0005-b0044",
+    "p0005-b0048.2",
+    "p0005-b0049.2",
+    "p0005-b0051"
+   ],
+   "page_images": [
+    {
+     "page": 5,
+     "sha256": "9658e76c78804026c2a6a695a45764c7a1bcbab1cdf383d97dd9955746c0310a"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-005\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-005\",\"title\":\"Page 5 of 22\",\"pages\":[5]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0005-b0002\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0005-b0006\",\"p0005-b0008\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '35 m'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0005-b0026\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0005-b0030.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0005-b0036\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Figure'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0005-b0038\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '37 m'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0005-b0043\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'w = 1'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0005-b0048\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0005-b0049\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'about'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0005-b0011\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0005-b0018\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0005-b0021\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0005-b0022\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'A = O'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0005-b0029\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0005-b0044\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0005-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0005-b0002\",\"p0005-b0005\",\"p0005-b0006\",\"p0005-b0008\",\"p0005-b0010\",\"p0005-b0012\",\"p0005-b0014\",\"p0005-b0026\",\"p0005-b0028\",\"p0005-b0030\",\"p0005-b0030.2\",\"p0005-b0031\",\"p0005-b0031.2\",\"p0005-b0032\",\"p0005-b0033\",\"p0005-b0034\",\"p0005-b0035\",\"p0005-b0035.2\",\"p0005-b0036\",\"p0005-b0038\",\"p0005-b0039\",\"p0005-b0040\",\"p0005-b0041\",\"p0005-b0042\",\"p0005-b0043\",\"p0005-b0045\",\"p0005-b0046\",\"p0005-b0047\",\"p0005-b0048\",\"p0005-b0049\",\"p0005-b0050\",\"p0005-b0050.2\",\"p0005-b0005.2\",\"p0005-b0007\",\"p0005-b0009\",\"p0005-b0011\",\"p0005-b0013\",\"p0005-b0015\",\"p0005-b0016\",\"p0005-b0017\",\"p0005-b0018\",\"p0005-b0019\",\"p0005-b0020\",\"p0005-b0021\",\"p0005-b0022\",\"p0005-b0022.2\",\"p0005-b0023\",\"p0005-b0024\",\"p0005-b0025\",\"p0005-b0025.2\",\"p0005-b0027\",\"p0005-b0029\",\"p0005-b0029.2\",\"p0005-b0044\",\"p0005-b0048.2\",\"p0005-b0049.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0005-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0005-b0037\",\"reason\":\"page number\"},{\"item_id\":\"p0005-b0051\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"32 PHYSICS\"},\"source\":{\"block_ids\":[\"p0005-b0001\",\"p0005-b0002\",\"p0005-b0005\",\"p0005-b0006\",\"p0005-b0008\",\"p0005-b0010\",\"p0005-b0012\",\"p0005-b0014\",\"p0005-b0026\",\"p0005-b0028\",\"p0005-b0030\",\"p0005-b0030.2\",\"p0005-b0031\",\"p0005-b0031.2\",\"p0005-b0032\",\"p0005-b0033\",\"p0005-b0034\",\"p0005-b0035\",\"p0005-b0035.2\",\"p0005-b0036\",\"p0005-b0037\",\"p0005-b0038\",\"p0005-b0039\",\"p0005-b0040\",\"p0005-b0041\",\"p0005-b0042\",\"p0005-b0043\",\"p0005-b0045\",\"p0005-b0046\",\"p0005-b0047\",\"p0005-b0048\",\"p0005-b0049\",\"p0005-b0050\",\"p0005-b0050.2\",\"p0005-b0005.2\",\"p0005-b0007\",\"p0005-b0009\",\"p0005-b0011\",\"p0005-b0013\",\"p0005-b0015\",\"p0005-b0016\",\"p0005-b0017\",\"p0005-b0018\",\"p0005-b0019\",\"p0005-b0020\",\"p0005-b0021\",\"p0005-b0022\",\"p0005-b0022.2\",\"p0005-b0023\",\"p0005-b0024\",\"p0005-b0025\",\"p0005-b0025.2\",\"p0005-b0027\",\"p0005-b0029\",\"p0005-b0029.2\",\"p0005-b0044\",\"p0005-b0048.2\",\"p0005-b0049.2\",\"p0005-b0051\"],\"page_images\":[{\"page\":5,\"sha256\":\"9658e76c78804026c2a6a695a45764c7a1bcbab1cdf383d97dd9955746c0310a\"}]}}\n\nNative text blocks of this page (id | text):\np0005-b0001 | (running) MOTION IN A PLANE 31\np0005-b0002 | (caption) Fig. 3.6 (a) Two vectors A and B with their tails brought to a common origin. (b) The sum A + B obtained using the parallelogram method. (c) The parallelogram method of vector addition is equivalent to the triangle method.\np0005-b0005 | ⊳ Example 3.1 Rain is falling vertically with\np0005-b0006 | a speed of 35 m s⁻¹. Winds starts blowing\np0005-b0008 | after sometime with a speed of 12 m s⁻¹ in\np0005-b0010 | east to west direction. In which direction\np0005-b0012 | should a boy waiting at a bus stop hold\np0005-b0014 | his umbrella ?\np0005-b0026 | (caption) Fig. 3.7\np0005-b0028 | Answer The velocity of the rain and the wind\np0005-b0030 | are represented by the vectors v and v in\np0005-b0030.2 | Fig.\np0005-b0031 | r\np0005-b0031.2 | w\np0005-b0032 | 3.7 and are in the direction specified by the\np0005-b0033 | problem. Using the rule of vector addition, we\np0005-b0034 | see that the resultant of v and v is R as shown\np0005-b0035 | r\np0005-b0035.2 | w\np0005-b0036 | in the figure. The magnitude of R is\np0005-b0037 | 1\np0005-b0038 | R = √(v² +v²) = √(35² +12²) m s⁻¹ =37 m s⁻\np0005-b0039 | r w\np0005-b0040 | The direction θ that R makes with the vertical\np0005-b0041 | is given by\np0005-b0042 | v\np0005-b0043 | tan θ = w = 12/35 =0.343\np0005-b0045 | v\np0005-b0046 | r\np0005-b0047 | Or, θ = tan⁻¹(0.343)=19(cid:176)\np0005-b0048 | Therefore, the boy should hold his umbrella\np0005-b0049 | in the vertical plane at an angle of about 19°\np0005-b0050 | with the vertical towards the east.\np0005-b0050.2 | ⊳\np0005-b0005.2 | 3.5 RESOLUTION OF VECTORS\np0005-b0007 | Let a and b be any two non-zero vectors in a\np0005-b0009 | plane with different directions and let A be\np0005-b0011 | another vector in the same plane (Fig. 3.8). A\np0005-b0013 | can be expressed as a sum of two vectors — one\np0005-b0015 | obtained by multiplying a by a real number and\np0005-b0016 | the other obtained by multiplying b by another\np0005-b0017 | real number. To see this, let O and P be the tail\np0005-b0018 | and head of the vector A. Then, through O, draw\np0005-b0019 | a straight line parallel to a, and through P, a\np0005-b0020 | straight line parallel to b. Let them intersect at\np0005-b0021 | Q. Then, we have\np0005-b0022 | A = OP = OQ + QP\np0005-b0022.2 | (3.6)\np0005-b0023 | But since OQ is parallel to a, and QP is parallel\np0005-b0024 | to b, we can write :\np0005-b0025 | OQ = λ a, and QP = µ b\np0005-b0025.2 | (3.7)\np0005-b0027 | where λ and µ are real numbers.\np0005-b0029 | Therefore, A = λ a + µ b\np0005-b0029.2 | (3.8)\np0005-b0044 | (caption) Fig. 3.8 (a) Two non-colinear vectors a and b. (b) Resolving a vector A in terms of vectors a and b.\np0005-b0048.2 | We say that A has been resolved into two\np0005-b0049.2 | component vectors λ a and µ b along a and b\np0005-b0051 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "4491be977cdefbfcbdc98d886d6a7d2450e8ff8b7326a299a3717aa0acaedbe9",
+    "base64_chars": 547956
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798811036.7496812,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "414bf488d03d47eff6c951872886d122fe0c2c43c880743e3ab6f0f2545bbb96",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17993,
+    "output_tokens": 15943,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page connects graphical vector addition to a rain–umbrella numerical and then reverses addition to introduce resolution along two non-colinear directions.",
+    "key_questions": [
+     "Why do the parallelogram and triangle constructions give the same resultant?",
+     "Why does westward-moving rain require an umbrella tilted towards the east?",
+     "How can a vector be resolved along two directions that are not perpendicular?",
+     "What do the scalar coefficients and the component vectors mean?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the rain speed, direction calculation and umbrella orientation.",
+      "reason": "The numerical result and the direction from which rain arrives are distinct teaching steps."
+     },
+     {
+      "decision": "Read fragmented subscripts and mathematical expressions from the image.",
+      "reason": "The native text splits several equations into unrelated blocks."
+     },
+     {
+      "decision": "Treat non-colinearity, signed coefficients and oblique components explicitly.",
+      "reason": "These are standard clarifications needed to prevent incorrect perpendicular-component assumptions."
+     }
+    ],
+    "uncertain": [
+     "The isolated native block p0005-b0037 is the final superscript 1 of the speed unit, not a page number.",
+     "The book's statement 'different directions' is interpreted with its Fig. 3.8 caption specifying non-colinear vectors."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page connects graphical vector addition to a rain–umbrella numerical and then reverses addition to introduce resolution along two non-colinear directions.",
+     "key_questions": [
+      "Why do the parallelogram and triangle constructions give the same resultant?",
+      "Why does westward-moving rain require an umbrella tilted towards the east?",
+      "How can a vector be resolved along two directions that are not perpendicular?",
+      "What do the scalar coefficients and the component vectors mean?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the rain speed, direction calculation and umbrella orientation.",
+       "reason": "The numerical result and the direction from which rain arrives are distinct teaching steps."
+      },
+      {
+       "decision": "Read fragmented subscripts and mathematical expressions from the image.",
+       "reason": "The native text splits several equations into unrelated blocks."
+      },
+      {
+       "decision": "Treat non-colinearity, signed coefficients and oblique components explicitly.",
+       "reason": "These are standard clarifications needed to prevent incorrect perpendicular-component assumptions."
+      }
+     ],
+     "uncertain": [
+      "The isolated native block p0005-b0037 is the final superscript 1 of the speed unit, not a page number.",
+      "The book's statement 'different directions' is interpreted with its Fig. 3.8 caption specifying non-colinear vectors."
+     ]
+    },
+    "page_summary": "The parallelogram and triangle laws produce the same vector sum. Rain falling at 35 m s⁻¹ with a westward wind of 12 m s⁻¹ has resultant speed 37 m s⁻¹, directed 19° west of downward vertical; the umbrella must face 19° east of upward vertical. A coplanar vector A can be resolved as A = λa + μb along two non-colinear vectors.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "top, Fig. 3.6 panels (a)–(c)",
+      "content": "Panel (a): A = OP points horizontally right and B = OQ points upwards-right, with common tail O. Panel (b): dashed QS parallel to OP and dashed PS parallel to OQ complete parallelogram OPSQ; the blue diagonal OS is R. Panel (c): A = OP followed by B = PS gives R = OS; dashed OQ and QS retain the parallelogram. Arrowheads distinguish the directed vectors from construction lines.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem does this construction solve?",
+        "answer": "It finds the vector sum of two vectors with different directions by representing both magnitude and direction geometrically.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which directed line represents the resultant?",
+        "answer": "OS, the diagonal from the common tail O to the opposite vertex S, represents A + B.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does moving B from OQ to PS preserve the sum?",
+        "answer": "The translated arrow has the same length and direction. Following OP and then PS therefore gives the same net displacement OS as the parallelogram diagonal.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector magnitude and direction",
+       "head-to-tail vector addition",
+       "parallel sides of a parallelogram"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Choose the diagonal starting at the common tail, not the diagonal joining the heads.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "resultant",
+         "plain_meaning": "दो arrows का मिलाकर एक जैसा असर देने वाला arrow",
+         "everyday_image": "दो लगातार चालों की जगह शुरुआत से अंत तक एक सीधा रास्ता"
+        },
+        {
+         "term": "common origin",
+         "plain_meaning": "दोनों arrows के शुरू होने की एक ही जगह",
+         "everyday_image": "एक चौराहे से निकलते दो रास्ते"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need one vector for the combined effect of A and B.",
+         "basis": "standard"
+        },
+        {
+         "step": "Complete their parallelogram and draw its diagonal from the common tail.",
+         "basis": "book"
+        },
+        {
+         "step": "Translate B to the head of A to expose the equivalent triangle.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.6, OP followed by PS.",
+       "consequence": "The same addition rule will combine rain and wind velocities.",
+       "visual_verb": "translate B and trace the unchanged diagonal",
+       "level_extra": "Translation preserves a free vector; rotation would not.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.6, A labels",
+      "content": "A labels OP in all three panels, pointing from O to P.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A name?",
+        "answer": "The horizontal rightward vector OP, not merely its length.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which points are its tail and head?",
+        "answer": "O is its tail and P is its head.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is A used in the triangle?",
+        "answer": "It is the first directed side; B begins at its head P.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "vector tail and head"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read OP in the indicated order.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To follow the sum, first trace A from O to P.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.6",
+       "consequence": "P is the joining point in the triangle.",
+       "visual_verb": "trace O to P",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.6, B labels",
+      "content": "B labels OQ in panels (a) and (b), and PS in panel (c). Both directed segments point upwards-right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does B represent?",
+        "answer": "The second vector, shown at a common tail first and translated to P afterwards.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which segments represent the same B?",
+        "answer": "OQ and PS are the equal, parallel directed sides.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can their positions differ?",
+        "answer": "A free vector is specified by magnitude and direction rather than by its position on the drawing.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "equal vectors"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not rotate B while moving it.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To make a head-to-tail chain, move B without changing its length or direction.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "OQ becomes PS.",
+       "consequence": "The triangle uses the original two vectors.",
+       "visual_verb": "slide the arrow",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.6, R and vertex labels",
+      "content": "R labels blue OS in panels (b) and (c). O is the starting point; P is the head of A; Q is the head of B at the common origin; S is the opposite vertex and head of R. Panel identifiers are (a), (b), (c).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does R connect?",
+        "answer": "It connects the initial point O directly to the final point S.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vertex is shared by the two triangle sides?",
+        "answer": "P is the head of A and the tail of the translated B.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why not draw the resultant from P to Q?",
+        "answer": "That joins the heads of the common-tail vectors rather than recording the net effect of following A and B.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "head-to-tail addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A frequent diagram trap is selecting PQ rather than OS.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To replace the two-step route, connect its initial and final points O and S.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Blue diagonal in Fig. 3.6.",
+       "consequence": "R = A + B.",
+       "visual_verb": "connect start to finish",
+       "level_extra": "Point letters have no units; vector units depend on the quantity represented.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "caption",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0002"
+      ],
+      "where_on_page": "below Fig. 3.6",
+      "content": "Fig. 3.6 (a) Two vectors A and B with their tails brought to a common origin. (b) The sum A + B obtained using the parallelogram method. (c) The parallelogram method of vector addition is equivalent to the triangle method.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What sequence does the caption describe?",
+        "answer": "Common-tail placement, parallelogram addition, then the equivalent triangle arrangement.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which methods are equivalent?",
+        "answer": "The parallelogram and triangle methods yield the same vector sum.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is equivalence seen rather than memorised?",
+        "answer": "Compare the identical endpoints of the blue resultant before and after translating B.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Fig. 3.6 construction"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Recognise the same addition in either arrangement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To compare methods, keep the vectors fixed and change only their placement.",
+         "basis": "standard"
+        },
+        {
+         "step": "The common resultant shows their equivalence.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Panels (b) and (c).",
+       "consequence": "Either construction can solve a vector-sum problem.",
+       "visual_verb": "compare panels",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i6",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0005",
+       "p0005-b0006",
+       "p0005-b0008",
+       "p0005-b0010",
+       "p0005-b0012",
+       "p0005-b0014"
+      ],
+      "where_on_page": "left blue example box",
+      "content": "Example 3.1 Rain is falling vertically with a speed of 35 m s⁻¹. Winds starts [Wind starts] blowing after sometime with a speed of 12 m s⁻¹ in east to west direction. In which direction should a boy waiting at a bus stop hold his umbrella ?",
+      "content_type": "none",
+      "type_note": "This is the worked-example question; its numerical solution is captured separately.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What must be found?",
+        "answer": "The direction in which the stationary boy should orient his umbrella when the rain acquires a westward component.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the problem be set up?",
+        "answer": "Combine the downward rain velocity and westward wind contribution, then face the umbrella against that resultant motion.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "perpendicular velocity vectors",
+       "east and west",
+       "stationary observer"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish direction of rain motion from the direction the umbrella faces.",
+      "tests_item_ids": [
+       "i1",
+       "i11",
+       "i12",
+       "i13"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "left middle, Fig. 3.7",
+      "content": "From a common upper-right point, v_w points left and v_r points vertically down. Blue R points down-left. θ is marked between R and downward v_r. A compass to the right has N up, S down, W left and E right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What physical picture is encoded?",
+        "answer": "The rain combines downward motion with a westward contribution, making its resultant slant downwards to the west.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which angle is θ?",
+        "answer": "The acute angle between the blue resultant and the downward vertical.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the drawing become a right-triangle calculation?",
+        "answer": "Translate the horizontal velocity to the end of the vertical velocity; their perpendicular directions make the resultant the hypotenuse.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "perpendicular vectors",
+       "Pythagoras theorem",
+       "compass directions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The diagram is a vertical east–west section; downward is not geographic south.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "vertical",
+         "plain_meaning": "सीधे ऊपर-नीचे की दिशा",
+         "everyday_image": "लटकती डोरी की दिशा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need the direction rain actually moves after wind begins.",
+         "basis": "standard"
+        },
+        {
+         "step": "Combine downward and westward arrows to form down-left R.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Boy waiting at a bus stop.",
+       "consequence": "The triangle supplies both resultant speed and tilt angle.",
+       "visual_verb": "combine perpendicular arrows",
+       "level_extra": "Use the compass to identify east–west, not to rename vertical motion as north–south.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.7 velocity labels",
+      "content": "v_w labels the leftward wind arrow; v_r labels the downward rain arrow; R labels the blue down-left resultant; θ labels the angle between R and v_r. Velocities have units m s⁻¹; θ is an angle, reported here in degrees.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the subscripts identify?",
+        "answer": "r identifies rain and w identifies wind; R represents their combined velocity.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component lies opposite θ in the velocity triangle?",
+        "answer": "The horizontal wind component v_w is opposite θ and the vertical rain component v_r is adjacent.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the angle reference matter?",
+        "answer": "Measuring from the horizontal would interchange the tangent ratio and give the complementary angle.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "right-triangle tangent"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Keep r and w attached to the correct components.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To calculate the marked angle, identify its adjacent and opposite components before forming a ratio.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Fig. 3.7",
+       "consequence": "tan θ = v_w/v_r.",
+       "visual_verb": "highlight opposite and adjacent",
+       "level_extra": "Bold velocities are vectors; unbold v_r and v_w in the numerical formula are magnitudes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.7 compass",
+      "content": "N labels the upward compass arm; S the downward arm; W the leftward arm; E the rightward arm.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the compass establish?",
+        "answer": "It makes the leftward wind direction west and the opposite horizontal direction east.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which direction must the umbrella face horizontally?",
+        "answer": "East, opposite the wind's westward contribution.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the two drawings not the same spatial plane?",
+        "answer": "A compass describes horizontal geographic directions, whereas rain falls vertically; the rain diagram uses a vertical east–west plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "horizontal versus vertical directions"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not interpret down on the velocity sketch as south.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To state the tilt geographically, identify the wind as westward and the facing direction as eastward.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compass beside Fig. 3.7.",
+       "consequence": "The answer needs east as well as the angle.",
+       "visual_verb": "mark west and reverse to east",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "caption",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0026"
+      ],
+      "where_on_page": "below rain diagram",
+      "content": "Fig. 3.7",
+      "content_type": "none",
+      "type_note": "Figure number only; the diagram items contain its teaching.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i11",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0028",
+       "p0005-b0030",
+       "p0005-b0030.2",
+       "p0005-b0031",
+       "p0005-b0031.2",
+       "p0005-b0032",
+       "p0005-b0033",
+       "p0005-b0034",
+       "p0005-b0035",
+       "p0005-b0035.2",
+       "p0005-b0036",
+       "p0005-b0038",
+       "p0005-b0039",
+       "p0005-b0037"
+      ],
+      "where_on_page": "left column, Answer and first equation",
+      "content": "Answer The velocity of the rain and the wind are represented by the vectors v_r and v_w in Fig. 3.7 and are in the direction specified by the problem. Using the rule of vector addition, we see that the resultant of v_r and v_w is R as shown in the figure. The magnitude of R is R = √(v_r² + v_w²) = √(35² + 12²) m s⁻¹ = 37 m s⁻¹.",
+      "content_type": "facts_numbers",
+      "type_note": "The prose and figure reference introduce a quantitative resultant-speed calculation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What speed results from the two contributions?",
+        "answer": "The resultant speed is 37 m s⁻¹, with v_r = 35 m s⁻¹ and v_w = 12 m s⁻¹.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What numerical calculation verifies 37?",
+        "answer": "35² + 12² = 1225 + 144 = 1369, whose positive square root is 37.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why not add 35 and 12 to obtain 47?",
+        "answer": "They act in perpendicular directions. Their vector sum is the hypotenuse of a right triangle, not a sum of collinear magnitudes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Pythagoras theorem",
+       "velocity versus speed",
+       "perpendicular vector addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use the square-root sum only because these components are perpendicular.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "magnitude",
+         "plain_meaning": "arrow कितना बड़ा है, दिशा को अलग रखकर",
+         "everyday_image": "रास्ता किस ओर है उससे अलग उसकी लंबाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need the rain's combined speed rather than either contribution alone.",
+         "basis": "standard"
+        },
+        {
+         "step": "The two velocities are perpendicular, so square their magnitudes and add.",
+         "basis": "standard"
+        },
+        {
+         "step": "Taking the square root gives 37 m s⁻¹.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "35–12–37 right-triangle velocity calculation.",
+       "consequence": "Magnitude alone does not determine umbrella orientation; direction is next.",
+       "visual_verb": "build the right triangle and evaluate",
+       "level_extra": "R in the scalar equation is the magnitude of vector R; every speed term has units m s⁻¹.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0040",
+       "p0005-b0041",
+       "p0005-b0042",
+       "p0005-b0043",
+       "p0005-b0045",
+       "p0005-b0046",
+       "p0005-b0047"
+      ],
+      "where_on_page": "left lower column, angle calculation",
+      "content": "The direction θ that R makes with the vertical is given by tan θ = v_w/v_r = 12/35 = 0.343. Or, θ = tan⁻¹(0.343) = 19°.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What direction has been calculated?",
+        "answer": "The resultant is inclined about 19° to the downward vertical, towards the west.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which ratio determines the marked angle?",
+        "answer": "The page uses wind speed divided by vertical rain speed, 12/35 = 0.343, followed by inverse tangent.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is wind speed the numerator?",
+        "answer": "The angle is measured from the vertical; the horizontal wind component is opposite it and the vertical component is adjacent.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should tan⁻¹ be interpreted?",
+        "answer": "It means the inverse tangent function that returns an angle, not the reciprocal of tangent.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "opposite and adjacent sides",
+       "tangent and inverse tangent"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The ratio is dimensionless; calculate the answer in degrees here.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "tan⁻¹",
+         "plain_meaning": "दिए गए ratio से angle निकालने वाला inverse tangent",
+         "everyday_image": "angle से ratio जाने के रास्ते को उल्टा चलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need the tilt, not just the speed.",
+         "basis": "standard"
+        },
+        {
+         "step": "Measure from the vertical, making tan θ = horizontal/vertical.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use inverse tangent to obtain approximately 19°.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.7, θ beside the vertical arrow.",
+       "consequence": "This angle fixes the umbrella's tilt, but its facing direction must be reversed.",
+       "visual_verb": "mark angle and highlight the ratio",
+       "level_extra": "19° is rounded; 0.343 is also rounded.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0048",
+       "p0005-b0049",
+       "p0005-b0050",
+       "p0005-b0050.2"
+      ],
+      "where_on_page": "bottom left, example conclusion",
+      "content": "Therefore, the boy should hold his umbrella in the vertical plane at an angle of about 19° with the vertical towards the east.",
+      "content_type": "cause_effect",
+      "type_note": "The 19° is used to explain the physical orientation, not to introduce another numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why must the umbrella tilt east when rain moves west?",
+        "answer": "The rain approaches the boy from above and east. The umbrella must cover that incoming side, opposite the downward-westward rain velocity.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How should the boy orient it?",
+        "answer": "Tilt the umbrella about 19° from the vertical towards the east in the vertical plane.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Would a moving boy necessarily use the same tilt?",
+        "answer": "No. For a moving boy, the relevant direction is the rain velocity relative to him, obtained by subtracting his velocity from the rain velocity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "direction of incoming motion",
+       "stationary observer",
+       "resultant rain velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not give 'west' merely because the resultant arrow points west.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "towards the east",
+         "plain_meaning": "umbrella का ऊपरी हिस्सा east की ओर झुकाना",
+         "everyday_image": "जिस ओर से बारिश आ रही है उसी ओर छाता आगे करना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need protection from the arriving rain, not an arrow following falling drops.",
+         "basis": "standard"
+        },
+        {
+         "step": "Down-west motion means arrival from above-east.",
+         "basis": "standard"
+        },
+        {
+         "step": "Face the umbrella east at the calculated 19°.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Stationary boy at the bus stop.",
+       "consequence": "The angle agrees with the velocity line, but the upward-facing orientation is opposite the velocity arrow.",
+       "visual_verb": "reverse the incoming arrow and tilt the umbrella",
+       "level_extra": "Separate 'moves towards' from 'comes from'.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0005.2"
+      ],
+      "where_on_page": "right column heading",
+      "content": "3.5 RESOLUTION OF VECTORS",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i15",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0007",
+       "p0005-b0009",
+       "p0005-b0011",
+       "p0005-b0013",
+       "p0005-b0015",
+       "p0005-b0016"
+      ],
+      "where_on_page": "right column opening paragraph",
+      "content": "Let a and b be any two non-zero vectors in a plane with different directions and let A be another vector in the same plane (Fig. 3.8). A can be expressed as a sum of two vectors — one obtained by multiplying a by a real number and the other obtained by multiplying b by another real number.",
+      "content_type": "definition",
+      "type_note": "This introduces the meaning and conditions of resolution, rather than describing a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What need does resolution answer?",
+        "answer": "Instead of combining two known vectors, we seek two vectors along chosen directions whose sum gives a known vector A.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What conditions are stated for the chosen vectors?",
+        "answer": "They are non-zero and coplanar with A; Fig. 3.8 calls a and b non-colinear.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must their lines not be colinear?",
+        "answer": "Scaling two colinear vectors still gives vectors on one line, so their sums cannot represent an arbitrary vector in the plane.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Must these directions be perpendicular?",
+        "answer": "No. Any two non-colinear directions in the plane suffice; perpendicular directions are a convenient special case.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "scalar multiplication of vectors",
+       "coplanar vectors",
+       "vector addition",
+       "colinear vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Opposite parallel directions are also colinear and do not provide two independent directions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "non-zero vectors",
+         "plain_meaning": "ऐसे arrows जिनकी लंबाई zero नहीं है",
+         "everyday_image": "रास्ता दिखाने के लिए कुछ लंबाई वाला तीर"
+        },
+        {
+         "term": "non-colinear",
+         "plain_meaning": "जिनकी दिशाएँ एक ही सीधी line के साथ नहीं हैं",
+         "everyday_image": "चौराहे पर दो अलग तिरछे रास्ते"
+        },
+        {
+         "term": "resolution",
+         "plain_meaning": "एक vector को चुनी दिशाओं वाले हिस्सों के जोड़ में लिखना",
+         "everyday_image": "एक जगह पहुँचने की सीधी चाल को दो चालों में बाँटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need to describe a known vector using selected directions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Choose two non-colinear vectors in its plane.",
+         "basis": "book"
+        },
+        {
+         "step": "Scale them so their sum reproduces A.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.8 uses oblique directions a and b.",
+       "consequence": "Resolution reverses the addition construction.",
+       "visual_verb": "split a known arrow into two directional arrows",
+       "level_extra": "For a fixed non-colinear pair, the two coefficients are unique.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0017",
+       "p0005-b0018",
+       "p0005-b0019",
+       "p0005-b0020",
+       "p0005-b0021"
+      ],
+      "where_on_page": "right column construction before Eq. (3.6)",
+      "content": "real number. To see this, let O and P be the tail and head of the vector A. Then, through O, draw a straight line parallel to a, and through P, a straight line parallel to b. Let them intersect at Q. Then, we have",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are the required component directions constructed?",
+        "answer": "Draw through A's tail O a line parallel to a, and through its head P a line parallel to b. Their intersection is Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is this construction used?",
+        "answer": "Use it when a known vector is to be resolved along two selected non-colinear directions in the same plane.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why use full lines rather than rays in the given directions?",
+        "answer": "A required component may point opposite its reference vector; full lines allow negative scalar coefficients.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "drawing parallel lines",
+       "vector tail and head"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The component along b runs Q to P, not P to Q.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need components that both follow the chosen directions and join to make A.",
+         "basis": "standard"
+        },
+        {
+         "step": "Intersect a parallel through O with a parallel through P.",
+         "basis": "book"
+        },
+        {
+         "step": "The path O to Q to P has the same endpoints as A.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Fig. 3.8(b).",
+       "consequence": "The triangle law now writes A as OQ + QP.",
+       "visual_verb": "draw parallels and locate their intersection",
+       "level_extra": "Non-colinear directions ensure a unique intersection.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0022",
+       "p0005-b0022.2"
+      ],
+      "where_on_page": "right column Eq. (3.6)",
+      "content": "A = OP = OQ + QP  (3.6). All directed segments denote vectors.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this equality state?",
+        "answer": "The direct vector OP equals the sum of the successive vectors OQ and QP.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which vector rule establishes it?",
+        "answer": "The triangle rule gives the vector from the first tail to the final head when two vectors are joined head-to-tail.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why would OQ + PQ be incorrect?",
+        "answer": "PQ points away from P rather than arriving at P; it is the negative of the required second vector QP.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "triangle law",
+       "negative vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "This is a vector equality, not OP = OQ + QP for scalar lengths.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need to verify the constructed pieces recover A.",
+         "basis": "standard"
+        },
+        {
+         "step": "Follow OQ and then QP; their net directed displacement is OP.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Triangle OQP.",
+       "consequence": "The constructed pieces can now be expressed as multiples of a and b.",
+       "visual_verb": "trace O–Q–P and overlay OP",
+       "level_extra": "Each term has the units of A; point names themselves have no units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0023",
+       "p0005-b0024",
+       "p0005-b0025",
+       "p0005-b0025.2",
+       "p0005-b0027"
+      ],
+      "where_on_page": "right column Eq. (3.7) and explanation",
+      "content": "But since OQ is parallel to a, and QP is parallel to b, we can write: OQ = λa, and QP = μb  (3.7), where λ and μ are real numbers.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are λ and μ?",
+        "answer": "They are real scalar multipliers used to obtain the required directed components from a and b.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What geometric fact allows these scalar multiples?",
+        "answer": "The construction makes OQ parallel to a and QP parallel to b.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a multiplier encode length and direction?",
+        "answer": "Its absolute value scales length; a positive sign preserves direction, a negative sign reverses it, and zero gives the zero vector.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are λ and μ not themselves component vectors?",
+        "answer": "A scalar coefficient alone does not supply a direction; the full products λa and μb are the vectors.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "scalar multiplication",
+       "parallel and antiparallel vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not assume λ and μ are positive or are component magnitudes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "real numbers",
+         "plain_meaning": "यहाँ arrow को scale करने वाले positive, negative या zero numbers",
+         "everyday_image": "तीर को छोटा-बड़ा करना या उल्टा घुमा देना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need to express each constructed component using a chosen reference vector.",
+         "basis": "standard"
+        },
+        {
+         "step": "Parallel vectors differ by a real scalar multiplier.",
+         "basis": "standard"
+        },
+        {
+         "step": "Write OQ = λa and QP = μb.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "λ is read lambda; μ is read mu.",
+       "consequence": "Substitution yields the algebraic resolution formula.",
+       "visual_verb": "scale and reverse a reference arrow",
+       "level_extra": "With reference vectors of the same physical units as A, λ and μ are dimensionless. No particular physical quantity is specified here.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0029",
+       "p0005-b0029.2"
+      ],
+      "where_on_page": "right column Eq. (3.8)",
+      "content": "Therefore, A = λa + μb  (3.8).",
+      "content_type": "facts_numbers",
+      "type_note": "This is the resulting vector formula rather than a separate cause-effect passage.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the resolution formula express?",
+        "answer": "A is the sum of two scaled vectors along the selected directions a and b.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How does it follow from the preceding equations?",
+        "answer": "Replace OQ and QP in Eq. (3.6) with λa and μb from Eq. (3.7).",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why cannot the magnitudes generally be added directly?",
+        "answer": "The component vectors are not generally collinear; vector addition must retain their directions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "substitution in equations",
+       "vector addition",
+       "scalar multiplication"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Oblique components do not generally obey a Pythagorean magnitude formula.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need one compact expression for the construction.",
+         "basis": "standard"
+        },
+        {
+         "step": "Substitute the two directed scalar multiples into the triangle sum.",
+         "basis": "standard"
+        },
+        {
+         "step": "Obtain A = λa + μb.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.8(b).",
+       "consequence": "Provides the algebraic basis for component methods.",
+       "visual_verb": "substitute and recombine arrows",
+       "level_extra": "The reference vectors need not be unit vectors.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "bottom right, Fig. 3.8",
+      "content": "Panel (a) shows separate reference arrows a pointing down-right and b pointing up-left, not colinear. Panel (b) shows black A from O to P, blue λa from O to Q down-right, and blue μb from Q to P up-left. The two blue arrows form a head-to-tail path whose resultant is A. Panel identifiers are (a) and (b).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the diagram demonstrate?",
+        "answer": "A can be assembled from components along two oblique reference directions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrows are the actual components?",
+        "answer": "The blue vectors OQ = λa and QP = μb, not the separate reference arrows alone.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the component sum be checked visually?",
+        "answer": "Trace O to Q and Q to P; the initial and final points coincide with those of A.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "triangle addition",
+       "parallel vectors",
+       "scalar multiplication"
+      ],
+      "exam_importance": "high",
+      "exam_note": "No right-angle mark appears: do not impose perpendicular axes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need to see whether non-perpendicular components work.",
+         "basis": "standard"
+        },
+        {
+         "step": "Place scaled arrows along a and b head-to-tail.",
+         "basis": "book"
+        },
+        {
+         "step": "Their direct resultant is the given A.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Triangle OQP in Fig. 3.8.",
+       "consequence": "General resolution is broader than horizontal–vertical resolution.",
+       "visual_verb": "trace components then overlay A",
+       "level_extra": "Components along oblique directions are not generally the perpendicular projections onto those directions.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(a), a",
+      "content": "a labels the down-right reference arrow.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What role does a play?",
+        "answer": "It supplies one reference direction and scale for resolving A.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which constructed side follows it?",
+        "answer": "OQ = λa is parallel to a.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is a turned into the required component?",
+        "answer": "Multiply it by the appropriate real scalar λ.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "scalar multiplication"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "a is not stated to be a unit vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To obtain the first component, scale a to match OQ.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.8(a).",
+       "consequence": "The component is λa.",
+       "visual_verb": "align and scale a",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(a), b",
+      "content": "b labels the up-left reference arrow, non-colinear with a.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does b supply?",
+        "answer": "The second independent direction for the resolution.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which constructed side follows b?",
+        "answer": "QP = μb is parallel to b.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why not choose b on the line of a?",
+        "answer": "Then the two scaled vectors could not span arbitrary directions in the plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "non-colinear directions"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Different arrow orientations alone do not guarantee non-colinearity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need a second direction to represent the part not along a.",
+         "basis": "standard"
+        },
+        {
+         "step": "Choose non-colinear b and scale it to QP.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.8(a).",
+       "consequence": "The second component is μb.",
+       "visual_verb": "align b with QP",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(b), A",
+      "content": "A labels the black arrow OP, from O at the lower vertex to P at the upper vertex.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which vector is given before resolving?",
+        "answer": "A, represented by OP, is the vector whose components are sought.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which endpoints must the component path preserve?",
+        "answer": "It must start at O and finish at P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can one check that the components reconstruct A?",
+        "answer": "Compare their net start-to-finish arrow with OP in both direction and length.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector equality"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The known whole and its components must not be interchanged.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To split A without changing it, preserve its tail O and head P.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Black OP.",
+       "consequence": "The component sum must equal OP.",
+       "visual_verb": "fix the endpoints",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(b), λa",
+      "content": "λa labels the blue arrow OQ pointing down-right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is λa?",
+        "answer": "The component vector from O to Q along the reference direction a.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which point is its head?",
+        "answer": "Q is its head and is the joining point for the second component.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why retain a in the label instead of writing just λ?",
+        "answer": "λ is a scalar; multiplication by a supplies the vector's direction and reference scale.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "scalar versus vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The component vector is λa, not λ alone.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need a directed first leg, so use the full product λa.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Blue OQ.",
+       "consequence": "The second leg must begin at Q.",
+       "visual_verb": "trace O to Q",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(b), μb",
+      "content": "μb labels the blue arrow QP pointing up-left towards P.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is μb?",
+        "answer": "The component vector from Q to P parallel to b.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which way does its arrow point?",
+        "answer": "From Q to P, towards the head of A.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does reversing it spoil the construction?",
+        "answer": "Reversing gives −μb and no longer completes the path from O to P.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "negative vectors",
+       "head-to-tail addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "QP, not PQ, is the second component.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need the second leg to finish at A's head.",
+         "basis": "standard"
+        },
+        {
+         "step": "Trace μb from Q to P.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Blue QP.",
+       "consequence": "The two components close the required head-to-tail path.",
+       "visual_verb": "trace Q to P",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram_label",
+      "parent_item_id": "i20",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.8(b), point labels",
+      "content": "O names the tail of A and λa; Q names the head of λa and tail of μb; P names the head of A and μb.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What role does Q have?",
+        "answer": "It joins the two component vectors head-to-tail.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which points define the direct resultant?",
+        "answer": "O and P define A.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is Q determined?",
+        "answer": "It is the intersection of the line through O parallel to a and the line through P parallel to b.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "parallel-line construction"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Track vertex order before writing vector equations.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need a joining point satisfying both chosen directions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use the intersection Q of the two parallel construction lines.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "OQP triangle.",
+       "consequence": "Vertex order gives OP = OQ + QP.",
+       "visual_verb": "mark intersection and endpoints",
+       "level_extra": "Point labels have no physical units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "caption",
+      "parent_item_id": "i20",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0044"
+      ],
+      "where_on_page": "below Fig. 3.8",
+      "content": "Fig. 3.8 (a) Two non-colinear vectors a and b. (b) Resolving a vector A in terms of vectors a and b.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each panel contribute?",
+        "answer": "Panel (a) specifies the reference vectors; panel (b) shows their scaled versions reconstructing A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which condition is made explicit here?",
+        "answer": "a and b are non-colinear.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is that condition important?",
+        "answer": "Two directions on the same line cannot resolve a general vector outside that line.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "non-colinear vectors",
+       "vector resolution"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use the caption to interpret 'different directions' precisely.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need two usable reference directions.",
+         "basis": "standard"
+        },
+        {
+         "step": "The caption specifies non-colinear a and b and then displays the resolution.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.8(a) to (b).",
+       "consequence": "A is represented in terms of the selected pair.",
+       "visual_verb": "link references to scaled components",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i28",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0005-b0048.2",
+       "p0005-b0049.2"
+      ],
+      "where_on_page": "bottom right, continuing onto next page",
+      "content": "We say that A has been resolved into two component vectors λa and μb along a and b",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are component vectors?",
+        "answer": "They are the vectors λa and μb whose sum gives A along the chosen directions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What shows these are components of A?",
+        "answer": "Eq. (3.8) states their vector sum equals A, and Fig. 3.8 shows the corresponding head-to-tail path.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is resolution related to addition?",
+        "answer": "Addition starts with pieces and finds the whole; resolution starts with the whole and chosen directions and finds the pieces.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do components depend on the chosen directions?",
+        "answer": "Changing the reference directions changes the triangle needed to reproduce the same A, so the component vectors generally change.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector sum",
+       "scalar multiplication",
+       "chosen non-colinear directions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Components need not be perpendicular; coefficients are not generally component magnitudes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "component vectors",
+         "plain_meaning": "चुनी दिशाओं में वे arrows जिनका जोड़ मूल arrow देता है",
+         "everyday_image": "एक मंज़िल तक पहुँचाने वाली दो लगातार चालें"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need names for the two directed pieces representing A.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their sum equals A and they lie along the chosen directions.",
+         "basis": "book"
+        },
+        {
+         "step": "Call them component vectors and the operation resolution.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "λa and μb in Fig. 3.8.",
+       "consequence": "Establishes component language for later vector calculations.",
+       "visual_verb": "separate and recombine the two pieces",
+       "level_extra": "A fixed vector can have different component pairs for different choices of directions.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0005-b0001",
+     "p0005-b0051"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0005-b0030",
+       "p0005-b0031",
+       "p0005-b0031.2",
+       "p0005-b0034",
+       "p0005-b0035",
+       "p0005-b0035.2"
+      ],
+      "text_says": "The r and w subscripts occur as separate blocks away from their velocity symbols.",
+      "image_shows": "The symbols are v_r and v_w throughout the answer."
+     },
+     {
+      "block_ids": [
+       "p0005-b0038",
+       "p0005-b0039",
+       "p0005-b0037"
+      ],
+      "text_says": "Subscripts are detached and the final speed unit ends at m s⁻, with an isolated 1 classified as a possible page number.",
+      "image_shows": "R = √(v_r² + v_w²) = √(35² + 12²) m s⁻¹ = 37 m s⁻¹."
+     },
+     {
+      "block_ids": [
+       "p0005-b0042",
+       "p0005-b0043",
+       "p0005-b0045",
+       "p0005-b0046"
+      ],
+      "text_says": "The numerator and denominator of the velocity ratio are fragmented, appearing as 'tan θ = w = 12/35 =0.343' with detached v and r.",
+      "image_shows": "tan θ = v_w/v_r = 12/35 = 0.343."
+     },
+     {
+      "block_ids": [
+       "p0005-b0047"
+      ],
+      "text_says": "19(cid:176)",
+      "image_shows": "19°."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '35 m'"
+      ],
+      "status": "role",
+      "type_note": "This is the worked-example question; its numerical solution is captured separately."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "Figure number only; the diagram items contain its teaching."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '37 m'"
+      ],
+      "status": "agree",
+      "type_note": "The prose and figure reference introduce a quantitative resultant-speed calculation."
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'w = 1'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": "The 19° is used to explain the physical orientation, not to introduce another numerical fact."
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "definition",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "This introduces the meaning and conditions of resolution, rather than describing a figure."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'then'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'A = O'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Therefore'",
+       "'therefore'"
+      ],
+      "status": "explained",
+      "type_note": "This is the resulting vector formula rather than a separate cause-effect passage."
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 7,
+     "code_silent": 6,
+     "explained": 3,
+     "follows_parent": 11,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "907f6e8768f9e49fd8950cce1a61f3460f6f29c4f2c0c2957b1d40fda9263927",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 24986,
+    "output_tokens": 1365,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page links vector addition to the rain–umbrella example and introduces resolution along two non-colinear directions. The submitted understanding captures the constructions, calculations and physical interpretation.",
+      "key_questions": [
+       "Why do triangle and parallelogram addition give the same resultant?",
+       "Why must the umbrella tilt east when rain moves downwards and westwards?",
+       "How do the parallel-line construction and scalar multiplication produce component vectors?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible teaching content is covered, with correct calculations, diagram directions and explanations appropriate to Class 11."
+       },
+       {
+        "decision": "Accept the regrouping of fragmented native text.",
+        "reason": "Subscripts, fractions and units are reconstructed from the image, and the extraction disagreements are explicitly reported."
+       }
+      ],
+      "uncertain": [
+       "The final sentence continues onto the next page; the submission appropriately limits its source quotation to the visible portion."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Addition, umbrella orientation and resolution are introduced through their needs; prerequisites are concrete and recalled in explanations."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The progression follows construction, application, then reverse construction into components."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Speed, angle and physical orientation are distinguished and developed through the shared rain example."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Not applicable: no sequence of competing systems."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Source claims and standard explanatory additions are distinguished; the additions are correct."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Teacher-level explanations address geometry, sign, angle reference and common misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes include scope, key questions, decisions with reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching passage or equation is cut away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "The explanations develop meaning, justification and consequences beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and misconception checks suit Class 11 and entrance-exam preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "All three figures, the worked example, equations and resolution text are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is excluded; headings and figure numbering are retained appropriately."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Not applicable: no tables."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Labels, vertices, arrow directions, construction lines and compass directions are captured."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, units, angle and scalar coefficients are read correctly and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions explain how constructions work and why the numerical and directional results follow."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Book and outside answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types reflect the actual teaching roles; changes from proposed types are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific vector, geometric and trigonometric concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and worked-question links target relevant calculations and directional traps."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Detached subscripts, broken units, fraction extraction and the degree-symbol error are reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed 'Winds starts' is retained with a correction shown explicitly."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Individual answers keep a single stated basis; external reasoning is separated from source statements."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core concepts have plain meanings, visual examples, need-led reasoning and consequences; label items receive appropriate contextual explanation."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is physics, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include substantive why explanations. No topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811395.6363933
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 358.9,
+ "navin_verdict": null
+}

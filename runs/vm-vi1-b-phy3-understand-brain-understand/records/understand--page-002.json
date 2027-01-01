@@ -1,0 +1,3920 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-002",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "938dde1088be47cb48edd2e98af6f464cb9e5d53e984d7e349d7ce85641a97c2",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-002",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-002",
+   "title": "Page 2 of 22",
+   "pages": [
+    2
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0002-b0003"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0002-b0004"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1.0 m'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0002-b0006",
+     "p0002-b0007"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1.0 m'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0002-b0011"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0002-b0012"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'difference between'; 'difference between'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0002-b0013"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0002-b0014",
+     "p0002-b0015"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '10 cm'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0002-b0030"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0002-b0038"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0002-b0044"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0002-b0057"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0002-b0058"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0002-b0061"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'P = r'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0002-b0006.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0002-b0007.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0002-b0019.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0002-b0031"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0002-b0039"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0002-b0041"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'equal to'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0002-b0045"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0002-b0051.2",
+     "p0002-b0052"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b22",
+    "item_ids": [
+     "p0002-b0056.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Figure 3'; 'Figure'"
+   },
+   {
+    "part_id": "b23",
+    "item_ids": [
+     "p0002-b0059.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b24",
+    "item_ids": [
+     "p0002-b0065",
+     "p0002-b0066"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are called'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0002-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0002-b0002",
+    "p0002-b0003",
+    "p0002-b0004",
+    "p0002-b0005",
+    "p0002-b0006",
+    "p0002-b0007",
+    "p0002-b0008",
+    "p0002-b0009",
+    "p0002-b0010",
+    "p0002-b0011",
+    "p0002-b0012",
+    "p0002-b0013",
+    "p0002-b0014",
+    "p0002-b0015",
+    "p0002-b0016",
+    "p0002-b0017",
+    "p0002-b0018",
+    "p0002-b0019",
+    "p0002-b0020",
+    "p0002-b0021",
+    "p0002-b0022",
+    "p0002-b0024",
+    "p0002-b0026",
+    "p0002-b0028",
+    "p0002-b0030",
+    "p0002-b0032",
+    "p0002-b0034",
+    "p0002-b0036",
+    "p0002-b0037",
+    "p0002-b0038",
+    "p0002-b0040",
+    "p0002-b0042",
+    "p0002-b0044",
+    "p0002-b0046",
+    "p0002-b0048",
+    "p0002-b0049",
+    "p0002-b0051",
+    "p0002-b0053",
+    "p0002-b0055",
+    "p0002-b0056",
+    "p0002-b0057",
+    "p0002-b0058",
+    "p0002-b0059",
+    "p0002-b0060",
+    "p0002-b0061",
+    "p0002-b0002.2",
+    "p0002-b0003.2",
+    "p0002-b0004.2",
+    "p0002-b0005.2",
+    "p0002-b0006.2",
+    "p0002-b0007.2",
+    "p0002-b0008.2",
+    "p0002-b0009.2",
+    "p0002-b0019.2",
+    "p0002-b0023",
+    "p0002-b0025",
+    "p0002-b0027",
+    "p0002-b0029",
+    "p0002-b0031",
+    "p0002-b0033",
+    "p0002-b0035",
+    "p0002-b0037.2",
+    "p0002-b0039",
+    "p0002-b0041",
+    "p0002-b0043",
+    "p0002-b0045",
+    "p0002-b0047",
+    "p0002-b0050",
+    "p0002-b0051.2",
+    "p0002-b0052",
+    "p0002-b0054",
+    "p0002-b0056.2",
+    "p0002-b0057.2",
+    "p0002-b0058.2",
+    "p0002-b0059.2",
+    "p0002-b0060.2",
+    "p0002-b0061.2",
+    "p0002-b0062",
+    "p0002-b0063",
+    "p0002-b0064",
+    "p0002-b0065",
+    "p0002-b0066"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0002-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0002-b0067",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "MOTION IN A PLANE 29"
+  },
+  "source": {
+   "block_ids": [
+    "p0002-b0001",
+    "p0002-b0002",
+    "p0002-b0003",
+    "p0002-b0004",
+    "p0002-b0005",
+    "p0002-b0006",
+    "p0002-b0007",
+    "p0002-b0008",
+    "p0002-b0009",
+    "p0002-b0010",
+    "p0002-b0011",
+    "p0002-b0012",
+    "p0002-b0013",
+    "p0002-b0014",
+    "p0002-b0015",
+    "p0002-b0016",
+    "p0002-b0017",
+    "p0002-b0018",
+    "p0002-b0019",
+    "p0002-b0020",
+    "p0002-b0021",
+    "p0002-b0022",
+    "p0002-b0024",
+    "p0002-b0026",
+    "p0002-b0028",
+    "p0002-b0030",
+    "p0002-b0032",
+    "p0002-b0034",
+    "p0002-b0036",
+    "p0002-b0037",
+    "p0002-b0038",
+    "p0002-b0040",
+    "p0002-b0042",
+    "p0002-b0044",
+    "p0002-b0046",
+    "p0002-b0048",
+    "p0002-b0049",
+    "p0002-b0051",
+    "p0002-b0053",
+    "p0002-b0055",
+    "p0002-b0056",
+    "p0002-b0057",
+    "p0002-b0058",
+    "p0002-b0059",
+    "p0002-b0060",
+    "p0002-b0061",
+    "p0002-b0002.2",
+    "p0002-b0003.2",
+    "p0002-b0004.2",
+    "p0002-b0005.2",
+    "p0002-b0006.2",
+    "p0002-b0007.2",
+    "p0002-b0008.2",
+    "p0002-b0009.2",
+    "p0002-b0019.2",
+    "p0002-b0023",
+    "p0002-b0025",
+    "p0002-b0027",
+    "p0002-b0029",
+    "p0002-b0031",
+    "p0002-b0033",
+    "p0002-b0035",
+    "p0002-b0037.2",
+    "p0002-b0039",
+    "p0002-b0041",
+    "p0002-b0043",
+    "p0002-b0045",
+    "p0002-b0047",
+    "p0002-b0050",
+    "p0002-b0051.2",
+    "p0002-b0052",
+    "p0002-b0054",
+    "p0002-b0056.2",
+    "p0002-b0057.2",
+    "p0002-b0058.2",
+    "p0002-b0059.2",
+    "p0002-b0060.2",
+    "p0002-b0061.2",
+    "p0002-b0062",
+    "p0002-b0063",
+    "p0002-b0064",
+    "p0002-b0065",
+    "p0002-b0066",
+    "p0002-b0067"
+   ],
+   "page_images": [
+    {
+     "page": 2,
+     "sha256": "a02ef4114f3c9ed8236e600f7789fb7b4aecae0d04eb95d75c29c4cae2e84ca3"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-002\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-002\",\"title\":\"Page 2 of 22\",\"pages\":[2]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0002-b0003\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0002-b0004\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1.0 m'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0002-b0006\",\"p0002-b0007\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1.0 m'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0002-b0011\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0002-b0012\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'difference between'; 'difference between'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0002-b0013\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0002-b0014\",\"p0002-b0015\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '10 cm'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0002-b0030\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0002-b0038\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0002-b0044\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0002-b0057\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0002-b0058\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0002-b0061\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'P = r'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0002-b0006.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0002-b0007.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0002-b0019.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0002-b0031\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0002-b0039\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0002-b0041\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'equal to'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0002-b0045\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0002-b0051.2\",\"p0002-b0052\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b22\",\"item_ids\":[\"p0002-b0056.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Figure 3'; 'Figure'\"},{\"part_id\":\"b23\",\"item_ids\":[\"p0002-b0059.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b24\",\"item_ids\":[\"p0002-b0065\",\"p0002-b0066\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are called'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0002-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0002-b0002\",\"p0002-b0003\",\"p0002-b0004\",\"p0002-b0005\",\"p0002-b0006\",\"p0002-b0007\",\"p0002-b0008\",\"p0002-b0009\",\"p0002-b0010\",\"p0002-b0011\",\"p0002-b0012\",\"p0002-b0013\",\"p0002-b0014\",\"p0002-b0015\",\"p0002-b0016\",\"p0002-b0017\",\"p0002-b0018\",\"p0002-b0019\",\"p0002-b0020\",\"p0002-b0021\",\"p0002-b0022\",\"p0002-b0024\",\"p0002-b0026\",\"p0002-b0028\",\"p0002-b0030\",\"p0002-b0032\",\"p0002-b0034\",\"p0002-b0036\",\"p0002-b0037\",\"p0002-b0038\",\"p0002-b0040\",\"p0002-b0042\",\"p0002-b0044\",\"p0002-b0046\",\"p0002-b0048\",\"p0002-b0049\",\"p0002-b0051\",\"p0002-b0053\",\"p0002-b0055\",\"p0002-b0056\",\"p0002-b0057\",\"p0002-b0058\",\"p0002-b0059\",\"p0002-b0060\",\"p0002-b0061\",\"p0002-b0002.2\",\"p0002-b0003.2\",\"p0002-b0004.2\",\"p0002-b0005.2\",\"p0002-b0006.2\",\"p0002-b0007.2\",\"p0002-b0008.2\",\"p0002-b0009.2\",\"p0002-b0019.2\",\"p0002-b0023\",\"p0002-b0025\",\"p0002-b0027\",\"p0002-b0029\",\"p0002-b0031\",\"p0002-b0033\",\"p0002-b0035\",\"p0002-b0037.2\",\"p0002-b0039\",\"p0002-b0041\",\"p0002-b0043\",\"p0002-b0045\",\"p0002-b0047\",\"p0002-b0050\",\"p0002-b0051.2\",\"p0002-b0052\",\"p0002-b0054\",\"p0002-b0056.2\",\"p0002-b0057.2\",\"p0002-b0058.2\",\"p0002-b0059.2\",\"p0002-b0060.2\",\"p0002-b0061.2\",\"p0002-b0062\",\"p0002-b0063\",\"p0002-b0064\",\"p0002-b0065\",\"p0002-b0066\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0002-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0002-b0067\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"MOTION IN A PLANE 29\"},\"source\":{\"block_ids\":[\"p0002-b0001\",\"p0002-b0002\",\"p0002-b0003\",\"p0002-b0004\",\"p0002-b0005\",\"p0002-b0006\",\"p0002-b0007\",\"p0002-b0008\",\"p0002-b0009\",\"p0002-b0010\",\"p0002-b0011\",\"p0002-b0012\",\"p0002-b0013\",\"p0002-b0014\",\"p0002-b0015\",\"p0002-b0016\",\"p0002-b0017\",\"p0002-b0018\",\"p0002-b0019\",\"p0002-b0020\",\"p0002-b0021\",\"p0002-b0022\",\"p0002-b0024\",\"p0002-b0026\",\"p0002-b0028\",\"p0002-b0030\",\"p0002-b0032\",\"p0002-b0034\",\"p0002-b0036\",\"p0002-b0037\",\"p0002-b0038\",\"p0002-b0040\",\"p0002-b0042\",\"p0002-b0044\",\"p0002-b0046\",\"p0002-b0048\",\"p0002-b0049\",\"p0002-b0051\",\"p0002-b0053\",\"p0002-b0055\",\"p0002-b0056\",\"p0002-b0057\",\"p0002-b0058\",\"p0002-b0059\",\"p0002-b0060\",\"p0002-b0061\",\"p0002-b0002.2\",\"p0002-b0003.2\",\"p0002-b0004.2\",\"p0002-b0005.2\",\"p0002-b0006.2\",\"p0002-b0007.2\",\"p0002-b0008.2\",\"p0002-b0009.2\",\"p0002-b0019.2\",\"p0002-b0023\",\"p0002-b0025\",\"p0002-b0027\",\"p0002-b0029\",\"p0002-b0031\",\"p0002-b0033\",\"p0002-b0035\",\"p0002-b0037.2\",\"p0002-b0039\",\"p0002-b0041\",\"p0002-b0043\",\"p0002-b0045\",\"p0002-b0047\",\"p0002-b0050\",\"p0002-b0051.2\",\"p0002-b0052\",\"p0002-b0054\",\"p0002-b0056.2\",\"p0002-b0057.2\",\"p0002-b0058.2\",\"p0002-b0059.2\",\"p0002-b0060.2\",\"p0002-b0061.2\",\"p0002-b0062\",\"p0002-b0063\",\"p0002-b0064\",\"p0002-b0065\",\"p0002-b0066\",\"p0002-b0067\"],\"page_images\":[{\"page\":2,\"sha256\":\"a02ef4114f3c9ed8236e600f7789fb7b4aecae0d04eb95d75c29c4cae2e84ca3\"}]}}\n\nNative text blocks of this page (id | text):\np0002-b0001 | (running) 28 PHYSICS\np0002-b0002 | just as the ordinary numbers*. For example,\np0002-b0003 | if the length and breadth of a rectangle are\np0002-b0004 | 1.0 m and 0.5 m respectively, then its\np0002-b0005 | perimeter is the sum of the lengths of the\np0002-b0006 | four sides, 1.0 m + 0.5 m +1.0 m + 0.5 m =\np0002-b0007 | 3.0 m. The length of each side is a scalar\np0002-b0008 | and the perimeter is also a scalar. Take\np0002-b0009 | another example: the maximum and\np0002-b0010 | minimum temperatures on a particular day\np0002-b0011 | are 35.6 °C and 24.2 °C respectively. Then,\np0002-b0012 | the difference between the two temperatures\np0002-b0013 | is 11.4 °C. Similarly, if a uniform solid cube\np0002-b0014 | of aluminium of side 10 cm has a mass of\np0002-b0015 | 2.7 kg, then its volume is 10⁻³ m³ (a scalar)\np0002-b0016 | and its density is 2.7×10³ kg m⁻³ (a scalar).\np0002-b0017 | A vector quantity is a quantity that has both\np0002-b0018 | a magnitude and a direction and obeys the\np0002-b0019 | triangle law of addition or equivalently the\np0002-b0020 | parallelogram law of addition. So, a vector is\np0002-b0021 | specified by giving its magnitude by a number\np0002-b0022 | and its direction. Some physical quantities that\np0002-b0024 | are represented by vectors are displacement,\np0002-b0026 | velocity, acceleration and force.\np0002-b0028 | To represent a vector, we use a bold face type\np0002-b0030 | in this book. Thus, a velocity vector can be\np0002-b0032 | represented by a symbol v. Since bold face is\np0002-b0034 | difficult to produce, when written by hand, a\np0002-b0036 | vector is often represrented by an arrow placerd\np0002-b0037 | v v\np0002-b0038 | over a letter, say . Thus, both v and\np0002-b0040 | represent the velocity vector. The magnitude of\np0002-b0042 | a vector is often called its absolute value,\np0002-b0044 | indicated by |v| = v. Thus, a vector is\np0002-b0046 | represented by a bold face, e.g. by A, a, p, q, r, ...\np0002-b0048 | x, y, with respective magnitudes denoted by light\np0002-b0049 | face A, a, p, q, r, ... x, y.\np0002-b0051 | 3.2.1 Position and Displacement Vectors\np0002-b0053 | To describe the position of an object moving in\np0002-b0055 | a plane, we need to choose a convenient point,\np0002-b0056 | say O as origin. Let P and P′ be the positions of\np0002-b0057 | the object at time t and t′, respectively [Fig. 3.1(a)].\np0002-b0058 | We join O and P by a straight line. Then, OP is\np0002-b0059 | the position vector of the object at time t. An\np0002-b0060 | arrow is marked at the head of this line. It is\np0002-b0061 | represented by a symbol r, i.e. OP = r. Point P′ is\np0002-b0002.2 | represented by another position vector, OP′\np0002-b0003.2 | denoted by r′. The length of the vector r\np0002-b0004.2 | represents the magnitude of the vector and its\np0002-b0005.2 | direction is the direction in which P lies as seen\np0002-b0006.2 | from O. If the object moves from P to P′, the\np0002-b0007.2 | vector PP′ (with tail at P and tip at P′) is called\np0002-b0008.2 | the displacement vector corresponding to\np0002-b0009.2 | motion from point P (at time t) to point P′ (at time t′).\np0002-b0019.2 | (caption) Fig. 3.1 (a) Position and displacement vectors. (b) Displacement vector PQ and different courses of motion.\np0002-b0023 | It is important to note that displacement\np0002-b0025 | vector is the straight line joining the initial and\np0002-b0027 | final positions and does not depend on the actual\np0002-b0029 | path undertaken by the object between the two\np0002-b0031 | positions. For example, in Fig. 3.1(b), given the\np0002-b0033 | initial and final positions as P and Q, the\np0002-b0035 | displacement vector is the same PQ for different\np0002-b0037.2 | paths of journey, say PABCQ, PDQ, and PBEFQ.\np0002-b0039 | Therefore, the magnitude of displacement is\np0002-b0041 | either less or equal to the path length of an\np0002-b0043 | object between two points. This fact was\np0002-b0045 | emphasised in the previous chapter also while\np0002-b0047 | discussing motion along a straight line.\np0002-b0050 | 3.2.2 Equality of Vectors\np0002-b0051.2 | Two vectors A and B are said to be equal if, and\np0002-b0052 | only if, they have the same magnitude and the\np0002-b0054 | same direction.**\np0002-b0056.2 | Figure 3.2(a) shows two equal vectors A and\np0002-b0057.2 | B. We can easily check their equality. Shift B\np0002-b0058.2 | parallel to itself until its tail Q coincides with that\np0002-b0059.2 | of A, i.e. Q coincides with O. Then, since their\np0002-b0060.2 | tips S and P also coincide, the two vectors are\np0002-b0061.2 | said to be equal. In general, equality is indicated\np0002-b0062 | * Addition and subtraction of scalars make sense only for quantities with same units. However, you can multiply\np0002-b0063 | and divide scalars of different units.\np0002-b0064 | **In our study, vectors do not have fixed locations. So displacing a vector parallel to itself leaves the vector\np0002-b0065 | unchanged. Such vectors are called free vectors. However, in some physical applications, location or line of\np0002-b0066 | application of a vector is important. Such vectors are called localised vectors.\np0002-b0067 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "db920dac9fc0b6dcd025fc27416d89decb114ea0c4be39f203af89184b8ff843",
+    "base64_chars": 907844
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798810664.5271032,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "ada82566a1c6aca8e8484e3e2b0c2519ff3142c1ea459d50cc31d00364fa02d0",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19403,
+    "output_tokens": 16994,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page develops scalar arithmetic, vector notation, position and displacement vectors, and equality of vectors. These ideas establish the language needed for motion in a plane.",
+    "key_questions": [
+     "Why do scalar quantities permit ordinary arithmetic, and what unit restrictions apply?",
+     "Why are magnitude and direction not the whole definition of a vector?",
+     "How do position and displacement vectors differ?",
+     "Why does displacement ignore the route, and when does its magnitude equal path length?",
+     "How can vectors at different locations be equal?"
+    ],
+    "decisions": [
+     {
+      "decision": "Grouped fragmented native lines into complete concepts and worked examples.",
+      "reason": "The native blocks often split sentences and mathematical notation."
+     },
+     {
+      "decision": "Used the image for vector arrows, bold notation and diagram labels.",
+      "reason": "The text layer loses these distinctions and contains OCR errors."
+     },
+     {
+      "decision": "Captured the equality-check procedure without reconstructing Fig. 3.2(a).",
+      "reason": "That figure is referenced but is not present on this page."
+     }
+    ],
+    "uncertain": [
+     "The opening sentence and closing equality sentence continue beyond this page; their missing portions are not reconstructed."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page develops scalar arithmetic, vector notation, position and displacement vectors, and equality of vectors. These ideas establish the language needed for motion in a plane.",
+     "key_questions": [
+      "Why do scalar quantities permit ordinary arithmetic, and what unit restrictions apply?",
+      "Why are magnitude and direction not the whole definition of a vector?",
+      "How do position and displacement vectors differ?",
+      "Why does displacement ignore the route, and when does its magnitude equal path length?",
+      "How can vectors at different locations be equal?"
+     ],
+     "decisions": [
+      {
+       "decision": "Grouped fragmented native lines into complete concepts and worked examples.",
+       "reason": "The native blocks often split sentences and mathematical notation."
+      },
+      {
+       "decision": "Used the image for vector arrows, bold notation and diagram labels.",
+       "reason": "The text layer loses these distinctions and contains OCR errors."
+      },
+      {
+       "decision": "Captured the equality-check procedure without reconstructing Fig. 3.2(a).",
+       "reason": "That figure is referenced but is not present on this page."
+      }
+     ],
+     "uncertain": [
+      "The opening sentence and closing equality sentence continue beyond this page; their missing portions are not reconstructed."
+     ]
+    },
+    "page_summary": "Scalars follow ordinary arithmetic with appropriate units. Vectors require magnitude, direction and the vector addition laws. Position is measured from an origin; displacement joins initial to final position and is independent of path. Equal free vectors have the same magnitude and direction even at different locations.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0002",
+       "p0002-b0003",
+       "p0002-b0004",
+       "p0002-b0005",
+       "p0002-b0006",
+       "p0002-b0007",
+       "p0002-b0008"
+      ],
+      "where_on_page": "upper left",
+      "content": "just as the ordinary numbers*. For example, if the length and breadth of a rectangle are 1.0 m and 0.5 m respectively, then its perimeter is the sum of the lengths of the four sides, 1.0 m + 0.5 m +1.0 m + 0.5 m = 3.0 m. The length of each side is a scalar and the perimeter is also a scalar.",
+      "content_type": "facts_numbers",
+      "type_note": "The conditional introduces a numerical example of scalar arithmetic, not a causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the rectangle example establish?",
+        "answer": "Lengths of the four sides are added as ordinary numbers with the common unit metre, giving the scalar perimeter 3.0 m.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which calculation supplies the evidence?",
+        "answer": "1.0 + 0.5 + 1.0 + 0.5 = 3.0, with every term expressed in metres.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do the different directions of the rectangle's sides not cancel their lengths?",
+        "answer": "A side length is a scalar measurement, not a directed displacement. Perimeter counts the total boundary length rather than the net change in position.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "length measurement in metres",
+       "rectangle has two pairs of equal sides",
+       "scalar magnitude"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish adding lengths from adding directed displacements around a closed boundary.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "perimeter",
+         "plain_meaning": "चारों तरफ की boundary की कुल लंबाई",
+         "everyday_image": "फोटो के frame के चारों तरफ लगी पट्टी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To find the boundary length, count each side rather than its direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "All four scalar lengths add to 3.0 m.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Rectangle of length 1.0 m and breadth 0.5 m.",
+       "consequence": "Scalar addition does not involve arranging arrows.",
+       "visual_verb": "Trace each side and accumulate its length.",
+       "level_extra": "Contrast perimeter with the displacement after one complete circuit.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0009",
+       "p0002-b0010",
+       "p0002-b0011",
+       "p0002-b0012",
+       "p0002-b0013"
+      ],
+      "where_on_page": "upper left, temperature example",
+      "content": "Take another example: the maximum and minimum temperatures on a particular day are 35.6 °C and 24.2 °C respectively. Then, the difference between the two temperatures is 11.4 °C.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a numerical scalar-subtraction example, not a process, comparison taxonomy or causal claim.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What scalar operation is demonstrated?",
+        "answer": "Subtracting the minimum temperature from the maximum gives the day's temperature difference.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What numbers verify the result?",
+        "answer": "35.6 °C − 24.2 °C = 11.4 °C.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should units be handled before subtracting measurements?",
+        "answer": "Express the measurements in the same unit so their numerical difference refers to the same scale.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "decimal subtraction",
+       "temperature readings in °C"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A temperature difference is a scalar; do not attach a spatial direction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "difference",
+         "plain_meaning": "बड़ी reading से छोटी reading घटाने पर बचा अंतर",
+         "everyday_image": "सुबह और दोपहर की thermometer readings का अंतर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To describe the day's temperature range, compare the highest and lowest readings.",
+         "basis": "standard"
+        },
+        {
+         "step": "Subtract 24.2 °C from 35.6 °C to obtain 11.4 °C.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Maximum and minimum temperatures on one day.",
+       "consequence": "Scalar subtraction follows ordinary arithmetic.",
+       "visual_verb": "Mark two readings and highlight the gap.",
+       "level_extra": "Keep the distinction between a temperature and a temperature interval.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0013",
+       "p0002-b0014",
+       "p0002-b0015",
+       "p0002-b0016"
+      ],
+      "where_on_page": "left, aluminium cube example",
+      "content": "Similarly, if a uniform solid cube of aluminium of side 10 cm has a mass of 2.7 kg, then its volume is 10⁻³ m³ (a scalar) and its density is 2.7×10³ kg m⁻³ (a scalar).",
+      "content_type": "facts_numbers",
+      "type_note": "The conditional specifies data for a worked numerical example, not cause and effect.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which quantities and units occur in the example?",
+        "answer": "Side length is 10 cm, mass is 2.7 kg, volume is 10⁻³ m³, and density is 2.7×10³ kg m⁻³. Volume and density are identified as scalars.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How are the stated volume and density verified?",
+        "answer": "Convert 10 cm to 0.10 m. Volume = (0.10 m)³ = 10⁻³ m³; density = mass/volume = 2.7/10⁻³ = 2.7×10³ kg m⁻³.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the length conversion occur before using cubic metres?",
+        "answer": "Cubing the numerical length also cubes its unit. Using 10 directly gives 1000 cm³, not 1000 m³.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "centimetre-to-metre conversion",
+       "volume of a cube",
+       "density equals mass divided by volume",
+       "powers of ten"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Common trap: cubing a length without cubing the conversion factor.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "uniform",
+         "plain_meaning": "पूरे टुकड़े में material एक-जैसा फैला है",
+         "everyday_image": "बिना खाली जगह वाला एक-जैसा धातु का टुकड़ा"
+        },
+        {
+         "term": "density",
+         "plain_meaning": "एक unit volume में कितना mass है",
+         "everyday_image": "बराबर size के धातु और foam के टुकड़ों का अलग भारीपन"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To find how much space the cube occupies, express its side in metres and cube it.",
+         "basis": "standard"
+        },
+        {
+         "step": "To find mass per unit volume, divide 2.7 kg by 10⁻³ m³.",
+         "basis": "standard"
+        },
+        {
+         "step": "Neither result needs a spatial direction, so both are scalars.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The book's uniform aluminium cube.",
+       "consequence": "Scalar multiplication and division can generate quantities with different units.",
+       "visual_verb": "Convert the edge, build the cube, then divide mass by volume.",
+       "level_extra": "Explain kg m⁻³ as kilograms per cubic metre.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0017",
+       "p0002-b0018",
+       "p0002-b0019",
+       "p0002-b0020",
+       "p0002-b0021",
+       "p0002-b0022",
+       "p0002-b0024",
+       "p0002-b0026"
+      ],
+      "where_on_page": "left, below scalar examples",
+      "content": "A vector quantity is a quantity that has both a magnitude and a direction and obeys the triangle law of addition or equivalently the parallelogram law of addition. So, a vector is specified by giving its magnitude by a number and its direction. Some physical quantities that are represented by vectors are displacement, velocity, acceleration and force.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What extra information is needed when a number alone cannot describe a physical quantity?",
+        "answer": "A vector is specified by magnitude and direction, and must obey the triangle law or equivalently the parallelogram law of addition.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which physical quantities on the page exemplify vectors?",
+        "answer": "Displacement, velocity, acceleration and force.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the addition-law condition not be omitted?",
+        "answer": "Magnitude and an associated direction alone do not establish vector behaviour. The quantity must combine according to vector addition rather than ordinary scalar addition.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the two addition laws express the same resultant?",
+        "answer": "Placing two arrows head-to-tail gives a resultant from the first tail to the last tip. Placing the same arrows at a common tail makes that resultant the parallelogram diagonal.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "scalar magnitude",
+       "direction of an arrow",
+       "triangle and parallelogram"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The vector definition includes the addition law, not merely magnitude and direction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "magnitude",
+         "plain_meaning": "quantity कितनी बड़ी है, उसकी संख्या वाली size",
+         "everyday_image": "तीर की लंबाई"
+        },
+        {
+         "term": "direction",
+         "plain_meaning": "किस ओर है",
+         "everyday_image": "घर से स्कूल की ओर इशारा"
+        },
+        {
+         "term": "vector quantity",
+         "plain_meaning": "जिसमें size और दिशा दोनों चाहिए और जो vector addition मानती है",
+         "everyday_image": "बक्से को कितना और किस ओर धक्का दिया"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To describe a push or change of position, an amount alone leaves out its direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "A vector supplies magnitude and direction.",
+         "basis": "book"
+        },
+        {
+         "step": "Its combinations must also follow the triangle or parallelogram law.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Displacement, velocity, acceleration and force.",
+       "consequence": "Vector arithmetic needs geometric addition rules.",
+       "visual_verb": "Join arrows head-to-tail and reveal the equivalent diagonal.",
+       "level_extra": "Name the incomplete-definition trap explicitly.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "symbol",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0028",
+       "p0002-b0030",
+       "p0002-b0032",
+       "p0002-b0034",
+       "p0002-b0036",
+       "p0002-b0037",
+       "p0002-b0038",
+       "p0002-b0040",
+       "p0002-b0042",
+       "p0002-b0044",
+       "p0002-b0046",
+       "p0002-b0048",
+       "p0002-b0049"
+      ],
+      "where_on_page": "left middle, notation paragraph",
+      "content": "To represent a vector, we use a bold face type in this book. Thus, a velocity vector can be represented by a symbol 𝐯. Since bold face is difficult to produce, when written by hand, a vector is often represented by an arrow placed over a letter, say v⃗. Thus, both 𝐯 and v⃗ represent the velocity vector. The magnitude of a vector is often called its absolute value, indicated by |𝐯| = v. Thus, a vector is represented by a bold face, e.g. by 𝐀, 𝐚, 𝐩, 𝐪, 𝐫, ... 𝐱, 𝐲, with respective magnitudes denoted by light face A, a, p, q, r, ... x, y.",
+      "content_type": "definition",
+      "type_note": "These lines define notation and magnitude, not a cause-and-effect relationship.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do bold type, an overhead arrow and vertical bars mean?",
+        "answer": "Bold 𝐯 and v⃗ denote the velocity vector. |𝐯| denotes its magnitude, written v in light face; the same convention applies to the other listed letters.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What explicit notation links vector and magnitude?",
+        "answer": "The page gives |𝐯| = v and pairs bold A, a, p, q, r, … x, y with light-face magnitudes of the same letters.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the units of a vector and its magnitude compare?",
+        "answer": "They have the same physical unit. For velocity both use m s⁻¹; the magnitude removes direction, not the unit. A generic letter such as A has no fixed physical unit until the quantity is identified.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should v and 𝐯 not be treated as interchangeable?",
+        "answer": "The light-face magnitude is a non-negative scalar; the vector also carries direction. Equal magnitudes therefore need not mean equal vectors.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector magnitude and direction",
+       "symbolic notation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Separate a vector from its magnitude when interpreting equations.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "absolute value",
+         "plain_meaning": "vector की केवल magnitude, दिशा हटाकर बची size",
+         "everyday_image": "तीर किस ओर हो यह छोड़कर उसकी लंबाई नापना"
+        },
+        {
+         "term": "bold face",
+         "plain_meaning": "मोटे अक्षर से vector दिखाना",
+         "everyday_image": "किताब में मोटा v और notebook में ऊपर तीर वाला v"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A written symbol must distinguish an arrow-like quantity from its numerical size.",
+         "basis": "standard"
+        },
+        {
+         "step": "Bold type or an overhead arrow marks the vector; bars select magnitude.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "𝐯 or v⃗ for velocity; |𝐯| = v for its magnitude.",
+       "consequence": "The notation supports the later distinction between equal magnitudes and equal vectors.",
+       "visual_verb": "Strip the direction from an arrow and retain its length.",
+       "level_extra": "Magnitude is non-negative and retains physical units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0051"
+      ],
+      "where_on_page": "lower left",
+      "content": "3.2.1 Position and Displacement Vectors",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i7",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0053",
+       "p0002-b0055",
+       "p0002-b0056",
+       "p0002-b0057",
+       "p0002-b0058",
+       "p0002-b0059",
+       "p0002-b0060",
+       "p0002-b0061",
+       "p0002-b0002.2",
+       "p0002-b0003.2",
+       "p0002-b0004.2",
+       "p0002-b0005.2",
+       "p0002-b0006.2"
+      ],
+      "where_on_page": "lower left continuing at upper right",
+      "content": "To describe the position of an object moving in a plane, we need to choose a convenient point, say O as origin. Let P and P′ be the positions of the object at time t and t′, respectively [Fig. 3.1(a)]. We join O and P by a straight line. Then, O⃗P is the position vector of the object at time t. An arrow is marked at the head of this line. It is represented by a symbol 𝐫, i.e. O⃗P = 𝐫. Point P′ is represented by another position vector, O⃗P′ denoted by 𝐫′. The length of the vector 𝐫 represents the magnitude of the vector and its direction is the direction in which P lies as seen from O.",
+      "content_type": "definition",
+      "type_note": "The construction explains the definition of position vector; references to a figure and 'then' do not make it solely a figure or process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How can a point's location be specified without confusing it with the route taken to reach it?",
+        "answer": "Choose O as origin and draw the directed straight segment from O to the point: O⃗P = 𝐫 at time t and O⃗P′ = 𝐫′ at time t′.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What fixes the position vector's magnitude and direction?",
+        "answer": "Its length gives magnitude, and its direction is the direction of P as seen from O.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the origin be chosen first?",
+        "answer": "Position is relative to a reference point. Changing that reference generally changes the arrow from the reference to the object even if the object stays still.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the symbols and units be read?",
+        "answer": "O is the origin; P and P′ are positions, not numerical quantities. 𝐫 and 𝐫′ are position vectors measured in length units, normally metres; t and t′ are times measured in seconds in SI.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "origin of coordinate axes",
+       "directed line segment",
+       "vector magnitude and direction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Position-vector tail is at the chosen origin, not necessarily at the object's initial position.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "origin",
+         "plain_meaning": "वह reference point जहाँ से जगह बताना शुरू करते हैं",
+         "everyday_image": "घर को starting reference मानकर दुकान की जगह बताना"
+        },
+        {
+         "term": "position vector",
+         "plain_meaning": "origin से object तक का सीधा तीर",
+         "everyday_image": "map में घर से दुकान तक खींचा तीर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To answer 'where is the object?', choose a reference point O.",
+         "basis": "book"
+        },
+        {
+         "step": "Draw the arrow from O to P; its length and direction specify position.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the same origin to describe the later position P′.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.1(a), O to P and O to P′.",
+       "consequence": "Two position vectors can now be compared to describe a change of position.",
+       "visual_verb": "Anchor both tails at O and draw arrows to the two points.",
+       "level_extra": "Prime marks distinguish later labels; they are not powers.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0006.2",
+       "p0002-b0007.2",
+       "p0002-b0008.2",
+       "p0002-b0009.2"
+      ],
+      "where_on_page": "upper right, above diagram",
+      "content": "If the object moves from P to P′, the vector P⃗P′ (with tail at P and tip at P′) is called the displacement vector corresponding to motion from point P (at time t) to point P′ (at time t′).",
+      "content_type": "definition",
+      "type_note": "The conditional introduces the definition of displacement, not a causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What arrow describes the object's change of position?",
+        "answer": "The displacement vector points from the initial position P at time t to the final position P′ at time t′.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which endpoints distinguish displacement from position?",
+        "answer": "P⃗P′ has its tail at P and tip at P′, whereas the position vectors start at O.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is displacement related to the two position vectors?",
+        "answer": "With a common fixed origin, displacement is Δ𝐫 = 𝐫′ − 𝐫, measured in metres in SI. It is final position vector minus initial position vector.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does reversing initial and final positions change the displacement?",
+        "answer": "Reversal swaps tail and tip. The arrow reverses direction while retaining the same magnitude.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "position vector",
+       "initial and final positions",
+       "arrow tail and tip"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Displacement starts at the initial position, not at the coordinate origin unless those points coincide.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "displacement vector",
+         "plain_meaning": "शुरू की जगह से आखिर की जगह तक का सीधा तीर",
+         "everyday_image": "चलने का घुमाव छोड़कर घर से पहुँची जगह तक सीधी डोरी"
+        },
+        {
+         "term": "tail",
+         "plain_meaning": "तीर का शुरू वाला सिरा",
+         "everyday_image": "तीर खींचने में pencil की पहली जगह"
+        },
+        {
+         "term": "tip",
+         "plain_meaning": "तीर का नोक वाला आखिरी सिरा",
+         "everyday_image": "जहाँ तीर पहुँचकर इशारा करता है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To describe the change rather than the location, identify initial and final points.",
+         "basis": "standard"
+        },
+        {
+         "step": "Draw the arrow from P to P′, not from O.",
+         "basis": "book"
+        },
+        {
+         "step": "Its orientation records which point came first.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "P at t and P′ at t′ in Fig. 3.1(a).",
+       "consequence": "The route can be separated from the net change of position.",
+       "visual_verb": "Join P to P′ and highlight tail then tip.",
+       "level_extra": "Connect to Δ𝐫 = 𝐫′ − 𝐫 as a standard extension.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "right upper middle, Fig. 3.1(a)",
+      "content": "Fig. 3.1(a): x and y axes meet at O. A blue curved trajectory passes through P and P′, with an arrow indicating motion toward P′ and onward. Black arrows from O to P and from O to P′ are labelled 𝐫 and 𝐫′. A black arrow from P to P′ represents displacement.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What three descriptions are superposed in panel (a)?",
+        "answer": "The drawing shows a curved course of motion, two origin-based position vectors and the direct displacement between the two positions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrow is not rooted at O?",
+        "answer": "The displacement arrow starts at P and ends at P′.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the diagram be built to avoid confusing trajectory and displacement?",
+        "answer": "First place O and the two positions, then add the origin-to-point arrows, and finally contrast the straight P-to-P′ arrow with the curved trajectory.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "position vector",
+       "displacement vector",
+       "coordinate axes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read arrow endpoints before identifying a vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To separate location from movement, keep the reference origin visible.",
+         "basis": "standard"
+        },
+        {
+         "step": "Contrast the two origin-based arrows with the endpoint-to-endpoint displacement.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.1(a).",
+       "consequence": "A curved trajectory does not require a curved displacement vector.",
+       "visual_verb": "Overlay straight arrows on the curved trajectory.",
+       "level_extra": "Do not infer numerical lengths from this schematic drawing.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), axes intersection",
+      "content": "O: origin from which both position vectors start.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does O mark?",
+        "answer": "The common reference point at the intersection of the axes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrows share this tail?",
+        "answer": "𝐫 and 𝐫′ start at O.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why keep O common to both?",
+        "answer": "A common reference makes the two locations directly comparable.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "origin"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Reference point, not necessarily a visited position.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "O in panel (a).",
+       "consequence": "Both position arrows use one reference.",
+       "visual_verb": "Pin the common tail.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), horizontal axis",
+      "content": "x: horizontal coordinate axis, arrow pointing right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does x label?",
+        "answer": "The horizontal axis through O.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which end shows increasing x?",
+        "answer": "The rightward arrowhead.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this axis used?",
+        "answer": "It provides the horizontal reference for describing locations in the plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "coordinate axes"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Axis orientation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Horizontal axis of panel (a).",
+       "consequence": "Provides a reference direction.",
+       "visual_verb": "Trace rightward from O.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), vertical axis",
+      "content": "y: vertical coordinate axis, arrow pointing upward.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does y label?",
+        "answer": "The vertical axis through O.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which direction is positive y?",
+        "answer": "Upward as indicated by its arrowhead.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does y complement x?",
+        "answer": "It supplies the second perpendicular reference direction for locations in a plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "coordinate axes"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Axis orientation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Vertical axis of panel (a).",
+       "consequence": "Completes the planar reference.",
+       "visual_verb": "Trace upward from O.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), left point on trajectory",
+      "content": "P: position at time t; tip of 𝐫 and tail of displacement P⃗P′.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What position does P identify?",
+        "answer": "The object's position at the earlier labelled time t.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vector ends here and which begins here?",
+        "answer": "𝐫 ends at P; displacement P⃗P′ begins at P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does P help distinguish the arrows?",
+        "answer": "It is an endpoint of the origin-based position vector but the starting point of the change-of-position arrow.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "position and displacement vectors"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Initial endpoint of displacement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "P in panel (a).",
+       "consequence": "Fixes displacement's tail.",
+       "visual_verb": "Highlight P as one arrow ends and another begins.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), upper right point on trajectory",
+      "content": "P′: position at time t′; common tip of 𝐫′ and displacement P⃗P′.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does P′ identify?",
+        "answer": "The object's later position at t′.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrows terminate at P′?",
+        "answer": "The later position vector 𝐫′ and the displacement P⃗P′.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do these arrows differ despite sharing a tip?",
+        "answer": "Their tails differ: one starts at O and the other at P.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "arrow endpoints"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A shared tip does not imply equal vectors.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "P′ in panel (a).",
+       "consequence": "Fixes the final endpoint.",
+       "visual_verb": "Compare the two tails leading to P′.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), shorter origin-based arrow",
+      "content": "𝐫: position vector O⃗P at time t.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does 𝐫 denote?",
+        "answer": "The directed segment from O to P.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which location does it specify?",
+        "answer": "P, the position at time t.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its magnitude read?",
+        "answer": "As the length of the straight segment OP, in length units.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "position vector"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "𝐫 denotes a vector, not merely distance.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Arrow O to P.",
+       "consequence": "Identifies initial position relative to O.",
+       "visual_verb": "Draw from O to P.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "diagram_label",
+      "parent_item_id": "i9",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (a), longer origin-based arrow",
+      "content": "𝐫′: position vector O⃗P′ at time t′.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does 𝐫′ denote?",
+        "answer": "The directed segment from O to P′.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which time does this vector correspond to?",
+        "answer": "The later labelled time t′.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its construction differ from that of 𝐫?",
+        "answer": "The origin remains O while the tip changes from P to P′.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "position vector"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Prime distinguishes a later position vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Arrow O to P′.",
+       "consequence": "Allows comparison of two positions.",
+       "visual_verb": "Move the tip while retaining O.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "right upper middle, Fig. 3.1(b)",
+      "content": "Fig. 3.1(b): axes x and y meet at O. A straight black displacement arrow points from P to Q. Alternative routes between these fixed endpoints are PABCQ, PDQ and PBEFQ. A, B and C mark the lower/right curved route; D marks the upper-left curved route; E and F mark the outer polygonal detour.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What comparison is made visually in panel (b)?",
+        "answer": "Different courses of motion connect the same initial P and final Q while sharing the same straight displacement P⃗Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which courses are explicitly named?",
+        "answer": "PABCQ, PDQ and PBEFQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is there only one displacement arrow for several routes?",
+        "answer": "Displacement is determined by the two endpoints rather than the intervening route.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "displacement vector",
+       "path length"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not confuse the curved or polygonal route with displacement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "courses of motion",
+         "plain_meaning": "चलने के अलग-अलग रास्ते",
+         "everyday_image": "घर से दुकान तक अलग गलियों से जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare journeys fairly, hold P and Q fixed.",
+         "basis": "standard"
+        },
+        {
+         "step": "Change the route through A–F without moving the endpoints.",
+         "basis": "book"
+        },
+        {
+         "step": "The straight P-to-Q displacement stays unchanged.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.1(b).",
+       "consequence": "Sets up the path-length inequality.",
+       "visual_verb": "Trace each route, then retain the same straight arrow.",
+       "level_extra": "Route labels identify waypoints, not vector components.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), axes intersection",
+      "content": "O: coordinate origin below and to the left of the routes.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does O identify here?",
+        "answer": "The origin of the displayed coordinate axes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which point starts the displacement instead of O?",
+        "answer": "P starts the arrow P⃗Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why distinguish O from P?",
+        "answer": "The reference origin and the initial position have different roles and need not coincide.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "origin",
+       "initial position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Displacement is not drawn from O.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Panel (b), O.",
+       "consequence": "Separates coordinate reference from journey start.",
+       "visual_verb": "Highlight O and P separately.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), horizontal axis",
+      "content": "x: rightward horizontal coordinate axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is labelled x?",
+        "answer": "The horizontal axis through O.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which way does its arrow point?",
+        "answer": "To the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should it be distinguished from a route?",
+        "answer": "It is a reference axis, not a course from P to Q.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "coordinate axes"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Reference direction only.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Panel (b), horizontal axis.",
+       "consequence": "Orients the drawing.",
+       "visual_verb": "Trace rightward.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), vertical axis",
+      "content": "y: upward vertical coordinate axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is labelled y?",
+        "answer": "The vertical axis through O.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which way is its positive direction drawn?",
+        "answer": "Upward.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it relate to the journeys?",
+        "answer": "It orients their positions but is not itself one of the P-to-Q routes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "coordinate axes"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Reference direction only.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Panel (b), vertical axis.",
+       "consequence": "Completes the coordinate reference.",
+       "visual_verb": "Trace upward.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), lower left junction of routes",
+      "content": "P: common initial point of the alternative journeys and tail of displacement P⃗Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does P mark in panel (b)?",
+        "answer": "The common initial position of the journeys.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vector begins there?",
+        "answer": "The straight displacement P⃗Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why keep this point fixed while changing routes?",
+        "answer": "A common start and finish isolate the effect of route choice on path length rather than on displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "initial position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read the displacement tail.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "P in panel (b).",
+       "consequence": "All route comparisons have a common start.",
+       "visual_verb": "Pin P before tracing routes.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), upper central junction",
+      "content": "Q: common final point of the journeys and tip of displacement P⃗Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Q mark?",
+        "answer": "The common final position.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which routes terminate here?",
+        "answer": "PABCQ, PDQ and PBEFQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does Q help determine displacement?",
+        "answer": "Together with P it fixes the direct arrow's length and direction.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "final position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read the displacement tip.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Q in panel (b).",
+       "consequence": "All route comparisons have a common finish.",
+       "visual_verb": "Bring all route traces to Q.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), bottom curved route",
+      "content": "A: intermediate point on the curved course PABCQ, near its lowest part.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A identify?",
+        "answer": "A waypoint on the curved route from P to Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which named route contains A?",
+        "answer": "PABCQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does passing A not add another displacement endpoint?",
+        "answer": "It is an intermediate point; the full journey's displacement still joins P to Q.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "path and endpoints"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Waypoint, not a separate full-journey endpoint.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "A on PABCQ.",
+       "consequence": "Shows that an indirect path can dip below the direct arrow.",
+       "visual_verb": "Trace P to A onward toward Q.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), middle right route crossing",
+      "content": "B: intermediate point appearing in both PABCQ and PBEFQ.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does B mark?",
+        "answer": "An intermediate route point used in two named journeys.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which routes include B?",
+        "answer": "PABCQ and PBEFQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the journeys share B but differ in length?",
+        "answer": "Their other segments differ, so sharing a waypoint does not fix total path length.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "path length"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Track route letters in sequence.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "B in panel (b).",
+       "consequence": "A shared intermediate point does not define the whole journey.",
+       "visual_verb": "Highlight B on both traces.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), right bulge of curved route",
+      "content": "C: intermediate point on the right-hand curved portion of PABCQ before reaching Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does C identify?",
+        "answer": "A waypoint on the rightward curved part of a route.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route contains C?",
+        "answer": "PABCQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the excursion through C not part of the straight displacement arrow?",
+        "answer": "Displacement ignores intermediate excursions and connects only P to Q.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "path independence of displacement"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Do not trace displacement along the curve.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "C on PABCQ.",
+       "consequence": "The bulge changes the route, not the endpoint arrow.",
+       "visual_verb": "Trace the bulge and contrast the straight arrow.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), upper-left curve",
+      "content": "D: intermediate point on the alternative curved route PDQ.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does D mark?",
+        "answer": "A point on the upper-left alternative course between P and Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route uses D?",
+        "answer": "PDQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does taking PDQ change displacement?",
+        "answer": "It does not change displacement because its initial and final positions remain P and Q.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "fixed endpoints"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Alternative route with identical displacement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "D on PDQ.",
+       "consequence": "A visibly different curve retains the same displacement.",
+       "visual_verb": "Trace P through D to Q.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), far right polygon vertex",
+      "content": "E: outer right-hand waypoint on polygonal course PBEFQ.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does E identify?",
+        "answer": "The right-hand vertex of the polygonal detour.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route contains E?",
+        "answer": "PBEFQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the detour not require a new full-journey displacement?",
+        "answer": "Its endpoints are still P and Q, so the same arrow describes the net position change.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "polygonal path",
+       "displacement"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Intermediate vertex only.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "E on PBEFQ.",
+       "consequence": "Path may consist of several straight segments.",
+       "visual_verb": "Turn the path at E.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "panel (b), top polygon vertex",
+      "content": "F: upper waypoint of PBEFQ, joined to E and Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does F identify?",
+        "answer": "The upper vertex of the polygonal alternative path.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route segments meet at F?",
+        "answer": "EF and FQ on PBEFQ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the journey through F be compared with displacement?",
+        "answer": "Count all travelled segments for path length, but use only the direct P-to-Q arrow for displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "path length and displacement"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Count travelled segments, not just endpoint separation, for distance.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "F on PBEFQ.",
+       "consequence": "A detour can overshoot before returning toward the final point.",
+       "visual_verb": "Trace E to F to Q.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i29",
+      "kind": "caption",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0019.2"
+      ],
+      "where_on_page": "below Fig. 3.1",
+      "content": "Fig. 3.1 (a) Position and displacement vectors. (b) Displacement vector P⃗Q and different courses of motion.",
+      "content_type": "none",
+      "type_note": "Caption is a non-teachable identifier; its concepts are taught by the two diagram items.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Identifies the two panels.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i30",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0023",
+       "p0002-b0025",
+       "p0002-b0027",
+       "p0002-b0029",
+       "p0002-b0031",
+       "p0002-b0033",
+       "p0002-b0035",
+       "p0002-b0037.2"
+      ],
+      "where_on_page": "right, below diagram",
+      "content": "It is important to note that displacement vector is the straight line joining the initial and final positions and does not depend on the actual path undertaken by the object between the two positions. For example, in Fig. 3.1(b), given the initial and final positions as P and Q, the displacement vector is the same P⃗Q for different paths of journey, say PABCQ, PDQ, and PBEFQ.",
+      "content_type": "cause_effect",
+      "type_note": "The figure reference supports reasoning about why endpoint-fixed journeys have identical displacement.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can different journeys have the same displacement?",
+        "answer": "Displacement joins the initial and final positions directly and does not depend on the actual path.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the figure establish the comparison?",
+        "answer": "It keeps P and Q fixed while displaying PABCQ, PDQ and PBEFQ, all represented by the same displacement P⃗Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "What follows if a journey returns to its starting position?",
+        "answer": "The endpoint separation is zero, so displacement is zero even though a nonzero distance may have been travelled.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "initial and final positions",
+       "displacement",
+       "path length"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Same displacement does not imply same distance, route or travel time.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "actual path",
+         "plain_meaning": "object सच में जिस रास्ते पर चला",
+         "everyday_image": "गलियों में मुड़ते हुए चली पूरी राह"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To isolate net change of position, record only where the journey starts and ends.",
+         "basis": "standard"
+        },
+        {
+         "step": "Displacement joins those points directly.",
+         "basis": "book"
+        },
+        {
+         "step": "Changing intermediate turns leaves that arrow unchanged.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "PABCQ, PDQ and PBEFQ in Fig. 3.1(b).",
+       "consequence": "Distance and displacement answer different questions.",
+       "visual_verb": "Erase each route while retaining P⃗Q.",
+       "level_extra": "Use a closed journey as the zero-displacement, nonzero-distance trap.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i31",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0039",
+       "p0002-b0041",
+       "p0002-b0043",
+       "p0002-b0045",
+       "p0002-b0047"
+      ],
+      "where_on_page": "right middle, bold conclusion",
+      "content": "Therefore, the magnitude of displacement is either less or equal to the path length of an object between two points. This fact was emphasised in the previous chapter also while discussing motion along a straight line.",
+      "content_type": "cause_effect",
+      "type_note": "The inequality is the consequence of direct endpoint separation versus travelled path, not merely a number or comparison introduced by 'while'.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can displacement magnitude not exceed travelled path length?",
+        "answer": "The direct straight separation is the shortest connection between the endpoints; a curved route or detour cannot be shorter.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the book's relationship written mathematically?",
+        "answer": "|Δ𝐫| ≤ s, where Δ𝐫 is displacement and s is total path length; both are measured in metres in SI.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "When is equality attained?",
+        "answer": "When the journey follows the direct straight segment without reversal; pauses do not add path length.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "Why is saying 'straight-line motion gives equality' incomplete?",
+        "answer": "A reversal along the same line adds distance while reducing net endpoint separation. Straightness alone is insufficient.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What earlier result does the page explicitly recall?",
+        "answer": "Displacement magnitude is less than or equal to path length, a fact already discussed for motion along a straight line.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "distance as total path length",
+       "magnitude of displacement",
+       "straight-line motion with reversal"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Equality requires no backtracking; compare magnitude with distance, not the vector itself.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "path length",
+         "plain_meaning": "पूरे चले हुए रास्ते की लंबाई",
+         "everyday_image": "हर मोड़ पर चली दूरी को जोड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare net separation with total travel, measure both as lengths.",
+         "basis": "standard"
+        },
+        {
+         "step": "A direct straight connection is shortest between fixed endpoints.",
+         "basis": "standard"
+        },
+        {
+         "step": "Therefore displacement magnitude cannot exceed path length.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Recall motion along a straight line, including possible reversal.",
+       "consequence": "Gives a quick check on answers in displacement problems.",
+       "visual_verb": "Straighten a bent route into the endpoint segment.",
+       "level_extra": "State the equality condition and the straight-line-reversal trap.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i32",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0050"
+      ],
+      "where_on_page": "right lower middle",
+      "content": "3.2.2 Equality of Vectors",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i33",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0051.2",
+       "p0002-b0052",
+       "p0002-b0054"
+      ],
+      "where_on_page": "right, under Equality of Vectors",
+      "content": "Two vectors 𝐀 and 𝐁 are said to be equal if, and only if, they have the same magnitude and the same direction.**",
+      "content_type": "definition",
+      "type_note": "This states necessary and sufficient conditions for equality, not a causal relationship.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What must match for two vectors to be equal?",
+        "answer": "Both magnitude and direction must be the same.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What does 'if, and only if' add to the statement?",
+        "answer": "It makes the two matching conditions both necessary and sufficient: equal vectors meet them, and vectors meeting them are equal.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is equal magnitude alone insufficient?",
+        "answer": "Two equally long arrows can point in different directions and therefore represent different directed quantities.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the same-direction condition still fail to ensure equality?",
+        "answer": "Parallel arrows pointing the same way may have different lengths, so their magnitudes must also be checked.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector magnitude",
+       "vector direction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Equal magnitudes or parallel directions alone do not establish equality.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "equal vectors",
+         "plain_meaning": "दो तीर जिनकी लंबाई और दिशा दोनों एक-जैसी हों",
+         "everyday_image": "एक ही ओर रखी बराबर लंबी दो pencils"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To decide whether two vector representations describe the same quantity, test both pieces of information.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their magnitudes must match.",
+         "basis": "book"
+        },
+        {
+         "step": "Their directions must also match.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Vectors 𝐀 and 𝐁 discussed below the heading.",
+       "consequence": "For free vectors, different drawing locations do not prevent equality.",
+       "visual_verb": "Match arrow lengths and orientations.",
+       "level_extra": "Avoid saying merely 'parallel and equal length': opposite-pointing parallel arrows are not equal.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i34",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0056.2",
+       "p0002-b0057.2",
+       "p0002-b0058.2",
+       "p0002-b0059.2",
+       "p0002-b0060.2",
+       "p0002-b0061.2"
+      ],
+      "where_on_page": "lower right, final paragraph",
+      "content": "Figure 3.2(a) shows two equal vectors 𝐀 and 𝐁. We can easily check their equality. Shift 𝐁 parallel to itself until its tail Q coincides with that of 𝐀, i.e. Q coincides with O. Then, since their tips S and P also coincide, the two vectors are said to be equal. In general, equality is indicated",
+      "content_type": "process",
+      "type_note": "The text gives a translation-and-superposition procedure; the referenced figure is not visible on this page.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is equality checked by superposition?",
+        "answer": "Shift 𝐁 parallel to itself until its tail Q meets 𝐀's tail O. If its tip S then meets tip P, the two arrows coincide and are equal.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is the tip comparison performed?",
+        "answer": "After the tails have been made coincident without changing the direction of 𝐁.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does coincidence of both ends test both equality conditions?",
+        "answer": "With a shared tail, a shared tip fixes both the same length and the same direction.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How must the shift be restricted?",
+        "answer": "Translate the arrow without rotating it or changing its length; rotating would alter the direction being tested.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "equal vectors",
+       "parallel translation",
+       "arrow tail and tip"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Translate, do not rotate or resize. Fig. 3.2(a) itself lies outside this page.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "coincides",
+         "plain_meaning": "दोनों बिल्कुल एक ही जगह आ जाएँ",
+         "everyday_image": "दो tracing sheets पर बने dots को एक के ऊपर एक रखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare arrows drawn in different places, first remove the location difference.",
+         "basis": "standard"
+        },
+        {
+         "step": "Translate 𝐁 until Q meets O.",
+         "basis": "book"
+        },
+        {
+         "step": "Matching tips then demonstrates equal length and direction.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The page's verbal description of Fig. 3.2(a), with tails Q, O and tips S, P.",
+       "consequence": "Explains why location does not matter for free-vector equality.",
+       "visual_verb": "Slide one arrow onto the other without turning it.",
+       "level_extra": "The closing sentence continues; do not invent the missing printed equality notation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i35",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0062",
+       "p0002-b0063"
+      ],
+      "where_on_page": "bottom, first footnote",
+      "content": "* Addition and subtraction of scalars make sense only for quantities with same units. However, you can multiply and divide scalars of different units.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do unit restrictions differ between the operations?",
+        "answer": "Addition and subtraction require quantities expressed in the same units, whereas multiplication and division can involve different units.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What distinguishes the result's units in the two cases?",
+        "answer": "Adding compatible measurements preserves their unit; multiplying or dividing combines units into product or quotient units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can a mass not simply be added to a length?",
+        "answer": "They measure different physical kinds of quantity, so there is no common measurement scale for their sum.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the cube example illustrate the allowed division?",
+        "answer": "Dividing mass in kilograms by volume in cubic metres produces density in kg m⁻³.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "physical units",
+       "addition and division",
+       "density"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Convert compatible units before addition; dimensional compatibility remains necessary.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "same units",
+         "plain_meaning": "दोनों readings एक ही तरह की unit में लिखी हों",
+         "everyday_image": "दो लंबाइयों को जोड़ने से पहले दोनों को cm में लिखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To add measurements meaningfully, they must share a physical scale.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use the same units for addition and subtraction.",
+         "basis": "book"
+        },
+        {
+         "step": "Different units may combine through multiplication or division, as in density.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Rectangle lengths in metres and cube density in kg m⁻³.",
+       "consequence": "Scalar arithmetic still obeys physical unit rules.",
+       "visual_verb": "Align units before adding; stack mass over volume for division.",
+       "level_extra": "Same dimensions permit conversion, but mere numerical addability does not make a physical sum meaningful.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i36",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0002-b0064",
+       "p0002-b0065",
+       "p0002-b0066"
+      ],
+      "where_on_page": "bottom, second footnote",
+      "content": "**In our study, vectors do not have fixed locations. So displacing a vector parallel to itself leaves the vector unchanged. Such vectors are called free vectors. However, in some physical applications, location or line of application of a vector is important. Such vectors are called localised vectors.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are free vectors and localised vectors?",
+        "answer": "Free vectors have no fixed locations and remain unchanged on parallel displacement. For localised vectors, location or line of application is important.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What assumption justifies the equality-check translation?",
+        "answer": "The page explicitly says that vectors in this study do not have fixed locations and can be displaced parallel to themselves unchanged.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can location matter in a physical application?",
+        "answer": "A force applied at different points of a body can produce different turning effects. Its magnitude and direction alone do not determine that effect.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the free-vector convention be used without overgeneralising it?",
+        "answer": "Ignore location for the vector comparisons in this study, but retain application-point or line information when the physical problem requires it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "parallel translation",
+       "vector equality",
+       "point of application of a force"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Free-vector equality is location independent; do not generalise that every physical application ignores location.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "free vectors",
+         "plain_meaning": "जिन्हें बिना घुमाए दूसरी जगह सरकाने पर vector नहीं बदलता",
+         "everyday_image": "कागज़ पर बने तीर की tracing को सीधा सरकाना"
+        },
+        {
+         "term": "localised vectors",
+         "plain_meaning": "जहाँ vector किस जगह या किस line पर लगा है, यह भी मायने रखता है",
+         "everyday_image": "दरवाज़े को hinge के पास या handle के पास धक्का देना"
+        },
+        {
+         "term": "line of application",
+         "plain_meaning": "जिस सीधी line के साथ असर लगाया जाता है",
+         "everyday_image": "धक्का देने की दिशा में हाथ से आगे बढ़ती सीधी line"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare vectors at different drawing locations, decide whether location is part of the physical description.",
+         "basis": "standard"
+        },
+        {
+         "step": "For free vectors a parallel shift leaves the vector unchanged.",
+         "basis": "book"
+        },
+        {
+         "step": "Some applications require location or line of application, giving localised vectors.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Free-vector translation in the equality test; door pushing is a standard explanatory example of location-sensitive force effects.",
+       "consequence": "Sets the limit of shifting vectors freely in physical problems.",
+       "visual_verb": "Slide an arrow unchanged, then move a door-pushing point.",
+       "level_extra": "Distinguish mathematical vector equality from equivalence of physical effects.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0002-b0001",
+     "p0002-b0067"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0002-b0036"
+      ],
+      "text_says": "vector is often represrented by an arrow placerd",
+      "image_shows": "vector is often represented by an arrow placed; the native spellings are OCR errors, not printed typos."
+     },
+     {
+      "block_ids": [
+       "p0002-b0037",
+       "p0002-b0038",
+       "p0002-b0044",
+       "p0002-b0046",
+       "p0002-b0048",
+       "p0002-b0049"
+      ],
+      "text_says": "Detached 'v v', missing overhead arrows, and flattened bold/light-face distinctions.",
+      "image_shows": "An overhead arrow marks handwritten vector v; bold 𝐯 denotes the same vector, while |𝐯| = v distinguishes vector from magnitude. The other bold/light-face letter pairs follow the same convention."
+     },
+     {
+      "block_ids": [
+       "p0002-b0058",
+       "p0002-b0061",
+       "p0002-b0002.2",
+       "p0002-b0007.2",
+       "p0002-b0019.2",
+       "p0002-b0035"
+      ],
+      "text_says": "OP, OP′, PP′ and PQ appear as plain text.",
+      "image_shows": "These directed segments are printed with vector styling, and r and r′ denote vector quantities; their directions are essential to the explanation."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1.0 m'"
+      ],
+      "status": "agree",
+      "type_note": "The conditional introduces a numerical example of scalar arithmetic, not a causal mechanism."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "facts_numbers",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'difference between'",
+       "'difference between'"
+      ],
+      "status": "explained",
+      "type_note": "This is a numerical scalar-subtraction example, not a process, comparison taxonomy or causal claim."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '10 cm'"
+      ],
+      "status": "agree",
+      "type_note": "The conditional specifies data for a worked numerical example, not cause and effect."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "explained",
+      "type_note": "These lines define notation and magnitude, not a cause-and-effect relationship."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "definition",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'P = r'"
+      ],
+      "status": "explained",
+      "type_note": "The construction explains the definition of position vector; references to a figure and 'then' do not make it solely a figure or process."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": "The conditional introduces the definition of displacement, not a causal mechanism."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i29",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "Caption is a non-teachable identifier; its concepts are taught by the two diagram items."
+     },
+     {
+      "item_id": "i30",
+      "ai_type": "cause_effect",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "The figure reference supports reasoning about why endpoint-fixed journeys have identical displacement."
+     },
+     {
+      "item_id": "i31",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": "The inequality is the consequence of direct endpoint separation versus travelled path, not merely a number or comparison introduced by 'while'."
+     },
+     {
+      "item_id": "i32",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i33",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "explained",
+      "type_note": "This states necessary and sufficient conditions for equality, not a causal relationship."
+     },
+     {
+      "item_id": "i34",
+      "ai_type": "process",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Figure 3'",
+       "'Figure'"
+      ],
+      "status": "explained",
+      "type_note": "The text gives a translation-and-superposition procedure; the referenced figure is not visible on this page."
+     },
+     {
+      "item_id": "i35",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i36",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'are called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 5,
+     "code_silent": 6,
+     "explained": 7,
+     "follows_parent": 18
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "5269bdc0f41eb238310cb8e76720a694815c89b189f02ed83db0d59c19d0ef4d",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 29911,
+    "output_tokens": 940,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The understanding covers scalar arithmetic, vector notation, position and displacement, and vector equality, including both figure panels and the footnotes.",
+      "key_questions": [
+       "Are scalar operations and their unit restrictions explained correctly?",
+       "Are position, displacement and travelled path clearly distinguished?",
+       "Are vector equality and the free-vector convention explained with their limits?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible teachable content is covered, with correct explanations and appropriate NEET-level extensions."
+       },
+       {
+        "decision": "Accept grouped text fragments and consolidated diagram explanations.",
+        "reason": "The grouping preserves the complete examples, symbols, labels and conceptual distinctions."
+       }
+      ],
+      "uncertain": [
+       "The referenced Fig. 3.2(a) and the continuations of the opening and closing sentences are outside the supplied page; the understanding appropriately avoids reconstructing them."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Concepts open with a need or question and list concrete prerequisites."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order proceeds from scalar examples through vector language to position, displacement and equality."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Sections are identified; related position and displacement concepts share the same diagram."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Not applicable: no sequence of competing systems."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard explanatory extensions are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Includes calculations, reasoning, equality conditions and relevant exam traps."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Notes explain scope, grouping decisions and page-boundary uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No teachable passage is omitted or prematurely truncated."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Examples and consequences unpack the source beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth suits Class 11 and NEET preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible text, notation, diagrams and footnotes are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter and adequately represented headings/caption are non-teachable."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Not applicable: no table."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Both panels include their axes, points, vector arrows, trajectory and route labels."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Numerical expressions and vector/magnitude distinctions are correctly interpreted."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address how and why, including unit conversion and superposition."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types match the concepts; departures from keyword-based proposals are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name specific mathematical and physical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are sensible; no unsupported question links are introduced."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "OCR spelling errors and lost vector styling are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Corrections concern OCR errors rather than silently altered printed typos."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based answers and outside extensions are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core terms receive plain meanings, everyday images, examples and consequences; diagram labels are interpreted through their parent figures."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explanatory why chains; no topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811036.7431395
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 372.2,
+ "navin_verdict": null
+}

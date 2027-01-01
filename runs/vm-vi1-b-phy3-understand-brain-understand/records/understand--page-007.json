@@ -1,0 +1,3243 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-007",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "736b73194c3b53f80bb9b9e5be38ac6ee0dc36b1fcf74ba928a16f7b809271be",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-007",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-007",
+   "title": "Page 7 of 22",
+   "pages": [
+    7
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0007-b0008"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0007-b0011"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0007-b0035"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0007-b0038",
+     "p0007-b0040",
+     "p0007-b0042"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y = A'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0007-b0052"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'r= x'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0007-b0056"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'c=c'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0007-b0075"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'A = A'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0007-b0003"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'B= B'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0007-b0007.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'R = A'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0007-b0015"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'R = A'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0007-b0018",
+     "p0007-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'R = R'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0007-b0022"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0007-b0027"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'A = A'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0007-b0030"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'B= B'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0007-b0034"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'R = A'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0007-b0038.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y = A'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0007-b0046.3"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0007-b0049.2",
+     "p0007-b0053"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'a =a'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0007-b0058.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): pattern 'T = a'; ends in a colon: it introduces what follows"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0007-b0061.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y =a'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0007-b0064"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'z = a'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0007-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0007-b0002",
+    "p0007-b0004",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0035",
+    "p0007-b0032",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0045",
+    "p0007-b0046",
+    "p0007-b0046.2",
+    "p0007-b0049",
+    "p0007-b0051",
+    "p0007-b0052",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0059",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0066",
+    "p0007-b0068",
+    "p0007-b0070",
+    "p0007-b0072",
+    "p0007-b0074",
+    "p0007-b0075",
+    "p0007-b0002.2",
+    "p0007-b0002.3",
+    "p0007-b0003",
+    "p0007-b0005",
+    "p0007-b0007.2",
+    "p0007-b0008.2",
+    "p0007-b0008.3",
+    "p0007-b0008.4",
+    "p0007-b0008.5",
+    "p0007-b0008.6",
+    "p0007-b0009",
+    "p0007-b0009.2",
+    "p0007-b0011.2",
+    "p0007-b0012",
+    "p0007-b0013",
+    "p0007-b0014",
+    "p0007-b0015",
+    "p0007-b0017",
+    "p0007-b0018",
+    "p0007-b0020",
+    "p0007-b0020.2",
+    "p0007-b0022",
+    "p0007-b0023",
+    "p0007-b0024",
+    "p0007-b0025",
+    "p0007-b0026",
+    "p0007-b0026.2",
+    "p0007-b0026.3",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0029.2",
+    "p0007-b0029.3",
+    "p0007-b0030",
+    "p0007-b0033",
+    "p0007-b0033.2",
+    "p0007-b0033.3",
+    "p0007-b0034",
+    "p0007-b0036.2",
+    "p0007-b0038.2",
+    "p0007-b0043",
+    "p0007-b0045.2",
+    "p0007-b0046.3",
+    "p0007-b0048",
+    "p0007-b0048.2",
+    "p0007-b0048.3",
+    "p0007-b0049.2",
+    "p0007-b0053",
+    "p0007-b0055",
+    "p0007-b0058.2",
+    "p0007-b0059.2",
+    "p0007-b0061.2",
+    "p0007-b0061.3",
+    "p0007-b0064",
+    "p0007-b0067",
+    "p0007-b0069",
+    "p0007-b0071",
+    "p0007-b0073",
+    "p0007-b0077"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0007-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0007-b0078",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "34 PHYSICS"
+  },
+  "source": {
+   "block_ids": [
+    "p0007-b0001",
+    "p0007-b0002",
+    "p0007-b0004",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0035",
+    "p0007-b0032",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0045",
+    "p0007-b0046",
+    "p0007-b0046.2",
+    "p0007-b0049",
+    "p0007-b0051",
+    "p0007-b0052",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0059",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0066",
+    "p0007-b0068",
+    "p0007-b0070",
+    "p0007-b0072",
+    "p0007-b0074",
+    "p0007-b0075",
+    "p0007-b0002.2",
+    "p0007-b0002.3",
+    "p0007-b0003",
+    "p0007-b0005",
+    "p0007-b0007.2",
+    "p0007-b0008.2",
+    "p0007-b0008.3",
+    "p0007-b0008.4",
+    "p0007-b0008.5",
+    "p0007-b0008.6",
+    "p0007-b0009",
+    "p0007-b0009.2",
+    "p0007-b0011.2",
+    "p0007-b0012",
+    "p0007-b0013",
+    "p0007-b0014",
+    "p0007-b0015",
+    "p0007-b0017",
+    "p0007-b0018",
+    "p0007-b0020",
+    "p0007-b0020.2",
+    "p0007-b0022",
+    "p0007-b0023",
+    "p0007-b0024",
+    "p0007-b0025",
+    "p0007-b0026",
+    "p0007-b0026.2",
+    "p0007-b0026.3",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0029.2",
+    "p0007-b0029.3",
+    "p0007-b0030",
+    "p0007-b0033",
+    "p0007-b0033.2",
+    "p0007-b0033.3",
+    "p0007-b0034",
+    "p0007-b0036.2",
+    "p0007-b0038.2",
+    "p0007-b0043",
+    "p0007-b0045.2",
+    "p0007-b0046.3",
+    "p0007-b0048",
+    "p0007-b0048.2",
+    "p0007-b0048.3",
+    "p0007-b0049.2",
+    "p0007-b0053",
+    "p0007-b0055",
+    "p0007-b0058.2",
+    "p0007-b0059.2",
+    "p0007-b0061.2",
+    "p0007-b0061.3",
+    "p0007-b0064",
+    "p0007-b0067",
+    "p0007-b0069",
+    "p0007-b0071",
+    "p0007-b0073",
+    "p0007-b0077",
+    "p0007-b0078"
+   ],
+   "page_images": [
+    {
+     "page": 7,
+     "sha256": "b3afb94b115b339f7eb4b8e280cb9847332096b60e2dff6187614cc2e525fe65"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-007\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-007\",\"title\":\"Page 7 of 22\",\"pages\":[7]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0007-b0008\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0007-b0011\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0007-b0035\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0042\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y = A'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0007-b0052\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'r= x'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0007-b0056\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'c=c'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0007-b0075\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'A = A'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0007-b0003\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'B= B'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0007-b0007.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'R = A'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0007-b0015\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'R = A'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0007-b0018\",\"p0007-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'R = R'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0007-b0022\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0007-b0027\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'A = A'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0007-b0030\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'B= B'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0007-b0034\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'R = A'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0007-b0038.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y = A'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0007-b0046.3\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0007-b0049.2\",\"p0007-b0053\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'a =a'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0007-b0058.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): pattern 'T = a'; ends in a colon: it introduces what follows\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0007-b0061.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y =a'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0007-b0064\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'z = a'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0007-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0007-b0002\",\"p0007-b0004\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0035\",\"p0007-b0032\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0045\",\"p0007-b0046\",\"p0007-b0046.2\",\"p0007-b0049\",\"p0007-b0051\",\"p0007-b0052\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0059\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0066\",\"p0007-b0068\",\"p0007-b0070\",\"p0007-b0072\",\"p0007-b0074\",\"p0007-b0075\",\"p0007-b0002.2\",\"p0007-b0002.3\",\"p0007-b0003\",\"p0007-b0005\",\"p0007-b0007.2\",\"p0007-b0008.2\",\"p0007-b0008.3\",\"p0007-b0008.4\",\"p0007-b0008.5\",\"p0007-b0008.6\",\"p0007-b0009\",\"p0007-b0009.2\",\"p0007-b0011.2\",\"p0007-b0012\",\"p0007-b0013\",\"p0007-b0014\",\"p0007-b0015\",\"p0007-b0017\",\"p0007-b0018\",\"p0007-b0020\",\"p0007-b0020.2\",\"p0007-b0022\",\"p0007-b0023\",\"p0007-b0024\",\"p0007-b0025\",\"p0007-b0026\",\"p0007-b0026.2\",\"p0007-b0026.3\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0029.2\",\"p0007-b0029.3\",\"p0007-b0030\",\"p0007-b0033\",\"p0007-b0033.2\",\"p0007-b0033.3\",\"p0007-b0034\",\"p0007-b0036.2\",\"p0007-b0038.2\",\"p0007-b0043\",\"p0007-b0045.2\",\"p0007-b0046.3\",\"p0007-b0048\",\"p0007-b0048.2\",\"p0007-b0048.3\",\"p0007-b0049.2\",\"p0007-b0053\",\"p0007-b0055\",\"p0007-b0058.2\",\"p0007-b0059.2\",\"p0007-b0061.2\",\"p0007-b0061.3\",\"p0007-b0064\",\"p0007-b0067\",\"p0007-b0069\",\"p0007-b0071\",\"p0007-b0073\",\"p0007-b0077\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0007-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0007-b0078\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"34 PHYSICS\"},\"source\":{\"block_ids\":[\"p0007-b0001\",\"p0007-b0002\",\"p0007-b0004\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0035\",\"p0007-b0032\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0045\",\"p0007-b0046\",\"p0007-b0046.2\",\"p0007-b0049\",\"p0007-b0051\",\"p0007-b0052\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0059\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0066\",\"p0007-b0068\",\"p0007-b0070\",\"p0007-b0072\",\"p0007-b0074\",\"p0007-b0075\",\"p0007-b0002.2\",\"p0007-b0002.3\",\"p0007-b0003\",\"p0007-b0005\",\"p0007-b0007.2\",\"p0007-b0008.2\",\"p0007-b0008.3\",\"p0007-b0008.4\",\"p0007-b0008.5\",\"p0007-b0008.6\",\"p0007-b0009\",\"p0007-b0009.2\",\"p0007-b0011.2\",\"p0007-b0012\",\"p0007-b0013\",\"p0007-b0014\",\"p0007-b0015\",\"p0007-b0017\",\"p0007-b0018\",\"p0007-b0020\",\"p0007-b0020.2\",\"p0007-b0022\",\"p0007-b0023\",\"p0007-b0024\",\"p0007-b0025\",\"p0007-b0026\",\"p0007-b0026.2\",\"p0007-b0026.3\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0029.2\",\"p0007-b0029.3\",\"p0007-b0030\",\"p0007-b0033\",\"p0007-b0033.2\",\"p0007-b0033.3\",\"p0007-b0034\",\"p0007-b0036.2\",\"p0007-b0038.2\",\"p0007-b0043\",\"p0007-b0045.2\",\"p0007-b0046.3\",\"p0007-b0048\",\"p0007-b0048.2\",\"p0007-b0048.3\",\"p0007-b0049.2\",\"p0007-b0053\",\"p0007-b0055\",\"p0007-b0058.2\",\"p0007-b0059.2\",\"p0007-b0061.2\",\"p0007-b0061.3\",\"p0007-b0064\",\"p0007-b0067\",\"p0007-b0069\",\"p0007-b0071\",\"p0007-b0073\",\"p0007-b0077\",\"p0007-b0078\"],\"page_images\":[{\"page\":7,\"sha256\":\"b3afb94b115b339f7eb4b8e280cb9847332096b60e2dff6187614cc2e525fe65\"}]}}\n\nNative text blocks of this page (id | text):\np0007-b0001 | (running) MOTION IN A PLANE 33\np0007-b0002 | So far we have considered a vector lying in\np0007-b0004 | an x-y plane. The same procedure can be used\np0007-b0006 | to resolve a general vector A into three\np0007-b0007 | components along x-, y-, and z-axes in three\np0007-b0008 | dimensions. If α , β, and γ are the angles*\np0007-b0010 | between A and the x-, y-, and z-axes, respectively\np0007-b0011 | [Fig. 3.9(d)], we have\np0007-b0035 | (caption) Fig. 3.9 (d) A vector A resolved into components along x-, y-, and z-axes\np0007-b0032 | (label) (d)\np0007-b0038 | Aₓ = Acosα, A_y = Acosβ, A_z = Acosγ (3.16a)\np0007-b0040 | (table) In general, we have | R_z = A_z + B_z | (3.22)\np0007-b0042 | (table) A=Aₓˆi+A_y ˆj+A_z kˆ | (3.16b)\np0007-b0045 | The magnitude of vector A is\np0007-b0046 | A = √(Aₓ² + A_y² + A_z 2)\np0007-b0046.2 | (3.16c)\np0007-b0049 | A position vector r can be expressed as\np0007-b0051 | (table) ɵ ɵ | ɵ\np0007-b0052 | (table) r= x i+y j+z k | (3.17) | ɵ | ɵ | ɵ\np0007-b0054 | where x, y, and z are the components of r along\np0007-b0056 | (table) x-, y-, z-axes, respectively. | c=cₓ i+c_y j+c_z k | (3.23a)\np0007-b0058 | 3.6 VECTOR ADDITION – ANALYTICAL\np0007-b0059 | METHOD\np0007-b0061 | Although the graphical method of adding vectors\np0007-b0063 | helps us in visualising the vectors and the\np0007-b0065 | resultant vector, it is sometimes tedious and has\np0007-b0066 | limited accuracy. It is much easier to add vectors\np0007-b0068 | by combining their respective components.\np0007-b0070 | Consider two vectors A and B in x-y plane with\np0007-b0072 | components Aₓ, A_y and Bₓ, B_y :\np0007-b0074 | (table) ɵ | ɵ\np0007-b0075 | (table) A = Aₓ i+A_y j | (3.18)\np0007-b0002.2 | ɵ\np0007-b0002.3 | ɵ\np0007-b0003 | B= Bₓ i+B_y j\np0007-b0005 | Let R be their sum. We have\np0007-b0007.2 | R = A + B\np0007-b0008.2 | (\np0007-b0008.3 | ɵ\np0007-b0008.4 | ɵ ) (\np0007-b0008.5 | ɵ\np0007-b0008.6 | ɵ )\np0007-b0009 | = Aₓ i+A_y j + Bₓ i+B_y j\np0007-b0009.2 | (3.19a)\np0007-b0011.2 | Since vectors obey the commutative and\np0007-b0012 | associative laws, we can arrange and regroup\np0007-b0013 | the vectors in Eq. (3.19a) as convenient to us :\np0007-b0014 | (table) ( | )ɵ ( | ) ɵ\np0007-b0015 | (table) R = Aₓ +Bₓ i+ A_y +B_y j | (3.19b)\np0007-b0017 | (table) ɵ | ɵ\np0007-b0018 | (table) SinceR = Rₓ i+R_y j | (3.20)\np0007-b0020 | we have, Rₓ = Aₓ + Bₓ , R_y = A_y + B_y\np0007-b0020.2 | (3.21)\np0007-b0022 | Thus, each component of the resultant\np0007-b0023 | vector R is the sum of the corresponding\np0007-b0024 | components of A and B.\np0007-b0025 | In three dimensions, we have\np0007-b0026 | ɵ\np0007-b0026.2 | ɵ\np0007-b0026.3 | ɵ\np0007-b0027 | A = Aₓ i+A_y j+ A_z k\np0007-b0029 | ɵ\np0007-b0029.2 | ɵ\np0007-b0029.3 | ɵ\np0007-b0030 | B= Bₓ i+B_y j+B_z k\np0007-b0033 | ɵ\np0007-b0033.2 | ɵ\np0007-b0033.3 | ɵ\np0007-b0034 | R = A+B= Rₓ i+R_y j+R_z k\np0007-b0036.2 | with Rₓ = Aₓ + Bₓ\np0007-b0038.2 | R_y = A_y +B_y\np0007-b0043 | This method can be extended to addition and\np0007-b0045.2 | subtraction of any number of vectors. For\np0007-b0046.3 | example, if vectors a, b and c are given as\np0007-b0048 | ɵ\np0007-b0048.2 | ɵ\np0007-b0048.3 | ɵ\np0007-b0049.2 | a =aₓ i+a_y j+a_z k\np0007-b0053 | b =bₓ i+b_y j+b_z k\np0007-b0055 | (table) ɵ | ɵ | ɵ\np0007-b0058.2 | then, a vector T = a + b – c has components :\np0007-b0059.2 | (table) Tₓ =aₓ +bₓ −cₓ\np0007-b0061.2 | (table) T_y =a_y +b_y −c_y\np0007-b0061.3 | (table) (3.23b)\np0007-b0064 | (table) T_z = a_z +b_z −c_z .\np0007-b0067 | ⊳ Example 3.2 Find the magnitude and\np0007-b0069 | direction of the resultant of two vectors A\np0007-b0071 | and B in terms of their magnitudes and\np0007-b0073 | (table) angle θ between them.\np0007-b0077 | * Note that angles α, β, and γ are angles in space. They are between pairs of lines, which are not coplanar.\np0007-b0078 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "05039ac8d2fb595d08a420dd7525efe890a68510b3f7884ba46081f043e3f3a4",
+    "base64_chars": 593304
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798811308.9688425,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "ee7561de95976e2594d816fdf3ca15e0d59d4ba545c5b2ba3f497e8c8ee74fe1",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19473,
+    "output_tokens": 15964,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page extends rectangular resolution to three dimensions and develops analytical vector addition and subtraction from components.",
+    "key_questions": [
+     "How do angles with the three axes determine signed components?",
+     "Why do corresponding components add independently?",
+     "How are magnitude, position vector and multi-vector subtraction expressed using components?"
+    ],
+    "decisions": [
+     {
+      "decision": "Read the apparent native-text tables as equations, not tables.",
+      "reason": "The image shows displayed formulae; extraction has mixed the two columns."
+     },
+     {
+      "decision": "Separate the diagram and its labels from the component formulae.",
+      "reason": "Students must connect spatial projections to algebra without treating the perspective drawing as a flat triangle."
+     },
+     {
+      "decision": "Include a standard solution method for Example 3.2 as outside explanation.",
+      "reason": "The question is printed here, but its worked solution is not."
+     }
+    ],
+    "uncertain": [
+     "Native blocks p0007-b0040 and p0007-b0056 each combine material from different columns; both locations are explicitly represented.",
+     "The footnote's non-coplanarity wording refers to the spatial configuration collectively; each individual pair of intersecting lines is coplanar."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page extends rectangular resolution to three dimensions and develops analytical vector addition and subtraction from components.",
+     "key_questions": [
+      "How do angles with the three axes determine signed components?",
+      "Why do corresponding components add independently?",
+      "How are magnitude, position vector and multi-vector subtraction expressed using components?"
+     ],
+     "decisions": [
+      {
+       "decision": "Read the apparent native-text tables as equations, not tables.",
+       "reason": "The image shows displayed formulae; extraction has mixed the two columns."
+      },
+      {
+       "decision": "Separate the diagram and its labels from the component formulae.",
+       "reason": "Students must connect spatial projections to algebra without treating the perspective drawing as a flat triangle."
+      },
+      {
+       "decision": "Include a standard solution method for Example 3.2 as outside explanation.",
+       "reason": "The question is printed here, but its worked solution is not."
+      }
+     ],
+     "uncertain": [
+      "Native blocks p0007-b0040 and p0007-b0056 each combine material from different columns; both locations are explicitly represented.",
+      "The footnote's non-coplanarity wording refers to the spatial configuration collectively; each individual pair of intersecting lines is coplanar."
+     ]
+    },
+    "page_summary": "A vector in space has three rectangular components, a unit-vector expansion and a magnitude given by the three-dimensional Pythagorean relation. Vector addition and subtraction reduce to signed addition and subtraction of corresponding components. Example 3.2 asks for the magnitude and direction of a two-vector resultant.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0002",
+       "p0007-b0004",
+       "p0007-b0006",
+       "p0007-b0007",
+       "p0007-b0008",
+       "p0007-b0010",
+       "p0007-b0011"
+      ],
+      "where_on_page": "upper left",
+      "content": "So far we have considered a vector lying in an x-y plane. The same procedure can be used to resolve a general vector A into three components along x-, y-, and z-axes in three dimensions. If α, β, and γ are the angles* between A and the x-, y-, and z-axes, respectively [Fig. 3.9(d)], we have",
+      "content_type": "structure",
+      "type_note": "This introduces three spatial components and their axis angles, rather than a causal claim or the figure itself.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What new need arises when a vector is not confined to the x-y plane?",
+        "answer": "The vector must be resolved along three axes rather than two.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the three components directed?",
+        "answer": "Along the x-, y- and z-axes; α, β and γ refer to the angles of A with these axes respectively.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this extend the earlier planar picture?",
+        "answer": "Recall two perpendicular components in a plane, then add a third perpendicular direction to represent the part outside that plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Resolution into two perpendicular components",
+       "Three mutually perpendicular coordinate axes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not exchange the axis-angle pairings.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "components",
+         "plain_meaning": "अलग-अलग axes की दिशा में vector के हिस्से",
+         "everyday_image": "कमरे में दाएँ, ऊपर और आगे जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A planar description cannot represent an arbitrary spatial direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "Resolve the vector along x, y and z.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A displacement toward an upper corner of a room.",
+       "consequence": "Three axis angles lead to three projection formulae.",
+       "visual_verb": "Resolve a spatial arrow into three perpendicular arrows.",
+       "level_extra": "Distinguish a component scalar from its directed component vector.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "left, Fig. 3.9(d)",
+      "content": "Three axes meet at a common origin: x points right, y upward, and z obliquely down-left. A blue vector A runs from the origin to the opposite corner of a dotted rectangular parallelepiped. Blue arrows along the axes show its rectangular components. Dotted edges connect component endpoints to the vector tip. Angles α, β and γ are drawn between A and the respective axes. Dimension arrows repeat Aₓ along the lower edge, A_y along the right vertical edge, and A_z along the right oblique edge.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the dotted box make visible?",
+        "answer": "It connects the three axial components to the single diagonal vector A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrows represent the vector and its components?",
+        "answer": "The interior diagonal is A; the axial blue arrows and repeated dimension marks represent Aₓ, A_y and A_z.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the perspective sketch be interpreted?",
+        "answer": "The three axes are perpendicular in space even though their drawn angles on paper are not all right angles. Dotted lines are construction lines, not additional vectors to add.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rectangular components",
+       "Perspective representation of a box"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Identify true spatial angles rather than measuring angles in the sketch.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "resolved",
+         "plain_meaning": "एक arrow को axes वाले हिस्सों में दिखाना",
+         "everyday_image": "डिब्बे के कोने तक जाने में लंबाई, चौड़ाई और ऊँचाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A spatial arrow is difficult to read directly from a flat page.",
+         "basis": "standard"
+        },
+        {
+         "step": "Complete a box whose edges follow the component directions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Read the diagonal as the combined vector.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The diagonal of a rectangular room.",
+       "consequence": "The figure supports projection and magnitude relations.",
+       "visual_verb": "Build the box edge by edge, then draw its diagonal.",
+       "level_extra": "Repeated component labels denote equal lengths at different positions, not extra components.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, right axis",
+      "content": "x: positive x-axis pointing right from the origin.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does x label?",
+        "answer": "The rightward coordinate axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component belongs to this axis?",
+        "answer": "Aₓ is the component along x.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its positive sense recognised?",
+        "answer": "The axis arrowhead gives its positive direction.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate axes"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Fix axis directions before assigning signs.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "x-axis",
+         "plain_meaning": "x वाला रास्ता",
+         "everyday_image": "फर्श पर दाईं ओर खींची रेखा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Rightward axis in the figure.",
+       "consequence": "Provides the reference for α and Aₓ.",
+       "visual_verb": "Highlight the rightward axis.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, upper axis",
+      "content": "y: positive y-axis pointing upward.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does y identify?",
+        "answer": "The upward coordinate axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component follows y?",
+        "answer": "A_y lies along this axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this direction distinguished from A?",
+        "answer": "It follows a coordinate axis, whereas A points toward the opposite box corner.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate axes"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "β is measured from y.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "y-axis",
+         "plain_meaning": "y की दिशा वाली रेखा",
+         "everyday_image": "कमरे की ऊँचाई की दिशा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Vertical axis in the diagram.",
+       "consequence": "Defines the y projection.",
+       "visual_verb": "Highlight upward.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, lower-left axis",
+      "content": "z: positive z-axis drawn obliquely down-left.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does z identify?",
+        "answer": "The third coordinate axis, drawn down-left in perspective.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component follows it?",
+        "answer": "A_z is directed along z.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the oblique drawing not mean z is physically nonperpendicular?",
+        "answer": "A flat perspective view represents three mutually perpendicular spatial directions using oblique lines.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Three-dimensional coordinates"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not infer physical angles from perspective slopes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "z-axis",
+         "plain_meaning": "तीसरी, गहराई वाली दिशा",
+         "everyday_image": "कमरे में आगे जाने की दिशा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Oblique axis in the box sketch.",
+       "consequence": "Supplies the third component.",
+       "visual_verb": "Extend the depth axis.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, diagonal",
+      "content": "A: the blue vector from the common origin to the opposite box corner.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is A in the drawing?",
+        "answer": "The single spatial vector being resolved.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which line represents it?",
+        "answer": "The blue interior diagonal ending at the upper-right interior corner.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is it related to the component arrows?",
+        "answer": "Their directed vector sum reproduces its displacement from origin to tip.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector arrow notation"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A bold vector and its scalar magnitude are different objects.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "A",
+         "plain_meaning": "पूरा vector",
+         "everyday_image": "शुरुआत से मंजिल तक सीधा arrow"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Box diagonal.",
+       "consequence": "This is the whole reconstructed from components.",
+       "visual_verb": "Trace origin to tip.",
+       "level_extra": "Its units depend on the physical quantity represented.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, horizontal arrow and lower dimension",
+      "content": "Aₓ: x-component, labelled on the rightward blue axial arrow and repeated on the lower horizontal dimension arrow.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Aₓ denote?",
+        "answer": "The x-component of A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two marks carry this label?",
+        "answer": "The x-axis blue arrow and the lower horizontal dimension.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is it labelled twice?",
+        "answer": "Parallel edges of the construction box have equal lengths; the second label makes that dimension easier to see.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Projection onto an axis"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The repeated mark is not another vector to add.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Aₓ",
+         "plain_meaning": "A का x-दिशा वाला हिस्सा",
+         "everyday_image": "कुल सफर का दाईं ओर वाला हिस्सा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Horizontal box edges.",
+       "consequence": "Links to A cos α.",
+       "visual_verb": "Project horizontally.",
+       "level_extra": "Units match A.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, vertical component and right dimension",
+      "content": "A_y: y-component, labelled beside the blue upward arrow and repeated beside the right vertical dimension arrow.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A_y denote?",
+        "answer": "The component of A along y.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which marks show this component?",
+        "answer": "The upward blue axial arrow and the vertical dimension on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should a displaced dimension arrow be interpreted?",
+        "answer": "It indicates the same vertical extent without changing the component's value.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rectangular projections"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use β for this component.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "A_y",
+         "plain_meaning": "A का y-दिशा वाला हिस्सा",
+         "everyday_image": "सीढ़ी चढ़ने में मिली ऊँचाई"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Vertical box edges.",
+       "consequence": "Links to A cos β.",
+       "visual_verb": "Project vertically.",
+       "level_extra": "Units match A.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, oblique component and right oblique dimension",
+      "content": "A_z: z-component, labelled near the down-left blue arrow and repeated on the lower-right oblique dimension.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A_z identify?",
+        "answer": "The component along the z-axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which construction edges represent it?",
+        "answer": "The oblique depth edges parallel to z.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this component complete the spatial description?",
+        "answer": "It accounts for the part not contained in the x-y plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Three perpendicular components"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A_z is not the diagonal of the x-y face.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "A_z",
+         "plain_meaning": "A का z-दिशा वाला हिस्सा",
+         "everyday_image": "डिब्बे की गहराई"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Depth edges of the box.",
+       "consequence": "Links to A cos γ.",
+       "visual_verb": "Project along depth.",
+       "level_extra": "Units match A.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, origin, angle toward x",
+      "content": "α: angle between A and the positive x-axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does α measure?",
+        "answer": "The angle between A and x.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which projection uses α?",
+        "answer": "Aₓ = A cos α.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does it use cosine?",
+        "answer": "The axial projection is the adjacent side relative to the vector's angle with that axis.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cosine in a right triangle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Angle with an axis, not with a plane.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "α",
+         "plain_meaning": "A और x-axis के बीच का angle",
+         "everyday_image": "फर्श की एक तय रेखा से arrow का झुकाव"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Angle arc beside x.",
+       "consequence": "Determines x projection.",
+       "visual_verb": "Sweep from x to A.",
+       "level_extra": "Dimensionless angle, expressible in radians or degrees.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, origin, angle toward y",
+      "content": "β: angle between A and the positive y-axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does β measure?",
+        "answer": "The angle between A and y.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component uses β?",
+        "answer": "A_y = A cos β.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the choice of reference axis affect the formula?",
+        "answer": "Using the angle with y makes the y projection the cosine projection, not a sine projection.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Axial projection"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not automatically write A sin β.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "β",
+         "plain_meaning": "A का y-axis से angle",
+         "everyday_image": "सीधी ऊपर वाली रेखा से झुकाव"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Angle arc near y.",
+       "consequence": "Determines y projection.",
+       "visual_verb": "Sweep from y to A.",
+       "level_extra": "Dimensionless; radians or degrees may be used.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i2",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "diagram, origin, angle toward z",
+      "content": "γ: angle between A and the positive z-axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does γ measure?",
+        "answer": "The angle between A and z.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which projection uses γ?",
+        "answer": "A_z = A cos γ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is γ not obtained by subtracting α and β from a straight angle?",
+        "answer": "The three angles are spatial axis angles, not adjacent angles in one plane.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Spatial angles"
+      ],
+      "exam_importance": "high",
+      "exam_note": "No planar angle-sum shortcut applies.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "γ",
+         "plain_meaning": "A का z-axis से angle",
+         "everyday_image": "गहराई की रेखा से arrow का झुकाव"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Arc toward z.",
+       "consequence": "Determines z projection.",
+       "visual_verb": "Sweep in the A-z plane.",
+       "level_extra": "Dimensionless; radians or degrees.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "caption",
+      "parent_item_id": "i2",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0035",
+       "p0007-b0032"
+      ],
+      "where_on_page": "below diagram",
+      "content": "(d). Fig. 3.9(d) A vector A resolved into components along x-, y-, and z-axes.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Caption identifies the figure.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i14",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0038"
+      ],
+      "where_on_page": "left below figure",
+      "content": "Aₓ = A cos α, A_y = A cos β, A_z = A cos γ  (3.16a)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the symbols and units mean?",
+        "answer": "A is the magnitude of vector A; Aₓ, A_y and A_z are its signed axial components and have the same physical units as A. α, β and γ are the respective axis angles; cosine ratios are dimensionless.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed relation associates each component with its angle?",
+        "answer": "Equation (3.16a) pairs x with α, y with β and z with γ.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do all three formulae use cosine?",
+        "answer": "Each angle is measured from the axis whose projection is sought, so the axial part equals the vector magnitude times the cosine of that angle.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "consequence",
+        "question": "What happens for an obtuse axis angle?",
+        "answer": "Its cosine is negative, giving a negative component along that positive axis; the vector magnitude remains nonnegative.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cosine",
+       "Signed components",
+       "Magnitude of a vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "NEET/JEE trap: angle with an axis versus angle with a plane; preserve component signs.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "projection",
+         "plain_meaning": "किसी axis पर vector की दिशा वाला हिस्सा",
+         "everyday_image": "दीवार पर टेढ़ी छड़ी की छाया"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need the amount of a vector along a chosen axis.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use the right triangle containing the vector and its axial projection.",
+         "basis": "standard"
+        },
+        {
+         "step": "Adjacent side divided by hypotenuse is cosine.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The three projections in Fig. 3.9(d).",
+       "consequence": "Axis angles determine signed components.",
+       "visual_verb": "Drop a perpendicular to each axis.",
+       "level_extra": "For nonzero A, squaring and adding yields cos²α + cos²β + cos²γ = 1; the angles are not independent.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0040",
+       "p0007-b0042"
+      ],
+      "where_on_page": "left, equation (3.16b); part of b0040 belongs to right equation (3.22)",
+      "content": "In general, we have A = Aₓ î + A_y ĵ + A_z k̂  (3.16b). The other-column fragment in b0040 is R_z = A_z + B_z (3.22), represented with the three-dimensional sum below.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What distinguishes Aₓ from Aₓ î?",
+        "answer": "Aₓ is a signed scalar; Aₓ î is a vector in the x direction. î, ĵ and k̂ are dimensionless unit vectors along positive x, y and z, so component vectors have A's units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where is the reconstruction stated?",
+        "answer": "Equation (3.16b) expresses A as the sum of its three component vectors.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the unit vectors reconstruct direction?",
+        "answer": "Each scalar fixes how much to move along its named axis; adding those directed contributions reaches A's tip.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Unit vectors",
+       "Scalar multiplication of a vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Adding scalar components alone does not give the vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "unit vectors",
+         "plain_meaning": "दिशा दिखाने वाले, magnitude 1 के vectors",
+         "everyday_image": "तीन दिशाओं में लगे एक-एक कदम के निशान"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Component numbers alone omit direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "Attach the appropriate unit vector to each component.",
+         "basis": "standard"
+        },
+        {
+         "step": "Add the directed parts to recover A.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A displacement in a room.",
+       "consequence": "Provides the algebraic form used for addition.",
+       "visual_verb": "Attach direction arrows to component numbers.",
+       "level_extra": "Unit-vector hats are essential; the extracted text loses them.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0045",
+       "p0007-b0046",
+       "p0007-b0046.2"
+      ],
+      "where_on_page": "left middle",
+      "content": "The magnitude of vector A is A = √(Aₓ² + A_y² + A_z²)  (3.16c)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What quantity does this equation calculate?",
+        "answer": "It calculates the nonnegative magnitude A from the three rectangular components.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which equation gives the magnitude?",
+        "answer": "Equation (3.16c) gives the square root of the sum of the three component squares.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the magnitude involve squares rather than an ordinary sum?",
+        "answer": "Perpendicular components combine through Pythagoras: first combine two into a planar diagonal, then combine that diagonal with the perpendicular third component.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How do signs and units behave?",
+        "answer": "Squaring removes component signs; each squared term has units of A squared, and the square root restores A's units. This formula requires mutually perpendicular components.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Pythagorean theorem",
+       "Perpendicular vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not add component magnitudes directly or apply this formula to nonorthogonal components.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "magnitude",
+         "plain_meaning": "vector कितना बड़ा है, दिशा छोड़कर",
+         "everyday_image": "सीधे arrow की लंबाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Components describe separate directions but we need one total length.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use Pythagoras twice on perpendicular directions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Take the positive square root.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The diagonal of the component box.",
+       "consequence": "Component arithmetic can produce both a vector and its magnitude.",
+       "visual_verb": "Build two successive right triangles.",
+       "level_extra": "Reversing a component sign can change direction without changing magnitude.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0049",
+       "p0007-b0051",
+       "p0007-b0052",
+       "p0007-b0054",
+       "p0007-b0056"
+      ],
+      "where_on_page": "left above section 3.6; b0056 also contains right-column c equation",
+      "content": "A position vector r can be expressed as r = x î + y ĵ + z k̂ (3.17), where x, y, and z are the components of r along x-, y-, z-axes, respectively. The c = cₓ î + c_y ĵ + c_z k̂ (3.23a) fragment in b0056 belongs to the right-column multi-vector example.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do x, y and z mean here?",
+        "answer": "They are the components of position vector r along the respective axes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where is this position-vector representation given?",
+        "answer": "Equation (3.17) writes r as x î + y ĵ + z k̂.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a point become a position vector?",
+        "answer": "Choose an origin and draw an arrow from it to the point. Its signed coordinates multiply the corresponding dimensionless unit vectors; x, y, z and r have length units, normally metres in SI.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinates of a point",
+       "Origin",
+       "Unit vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Position depends on the chosen origin; x, y and z here are lengths, not unit vectors.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "position vector",
+         "plain_meaning": "origin से किसी जगह तक का arrow",
+         "everyday_image": "कमरे के तय कोने से मेज तक का रास्ता"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A location needs a reference origin.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use its three coordinates as directed axial contributions.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A point inside a room measured from one corner.",
+       "consequence": "Positions can be handled by component algebra.",
+       "visual_verb": "Locate a point and draw its origin arrow.",
+       "level_extra": "Distinguish position vector from displacement between two positions.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0058",
+       "p0007-b0059"
+      ],
+      "where_on_page": "lower left",
+      "content": "3.6 VECTOR ADDITION – ANALYTICAL METHOD",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i19",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0061",
+       "p0007-b0063",
+       "p0007-b0065",
+       "p0007-b0066",
+       "p0007-b0068"
+      ],
+      "where_on_page": "lower left below heading",
+      "content": "Although the graphical method of adding vectors helps us in visualising the vectors and the resultant vector, it is sometimes tedious and has limited accuracy. It is much easier to add vectors by combining their respective components.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What does each method offer?",
+        "answer": "The graphical method visualises vectors and their resultant; the analytical method combines corresponding components more easily.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What limitation motivates the analytical method?",
+        "answer": "Drawing-based addition can be tedious and has limited accuracy.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can component arithmetic improve accuracy?",
+        "answer": "It avoids estimating lengths and directions from a scale drawing; numerical accuracy is then determined by the input values and calculation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Graphical vector addition",
+       "Resultant vector",
+       "Rectangular components"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use diagrams for understanding and components for reliable calculation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "analytical method",
+         "plain_meaning": "drawing नापने के बजाय components से हिसाब करना",
+         "everyday_image": "स्केच में दूरी नापने के बजाय दिए हुए माप जोड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Graphical addition can be tedious and inaccurate.",
+         "basis": "book"
+        },
+        {
+         "step": "Combine corresponding components instead.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Adding two displacement arrows without measuring a drawing.",
+       "consequence": "Motivates the algebra immediately following.",
+       "visual_verb": "Replace ruler measurements with component sums.",
+       "level_extra": "Analytical does not mean adding vector magnitudes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0070",
+       "p0007-b0072",
+       "p0007-b0074",
+       "p0007-b0075",
+       "p0007-b0002.2",
+       "p0007-b0002.3",
+       "p0007-b0003"
+      ],
+      "where_on_page": "bottom left continuing at top right",
+      "content": "Consider two vectors A and B in x-y plane with components Aₓ, A_y and Bₓ, B_y: A = Aₓ î + A_y ĵ (3.18); B = Bₓ î + B_y ĵ.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the starting data for analytical addition?",
+        "answer": "Both vectors are expressed in the same x-y axes through their corresponding components.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How is the planar restriction represented?",
+        "answer": "The displayed expansions contain î and ĵ terms, with no k̂ term.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must both use the same axes?",
+        "answer": "Coefficients can be combined as corresponding components only when their basis directions agree. Components retain the physical units of their vectors; addition requires like physical quantities.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Unit-vector expansion",
+       "Common coordinate system"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Resolve both vectors relative to the same axes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "corresponding components",
+         "plain_meaning": "एक ही axis वाले हिस्से",
+         "everyday_image": "दो सफरों के दाईं ओर वाले कदम अलग से जोड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Two differently directed vectors cannot be added as ordinary magnitudes.",
+         "basis": "standard"
+        },
+        {
+         "step": "Write both using common axial directions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Two planar displacement vectors.",
+       "consequence": "Sets up R = A + B.",
+       "visual_verb": "Align both component sets to common axes.",
+       "level_extra": "Subscripts identify direction, not vector magnitude.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0005",
+       "p0007-b0007.2",
+       "p0007-b0008.2",
+       "p0007-b0008.3",
+       "p0007-b0008.4",
+       "p0007-b0008.5",
+       "p0007-b0008.6",
+       "p0007-b0009",
+       "p0007-b0009.2",
+       "p0007-b0011.2",
+       "p0007-b0012",
+       "p0007-b0013",
+       "p0007-b0014",
+       "p0007-b0015"
+      ],
+      "where_on_page": "upper right",
+      "content": "Let R be their sum. We have R = A + B = (Aₓ î + A_y ĵ) + (Bₓ î + B_y ĵ) (3.19a). Since vectors obey the commutative and associative laws, we can arrange and regroup the vectors in Eq. (3.19a) as convenient to us: R = (Aₓ + Bₓ) î + (A_y + B_y) ĵ (3.19b).",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is R?",
+        "answer": "R is the vector sum A + B, expressed using their components.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What justifies the printed regrouping?",
+        "answer": "The page explicitly invokes the commutative and associative laws of vector addition.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the regrouping work?",
+        "answer": "Reorder terms to put the two î terms together and the two ĵ terms together; factor each shared unit vector. The scalar coefficients and R retain the input vectors' units.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why are an x term and a y term not combined into one coefficient?",
+        "answer": "They multiply different direction vectors, so a single scalar sum would discard directional information.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Commutativity and associativity of vector addition",
+       "Distributive multiplication",
+       "Unit vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Understand the derivation rather than memorising an unlabelled sum.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "regroup",
+         "plain_meaning": "एक दिशा वाले terms को साथ रखना",
+         "everyday_image": "रुपयों और सिक्कों को अलग ढेरों में रखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The original sum contains four directed terms.",
+         "basis": "book"
+        },
+        {
+         "step": "Commutativity and associativity allow rearrangement and regrouping.",
+         "basis": "book"
+        },
+        {
+         "step": "Common direction vectors can be factored.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The transition from (3.19a) to (3.19b).",
+       "consequence": "Makes the resultant's components directly readable.",
+       "visual_verb": "Colour-code and collect like-direction terms.",
+       "level_extra": "Commutative changes order; associative changes grouping.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0017",
+       "p0007-b0018",
+       "p0007-b0020",
+       "p0007-b0020.2"
+      ],
+      "where_on_page": "right upper middle",
+      "content": "Since R = Rₓ î + R_y ĵ (3.20), we have, Rₓ = Aₓ + Bₓ, R_y = A_y + B_y (3.21).",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the two resultant components?",
+        "answer": "Rₓ is Aₓ + Bₓ and R_y is A_y + B_y.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which equations identify them?",
+        "answer": "Equation (3.20) names the coefficients of î and ĵ; comparison with (3.19b) gives (3.21).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why may coefficients be equated separately?",
+        "answer": "The perpendicular basis directions are independent: an x contribution cannot substitute for a y contribution. Each coefficient has the same units as the original vectors.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Independent perpendicular directions",
+       "Comparing unit-vector coefficients"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Add signed components, not their absolute values.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Rₓ, R_y",
+         "plain_meaning": "resultant के x और y वाले हिस्से",
+         "everyday_image": "दो यात्राओं के बाद कुल दाएँ और कुल ऊपर पहुँचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The regrouped expression must be read as a resultant vector.",
+         "basis": "standard"
+        },
+        {
+         "step": "Compare coefficients of each unit vector.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Adding planar displacements.",
+       "consequence": "Turns vector addition into two scalar sums.",
+       "visual_verb": "Match coefficients by colour.",
+       "level_extra": "If a component sum is zero, there is no resultant contribution on that axis.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0022",
+       "p0007-b0023",
+       "p0007-b0024"
+      ],
+      "where_on_page": "right middle",
+      "content": "Thus, each component of the resultant vector R is the sum of the corresponding components of A and B.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does each resultant component depend on corresponding components?",
+        "answer": "Regrouping the vector sum collects the terms belonging to each direction separately.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should opposite-directed components be handled?",
+        "answer": "Choose positive axes and use negative values for opposite-directed components, so cancellation occurs automatically in the scalar sum.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Signed numbers",
+       "Resultant components"
+      ],
+      "exam_importance": "high",
+      "exam_note": "This is the operational rule for analytical addition.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "resultant",
+         "plain_meaning": "कई vectors का मिला हुआ एक vector",
+         "everyday_image": "कई कदमों के बाद शुरुआत से आखिरी जगह तक arrow"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need the net effect in each direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "Add the signed contributions on that same axis.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Rightward and leftward displacements cancelling.",
+       "consequence": "The rule extends to three dimensions and many vectors.",
+       "visual_verb": "Combine and cancel axial arrows.",
+       "level_extra": "Zero x component does not necessarily mean zero resultant.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0025",
+       "p0007-b0026",
+       "p0007-b0026.2",
+       "p0007-b0026.3",
+       "p0007-b0027",
+       "p0007-b0029",
+       "p0007-b0029.2",
+       "p0007-b0029.3",
+       "p0007-b0030",
+       "p0007-b0033",
+       "p0007-b0033.2",
+       "p0007-b0033.3",
+       "p0007-b0034",
+       "p0007-b0036.2",
+       "p0007-b0038.2",
+       "p0007-b0040"
+      ],
+      "where_on_page": "right middle, equations through (3.22)",
+      "content": "In three dimensions, we have A = Aₓ î + A_y ĵ + A_z k̂; B = Bₓ î + B_y ĵ + B_z k̂; R = A + B = Rₓ î + R_y ĵ + R_z k̂, with Rₓ = Aₓ + Bₓ, R_y = A_y + B_y, R_z = A_z + B_z (3.22).",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What changes in three-dimensional addition?",
+        "answer": "A third component sum, R_z = A_z + B_z, accompanies the x and y sums.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where is the three-dimensional rule stated?",
+        "answer": "The three unit-vector expansions and equation (3.22) explicitly list all three corresponding component sums.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can magnitude and direction be recovered after these sums?",
+        "answer": "Use |R| = √(Rₓ² + R_y² + R_z²). For nonzero R, divide each component by |R| to obtain the cosines of its axis angles. Components carry the original quantity's units; unit vectors and angle cosines are dimensionless.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Planar component addition",
+       "Three-dimensional magnitude",
+       "Direction cosines"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Include z rather than applying a planar formula blindly.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "R_z",
+         "plain_meaning": "मिले हुए vector का z वाला हिस्सा",
+         "everyday_image": "कुल आगे-पीछे का बदलाव"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Spatial vectors can have a nonzero third component.",
+         "basis": "standard"
+        },
+        {
+         "step": "Apply the same corresponding-component rule to z.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Combining spatial displacements.",
+       "consequence": "The planar method generalises without a new addition law.",
+       "visual_verb": "Add a third component column.",
+       "level_extra": "For R = 0, direction angles are undefined.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0043",
+       "p0007-b0045.2",
+       "p0007-b0046.3",
+       "p0007-b0048",
+       "p0007-b0048.2",
+       "p0007-b0048.3",
+       "p0007-b0049.2",
+       "p0007-b0053",
+       "p0007-b0055",
+       "p0007-b0056",
+       "p0007-b0058.2",
+       "p0007-b0059.2",
+       "p0007-b0061.2",
+       "p0007-b0061.3",
+       "p0007-b0064"
+      ],
+      "where_on_page": "right lower middle, equations (3.23a,b)",
+      "content": "This method can be extended to addition and subtraction of any number of vectors. For example, if vectors a, b and c are given as a = aₓ î + a_y ĵ + a_z k̂; b = bₓ î + b_y ĵ + b_z k̂; c = cₓ î + c_y ĵ + c_z k̂ (3.23a), then, a vector T = a + b − c has components: Tₓ = aₓ + bₓ − cₓ; T_y = a_y + b_y − c_y; T_z = a_z + b_z − c_z. (3.23b)",
+      "content_type": "facts_numbers",
+      "type_note": "The conditional wording introduces an algebraic example, not a causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does subtracting c do to each component?",
+        "answer": "The x, y and z components of c are subtracted from the corresponding component sums of a and b.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed relations establish the extension?",
+        "answer": "Equation (3.23a) specifies the three vectors; (3.23b) gives the three components of T = a + b − c.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the minus sign apply to every component?",
+        "answer": "Subtracting c means adding −c; reversing a vector reverses each directed component, so all three coefficients change sign.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How should an already negative component be subtracted?",
+        "answer": "Retain parentheses: subtracting a negative coefficient adds its positive value. All coefficients and T must have compatible physical units; the unit vectors remain dimensionless.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Negative of a vector",
+       "Signed arithmetic",
+       "Component addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A common error is reversing only one component or losing the double negative.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "subtraction",
+         "plain_meaning": "दूसरे vector को उलटकर जोड़ना",
+         "everyday_image": "आगे लिए कदमों को पीछे लेकर रद्द करना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A net combination can contain both added and subtracted vectors.",
+         "basis": "book"
+        },
+        {
+         "step": "Replace each subtracted vector by its opposite.",
+         "basis": "standard"
+        },
+        {
+         "step": "Combine signed coefficients axis by axis.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The printed combination T = a + b − c.",
+       "consequence": "The same method handles arbitrarily many vectors.",
+       "visual_verb": "Reverse c, then collect three component columns.",
+       "level_extra": "Keep parentheses around negative input components before simplifying.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0067",
+       "p0007-b0069",
+       "p0007-b0071",
+       "p0007-b0073"
+      ],
+      "where_on_page": "bottom-right blue box",
+      "content": "Example 3.2 Find the magnitude and direction of the resultant of two vectors A and B in terms of their magnitudes and angle θ between them.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What information is supplied and what is required?",
+        "answer": "The magnitudes of A and B and their included angle θ are supplied; the resultant's magnitude and direction are required.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can analytical addition solve it?",
+        "answer": "Choose x along A and place B at angle θ in their plane. Then Rₓ = A + B cos θ and R_y = B sin θ. Hence |R| = √(A² + B² + 2AB cos θ). A, B and |R| have matching units; θ is an angle.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How is the direction specified without a quadrant error?",
+        "answer": "Measure φ from A toward the side containing B and use the signs of Rₓ and R_y, equivalently φ = atan2(B sin θ, A + B cos θ). The tangent ratio alone, tan φ = B sin θ/(A + B cos θ), needs quadrant checking. If R is zero, its direction is undefined.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Component addition",
+       "Planar magnitude",
+       "Sine and cosine",
+       "Direction of a vector from its components"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core resultant formula; test parallel, perpendicular and opposite vectors as checks.",
+      "tests_item_ids": [
+       "i14",
+       "i16",
+       "i20",
+       "i21",
+       "i22"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i27",
+      "kind": "box_note",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0077"
+      ],
+      "where_on_page": "footnote across page bottom",
+      "content": "* Note that angles α, β, and γ are angles in space. They are between pairs of lines, which are not coplanar.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What caution is the footnote giving?",
+        "answer": "The three angles are angles in space, not a set to be interpreted as a single planar arrangement.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is each angle measured?",
+        "answer": "Between A and the corresponding coordinate axis at their common origin.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the non-coplanarity wording be understood precisely?",
+        "answer": "The complete configuration is not generally coplanar. Each individual pair of intersecting lines does lie in a plane, but the three axis-angle planes are generally different. Therefore α, β and γ are not a planar triangle's angles.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coplanar lines",
+       "Angles between intersecting lines",
+       "Three-dimensional axes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not impose α + β + γ = 180° or assume α and β are complementary for a general spatial vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "coplanar",
+         "plain_meaning": "एक ही सपाट plane में होने वाले",
+         "everyday_image": "एक मेज की सतह पर रखी रेखाएँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The flat sketch can tempt a planar angle-sum interpretation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Each axis angle must instead be viewed in its own plane with A.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use projection relations rather than planar angle sums.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The α, β and γ arcs at the origin of Fig. 3.9(d).",
+       "consequence": "Protects the interpretation of direction angles.",
+       "visual_verb": "Rotate between the three axis-angle planes.",
+       "level_extra": "The printed wording is preserved; clarify its collective spatial meaning.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0007-b0001",
+     "p0007-b0078"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0007-b0040",
+       "p0007-b0042",
+       "p0007-b0051",
+       "p0007-b0052",
+       "p0007-b0056"
+      ],
+      "text_says": "Several equations are labelled as tables; b0040 combines 'In general, we have' with R_z = A_z + B_z, and b0056 combines the position-vector explanation with the c expansion.",
+      "image_shows": "Separate displayed equations in two columns: the left contains (3.16b) and (3.17); the right contains the final line of (3.22) and the c expansion in (3.23a). There are no tables."
+     },
+     {
+      "block_ids": [
+       "p0007-b0046",
+       "p0007-b0002.2",
+       "p0007-b0002.3",
+       "p0007-b0008.3",
+       "p0007-b0008.4",
+       "p0007-b0008.5",
+       "p0007-b0008.6",
+       "p0007-b0026",
+       "p0007-b0026.2",
+       "p0007-b0026.3",
+       "p0007-b0029",
+       "p0007-b0029.2",
+       "p0007-b0029.3",
+       "p0007-b0033",
+       "p0007-b0033.2",
+       "p0007-b0033.3",
+       "p0007-b0048",
+       "p0007-b0048.2",
+       "p0007-b0048.3",
+       "p0007-b0055",
+       "p0007-b0074"
+      ],
+      "text_says": "Unit-vector hats are detached as ɵ fragments and the final squared component is extracted as A_z 2.",
+      "image_shows": "Hats belong to î, ĵ and k̂ within their equations; equation (3.16c) contains A_z² under the square root."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "structure",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "explained",
+      "type_note": "This introduces three spatial components and their axis angles, rather than a causal claim or the figure itself."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'y = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'z = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'r= x'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'A = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'R = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'R = R'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'A = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'a =a'"
+      ],
+      "status": "agree",
+      "type_note": "The conditional wording introduces an algebraic example, not a causal mechanism."
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 10,
+     "code_silent": 5,
+     "explained": 1,
+     "follows_parent": 10,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "f864a72f356ab93c9a730fce220442aef5bc6e799d7bd05f854b29a843f739e1",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 26549,
+    "output_tokens": 1068,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page extends vector resolution to three dimensions and derives analytical addition and subtraction using corresponding components. The reviewed material captures the equations, spatial diagram, footnote and example prompt.",
+      "key_questions": [
+       "How do axis angles determine signed components?",
+       "Why can corresponding components be added independently?",
+       "How are magnitude and direction recovered from components?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the equation groupings and corrected reading order.",
+        "reason": "The image confirms that native extraction mixed columns and incorrectly identified equations as tables."
+       },
+       {
+        "decision": "Accept the supplementary solution to Example 3.2.",
+        "reason": "It is correctly separated as outside explanation and includes quadrant and zero-resultant cautions."
+       },
+       {
+        "decision": "Accept the clarification of the footnote.",
+        "reason": "The printed wording is preserved while the distinction between individual coplanar line pairs and the collective spatial configuration is explained correctly."
+       }
+      ],
+      "uncertain": []
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites precede the component methods."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Spatial representation leads to formulae, derivation and application."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical timeline applies."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The shared component-box construction connects spatial angles, projections and magnitude."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Graphical addition's limitations motivate analytical addition; no historical system sequence applies."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard supplementary explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Explanations include derivations, signs, units, independence of directions and exam traps."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and extraction uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive source content is cut short or lost through grouping."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Meaning, reasoning and consequences accompany the source relations."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth is appropriate for Class 11 and entrance-exam preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible teachable text, formulae, diagram and example are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is boilerplate; the caption's substance is taught in the figure items."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No actual tables appear on the page."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Axes, component arrows, repeated dimensions, angle arcs and dotted construction are described."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, hats, component signs and symbol meanings are correctly represented."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how, not merely formula recall."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and supplementary physics is correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types and explained overrides fit the material."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific mathematical and vector concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and example-to-concept links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Column mixing, false table detection and damaged mathematical extraction are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The problematic printed footnote is retained and clarified separately."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book statements and outside derivations are kept in separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core concepts receive plain meanings, spatial or everyday images, reasoning and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "No economics items apply."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items supply explanatory reasoning; no topic-video durations are present to assess."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811662.5091822
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 353.5,
+ "navin_verdict": null
+}

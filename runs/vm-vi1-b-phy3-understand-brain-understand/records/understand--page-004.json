@@ -1,0 +1,3305 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-004",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "398e149e6900efbd55a60017acf0914e7bf18452db07dc25e69a547661645df9",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-004",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-004",
+   "title": "Page 4 of 22",
+   "pages": [
+    4
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0004-b0006"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0004-b0007"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0004-b0008"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): pattern 'Thus'; ends in a colon: it introduces what follows"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0004-b0010"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'B = B'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0004-b0014"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0004-b0016"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'first'; 'then'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0004-b0019"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'; 'then'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0004-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'C = A'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0004-b0026"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0004-b0034"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'A = 0'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0004-b0043"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'A = 0'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0004-b0044"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0004-b0004.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0004-b0006.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0004-b0019.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'B = A'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0004-b0021"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'R = A'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0004-b0023"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Figure'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0004-b0031.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0004-b0039.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0004-b0042.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0004-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0004-b0002",
+    "p0004-b0003",
+    "p0004-b0004",
+    "p0004-b0005",
+    "p0004-b0006",
+    "p0004-b0007",
+    "p0004-b0008",
+    "p0004-b0010",
+    "p0004-b0010.2",
+    "p0004-b0012",
+    "p0004-b0014",
+    "p0004-b0016",
+    "p0004-b0018",
+    "p0004-b0019",
+    "p0004-b0020",
+    "p0004-b0020.2",
+    "p0004-b0022",
+    "p0004-b0024",
+    "p0004-b0026",
+    "p0004-b0028",
+    "p0004-b0029",
+    "p0004-b0030",
+    "p0004-b0031",
+    "p0004-b0032",
+    "p0004-b0034",
+    "p0004-b0034.2",
+    "p0004-b0034.3",
+    "p0004-b0036",
+    "p0004-b0037",
+    "p0004-b0038",
+    "p0004-b0039",
+    "p0004-b0040",
+    "p0004-b0041",
+    "p0004-b0042",
+    "p0004-b0043",
+    "p0004-b0043.2",
+    "p0004-b0044",
+    "p0004-b0002.2",
+    "p0004-b0003.2",
+    "p0004-b0004.2",
+    "p0004-b0005.2",
+    "p0004-b0006.2",
+    "p0004-b0007.2",
+    "p0004-b0008.2",
+    "p0004-b0009",
+    "p0004-b0011",
+    "p0004-b0013",
+    "p0004-b0015",
+    "p0004-b0017",
+    "p0004-b0019.2",
+    "p0004-b0020.3",
+    "p0004-b0021",
+    "p0004-b0022.2",
+    "p0004-b0023",
+    "p0004-b0025",
+    "p0004-b0027",
+    "p0004-b0029.2",
+    "p0004-b0030.2",
+    "p0004-b0031.2",
+    "p0004-b0032.2",
+    "p0004-b0033",
+    "p0004-b0035",
+    "p0004-b0036.2",
+    "p0004-b0037.2",
+    "p0004-b0038.2",
+    "p0004-b0039.2",
+    "p0004-b0040.2",
+    "p0004-b0041.2",
+    "p0004-b0042.2",
+    "p0004-b0043.3"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0004-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0004-b0048",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "MOTION IN A PLANE 31"
+  },
+  "source": {
+   "block_ids": [
+    "p0004-b0001",
+    "p0004-b0002",
+    "p0004-b0003",
+    "p0004-b0004",
+    "p0004-b0005",
+    "p0004-b0006",
+    "p0004-b0007",
+    "p0004-b0008",
+    "p0004-b0010",
+    "p0004-b0010.2",
+    "p0004-b0012",
+    "p0004-b0014",
+    "p0004-b0016",
+    "p0004-b0018",
+    "p0004-b0019",
+    "p0004-b0020",
+    "p0004-b0020.2",
+    "p0004-b0022",
+    "p0004-b0024",
+    "p0004-b0026",
+    "p0004-b0028",
+    "p0004-b0029",
+    "p0004-b0030",
+    "p0004-b0031",
+    "p0004-b0032",
+    "p0004-b0034",
+    "p0004-b0034.2",
+    "p0004-b0034.3",
+    "p0004-b0036",
+    "p0004-b0037",
+    "p0004-b0038",
+    "p0004-b0039",
+    "p0004-b0040",
+    "p0004-b0041",
+    "p0004-b0042",
+    "p0004-b0043",
+    "p0004-b0043.2",
+    "p0004-b0044",
+    "p0004-b0002.2",
+    "p0004-b0003.2",
+    "p0004-b0004.2",
+    "p0004-b0005.2",
+    "p0004-b0006.2",
+    "p0004-b0007.2",
+    "p0004-b0008.2",
+    "p0004-b0009",
+    "p0004-b0011",
+    "p0004-b0013",
+    "p0004-b0015",
+    "p0004-b0017",
+    "p0004-b0019.2",
+    "p0004-b0020.3",
+    "p0004-b0021",
+    "p0004-b0022.2",
+    "p0004-b0023",
+    "p0004-b0025",
+    "p0004-b0027",
+    "p0004-b0029.2",
+    "p0004-b0030.2",
+    "p0004-b0031.2",
+    "p0004-b0032.2",
+    "p0004-b0033",
+    "p0004-b0035",
+    "p0004-b0036.2",
+    "p0004-b0037.2",
+    "p0004-b0038.2",
+    "p0004-b0039.2",
+    "p0004-b0040.2",
+    "p0004-b0041.2",
+    "p0004-b0042.2",
+    "p0004-b0043.3",
+    "p0004-b0048"
+   ],
+   "page_images": [
+    {
+     "page": 4,
+     "sha256": "254c987a5feff86f485a70136683004f8a57063283ae636a5a49909c501d7ad0"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-004\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-004\",\"title\":\"Page 4 of 22\",\"pages\":[4]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0004-b0006\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0004-b0007\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0004-b0008\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): pattern 'Thus'; ends in a colon: it introduces what follows\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0004-b0010\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'B = B'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0004-b0014\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0004-b0016\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'first'; 'then'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0004-b0019\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'; 'then'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0004-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'C = A'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0004-b0026\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0004-b0034\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'A = 0'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0004-b0043\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'A = 0'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0004-b0044\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0004-b0004.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0004-b0006.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0004-b0019.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'B = A'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0004-b0021\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'R = A'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0004-b0023\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Figure'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0004-b0031.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0004-b0039.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0004-b0042.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0004-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0004-b0002\",\"p0004-b0003\",\"p0004-b0004\",\"p0004-b0005\",\"p0004-b0006\",\"p0004-b0007\",\"p0004-b0008\",\"p0004-b0010\",\"p0004-b0010.2\",\"p0004-b0012\",\"p0004-b0014\",\"p0004-b0016\",\"p0004-b0018\",\"p0004-b0019\",\"p0004-b0020\",\"p0004-b0020.2\",\"p0004-b0022\",\"p0004-b0024\",\"p0004-b0026\",\"p0004-b0028\",\"p0004-b0029\",\"p0004-b0030\",\"p0004-b0031\",\"p0004-b0032\",\"p0004-b0034\",\"p0004-b0034.2\",\"p0004-b0034.3\",\"p0004-b0036\",\"p0004-b0037\",\"p0004-b0038\",\"p0004-b0039\",\"p0004-b0040\",\"p0004-b0041\",\"p0004-b0042\",\"p0004-b0043\",\"p0004-b0043.2\",\"p0004-b0044\",\"p0004-b0002.2\",\"p0004-b0003.2\",\"p0004-b0004.2\",\"p0004-b0005.2\",\"p0004-b0006.2\",\"p0004-b0007.2\",\"p0004-b0008.2\",\"p0004-b0009\",\"p0004-b0011\",\"p0004-b0013\",\"p0004-b0015\",\"p0004-b0017\",\"p0004-b0019.2\",\"p0004-b0020.3\",\"p0004-b0021\",\"p0004-b0022.2\",\"p0004-b0023\",\"p0004-b0025\",\"p0004-b0027\",\"p0004-b0029.2\",\"p0004-b0030.2\",\"p0004-b0031.2\",\"p0004-b0032.2\",\"p0004-b0033\",\"p0004-b0035\",\"p0004-b0036.2\",\"p0004-b0037.2\",\"p0004-b0038.2\",\"p0004-b0039.2\",\"p0004-b0040.2\",\"p0004-b0041.2\",\"p0004-b0042.2\",\"p0004-b0043.3\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0004-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0004-b0048\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"MOTION IN A PLANE 31\"},\"source\":{\"block_ids\":[\"p0004-b0001\",\"p0004-b0002\",\"p0004-b0003\",\"p0004-b0004\",\"p0004-b0005\",\"p0004-b0006\",\"p0004-b0007\",\"p0004-b0008\",\"p0004-b0010\",\"p0004-b0010.2\",\"p0004-b0012\",\"p0004-b0014\",\"p0004-b0016\",\"p0004-b0018\",\"p0004-b0019\",\"p0004-b0020\",\"p0004-b0020.2\",\"p0004-b0022\",\"p0004-b0024\",\"p0004-b0026\",\"p0004-b0028\",\"p0004-b0029\",\"p0004-b0030\",\"p0004-b0031\",\"p0004-b0032\",\"p0004-b0034\",\"p0004-b0034.2\",\"p0004-b0034.3\",\"p0004-b0036\",\"p0004-b0037\",\"p0004-b0038\",\"p0004-b0039\",\"p0004-b0040\",\"p0004-b0041\",\"p0004-b0042\",\"p0004-b0043\",\"p0004-b0043.2\",\"p0004-b0044\",\"p0004-b0002.2\",\"p0004-b0003.2\",\"p0004-b0004.2\",\"p0004-b0005.2\",\"p0004-b0006.2\",\"p0004-b0007.2\",\"p0004-b0008.2\",\"p0004-b0009\",\"p0004-b0011\",\"p0004-b0013\",\"p0004-b0015\",\"p0004-b0017\",\"p0004-b0019.2\",\"p0004-b0020.3\",\"p0004-b0021\",\"p0004-b0022.2\",\"p0004-b0023\",\"p0004-b0025\",\"p0004-b0027\",\"p0004-b0029.2\",\"p0004-b0030.2\",\"p0004-b0031.2\",\"p0004-b0032.2\",\"p0004-b0033\",\"p0004-b0035\",\"p0004-b0036.2\",\"p0004-b0037.2\",\"p0004-b0038.2\",\"p0004-b0039.2\",\"p0004-b0040.2\",\"p0004-b0041.2\",\"p0004-b0042.2\",\"p0004-b0043.3\",\"p0004-b0048\"],\"page_images\":[{\"page\":4,\"sha256\":\"254c987a5feff86f485a70136683004f8a57063283ae636a5a49909c501d7ad0\"}]}}\n\nNative text blocks of this page (id | text):\np0004-b0001 | (running) 30 PHYSICS\np0004-b0002 | arranged head to tail, this graphical method is\np0004-b0003 | called the head-to-tail method. The two vectors\np0004-b0004 | and their resultant form three sides of a triangle,\np0004-b0005 | so this method is also known as triangle method\np0004-b0006 | of vector addition. If we find the resultant of\np0004-b0007 | B + A as in Fig. 3.4(c), the same vector R is\np0004-b0008 | obtained. Thus, vector addition is commutative:\np0004-b0010 | A + B = B + A\np0004-b0010.2 | (3.1)\np0004-b0012 | The addition of vectors also obeys the associative\np0004-b0014 | law as illustrated in Fig. 3.4(d). The result of\np0004-b0016 | adding vectors A and B first and then adding\np0004-b0018 | vector C is the same as the result of adding B\np0004-b0019 | and C first and then adding vector A :\np0004-b0020 | (A + B) + C = A + (B + C)\np0004-b0020.2 | (3.2)\np0004-b0022 | What is the result of adding two equal and\np0004-b0024 | opposite vectors ? Consider two vectors A and\np0004-b0026 | –A shown in Fig. 3.3(b). Their sum is A + (–A).\np0004-b0028 | Since the magnitudes of the two vectors are the\np0004-b0029 | same, but the directions are opposite, the\np0004-b0030 | resultant vector has zero magnitude and is\np0004-b0031 | represented by 0 called a null vector or a zero\np0004-b0032 | vector :\np0004-b0034 | A – A = 0\np0004-b0034.2 | |0|= 0\np0004-b0034.3 | (3.3)\np0004-b0036 | Since the magnitude of a null vector is zero, its\np0004-b0037 | direction cannot be specified.\np0004-b0038 | The null vector also results when we multiply\np0004-b0039 | a vector A by the number zero. The main\np0004-b0040 | properties of 0 are :\np0004-b0041 | A + 0 = A\np0004-b0042 | λ 0 = 0\np0004-b0043 | 0 A = 0\np0004-b0043.2 | (3.4)\np0004-b0044 | (caption) Fig. 3.5 (a) Two vectors A and B, – B is also shown. (b) Subtracting vector B from vector A – the result is R₂. For comparison, addition of vectors A and B, i.e. R₁ is also shown.\np0004-b0002.2 | What is the physical meaning of a zero vector?\np0004-b0003.2 | Consider the position and displacement vectors\np0004-b0004.2 | in a plane as shown in Fig. 3.1(a). Now suppose\np0004-b0005.2 | that an object which is at P at time t, moves to\np0004-b0006.2 | P′ and then comes back to P. Then, what is its\np0004-b0007.2 | displacement? Since the initial and final\np0004-b0008.2 | positions coincide, the displacement is a “null\np0004-b0009 | vector”.\np0004-b0011 | Subtraction of vectors can be defined in terms\np0004-b0013 | of addition of vectors. We define the difference\np0004-b0015 | of two vectors A and B as the sum of two vectors\np0004-b0017 | A and –B :\np0004-b0019.2 | A – B = A + (–B) (3.5)\np0004-b0020.3 | It is shown in Fig 3.5. The vector –B is added to\np0004-b0021 | vector A to get R = (A – B). The vector R = A + B\np0004-b0022.2 | 2 1\np0004-b0023 | is also shown in the same figure for comparison.\np0004-b0025 | We can also use the parallelogram method to\np0004-b0027 | find the sum of two vectors. Suppose we have\np0004-b0029.2 | two vectors A and B. To add these vectors, we\np0004-b0030.2 | bring their tails to a common origin O as\np0004-b0031.2 | shown in Fig. 3.6(a). Then we draw a line from\np0004-b0032.2 | the head of A parallel to B and another line from\np0004-b0033 | the head of B parallel to A to complete a\np0004-b0035 | parallelogram OQSP. Now we join the point of\np0004-b0036.2 | the intersection of these two lines to the origin\np0004-b0037.2 | O. The resultant vector R is directed from the\np0004-b0038.2 | common origin O along the diagonal (OS) of the\np0004-b0039.2 | parallelogram [Fig. 3.6(b)]. In Fig.3.6(c), the\np0004-b0040.2 | triangle law is used to obtain the resultant of A\np0004-b0041.2 | and B and we see that the two methods yield the\np0004-b0042.2 | same result. Thus, the two methods are\np0004-b0043.3 | equivalent.\np0004-b0048 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "26f97eb4ced1628396f0208401ad89e1c0d3ad6d79062d4d77d19c819e5f9fe8",
+    "base64_chars": 659848
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798810876.1784651,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "20984796d60c85b121df573411012ed01f8c61871e47e22292d93f586fa814da",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18744,
+    "output_tokens": 19919,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page develops the laws of vector addition, the null vector, vector subtraction and the parallelogram construction. Figure 3.5 distinguishes adding B from adding −B.",
+    "key_questions": [
+     "Why do order and grouping not change a vector sum?",
+     "How can a vector have zero magnitude, and what does it mean physically?",
+     "Why is subtracting B equivalent to adding −B?",
+     "Which diagonal represents the parallelogram resultant, and why does it agree with the triangle method?"
+    ],
+    "decisions": [
+     {
+      "decision": "Grouped fragmented native lines into complete teaching statements and kept equations separately.",
+      "reason": "The text blocks split sentences and even equation subscripts across lines."
+     },
+     {
+      "decision": "Classified laws as mathematical facts, constructions as processes and Figure 3.5 as a figure.",
+      "reason": "References to figures do not make the surrounding conceptual statements figures."
+     },
+     {
+      "decision": "Captured each occurrence of A, B, −B, R₁ and R₂ in the two panels as a separate label.",
+      "reason": "Arrow direction is essential to distinguishing addition from subtraction."
+     }
+    ],
+    "uncertain": [
+     "Figures 3.1, 3.3, 3.4 and 3.6 are referenced but not displayed on this page; their unseen details are not reconstructed."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page develops the laws of vector addition, the null vector, vector subtraction and the parallelogram construction. Figure 3.5 distinguishes adding B from adding −B.",
+     "key_questions": [
+      "Why do order and grouping not change a vector sum?",
+      "How can a vector have zero magnitude, and what does it mean physically?",
+      "Why is subtracting B equivalent to adding −B?",
+      "Which diagonal represents the parallelogram resultant, and why does it agree with the triangle method?"
+     ],
+     "decisions": [
+      {
+       "decision": "Grouped fragmented native lines into complete teaching statements and kept equations separately.",
+       "reason": "The text blocks split sentences and even equation subscripts across lines."
+      },
+      {
+       "decision": "Classified laws as mathematical facts, constructions as processes and Figure 3.5 as a figure.",
+       "reason": "References to figures do not make the surrounding conceptual statements figures."
+      },
+      {
+       "decision": "Captured each occurrence of A, B, −B, R₁ and R₂ in the two panels as a separate label.",
+       "reason": "Arrow direction is essential to distinguishing addition from subtraction."
+      }
+     ],
+     "uncertain": [
+      "Figures 3.1, 3.3, 3.4 and 3.6 are referenced but not displayed on this page; their unseen details are not reconstructed."
+     ]
+    },
+    "page_summary": "Vector addition is commutative and associative. Equal and opposite vectors produce a null vector, whose magnitude is zero and whose direction cannot be specified. Returning to the starting position illustrates null displacement. Subtraction means adding the negative vector. The parallelogram and triangle methods produce the same resultant.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0002",
+       "p0004-b0003",
+       "p0004-b0004",
+       "p0004-b0005",
+       "p0004-b0006",
+       "p0004-b0007",
+       "p0004-b0008"
+      ],
+      "where_on_page": "Left column, opening paragraph",
+      "content": "arranged head to tail, this graphical method is called the head-to-tail method. The two vectors and their resultant form three sides of a triangle, so this method is also known as triangle method of vector addition. If we find the resultant of B + A as in Fig. 3.4(c), the same vector R is obtained. Thus, vector addition is commutative:",
+      "content_type": "facts_numbers",
+      "type_note": "The passage names a graphical method and states the commutative law; its figure reference and conditional wording are not its content type.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem do the head-to-tail and triangle methods solve?",
+        "answer": "They give a graphical way to obtain the resultant of two vectors: place the vectors head to tail, and the two vectors and their resultant form a triangle.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence does the page give that vector addition is commutative?",
+        "answer": "It states that constructing B + A in Fig. 3.4(c) gives the same resultant R as A + B.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should a learner move a vector when reversing the order of addition?",
+        "answer": "Translate its arrow without changing its length or direction, then place its tail at the preceding arrow's head. Changing the arrangement is not permission to rotate or resize a vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector magnitude and direction",
+       "Head and tail of an arrow",
+       "Resultant of two vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know both names of the method and distinguish translation of a vector from changing its direction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "head-to-tail method",
+         "plain_meaning": "एक arrow की नोक पर अगले arrow का पिछला सिरा रखना",
+         "everyday_image": "घर से दुकान और दुकान से स्कूल तक दो जुड़े रास्ते"
+        },
+        {
+         "term": "resultant",
+         "plain_meaning": "दो या अधिक vectors के कुल असर को दिखाने वाला एक vector",
+         "everyday_image": "दो रास्ते चलने के बाद शुरू से आखिरी जगह तक सीधा arrow"
+        },
+        {
+         "term": "commutative",
+         "plain_meaning": "जोड़ने का क्रम बदलने पर भी कुल vector वही रहना",
+         "everyday_image": "पहले पूर्व फिर उत्तर जाना, या पहले उत्तर फिर पूर्व जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: replace two successive vector effects by one overall effect.",
+         "basis": "standard"
+        },
+        {
+         "step": "Arrange arrows head to tail; the two arrows and their resultant form a triangle.",
+         "basis": "book"
+        },
+        {
+         "step": "Reversing the addition order still gives R, so vector addition is commutative.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Standard illustration: an eastward displacement followed by a northward displacement.",
+       "consequence": "The order of adding vectors can be chosen for convenience.",
+       "visual_verb": "Translate arrows head to tail and overlay the two resultants.",
+       "level_extra": "First use the everyday route picture; then require equality of both magnitude and direction in the exam layer.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0010",
+       "p0004-b0010.2"
+      ],
+      "where_on_page": "Left column, equation (3.1)",
+      "content": "A + B = B + A    (3.1)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does equation (3.1) assert?",
+        "answer": "The vector obtained by adding B to A equals the vector obtained by adding A to B. A and B denote the vectors being added.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What supports this equality on the page?",
+        "answer": "The preceding text says the reversed-order construction gives the same resultant R.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this stronger than equality of the two resultant magnitudes?",
+        "answer": "Vector equality requires equal direction as well as equal magnitude. Here + is vector addition, not addition of arrow lengths. A and B must represent compatible quantities; their units depend on that quantity, such as metres for displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Equality of vectors",
+       "Vector addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not replace the vector statement with |A + B| = |A| + |B|.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: express independence of addition order compactly.",
+         "basis": "standard"
+        },
+        {
+         "step": "Write the same two vectors in reversed order and equate their vector sums.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Equation (3.1) describes the reversed head-to-tail construction.",
+       "consequence": "Vectors can be reordered within a sum.",
+       "visual_verb": "Swap the order of A and B while keeping the resultant fixed.",
+       "level_extra": "Vector equality is not a rule for adding magnitudes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0012",
+       "p0004-b0014",
+       "p0004-b0016",
+       "p0004-b0018",
+       "p0004-b0019"
+      ],
+      "where_on_page": "Left column, paragraph before equation (3.2)",
+      "content": "The addition of vectors also obeys the associative law as illustrated in Fig. 3.4(d). The result of adding vectors A and B first and then adding vector C is the same as the result of adding B and C first and then adding vector A :",
+      "content_type": "facts_numbers",
+      "type_note": "This states independence of grouping in vector addition, rather than a time-dependent process or the contents of a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What new problem is answered by the associative law?",
+        "answer": "For three vectors, it tells us that adding A and B first and then C gives the same final vector as adding B and C first and then A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where does the page identify support for the law?",
+        "answer": "It cites Fig. 3.4(d) and states the equality of the two grouping procedures.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is associativity different from commutativity?",
+        "answer": "Associativity changes which pair is added first, represented by brackets. Commutativity changes the order of vectors. They are distinct properties, even though both may be used in simplifying a sum.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Addition of two vectors",
+       "Resultant as a single vector",
+       "Meaning of brackets in a sum"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish changing grouping from changing order.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "associative law",
+         "plain_meaning": "तीन vectors में पहले कौन-सी जोड़ी जोड़ें, इससे आखिरी vector नहीं बदलता",
+         "everyday_image": "तीन जुड़े रास्तों में पहले दो का सीधा रास्ता बनाना या आखिरी दो का"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: add three vectors when a two-vector construction handles a pair at a time.",
+         "basis": "standard"
+        },
+        {
+         "step": "Replace one pair by its resultant, then add the remaining vector.",
+         "basis": "standard"
+        },
+        {
+         "step": "Either grouping gives the same final sum.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Three successive displacements can be grouped in either way.",
+       "consequence": "A convenient pair can be combined first without changing the final sum.",
+       "visual_verb": "Collapse alternative pairs of arrows into intermediate resultants.",
+       "level_extra": "Identify whether an exam equality changes brackets, order or both.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0020",
+       "p0004-b0020.2"
+      ],
+      "where_on_page": "Left column, equation (3.2)",
+      "content": "(A + B) + C = A + (B + C)    (3.2)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the brackets in equation (3.2) specify?",
+        "answer": "On the left A and B are added first; on the right B and C are added first. The equation states that the resulting vectors are equal.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which stated law does this equation express?",
+        "answer": "It expresses the associative law described immediately above it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should its symbols and units be interpreted?",
+        "answer": "A, B and C are compatible vectors; + combines vectors and the brackets choose an intermediate sum. Each vector and intermediate resultant has the units of the quantity being added, such as metres for displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector addition",
+       "Grouping with brackets"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Useful when replacing several vectors by successive resultants.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: specify which pair is combined first.",
+         "basis": "standard"
+        },
+        {
+         "step": "Brackets identify that pair; equation (3.2) equates the outcomes.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A chain of three displacement arrows.",
+       "consequence": "Intermediate resultants can differ while the final vector remains the same.",
+       "visual_verb": "Move the bracket highlight from A + B to B + C.",
+       "level_extra": "Do not interpret the equality as saying the two intermediate pair sums are equal.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0022",
+       "p0004-b0024"
+      ],
+      "where_on_page": "Left column, middle",
+      "content": "What is the result of adding two equal and opposite vectors ?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the answer to the question?",
+        "answer": "The resultant is the null vector or zero vector.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the resultant zero?",
+        "answer": "The two vectors have the same magnitude and opposite directions, so their contributions cancel.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Equal magnitudes",
+       "Opposite vector directions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Both equal magnitude and opposite direction are needed.",
+      "tests_item_ids": [
+       "i6",
+       "i7"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i6",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0024",
+       "p0004-b0026",
+       "p0004-b0028",
+       "p0004-b0029",
+       "p0004-b0030",
+       "p0004-b0031",
+       "p0004-b0032"
+      ],
+      "where_on_page": "Left column, middle paragraph",
+      "content": "Consider two vectors A and –A shown in Fig. 3.3(b). Their sum is A + (–A). Since the magnitudes of the two vectors are the same, but the directions are opposite, the resultant vector has zero magnitude and is represented by 0 called a null vector or a zero vector :",
+      "content_type": "definition",
+      "type_note": "The passage introduces the null vector through cancellation; it is not itself a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is a null vector?",
+        "answer": "It is a vector with zero magnitude, also called a zero vector and represented by the vector symbol 0.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What construction produces it here?",
+        "answer": "Adding A to −A produces it because the magnitudes are equal and the directions opposite.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does equal magnitude alone not ensure a null resultant?",
+        "answer": "Equal arrows pointing in the same direction reinforce each other. Cancellation requires the second arrow to undo the first, which needs opposite direction as well as equal magnitude.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Negative of a vector",
+       "Vector addition",
+       "Vector magnitude"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Null vector and zero vector are synonyms; equal vectors are not the same as equal and opposite vectors.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "null vector",
+         "plain_meaning": "ऐसा vector जिसकी magnitude शून्य हो",
+         "everyday_image": "जितना आगे गए उतना ही वापस आकर शुरुआती जगह पर पहुँचना"
+        },
+        {
+         "term": "−A",
+         "plain_meaning": "A जितनी magnitude, पर ठीक उलटी दिशा वाला vector",
+         "everyday_image": "एक ही रास्ते पर जाने और लौटने के arrows"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: describe the net effect when one vector exactly reverses another.",
+         "basis": "standard"
+        },
+        {
+         "step": "A and −A have equal magnitudes and opposite directions.",
+         "basis": "book"
+        },
+        {
+         "step": "Their sum has zero magnitude and is called the null vector.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "An outward displacement followed by an equal return displacement.",
+       "consequence": "Vector addition needs a zero-vector result, not just nonzero arrows.",
+       "visual_verb": "Place opposite arrows head to tail until the endpoint meets the start.",
+       "level_extra": "Name the trap: equal magnitude does not imply cancellation unless directions are opposite.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0034",
+       "p0004-b0034.2",
+       "p0004-b0034.3"
+      ],
+      "where_on_page": "Left column, equation (3.3)",
+      "content": "A − A = 0     |0| = 0    (3.3)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the two statements in equation (3.3)?",
+        "answer": "Subtracting A from itself gives the zero vector, and the magnitude of the zero vector equals zero.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What explanation supports A − A = 0?",
+        "answer": "The preceding paragraph explains that A and −A have equal magnitudes and opposite directions, producing zero resultant magnitude.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the two printed zeros in |0| = 0 differ?",
+        "answer": "The zero inside the magnitude bars denotes a vector; the zero on the right is its scalar magnitude. Magnitude bars produce a scalar. For displacement both represent zero measured in metres, but only the first object is a vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Null vector",
+       "Magnitude notation",
+       "Vector versus scalar"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish the zero vector from its scalar magnitude.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "|0|",
+         "plain_meaning": "zero vector की magnitude",
+         "everyday_image": "बंद हो चुके रास्ते के शुरू और अंत के बीच सीधी दूरी शून्य"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: distinguish a vector result from the size of that result.",
+         "basis": "standard"
+        },
+        {
+         "step": "A − A is a zero vector; taking its magnitude gives the scalar zero.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Zero displacement expressed first as a vector and then as a magnitude.",
+       "consequence": "The vector and scalar meanings of zero must be tracked in equations.",
+       "visual_verb": "Highlight the vector zero, then wrap magnitude bars around it.",
+       "level_extra": "A is a vector with the units of its physical quantity; no particular unit is fixed by this general identity.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0036",
+       "p0004-b0037"
+      ],
+      "where_on_page": "Left column, below equation (3.3)",
+      "content": "Since the magnitude of a null vector is zero, its direction cannot be specified.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can the null vector's direction not be specified?",
+        "answer": "The page links its unspecified direction to its zero magnitude.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the arrow picture explain this?",
+        "answer": "A nonzero arrow has separated endpoints and therefore a direction from tail to head. For a zero-length arrow the endpoints coincide, so no particular direction is selected.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does an unspecified direction mean a zero vector fails to be a vector?",
+        "answer": "No. It is the zero result required by vector cancellation and addition; lack of a specified direction is its special zero-magnitude case.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Null vector",
+       "Arrow representation of vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not assign a particular direction to the null vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "direction cannot be specified",
+         "plain_meaning": "कोई एक तय दिशा नहीं बताई जा सकती",
+         "everyday_image": "जहाँ खड़े थे वहीं हों तो शुरू से अंत का arrow किस ओर बनाएँ?"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: decide where to point the arrow for a zero result.",
+         "basis": "standard"
+        },
+        {
+         "step": "Its length is zero, so head and tail coincide.",
+         "basis": "standard"
+        },
+        {
+         "step": "Its direction cannot be specified.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The resultant of A and −A.",
+       "consequence": "Zero magnitude should not be confused with a nonzero vector pointing in an unknown direction.",
+       "visual_verb": "Shrink an arrow to a point and remove the direction marker.",
+       "level_extra": "Resolve the apparent conflict between a vector having direction and the special zero-vector case.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0038",
+       "p0004-b0039",
+       "p0004-b0040"
+      ],
+      "where_on_page": "Left column, lower paragraph",
+      "content": "The null vector also results when we multiply a vector A by the number zero. The main properties of 0 are :",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What other operation gives the null vector?",
+        "answer": "Multiplying a vector A by the scalar number zero gives the null vector.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where is this stated algebraically?",
+        "answer": "The property 0 A = 0 in equation (3.4) records this result.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does multiplying by zero remove the vector's magnitude?",
+        "answer": "Scalar multiplication scales magnitude by the absolute value of the scalar. A scale factor of zero makes the magnitude zero, giving the null vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Scalar multiplication of a vector",
+       "Null vector"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The multiplier is scalar zero; the result is vector zero.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: determine the result when a vector is scaled down completely.",
+         "basis": "standard"
+        },
+        {
+         "step": "A zero scale factor produces zero magnitude.",
+         "basis": "standard"
+        },
+        {
+         "step": "The resulting vector is the null vector.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Scale a displacement arrow by zero.",
+       "consequence": "A null vector can arise by scalar multiplication as well as cancellation.",
+       "visual_verb": "Scale an arrow continuously down to zero.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0041",
+       "p0004-b0042",
+       "p0004-b0043",
+       "p0004-b0043.2"
+      ],
+      "where_on_page": "Left column, equation group (3.4)",
+      "content": "A + 0 = A\nλ 0 = 0\n0 A = 0    (3.4)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the three properties of the null vector listed here?",
+        "answer": "Adding the null vector to A leaves A unchanged; multiplying the null vector by λ gives the null vector; multiplying A by scalar zero also gives the null vector.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which line makes the null vector the additive identity?",
+        "answer": "A + 0 = A shows that adding it does not change the original vector.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are λ and the different zeros interpreted?",
+        "answer": "λ is a scalar multiplier, conventionally dimensionless in this algebraic identity. In λ 0 both zeros are vector zeros; in 0 A the first zero is a scalar and the result is a vector zero. A and its zero vector carry the units of the physical quantity represented.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does λ 0 remain zero even when λ is negative?",
+        "answer": "Scalar multiplication changes the magnitude to |λ| times zero, which is still zero; it cannot create a nonzero arrow from a zero vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Null vector",
+       "Vector addition",
+       "Scalar multiplication"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read each zero by its algebraic role rather than treating every printed zero as scalar.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "λ",
+         "plain_meaning": "vector को कितना गुना करना है, यह बताने वाला scalar",
+         "everyday_image": "फोटो को बड़ा या छोटा करने का scale factor"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: keep vector algebra consistent when a zero vector occurs.",
+         "basis": "standard"
+        },
+        {
+         "step": "Adding no net vector effect leaves A unchanged.",
+         "basis": "standard"
+        },
+        {
+         "step": "Scaling a zero vector, or scaling A by zero, gives the null vector.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A displacement followed by no displacement still has resultant A.",
+       "consequence": "These identities simplify vector expressions containing zero.",
+       "visual_verb": "Add a zero-length arrow, then scale zero and nonzero arrows.",
+       "level_extra": "Yaad rakhna: A + 0 preserves A, whereas 0 A erases its magnitude.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0002.2"
+      ],
+      "where_on_page": "Right column, first line",
+      "content": "What is the physical meaning of a zero vector?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What physical interpretation is supplied here?",
+        "answer": "An object that goes from P to P′ and returns to P has null displacement.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can displacement be zero although the object moved?",
+        "answer": "The initial and final positions coincide.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Displacement",
+       "Null vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Connect vector algebra to a physical displacement.",
+      "tests_item_ids": [
+       "i12"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i12",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0003.2",
+       "p0004-b0004.2",
+       "p0004-b0005.2",
+       "p0004-b0006.2",
+       "p0004-b0007.2",
+       "p0004-b0008.2",
+       "p0004-b0009"
+      ],
+      "where_on_page": "Right column, opening paragraph",
+      "content": "Consider the position and displacement vectors in a plane as shown in Fig. 3.1(a). Now suppose that an object which is at P at time t, moves to P′ and then comes back to P. Then, what is its displacement? Since the initial and final positions coincide, the displacement is a “null vector”.",
+      "content_type": "cause_effect",
+      "type_note": "The journey explains why displacement is zero; it is not a figure description or merely a sequence of motions.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does the round trip produce a null displacement?",
+        "answer": "The object finishes at P, the same position where it started, so the initial and final positions coincide.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are P, P′ and t used in the example?",
+        "answer": "P is the object's position at time t and its return position; P′ is the intermediate position it visits.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How does the total distance differ from displacement on this trip?",
+        "answer": "If P′ differs from P, the travelled distance is positive because the object covers a path out and back. Displacement depends on final position minus initial position, not on total path length, so it is zero.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this connect to vector cancellation?",
+        "answer": "The net outward displacement and net return displacement have equal magnitudes and opposite directions. Their sum is the null vector, regardless of details of the paths between the endpoints.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position and displacement",
+       "Initial and final positions",
+       "Difference between distance and displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A closed trip can have nonzero distance but zero displacement; zero displacement does not mean no motion occurred.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "positions coincide",
+         "plain_meaning": "शुरू और आखिर की जगह एक ही हो",
+         "everyday_image": "घर से निकलकर वापस उसी दरवाज़े पर आना"
+        },
+        {
+         "term": "displacement",
+         "plain_meaning": "शुरू की जगह से आखिरी जगह तक दिशा सहित सीधा बदलाव",
+         "everyday_image": "घूमे हुए रास्ते के बजाय शुरू से अंत तक सीधा arrow"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: describe the net position change after an outward and return journey.",
+         "basis": "standard"
+        },
+        {
+         "step": "The object returns to P, so its initial and final positions coincide.",
+         "basis": "book"
+        },
+        {
+         "step": "Its displacement is the null vector even though it made a journey.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "P → P′ → P; everyday analogue: home → shop → home.",
+       "consequence": "A zero vector can describe a measurable net physical result rather than absence of activity.",
+       "visual_verb": "Move a point out and back while separately tracing path length and net displacement.",
+       "level_extra": "P and P′ are point labels, not quantities with units; t is time, conventionally measured in seconds. Displacement has units of length.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0011",
+       "p0004-b0013",
+       "p0004-b0015",
+       "p0004-b0017"
+      ],
+      "where_on_page": "Right column, paragraph introducing subtraction",
+      "content": "Subtraction of vectors can be defined in terms of addition of vectors. We define the difference of two vectors A and B as the sum of two vectors A and –B :",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How is subtraction defined using the addition method already learned?",
+        "answer": "To subtract B from A, add −B to A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which pair must be added to construct the difference?",
+        "answer": "The page explicitly names A and −B as the two vectors whose sum is the difference A − B.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is −B made from B?",
+        "answer": "Keep B's magnitude and reverse its direction. Then use the ordinary head-to-tail addition rule with A followed by −B.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is subtracting vector magnitudes not a general substitute?",
+        "answer": "Magnitude subtraction ignores direction. A vector difference depends on both arrows, so its magnitude is not generally |A| − |B|.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Negative of a vector",
+       "Head-to-tail addition",
+       "Vector magnitude and direction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Reverse the vector being subtracted, not the first vector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Subtraction of vectors",
+         "plain_meaning": "दूसरे vector को उलटकर पहले vector में जोड़ना",
+         "everyday_image": "एक रास्ते के arrow में दूसरे रास्ते का वापसी वाला arrow जोड़ना"
+        },
+        {
+         "term": "difference",
+         "plain_meaning": "A में से B घटाने पर मिलने वाला पूरा vector",
+         "everyday_image": "साथ से शुरू हुए दो arrows की नोकों के बीच दिशा वाला जोड़"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: find A − B using a construction already known for addition.",
+         "basis": "standard"
+        },
+        {
+         "step": "Replace the subtraction of B by addition of −B.",
+         "basis": "book"
+        },
+        {
+         "step": "Construct the sum of A and −B to obtain the difference vector.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Figure 3.5(b) shows the construction.",
+       "consequence": "One addition procedure can handle both vector sums and differences.",
+       "visual_verb": "Reverse B, translate −B to A's head and draw the resultant.",
+       "level_extra": "The minus sign reverses direction; it does not make a magnitude negative.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0019.2"
+      ],
+      "where_on_page": "Right column, equation (3.5)",
+      "content": "A − B = A + (−B)    (3.5)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does equation (3.5) instruct us to do?",
+        "answer": "Preserve A and add the negative of B to obtain A − B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What definition is recorded by this equality?",
+        "answer": "It records the preceding definition of vector subtraction in terms of vector addition.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the minus signs and symbols be read?",
+        "answer": "A and B are compatible vectors; the first minus denotes subtraction and −B denotes B's additive inverse. A, B, −B and the difference have the same physical units, such as metres for displacements.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can the order not be reversed as in addition?",
+        "answer": "B − A is the negative of A − B. Except when the difference is zero, reversing the order reverses the difference vector rather than preserving it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Negative vector",
+       "Definition of subtraction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Vector addition is commutative; vector subtraction is generally not.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: turn a subtraction into a known vector operation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Equation (3.5) changes subtract B into add −B.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Use this identity before drawing Figure 3.5(b).",
+       "consequence": "Sign and order determine the direction of the answer.",
+       "visual_verb": "Transform the subtraction sign into addition of a reversed arrow.",
+       "level_extra": "Exam trap: A − B and B − A have equal magnitudes but opposite directions when nonzero.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0020.3",
+       "p0004-b0021",
+       "p0004-b0022.2",
+       "p0004-b0023"
+      ],
+      "where_on_page": "Right column, below equation (3.5)",
+      "content": "It is shown in Fig 3.5. The vector −B is added to vector A to get R₂ = (A − B). The vector R₁ = A + B is also shown in the same figure for comparison.",
+      "content_type": "comparison",
+      "type_note": "The passage explicitly contrasts the difference resultant R₂ with the sum resultant R₁; the formulas and figure reference support that comparison.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What is held fixed and what changes between the two constructions?",
+        "answer": "Both use A. Adding B gives R₁ = A + B, whereas adding −B gives R₂ = A − B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "Which resultant is the subtraction result?",
+        "answer": "R₂ is the subtraction result; R₁ is included to show addition for comparison.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the two arrows be checked without relying only on their labels?",
+        "answer": "Follow A from its tail to its head, then follow either B or −B from that head. The resultant must run from A's tail to the endpoint of the chosen second arrow.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector subtraction",
+       "Head-to-tail addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not identify addition or subtraction from arrow length alone; track the second arrow's direction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "R₁",
+         "plain_meaning": "A और B को जोड़ने का resultant",
+         "everyday_image": "पहले रास्ते के बाद दूसरे रास्ते को उसकी बताई दिशा में चलना"
+        },
+        {
+         "term": "R₂",
+         "plain_meaning": "A में −B जोड़ने का resultant",
+         "everyday_image": "पहले रास्ते के बाद दूसरे रास्ते की उलटी दिशा में चलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: avoid confusing the sum arrow with the difference arrow in one drawing.",
+         "basis": "standard"
+        },
+        {
+         "step": "Hold A fixed and switch the second arrow between B and −B.",
+         "basis": "book"
+        },
+        {
+         "step": "The endpoints give distinct resultants R₁ and R₂.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Figure 3.5(b).",
+       "consequence": "A difference vector can be longer than the corresponding sum vector, as drawn here.",
+       "visual_verb": "Toggle B and −B at the head of A and trace each resultant.",
+       "level_extra": "R₁ and R₂ are vectors with the same units as A and B; the subscripts distinguish cases, not components.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0025",
+       "p0004-b0027",
+       "p0004-b0029.2",
+       "p0004-b0030.2",
+       "p0004-b0031.2",
+       "p0004-b0032.2",
+       "p0004-b0033",
+       "p0004-b0035",
+       "p0004-b0036.2",
+       "p0004-b0037.2",
+       "p0004-b0038.2",
+       "p0004-b0039.2"
+      ],
+      "where_on_page": "Right column, middle to lower construction paragraph",
+      "content": "We can also use the parallelogram method to find the sum of two vectors. Suppose we have two vectors A and B. To add these vectors, we bring their tails to a common origin O as shown in Fig. 3.6(a). Then we draw a line from the head of A parallel to B and another line from the head of B parallel to A to complete a parallelogram OQSP. Now we join the point of the intersection of these two lines to the origin O. The resultant vector R is directed from the common origin O along the diagonal (OS) of the parallelogram [Fig. 3.6(b)].",
+      "content_type": "process",
+      "type_note": "This is a stepwise graphical construction, not a description of an on-page figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the parallelogram method constructed?",
+        "answer": "Place the tails of A and B at O. From A's head draw a line parallel to B; from B's head draw a line parallel to A. Their intersection completes OQSP. Draw the resultant from O along diagonal OS.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is this construction used?",
+        "answer": "It is an alternative graphical method for finding the sum of two vectors.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the diagonal OS give A + B?",
+        "answer": "The opposite side parallel to B is a translated copy of B beginning at A's head. Following A and then this copy of B reaches S, so the head-to-tail resultant runs from O to S.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "which",
+        "question": "Which direction along the diagonal must the resultant have?",
+        "answer": "It points from the common origin O towards the opposite vertex S.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why is choosing any diagonal not sufficient?",
+        "answer": "The other diagonal connects the two vector heads rather than the common start to the final head-to-tail endpoint. It therefore does not represent the sum of the two vectors from O.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Head-to-tail addition",
+       "Parallel lines",
+       "Parallelogram opposite sides",
+       "Diagonal of a parallelogram"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The sum is the diagonal starting at the common tail, directed towards the opposite vertex.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "common origin O",
+         "plain_meaning": "वह एक जगह जहाँ दोनों arrows के पिछले सिरे रखें",
+         "everyday_image": "एक चौराहे से निकलते दो रास्ते"
+        },
+        {
+         "term": "parallelogram",
+         "plain_meaning": "चार भुजाओं का आकार जिसमें सामने वाली भुजाएँ parallel हों",
+         "everyday_image": "तिरछा खींचा हुआ आयत जैसा फ्रेम"
+        },
+        {
+         "term": "diagonal (OS)",
+         "plain_meaning": "O से सामने वाले कोने S तक की सीधी रेखा",
+         "everyday_image": "चार कोनों वाले मैदान को एक कोने से सामने वाले कोने तक काटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: add two vectors that are drawn from a common starting point.",
+         "basis": "standard"
+        },
+        {
+         "step": "Complete parallel copies through their heads to form the parallelogram.",
+         "basis": "book"
+        },
+        {
+         "step": "The diagonal from O to S reaches the endpoint obtained by head-to-tail addition.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The page's verbal construction of OQSP; Fig. 3.6 is referenced but not shown here.",
+       "consequence": "The sum can be found from adjacent sides with a common tail.",
+       "visual_verb": "Place tails together, extend parallels and draw the directed diagonal.",
+       "level_extra": "Build the construction slowly; O, Q, S and P are point names without units, while A, B and R carry the relevant physical units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0039.2",
+       "p0004-b0040.2",
+       "p0004-b0041.2",
+       "p0004-b0042.2",
+       "p0004-b0043.3"
+      ],
+      "where_on_page": "Right column, final lines",
+      "content": "In Fig.3.6(c), the triangle law is used to obtain the resultant of A and B and we see that the two methods yield the same result. Thus, the two methods are equivalent.",
+      "content_type": "comparison",
+      "type_note": "The statement compares the outcomes of two graphical methods; it is not itself a figure or a separate causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do the starting arrangements of the methods compare?",
+        "answer": "The triangle method places vectors head to tail, whereas the parallelogram method begins with their tails at a common origin.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "Do the different arrangements change the answer?",
+        "answer": "No. The page states that the two methods produce the same resultant and are equivalent.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the methods geometrically equivalent?",
+        "answer": "One triangle inside the completed parallelogram consists of A, a translated copy of B and the diagonal from the common tail. That is exactly the head-to-tail construction for A + B.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Triangle method",
+       "Parallelogram method",
+       "Translation of a vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Different drawing arrangements are not different rules for the physical resultant.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "equivalent",
+         "plain_meaning": "तरीके अलग हों, पर मिलने वाला पूरा resultant वही हो",
+         "everyday_image": "एक ही मंज़िल तक पहुँचाने वाले दो सही नक्शे"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: check whether the new graphical method changes the vector sum.",
+         "basis": "standard"
+        },
+        {
+         "step": "A translated parallelogram side provides the second arrow of the triangle construction.",
+         "basis": "standard"
+        },
+        {
+         "step": "Both methods give the same resultant.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The comparison described for Fig. 3.6(c).",
+       "consequence": "Choose either construction according to the given arrow arrangement.",
+       "visual_verb": "Highlight the head-to-tail triangle inside the parallelogram.",
+       "level_extra": "Equivalence means equal magnitude and direction, not merely equal diagonal length.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Bottom, Fig. 3.5(a), left panel",
+      "content": "Panel (a) shows three separate arrows. A points right and slightly upward. B points down-left along a steep diagonal. −B points up-right along a parallel diagonal and has the same length as B. The panel is marked (a).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What information does panel (a) supply before the construction?",
+        "answer": "It displays A, B and the reversed vector −B separately, fixing their magnitudes and directions for the next panel.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two arrows have equal magnitude and opposite direction?",
+        "answer": "B and −B form that pair.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the reversed vector be recognised?",
+        "answer": "Compare both arrow length and arrowhead direction: −B has B's length but its arrowhead points the other way. Its position on the sheet is not part of its identity as a translated free vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Arrow representation of a vector",
+       "Negative vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read arrowheads; parallel lines alone do not distinguish B from −B.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: prepare the vector to be added when subtracting B.",
+         "basis": "standard"
+        },
+        {
+         "step": "The figure displays both B and its opposite −B.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.5(a).",
+       "consequence": "−B can now be translated to A's head for subtraction.",
+       "visual_verb": "Compare the arrowheads of B and −B.",
+       "level_extra": "No numerical scale or fixed physical unit is supplied.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i18",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(a), above shallow rightward arrow",
+      "content": "A labels the arrow pointing right and slightly upward.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A label?",
+        "answer": "It identifies the shallow rightward vector used as the first vector in the sum and difference constructions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which end is A's head?",
+        "answer": "The right-hand, slightly higher end bearing the arrowhead.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is A carried into panel (b)?",
+        "answer": "Translate the arrow without changing its length or direction.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector arrowhead and tail"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A remains unchanged in both constructions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The shallow arrow in panel (a).",
+       "consequence": "Identifies the vector from which B is subtracted.",
+       "visual_verb": "Highlight A from tail to head.",
+       "level_extra": "A is a vector label; units depend on the physical application.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i18",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(a), beside central steep arrow",
+      "content": "B labels the steep arrow directed down-left.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does B identify?",
+        "answer": "It identifies the vector to be added for A + B and subtracted for A − B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which way does B point?",
+        "answer": "From its upper-right tail towards its lower-left arrowhead.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is B used differently in subtraction?",
+        "answer": "Its direction is reversed to form −B before addition to A.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Arrow direction",
+       "Vector subtraction"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "B is not the upward-pointing arrow in this panel.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The down-left arrow in panel (a).",
+       "consequence": "Its arrowhead fixes which translated arrow is B in panel (b).",
+       "visual_verb": "Trace B towards the lower-left arrowhead.",
+       "level_extra": "B has the same units as A when they are combined.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "diagram_label",
+      "parent_item_id": "i18",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(a), beside rightmost steep arrow",
+      "content": "−B labels the steep arrow directed up-right, opposite to B.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does −B mean in this panel?",
+        "answer": "It is the negative of B, shown with the opposite arrow direction.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrowhead belongs to −B?",
+        "answer": "The upper-right arrowhead on the rightmost steep arrow.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the minus sign not be read as negative length?",
+        "answer": "A vector's magnitude is nonnegative. Negating the vector keeps its magnitude and reverses its direction.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Negative of a vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Negative vector means reversed direction, not negative magnitude.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The up-right arrow in panel (a).",
+       "consequence": "This is the arrow needed for A − B.",
+       "visual_verb": "Reverse a copy of B and retain its length.",
+       "level_extra": "−B and B have equal magnitudes and the same physical units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Bottom, Fig. 3.5(b), right panel",
+      "content": "Panel (b) compares subtraction and addition from one starting point. A is a black arrow from the left vertex to the central-right vertex. From A's head, black B points down-left to the lower vertex and black −B points up-right to the upper vertex; B and −B lie on one straight line in opposite directions. A blue arrow R₁ = A + B runs from A's tail down-right to B's head. A blue arrow R₂ = A − B runs from A's tail up-right to −B's head. The panel is marked (b).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does panel (b) demonstrate?",
+        "answer": "It uses head-to-tail addition to show R₁ = A + B and R₂ = A − B in the same drawing.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which endpoint belongs to the subtraction result?",
+        "answer": "The upper vertex at the head of −B belongs to R₂.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can a learner reconstruct the subtraction arrow step by step?",
+        "answer": "Follow A to its head, then follow −B to the upper vertex. Join A's original tail to that upper vertex and direct the new arrow towards it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the longer blue arrow not necessarily the sum?",
+        "answer": "Whether a resultant is a sum or difference depends on the direction of the second vector, not its displayed length. In this geometry −B reinforces A's upward-right tendency more than B does.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Head-to-tail addition",
+       "Negative vector",
+       "Vector subtraction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Rebuild from arrowheads rather than memorising the shape; subtraction can have a larger resultant magnitude than addition.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: see why A + B and A − B need not point to the same endpoint.",
+         "basis": "standard"
+        },
+        {
+         "step": "From A's head, B and −B lead to opposite endpoints.",
+         "basis": "book"
+        },
+        {
+         "step": "Joining the original tail to each endpoint gives R₁ and R₂ respectively.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.5(b), with blue resultants and black component arrows.",
+       "consequence": "The same head-to-tail rule constructs both answers once the correct second vector is chosen.",
+       "visual_verb": "Build A, append B and −B, then draw both blue resultants.",
+       "level_extra": "Treat arrow lengths as qualitative; no numerical scale or angle is supplied.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "diagram_label",
+      "parent_item_id": "i22",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(b), above the middle black arrow",
+      "content": "A labels the black arrow from the left starting vertex to the central-right vertex.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the role of A in this panel?",
+        "answer": "It is the common first vector for both the sum and the difference constructions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vertex is A's head?",
+        "answer": "The central-right vertex where the tails of B and −B are placed.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does A determine the starting point of each resultant?",
+        "answer": "Both resultants begin at A's original tail, because that is the start of either head-to-tail chain.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Head-to-tail vector chain"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not start the resultant at A's head.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The central shallow arrow of panel (b).",
+       "consequence": "Both blue arrows share A's tail.",
+       "visual_verb": "Highlight A's tail and then its head.",
+       "level_extra": "A retains its direction and magnitude from panel (a).",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "diagram_label",
+      "parent_item_id": "i22",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(b), lower steep black segment",
+      "content": "B labels the black arrow directed down-left from A's head to the lower vertex.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is B doing in this panel?",
+        "answer": "It is added after A to construct the sum R₁.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vertex is B's head?",
+        "answer": "The lower vertex, also reached by the arrow R₁.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can B be recognised after translation?",
+        "answer": "It still has the down-left direction and length of B in panel (a), even though its tail has moved to A's head.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Translation of a vector",
+       "Vector addition"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The lower branch is B, not −B.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The downward branch from A's head.",
+       "consequence": "Following this branch selects the sum rather than the difference.",
+       "visual_verb": "Trace A and then the lower B branch.",
+       "level_extra": "B and R₁ share an endpoint, not a starting point.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "diagram_label",
+      "parent_item_id": "i22",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(b), upper steep black segment",
+      "content": "−B labels the black arrow directed up-right from A's head to the upper vertex.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the upper branch represent?",
+        "answer": "It is −B, the vector added to A when subtracting B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which resultant reaches −B's head?",
+        "answer": "R₂ reaches the upper vertex at −B's head.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this branch related to the lower B branch?",
+        "answer": "They begin at the same point and extend in opposite directions with equal lengths, representing B and its negative.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Negative vector",
+       "Vector subtraction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A − B is constructed by following the −B branch.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "The upper branch from A's head.",
+       "consequence": "The difference endpoint lies at the top of the panel.",
+       "visual_verb": "Reverse B about its tail to form the upper branch.",
+       "level_extra": "Reversal preserves magnitude and units.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram_label",
+      "parent_item_id": "i22",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(b), beside lower blue arrow",
+      "content": "R₁ = A + B labels the blue arrow from A's tail to the lower vertex at B's head.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does R₁ represent?",
+        "answer": "It represents the vector sum A + B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrow carries this label?",
+        "answer": "The blue arrow directed from the left vertex down-right towards the lower vertex.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this the sum even though it points differently from A?",
+        "answer": "The sum joins the start of the A-then-B chain to its final endpoint; it need not point in the direction of either individual vector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Resultant of a head-to-tail chain"
+      ],
+      "exam_importance": "high",
+      "exam_note": "R₁ is a full vector, not the scalar sum of lengths.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Lower blue arrow in panel (b).",
+       "consequence": "Provides the comparison sum alongside the subtraction answer.",
+       "visual_verb": "Join A's tail to B's head.",
+       "level_extra": "R₁ has the units of A and B; subscript 1 identifies this resultant.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "diagram_label",
+      "parent_item_id": "i22",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.5(b), beside upper blue arrow",
+      "content": "R₂ = A − B labels the blue arrow from A's tail to the upper vertex at −B's head.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does R₂ represent?",
+        "answer": "It represents the difference A − B, obtained by adding −B to A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrow is R₂?",
+        "answer": "The long upper blue arrow from the left starting vertex towards the upper-right endpoint.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its direction determined?",
+        "answer": "Draw from the original tail of A towards the final head of −B after placing −B at A's head.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Vector subtraction as addition of a negative"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The arrow must point from the initial tail to the final head, not backwards.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Upper blue arrow in panel (b).",
+       "consequence": "Completes the graphical answer to subtracting B from A.",
+       "visual_verb": "Join A's tail to −B's head and add the arrowhead.",
+       "level_extra": "R₂ has the units of A and B; subscript 2 identifies the difference resultant.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "caption",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0044"
+      ],
+      "where_on_page": "Below Fig. 3.5",
+      "content": "Fig. 3.5 (a) Two vectors A and B, − B is also shown. (b) Subtracting vector B from vector A – the result is R₂. For comparison, addition of vectors A and B, i.e. R₁ is also shown.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the teaching purpose of the two panels?",
+        "answer": "Panel (a) identifies A, B and −B; panel (b) constructs subtraction and includes addition for comparison.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which resultant is the main subtraction answer?",
+        "answer": "R₂ is the result of subtracting B from A; R₁ is the comparison sum.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the caption guide a first reading of the figure?",
+        "answer": "Identify the three given arrows in panel (a), then track A followed by −B in panel (b) before comparing it with A followed by B.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Addition and subtraction of vectors",
+       "Negative vector"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use the caption to verify which subscript names the sum and which names the difference.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: distinguish the purpose of each panel and each resultant.",
+         "basis": "standard"
+        },
+        {
+         "step": "The caption names the input vectors, subtraction result and comparison sum.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 3.5(a) and (b).",
+       "consequence": "Connects the algebra A − B = A + (−B) to its graphical construction.",
+       "visual_verb": "Link each phrase of the caption to its arrow.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0004-b0001",
+     "p0004-b0048"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0004-b0021",
+       "p0004-b0022.2"
+      ],
+      "text_says": "R = (A − B). The vector R = A + B, with the subscript characters 2 1 detached in the next block.",
+      "image_shows": "The subscripts belong to the resultants: R₂ = (A − B) and R₁ = A + B."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "explained",
+      "type_note": "The passage names a graphical method and states the commutative law; its figure reference and conditional wording are not its content type."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'B = B'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "strong",
+      "evidence": [
+       "'first'",
+       "'then'"
+      ],
+      "status": "explained",
+      "type_note": "This states independence of grouping in vector addition, rather than a time-dependent process or the contents of a figure."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'C = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "definition",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "The passage introduces the null vector through cancellation; it is not itself a figure."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'A = 0'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'A = 0'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "cause_effect",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "The journey explains why displacement is zero; it is not a figure description or merely a sequence of motions."
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'B = A'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "comparison",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'R = A'"
+      ],
+      "status": "explained",
+      "type_note": "The passage explicitly contrasts the difference resultant R₂ with the sum resultant R₁; the formulas and figure reference support that comparison."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "process",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "This is a stepwise graphical construction, not a description of an on-page figure."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "comparison",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "explained",
+      "type_note": "The statement compares the outcomes of two graphical methods; it is not itself a figure or a separate causal mechanism."
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 6,
+     "code_silent": 5,
+     "explained": 7,
+     "follows_parent": 8,
+     "role": 2
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "a784a30c0e36335f0bf02091c00dd82f172024f15ceb44fc51f0bcf3c5ab3ad1",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 27626,
+    "output_tokens": 1088,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The unit explains vector-addition laws, the null vector, subtraction and the parallelogram construction. The review checks textual coverage, mathematical meaning and the arrows and labels in Figure 3.5.",
+      "key_questions": [
+       "Are order and grouping distinguished correctly?",
+       "Are zero-vector algebra and its physical interpretation explained?",
+       "Do the subtraction construction and both resultant arrows match the image?",
+       "Is the parallelogram resultant directed correctly and linked to the triangle method?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the regrouping of fragmented source blocks and the revised content types.",
+        "reason": "The items preserve the complete teaching statements and classify their actual content rather than incidental figure references."
+       },
+       {
+        "decision": "Accept the coverage and depth.",
+        "reason": "All visible teaching content is captured, with appropriate explanations, prerequisites and exam traps."
+       }
+      ],
+      "uncertain": [
+       "Referenced figures on other pages are unavailable; their unseen details cannot be checked."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites are supplied before the relevant explanations."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The progression from addition through cancellation to subtraction and alternative construction is coherent."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Everyday interpretation and exam layers are identified; related constructions share A and B."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Not applicable: these are complementary methods, not successive systems replacing failed ones."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard supplementary explanations are appropriately distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Explanations reach the required textbook and entrance-exam depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes include scope, decisions with reasons and unavailable-figure uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is cut short or omitted."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Meaning, construction, examples and consequences extend beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and presentation suit Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Text, equations, caption, both panels and their labels and arrows are covered."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running header and edition footer are treated as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Not applicable: no table."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Arrow directions, endpoints, branches and label referents match Figure 3.5."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations and subscripts are correctly interpreted; scalar and vector zeros are distinguished."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions explain why and how, including geometric construction and cancellation."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and supplementary physics is correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content-type changes are justified and fit the statements taught."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete mathematical and physical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam importance, traps and in-text-question links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Detached native-text subscripts are explicitly reported and resolved using the image."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No substantive printed typo is silently corrected."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based answers and outside explanations are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Concepts are opened through plain meanings, images, needs and consequences; label items receive suitable contextual explanation."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Every deep item includes why explanations and a depth rationale; no topic-video durations are proposed."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798811308.9645495
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 432.8,
+ "navin_verdict": null
+}

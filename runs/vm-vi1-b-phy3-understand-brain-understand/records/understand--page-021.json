@@ -1,0 +1,2664 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-021",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "94b75420d758cd7f21a0aa751dad94346c61c94c313da209e126cdf57991b2e4",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-021",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-021",
+   "title": "Page 21 of 22",
+   "pages": [
+    21
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0021-b0005"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'd = 0'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0021-b0012",
+     "p0021-b0013"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0021-b0016"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '200 m'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0021-b0018"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0021-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'equal to'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0021-b0022"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1 km'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0021-b0023"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0021-b0024"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '10 min'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0021-b0025"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'average'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0021-b0026"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0021-b0028"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '500 m'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0021-b0031"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'located'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0021-b0032",
+     "p0021-b0033"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '10 km'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0021-b0034"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'average'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0021-b0035",
+     "p0021-b0036",
+     "p0021-b0037"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '25 m'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0021-b0019.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0021-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0021-b0002",
+    "p0021-b0003",
+    "p0021-b0004",
+    "p0021-b0005",
+    "p0021-b0006",
+    "p0021-b0007",
+    "p0021-b0008",
+    "p0021-b0009",
+    "p0021-b0010",
+    "p0021-b0011",
+    "p0021-b0012",
+    "p0021-b0013",
+    "p0021-b0014",
+    "p0021-b0015",
+    "p0021-b0016",
+    "p0021-b0017",
+    "p0021-b0018",
+    "p0021-b0019",
+    "p0021-b0020",
+    "p0021-b0021",
+    "p0021-b0022",
+    "p0021-b0023",
+    "p0021-b0024",
+    "p0021-b0025",
+    "p0021-b0026",
+    "p0021-b0027",
+    "p0021-b0028",
+    "p0021-b0029",
+    "p0021-b0030",
+    "p0021-b0031",
+    "p0021-b0032",
+    "p0021-b0033",
+    "p0021-b0034",
+    "p0021-b0035",
+    "p0021-b0036",
+    "p0021-b0037",
+    "p0021-b0038",
+    "p0021-b0019.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0021-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0021-b0039",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "48 PHYSICS"
+  },
+  "source": {
+   "block_ids": [
+    "p0021-b0001",
+    "p0021-b0002",
+    "p0021-b0003",
+    "p0021-b0004",
+    "p0021-b0005",
+    "p0021-b0006",
+    "p0021-b0007",
+    "p0021-b0008",
+    "p0021-b0009",
+    "p0021-b0010",
+    "p0021-b0011",
+    "p0021-b0012",
+    "p0021-b0013",
+    "p0021-b0014",
+    "p0021-b0015",
+    "p0021-b0016",
+    "p0021-b0017",
+    "p0021-b0018",
+    "p0021-b0019",
+    "p0021-b0020",
+    "p0021-b0021",
+    "p0021-b0022",
+    "p0021-b0023",
+    "p0021-b0024",
+    "p0021-b0025",
+    "p0021-b0026",
+    "p0021-b0027",
+    "p0021-b0028",
+    "p0021-b0029",
+    "p0021-b0030",
+    "p0021-b0031",
+    "p0021-b0032",
+    "p0021-b0033",
+    "p0021-b0034",
+    "p0021-b0035",
+    "p0021-b0036",
+    "p0021-b0037",
+    "p0021-b0038",
+    "p0021-b0019.2",
+    "p0021-b0039"
+   ],
+   "page_images": [
+    {
+     "page": 21,
+     "sha256": "0a7e9805a07435a098ab3aba36aaa11ab74899191e7cea666c46c8f9b9716402"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-021\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-021\",\"title\":\"Page 21 of 22\",\"pages\":[21]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0021-b0005\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'd = 0'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0021-b0012\",\"p0021-b0013\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0021-b0016\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '200 m'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0021-b0018\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0021-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'equal to'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0021-b0022\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1 km'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0021-b0023\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0021-b0024\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '10 min'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0021-b0025\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'average'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0021-b0026\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0021-b0028\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '500 m'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0021-b0031\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'located'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0021-b0032\",\"p0021-b0033\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '10 km'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0021-b0034\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'average'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0021-b0035\",\"p0021-b0036\",\"p0021-b0037\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '25 m'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0021-b0019.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 3'; 'Fig.'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0021-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0021-b0002\",\"p0021-b0003\",\"p0021-b0004\",\"p0021-b0005\",\"p0021-b0006\",\"p0021-b0007\",\"p0021-b0008\",\"p0021-b0009\",\"p0021-b0010\",\"p0021-b0011\",\"p0021-b0012\",\"p0021-b0013\",\"p0021-b0014\",\"p0021-b0015\",\"p0021-b0016\",\"p0021-b0017\",\"p0021-b0018\",\"p0021-b0019\",\"p0021-b0020\",\"p0021-b0021\",\"p0021-b0022\",\"p0021-b0023\",\"p0021-b0024\",\"p0021-b0025\",\"p0021-b0026\",\"p0021-b0027\",\"p0021-b0028\",\"p0021-b0029\",\"p0021-b0030\",\"p0021-b0031\",\"p0021-b0032\",\"p0021-b0033\",\"p0021-b0034\",\"p0021-b0035\",\"p0021-b0036\",\"p0021-b0037\",\"p0021-b0038\",\"p0021-b0019.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0021-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0021-b0039\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"48 PHYSICS\"},\"source\":{\"block_ids\":[\"p0021-b0001\",\"p0021-b0002\",\"p0021-b0003\",\"p0021-b0004\",\"p0021-b0005\",\"p0021-b0006\",\"p0021-b0007\",\"p0021-b0008\",\"p0021-b0009\",\"p0021-b0010\",\"p0021-b0011\",\"p0021-b0012\",\"p0021-b0013\",\"p0021-b0014\",\"p0021-b0015\",\"p0021-b0016\",\"p0021-b0017\",\"p0021-b0018\",\"p0021-b0019\",\"p0021-b0020\",\"p0021-b0021\",\"p0021-b0022\",\"p0021-b0023\",\"p0021-b0024\",\"p0021-b0025\",\"p0021-b0026\",\"p0021-b0027\",\"p0021-b0028\",\"p0021-b0029\",\"p0021-b0030\",\"p0021-b0031\",\"p0021-b0032\",\"p0021-b0033\",\"p0021-b0034\",\"p0021-b0035\",\"p0021-b0036\",\"p0021-b0037\",\"p0021-b0038\",\"p0021-b0019.2\",\"p0021-b0039\"],\"page_images\":[{\"page\":21,\"sha256\":\"0a7e9805a07435a098ab3aba36aaa11ab74899191e7cea666c46c8f9b9716402\"}]}}\n\nNative text blocks of this page (id | text):\np0021-b0001 | (running) MOTION IN A PLANE 47\np0021-b0002 | (c) |a−b| < |a| + |b|\np0021-b0003 | (d) |a−b| > ||a| − |b||\np0021-b0004 | When does the equality sign above apply?\np0021-b0005 | 3.7 Given a + b + c + d = 0, which of the following\np0021-b0006 | statements are correct : Q\np0021-b0007 | (a)a, b, c, and d must each be a null vector,\np0021-b0008 | (b)The magnitude of (a+c) equals the magnitude of\np0021-b0009 | (b+d),\np0021-b0010 | (c) The magnitude of a can never be greater than the\np0021-b0011 | sum of the magnitudes of b, c, and d,\np0021-b0012 | (d)b + c must lie in the plane of a and d if a and d are\np0021-b0013 | not collinear, and in the line of a and d, if they are\np0021-b0014 | collinear ?\np0021-b0015 | 3.8 Three girls skating on a circular ice ground of radius\np0021-b0016 | 200 m start from a point P on the edge of the ground\np0021-b0017 | and reach a point Q diametrically opposite to P following\np0021-b0018 | different paths as shown in Fig. 3.19. What is the\np0021-b0019 | magnitude of the displacement vector for each ? For\np0021-b0020 | which girl is this equal to the actual length of\np0021-b0021 | path skate ?\np0021-b0022 | 3.9 A cyclist starts from the centre O of a circular park of radius 1 km, reaches the edge P\np0021-b0023 | of the park, then cycles along the circumference, and returns to the centre along QO\np0021-b0024 | as shown in Fig. 3.20. If the round trip takes 10 min, what is the (a) net displacement,\np0021-b0025 | (b) average velocity, and (c) average speed of the cyclist ?\np0021-b0026 | Fig. 3.20\np0021-b0027 | 3.10 On an open ground, a motorist follows a track that turns to his left by an angle of 60°\np0021-b0028 | after every 500 m. Starting from a given turn, specify the displacement of the motorist\np0021-b0029 | at the third, sixth and eighth turn. Compare the magnitude of the displacement with\np0021-b0030 | the total path length covered by the motorist in each case.\np0021-b0031 | 3.11 A passenger arriving in a new town wishes to go from the station to a hotel located\np0021-b0032 | 10 km away on a straight road from the station. A dishonest cabman takes him along\np0021-b0033 | a circuitous path 23 km long and reaches the hotel in 28 min. What is (a) the average\np0021-b0034 | speed of the taxi, (b) the magnitude of average velocity ? Are the two equal ?\np0021-b0035 | 3.12 The ceiling of a long hall is 25 m high. What is the maximum horizontal distance that\np0021-b0036 | a ball thrown with a speed of 40 m s⁻¹ can go without hitting the ceiling of the hall ?\np0021-b0037 | 3.13 A cricketer can throw a ball to a maximum horizontal distance of 100 m. How much\np0021-b0038 | high above the ground can the cricketer throw the same ball ?\np0021-b0019.2 | (label) Fig. 3.19\np0021-b0039 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "f94b2b01349c7acff4b5847341b6b1983fd1798be56ebbe5e526271e28c09eb9",
+    "base64_chars": 479216
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798812952.2960472,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "edba2068b57abd106677c920bd70a48ab66a4a9daef13c8f1c467820ac19d2e7",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17601,
+    "output_tokens": 11828,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This exercise page tests vector inequalities, displacement versus distance, average velocity versus average speed, and projectile range with and without a height constraint.",
+    "key_questions": [
+     "When do vector magnitude inequalities become equalities?",
+     "What follows from four vectors having zero resultant?",
+     "Why can different paths have the same displacement but different distances?",
+     "How are a closed trip, repeated turns and a ceiling constraint handled mathematically?"
+    ],
+    "decisions": [
+     {
+      "decision": "Keep the continued question and its visible options separate.",
+      "reason": "The preceding stem and earlier options are not supplied."
+     },
+     {
+      "decision": "Classify exercise stems and options as none, and diagrams as figure.",
+      "reason": "Keyword-based proposals describe fragments rather than the role of the complete numerical questions."
+     },
+     {
+      "decision": "Mark worked solutions as outside.",
+      "reason": "The page supplies questions and figures, not their solutions."
+     },
+     {
+      "decision": "Use the short quarter-circle route for Question 3.9, while flagging the arc ambiguity.",
+      "reason": "P and Q mark perpendicular radii, but the circumference itself has no directional arrow."
+     }
+    ],
+    "uncertain": [
+     "The full preceding question is unavailable; only its visible continuation is interpreted.",
+     "Question 3.9 does not explicitly mark which circumference arc is travelled. The conventional solution uses the minor quarter-circle arc.",
+     "Questions 3.12 and 3.13 implicitly use ideal projectile motion, equal launch and landing levels, and the same available launch speed; g is not specified."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This exercise page tests vector inequalities, displacement versus distance, average velocity versus average speed, and projectile range with and without a height constraint.",
+     "key_questions": [
+      "When do vector magnitude inequalities become equalities?",
+      "What follows from four vectors having zero resultant?",
+      "Why can different paths have the same displacement but different distances?",
+      "How are a closed trip, repeated turns and a ceiling constraint handled mathematically?"
+     ],
+     "decisions": [
+      {
+       "decision": "Keep the continued question and its visible options separate.",
+       "reason": "The preceding stem and earlier options are not supplied."
+      },
+      {
+       "decision": "Classify exercise stems and options as none, and diagrams as figure.",
+       "reason": "Keyword-based proposals describe fragments rather than the role of the complete numerical questions."
+      },
+      {
+       "decision": "Mark worked solutions as outside.",
+       "reason": "The page supplies questions and figures, not their solutions."
+      },
+      {
+       "decision": "Use the short quarter-circle route for Question 3.9, while flagging the arc ambiguity.",
+       "reason": "P and Q mark perpendicular radii, but the circumference itself has no directional arrow."
+      }
+     ],
+     "uncertain": [
+      "The full preceding question is unavailable; only its visible continuation is interpreted.",
+      "Question 3.9 does not explicitly mark which circumference arc is travelled. The conventional solution uses the minor quarter-circle arc.",
+      "Questions 3.12 and 3.13 implicitly use ideal projectile motion, equal launch and landing levels, and the same available launch speed; g is not specified."
+     ]
+    },
+    "page_summary": "Exercises 3.7–3.13 and the end of the preceding exercise apply vector addition, path-independent displacement, average motion quantities, regular-hexagon geometry and projectile motion. Figures 3.19 and 3.20 supply essential endpoint and route geometry.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0004"
+      ],
+      "where_on_page": "top, continuation of preceding exercise",
+      "content": "Continued from the previous page: vector magnitude inequalities involving a and b. When does the equality sign above apply?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What can be answered from this visible continuation?",
+        "answer": "The visible options bound |a−b| above by |a|+|b| and below by ||a|−|b||; their equality conditions can be determined without reconstructing the missing options.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the equality conditions follow geometrically?",
+        "answer": "Apply the triangle inequality to a+(−b). The upper bound is reached when nonzero a and b are oppositely directed; the lower bound is reached when they have the same direction. If either vector is zero, both bounds are equalities.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector magnitude",
+       "vector subtraction",
+       "triangle inequality"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not transfer the equality conditions for |a+b| unchanged to |a−b|.",
+      "tests_item_ids": [
+       "i2",
+       "i3"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i2",
+      "kind": "answer_option",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0002"
+      ],
+      "where_on_page": "top, option (c)",
+      "content": "(c) |a−b| ≤ |a| + |b|",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this inequality compare?",
+        "answer": "It compares the magnitude of a vector difference with the sum of the individual magnitudes. The bold a and b are vectors; vertical bars denote magnitude, in the units of those vectors.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is it valid, and when is equality possible?",
+        "answer": "The resultant of a and −b cannot be longer than the two vectors placed head to tail. Equality requires them to point in the same direction, so nonzero a and b must be opposite; a zero vector also gives equality.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "head-to-tail vector addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The printed sign includes equality.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "magnitude",
+         "plain_meaning": "vector कितना बड़ा है, direction को अलग रखकर",
+         "everyday_image": "तीर की लंबाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A vector difference is a sum with the second arrow reversed.",
+         "basis": "standard"
+        },
+        {
+         "step": "The direct resultant cannot exceed the two-arrow route.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Two arrows placed head to tail.",
+       "consequence": "Opposite original vectors maximise the magnitude of their difference for fixed magnitudes.",
+       "visual_verb": "reverse b and straighten the two arrows",
+       "level_extra": "Include zero-vector equality as a degenerate case.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i3",
+      "kind": "answer_option",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0003"
+      ],
+      "where_on_page": "top, option (d)",
+      "content": "(d) |a−b| ≥ ||a| − |b||",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the lower bound here?",
+        "answer": "The magnitude of a−b is at least the absolute difference of the two magnitudes. The outer bars on the right make the scalar difference nonnegative.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the bound be proved?",
+        "answer": "From a=(a−b)+b, |a|−|b|≤|a−b|. Interchanging a and b gives |b|−|a|≤|a−b|. Together these establish the absolute-value bound. Equality holds for same-direction nonzero vectors, or when either vector is zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "absolute value",
+       "triangle inequality"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish a vector difference from the difference of magnitudes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "||a| − |b||",
+         "plain_meaning": "दोनों लंबाइयों के फर्क का बिना minus वाला मान",
+         "everyday_image": "दो साथ रखी पेंसिलों की लंबाई का फर्क"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The difference vector must supply any shortfall between the two original lengths.",
+         "basis": "standard"
+        },
+        {
+         "step": "Taking both possible length orderings gives an absolute difference.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Two parallel arrows starting at a common point.",
+       "consequence": "Same-direction vectors give the smallest possible difference magnitude.",
+       "visual_verb": "align arrows and mark the gap",
+       "level_extra": "The lower bound is zero when the two magnitudes are equal, but the actual vector difference need not be zero.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i4",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0005",
+       "p0021-b0006"
+      ],
+      "where_on_page": "upper left, exercise 3.7 stem",
+      "content": "3.7 Given a + b + c + d = 0, which of the following statements are correct :",
+      "content_type": "none",
+      "type_note": "This is a multiple-statement exercise stem, not an asserted numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the given equation mean?",
+        "answer": "The vector sum of a, b, c and d is the null vector. It constrains their combined effect rather than requiring each vector to vanish.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the statements be tested efficiently?",
+        "answer": "Rearrange the same equation into a+c=−(b+d), a=−(b+c+d), and b+c=−(a+d). These forms establish (b), (c) and (d); statement (a) is false.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "null vector",
+       "vector addition",
+       "triangle inequality",
+       "collinear vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Correct statements: (b), (c), (d).",
+      "tests_item_ids": [
+       "i5",
+       "i6",
+       "i7",
+       "i8"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i5",
+      "kind": "answer_option",
+      "parent_item_id": "i4",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0007"
+      ],
+      "where_on_page": "upper left, 3.7(a)",
+      "content": "(a) a, b, c, and d must each be a null vector,",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Is this statement correct?",
+        "answer": "No. Zero resultant does not imply zero individual vectors.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is cancellation enough to disprove it?",
+        "answer": "Choose a nonzero a, let b=−a, and choose c=d=0. The required sum is zero although a and b are nonzero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "opposite vectors",
+       "null vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A zero sum is not a list of zero terms.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "null vector",
+         "plain_meaning": "जिस vector का magnitude zero हो",
+         "everyday_image": "वापस उसी जगह आने पर शुरू से आखिर तक का तीर zero"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We must distinguish an individual contribution from the total.",
+         "basis": "standard"
+        },
+        {
+         "step": "Equal and opposite contributions cancel without individually vanishing.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "a and −a as one cancelling pair.",
+       "consequence": "Reject option (a).",
+       "visual_verb": "cancel opposite arrows",
+       "level_extra": "Use a counterexample to disprove a 'must' statement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i6",
+      "kind": "answer_option",
+      "parent_item_id": "i4",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0008",
+       "p0021-b0009"
+      ],
+      "where_on_page": "upper left, 3.7(b)",
+      "content": "(b) The magnitude of (a + c) equals the magnitude of (b + d),",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Is equality of these magnitudes required?",
+        "answer": "Yes. Rearranging the given equation gives a+c=−(b+d).",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the minus sign not change the magnitude?",
+        "answer": "Multiplying a vector by −1 reverses its direction without changing its length. The two sums therefore have equal magnitudes, although they need not be equal vectors.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "negative of a vector",
+       "vector magnitude"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Equal magnitudes do not imply equal directions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "magnitude of (a + c)",
+         "plain_meaning": "a और c जोड़ने पर बने तीर की लंबाई",
+         "everyday_image": "दो रास्तों के बाद शुरू से अंत तक सीधा तीर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Group the four contributions into two resultant vectors.",
+         "basis": "standard"
+        },
+        {
+         "step": "A zero total requires the two resultants to be negatives of one another.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Two grouped sides of a closed vector polygon.",
+       "consequence": "Accept option (b).",
+       "visual_verb": "group and reverse resultants",
+       "level_extra": "Do not replace magnitude of a sum with sum of magnitudes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i7",
+      "kind": "answer_option",
+      "parent_item_id": "i4",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0010",
+       "p0021-b0011"
+      ],
+      "where_on_page": "upper left, 3.7(c)",
+      "content": "(c) The magnitude of a can never be greater than the sum of the magnitudes of b, c, and d,",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What inequality tests this statement?",
+        "answer": "The claim is |a|≤|b|+|c|+|d|, and it is correct.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does zero resultant imply this bound?",
+        "answer": "Since a=−(b+c+d), |a|=|b+c+d|. Applying the triangle inequality twice gives |b+c+d|≤|b+c|+|d|≤|b|+|c|+|d|.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "triangle inequality for vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Generalise the two-vector inequality by successive grouping.",
+      "tests_item_ids": [
+       "i2"
+      ],
+      "unpack": {
+       "terms": [
+        {
+         "term": "sum of the magnitudes",
+         "plain_meaning": "हर तीर की लंबाई को अलग-अलग लेकर जोड़ना",
+         "everyday_image": "टेढ़े रास्ते के हर हिस्से की लंबाई जोड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The three other vectors must together cancel a.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their resultant cannot exceed their combined individual lengths.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A closed four-arrow route.",
+       "consequence": "Accept option (c).",
+       "visual_verb": "compare the direct arrow with three joined arrows",
+       "level_extra": "Equality requires nonzero b, c and d to be aligned in one direction, opposite a.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i8",
+      "kind": "answer_option",
+      "parent_item_id": "i4",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0012",
+       "p0021-b0013",
+       "p0021-b0014"
+      ],
+      "where_on_page": "upper left, 3.7(d)",
+      "content": "(d) b + c must lie in the plane of a and d if a and d are not collinear, and in the line of a and d, if they are collinear ?",
+      "content_type": "none",
+      "type_note": "This is an option about the geometry of a constrained vector sum, not a causal exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Is the resultant b+c constrained to the stated plane or line?",
+        "answer": "Yes, because b+c=−(a+d). A sum of a and d belongs to their span, and reversing it does not take it outside that span.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does this not require b and c individually to lie in that plane?",
+        "answer": "Their components perpendicular to the plane can be equal and opposite, cancelling in the sum. Only b+c is constrained. If a and d are collinear, their sum and its negative are along that line or are zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "non-collinear vectors define a plane",
+       "vector components",
+       "collinear vectors"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Constrain the resultant, not its individual summands.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "collinear",
+         "plain_meaning": "एक ही सीधी line की direction में",
+         "everyday_image": "एक सीधी पटरी पर आगे या पीछे जाते तीर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to locate b+c without knowing b and c separately.",
+         "basis": "standard"
+        },
+        {
+         "step": "Replace it by −(a+d), whose plane or line is known.",
+         "basis": "standard"
+        },
+        {
+         "step": "Opposite out-of-plane components may cancel, so no individual-plane claim follows.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Two arrows on a tabletop; their resultant stays in the tabletop plane.",
+       "consequence": "Accept option (d), including a zero resultant as a degenerate case.",
+       "visual_verb": "cancel perpendicular components and project the resultant",
+       "level_extra": "If both a and d are zero, no unique line is defined, but b+c=0 still satisfies the intended span statement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i9",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0015",
+       "p0021-b0016",
+       "p0021-b0017",
+       "p0021-b0018",
+       "p0021-b0019",
+       "p0021-b0020",
+       "p0021-b0021"
+      ],
+      "where_on_page": "middle upper left, exercise 3.8",
+      "content": "3.8 Three girls skating on a circular ice ground of radius 200 m start from a point P on the edge of the ground and reach a point Q diametrically opposite to P following different paths as shown in Fig. 3.19. What is the magnitude of the displacement vector for each ? For which girl is this equal to the actual length of path skate [skated] ?",
+      "content_type": "none",
+      "type_note": "The complete passage is an exercise comparing displacement with path length; its numerical and figure-reference fragments are not separate facts or figures.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the displacement magnitude of each girl?",
+        "answer": "All three travel between the same diametrically opposite endpoints, so each displacement magnitude is PQ=2R=400 m, directed from P to Q.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is displacement equal to distance only for girl B?",
+        "answer": "Displacement depends only on endpoints. B follows the straight diameter from P to Q without reversal, so her distance is 400 m. The curved paths of A and C are longer; their exact lengths cannot be calculated from this sketch.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "diameter equals twice radius",
+       "distance and displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not assume curved paths are semicircles.",
+      "tests_item_ids": [
+       "i10"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper right, Fig. 3.19",
+      "content": "A circular ground has Q at its top and P at its bottom, endpoints of a vertical diameter. Three paths run from P to Q: a curved blue path on the left labelled A, the straight black diameter labelled B, and a winding blue path on the right. Upward arrowheads show travel from P toward Q. The right-hand path represents the third girl, C, but no C label is visibly printed.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What common feature must be read before comparing the routes?",
+        "answer": "All three paths share P as their start and Q as their finish, with P and Q at opposite ends of a diameter.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route is straight?",
+        "answer": "The central route labelled B lies along PQ; the left and right routes curve away from it.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the displacement arrows overlap?",
+        "answer": "A displacement arrow joins the initial and final positions, not the intermediate positions. All three displacement arrows therefore coincide with the upward diameter PQ.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "initial and final positions",
+       "displacement vector"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read the arrow direction as well as the shared endpoints.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "diametrically opposite",
+         "plain_meaning": "circle के centre से गुजरने वाली line के दोनों सिरों पर",
+         "everyday_image": "गोल घड़ी पर 12 और 6 की जगह"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Different routes make travelled lengths difficult to compare visually.",
+         "basis": "standard"
+        },
+        {
+         "step": "Mark common endpoints and replace each route by one straight displacement arrow.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The circular skating ground in Fig. 3.19.",
+       "consequence": "All displacement magnitudes are equal, although route lengths differ.",
+       "visual_verb": "overlay three endpoint arrows",
+       "level_extra": "Equality of distance and displacement magnitude requires straight travel without backtracking.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i10",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0006"
+      ],
+      "where_on_page": "Fig. 3.19, top of circle",
+      "content": "Q: final position shared by the three girls, at the top end of the diameter.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Q mark?",
+        "answer": "Q marks the destination on the edge of the circular ground.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which point is opposite Q?",
+        "answer": "P is the diametrically opposite starting point.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does Q determine displacement?",
+        "answer": "It is the endpoint of the arrow drawn from P, so PQ specifies the displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "endpoint of a vector"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Q is a point label, not a physical quantity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Top endpoint of PQ.",
+       "consequence": "The final point is common to every route.",
+       "visual_verb": "mark the finish",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i10",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.19, bottom of circle",
+      "content": "P: common starting position, at the bottom end of the diameter.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does P identify?",
+        "answer": "P identifies the starting point on the circular boundary.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which routes start here?",
+        "answer": "All three illustrated routes begin at P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the displacement direction read?",
+        "answer": "The displacement begins at P and ends at Q, so its direction is upward in this drawing.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "initial position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read displacement from start to finish, not the reverse.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Bottom endpoint of PQ.",
+       "consequence": "P anchors the tail of each displacement arrow.",
+       "visual_verb": "anchor the arrow tail",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i10",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.19, left interior",
+      "content": "A: the girl following the curved left-hand path from P to Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A identify?",
+        "answer": "A identifies the curved path to the left of the straight diameter.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which endpoints does A share with B?",
+        "answer": "Both begin at P and finish at Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is A's distance greater than 400 m?",
+        "answer": "The curved route is longer than the straight segment joining its endpoints, while the displacement magnitude remains 400 m.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "path length versus endpoint separation"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The curve is not specified as a circular arc.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Left blue route.",
+       "consequence": "A has distance greater than displacement magnitude.",
+       "visual_verb": "trace the bend",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "diagram_label",
+      "parent_item_id": "i10",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.19, beside central diameter",
+      "content": "B: the girl travelling straight from P to Q along the diameter.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does B identify?",
+        "answer": "B identifies the straight central route joining P and Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route has distance equal to displacement magnitude?",
+        "answer": "B's route does, because it goes directly from P to Q without reversing.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is straightness alone not the complete equality condition?",
+        "answer": "Backtracking along a straight line adds distance without increasing the final endpoint separation. The depicted B route has no such reversal.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "distance and displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Include the no-backtracking condition.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Central black diameter.",
+       "consequence": "B travels exactly 400 m.",
+       "visual_verb": "trace the direct diameter",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "caption",
+      "parent_item_id": "i10",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0019.2"
+      ],
+      "where_on_page": "below upper-right diagram",
+      "content": "Fig. 3.19",
+      "content_type": "none",
+      "type_note": "A figure number is a reference caption; the diagram content is captured separately.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i16",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0022",
+       "p0021-b0023",
+       "p0021-b0024",
+       "p0021-b0025"
+      ],
+      "where_on_page": "middle, exercise 3.9",
+      "content": "3.9 A cyclist starts from the centre O of a circular park of radius 1 km, reaches the edge P of the park, then cycles along the circumference, and returns to the centre along QO as shown in Fig. 3.20. If the round trip takes 10 min, what is the (a) net displacement, (b) average velocity, and (c) average speed of the cyclist ?",
+      "content_type": "none",
+      "type_note": "These blocks form one exercise, not separate facts or a process exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the net displacement and average velocity?",
+        "answer": "Both are zero: the cyclist starts and ends at O. Average velocity is the zero displacement vector divided by the total time of 10 min.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is average speed calculated for the intended minor arc?",
+        "answer": "The distance is OP+arc PQ+QO=1+π/2+1=2+π/2 km. Hence average speed=(2+π/2)/10 km min⁻¹≈0.357 km min⁻¹=21.4 km h⁻¹≈5.95 m s⁻¹.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is average speed not zero?",
+        "answer": "Distance counts the whole route rather than endpoint separation. If the major arc were intended instead, the distance would be 2+3π/2 km and the average speed about 11.19 m s⁻¹, while displacement and average velocity would still be zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "arc length rθ with θ in radians",
+       "average speed",
+       "average velocity",
+       "unit conversion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use total elapsed time; a closed trip has zero average velocity, not zero average speed.",
+      "tests_item_ids": [
+       "i17"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i17",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "centre of page, Fig. 3.20",
+      "content": "A circular park has centre O, boundary point P to the right and boundary point Q at the top. Blue perpendicular radii OP and OQ meet at O. A rightward arrow along OP indicates outward travel O→P; a downward arrow along QO indicates return Q→O. The black circumference connects P and Q, but carries no route-direction arrow.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What geometry does the drawing supply?",
+        "answer": "OP and OQ are perpendicular radii, and O is both the departure and return point.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arc is used in the conventional solution?",
+        "answer": "The minor arc PQ subtends π/2 radians, so its length is πr/2. The diagram leaves the alternative major arc visually unmarked.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the route be built to prevent a distance error?",
+        "answer": "Trace O→P, then the chosen circumference arc P→Q, then Q→O. Add two radii and the arc rather than replacing the route by chord PQ.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "radius",
+       "quarter circle",
+       "distance versus displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not omit either radial leg.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "circumference",
+         "plain_meaning": "circle की गोल बाहरी boundary",
+         "everyday_image": "गोल थाली का किनारा"
+        },
+        {
+         "term": "round trip",
+         "plain_meaning": "चलकर फिर शुरू वाली जगह लौटना",
+         "everyday_image": "घर से दुकान जाकर घर वापस आना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To find speed, the entire route must be counted.",
+         "basis": "standard"
+        },
+        {
+         "step": "Separate the route into outward radius, arc and inward radius.",
+         "basis": "standard"
+        },
+        {
+         "step": "Compare that nonzero distance with the zero endpoint separation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Cyclist's route in the circular park.",
+       "consequence": "Distance and displacement give different averages for the same trip.",
+       "visual_verb": "trace three legs and collapse the endpoint arrow",
+       "level_extra": "Use radians in s=rθ; explicitly identify the chosen arc.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.20, centre",
+      "content": "O: centre of the park, start and finish of the cyclist's trip.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does O locate?",
+        "answer": "O locates the centre where the two radii meet.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route legs touch O?",
+        "answer": "OP starts at O and QO finishes there.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does O determine the net displacement?",
+        "answer": "The final position equals the initial position O, making their vector difference zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "initial and final position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The printed O is a point label, not the numeral zero.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Centre of circular park.",
+       "consequence": "The route is closed.",
+       "visual_verb": "highlight coincident start and finish",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.20, right boundary",
+      "content": "P: point on the right boundary reached after travelling outward from O along radius OP.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does P mark?",
+        "answer": "P marks the end of the outward radial leg on the right edge of the park.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which path begins after reaching P?",
+        "answer": "The circumference part of the journey begins at P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How much distance does reaching P contribute?",
+        "answer": "OP equals the park radius, so it contributes 1 km to the total distance.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "radius"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "OP is a travelled radius, not a diameter.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Right-hand endpoint of OP.",
+       "consequence": "One radius must be included before counting the arc.",
+       "visual_verb": "move outward along OP",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i17",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 3.20, top boundary",
+      "content": "Q: top boundary point from which the cyclist returns to O along radius QO.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Q mark?",
+        "answer": "Q marks the top point where circumference travel ends and inward radial travel begins.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which direction is indicated along QO?",
+        "answer": "The arrow points downward, from Q toward O.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does QO affect distance and displacement?",
+        "answer": "It adds another 1 km of distance and brings the cyclist back to the starting position, making the total displacement zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "radius",
+       "closed route"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not stop the trip at Q.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Top endpoint of OQ.",
+       "consequence": "The final radial leg closes the trip.",
+       "visual_verb": "return inward along QO",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "caption",
+      "parent_item_id": "i17",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0026"
+      ],
+      "where_on_page": "below central diagram",
+      "content": "Fig. 3.20",
+      "content_type": "none",
+      "type_note": "This is the figure's reference number, not its visual content.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i22",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0027",
+       "p0021-b0028",
+       "p0021-b0029",
+       "p0021-b0030"
+      ],
+      "where_on_page": "lower half, exercise 3.10",
+      "content": "3.10 On an open ground, a motorist follows a track that turns to his left by an angle of 60° after every 500 m. Starting from a given turn, specify the displacement of the motorist at the third, sixth and eighth turn. Compare the magnitude of the displacement with the total path length covered by the motorist in each case.",
+      "content_type": "none",
+      "type_note": "The 500 m fragment belongs to a vector-geometry exercise rather than a standalone numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What shape is generated by the repeated turns?",
+        "answer": "Equal 500 m legs with successive left exterior turns of 60° trace a regular hexagon. Six legs return the motorist to the starting turn; later legs repeat the route.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the three displacements be specified with directions?",
+        "answer": "Take the first leg as +x and left as +y. After three legs, Δr=(500,500√3) m: magnitude 1000 m, 60° left of the first leg. After six legs, Δr=0 with no direction. After eight legs, the position matches that after two legs, so Δr=(750,250√3) m: magnitude 500√3 m≈866 m, 30° left of the first leg.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "How do these compare with the path lengths?",
+        "answer": "At the third, sixth and eighth turns the distances are 1500 m, 3000 m and 4000 m respectively. The corresponding displacement-magnitude-to-distance ratios are 2/3, 0 and √3/8.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why should one not add 60° to the displacement direction at every turn?",
+        "answer": "The turn rotates the next leg, not the accumulated displacement. Add leg vectors or use the hexagon's endpoint geometry to find the resultant.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector components",
+       "exterior angle of a regular polygon",
+       "sine and cosine of 30° and 60°",
+       "distance versus displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Count completed legs from the starting turn; six turns complete one hexagonal circuit.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i23",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0031",
+       "p0021-b0032",
+       "p0021-b0033",
+       "p0021-b0034"
+      ],
+      "where_on_page": "lower section, exercise 3.11",
+      "content": "3.11 A passenger arriving in a new town wishes to go from the station to a hotel located 10 km away on a straight road from the station. A dishonest cabman takes him along a circuitous path 23 km long and reaches the hotel in 28 min. What is (a) the average speed of the taxi, (b) the magnitude of average velocity ? Are the two equal ?",
+      "content_type": "none",
+      "type_note": "This is a complete numerical comparison exercise, not an anatomical structure or separate facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which quantities go into the two averages?",
+        "answer": "Average speed uses the travelled distance 23 km; the magnitude of average velocity uses the 10 km endpoint separation. Both use the same elapsed time of 28 min.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "What are the numerical results?",
+        "answer": "Average speed=23/(28/60)=345/7 km h⁻¹≈49.3 km h⁻¹≈13.69 m s⁻¹. Magnitude of average velocity=10/(28/60)=150/7 km h⁻¹≈21.4 km h⁻¹≈5.95 m s⁻¹. The average velocity points from the station toward the hotel.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are these averages unequal?",
+        "answer": "The circuitous route is longer than the straight endpoint separation. Dividing both by the same positive time preserves that inequality; their ratio is 23/10=2.3.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "average speed equals total distance over total time",
+       "average velocity equals displacement over time",
+       "minutes-to-hours conversion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use 23 km for speed and 10 km for the magnitude of average velocity, not the reverse.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i24",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0035",
+       "p0021-b0036"
+      ],
+      "where_on_page": "near bottom, exercise 3.12",
+      "content": "3.12 The ceiling of a long hall is 25 m high. What is the maximum horizontal distance that a ball thrown with a speed of 40 m s⁻¹ can go without hitting the ceiling of the hall ?",
+      "content_type": "none",
+      "type_note": "This is a constrained projectile numerical exercise, not a standalone formula or fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What assumptions and symbols are needed?",
+        "answer": "Use ideal projectile motion without air resistance, launch and landing at floor level, launch speed u=40 m s⁻¹, ceiling height h=25 m, launch angle θ above horizontal, and downward gravitational acceleration of magnitude g in m s⁻². The horizontal range R and maximum height H are measured in metres.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the usual 45° launch not allowed?",
+        "answer": "For an unconstrained level-ground projectile, range is greatest at 45°. Its height here would be u²/(4g)≈40.8 m for g=9.8 m s⁻², exceeding the 25 m ceiling.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the ceiling determine the limiting range?",
+        "answer": "Use H=u²sin²θ/(2g)≤h. Since the allowed limiting angle is below 45°, range R=u²sin2θ/g increases up to that angle. Set H=h: u_y=√(2gh), u_x=√(u²−2gh), time of flight T=2u_y/g, and R=2√[2gh(u²−2gh)]/g. With g=9.8 m s⁻², θ≈33.6° and R≈150.5 m; with g=10 m s⁻², R≈148.3 m.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Does exact equality with the ceiling literally avoid hitting it?",
+        "answer": "A point projectile whose peak equals 25 m just touches the ceiling. If touching is excluded strictly, take a slightly smaller angle: the range is slightly less than the limiting value. The usual textbook calculation treats the grazing trajectory as the limiting maximum.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "independent horizontal and vertical projectile motion",
+       "maximum height formula",
+       "level-ground range formula",
+       "trigonometric components"
+      ],
+      "exam_importance": "high",
+      "exam_note": "First check feasibility of 45°; state g and the idealisation. A height constraint changes the optimal angle.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i25",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0021-b0037",
+       "p0021-b0038"
+      ],
+      "where_on_page": "bottom, exercise 3.13",
+      "content": "3.13 A cricketer can throw a ball to a maximum horizontal distance of 100 m. How much high above the ground can the cricketer throw the same ball ?",
+      "content_type": "none",
+      "type_note": "The stated range is input to a projectile exercise rather than a standalone factual assertion.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the given maximum horizontal distance tell us?",
+        "answer": "Assuming ideal motion with launch and landing at the same level, the maximum range is R_max=u²/g=100 m, where u is the cricketer's available launch speed and g is gravitational acceleration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How high can the same launch speed send the ball?",
+        "answer": "Throwing vertically upward puts the whole launch speed into vertical motion, giving H_max=u²/(2g)=R_max/2=50 m, taking release height as ground level.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is 25 m a tempting but incorrect answer to this question?",
+        "answer": "The trajectory that achieves the 100 m maximum range is launched at 45° and rises to u²/(4g)=25 m. The question asks how high the cricketer can throw, allowing a vertical throw; that maximum height is 50 m.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "maximum range at 45°",
+       "vertical throw maximum height",
+       "same launch speed assumption"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish height of the maximum-range trajectory from maximum achievable height. The result 50 m does not require choosing g.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0021-b0001",
+     "p0021-b0039"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0021-b0002"
+      ],
+      "text_says": "(c) |a−b| < |a| + |b|",
+      "image_shows": "The sign is ≤, not <."
+     },
+     {
+      "block_ids": [
+       "p0021-b0003"
+      ],
+      "text_says": "(d) |a−b| > ||a| − |b||",
+      "image_shows": "The sign is ≥, not >."
+     },
+     {
+      "block_ids": [
+       "p0021-b0006"
+      ],
+      "text_says": "statements are correct : Q",
+      "image_shows": "Q is a separate label at the top of Fig. 3.19, not part of the exercise 3.7 stem."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'd = 0'"
+      ],
+      "status": "role",
+      "type_note": "This is a multiple-statement exercise stem, not an asserted numerical fact."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "This is an option about the geometry of a constrained vector sum, not a causal exposition."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '200 m'"
+      ],
+      "status": "role",
+      "type_note": "The complete passage is an exercise comparing displacement with path length; its numerical and figure-reference fragments are not separate facts or figures."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "A figure number is a reference caption; the diagram content is captured separately."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1 km'"
+      ],
+      "status": "role",
+      "type_note": "These blocks form one exercise, not separate facts or a process exposition."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 3'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "This is the figure's reference number, not its visual content."
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '500 m'"
+      ],
+      "status": "role",
+      "type_note": "The 500 m fragment belongs to a vector-geometry exercise rather than a standalone numerical fact."
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '10 km'"
+      ],
+      "status": "role",
+      "type_note": "This is a complete numerical comparison exercise, not an anatomical structure or separate facts."
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '25 m'"
+      ],
+      "status": "role",
+      "type_note": "This is a constrained projectile numerical exercise, not a standalone formula or fact."
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '100 m'"
+      ],
+      "status": "role",
+      "type_note": "The stated range is input to a projectile exercise rather than a standalone factual assertion."
+     }
+    ],
+    "type_summary": {
+     "code_silent": 2,
+     "explained": 2,
+     "follows_parent": 7,
+     "role": 14
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "5d05974dac02b195e7b3ad91b1eab6a06941c9534cb63c68d9327cc1f340f48c",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 22833,
+    "output_tokens": 1445,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page applies vector inequalities, displacement and distance, motion averages, and projectile formulas through exercises 3.7–3.13. The reviewed understanding captures the questions, diagrams and worked reasoning accurately.",
+      "key_questions": [
+       "Are the vector equality conditions and zero-resultant deductions correct?",
+       "Are diagram endpoints, routes and arrow directions captured faithfully?",
+       "Are numerical solutions justified with their assumptions and distinguished from printed content?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the exercise-level grouping and content type none for question stems and options.",
+        "reason": "These are assessment prompts rather than independent factual assertions; their solutions still receive substantive explanations."
+       },
+       {
+        "decision": "Accept the worked solutions as outside knowledge.",
+        "reason": "The source supplies problems, not worked answers, and the supplied solutions are standard and correct."
+       },
+       {
+        "decision": "Accept the conventional minor-arc solution for exercise 3.9 with its stated caveat.",
+        "reason": "The figure fixes perpendicular radii but does not mark the circumference travel direction."
+       }
+      ],
+      "uncertain": [
+       "The preceding exercise's full stem is unavailable.",
+       "Figure 3.20 does not explicitly select the minor or major arc.",
+       "The projectile problems leave gravitational acceleration and ideal launch conditions implicit; the understanding states these assumptions."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Problems establish the need; concrete prerequisites and relevant formulas precede their application."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Exercise order is preserved, with givens, method, results and traps developed coherently."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Related quantities are compared within the same skating, cycling and taxi examples."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Not applicable: no sequence of replacement systems."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Printed prompts and visual readings are distinguished from standard outside solutions."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Solutions include derivations, directions, assumptions and important exam traps."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, grouping decisions, solution basis and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teachable content is cut short or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Questions and options are explained through proofs, counterexamples or worked applications."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth is appropriate for Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "All visible exercise content, captions, diagrams, labels and arrows are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only the running head and edition footer are treated as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Not applicable: no table."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Both diagrams include endpoint locations, route geometry and travel arrows; the absent printed C label is acknowledged."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Vector inequalities, magnitude bars, numerical data and solution symbols are interpreted correctly."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Answers explain why and how, rather than merely supplying results."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Book-based visual observations and outside mathematical explanations have appropriate basis labels."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Exercise, figure, label and caption classifications match their roles; proposed fragment classifications are reasonably overridden."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific vector, geometry, averaging and projectile concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and question-to-option or diagram links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Reports both inequality-sign OCR errors and the misplaced Q label."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed 'path skate' wording is retained with the intended correction bracketed."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Individual answers retain a single basis; deductions are separated from source observations."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teachable content is opened through geometric images, reasoning, examples and consequences; exercise solutions are substantive despite empty exercise unpack fields."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explicit why explanations. No topic-video durations are supplied for assessment."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798813228.5779302
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 276.3,
+ "navin_verdict": null
+}

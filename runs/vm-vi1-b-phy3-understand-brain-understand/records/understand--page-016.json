@@ -1,0 +1,2181 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-016",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "62a8b0dea36153d5d5e808667e5a22b8c7e3746dff548cd9e485a5dd6852bb06",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@3-motion-in-a-plane/page-016",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950"
+  },
+  "unit": {
+   "unit_id": "page-016",
+   "title": "Page 16 of 22",
+   "pages": [
+    16
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0016-b0003"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = v'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0016-b0006"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0016-b0013"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0016-b0019",
+     "p0016-b0021"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1673'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0016-b0022"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0016-b0023"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (weak): 'means'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0016-b0028"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0016-b0039"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0016-b0041"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0016-b0044"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'rate'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0016-b0052"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0016-b0053"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0016-b0058"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0016-b0061"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = R'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0016-b0063"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = R'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0016-b0014",
+     "p0016-b0016"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is known as'; 'is known as'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0016-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 's = 2'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0016-b0022.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0016-b0025.2",
+     "p0016-b0027"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = 2'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0016-b0032"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '12 cm'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0016-b0036"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '100 s'"
+   },
+   {
+    "part_id": "b22",
+    "item_ids": [
+     "p0016-b0046.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '12 cm'; pattern 'R = 1'"
+   },
+   {
+    "part_id": "b23",
+    "item_ids": [
+     "p0016-b0050.3"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'T = 2'"
+   },
+   {
+    "part_id": "b24",
+    "item_ids": [
+     "p0016-b0053.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '0.44 s'; pattern 'R = 0'"
+   },
+   {
+    "part_id": "b25",
+    "item_ids": [
+     "p0016-b0064.2",
+     "p0016-b0066.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '0.44 s'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0016-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0016-b0002",
+    "p0016-b0003",
+    "p0016-b0003.2",
+    "p0016-b0004",
+    "p0016-b0006",
+    "p0016-b0009",
+    "p0016-b0011",
+    "p0016-b0013",
+    "p0016-b0015",
+    "p0016-b0017",
+    "p0016-b0019",
+    "p0016-b0021",
+    "p0016-b0022",
+    "p0016-b0023",
+    "p0016-b0024",
+    "p0016-b0025",
+    "p0016-b0026",
+    "p0016-b0028",
+    "p0016-b0029",
+    "p0016-b0031",
+    "p0016-b0033",
+    "p0016-b0035",
+    "p0016-b0037",
+    "p0016-b0039",
+    "p0016-b0041",
+    "p0016-b0043",
+    "p0016-b0044",
+    "p0016-b0046",
+    "p0016-b0047",
+    "p0016-b0049",
+    "p0016-b0050",
+    "p0016-b0050.2",
+    "p0016-b0052",
+    "p0016-b0053",
+    "p0016-b0055",
+    "p0016-b0058",
+    "p0016-b0060",
+    "p0016-b0061",
+    "p0016-b0061.2",
+    "p0016-b0062",
+    "p0016-b0063",
+    "p0016-b0063.2",
+    "p0016-b0064",
+    "p0016-b0065",
+    "p0016-b0066",
+    "p0016-b0002.3",
+    "p0016-b0003.3",
+    "p0016-b0003.4",
+    "p0016-b0005",
+    "p0016-b0007",
+    "p0016-b0007.2",
+    "p0016-b0008",
+    "p0016-b0012",
+    "p0016-b0014",
+    "p0016-b0016",
+    "p0016-b0018",
+    "p0016-b0020",
+    "p0016-b0022.2",
+    "p0016-b0022.3",
+    "p0016-b0023.2",
+    "p0016-b0024.2",
+    "p0016-b0025.2",
+    "p0016-b0027",
+    "p0016-b0027.2",
+    "p0016-b0028.2",
+    "p0016-b0030",
+    "p0016-b0032",
+    "p0016-b0034",
+    "p0016-b0036",
+    "p0016-b0038",
+    "p0016-b0040",
+    "p0016-b0042",
+    "p0016-b0045",
+    "p0016-b0046.2",
+    "p0016-b0048",
+    "p0016-b0050.3",
+    "p0016-b0051",
+    "p0016-b0053.2",
+    "p0016-b0054",
+    "p0016-b0056",
+    "p0016-b0057",
+    "p0016-b0059",
+    "p0016-b0061.3",
+    "p0016-b0062.2",
+    "p0016-b0063.3",
+    "p0016-b0064.2",
+    "p0016-b0066.2",
+    "p0016-b0066.3"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0016-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0016-b0002.2",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0016-b0003.5",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0016-b0006.2",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0016-b0067",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "2024-25",
+   "after": "MOTION IN A PLANE 43"
+  },
+  "source": {
+   "block_ids": [
+    "p0016-b0001",
+    "p0016-b0002",
+    "p0016-b0003",
+    "p0016-b0003.2",
+    "p0016-b0004",
+    "p0016-b0006",
+    "p0016-b0009",
+    "p0016-b0011",
+    "p0016-b0013",
+    "p0016-b0015",
+    "p0016-b0017",
+    "p0016-b0019",
+    "p0016-b0021",
+    "p0016-b0022",
+    "p0016-b0023",
+    "p0016-b0024",
+    "p0016-b0025",
+    "p0016-b0026",
+    "p0016-b0028",
+    "p0016-b0029",
+    "p0016-b0031",
+    "p0016-b0033",
+    "p0016-b0035",
+    "p0016-b0037",
+    "p0016-b0039",
+    "p0016-b0041",
+    "p0016-b0043",
+    "p0016-b0044",
+    "p0016-b0046",
+    "p0016-b0047",
+    "p0016-b0049",
+    "p0016-b0050",
+    "p0016-b0050.2",
+    "p0016-b0052",
+    "p0016-b0053",
+    "p0016-b0055",
+    "p0016-b0058",
+    "p0016-b0060",
+    "p0016-b0061",
+    "p0016-b0061.2",
+    "p0016-b0062",
+    "p0016-b0063",
+    "p0016-b0063.2",
+    "p0016-b0064",
+    "p0016-b0065",
+    "p0016-b0066",
+    "p0016-b0002.2",
+    "p0016-b0002.3",
+    "p0016-b0003.3",
+    "p0016-b0003.4",
+    "p0016-b0003.5",
+    "p0016-b0005",
+    "p0016-b0006.2",
+    "p0016-b0007",
+    "p0016-b0007.2",
+    "p0016-b0008",
+    "p0016-b0012",
+    "p0016-b0014",
+    "p0016-b0016",
+    "p0016-b0018",
+    "p0016-b0020",
+    "p0016-b0022.2",
+    "p0016-b0022.3",
+    "p0016-b0023.2",
+    "p0016-b0024.2",
+    "p0016-b0025.2",
+    "p0016-b0027",
+    "p0016-b0027.2",
+    "p0016-b0028.2",
+    "p0016-b0030",
+    "p0016-b0032",
+    "p0016-b0034",
+    "p0016-b0036",
+    "p0016-b0038",
+    "p0016-b0040",
+    "p0016-b0042",
+    "p0016-b0045",
+    "p0016-b0046.2",
+    "p0016-b0048",
+    "p0016-b0050.3",
+    "p0016-b0051",
+    "p0016-b0053.2",
+    "p0016-b0054",
+    "p0016-b0056",
+    "p0016-b0057",
+    "p0016-b0059",
+    "p0016-b0061.3",
+    "p0016-b0062.2",
+    "p0016-b0063.3",
+    "p0016-b0064.2",
+    "p0016-b0066.2",
+    "p0016-b0066.3",
+    "p0016-b0067"
+   ],
+   "page_images": [
+    {
+     "page": 16,
+     "sha256": "b650a77117b689ed1408eb260ea9038a543baee7ba20ff40c5f2ae6025354eb4"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950",
+ "review_prefix_sha256": "567a2074b77c12fa30593f1f87878e8abe8ad23ea7d972a4f1ebf2643f3f3cac",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"3. Motion in a Plane\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@3-motion-in-a-plane/page-016\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"3c346bcd30549828a9059f147648274766f9cb34232df0f254d04b6093d82950\"},\"unit\":{\"unit_id\":\"page-016\",\"title\":\"Page 16 of 22\",\"pages\":[16]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0016-b0003\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = v'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0016-b0006\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0016-b0013\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0016-b0019\",\"p0016-b0021\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1673'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0016-b0022\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0016-b0023\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (weak): 'means'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0016-b0028\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0016-b0039\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0016-b0041\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0016-b0044\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'rate'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0016-b0052\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0016-b0053\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0016-b0058\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0016-b0061\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = R'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0016-b0063\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = R'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0016-b0014\",\"p0016-b0016\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is known as'; 'is known as'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0016-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 's = 2'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0016-b0022.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0016-b0025.2\",\"p0016-b0027\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = 2'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0016-b0032\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '12 cm'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0016-b0036\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '100 s'\"},{\"part_id\":\"b22\",\"item_ids\":[\"p0016-b0046.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '12 cm'; pattern 'R = 1'\"},{\"part_id\":\"b23\",\"item_ids\":[\"p0016-b0050.3\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'T = 2'\"},{\"part_id\":\"b24\",\"item_ids\":[\"p0016-b0053.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '0.44 s'; pattern 'R = 0'\"},{\"part_id\":\"b25\",\"item_ids\":[\"p0016-b0064.2\",\"p0016-b0066.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '0.44 s'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0016-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0016-b0002\",\"p0016-b0003\",\"p0016-b0003.2\",\"p0016-b0004\",\"p0016-b0006\",\"p0016-b0009\",\"p0016-b0011\",\"p0016-b0013\",\"p0016-b0015\",\"p0016-b0017\",\"p0016-b0019\",\"p0016-b0021\",\"p0016-b0022\",\"p0016-b0023\",\"p0016-b0024\",\"p0016-b0025\",\"p0016-b0026\",\"p0016-b0028\",\"p0016-b0029\",\"p0016-b0031\",\"p0016-b0033\",\"p0016-b0035\",\"p0016-b0037\",\"p0016-b0039\",\"p0016-b0041\",\"p0016-b0043\",\"p0016-b0044\",\"p0016-b0046\",\"p0016-b0047\",\"p0016-b0049\",\"p0016-b0050\",\"p0016-b0050.2\",\"p0016-b0052\",\"p0016-b0053\",\"p0016-b0055\",\"p0016-b0058\",\"p0016-b0060\",\"p0016-b0061\",\"p0016-b0061.2\",\"p0016-b0062\",\"p0016-b0063\",\"p0016-b0063.2\",\"p0016-b0064\",\"p0016-b0065\",\"p0016-b0066\",\"p0016-b0002.3\",\"p0016-b0003.3\",\"p0016-b0003.4\",\"p0016-b0005\",\"p0016-b0007\",\"p0016-b0007.2\",\"p0016-b0008\",\"p0016-b0012\",\"p0016-b0014\",\"p0016-b0016\",\"p0016-b0018\",\"p0016-b0020\",\"p0016-b0022.2\",\"p0016-b0022.3\",\"p0016-b0023.2\",\"p0016-b0024.2\",\"p0016-b0025.2\",\"p0016-b0027\",\"p0016-b0027.2\",\"p0016-b0028.2\",\"p0016-b0030\",\"p0016-b0032\",\"p0016-b0034\",\"p0016-b0036\",\"p0016-b0038\",\"p0016-b0040\",\"p0016-b0042\",\"p0016-b0045\",\"p0016-b0046.2\",\"p0016-b0048\",\"p0016-b0050.3\",\"p0016-b0051\",\"p0016-b0053.2\",\"p0016-b0054\",\"p0016-b0056\",\"p0016-b0057\",\"p0016-b0059\",\"p0016-b0061.3\",\"p0016-b0062.2\",\"p0016-b0063.3\",\"p0016-b0064.2\",\"p0016-b0066.2\",\"p0016-b0066.3\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0016-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0016-b0002.2\",\"reason\":\"page number\"},{\"item_id\":\"p0016-b0003.5\",\"reason\":\"page number\"},{\"item_id\":\"p0016-b0006.2\",\"reason\":\"page number\"},{\"item_id\":\"p0016-b0067\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"2024-25\",\"after\":\"MOTION IN A PLANE 43\"},\"source\":{\"block_ids\":[\"p0016-b0001\",\"p0016-b0002\",\"p0016-b0003\",\"p0016-b0003.2\",\"p0016-b0004\",\"p0016-b0006\",\"p0016-b0009\",\"p0016-b0011\",\"p0016-b0013\",\"p0016-b0015\",\"p0016-b0017\",\"p0016-b0019\",\"p0016-b0021\",\"p0016-b0022\",\"p0016-b0023\",\"p0016-b0024\",\"p0016-b0025\",\"p0016-b0026\",\"p0016-b0028\",\"p0016-b0029\",\"p0016-b0031\",\"p0016-b0033\",\"p0016-b0035\",\"p0016-b0037\",\"p0016-b0039\",\"p0016-b0041\",\"p0016-b0043\",\"p0016-b0044\",\"p0016-b0046\",\"p0016-b0047\",\"p0016-b0049\",\"p0016-b0050\",\"p0016-b0050.2\",\"p0016-b0052\",\"p0016-b0053\",\"p0016-b0055\",\"p0016-b0058\",\"p0016-b0060\",\"p0016-b0061\",\"p0016-b0061.2\",\"p0016-b0062\",\"p0016-b0063\",\"p0016-b0063.2\",\"p0016-b0064\",\"p0016-b0065\",\"p0016-b0066\",\"p0016-b0002.2\",\"p0016-b0002.3\",\"p0016-b0003.3\",\"p0016-b0003.4\",\"p0016-b0003.5\",\"p0016-b0005\",\"p0016-b0006.2\",\"p0016-b0007\",\"p0016-b0007.2\",\"p0016-b0008\",\"p0016-b0012\",\"p0016-b0014\",\"p0016-b0016\",\"p0016-b0018\",\"p0016-b0020\",\"p0016-b0022.2\",\"p0016-b0022.3\",\"p0016-b0023.2\",\"p0016-b0024.2\",\"p0016-b0025.2\",\"p0016-b0027\",\"p0016-b0027.2\",\"p0016-b0028.2\",\"p0016-b0030\",\"p0016-b0032\",\"p0016-b0034\",\"p0016-b0036\",\"p0016-b0038\",\"p0016-b0040\",\"p0016-b0042\",\"p0016-b0045\",\"p0016-b0046.2\",\"p0016-b0048\",\"p0016-b0050.3\",\"p0016-b0051\",\"p0016-b0053.2\",\"p0016-b0054\",\"p0016-b0056\",\"p0016-b0057\",\"p0016-b0059\",\"p0016-b0061.3\",\"p0016-b0062.2\",\"p0016-b0063.3\",\"p0016-b0064.2\",\"p0016-b0066.2\",\"p0016-b0066.3\",\"p0016-b0067\"],\"page_images\":[{\"page\":16,\"sha256\":\"b650a77117b689ed1408eb260ea9038a543baee7ba20ff40c5f2ae6025354eb4\"}]}}\n\nNative text blocks of this page (id | text):\np0016-b0001 | (running) 42 PHYSICS\np0016-b0002 | (cid:230)\np0016-b0003 | a = (cid:231) (v(cid:246))/Rł (cid:247) v = v²/R\np0016-b0003.2 | (3.43)\np0016-b0004 | (table) c Ł | a_c = | = | =ω R\np0016-b0006 | Thus, the acceleration of an object moving with\np0016-b0009 | speed v in a circle of radius R has a magnitude\np0016-b0011 | v²/R and is always directed towards the centre.\np0016-b0013 | This is why this acceleration is called centripetal\np0016-b0015 | acceleration (a term proposed by Newton). A\np0016-b0017 | thorough analysis of centripetal acceleration was\np0016-b0019 | first published in 1673 by the Dutch scientist\np0016-b0021 | Christiaan Huygens (1629-1695) but it was\np0016-b0022 | probably known to Newton also some years earlier.\np0016-b0023 | “Centripetal” comes from a Greek term which means\np0016-b0024 | ‘centre-seeking’. Since v and R are constant, the\np0016-b0025 | magnitude of the centripetal acceleration is also\np0016-b0026 | constant. However, the direction changes —\np0016-b0028 | pointing always towards the centre. Therefore, a\np0016-b0029 | centripetal acceleration is not a constant vector.\np0016-b0031 | We have another way of describing the\np0016-b0033 | velocity and the acceleration of an object in\np0016-b0035 | uniform circular motion. As the object moves\np0016-b0037 | from P to P¢ in time Δ t (= t¢ – t), the line CP\np0016-b0039 | (Fig. 3.18) turns through an angle Δ θ as shown\np0016-b0041 | in the figure. Δ θ is called angular distance. We\np0016-b0043 | define the angular speed ω (Greek letter omega)\np0016-b0044 | as the time rate of change of angular\np0016-b0046 | displacement :\np0016-b0047 | Δ θ\np0016-b0049 | ω =\np0016-b0050 | Δ t\np0016-b0050.2 | (3.44)\np0016-b0052 | Now, if the distance travelled by the object\np0016-b0053 | during the time Δ t is Δ s, i.e. PP¢ is Δ s, then :\np0016-b0055 | v = (Δ s)/(Δ t)\np0016-b0058 | but Δ s = R Δ θ. Therefore :\np0016-b0060 | Δ θ\np0016-b0061 | v = R\np0016-b0061.2 | =R ω\np0016-b0062 | Δ t\np0016-b0063 | v = R ω\np0016-b0063.2 | (3.45)\np0016-b0064 | We can express centripetal acceleration a in\np0016-b0065 | c\np0016-b0066 | terms of angular speed :\np0016-b0002.2 | 2\np0016-b0002.3 | 2 2\np0016-b0003.3 | v\np0016-b0003.4 | ω R\np0016-b0003.5 | 2\np0016-b0005 | (table) R | R\np0016-b0006.2 | 2\np0016-b0007 | a =ω R\np0016-b0007.2 | (3.46)\np0016-b0008 | c\np0016-b0012 | The time taken by an object to make one revolution\np0016-b0014 | is known as its time period T and the number of\np0016-b0016 | revolution made in one second is called its\np0016-b0018 | frequency ν (=1/T). However, during this time\np0016-b0020 | the distance moved by the object is s = 2π R.\np0016-b0022.2 | Therefore, v = 2π R/T =2π Rν\np0016-b0022.3 | (3.47)\np0016-b0023.2 | In terms of frequency ν , we have\np0016-b0024.2 | ω = 2πν\np0016-b0025.2 | v = 2π Rν\np0016-b0027 | a = 4π 2 ν 2R\np0016-b0027.2 | (3.48)\np0016-b0028.2 | c\np0016-b0030 | ⊳ Example 3.9 An insect trapped in a\np0016-b0032 | circular groove of radius 12 cm moves along\np0016-b0034 | the groove steadily and completes 7\np0016-b0036 | revolutions in 100 s. (a) What is the\np0016-b0038 | angular speed, and the linear speed of the\np0016-b0040 | motion? (b) Is the acceleration vector a\np0016-b0042 | constant vector ? What is its magnitude ?\np0016-b0045 | Answer This is an example of uniform circular\np0016-b0046.2 | motion. Here R = 12 cm. The angular speed ω is\np0016-b0048 | given by\np0016-b0050.3 | ω = 2π /T = 2 π × 7/100 = 0.44 rad/s\np0016-b0051 | The linear speed v is :\np0016-b0053.2 | v =ω R = 0.44 s⁻¹ × 12 cm = 5.3 cm s⁻¹\np0016-b0054 | The direction of velocity v is along the tangent\np0016-b0056 | to the circle at every point. The acceleration is\np0016-b0057 | directed towards the centre of the circle. Since\np0016-b0059 | this direction changes continuously,\np0016-b0061.3 | acceleration here is not a constant vector.\np0016-b0062.2 | However, the magnitude of acceleration is\np0016-b0063.3 | constant:\np0016-b0064.2 | a = ω 2 R = (0.44 s⁻¹)² (12 cm)\np0016-b0066.2 | = 2.3 cm s⁻²\np0016-b0066.3 | ⊳\np0016-b0067 | (running) 2024-25"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "7915f192f407bb65636e9cb94bfb6205bf2c6fb7020ae27909f8cac53724899a",
+    "base64_chars": 629756
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798812468.553604,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "0f53723db7af696e02539ad68414b9f842b5d43583f69609b43ef1f277305ece",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19557,
+    "output_tokens": 10591,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page completes centripetal acceleration and connects linear speed, angular speed, period and frequency in uniform circular motion. Example 3.9 applies these relations and distinguishes a constant magnitude from a constant vector.",
+    "key_questions": [
+     "How can constant speed coexist with acceleration?",
+     "How do angular speed, linear speed, period and frequency connect?",
+     "Why is centripetal acceleration not a constant vector?",
+     "How are the insect's speeds and acceleration calculated?"
+    ],
+    "decisions": [
+     {
+      "decision": "Read broken fractions and superscripts from the image and retain their native block IDs.",
+      "reason": "The text extraction fragments equations and incorrectly identifies equation pieces as tables or possible page numbers."
+     },
+     {
+      "decision": "Group related derivation lines into complete mathematical items.",
+      "reason": "The angular-to-linear and period-to-frequency connections need their intermediate steps."
+     },
+     {
+      "decision": "Treat the reference to Fig. 3.18 as explanatory text, not a diagram on this page.",
+      "reason": "The referenced diagram is not visible here."
+     }
+    ],
+    "uncertain": [
+     "The page attributes 'centripetal' to a Greek term; standard etymology identifies Latin roots. The printed claim is preserved and the distinction is flagged in teacher understanding."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page completes centripetal acceleration and connects linear speed, angular speed, period and frequency in uniform circular motion. Example 3.9 applies these relations and distinguishes a constant magnitude from a constant vector.",
+     "key_questions": [
+      "How can constant speed coexist with acceleration?",
+      "How do angular speed, linear speed, period and frequency connect?",
+      "Why is centripetal acceleration not a constant vector?",
+      "How are the insect's speeds and acceleration calculated?"
+     ],
+     "decisions": [
+      {
+       "decision": "Read broken fractions and superscripts from the image and retain their native block IDs.",
+       "reason": "The text extraction fragments equations and incorrectly identifies equation pieces as tables or possible page numbers."
+      },
+      {
+       "decision": "Group related derivation lines into complete mathematical items.",
+       "reason": "The angular-to-linear and period-to-frequency connections need their intermediate steps."
+      },
+      {
+       "decision": "Treat the reference to Fig. 3.18 as explanatory text, not a diagram on this page.",
+       "reason": "The referenced diagram is not visible here."
+      }
+     ],
+     "uncertain": [
+      "The page attributes 'centripetal' to a Greek term; standard etymology identifies Latin roots. The printed claim is preserved and the distinction is flagged in teacher understanding."
+     ]
+    },
+    "page_summary": "Uniform circular motion has inward acceleration a_c = v²/R = ω²R = 4π²ν²R. The page defines ω = Δθ/Δt, derives v = Rω, defines T and ν = 1/T, and obtains v = 2πR/T and ω = 2πν. An insect making 7 revolutions in 100 s on a circle of radius 12 cm has ω = 0.44 rad/s, v = 5.3 cm/s and acceleration magnitude 2.3 cm/s², with changing acceleration direction.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0002",
+       "p0016-b0003",
+       "p0016-b0003.2"
+      ],
+      "where_on_page": "top left",
+      "content": "a_c = (v/R)v = v²/R (3.43)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What acceleration magnitude is required for circular motion at speed v?",
+        "answer": "The centripetal acceleration magnitude is v²/R, where v is speed and R is the circle's radius.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What mathematical step gives the final expression in Eq. (3.43)?",
+        "answer": "Multiplying v/R by v gives v²/R.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do units and scaling help interpret this formula?",
+        "answer": "With v in m s⁻¹ and R in m, a_c is in m s⁻². At fixed radius, doubling speed quadruples acceleration; at fixed speed, doubling radius halves it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "acceleration as change of velocity per unit time",
+       "speed and radius of circular motion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core centripetal-acceleration formula; distinguish fixed-speed and fixed-angular-speed comparisons.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "a_c",
+         "plain_meaning": "centre की ओर होने वाले acceleration का magnitude",
+         "everyday_image": "गोल घूमते खिलौने पर centre की ओर बना तीर"
+        },
+        {
+         "term": "R",
+         "plain_meaning": "circle के centre से रास्ते तक की दूरी",
+         "everyday_image": "घड़ी की सुई की लंबाई"
+        },
+        {
+         "term": "v",
+         "plain_meaning": "रास्ते पर एक second में तय दूरी की दर",
+         "everyday_image": "गोल track पर चलते खिलौने की speed"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A body moving around a circle must keep changing its velocity direction.",
+         "basis": "standard"
+        },
+        {
+         "step": "The acceleration needed for this turning has magnitude v²/R.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "An object moving at steady speed on a circular track.",
+       "consequence": "Constant speed does not imply zero acceleration.",
+       "visual_verb": "Turn the velocity arrow while pointing an acceleration arrow inward.",
+       "level_extra": "Check dimensions and the square dependence on speed.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0006",
+       "p0016-b0009",
+       "p0016-b0011",
+       "p0016-b0013",
+       "p0016-b0015",
+       "p0016-b0023",
+       "p0016-b0024",
+       "p0016-b0025",
+       "p0016-b0026",
+       "p0016-b0028",
+       "p0016-b0029"
+      ],
+      "where_on_page": "upper left paragraph, conceptual statements",
+      "content": "Thus, the acceleration of an object moving with speed v in a circle of radius R has a magnitude v²/R and is always directed towards the centre. This is why this acceleration is called centripetal acceleration (a term proposed by Newton). “Centripetal” comes from a Greek term which means ‘centre-seeking’. Since v and R are constant, the magnitude of the centripetal acceleration is also constant. However, the direction changes — pointing always towards the centre. Therefore, a centripetal acceleration is not a constant vector.",
+      "content_type": "cause_effect",
+      "type_note": "The combined passage explains why inward acceleration has constant magnitude but is not a constant vector; the naming and meaning support that explanation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does steady circular motion still have acceleration?",
+        "answer": "Velocity includes direction. Turning around the circle changes velocity even when its magnitude remains fixed.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can acceleration point towards the centre yet fail to be a constant vector?",
+        "answer": "Its magnitude stays fixed because v and R are fixed, but the direction towards the centre changes as the object moves.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "What is the difference between a constant magnitude and a constant vector?",
+        "answer": "A constant vector needs both unchanged magnitude and unchanged direction. Equal-length inward arrows at different positions need not be parallel.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What meaning and naming attribution does the page give for centripetal?",
+        "answer": "It means 'centre-seeking', and the page credits Newton with proposing the term centripetal acceleration.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "What caution applies to the page's etymological statement?",
+        "answer": "Although the page says Greek, the standard etymology of centripetal is Latin: centrum, centre, and petere, to seek. The physical meaning 'centre-seeking' remains appropriate.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "vector magnitude and direction",
+       "velocity versus speed",
+       "a_c = v²/R"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Common trap: constant speed and constant acceleration magnitude do not make velocity or acceleration constant vectors.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "centripetal",
+         "plain_meaning": "centre की ओर",
+         "everyday_image": "गोल रास्ते से बीच की ओर इशारा करता तीर"
+        },
+        {
+         "term": "constant vector",
+         "plain_meaning": "जिसका magnitude और direction दोनों न बदलें",
+         "everyday_image": "एक ही लंबाई और एक ही दिशा में रखे तीर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The puzzle is whether a fixed acceleration magnitude makes the acceleration constant.",
+         "basis": "standard"
+        },
+        {
+         "step": "At fixed v and R, v²/R stays fixed.",
+         "basis": "book"
+        },
+        {
+         "step": "The inward direction changes around the circle, so the acceleration vector changes.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare inward arrows at the rightmost and topmost points of a circle.",
+       "consequence": "The insect example must answer the vector question separately from calculating magnitude.",
+       "visual_verb": "Move equal-length inward arrows around the circumference.",
+       "level_extra": "At opposite points the acceleration directions are opposite despite equal magnitudes.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0017",
+       "p0016-b0019",
+       "p0016-b0021",
+       "p0016-b0022"
+      ],
+      "where_on_page": "upper left, historical aside",
+      "content": "A thorough analysis of centripetal acceleration was first published in 1673 by the Dutch scientist Christiaan Huygens (1629-1695) but it was probably known to Newton also some years earlier.",
+      "content_type": "timeline",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When and by whom was the thorough analysis first published?",
+        "answer": "The page credits Dutch scientist Christiaan Huygens, who lived from 1629 to 1695, with publication in 1673.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why must publication credit be distinguished from earlier knowledge here?",
+        "answer": "The page gives a definite publication date for Huygens but describes Newton's earlier knowledge only as probable.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the historical claim be stated without overstating it?",
+        "answer": "State Huygens's publication as definite and retain the word 'probably' for Newton's earlier knowledge.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "meaning of centripetal acceleration",
+       "distinction between publication and prior knowledge"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Historical context, secondary to numerical and vector concepts.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "published",
+         "plain_meaning": "काम लिखकर दूसरों के पढ़ने के लिए सामने लाना",
+         "everyday_image": "अपना हल लिखकर कक्षा में बाँटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The history asks who publicly presented the analysis and when.",
+         "basis": "standard"
+        },
+        {
+         "step": "Huygens published it in 1673; Newton probably knew it earlier.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A short timeline showing probable earlier Newton knowledge and the 1673 publication.",
+       "consequence": "Do not turn a qualified historical statement into a definite priority claim.",
+       "visual_verb": "Place the publication on a timeline.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0031",
+       "p0016-b0033",
+       "p0016-b0035",
+       "p0016-b0037",
+       "p0016-b0039",
+       "p0016-b0041",
+       "p0016-b0043",
+       "p0016-b0044",
+       "p0016-b0046",
+       "p0016-b0047",
+       "p0016-b0049",
+       "p0016-b0050",
+       "p0016-b0050.2"
+      ],
+      "where_on_page": "middle left through Eq. (3.44)",
+      "content": "We have another way of describing the velocity and the acceleration of an object in uniform circular motion. As the object moves from P to P′ in time Δt (= t′ – t), the line CP (Fig. 3.18) turns through an angle Δθ as shown in the figure. Δθ is called angular distance. We define the angular speed ω (Greek letter omega) as the time rate of change of angular displacement: ω = Δθ/Δt (3.44).",
+      "content_type": "definition",
+      "type_note": "This passage defines angular distance and angular speed; mentioning an earlier figure does not make it a figure, and the rate formula operationalises the definition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What alternative measure describes progress around a circle?",
+        "answer": "The radius line CP turns through angular distance Δθ while the object travels from P to P′; angular speed describes the rate of this angular change.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which equation expresses the definition of angular speed?",
+        "answer": "Equation (3.44) gives ω = Δθ/Δt, with Δt = t′ − t and ω denoted by the Greek letter omega.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the symbols and units be interpreted?",
+        "answer": "C is the centre, P and P′ are positions, t and t′ are their times in seconds, and Δ denotes a change. Measure Δθ in radians and Δt in seconds to obtain ω in rad s⁻¹.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a finite-interval ratio sufficient here?",
+        "answer": "For uniform circular motion, angular speed is constant, so equal times correspond to equal angular changes. The finite-interval ratio gives the same constant rate.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "angle at the centre of a circle",
+       "elapsed time",
+       "uniform circular motion",
+       "rate as change divided by time"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use radians in angular-to-linear relations; do not confuse ω with linear speed v.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "angular distance",
+         "plain_meaning": "centre से जुड़ी line कितना कोण घूमी",
+         "everyday_image": "घड़ी की सुई का मुड़ना"
+        },
+        {
+         "term": "angular speed",
+         "plain_meaning": "एक second में कितने angle से घूमना",
+         "everyday_image": "तेज़ घूमती और धीमी घूमती घड़ी की सुइयों की तुलना"
+        },
+        {
+         "term": "Δt",
+         "plain_meaning": "शुरू और बाद के समय का फर्क",
+         "everyday_image": "stopwatch पर बीता समय"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To describe turning without first measuring the whole arc, track the radius line.",
+         "basis": "standard"
+        },
+        {
+         "step": "Its angular change is Δθ during Δt.",
+         "basis": "book"
+        },
+        {
+         "step": "The ratio Δθ/Δt defines angular speed.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The moving radius of a clock hand or an object on a circular track.",
+       "consequence": "Angular motion can now be linked to distance along the circle.",
+       "visual_verb": "Sweep a radius and mark the angle and elapsed time.",
+       "level_extra": "For nonuniform motion, an instantaneous rate needs a limiting interval; this page treats uniform motion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0052",
+       "p0016-b0053",
+       "p0016-b0055",
+       "p0016-b0058",
+       "p0016-b0060",
+       "p0016-b0061",
+       "p0016-b0061.2",
+       "p0016-b0062",
+       "p0016-b0063",
+       "p0016-b0063.2"
+      ],
+      "where_on_page": "lower left, derivation ending with Eq. (3.45)",
+      "content": "Now, if the distance travelled by the object during the time Δt is Δs, i.e. PP′ is Δs, then: v = Δs/Δt; but Δs = RΔθ. Therefore: v = R(Δθ/Δt) = Rω; v = Rω (3.45).",
+      "content_type": "facts_numbers",
+      "type_note": "These lines form a mathematical derivation linking linear and angular speed, not a physical process or a conditional causal mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How are linear and angular speed related?",
+        "answer": "Linear speed is v = Rω: radius multiplied by angular speed.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What intermediate equalities establish this relation?",
+        "answer": "The page uses v = Δs/Δt and Δs = RΔθ, giving v = R(Δθ/Δt) = Rω.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does Δs equal RΔθ, and what does PP′ mean here?",
+        "answer": "In radian measure, angle equals arc length divided by radius. Thus PP′ denotes distance along the arc, not the straight chord between the endpoints.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do units and a radius comparison clarify the relation?",
+        "answer": "Δs and R have length units, Δθ is in radians, Δt is in seconds, ω is in rad s⁻¹ and v is in length per second. For equal ω, a larger radius gives larger linear speed because more arc is covered per unit time.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "radian measure",
+       "arc length",
+       "speed = distance/time",
+       "ω = Δθ/Δt"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Arc versus chord and degrees versus radians are key traps.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Δs",
+         "plain_meaning": "गोल रास्ते के किनारे तय की गई दूरी",
+         "everyday_image": "गोल plate के किनारे धागा बिछाना"
+        },
+        {
+         "term": "linear speed",
+         "plain_meaning": "रास्ते पर दूरी तय करने की दर",
+         "everyday_image": "एक ही घूमते पंखे में बाहर वाला बिंदु ज़्यादा रास्ता तय करता है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to turn an angular change into distance travelled.",
+         "basis": "standard"
+        },
+        {
+         "step": "The arc distance is RΔθ, so dividing by Δt gives RΔθ/Δt.",
+         "basis": "book"
+        },
+        {
+         "step": "Replace Δθ/Δt by ω to obtain v = Rω.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Points at different radii on a rotating disc.",
+       "consequence": "Substituting v = Rω into v²/R produces the angular-speed form of acceleration.",
+       "visual_verb": "Unroll the arc, then divide arc length and angle by the same time.",
+       "level_extra": "Treat v as speed; the velocity vector is tangential, not radial.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0064",
+       "p0016-b0065",
+       "p0016-b0066",
+       "p0016-b0002.2",
+       "p0016-b0002.3",
+       "p0016-b0003.3",
+       "p0016-b0003.4",
+       "p0016-b0003.5",
+       "p0016-b0004",
+       "p0016-b0005",
+       "p0016-b0006.2",
+       "p0016-b0007",
+       "p0016-b0007.2",
+       "p0016-b0008"
+      ],
+      "where_on_page": "bottom-left introduction continued at top right",
+      "content": "We can express centripetal acceleration a_c in terms of angular speed: a_c = v²/R = ω²R²/R = ω²R; a_c = ω²R (3.46).",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What form of centripetal acceleration uses angular speed?",
+        "answer": "Equation (3.46) gives a_c = ω²R.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How does the page obtain this expression?",
+        "answer": "Substituting v = ωR into v²/R gives ω²R²/R, which simplifies to ω²R.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the radius dependence differ from that of v²/R?",
+        "answer": "At fixed ω, acceleration grows with R; at fixed v, it falls as R increases. These are different constraints, not conflicting formulas. With ω in rad s⁻¹ and R in m, acceleration is in m s⁻².",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "a_c = v²/R",
+       "v = Rω",
+       "squaring a product"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Before comparing accelerations, identify whether v or ω is held fixed.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "ω²R",
+         "plain_meaning": "angular speed का square, फिर radius से गुणा",
+         "everyday_image": "घूमती disc पर centre से दूर रखे बिंदु"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "When angular speed is given, a formula requiring v adds an unnecessary calculation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Replace v by ωR in v²/R.",
+         "basis": "book"
+        },
+        {
+         "step": "Cancel one radius factor to obtain ω²R.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Different points on a disc rotating with the same angular speed.",
+       "consequence": "The insect's acceleration can be calculated directly from ω and R.",
+       "visual_verb": "Substitute ωR and cancel the common radius.",
+       "level_extra": "Name the held-fixed quantity in proportionality questions.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0012",
+       "p0016-b0014",
+       "p0016-b0016",
+       "p0016-b0018"
+      ],
+      "where_on_page": "upper right below Eq. (3.46)",
+      "content": "The time taken by an object to make one revolution is known as its time period T and the number of revolution [revolutions] made in one second is called its frequency ν (=1/T).",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do period and frequency measure?",
+        "answer": "Period T measures the time for one revolution; frequency ν measures how many revolutions occur in one second.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What equation connects the definitions?",
+        "answer": "The page states ν = 1/T.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are period and frequency reciprocals?",
+        "answer": "If each revolution takes T seconds, one second contains 1/T revolutions in steady motion. T has unit s, whereas ν has unit s⁻¹ or hertz (Hz).",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How is frequency different from angular speed?",
+        "answer": "Frequency counts revolutions per second; angular speed measures radians per second. One full revolution corresponds to 2π radians.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "one complete revolution",
+       "rate and reciprocal"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not confuse time per revolution with revolutions per second, or ν with ω.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "time period",
+         "plain_meaning": "एक पूरा चक्कर लगाने में लगा समय",
+         "everyday_image": "गोल track का एक चक्कर stopwatch से नापना"
+        },
+        {
+         "term": "frequency",
+         "plain_meaning": "एक second में पूरे हुए चक्करों की संख्या",
+         "everyday_image": "घूमते पहिए के निशान को हर बार गिनना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Steady repeated motion can be described by timing one cycle or counting cycles.",
+         "basis": "standard"
+        },
+        {
+         "step": "T times one revolution; ν counts revolutions per second.",
+         "basis": "book"
+        },
+        {
+         "step": "These reciprocal descriptions obey ν = 1/T.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Count and time the insect's revolutions.",
+       "consequence": "Measured revolution counts can be converted to angular and linear speeds.",
+       "visual_verb": "Time one lap, then count laps during a fixed interval.",
+       "level_extra": "For N revolutions in time t, ν = N/t and T = t/N.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0020",
+       "p0016-b0022.2",
+       "p0016-b0022.3",
+       "p0016-b0023.2",
+       "p0016-b0024.2",
+       "p0016-b0025.2",
+       "p0016-b0027",
+       "p0016-b0027.2",
+       "p0016-b0028.2"
+      ],
+      "where_on_page": "right column above Example 3.9",
+      "content": "However, during this time the distance moved by the object is s = 2πR. Therefore, v = 2πR/T = 2πRν (3.47). In terms of frequency ν, we have ω = 2πν; v = 2πRν; a_c = 4π²ν²R (3.48).",
+      "content_type": "facts_numbers",
+      "type_note": "The therefore statement belongs to the mathematical derivation of the period/frequency formulas.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What formulas express circular motion in terms of period or frequency?",
+        "answer": "The page gives v = 2πR/T = 2πRν, ω = 2πν and a_c = 4π²ν²R.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What distance and elapsed time justify the speed formula?",
+        "answer": "One full revolution covers circumference s = 2πR in time T, so speed is circumference divided by T.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the frequency formulas follow from the earlier relations?",
+        "answer": "One revolution is 2π radians, so ν revolutions per second give ω = 2πν. Then v = Rω gives 2πRν and a_c = ω²R gives 4π²ν²R.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What are the symbol meanings and consistent SI units?",
+        "answer": "s is distance and R radius in m; T is period in s; ν is frequency in Hz; ω is angular speed in rad s⁻¹; v is speed in m s⁻¹; a_c is acceleration in m s⁻². π is the dimensionless circle constant.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "circumference 2πR",
+       "ν = 1/T",
+       "v = Rω",
+       "a_c = ω²R"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Square the entire factor 2πν when deriving acceleration; convert revolutions per minute before using Hz-based formulas.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "s = 2πR",
+         "plain_meaning": "एक पूरे चक्कर में तय दूरी circle की पूरी boundary है",
+         "everyday_image": "गोल ढक्कन के चारों ओर लिपटा धागा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Revolution counts need to be translated into distance and angle per second.",
+         "basis": "standard"
+        },
+        {
+         "step": "Each revolution supplies distance 2πR and angle 2π radians.",
+         "basis": "standard"
+        },
+        {
+         "step": "Multiplying by ν gives the speeds; squaring ω in ω²R gives the acceleration.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A rotating wheel or the insect's circular groove.",
+       "consequence": "All the circular-motion quantities can be obtained from radius and a timed revolution count.",
+       "visual_verb": "Unwrap one circumference and convert revolutions into radians.",
+       "level_extra": "At fixed R, doubling frequency doubles speed but quadruples acceleration.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0030",
+       "p0016-b0032",
+       "p0016-b0034",
+       "p0016-b0036",
+       "p0016-b0038",
+       "p0016-b0040",
+       "p0016-b0042"
+      ],
+      "where_on_page": "blue box, right middle",
+      "content": "Example 3.9 An insect trapped in a circular groove of radius 12 cm moves along the groove steadily and completes 7 revolutions in 100 s. (a) What is the angular speed, and the linear speed of the motion? (b) Is the acceleration vector a constant vector? What is its magnitude?",
+      "content_type": "none",
+      "type_note": "This is a worked-example question, not merely a list of numerical facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What information and unknowns does the example provide?",
+        "answer": "The radius is 12 cm and the insect completes 7 revolutions in 100 s at steady speed. It asks for angular speed, linear speed, whether acceleration is a constant vector and its magnitude.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the solution be organised?",
+        "answer": "Convert revolution count and elapsed time into frequency or period, calculate the two speeds, then analyse acceleration direction separately from its magnitude.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "frequency from revolution counts",
+       "v = Rω",
+       "a_c = ω²R",
+       "vector constancy"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A direct model for combined circular-motion numerical and conceptual questions.",
+      "tests_item_ids": [
+       "i2",
+       "i4",
+       "i5",
+       "i6",
+       "i7",
+       "i8"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i10",
+      "kind": "example",
+      "parent_item_id": "i9",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0045",
+       "p0016-b0046.2",
+       "p0016-b0048",
+       "p0016-b0050.3",
+       "p0016-b0051",
+       "p0016-b0053.2"
+      ],
+      "where_on_page": "right column, answer to Example 3.9 part (a)",
+      "content": "Answer This is an example of uniform circular motion. Here R = 12 cm. The angular speed ω is given by ω = 2π/T = 2π × 7/100 = 0.44 rad/s. The linear speed v is: v = ωR = 0.44 s⁻¹ × 12 cm = 5.3 cm s⁻¹.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What speeds does the worked answer obtain?",
+        "answer": "It obtains angular speed 0.44 rad/s and linear speed 5.3 cm s⁻¹ for radius 12 cm.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What numerical substitutions support the answers?",
+        "answer": "The angular-speed calculation uses 2π × 7/100, and the linear-speed calculation multiplies 0.44 s⁻¹ by 12 cm.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are period and frequency extracted from the given timing?",
+        "answer": "Frequency is 7/100 = 0.07 Hz and period is 100/7 s, not 100 s. Thus ω = 2πν ≈ 0.4398 rad/s and v ≈ 5.278 cm/s, rounded to the printed answers.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can the calculation retain centimetres?",
+        "answer": "Radius in cm multiplied by a rate in s⁻¹ produces speed in cm/s. SI conversion would give about 0.053 m/s; either system is valid if used consistently.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ν = number of revolutions/time",
+       "ω = 2πν",
+       "v = Rω",
+       "unit consistency"
+      ],
+      "exam_importance": "high",
+      "exam_note": "100 s is the time for seven revolutions, not the period. Retain sufficient digits until final rounding.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "steadily",
+         "plain_meaning": "यहाँ speed बदले बिना चलते रहना",
+         "everyday_image": "हर बराबर समय में बराबर arc तय करता खिलौना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The given 100 s describes seven turns, so first find the rate of turning.",
+         "basis": "standard"
+        },
+        {
+         "step": "Seven turns give angular speed 2π × 7/100 rad/s.",
+         "basis": "book"
+        },
+        {
+         "step": "Multiply angular speed by 12 cm to get linear speed.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The insect in the 12 cm radius groove.",
+       "consequence": "The calculated ω can be reused directly for acceleration.",
+       "visual_verb": "Count seven laps, divide by elapsed time, then multiply by radius.",
+       "level_extra": "Show T = 100/7 s alongside ν = 0.07 Hz to prevent the period trap.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "example",
+      "parent_item_id": "i9",
+      "source": "both",
+      "block_ids": [
+       "p0016-b0054",
+       "p0016-b0056",
+       "p0016-b0057",
+       "p0016-b0059",
+       "p0016-b0061.3",
+       "p0016-b0062.2",
+       "p0016-b0063.3",
+       "p0016-b0064.2",
+       "p0016-b0066.2",
+       "p0016-b0066.3"
+      ],
+      "where_on_page": "bottom right, answer to Example 3.9 part (b)",
+      "content": "The direction of velocity v is along the tangent to the circle at every point. The acceleration is directed towards the centre of the circle. Since this direction changes continuously, acceleration here is not a constant vector. However, the magnitude of acceleration is constant: a = ω²R = (0.44 s⁻¹)² (12 cm) = 2.3 cm s⁻².",
+      "content_type": "cause_effect",
+      "type_note": "This combined answer explains the changing-vector conclusion and supports the constant-magnitude conclusion with a calculation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is the insect's acceleration not a constant vector?",
+        "answer": "It points towards the centre, and that direction changes continuously as the insect moves around the groove.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the constant acceleration magnitude calculated?",
+        "answer": "Using a = ω²R gives (0.44 s⁻¹)² × 12 cm = 2.3 cm s⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "compare",
+        "question": "How do the velocity and acceleration directions compare?",
+        "answer": "Velocity is tangential to the circle, while acceleration points inward towards its centre.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why does this acceleration change direction of motion without changing speed?",
+        "answer": "The tangent is perpendicular to the inward radius, so the acceleration is perpendicular to instantaneous velocity. It turns the velocity rather than giving a tangential acceleration that changes its magnitude.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does a denote here and what is its SI value?",
+        "answer": "The symbol a denotes the centripetal acceleration magnitude, written a_c earlier. The printed 2.3 cm s⁻² is 0.023 m s⁻².",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "tangent and radius of a circle",
+       "constant vector versus constant magnitude",
+       "a_c = ω²R",
+       "squared units"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Acceleration is nonzero and changing as a vector despite constant speed. Square ω, not R.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "tangent",
+         "plain_meaning": "उस बिंदु पर circle के रास्ते की सीधी दिशा",
+         "everyday_image": "गोल मोड़ पर उसी पल आगे की ओर इशारा करता तीर"
+        },
+        {
+         "term": "magnitude of acceleration",
+         "plain_meaning": "acceleration कितना बड़ा है, direction से अलग उसकी मात्रा",
+         "everyday_image": "घूमते तीर की लंबाई वही रहे, दिशा बदलती जाए"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The numerical value alone cannot decide whether the acceleration vector is constant.",
+         "basis": "standard"
+        },
+        {
+         "step": "Its inward direction changes with the insect's position.",
+         "basis": "book"
+        },
+        {
+         "step": "Its magnitude remains ω²R = 2.3 cm s⁻² because angular speed and radius remain fixed.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The insect at successive positions on its circular groove.",
+       "consequence": "The complete answer gives both the changing direction and the fixed numerical magnitude.",
+       "visual_verb": "Advance the insect while rotating perpendicular velocity and acceleration arrows.",
+       "level_extra": "Display the same acceleration-arrow length at several positions and keep tangent and radial directions distinct.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0016-b0001",
+     "p0016-b0067"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0016-b0002",
+       "p0016-b0003",
+       "p0016-b0004",
+       "p0016-b0005",
+       "p0016-b0002.2",
+       "p0016-b0002.3",
+       "p0016-b0003.3",
+       "p0016-b0003.4",
+       "p0016-b0003.5",
+       "p0016-b0006.2"
+      ],
+      "text_says": "Equation pieces contain '(cid:230)', '(cid:231)' and broken brackets; some fraction fragments are labelled tables and superscripts are suggested as page numbers.",
+      "image_shows": "Ordinary displayed equations, not tables: a_c = (v/R)v = v²/R and a_c = v²/R = ω²R²/R = ω²R. The isolated 2s are equation superscripts, not page numbers."
+     },
+     {
+      "block_ids": [
+       "p0016-b0037",
+       "p0016-b0053"
+      ],
+      "text_says": "P¢, t¢ and PP¢.",
+      "image_shows": "Prime marks: P′, t′ and PP′."
+     },
+     {
+      "block_ids": [
+       "p0016-b0027",
+       "p0016-b0064.2"
+      ],
+      "text_says": "a = 4π 2 ν 2R and a = ω 2 R.",
+      "image_shows": "Superscripts and subscript give a_c = 4π²ν²R and a = ω²R."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v = v'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "cause_effect",
+      "code_type": "definition",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to definition, cause_effect"
+      ],
+      "status": "explained",
+      "type_note": "The combined passage explains why inward acceleration has constant magnitude but is not a constant vector; the naming and meaning support that explanation."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "timeline",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1673'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": "This passage defines angular distance and angular speed; mentioning an earlier figure does not make it a figure, and the rate formula operationalises the definition."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v = R'"
+      ],
+      "status": "agree",
+      "type_note": "These lines form a mathematical derivation linking linear and angular speed, not a physical process or a conditional causal mechanism."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is known as'",
+       "'is known as'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "The therefore statement belongs to the mathematical derivation of the period/frequency formulas."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '12 cm'"
+      ],
+      "status": "role",
+      "type_note": "This is a worked-example question, not merely a list of numerical facts."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '12 cm'",
+       "pattern 'R = 1'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "cause_effect",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '0.44 s'"
+      ],
+      "status": "explained",
+      "type_note": "This combined answer explains the changing-vector conclusion and supports the constant-magnitude conclusion with a calculation."
+     }
+    ],
+    "type_summary": {
+     "agree": 6,
+     "code_silent": 1,
+     "explained": 3,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "9fe5c35c0c0ec596ae9c9e137ff2187f22ca22b5f737c0853a7b11879230ded3",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 22387,
+    "output_tokens": 1394,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page connects centripetal acceleration with angular speed, period and frequency, then applies these relations to the insect example. The understanding captures the derivations and the crucial distinction between constant magnitude and a constant vector.",
+      "key_questions": [
+       "Why does uniform circular motion have acceleration despite constant speed?",
+       "How do angular speed, linear speed, period and frequency connect?",
+       "How are the insect's speeds and acceleration calculated and interpreted?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the grouping of equations and explanatory lines into complete derivations.",
+        "reason": "All intermediate steps remain visible and explained; no teachable content is lost."
+       },
+       {
+        "decision": "Accept the historical and etymological treatment.",
+        "reason": "The publication claim retains its qualification, and the printed Greek attribution is preserved while the standard Latin etymology is separately labelled outside knowledge."
+       },
+       {
+        "decision": "Do not require a figure item for Fig. 3.18.",
+        "reason": "The page references that figure but does not display it."
+       }
+      ],
+      "uncertain": []
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Conceptual needs and concrete prerequisites are supplied in the questions and unpack chains."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The sequence builds from inward acceleration to angular measures, conversions and application."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "The brief historical aside distinguishes probable earlier knowledge from dated publication; no historical law-development sequence is asserted."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Related measures are connected explicitly and brought together in the shared insect example."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of competing systems is present."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard outside explanations are distinguished correctly."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Derivations, units, constraints, vector reasoning and numerical traps reach the required level."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, grouping decisions and the etymological uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is cut short or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "The source is opened through meanings, reasoning, examples and consequences rather than merely paraphrased."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam guidance suit Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible equations, prose, historical details and both parts of Example 3.9 are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material is treated as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "There are no actual tables; extraction artefacts are correctly identified as equation fragments."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No diagram is displayed; the referenced positions and radius line are explained."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Fractions, primes, superscripts, subscripts and symbol meanings are captured accurately."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Answers explain derivations and physical interpretation, including fixed-speed versus fixed-angular-speed comparisons."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the material; departures from proposed types have sensible explanations."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete concepts such as radians, arc length, vector constancy and reciprocal rates."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and the worked question's concept links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Extraction disagreements are reported explicitly rather than silently propagated."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The printed singular 'revolution' is retained with its correction; the etymological error is also flagged."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based answers and outside explanations are kept separate."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teachable concepts have meaningful unpacking, everyday images, need-led reasoning and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include substantive why explanations; no topic-video duration is supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798812719.8110595
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 251.3,
+ "navin_verdict": null
+}
