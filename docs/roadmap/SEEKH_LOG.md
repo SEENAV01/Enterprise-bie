@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:32 · What a whole book needs, and what of it BIE has, before the book is begun (`taiyaari.book`)
+
+- **Asked by Navin** (1 January, 13:17, and 13:26: a goal for every subject and every book, "aise kaamo ki list jo bie mein ek unique capability jodenge ... ek heading ek film nahi").
+- **What stood:** the readiness check of 25 December knew one chapter (Physics 2), and its states were a week old; the 1,187 ideas of the 62 chapters had their labels of 9 December.
+- **Built (IMPLEMENTED with tests, branch jaan91):** each of Biology's 270 ideas is read into the ways of showing it needs; 34 ways more are in the table, every state held against the films BIE itself has made; a state "kachcha" is new: films use it and one without sound does not understand it. `taiyaari.book` counts a book, says which ways it lacks, in how many ideas and chapters, and in which order to build them. Physics (but for Chapter 2), Chemistry and Geography are read by label, which is coarser, and the tool says so.
+- **Found** (Class 11, 1,187 ideas): whole 47, weak 328, begun 580, missing 232. Biology 26 / 134 / 93 / 17. Four ways (a part of the picture, a thing that changes, things going along a way, counting) make 148 of Biology's 270 ideas whole by themselves; they are the same four that the looks without sound found weak (`tools/kaabiliyat.py`).
+- **The plan drawn from it** is the Claude Doc "BIE ka poora khaka" (1 January, made for Navin). Its dates are estimates.
+
 ## 1 January 2027, 13:21 · What BIE can show, measured from looks without sound (`tools/kaabiliyat.py`)
 
 - **Asked by Navin** (1 January, 13:17): BIE's needed capabilities are to be whole before it is put to work, "kya pata kab kis cheej ki kami bie mein reh jaye jiski jarurat pade". A list of what was built does not answer that: the notes of Physics stood on it as built, and were dark.

@@ -2,6 +2,7 @@
 swept for kits BIE lacks (bie/brain/taiyaari.py).
 
     python3 tools/taiyaari_check.py --chapter keph102 [--tags tags-h2-1a.json ...] [--json out.json]
+    python3 tools/taiyaari_check.py --book kebo1 [--json out.json]      a whole book (or a subject: keph): what it needs, what BIE has, what to build first
 
 Prints a short report in Hinglish (what can be shown now, what is missing, which kit unlocks most) and exits 0; the
 check decides nothing by itself: it tells BIE and Navin, before the films, what will be missing."""
@@ -32,7 +33,7 @@ def text(r: dict) -> str:
     if not c.get("read"):
         return f"{c['chapter']}: {c['ideas']} ideas, abhi kits mein padhe nahi gaye."
     out = [f"{c['chapter']}: {c['ideas']} ideas. Aaj dikha sakte: {c['showable']} (9 December ko {c['showable_on_9_december']}); "
-           f"aadhe: {c['partly']}; nahi: {c['not']}.", "Kami wale kits (pehle woh jo akele sabse zyada ideas kholte hain):"]
+           f"kachche: {c['weak']}; aadhe: {c['partly']}; nahi: {c['not']}.", "Kami wale kits (pehle woh jo akele sabse zyada ideas kholte hain):"]
     for k in c["missing_kits"]:
         out.append(f"  - {k['naam']} [{k['state']}]: {k['ideas']} ideas mein chahiye, akele {k['alone_unlocks']} kholega")
     for f in r["films"]:
@@ -43,9 +44,24 @@ def text(r: dict) -> str:
     return "\n".join(out)
 
 
+def book_text(b: dict) -> str:
+    s, naam = b["states"], {k["id"]: k["naam"] for k in b["missing_kits"]}
+    out = [f"{b['book']}: {len(b['chapters'])} chapter, {b['ideas']} ideas. Aaj poore: {s['hai']}; kachche (film dikhati hai, bina awaaz samajh nahi aata): {s['kachcha']}; aadhe: {s['aadha']}; nahi: {s['nahi']}."]
+    by = [c["chapter"] for c in b["chapters"] if c["by"] == "label"]
+    if by:
+        out.append(f"{len(by)} chapter ke ideas ek-ek karke nahi, unke 9 December ke label se padhe gaye (mota hisaab).")
+    out.append("Jo chahiye aur poora nahi:")
+    out += [f"  - {k['naam']} [{k['state']}]: {k['ideas']} ideas, {len(k['chapters'])} chapter" for k in b["missing_kits"]]
+    out.append("Banane ka kram (har kadam ke baad kitne ideas poore):")
+    out += [f"  {n}. {naam[o['id']]}: {o['whole']} / {b['ideas']}" for n, o in enumerate(b["order"], 1)]
+    return "\n".join(out)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--chapter", required=True)
+    what = ap.add_mutually_exclusive_group(required=True)
+    what.add_argument("--chapter")
+    what.add_argument("--book")
     ap.add_argument("--tags", nargs="*", default=[])
     ap.add_argument("--json", default="")
     args = ap.parse_args(argv)
@@ -53,10 +69,10 @@ def main(argv=None) -> int:
     if bad:
         print("\n".join(bad))
         return 2
-    r = report(args.chapter, args.tags)
+    r = taiyaari.book(args.book) if args.book else report(args.chapter, args.tags)
     if args.json:
         Path(args.json).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(text(r))
+    print(book_text(r) if args.book else text(r))
     return 0
 
 
