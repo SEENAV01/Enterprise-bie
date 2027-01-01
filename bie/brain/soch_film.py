@@ -1187,7 +1187,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             level = world[naam]["card"]["id"] == "naap.bindu" and "uncha" in world[naam]["maan"] and world[world[naam]["par"]]["card"]["id"] == "naap.graph"
             level = level or world[naam]["card"]["id"] == "naap.teer" and bool(world[naam]["par"]) and world[world[naam]["par"]]["card"]["id"] == "naap.graph" and bool(world[naam]["maan"].get("naam"))      # an arrow up to −v₀ says −v₀, not a length (2.3f line 37)
             level = level or world[naam]["card"]["id"] in ("naap.kshetra", "naap.tikona") and nishani((world.get(world[naam]["par"]) or {"maan": {}})["maan"])      # a figure of signs has no number to write
-            if verb == "naapna" and "ank" in world[naam]["maan"] and not tri and not level:      # a graph's dot would write its moment, not its height
+            if verb == "naapna" and "ank" in world[naam]["maan"] and not tri and not level and not one.get("bina_ank"):      # a graph's dot would write its moment, not its height
                 put(naam, {"ank": 1}, word)
             rekha = "roshan" in world[naam]["maan"] and not one.get("dhuri")
             if rekha and (verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna")):
