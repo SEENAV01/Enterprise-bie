@@ -1,0 +1,297 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-10-4,khel,k1,k2,k3,k4,k5,k6,k7,k8,tasveer",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-g2-tasveer-11104-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-10-4a": {
+   "lines": 39,
+   "ankahi": 9,
+   "pal": 63,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 7,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 5
+  },
+  "h11-10-4b": {
+   "lines": 41,
+   "ankahi": 2,
+   "pal": 69,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-10-4c": {
+   "lines": 28,
+   "ankahi": 1,
+   "pal": 50,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 5
+  },
+  "h11-10-4d": {
+   "lines": 42,
+   "ankahi": 1,
+   "pal": 66,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  }
+ },
+ "karo": {
+  "h11-10-4a": {
+   "naapne": 3,
+   "bane": 2,
+   "baaki": {
+    "4": [
+     "the voice names C₄, C₃ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   }
+  },
+  "h11-10-4b": {
+   "naapne": 4,
+   "bane": 4,
+   "baaki": {}
+  },
+  "h11-10-4c": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-10-4d": {
+   "naapne": 4,
+   "bane": 3,
+   "baaki": {
+    "30": [
+     "'seedhe reaction ko kam': a teer is asked for and none stands there: list it, with its card"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 150,
+  "happening": 103,
+  "happening_percent": 68.7,
+  "still": 47,
+  "trips": 42,
+  "changes": 6,
+  "worlds": 23,
+  "worlds_flowing": 8,
+  "asks": 10,
+  "asks_by_action": 9,
+  "misaal": 13,
+  "kahani": 2,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 34,
+   "dikhna": 31,
+   "khulna-band": 20,
+   "bharna-khaali": 16,
+   "chamakna": 14,
+   "roop badalna": 12,
+   "ginna": 7,
+   "ghoomna": 3,
+   "tootna": 3,
+   "dhoondhna": 2,
+   "mitna": 2,
+   "naapna": 2,
+   "bas dikhana": 1,
+   "failna": 1,
+   "le jaana": 1,
+   "pakadna-chhodna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 150,
+ "films": [
+  "h11-10-4a",
+  "h11-10-4b",
+  "h11-10-4c",
+  "h11-10-4d"
+ ],
+ "samay": {
+  "gehra": 0.0,
+  "shabd": 0.0,
+  "khel": 0.4,
+  "parda": 0.0,
+  "panna": 1.5,
+  "chitra": 2.8,
+  "dabbe": 0.4,
+  "shak": 7.2,
+  "tasveer": 9.8
+ },
+ "gehra": {
+  "cards": 46,
+  "kyun": 12,
+  "kept": 46,
+  "calls": 0
+ },
+ "shabd": {
+  "words": 0,
+  "english": 0,
+  "calls": 0
+ },
+ "khel": {
+  "dhaara": 0,
+  "jaal": 0,
+  "pehchaan": 0,
+  "sharir": 0,
+  "points": 6,
+  "rakhe": 6,
+  "wahi": [],
+  "bane": 4,
+  "khele": 4,
+  "nahi": {
+   "chunna": 1,
+   "chhaantna": 1
+  },
+  "kadam": 4,
+  "problems": [],
+  "steps": []
+ },
+ "parda": {
+  "texts": 79,
+  "asked": 0,
+  "calls": 0
+ },
+ "panna": {
+  "texts": 188,
+  "asked": 187,
+  "calls": 1
+ },
+ "chitra": {
+  "worlds": 21,
+  "kept": 14,
+  "asked": 6,
+  "calls": 1,
+  "pictures": 20,
+  "haalat": {
+   "worlds": 14,
+   "asked": 6,
+   "calls": 1,
+   "haalat": 13
+  },
+  "nahi": {
+   "Bharat ka naksha": "naksha BIE ke approved base se; image model se nahi"
+  }
+ },
+ "dabbe": {
+  "dabbe": 4,
+  "asked": 4,
+  "calls": 2,
+  "chitra": 3,
+  "nahi": 1
+ },
+ "shak": {
+  "films": 4,
+  "kept": 0,
+  "calls": 7,
+  "likhe": 128,
+  "pakke": 107,
+  "giraye": [
+   "h11-10-4a 1: kachcha: 'Enzymes protein hain' says all are; most enzymes are proteins, but ribozymes (RNA) are enzymes too; the notes' own 4b.s20 says 'zyadatar'.",
+   "h11-10-4a 10: kachcha: 'light reaction ruk jaayegi' promises too much: without water splitting the non-cyclic flow stops (no O₂, no NADPH), but PS I cyclic photophosphorylation can st",
+   "h11-10-4a 14: kachcha: It only restates the book's line. The real cause is missing: the water used as a reactant is a tiny share (about 1%) of the water the plant takes up, so a sligh",
+   "h11-10-4a 25: kachcha: This holds only for C₃ plants. In C₄ plants, which this chapter teaches, PEP carboxylase first fixes CO₂ in the mesophyll as a 4-carbon acid, and RuBisCO works ",
+   "h11-10-4b 8: kachcha: It only repeats the first answer ('asar seedhe kam'). The cause one level below is missing: the reaction needs only a tiny share of the plant's water, so the st",
+   "h11-10-4b 17: kachcha: Guard cells do not close only by passively losing water. Under water stress ABA makes them pump out K⁺ and anions, water follows by osmosis, and they go flaccid",
+   "h11-10-4c 17: kachcha: 'ek din ka' har din ke liye nahi: lagbhag 3 litre garmi ke tez din ka andaaza hai; thande ya badli ke din kaafi kam hota hai.",
+   "h11-10-4c 24: kachcha: RuBisCO-RuBP-PGA wali baat C₃ patti ki hai; makke jaise C₄ paudhe mein andar aayi CO₂ pehle mesophyll mein PEP se judkar 4-carbon compound banti hai, RuBisCO ta",
+   "h11-10-4c 25: kachcha: Metabolic activity ka ghatna kam roshni ka nateeja nahi, paani ki kami ka seedha asar hai; vaakya use kam roshni ke saath jodkar kaaran dhundhla karta hai.",
+   "h11-10-4c 27: kachcha: Patti ki cuticle chhidka paani bahut kam andar jaane deti hai; chhidakne ka mukhya faayda thandak aur nami se paani ka kam udna hai, murjhaaye cells ka poora ph",
+   "h11-10-4c 27: kachcha: Kati palak mein paani zyadatar kate danthal ke siron se aata hai; patti ki sateh (cuticle) se osmosis se bahut kam andar jaata hai.",
+   "h11-10-4c 23: kachcha: 'Baaki paani patte ko tana rakhta hai' zyada keh deta hai: baaki ka bada hissa transpiration se ud jaata hai; uska chhota hissa hi cells mein rukkar patte ko ta",
+   "h11-10-4c 28: kachcha: Kaaran adhoora hai: sookhe patte mein pehla bada kaaran stomata band hona aur CO₂ ka na aana hai (kitaab bhi yahi pehle kehti hai); sateh aur metabolic activity",
+   "h11-10-4d 9: kachcha: CO₂ khud 4-carbon compound nahi banti: woh 3-carbon PEP se judkar 4-carbon compound (OAA) banati hai, jo bundle sheath tak jaakar CO₂ chhodta hai; 'pahunchna' w",
+   "h11-10-4d 12: kachcha: Bajra C₄ hai, par garam-sookhe ilaake mein achha hone ka kaaran akela C₄ nahi; chhoti avadhi, gehri jadein aur sookha sehne ke aur gun bhi hain. 'Isliye' zyada ",
+   "h11-10-4d 36: kachcha: 'Kuch... baaki' poora hisaab banata hai par patti khud bhi kuch sugar respiration mein kharch karti hai; phloem mein sugar zyadatar sucrose bankar jaati hai.",
+   "h11-10-4d 41: kachcha: Kitaab 'mainly' kehti hai; C₄ patti (jaise makka) mein Calvin cycle bundle sheath ke chloroplasts mein hota hai, sirf mesophyll mein nahi.",
+   "h11-10-4d 20: kachcha: RuBisCO seedhe is hawa ki CO₂ nahi jodta: CO₂ cells mein ghulkar chloroplast tak jaati hai; C₄ patti mein ise pehle mesophyll mein PEP carboxylase pakadta hai, ",
+   "h11-10-4d 27: kachcha: 'rokti hai' promises too much: water stress lowers the rate of photosynthesis, it does not stop it; the rest (mainly through stomata and wilting, less directly)",
+   "h11-10-4d 30: kachcha: 'rokti hai' overstates: water stress reduces photosynthesis through these, it does not stop it.",
+   "h11-10-4d 38: kachcha: The first sentence only restates the question (activity slows because it slows); the real cause is that the cells lose water and turgor, so their enzymes and pr"
+  ],
+  "baaki": [
+   "h11-10-4a: lines 6, 9, 11, 16, 17, 18, 19, 20, 21, 24, 34, 36, 38, 39 have no doubt",
+   "h11-10-4b: lines 1, 3, 7, 10, 11, 14, 16, 20, 22, 23, 24, 25, 31, 32, 34, 35, 36, 40, 41 have no doubt"
+  ]
+ },
+ "tasveer": {
+  "disha": {},
+  "chitra": {
+   "ordered": 20,
+   "kept": 14,
+   "drawn": 7,
+   "baaki": {},
+   "haalat": 8,
+   "bina": {
+    "Sookha gamla": "levels: two are needed"
+   }
+  },
+  "dabbe": {
+   "ordered": 3,
+   "kept": 0,
+   "patte": 1,
+   "baaki": {},
+   "hain": 3
+  },
+  "status": "ok",
+  "slips": 0,
+  "bane": 0,
+  "pictures": 7,
+  "problems": [],
+  "model": "gpt-6.1-sol"
+ },
+ "usage": {
+  "input_tokens": 1576987,
+  "output_tokens": 117986
+ },
+ "minutes": 13.5,
+ "kachcha": {
+  "h11-10-4a": [
+   3,
+   2
+  ],
+  "h11-10-4b": [
+   4,
+   4
+  ],
+  "h11-10-4d": [
+   4,
+   3
+  ]
+ }
+}
