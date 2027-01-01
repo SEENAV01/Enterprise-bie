@@ -1,0 +1,42 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "tools/film_look.py": [
+   "<module>"
+  ],
+  "tools/film_render.py": [
+   "Pahra.__enter__",
+   "Pahra.__exit__",
+   "Pahra.__init__",
+   "Pahra._dekho",
+   "Pahra.tasveer",
+   "Tasveer.__init__",
+   "Tasveer.lo",
+   "_band_karo",
+   "_band_karo.<locals>.<genexpr>",
+   "_chabi",
+   "_kaat",
+   "_nishan",
+   "_render_part",
+   "_render_part.<locals>.<genexpr>",
+   "_step_js",
+   "apne_frame_chalte",
+   "encoder",
+   "lautte",
+   "main",
+   "pehle_se",
+   "render_part"
+  ],
+  "tools/film_watch.py": [
+   "<module>",
+   "film_data"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "film_render.py"
+}

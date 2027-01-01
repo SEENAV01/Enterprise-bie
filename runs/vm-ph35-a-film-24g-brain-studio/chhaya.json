@@ -1,0 +1,1051 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-4g",
+ "heading": "2.4",
+ "duniya": [
+  {
+   "naam": "Paanch cheezon ka board",
+   "scale": "abstract",
+   "jagahen": [
+    "x ka khaana",
+    "t ka khaana",
+    "v₀ ka khaana",
+    "v ka khaana",
+    "a ka khaana",
+    "equation ki jagah"
+   ],
+   "cheezon_ki_jagah": "Paanch dabbe ek line mein apne rangon mein; neeche equation ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hisaab ka board",
+   "scale": "abstract",
+   "jagahen": [
+    "pehli line",
+    "doosri line",
+    "teesri line",
+    "neeche jawab"
+   ],
+   "cheezon_ki_jagah": "Kaali patti, upar se neeche ek-ek line; har akshar apne rang mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "jagahen": [
+    "zameen (y = 0)",
+    "A (chhat)",
+    "B (sabse ooncha)",
+    "C (zameen par)",
+    "baayi taraf",
+    "daayi taraf"
+   ],
+   "cheezon_ki_jagah": "Kitaab ki Fig 2.6 jaisa BIE ka apna chitra: neeche zameen, baayein 25 m ki patti, A chhat par, upar B; do dashed raaste paas-paas, daayein neeche ka teer a.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "a ka teer har pal neeche bana rahe, ball kahin bhi ho"
+  },
+  {
+   "naam": "Manch: Chhat se upar phenki ball",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Acceleration teer",
+   "asli_shakal": "moti nok wala teer",
+   "rang": "baingani (a ka rang)",
+   "hilte_hisse": "nahi, sirf lambai",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.acceleration-teer"
+  },
+  {
+   "naam": "x ka khaana",
+   "asli_shakal": "dabba: x, neeche 'displacement'",
+   "rang": "hara",
+   "hilte_hisse": "chamakta, khaali hota",
+   "duniya": "Paanch cheezon ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.x-ka-khaana"
+  },
+  {
+   "naam": "t ka khaana",
+   "asli_shakal": "dabba: t, neeche 'time'",
+   "rang": "sunehri",
+   "hilte_hisse": "chamakta, khaali hota",
+   "duniya": "Paanch cheezon ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.t-ka-khaana"
+  },
+  {
+   "naam": "Board",
+   "asli_shakal": "hisaab ki kaali patti, ek-ek line likhi jaati; har akshar apne rang mein (x hara, t sunehri, v₀ halka neela, v gehra neela, a baingani)",
+   "rang": "gehra slate, chaak safed",
+   "hilte_hisse": "line likhi jaati, tukda chamakta, galat line kat-ti",
+   "duniya": "Hisaab ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.board"
+  },
+  {
+   "naam": "Building ka maidan",
+   "asli_shakal": "bagal se khula maidan: zameen y = 0, upar ki taraf y, metre mein",
+   "rang": "zameen bhoori, line kaali",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.building-ka-maidan"
+  },
+  {
+   "naam": "Chitra ki ball",
+   "asli_shakal": "maidan mein chhota gola",
+   "rang": "narangi",
+   "hilte_hisse": "upar-neeche chalti",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chitra-ki-ball"
+  },
+  {
+   "naam": "Ball ka raasta",
+   "asli_shakal": "ball ka dashed raasta: A se upar B, phir B se neeche C",
+   "rang": "narangi dashed; upar wala hissa halka, neeche wala gehra",
+   "hilte_hisse": "ball ke saath khinchta",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ball-ka-raasta"
+  },
+  {
+   "naam": "Chhat ka nishaan",
+   "asli_shakal": "baayi taraf zameen se chhat tak naap ki patti, '25 m'",
+   "rang": "dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chhat-ka-nishaan"
+  },
+  {
+   "naam": "y − y₀ teer",
+   "asli_shakal": "A se B tak khada teer",
+   "rang": "hara (x ka rang)",
+   "hilte_hisse": "khinchta",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.y-y0-teer"
+  },
+  {
+   "naam": "y ki lambi line",
+   "asli_shakal": "zameen se upar ki taraf lambi khadi line, nok upar, naam y",
+   "rang": "kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.y-ki-lambi-line"
+  },
+  {
+   "naam": "Ball ka velocity teer",
+   "asli_shakal": "ball ke saath chalta teer, upar plus, neeche minus",
+   "rang": "gehra neela",
+   "hilte_hisse": "chhota hota, zero, palat kar neeche",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ball-ka-velocity-teer"
+  },
+  {
+   "naam": "Signs ka card",
+   "asli_shakal": "chhota card: v₀, a, v ke sign",
+   "rang": "safed, sign apne rang mein",
+   "hilte_hisse": "sign palat-te",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.signs-ka-card"
+  },
+  {
+   "naam": "A (chhat)",
+   "asli_shakal": "y line par chhat ki height ka nishaan A, jahan se ball chalti",
+   "rang": "kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.a"
+  },
+  {
+   "naam": "B (sabse ooncha)",
+   "asli_shakal": "y line par sabse oonche point ka nishaan B",
+   "rang": "kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.b"
+  },
+  {
+   "naam": "C (zameen)",
+   "asli_shakal": "zameen par ball ke girne ka nishaan C",
+   "rang": "kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.c"
+  },
+  {
+   "naam": "Jaate hue ka point",
+   "asli_shakal": "upar jaate raaste par A ki height ka chhota nishaan",
+   "rang": "narangi halka",
+   "hilte_hisse": "chamakta",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.jaate-hue-ka-point"
+  },
+  {
+   "naam": "Aate hue ka point",
+   "asli_shakal": "neeche aate raaste par A ki height ka chhota nishaan",
+   "rang": "narangi gehra",
+   "hilte_hisse": "chamakta",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.aate-hue-ka-point"
+  },
+  {
+   "naam": "Ball ki ghadi",
+   "asli_shakal": "chitra ke kone mein stopwatch, ball ke saath chalti",
+   "rang": "sunehri (t ka rang)",
+   "hilte_hisse": "sui ghoomti",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ball-ki-ghadi"
+  },
+  {
+   "naam": "Time ka board",
+   "asli_shakal": "chitra ke bagal mein chhota board: t₁, t₂ aur kul time ka hisaab",
+   "rang": "gehra slate, chaak safed",
+   "hilte_hisse": "line likhi jaati, tukda chamakta",
+   "duniya": "Fig 2.6 ka chitra",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.time-ka-board"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Building ka maidan"
+   ],
+   "kriya": "dikhna",
+   "shabd": "figure",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khaali maidan aata hai, sirf neeche zameen ki halki lakeer"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Building ka maidan"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Sabse neeche zameen",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neeche zameen ki lakeer gehri ho kar chamke, label: zameen"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "y ki lambi line"
+   ],
+   "kriya": "dikhna",
+   "shabd": "origin",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zameen par 0 ka nishaan, label: origin; zameen se upar y ki halki line nikle, neeche 0; line ki upar wali nok par + chamke, label: + upar"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Chhat ka nishaan"
+   ],
+   "kriya": "dikhna",
+   "shabd": "25 m ka nishaan",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baayein zameen se upar patti khinche, label: 25 m; patti ka upar wala sira chamke, label: chhat"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "A (chhat)",
+    "Chitra ki ball"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Chhat par A",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "25 m ki oonchai par label: A; A par ball aakar tike, abhi hile nahi"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Chitra ki ball",
+    "B (sabse ooncha)",
+    "Ball ka raasta"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "dashed raasta",
+   "raasta": "A (chhat) → B (sabse ooncha)",
+   "badlaav": "",
+   "dekhna": "ball A se seedhi upar chale, peeche dashed raasta khinchta jaaye; raaste ke upar wale sire par label: B"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "B (sabse ooncha)",
+    "Chitra ki ball"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "neeche aane",
+   "raasta": "B (sabse ooncha) → thoda neeche",
+   "badlaav": "",
+   "dekhna": "B chamke, ball wahan; ball B par pal bhar ruke, phir neeche mud kar thoda utre"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "y − y₀ teer",
+    "A (chhat)"
+   ],
+   "kriya": "dikhna",
+   "shabd": "(y−y₀)",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A se B tak khada hara teer khinche, label: y − y₀; A chamke: naap yahin se shuru"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Chitra ki ball",
+    "Aate hue ka point"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Doosra dashed raasta",
+   "raasta": "B (sabse ooncha) → A ki oonchai → C (zameen)",
+   "badlaav": "",
+   "dekhna": "ball B se neeche aaye, pehle raaste ke bagal mein doosra dashed raasta khinche; A ki oonchai par ball guzarte pal chamak; ball zameen tak aaye, wahan label: C"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Ball ka raasta",
+    "Jaate hue ka point",
+    "Aate hue ka point"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ek-ek point",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "upar jaata aur neeche aata, dono dashed raaste ek saath chamkein; upar jaate raaste par A ki oonchai par point; neeche aate raaste par usi oonchai par doosra point, beech mein leti dashed lakeer"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Jaate hue ka point",
+    "Aate hue ka point",
+    "Ball ka raasta"
+   ],
+   "kriya": "chamakna",
+   "shabd": "jaate hue",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "upar jaate raaste ka point chamke, ball wahan se upar nikle; neeche aate raaste ka point chamke, ball wahan se neeche nikle; dono point ek hi leti lakeer par, label: usi height, 25 m"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "y ki lambi line"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Lambi vertical line y",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zameen se upar poori lambi khadi line chamke, label: y (m); zameen se A par khadi ball tak naap ki lakeer, label: y"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Acceleration teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Daayi taraf neeche",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "daayein neeche ko mota baingani teer, label: a = −10 m/s²"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Acceleration teer",
+    "Chitra ki ball"
+   ],
+   "kriya": "ghoomna",
+   "shabd": "minus kyon",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teer upar ki taraf mudne ki koshish kare aur wapas neeche aa jaaye"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Acceleration teer",
+    "y ki lambi line"
+   ],
+   "kriya": "chamakna",
+   "shabd": "gravity hamesha neeche",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neeche ka teer chamke, ball upar ho ya neeche, teer neeche hi rahe; y line ki nok par + chamke; teer usse ulta, isliye label: −"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Signs ka card",
+    "Ball ka velocity teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "signs pakke",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "signs ka card khule, pehli line: v₀ = +20 m/s; A par ball ke saath upar ka neela teer, label: +20 m/s"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Signs ka card",
+    "Acceleration teer",
+    "Chitra ki ball"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "sabse upar",
+   "raasta": "A (chhat) → B (sabse ooncha)",
+   "badlaav": "",
+   "dekhna": "card ki doosri line: a = −g = −10 m/s²; teer ke paas label: g = 10 m/s² (size); ball A se B tak chadhe, velocity teer chhota hote-hote gayab; card ki teesri line: sabse upar v = 0"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "B (sabse ooncha)",
+    "Ball ka velocity teer",
+    "Chitra ki ball"
+   ],
+   "kriya": "chamakna",
+   "shabd": "turning point",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "B par label: turning point; B par ruki ball ke saath teer ki khaali jagah chamke"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Chitra ki ball",
+    "Ball ka velocity teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "plus se minus",
+   "raasta": "t = 1.5 s wali jagah → t = 2.5 s wali jagah",
+   "badlaav": "",
+   "dekhna": "ball B ke paas se guzre, teer upar se chhota hota, phir neeche ki taraf badhe; B par ek pal teer gayab, label: v = 0"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Chitra ki ball",
+    "Acceleration teer",
+    "Ball ka velocity teer"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "us pal",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ball B par ek pal ruki, velocity teer nahi; ball ke saath neeche ka teer poori lambai mein bana rahe, label: −10 m/s²"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Acceleration teer",
+    "Chitra ki ball"
+   ],
+   "kriya": "mitna",
+   "shabd": "a bhi zero",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "soch ke badal mein teer mit jaaye; soch mein ball B par hawa mein tangi rahe, aage kuch na ho",
+   "naya": "\"agar aisa hota\" wali (counterfactual) tasveer ka saancha chahiye: soch ke badal mein halki, asli chitra se alag, jo kaam galatfahmi nahi hai"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "niyam"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Signs ka card",
+    "y ki lambi line"
+   ],
+   "kriya": "chamakna",
+   "shabd": "direction sirf sign",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "card par + aur − chamkein; y line ki + wali nok chamke, label: chuna hua plus"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "niyam"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "y ki lambi line",
+    "Signs ka card",
+    "Chitra ki ball"
+   ],
+   "kriya": "ghoomna",
+   "shabd": "Neeche ko plus",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "y line ulti ghoome, + ab neeche; card ki lines palat-ti: v₀ = −20 m/s, a = +10 m/s²; v = 0 waise hi; ball wahi raasta chale, A se B, B se C, kuch na badle"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "y − y₀ teer",
+    "Chitra ki ball"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kitni oonchi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A se B ka raasta chamke, teer ki lambai ki jagah '?'",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Paanch cheezon ka board",
+   "cheezein": [
+    "x ka khaana",
+    "t ka khaana"
+   ],
+   "kriya": "mitna",
+   "shabd": "time ki zaroorat nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "x ke khaane mein y − y₀ aur '?'; t ka khaana halka ho kar khaali; t ke khaane par ✕: na diya, na poochha"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "banawat",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "y ki lambi line"
+   ],
+   "kriya": "chamakna",
+   "shabd": "upar plus",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "y line ki upar wali nok par + chamke; zameen par 0 chamke",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "t na ho",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "board par pehli line likhi jaaye; line ke har akshar par nazar, t kahin nahi: label: t nahi"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "rakhte hain",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "v ki jagah 0, v₀ ki jagah 20, a ki jagah −10; agli line likhi jaaye"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "y − y₀ teer",
+    "A (chhat)"
+   ],
+   "kriya": "dikhna",
+   "shabd": "y − y₀ = 20 m",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "A se B ke teer par label: 20 m; teer ka neeche wala sira, A, chamke",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "y ki lambi line",
+    "y − y₀ teer"
+   ],
+   "kriya": "chamakna",
+   "shabd": "zameen se height nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zameen se B tak ki line par label: ✕ 20 m nahi",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "hisaab",
+    "exam"
+   ],
+   "shape": "ginti",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Chhat ka nishaan",
+    "y − y₀ teer",
+    "y ki lambi line",
+    "B (sabse ooncha)"
+   ],
+   "kriya": "chamakna",
+   "shabd": "25",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zameen se A tak 25 m ki patti chamke; A se B ka 20 m teer chamke; zameen se B tak naap ki lakeer, label: 45 m; B ke paas do label: 20 m (A se), 45 m (zameen se)",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "y − y₀ teer"
+   ],
+   "kriya": "chamakna",
+   "shabd": "theek lagta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "20 m ka label halka hile, saath mein '?'",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Ball ka velocity teer",
+    "Chitra ki ball",
+    "Ball ki ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "har second 10 m/s khoti",
+   "raasta": "A (chhat) → B (sabse ooncha)",
+   "badlaav": "",
+   "dekhna": "A par upar ka teer, label: 20 m/s; ball chadhe; 1 s par teer 10 m/s, 2 s par 0; ghadi B par 2 s par ruke",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Average 10 m/s",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "average likha jaaye; guna likha jaaye, 20 m chamke"
+  },
+  {
+   "n": 35,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "C (zameen)",
+    "Ball ki ghadi",
+    "Chitra ki ball"
+   ],
+   "kriya": "chamakna",
+   "shabd": "zameen tak",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zameen par C halka chamke; ghadi ki sui chal kar ruk jaaye, dial par '?'"
+  },
+  {
+   "n": 36,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "tulna",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Ball ka raasta"
+   ],
+   "kriya": "dikhna",
+   "shabd": "do tareekon",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "raasta do roop mein: ek B par toota do rangon mein, ek poora ek rang mein"
+  },
+  {
+   "n": 37,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "tulna",
+   "duniya": "Fig 2.6 ka chitra",
+   "cheezein": [
+    "Ball ka raasta"
+   ],
+   "kriya": "chamakna",
+   "shabd": "fark",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "toote raaste ka B wala jod chamke, poore raaste par aisa koi jod nahi"
+  },
+  {
+   "n": 38,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Ball ka raasta"
+   ],
+   "kriya": "tootna",
+   "shabd": "do hisson mein todo",
+   "raasta": "",
+   "badlaav": "raasta do hisson mein: A se B aur B se C",
+   "dekhna": "label: first method; raasta B par toot kar do rang: A se B halka narangi, B se C gehra",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 39,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Chitra ki ball",
+    "Ball ka raasta"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "A se B",
+   "raasta": "A (chhat) → B (sabse ooncha)",
+   "badlaav": "",
+   "dekhna": "ball A se B chale, us hisse par label: t₁; ball B se C chale, us hisse par label: t₂",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 40,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Time ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "v = v₀ + at",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "tak v = v₀ + at; v ki jagah 0, v₀ ki jagah 20, a ki jagah −10; tak t₁ = 2 s"
+  },
+  {
+   "n": 41,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Chitra ki ball",
+    "Ball ki ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "A se B tak",
+   "raasta": "A (chhat) → B (sabse ooncha)",
+   "badlaav": "",
+   "dekhna": "ball A se B tak chale, ghadi saath chal kar 2 s par ruke",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 42,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "B (sabse ooncha)",
+    "Acceleration teer",
+    "Chitra ki ball",
+    "Ball ka velocity teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "khud girti",
+   "raasta": "B (sabse ooncha) → C (zameen)",
+   "badlaav": "",
+   "dekhna": "B chamke, ball wahan ruki; neeche ka a teer chamke; ball B se bina dhakke neeche gire; ball ke saath neeche ka teer, label: − y",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 43,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Time ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "y = y₀ + v₀t + ½at²",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "tak y = y₀ + v₀t + ½at²"
+  },
+  {
+   "n": 44,
+   "kaam": [
+    "sthiti"
+   ],
+   "shape": "banawat",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "B (sabse ooncha)",
+    "C (zameen)",
+    "Ball ka velocity teer",
+    "Acceleration teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "y₀ = 45 m",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "B par label: y₀ = 45 m; C par label: y = 0; B par ball ke saath koi teer nahi, label: v₀ = 0; teer par label: a = −10 m/s²",
+   "dekha_se": "Fig 2.6 ka chitra"
+  },
+  {
+   "n": 45,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "sutra",
+   "duniya": "Hisaab ka board",
+   "cheezein": [
+    "Time ka board"
+   ],
+   "kriya": "dikhna",
+   "shabd": "solving",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "y ki jagah 0, y₀ ki jagah 45, v₀t mit jaaye; tak t₂² = 9; tak t₂ = 3 s"
+  },
+  {
+   "n": 46,
+   "kaam": [
+    "hisaab"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Chhat se upar phenki ball",
+   "cheezein": [
+    "Ball ki ghadi",
+    "Chitra ki ball",
+    "C (zameen)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "5 s",
+   "raasta": "B (sabse ooncha) → C (zameen)",
+   "badlaav": "",
+   "dekhna": "ghadi par 2 s halke rang mein, phir 3 s judte; ball B se C tak gire, ghadi 5 s par; zameen par takkar ki chamak",
+   "dekha_se": "Fig 2.6 ka chitra"
+  }
+ ]
+}

@@ -1,0 +1,777 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Paanch cheezon ka board": {
+   "type": "cutaway",
+   "picture": "vastu-paanch-cheezon-ka-board",
+   "at": {
+    "x ka khaana": [
+     50.0,
+     27.19
+    ],
+    "x ka khaana: upar": [
+     50.0,
+     17.41
+    ],
+    "x ka khaana: neeche": [
+     50.0,
+     36.97
+    ],
+    "x ka khaana: baayan sira": [
+     38.0,
+     27.19
+    ],
+    "x ka khaana: daayan sira": [
+     62.0,
+     27.19
+    ],
+    "t ka khaana": [
+     50.0,
+     61.48
+    ],
+    "t ka khaana: upar": [
+     50.0,
+     51.7
+    ],
+    "t ka khaana: neeche": [
+     50.0,
+     71.26
+    ],
+    "t ka khaana: baayan sira": [
+     38.0,
+     61.48
+    ],
+    "t ka khaana: daayan sira": [
+     62.0,
+     61.48
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "x ka khaana",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "y − y₀",
+       "neeche": "oonchai",
+       "naam_w": 3.6,
+       "dikhe": 0,
+       "size": 1,
+       "chaudai": 24,
+       "unchai": 11
+      },
+      "x": 50.0,
+      "y": 27.19
+     },
+     {
+      "naam": "t ka khaana",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "t",
+       "neeche": "time",
+       "dikhe": 0,
+       "size": 1,
+       "chaudai": 24,
+       "unchai": 11
+      },
+      "x": 50.0,
+      "y": 61.48
+     }
+    ]
+   }
+  },
+  "Hisaab ka board": {
+   "type": "cutaway",
+   "picture": "vastu-hisaab-ka-board",
+   "at": {
+    "Board": [
+     50.0,
+     50.0
+    ],
+    "Board: upar": [
+     50.0,
+     15.87
+    ],
+    "Board: neeche": [
+     50.0,
+     84.13
+    ],
+    "Board: roshan line": [
+     50.0,
+     30.8
+    ],
+    "Board: daayein": [
+     82.0,
+     50.0
+    ],
+    "Board: baayein": [
+     18.0,
+     50.0
+    ],
+    "Time ka board": [
+     50.0,
+     50.0
+    ],
+    "Time ka board: upar": [
+     50.0,
+     15.87
+    ],
+    "Time ka board: neeche": [
+     50.0,
+     84.13
+    ],
+    "Time ka board: roshan line": [
+     50.0,
+     30.8
+    ],
+    "Time ka board: daayein": [
+     82.0,
+     50.0
+    ],
+    "Time ka board: baayein": [
+     18.0,
+     50.0
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "Board",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Kitni oonchi?",
+       "p1": "",
+       "p2": "",
+       "p3": "",
+       "p4": "",
+       "p5": "",
+       "panktiyan": 5,
+       "chaudai": 64,
+       "dikhe": 0,
+       "size": 1,
+       "unchai": 6.4,
+       "aks": 3.4
+      },
+      "x": 50.0,
+      "y": 50.0
+     },
+     {
+      "naam": "Time ka board",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Kitni der?",
+       "p1": "",
+       "p2": "",
+       "p3": "",
+       "p4": "",
+       "p5": "",
+       "p6": "",
+       "p7": "",
+       "panktiyan": 5,
+       "chaudai": 64,
+       "dikhe": 0,
+       "size": 1,
+       "unchai": 6.4,
+       "aks": 3.4
+      },
+      "x": 50.0,
+      "y": 50.0
+     }
+    ]
+   }
+  },
+  "Fig 2.6 ka chitra": {
+   "type": "cutaway",
+   "picture": "vastu-fig-2-6-ka-chitra",
+   "at": {
+    "y ki lambi line": [
+     50.0,
+     50.0
+    ],
+    "y ki lambi line: baayan sira": [
+     18.0,
+     50.0
+    ],
+    "y ki lambi line: daayan sira": [
+     82.0,
+     50.0
+    ],
+    "Building ka maidan": [
+     50.0,
+     50.0
+    ],
+    "Building ka maidan: zameen": [
+     50.0,
+     87.33
+    ],
+    "Building ka maidan: upar": [
+     50.0,
+     12.67
+    ],
+    "y − y₀ teer": [
+     50.0,
+     62.24
+    ],
+    "y − y₀ teer: shuru": [
+     50.0,
+     80.02
+    ],
+    "y − y₀ teer: sira": [
+     50.0,
+     44.46
+    ],
+    "Acceleration teer": [
+     50.0,
+     70.69
+    ],
+    "Acceleration teer: shuru": [
+     50.0,
+     61.8
+    ],
+    "Acceleration teer: sira": [
+     50.0,
+     79.58
+    ],
+    "Signs ka card": [
+     50.0,
+     67.72
+    ],
+    "Signs ka card: upar": [
+     50.0,
+     51.88
+    ],
+    "Signs ka card: neeche": [
+     50.0,
+     83.56
+    ],
+    "Signs ka card: roshan line": [
+     50.0,
+     60.19
+    ],
+    "Signs ka card: daayein": [
+     72.28,
+     67.72
+    ],
+    "Signs ka card: baayein": [
+     27.72,
+     67.72
+    ],
+    "Ball ki ghadi": [
+     50.0,
+     64.19
+    ],
+    "Ball ki ghadi: sui": [
+     50.0,
+     56.26
+    ],
+    "Ball ki ghadi: neeche": [
+     50.0,
+     79.51
+    ],
+    "Chhat ka nishaan": [
+     34.0,
+     45.73
+    ],
+    "Chhat ka nishaan: shuru": [
+     18.0,
+     45.73
+    ],
+    "Chhat ka nishaan: sira": [
+     50.0,
+     45.73
+    ],
+    "A (chhat)": [
+     50.0,
+     45.56
+    ],
+    "A (chhat): upar": [
+     50.0,
+     35.78
+    ],
+    "A (chhat): neeche": [
+     50.0,
+     50.0
+    ],
+    "B (sabse ooncha)": [
+     75.6,
+     45.56
+    ],
+    "B (sabse ooncha): upar": [
+     75.6,
+     35.78
+    ],
+    "B (sabse ooncha): neeche": [
+     75.6,
+     50.0
+    ],
+    "C (zameen)": [
+     18.0,
+     45.56
+    ],
+    "C (zameen): upar": [
+     18.0,
+     35.78
+    ],
+    "C (zameen): neeche": [
+     18.0,
+     50.0
+    ],
+    "Jaate hue ka point": [
+     50.0,
+     45.56
+    ],
+    "Jaate hue ka point: upar": [
+     50.0,
+     35.78
+    ],
+    "Jaate hue ka point: neeche": [
+     50.0,
+     50.0
+    ],
+    "Aate hue ka point": [
+     50.0,
+     45.56
+    ],
+    "Aate hue ka point: upar": [
+     50.0,
+     35.78
+    ],
+    "Aate hue ka point: neeche": [
+     50.0,
+     50.0
+    ],
+    "Chitra ki ball": [
+     50.0,
+     50.0
+    ],
+    "Chitra ki ball: upar": [
+     50.0,
+     44.49
+    ],
+    "Ball ka raasta": [
+     50.0,
+     37.56
+    ],
+    "Ball ka raasta: shuru": [
+     50.0,
+     37.56
+    ],
+    "Ball ka raasta: sira": [
+     50.0,
+     37.56
+    ],
+    "Ball ka velocity teer": [
+     58.0,
+     43.78
+    ],
+    "Ball ka velocity teer: shuru": [
+     58.0,
+     50.0
+    ],
+    "Ball ka velocity teer: sira": [
+     58.0,
+     37.56
+    ],
+    "Poora raasta": [
+     74.0,
+     76.67
+    ],
+    "Poora raasta: shuru": [
+     50.0,
+     85.56
+    ],
+    "Poora raasta: sira": [
+     18.0,
+     76.67
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "y ki lambi line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 50,
+       "kadam": 5,
+       "naam": "y (m)",
+       "chaudai": 64,
+       "naam_neeche": 1,
+       "dikhe": 0,
+       "size": 1
+      },
+      "x": 50.0,
+      "y": 50.0
+     },
+     {
+      "naam": "Building ka maidan",
+      "card": "naap.maidan",
+      "maan": {
+       "x_se": -10,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 50,
+       "zameen": 0,
+       "kadam": 5,
+       "ikai": "m",
+       "dikhe": 0,
+       "size": 1,
+       "chaudai": 80,
+       "unchai": 42
+      },
+      "x": 50.0,
+      "y": 50.0
+     },
+     {
+      "naam": "y − y₀ teer",
+      "card": "naap.teer",
+      "maan": {
+       "maan": 20,
+       "disha": 90,
+       "naam": "y − y₀",
+       "ikai": "m",
+       "dikhe": 0,
+       "size": 1
+      },
+      "x": 50.0,
+      "y": 80.02
+     },
+     {
+      "naam": "Acceleration teer",
+      "card": "naap.teer",
+      "maan": {
+       "maan": -10,
+       "disha": 90,
+       "naam": "a",
+       "ikai": "m/s²",
+       "dikhe": 0,
+       "size": 1
+      },
+      "x": 50.0,
+      "y": 61.8
+     },
+     {
+      "naam": "Signs ka card",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Signs",
+       "p1": "",
+       "p2": "",
+       "p3": "",
+       "p4": "",
+       "panktiyan": 4,
+       "chaudai": 80,
+       "dikhe": 0,
+       "size": 0.557,
+       "unchai": 6.4,
+       "aks": 3.4
+      },
+      "x": 50.0,
+      "y": 67.72
+     },
+     {
+      "naam": "Ball ki ghadi",
+      "card": "naap.ghadi",
+      "maan": {
+       "pal": 0,
+       "naam": "t",
+       "dikhe": 0,
+       "size": 0.743,
+       "aks": 2.4
+      },
+      "x": 50.0,
+      "y": 64.19
+     },
+     {
+      "naam": "Chhat ka nishaan",
+      "card": "naap.patti",
+      "maan": {
+       "shuru": 0,
+       "lambai": 25,
+       "naam": "25 m",
+       "ikai": "m",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "A (chhat)",
+      "card": "naap.nishan",
+      "maan": {
+       "maan": 25,
+       "naam": "A",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "B (sabse ooncha)",
+      "card": "naap.nishan",
+      "maan": {
+       "maan": 45,
+       "naam": "B",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "C (zameen)",
+      "card": "naap.nishan",
+      "maan": {
+       "maan": 0,
+       "naam": "C",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "Jaate hue ka point",
+      "card": "naap.nishan",
+      "maan": {
+       "maan": 25,
+       "naam": "jaate hue",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "Aate hue ka point",
+      "card": "naap.nishan",
+      "maan": {
+       "maan": 25,
+       "naam": "aate hue",
+       "dikhe": 0
+      },
+      "par": "y ki lambi line"
+     },
+     {
+      "naam": "Chitra ki ball",
+      "card": "naap.bindu",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 25,
+       "raah": 1,
+       "raah_x": 5,
+       "kshan": 0,
+       "ank": 0,
+       "naam": "",
+       "bada": 1.1,
+       "rang": "#ff8c1a",
+       "dikhe": 0
+      },
+      "chaal": {
+       "maan": [
+        [
+         0,
+         25,
+         20
+        ],
+        [
+         2,
+         45,
+         0
+        ],
+        [
+         5,
+         0,
+         -30
+        ]
+       ]
+      },
+      "taar": {
+       "bagal": [
+        [
+         0,
+         3,
+         0
+        ],
+        [
+         1.8,
+         3,
+         0
+        ],
+        [
+         2.2,
+         8,
+         0
+        ],
+        [
+         5,
+         8,
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "naam": "Ball ka raasta",
+      "card": "naap.raasta",
+      "par": "y ki lambi line",
+      "maan": {
+       "se": 0,
+       "alag": 1,
+       "tod": 2,
+       "rang": "#ffb366",
+       "rang2": "#e8731a",
+       "dikhe": 0
+      },
+      "taar": {
+       "ty": [
+        [
+         0,
+         25,
+         20
+        ],
+        [
+         2,
+         45,
+         0
+        ],
+        [
+         5,
+         0,
+         -30
+        ]
+       ],
+       "bagal": [
+        [
+         0,
+         3,
+         0
+        ],
+        [
+         1.8,
+         3,
+         0
+        ],
+        [
+         2.2,
+         8,
+         0
+        ],
+        [
+         5,
+         8,
+         0
+        ]
+       ]
+      },
+      "jod": {
+       "tak": "max({Chitra ki ball.kshan}, {Ball ka raasta.r_se})"
+      }
+     },
+     {
+      "naam": "Ball ka velocity teer",
+      "card": "naap.teer",
+      "par": "y ki lambi line",
+      "maan": {
+       "per": 0.35,
+       "disha": 90,
+       "naam": "v",
+       "ikai": "m/s",
+       "ank": 1,
+       "sire_par": 1,
+       "rang": "blue",
+       "mota": 0.8,
+       "dikhe": 0
+      },
+      "taar": {
+       "bagal": [
+        [
+         0,
+         3,
+         0
+        ],
+        [
+         1.8,
+         3,
+         0
+        ],
+        [
+         2.2,
+         8,
+         0
+        ],
+        [
+         5,
+         8,
+         0
+        ]
+       ]
+      },
+      "jod": {
+       "maan": "20 - 10 * {Chitra ki ball.kshan}",
+       "hat_x": "5 + bagal({Chitra ki ball.kshan})",
+       "hat_y": "32 - 1.28 * {Chitra ki ball.maan}"
+      }
+     },
+     {
+      "naam": "Poora raasta",
+      "card": "naap.raasta",
+      "par": "y ki lambi line",
+      "maan": {
+       "se": 0,
+       "tak": 5,
+       "alag": 1,
+       "thos": 1,
+       "rang": "cyan",
+       "hat_y": 7,
+       "dikhe": 0
+      },
+      "taar": {
+       "ty": [
+        [
+         0,
+         25,
+         20
+        ],
+        [
+         2,
+         45,
+         0
+        ],
+        [
+         5,
+         0,
+         -30
+        ]
+       ],
+       "bagal": [
+        [
+         0,
+         -17,
+         0
+        ],
+        [
+         1.8,
+         -17,
+         0
+        ],
+        [
+         2.2,
+         -12,
+         0
+        ],
+        [
+         5,
+         -12,
+         0
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "cards": {}
+}

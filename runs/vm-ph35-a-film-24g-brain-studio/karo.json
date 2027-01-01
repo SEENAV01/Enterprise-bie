@@ -1,0 +1,1676 @@
+{
+ "schema": "bie.karo/1",
+ "duniya": {
+  "Paanch cheezon ka board": {
+   "tasveer": "neela",
+   "cheezein": [
+    {
+     "naam": "x ka khaana",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "y − y₀",
+      "neeche": "oonchai",
+      "naam_w": 3.6,
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 24,
+      "unchai": 11
+     },
+     "x": 50.0,
+     "y": 27.19
+    },
+    {
+     "naam": "t ka khaana",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "t",
+      "neeche": "time",
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 24,
+      "unchai": 11
+     },
+     "x": 50.0,
+     "y": 61.48
+    }
+   ]
+  },
+  "Hisaab ka board": {
+   "tasveer": "neela",
+   "cheezein": [
+    {
+     "naam": "Board",
+     "card": "naap.board",
+     "maan": {
+      "naam": "Kitni oonchi?",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "panktiyan": 5,
+      "chaudai": 64,
+      "dikhe": 0,
+      "size": 1,
+      "unchai": 6.4,
+      "aks": 3.4
+     },
+     "x": 50.0,
+     "y": 50.0
+    },
+    {
+     "naam": "Time ka board",
+     "card": "naap.board",
+     "maan": {
+      "naam": "Kitni der?",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "p5": "",
+      "p6": "",
+      "p7": "",
+      "panktiyan": 5,
+      "chaudai": 64,
+      "dikhe": 0,
+      "size": 1,
+      "unchai": 6.4,
+      "aks": 3.4
+     },
+     "x": 50.0,
+     "y": 50.0
+    }
+   ]
+  },
+  "Fig 2.6 ka chitra": {
+   "tasveer": "neela",
+   "cheezein": [
+    {
+     "naam": "y ki lambi line",
+     "card": "naap.rekha",
+     "maan": {
+      "se": 0,
+      "tak": 50,
+      "kadam": 5,
+      "naam": "y (m)",
+      "chaudai": 64,
+      "naam_neeche": 1,
+      "dikhe": 0,
+      "size": 1
+     },
+     "x": 50.0,
+     "y": 50.0
+    },
+    {
+     "naam": "Building ka maidan",
+     "card": "naap.maidan",
+     "maan": {
+      "x_se": -10,
+      "x_tak": 10,
+      "y_se": 0,
+      "y_tak": 50,
+      "zameen": 0,
+      "kadam": 5,
+      "ikai": "m",
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 80,
+      "unchai": 42
+     },
+     "x": 50.0,
+     "y": 50.0
+    },
+    {
+     "naam": "y − y₀ teer",
+     "card": "naap.teer",
+     "maan": {
+      "maan": 20,
+      "disha": 90,
+      "naam": "y − y₀",
+      "ikai": "m",
+      "dikhe": 0,
+      "size": 1
+     },
+     "x": 50.0,
+     "y": 80.02
+    },
+    {
+     "naam": "Acceleration teer",
+     "card": "naap.teer",
+     "maan": {
+      "maan": -10,
+      "disha": 90,
+      "naam": "a",
+      "ikai": "m/s²",
+      "dikhe": 0,
+      "size": 1
+     },
+     "x": 50.0,
+     "y": 61.8
+    },
+    {
+     "naam": "Signs ka card",
+     "card": "naap.board",
+     "maan": {
+      "naam": "Signs",
+      "p1": "",
+      "p2": "",
+      "p3": "",
+      "p4": "",
+      "panktiyan": 4,
+      "chaudai": 80,
+      "dikhe": 0,
+      "size": 0.557,
+      "unchai": 6.4,
+      "aks": 3.4
+     },
+     "x": 50.0,
+     "y": 67.72
+    },
+    {
+     "naam": "Ball ki ghadi",
+     "card": "naap.ghadi",
+     "maan": {
+      "pal": 0,
+      "naam": "t",
+      "dikhe": 0,
+      "size": 0.743,
+      "aks": 2.4
+     },
+     "x": 50.0,
+     "y": 64.19
+    },
+    {
+     "naam": "Chhat ka nishaan",
+     "card": "naap.patti",
+     "maan": {
+      "shuru": 0,
+      "lambai": 25,
+      "naam": "25 m",
+      "ikai": "m",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "A (chhat)",
+     "card": "naap.nishan",
+     "maan": {
+      "maan": 25,
+      "naam": "A",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "B (sabse ooncha)",
+     "card": "naap.nishan",
+     "maan": {
+      "maan": 45,
+      "naam": "B",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "C (zameen)",
+     "card": "naap.nishan",
+     "maan": {
+      "maan": 0,
+      "naam": "C",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "Jaate hue ka point",
+     "card": "naap.nishan",
+     "maan": {
+      "maan": 25,
+      "naam": "jaate hue",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "Aate hue ka point",
+     "card": "naap.nishan",
+     "maan": {
+      "maan": 25,
+      "naam": "aate hue",
+      "dikhe": 0
+     },
+     "par": "y ki lambi line"
+    },
+    {
+     "naam": "Chitra ki ball",
+     "card": "naap.bindu",
+     "par": "y ki lambi line",
+     "maan": {
+      "maan": 25,
+      "raah": 1,
+      "raah_x": 5,
+      "kshan": 0,
+      "ank": 0,
+      "naam": "",
+      "bada": 1.1,
+      "rang": "#ff8c1a",
+      "dikhe": 0
+     },
+     "chaal": {
+      "maan": [
+       [
+        0,
+        25,
+        20
+       ],
+       [
+        2,
+        45,
+        0
+       ],
+       [
+        5,
+        0,
+        -30
+       ]
+      ]
+     },
+     "taar": {
+      "bagal": [
+       [
+        0,
+        3,
+        0
+       ],
+       [
+        1.8,
+        3,
+        0
+       ],
+       [
+        2.2,
+        8,
+        0
+       ],
+       [
+        5,
+        8,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "naam": "Ball ka raasta",
+     "card": "naap.raasta",
+     "par": "y ki lambi line",
+     "maan": {
+      "se": 0,
+      "alag": 1,
+      "tod": 2,
+      "rang": "#ffb366",
+      "rang2": "#e8731a",
+      "dikhe": 0
+     },
+     "taar": {
+      "ty": [
+       [
+        0,
+        25,
+        20
+       ],
+       [
+        2,
+        45,
+        0
+       ],
+       [
+        5,
+        0,
+        -30
+       ]
+      ],
+      "bagal": [
+       [
+        0,
+        3,
+        0
+       ],
+       [
+        1.8,
+        3,
+        0
+       ],
+       [
+        2.2,
+        8,
+        0
+       ],
+       [
+        5,
+        8,
+        0
+       ]
+      ]
+     },
+     "jod": {
+      "tak": "max({Chitra ki ball.kshan}, {Ball ka raasta.r_se})"
+     }
+    },
+    {
+     "naam": "Ball ka velocity teer",
+     "card": "naap.teer",
+     "par": "y ki lambi line",
+     "maan": {
+      "per": 0.35,
+      "disha": 90,
+      "naam": "v",
+      "ikai": "m/s",
+      "ank": 1,
+      "sire_par": 1,
+      "rang": "blue",
+      "mota": 0.8,
+      "dikhe": 0
+     },
+     "taar": {
+      "bagal": [
+       [
+        0,
+        3,
+        0
+       ],
+       [
+        1.8,
+        3,
+        0
+       ],
+       [
+        2.2,
+        8,
+        0
+       ],
+       [
+        5,
+        8,
+        0
+       ]
+      ]
+     },
+     "jod": {
+      "maan": "20 - 10 * {Chitra ki ball.kshan}",
+      "hat_x": "5 + bagal({Chitra ki ball.kshan})",
+      "hat_y": "32 - 1.28 * {Chitra ki ball.maan}"
+     }
+    },
+    {
+     "naam": "Poora raasta",
+     "card": "naap.raasta",
+     "par": "y ki lambi line",
+     "maan": {
+      "se": 0,
+      "tak": 5,
+      "alag": 1,
+      "thos": 1,
+      "rang": "cyan",
+      "hat_y": 7,
+      "dikhe": 0
+     },
+     "taar": {
+      "ty": [
+       [
+        0,
+        25,
+        20
+       ],
+       [
+        2,
+        45,
+        0
+       ],
+       [
+        5,
+        0,
+        -30
+       ]
+      ],
+      "bagal": [
+       [
+        0,
+        -17,
+        0
+       ],
+       [
+        1.8,
+        -17,
+        0
+       ],
+       [
+        2.2,
+        -12,
+        0
+       ],
+       [
+        5,
+        -12,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "lines": {
+  "1": [
+   {
+    "badlo": "Building ka maidan",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "figure"
+   }
+  ],
+  "2": [
+   {
+    "chamke": "Building ka maidan",
+    "shabd": "Sabse neeche zameen"
+   },
+   {
+    "likho": "zameen",
+    "par": "Building ka maidan",
+    "shabd": "Sabse neeche zameen"
+   }
+  ],
+  "3": [
+   {
+    "badlo": "Building ka maidan",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Yahi"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "origin"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "origin"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "zero rakha"
+   },
+   {
+    "likho": "origin",
+    "par": "A (chhat)",
+    "shabd": "origin"
+   },
+   {
+    "likho": "+ upar",
+    "par": "A (chhat)",
+    "shabd": "upar ki direction plus"
+   }
+  ],
+  "4": [
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Baayi"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "lambai": 0.0,
+     "dikhe": 1
+    },
+    "shabd": "baayi"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "lambai": 25.0
+    },
+    "shabd": "25 m ka nishaan"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "chhat ki height"
+   },
+   {
+    "likho": "chhat",
+    "par": "Chhat ka nishaan",
+    "shabd": "chhat ki height"
+   }
+  ],
+  "5": [
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "dikhe": 0,
+     "khadi": 1,
+     "ank": 0,
+     "size": 0.55,
+     "hat_x": -22,
+     "hat_y": 1.175
+    },
+    "shabd": "Chhat"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "dikhe": 0,
+     "roshan": 0
+    },
+    "shabd": "Chhat"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "dikhe": 0,
+     "naam_hat": 10
+    },
+    "shabd": "Chhat"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "jahan"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "dikhe": 1,
+     "roshan": 1
+    },
+    "shabd": "jahan"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "ball"
+   }
+  ],
+  "6": [
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Dekho"
+   },
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "dikhe": 0,
+     "naam_hat": 10,
+     "ank": 0
+    },
+    "shabd": "Dekho"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "dashed"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 45,
+     "kshan": 2
+    },
+    "kshan": 2,
+    "shabd": "upar"
+   },
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "B"
+   }
+  ],
+  "7": [
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "sabse ooncha"
+   },
+   {
+    "likho": "sabse ooncha",
+    "par": "B (sabse ooncha)",
+    "shabd": "sabse ooncha"
+   },
+   {
+    "badlo": "C (zameen)",
+    "maan": {
+     "dikhe": 0,
+     "naam_hat": 10
+    },
+    "shabd": "B"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 43.75,
+     "kshan": 2.5
+    },
+    "kshan": 2.5,
+    "shabd": "neeche"
+   }
+  ],
+  "8": [
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "y − y₀ teer",
+    "maan": {
+     "dikhe": 0,
+     "maan": 0,
+     "hat_x": -26,
+     "hat_y": -15.71,
+     "per": 0.704,
+     "ank": 0,
+     "sire_par": 1,
+     "rang": "green"
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "lamba": 13,
+     "ank": 0,
+     "naam_hat": 21
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "y − y₀ teer",
+    "maan": {
+     "dikhe": 1,
+     "maan": 20
+    },
+    "shabd": "height"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "launch"
+   },
+   {
+    "likho": "launch ki jagah",
+    "par": "A (chhat)",
+    "shabd": "launch"
+   }
+  ],
+  "9": [
+   {
+    "badlo": "y − y₀ teer",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Jaate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "lamba": 8,
+     "ank": 0,
+     "naam_hat": 11.4
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 0,
+     "kshan": 5
+    },
+    "kshan": 5,
+    "shabd": "neeche"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "dikhe": 1,
+     "roshan": 1
+    },
+    "shabd": "paas"
+   },
+   {
+    "badlo": "C (zameen)",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "C"
+   }
+  ],
+  "10": [
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "roshan": 1,
+     "r_se": 5
+    },
+    "shabd": "dono raaston"
+   },
+   {
+    "badlo": "Jaate hue ka point",
+    "maan": {
+     "dikhe": 1,
+     "roshan": 1
+    },
+    "shabd": "ek-ek"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "point"
+   }
+  ],
+  "11": [
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Matlab"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Matlab"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 25,
+     "kshan": 0
+    },
+    "kshan": 0,
+    "shabd": "Matlab"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 25,
+     "kshan": 4
+    },
+    "kshan": 4,
+    "shabd": "jaate"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "aate"
+   },
+   {
+    "likho": "usi height: 25 m",
+    "par": "A (chhat)",
+    "shabd": "usi height"
+   }
+  ],
+  "12": [
+   {
+    "badlo": "Jaate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "roshan": 0
+    },
+    "shabd": "Lambi"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "roshan": 0
+    },
+    "shabd": "Lambi"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 25,
+     "kshan": 0
+    },
+    "kshan": 0,
+    "shabd": "Lambi"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "vertical"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "zameen"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "dikhe": 1,
+     "naam": "y",
+     "roshan": 1
+    },
+    "shabd": "naapi"
+   }
+  ],
+  "13": [
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "dikhe": 0,
+     "roshan": 0
+    },
+    "shabd": "Daayi"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Daayi"
+   },
+   {
+    "badlo": "Jaate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "lamba": 5,
+     "ank": 1,
+     "naam_hat": 0
+    },
+    "shabd": "Daayi"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "dikhe": 0,
+     "lamba": 5,
+     "ank": 1,
+     "naam_hat": 0
+    },
+    "shabd": "Daayi"
+   },
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "dikhe": 0,
+     "hat_x": 10,
+     "hat_y": -18.76,
+     "rang": "purple",
+     "mota": 1.2
+    },
+    "shabd": "Daayi"
+   },
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "teer"
+   }
+  ],
+  "14": [
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "minus"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "dikhe": 0,
+     "naam": "25 m"
+    },
+    "shabd": "a"
+   }
+  ],
+  "15": [
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "a"
+   },
+   {
+    "likho": "gravity hamesha neeche",
+    "par": "Acceleration teer",
+    "shabd": "gravity"
+   },
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "gravity"
+   },
+   {
+    "chamke": "y ki lambi line: daayan sira",
+    "shabd": "upar ko plus"
+   },
+   {
+    "likho": "+ upar",
+    "par": "y ki lambi line: daayan sira",
+    "shabd": "upar ko plus"
+   },
+   {
+    "likho": "teer ulta, isliye a = −",
+    "par": "Acceleration teer",
+    "shabd": "chuna"
+   }
+  ],
+  "16": [
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Toh"
+   },
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "dikhe": 0,
+     "size": 0.4,
+     "hat_x": 29,
+     "hat_y": 3.81
+    },
+    "shabd": "Toh"
+   },
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "dikhe": 1,
+     "p1": "v₀ = +20 m/s",
+     "roshan_p": 1
+    },
+    "shabd": "signs pakke"
+   },
+   {
+    "badlo": "Ball ka velocity teer",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "v₀"
+   },
+   {
+    "chamke": "Chitra ki ball",
+    "shabd": "ball"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "upar gayi"
+   }
+  ],
+  "17": [
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "p2": "a = −g = −10 m/s²",
+     "roshan_p": 2
+    },
+    "shabd": "a = −g"
+   },
+   {
+    "likho": "g = 10 m/s² (size)",
+    "par": "Acceleration teer",
+    "shabd": "size"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 45,
+     "kshan": 2
+    },
+    "kshan": 2,
+    "shabd": "sabse upar"
+   },
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "p3": "sabse upar: v = 0",
+     "roshan_p": 3
+    },
+    "shabd": "v = 0"
+   }
+  ],
+  "18": [
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "roshan_p": 0
+    },
+    "shabd": "Sabse"
+   },
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "turning point"
+   },
+   {
+    "likho": "turning point",
+    "par": "B (sabse ooncha)",
+    "shabd": "turning point"
+   },
+   {
+    "chamke": "Chitra ki ball",
+    "shabd": "v zero"
+   }
+  ],
+  "19": [
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Turning"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 43.75,
+     "kshan": 1.5
+    },
+    "kshan": 1.5,
+    "shabd": "Turning"
+   },
+   {
+    "badlo": "Ball ka velocity teer",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "velocity"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 43.75,
+     "kshan": 2.5
+    },
+    "kshan": 2.5,
+    "shabd": "plus se minus"
+   },
+   {
+    "likho": "v: + se 0 se −",
+    "par": "Ball ka velocity teer",
+    "shabd": "guzarti"
+   }
+  ],
+  "20": [
+   {
+    "badlo": "Ball ka velocity teer",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Par"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 45,
+     "kshan": 2
+    },
+    "kshan": 2,
+    "shabd": "us pal"
+   },
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "hat_x": -10,
+     "hat_y": -19.54,
+     "roshan": 1
+    },
+    "shabd": "a zero nahi"
+   },
+   {
+    "likho": "B par bhi a = −10 m/s²",
+    "par": "Acceleration teer",
+    "shabd": "10"
+   }
+  ],
+  "21": [
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Agar"
+   },
+   {
+    "likho": "sirf soch: agar a = 0",
+    "par": "Acceleration teer",
+    "shabd": "Agar"
+   },
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "maan": 0
+    },
+    "shabd": "zero"
+   },
+   {
+    "chamke": "Chitra ki ball",
+    "shabd": "ruki"
+   },
+   {
+    "likho": "ball hawa mein ruki rehti",
+    "par": "Chitra ki ball",
+    "shabd": "hawa"
+   }
+  ],
+  "22": [
+   {
+    "badlo": "Acceleration teer",
+    "maan": {
+     "dikhe": 0,
+     "maan": -10
+    },
+    "shabd": "Seedhi"
+   },
+   {
+    "badlo": "Ball ka velocity teer",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Seedhi"
+   },
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "roshan_kai": 3
+    },
+    "shabd": "sign"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "axis"
+   },
+   {
+    "chamke": "y ki lambi line: daayan sira",
+    "shabd": "axis"
+   },
+   {
+    "likho": "chuna hua plus: upar",
+    "par": "y ki lambi line: daayan sira",
+    "shabd": "chunte"
+   }
+  ],
+  "23": [
+   {
+    "likho": "+ ab neeche",
+    "par": "y ki lambi line: baayan sira",
+    "shabd": "Neeche",
+    "hate": "hai"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "maan": 0,
+     "kshan": 5,
+     "dikhe": 1
+    },
+    "kshan": 5,
+    "shabd": "saare"
+   },
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "p4": "+ ab neeche: v₀ = −20 m/s, a = +10 m/s²",
+     "roshan_kai": 0,
+     "roshan_p": 4
+    },
+    "shabd": "signs palat"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "roshan": 0,
+     "khadi": 0,
+     "ank": 1,
+     "size": 1,
+     "hat_x": 0,
+     "hat_y": 0
+    },
+    "shabd": "hai"
+   },
+   {
+    "badlo": "Chitra ki ball",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "hai"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "hai"
+   }
+  ],
+  "25": [
+   {
+    "badlo": "x ka khaana",
+    "maan": {
+     "dikhe": 1,
+     "roshan": 1
+    },
+    "shabd": "kitni oonchi"
+   },
+   {
+    "badlo": "t ka khaana",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "na poochha gaya"
+   },
+   {
+    "likho": "?",
+    "par": "x ka khaana",
+    "shabd": "kitni oonchi"
+   },
+   {
+    "kaato": "t ka khaana",
+    "shabd": "na poochha gaya"
+   }
+  ],
+  "27": [
+   {
+    "badlo": "Board",
+    "maan": {
+     "dikhe": 1,
+     "p1": "v² = v₀² + 2a(y − y₀)",
+     "roshan_p": 1
+    },
+    "shabd": "equation"
+   },
+   {
+    "likho": "t nahi",
+    "par": "Board: roshan line",
+    "shabd": "t na ho"
+   }
+  ],
+  "28": [
+   {
+    "badlo": "Board",
+    "maan": {
+     "p2": "0 = (20)² + 2 × (−10) × (y − y₀)",
+     "roshan_p": 2
+    },
+    "shabd": "rakhte hain"
+   },
+   {
+    "badlo": "Board",
+    "maan": {
+     "p3": "0 = 400 − 20(y − y₀)",
+     "roshan_p": 3
+    },
+    "shabd": "400 − 20"
+   }
+  ],
+  "34": [
+   {
+    "badlo": "Board",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Average"
+   },
+   {
+    "badlo": "Board",
+    "maan": {
+     "p1": "(20 + 0)/2 = 10 m/s",
+     "p2": "",
+     "p3": "",
+     "roshan_p": 1,
+     "dikhe": 1
+    },
+    "shabd": "Average 10 m/s"
+   },
+   {
+    "badlo": "Board",
+    "maan": {
+     "p2": "10 m/s × 2 s = 20 m",
+     "roshan_p": 2
+    },
+    "shabd": "20 m"
+   }
+  ],
+  "35": [
+   {
+    "badlo": "Signs ka card",
+    "maan": {
+     "dikhe": 0,
+     "roshan_p": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "B (sabse ooncha)",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Jaate hue ka point",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Aate hue ka point",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "y ki lambi line",
+    "maan": {
+     "hat_y": -9.264,
+     "size": 0.743,
+     "roshan": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "y − y₀ teer",
+    "maan": {
+     "hat_y": 1.637,
+     "size": 0.919,
+     "dikhe": 0,
+     "maan": 20.0,
+     "roshan": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Chhat ka nishaan",
+    "maan": {
+     "dikhe": 0,
+     "roshan": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Ball ki ghadi",
+    "maan": {
+     "pal": 2.0,
+     "dikhe": 1
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "Ball ki ghadi",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "A (chhat)",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Doosra"
+   },
+   {
+    "badlo": "C (zameen)",
+    "maan": {
+     "dikhe": 1,
+     "roshan": 1
+    },
+    "shabd": "zameen tak"
+   },
+   {
+    "badlo": "Ball ki ghadi",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "kitni der"
+   },
+   {
+    "likho": "?",
+    "par": "Ball ki ghadi",
+    "shabd": "kitni der"
+   }
+  ],
+  "36": [
+   {
+    "badlo": "C (zameen)",
+    "maan": {
+     "roshan": 0
+    },
+    "shabd": "Ball"
+   },
+   {
+    "badlo": "Ball ki ghadi",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Ball"
+   },
+   {
+    "badlo": "Ball ka raasta",
+    "maan": {
+     "dikhe": 1,
+     "hat_y": 19.5,
+     "roshan": 0
+    },
+    "shabd": "do tareekon"
+   },
+   {
+    "badlo": "Poora raasta",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "do tareekon"
+   },
+   {
+    "likho": "B par toota: do rang",
+    "par": "Ball ka raasta: 2",
+    "shabd": "do tareekon"
+   },
+   {
+    "likho": "poora: ek hi rang",
+    "par": "Poora raasta: 2",
+    "shabd": "nikal"
+   }
+  ],
+  "37": [
+   {
+    "chamke": "Ball ka raasta: 2",
+    "shabd": "fark"
+   },
+   {
+    "likho": "yahan B par jod",
+    "par": "Ball ka raasta: 2",
+    "shabd": "fark"
+   },
+   {
+    "badlo": "Poora raasta",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "dhyan"
+   },
+   {
+    "likho": "koi jod nahi",
+    "par": "Poora raasta: 2",
+    "shabd": "dekhna"
+   }
+  ],
+  "40": [
+   {
+    "badlo": "Board",
+    "maan": {
+     "dikhe": 0,
+     "roshan_p": 0
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "p1": "v = v₀ + at",
+     "roshan_p": 1
+    },
+    "shabd": "A"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "v = v₀ + at"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "p2": "0 = 20 − 10t₁",
+     "roshan_p": 2
+    },
+    "shabd": "0 = 20 − 10t₁"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "p3": "t₁ = 2 s",
+     "roshan_p": 3
+    },
+    "shabd": "t₁ = 2 s"
+   }
+  ],
+  "43": [
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "dikhe": 0,
+     "p1": "y = y₀ + v₀t + ½at²",
+     "p2": "",
+     "p3": "",
+     "roshan_p": 1
+    },
+    "shabd": "B"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "y = y₀ + v₀t + ½at²"
+   }
+  ],
+  "45": [
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "dikhe": 0,
+     "p1": "0 = 45 − 5t₂²"
+    },
+    "shabd": "Ise"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "solving"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "p2": "t₂² = 9",
+     "roshan_p": 2
+    },
+    "shabd": "t₂² = 9"
+   },
+   {
+    "badlo": "Time ka board",
+    "maan": {
+     "p3": "t₂ = 3 s",
+     "roshan_p": 3
+    },
+    "shabd": "t₂ = 3 s"
+   }
+  ]
+ }
+}

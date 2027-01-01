@@ -1,0 +1,411 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "I wrote all three files: english.json for all 46 lines (there was no earlier one), voices.json with the 31 missing Devanagari lines added and the 15 old lines kept unchanged, and plan.md as \"none\" because no line has a science fault; I could not run a word-for-word key check, but both files have 46 entries.",
+   "turns": 12,
+   "usage": {
+    "input_tokens": 385448,
+    "output_tokens": 15544
+   },
+   "turn_log": {
+    "calls": 8,
+    "tools": {
+     "Read": 4,
+     "Write": 3,
+     "Grep": 2,
+     "Bash": 1,
+     "Glob": 1
+    },
+    "reads": {
+     "work/lines.md": 1,
+     "work/voices.json": 1,
+     "work/question.json": 1,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1
+    },
+    "writes": {
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1,
+     "Write work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "voices\\.json|english\\.json @ .claude/skills": 1,
+     "^ \" @ /var/lib/bie/runs/ph35-a-film-24g/work": 1
+    },
+    "read_in_pieces": {
+     ".claude/skills/bie-scene-planner/SKILL.md": 1
+    },
+    "context": {
+     "first": 33374,
+     "last": 64589,
+     "max": 64589,
+     "per_call": [
+      33374,
+      36599,
+      39092,
+      48193,
+      49426,
+      49954,
+      64221,
+      64589
+     ]
+    }
+   },
+   "notional_usd": 0.7713458000000001,
+   "split": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 336289,
+    "cache_creation_input_tokens": 49143,
+    "output_tokens": 15544
+   }
+  },
+  {
+   "step": "karo",
+   "reply": " the downward a arrow make sense, then goes back to code's exact layout on line 23's last word, so line 35 finds it flat again (that switch shows for a moment at the end of line 23); I added four things in Fig 2.6 (`Chitra ki ball` running on the book's motion, `Ball ka raasta` broken at B, `Ball ka velocity teer` tied to the ball, `Poora raasta` for lines 36–37); B and the axis show no number, so 45 m and \"y − y₀ = 20 m\" don't appear before line 31 answers them; no card is missing, but line 21's \"what if\" picture is only words (\"sirf soch: agar a = 0\"), because no card draws a thought-bubble.",
+   "turns": 54,
+   "usage": {
+    "input_tokens": 9888936,
+    "output_tokens": 187208
+   },
+   "turn_log": {
+    "calls": 47,
+    "tools": {
+     "Read": 29,
+     "Grep": 13,
+     "Bash": 9,
+     "Glob": 1,
+     "Write": 1
+    },
+    "reads": {
+     "bie/brain/vastu.py": 7,
+     "bie/brain/chhaya_film.py": 6,
+     "bie/brain/studio_player.html": 2,
+     "work/karo.json": 1,
+     "work/chhaya.json": 1,
+     "work/maps.json": 1,
+     "bie/brain/soch_karo.py": 1,
+     "tools/vm_claude_film.py": 1,
+     "bie/brain/vastu_card/naap.rekha.json": 1,
+     "bie/brain/zameen.py": 1,
+     "bie/brain/vastu_card/naap.nishan.json": 1,
+     "bie/brain/vastu_card/naap.teer.json": 1,
+     "bie/brain/vastu_card/naap.raasta.json": 1,
+     "bie/brain/vastu_card/naap.bindu.json": 1,
+     "bie/brain/vastu_card/naap.ghadi.json": 1,
+     "bie/brain/vastu_card/naap.board.json": 1,
+     "bie/brain/vastu_card/naap.patti.json": 1
+    },
+    "writes": {
+     "Write work/karo.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "bie\\.karo/1 @ /var/lib/bie/repo": 1,
+     "stands on a scale|leaves the picture|stand on each other|lie @ bie/brain": 1,
+     "def |karo @ tools/vm_claude_film.py": 1,
+     "def karo_problems @ bie/brain/chhaya_film.py": 1,
+     "^def |^[A-Z_]+ =  @ bie/brain/vastu.py": 1,
+     "def lagao|def chahiye|khadi @ bie/brain/zameen.py": 1,
+     "def things_change|def things_world|def painted_still|KARO_VE @ bie/brain/chhaya_film.py": 1,
+     "seedha|\"dheere\"|dheere @ bie/brain/vastu.py": 1,
+     "badle ===? ?[\"']seedha|\\.dheere|badle\\b.*seedha @ bie/brain": 1,
+     "kshan @ bie/brain/studio_player.html": 1,
+     "for_player\\(|\\[\"vastu\"\\] = |s\\[\"vastu\"\\] @ bie/brain/chhaya_film.py": 1,
+     "def open_question|def close_question @ bie/brain/chhaya_film.py": 1,
+     "\"hisaab\"|roshan \\* kh|\"kh\"|kh \\*  @ bie/brain/vastu_card/naap.patti.json": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/vastu.py": 7,
+     "bie/brain/chhaya_film.py": 6,
+     "bie/brain/studio_player.html": 2,
+     "bie/brain/soch_karo.py": 1,
+     "tools/vm_claude_film.py": 1,
+     "bie/brain/zameen.py": 1,
+     "bie/brain/vastu_card/naap.patti.json": 1
+    },
+    "context": {
+     "first": 84511,
+     "last": 404801,
+     "max": 404801,
+     "per_call": [
+      84511,
+      98333,
+      115139,
+      115424,
+      115750,
+      116558,
+      120350,
+      129880,
+      133943,
+      135469,
+      140404,
+      144430,
+      144986,
+      156571,
+      161394,
+      164131,
+      165069,
+      169495,
+      177476,
+      179132,
+      183292,
+      189400,
+      193638,
+      199645,
+      205774,
+      210244,
+      234599,
+      245189,
+      255328,
+      256389,
+      257456,
+      259456,
+      261303,
+      264556,
+      266528,
+      267462,
+      269157,
+      276427,
+      277573,
+      287795,
+      288789,
+      293161,
+      306438,
+      312730,
+      325764,
+      327597,
+      404801
+     ]
+    }
+   },
+   "notional_usd": 9.1473038,
+   "split": {
+    "input_tokens": 94,
+    "cache_read_input_tokens": 9548630,
+    "cache_creation_input_tokens": 340212,
+    "output_tokens": 187208
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph32-a-soch-24-brain-studio",
+  "lines": 46,
+  "worlds": 3,
+  "things": 19
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Chhat se upar phenki ball",
+    "lines": 20
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 16,
+  "worlds": 0,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 1,
+  "unshown": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 15,
+  "english": 0,
+  "of": 46,
+  "words": [
+   "rakha",
+   "baayi",
+   "chhat",
+   "height",
+   "ball",
+   "dashed",
+   "aane",
+   "launch",
+   "uthi",
+   "guzarta",
+   "daayi",
+   "gravity",
+   "kheenchti",
+   "chuna",
+   "signs",
+   "turning",
+   "reh",
+   "chunte",
+   "poochha",
+   "convention",
+   "padho",
+   "kaunsi",
+   "khoti",
+   "part",
+   "first",
+   "oonche",
+   "solve",
+   "solving",
+   "takrati"
+  ]
+ },
+ "khel_ka": {
+  "lines": 0,
+  "pictures_left": 0
+ },
+ "times": {
+  "claude: plan": 1.94,
+  "codex: pictures": 1.35,
+  "pairs measured": 0.0,
+  "claude: karo": 30.27,
+  "eyes": 0.08,
+  "code: form": 0.02,
+  "build 1": 1.34,
+  "look 1": 1.82,
+  "notes page": 0.01,
+  "render mp4": 28.41,
+  "mp4": 0.39
+ },
+ "notional_usd": 9.9186,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 2,
+  "made": 2,
+  "failed": []
+ },
+ "karo": {
+  "problems": 0,
+  "by_code": 11,
+  "asked": 22
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "things": {
+  "worlds": {
+   "Paanch cheezon ka board": 2,
+   "Hisaab ka board": 2,
+   "Fig 2.6 ka chitra": 16
+  }
+ },
+ "sawaal": {
+  "asked": 6,
+  "passed": 5,
+  "failed": [
+   "L31: an exam line carries the exam mark — no star"
+  ],
+  "unchecked": 102
+ },
+ "first_build": {
+  "problems": [
+   "S7 sentence 3: the sentence counts (25 + 20 =); show the count with beads (count) while it is said"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.6
+ },
+ "first_look": {
+  "problems": 2
+ },
+ "mook": {
+  "nahi": "the look's page stood still"
+ },
+ "session_steps": 2,
+ "panna": {
+  "kyun": [
+   4,
+   0
+  ],
+  "vaakya": 43,
+  "chhune": 0,
+  "kadam": 0,
+  "kami": [
+   "16 (kadam): 'Kul 5 s.' has no picture of its own",
+   "18 (exam): 'Har hisse ka shuru naya hai.' has no picture of its own",
+   "pictures of the film that no sentence is read with: vastu-paanch-cheezon-ka-board"
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": "redone in one browser: the two halves showed an empty stage at [[101.0, 135.5], [148.5, 153.0]]",
+ "mp4_frame": {
+  "apne_frame": false,
+  "minutes": 28.4,
+  "frames": 7805,
+  "atka": [
+   "the browser's own frames stood still; taken again with screenshots"
+  ]
+ },
+ "problems": [
+  "S7 sentence 3: the sentence counts (25 + 20 =); show the count with beads (count) while it is said",
+  "on a phone held upright the line's word is under 24' on 1 of 24 lines: line 24 19.5'",
+  "the look's page did not move on its clock (twice): the still-screen checks are not counted; the frames are not to be trusted for motion"
+ ],
+ "film": "h2-4g",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 3
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "place",
+   "plan",
+   "pictures"
+  ],
+  "pictures": [
+   "ball-red",
+   "plate-imarat",
+   "vastu-fig-2-6-ka-chitra",
+   "vastu-hisaab-ka-board",
+   "vastu-paanch-cheezon-ka-board"
+  ],
+  "ids": {
+   "ball-red": "065b0e79970180dcd305dda5a0a3b0d0942f0114",
+   "plate-imarat": "f05b237d41f929606e9d7eb87296120ec5b41fd5",
+   "vastu-fig-2-6-ka-chitra": "3755753eec2c4f4d9d57f9dd235b0b87b067583a",
+   "vastu-hisaab-ka-board": "3755753eec2c4f4d9d57f9dd235b0b87b067583a",
+   "vastu-paanch-cheezon-ka-board": "3755753eec2c4f4d9d57f9dd235b0b87b067583a"
+  }
+ },
+ "usage": {
+  "input_tokens": 10274384,
+  "output_tokens": 202752
+ },
+ "minutes": 66.0
+}
