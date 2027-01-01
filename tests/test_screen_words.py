@@ -72,7 +72,7 @@ class TheFloors(unittest.TestCase):
 
     def test_words_drawn_on_the_picture_and_tags_have_the_floor(self):
         self.assertIn("const READ_PCT=1.75,READ_PX=12;", PLAYER)
-        self.assertIn("readable(now);", PLAYER)                               # every frame, a few times a second
+        self.assertIn(",readable,", PLAYER)                               # every frame, a few times a second
         self.assertIn("if(spec.tag){const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),", PLAYER)
         self.assertIn("fl=Math.max(FLOOR*rk(),2000/($('stage').getBoundingClientRect().width||1000))", PLAYER)
 

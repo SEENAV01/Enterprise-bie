@@ -337,6 +337,7 @@ shows what its line explains:
 Before you write a line, read how the line before it leaves the world: a thing keeps its last change. What your line brings
 only for itself goes again on it or is hidden (dikhe 0) on its last word, so that the next line of code finds the world as
 it left it. A thing you need that is not there: add it to that world's "cheezein", under a new name, "dikhe": 0.
+All you need is in this message and in {work}: do not read BIE's own code (bie/, tools/), BIE checks your lines and tells you what is wrong.
 
 """
 
@@ -1703,7 +1704,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             if form == "code" and not carried and not getattr(args, "resume_from", ""):      # the measuring lines code wrote in that run (soch-karo.json)
                 from bie.brain import soch_karo
-                coded = soch_karo.film_ka(vm_studio.maybe_json(chhaya_from, "soch-karo.json") or {}, args.videos)
+                stored = vm_studio.maybe_json(chhaya_from, "soch-karo.json") or {}
+                from vm_claude_tags import line_points
+                coded = soch_karo.film_ka(soch_karo.aaj_ka(stored, vm_studio.maybe_json(chhaya_from, "soch.json"), vm_studio.maybe_json(chhaya_from, "chhaya.json"), args.videos,
+                                                           getattr(args, "course", "") or "", line_points(question)), args.videos)
             summary["chhaya"] = {"from": chhaya_from, "lines": len(shadow["lines"]), "worlds": len(shadow["duniya"]),
                                  "things": len(shadow["vastu_kosh"])}
             if carried:
@@ -2038,8 +2042,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             coded = {} if karo_on else coded
             if coded:                                    # code's own lines first; a maker is asked only for what it could not do
                 (work / "karo.json").write_text(json.dumps(coded["karo"], ensure_ascii=False, indent=1), encoding="utf-8")
-            if not coded or coded["baaki"]:
-                step("karo", karo_task(work, only, coded or None))
+            whole = dict(coded, baaki=soch_karo.adhoori(coded)) if coded else {}
+            if coded:
+                whole["bane"] = {int(n) for n in coded["karo"]["lines"]} - set(whole["baaki"])      # what code shows stays as code shows it
+            if not coded or whole["baaki"]:
+                step("karo", karo_task(work, only, whole or None))
             said = [{"roman": str(x.get("roman") or "")} for x in question.get("teacher_lines") or []]
 
             def karo_found() -> list:
@@ -2048,11 +2055,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 karo = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() \
                     else {}
                 if coded:                                # his lines beside code's, and code's as code wrote them
-                    karo = soch_karo.milao(coded, karo)
+                    karo = soch_karo.milao(whole, karo)
                     (work / "karo.json").write_text(json.dumps(karo, ensure_ascii=False, indent=1), encoding="utf-8")
-                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said, only, set(coded.get("bane") or ()))
+                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said, only, set(whole.get("bane") or ()))
             found = karo_found()
-            summary["karo"] = dict({"problems": len(found)}, **({"by_code": len(coded["bane"]), "asked": len(coded["baaki"])} if coded else {}))
+            summary["karo"] = dict({"problems": len(found)}, **({"by_code": len(coded["bane"]), "asked": len(whole["baaki"]), "kachche": {n: w for n, w in coded["baaki"].items() if n not in whole["baaki"]}} if coded else {}))
             if found:
                 step("karo again", KARO_FIX.format(work=work, found=len(found),
                                                    listed="\n".join(f"- {x}" for x in found[:40])))
@@ -2197,7 +2204,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 made = json.loads((folder / "render" / "render.json").read_text(encoding="utf-8")) \
                     if (folder / "render" / "render.json").exists() else {}
                 summary["mp4_parts"] = made.get("parts")
-                summary["mp4_frame"] = {k: made.get(k) for k in ("apne_frame", "minutes", "frames", "atka") if made.get(k) is not None}      # whether the browser made its frames on our word (twice as fast): a film job's longest step is told what it was
+                summary["mp4_frame"] = {k: made.get(k) for k in ("apne_frame", "minutes", "frames", "atka", "galti") if made.get(k) is not None}      # whether the browser made its frames on our word (twice as fast): a film job's longest step is told what it was
                 for a, b in made.get("empty") or []:
                     # the MP4 is what Navin sees: an empty stage in it is the run's fault even when the page was right
                     # (job b3: 54 s with no picture, found by Navin at 1:40)

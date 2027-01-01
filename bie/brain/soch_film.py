@@ -309,6 +309,13 @@ ZAMEEN_PAR = {"hat_x": 34.0, "hat_y": 29.3, "size": 1, "chaudai": 31}      # an 
 JAGAH = "jagah"                      # the ground of a world whose line is measured in a real place (``zameen``)
 
 
+def _ghadi_aur_likha(two: list) -> bool:
+    """A clock or a dial and a working (or a narrow table), and nothing else: both are tall."""
+    kinds = {x["card"]: x for x in two}
+    likha = kinds.get("naap.board") or kinds.get("naap.talika")
+    return len(two) == 2 and bool(likha) and bool({"naap.ghadi", "naap.meter"} & set(kinds)) and (_lambi(likha) <= 34 if likha["card"] == "naap.board" else _khaane_kitne(likha) <= 3)
+
+
 def khaane_do(alone: list, jagah: bool = False) -> dict:
     """Where the things that stand by themselves go: {naam: (x, y, width)}, percent. One has the middle; a graph has the left and
     the others a column at its right (under it the subtitles would cover them); without a graph they stand one over another. A line
@@ -325,7 +332,7 @@ def khaane_do(alone: list, jagah: bool = False) -> dict:
             return {up[0]["naam"]: (35, 52, 31), **{x["naam"]: (82, 26 + 40 * i / max(1, len(rest) - 1) if len(rest) > 1 else 44, 32) for i, x in enumerate(rest)}}
         out = {x["naam"]: (20 + 4 * i, 44, KHADI_LAMBI) for i, x in enumerate(up)}
         others = [x for x in rest if x is not graph]
-        out.update({graph["naam"]: (76, 32, 42)} if graph else {})
+        out.update({graph["naam"]: (72, 32, 38)} if graph else {})      # its axis's arrow and name are in the picture too (2.3 g line 30)
         out.update({x["naam"]: (79, (76 if graph else 26 + 40 * i / max(1, len(others) - 1) if len(others) > 1 else 44), 38) for i, x in enumerate(others)})
         return out
     if len(alone) == 1:
@@ -360,7 +367,7 @@ def khaane_do(alone: list, jagah: bool = False) -> dict:
     low = None
     if main:                                          # a long word in capitals is too small in the narrow column too;  a fraction is wide, a long line is too small to read in the narrow column, and so are three things in it: one goes under the graph
         low = next((x for x in rest if x["card"] == "naap.bhaag" or x["card"] == "naap.dabba" and vastu.lambai((x.get("maan") or {}).get("naam") or "") > 12), None) or next((x for x in rest if x["card"] == "naap.board" and (len(rest) > 2 or _lambi(x) > 20)), None)
-    elif len(rest) > 2 and any(x["card"] in CHHOTE for x in rest) and any(x["card"] not in CHHOTE for x in rest):      # a dial or a clock stands beside the others, not under them
+    elif (len(rest) > 2 or _ghadi_aur_likha(rest)) and any(x["card"] in CHHOTE for x in rest) and any(x["card"] not in CHHOTE for x in rest):      # a dial or a clock stands beside the others, not under them; also beside a working alone: one over the other both were small in the middle of an empty picture (2.3 g lines 33 to 36)
         wide, small = [x for x in rest if x["card"] not in CHHOTE], [x for x in rest if x["card"] in CHHOTE]
         return {**{x["naam"]: (36, 50, 58) for x in wide}, **{x["naam"]: (83, 50, 26) for x in small}}
     rest = [x for x in rest if x is not low]

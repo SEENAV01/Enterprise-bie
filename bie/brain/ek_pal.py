@@ -129,6 +129,22 @@ def saath(world: dict, moments: list, owner: dict, model: dict | None, abhi: dic
                 p["tak"] = {k: v for k, v in p["tak"].items() if k != prop}
                 change(c, {prop: round(abhi[whose], 10)})
             break
+    for p in [p for p in moments if p.get("andaz") and p["cheez"] in world and p["kriya"] != "mitna"]:      # "ramp ka beech": about there; what stands beside it says a number of the same thing, so it is taken at the nearest whole moment of its motion (2.3 d line 36: the ball in the middle under the speed that it has at the end)
+        c, whose = p["cheez"], p.get("kis") or owner.get(p["cheez"]) or ""
+        kya, prop = kya_padhta(world, c)
+        v, on = (p.get("tak") or {}).get(prop), (world.get(world[c]["par"] or "") or {"maan": {}})["maan"]
+        if kya != "x" or v is None or not whose or not any(k != c and x["maan"].get("dikhe") and owner.get(k) == whose and kya_padhta(world, k)[0] in ("v", "a", "chaal") for k, x in world.items()):
+            continue
+        t, wide = kab(model, whose, kya, float(v), -1e9), abs(float(on.get("tak") or 0) - float(on.get("se") or 0))
+        whole = min((q for q in (round(t), round(2 * t) / 2) if par(model, whose, kya, q) is not None), key=lambda q: abs(par(model, whose, kya, q) - float(v)), default=None) if t is not None else None
+        if whole is None or abs(par(model, whose, kya, whole) - float(v)) > 0.1 * wide:
+            continue
+        p.pop("andaz")
+        p.update(tak=dict(p["tak"], **{prop: round(par(model, whose, kya, whole), 10)}), t=float(whole))
+        change(c, {prop: p["tak"][prop]})
+        if shuru and abhi.get(whose) is not None and whole < abhi[whose] - 1e-9 and not any(q["cheez"] == c and q is not p for q in moments):      # it was farther on already: it starts again, nothing runs backwards
+            first = min(a for a, _, _ in _pieces(model, whose, "x"))
+            moments.insert(0, {"shabd": shuru, "cheez": c, "kriya": "dikhna", "tak": {prop: round(par(model, whose, kya, first), 10)}, "t": first})
     for i, p in enumerate(moments):
         said = {q["cheez"] for q in moments[i:] if q.get("tak")}      # what has its own value on this word or a later one waits for it; what had it earlier goes along again with its thing or its clock
         pehle_ = {q["cheez"] for q in moments[:i] if q.get("tak")}
@@ -175,4 +191,37 @@ def saath(world: dict, moments: list, owner: dict, model: dict | None, abhi: dic
             if old is not None:                          # should it come into sight on this word, it comes as it was and goes along ("ball gire, saath neeche ka teer": from nothing to 30 m/s, not 30 m/s from the start)
                 out[-1]["pehle"] = {"tak": {its: round(old, 10)}, "kshan": round(was, 9)}
             change(k, {its: round(to, 10)})
+    return out
+
+
+def jhagda(world: dict, owner: dict, model: dict | None) -> list:
+    """What stands on the screen of one moving thing and is of no one moment of its motion: [(a thing, what it reads, the other, what it
+    reads)]. A ball in the middle of its way under the speed that it has at the end: each is somewhere right, and no check of "is it
+    there" finds it. Code asks it of every line, as it leaves the screen."""
+    out, by = [], {}
+    for k, x in world.items():
+        kya, prop = kya_padhta(world, k) if x["maan"].get("dikhe") and owner.get(k) and (not x["par"] or world[x["par"]]["maan"].get("dikhe")) else ("", "")
+        if kya and x["card"]["id"] != "naap.raasta":
+            by.setdefault(owner[k], []).append((k, kya, float(x["maan"][prop])))
+    for whose, seen in by.items():
+        if len({kya for _, kya, _ in seen}) < 2 or not _pieces(model, whose, "x"):
+            continue
+        small = lambda kya, v: 0.006 * max(1.0, abs(v)) if kya != "t" else 0.006
+        lo, hi = min(a for a, _, _ in _pieces(model, whose, "x")), max(b for _, b, _ in _pieces(model, whose, "x"))
+        times = {lo + (hi - lo) * i / 400 for i in range(401)} | {v for _, kya, v in seen if kya == "t"}
+        for _, kya, v in seen:                           # every moment at which one of them is right
+            at = lo - 1
+            for _ in range(6):
+                at = kab(model, whose, "v" if kya == "chaal" else kya, v, at + 1e-6) if kya != "t" else None
+                if at is None:
+                    break
+                times.add(at)
+        fits = lambda t, ulta=1: [q for q in seen if (now := _value(model, whose, q[1], t)) is not None and abs((now if q[1] in ("t", "chaal") else ulta * now) - q[2]) <= small(q[1], q[2])]
+        if any(not any(q in fits(t) for t in times) for q in seen) or any(len(fits(t, -1)) == len(seen) for t in times):
+            continue                                     # a value that its motion never has is only supposed ("agar a bhi zero hota"); and where the other way is called plus every sign is turned, and all agree
+        best = max(times, key=lambda t: len(fits(t)))
+        left = [q for q in seen if q not in fits(best)]
+        if left:
+            right = next(iter(fits(best)), seen[0])
+            out += [(right[0], f"{right[1]} = {right[2]:.4g}", q[0], f"{q[1]} = {q[2]:.4g}") for q in left if q is not right]
     return out

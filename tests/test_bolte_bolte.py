@@ -79,5 +79,33 @@ console.log(JSON.stringify(out));""" % page[at:page.index("\n", at)]
         self.assertLess(moved[1], 0)                                        # down for the small letter, and up again
 
 
+class TodaysCodeWritesTheFilm(unittest.TestCase):
+    """Job ph35-a (1 January 2027) made its film from the lines that older code had stored."""
+    TAGS = {"duniya": [{"naam": "Mez", "scale": "abstract"}], "lines": [{"n": i, "duniya": "Mez"} for i in (1, 2)]}
+    LINES = ["Teen dande naape: 4, 6 aur 9 cm", "Tol 12 g, 30 g aur 72 g aayi"]
+    FORM = {"film": "f", "saamaan": {"Mez": [TABLE]}, "lines": [{"n": 1, "pal": [pal("4, 6 aur 9 cm", "Naap", seen="Lambai column bhare", tak="Lambai column")]}, {"n": 2, "pal": [pal("Tol", "Naap", seen="Tol column bhare", tak="Tol column")]}]}
+
+    def runs(self):
+        old = {"schema": "bie.soch-karo/1", "films": {"f": {"karo": {"schema": soch_karo.SCHEMA, "duniya": {"Mez": {"tasveer": "neela", "cheezein": []}}, "lines": {"1": []}}, "bane": [], "baaki": {"1": ["old code could not"], "2": ["old code could not"]}, "naapne": 2},
+                                                   "g": {"kept": 1}}}
+        return old, {"heading": "9.9 Mez", "films": {"f": self.FORM}}, {"films": {"f": {"lines": self.LINES, "tags": self.TAGS}}}
+
+    def test_the_lines_are_written_by_the_code_of_today(self):
+        old, soch, chhaya = self.runs()
+        got = soch_karo.film_ka(soch_karo.aaj_ka(old, soch, chhaya, "f", "Class 9"), "f")
+        self.assertEqual((sorted(got["bane"]), got["baaki"]), ([1, 2], {}))
+        self.assertEqual(soch_karo.aaj_ka(old, soch, chhaya, "f", "Class 9")["films"]["g"], {"kept": 1})
+
+    def test_what_was_stored_stays_when_there_is_no_form(self):
+        old, soch, chhaya = self.runs()
+        for s, c in ((None, chhaya), (soch, None), ({"films": {}}, chhaya)):
+            self.assertIs(soch_karo.aaj_ka(old, s, c, "f", "Class 9"), old)
+
+    def test_a_maker_is_asked_only_where_nothing_or_something_untrue_is_shown(self):
+        untrue = "'neeche aata': a line that goes down is asked for and the one drawn goes up"
+        coded = {"karo": {"lines": {"1": [{"badlo": "x"}], "2": [], "3": [{"badlo": "x"}], "4": [{"badlo": "x"}]}}, "bane": {1}, "baaki": {2: ["nothing"], 3: ["one small thing"], 4: [untrue]}}
+        self.assertEqual(soch_karo.adhoori(coded), {2: ["nothing"], 4: [untrue]})
+
+
 if __name__ == "__main__":
     unittest.main()

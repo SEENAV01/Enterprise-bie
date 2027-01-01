@@ -1112,11 +1112,18 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
 
 // A film that stands still and that nobody touches rests (31 December 2026): what flows in the picture goes on for a while after the film was stopped, then the page does no work until it
 // is touched, played, or shown another line. While it rests it only looks now and then whether any of that has come.
-const AARAM=20000;let jaga=0,jagaP='',nind=0;const kahanHai=()=>[token,si,ki,playing].join(),jagao=()=>{jaga=performance.now();if(nind){clearTimeout(nind);nind=0;requestAnimationFrame(tick);}};
+const AARAM=20000;let jaga=0,jagaP='',nind=0;const kahanHai=()=>[token,si,ki,playing].join(),jagao=()=>{jaga=performance.now();if(nind){clearTimeout(nind);nind=0;agla=requestAnimationFrame(tick);}};
 ['pointerdown','pointermove','keydown','wheel','resize'].forEach(e=>addEventListener(e,jagao,{passive:true}));
-function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.now();}if(playing||performance.now()-jaga<AARAM){requestAnimationFrame(tick);return;}
+function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.now();}if(playing||performance.now()-jaga<AARAM){agla=requestAnimationFrame(tick);return;}
   const chauki=()=>{if(kahanHai()!==jagaP)jagao();else nind=setTimeout(chauki,120);};nind=setTimeout(chauki,120);}
-function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thingsStep(now);partsStep(now);patriStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
+// One step that fails must not stop the film (1 January 2027): an error in any of them ended the loop for good, and from there what goes by it (a ball, a bar, a told world) stood still or was
+// not there at all, while words and marks went on. Two looks and one MP4 of job ph35-a were lost so, and older ones before it. What failed is kept in BIEGalti, for the look to report; and a loop
+// that has not turned for a while though the film plays is started again.
+const GALTI=window.BIEGalti=[];let agla=0,nabz=performance.now();const galti=(e,f)=>{const s=(f?f+': ':'')+String(e&&e.message||e).slice(0,160)+' '+String(e&&e.stack||'').split('\n').slice(1,2).join('').trim().slice(0,120);if(GALTI.length<12&&!GALTI.includes(s))GALTI.push(s);};
+const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
+function tick(now){nabz=performance.now();for(const f of KADAM)try{f(now);}catch(e){galti(e,f.name);}aglaTick();}
+setInterval(()=>{if(!playing||performance.now()-nabz<1500)return;galti('the loop stood still and was started again');try{cancelAnimationFrame(agla);}catch(e){}nabz=performance.now();agla=requestAnimationFrame(tick);},700);
+function actorsStep(now){
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
@@ -1165,8 +1172,8 @@ function tick(now){camStep(now);edgeCut(now);stageStep(now);ghatnaStep(now);thin
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);aglaTick();}
-requestAnimationFrame(tick);
+}
+agla=requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
 let labels=[],labelRound=0;
