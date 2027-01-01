@@ -51,10 +51,23 @@ class WhatStandsInNumbers(unittest.TestCase):
         self.assertEqual([(d["pehle"], d["kitne"]) for x in s for d in x.get("dher") or []], [(2, 6), (6, 6), (6, 0)])
         self.assertEqual(s[1]["dher"][0]["on"], "")
 
+    def test_a_painted_thing_is_taken_away_on_its_word_and_put_back(self):
+        from unittest import mock
+        with mock.patch.dict(JAGAH["Khet"], {"parts": [{"id": "ghada", "name": "Ghada", "looks": "a clay pot", "box": [70, 50, 80, 66]}]}):
+            self.assertEqual(jaancho([{"hatao": "Ghada"}]), [])
+            self.assertIn("no cut part", jaancho([{"hatao": "Kuan"}])[0])
+            _, s, _ = likha([{"karo": [{"hatao": "Ghada", "shabd": "kam"}]}, {"karo": [{"laao": "Ghada", "shabd": "Mitti"}]}])
+        acts = [a for x in s for a in x["acts"]]
+        self.assertEqual([(a["part"], a["do"], a["on"]) for a in acts], [("ghada", "leave", "kam"), ("ghada", "arrive", "Mitti")])
+        self.assertLess(acts[0]["toward"][1], 58)                                             # it is lifted as it goes
+        timed = studio_film.act_times(acts[:1], {"ghada": "Ghada"}, "Mitti mein paani bahut hi dheere dheere kam ho jaata hai.", 6.0)[0]
+        self.assertGreater(timed["at"], 3.0)                                                  # on the word that the form gives, though the line never names the pot
+        self.assertNotIn("on", timed)
+
     def test_a_small_thing_without_a_drawing_is_a_bead_in_its_colour_and_a_well_is_none(self):
         _, s, _ = likha([{"karo": [{"ginti": "Namak ke daane", "par": "Khet ki mitti", "kitne": 9, "chaal": ["tez", "ruka"], "chamak": 1}]}])
         d = s[0]["dher"][0]
-        self.assertEqual((d["what"], d["colour"], d["chaal"], d["chamak"], d["pehle"]), ("dot", "white", [tk.CHAAL["tez"], 0.0], 1, 9))
+        self.assertEqual((d["what"], d["colour"], d["chaal"], d["chamak"], d["pehle"]), ("daana", "white", [tk.CHAAL["tez"], 0.0], 1, 9))
         self.assertTrue(any("nothing that BIE draws" in x for x in jaancho([{"ginti": "Kuan", "par": "Khet ki mitti", "kitne": 3}])))
 
     def test_the_page_shows_them_become_fewer(self):

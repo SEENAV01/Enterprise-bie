@@ -60,11 +60,44 @@ class WhatGoes(unittest.TestCase):
             self.assertGreater(abs(q[0] - x) + abs(q[1] - y), 10)
 
     def test_what_is_not_told_is_said_and_not_guessed(self):
-        for more, why in ((dict(dikhe="moti aaye", tak="kamre ke andar"), "from where"), (dict(dikhe="moti jaaye", se="Khidki"), "where it goes"), (dict(cheez="Kursi", dikhe="kursi khidki tak sarke", tak="Khidki"), "no drawing"),
-                          (dict(dikhe="moti andar", se="kamre ke andar", tak="kamre ke andar"), "one place")):
+        for more, why in ((dict(dikhe="moti jaaye", se="Khidki"), "where it goes"), (dict(cheez="Kursi", dikhe="kursi khidki tak sarke", tak="Khidki"), "no drawing")):
             e, got = self.one("O₂ aati hai", **more)
             self.assertIsNone(e)
             self.assertIn(why, got["baaki"][1][0])
+
+
+    def test_what_comes_from_no_told_place_comes_from_beside_and_light_from_above(self):
+        for more in (dict(dikhe="moti aaye", tak="kamre ke andar"), dict(dikhe="moti andar", se="kamre ke andar", tak="kamre ke andar")):      # no place told, or the picture has the two as one
+            e, got = self.one("O₂ aati hai", **more)
+            self.assertEqual(e["tak"], "kamre ke andar")
+            x, y = got["jagah"][KAMRA][e["se"]]["at"]
+            self.assertGreater(abs(x - AT["kamre ke andar"][0]) + abs(y - AT["kamre ke andar"][1]), 15)
+        got, all_ = likho([("Dhoop kursi par girti hai", {}, pal("Dhoop", "Dhoop", "aana-jaana", "kirnein kursi par girein", tak="Kursi"))])
+        e = got["1"][0]
+        self.assertEqual((e["chale"], e["se"]), ("Dhoop", "Kursi ke upar"))
+        self.assertLess(all_["jagah"][KAMRA]["Kursi ke upar"]["at"][1], AT["Kursi"][1] - 15)
+
+
+class OneThingTakenAway(unittest.TestCase):
+    """A trial leaves one thing out at a time (11.1, 1 January 2027: "kabhi aag bujhao, kabhi tawa hatao, kabhi aata")."""
+    WORLD = {"picture": "rasoi-1", "at": {"Tawa": [50, 50], "Aata": [20, 60], "Choolhe ki aag": [50, 68]},
+             "parts": [{"id": "tawa", "name": "Tawa", "looks": "an iron griddle", "box": [40, 46, 60, 54]}, {"id": "aata", "name": "Aata", "looks": "dough in a dish", "box": [12, 54, 28, 66]}]}
+
+    def likho(self, *rows):
+        lines = [{"n": i, "duniya": "Rasoi", "kriya": p[0]["kriya"], "shabd": p[0]["shabd"]} for i, (_, *p) in enumerate(rows, 1)]
+        got = pal_karo.likho({"lines": [{"n": i, "pal": list(p)} for i, (_, *p) in enumerate(rows, 1)]}, {"duniya": [{"naam": "Rasoi", "scale": "roz"}], "lines": lines}, [r[0] for r in rows], {"worlds": {"Rasoi": json.loads(json.dumps(self.WORLD))}},
+                             [{"naam": n, "scale": "roz"} for n in ("Tawa", "Aata", "Choolhe ki aag")] + [{"naam": "CO₂", "scale": "anu"}], {}, [{"id": "S1", "lines": list(range(1, len(rows) + 1))}], {})
+        return {n: [{k: v for k, v in e.items() if k != "shabd"} for e in es] for n, es in got["lines"].items()}, got["baaki"]
+
+    def test_it_goes_and_is_back_when_it_is_spoken_of_again(self):
+        got, baaki = self.likho(("Kabhi tawa hatao", pal("tawa", "Tawa", "mitna", "tawa gaayab")), ("Kabhi aata hatao, tawa rakho", pal("aata", "Aata", "mitna", "parat se aata gaayab"), pal("tawa", "Tawa", "dikhna", "tawa apni jagah")))
+        self.assertEqual(got["1"], [{"hatao": "Tawa"}], baaki)
+        self.assertEqual(got["2"][:2], [{"laao": "Tawa"}, {"hatao": "Aata"}])
+
+    def test_a_fire_goes_out_and_what_bie_draws_is_gone_one_by_one(self):
+        got, _ = self.likho(("Aag bujha do", pal("bujha", "Choolhe ki aag", "mitna", "choolhe ki aag bujh jaaye")), ("Hawa mein CO₂ nahi bachti", pal("nahi", "CO₂", "mitna", "CO₂ ke molecule ek-ek karke gaayab")))
+        self.assertEqual(got["1"], [{"lau": "Choolhe ki aag", "pehle": 1.0, "kitni": 0.0}])
+        self.assertEqual({k: got["2"][0][k] for k in ("ginti", "pehle", "kitne")}, {"ginti": "CO₂", "pehle": 4, "kitne": 0})
 
 
 class HowMany(unittest.TestCase):

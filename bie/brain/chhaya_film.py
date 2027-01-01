@@ -2049,7 +2049,7 @@ class Writer:
                     pusher = part_of(world, e.get("saath")) if e.get("saath") and not INSTRUMENT.search(str(e["saath"])) else {}
                     s["acts"].append({"part": p["id"], "do": "push" if pusher else "go",
                                       "toward": [_clip(goal[0]), _clip(goal[1])], "turns": 0, "rider": "",
-                                      "with_part": pusher.get("id", ""), "follow": False})
+                                      "with_part": pusher.get("id", ""), "follow": False, **({"on": on} if e.get("shabd") else {})})
                 elif at:
                     s["moves"].append({"what": actor(what) or "dot", "colour": COLOUR.get(actor(what), "gold"),
                                        "label": "" if actor(what) else bare(what)[:24],

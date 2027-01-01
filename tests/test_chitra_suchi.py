@@ -83,6 +83,20 @@ class TheList(unittest.TestCase):
         self.assertNotIn("Ghada", got["Rasoi"]["apna"])
         self.assertNotIn("Ghada", [*got["Khet"]["names"], *got["Khet"]["parts"]])
 
+    def test_the_moments_say_what_is_carried_and_where_to(self):
+        # 11.1 (1 January 2027): one thing was taken away at a time, and no picture had it as a part of its own; "kaagaz ki sataah" and "poori patti" were in the moments and in no order
+        shop = form("f5", [("Mez", ["Dhakkan"], "khulna-band", ""), ("Mez", ["Kisaan"], "aana-jaana", ""), ("Mez", ["Paani"], "aana-jaana", "")])
+        shop["vastu_kosh"] = [{"naam": "Dhakkan", "scale": "roz", "asli_shakal": "an iron lid"}, {"naam": "Kisaan", "scale": "roz", "asli_shakal": "a farmer in a turban"}, {"naam": "Paani", "scale": "roz", "asli_shakal": "water"}]
+        pal = {"f5": {"1": [{"cheez": "Dhakkan", "kriya": "mitna", "dikhe": "dhakkan hat jaaye"}], "2": [{"cheez": "Kisaan", "kriya": "aana-jaana", "dikhe": "kisaan khet tak jaaye", "tak": "kuen ki mundher"}],
+                      "3": [{"cheez": "Paani", "kriya": "aana-jaana", "dikhe": "paani nali mein chadhe", "se": "nali ka tala", "tak": "aadhi nali"}]}}
+        got = cs.maang({"f5": (shop, [{"roman": "Dhakkan hatao."}, {"roman": "Kisaan aaya."}, {"roman": "Paani chadha."}])}, pal)["Mez"]
+        self.assertIn("Dhakkan", got["parts"])
+        self.assertNotIn("Kisaan", got["parts"])                                      # nobody is cut out and slid over a picture
+        self.assertNotIn("Paani", got["parts"])                                       # BIE draws it
+        self.assertLessEqual({"kuen ki mundher", "nali ka tala"}, set(got["names"]))
+        self.assertNotIn("aadhi nali", got["names"])                                  # a level, and no place
+        self.assertTrue(cs.khud("Cork", "cork nali ke munh par baith jaaye") and not cs.khud("Jad", "mitti ka paani jad mein chadhe"))
+
     def test_the_answer_is_read_against_the_list(self):
         got = want()
         out, bad = cs.parkho({"pictures": [order("Chakki", world="chakki"), order("Rasoi", prompt="a kitchen"), {"world": "Jungle", "prompt": LAMBA}, order("Chakki")]}, got)
