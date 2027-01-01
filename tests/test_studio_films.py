@@ -162,7 +162,7 @@ class FilmMotion(unittest.TestCase):
         layer = page[page.index("function textLayer()"):page.index("function edgeCut(now)")]
         self.assertIn("e.dataset.oid=e.id;e.removeAttribute('id')", layer)          # ids stay unique in the page
         self.assertIn("[data-oid=", page)                                           # a highlight reaches the top words
-        self.assertIn("function tick(now){camStep(now);edgeCut(now);", page)
+        self.assertIn("const KADAM=[camStep,edgeCut,", page)
         self.assertIn("words:texts.length,cut:", page)
 
     def test_cutaway_is_an_ai_picture_in_cutaway_style(self):
@@ -304,8 +304,7 @@ class LivingFilm(unittest.TestCase):
         moment after a react, the next picture growing as a box. The player now declutters tags every frame, hands a
         react's product over to the move that carries it on, fans a station's molecules out, and keeps the lens round."""
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        tick = page[page.index("function tick(now)"):page.index("aglaTick();}")]
-        self.assertIn("declutter(now)", tick)
+        self.assertIn(",declutter,", page[page.index("const KADAM=["):page.index("function tick(now)")])
         self.assertIn("g.mtag", page[page.index("function declutter("):])
         self.assertIn("{class:'mtag'}", page[page.index("function molecule("):page.index("function declutter(")])
         for who, level in (("q.becomes,'gold',wsvg),3)", "carrier"), ("sprite(m.what,m.colour,wsvg,0,m.gino),1)", "move"),

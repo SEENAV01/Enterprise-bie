@@ -438,7 +438,7 @@ def _report(fps: int, parts: list, videos: list, out: Path) -> dict:
         i = line.pop("shot_index")
         line["shot"] = ids[i] if i is not None and 0 <= i < len(ids) else "?"
     return {"how": "film_render: the page's own clock, one screen every 1/%d s" % fps, "fps": fps,
-            "apne_frame": all(part.get("apne_frame") for part in parts), **({"atka": [part["atka"] for part in parts if part.get("atka")]} if any(part.get("atka") for part in parts) else {}),
+            "apne_frame": all(part.get("apne_frame") for part in parts), **({"galti": list(dict.fromkeys(g for part in parts for g in part.get("galti") or []))} if any(part.get("galti") for part in parts) else {}), **({"atka": [part["atka"] for part in parts if part.get("atka")]} if any(part.get("atka") for part in parts) else {}),
             "seconds": round(seconds, 3), "frames": frames, "film_start": 0.0, "lines": lines,
             "events": [dict(e, t=round(e["t"] / 1000, 3)) for e in events if e.get("t", 0) >= 0]}
 
@@ -546,7 +546,7 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
         finally:
             enc.stdin.close()
             enc.wait()
-        events = tab.evaluate("() => window.BIEFilm.events")
+        events, galti = tab.evaluate("() => window.BIEFilm.events"), tab.evaluate("() => window.BIEGalti || []")
         ids = tab.evaluate("() => F.shots.map(s => s.id)")
         ctx.close()
         browser.close()
@@ -557,7 +557,7 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
     if beech:          # the jump's own play and first lines are not the film's: its shot's first line stands at 0
         kept = [e for e in kept if e.get("kind") != "play" and not (
             e.get("kind") == "line" and (e.get("shot"), e.get("k")) != tuple(start) and e["t"] < 1)]
-    return {"frames": frames, "events": kept, "ids": ids, "start": list(start), "stop": stop and list(stop), "apne_frame": apna,
+    return {"frames": frames, "events": kept, "ids": ids, "start": list(start), "stop": stop and list(stop), "apne_frame": apna, **({"galti": galti} if galti else {}),
             "minutes": round((time.time() - began) / 60, 2)}
 
 

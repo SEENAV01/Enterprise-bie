@@ -197,6 +197,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             if not row["playing"] and film_t > 3:
                 break
         events = tab.evaluate("() => window.BIEFilm.events")
+        galti = tab.evaluate("() => window.BIEGalti || []")      # a step of the page's loop that failed on the way: the film went on without it
         data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', manch: s.type === 'manch' && !!s.stage || !!s.patri, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
                             "dur: +t.dur || 0, moves: (t.moves || []).map(m => ({what: m.what || ''})), "
                             "acts: (t.acts || []).map(a => ({do: a.do || ''}))}))}))")
@@ -210,7 +211,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             starts.append(e)
     sec = lambda t: (t - t0) / 1000
     ends = [sec(starts[i + 1]["t"]) for i in range(len(starts) - 1)] + [film_t]
-    lines, problems = [], []
+    lines, problems = [], [f"a step of the page failed while the film played: {g}" for g in galti]
     order = {}
     for n, (e, end) in enumerate(zip(starts, ends), 1):
         a = max(0.0, sec(e["t"]))
